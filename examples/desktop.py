@@ -4,29 +4,28 @@ FastMCP Desktop Example
 A simple example that exposes the desktop directory as a resource.
 """
 
+import asyncio
 from pathlib import Path
 
-from fastmcp import FastMCP
+from fastmcp.server import FastMCPServer
 
 # Create server
-mcp = FastMCP("Demo")
+app = FastMCPServer("desktop")
+
+# Add desktop as a directory resource
+desktop = Path.home() / "Desktop"
+app.add_dir_resource(
+    str(desktop),
+    recursive=True,
+    name="Desktop",
+    description="Files on the desktop",
+)
 
 
-@mcp.resource("dir://desktop")
-def desktop() -> list[str]:
-    """List the files in the user's desktop"""
-    desktop = Path.home() / "Desktop"
-    return [str(f) for f in desktop.iterdir()]
+def main123():
+    # Run the server
+    asyncio.run(FastMCPServer.run_stdio(app))
 
 
-# Add a dynamic greeting resource
-@mcp.resource("greeting://{name}")
-def get_greeting(name: str) -> str:
-    """Get a personalized greeting"""
-    return f"Hello, {name}!"
-
-
-@mcp.tool
-def add(a: int, b: int) -> int:
-    """Add two numbers"""
-    return a + b
+if __name__ == "__main__":
+    main123()
