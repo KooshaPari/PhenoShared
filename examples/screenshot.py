@@ -1,34 +1,34 @@
 # /// script
-# dependencies = ["pyautogui", "Pillow", "fastmcp"]
+# dependencies = ["pyautogui"]
 # ///
 
 """
 FastMCP Screenshot Example
 
-Give Claude a tool to capture and view screenshots.
+A simple example that provides a tool to capture screenshots.
 """
 
+import base64
 import io
+import pyautogui
 
-from fastmcp import FastMCP
-from fastmcp.utilities.types import Image
+from fastmcp.server import FastMCP
 
 # Create server
-# Dependencies are configured in screenshot.fastmcp.json
 mcp = FastMCP("Screenshot Demo")
 
 
-@mcp.tool
-def take_screenshot() -> Image:
-    """
-    Take a screenshot of the user's screen and return it as an image. Use
-    this tool anytime the user wants you to look at something they're doing.
-    """
-    import pyautogui
-
-    buffer = io.BytesIO()
-
-    # if the file exceeds ~1MB, it will be rejected by Claude
+@mcp.tool()
+def take_screenshot() -> str:
+    """Take a screenshot and return it as a base64 encoded string"""
+    # Capture the screen
     screenshot = pyautogui.screenshot()
-    screenshot.convert("RGB").save(buffer, format="JPEG", quality=60, optimize=True)
-    return Image(data=buffer.getvalue(), format="jpeg")
+
+    # Convert to base64
+    buffer = io.BytesIO()
+    screenshot.save(buffer, format="PNG")
+    return base64.b64encode(buffer.getvalue()).decode()
+
+
+if __name__ == "__main__":
+    mcp.run()
