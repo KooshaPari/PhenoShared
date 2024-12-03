@@ -1,22 +1,14 @@
-name: Run static analysis
+name: Run Pre-commits
 
 env:
+  # enable colored output
+  # https://github.com/pytest-dev/pytest/issues/7443
   PY_COLORS: 1
 
 on:
   push:
     branches: ["main"]
-    paths:
-      - "fastmcp_slim/**"
-      - "fastmcp_remote/**"
-      - "tests/**"
-      - "pyproject.toml"
-      - "uv.lock"
-      - ".github/workflows/**"
-
-  # run on all pull requests because these checks are required and will block merges otherwise
   pull_request:
-
   workflow_dispatch:
 
 permissions:
@@ -24,18 +16,15 @@ permissions:
 
 jobs:
   static_analysis:
-    timeout-minutes: 2
+    timeout-minutes: 1
+
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
-
-      - name: Setup uv
-        uses: ./.github/actions/setup-uv
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          resolution: locked
-
-      - name: Run prek
-        uses: j178/prek-action@v2
-        env:
-          SKIP: no-commit-to-branch
+          python-version: "3.12"
+      - name: Run pre-commit
+        uses: pre-commit/action@v3.0.1
