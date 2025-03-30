@@ -1,0 +1,22 @@
+npm run start:simple{
+  "name": "agent-dashboard-server",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "npx tsc",
+    "build:alt": "npx tsc",
+    "start": "node build/index.js",
+    "start:simple": "node server.cjs",
+    "reinstall": "rm -rf node_modules && npm install"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.8.0",
+    "@types/express": "^5.0.1",
+    "express": "^4.21.2",
+    "lowdb": "^7.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.28",
+    "typescript": "^5.8.2"
+  }
+}

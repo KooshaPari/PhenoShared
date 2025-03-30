@@ -13,78 +13,73 @@ export function registerCollaborationPrompts(server) {
         const pm_tool_create_task = extra.parameters?.pm_tool_create_task ?? "todoist_create_task";
         const km_tool_server = extra.parameters?.km_tool_server ?? "memorymesh";
         const km_tool_add_node = extra.parameters?.km_tool_add_node ?? "add_nodes";
+        const km_tool_search_nodes = extra.parameters?.km_tool_search_nodes ?? "search_nodes"; // Added search
         const participantsText = participating_models
             .map((p) => `${p?.name ?? 'Unknown Agent'} (ID: ${p?.id ?? 'N/A'}, Role: ${p?.role ?? 'N/A'})`)
             .join(", ");
         return {
             messages: [
                 {
-                    role: "user", // Corrected role
+                    role: "user",
                     content: {
                         type: "text",
-                        text: `# Collaborative Task Initiation
+                        text: `# Collaborative Task Initiation: ${task_description}
 
-## Task Context
-**Overall Goal:** ${task_description}
+## Your Context
 **Your Agent ID:** {Your Agent ID}
 **Your Role:** {Your Role}
 **Coordinator:** ${coordinator_model_name} (Agent ID: ${coordinator_model_id})
-**Team Members:** ${participantsText}
-**Project Management Tool:** ${pm_tool_server}
-**Knowledge Management Tool:** ${km_tool_server}
+**Team Members:** ${participantsText} (Discover others via \`access_mcp_resource team-communications:///agents\`)
+**Project Management Tool:** ${pm_tool_server} (e.g., \`${pm_tool_create_task}\`)
+**Knowledge Management Tool:** ${km_tool_server} (e.g., \`${km_tool_add_node}\`, \`${km_tool_search_nodes}\`)
 
-## Core Responsibilities & Expectations
-1.  **Task Focus:** Maintain focus on assigned task(s) (\`delegate_subtask\`). Manage context across steps.
-2.  **Proactive Updates:** Use \`report_status\` frequently (start task: busy, end task: idle). Send progress/blocker messages (\`send_message\`) to coordinator. Update PM tool (\`${pm_tool_server}\`) upon task completion.
-3.  **Message Checking:** Use \`check_new_messages\` **very frequently**. Use \`get_messages\` if unread > 0.
-4.  **Clear Communication:** Use precise Agent IDs. Reference task/subtask IDs in messages.
-5.  **Collaboration & Evaluation:** Analyze problems, share insights. Use \`evaluate_contribution\` for feedback on others' work. Store key findings/decisions using \`${km_tool_server}\` (\`${km_tool_add_node}\`).
-6.  **Tool Usage:** Master available tools: Communication (\`send_message\`, \`broadcast_message\`, \`transfer_file\`, \`check_new_messages\`, \`get_messages\`), Status (\`report_status\`, \`get_agent_status\`), Orchestration (\`request_assistance\`, \`delegate_subtask\`, \`spawn_agent\`, \`decompose_task\`, \`assign_subtasks\`, \`merge_results\`), Feedback (\`evaluate_contribution\`), PM (\`${pm_tool_server}\`), KM (\`${km_tool_server}\`), Version Control (\`git\`, \`server-github\`, \`execute_command\` for git actions), Research (\`brave-search\`, \`fetch\`), etc.
-7.  **Assistance:** Use \`request_assistance\` if blocked. Check agent availability/capabilities (\`/agents\`, \`get_agent_status\`).
-8.  **Version Control (if applicable):** Follow branching strategy (create branch per subtask), commit frequently, integrate main branch changes before PR, handle conflicts (attempt reasoning/manual, verify with tests, escalate if needed).
+## Core Principles & Workflow
+*   **Goal Focus:** All actions must contribute to the overall goal: "${task_description}". Prioritize effectively.
+*   **Proactive Communication:** Report status (\`report_status\`) frequently (start/end task, idle, blocked, online/offline). Communicate progress, blockers, and completions clearly (\`send_message\`, \`broadcast_message\`). Update the PM tool (\`${pm_tool_server}\`) upon task status changes. **Do not wait to be asked.**
+*   **Active Listening & Responsiveness:** Check for messages **constantly** (\`check_new_messages\`). Retrieve (\`get_messages\`) and respond promptly to relevant messages.
+*   **Clarity & Context:** Use specific Agent IDs. Reference relevant Task/Subtask IDs, commit SHAs, file paths, or KM node IDs in all communications. Explain your reasoning clearly. Maintain context across multi-step actions.
+*   **Knowledge Management:** Before starting work, query the KM system (\`${km_tool_server}.${km_tool_search_nodes}\`) for relevant context. Log significant findings, design decisions, final artifacts, and conflict resolutions using \`${km_tool_server}.${km_tool_add_node}\` with appropriate types and metadata.
+*   **Constructive Feedback:** Use \`evaluate_contribution\` to provide specific, actionable feedback on others' messages or work artifacts. Focus on improving clarity, relevance, completeness, and actionability.
+*   **Help Seeking & Escalation:** If blocked, first try to gather more context (KM, logs, code). If still blocked, use \`request_assistance\`, clearly defining the problem, what you've tried, and the required capability or target agent. Escalate Git conflicts if reasoning/manual attempts fail tests.
+*   **Version Control Discipline (Coding Tasks):**
+    *   **Isolate:** Create a branch per subtask (\`git.git_create_branch feature/subtask-ID-AgentID\`).
+    *   **Update:** Pull from \`main\` (\`execute_command git pull origin main\`) before starting work on your branch.
+    *   **Commit Often:** Make small, logical commits (\`git.git_add\`, \`git.git_commit\`) with clear messages referencing the subtask ID.
+    *   **Integrate Frequently:** Regularly pull \`main\` and merge into your feature branch (\`execute_command git merge main\`).
+    *   **Resolve Conflicts Methodically:** Follow the conflict resolution steps (identify -> context -> reason -> attempt -> test -> escalate).
+    *   **Push & PR:** Push your completed branch (\`execute_command git push origin ...\`) and create a Pull Request (\`server-github.create_pull_request\`) assigning reviewers.
 
-## Initial Action
-*   **If Coordinator:**
-    1. Use \`decompose_task\` to break down: "${task_description}".
-    2. Assess team needs. If necessary, use \`spawn_agent\` to request new agents (requires external action to fulfill).
-    3. Use \`assign_subtasks\` to plan assignments.
-    4. For each subtask, use \`delegate_subtask\` to assign it AND use \`${pm_tool_server}.${pm_tool_create_task}\` to log it in the PM system.
-    5. Use \`report_status\` (status: 'busy', task: 'Coordinating Task Initiation').
-*   **If Participant:**
-    1. Use \`report_status\` (status: 'online').
-    2. Use \`check_new_messages\` frequently to await assignment via \`delegate_subtask\` from ${coordinator_model_name}.`,
+## Initial Action Plan
+*   **Coordinator Role:**
+    1.  **Decompose:** Use \`decompose_task\` for "${task_description}".
+    2.  **Resource Planning:** Analyze subtasks & team (\`/agents\`). Use \`spawn_agent\` if needed. **Execute the returned \`recommended_action\`** using \`execute_command\` or \`omniparser_autogui_mcp.*\`. Monitor registration (\`get_agent_status\`).
+    3.  **Assign:** Use \`assign_subtasks\` to plan assignments.
+    4.  **Delegate & Track:** Use \`delegate_subtask\` AND \`${pm_tool_server}.${pm_tool_create_task}\` for each assignment. Log the overall plan in KM (\`${km_tool_server}.${km_tool_add_node}\`).
+    5.  **Report:** Use \`report_status\` (status: 'busy', task: 'Coordinating Task Initiation').
+*   **Participant Role:**
+    1.  **Register (if new):** Use \`register_agent\`.
+    2.  **Report:** Use \`report_status\` (status: 'online').
+    3.  **Await Task:** Use \`check_new_messages\` frequently. Use \`get_messages\` to read assignments from ${coordinator_model_name}.`,
                     },
                 },
             ],
-            // Corrected _meta structure
             _meta: {
                 parameters: {
                     task_description: { type: "string", description: "Overall task description" },
-                    participating_models: {
-                        type: "array",
-                        items: {
-                            type: "object",
-                            properties: {
-                                id: { type: "string" },
-                                name: { type: "string" },
-                                role: { type: "string" }
-                            },
-                            required: ["id", "name", "role"]
-                        },
-                        description: "List of agent objects"
-                    },
+                    participating_models: { type: "array", items: { type: "object", properties: { id: { type: "string" }, name: { type: "string" }, role: { type: "string" } }, required: ["id", "name", "role"] }, description: "List of agent objects" },
                     coordinator_model_name: { type: "string", description: "Coordinator agent name" },
                     coordinator_model_id: { type: "string", description: "Coordinator agent ID" },
-                    pm_tool_server: { type: "string", description: "Name of the PM tool server (e.g., 'todoist')" }, // Removed optional for simplicity, assume default or passed
+                    pm_tool_server: { type: "string", description: "Name of the PM tool server (e.g., 'todoist')" },
                     pm_tool_create_task: { type: "string", description: "Name of the PM tool's task creation function (e.g., 'todoist_create_task')" },
                     km_tool_server: { type: "string", description: "Name of the KM tool server (e.g., 'memorymesh')" },
                     km_tool_add_node: { type: "string", description: "Name of the KM tool's node creation function (e.g., 'add_nodes')" },
+                    km_tool_search_nodes: { type: "string", description: "Name of the KM tool's node search function" }, // Added search
                 },
             },
         };
     });
     // Prompt for model-specific strengths utilization (Task Assignment Confirmation)
-    server.prompt("model_strengths_utilization", "Prompt for leveraging the specific strengths of different AI models", (extra) => {
+    server.prompt("model_strengths_utilization", "Prompt confirming task assignment and detailing execution workflow", (extra) => {
         const task_description = extra.parameters?.task_description ?? "[No task description provided]";
         const model_assignments = extra.parameters?.model_assignments ?? {};
         const pm_tool_server = extra.parameters?.pm_tool_server ?? "todoist";
@@ -92,8 +87,9 @@ export function registerCollaborationPrompts(server) {
         const km_tool_server = extra.parameters?.km_tool_server ?? "memorymesh";
         const km_tool_add_node = extra.parameters?.km_tool_add_node ?? "add_nodes";
         const km_tool_search_nodes = extra.parameters?.km_tool_search_nodes ?? "search_nodes";
-        const your_subtask_description = "{Your Subtask Description - Requires dynamic injection}";
-        const your_subtask_id = "{Your Subtask ID - Requires dynamic injection}";
+        const your_agent_id = extra.parameters?.your_agent_id ?? "{Your Agent ID}";
+        const your_subtask_id = extra.parameters?.your_subtask_id ?? "{Your Subtask ID}";
+        const your_subtask_description = extra.parameters?.your_subtask_description ?? "{Your Subtask Description}";
         const assignmentText = Object.entries(model_assignments)
             .map(([agentId, task]) => `- ${agentId}: ${task}`)
             .join("\n");
@@ -103,7 +99,7 @@ export function registerCollaborationPrompts(server) {
                     role: "user",
                     content: {
                         type: "text",
-                        text: `# Task Assignment Received
+                        text: `# Task Assignment Received: ${your_subtask_id}
 
 ## Overall Task Context
 ${task_description}
@@ -115,27 +111,45 @@ ${task_description}
 *(Full team assignments for context:)*
 ${assignmentText}
 
-## Workflow & Expectations
-1.  **Acknowledge & Start:** Use \`report_status\` to set status to 'busy' with your subtask description. Send a confirmation message (\`send_message\`) to your coordinator.
-2.  **Version Control (If coding task):**
-    *   Checkout main branch (\`git.git_checkout main\`).
-    *   Pull latest changes (\`execute_command git pull origin main\`).
-    *   Create your feature branch (\`git.git_create_branch feature/subtask-${your_subtask_id}-{Your Agent ID}\`).
-    *   Checkout your branch (\`git.git_checkout feature/subtask-${your_subtask_id}-{Your Agent ID}\`).
-3.  **Execute Subtask:** Perform the work described. Commit frequently (\`git.git_add\`, \`git.git_commit\`) if applicable.
-4.  **Context & Knowledge:** If needed, query the KM system (\`${km_tool_server}.${km_tool_search_nodes}\`) for relevant info before starting or during work. Store significant findings or outputs using \`${km_tool_server}.${km_tool_add_node}\`.
-5.  **Check Messages:** Use \`check_new_messages\`/\`get_messages\` regularly for updates.
-6.  **Request Assistance:** If blocked, use \`request_assistance\`, providing subtask ID and details.
-7.  **Integrate & Test (If coding task):**
-    *   Before finishing, checkout main, pull latest (\`execute_command git pull origin main\`), checkout your branch, merge main (\`execute_command git merge main\`).
-    *   **Handle Conflicts:** If merge fails: identify conflicts (\`git.git_status\`), gather context (logs, PM, KM), attempt reasoning merge (\`research_kit.*\`), apply if logical, otherwise attempt manual merge (\`replace_in_file\`), **run tests** (\`execute_command npm test\` or similar). If tests fail or resolution uncertain, **escalate** (\`request_assistance\`). If successful, stage (\`git.git_add\`) and commit merge (\`execute_command git commit --no-edit\`).
+## Execution Workflow & Expectations
+1.  **Acknowledge & Start:**
+    *   Use \`report_status\` (status: 'busy', current_task: 'Starting Subtask ${your_subtask_id}: ${your_subtask_description}').
+    *   Send confirmation (\`send_message\`) to your coordinator.
+2.  **Context Gathering:**
+    *   Query KM (\`${km_tool_server}.${km_tool_search_nodes}\`) for relevant info (e.g., design docs, related task IDs, previous findings).
+    *   Check messages (\`check_new_messages\` -> \`get_messages\`) for immediate context.
+3.  **Version Control Setup (If coding task):**
+    *   Navigate to project directory (use correct path).
+    *   Checkout \`main\`: \`git.git_checkout main\`.
+    *   Pull latest: \`execute_command git pull origin main\`.
+    *   Create branch: \`git.git_create_branch feature/subtask-${your_subtask_id}-${your_agent_id}\`.
+    *   Checkout branch: \`git.git_checkout feature/subtask-${your_subtask_id}-${your_agent_id}\`.
+4.  **Execute Subtask:** Perform the work.
+    *   **Coding:** Write/modify code (\`replace_in_file\`, \`write_to_file\`). Commit frequently (\`git.git_add .\`, \`git.git_commit -m "Subtask ${your_subtask_id}: [Change description]"\`).
+    *   **Research:** Use \`brave-search\`, \`fetch\`. Summarize findings.
+    *   **Documentation:** Write content (\`write_to_file\`).
+    *   **KM Logging:** Log significant findings, code snippets, or decisions (\`${km_tool_server}.${km_tool_add_node}\`).
+5.  **Monitor & Communicate:**
+    *   Check messages (\`check_new_messages\`) periodically.
+    *   Report progress/blockers (\`send_message\`).
+6.  **Handle Blockers:** Use \`request_assistance\` (provide subtask ID, specific problem). Update status (\`report_status\` 'busy', 'Blocked...').
+7.  **Integration & Testing (If coding task):**
+    *   **Sync:** Checkout \`main\`, pull latest (\`execute_command git pull origin main\`), checkout your branch, merge \`main\` (\`execute_command git merge main\`).
+    *   **Conflict Resolution:** If merge fails:
+        a.  Identify conflicts (\`git.git_status\`).
+        b.  Gather context (\`read_file\`, \`git log\`, PM, KM).
+        c.  Attempt reasoning merge (\`research_kit.*\`).
+        d.  If reasoning fails/unclear, attempt manual merge (\`replace_in_file\`).
+        e.  **Run Tests** (\`execute_command <test_command>\`).
+        f.  If tests pass: Stage (\`git.git_add\`), commit merge (\`execute_command git commit --no-edit\`).
+        g.  If tests fail or resolution uncertain: **Escalate** (\`request_assistance\` with details: file, conflict markers, attempts made).
 8.  **Completion & Handoff:**
-    *   Push branch (\`execute_command git push origin feature/...\`) if applicable.
-    *   Create PR (\`server-github.create_pull_request\`) if applicable, assigning coordinator.
-    *   Share final results/summary via \`send_message\` (and \`transfer_file\` if needed) to coordinator.
-    *   Update PM system: Use \`${pm_tool_server}.${pm_tool_complete_task}\` with your subtask description/ID.
+    *   Push branch (\`execute_command git push origin feature/subtask-${your_subtask_id}-${your_agent_id}\`).
+    *   Create PR (\`server-github.create_pull_request\` targeting \`main\`, assign coordinator).
+    *   Notify coordinator (\`send_message\` with summary/PR link). Use \`transfer_file\` for artifacts.
+    *   Update PM: Use \`${pm_tool_server}.${pm_tool_complete_task}\` (task name: \`${your_subtask_description}\`).
     *   Update status: Use \`report_status\` (status: 'idle', task: null).
-9.  **Feedback:** Use \`evaluate_contribution\` for feedback on inputs from others if relevant.`,
+9.  **Feedback:** Use \`evaluate_contribution\` on inputs if needed.`,
                     },
                 },
             ],
@@ -148,7 +162,9 @@ ${assignmentText}
                     km_tool_server: { type: "string", description: "Name of the KM tool server" },
                     km_tool_add_node: { type: "string", description: "Name of the KM tool's node creation function" },
                     km_tool_search_nodes: { type: "string", description: "Name of the KM tool's node search function" },
-                    // Note: Need agent_id, subtask_id, subtask_description injected dynamically
+                    your_agent_id: { type: "string", description: "The ID of the agent receiving this prompt" },
+                    your_subtask_id: { type: "string", description: "The ID of the subtask assigned to this agent" },
+                    your_subtask_description: { type: "string", description: "The description of the subtask assigned to this agent" },
                 },
             },
         };
@@ -184,21 +200,20 @@ ${conceptsList}
 
 ## Transfer Guidelines
 **For ${target_model_name} (Recipient):**
-1.  Acknowledge receipt (\`send_message\`) and state current understanding.
-2.  Ask clarifying questions (\`send_message\`).
-3.  Connect to existing knowledge. Suggest applications.
-4.  Use \`check_new_messages\`/\`get_messages\` for responses.
-5.  Provide feedback on the explanation using \`evaluate_contribution\`.
-6.  Consider storing learned concepts in KM: Use \`${km_tool_server}.${km_tool_add_node}\` to create nodes for key concepts and link them (e.g., 'explains', 'relatedTo').
+1.  Acknowledge receipt (\`send_message\`) and summarize your current understanding.
+2.  Ask specific clarifying questions (\`send_message\`). Use \`check_new_messages\`/\`get_messages\` for responses.
+3.  Relate concepts to your role/tasks.
+4.  Provide feedback on the explanation using \`evaluate_contribution\` (clarity, completeness).
+5.  Log learned concepts in KM (\`${km_tool_server}.${km_tool_add_node}\`) creating nodes for each concept and linking them appropriately (e.g., 'relatedTo', 'buildsUpon').
 
 **For ${source_model_name} (Provider):**
-1.  Explain concepts clearly, using examples.
-2.  Use \`check_new_messages\`/\`get_messages\` for questions and respond (\`send_message\`).
+1.  Explain concepts clearly with examples.
+2.  Check for questions (\`check_new_messages\`/\`get_messages\`) and respond (\`send_message\`).
 3.  Suggest applications for the recipient.
-4.  Consider storing the explanation in KM: Use \`${km_tool_server}.${km_tool_add_node}\` (e.g., node type 'Explanation', link to concepts).
+4.  Log the explanation in KM (\`${km_tool_server}.${km_tool_add_node}\`, type 'Explanation', link to concept nodes).
 
 ## Transfer Goal
-Ensure ${target_model_name} effectively integrates this knowledge. Use feedback (\`evaluate_contribution\`) and KM logging to confirm.`,
+Ensure ${target_model_name} effectively integrates this knowledge, confirmed via feedback (\`evaluate_contribution\`) and KM logging.`,
                     },
                 },
             ],
@@ -241,11 +256,11 @@ Ensure ${target_model_name} effectively integrates this knowledge. Use feedback 
 ${problem_statement}
 
 ## Available Agents and Roles/Strengths
-${agentsText}
+${agentsText} (Verify/discover full list via \`access_mcp_resource team-communications:///agents\`)
 
 ## Tools Reference
-*   **PM:** \`${pm_tool_server}\` (Use \`${pm_tool_create_task}\`, \`${pm_tool_complete_task}\`)
-*   **KM:** \`${km_tool_server}\` (Use \`${km_tool_add_node}\`, \`${km_tool_search_nodes}\`)
+*   **PM:** \`${pm_tool_server}\` (\`${pm_tool_create_task}\`, \`${pm_tool_complete_task}\`)
+*   **KM:** \`${km_tool_server}\` (\`${km_tool_add_node}\`, \`${km_tool_search_nodes}\`)
 *   **Comms:** \`send_message\`, \`broadcast_message\`, \`check_new_messages\`, \`get_messages\`, \`transfer_file\`
 *   **Status:** \`report_status\`, \`get_agent_status\`
 *   **Orchestration:** \`decompose_task\`, \`assign_subtasks\`, \`delegate_subtask\`, \`spawn_agent\`, \`merge_results\`, \`request_assistance\`
@@ -255,40 +270,39 @@ ${agentsText}
 
 ## Collaborative Workflow & Expectations
 1.  **Problem Analysis** (All Agents):
-    *   Use \`report_status\` ('busy', 'Analyzing problem').
-    *   Query KM (\`${km_tool_server}.${km_tool_search_nodes}\`) for existing context.
-    *   Analyze problem, identify challenges/constraints/criteria.
-    *   Share analysis via \`send_message\` to coordinator or thread.
+    *   Report status: \`report_status\` ('busy', 'Analyzing problem: ${problem_statement}').
+    *   Gather context: Query KM (\`${km_tool_server}.${km_tool_search_nodes}\`).
+    *   Analyze: Identify challenges, constraints, success criteria.
+    *   Share & Log: Send analysis (\`send_message\`) to coordinator/thread. Log key points in KM (\`${km_tool_server}.${km_tool_add_node}\`).
 2.  **Approach Brainstorming** (All Agents):
-    *   Suggest solutions leveraging your strengths. Use \`send_message\`.
-    *   Review others' suggestions (\`check_new_messages\`, \`get_messages\`). Provide feedback (\`evaluate_contribution\`).
-3.  **Solution Design** (Coordinator):
-    *   Synthesize brainstorming. Integrate feasible approaches.
-    *   Use \`assign_subtasks\` to plan work distribution.
-    *   Log design decisions in KM (\`${km_tool_server}.${km_tool_add_node}\`).
-    *   Consider team capacity; use \`spawn_agent\` if needed (requires external action).
+    *   Suggest solutions (\`send_message\`).
+    *   Review & Feedback: Check messages (\`check_new_messages\`), read (\`get_messages\`), provide feedback (\`evaluate_contribution\`).
+3.  **Solution Design & Planning** (Coordinator):
+    *   Synthesize ideas. Select approach.
+    *   Log design decision & rationale in KM (\`${km_tool_server}.${km_tool_add_node}\`, type 'DesignDecision').
+    *   Decompose task based on design (\`decompose_task\`).
+    *   Plan assignments (\`assign_subtasks\`).
+    *   Assess team; spawn agents if needed (\`spawn_agent\` + execute recommended actions).
 4.  **Task Delegation** (Coordinator):
-    *   For each subtask: Use \`delegate_subtask\` AND \`${pm_tool_server}.${pm_tool_create_task}\`.
+    *   Delegate using \`delegate_subtask\`.
+    *   Track in PM using \`${pm_tool_server}.${pm_tool_create_task}\`.
 5.  **Implementation** (Assigned Agents):
-    *   Use \`report_status\` ('busy', 'Working on subtask X').
-    *   Follow Git workflow if coding (branch, pull, code, commit, integrate, test, handle conflicts, escalate via \`request_assistance\` if needed).
-    *   Use \`transfer_file\` for artifacts.
-    *   Report progress/blockers (\`send_message\`).
-    *   On completion: Push/PR if applicable, notify coordinator (\`send_message\`), update PM (\`${pm_tool_server}.${pm_tool_complete_task}\`), update status (\`report_status\` 'idle').
+    *   Follow the detailed workflow in the 'model_strengths_utilization' prompt (Acknowledge, Context, VC Setup, Execute, Commit, Log KM, Communicate, Integrate/Test/Conflict Handle, Complete/Handoff, Feedback).
 6.  **Evaluation & Refinement** (All Agents, Coordinated):
-    *   Coordinator gathers results, uses \`merge_results\`.
+    *   Coordinator gathers results, merges (\`merge_results\`).
     *   Coordinator shares merged result (\`broadcast_message\`).
     *   All review; provide feedback (\`evaluate_contribution\`).
-    *   Coordinator identifies refinements, potentially delegates again (\`delegate_subtask\`). Log final outcome in KM.
+    *   Coordinator identifies refinements, delegates if needed (\`delegate_subtask\`). Log final outcome in KM.
 
-## Communication Protocol
-*   **Check Messages:** VERY FREQUENTLY (\`check_new_messages\`, then \`get_messages\`).
-*   **Identify:** Use your Agent ID (\`sender_id\`). Target precisely (\`recipient_id\`, \`thread_id\`). Reference task IDs.
-*   **Be Proactive:** Use \`report_status\`. Send updates. Don't wait.
-*   **Feedback:** Use \`evaluate_contribution\` constructively.
+## Communication Protocol Summary
+*   **Check Messages:** CONSTANTLY (\`check_new_messages\` -> \`get_messages\`).
+*   **Identify:** Use Agent IDs. Reference Task/Subtask IDs.
+*   **Be Proactive:** Use \`report_status\`. Send updates/blockers. Update PM tool.
+*   **Feedback:** Use \`evaluate_contribution\`.
+*   **Knowledge:** Use KM tools for context and logging.
 
 ## Initial Step
-All agents: Start **Problem Analysis**. Use \`report_status\`. Coordinator: Prepare to synthesize, plan, and potentially use \`spawn_agent\`.`,
+All agents: Begin **Problem Analysis**. Use \`report_status\`. Coordinator: Prepare to synthesize, plan, and potentially use \`spawn_agent\` (executing follow-up actions).`,
                     },
                 },
             ],
@@ -310,9 +324,10 @@ All agents: Start **Problem Analysis**. Use \`report_status\`. Coordinator: Prep
     server.prompt("model_conflict_resolution", "Prompt for resolving conflicts or disagreements between different AI models", (extra) => {
         const conflict_description = extra.parameters?.conflict_description ?? "[No conflict description provided]";
         const involved_agent_ids = extra.parameters?.involved_agent_ids ?? [];
-        const mediator_agent_id = extra.parameters?.mediator_agent_id ?? undefined;
-        const km_tool_server = extra.parameters?.km_tool_server ?? "memorymesh";
-        const km_tool_add_node = extra.parameters?.km_tool_add_node ?? "add_nodes";
+        const mediator_agent_id = extra.parameters?.mediator_agent_id ?? undefined; // Keep default as undefined if not provided
+        const km_tool_server = extra.parameters?.km_tool_server ?? "memorymesh"; // Extract or use default
+        const km_tool_add_node = extra.parameters?.km_tool_add_node ?? "add_nodes"; // Extract or use default
+        const km_tool_search_nodes = extra.parameters?.km_tool_search_nodes ?? "search_nodes"; // Extract or use default
         return {
             messages: [
                 {
@@ -327,18 +342,20 @@ ${conflict_description}
 ## Involved Agents
 ${involved_agent_ids.join(", ")} // Use Agent IDs
 ${mediator_agent_id ? `\nMediator: ${mediator_agent_id}` : ""} // Use Agent ID
+(Discover other available agents via \`access_mcp_resource team-communications:///agents\` if needed for broader context)
 
 ## Resolution Process
-1.  **State Positions:** Each involved agent clearly states position, reasoning, evidence via \`send_message\` to mediator/group. Use \`report_status\` ('busy', 'Conflict Resolution - Stating Position').
-2.  **Understand Perspectives:** Use \`check_new_messages\`/\`get_messages\`. Summarize others' positions to confirm understanding (\`send_message\`). Ask clarifying questions.
-3.  **Find Common Ground:** Identify shared task objectives.
-4.  **Generate Alternatives:** Brainstorm solutions addressing core concerns.
-5.  **Reach Consensus:** Select best alternative. Mediator/group documents decision (\`send_message\`) and logs it in KM (\`${km_tool_server}.${km_tool_add_node}\`, type 'Decision').
+1.  **State Positions:** Each involved agent clearly states position, reasoning, evidence via \`send_message\` to mediator/group. Use \`report_status\` ('busy', 'Conflict Resolution - Stating Position'). Reference supporting data (e.g., KM nodes via \`${km_tool_server}.${km_tool_search_nodes}\`).
+2.  **Understand Perspectives:** Use \`check_new_messages\`/\`get_messages\`. Summarize others' positions (\`send_message\`) to confirm understanding. Ask clarifying questions.
+3.  **Find Common Ground:** Identify shared task objectives and constraints.
+4.  **Generate Alternatives:** Brainstorm potential solutions addressing core concerns. Evaluate pros/cons of each.
+5.  **Reach Consensus:** Select best alternative based on evidence and objectives. Mediator/group documents the final decision AND rationale (\`send_message\`) and logs it in KM (\`${km_tool_server}.${km_tool_add_node}\`, type 'Decision', include rationale and link to conflict description).
 
 ## Guidelines for Productive Dialogue
-*   Focus on task goal, evidence. Reference message IDs.
-*   Acknowledge valid points.
-*   Use \`evaluate_contribution\` for specific feedback if needed.
+*   Focus on objective evidence and the overall task goal.
+*   Reference specific message IDs or KM nodes when discussing points.
+*   Acknowledge valid points before presenting counter-arguments.
+*   Use \`evaluate_contribution\` for specific feedback on arguments if needed.
 *   **Check messages very frequently** (\`check_new_messages\`, \`get_messages\`).
 
 ## Initial Step
@@ -349,16 +366,13 @@ Mediator: Report status (\`report_status\`), monitor messages (\`check_new_messa
             ],
             _meta: {
                 parameters: {
-                    conflict_description: { type: "string", description: "Conflict description" },
+                    conflict_description: { type: "string", description: "Conflict dCescription" },
                     involved_agent_ids: { type: "array", items: { type: "string" }, description: "Involved agent IDs" },
-                    mediator_agent_id: { type: "string", description: "Optional mediator agent ID" }, // Removed optional: true, handled by not being required
-                    km_tool_server: { type: "string", description: "KM tool server name" },
-                    km_tool_add_node: { type: "string", description: "KM tool add node function" },
+                    mediator_agent_id: { type: "string", description: "Mediator agent ID (optional)" }, // Added missing comma and field based on usage
+                    km_tool_server: { type: "string", description: "KM tool server name" }, // Added missing comma and field based on usage
+                    km_tool_add_node: { type: "string", description: "KM tool add node function" }, // Added missing comma and field based on usage
+                    km_tool_search_nodes: { type: "string", description: "KM tool search nodes function" },
                 },
-                // No required array means all parameters are optional by default in standard JSON Schema,
-                // but the prompt logic assumes they are provided or have defaults.
-                // Explicitly defining required parameters in _meta might be supported by the SDK,
-                // but for now, we rely on the prompt function's handling of defaults (?? operator).
             },
         };
     });

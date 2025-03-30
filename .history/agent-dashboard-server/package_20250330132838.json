@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@types/express": "^5.0.1",
+    "express": "^4.21.2",
+    "lowdb": "^7.0.1"
+  }
+}
+"build": "/opt/homebrew/bin/tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+    "build:macos": "/opt/homebrew/bin/tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+    "build:global": "npx tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+    "start": "node build/index.js",
+    "dev": "PATH=\"$PATH:/opt/homebrew/bin\" npx tsc -w",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepublishOnly": "npm run build"

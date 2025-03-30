@@ -1,0 +1,117 @@
+body {
+    font-family: sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+h1, h2 {
+    color: #0056b3;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* Allow panels to wrap on smaller screens */
+}
+
+.panel {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    flex: 1; /* Allow panels to grow */
+    min-width: 250px; /* Minimum width before wrapping */
+}
+
+.agents-panel ul, .threads-panel ul {
+    list-style: none;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.agents-panel li, .threads-panel li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.agents-panel li:hover, .threads-panel li:hover {
+    background-color: #e9ecef;
+}
+
+.agents-panel li span {
+    font-size: 0.9em;
+    color: #666;
+    margin-left: 10px;
+}
+
+.agents-panel li .status-online { color: green; }
+.agents-panel li .status-offline { color: grey; }
+.agents-panel li .status-busy { color: orange; }
+.agents-panel li .status-idle { color: blue; }
+
+
+.messages-panel {
+    flex: 2; /* Make messages panel wider */
+    min-width: 350px;
+}
+
+#message-view {
+    height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+.message {
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 4px;
+    background-color: #e7f3ff;
+}
+
+.message .sender {
+    font-weight: bold;
+    color: #0056b3;
+    margin-right: 5px;
+}
+
+.message .timestamp {
+    font-size: 0.8em;
+    color: #888;
+    margin-left: 10px;
+}
+
+.broadcast-panel textarea {
+    width: calc(100% - 22px); /* Adjust for padding/border */
+    height: 60px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.broadcast-panel button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.broadcast-panel button:hover {
+    background-color: #0056b3;
+}
+
+#broadcast-status {
+    margin-top: 10px;
+    font-size: 0.9em;
+}

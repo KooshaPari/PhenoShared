@@ -8,8 +8,7 @@
     "mcp-cross-agent": "build/index.js"
   },
   "scripts": {
-      "build": "/opt/homebrew/bin/tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
-        
+    "build": "/opt/homebrew/bin/tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
     "build:macos": "/opt/homebrew/bin/tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
     "build:global": "npx tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
     "start": "node build/index.js",
@@ -31,7 +30,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.8.0",
     "express": "^4.18.2",
     "zod": "^3.22.4"
   },
