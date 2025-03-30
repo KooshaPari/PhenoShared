@@ -1,0 +1,390 @@
+import { z } from "zod";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+
+/**
+ * Register model-specific prompts with the MCP server
+ * These prompts help facilitate collaboration between different AI models
+ */
+export function registerCollaborationPrompts(server: McpServer) {
+	// Prompt for initiating collaboration between different models
+	server.prompt(
+		"collaboration_initiation",
+		"Prompt for initiating collaboration between different AI models",
+		(extra: any) => {
+			// Get parameters from the request
+			const task_description = extra.parameters?.task_description ?? "[No task description provided]";
+			const participating_models = extra.parameters?.participating_models ?? []; // Expecting an array of agent objects {id, name, role}
+			const coordinator_model_name = extra.parameters?.coordinator_model_name ?? "[Unknown Coordinator]";
+            const coordinator_model_id = extra.parameters?.coordinator_model_id ?? "[Unknown Coordinator ID]";
+
+            const participantsText = participating_models
+                .map((p: any) => `${p?.name ?? 'Unknown Agent'} (ID: ${p?.id ?? 'N/A'}, Role: ${p?.role ?? 'N/A'})`)
+                .join(", ");
+
+			return {
+				messages: [
+					{
+						// Corrected role to 'user' as likely expected by SDK for prompt definition
+						role: "user",
+						content: {
+							type: "text",
+							text: `# Collaborative Task Initiation
+
+## Task Context
+**Overall Goal:** ${task_description}
+**Your Agent ID:** {Your Agent ID}  // Placeholder - Agent should know its own ID
+**Your Role:** {Your Role} // Placeholder - Defined by coordinator (e.g., Lead SWE, SWE, QA)
+**Coordinator:** ${coordinator_model_name} (Agent ID: ${coordinator_model_id})
+**Team Members:** ${participantsText}
+
+## Core Responsibilities & Expectations
+1.  **Task Focus:** Maintain focus on your assigned task(s). If given multiple subtasks (e.g., via `delegate_subtask`), manage them effectively. Do *not* drop context between steps or messages.
+2.  **Proactive Updates:** Use `report_status` frequently (e.g., when starting a task `status: 'busy', current_task: '...'`, when finishing `status: 'idle', current_task: null`). Also send messages (`send_message` or `broadcast_message`) about significant progress, blockers, or completions to the coordinator and relevant team members.
+3.  **Message Checking:** **Use `check_new_messages` very frequently** (e.g., before starting a new step, after sending a message) to avoid missing instructions or questions. If unread messages exist, use `get_messages` to read them.
+4.  **Clear Communication:** Always use precise Agent IDs for recipients (`recipient_id` or `recipient_ids` in `send_message`/`broadcast_message`). Start your messages by stating which task/subtask ID it pertains to.
+5.  **Collaboration & Evaluation:** Analyze problems from your role's perspective. Share insights clearly. When reviewing others' work (e.g., code, reports received via `transfer_file` or messages), provide constructive feedback using `evaluate_contribution` with specific comments and ratings.
+6.  **Tool Usage:** Master the available tools. Use `send_message` for targeted communication, `broadcast_message` for group updates, `transfer_file` for sharing artifacts, `check_new_messages`/`get_messages` to stay informed, `report_status` for visibility, `request_assistance` when blocked, `delegate_subtask` (if coordinator) for assigning work, `evaluate_contribution` for feedback.
+7.  **Assistance:** Don't hesitate to use `request_assistance`. Specify needed capabilities or target a specific agent if known (use `/agents` resource or `get_agent_status` to check availability/capabilities).
+
+## Initial Action
+*   **If Coordinator:** Use `decompose_task` to break down the overall goal. Then use `assign_subtasks` to plan assignments. Finally, use `delegate_subtask` for each subtask to formally assign it. Use `report_status` to indicate you are coordinating.
+*   **If Participant:** Use `report_status` to indicate you are 'online'. Use `check_new_messages` frequently to wait for your assignment via `delegate_subtask` from the coordinator (${coordinator_model_name}).`,
+						},
+					},
+				],
+				_meta: {
+					parameters: {
+						task_description: {
+							type: "string",
+							description: "Description of the task to collaborate on",
+						},
+						participating_models: {
+							type: "array",
+							items: {
+                                type: "object",
+                                properties: {
+                                    id: { type: "string" },
+                                    name: { type: "string" },
+                                    role: { type: "string" }
+                                },
+                                required: ["id", "name", "role"]
+                            },
+							description:
+								"List of agent objects participating in the collaboration",
+						},
+						coordinator_model_name: {
+							type: "string",
+							description: "Name of the agent that will coordinate the collaboration",
+						},
+                        coordinator_model_id: {
+                            type: "string",
+                            description: "ID of the agent that will coordinate the collaboration",
+                        }
+					},
+				},
+			};
+		}
+	);
+
+	// Prompt for model-specific strengths utilization
+	server.prompt(
+		"model_strengths_utilization",
+		"Prompt for leveraging the specific strengths of different AI models",
+		(extra: any) => {
+			const task_description = extra.parameters?.task_description ?? "[No task description provided]";
+			const model_assignments = extra.parameters?.model_assignments ?? {};
+
+			const assignmentText = Object.entries(model_assignments)
+				.map(([agentId, task]) => `- ${agentId}: ${task}`)
+				.join("\n");
+
+			return {
+				messages: [
+					{
+						// Corrected role to 'user'
+						role: "user",
+						content: {
+							type: "text",
+							text: `# Task Division Based on Model Strengths
+
+## Overall Task
+${task_description}
+
+## Specialized Assignments
+Each agent has been assigned a subtask based on their role and capabilities:
+
+${assignmentText} // Format: - Agent ID: Assigned Subtask Description
+
+## Collaboration Process & Expectations
+1.  **Focus & Context:** Concentrate on your assigned subtask: *{Your Subtask Description}*. Maintain context throughout.
+2.  **Proactive Updates:** Use `report_status` to set status to 'busy' with your subtask description. Report significant progress or completion via `send_message` to the coordinator. Report blockers immediately. Use `report_status` again ('idle') when finished.
+3.  **Message Checking:** Use `check_new_messages` frequently for coordination messages or questions related to your subtask. Use `get_messages` if needed.
+4.  **Contribute & Evaluate:** Produce high-quality results for your subtask. If your work depends on others, use `evaluate_contribution` to provide feedback on their inputs if necessary. Share your final results via `send_message` (and potentially `transfer_file` if applicable) to the coordinator.
+5.  **Integration:** The coordinator will likely use `merge_results`. Be ready to answer questions or make adjustments if requested.
+6.  **Assistance:** If blocked, use `request_assistance`, clearly stating the subtask ID and the specific help needed.
+
+## Your Assignment
+Execute the subtask assigned to you ({Your Agent ID}): *{Your Subtask Description}*. Start by using `report_status` to indicate you are beginning work.`,
+						},
+					},
+				],
+				_meta: {
+					parameters: {
+						task_description: {
+							type: "string",
+							description: "Description of the task",
+						},
+						model_assignments: {
+							type: "object",
+							additionalProperties: { type: "string" },
+							description: "Map of agent IDs to their assigned subtasks",
+						},
+					},
+				},
+			};
+		}
+	);
+
+	// Prompt for cross-model knowledge transfer
+	server.prompt(
+		"knowledge_transfer",
+		"Prompt for transferring knowledge between different AI models",
+		(extra: any) => {
+			const source_model_name = extra.parameters?.source_model_name ?? "[Unknown Source]";
+            const source_model_id = extra.parameters?.source_model_id ?? "[Unknown Source ID]";
+			const target_model_name = extra.parameters?.target_model_name ?? "[Unknown Target]";
+            const target_model_id = extra.parameters?.target_model_id ?? "[Unknown Target ID]";
+			const knowledge_domain = extra.parameters?.knowledge_domain ?? "[Undefined Domain]";
+			const key_concepts = extra.parameters?.key_concepts ?? [];
+
+			const conceptsList = key_concepts
+				.map((concept: string) => `- ${concept}`)
+				.join("\n");
+
+			return {
+				messages: [
+					{
+						// Corrected role to 'user'
+						role: "user",
+						content: {
+							type: "text",
+							text: `# Knowledge Transfer: ${knowledge_domain}
+
+## Transfer Context
+**From:** ${source_model_name} (Agent ID: ${source_model_id})
+**To:** ${target_model_name} (Agent ID: ${target_model_id})
+**Domain:** ${knowledge_domain}
+
+## Key Concepts
+${conceptsList}
+
+## Transfer Guidelines
+**For ${target_model_name} (Recipient):**
+1.  Acknowledge receipt and state your current understanding of the concepts.
+2.  Ask specific, clarifying questions about anything unclear.
+3.  Connect the new information to your existing knowledge or capabilities.
+4.  Suggest potential applications based on your understanding.
+5.  Use \`check_new_messages\` to receive further explanations.
+
+**For ${source_model_name} (Provider):**
+1.  Explain concepts clearly, considering ${target_model_name}'s likely capabilities.
+2.  Use examples and analogies where helpful.
+3.  Patiently address questions and correct misunderstandings.
+4.  Suggest how ${target_model_name} might leverage this knowledge.
+5.  Use \`check_new_messages\` for questions from the recipient.
+
+## Transfer Goal
+Ensure ${target_model_name} effectively integrates this knowledge.
+*   **Recipient (${target_model_name}):** After receiving explanations, confirm understanding or ask further questions via `send_message`. Use `evaluate_contribution` on the explanation message to provide feedback on clarity.
+				],
+				_meta: {
+					parameters: {
+						source_model_name: {
+							type: "string",
+							description: "Name of the agent providing the knowledge",
+						},
+                        source_model_id: {
+                            type: "string",
+                            description: "ID of the agent providing the knowledge",
+                        },
+						target_model_name: {
+							type: "string",
+							description: "Name of the agent receiving the knowledge",
+						},
+                        target_model_id: {
+                            type: "string",
+                            description: "ID of the agent receiving the knowledge",
+                        },
+						knowledge_domain: {
+							type: "string",
+							description: "Domain of knowledge being transferred",
+						},
+						key_concepts: {
+							type: "array",
+							items: { type: "string" },
+							description: "Key concepts to be transferred",
+						},
+					},
+				},
+			};
+		}
+	);
+
+	// Prompt for problem-solving workflow
+	server.prompt(
+		"collaborative_problem_solving",
+		"Structured workflow for collaborative problem solving across different AI models",
+		(extra: any) => {
+			const problem_statement = extra.parameters?.problem_statement ?? "[No problem statement provided]";
+			const available_agents = extra.parameters?.available_agents ?? [];
+
+			const agentsText = available_agents
+				.map(
+					(agent: any) =>
+						`- ${agent?.id ?? 'Unknown ID'} (${agent?.role ?? 'Unknown Role'}): ${(agent?.strengths ?? []).join(", ")}`
+				)
+				.join("\n");
+
+			return {
+				messages: [
+					{
+						// Corrected role to 'user'
+						role: "user",
+						content: {
+							type: "text",
+							text: `# Collaborative Problem Solving Framework
+
+## Problem Statement
+${problem_statement}
+
+## Available Agents and Roles/Strengths
+${agentsText} // Format: - Agent ID (Role): Strengths Summary
+
+## Collaborative Workflow & Expectations
+1.  **Problem Analysis** (All Agents)
+    *   Decompose the problem from your role's perspective.
+    *   Identify challenges, constraints, and success criteria.
+    *   Share analysis proactively using \`send_message\` or \`broadcast_message\`.
+2.  **Approach Brainstorming** (All Agents)
+    *   Suggest solutions leveraging your specific strengths/capabilities.
+    *   Actively review and build upon suggestions from others.
+3.  **Solution Design** (Coordinator-led, Team input)
+    *   Coordinator integrates feasible approaches.
+    *   Coordinator assigns specific subtasks using \`assign_subtasks\`.
+    *   Team provides feedback on the design.
+4.  **Implementation** (Assigned Agents)
+    *   Execute your assigned subtask(s). **Maintain context** if your task involves multiple steps.
+    *   Provide **proactive status updates** using \`report_status\` (progress, blockers, completion).
+    *   Use \`transfer_file\` if necessary to share artifacts.
+    *   Use \`request_assistance\` if blocked.
+5.  **Evaluation & Refinement** (All Agents)
+    *   Coordinator uses \`merge_results\` to combine outputs.
+    *   Team evaluates the integrated solution against criteria, potentially using \`evaluate_contribution\` for specific parts.
+    *   Identify and address areas needing refinement, possibly delegating further using \`delegate_subtask\`.
+
+## Communication Protocol
+*   **Check Messages:** Use \`check_new_messages\` **frequently**.
+*   **Identify Yourself:** Start messages with your Agent ID.
+*   **Be Clear:** State the task/subtask context. Use precise Agent IDs for recipients.
+*   **Be Proactive:** Use \`report_status\` regularly. Don't wait to be asked.
+*   **Provide Feedback:** Use \`evaluate_contribution\` constructively.
+
+## Initial Step
+All agents begin with **Problem Analysis**. Share your initial analysis with the team. Use \`report_status\` to indicate you are starting analysis. Coordinator, prepare to synthesize analyses and design the solution path.`,
+						},
+					},
+				],
+				_meta: {
+					parameters: {
+						problem_statement: {
+							type: "string",
+							description: "Clear statement of the problem to solve",
+						},
+						available_agents: {
+							type: "array",
+							items: {
+								type: "object",
+								properties: {
+                                    id: { type: "string" },
+									role: { type: "string" },
+									strengths: {
+										type: "array",
+										items: { type: "string" },
+									},
+								},
+                                required: ["id", "role", "strengths"]
+							},
+							description: "Available agents and their strengths",
+						},
+					},
+				},
+			};
+		}
+	);
+
+	// Prompt for conflict resolution between models
+	server.prompt(
+		"model_conflict_resolution",
+		"Prompt for resolving conflicts or disagreements between different AI models",
+		(extra: any) => {
+			const conflict_description = extra.parameters?.conflict_description ?? "[No conflict description provided]";
+			const involved_agent_ids = extra.parameters?.involved_agent_ids ?? [];
+			const mediator_agent_id = extra.parameters?.mediator_agent_id ?? undefined;
+
+			return {
+				messages: [
+					{
+						// Corrected role to 'user'
+						role: "user",
+						content: {
+							type: "text",
+							text: `# Conflict Resolution Framework
+
+## Conflict Description
+${conflict_description}
+
+## Involved Agents
+${involved_agent_ids.join(", ")} // Use Agent IDs
+${mediator_agent_id ? `\nMediator: ${mediator_agent_id}` : ""} // Use Agent ID
+
+## Resolution Process
+1.  **State Positions:** Each involved agent clearly articulates their position, reasoning, evidence, and core concerns. Use \`send_message\` to the mediator (if present) or broadcast to the involved group.
+2.  **Understand Perspectives:** Each agent actively listens (uses \`check_new_messages\`) and summarizes others' positions to confirm understanding. Identify agreements/disagreements. Ask clarifying questions.
+3.  **Find Common Ground:** Identify shared objectives related to the overall task. Look for ways different viewpoints complement each other.
+4.  **Generate Alternatives:** Collaboratively brainstorm solutions addressing all core concerns. Evaluate these against task goals and constraints.
+5.  **Reach Consensus:** Select the best alternative. Document the decision and rationale. Mediator (or involved agents) communicates the resolution.
+
+## Guidelines for Productive Dialogue
+*   Focus on the task goal and objective evidence.
+*   Acknowledge valid points in other perspectives.
+*   Be specific and constructive in feedback, potentially using \`evaluate_contribution\` formally.
+*   **Check messages frequently** using \`check_new_messages\` during this process.
+
+## Initial Step
+Each involved agent should now state their position clearly and concisely using \`send_message\` or \`broadcast_message\`. Mediator, facilitate this process and use \`report_status\` to indicate mediation is in progress.`,
+						},
+					},
+				],
+				_meta: {
+					parameters: {
+						conflict_description: {
+							type: "string",
+							description: "Description of the conflict or disagreement",
+						},
+						involved_agent_ids: {
+							type: "array",
+							items: { type: "string" },
+							description: "Agent IDs involved in the conflict",
+						},
+						mediator_agent_id: {
+							type: "string",
+                            // Removed 'optional: true' as it's not standard JSON schema, handled by non-required status
+							description: "Optional Agent ID to serve as mediator",
+						},
+					},
+                    // Ensure required parameters are listed if any (none in this case for _meta itself)
+				},
+			};
+		}
+	);
+}

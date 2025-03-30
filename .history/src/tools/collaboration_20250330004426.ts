@@ -1,0 +1,514 @@
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { z } from 'zod';
+
+/**
+ * Register model-specific tools for AI model collaboration.
+ * These tools facilitate structured cooperation between agents, enabling them to tackle complex problems jointly.
+ */
+export function registerCollaborationTools(server: McpServer) {
+  // Tool for breaking down a complex task into smaller, manageable subtasks.
+  // Analyzes the task description and available model capabilities to suggest a logical decomposition.
+  // Useful for planning and distributing work in a multi-agent scenario.
+  server.tool(
+    'decompose_task',
+    {
+      task: z.string().describe('The complex task to decompose'),
+      available_models: z.array(z.object({
+        id: z.string(),
+        model_type: z.string(),
+        capabilities: z.array(z.string())
+      })).describe('Available models and their capabilities')
+    },
+    async ({ task, available_models }) => {
+      // Analyze the task and decompose it into subtasks based on model capabilities
+      const subtasks = await decomposeTask(task, available_models);
+      
+      return {
+        content: [
+          { 
+            type: 'text', 
+            text: `Task decomposed into ${subtasks.length} subtasks` 
+          }
+        ],
+        data: {
+          original_task: task,
+          subtasks
+        }
+      };
+    }
+  );
+
+  // Tool for assigning decomposed subtasks to specific models based on their capabilities.
+  // Matches subtask requirements with the strengths of available agents.
+  // Helps orchestrate the workflow by directing tasks to the most suitable agents.
+  server.tool(
+    'assign_subtasks',
+    {
+      subtasks: z.array(z.object({
+        id: z.string(),
+        description: z.string(),
+        required_capabilities: z.array(z.string())
+      })).describe('Subtasks to be assigned'),
+      available_models: z.array(z.object({
+        id: z.string(),
+        model_type: z.string(),
+        capabilities: z.array(z.string())
+      })).describe('Available models and their capabilities')
+    },
+    async ({ subtasks, available_models }) => {
+      // Assign subtasks to models based on capabilities
+      const assignments = await assignSubtasks(subtasks, available_models);
+      
+      return {
+        content: [
+          { 
+            type: 'text', 
+            text: `Assigned ${assignments.length} subtasks to models` 
+          }
+        ],
+        data: {
+          assignments
+        }
+      };
+    }
+  );
+
+  // Tool for synthesizing results obtained from different models working on various subtasks.
+  // Combines partial solutions or outputs into a cohesive final result.
+  // Essential for integrating the contributions of multiple agents.
+  server.tool(
+    'merge_results',
+    {
+      results: z.array(z.object({
+        subtask_id: z.string(),
+        model_id: z.string(),
+        content: z.string()
+      })).describe('Results from different models to be merged')
+    },
+    async ({ results }) => {
+      // Merge results from different models
+      const merged_result = await mergeResults(results);
+      
+      return {
+        content: [
+          { 
+            type: 'text', 
+            text: `Merged results from ${results.length} models` 
+          }
+        ],
+        data: {
+          merged_result
+        }
+      };
+    }
+  );
+
+  // Tool for comparing the capabilities of different models.
+  // Helps in selecting the right agent for a specific task or understanding the team's overall strengths.
+  // Can filter by specific capabilities if needed.
+  server.tool(
+    'compare_models',
+    {
+      model_ids: z.array(z.string()).describe('IDs of models to compare'),
+      capabilities: z.array(z.string()).optional().describe('Optional specific capabilities to compare')
+    },
+    async ({ model_ids, capabilities }) => {
+      // Compare models based on their capabilities
+      const comparison = await compareModels(model_ids, capabilities);
+      
+      return {
+        content: [
+          { 
+            type: 'text', 
+            text: `Compared ${model_ids.length} models across ${comparison.capabilities.length} capabilities` 
+          }
+        ],
+        data: {
+          comparison
+        }
+      };
+    }
+  );
+
+  // Tool for formally initiating a collaboration session for a specific goal.
+  // Defines the objective, participants, and coordinator for a structured collaborative effort.
+  // Sets up the context for multi-agent teamwork.
+  server.tool(
+    'create_collaboration_session',
+    {
+      title: z.string().describe('Title of the collaboration session'),
+      description: z.string().describe('Description of the collaboration goal'),
+      participant_model_ids: z.array(z.string()).describe('IDs of participating models'),
+      coordinator_model_id: z.string().describe('ID of the model coordinating the session')
+    },
+    async ({ title, description, participant_model_ids, coordinator_model_id }) => {
+      // Create a new collaboration session
+      const session = await createCollaborationSession(
+        title, 
+        description, 
+        participant_model_ids, 
+        coordinator_model_id
+      );
+      
+      return {
+        content: [
+          { 
+            type: 'text', 
+            text: `Created collaboration session "${title}" with ${participant_model_ids.length} participants` 
+          }
+        ],
+        data: {
+          session
+        }
+      };
+    }
+  );
+
+  // Tool for an agent to request assistance from other agents.
+  // Can target a specific agent or broadcast based on required capabilities.
+  server.tool(
+      'request_assistance',
+      {
+          requesting_agent_id: z.string().describe("ID of the agent requesting assistance"),
+          task_description: z.string().describe("Description of the task/problem needing help"),
+          required_capabilities: z.array(z.string()).optional().describe("Optional list of capabilities needed for assistance"),
+          target_agent_id: z.string().optional().describe("Optional specific agent ID to request help from"),
+          urgency: z.enum(["high", "medium", "low"]).default("medium").describe("Urgency of the request")
+      },
+      async ({ requesting_agent_id, task_description, required_capabilities, target_agent_id, urgency }) => {
+          // Mock implementation: Sends a message. A real implementation might query available agents.
+          let message_content = `Assistance Request (Urgency: ${urgency}) from ${requesting_agent_id}:\nTask: ${task_description}`;
+          if (required_capabilities && required_capabilities.length > 0) {
+              message_content += `\nRequired Capabilities: ${required_capabilities.join(', ')}`;
+          }
+
+          let recipient_text = "";
+          if (target_agent_id) {
+              // Send direct message (using communication tool - requires access or direct DB manipulation)
+              // For mock: Log the intent
+              console.log(`[ASSISTANCE] ${requesting_agent_id} requesting help from ${target_agent_id} for: ${task_description}`);
+              recipient_text = `specific agent ${target_agent_id}`;
+              // TODO: Integrate with send_message tool or DB directly
+          } else {
+              // Broadcast message (using communication tool - requires access or direct DB manipulation)
+              // For mock: Log the intent
+              console.log(`[ASSISTANCE] ${requesting_agent_id} broadcasting help request for: ${task_description}`);
+              recipient_text = "agents" + (required_capabilities ? ` with capabilities [${required_capabilities.join(', ')}]` : "");
+               // TODO: Integrate with broadcast_message tool or DB directly (query agents by capability)
+          }
+
+          return {
+              content: [{ type: 'text', text: `Assistance request sent to ${recipient_text}.` }],
+              data: {
+                  requesting_agent_id,
+                  task_description,
+                  required_capabilities,
+                  target_agent_id,
+                  urgency,
+                  status: 'request_sent',
+                  timestamp: new Date().toISOString()
+              }
+          };
+      }
+  );
+
+  // Tool for a coordinator agent to delegate a specific subtask to another agent.
+  server.tool(
+      'delegate_subtask',
+      {
+          coordinator_agent_id: z.string().describe("ID of the agent delegating the task"),
+          assigned_agent_id: z.string().describe("ID of the agent receiving the task"),
+          subtask_id: z.string().describe("Unique ID for the subtask being delegated"),
+          subtask_description: z.string().describe("Detailed description of the subtask"),
+          parent_task_id: z.string().optional().describe("Optional ID of the main task this subtask belongs to"),
+          deadline: z.string().optional().describe("Optional deadline for the subtask (ISO format)")
+      },
+      async ({ coordinator_agent_id, assigned_agent_id, subtask_id, subtask_description, parent_task_id, deadline }) => {
+          // Mock implementation: Sends a message and potentially updates agent status
+          const message_content = `Task Delegation from ${coordinator_agent_id}:\nSubtask ID: ${subtask_id}\nDescription: ${subtask_description}\n${parent_task_id ? `Parent Task: ${parent_task_id}\n` : ''}${deadline ? `Deadline: ${deadline}\n` : ''}Please confirm receipt and report status updates.`;
+
+          console.log(`[DELEGATION] ${coordinator_agent_id} delegating subtask ${subtask_id} to ${assigned_agent_id}`);
+          // TODO: Integrate with send_message tool or DB directly
+          // TODO: Potentially use report_status tool to update assigned agent's status to 'busy' with this task
+
+          return {
+              content: [{ type: 'text', text: `Subtask ${subtask_id} delegated to ${assigned_agent_id}.` }],
+              data: {
+                  coordinator_agent_id,
+                  assigned_agent_id,
+                  subtask_id,
+                  subtask_description,
+                  parent_task_id,
+                  deadline,
+                  status: 'delegated',
+                  timestamp: new Date().toISOString()
+              }
+          };
+      }
+  );
+
+  // Tool for evaluating a contribution (message or result) from another agent.
+  // Allows agents to provide feedback on clarity, relevance, completeness, etc.
+  server.tool(
+      'evaluate_contribution',
+      {
+          evaluating_agent_id: z.string().describe("ID of the agent performing the evaluation"),
+          contributing_agent_id: z.string().describe("ID of the agent whose contribution is being evaluated"),
+          contribution_ref: z.string().describe("Reference to the contribution (e.g., message ID, subtask ID)"),
+          evaluation_criteria: z.object({
+              clarity: z.number().min(1).max(5).optional().describe("Rating for clarity (1-5)"),
+              relevance: z.number().min(1).max(5).optional().describe("Rating for relevance (1-5)"),
+              completeness: z.number().min(1).max(5).optional().describe("Rating for completeness (1-5)"),
+              actionability: z.number().min(1).max(5).optional().describe("Rating for actionability (1-5)"),
+          }).optional().describe("Optional structured rating"),
+          comments: z.string().optional().describe("Optional textual feedback")
+      },
+      async ({ evaluating_agent_id, contributing_agent_id, contribution_ref, evaluation_criteria, comments }) => {
+          // Mock implementation: Logs the evaluation. A real system might store this for analysis or agent improvement.
+          console.log(`[EVALUATION] Agent ${evaluating_agent_id} evaluated contribution ${contribution_ref} from ${contributing_agent_id}:`);
+          if (evaluation_criteria) {
+              console.log(`  Criteria: ${JSON.stringify(evaluation_criteria)}`);
+          }
+          if (comments) {
+              console.log(`  Comments: ${comments}`);
+          }
+
+          // Optionally, send a notification back to the contributing agent?
+          // TODO: Decide on feedback loop mechanism.
+
+          return {
+              content: [{ type: 'text', text: `Evaluation submitted for contribution ${contribution_ref} from ${contributing_agent_id}.` }],
+              data: {
+                  evaluating_agent_id,
+                  contributing_agent_id,
+                  contribution_ref,
+                  evaluation_criteria,
+                  comments,
+                  status: 'evaluation_logged',
+                  timestamp: new Date().toISOString()
+              }
+          };
+      }
+  );
+}
+
+// Mock implementation functions (would be replaced with actual implementations)
+
+// NOTE: The actual implementation of request_assistance and delegate_subtask
+// would likely involve calling the communication tools (send_message, broadcast_message)
+// and potentially the agent management tools (report_status, getAgents).
+// This requires careful consideration of dependencies between tools or direct DB access.
+// For now, they log the intent.
+
+async function decomposeTask(task: string, availableModels: any[]): Promise<any[]> {
+  console.error(`Decomposing task: ${task}`);
+  
+  // Mock subtask decomposition
+  return [
+    {
+      id: 'subtask-1',
+      description: 'Research and data gathering',
+      required_capabilities: ['research', 'data_analysis']
+    },
+    {
+      id: 'subtask-2',
+      description: 'Code implementation',
+      required_capabilities: ['code_generation', 'debugging']
+    },
+    {
+      id: 'subtask-3',
+      description: 'Content creation and documentation',
+      required_capabilities: ['text_generation', 'creative_writing']
+    },
+    {
+      id: 'subtask-4',
+      description: 'Testing and validation',
+      required_capabilities: ['code_analysis', 'data_analysis']
+    }
+  ];
+}
+
+async function assignSubtasks(subtasks: any[], availableModels: any[]): Promise<any[]> {
+  console.error(`Assigning ${subtasks.length} subtasks to ${availableModels.length} models`);
+  
+  // Mock subtask assignment
+  return subtasks.map(subtask => {
+    // Find models with required capabilities
+    const eligibleModels = availableModels.filter(model => 
+      subtask.required_capabilities.every((cap: string) => model.capabilities.includes(cap))
+    );
+    
+    // Assign to first eligible model or null if none found
+    const assignedModel = eligibleModels.length > 0 ? eligibleModels[0] : null;
+    
+    return {
+      subtask_id: subtask.id,
+      subtask_description: subtask.description,
+      assigned_model_id: assignedModel?.id || null,
+      assigned_model_type: assignedModel?.model_type || null,
+      status: assignedModel ? 'assigned' : 'unassigned'
+    };
+  });
+}
+
+async function mergeResults(results: any[]): Promise<string> {
+  console.error(`Merging results from ${results.length} subtasks`);
+  
+  // Mock result merging
+  return `# Merged Results
+
+## Summary
+This is a combined result from ${results.length} different models working on complementary subtasks.
+
+## Detailed Results
+${results.map(result => `
+### Subtask: ${result.subtask_id}
+**Model**: ${result.model_id}
+
+${result.content}
+`).join('\n')}
+
+## Conclusion
+The collaborative effort has produced a comprehensive solution by leveraging the strengths of different models.`;
+}
+
+interface ModelCapability {
+  [key: string]: number;
+}
+
+interface ModelData {
+  name: string;
+  model_type: string;
+  capabilities: ModelCapability;
+}
+
+interface ModelDataRecord {
+  [key: string]: ModelData;
+}
+
+interface ComparisonData {
+  [key: string]: {
+    name: string;
+    model_type: string;
+    capabilities: {
+      [key: string]: number;
+    };
+  };
+}
+
+async function compareModels(modelIds: string[], capabilities?: string[]): Promise<any> {
+  console.error(`Comparing models: ${modelIds.join(', ')}`);
+  
+  // Mock model comparison
+  const allCapabilities = capabilities || [
+    'text_generation', 
+    'code_generation', 
+    'data_analysis', 
+    'research', 
+    'creative_writing', 
+    'debugging', 
+    'multimodal_analysis'
+  ];
+  
+  // Mock model data
+  const modelData: ModelDataRecord = {
+    'claude-1': {
+      name: 'Claude Assistant',
+      model_type: 'claude',
+      capabilities: {
+        'text_generation': 0.9,
+        'code_generation': 0.7,
+        'data_analysis': 0.8,
+        'research': 0.9,
+        'creative_writing': 0.8,
+        'debugging': 0.6,
+        'multimodal_analysis': 0.7
+      }
+    },
+    'deepseek-1': {
+      name: 'DeepSeek Coder',
+      model_type: 'deepseek',
+      capabilities: {
+        'text_generation': 0.7,
+        'code_generation': 0.9,
+        'data_analysis': 0.6,
+        'research': 0.7,
+        'creative_writing': 0.5,
+        'debugging': 0.9,
+        'multimodal_analysis': 0.4
+      }
+    },
+    'openai-1': {
+      name: 'GPT Assistant',
+      model_type: 'openai',
+      capabilities: {
+        'text_generation': 0.9,
+        'code_generation': 0.8,
+        'data_analysis': 0.7,
+        'research': 0.8,
+        'creative_writing': 0.9,
+        'debugging': 0.7,
+        'multimodal_analysis': 0.6
+      }
+    },
+    'gemini-1': {
+      name: 'Gemini Pro',
+      model_type: 'gemini',
+      capabilities: {
+        'text_generation': 0.8,
+        'code_generation': 0.7,
+        'data_analysis': 0.8,
+        'research': 0.8,
+        'creative_writing': 0.7,
+        'debugging': 0.6,
+        'multimodal_analysis': 0.9
+      }
+    }
+  };
+  
+  // Filter to requested models and capabilities
+  const comparisonData: ComparisonData = {};
+  modelIds.forEach(id => {
+    if (modelData[id]) {
+      comparisonData[id] = {
+        name: modelData[id].name,
+        model_type: modelData[id].model_type,
+        capabilities: {}
+      };
+      
+      allCapabilities.forEach(cap => {
+        if (modelData[id].capabilities[cap] !== undefined) {
+          comparisonData[id].capabilities[cap] = modelData[id].capabilities[cap];
+        }
+      });
+    }
+  });
+  
+  return {
+    models: comparisonData,
+    capabilities: allCapabilities
+  };
+}
+
+async function createCollaborationSession(
+  title: string, 
+  description: string, 
+  participantModelIds: string[], 
+  coordinatorModelId: string
+): Promise<any> {
+  console.error(`Creating collaboration session: ${title}`);
+  
+  // Mock session creation
+  const sessionId = `session-${Date.now()}`;
+  
+  return {
+    id: sessionId,
+    title,
+    description,
+    status: 'active',
+    created_at: new Date().toISOString(),
+    participant_model_ids: participantModelIds,
+    coordinator_model_id: coordinatorModelId,
+    channel_id: `channel-${sessionId}`
+  };
+}

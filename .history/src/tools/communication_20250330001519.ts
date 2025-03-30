@@ -1,0 +1,468 @@
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { z } from 'zod';
+import { promises as fs } from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+// Determine the directory of the current module
+const __filename = fileURLToPath(import.meta.url);
+// IMPORTANT: Adjust the relative path based on the *build output* directory structure
+// If build output is in 'build/', and this file is 'build/tools/communication.js',
+// then the db.json at the root is '../../db.json'
+const dbPath = path.resolve(path.dirname(__filename), '../../db.json');
+
+interface Message {
+  id: string;
+  sender_id: string;
+  recipient_id?: string; // For direct messages
+  recipient_ids?: string[]; // For broadcast messages
+  content: string;
+  thread_id?: string;
+  urgent: boolean;
+  timestamp: string;
+}
+
+interface Thread {
+  id: string;
+  title: string;
+  participants: string[];
+  created_at: string;
+}
+
+interface DbData {
+  messages: Message[];
+  threads: { [key: string]: Thread };
+  unread: { [agentId: string]: string[] }; // agentId -> array of messageIds
+}
+
+// Helper function to read the database file
+async function readDb(): Promise<DbData> {
+  try {
+    const data = await fs.readFile(dbPath, 'utf-8');
+    return JSON.parse(data);
+  } catch (error: any) {
+    if (error.code === 'ENOENT') {
+      // File doesn't exist, return default structure
+      console.warn(`Database file not found at ${dbPath}. Creating a new one.`);
+      const defaultData: DbData = { messages: [], threads: {}, unread: {} };
+      await writeDb(defaultData); // Create the file
+      return defaultData;
+    }
+    console.error("Error reading DB:", error);
+    // Return default structure on other read errors to prevent crashes
+    return { messages: [], threads: {}, unread: {} };
+  }
+}
+
+// Helper function to write to the database file
+async function writeDb(data: DbData): Promise<void> {
+  try {
+    await fs.writeFile(dbPath, JSON.stringify(data, null, 2), 'utf-8');
+  } catch (error) {
+    console.error("Error writing DB:", error);
+    // Decide how to handle write errors, maybe retry or log critical failure
+  }
+}
+
+
+/**
+ * Register communication tools with the MCP server.
+ * These tools enable cross-agent communication and collaboration.
+ * Agents should use 'check_new_messages' or 'get_messages' regularly to stay updated.
+ */
+export function registerCommunicationTools(server: McpServer) {
+  // Tool for sending a direct message to another agent.
+  // Use this for targeted communication. The recipient agent needs to check for messages to receive this.
+  server.tool(
+    'send_message',
+    {
+      sender_id: z.string().describe('ID of the sending agent'), // Added sender_id
+      recipient_id: z.string().describe('ID of the recipient agent'),
+      content: z.string().describe('Message content to send'),
+      thread_id: z.string().optional().describe('Optional thread ID for threaded conversations'),
+      urgent: z.boolean().default(false).describe('Whether this is an urgent message')
+    },
+    async ({ sender_id, recipient_id, content, thread_id, urgent }) => { // Added sender_id
+      // Store the message in our database (implementation to be updated)
+      const messageId = await storeMessage(sender_id, recipient_id, content, thread_id, urgent); // Pass sender_id
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: `Message sent to ${recipient_id}`
+          }
+        ],
+        data: {
+          message_id: messageId,
+          sender_id, // Added sender_id
+          recipient_id,
+          thread_id,
+          status: 'sent',
+          timestamp: new Date().toISOString()
+        }
+      };
+    }
+  );
+
+  // Tool for retrieving recent messages for an agent.
+  // Retrieves messages sent directly to the agent, sent by the agent, or messages in threads the agent participates in.
+  // Marks retrieved messages as read for the requesting agent via 'check_new_messages'. Use this to catch up on conversations.
+  server.tool(
+    'get_messages',
+    {
+      agent_id: z.string().describe('ID of the agent retrieving messages'),
+      thread_id: z.string().optional().describe('Optional thread ID to filter messages'),
+      limit: z.number().default(10).describe('Maximum number of messages to retrieve'),
+      since: z.string().optional().describe('ISO timestamp to retrieve messages since')
+    },
+    async ({ agent_id, thread_id, limit, since }) => { // Added agent_id
+      // Retrieve messages from our database (implementation to be updated)
+      const messages = await getMessages(agent_id, thread_id, limit, since); // Pass agent_id
+
+      // Return the full message objects as structured text (JSON)
+      return {
+        content: [
+          {
+            type: 'text',
+            // Stringify the messages array for the text content
+            text: JSON.stringify(messages, null, 2) 
+          }
+        ],
+        // Optionally keep the raw data if needed elsewhere, or remove if redundant
+        data: { 
+          messages,
+          count: messages.length
+        } 
+      };
+    }
+  );
+
+  // Tool for creating a new thread
+  server.tool(
+    'create_thread',
+    {
+      creator_id: z.string().describe('ID of the agent creating the thread'), // Added creator_id
+      title: z.string().describe('Title of the thread'),
+      participants: z.array(z.string()).describe('IDs of participating agents'),
+      initial_message: z.string().optional().describe('Optional initial message')
+    },
+    async ({ creator_id, title, participants, initial_message }) => { // Added creator_id
+      // Ensure creator is included in participants
+      const allParticipants = Array.from(new Set([creator_id, ...participants]));
+      // Create a new thread in our database (implementation to be updated)
+      const threadId = await createThread(creator_id, title, allParticipants, initial_message); // Pass creator_id and allParticipants
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: `Created thread "${title}" with ${allParticipants.length} participants`
+          }
+        ],
+        data: {
+          thread_id: threadId,
+          title,
+          participants: allParticipants, // Return all participants including creator
+          created_at: new Date().toISOString()
+        }
+      };
+    }
+  );
+
+  // Tool for joining an existing thread
+  server.tool(
+    'join_thread',
+    {
+      thread_id: z.string().describe('ID of the thread to join'),
+      agent_id: z.string().describe('ID of the agent joining the thread')
+    },
+    async ({ thread_id, agent_id }) => {
+      // Add the agent to the thread in our database
+      const success = await joinThread(thread_id, agent_id);
+      
+      if (!success) {
+        throw new Error(`Failed to join thread ${thread_id}`);
+      }
+      
+      return {
+        content: [
+          { 
+            type: 'text', 
+            text: `Agent ${agent_id} joined thread ${thread_id}` 
+          }
+        ],
+        data: {
+          thread_id,
+          agent_id,
+          status: 'joined',
+          timestamp: new Date().toISOString()
+        }
+      };
+    }
+  );
+
+  // Tool for broadcasting a message to multiple agents
+  server.tool(
+    'broadcast_message',
+    {
+      sender_id: z.string().describe('ID of the sending agent'), // Added sender_id
+      recipient_ids: z.array(z.string()).describe('IDs of the recipient agents'),
+      content: z.string().describe('Message content to broadcast'),
+      urgent: z.boolean().default(false).describe('Whether this is an urgent message')
+    },
+    async ({ sender_id, recipient_ids, content, urgent }) => { // Added sender_id
+      // Store the broadcast message in our database (implementation to be updated)
+      const messageIds = await broadcastMessage(sender_id, recipient_ids, content, urgent); // Pass sender_id
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: `Message broadcast to ${recipient_ids.length} agents`
+          }
+        ],
+        data: {
+          message_ids: messageIds,
+          sender_id, // Added sender_id
+          recipient_count: recipient_ids.length,
+          status: 'broadcast',
+          timestamp: new Date().toISOString()
+        }
+      };
+    }
+  );
+
+  // Tool for checking for *new* unread messages for an agent.
+  // Retrieves only messages not previously fetched by this agent and marks them as read.
+  // Use this frequently to be notified of new communications without re-fetching old ones.
+  // NOTE: This is the primary way an agent should poll for incoming messages.
+  server.tool(
+      'check_new_messages',
+      {
+          agent_id: z.string().describe('ID of the agent checking for messages'),
+      },
+      async ({ agent_id }) => {
+          const newMessages = await checkNewMessages(agent_id);
+// --- Database and Helper Functions ---
+
+// Store a direct message
+async function storeMessage(sender_id: string, recipient_id: string | undefined, content: string, thread_id?: string, urgent: boolean = false, recipient_ids?: string[]): Promise<string> {
+  const db = await readDb();
+  const messageId = `msg-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+  const timestamp = new Date().toISOString();
+
+  const newMessage: Message = {
+    id: messageId,
+    sender_id,
+    recipient_id, // For direct messages
+    recipient_ids, // For broadcast messages
+    content,
+    thread_id, // For threaded messages
+    urgent,
+    timestamp,
+  };
+
+  db.messages.push(newMessage);
+
+  // --- Manage Unread Status ---
+  const recipientsToNotify = new Set<string>();
+
+  // Direct recipient
+  if (recipient_id) {
+    recipientsToNotify.add(recipient_id);
+  }
+
+  // Broadcast recipients
+  if (recipient_ids) {
+    recipient_ids.forEach(id => recipientsToNotify.add(id));
+  }
+
+  // Thread participants (excluding sender and direct recipient if already added)
+  if (thread_id && db.threads[thread_id]) {
+    db.threads[thread_id].participants.forEach(participantId => {
+      recipientsToNotify.add(participantId);
+    });
+  }
+
+  // Add messageId to unread list for all relevant recipients (excluding sender)
+  recipientsToNotify.forEach(recipientId => {
+    if (recipientId !== sender_id) {
+      if (!db.unread[recipientId]) {
+        db.unread[recipientId] = [];
+      }
+      // Avoid duplicate unread entries
+      if (!db.unread[recipientId].includes(messageId)) {
+        db.unread[recipientId].push(messageId);
+      }
+    }
+  });
+  // --- End Unread Status Management ---
+
+  await writeDb(db);
+  if (recipient_id) {
+    console.log(`Stored direct message ${messageId} from ${sender_id} to ${recipient_id}`);
+  } else if (recipient_ids) {
+    console.log(`Stored broadcast message ${messageId} from ${sender_id} to ${recipient_ids.length} recipients`);
+  } else if (thread_id) {
+     console.log(`Stored thread message ${messageId} from ${sender_id} in thread ${thread_id}`);
+  } else {
+     console.log(`Stored message ${messageId} from ${sender_id} (no specific recipient/thread)`); // Should ideally not happen with current tools
+  }
+  return messageId;
+  // 5. Optionally filter by timestamp (since)
+  const relevantMessages = db.messages.filter(msg => {
+    const isRecipient = msg.recipient_id === agent_id;
+    const isSender = msg.sender_id === agent_id;
+    const thread = msg.thread_id ? db.threads[msg.thread_id] : null;
+    const isInThread = thread?.participants.includes(agent_id) ?? false;
+
+    // Thread filter
+    if (threadId && msg.thread_id !== threadId) {
+      return false;
+    }
+
+    // Timestamp filter
+    if (sinceDate && new Date(msg.timestamp) <= sinceDate) {
+      return false;
+    }
+
+    return isRecipient || isSender || isInThread;
+  });
+
+  // Sort by timestamp descending and take the limit
+  relevantMessages.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+
+  console.log(`Retrieved ${Math.min(relevantMessages.length, limit)} messages for agent ${agent_id}`);
+  return relevantMessages.slice(0, limit);
+}
+
+
+// Create a new thread
+async function createThread(creator_id: string, title: string, participants: string[], initialMessage?: string): Promise<string> {
+  const db = await readDb();
+  const threadId = `thread-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+  const timestamp = new Date().toISOString();
+
+  if (db.threads[threadId]) {
+     // Extremely unlikely, but handle collision if it happens
+     return createThread(creator_id, title, participants, initialMessage);
+  }
+
+  const newThread: Thread = {
+    id: threadId,
+    title,
+    participants: Array.from(new Set([creator_id, ...participants])), // Ensure creator is included and unique
+    created_at: timestamp,
+  };
+
+  db.threads[threadId] = newThread;
+
+  if (initialMessage) {
+    // Store initial message within the thread context
+    // Mark as unread for all *other* participants
+    const initialMessageId = `msg-${Date.now()}-init-${Math.floor(Math.random() * 1000)}`;
+    const initialMsgData: Message = {
+        id: initialMessageId,
+        sender_id: creator_id,
+        // No specific recipient_id for initial thread message
+        content: initialMessage,
+        thread_id: threadId,
+        urgent: false,
+        timestamp: timestamp,
+    };
+    db.messages.push(initialMsgData);
+
+    newThread.participants.forEach(participantId => {
+        if (participantId !== creator_id) {
+            if (!db.unread[participantId]) {
+                db.unread[participantId] = [];
+            }
+            db.unread[participantId].push(initialMessageId);
+        }
+    });
+  }
+
+  await writeDb(db);
+  console.log(`Created thread ${threadId} by ${creator_id}: ${title}`);
+  return threadId;
+}
+
+// Add an agent to a thread
+async function joinThread(thread_id: string, agent_id: string): Promise<boolean> {
+  const db = await readDb();
+
+  if (!db.threads[thread_id]) {
+    console.error(`Thread ${thread_id} not found for joining.`);
+    return false; // Thread doesn't exist
+  }
+
+  if (!db.threads[thread_id].participants.includes(agent_id)) {
+    db.threads[thread_id].participants.push(agent_id);
+    await writeDb(db);
+    console.log(`Agent ${agent_id} joined thread ${thread_id}`);
+    return true;
+  } else {
+    console.log(`Agent ${agent_id} is already in thread ${thread_id}`);
+    return true; // Already a participant
+  }
+}
+
+// Store a broadcast message
+async function broadcastMessage(sender_id: string, recipient_ids: string[], content: string, urgent: boolean = false): Promise<string[]> {
+   const db = await readDb();
+   const messageId = `msg-${Date.now()}-broadcast-${Math.floor(Math.random() * 1000)}`;
+   const timestamp = new Date().toISOString();
+
+   const newMessage: Message = {
+     id: messageId,
+     sender_id,
+     recipient_ids, // Store all recipients for broadcast
+     content,
+     // Broadcasts are not typically tied to a specific thread
+     thread_id: undefined,
+     urgent,
+     timestamp,
+   };
+
+   db.messages.push(newMessage);
+
+   // Add to unread list for all recipients
+   recipient_ids.forEach(recipientId => {
+     if (recipientId !== sender_id) { // Don't mark as unread for sender
+       if (!db.unread[recipientId]) {
+         db.unread[recipientId] = [];
+       }
+       db.unread[recipientId].push(messageId);
+     }
+   });
+
+   await writeDb(db);
+   console.log(`Stored broadcast message ${messageId} from ${sender_id} to ${recipient_ids.length} recipients`);
+   // Return the single message ID used for the broadcast entry
+   return [messageId];
+}
+
+// Check for new messages for an agent and mark them as read
+async function checkNewMessages(agent_id: string): Promise<Message[]> {
+    const db = await readDb();
+
+    const unreadMessageIds = db.unread[agent_id] || [];
+    if (unreadMessageIds.length === 0) {
+        console.log(`No new messages for agent ${agent_id}`);
+        return []; // No new messages
+    }
+
+    // Find the actual message objects
+    const newMessages = db.messages.filter(msg => unreadMessageIds.includes(msg.id));
+
+    // Clear the unread list for this agent
+    db.unread[agent_id] = [];
+
+    await writeDb(db);
+
+    console.log(`Retrieved ${newMessages.length} new messages for agent ${agent_id} and marked as read.`);
+    // Sort by timestamp ascending before returning
+    newMessages.sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+    return newMessages;
+}

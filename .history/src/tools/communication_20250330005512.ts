@@ -1,0 +1,320 @@
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { z } from 'zod';
+import { promises as fs } from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+// Import necessary functions from dbUtils
+import {
+    readDb,
+    writeDb,
+    storeMessage, // Use the centralized message storing function
+    getAllAgents, // Needed for broadcast
+    DbData,       // Import types if needed
+    Message,
+    Thread
+} from '../dbUtils.js';
+
+// Determine the directory of the current module
+const __filename = fileURLToPath(import.meta.url);
+const uploadsDir = path.resolve(path.dirname(__filename), '../../uploads'); // Define uploads directory
+
+// Ensure uploads directory exists
+async function ensureUploadsDir() {
+    try {
+        await fs.access(uploadsDir);
+    } catch (error) {
+        console.log('Uploads directory not found, creating it...');
+        await fs.mkdir(uploadsDir, { recursive: true });
+    }
+}
+
+/**
+ * Register communication tools with the MCP server.
+ * These tools enable agents to send and receive messages, manage threads, and transfer files.
+ */
+export function registerCommunicationTools(server: McpServer) {
+
+  // Tool for sending a direct message to another agent or a message to a thread.
+  // Emphasizes targeted communication within the team.
+  server.tool(
+    'send_message',
+    {
+      sender_id: z.string().describe("ID of the sending agent"),
+      recipient_id: z.string().optional().describe("ID of the recipient agent (for direct messages)"),
+      thread_id: z.string().optional().describe("ID of the thread to post the message in"),
+      content: z.string().describe("Message content to send"),
+      urgent: z.boolean().default(false).describe("Whether this is an urgent message")
+    },
+    async ({ sender_id, recipient_id, thread_id, content, urgent }) => {
+      if (!recipient_id && !thread_id) {
+        throw new Error("Either recipient_id or thread_id must be provided.");
+      }
+      if (recipient_id && thread_id) {
+        throw new Error("Cannot provide both recipient_id and thread_id.");
+      }
+
+      // Use centralized storeMessage from dbUtils
+      const newMessage = await storeMessage({
+          sender_id,
+          recipient_id, // Will be undefined if thread_id is provided
+          thread_id,    // Will be undefined if recipient_id is provided
+          content,
+          urgent
+      });
+
+      return {
+        content: [{ type: 'text', text: `Message ${newMessage.id} sent successfully.` }],
+        data: newMessage
+      };
+    }
+  );
+
+  // Tool for retrieving messages for a specific agent.
+  // Allows filtering by thread and limiting the number of results.
+  // Crucial for agents to stay updated on relevant conversations.
+  server.tool(
+    'get_messages',
+    {
+      agent_id: z.string().describe("ID of the agent retrieving messages"),
+      thread_id: z.string().optional().describe("Optional thread ID to filter messages"),
+      limit: z.number().default(10).describe("Maximum number of messages to retrieve"),
+      since: z.string().optional().describe("ISO timestamp to retrieve messages since")
+    },
+    async ({ agent_id, thread_id, limit, since }) => {
+      const db = await readDb(); // Use imported readDb
+
+      // Filter messages:
+      // 1. Direct messages to the agent
+      // 2. Messages in threads the agent is part of (if thread_id is not specified)
+      // 3. Messages in the specified thread (if thread_id is specified)
+      // 4. Broadcast messages (recipient_ids includes agent_id)
+      const agentThreads = Object.values(db.threads).filter(t => t.participants.includes(agent_id)).map(t => t.id);
+
+      let relevantMessages = db.messages.filter(msg => {
+        // Filter by timestamp if 'since' is provided
+        if (since && new Date(msg.timestamp) < new Date(since)) {
+            return false;
+        }
+
+        // Direct message to agent
+        if (msg.recipient_id === agent_id) {
+            // If filtering by thread, ensure this DM isn't part of another thread
+            return !thread_id || !msg.thread_id;
+        }
+        // Broadcast message including agent
+        if (msg.recipient_ids?.includes(agent_id)) {
+             return !thread_id || !msg.thread_id; // Only include if not filtering by a specific thread
+        }
+        // Message in a specific thread
+        if (thread_id && msg.thread_id === thread_id) {
+            // Ensure the agent is actually part of this thread (optional check, depends on desired privacy)
+            const thread = db.threads[thread_id];
+            return thread && thread.participants.includes(agent_id);
+        }
+        // Message in any thread the agent is part of (only if thread_id is NOT specified)
+        if (!thread_id && msg.thread_id && agentThreads.includes(msg.thread_id)) {
+            return true;
+        }
+        return false;
+      });
+
+      // Sort by timestamp descending and limit
+      relevantMessages.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+      const limitedMessages = relevantMessages.slice(0, limit);
+
+      // Mark retrieved messages as read for this agent
+      const unreadForAgent = db.unread[agent_id] || [];
+      const retrievedMessageIds = new Set(limitedMessages.map(m => m.id));
+      const updatedUnread = unreadForAgent.filter(unreadId => !retrievedMessageIds.has(unreadId));
+
+      if (updatedUnread.length !== unreadForAgent.length) {
+          db.unread[agent_id] = updatedUnread;
+          await writeDb(db); // Use imported writeDb
+      }
+
+      return {
+        content: [{ type: 'text', text: JSON.stringify(limitedMessages, null, 2) }],
+        data: {
+            count: limitedMessages.length,
+            messages: limitedMessages
+        }
+      };
+    }
+  );
+
+  // Tool for creating a new communication thread.
+  // Facilitates organized, topic-based discussions among multiple agents.
+  server.tool(
+    'create_thread',
+    {
+      creator_id: z.string().describe("ID of the agent creating the thread"),
+      title: z.string().describe("Title of the thread"),
+      participants: z.array(z.string()).describe("IDs of participating agents (must include creator)"),
+      initial_message: z.string().optional().describe("Optional initial message")
+    },
+    async ({ creator_id, title, participants, initial_message }) => {
+      const db = await readDb(); // Use imported readDb
+      const thread_id = `thread-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+
+      if (!participants.includes(creator_id)) {
+          participants.push(creator_id); // Ensure creator is a participant
+      }
+
+      const newThread: Thread = {
+          id: thread_id,
+          title,
+          participants,
+          created_at: new Date().toISOString()
+      };
+      db.threads[thread_id] = newThread;
+
+      let firstMessage: Message | null = null;
+      if (initial_message) {
+          // Use centralized storeMessage
+          firstMessage = await storeMessage({
+              sender_id: creator_id,
+              thread_id: thread_id,
+              content: initial_message,
+              urgent: false // Initial message typically not urgent
+          });
+      } else {
+         await writeDb(db); // Write DB if no initial message
+      }
+
+      return {
+        content: [{ type: 'text', text: `Thread "${title}" (${thread_id}) created successfully.` }],
+        data: {
+            thread: newThread,
+            initial_message_id: firstMessage?.id
+        }
+      };
+    }
+  );
+
+  // Tool for an agent to join an existing communication thread.
+  // Allows agents to participate in ongoing discussions relevant to their tasks.
+  server.tool(
+    'join_thread',
+    {
+      thread_id: z.string().describe("ID of the thread to join"),
+      agent_id: z.string().describe("ID of the agent joining the thread")
+    },
+    async ({ thread_id, agent_id }) => {
+      const db = await readDb(); // Use imported readDb
+      const thread = db.threads[thread_id];
+
+      if (!thread) {
+        throw new Error(`Thread ${thread_id} not found.`);
+      }
+
+      if (!thread.participants.includes(agent_id)) {
+        thread.participants.push(agent_id);
+        await writeDb(db); // Use imported writeDb
+        return {
+          content: [{ type: 'text', text: `Agent ${agent_id} joined thread "${thread.title}" (${thread_id}).` }],
+          data: { thread_id, agent_id, status: 'joined' }
+        };
+      } else {
+        return {
+          content: [{ type: 'text', text: `Agent ${agent_id} is already a participant in thread ${thread_id}.` }],
+          data: { thread_id, agent_id, status: 'already_participant' }
+        };
+      }
+    }
+  );
+
+  // Tool for broadcasting a message to multiple specific agents.
+  // Useful for announcements or requests relevant to a subset of the team.
+  server.tool(
+    'broadcast_message',
+    {
+      sender_id: z.string().describe("ID of the sending agent"),
+      recipient_ids: z.array(z.string()).min(1).describe("IDs of the recipient agents"),
+      content: z.string().describe("Message content to broadcast"),
+      urgent: z.boolean().default(false).describe("Whether this is an urgent message")
+    },
+    async ({ sender_id, recipient_ids, content, urgent }) => {
+        // Use centralized storeMessage which handles multiple recipients
+        const newMessage = await storeMessage({
+            sender_id,
+            recipient_ids,
+            content,
+            urgent
+        });
+
+        return {
+            content: [{ type: 'text', text: `Message ${newMessage.id} broadcasted to ${recipient_ids.length} agents.` }],
+            data: newMessage
+        };
+    }
+  );
+
+  // Tool for an agent to quickly check if they have any unread messages.
+  // Encourages agents to stay responsive without needing to retrieve full message lists frequently.
+  server.tool(
+    'check_new_messages',
+    {
+      agent_id: z.string().describe("ID of the agent checking for messages")
+    },
+    async ({ agent_id }) => {
+      const db = await readDb(); // Use imported readDb
+      const unreadCount = db.unread[agent_id]?.length || 0;
+      return {
+        content: [{ type: 'text', text: `Agent ${agent_id} has ${unreadCount} unread message(s).` }],
+        data: { agent_id, unread_count: unreadCount }
+      };
+    }
+  );
+
+  // Tool for transferring a file from one agent to another.
+  // Stores the file locally on the server and sends a message notification.
+  server.tool(
+      'transfer_file',
+      {
+          sender_id: z.string().describe("ID of the sending agent"),
+          recipient_id: z.string().describe("ID of the recipient agent"),
+          source_path: z.string().describe("Absolute path of the file to send"),
+          destination_filename: z.string().optional().describe("Optional: Filename for the recipient (defaults to original filename)"),
+          description: z.string().optional().describe("Optional description of the file")
+      },
+      async ({ sender_id, recipient_id, source_path, destination_filename, description }) => {
+          await ensureUploadsDir(); // Make sure uploads dir exists
+
+          const filename = destination_filename || path.basename(source_path);
+          // Sanitize filename to prevent directory traversal
+          const safeFilename = path.basename(filename);
+          const destinationPath = path.join(uploadsDir, `${recipient_id}-${Date.now()}-${safeFilename}`);
+
+          try {
+              await fs.copyFile(source_path, destinationPath);
+              console.log(`File transferred from ${source_path} to ${destinationPath}`);
+
+              // Send notification message
+              const messageContent = `File Transfer from ${sender_id}:\nFile: ${safeFilename}\n${description ? `Description: ${description}\n` : ''}Stored at server path: ${destinationPath}`; // Note: Exposing server path might be a security concern depending on context. Consider returning a handle/ID instead.
+
+              const notificationMessage = await storeMessage({
+                  sender_id: sender_id,
+                  recipient_id: recipient_id,
+                  content: messageContent,
+                  urgent: false // File transfers might not always be urgent
+              });
+
+              return {
+                  content: [{ type: 'text', text: `File "${safeFilename}" transferred successfully to ${recipient_id}. Notification message ${notificationMessage.id} sent.` }],
+                  data: {
+                      sender_id,
+                      recipient_id,
+                      filename: safeFilename,
+                      server_path: destinationPath, // Again, consider security implications
+                      description,
+                      notification_message_id: notificationMessage.id,
+                      timestamp: new Date().toISOString()
+                  }
+              };
+          } catch (error: any) {
+              console.error(`File transfer failed: ${error.message}`);
+              throw new Error(`Failed to transfer file: ${error.message}`);
+          }
+      }
+  );
+}
