@@ -7,16 +7,18 @@
     "build:alt": "npx tsc",
     "start": "node build/index.js",
     "start:simple": "node server.cjs",
-    "reinstall": "rm -rf node_modules && npm install"
+    "reinstall": "rm -rf node_modules && npm install",
+    "dev": "nodemon"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.8.0",
-    "@types/express": "^5.0.1",
+    "@types/express": "^4.17.21",
     "express": "^4.21.2",
     "lowdb": "^7.0.1"
   },
   "devDependencies": {
     "@types/node": "^20.17.28",
+    "nodemon": "^3.1.9",
     "typescript": "^5.8.2"
   }
 }

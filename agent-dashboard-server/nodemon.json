@@ -1,0 +1,12 @@
+{
+  "watch": ["src/**/*.ts", "tsconfig.json"],
+  "ignore": ["node_modules"],
+  "ext": "ts,json",
+  "exec": "npm run build && node ./build/index.js",
+  "events": {
+    "start": "echo 'Starting server...'",
+    "restart": "echo 'Restarting server due to changes...'",
+    "crash": "echo 'Server crashed - waiting for changes before restarting...'"
+  }
+}
+

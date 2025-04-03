@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Agent Dashboard</title>
+		<link rel="stylesheet" href="styles.css" />
+		{/* Link external CSS */}
+	</head>
+	<body>
+		<h1>Agent Monitoring Dashboard</h1>
+
+		<div class="container">
+			{/* Panel for Agent List */}
+			<div class="panel agents-panel">
+				<h2>Agents</h2>
+				<ul id="agent-list">
+					{/* Agent items will be populated by script.js */}
+					<li>Loading agents...</li>
+				</ul>
+			</div>
+
+			{/* Panel for Thread List */}
+			<div class="panel threads-panel">
+				<h2>Threads</h2>
+				<ul id="thread-list">
+					{/* Thread items will be populated by script.js */}
+					<li>Loading threads...</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="container">
+			{/* Panel for Messages */}
+			<div class="panel messages-panel">
+				<h2 id="messages-title">Messages</h2>
+				<div id="message-view">
+					<p>Select a thread to view messages.</p>
+				</div>
+			</div>
+
+			{/* Broadcast Panel Removed */}
+		</div>
+
+		<script src="script.js"></script>
+		{/* Link external JS */}
+	</body>
+</html>

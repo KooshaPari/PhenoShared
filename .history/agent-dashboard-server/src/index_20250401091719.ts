@@ -1,0 +1,454 @@
+#!/usr/bin/env node
+// Use standard imports with corrected subpaths
+import { Server } from "@modelcontextprotocol/sdk/server/index.js"; // Import Server from server module
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"; // Import Transport from stdio module
+import {
+	McpError,
+	ErrorCode,
+	CallToolRequestSchema,
+	ListToolsRequestSchema,
+} from "@modelcontextprotocol/sdk/types.js"; // Import errors and needed schemas/types
+
+import { Low } from "lowdb";
+import { JSONFile } from "lowdb/node";
+import path from "path";
+import express from "express";
+import http from "http";
+import { fileURLToPath } from "url";
+
+// --- Configuration ---
+const TEAM_COMMS_DB_PATH =
+	"/Users/kooshapari/temp-PRODVERCEL/mcp_official-2/db.json";
+const MAX_MESSAGES_PER_THREAD = 20;
+const WEB_SERVER_PORT = process.env.PORT || 3000; // Port for the web dashboard
+
+// --- Database Setup ---
+// Align Agent interface with AgentInfo from team-communications/src/dbUtils.ts
+interface Agent {
+	id: string;
+	name: string;
+	role: string;
+	model_type: string;
+	model_version: string;
+	capabilities: string[];
+	status: "online" | "offline" | "busy" | "idle"; // Make status non-optional
+	current_task: string | null;
+	registered_at: string; // Add registered_at
+	last_heartbeat: string; // Change last_seen to last_heartbeat
+	group?: string; // Add group
+	progress_metric?: number; // Add progress_metric
+	error_info?: string; // Add error_info
+	current_plan_summary?: string | null; // Add current_plan_summary
+}
+interface Message {
+	id: string;
+	sender_id: string;
+	recipient_id?: string;
+	thread_id?: string;
+	content: string;
+	timestamp: string;
+	urgent?: boolean;
+}
+interface Thread {
+	id: string;
+	title: string;
+	creator_id: string;
+	participants: string[];
+	created_at: string;
+}
+interface DbSchema {
+	agents: Agent[];
+	messages: Message[];
+	threads: Thread[];
+    workflows?: { [workflowId: string]: any };
+    // Add registered_agents (object) and file_locks (object) to the schema the dashboard reads
+    registered_agents?: { [agentId: string]: Agent }; 
+    file_locks?: { [filePath: string]: any }; 
+}
+
+// Default data should reflect the actual structure read from db.json
+const defaultData: DbSchema = { agents: [], messages: [], threads: [], workflows: {}, registered_agents: {}, file_locks: {} }; 
+const adapter = new JSONFile<DbSchema>(TEAM_COMMS_DB_PATH);
+const db = new Low<DbSchema>(adapter, defaultData);
+
+// --- Server Implementation ---
+class AgentDashboardServer {
+	private readonly mcpServer: Server; // Added readonly
+	private readonly expressApp: express.Express; // Added readonly
+	private httpServer: http.Server | null = null;
+
+	// Helper to get directory name in ES modules
+	private readonly __dirname = path.dirname(fileURLToPath(import.meta.url)); // Added readonly
+	private readonly publicDir = path.join(this.__dirname, "..", "public"); // Added readonly
+
+	constructor() {
+		// 1. Initialize MCP Server
+		this.mcpServer = new Server(
+			{ name: "agent-dashboard-server", version: "0.1.0" },
+			{ capabilities: { resources: {}, tools: {} } }
+		);
+		this.setupMcpToolHandlers();
+		this.mcpServer.onerror = (error) =>
+			console.error("[Dashboard MCP Error]", error);
+
+		// 2. Initialize Express App
+		this.expressApp = express();
+		this.setupExpressRoutes();
+	}
+
+	private async readDb(): Promise<DbSchema> {
+		try {
+			await db.read();
+			// Initialize the entire structure if db.json was empty or missing
+			db.data ||= { ...defaultData }; 
+			// Ensure each top-level key exists and has the correct type
+			db.data.messages ||= [];
+			db.data.threads ||= [];
+			db.data.workflows ||= {};
+			db.data.registered_agents ||= {}; // Expect an object
+			db.data.file_locks ||= {};
+            // Note: db.data.agents is intentionally NOT initialized here, as we derive it from registered_agents
+
+			// After successful read, check if data is valid
+			if (!db.data) {
+				console.error("Critical Error: Database read succeeded but data is null/undefined after initialization.");
+				// Return default structure to prevent downstream errors
+				return { ...defaultData }; 
+			} else {
+				// Optional: Log structure summary for verification
+				console.warn(
+					"Warning: db.data.agents is missing or not an array. Initializing as empty array."
+				);
+				db.data.agents = [];
+			}
+
+			// Ensure messages is an array, initialize if missing
+			if (!db.data.messages || !Array.isArray(db.data.messages)) {
+				console.warn(
+					"Warning: db.data.messages is missing or not an array. Initializing as empty array."
+				);
+				db.data.messages = [];
+			}
+
+			// Ensure threads is an array, convert from object if necessary
+			if (
+				typeof db.data.threads === "object" &&
+				db.data.threads !== null &&
+				!Array.isArray(db.data.threads)
+			) {
+				console.warn(
+					"Warning: db.data.threads is an object, converting to array."
+				);
+				// Convert object { threadId: threadData } to array [{ id: threadId, ...threadData }]
+				db.data.threads = Object.entries(db.data.threads).map(
+					([id, threadData]) => ({
+						id: id,
+						...(threadData as Omit<Thread, "id">), // Assume threadData has other Thread properties
+					})
+				);
+			} else if (!Array.isArray(db.data.threads)) {
+				console.warn(
+					"Warning: db.data.threads is not an array or object. Initializing as empty array."
+				);
+				db.data.threads = [];
+			}
+			// --- End Modifications ---
+
+			return db.data as DbSchema; // Cast to ensure type safety after modifications
+		} catch (error: any) {
+			// Enhanced error logging with error type and stack trace
+			console.error(
+				`Error reading database file: ${
+					error.constructor?.name || "Unknown Error Type"
+				}`,
+				error
+			);
+
+			if (error.code === "ENOENT") {
+				console.error(
+					`File not found at ${TEAM_COMMS_DB_PATH}. Returning empty data.`
+				);
+				return { agents: [], messages: [], threads: [] };
+			}
+
+			if (error instanceof SyntaxError || error.message?.includes("JSON")) {
+				console.error(
+					`JSON parsing error in database file. File might contain invalid JSON.`
+				);
+			}
+
+			// Re-throw a more specific error, preserving the original message if possible
+			throw new Error(
+				`Failed to read team communications data: ${
+					error?.message || "Unknown error"
+				}`
+			);
+		}
+	}
+
+	// --- MCP Tool Handlers ---
+	private setupMcpToolHandlers() {
+		// Use the imported schema object here
+		this.mcpServer.setRequestHandler(ListToolsRequestSchema, async () => ({
+			tools: [
+				// get_dashboard_data might be less useful now with the API, but keep it for agent-to-agent interaction
+				{
+					name: "get_dashboard_data",
+					description:
+						"Retrieves structured data for the agent monitoring dashboard (agent statuses, recent messages).",
+					inputSchema: {
+						/* ... same as before ... */
+					},
+				},
+				{
+					name: "prepare_orchestrated_message",
+					description:
+						"Prepares the arguments needed to send a broadcast message via the team-communications server.",
+					inputSchema: {
+						/* ... same as before ... */
+					},
+				},
+			],
+		}));
+
+		this.mcpServer.setRequestHandler(CallToolRequestSchema, async (request) => {
+			if (request.params.name === "get_dashboard_data") {
+				return this.handleGetDashboardData(request.params.arguments);
+			}
+			if (request.params.name === "prepare_orchestrated_message") {
+				return this.handlePrepareOrchestratedMessage(request.params.arguments);
+			}
+			throw new McpError(
+				ErrorCode.MethodNotFound,
+				`Unknown MCP tool: ${request.params.name}`
+			);
+		});
+	}
+
+	// Extracted logic for MCP tool 'get_dashboard_data'
+	// Updated to include workflow summaries
+	private async handleGetDashboardData(args: any) {
+		const data = await this.readDb(); 
+		const maxMessages =
+			(args?.max_messages as number) ?? MAX_MESSAGES_PER_THREAD;
+		
+		// Defensive checks (optional but good practice)
+		const agents = Array.isArray(data.agents) ? data.agents : [];
+		if (!Array.isArray(data.agents)) {
+			 console.warn('Warning: data.agents was not an array after readDb. Using empty array.');
+		}
+		const messages = Array.isArray(data.messages) ? data.messages : [];
+		 if (!Array.isArray(data.messages)) {
+			 console.warn('Warning: data.messages was not an array after readDb. Using empty array.');
+		}
+		const threadsArray = Array.isArray(data.threads) ? data.threads : [];
+		 if (!Array.isArray(data.threads)) {
+			 console.warn('Warning: data.threads was not an array after readDb. Using empty array.');
+		}
+
+		const threadsData: { [key: string]: any } = {};
+		const allMessages = messages.sort((a, b) =>
+			b.timestamp.localeCompare(a.timestamp)
+		);
+
+		// Process the threads using the guaranteed array format
+		for (const thread of threadsArray) {
+			if (!thread || typeof thread.id === 'undefined') {
+				console.warn('Warning: Skipping invalid thread object:', thread);
+				continue; 
+			}
+
+			const threadMessages = allMessages
+				.filter((m) => m.thread_id === thread.id)
+				.slice(0, maxMessages)
+				.map((m) => ({
+					id: m.id,
+					sender_id: m.sender_id,
+					content: m.content,
+					timestamp: m.timestamp,
+					urgent: m.urgent,
+				}));
+			threadsData[thread.id] = {
+				title: thread.title,
+				participants: thread.participants,
+				created_at: thread.created_at,
+				messages: threadMessages.reverse(),
+			};
+		}
+
+		return {
+			content: [
+				{
+					type: "json",
+					data: {
+						agents: agents.map((a) => ({
+							id: a.id,
+							name: a.name,
+							role: a.role,
+							status: a.status,
+							current_task: a.current_task,
+							last_seen: a.last_seen,
+						})),
+						threads: threadsData, 
+                        // Add workflow summaries
+                        workflows: Object.values(data.workflows || {}).map(wf => ({ 
+                            id: wf.id, 
+                            name: wf.name, 
+                            creator: wf.creator_id, 
+                            steps_count: wf.steps.length,
+                            status: wf.status || 'pending' 
+                        }))
+					},
+				},
+			],
+		};
+	}
+
+	// Extracted logic for MCP tool 'prepare_orchestrated_message'
+	private handlePrepareOrchestratedMessage(args: any) {
+		if (
+			!args ||
+			typeof args !== "object" ||
+			!args.sender_id ||
+			!args.recipient_ids ||
+			!args.content
+		) {
+			throw new McpError(
+				ErrorCode.InvalidParams,
+				"Missing required arguments for prepare_orchestrated_message"
+			);
+		}
+		return {
+			content: [
+				{
+					type: "json",
+					data: {
+						server_name: "team-communications",
+						tool_name: "broadcast_message",
+						arguments: {
+							sender_id: args.sender_id,
+							recipient_ids: args.recipient_ids,
+							content: args.content,
+							urgent: args.urgent ?? false,
+						},
+					},
+				},
+				{
+					type: "text",
+					text: "Use the returned JSON data with the `use_mcp_tool` to send the broadcast message via the 'team-communications' server.",
+				},
+			],
+		};
+	}
+
+	// --- Express Route Handlers ---
+	private setupExpressRoutes() {
+		this.expressApp.use(express.json()); // Middleware to parse JSON bodies
+		this.expressApp.use(express.static(this.publicDir)); // Serve static files
+
+		// API endpoint to get dashboard data
+		this.expressApp.get("/api/dashboard-data", async (req, res) => {
+			try {
+				// Reuse the logic from the MCP tool handler, but format for HTTP response
+				const mcpResponse = await this.handleGetDashboardData({}); // Use default max messages
+				const jsonData = mcpResponse.content.find(
+					(c) => c.type === "json"
+				)?.data;
+				if (jsonData) {
+					res.json(jsonData);
+				} else {
+					res.status(500).json({ error: "Failed to format dashboard data" });
+				}
+			} catch (error: any) {
+				console.error("Error in /api/dashboard-data:", error);
+				// Return 503 for any error during data retrieval/processing
+				res
+					.status(503)
+					.json({
+						error: `Service temporarily unavailable: ${
+							error?.message || "Failed to retrieve dashboard data."
+						}`,
+					});
+			}
+		});
+
+		// API endpoint to trigger broadcast preparation
+		this.expressApp.post("/api/broadcast", async (req, res) => {
+			try {
+				// Call the *local* MCP tool preparation logic
+				const mcpResponse = this.handlePrepareOrchestratedMessage(req.body);
+				const toolCallData = mcpResponse.content.find(
+					(c) => c.type === "json"
+				)?.data;
+
+				if (toolCallData) {
+					// Instead of returning the command, we might try to execute it directly here
+					console.log(
+						"Prepared broadcast command:",
+						JSON.stringify(toolCallData, null, 2)
+					);
+					// NOTE: Actually *sending* the message requires calling use_mcp_tool
+					// This endpoint currently only prepares it and logs it server-side.
+					// A more advanced version could proxy the use_mcp_tool call.
+					res.json({
+						success: true,
+						message: "Broadcast prepared. Copy the command below and ask an agent (like me) to execute it using use_mcp_tool:",
+						// Return the prepared command for the frontend to display
+						mcpCommand: toolCallData 
+					});
+				} else {
+					res
+						.status(500)
+						.json({ error: "Failed to prepare broadcast message" });
+				}
+			} catch (error: any) {
+				console.error("Error in /api/broadcast:", error);
+				if (
+					error instanceof McpError &&
+					error.code === ErrorCode.InvalidParams
+				) {
+					res.status(400).json({ error: error.message });
+				} else {
+					res
+						.status(500)
+						.json({ error: error.message || "Internal Server Error" });
+				}
+			}
+		});
+
+		// Serve the main dashboard HTML for the root path
+		this.expressApp.get("/", (req, res) => {
+			res.sendFile(path.join(this.publicDir, "dashboard.html"));
+		});
+	}
+
+	// --- Server Startup ---
+	async run() {
+		// Start MCP Server on stdio
+		const transport = new StdioServerTransport();
+		await this.mcpServer.connect(transport);
+		console.error("Agent Dashboard MCP server running on stdio");
+
+		// Start Express HTTP Server
+		this.httpServer = this.expressApp.listen(WEB_SERVER_PORT, () => {
+			console.error(
+				`Agent Dashboard web interface running at http://localhost:${WEB_SERVER_PORT}`
+			);
+		});
+
+		// Graceful shutdown
+		process.on("SIGINT", async () => {
+			console.error("Shutting down servers...");
+			await this.mcpServer.close();
+			this.httpServer?.close(() => {
+				console.error("HTTP server closed.");
+				process.exit(0);
+			});
+			// Force exit if HTTP server doesn't close quickly
+			setTimeout(() => process.exit(1), 2000);
+		});
+	}
+}
+
+const server = new AgentDashboardServer();
+server.run().catch(console.error);

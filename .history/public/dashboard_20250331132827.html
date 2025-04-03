@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+    <h1>Agent Monitoring Dashboard</h1>
+
+    
+    <div class="container">
+        
+        <div class="panel agents-panel">
+            <h2>Agents</h2>
+            <ul id="agent-list">
+                <li>Loading agents...</li>
+            </ul>
+        </div>
+
+        
+        <div class="panel threads-panel">
+            <h2>Threads</h2>
+            <ul id="thread-list">
+                <li>Loading threads...</li>
+            </ul>
+        </div>
+
+        
+        <div class="panel workflows-panel">
+            <h2>Workflows</h2>
+            <ul id="workflow-list">
+                <li>Loading workflows...</li>
+            </ul>
+        </div>
+    </div>
+
+    
+    <div class="container">
+        
+        <div class="panel messages-panel">
+            <h2 id="messages-title">Messages</h2>
+            <div id="message-view">
+                <p>Select a thread to view messages.</p>
+            </div>
+        </div>
+
+        
+        <div class="panel broadcast-panel">
+            <h2>Broadcast Message</h2>
+            <div style="margin-bottom: 5px; font-size: 0.9em; color: #555;">Sender: dashboard-broadcaster</div>
+            <textarea id="broadcast-content" placeholder="Enter message to broadcast to all agents..."></textarea>
+            <div style="margin-top: 5px; margin-bottom: 10px;">
+                 <input type="checkbox" id="broadcast-urgent" style="vertical-align: middle;">
+                 <label for="broadcast-urgent" style="font-size: 0.9em;">Urgent</label>
+            </div>
+            <button id="send-broadcast-btn">Send Broadcast</button>
+            <div id="broadcast-status"></div>
+        </div>
+        
+        
+        <div id="agent-detail-view" class="panel agent-detail-panel" style="display: none; flex-basis: 100%; margin-top: 20px;"> 
+            
+            <h2>Agent Details</h2>
+            <button id="close-agent-detail-btn" style="float: right;">Close</button>
+            <div id="agent-detail-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script> 
+</body>
+</html>

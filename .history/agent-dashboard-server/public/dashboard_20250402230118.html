@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script> 
+</head>
+<body>
+    <h1>Agent Monitoring Dashboard</h1>
+
+    <div class="container">
+        <div class="panel graph-panel">
+            <h2>Agent Network</h2>
+            <div id="cy-agent-graph"></div> 
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="panel agents-panel">
+            <h2>Agents</h2>
+            <ul id="agent-list">
+                
+                <li>Loading agents...</li>
+            </ul>
+        </div>
+
+        
+        <div class="panel threads-panel">
+            <h2>Threads</h2>
+            <ul id="thread-list">
+                
+                <li>Loading threads...</li>
+            </ul>
+        </div>
+
+        
+        <div class="panel workflows-panel">
+            <h2>Workflows</h2>
+            <ul id="workflow-list">
+                
+                <li>Loading workflows...</li>
+            </ul>
+        </div>
+    </div>
+
+     <div class="container"> 
+        
+        <div class="panel projects-panel">
+            <h2>Projects</h2>
+            <ul id="project-list">
+                
+                <li>Loading projects...</li>
+            </ul>
+        </div>
+
+        
+        <div class="panel goals-panel">
+            <h2>Goals</h2>
+            <ul id="goal-list">
+                
+                <li>Loading goals...</li>
+            </ul>
+        </div>
+        </div>
+    </div>
+
+     <div class="container"> 
+        <div class="panel workflow-graph-panel">
+            <h2>Workflow Graph / Details</h2> 
+            <div id="cy-workflow-graph"></div> 
+            <div id="workflow-step-details" style="margin-top: 15px; max-height: 200px; overflow-y: auto;">
+                 <p>Click a workflow in the list to see details.</p> 
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container">
+        
+        <div class="panel messages-panel">
+            <h2 id="messages-title">Messages</h2>
+            <div id="message-view">
+                <p>Select a thread to view messages.</p>
+            </div>
+        </div>
+
+        
+        <div class="panel broadcast-panel">
+            <h2>Broadcast Message</h2>
+            <div style="margin-bottom: 5px; font-size: 0.9em; color: #555;">Sender: dashboard-broadcaster</div>
+            <textarea id="broadcast-content" placeholder="Enter message to broadcast to all agents..."></textarea>
+            <div style="margin-top: 5px; margin-bottom: 10px;">
+                 <input type="checkbox" id="broadcast-urgent" style="vertical-align: middle;">
+                 <label for="broadcast-urgent" style="font-size: 0.9em;">Urgent</label>
+            </div>
+            <button id="send-broadcast-btn">Send Broadcast</button>
+            <div id="broadcast-status"></div>
+        </div>
+    </div>
+
+    <div class="container">
+         <div class="panel start-project-panel"> <!-- Renamed panel class -->
+            <h2>Start New Project</h2> <!-- Updated heading -->
+
+            <div class="setup-section">
+                <h3>Project Details</h3>
+                <label for="setup-project-name">Name:</label>
+                <input type="text" id="setup-project-name" placeholder="Project Name">
+                <label for="setup-project-desc">Description:</label>
+                <textarea id="setup-project-desc" placeholder="Project Description"></textarea>
+            </div>
+
+            <div class="setup-section">
+                <h3>Agents to Initialize</h3>
+                <div id="setup-agent-list">
+                    <!-- Agent fields will be added here by JS -->
+                </div>
+                <button id="add-agent-btn" style="margin-top: 10px;">+ Add Agent</button>
+            </div>
+
+            <button id="prepare-setup-btn" style="margin-top: 15px;">Prepare Setup Commands</button>
+            <div id="setup-output" style="margin-top: 10px;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

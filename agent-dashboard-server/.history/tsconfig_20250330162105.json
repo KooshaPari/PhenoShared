@@ -1,0 +1,24 @@
+  {
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "NodeNext", 
+    "moduleResolution": "NodeNext", // Keep NodeNext
+    "baseUrl": "./", // Keep baseUrl
+    "paths": { // Use specific paths mapping from Agent-1's suggestion
+      "@modelcontextprotocol/sdk/server": ["./node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js"],
+      "@modelcontextprotocol/sdk/types": ["./node_modules/@modelcontextprotocol/sdk/dist/esm/types.js"] 
+      // Assuming schemas are in types.js based on previous findings
+    },
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "outDir": "./build",
+    "rootDir": "./src",
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "allowJs": true
+  },
+  "include": ["src/**/*"]
+}

@@ -25,7 +25,21 @@ h1, h2 {
     min-width: 250px; /* Minimum width before wrapping */
 }
 
-.agents-panel ul, .threads-panel ul {
+/* Style for the graph container */
+.graph-panel {
+    flex: 2; /* Allow graph to take more space */
+    min-height: 400px; /* Ensure it has some height */
+}
+#cy-agent-graph {
+    width: 100%;
+    height: 400px; /* Fixed height for the graph */
+    border: 1px solid #ccc;
+    background-color: #fff; /* White background for the graph */
+    border-radius: 4px;
+}
+
+
+.agents-panel ul, .threads-panel ul, .workflows-panel ul { /* Apply to workflows too */
     list-style: none;
     padding: 0;
     max-height: 300px;
@@ -53,6 +67,56 @@ h1, h2 {
 .agents-panel li .status-offline { color: grey; }
 .agents-panel li .status-busy { color: orange; }
 .agents-panel li .status-idle { color: blue; }
+
+/* Styles for the status indicator dot */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle; /* Align with text */
+}
+/* Updated Agent Statuses */
+.status-indicator.status-available { background-color: #28a745; } /* Green (Same as old 'online') */
+.status-indicator.status-working { background-color: #ffc107; } /* Yellow (Same as old 'busy') */
+.status-indicator.status-idle { background-color: #17a2b8; } /* Teal */
+.status-indicator.status-error { background-color: #dc3545; } /* Red */
+.status-indicator.status-offline { background-color: #6c757d; } /* Grey */
+/* Keep old ones for backward compatibility/other uses if needed */
+.status-indicator.status-online { background-color: #28a745; } /* Green */
+.status-indicator.status-busy { background-color: #ffc107; } /* Yellow */
+
+
+.agent-details {
+    font-size: 0.85em;
+    color: #555;
+    margin-left: 18px; /* Indent details under the indicator */
+    margin-top: 4px;
+}
+.agent-details small {
+    display: block; /* Each detail on a new line */
+    line-height: 1.4;
+}
+
+.agents-panel li { /* Add margin between agent items */
+    margin-bottom: 10px;
+    cursor: pointer; /* Make agent items clickable */
+}
+.agents-panel li:hover {
+     background-color: #e9ecef; /* Keep hover effect */
+}
+
+.threads-panel li button { /* Style thread action buttons */
+    background-color: #eee;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-left: 2px; /* Add slight space between buttons */
+}
+.threads-panel li button:hover {
+    background-color: #ddd;
+}
 
 
 .messages-panel {
@@ -114,4 +178,158 @@ h1, h2 {
 #broadcast-status {
     margin-top: 10px;
     font-size: 0.9em;
+    line-height: 1.5; /* Improve readability */
+}
+
+#broadcast-status pre { /* Style the command block */
+    white-space: pre-wrap; 
+    word-break: break-all; 
+    background-color: #f0f0f0; /* Slightly darker background */
+    border: 1px solid #ddd;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 4px;
+    font-family: monospace; /* Use monospace font */
+}
+
+#broadcast-status button { /* Style the copy button */
+     margin-left: 10px;
+     padding: 2px 5px;
+     font-size: 0.8em;
+     vertical-align: top; /* Align with top of pre block */
+}
+
+/* Styles for Workflow Panel */
+.workflows-panel ul {
+    list-style: none;
+    padding: 0;
+    max-height: 300px; /* Same as others */
+    overflow-y: auto;
+}
+.workflows-panel li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    display: flex; /* Use flex for button alignment */
+    justify-content: space-between;
+    align-items: center;
+}
+.workflows-panel li span { /* Workflow name/details */
+    flex-grow: 1;
+    margin-right: 10px;
+}
+.workflows-panel li button { /* Execute button */
+    padding: 2px 6px;
+    font-size: 0.8em;
+    cursor: pointer;
+}
+
+/* Styles for Project & Goal Panels */
+.projects-panel ul, .goals-panel ul {
+    list-style: none;
+    padding: 0;
+    max-height: 300px; /* Same as others */
+    overflow-y: auto;
+}
+.projects-panel li, .goals-panel li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    /* Consider adding cursor: pointer if they become clickable */
+}
+.projects-panel li:hover, .goals-panel li:hover {
+    background-color: #e9ecef;
+}
+.project-details, .goal-details { /* Shared class for details */
+     font-size: 0.85em;
+     color: #555;
+     margin-left: 18px; /* Indent details under the indicator */
+     margin-top: 4px;
+}
+.project-details small, .goal-details small {
+    display: block; /* Each detail on a new line */
+    line-height: 1.4;
+}
+.project-details button, .goal-details button { /* Style details button */
+    padding: 1px 4px;
+    font-size: 0.8em;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+/* Styles for Workflow Graph Panel */
+.workflow-graph-panel {
+    flex: 2; /* Allow graph to take more space */
+    min-height: 400px; /* Ensure it has some height */
+}
+#cy-workflow-graph {
+    width: 100%;
+    height: 400px; /* Fixed height for the graph */
+    border: 1px solid #ccc;
+    background-color: #fdfdfd; /* Slightly off-white background */
+    border-radius: 4px;
+}
+
+/* --- Workflow Graph Edge Animation --- */
+@keyframes sweep {
+  0% { background-position: 100% 0; } /* Start from the right */
+  100% { background-position: 0 0; } /* Sweep to the left */
+}
+
+/* --- Cytoscape Styles (applied via JS) --- */
+/* These classes will be added/removed in script.js */
+.cy-edge-completed {
+    line-color: #555; /* Dark grey for completed dependencies */
+    target-arrow-color: #555;
+}
+.cy-edge-blocked {
+    line-color: #666; /* Base dark grey for blocked edge */
+    target-arrow-color: #666;
+    /* Apply sweep animation using a gradient */
+    line-style: solid; /* Needed for gradient */
+    line-fill: linear-gradient;
+    line-gradient-stop-colors: #666 #666 white white #666 #666; /* Dark-Dark-White-White-Dark-Dark */
+    line-gradient-stop-positions: 0% 48% 48% 52% 52% 100%; /* Adjust positions for sweep width */
+    /* Cytoscape doesn't directly support CSS animation on edges this way. */
+    /* Animation logic will need to be handled in JS by updating styles periodically */
+}
+.cy-edge-in-progress { /* Optional: Style for edge leading to in-progress node */
+     line-color: #17a2b8; /* Teal */
+     target-arrow-color: #17a2b8;
+}
+
+
+/* Add specific status colors for workflow steps if needed */
+.status-indicator.status-pending { background-color: #d3d3d3; }
+.status-indicator.status-in_progress { background-color: #add8e6; }
+.status-indicator.status-completed { background-color: #90ee90; }
+.status-indicator.status-failed { background-color: #ffcccb; }
+.status-indicator.status-running { background-color: #add8e6; } /* Alias for in_progress */
+/* Project/Goal Statuses */
+.status-indicator.status-planning { background-color: #d3d3d3; }
+.status-indicator.status-active { background-color: #add8e6; }
+.status-indicator.status-on_hold { background-color: #ffc107; }
+.status-indicator.status-archived { background-color: #6c757d; }
+.status-indicator.status-backlog { background-color: #d3d3d3; }
+.status-indicator.status-todo { background-color: #eee; }
+.status-indicator.status-done { background-color: #90ee90; }
+.status-indicator.status-blocked { background-color: #ffcccb; }
+
+
+/* Styles for Agent Detail Panel */
+.agent-detail-panel {
+    background-color: #e9ecef; /* Slightly different background */
+    border: 1px solid #ccc;
+}
+#agent-detail-content {
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+#agent-detail-content strong {
+    display: inline-block;
+    min-width: 100px; /* Align labels */
+}
+#agent-detail-content button { /* Style action buttons */
+     margin-top: 10px;
+     margin-right: 5px;
+     padding: 3px 8px;
+     font-size: 0.9em;
 }

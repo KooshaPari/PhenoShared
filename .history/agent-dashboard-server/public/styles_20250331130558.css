@@ -1,0 +1,224 @@
+body {
+    font-family: sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+h1, h2 {
+    color: #0056b3;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* Allow panels to wrap on smaller screens */
+}
+
+.panel {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    flex: 1; /* Allow panels to grow */
+    min-width: 250px; /* Minimum width before wrapping */
+}
+
+.agents-panel ul, .threads-panel ul {
+    list-style: none;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.agents-panel li, .threads-panel li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.agents-panel li:hover, .threads-panel li:hover {
+    background-color: #e9ecef;
+}
+
+.agents-panel li span {
+    font-size: 0.9em;
+    color: #666;
+    margin-left: 10px;
+}
+
+.agents-panel li .status-online { color: green; }
+.agents-panel li .status-offline { color: grey; }
+.agents-panel li .status-busy { color: orange; }
+.agents-panel li .status-idle { color: blue; }
+
+/* Styles for the status indicator dot */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle; /* Align with text */
+}
+.status-indicator.status-online { background-color: #28a745; } /* Green */
+.status-indicator.status-offline { background-color: #6c757d; } /* Grey */
+.status-indicator.status-busy { background-color: #ffc107; } /* Yellow */
+.status-indicator.status-idle { background-color: #17a2b8; } /* Teal */
+
+.agent-details {
+    font-size: 0.85em;
+    color: #555;
+    margin-left: 18px; /* Indent details under the indicator */
+    margin-top: 4px;
+}
+.agent-details small {
+    display: block; /* Each detail on a new line */
+    line-height: 1.4;
+}
+
+.agents-panel li { /* Add margin between agent items */
+    margin-bottom: 10px;
+    cursor: pointer; /* Make agent items clickable */
+}
+.agents-panel li:hover {
+     background-color: #e9ecef; /* Keep hover effect */
+}
+
+.threads-panel li button { /* Style thread action buttons */
+    background-color: #eee;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-left: 2px; /* Add slight space between buttons */
+}
+.threads-panel li button:hover {
+    background-color: #ddd;
+}
+
+
+.messages-panel {
+    flex: 2; /* Make messages panel wider */
+    min-width: 350px;
+}
+
+#message-view {
+    height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+.message {
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 4px;
+    background-color: #e7f3ff;
+}
+
+.message .sender {
+    font-weight: bold;
+    color: #0056b3;
+    margin-right: 5px;
+}
+
+.message .timestamp {
+    font-size: 0.8em;
+    color: #888;
+    margin-left: 10px;
+}
+
+.broadcast-panel textarea {
+    width: calc(100% - 22px); /* Adjust for padding/border */
+    height: 60px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.broadcast-panel button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.broadcast-panel button:hover {
+    background-color: #0056b3;
+}
+
+#broadcast-status {
+    margin-top: 10px;
+    font-size: 0.9em;
+    line-height: 1.5; /* Improve readability */
+}
+
+#broadcast-status pre { /* Style the command block */
+    white-space: pre-wrap; 
+    word-break: break-all; 
+    background-color: #f0f0f0; /* Slightly darker background */
+    border: 1px solid #ddd;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 4px;
+    font-family: monospace; /* Use monospace font */
+}
+
+#broadcast-status button { /* Style the copy button */
+     margin-left: 10px;
+     padding: 2px 5px;
+     font-size: 0.8em;
+     vertical-align: top; /* Align with top of pre block */
+}
+
+/* Styles for Workflow Panel */
+.workflows-panel ul {
+    list-style: none;
+    padding: 0;
+    max-height: 300px; /* Same as others */
+    overflow-y: auto;
+}
+.workflows-panel li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    display: flex; /* Use flex for button alignment */
+    justify-content: space-between;
+    align-items: center;
+}
+.workflows-panel li span { /* Workflow name/details */
+    flex-grow: 1;
+    margin-right: 10px;
+}
+.workflows-panel li button { /* Execute button */
+    padding: 2px 6px;
+    font-size: 0.8em;
+    cursor: pointer;
+}
+
+/* Styles for Agent Detail Panel */
+.agent-detail-panel {
+    background-color: #e9ecef; /* Slightly different background */
+    border: 1px solid #ccc;
+}
+#agent-detail-content {
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+#agent-detail-content strong {
+    display: inline-block;
+    min-width: 100px; /* Align labels */
+}
+#agent-detail-content button { /* Style action buttons */
+     margin-top: 10px;
+     margin-right: 5px;
+     padding: 3px 8px;
+     font-size: 0.9em;
+}

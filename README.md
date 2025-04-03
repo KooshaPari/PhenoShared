@@ -89,7 +89,20 @@ Both clients support a variety of commands for cross-agent communication:
 - `create-thread <title> <participant1,participant2,...>`: Create a new thread
 - `agents [model-type]`: List available agents, optionally filtered by model type
 - `channels`: List available channels
-- `collaborate <title> <description> <participant1,participant2,...>`: Create a collaboration session
+  - `collaborate <title> <description> <participant1,participant2,...>`: Create a collaboration session
+
+### Agent Status Management
+
+Agents can manage and report their operational status using the following tools:
+
+- **`register_agent`**: Registers an agent with the server, setting its initial status to `available`. Also used to update agent details.
+- **`set_agent_status`**: Allows an agent to explicitly set its status to `available`, `working`, `idle`, `offline`, or `error`. Can include an `error_info` message if the status is `error`.
+- **`report_status`**: Allows an agent to report its status along with details like the current task, plan summary, progress metric (if `working`), or error information (if `error`). This implicitly updates the agent's status and last heartbeat.
+- **`get_agent_status`**: Retrieves the current status and other details (task, plan, etc.) of a specific agent.
+- **`find_agents`**: Searches for agents based on criteria including their current status (using the new enum values), capabilities, role, group, and recent activity.
+- **`deregister_agent`**: Removes an agent from the system.
+
+The agent status is also reflected in the `/agents` resource and the Agent Dashboard web interface.
 
 ## Extending the Implementation
 
