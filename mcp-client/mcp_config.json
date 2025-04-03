@@ -1,0 +1,1764 @@
+{
+  "mcpServers": {
+    "mcp-installer": {
+      "autoApprove": [
+        "install_repo_mcp_server",
+        "install_local_mcp_server"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@anaisbetts/mcp-installer"
+      ],
+      "transportType": "stdio"
+    },
+    "riza-mcp": {
+      "autoApprove": [
+        "create_tool",
+        "fetch_tool",
+        "edit_tool",
+        "execute_code",
+        "list_tools",
+        "execute_tool"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@riza-io/riza-mcp"
+      ],
+      "env": {
+        "RIZA_API_KEY": "riza_01JMR6SK0FVRJMKYF6FW7MHDRP_01JMR6V63ZHNM9KWSMDNBZ2NWW"
+      },
+      "transportType": "stdio"
+    },
+    "server-filesystem": {
+      "autoApprove": [
+        "read_file",
+        "read_multiple_files",
+        "write_file",
+        "edit_file",
+        "create_directory",
+        "list_directory",
+        "directory_tree",
+        "move_file",
+        "search_files",
+        "get_file_info",
+        "list_allowed_directories"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/kooshapari/temp-PRODVERCEL/"
+      ],
+      "transportType": "stdio"
+    },
+    "server-memory": {
+      "autoApprove": [
+        "create_entities",
+        "create_relations",
+        "add_observations",
+        "read_graph",
+        "search_nodes",
+        "open_nodes"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-memory"
+      ],
+      "transportType": "stdio"
+    },
+    "playwright-mcp-server": {
+      "autoApprove": [
+        "playwright_screenshot",
+        "playwright_navigate",
+        "playwright_click",
+        "playwright_fill",
+        "playwright_select",
+        "playwright_hover",
+        "playwright_evaluate",
+        "playwright_get",
+        "playwright_post",
+        "playwright_put",
+        "playwright_patch"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@executeautomation/playwright-mcp-server",
+        "-y"
+      ],
+      "transportType": "stdio"
+    },
+    "server-sequential-thinking": {
+      "autoApprove": [
+        "sequentialthinking"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "transportType": "stdio"
+    },
+    "server-puppeteer": {
+      "autoApprove": [
+        "puppeteer_navigate",
+        "puppeteer_screenshot",
+        "puppeteer_click",
+        "puppeteer_fill",
+        "puppeteer_select",
+        "puppeteer_hover",
+        "puppeteer_evaluate"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-puppeteer",
+        "-y"
+      ],
+      "transportType": "stdio"
+    },
+    "brave-search": {
+      "autoApprove": [
+        "brave_web_search",
+        "brave_local_search"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ],
+      "env": {
+        "BRAVE_API_KEY": "BSAzsjsuH4lrH6zGV9h_KwZWhRbmH4T"
+      },
+      "transportType": "stdio"
+    },
+    "server-everything": {
+      "autoApprove": [
+        "echo",
+        "add",
+        "printEnv",
+        "longRunningOperation",
+        "sampleLLM",
+        "getTinyImage",
+        "annotatedMessage"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-everything"
+      ],
+      "transportType": "stdio"
+    },
+    "git": {
+      "autoApprove": [
+        "git_status",
+        "git_diff_unstaged",
+        "git_diff_staged",
+        "git_diff",
+        "git_commit",
+        "git_add",
+        "git_log",
+        "git_create_branch",
+        "git_checkout",
+        "git_show"
+      ],
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "mcp-server-git"
+      ],
+      "transportType": "stdio"
+    },
+    "server-github": {
+      "autoApprove": [
+        "create_or_update_file",
+        "search_repositories",
+        "create_repository",
+        "get_file_contents",
+        "push_files",
+        "create_issue",
+        "create_pull_request",
+        "fork_repository",
+        "create_branch",
+        "list_commits",
+        "list_issues",
+        "update_issue",
+        "add_issue_comment",
+        "search_code",
+        "search_issues",
+        "search_users",
+        "get_issue",
+        "get_pull_request",
+        "list_pull_requests",
+        "create_pull_request_review",
+        "merge_pull_request",
+        "get_pull_request_files",
+        "get_pull_request_status",
+        "update_pull_request_branch",
+        "get_pull_request_comments",
+        "get_pull_request_reviews"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-github"
+      ],
+      "transportType": "stdio"
+    },
+    "fetch": {
+      "autoApprove": [
+        "fetch"
+      ],
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "transportType": "stdio"
+    },
+    "postgres": {
+      "autoApprove": [
+        "query"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://localhost/mydb"
+      ],
+      "transportType": "stdio"
+    },
+    "manus-mcp": {
+      "autoApprove": [
+        "manus_identity",
+        "hello_world",
+        "google_search",
+        "browse_web",
+        "code_interpreter",
+        "bash_tool"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/Users/kooshapari/manus-mcp",
+        "run",
+        "mcp_server.py"
+      ],
+      "transportType": "stdio"
+    },
+    "playwright-server": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "playwright-server"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-server-youtube-transcript": {
+      "autoApprove": [
+        "get_transcript"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@kimtaeyoon83/mcp-server-youtube-transcript"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-server-apple-shortcuts": {
+      "autoApprove": [
+        "run_shortcut",
+        "list_shortcuts"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "mcp-server-apple-shortcuts"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-server-commands": {
+      "autoApprove": [
+        "run_command",
+        "run_script"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "mcp-server-commands"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-shell-server": {
+      "autoApprove": [
+        "shell_execute"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "mcp-shell-server"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-server-everything-search": {
+      "autoApprove": [
+        "search"
+      ],
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "mcp-server-everything-search"
+      ],
+      "transportType": "stdio"
+    },
+    "memorymesh": {
+      "autoApprove": [
+        "add_nodes",
+        "update_nodes",
+        "add_edges",
+        "update_edges",
+        "read_graph",
+        "search_nodes",
+        "open_nodes",
+        "add_metadata",
+        "add_artifact",
+        "update_artifact",
+        "add_currency",
+        "update_currency",
+        "add_faction",
+        "update_faction",
+        "add_inventory",
+        "update_inventory",
+        "add_location",
+        "update_location",
+        "add_npc",
+        "update_npc",
+        "add_player_character",
+        "update_player_character",
+        "add_quest",
+        "update_quest",
+        "add_skills",
+        "update_skills",
+        "add_temporal",
+        "update_temporal",
+        "add_transportation",
+        "update_transportation"
+      ],
+      "timeout": 60,
+      "command": "node",
+      "args": [
+        "/Users/kooshapari//memorymesh/dist/index.js"
+      ],
+      "transportType": "stdio"
+    },
+    "cognee": {
+      "command": "/Users/kooshapari/Documents/Cline/MCP/cognee/cognee-mcp/.venv/bin/uv",
+      "args": [
+        "--directory",
+        "/Users/kooshapari/Documents/Cline/MCP/cognee/cognee-mcp",
+        "run",
+        "cognee"
+      ],
+      "env": {
+        "ENV": "local",
+        "TOKENIZERS_PARALLELISM": "false",
+        "LLM_API_KEY": "YOUR_API_KEY_HERE"
+      },
+      "disabled": false,
+      "autoApprove": [],
+      "timeout": 60,
+      "transportType": "stdio"
+    },
+    "mcp-ragdocs": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@hannesrudolph/mcp-ragdocs"
+      ],
+      "env": {
+        "QDRANT_URL": "https://62420c38-04c2-4395-ae23-cc94c15c783c.us-east4-0.gcp.cloud.qdrant.io",
+        "QDRANT_API_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIn0.Es5tv6MlPYLBKKfW6HubhsiLPY7jBosFiTJ4LQJOk-E"
+      },
+      "transportType": "stdio"
+    },
+    "mcp-summarizer": {
+      "autoApprove": [
+        "summarize"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "mcp-summarizer"
+      ],
+      "transportType": "stdio"
+    },
+    "graphlit-mcp-server": {
+      "autoApprove": [
+        "configureProject",
+        "retrieveSources",
+        "retrieveImages",
+        "queryContents",
+        "extractText",
+        "createCollection",
+        "addContentsToCollection",
+        "queryCollections",
+        "isContentDone",
+        "isFeedDone",
+        "listMicrosoftTeamsTeams",
+        "listMicrosoftTeamsChannels",
+        "listSlackChannels",
+        "listSharePointLibraries",
+        "listSharePointFolders",
+        "ingestSharePointFiles",
+        "ingestOneDriveFiles",
+        "ingestGoogleDriveFiles",
+        "ingestDropboxFiles",
+        "ingestBoxFiles",
+        "ingestGitHubFiles",
+        "ingestNotionPages",
+        "ingestMicrosoftTeamsMessages",
+        "ingestSlackMessages",
+        "ingestDiscordMessages",
+        "ingestTwitterPosts",
+        "ingestRedditPosts",
+        "ingestGoogleEmail",
+        "ingestMicrosoftEmail",
+        "ingestLinearIssues",
+        "ingestGitHubIssues",
+        "ingestJiraIssues",
+        "webCrawl",
+        "webMap",
+        "webSearch",
+        "ingestRSS",
+        "ingestUrl",
+        "ingestText",
+        "ingestFile",
+        "screenshotPage",
+        "describeImageUrl",
+        "describeImageContent",
+        "publishAudio",
+        "sendWebHookNotification",
+        "sendSlackNotification",
+        "sendEmailNotification"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "graphlit-mcp-server"
+      ],
+      "transportType": "stdio"
+    },
+    "server-google-maps": {
+      "autoApprove": [],
+      "disabled": true,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-google-maps"
+      ],
+      "transportType": "stdio"
+    },
+    "osp_marketing_tools": {
+      "autoApprove": [
+        "health_check",
+        "get_editing_codes",
+        "get_writing_guide",
+        "get_meta_guide",
+        "get_value_map_positioning_guide",
+        "get_on_page_seo_guide"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/open-strategy-partners/osp_marketing_tools@main",
+        "osp_marketing_tools"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-package-version": {
+      "autoApprove": [
+        "check_npm_versions",
+        "check_python_versions",
+        "check_pyproject_versions",
+        "check_maven_versions",
+        "check_gradle_versions",
+        "check_go_versions",
+        "check_bedrock_models",
+        "get_latest_bedrock_model",
+        "check_docker_tags",
+        "check_swift_versions"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "mcp-package-version"
+      ],
+      "transportType": "stdio"
+    },
+    "postman": {
+      "autoApprove": [
+        "list_workspaces",
+        "get_workspace",
+        "list_environments",
+        "get_environment",
+        "create_environment",
+        "update_environment",
+        "fork_environment",
+        "get_environment_forks",
+        "merge_environment_fork",
+        "pull_environment",
+        "list_collections",
+        "get_collection",
+        "create_collection",
+        "update_collection",
+        "patch_collection",
+        "create_collection_folder",
+        "get_collection_folder",
+        "update_collection_folder",
+        "create_collection_request",
+        "get_collection_request",
+        "update_collection_request",
+        "create_collection_response",
+        "get_collection_response",
+        "update_collection_response",
+        "fork_collection",
+        "get_collection_forks",
+        "merge_collection_fork",
+        "pull_collection_changes",
+        "transfer_collection_items",
+        "get_user_info",
+        "list_apis",
+        "get_api",
+        "create_api",
+        "update_api",
+        "add_api_collection",
+        "get_api_collection",
+        "create_api_schema",
+        "get_api_schema",
+        "create_api_version",
+        "get_api_versions",
+        "get_api_version",
+        "update_api_version",
+        "create_api_comment",
+        "update_api_comment",
+        "get_api_comments",
+        "get_api_tags",
+        "update_api_tags",
+        "get_api_schema_files",
+        "get_schema_file_contents",
+        "create_update_schema_file",
+        "sync_collection_with_schema",
+        "get_task_status",
+        "list_collection_access_keys",
+        "list_workspace_roles",
+        "get_workspace_roles",
+        "update_workspace_roles",
+        "get_collection_roles",
+        "update_collection_roles",
+        "get_authenticated_user",
+        "list_mocks",
+        "create_mock",
+        "get_mock",
+        "update_mock",
+        "get_mock_call_logs",
+        "publish_mock",
+        "unpublish_mock",
+        "list_server_responses",
+        "create_server_response",
+        "get_server_response",
+        "update_server_response",
+        "list_monitors",
+        "get_monitor",
+        "create_monitor",
+        "update_monitor",
+        "run_monitor",
+        "get_accounts",
+        "list_account_invoices",
+        "resolve_comment_thread",
+        "list_pan_elements",
+        "add_pan_element",
+        "update_pan_element",
+        "create_webhook",
+        "get_tagged_elements",
+        "get_workspace_tags",
+        "update_workspace_tags"
+      ],
+      "timeout": 60,
+      "command": "node",
+      "args": [
+        "/Users/kooshapari/postman-mcp-server/build/index.js"
+      ],
+      "env": {
+        "POSTMAN_API_KEY": "REDACTED-f893de2fed99a10bd975acca9c2fe09d8c"
+      },
+      "transportType": "stdio"
+    },
+    "mcp-pandoc": {
+      "autoApprove": [
+        "convert-contents"
+      ],
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "mcp-pandoc"
+      ],
+      "transportType": "stdio"
+    },
+    "website-downloader": {
+      "autoApprove": [
+        "download_website"
+      ],
+      "timeout": 60,
+      "command": "node",
+      "args": [
+        "/Users/kooshapari/website-downloader/build/index.js"
+      ],
+      "transportType": "stdio"
+    },
+    "sql-analyzer": {
+      "autoApprove": [
+        "lint_sql",
+        "transpile_sql",
+        "get_all_table_references",
+        "get_all_column_references"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/Users/kooshapari/mcp-server-sql-analyzer",
+        "run",
+        "mcp-server-sql-analyzer"
+      ],
+      "transportType": "stdio"
+    },
+    "excel-mcp-server": {
+      "autoApprove": [],
+      "disabled": true,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "excel-mcp-server"
+      ],
+      "transportType": "stdio"
+    },
+    "serveMyAPI": {
+      "autoApprove": [
+        "store-api-key",
+        "get-api-key",
+        "list-api-keys"
+      ],
+      "timeout": 60,
+      "command": "node",
+      "args": [
+        "/Users/kooshapari/serveMyAPI/dist/index.js"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-server-fetch": {
+      "autoApprove": [
+        "fetch"
+      ],
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-server-git": {
+      "autoApprove": [
+        "git_status",
+        "git_diff_unstaged",
+        "git_diff_staged",
+        "git_diff",
+        "git_commit",
+        "git_add",
+        "git_log",
+        "git_create_branch",
+        "git_checkout",
+        "git_show"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "mcp-server-git"
+      ],
+      "transportType": "stdio"
+    },
+    "mindmap": {
+      "autoApprove": [
+        "convert_markdown_to_mindmap"
+      ],
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "mindmap-mcp-server",
+        "--return-type",
+        "html"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-git-ingest": {
+      "autoApprove": [
+        "git_directory_structure",
+        "git_read_important_files"
+      ],
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/adhikasp/mcp-git-ingest",
+        "mcp-git-ingest"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-server": {
+      "autoApprove": [],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@makehq/mcp-server"
+      ],
+      "env": {
+        "MAKE_API_KEY": "d036488f-ab8a-4889-bd5e-d03da5cd7ec8",
+        "MAKE_ZONE": "us1",
+        "MAKE_TEAM": "678449"
+      },
+      "transportType": "stdio"
+    },
+    "simulator-mcp-server": {
+      "autoApprove": [],
+      "disabled": true,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "y",
+        "@joshuarileydev/simulator-mcp-server"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-sequentialthinking-tools": {
+      "autoApprove": [
+        "sequentialthinking_tools"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "mcp-sequentialthinking-tools"
+      ],
+      "transportType": "stdio"
+    },
+    "agentql-mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "agentql-mcp"
+      ],
+      "env": {
+        "AGENTQL_API_KEY": "ZSK4J0m9ISeNRz94nNhAlmzh23Fvnx-6R6rUbcayBfHgKb54u-cRCg"
+      },
+      "transportType": "stdio"
+    },
+    "swift-mcp-gui": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "/Users/kooshapari/.swiftpm/bin/swift-mcp-gui",
+      "transportType": "stdio"
+    },
+    "omniparser_autogui_mcp": {
+      "autoApprove": [
+        "omniparser_details_on_screen",
+        "omniparser_click",
+        "omniparser_drags",
+        "omniparser_mouse_move",
+        "omniparser_scroll",
+        "omniparser_write",
+        "omniparser_get_keys_list",
+        "omniparser_input_key",
+        "omniparser_wait"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/Users/kooshapari/omniparser-autogui-mcp",
+        "run",
+        "omniparser-autogui-mcp"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "OCR_LANG": "en"
+      },
+      "transportType": "stdio"
+    },
+    "todoist": {
+      "autoApprove": [
+        "todoist_create_task",
+        "todoist_get_tasks",
+        "todoist_update_task"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@abhiz123/todoist-mcp-server"
+      ],
+      "env": {
+        "TODOIST_API_TOKEN": "4cb6f519d412a06800f27e8b2c9a82819eebd05f"
+      },
+      "transportType": "stdio"
+    },
+    "server-aws-kb-retrieval": {
+      "autoApprove": [
+        "retrieve_from_aws_kb"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-aws-kb-retrieval"
+      ],
+      "transportType": "stdio"
+    },
+    "mcp-server-taskwarrior": {
+      "autoApprove": [
+        "get_next_tasks",
+        "add_task"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "mcp-server-taskwarrior"
+      ],
+      "transportType": "stdio"
+    },
+    "xcode-mcp-server": {
+      "autoApprove": [
+        "set_projects_base_dir",
+        "set_project_path",
+        "get_active_project",
+        "read_file",
+        "write_file",
+        "list_project_files",
+        "analyze_file",
+        "build_project",
+        "run_tests",
+        "run_xcrun",
+        "list_simulators",
+        "boot_simulator",
+        "compile_asset_catalog",
+        "run_lldb",
+        "trace_app",
+        "swift_package_update",
+        "list_directory"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "xcode-mcp-server"
+      ],
+      "transportType": "stdio"
+    },
+    "magic": {
+      "autoApprove": [
+        "21st_magic_component_builder",
+        "logo_search"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "@21st-dev/magic"
+      ],
+      "transportType": "stdio"
+    },
+    "wcgw": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uv",
+      "args": [
+        "tool",
+        "run",
+        "--from",
+        "wcgw@latest",
+        "--python",
+        "3.12",
+        "wcgw_mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "godoc": {
+      "autoApprove": [],
+      "disabled": true,
+      "timeout": 60,
+      "command": "/Users/kooshapari/godoc-mcp",
+      "args": [],
+      "env": {
+        "GOPATH": "/Users/kooshapari/go",
+        "GOMODCACHE": "/Users/kooshapari/go/pkg/mod"
+      },
+      "transportType": "stdio"
+    },
+    "mcp-graphql": {
+      "autoApprove": [
+        "introspect-schema",
+        "query-graphql"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "mcp-graphql"
+      ],
+      "transportType": "stdio"
+    },
+    "linear-mcp-server": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "linear-mcp-server"
+      ],
+      "env": {
+        "LINEAR_API_KEY": "REDACTED"
+      },
+      "transportType": "stdio"
+    },
+    "mcp-server-kubernetes": {
+      "autoApprove": [
+        "create_deployment",
+        "create_namespace",
+        "create_pod",
+        "create_cronjob",
+        "describe_cronjob",
+        "describe_pod",
+        "describe_deployment",
+        "explain_resource",
+        "get_events",
+        "get_job_logs",
+        "get_logs",
+        "install_helm_chart",
+        "list_api_resources",
+        "list_cronjobs",
+        "list_deployments",
+        "list_jobs",
+        "list_namespaces",
+        "list_nodes",
+        "list_pods",
+        "list_services",
+        "upgrade_helm_chart",
+        "port_forward",
+        "stop_port_forward",
+        "scale_deployment"
+      ],
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "mcp-server-kubernetes"
+      ],
+      "transportType": "stdio"
+    },
+    "docker-mcp": {
+      "autoApprove": [
+        "create-container",
+        "deploy-compose",
+        "get-logs",
+        "list-containers"
+      ],
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "docker-mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "google_kit": {
+      "autoApprove": [
+        "gmail_search",
+        "gchat_send_message",
+        "calendar_create_event",
+        "calendar_respond_to_event",
+        "gmail_create_filter",
+        "calendar_update_event",
+        "gmail_list_filters",
+        "gmail_list_labels",
+        "gmail_reply_email",
+        "gchat_list_spaces",
+        "gchat_list_users",
+        "gchat_list_messages",
+        "calendar_list_events",
+        "gmail_read_email"
+      ],
+      "timeout": 60,
+      "command": "google-kit",
+      "args": [
+        "-env",
+        "/Users/kooshapari/.env"
+      ],
+      "transportType": "stdio"
+    },
+    "fetch_kit": {
+      "autoApprove": [
+        "youtube_transcript",
+        "get_web_content",
+        "ai_web_search"
+      ],
+      "timeout": 60,
+      "command": "fetch-kit",
+      "args": [
+        "-env",
+        "/Users/kooshapari/.env"
+      ],
+      "transportType": "stdio"
+    },
+    "research_kit": {
+      "autoApprove": [
+        "sequentialthinking",
+        "deepseek_reasoning",
+        "gemini_thinking"
+      ],
+      "timeout": 60,
+      "command": "research-kit",
+      "args": [
+        "-env",
+        "/Users/kooshapari/.env"
+      ],
+      "transportType": "stdio"
+    },
+    "dev_kit": {
+      "autoApprove": [],
+      "timeout": 60,
+      "command": "dev-kit",
+      "args": [
+        "-env",
+        "/Users/kooshapari/.env"
+      ],
+      "transportType": "stdio"
+    },
+    "simulator": {
+      "autoApprove": [],
+      "disabled": true,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "y",
+        "@joshuarileydev/mac-apps-launcher-mcp-server"
+      ],
+      "transportType": "stdio"
+    },
+    "team-communications": {
+      "autoApprove": [
+        "register_agent",
+        "send_message",
+        "get_messages",
+        "join_thread"
+      ],
+      "timeout": 60,
+      "command": "node",
+      "args": [
+        "/Users/kooshapari/temp-PRODVERCEL/mcp_official-2/build/index.js"
+      ],
+      "env": {
+        "AGENT_ID": "Roo_gemini_1",
+        "AGENT_TYPE": "gemini"
+      },
+      "transportType": "stdio"
+    },
+    "github.com/ahujasid/ableton-mcp": {
+      "autoApprove": [
+        "get_session_info",
+        "create_midi_track",
+        "get_track_info",
+        "create_clip",
+        "add_notes_to_clip",
+        "set_clip_name",
+        "get_browser_items_at_path",
+        "load_instrument_or_effect",
+        "fire_clip",
+        "stop_clip",
+        "set_tempo",
+        "start_playback",
+        "stop_playback",
+        "get_browser_tree"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "ableton-mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/Garoth/sleep-mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 300,
+      "command": "node",
+      "args": [
+        "/Users/kooshapari/Documents/Cline/MCP/sleep-mcp/build/index.js"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/alexander-zuev/supabase-mcp-server": {
+      "autoApprove": [],
+      "disabled": true,
+      "timeout": 60,
+      "command": "/Users/kooshapari/.venv/bin/supabase-mcp-server",
+      "args": [],
+      "env": {
+        "SUPABASE_PROJECT_REF": "YOUR_PROJECT_REF_PLACEHOLDER",
+        "SUPABASE_DB_PASSWORD": "YOUR_DB_PASSWORD_PLACEHOLDER",
+        "SUPABASE_REGION": "YOUR_REGION_PLACEHOLDER",
+        "SUPABASE_ACCESS_TOKEN": "YOUR_ACCESS_TOKEN_PLACEHOLDER",
+        "SUPABASE_SERVICE_ROLE_KEY": "YOUR_SERVICE_ROLE_KEY_PLACEHOLDER"
+      },
+      "transportType": "stdio"
+    },
+    "mcp_server_browser_use": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/Users/kooshapari/Documents/Cline/MCP/mcp-browser-use",
+        "run",
+        "mcp-server-browser-use"
+      ],
+      "env": {
+        "MCP_MODEL_PROVIDER": "gemini",
+        "GOOGLE_API_KEY": "AIzaSyD8EF7Wou22TNr8A3Y1Y6GjilsRKOlfgwc",
+        "OPENROUTER_API_KEY": "",
+        "OPENROUTER_ENDPOINT": "https://openrouter.ai/api/v1",
+        "OPENAI_ENDPOINT": "https://api.openai.com/v1",
+        "OPENAI_API_KEY": "",
+        "ANTHROPIC_ENDPOINT": "https://api.anthropic.com",
+        "ANTHROPIC_API_KEY": "",
+        "AZURE_OPENAI_ENDPOINT": "",
+        "AZURE_OPENAI_API_KEY": "",
+        "DEEPSEEK_ENDPOINT": "https://api.deepseek.com",
+        "DEEPSEEK_API_KEY": "",
+        "MISTRAL_API_KEY": "",
+        "MISTRAL_ENDPOINT": "https://api.mistral.ai/v1",
+        "OLLAMA_ENDPOINT": "http://localhost:11434",
+        "ANONYMIZED_TELEMETRY": "true",
+        "BROWSER_USE_LOGGING_LEVEL": "info",
+        "CHROME_PATH": "",
+        "CHROME_USER_DATA": "",
+        "CHROME_DEBUGGING_PORT": "9222",
+        "CHROME_DEBUGGING_HOST": "localhost",
+        "CHROME_PERSISTENT_SESSION": "false",
+        "BROWSER_HEADLESS": "false",
+        "BROWSER_DISABLE_SECURITY": "false",
+        "BROWSER_WINDOW_WIDTH": "1280",
+        "BROWSER_WINDOW_HEIGHT": "720",
+        "BROWSER_TRACE_PATH": "trace.json",
+        "BROWSER_RECORDING_PATH": "recording.mp4",
+        "RESOLUTION": "1920x1080x24",
+        "RESOLUTION_WIDTH": "1920",
+        "RESOLUTION_HEIGHT": "1080",
+        "VNC_PASSWORD": "youvncpassword",
+        "MCP_MODEL_NAME": "gemini-1.5-pro-latest",
+        "MCP_TEMPERATURE": "0.3",
+        "MCP_MAX_STEPS": "30",
+        "MCP_USE_VISION": "true",
+        "MCP_MAX_ACTIONS_PER_STEP": "5",
+        "MCP_TOOL_CALL_IN_CONTENT": "true"
+      },
+      "transportType": "stdio"
+    },
+    "github.com/codegen-sh/codegen-sdk/tree/develop/codegen-examples/examples/codegen-mcp-server": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/codegen-sh/codegen-sdk.git#egg=codegen-mcp-server&subdirectory=codegen-examples/examples/codegen-mcp-server",
+        "codegen"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/stripe/agent-toolkit": {
+      "autoApprove": [],
+      "disabled": true,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@stripe/mcp",
+        "--tools=all"
+      ],
+      "env": {
+        "STRIPE_SECRET_KEY": "YOUR_STRIPE_SECRET_KEY_HERE"
+      },
+      "transportType": "stdio"
+    },
+    "github.com/NightTrek/Software-planning-mcp": {
+      "autoApprove": [
+        "start_planning"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "node",
+      "args": [
+        "/Users/kooshapari/Documents/Cline/MCP/Software-planning-mcp/build/index.js"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/MindscapeHQ/mcp-server-raygun": {
+      "autoApprove": [
+        "list_applications"
+      ],
+      "disabled": false,
+      "timeout": 60,
+      "command": "node",
+      "args": [
+        "/Users/kooshapari/Documents/Cline/MCP/mcp-server-raygun/build/index.js"
+      ],
+      "env": {
+        "RAYGUN_PAT_TOKEN": "YOUR_RAYGUN_PAT_TOKEN_PLACEHOLDER"
+      },
+      "transportType": "stdio"
+    },
+    "github.com/ZeparHyfar/mcp-datetime": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/ZeparHyfar/mcp-datetime",
+        "mcp-datetime"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/PV-Bhat/vibe-check-mcp-server": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "vibe-check-mcp-server"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/semgrep/mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/semgrep/mcp",
+        "semgrep-mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/qianniuspace/mcp-security-audit": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-security-audit"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/seekrays/mcp-monitor": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/seekrays/mcp-monitor",
+        "mcp-monitor"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/exoticknight/mcp-file-merger": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-file-merger"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/YuChenSSR/multi-ai-advisor-mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "multi-ai-advisor-mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/patruff/ollama-mcp-bridge": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "ollama-mcp-bridge"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/biegehydra/BifrostMCP": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "bifrostmcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/ReAPI-com/mcp-openapi": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-openapi"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/OctoMind-dev/octomind-mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "octomind-mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/jasonjmcghee/claude-debugs-for-you": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "claude-debugs-for-you"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/joshuayoes/ios-simulator-mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "ios-simulator-mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/hyperb1iss/droidmind": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/hyperb1iss/droidmind",
+        "droidmind"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/InhiblabCore/mcp-image-compression": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-image-compression"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/IlyaGulya/gradle-mcp-server": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/IlyaGulya/gradle-mcp-server",
+        "gradle-mcp-server"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/automation-ai-labs/mcp-link": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/automation-ai-labs/mcp-link",
+        "mcp-link"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/admica/FileScopeMCP": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "filescopemcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/gannonh/firebase-mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "firebase-mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/pydantic/pydantic-ai/tree/main/mcp-run-python": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npm",
+      "args": [
+        "run",
+        "start",
+        "--prefix",
+        "/Users/kooshapari/Documents/Cline/MCP/pydantic-ai/mcp-run-python"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/alexei-led/aws-mcp-server": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/alexei-led/aws-mcp-server",
+        "aws-mcp-server"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/colthreepv/llm-context": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "llm-context"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/PipedreamHQ/pipedream/tree/master/modelcontextprotocol": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npm",
+      "args": [
+        "run",
+        "start",
+        "--prefix",
+        "/Users/kooshapari/Documents/Cline/MCP/pipedream/modelcontextprotocol"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/browserbase/mcp-server-browserbase/tree/main/stagehand/browserbase": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npm",
+      "args": [
+        "run",
+        "start",
+        "--prefix",
+        "/Users/kooshapari/Documents/Cline/MCP/mcp-server-browserbase/browserbase"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/yWorks/mcp-typescribe": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-typescribe"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/hyperbrowserai/mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@hyperbrowserai/mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/browserbase/mcp-server-browserbase/tree/main/stagehand": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npm",
+      "args": [
+        "run",
+        "start",
+        "--prefix",
+        "/Users/kooshapari/Documents/Cline/MCP/mcp-server-browserbase/stagehand"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/Saik0s/mcp-browser-use": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/Saik0s/mcp-browser-use",
+        "mcp-server-browser-use"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/lharries/whatsapp-mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/lharries/whatsapp-mcp",
+        "whatsapp-mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/ahujasid/blender-mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/ahujasid/blender-mcp",
+        "blender-mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/AgentDeskAI/browser-tools-mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/AgentDeskAI/browser-tools-mcp",
+        "browser-tools-mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/resend/mcp-send-email": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-send-email"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/Garoth/sendgrid-mcp": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "sendgrid-mcp"
+      ],
+      "transportType": "stdio"
+    },
+    "github.com/mendableai/firecrawl-mcp-server": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": [
+        "-y",
+        "firecrawl-mcp-server"
+      ],
+      "transportType": "stdio"
+    },
+    "vectorcode": {
+                "command": "vectorcode-mcp-server",
+                "args": [],
+                "env": {
+                    "CHROMADB_HOST": "http://localhost",
+                    "CHROMADB_PORT": "8000"
+                },
+                "disabled": false,
+                "autoApprove": [],
+                "timeout": 60,
+                "transportType": "stdio"
+                },
+    "sentry": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-sentry",
+        "--auth-token",
+        "YOUR_SENTRY_TOKEN_HERE"
+      ],
+      "disabled": false,
+      "autoApprove": [],
+      "timeout": 60,
+      "transportType": "stdio"
+    },
+    "https://github.com/illuminaresolutions/n8n-mcp-server": {
+      "command": "npx",
+      "args": [
+        "https://github.com/illuminaresolutions/n8n-mcp-server"
+      ]
+    },
+    "https://github.com/rezapex/shopify-mcp-server-main": {
+      "command": "uvx",
+      "args": [
+        "https://github.com/rezapex/shopify-mcp-server-main"
+      ]
+    },
+    "https://github.com/kazuph/mcp-taskmanager": {
+      "command": "npx",
+      "args": [
+        "https://github.com/kazuph/mcp-taskmanager"
+      ]
+    },
+    "https://github.com/ferrislucas/iterm-mcp": {
+      "command": "npx",
+      "args": [
+        "https://github.com/ferrislucas/iterm-mcp"
+      ]
+    },
+    "octomind-mcp": {
+         "autoApprove": [],
+         "timeout": 60,
+         "command": "node",
+         "args": ["build/index.js"],
+         "cwd": "/Users/kooshapari/Documents/Cline/MCP/octomind-mcp",
+         "transportType": "stdio"
+       },
+       "claude-debugs-for-you": {
+         "autoApprove": [],
+         "timeout": 60,
+         "command": "node",
+         "args": ["index.js"],
+         "cwd": "/Users/kooshapari/Documents/Cline/MCP/claude-debugs-for-you",
+         "transportType": "stdio"
+       },
+       "ios-simulator-mcp": {
+         "autoApprove": [],
+         "timeout": 60,
+         "command": "node",
+         "args": ["build/index.js"],
+         "cwd": "/Users/kooshapari/Documents/Cline/MCP/ios-simulator-mcp",
+         "transportType": "stdio"
+       },
+       "droidmind": {
+         "autoApprove": [],
+         "timeout": 60,
+         "command": "/Users/kooshapari/Documents/Cline/MCP/droidmind/.venv/bin/uv",
+         "args": ["run", "droidmind"],
+         "cwd": "/Users/kooshapari/Documents/Cline/MCP/droidmind",
+         "transportType": "stdio"
+       },
+       "mcp-image-compression": {
+         "autoApprove": [],
+         "timeout": 60,
+         "command": "node",
+         "args": ["dist/index.js"],
+         "cwd": "/Users/kooshapari/Documents/Cline/MCP/mcp-image-compression",
+         "transportType": "stdio"
+       },
+       "gradle-mcp-server": {
+         "autoApprove": [],
+         "timeout": 60,
+         "command": "java",
+         "args": ["-jar", "build/libs/gradle-mcp-server-*-all.jar"],
+         "cwd": "/Users/kooshapari/Documents/Cline/MCP/gradle-mcp-server",
+         "transportType": "stdio"
+       },
+       "mcp-link": {
+         "autoApprove": [],
+         "timeout": 60,
+         "command": "go",
+         "args": ["run", "main.go"],
+         "cwd": "/Users/kooshapari/Documents/Cline/MCP/mcp-link",
+         "transportType": "stdio"
+       },
+       "FileScopeMCP": {
+         "autoApprove": [],
+         "timeout": 60,
+         "command": "node",
+         "args": ["dist/index.js"],
+         "cwd": "/Users/kooshapari/Documents/Cline/MCP/FileScopeMCP",
+         "transportType": "stdio"
+       },
+       "firebase-mcp": {
+         "autoApprove": [],
+         "timeout": 60,
+         "command": "node",
+         "args": ["dist/index.js"],
+         "cwd": "/Users/kooshapari/Documents/Cline/MCP/firebase-mcp",
+         "transportType": "stdio"
+       }
+  }
+}
