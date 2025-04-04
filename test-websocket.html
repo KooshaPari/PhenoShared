@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        #log {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            background-color: #f9f9f9;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        input {
+            padding: 8px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <h1>WebSocket Test</h1>
+    
+    <div>
+        <label for="wsUrl">WebSocket URL:</label>
+        <input type="text" id="wsUrl" value="ws://localhost:8080" />
+        <button id="connectBtn">Connect</button>
+        <button id="disconnectBtn" disabled>Disconnect</button>
+    </div>
+    
+    <div style="margin-top: 10px;">
+        <label for="message">Message:</label>
+        <input type="text" id="message" placeholder="Enter message to send" disabled />
+        <button id="sendBtn" disabled>Send</button>
+    </div>
+    
+    <h3>Log:</h3>
+    <div id="log"></div>
+    
+    <script>
+        let socket = null;
+        
+        const connectBtn = document.getElementById('connectBtn');
+        const disconnectBtn = document.getElementById('disconnectBtn');
+        const sendBtn = document.getElementById('sendBtn');
+        const messageInput = document.getElementById('message');
+        const wsUrlInput = document.getElementById('wsUrl');
+        const logDiv = document.getElementById('log');
+        
+        function log(message, isError = false) {
+            const entry = document.createElement('div');
+            entry.textContent = `${new Date().toLocaleTimeString()} - ${message}`;
+            if (isError) {
+                entry.style.color = 'red';
+            }
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        connectBtn.addEventListener('click', () => {
+            const wsUrl = wsUrlInput.value.trim();
+            if (!wsUrl) {
+                log('Please enter a WebSocket URL', true);
+                return;
+            }
+            
+            try {
+                socket = new WebSocket(wsUrl);
+                
+                socket.onopen = () => {
+                    log(`Connected to ${wsUrl}`);
+                    connectBtn.disabled = true;
+                    disconnectBtn.disabled = false;
+                    messageInput.disabled = false;
+                    sendBtn.disabled = false;
+                    
+                    // Send a heartbeat message
+                    const heartbeat = {
+                        type: 'heartbeat',
+                        timestamp: new Date().toISOString()
+                    };
+                    socket.send(JSON.stringify(heartbeat));
+                    log(`Sent heartbeat: ${JSON.stringify(heartbeat)}`);
+                };
+                
+                socket.onmessage = (event) => {
+                    try {
+                        const data = JSON.parse(event.data);
+                        log(`Received: ${JSON.stringify(data)}`);
+                    } catch (e) {
+                        log(`Received (raw): ${event.data}`);
+                    }
+                };
+                
+                socket.onerror = (error) => {
+                    log(`Error: ${error.message || 'Unknown error'}`, true);
+                };
+                
+                socket.onclose = (event) => {
+                    log(`Connection closed. Code: ${event.code}, Reason: ${event.reason || 'No reason provided'}`);
+                    connectBtn.disabled = false;
+                    disconnectBtn.disabled = true;
+                    messageInput.disabled = true;
+                    sendBtn.disabled = true;
+                    socket = null;
+                };
+                
+            } catch (error) {
+                log(`Failed to create WebSocket: ${error.message}`, true);
+            }
+        });
+        
+        disconnectBtn.addEventListener('click', () => {
+            if (socket) {
+                socket.close();
+                log('Disconnecting...');
+            }
+        });
+        
+        sendBtn.addEventListener('click', () => {
+            const message = messageInput.value.trim();
+            if (!message) {
+                log('Please enter a message to send', true);
+                return;
+            }
+            
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                try {
+                    // Try to parse as JSON first
+                    let jsonMessage;
+                    try {
+                        jsonMessage = JSON.parse(message);
+                    } catch (e) {
+                        // Not valid JSON, send as a simple message
+                        jsonMessage = {
+                            type: 'message',
+                            content: message,
+                            timestamp: new Date().toISOString()
+                        };
+                    }
+                    
+                    socket.send(JSON.stringify(jsonMessage));
+                    log(`Sent: ${JSON.stringify(jsonMessage)}`);
+                    messageInput.value = '';
+                } catch (error) {
+                    log(`Failed to send message: ${error.message}`, true);
+                }
+            } else {
+                log('WebSocket is not connected', true);
+            }
+        });
+        
+        // Allow pressing Enter to send a message
+        messageInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                sendBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>

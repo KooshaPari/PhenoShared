@@ -1,0 +1,57 @@
+{
+	"name": "mcp-cross-agent",
+	"version": "1.0.0",
+	"description": "Model Context Protocol server for cross-agent communication between different AI models",
+	"main": "build/index.js",
+	"type": "module",
+	"bin": {
+		"mcp-cross-agent": "build/index.js"
+	},
+	"scripts": {
+		"build": "/opt/homebrew/bin/tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+		"build:macos": "/opt/homebrew/bin/tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+		"build:global": "npx tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+		"start": "node build/index.js",
+		"start:server": "node build/centralServer.js",
+		"start:client": "node build/index.js --mode=client --ws-server=ws://localhost:8080 --auto-identify=true",
+		"start:standalone": "node build/index.js --mode=standalone --auto-identify=true",
+		"dev": "PATH=\"$PATH:/opt/homebrew/bin\" npx tsc -w",
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"prepublishOnly": "npm run build"
+	},
+	"keywords": [
+		"mcp",
+		"model-context-protocol",
+		"llm",
+		"claude",
+		"deepseek",
+		"openai",
+		"gemini",
+		"agent-communication",
+		"cross-agent"
+	],
+	"author": "",
+	"license": "ISC",
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "^1.8.0",
+		"@types/ws": "^8.18.1",
+		"express": "^4.18.2",
+		"ws": "^8.18.1",
+		"zod": "^3.22.4"
+	},
+	"devDependencies": {
+		"@types/express": "^4.17.21",
+		"typescript": "^5.0.0"
+	},
+	"engines": {
+		"node": ">=18.0.0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/yourusername/mcp-cross-agent.git"
+	},
+	"bugs": {
+		"url": "https://github.com/yourusername/mcp-cross-agent/issues"
+	},
+	"homepage": "https://github.com/yourusername/mcp-cross-agent#readme"
+}

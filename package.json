@@ -1,52 +1,77 @@
 {
-  "name": "mcp-cross-agent",
-  "version": "1.0.0",
-  "description": "Model Context Protocol server for cross-agent communication between different AI models",
-  "main": "build/index.js",
-  "type": "module",
-  "bin": {
-    "mcp-cross-agent": "build/index.js"
-  },
-  "scripts": {
-    "build": "/opt/homebrew/bin/tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
-    "build:macos": "/opt/homebrew/bin/tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
-    "build:global": "npx tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
-    "start": "node build/index.js",
-    "dev": "PATH=\"$PATH:/opt/homebrew/bin\" npx tsc -w",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "prepublishOnly": "npm run build"
-  },
-  "keywords": [
-    "mcp",
-    "model-context-protocol",
-    "llm",
-    "claude",
-    "deepseek",
-    "openai",
-    "gemini",
-    "agent-communication",
-    "cross-agent"
-  ],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.8.0",
-    "express": "^4.18.2",
-    "zod": "^3.22.4"
-  },
-  "devDependencies": {
-    "@types/express": "^4.17.21",
-    "typescript": "^5.0.0"
-  },
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/yourusername/mcp-cross-agent.git"
-  },
-  "bugs": {
-    "url": "https://github.com/yourusername/mcp-cross-agent/issues"
-  },
-  "homepage": "https://github.com/yourusername/mcp-cross-agent#readme"
+	"name": "mcp-cross-agent",
+	"version": "1.0.0",
+	"description": "Model Context Protocol server for cross-agent communication between different AI models",
+	"main": "build/index.js",
+	"type": "module",
+	"bin": {
+		"mcp-cross-agent": "build/index.js"
+	},
+	"scripts": {
+		"build": "/opt/homebrew/bin/tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+		"build:macos": "/opt/homebrew/bin/tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+		"build:global": "npx tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+		"start": "node build/index.js",
+		"start:server": "node build/centralServer.js",
+		"start:client": "node build/index.js --mode=client --ws-server=ws://localhost:8080 --auto-identify=true",
+		"start:standalone": "node build/index.js --mode=standalone --auto-identify=true",
+		"dev": "PATH=\"$PATH:/opt/homebrew/bin\" npx tsc -w",
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"prepublishOnly": "npm run build"
+	},
+	"keywords": [
+		"mcp",
+		"model-context-protocol",
+		"llm",
+		"claude",
+		"deepseek",
+		"openai",
+		"gemini",
+		"agent-communication",
+		"cross-agent"
+	],
+	"author": "",
+	"license": "ISC",
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "^1.8.0",
+		"@radix-ui/react-avatar": "^1.1.3",
+		"@radix-ui/react-dropdown-menu": "^2.1.6",
+		"@radix-ui/react-scroll-area": "^1.2.3",
+		"@radix-ui/react-separator": "^1.1.2",
+		"@radix-ui/react-slider": "^1.2.3",
+		"@tailwindcss/vite": "^4.1.2",
+		"@types/ws": "^8.18.1",
+		"aws-cdk-lib": "^2.188.0",
+		"class-variance-authority": "^0.7.1",
+		"clsx": "^2.1.1",
+		"express": "^4.18.2",
+		"lucide-react": "^0.487.0",
+		"tailwind-merge": "^3.1.0",
+		"tailwindcss": "^4.1.2",
+		"tw-animate-css": "^1.2.5",
+		"ws": "^8.18.1",
+		"zod": "^3.22.4"
+	},
+	"devDependencies": {
+		"@react-three/drei": "^10.0.5",
+		"@react-three/fiber": "^9.1.1",
+		"@types/express": "^4.17.21",
+		"@types/react": "^19.1.0",
+		"@types/socket.io-client": "^1.4.36",
+		"@types/three": "^0.175.0",
+		"next": "^15.2.4",
+		"three": "^0.175.0",
+		"typescript": "^5.0.0"
+	},
+	"engines": {
+		"node": ">=18.0.0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/yourusername/mcp-cross-agent.git"
+	},
+	"bugs": {
+		"url": "https://github.com/yourusername/mcp-cross-agent/issues"
+	},
+	"homepage": "https://github.com/yourusername/mcp-cross-agent#readme"
 }

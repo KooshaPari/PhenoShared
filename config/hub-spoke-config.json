@@ -1,0 +1,22 @@
+{
+  "central_server": {
+    "port": 8080,
+    "heartbeat_interval": 30
+  },
+  "client_config": {
+    "mode": "client",
+    "server_url": "ws://localhost:8080",
+    "auto_identify": true
+  },
+  "agent_types": {
+    "claude": {
+      "capabilities": ["communication", "collaboration", "knowledge_proxy", "workflows"]
+    },
+    "gemini": {
+      "capabilities": ["communication", "collaboration", "knowledge_proxy"]
+    },
+    "gpt": {
+      "capabilities": ["communication", "collaboration", "knowledge_proxy", "workflows"]
+    }
+  }
+}

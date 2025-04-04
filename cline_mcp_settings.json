@@ -1,0 +1,17 @@
+{
+  "tools": {
+    "team-communications": {
+      "autoApprove": [],
+      "timeout": 60,
+      "command": "node",
+      "args": [
+        "/Users/kooshapari/temp-PRODVERCEL/mcp_official-2/build/index.js",
+        "--mode=client",
+        "--ws-server=ws://localhost:8080",
+        "--auto-identify=true"
+      ],
+      "env": {},
+      "transportType": "stdio"
+    }
+  }
+}

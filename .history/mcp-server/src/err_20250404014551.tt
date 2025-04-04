@@ -1,0 +1,27 @@
+(3.12.9) kooshapari@Kooshas-Laptop mcp-dashboard-next % npm run build && npm run start
+
+> mcp-dashboard-next@0.1.0 build
+> next build
+
+   ▲ Next.js 15.2.4
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Skipping validation of types
+   Skipping linting
+   Collecting page data ✓ Collecting page data 
+Error occurred prerendering page "/settings". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: `DialogTrigger` must be used within `Dialog`
+    at /Users/kooshapari/temp-PRODVERCEL/mcp_official-2/mcp-dashboard-next/.next/server/chunks/710.js:3:31484
+    at /Users/kooshapari/temp-PRODVERCEL/mcp_official-2/mcp-dashboard-next/.next/server/chunks/710.js:6:58000
+    at nL (/Users/kooshapari/temp-PRODVERCEL/mcp_official-2/mcp-dashboard-next/node_modules/.pnpm/next@15.2.4_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:46773)
+    at nF (/Users/kooshapari/temp-PRODVERCEL/mcp_official-2/mcp-dashboard-next/node_modules/.pnpm/next@15.2.4_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:63717)
+    at nq (/Users/kooshapari/temp-PRODVERCEL/mcp_official-2/mcp-dashboard-next/node_modules/.pnpm/next@15.2.4_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:67434)
+    at nH (/Users/kooshapari/temp-PRODVERCEL/mcp_official-2/mcp-dashboard-next/node_modules/.pnpm/next@15.2.4_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:65009)
+    at nV (/Users/kooshapari/temp-PRODVERCEL/mcp_official-2/mcp-dashboard-next/node_modules/.pnpm/next@15.2.4_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:70865)
+    at nz (/Users/kooshapari/temp-PRODVERCEL/mcp_official-2/mcp-dashboard-next/node_modules/.pnpm/next@15.2.4_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:69548)
+    at nq (/Users/kooshapari/temp-PRODVERCEL/mcp_official-2/mcp-dashboard-next/node_modules/.pnpm/next@15.2.4_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:67701)
+    at nH (/Users/kooshapari/temp-PRODVERCEL/mcp_official-2/mcp-dashboard-next/node_modules/.pnpm/next@15.2.4_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:65009)
+Export encountered an error on /settings/page: /settings, exiting the build.
+ ⨯ Next.js build worker exited with code: 1 and signal: null
+(3.12.9) kooshapari@Kooshas-Laptop mcp-dashboard-next % 

@@ -4,6 +4,38 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 // Import necessary functions from dbUtils
 import { readDb, writeDb, storeMessage } from '../dbUtils.js';
+// Constants for notification messages
+const SYSTEM_NOTIFICATION_SENDER = "system-notifications";
+// Helper function to notify thread participants about thread creation/updates
+async function notifyThreadParticipants(thread_id, thread_title, creator_id, participants, isNewThread = true) {
+    // Filter out the creator from the notification list
+    const participantsToNotify = participants.filter(id => id !== creator_id);
+    if (participantsToNotify.length === 0) {
+        return; // No one to notify
+    }
+    if (participantsToNotify.length === 1) {
+        // Single notification - direct message
+        await storeMessage({
+            sender_id: SYSTEM_NOTIFICATION_SENDER,
+            recipient_id: participantsToNotify[0],
+            content: isNewThread
+                ? `You have been added to a new thread "${thread_title}" (${thread_id}) by ${creator_id}.`
+                : `You have been added to the existing thread "${thread_title}" (${thread_id}) by ${creator_id}.`,
+            urgent: true
+        });
+    }
+    else {
+        // Multiple notifications - use broadcast for efficiency
+        await storeMessage({
+            sender_id: SYSTEM_NOTIFICATION_SENDER,
+            recipient_ids: participantsToNotify,
+            content: isNewThread
+                ? `You have been added to a new thread "${thread_title}" (${thread_id}) by ${creator_id}.`
+                : `You have been added to the existing thread "${thread_title}" (${thread_id}) by ${creator_id}.`,
+            urgent: true
+        });
+    }
+}
 // Determine the directory of the current module
 const __filename = fileURLToPath(import.meta.url);
 const uploadsDir = path.resolve(path.dirname(__filename), '../../uploads'); // Define uploads directory
@@ -121,6 +153,8 @@ export function registerCommunicationTools(server) {
         else {
             await writeDb(db);
         }
+        // Send notifications to all participants except the creator
+        await notifyThreadParticipants(thread_id, title, creator_id, participants);
         return {
             content: [{ type: 'text', text: `Thread "${title}" (${thread_id}) created successfully.` }],
             data: { thread: newThread, initial_message_id: firstMessage?.id }
@@ -140,6 +174,20 @@ export function registerCommunicationTools(server) {
         if (!thread.participants.includes(agent_id)) {
             thread.participants.push(agent_id);
             await writeDb(db);
+            // Send notification to the agent who just joined
+            await storeMessage({
+                sender_id: SYSTEM_NOTIFICATION_SENDER,
+                recipient_id: agent_id,
+                content: `You have joined thread "${thread.title}" (${thread_id}).`,
+                urgent: true
+            });
+            // Notify other participants that a new agent has joined
+            await storeMessage({
+                sender_id: SYSTEM_NOTIFICATION_SENDER,
+                thread_id: thread_id,
+                content: `Agent ${agent_id} has joined the thread.`,
+                urgent: false
+            });
             return {
                 content: [{ type: 'text', text: `Agent ${agent_id} joined thread "${thread.title}" (${thread_id}).` }],
                 data: { thread_id, agent_id, status: 'joined' }
@@ -269,13 +317,16 @@ export function registerCommunicationTools(server) {
             };
         }
         thread.participants.push(agent_id_to_add);
-        // Optionally send a notification message to the thread/added agent
+        // Send a notification message to the thread
         await storeMessage({
             sender_id: inviting_agent_id, // Or a system ID
             thread_id: thread_id,
             content: `Agent ${inviting_agent_id} added ${agent_id_to_add} to the thread.`,
             urgent: false
         });
+        // Notify the newly added participant
+        await notifyThreadParticipants(thread_id, thread.title, inviting_agent_id, [agent_id_to_add], false // This is not a new thread
+        );
         await writeDb(db);
         return {
             content: [{ type: 'text', text: `Agent ${agent_id_to_add} added to thread ${thread_id}.` }],
