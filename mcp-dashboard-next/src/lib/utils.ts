@@ -229,3 +229,61 @@ export function parseErrorMessage(error: unknown): string {
 
 	return "An error occurred";
 }
+
+// Format number with commas and optional decimal places
+export function formatNumber(num: number, decimals: number = 0): string {
+	if (num === undefined || num === null) return "0";
+
+	return new Intl.NumberFormat("en-US", {
+		minimumFractionDigits: decimals,
+		maximumFractionDigits: decimals,
+	}).format(num);
+}
+
+// Format currency with dollar sign and 2 decimal places
+export function formatCurrency(amount: number): string {
+	if (amount === undefined || amount === null) return "$0.00";
+
+	return new Intl.NumberFormat("en-US", {
+		style: "currency",
+		currency: "USD",
+		minimumFractionDigits: 2,
+		maximumFractionDigits: 6,
+	}).format(amount);
+}
+
+// Format duration in milliseconds to human-readable string
+export function formatDuration(ms: number): string {
+	if (ms === undefined || ms === null) return "0ms";
+
+	if (ms < 1000) {
+		return `${Math.round(ms)}ms`;
+	}
+
+	const seconds = ms / 1000;
+
+	if (seconds < 60) {
+		return `${seconds.toFixed(1)}s`;
+	}
+
+	const minutes = seconds / 60;
+
+	if (minutes < 60) {
+		const mins = Math.floor(minutes);
+		const secs = Math.round(seconds % 60);
+		return `${mins}m ${secs}s`;
+	}
+
+	const hours = minutes / 60;
+
+	if (hours < 24) {
+		const hrs = Math.floor(hours);
+		const mins = Math.round(minutes % 60);
+		return `${hrs}h ${mins}m`;
+	}
+
+	const days = hours / 24;
+	const d = Math.floor(days);
+	const h = Math.round(hours % 24);
+	return `${d}d ${h}h`;
+}
