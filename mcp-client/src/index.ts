@@ -1,7 +1,7 @@
 import { setTimeout as setTimeoutPromise } from "node:timers/promises";
-import { McpHub } from "./mcp/McpHub";
-import { Task } from "./core/task";
-import { ApiConfiguration, AutoApprovalSettings, BrowserSettings, ChatSettings, HistoryItem } from "../shared"; // Corrected import path
+import { McpHub } from "./mcp/McpHub.js"; // Add .js extension
+import { Task } from "./core/task.js"; // Add .js extension
+import { ApiConfiguration, AutoApprovalSettings, BrowserSettings, ChatSettings, HistoryItem } from "../shared/index.js"; // Add index.js extension (assuming shared is a directory with an index file)
 
 // --- Placeholder/Stub Implementations ---
 

@@ -2,36 +2,80 @@ import { Client } from '@modelcontextprotocol/sdk/client';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio';
 import { McpError, ErrorCode } from '@modelcontextprotocol/sdk/types';
 import { spawn } from 'child_process'; // Needed for launching servers
+import path from 'path'; // Needed for resolving paths potentially
+import fs from 'fs/promises'; // Import fs for reading config file
+import { fileURLToPath } from 'url'; // Needed for __dirname in ES modules
+// Define __dirname for ES modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 export class McpHub {
     clients = new Map(); // Store client and process
     serverConfigs = new Map();
     isConnecting = false;
     connectionErrors = new Map(); // Store connection errors
+    // Define config file path relative to the McpHub.ts file location (src/mcp/)
+    configFilePath = path.resolve(__dirname, '../../../mcp_config.json');
     constructor() {
-        this.loadServerConfigurations(); // Load configs on initialization
+        // Load configurations asynchronously, but don't block constructor
+        this.loadServerConfigurations().catch(err => {
+            console.error("McpHub: Failed to load server configurations during initialization:", err);
+        });
         console.log("McpHub Initialized.");
     }
-    loadServerConfigurations() {
-        // TODO: Replace stub with actual config loading (e.g., from JSON file)
-        console.log("McpHub: Loading server configurations (Stub)...");
-        // Example stub configurations - replace with actual paths and commands
-        this.serverConfigs.set("server-filesystem", {
-            name: "server-filesystem",
-            command: "npx", // Assuming npx is in PATH
-            args: ["@modelcontextprotocol/server-filesystem", "/Users/kooshapari/temp-PRODVERCEL/mcp_official-2"] // Example allowed path
-        });
-        this.serverConfigs.set("mcp-server-commands", {
-            name: "mcp-server-commands",
-            command: "npx",
-            args: ["mcp-server-commands"]
-        });
-        // Add other necessary servers here
-        console.log(`McpHub: Loaded ${this.serverConfigs.size} server configurations.`);
+    async loadServerConfigurations() {
+        console.log(`McpHub: Loading server configurations from ${this.configFilePath}...`);
+        this.serverConfigs.clear(); // Clear any existing configs (e.g., from previous loads or stubs)
+        try {
+            const configFileContent = await fs.readFile(this.configFilePath, 'utf-8');
+            const configJson = JSON.parse(configFileContent);
+            if (configJson && typeof configJson.mcpServers === 'object' && configJson.mcpServers !== null) {
+                for (const serverName in configJson.mcpServers) {
+                    // Ensure it's an own property, not from prototype chain
+                    if (Object.prototype.hasOwnProperty.call(configJson.mcpServers, serverName)) {
+                        const serverConfig = configJson.mcpServers[serverName];
+                        // Basic validation (could be more robust with Zod or similar)
+                        if (serverConfig && typeof serverConfig.command === 'string') {
+                            this.serverConfigs.set(serverName, {
+                                name: serverName, // Use the key from the JSON as the name
+                                command: serverConfig.command,
+                                args: Array.isArray(serverConfig.args) ? serverConfig.args : [],
+                                env: typeof serverConfig.env === 'object' ? serverConfig.env : {}
+                            });
+                        }
+                        else {
+                            console.warn(`McpHub: Invalid configuration for server '${serverName}' in ${this.configFilePath}. Skipping.`);
+                        }
+                    }
+                }
+                console.log(`McpHub: Loaded ${this.serverConfigs.size} server configurations from file.`);
+            }
+            else {
+                console.warn(`McpHub: 'mcpServers' object not found or invalid in ${this.configFilePath}. No servers loaded.`);
+            }
+        }
+        catch (error) {
+            if (error.code === 'ENOENT') {
+                console.warn(`McpHub: Configuration file not found at ${this.configFilePath}. No servers loaded.`);
+            }
+            else {
+                console.error(`McpHub: Error reading or parsing configuration file ${this.configFilePath}:`, error.message);
+            }
+            // Keep serverConfigs empty if file reading fails
+            this.serverConfigs.clear();
+        }
     }
     async connectAllServers() {
         if (this.isConnecting) {
             console.log("McpHub: Connection already in progress.");
             return;
+        }
+        // Ensure configurations are loaded before connecting
+        if (this.serverConfigs.size === 0) {
+            await this.loadServerConfigurations(); // Attempt to load again if empty
+            if (this.serverConfigs.size === 0) {
+                console.warn("McpHub: No server configurations loaded. Cannot connect.");
+                return;
+            }
         }
         this.isConnecting = true;
         this.connectionErrors.clear();

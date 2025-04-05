@@ -45,6 +45,120 @@ const ReportStepFailureInputSchema = z.object({
     agent_id: z.string().describe("Your unique Agent ID reporting the failure."),
     error_message: z.string().describe("A description of the error that occurred.")
 });
+// --- Internal Workflow Execution Logic ---
+/**
+ * Advances the workflow by initiating the next available steps whose dependencies are met.
+ * This should be called internally after a step is completed.
+ */
+async function _advanceWorkflow(workflow_id) {
+    const db = await readDb();
+    const workflow = db.workflows?.[workflow_id];
+    if (!workflow || workflow.status !== 'running') {
+        console.log(`Workflow ${workflow_id} not found or not running, cannot advance.`);
+        return; // Don't advance if workflow isn't running
+    }
+    const completedStepIds = new Set(workflow.steps.filter(s => s.status === 'completed').map(s => s.step_id));
+    let stepsInitiatedCount = 0;
+    let delegation_messages = []; // Collect messages for logging/notification
+    for (const step of workflow.steps) {
+        // Check if step is pending and all dependencies are completed
+        if (step.status === 'pending' && (!step.depends_on || step.depends_on.every(depId => completedStepIds.has(depId)))) {
+            step.status = 'in_progress'; // Mark as in progress
+            console.log(`Advancing workflow ${workflow_id}: Initiating step ${step.step_id}`);
+            stepsInitiatedCount++;
+            // Delegate the task (similar logic to execute_workflow)
+            const assigned_agent_id = step.assigned_agent_id; // Use already assigned agent if available
+            const assigned_role = step.assigned_role;
+            const triggering_agent_id = workflow.creator_id; // Or perhaps a system ID? Using creator for now.
+            if (assigned_agent_id) {
+                try {
+                    let message_content = `Workflow Step Assigned:\nWorkflow: ${workflow.name} (${workflow_id})\nStep ID: ${step.step_id}\nDescription: ${step.description}`;
+                    if (step.tool_to_call)
+                        message_content += `\nTool: ${step.tool_to_call}`;
+                    if (step.tool_arguments)
+                        message_content += `\nArgs: ${JSON.stringify(step.tool_arguments)}`;
+                    message_content += `\nPlease report status upon completion or if blocked using 'report_step_completion' or 'report_step_failure'.`;
+                    await storeMessage({ sender_id: triggering_agent_id, recipient_id: assigned_agent_id, content: message_content, urgent: true });
+                    await updateAgentStatus(assigned_agent_id, 'working', `Workflow Step: ${step.description}`);
+                    delegation_messages.push(`Step '${step.step_id}' delegated to agent ${assigned_agent_id}.`);
+                }
+                catch (error) {
+                    console.error(`Failed to delegate step ${step.step_id} to agent ${assigned_agent_id}: ${error.message}`);
+                    delegation_messages.push(`Failed to delegate step '${step.step_id}' to agent ${assigned_agent_id}.`);
+                    step.status = 'failed';
+                    step.error = `Delegation error: ${error.message}`;
+                    workflow.status = 'failed'; // Mark workflow as failed if delegation fails
+                }
+            }
+            else if (assigned_role) {
+                try {
+                    console.log(`[Workflow ${workflow_id}] Searching for agents with role '${assigned_role}' and status 'available' or 'idle' for step '${step.step_id}'...`); // Added log
+                    const availableAgents = await getAllAgents(undefined, ['available', 'idle'], undefined, undefined, assigned_role);
+                    console.log(`[Workflow ${workflow_id}] Found ${availableAgents.length} potential agent(s): ${JSON.stringify(availableAgents.map(a => a.id))}`); // Added log
+                    if (availableAgents.length > 0) {
+                        // TODO: Implement better agent selection/load balancing if needed
+                        const agentToAssign = availableAgents[0].id;
+                        console.log(`[Workflow ${workflow_id}] Selected agent ${agentToAssign} for step '${step.step_id}'.`); // Added log
+                        step.assigned_agent_id = agentToAssign; // Assign the found agent
+                        let message_content = `Workflow Step Assigned (Role: ${assigned_role}):\nWorkflow: ${workflow.name} (${workflow_id})\nStep ID: ${step.step_id}\nDescription: ${step.description}`;
+                        if (step.tool_to_call)
+                            message_content += `\nTool: ${step.tool_to_call}`;
+                        if (step.tool_arguments)
+                            message_content += `\nArgs: ${JSON.stringify(step.tool_arguments)}`;
+                        message_content += `\nPlease report status upon completion or if blocked using 'report_step_completion' or 'report_step_failure'.`;
+                        await storeMessage({ sender_id: triggering_agent_id, recipient_id: agentToAssign, content: message_content, urgent: true });
+                        await updateAgentStatus(agentToAssign, 'working', `Workflow Step: ${step.description}`);
+                        delegation_messages.push(`Step '${step.step_id}' delegated to agent ${agentToAssign} (Role: ${assigned_role}).`);
+                    }
+                    else {
+                        delegation_messages.push(`No available agent found for role '${assigned_role}' for step '${step.step_id}'. Step remains pending.`);
+                        step.status = 'pending'; // Revert status if no agent found
+                        stepsInitiatedCount--; // Decrement count as it wasn't truly initiated
+                    }
+                }
+                catch (error) {
+                    console.error(`Failed to find/delegate step ${step.step_id} for role ${assigned_role}: ${error.message}`);
+                    delegation_messages.push(`Failed to find/delegate step '${step.step_id}' for role '${assigned_role}'.`);
+                    step.status = 'failed';
+                    step.error = `Delegation error: ${error.message}`;
+                    workflow.status = 'failed'; // Mark workflow as failed
+                }
+            }
+            else {
+                // Step cannot be automatically delegated
+                delegation_messages.push(`Step '${step.step_id}' has no assigned agent or role and requires manual intervention.`);
+                step.status = 'pending'; // Keep it pending
+                stepsInitiatedCount--; // Decrement count
+            }
+        }
+    }
+    // Update overall workflow status if all steps are now completed or if any failed during delegation
+    const allStepsComplete = workflow.steps.every(s => s.status === 'completed');
+    const anyStepsFailed = workflow.steps.some(s => s.status === 'failed');
+    if (allStepsComplete) {
+        workflow.status = 'completed';
+        console.log(`Workflow ${workflow_id} completed.`);
+        // Optionally notify the creator or relevant parties
+    }
+    else if (anyStepsFailed) {
+        workflow.status = 'failed';
+        console.log(`Workflow ${workflow_id} failed due to step failures during advancement.`);
+        // Optionally notify the creator or relevant parties
+    }
+    else {
+        // Keep it running if there are still pending or in_progress steps
+        workflow.status = 'running';
+    }
+    workflow.updated_at = new Date().toISOString();
+    await writeDb(db);
+    if (stepsInitiatedCount > 0) {
+        console.log(`Advanced workflow ${workflow_id}: Initiated ${stepsInitiatedCount} new step(s). Details: ${delegation_messages.join('; ')}`);
+        // Optionally send a summary notification
+    }
+    else {
+        console.log(`Workflow ${workflow_id} checked for advancement, no new steps initiated.`);
+    }
+}
 /**
  * Register workflow management tools.
  */
@@ -217,8 +331,9 @@ export function registerWorkflowTools(server) {
             }
         }
         await updateAgentStatus(agent_id, 'idle', null);
-        await writeDb(db);
-        // TODO: Trigger next steps based on dependencies 
+        await writeDb(db); // Save status update before advancing
+        // Trigger advancement check
+        await _advanceWorkflow(workflow_id);
         return {
             content: [{ type: 'text', text: `Step ${step_id} in workflow ${workflow_id} marked as completed by ${agent_id}.` }],
             data: { workflow_id, step_id, status: 'completed', result_stored: result !== undefined }
@@ -240,8 +355,9 @@ export function registerWorkflowTools(server) {
         step.result = undefined;
         workflow.status = 'failed';
         await updateAgentStatus(agent_id, 'idle', null, null, null, error_message);
-        await writeDb(db);
-        // TODO: Implement failure handling logic (e.g., notify coordinator)
+        await writeDb(db); // Save status update
+        // Optionally notify coordinator or trigger failure handling workflow
+        console.log(`Step ${step_id} failed in workflow ${workflow_id}. Workflow status set to failed.`);
         return {
             content: [{ type: 'text', text: `Step ${step_id} in workflow ${workflow_id} marked as failed by ${agent_id}. Error: ${error_message}` }],
             data: { workflow_id, step_id, status: 'failed', error: error_message }

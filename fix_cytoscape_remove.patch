@@ -1,0 +1,41 @@
+--- script.js	2025-04-03 15:15:00
++++ script.js.fixed	2025-04-03 15:45:00
+@@ -500,7 +500,10 @@
+ 			// Nodes to remove
+ 			const nodesToRemove = cy
+ 				.nodes()
+ 				.filter((node) => !newNodeIds.has(node.id()));
+-			cy.remove(nodesToRemove);
++			// Fix for TypeError: e.remove is not a function - only remove if collection not empty
++			if (nodesToRemove.length > 0) {
++				cy.remove(nodesToRemove);
++			}
+ 
+ 			// Nodes to add/update
+ 			agents.forEach((agent) => {
+@@ -554,7 +557,10 @@
+ 				}
+ 			});
+ 			const edgesToRemove = Array.from(currentEdges.values()); // Remaining edges need removal
+-			cy.remove(edgesToRemove);
++			// Fix for TypeError: e.remove is not a function - only remove if collection not empty
++			if (edgesToRemove.length > 0) {
++				cy.remove(edgesToRemove);
++			}
+ 
+ 			// Batch apply changes
+ 			if (nodesToAdd.length > 0) cy.add(nodesToAdd);
+@@ -1254,7 +1260,9 @@
+ 				return !sourceExists || !targetExists || !dependencyExists;
+ 			});
+ 
+-			cyWorkflow.remove(nodesToRemove);
+-			cyWorkflow.remove(edgesToRemove);
++			if (nodesToRemove && nodesToRemove.length > 0) {
++				cyWorkflow.remove(nodesToRemove);
++			}
++			if (edgesToRemove && edgesToRemove.length > 0) {
++				cyWorkflow.remove(edgesToRemove);
++			}
+ 			if (nodesToAdd.length > 0) cyWorkflow.add(nodesToAdd);
+ 			if (edgesToAdd.length > 0) cyWorkflow.add(edgesToAdd);

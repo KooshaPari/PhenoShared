@@ -1,0 +1,268 @@
+"use client";
+
+import React, {
+	createContext,
+	useContext,
+	useState,
+	useEffect,
+	ReactNode,
+} from "react";
+
+// Define the API client interface
+interface ApiClient {
+	get<T>(endpoint: string): Promise<T>;
+	post<T>(endpoint: string, data: any): Promise<T>;
+	put<T>(endpoint: string, data: any): Promise<T>;
+	delete<T>(endpoint: string): Promise<T>;
+	connectWebSocket(
+		onMessage: (data: any) => void,
+		onError?: (error: Event) => void
+	): WebSocket;
+}
+
+// Create a simple API client
+const createApiClient = (): ApiClient => {
+	const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3002";
+	// Use port 8080 to match the WebSocket client configuration
+	const wsUrl = process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:8080";
+
+	return {
+		async get<T>(endpoint: string): Promise<T> {
+			try {
+				const response = await fetch(`${baseUrl}${endpoint}`);
+				if (!response.ok) throw new Error(`API error: ${response.status}`);
+				return response.json();
+			} catch (error) {
+				console.error("API GET error:", error);
+				throw error;
+			}
+		},
+
+		async post<T>(endpoint: string, data: any): Promise<T> {
+			try {
+				const response = await fetch(`${baseUrl}${endpoint}`, {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify(data),
+				});
+				if (!response.ok) throw new Error(`API error: ${response.status}`);
+				return response.json();
+			} catch (error) {
+				console.error("API POST error:", error);
+				throw error;
+			}
+		},
+
+		async put<T>(endpoint: string, data: any): Promise<T> {
+			try {
+				const response = await fetch(`${baseUrl}${endpoint}`, {
+					method: "PUT",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify(data),
+				});
+				if (!response.ok) throw new Error(`API error: ${response.status}`);
+				return response.json();
+			} catch (error) {
+				console.error("API PUT error:", error);
+				throw error;
+			}
+		},
+
+		async delete<T>(endpoint: string): Promise<T> {
+			try {
+				const response = await fetch(`${baseUrl}${endpoint}`, {
+					method: "DELETE",
+				});
+				if (!response.ok) throw new Error(`API error: ${response.status}`);
+				return response.json();
+			} catch (error) {
+				console.error("API DELETE error:", error);
+				throw error;
+			}
+		},
+
+		connectWebSocket(onMessage, onError) {
+			// Check if WebSocket is supported
+			if (typeof WebSocket === "undefined") {
+				console.error("WebSocket is not supported in this environment");
+				throw new Error("WebSocket not supported");
+			}
+
+			// Create WebSocket with error handling
+			let ws: WebSocket;
+			try {
+				ws = new WebSocket(wsUrl);
+			} catch (error) {
+				console.error("Failed to create WebSocket connection:", error);
+				throw error;
+			}
+
+			// Set up message handler with proper error handling
+			ws.onmessage = (event) => {
+				try {
+					if (event.data) {
+						const data = JSON.parse(event.data);
+						onMessage(data);
+					}
+				} catch (error) {
+					console.error("Error parsing WebSocket message:", error);
+				}
+			};
+
+			// Set up error handler
+			ws.onerror = (error) => {
+				console.error("WebSocket error:", error);
+				if (onError) {
+					onError(error);
+				}
+			};
+
+			// Set up open handler
+			ws.onopen = () => {
+				console.log("WebSocket connection established");
+			};
+
+			// Set up close handler
+			ws.onclose = () => {
+				console.log("WebSocket connection closed");
+			};
+
+			return ws;
+		},
+	};
+};
+
+// Create the default API client
+const defaultApiClient = createApiClient();
+
+// Define the context type
+interface ApiContextType {
+	apiClient: ApiClient;
+	wsStatus: "disconnected" | "connecting" | "connected" | "error";
+	isConnected: boolean;
+	connectionError: string | null;
+	reconnect: () => void;
+}
+
+// Create the context with a default value
+const ApiContext = createContext<ApiContextType>({
+	apiClient: defaultApiClient,
+	wsStatus: "disconnected",
+	isConnected: false,
+	connectionError: null,
+	reconnect: () => {},
+});
+
+// Provider props
+interface ApiProviderProps {
+	children: ReactNode;
+	apiClient?: ApiClient;
+}
+
+// Provider component
+export const ApiProvider: React.FC<ApiProviderProps> = ({
+	children,
+	apiClient = defaultApiClient,
+}) => {
+	const [wsStatus, setWsStatus] = useState<
+		"disconnected" | "connecting" | "connected" | "error"
+	>("disconnected");
+	const [isConnected, setIsConnected] = useState(false);
+	const [connectionError, setConnectionError] = useState<string | null>(null);
+	const [ws, setWs] = useState<WebSocket | null>(null);
+
+	// Function to connect to the API
+	const connect = async () => {
+		try {
+			// Test connection with a simple API call
+			await apiClient.get("/health");
+			setIsConnected(true);
+			setConnectionError(null);
+		} catch (error) {
+			setIsConnected(false);
+			setConnectionError("Failed to connect to API");
+			console.error("API connection error:", error);
+		}
+	};
+
+	// Function to connect to WebSocket
+	const connectWebSocket = () => {
+		try {
+			setWsStatus("connecting");
+
+			const newWs = apiClient.connectWebSocket(
+				// onMessage handler
+				(data) => {
+					console.log("WebSocket message received:", data);
+					// Handle different message types here
+				},
+				// onError handler
+				(error) => {
+					console.error("WebSocket error:", error);
+					setWsStatus("error");
+				}
+			);
+
+			newWs.onopen = () => {
+				setWsStatus("connected");
+				console.log("WebSocket connected");
+			};
+
+			newWs.onclose = () => {
+				setWsStatus("disconnected");
+				console.log("WebSocket disconnected");
+
+				// Attempt to reconnect after a delay
+				setTimeout(() => {
+					if (wsStatus !== "connected") {
+						connectWebSocket();
+					}
+				}, 5000);
+			};
+
+			setWs(newWs);
+		} catch (error) {
+			console.error("WebSocket connection error:", error);
+			setWsStatus("error");
+		}
+	};
+
+	// Function to reconnect
+	const reconnect = () => {
+		connect();
+
+		if (ws) {
+			ws.close();
+		}
+		connectWebSocket();
+	};
+
+	// Connect on mount
+	useEffect(() => {
+		connect();
+		connectWebSocket();
+
+		// Cleanup on unmount
+		return () => {
+			if (ws) {
+				ws.close();
+			}
+		};
+	}, []);
+
+	// Context value
+	const value = {
+		apiClient,
+		wsStatus,
+		isConnected,
+		connectionError,
+		reconnect,
+	};
+
+	return <ApiContext.Provider value={value}>{children}</ApiContext.Provider>;
+};
+
+// Custom hook to use the API context
+export const useApi = () => useContext(ApiContext);
+
+export default ApiContext;

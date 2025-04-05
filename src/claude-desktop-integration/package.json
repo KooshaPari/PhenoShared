@@ -1,0 +1,29 @@
+{
+  "name": "claude-desktop-mcp-integration",
+  "version": "1.0.0",
+  "description": "XML-based MCP tool integration for Claude Desktop",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node ../../scripts/start-claude-mcp.js",
+    "test": "node ../../tests/claude-desktop-integration-test.js"
+  },
+  "keywords": [
+    "claude",
+    "desktop",
+    "mcp",
+    "integration",
+    "xml",
+    "tools"
+  ],
+  "author": "Claude Desktop Integration Team",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.4.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

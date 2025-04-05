@@ -2,6 +2,8 @@ import { promises as fs } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { z } from "zod"; // Import Zod
+import { wss, wsConnections } from './index.js'; // Import WebSocket server and connections map
+import { WebSocket } from 'ws'; // Import WebSocket type
 // Import types needed for the Project interface enhancement
 import { TeamStructure, AgentAssignment, AssignmentFailure } from "./types/project_initialization.js";
 
@@ -43,6 +45,8 @@ export interface Message {
 	thread_id?: string;
 	urgent: boolean;
 	timestamp: string;
+	in_reply_to?: string; // ID of the message this is in reply to (for critical communication)
+	processed?: boolean; // Flag for internal message processing (used by critical communication)
 }
 
 export interface Thread {
@@ -514,5 +518,51 @@ export async function storeMessage(
 	});
 
 	await writeDb(db);
+
+	// --- START WebSocket Push Logic ---
+	// Determine recipients based on recipient_id, recipient_ids, or thread_id
+	const wsRecipients = new Set<string>(); // Renamed variable and ensured it's a Set
+	if (message.recipient_id) {
+	  wsRecipients.add(message.recipient_id); // Use add method for Set
+	} else if (message.recipient_ids && message.recipient_ids.length > 0) {
+	  message.recipient_ids.forEach(id => wsRecipients.add(id)); // Use add method for Set
+	} else if (message.thread_id) {
+	  // Fetch thread participants from db based on thread_id
+	  const thread = db.threads.find(t => t.id === message.thread_id); // Ensure db.threads is the array
+	  if (thread && thread.participants) {
+		thread.participants.forEach(pId => {
+		  // Don't send the message back to the sender within a thread context
+		  if (pId !== message.sender_id) { 
+			wsRecipients.add(pId); // Use add method for Set
+		  }
+		});
+	  }
+	}
+
+	// Send the message to the relevant connected clients
+	wsRecipients.forEach(agentId => { // Renamed variable
+	  const wsClient = wsConnections.get(agentId); // Use the imported wsConnections map
+	  if (wsClient && wsClient.readyState === WebSocket.OPEN) {
+		try {
+		  // Construct the message payload for the WebSocket
+		  const wsPayload = {
+			type: "message", // Standardize the type for client-side handling
+			payload: newMessage 
+		  };
+		  wsClient.send(JSON.stringify(wsPayload));
+		  console.log(`[WebSocket] Sent message ${newMessage.id} to agent ${agentId}`);
+		} catch (error) {
+		  console.error(`[WebSocket] Error sending message ${newMessage.id} to agent ${agentId}:`, error);
+		}
+	  } else if (wsClient) {
+		  console.warn(`[WebSocket] Connection for agent ${agentId} not open (readyState: ${wsClient.readyState}). Message ${newMessage.id} not sent.`);
+	  } else {
+		  // Log if no active WebSocket connection was found for a recipient
+		  // console.log(`[WebSocket] No active connection found for agent ${agentId}. Message ${newMessage.id} not pushed in real-time.`);
+	  }
+	});
+	// --- END WebSocket Push Logic ---
+
 	return newMessage;
 }
+
