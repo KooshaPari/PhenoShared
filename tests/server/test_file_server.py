@@ -1,10 +1,9 @@
+import json
 from pathlib import Path
 
-import mcp.types as mcp_types
 import pytest
 
 from fastmcp import FastMCP
-from fastmcp.resources import ResourceContent, ResourceResult
 
 
 @pytest.fixture()
@@ -30,10 +29,9 @@ def mcp() -> FastMCP:
 @pytest.fixture(autouse=True)
 def resources(mcp: FastMCP, test_dir: Path) -> FastMCP:
     @mcp.resource("dir://test_dir")
-    def list_test_dir() -> ResourceResult:
+    def list_test_dir() -> list[str]:
         """List the files in the test directory"""
-        files = [str(f) for f in test_dir.iterdir()]
-        return ResourceResult([ResourceContent(f) for f in files])
+        return [str(f) for f in test_dir.iterdir()]
 
     @mcp.resource("file://test_dir/example.py")
     def read_example_py() -> str:
@@ -64,7 +62,7 @@ def resources(mcp: FastMCP, test_dir: Path) -> FastMCP:
 
 @pytest.fixture(autouse=True)
 def tools(mcp: FastMCP, test_dir: Path) -> FastMCP:
-    @mcp.tool
+    @mcp.tool()
     def delete_file(path: str) -> bool:
         # ensure path is in test_dir
         if Path(path).resolve().parent != test_dir:
@@ -75,11 +73,12 @@ def tools(mcp: FastMCP, test_dir: Path) -> FastMCP:
     return mcp
 
 
+@pytest.mark.anyio
 async def test_list_resources(mcp: FastMCP):
-    result = await mcp._list_resources_mcp(mcp_types.ListResourcesRequest())
-    assert len(result.resources) == 4
+    resources = await mcp.list_resources()
+    assert len(resources) == 4
 
-    assert [str(r.uri) for r in result.resources] == [
+    assert [str(r.uri) for r in resources] == [
         "dir://test_dir",
         "file://test_dir/example.py",
         "file://test_dir/readme.md",
@@ -87,17 +86,15 @@ async def test_list_resources(mcp: FastMCP):
     ]
 
 
+@pytest.mark.anyio
 async def test_read_resource_dir(mcp: FastMCP):
-    res_result = await mcp._read_resource_mcp("dir://test_dir")
-    assert isinstance(res_result, mcp_types.ReadResourceResult)
-    # ResourceResult splits lists into multiple contents (one per file path)
-    assert len(res_result.contents) == 3
-    # Extract file paths from each content
-    files = [
-        item.text
-        for item in res_result.contents
-        if isinstance(item, mcp_types.TextResourceContents)
-    ]
+    res_iter = await mcp.read_resource("dir://test_dir")
+    res_list = list(res_iter)
+    assert len(res_list) == 1
+    res = res_list[0]
+    assert res.mime_type == "text/plain"
+
+    files = json.loads(res.content)
 
     assert sorted([Path(f).name for f in files]) == [
         "config.json",
@@ -106,29 +103,30 @@ async def test_read_resource_dir(mcp: FastMCP):
     ]
 
 
+@pytest.mark.anyio
 async def test_read_resource_file(mcp: FastMCP):
-    res_result = await mcp._read_resource_mcp("file://test_dir/example.py")
-    assert isinstance(res_result, mcp_types.ReadResourceResult)
-    assert len(res_result.contents) == 1
-    res = res_result.contents[0]
-    assert isinstance(res, mcp_types.TextResourceContents)
-    assert res.text == "print('hello world')"
+    res_iter = await mcp.read_resource("file://test_dir/example.py")
+    res_list = list(res_iter)
+    assert len(res_list) == 1
+    res = res_list[0]
+    assert res.content == "print('hello world')"
 
 
+@pytest.mark.anyio
 async def test_delete_file(mcp: FastMCP, test_dir: Path):
-    await mcp._call_tool_mcp(
+    await mcp.call_tool(
         "delete_file", arguments=dict(path=str(test_dir / "example.py"))
     )
     assert not (test_dir / "example.py").exists()
 
 
+@pytest.mark.anyio
 async def test_delete_file_and_check_resources(mcp: FastMCP, test_dir: Path):
-    await mcp._call_tool_mcp(
+    await mcp.call_tool(
         "delete_file", arguments=dict(path=str(test_dir / "example.py"))
     )
-    res_result = await mcp._read_resource_mcp("file://test_dir/example.py")
-    assert isinstance(res_result, mcp_types.ReadResourceResult)
-    assert len(res_result.contents) == 1
-    res = res_result.contents[0]
-    assert isinstance(res, mcp_types.TextResourceContents)
-    assert res.text == "File not found"
+    res_iter = await mcp.read_resource("file://test_dir/example.py")
+    res_list = list(res_iter)
+    assert len(res_list) == 1
+    res = res_list[0]
+    assert res.content == "File not found"

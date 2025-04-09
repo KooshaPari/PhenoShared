@@ -1,31 +1,37 @@
-import os
-import warnings
+import base64
 from pathlib import Path
-from tempfile import TemporaryDirectory
-from textwrap import dedent
-from unittest import mock
+from typing import TYPE_CHECKING
 
-from mcp.types import TextContent, TextResourceContents
+import pytest
+from mcp.shared.exceptions import McpError
+from mcp.shared.memory import (
+    create_connected_server_and_client_session as client_session,
+)
+from mcp.types import (
+    BlobResourceContents,
+    ImageContent,
+    TextContent,
+    TextResourceContents,
+)
+from pydantic import AnyUrl, Field
 
-from fastmcp import Client, FastMCP
-from fastmcp.server.providers import LocalProvider
-from fastmcp.tools import FunctionTool
-from fastmcp.tools.base import Tool
-from fastmcp.utilities.tests import temporary_settings
+from fastmcp import Context, FastMCP
+from fastmcp.prompts.base import EmbeddedResource, Message, UserMessage
+from fastmcp.resources import FileResource, FunctionResource
+from fastmcp.utilities.types import Image
+
+if TYPE_CHECKING:
+    from fastmcp import Context
 
 
-class TestCreateServer:
+class TestServer:
+    @pytest.mark.anyio
     async def test_create_server(self):
         mcp = FastMCP(instructions="Server instructions")
-        assert mcp.name.startswith("FastMCP-")
+        assert mcp.name == "FastMCP"
         assert mcp.instructions == "Server instructions"
 
-    async def test_change_instruction(self):
-        mcp = FastMCP(instructions="Server instructions")
-        assert mcp.instructions == "Server instructions"
-        mcp.instructions = "New instructions"
-        assert mcp.instructions == "New instructions"
-
+    @pytest.mark.anyio
     async def test_non_ascii_description(self):
         """Test that FastMCP handles non-ASCII characters in descriptions correctly"""
         mcp = FastMCP()
@@ -38,399 +44,727 @@ class TestCreateServer:
         def hello_world(name: str = "世界") -> str:
             return f"¡Hola, {name}! 👋"
 
-        async with Client(mcp) as client:
+        async with client_session(mcp._mcp_server) as client:
             tools = await client.list_tools()
-            assert len(tools) == 1
-            tool = tools[0]
+            assert len(tools.tools) == 1
+            tool = tools.tools[0]
             assert tool.description is not None
             assert "🌟" in tool.description
             assert "漢字" in tool.description
             assert "🎉" in tool.description
 
             result = await client.call_tool("hello_world", {})
-            assert result.data == "¡Hola, 世界! 👋"
+            assert len(result.content) == 1
+            content = result.content[0]
+            assert isinstance(content, TextContent)
+            assert "¡Hola, 世界! 👋" == content.text
 
-
-class TestServerDelegation:
-    """Test that FastMCP properly delegates to LocalProvider."""
-
-    async def test_tool_decorator_delegates_to_local_provider(self):
-        """Test that @mcp.tool registers with the local provider."""
+    @pytest.mark.anyio
+    async def test_add_tool_decorator(self):
         mcp = FastMCP()
 
-        @mcp.tool
-        def my_tool() -> str:
-            return "result"
+        @mcp.tool()
+        def add(x: int, y: int) -> int:
+            return x + y
 
-        # Verify the tool is in the local provider
-        tool = await mcp._local_provider.get_tool("my_tool")
-        assert tool is not None
-        assert tool.name == "my_tool"
+        assert len(mcp._tool_manager.list_tools()) == 1
 
-    async def test_resource_decorator_delegates_to_local_provider(self):
-        """Test that @mcp.resource registers with the local provider."""
+    @pytest.mark.anyio
+    async def test_add_tool_decorator_incorrect_usage(self):
         mcp = FastMCP()
 
-        @mcp.resource("resource://test")
-        def my_resource() -> str:
-            return "content"
+        with pytest.raises(TypeError, match="The @tool decorator was used incorrectly"):
 
-        # Verify the resource is in the local provider
-        resource = await mcp._local_provider.get_resource("resource://test")
-        assert resource is not None
+            @mcp.tool  # Missing parentheses #type: ignore
+            def add(x: int, y: int) -> int:
+                return x + y
 
-    async def test_prompt_decorator_delegates_to_local_provider(self):
-        """Test that @mcp.prompt registers with the local provider."""
+    @pytest.mark.anyio
+    async def test_add_resource_decorator(self):
         mcp = FastMCP()
 
-        @mcp.prompt
-        def my_prompt() -> str:
-            return "prompt content"
+        @mcp.resource("r://{x}")
+        def get_data(x: str) -> str:
+            return f"Data: {x}"
 
-        # Verify the prompt is in the local provider
-        prompt = await mcp._local_provider.get_prompt("my_prompt")
-        assert prompt is not None
-        assert prompt.name == "my_prompt"
+        assert len(mcp._resource_manager._templates) == 1
 
-    async def test_add_tool_delegates_to_local_provider(self):
-        """Test that mcp.add_tool() registers with the local provider."""
+    @pytest.mark.anyio
+    async def test_add_resource_decorator_incorrect_usage(self):
         mcp = FastMCP()
 
-        def standalone_tool() -> str:
-            return "result"
+        with pytest.raises(
+            TypeError, match="The @resource decorator was used incorrectly"
+        ):
 
-        mcp.add_tool(FunctionTool.from_function(standalone_tool))
+            @mcp.resource  # Missing parentheses #type: ignore
+            def get_data(x: str) -> str:
+                return f"Data: {x}"
 
-        # Verify the tool is in the local provider
-        tool = await mcp._local_provider.get_tool("standalone_tool")
-        assert tool is not None
-        assert tool.name == "standalone_tool"
 
-    async def test_get_tools_includes_local_provider_tools(self):
-        """Test that get_tools() returns tools from local provider."""
+def tool_fn(x: int, y: int) -> int:
+    return x + y
+
+
+def error_tool_fn() -> None:
+    raise ValueError("Test error")
+
+
+def image_tool_fn(path: str) -> Image:
+    return Image(path)
+
+
+def mixed_content_tool_fn() -> list[TextContent | ImageContent]:
+    return [
+        TextContent(type="text", text="Hello"),
+        ImageContent(type="image", data="abc", mimeType="image/png"),
+    ]
+
+
+class TestServerTools:
+    @pytest.mark.anyio
+    async def test_add_tool(self):
         mcp = FastMCP()
+        mcp.add_tool(tool_fn)
+        mcp.add_tool(tool_fn)
+        assert len(mcp._tool_manager.list_tools()) == 1
 
-        @mcp.tool
-        def local_tool() -> str:
-            return "local"
-
-        tools = await mcp.list_tools()
-        assert any(t.name == "local_tool" for t in tools)
-
-
-class TestLocalProviderProperty:
-    """Test the public local_provider property."""
-
-    async def test_local_provider_returns_local_provider(self):
+    @pytest.mark.anyio
+    async def test_list_tools(self):
         mcp = FastMCP()
-        assert isinstance(mcp.local_provider, LocalProvider)
-        assert mcp.local_provider is mcp._local_provider
-
-    async def test_remove_tool_via_local_provider(self):
-        mcp = FastMCP()
-
-        @mcp.tool
-        def my_tool() -> str:
-            return "result"
-
-        assert await mcp.local_provider.get_tool("my_tool") is not None
-        mcp.local_provider.remove_tool("my_tool")
-        tools = await mcp.list_tools()
-        assert not any(t.name == "my_tool" for t in tools)
-
-    async def test_remove_resource_via_local_provider(self):
-        mcp = FastMCP()
-
-        @mcp.resource("resource://test")
-        def my_resource() -> str:
-            return "data"
-
-        mcp.local_provider.remove_resource("resource://test")
-        resources = await mcp.list_resources()
-        assert not any(r.uri == "resource://test" for r in resources)
-
-    async def test_remove_prompt_via_local_provider(self):
-        mcp = FastMCP()
-
-        @mcp.prompt
-        def my_prompt() -> str:
-            return "hello"
-
-        mcp.local_provider.remove_prompt("my_prompt")
-        prompts = await mcp.list_prompts()
-        assert not any(p.name == "my_prompt" for p in prompts)
-
-
-class TestRemoveToolDeprecation:
-    async def test_remove_tool_emits_deprecation_warning(self):
-        mcp = FastMCP()
-
-        @mcp.tool
-        def my_tool() -> str:
-            return "result"
-
-        with warnings.catch_warnings(record=True) as w:
-            warnings.simplefilter("always")
-            mcp.remove_tool("my_tool")
-
-            assert len(w) == 1
-            assert issubclass(w[0].category, DeprecationWarning)
-            assert "local_provider" in str(w[0].message)
-
-    async def test_remove_tool_still_works(self):
-        mcp = FastMCP()
-
-        @mcp.tool
-        def my_tool() -> str:
-            return "result"
-
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", DeprecationWarning)
-            mcp.remove_tool("my_tool")
-
-        tools = await mcp.list_tools()
-        assert not any(t.name == "my_tool" for t in tools)
-
-
-class TestResourcePrefixMounting:
-    """Test resource prefixing in mounted servers."""
-
-    async def test_mounted_server_resource_prefixing(self):
-        """Test that resources in mounted servers use the correct prefix format."""
-        # Create a server with resources
-        server = FastMCP(name="ResourceServer")
-
-        @server.resource("resource://test-resource")
-        def get_resource():
-            return "Resource content"
-
-        @server.resource("resource:///absolute/path")
-        def get_absolute_resource():
-            return "Absolute resource content"
-
-        @server.resource("resource://{param}/template")
-        def get_template_resource(param: str):
-            return f"Template resource with {param}"
-
-        # Create a main server and mount the resource server
-        main_server = FastMCP(name="MainServer")
-        main_server.mount(server, "prefix")
-
-        # Check that the resources are mounted with the correct prefixes
-        resources = await main_server.list_resources()
-        templates = await main_server.list_resource_templates()
-
-        assert any(str(r.uri) == "resource://prefix/test-resource" for r in resources)
-        assert any(str(r.uri) == "resource://prefix//absolute/path" for r in resources)
-        assert any(
-            t.uri_template == "resource://prefix/{param}/template" for t in templates
-        )
-
-        # Test that prefixed resources can be accessed
-        async with Client(main_server) as client:
-            # Regular resource
-            result = await client.read_resource("resource://prefix/test-resource")
-            assert isinstance(result[0], TextResourceContents)
-            assert result[0].text == "Resource content"
-
-            # Absolute path resource
-            result = await client.read_resource("resource://prefix//absolute/path")
-            assert isinstance(result[0], TextResourceContents)
-            assert result[0].text == "Absolute resource content"
-
-            # Template resource
-            result = await client.read_resource(
-                "resource://prefix/param-value/template"
-            )
-            assert isinstance(result[0], TextResourceContents)
-            assert result[0].text == "Template resource with param-value"
-
-
-class TestSettingsFromEnvironment:
-    async def test_server_starts_without_auth(self):
-        """Test that server starts without auth configured."""
-        from fastmcp.client.transports import PythonStdioTransport
-
-        script = dedent("""
-        import fastmcp
-        
-        mcp = fastmcp.FastMCP("TestServer")
-
-        mcp.run()
-        """)
-
-        with TemporaryDirectory() as temp_dir:
-            server_file = Path(temp_dir) / "server.py"
-            server_file.write_text(script)
-
-            transport: PythonStdioTransport = PythonStdioTransport(
-                script_path=server_file
-            )
-
-            async with Client[PythonStdioTransport](transport=transport) as client:
-                tools = await client.list_tools()
-
-                assert tools == []
-
-
-class TestAbstractCollectionTypes:
-    """Test that FastMCP accepts abstract collection types from collections.abc."""
-
-    async def test_fastmcp_init_with_tuples(self):
-        """Test FastMCP accepts tuples for sequence parameters."""
-
-        def dummy_tool() -> str:
-            return "test"
-
-        # Test with tuples and other abstract types
-        mcp = FastMCP(
-            "test",
-            middleware=(),  # Empty tuple
-            tools=(Tool.from_function(dummy_tool),),  # Tuple of tools
-        )
-        mcp.enable(tags={"tag1", "tag2"}, only=True)
-        mcp.disable(tags={"tag3"})
-        assert mcp is not None
-        assert mcp.name == "test"
-        assert isinstance(mcp.middleware, list)  # Should be converted to list
-
-    async def test_fastmcp_works_with_abstract_types(self):
-        """Test that abstract types work end-to-end with a client."""
-
-        def greet(name: str) -> str:
-            return f"Hello, {name}!"
-
-        # Create server with tuple of tools
-        mcp = FastMCP("test", tools=(Tool.from_function(greet),))
-
-        # Verify it works with a client
-        async with Client(mcp) as client:
-            result = await client.call_tool("greet", {"name": "World"})
-            assert isinstance(result.content[0], TextContent)
-            assert result.content[0].text == "Hello, World!"
-
-
-class TestMeta:
-    """Test that fastmcp key is always present in meta."""
-
-    async def test_tool_tags_in_meta(self):
-        """Test that tool tags appear in meta under fastmcp key."""
-        mcp = FastMCP()
-
-        @mcp.tool(tags={"tool-example", "test-tool-tag"})
-        def sample_tool(x: int) -> int:
-            """A sample tool."""
-            return x * 2
-
-        async with Client(mcp) as client:
+        mcp.add_tool(tool_fn)
+        async with client_session(mcp._mcp_server) as client:
             tools = await client.list_tools()
-            tool = next(t for t in tools if t.name == "sample_tool")
-            assert tool.meta is not None
-            assert set(tool.meta["fastmcp"]["tags"]) == {
-                "tool-example",
-                "test-tool-tag",
-            }
+            assert len(tools.tools) == 1
 
-    async def test_resource_tags_in_meta(self):
-        """Test that resource tags appear in meta under fastmcp key."""
+    @pytest.mark.anyio
+    async def test_call_tool(self):
+        mcp = FastMCP()
+        mcp.add_tool(tool_fn)
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("my_tool", {"arg1": "value"})
+            assert not hasattr(result, "error")
+            assert len(result.content) > 0
+
+    @pytest.mark.anyio
+    async def test_tool_exception_handling(self):
+        mcp = FastMCP()
+        mcp.add_tool(error_tool_fn)
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("error_tool_fn", {})
+            assert len(result.content) == 1
+            content = result.content[0]
+            assert isinstance(content, TextContent)
+            assert "Test error" in content.text
+            assert result.isError is True
+
+    @pytest.mark.anyio
+    async def test_tool_error_handling(self):
+        mcp = FastMCP()
+        mcp.add_tool(error_tool_fn)
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("error_tool_fn", {})
+            assert len(result.content) == 1
+            content = result.content[0]
+            assert isinstance(content, TextContent)
+            assert "Test error" in content.text
+            assert result.isError is True
+
+    @pytest.mark.anyio
+    async def test_tool_error_details(self):
+        """Test that exception details are properly formatted in the response"""
+        mcp = FastMCP()
+        mcp.add_tool(error_tool_fn)
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("error_tool_fn", {})
+            content = result.content[0]
+            assert isinstance(content, TextContent)
+            assert isinstance(content.text, str)
+            assert "Test error" in content.text
+            assert result.isError is True
+
+    @pytest.mark.anyio
+    async def test_tool_return_value_conversion(self):
+        mcp = FastMCP()
+        mcp.add_tool(tool_fn)
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("tool_fn", {"x": 1, "y": 2})
+            assert len(result.content) == 1
+            content = result.content[0]
+            assert isinstance(content, TextContent)
+            assert content.text == "3"
+
+    @pytest.mark.anyio
+    async def test_tool_image_helper(self, tmp_path: Path):
+        # Create a test image
+        image_path = tmp_path / "test.png"
+        image_path.write_bytes(b"fake png data")
+
+        mcp = FastMCP()
+        mcp.add_tool(image_tool_fn)
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("image_tool_fn", {"path": str(image_path)})
+            assert len(result.content) == 1
+            content = result.content[0]
+            assert isinstance(content, ImageContent)
+            assert content.type == "image"
+            assert content.mimeType == "image/png"
+            # Verify base64 encoding
+            decoded = base64.b64decode(content.data)
+            assert decoded == b"fake png data"
+
+    @pytest.mark.anyio
+    async def test_tool_mixed_content(self):
+        mcp = FastMCP()
+        mcp.add_tool(mixed_content_tool_fn)
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("mixed_content_tool_fn", {})
+            assert len(result.content) == 2
+            content1 = result.content[0]
+            content2 = result.content[1]
+            assert isinstance(content1, TextContent)
+            assert content1.text == "Hello"
+            assert isinstance(content2, ImageContent)
+            assert content2.mimeType == "image/png"
+            assert content2.data == "abc"
+
+    @pytest.mark.anyio
+    async def test_tool_mixed_list_with_image(self, tmp_path: Path):
+        """Test that lists containing Image objects and other types are handled
+        correctly"""
+        # Create a test image
+        image_path = tmp_path / "test.png"
+        image_path.write_bytes(b"test image data")
+
+        def mixed_list_fn() -> list:
+            return [
+                "text message",
+                Image(image_path),
+                {"key": "value"},
+                TextContent(type="text", text="direct content"),
+            ]
+
+        mcp = FastMCP()
+        mcp.add_tool(mixed_list_fn)
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("mixed_list_fn", {})
+            assert len(result.content) == 4
+            # Check text conversion
+            content1 = result.content[0]
+            assert isinstance(content1, TextContent)
+            assert content1.text == "text message"
+            # Check image conversion
+            content2 = result.content[1]
+            assert isinstance(content2, ImageContent)
+            assert content2.mimeType == "image/png"
+            assert base64.b64decode(content2.data) == b"test image data"
+            # Check dict conversion
+            content3 = result.content[2]
+            assert isinstance(content3, TextContent)
+            assert '"key": "value"' in content3.text
+            # Check direct TextContent
+            content4 = result.content[3]
+            assert isinstance(content4, TextContent)
+            assert content4.text == "direct content"
+
+    async def test_parameter_descriptions(self):
+        mcp = FastMCP("Test Server")
+
+        @mcp.tool()
+        def greet(
+            name: str = Field(description="The name to greet"),
+            title: str = Field(description="Optional title", default=""),
+        ) -> str:
+            """A greeting tool"""
+            return f"Hello {title} {name}"
+
+        tools = await mcp.list_tools()
+        assert len(tools) == 1
+        tool = tools[0]
+
+        # Check that parameter descriptions are present in the schema
+        properties = tool.inputSchema["properties"]
+        assert "name" in properties
+        assert properties["name"]["description"] == "The name to greet"
+        assert "title" in properties
+        assert properties["title"]["description"] == "Optional title"
+
+
+class TestServerResources:
+    @pytest.mark.anyio
+    async def test_text_resource(self):
         mcp = FastMCP()
 
-        @mcp.resource(
-            uri="test://resource", tags={"resource-example", "test-resource-tag"}
-        )
-        def sample_resource() -> str:
-            """A sample resource."""
-            return "resource content"
-
-        async with Client(mcp) as client:
-            resources = await client.list_resources()
-            resource = next(r for r in resources if str(r.uri) == "test://resource")
-            assert resource.meta is not None
-            assert set(resource.meta["fastmcp"]["tags"]) == {
-                "resource-example",
-                "test-resource-tag",
-            }
-
-    async def test_resource_template_tags_in_meta(self):
-        """Test that resource template tags appear in meta under fastmcp key."""
-        mcp = FastMCP()
-
-        @mcp.resource(
-            "test://template/{id}", tags={"template-example", "test-template-tag"}
-        )
-        def sample_template(id: str) -> str:
-            """A sample resource template."""
-            return f"template content for {id}"
-
-        async with Client(mcp) as client:
-            templates = await client.list_resource_templates()
-            template = next(
-                t for t in templates if t.uriTemplate == "test://template/{id}"
-            )
-            assert template.meta is not None
-            assert set(template.meta["fastmcp"]["tags"]) == {
-                "template-example",
-                "test-template-tag",
-            }
-
-    async def test_prompt_tags_in_meta(self):
-        """Test that prompt tags appear in meta under fastmcp key."""
-        mcp = FastMCP()
-
-        @mcp.prompt(tags={"example", "test-tag"})
-        def sample_prompt() -> str:
+        def get_text():
             return "Hello, world!"
 
-        async with Client(mcp) as client:
-            prompts = await client.list_prompts()
-            prompt = next(p for p in prompts if p.name == "sample_prompt")
-            assert prompt.meta is not None
-            assert set(prompt.meta["fastmcp"]["tags"]) == {"example", "test-tag"}
+        resource = FunctionResource(
+            uri=AnyUrl("resource://test"), name="test", fn=get_text
+        )
+        mcp.add_resource(resource)
 
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.read_resource(AnyUrl("resource://test"))
+            assert isinstance(result.contents[0], TextResourceContents)
+            assert result.contents[0].text == "Hello, world!"
 
-class TestShowServerBannerSetting:
-    """Test that show_server_banner setting controls banner display."""
-
-    async def test_show_banner_defaults_to_setting_true(self):
-        """Test that show_banner=None uses the setting (default True)."""
+    @pytest.mark.anyio
+    async def test_binary_resource(self):
         mcp = FastMCP()
 
-        with mock.patch.object(mcp, "run_stdio_async") as mock_run:
-            mock_run.return_value = None
-            await mcp.run_async(transport="stdio")
-            mock_run.assert_called_once()
-            assert mock_run.call_args.kwargs["show_banner"] is True
+        def get_binary():
+            return b"Binary data"
 
-    async def test_show_banner_respects_setting_false(self):
-        """Test that show_banner=None uses the setting when False."""
+        resource = FunctionResource(
+            uri=AnyUrl("resource://binary"),
+            name="binary",
+            fn=get_binary,
+            mime_type="application/octet-stream",
+        )
+        mcp.add_resource(resource)
+
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.read_resource(AnyUrl("resource://binary"))
+            assert isinstance(result.contents[0], BlobResourceContents)
+            assert result.contents[0].blob == base64.b64encode(b"Binary data").decode()
+
+    @pytest.mark.anyio
+    async def test_file_resource_text(self, tmp_path: Path):
         mcp = FastMCP()
 
-        with mock.patch.dict(os.environ, {"FASTMCP_SHOW_SERVER_BANNER": "false"}):
-            with temporary_settings(show_server_banner=False):
-                with mock.patch.object(mcp, "run_stdio_async") as mock_run:
-                    mock_run.return_value = None
-                    await mcp.run_async(transport="stdio")
-                    mock_run.assert_called_once()
-                    assert mock_run.call_args.kwargs["show_banner"] is False
+        # Create a text file
+        text_file = tmp_path / "test.txt"
+        text_file.write_text("Hello from file!")
 
-    async def test_show_banner_explicit_true_overrides_setting(self):
-        """Test that explicit show_banner=True overrides False setting."""
+        resource = FileResource(
+            uri=AnyUrl("file://test.txt"), name="test.txt", path=text_file
+        )
+        mcp.add_resource(resource)
+
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.read_resource(AnyUrl("file://test.txt"))
+            assert isinstance(result.contents[0], TextResourceContents)
+            assert result.contents[0].text == "Hello from file!"
+
+    @pytest.mark.anyio
+    async def test_file_resource_binary(self, tmp_path: Path):
         mcp = FastMCP()
 
-        with temporary_settings(show_server_banner=False):
-            with mock.patch.object(mcp, "run_stdio_async") as mock_run:
-                mock_run.return_value = None
-                await mcp.run_async(transport="stdio", show_banner=True)
-                mock_run.assert_called_once()
-                assert mock_run.call_args.kwargs["show_banner"] is True
+        # Create a binary file
+        binary_file = tmp_path / "test.bin"
+        binary_file.write_bytes(b"Binary file data")
 
-    async def test_show_banner_explicit_false_overrides_setting(self):
-        """Test that explicit show_banner=False overrides True setting."""
+        resource = FileResource(
+            uri=AnyUrl("file://test.bin"),
+            name="test.bin",
+            path=binary_file,
+            mime_type="application/octet-stream",
+        )
+        mcp.add_resource(resource)
+
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.read_resource(AnyUrl("file://test.bin"))
+            assert isinstance(result.contents[0], BlobResourceContents)
+            assert (
+                result.contents[0].blob
+                == base64.b64encode(b"Binary file data").decode()
+            )
+
+
+class TestServerResourceTemplates:
+    @pytest.mark.anyio
+    async def test_resource_with_params(self):
+        """Test that a resource with function parameters raises an error if the URI
+        parameters don't match"""
         mcp = FastMCP()
 
-        with temporary_settings(show_server_banner=True):
-            with mock.patch.object(mcp, "run_stdio_async") as mock_run:
-                mock_run.return_value = None
-                await mcp.run_async(transport="stdio", show_banner=False)
-                mock_run.assert_called_once()
-                assert mock_run.call_args.kwargs["show_banner"] is False
+        with pytest.raises(ValueError, match="Mismatch between URI parameters"):
+
+            @mcp.resource("resource://data")
+            def get_data_fn(param: str) -> str:
+                return f"Data: {param}"
+
+    @pytest.mark.anyio
+    async def test_resource_with_uri_params(self):
+        """Test that a resource with URI parameters is automatically a template"""
+        mcp = FastMCP()
+
+        with pytest.raises(ValueError, match="Mismatch between URI parameters"):
+
+            @mcp.resource("resource://{param}")
+            def get_data() -> str:
+                return "Data"
+
+    @pytest.mark.anyio
+    async def test_resource_with_untyped_params(self):
+        """Test that a resource with untyped parameters raises an error"""
+        mcp = FastMCP()
+
+        @mcp.resource("resource://{param}")
+        def get_data(param) -> str:
+            return "Data"
+
+    @pytest.mark.anyio
+    async def test_resource_matching_params(self):
+        """Test that a resource with matching URI and function parameters works"""
+        mcp = FastMCP()
+
+        @mcp.resource("resource://{name}/data")
+        def get_data(name: str) -> str:
+            return f"Data for {name}"
+
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.read_resource(AnyUrl("resource://test/data"))
+            assert isinstance(result.contents[0], TextResourceContents)
+            assert result.contents[0].text == "Data for test"
+
+    @pytest.mark.anyio
+    async def test_resource_mismatched_params(self):
+        """Test that mismatched parameters raise an error"""
+        mcp = FastMCP()
+
+        with pytest.raises(ValueError, match="Mismatch between URI parameters"):
+
+            @mcp.resource("resource://{name}/data")
+            def get_data(user: str) -> str:
+                return f"Data for {user}"
+
+    @pytest.mark.anyio
+    async def test_resource_multiple_params(self):
+        """Test that multiple parameters work correctly"""
+        mcp = FastMCP()
+
+        @mcp.resource("resource://{org}/{repo}/data")
+        def get_data(org: str, repo: str) -> str:
+            return f"Data for {org}/{repo}"
+
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.read_resource(
+                AnyUrl("resource://cursor/fastmcp/data")
+            )
+            assert isinstance(result.contents[0], TextResourceContents)
+            assert result.contents[0].text == "Data for cursor/fastmcp"
+
+    @pytest.mark.anyio
+    async def test_resource_multiple_mismatched_params(self):
+        """Test that mismatched parameters raise an error"""
+        mcp = FastMCP()
+
+        with pytest.raises(ValueError, match="Mismatch between URI parameters"):
+
+            @mcp.resource("resource://{org}/{repo}/data")
+            def get_data_mismatched(org: str, repo_2: str) -> str:
+                return f"Data for {org}"
+
+        """Test that a resource with no parameters works as a regular resource"""
+        mcp = FastMCP()
+
+        @mcp.resource("resource://static")
+        def get_static_data() -> str:
+            return "Static data"
+
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.read_resource(AnyUrl("resource://static"))
+            assert isinstance(result.contents[0], TextResourceContents)
+            assert result.contents[0].text == "Static data"
+
+    @pytest.mark.anyio
+    async def test_template_to_resource_conversion(self):
+        """Test that templates are properly converted to resources when accessed"""
+        mcp = FastMCP()
+
+        @mcp.resource("resource://{name}/data")
+        def get_data(name: str) -> str:
+            return f"Data for {name}"
+
+        # Should be registered as a template
+        assert len(mcp._resource_manager._templates) == 1
+        assert len(await mcp.list_resources()) == 0
+
+        # When accessed, should create a concrete resource
+        resource = await mcp._resource_manager.get_resource("resource://test/data")
+        assert isinstance(resource, FunctionResource)
+        result = await resource.read()
+        assert result == "Data for test"
+
+
+class TestContextInjection:
+    """Test context injection in tools."""
+
+    @pytest.mark.anyio
+    async def test_context_detection(self):
+        """Test that context parameters are properly detected."""
+        mcp = FastMCP()
+
+        def tool_with_context(x: int, ctx: Context) -> str:
+            return f"Request {ctx.request_id}: {x}"
+
+        tool = mcp._tool_manager.add_tool(tool_with_context)
+        assert tool.context_kwarg == "ctx"
+
+    @pytest.mark.anyio
+    async def test_context_injection(self):
+        """Test that context is properly injected into tool calls."""
+        mcp = FastMCP()
+
+        def tool_with_context(x: int, ctx: Context) -> str:
+            assert ctx.request_id is not None
+            return f"Request {ctx.request_id}: {x}"
+
+        mcp.add_tool(tool_with_context)
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("tool_with_context", {"x": 42})
+            assert len(result.content) == 1
+            content = result.content[0]
+            assert isinstance(content, TextContent)
+            assert "Request" in content.text
+            assert "42" in content.text
+
+    @pytest.mark.anyio
+    async def test_async_context(self):
+        """Test that context works in async functions."""
+        mcp = FastMCP()
+
+        async def async_tool(x: int, ctx: Context) -> str:
+            assert ctx.request_id is not None
+            return f"Async request {ctx.request_id}: {x}"
+
+        mcp.add_tool(async_tool)
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("async_tool", {"x": 42})
+            assert len(result.content) == 1
+            content = result.content[0]
+            assert isinstance(content, TextContent)
+            assert "Async request" in content.text
+            assert "42" in content.text
+
+    @pytest.mark.anyio
+    async def test_context_logging(self):
+        from unittest.mock import patch
+
+        import mcp.server.session
+
+        """Test that context logging methods work."""
+        mcp = FastMCP()
+
+        async def logging_tool(msg: str, ctx: Context) -> str:
+            await ctx.debug("Debug message")
+            await ctx.info("Info message")
+            await ctx.warning("Warning message")
+            await ctx.error("Error message")
+            return f"Logged messages for {msg}"
+
+        mcp.add_tool(logging_tool)
+
+        with patch("mcp.server.session.ServerSession.send_log_message") as mock_log:
+            async with client_session(mcp._mcp_server) as client:
+                result = await client.call_tool("logging_tool", {"msg": "test"})
+                assert len(result.content) == 1
+                content = result.content[0]
+                assert isinstance(content, TextContent)
+                assert "Logged messages for test" in content.text
+
+                assert mock_log.call_count == 4
+                mock_log.assert_any_call(
+                    level="debug", data="Debug message", logger=None
+                )
+                mock_log.assert_any_call(level="info", data="Info message", logger=None)
+                mock_log.assert_any_call(
+                    level="warning", data="Warning message", logger=None
+                )
+                mock_log.assert_any_call(
+                    level="error", data="Error message", logger=None
+                )
+
+    @pytest.mark.anyio
+    async def test_optional_context(self):
+        """Test that context is optional."""
+        mcp = FastMCP()
+
+        def no_context(x: int) -> int:
+            return x * 2
+
+        mcp.add_tool(no_context)
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("no_context", {"x": 21})
+            assert len(result.content) == 1
+            content = result.content[0]
+            assert isinstance(content, TextContent)
+            assert content.text == "42"
+
+    @pytest.mark.anyio
+    async def test_context_resource_access(self):
+        """Test that context can access resources."""
+        mcp = FastMCP()
+
+        @mcp.resource("test://data")
+        def test_resource() -> str:
+            return "resource data"
+
+        @mcp.tool()
+        async def tool_with_resource(ctx: Context) -> str:
+            r_iter = await ctx.read_resource("test://data")
+            r_list = list(r_iter)
+            assert len(r_list) == 1
+            r = r_list[0]
+            return f"Read resource: {r.content} with mime type {r.mime_type}"
+
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.call_tool("tool_with_resource", {})
+            assert len(result.content) == 1
+            content = result.content[0]
+            assert isinstance(content, TextContent)
+            assert "Read resource: resource data" in content.text
+
+
+class TestServerPrompts:
+    """Test prompt functionality in FastMCP server."""
+
+    @pytest.mark.anyio
+    async def test_prompt_decorator(self):
+        """Test that the prompt decorator registers prompts correctly."""
+        mcp = FastMCP()
+
+        @mcp.prompt()
+        def fn() -> str:
+            return "Hello, world!"
+
+        prompts = mcp._prompt_manager.list_prompts()
+        assert len(prompts) == 1
+        assert prompts[0].name == "fn"
+        # Don't compare functions directly since validate_call wraps them
+        content = await prompts[0].render()
+        assert isinstance(content[0].content, TextContent)
+        assert content[0].content.text == "Hello, world!"
+
+    @pytest.mark.anyio
+    async def test_prompt_decorator_with_name(self):
+        """Test prompt decorator with custom name."""
+        mcp = FastMCP()
+
+        @mcp.prompt(name="custom_name")
+        def fn() -> str:
+            return "Hello, world!"
+
+        prompts = mcp._prompt_manager.list_prompts()
+        assert len(prompts) == 1
+        assert prompts[0].name == "custom_name"
+        content = await prompts[0].render()
+        assert isinstance(content[0].content, TextContent)
+        assert content[0].content.text == "Hello, world!"
+
+    @pytest.mark.anyio
+    async def test_prompt_decorator_with_description(self):
+        """Test prompt decorator with custom description."""
+        mcp = FastMCP()
+
+        @mcp.prompt(description="A custom description")
+        def fn() -> str:
+            return "Hello, world!"
+
+        prompts = mcp._prompt_manager.list_prompts()
+        assert len(prompts) == 1
+        assert prompts[0].description == "A custom description"
+        content = await prompts[0].render()
+        assert isinstance(content[0].content, TextContent)
+        assert content[0].content.text == "Hello, world!"
+
+    def test_prompt_decorator_error(self):
+        """Test error when decorator is used incorrectly."""
+        mcp = FastMCP()
+        with pytest.raises(TypeError, match="decorator was used incorrectly"):
+
+            @mcp.prompt  # type: ignore
+            def fn() -> str:
+                return "Hello, world!"
+
+    @pytest.mark.anyio
+    async def test_list_prompts(self):
+        """Test listing prompts through MCP protocol."""
+        mcp = FastMCP()
+
+        @mcp.prompt()
+        def fn(name: str, optional: str = "default") -> str:
+            return f"Hello, {name}!"
+
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.list_prompts()
+            assert result.prompts is not None
+            assert len(result.prompts) == 1
+            prompt = result.prompts[0]
+            assert prompt.name == "fn"
+            assert prompt.arguments is not None
+            assert len(prompt.arguments) == 2
+            assert prompt.arguments[0].name == "name"
+            assert prompt.arguments[0].required is True
+            assert prompt.arguments[1].name == "optional"
+            assert prompt.arguments[1].required is False
+
+    @pytest.mark.anyio
+    async def test_get_prompt(self):
+        """Test getting a prompt through MCP protocol."""
+        mcp = FastMCP()
+
+        @mcp.prompt()
+        def fn(name: str) -> str:
+            return f"Hello, {name}!"
+
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.get_prompt("fn", {"name": "World"})
+            assert len(result.messages) == 1
+            message = result.messages[0]
+            assert message.role == "user"
+            content = message.content
+            assert isinstance(content, TextContent)
+            assert content.text == "Hello, World!"
+
+    @pytest.mark.anyio
+    async def test_get_prompt_with_resource(self):
+        """Test getting a prompt that returns resource content."""
+        mcp = FastMCP()
+
+        @mcp.prompt()
+        def fn() -> Message:
+            return UserMessage(
+                content=EmbeddedResource(
+                    type="resource",
+                    resource=TextResourceContents(
+                        uri=AnyUrl("file://file.txt"),
+                        text="File contents",
+                        mimeType="text/plain",
+                    ),
+                )
+            )
+
+        async with client_session(mcp._mcp_server) as client:
+            result = await client.get_prompt("fn")
+            assert len(result.messages) == 1
+            message = result.messages[0]
+            assert message.role == "user"
+            content = message.content
+            assert isinstance(content, EmbeddedResource)
+            resource = content.resource
+            assert isinstance(resource, TextResourceContents)
+            assert resource.text == "File contents"
+            assert resource.mimeType == "text/plain"
+
+    @pytest.mark.anyio
+    async def test_get_unknown_prompt(self):
+        """Test error when getting unknown prompt."""
+        mcp = FastMCP()
+        async with client_session(mcp._mcp_server) as client:
+            with pytest.raises(McpError, match="Unknown prompt"):
+                await client.get_prompt("unknown")
+
+    @pytest.mark.anyio
+    async def test_get_prompt_missing_args(self):
+        """Test error when required arguments are missing."""
+        mcp = FastMCP()
+
+        @mcp.prompt()
+        def prompt_fn(name: str) -> str:
+            return f"Hello, {name}!"
+
+        async with client_session(mcp._mcp_server) as client:
+            with pytest.raises(McpError, match="Missing required arguments"):
+                await client.get_prompt("prompt_fn")
