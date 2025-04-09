@@ -1,1 +1,1 @@
-"""Tests for openapi_new utilities."""
+"""Tests for the OpenAPI utilities."""
