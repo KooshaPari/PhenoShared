@@ -1,0 +1,4 @@
+2025-04-12 23:01:13,225 - root - INFO - Anonymized telemetry enabled. See https://docs.browser-use.com/development/telemetry for more information.
+2025-04-12 23:01:13,827 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-04-12 23:01:13,829 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-12 23:01:13,830 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourceTemplatesRequest
