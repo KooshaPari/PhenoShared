@@ -15,6 +15,7 @@ import { useEffect, useState } from 'react';
 
 import EditDocumentForm from '@/components/base/forms/EditDocumentForm';
 import EditProjectForm from '@/components/base/forms/EditProjectForm';
+import DocumentActions from '@/components/custom/DocumentActions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -437,50 +438,12 @@ export default function ProjectPage() {
                                             </p>
                                         )}
                                     </div>
-                                    {(canPerformAction('editDocument') ||
-                                        canPerformAction('deleteDocument')) && (
-                                        <DropdownMenu>
-                                            <DropdownMenuTrigger asChild>
-                                                <Button
-                                                    variant="ghost"
-                                                    className="h-8 w-8 p-0 opacity-0 group-hover:opacity-100"
-                                                >
-                                                    <MoreVertical className="h-4 w-4" />
-                                                </Button>
-                                            </DropdownMenuTrigger>
-                                            <DropdownMenuContent align="end">
-                                                {canPerformAction(
-                                                    'editDocument',
-                                                ) && (
-                                                    <DropdownMenuItem
-                                                        onClick={() =>
-                                                            handleEditDocument(
-                                                                doc,
-                                                            )
-                                                        }
-                                                    >
-                                                        <Pencil className="h-4 w-4 mr-2" />
-                                                        Edit
-                                                    </DropdownMenuItem>
-                                                )}
-                                                {canPerformAction(
-                                                    'deleteDocument',
-                                                ) && (
-                                                    <DropdownMenuItem
-                                                        className="text-destructive"
-                                                        onClick={() =>
-                                                            setDocumentToDelete(
-                                                                doc,
-                                                            )
-                                                        }
-                                                    >
-                                                        <Trash className="h-4 w-4 mr-2" />
-                                                        Delete
-                                                    </DropdownMenuItem>
-                                                )}
-                                            </DropdownMenuContent>
-                                        </DropdownMenu>
-                                    )}
+                                    <DocumentActions
+                                        document={doc}
+                                        userRole={userRole || 'viewer'}
+                                        onEdit={() => handleEditDocument(doc)}
+                                        onDelete={() => setDocumentToDelete(doc)}
+                                    />
                                 </div>
                             </div>
                         ))}

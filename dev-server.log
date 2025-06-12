@@ -1,0 +1,336 @@
+
+> atoms.tech@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.3.3
+   - Local:        http://localhost:3000
+   - Network:      http://172.17.0.2:3000
+   - Environments: .env.local
+   - Experiments (use with caution):
+     ✓ reactCompiler
+
+ ✓ Starting...
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+ ✓ Ready in 1460ms
+ ○ Compiling /middleware ...
+ ✓ Compiled /middleware in 898ms (180 modules)
+ ○ Compiling / ...
+<w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (100kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+ ✓ Compiled / in 9.5s (2091 modules)
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ✓ Compiled in 1013ms (945 modules)
+ GET / 200 in 10564ms
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 2.8s (1144 modules)
+ GET /favicon.ico 200 in 2926ms
+ ○ Compiling /login ...
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ GET /login 200 in 12357ms
+ POST /login 200 in 865ms
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ GET /org/ab9150ab-efad-422f-8260-ee6b9e07fe65 200 in 9434ms
+ GET /org/ab9150ab-efad-422f-8260-ee6b9e07fe65 200 in 2625ms
+ POST /org/ab9150ab-efad-422f-8260-ee6b9e07fe65 200 in 74ms
+ POST /org/ab9150ab-efad-422f-8260-ee6b9e07fe65 200 in 35ms
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ ⨯ ./src/app/(protected)/org/[orgId]/project/[projectId]/ProjectDashboard.client.tsx:18:1
+Module not found: Can't resolve '@/components/custom/DocumentActions'
+  16 | import EditDocumentForm from '@/components/base/forms/EditDocumentForm';
+  17 | import EditProjectForm from '@/components/base/forms/EditProjectForm';
+> 18 | import DocumentActions from '@/components/custom/DocumentActions';
+     | ^
+  19 | import { Badge } from '@/components/ui/badge';
+  20 | import { Button } from '@/components/ui/button';
+  21 | import {
+
+https://nextjs.org/docs/messages/module-not-found
+ ⨯ ./src/app/(protected)/org/[orgId]/project/[projectId]/ProjectDashboard.client.tsx:18:1
+Module not found: Can't resolve '@/components/custom/DocumentActions'
+  16 | import EditDocumentForm from '@/components/base/forms/EditDocumentForm';
+  17 | import EditProjectForm from '@/components/base/forms/EditProjectForm';
+> 18 | import DocumentActions from '@/components/custom/DocumentActions';
+     | ^
+  19 | import { Badge } from '@/components/ui/badge';
+  20 | import { Button } from '@/components/ui/button';
+  21 | import {
+
+https://nextjs.org/docs/messages/module-not-found
+ ⨯ ./src/app/(protected)/org/[orgId]/project/[projectId]/ProjectDashboard.client.tsx:18:1
+Module not found: Can't resolve '@/components/custom/DocumentActions'
+  16 | import EditDocumentForm from '@/components/base/forms/EditDocumentForm';
+  17 | import EditProjectForm from '@/components/base/forms/EditProjectForm';
+> 18 | import DocumentActions from '@/components/custom/DocumentActions';
+     | ^
+  19 | import { Badge } from '@/components/ui/badge';
+  20 | import { Button } from '@/components/ui/button';
+  21 | import {
+
+https://nextjs.org/docs/messages/module-not-found
+ GET /org/ab9150ab-efad-422f-8260-ee6b9e07fe65/project/5b58c55f-1b64-4c91-a253-3c380e430a17 500 in 9489ms
+ GET /org/ab9150ab-efad-422f-8260-ee6b9e07fe65/project/5b58c55f-1b64-4c91-a253-3c380e430a17 500 in 30ms
+ GET /org/ab9150ab-efad-422f-8260-ee6b9e07fe65/project/5b58c55f-1b64-4c91-a253-3c380e430a17 500 in 31ms
+ GET /org/ab9150ab-efad-422f-8260-ee6b9e07fe65/project/5b58c55f-1b64-4c91-a253-3c380e430a17 500 in 32ms
+ ⨯ ./src/app/(protected)/org/[orgId]/project/[projectId]/ProjectDashboard.client.tsx:18:1
+Module not found: Can't resolve '@/components/custom/DocumentActions'
+  16 | import EditDocumentForm from '@/components/base/forms/EditDocumentForm';
+  17 | import EditProjectForm from '@/components/base/forms/EditProjectForm';
+> 18 | import DocumentActions from '@/components/custom/DocumentActions';
+     | ^
+  19 | import { Badge } from '@/components/ui/badge';
+  20 | import { Button } from '@/components/ui/button';
+  21 | import {
+
+https://nextjs.org/docs/messages/module-not-found
+ ⨯ ./src/components/custom/DocumentActions/index.tsx:18:1
+Module not found: Can't resolve './DuplicateDialog'
+  16 | import { Document } from '@/types/base/documents.types';
+  17 |
+> 18 | import { DuplicateDialog } from './DuplicateDialog';
+     | ^
+  19 |
+  20 | interface DocumentActionsProps {
+  21 |     document: Document;
+
+https://nextjs.org/docs/messages/module-not-found
+
+Import trace for requested module:
+./src/app/(protected)/org/[orgId]/project/[projectId]/ProjectDashboard.client.tsx
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /_next/static/webpack/f1fc41bf80664d23.webpack.hot-update.json 404 in 2019ms
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+documents [
+  {
+    id: 'fba774fa-1008-4793-b2b1-010ff331e100',
+    project_id: '5b58c55f-1b64-4c91-a253-3c380e430a17',
+    name: 'Collapsible UI Components Test Document',
+    description: 'This document will test and demonstrate the new collapsible components including CollapsibleSection, Accordion, and CollapsibleToggle with animations and persistence.',
+    slug: 'collapsible-ui-components-test-document',
+    tags: [],
+    created_at: '2025-06-10T18:31:15.556+00:00',
+    updated_at: '2025-06-10T18:31:15.556+00:00',
+    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    version: 1,
+    is_deleted: false,
+    deleted_at: null,
+    deleted_by: null
+  }
+]
+ GET /org/ab9150ab-efad-422f-8260-ee6b9e07fe65/project/5b58c55f-1b64-4c91-a253-3c380e430a17 200 in 3565ms
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ GET /favicon.ico 200 in 1462ms
+ POST /org/ab9150ab-efad-422f-8260-ee6b9e07fe65/project/5b58c55f-1b64-4c91-a253-3c380e430a17 200 in 269ms
+ GET /favicon.ico 200 in 106ms
+ POST /org/ab9150ab-efad-422f-8260-ee6b9e07fe65/project/5b58c55f-1b64-4c91-a253-3c380e430a17 200 in 29ms
+ POST /api/documents/fba774fa-1008-4793-b2b1-010ff331e100/duplicate 404 in 100ms
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+documents [
+  {
+    id: 'fba774fa-1008-4793-b2b1-010ff331e100',
+    project_id: '5b58c55f-1b64-4c91-a253-3c380e430a17',
+    name: 'Collapsible UI Components Test Document',
+    description: 'This document will test and demonstrate the new collapsible components including CollapsibleSection, Accordion, and CollapsibleToggle with animations and persistence.',
+    slug: 'collapsible-ui-components-test-document',
+    tags: [],
+    created_at: '2025-06-10T18:31:15.556+00:00',
+    updated_at: '2025-06-10T18:31:15.556+00:00',
+    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    version: 1,
+    is_deleted: false,
+    deleted_at: null,
+    deleted_by: null
+  }
+]
+ GET /org/ab9150ab-efad-422f-8260-ee6b9e07fe65/project/5b58c55f-1b64-4c91-a253-3c380e430a17 200 in 204ms
+ GET /favicon.ico 200 in 54ms
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+documents [
+  {
+    id: 'fba774fa-1008-4793-b2b1-010ff331e100',
+    project_id: '5b58c55f-1b64-4c91-a253-3c380e430a17',
+    name: 'Collapsible UI Components Test Document',
+    description: 'This document will test and demonstrate the new collapsible components including CollapsibleSection, Accordion, and CollapsibleToggle with animations and persistence.',
+    slug: 'collapsible-ui-components-test-document',
+    tags: [],
+    created_at: '2025-06-10T18:31:15.556+00:00',
+    updated_at: '2025-06-10T18:31:15.556+00:00',
+    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    version: 1,
+    is_deleted: false,
+    deleted_at: null,
+    deleted_by: null
+  }
+]
+ GET /org/ab9150ab-efad-422f-8260-ee6b9e07fe65/project/5b58c55f-1b64-4c91-a253-3c380e430a17 200 in 2972ms
+documents [
+  {
+    id: 'fba774fa-1008-4793-b2b1-010ff331e100',
+    project_id: '5b58c55f-1b64-4c91-a253-3c380e430a17',
+    name: 'Collapsible UI Components Test Document',
+    description: 'This document will test and demonstrate the new collapsible components including CollapsibleSection, Accordion, and CollapsibleToggle with animations and persistence.',
+    slug: 'collapsible-ui-components-test-document',
+    tags: [],
+    created_at: '2025-06-10T18:31:15.556+00:00',
+    updated_at: '2025-06-10T18:31:15.556+00:00',
+    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    version: 1,
+    is_deleted: false,
+    deleted_at: null,
+    deleted_by: null
+  }
+]
+ GET /org/ab9150ab-efad-422f-8260-ee6b9e07fe65/project/5b58c55f-1b64-4c91-a253-3c380e430a17 200 in 94ms
+ GET /favicon.ico 200 in 37ms
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+Error: Route "/api/documents/[documentId]/duplicate" used `params.documentId`. `params` should be awaited before using its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at POST (src/app/(protected)/api/documents/[documentId]/duplicate/route.ts:26:16)
+  24 |     try {
+  25 |         const supabase = await createClient();
+> 26 |         const { documentId } = params;
+     |                ^
+  27 |         
+  28 |         // Get current user
+  29 |         const { data: { user }, error: authError } = await supabase.auth.getUser();
+ POST /api/documents/fba774fa-1008-4793-b2b1-010ff331e100/duplicate 200 in 2700ms
