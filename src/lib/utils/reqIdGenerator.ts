@@ -1,61 +1,52 @@
 import { supabase } from '@/lib/supabase/supabaseBrowser';
 
 /**
- * Generates the next sequential REQ-ID for a document
+ * Generates the next sequential REQ-ID for a project
  * Format: REQ-XXX (e.g., REQ-001, REQ-002, etc.)
- * 
- * @param documentId - The document ID to scope the REQ-ID generation
+ *
+ * @param projectId - The project ID to scope the REQ-ID generation
  * @returns Promise<string> - The next available REQ-ID
  */
-export async function generateNextReqId(documentId: string): Promise<string> {
+export async function generateNextReqId(projectId: string): Promise<string> {
     try {
-        // Query all existing requirements in the document to find the highest REQ-ID
+        // Query all existing requirements in the project to find the highest REQ-ID
         const { data: requirements, error } = await supabase
             .from('requirements')
-            .select('external_id')
-            .eq('document_id', documentId)
-            .not('external_id', 'is', null)
-            .not('is_deleted', 'eq', true);
+            .select(`
+                external_id,
+                documents!inner (
+                    project_id
+                )
+            `)
+            .eq('documents.project_id', projectId)
+            .eq('is_deleted', false)
+            .not('external_id', 'is', null);
 
         if (error) {
-            console.error('Error fetching existing REQ-IDs:', error);
-            // Fallback to REQ-001 if query fails
+            console.error('Error fetching requirements for REQ-ID generation:', error);
+            // Fallback to REQ-001 if there's an error
             return 'REQ-001';
         }
 
-        // Extract numeric parts from existing REQ-IDs
-        const existingNumbers: number[] = [];
-        
-        if (requirements && requirements.length > 0) {
-            requirements.forEach((req) => {
-                if (req.external_id) {
-                    // Match REQ-XXX pattern and extract the number
-                    const match = req.external_id.match(/^REQ-(\d+)$/);
-                    if (match) {
-                        const num = parseInt(match[1], 10);
-                        if (!isNaN(num)) {
-                            existingNumbers.push(num);
-                        }
-                    }
-                }
-            });
-        }
+        // Extract REQ-IDs and find the highest number
+        const reqIds = requirements
+            .map(req => req.external_id)
+            .filter(id => id && id.startsWith('REQ-'))
+            .map(id => {
+                const match = id?.match(/REQ-(\d+)/);
+                return match ? parseInt(match[1], 10) : 0;
+            })
+            .filter(num => !isNaN(num));
 
-        // Find the next available number
-        let nextNumber = 1;
-        if (existingNumbers.length > 0) {
-            // Sort numbers and find the highest
-            existingNumbers.sort((a, b) => a - b);
-            nextNumber = Math.max(...existingNumbers) + 1;
-        }
+        // Find the highest number and increment by 1
+        const maxNumber = reqIds.length > 0 ? Math.max(...reqIds) : 0;
+        const nextNumber = maxNumber + 1;
 
-        // Format as REQ-XXX with zero padding
-        const formattedNumber = nextNumber.toString().padStart(3, '0');
-        return `REQ-${formattedNumber}`;
-
+        // Format with leading zeros (REQ-001, REQ-002, etc.)
+        return `REQ-${nextNumber.toString().padStart(3, '0')}`;
     } catch (error) {
-        console.error('Unexpected error in generateNextReqId:', error);
-        // Fallback to REQ-001 if anything goes wrong
+        console.error('Error generating REQ-ID:', error);
+        // Fallback to REQ-001 if there's an error
         return 'REQ-001';
     }
 }
@@ -70,19 +61,24 @@ export function isValidReqIdFormat(reqId: string): boolean {
 }
 
 /**
- * Checks if a REQ-ID already exists in a document
- * @param documentId - The document ID to check
+ * Checks if a REQ-ID already exists in a project
+ * @param projectId - The project ID to check
  * @param reqId - The REQ-ID to check for duplicates
  * @returns Promise<boolean> - True if REQ-ID already exists
  */
-export async function reqIdExists(documentId: string, reqId: string): Promise<boolean> {
+export async function reqIdExists(projectId: string, reqId: string): Promise<boolean> {
     try {
         const { data, error } = await supabase
             .from('requirements')
-            .select('id')
-            .eq('document_id', documentId)
+            .select(`
+                id,
+                documents!inner (
+                    project_id
+                )
+            `)
+            .eq('documents.project_id', projectId)
             .eq('external_id', reqId)
-            .not('is_deleted', 'eq', true)
+            .eq('is_deleted', false)
             .limit(1);
 
         if (error) {

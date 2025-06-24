@@ -45,7 +45,12 @@ export async function updateSession(request: NextRequest) {
         !request.nextUrl.pathname.startsWith('/login') &&
         !request.nextUrl.pathname.startsWith('/auth') &&
         !request.nextUrl.pathname.startsWith('/signup') &&
-        !request.nextUrl.pathname.startsWith('/demo')
+        !request.nextUrl.pathname.startsWith('/demo') &&
+        !request.nextUrl.pathname.startsWith('/contact') &&
+        !request.nextUrl.pathname.startsWith('/about') &&
+        !request.nextUrl.pathname.startsWith('/pricing') &&
+        !request.nextUrl.pathname.startsWith('/services') &&
+        !request.nextUrl.pathname.startsWith('/api')
     ) {
         // no user, potentially respond by redirecting the user to the login page
         const url = request.nextUrl.clone();
