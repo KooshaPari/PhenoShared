@@ -9,7 +9,6 @@ npm run dev
 Navigate to: `http://localhost:3000`
 
 ### 2. **Test Pages Available**
-- **Demo Page**: `http://localhost:3000/accessibility-test` (New dedicated test page)
 - **Requirements Editor**: `http://localhost:3000/org/[orgId]/project/[projectId]/requirements/[requirementSlug]`
 - **Any page with tables or forms**
 
@@ -50,23 +49,7 @@ Navigate to: `http://localhost:3000`
 
 ## 🎯 **Step-by-Step Testing Instructions**
 
-### **Test 1: Demo Page (5 minutes)**
-1. Go to `http://localhost:3000/accessibility-test`
-2. Click on any table cell to select it
-3. Use arrow keys to navigate between cells
-4. Press `Cmd/Ctrl + C` to copy cell content
-5. Navigate to another cell and press `Cmd/Ctrl + V` to paste
-6. Press `Delete` to clear cell content
-7. Try typing in the input field below the table
-
-**Expected Results:**
-- ✅ Cell selection is visually clear (blue highlight)
-- ✅ Arrow keys move selection smoothly
-- ✅ Copy/paste shows status messages
-- ✅ Delete clears content immediately
-- ✅ Input field works normally
-
-### **Test 2: Requirements Editor (10 minutes)**
+### **Test 1: Requirements Editor (10 minutes)**
 1. Navigate to any requirements document
 2. Enter edit mode for the table
 3. Click on any cell in the requirements table
@@ -80,7 +63,7 @@ Navigate to: `http://localhost:3000`
 - ✅ Copy/paste preserves requirement data
 - ✅ Changes are saved automatically
 
-### **Test 3: Global Shortcuts (3 minutes)**
+### **Test 2: Global Shortcuts (3 minutes)**
 1. Press `Shift + ?` anywhere on the site
 2. Review the keyboard shortcuts help dialog
 3. Press `Escape` to close
@@ -92,7 +75,7 @@ Navigate to: `http://localhost:3000`
 - ✅ Dialog closes with Escape
 - ✅ Other shortcuts work as described
 
-### **Test 4: Accessibility Features (5 minutes)**
+### **Test 3: Accessibility Features (5 minutes)**
 1. Use `Tab` key to navigate through the page
 2. Check that all interactive elements are focusable
 3. Verify focus indicators are visible
@@ -186,7 +169,7 @@ Navigate to: `http://localhost:3000`
 
 If you encounter any issues:
 1. Check the browser console for error messages
-2. Try the demo page at `/accessibility-test` first
+2. Test in the requirements editor first
 3. Verify you're using a supported browser
 4. Report issues with specific steps to reproduce
 
