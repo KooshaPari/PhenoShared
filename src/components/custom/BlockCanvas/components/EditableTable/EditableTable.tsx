@@ -16,6 +16,9 @@ import { Table, TableBody } from '@/components/ui/table';
 import { useUser } from '@/lib/providers/user.provider';
 import { supabase } from '@/lib/supabase/supabaseBrowser';
 import { RequirementAiAnalysis } from '@/types/base/requirements.types';
+import { useClipboard } from '@/hooks/useClipboard';
+import { useKeyboardShortcuts, createShortcut, SHORTCUT_CATEGORIES } from '@/hooks/useKeyboardShortcuts';
+import { useLiveRegionContext } from '@/components/ui/live-region';
 
 import {
     AddRowPlaceholder,
@@ -83,9 +86,17 @@ export function EditableTable<
     const userId = user?.id || ''; // Ensure userId is extracted correctly
     const params = useParams();
     const projectId = params?.projectId || ''; // Ensure projectId is extracted correctly
+    const { announce } = useLiveRegionContext();
 
     // Create a ref to track the table wrapper
     const tableRef = React.useRef<HTMLDivElement>(null);
+
+    // Clipboard functionality
+    const { copyTableData, pasteFromClipboard, isCopied } = useClipboard({
+        onCopy: () => announce('Table data copied to clipboard', 'success'),
+        onPaste: () => announce('Data pasted from clipboard', 'success'),
+        onError: (error) => announce(`Clipboard error: ${error.message}`, 'error'),
+    });
 
     // Function to save pending changes
     const savePendingChanges = useCallback(async () => {
@@ -330,6 +341,78 @@ export function EditableTable<
         },
         [handleCellChange],
     );
+
+    // Copy selected cell or entire table
+    const handleCopy = useCallback(async () => {
+        if (!isEditMode) return;
+
+        if (selectedCell) {
+            // Copy selected cell
+            const item = sortedData[selectedCell.row];
+            const column = columns[selectedCell.col];
+            const cellValue = item[column.accessor];
+            await copyTableData([[cellValue]], [column.header]);
+        } else {
+            // Copy entire table
+            const headers = columns.map(col => col.header);
+            const tableData = sortedData.map(item =>
+                columns.map(col => item[col.accessor])
+            );
+            await copyTableData(tableData, headers);
+        }
+    }, [isEditMode, selectedCell, sortedData, columns, copyTableData]);
+
+    // Paste data into selected cell
+    const handlePaste = useCallback(async () => {
+        if (!isEditMode || !selectedCell) return;
+
+        const data = await pasteFromClipboard();
+        if (data?.text) {
+            const item = sortedData[selectedCell.row];
+            const column = columns[selectedCell.col];
+
+            if (item && column) {
+                handleCellChange(item.id as string, column.accessor as string, data.text);
+            }
+        }
+    }, [isEditMode, selectedCell, sortedData, columns, pasteFromClipboard, handleCellChange]);
+
+    // Delete selected cell content
+    const handleDeleteCell = useCallback(() => {
+        if (!isEditMode || !selectedCell) return;
+
+        const item = sortedData[selectedCell.row];
+        const column = columns[selectedCell.col];
+
+        if (item && column) {
+            handleCellChange(item.id as string, column.accessor as string, '');
+        }
+    }, [isEditMode, selectedCell, sortedData, columns, handleCellChange]);
+
+    // Table-specific keyboard shortcuts
+    const tableShortcuts = React.useMemo(() => [
+        createShortcut('c', handleCopy, 'Copy selected cell or table', {
+            category: SHORTCUT_CATEGORIES.CLIPBOARD
+        }),
+        createShortcut('v', handlePaste, 'Paste into selected cell', {
+            category: SHORTCUT_CATEGORIES.CLIPBOARD
+        }),
+        createShortcut('Delete', handleDeleteCell, 'Delete cell content', {
+            category: SHORTCUT_CATEGORIES.EDITING,
+            preventDefault: false
+        }),
+        createShortcut('Backspace', handleDeleteCell, 'Delete cell content', {
+            category: SHORTCUT_CATEGORIES.EDITING,
+            preventDefault: false
+        }),
+    ], [handleCopy, handlePaste, handleDeleteCell]);
+
+    // Register table shortcuts when in edit mode
+    useKeyboardShortcuts({
+        shortcuts: isEditMode ? tableShortcuts : [],
+        enabled: isEditMode,
+        target: tableRef.current || undefined,
+    });
 
     // Action handlers
     const handleAddNewRow = useCallback(async () => {
