@@ -2,6 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import {
+    BarChart3,
     Brain,
     Building,
     FileBox,
@@ -173,6 +174,10 @@ export default function OrgDashboard(props: OrgDashboardProps) {
 
     const handleGoToAiAnalysis = () => {
         setIsAiAnalysisDialogOpen(true);
+    };
+
+    const handleGoToAnalytics = () => {
+        window.location.href = `/org/${props.orgId}/analytics`;
     };
 
     const handleStartAnalysis = () => {
@@ -508,6 +513,14 @@ export default function OrgDashboard(props: OrgDashboardProps) {
                                         <Brain className="w-4 h-4" />
                                     </Button>
                                 )}
+                            <Button
+                                variant="outline"
+                                className="bg-secondary text-secondary-foreground text-sm hover:bg-secondary/90"
+                                onClick={handleGoToAnalytics}
+                            >
+                                Analytics
+                                <BarChart3 className="w-4 h-4" />
+                            </Button>
                             {props.organization?.type === 'personal' && (
                                 <Button
                                     className="bg-gradient-to-r from-blue-500 to-purple-600 text-primary-foreground px-4 py-2 rounded-md text-sm font-medium hover:from-blue-600 hover:to-purple-700 transition"

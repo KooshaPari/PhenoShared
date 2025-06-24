@@ -145,7 +145,10 @@ export function BlockCanvas({
 
     // Wrapper for setLocalBlocks that adds order
     const setEnhancedLocalBlocks = useCallback(
-        (updater: React.SetStateAction<BlockWithRequirements[]>) => {
+        (
+            updater: React.SetStateAction<BlockWithRequirements[]>,
+            trackingBlockId?: string
+        ) => {
             const processBlocks = (
                 blocks: BlockWithRequirements[],
             ): BlockWithRequirements[] => {
@@ -161,9 +164,9 @@ export function BlockCanvas({
             if (typeof updater === 'function') {
                 const prevBlocks = blocks || [];
                 const newBlocks = updater(prevBlocks);
-                setDocument(processBlocks(newBlocks));
+                setDocument(processBlocks(newBlocks), trackingBlockId);
             } else {
-                setDocument(processBlocks(updater));
+                setDocument(processBlocks(updater), trackingBlockId);
             }
         },
         [setDocument, blocks],

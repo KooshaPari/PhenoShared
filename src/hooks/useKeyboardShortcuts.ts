@@ -1,79 +1,187 @@
 'use client';
 
-import { useEffect, useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
-interface KeyboardShortcut {
+export interface KeyboardShortcut {
     key: string;
-    ctrlKey?: boolean;
-    altKey?: boolean;
-    shiftKey?: boolean;
     metaKey?: boolean;
+    ctrlKey?: boolean;
+    shiftKey?: boolean;
+    altKey?: boolean;
     action: () => void;
     description: string;
+    category?: string;
+    preventDefault?: boolean;
 }
 
-interface UseKeyboardShortcutsProps {
+interface UseKeyboardShortcutsOptions {
     shortcuts: KeyboardShortcut[];
     enabled?: boolean;
+    target?: HTMLElement | Document;
 }
 
-export function useKeyboardShortcuts({ shortcuts, enabled = true }: UseKeyboardShortcutsProps) {
-    const handleKeyDown = useCallback((event: KeyboardEvent) => {
-        if (!enabled) return;
+export function useKeyboardShortcuts({
+    shortcuts,
+    enabled = true,
+    target,
+}: UseKeyboardShortcutsOptions) {
+    const shortcutsRef = useRef<KeyboardShortcut[]>([]);
 
-        // Don't trigger shortcuts when user is typing in input fields
-        const target = event.target as HTMLElement;
-        if (
-            target.tagName === 'INPUT' ||
-            target.tagName === 'TEXTAREA' ||
-            target.contentEditable === 'true'
-        ) {
-            return;
-        }
+    // Update shortcuts ref when shortcuts change
+    useEffect(() => {
+        shortcutsRef.current = shortcuts;
+    }, [shortcuts]);
+    const handleKeyDown = useCallback(
+        (event: KeyboardEvent) => {
+            if (!enabled) return;
 
-        const matchingShortcut = shortcuts.find(shortcut => {
-            const keyMatches = shortcut.key.toLowerCase() === event.key.toLowerCase();
-            const ctrlMatches = !!shortcut.ctrlKey === event.ctrlKey;
-            const altMatches = !!shortcut.altKey === event.altKey;
-            const shiftMatches = !!shortcut.shiftKey === event.shiftKey;
-            const metaMatches = !!shortcut.metaKey === event.metaKey;
+            const activeElement = document.activeElement;
+            const isInputField =
+                activeElement &&
+                (activeElement.tagName === 'INPUT' ||
+                    activeElement.tagName === 'TEXTAREA' ||
+                    activeElement.getAttribute('contenteditable') === 'true' ||
+                    activeElement.getAttribute('role') === 'textbox');
 
-            return keyMatches && ctrlMatches && altMatches && shiftMatches && metaMatches;
-        });
+            // Don't trigger shortcuts when in editable table context
+            const isInEditableTable =
+                activeElement &&
+                (activeElement.closest('[role="grid"]') ||
+                    activeElement.closest('.editable-table'));
 
-        if (matchingShortcut) {
-            event.preventDefault();
-            event.stopPropagation();
-            matchingShortcut.action();
-        }
-    }, [shortcuts, enabled]);
+            // Allow certain shortcuts even in input fields (like Cmd+C, Cmd+V, Shift+?)
+            const allowedInInputs = ['c', 'v', 'x', 'a', 'z', 'y'];
+            const isAllowedInInput =
+                (allowedInInputs.includes(event.key.toLowerCase()) &&
+                    (event.metaKey || event.ctrlKey)) ||
+                (event.key === '?' && event.shiftKey) ||
+                (event.key === '/' && event.shiftKey); // Some browsers report '/' for Shift+?
+
+            // Skip if in input field and not allowed, or if in editable table (but allow help shortcut everywhere)
+            const isHelpShortcut =
+                (event.key === '?' || event.key === '/') && event.shiftKey;
+            if (
+                (isInputField && !isAllowedInInput && !isHelpShortcut) ||
+                (isInEditableTable && !isHelpShortcut)
+            )
+                return;
+
+            for (const shortcut of shortcutsRef.current) {
+                // Handle special case for '?' key which might be detected as '/' with shift
+                let keyMatches = false;
+                if (
+                    shortcut.key === '?' &&
+                    event.key === '?' &&
+                    event.shiftKey
+                ) {
+                    keyMatches = true;
+                } else if (
+                    shortcut.key === '?' &&
+                    event.key === '/' &&
+                    event.shiftKey
+                ) {
+                    keyMatches = true; // Some browsers report '/' for Shift+?
+                } else {
+                    keyMatches =
+                        event.key.toLowerCase() === shortcut.key.toLowerCase();
+                }
+
+                const metaMatches = !!shortcut.metaKey === !!event.metaKey;
+                const ctrlMatches = !!shortcut.ctrlKey === !!event.ctrlKey;
+                const shiftMatches = !!shortcut.shiftKey === !!event.shiftKey;
+                const altMatches = !!shortcut.altKey === !!event.altKey;
+
+                console.log('Checking shortcut:', {
+                    key: shortcut.key,
+                    eventKey: event.key,
+                    keyMatches,
+                    metaMatches,
+                    ctrlMatches,
+                    shiftMatches,
+                    altMatches,
+                    shortcut: shortcut.description,
+                });
+
+                if (
+                    keyMatches &&
+                    metaMatches &&
+                    ctrlMatches &&
+                    shiftMatches &&
+                    altMatches
+                ) {
+                    console.log('Shortcut matched:', shortcut.description);
+                    if (shortcut.preventDefault !== false) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    try {
+                        shortcut.action();
+                    } catch (error) {
+                        console.error('Shortcut action failed:', error);
+                    }
+                    break;
+                }
+            }
+        },
+        [enabled],
+    );
 
     useEffect(() => {
-        if (!enabled) return;
+        const targetElement = target || document;
+        targetElement.addEventListener('keydown', handleKeyDown);
 
-        document.addEventListener('keydown', handleKeyDown);
         return () => {
-            document.removeEventListener('keydown', handleKeyDown);
+            targetElement.removeEventListener('keydown', handleKeyDown);
         };
-    }, [handleKeyDown, enabled]);
+    }, [handleKeyDown, target]);
 
     return {
-        shortcuts: shortcuts.map(shortcut => ({
-            ...shortcut,
-            displayKey: formatShortcutDisplay(shortcut)
-        }))
+        shortcuts: shortcutsRef.current,
     };
 }
 
-function formatShortcutDisplay(shortcut: KeyboardShortcut): string {
+// Utility function to format shortcut display
+export function formatShortcut(shortcut: KeyboardShortcut): string {
+    const isMac =
+        typeof navigator !== 'undefined' && /Mac/.test(navigator.platform);
     const parts: string[] = [];
-    
-    if (shortcut.ctrlKey) parts.push('Ctrl');
-    if (shortcut.altKey) parts.push('Alt');
-    if (shortcut.shiftKey) parts.push('Shift');
-    if (shortcut.metaKey) parts.push('Cmd');
-    
+
+    if (shortcut.metaKey) parts.push(isMac ? '⌘' : 'Ctrl');
+    if (shortcut.ctrlKey && !shortcut.metaKey) parts.push('Ctrl');
+    if (shortcut.altKey) parts.push(isMac ? '⌥' : 'Alt');
+    if (shortcut.shiftKey) parts.push('⇧');
+
     parts.push(shortcut.key.toUpperCase());
-    
-    return parts.join('+');
+
+    return parts.join(isMac ? '' : '+');
 }
+
+// Common shortcut patterns
+export const createShortcut = (
+    key: string,
+    action: () => void,
+    description: string,
+    options: Partial<KeyboardShortcut> = {},
+): KeyboardShortcut => {
+    const isMac =
+        typeof navigator !== 'undefined' && /Mac/.test(navigator.platform);
+
+    return {
+        key,
+        metaKey: isMac,
+        ctrlKey: !isMac,
+        action,
+        description,
+        preventDefault: true,
+        ...options,
+    };
+};
+
+// Predefined shortcut categories
+export const SHORTCUT_CATEGORIES = {
+    NAVIGATION: 'Navigation',
+    EDITING: 'Editing',
+    CLIPBOARD: 'Clipboard',
+    GENERAL: 'General',
+    HELP: 'Help',
+} as const;
