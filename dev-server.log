@@ -10,35 +10,49 @@
      ✓ reactCompiler
 
  ✓ Starting...
-Attention: Next.js now collects completely anonymous telemetry regarding usage.
-This information is used to shape Next.js' roadmap and prioritize features.
-You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-https://nextjs.org/telemetry
-
- ✓ Ready in 1722ms
+ ✓ Ready in 1834ms
  ○ Compiling /middleware ...
- ✓ Compiled /middleware in 1196ms (180 modules)
+ ✓ Compiled /middleware in 883ms (180 modules)
  ○ Compiling / ...
- ✓ Compiled / in 11.1s (2090 modules)
- GET / 200 in 12022ms
- ✓ Compiled in 1049ms (945 modules)
- ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
- GET / 200 in 455ms
- ○ Compiling /favicon.ico ...
- ✓ Compiled /favicon.ico in 708ms (1143 modules)
- GET /favicon.ico 200 in 839ms
+ ✓ Compiled / in 9.8s (2090 modules)
+ GET / 200 in 10752ms
+ ✓ Compiled in 985ms (945 modules)
+AuthApiError: Invalid Refresh Token: Refresh Token Not Found {
+  __isAuthError: true,
+  status: 400,
+  code: 'refresh_token_not_found'
+}
+AuthApiError: Invalid Refresh Token: Refresh Token Not Found {
+  __isAuthError: true,
+  status: 400,
+  code: 'refresh_token_not_found'
+}
+AuthApiError: Invalid Refresh Token: Refresh Token Not Found {
+  __isAuthError: true,
+  status: 400,
+  code: 'refresh_token_not_found'
+}
+AuthApiError: Invalid Refresh Token: Refresh Token Not Found {
+  __isAuthError: true,
+  status: 400,
+  code: 'refresh_token_not_found'
+}
  ○ Compiling /login ...
- ✓ Compiled /login in 15.3s (8876 modules)
- GET /login 200 in 15528ms
- POST /login 200 in 865ms
+ ✓ Compiled /login in 12.6s (8860 modules)
+ GET /login 200 in 12999ms
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 539ms (4646 modules)
+ GET /favicon.ico 200 in 680ms
+ POST /login 200 in 583ms
  ○ Compiling /org/[orgId] ...
- ✓ Compiled /org/[orgId] in 6.9s (9328 modules)
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 11328ms
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 874ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 79ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 30ms
+ ✓ Compiled /org/[orgId] in 5.6s (9328 modules)
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 9741ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 1907ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 87ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 33ms
  ○ Compiling /org/[orgId]/project/[projectId] ...
- ✓ Compiled /org/[orgId]/project/[projectId] in 2.6s (9367 modules)
+ ✓ Compiled /org/[orgId]/project/[projectId] in 2.3s (9344 modules)
 documents [
   {
     id: '0a93b9bd-b018-4596-aceb-fcec02403ede',
@@ -55,13 +69,40 @@ documents [
     is_deleted: false,
     deleted_at: null,
     deleted_by: null
+  },
+  {
+    id: '306e3756-0e25-47f6-a36e-04ec26e60948',
+    project_id: '4f511d15-ffa2-4ef9-a57f-69bc8fdba331',
+    name: 'Test',
+    description: null,
+    slug: 'test',
+    tags: [],
+    created_at: '2025-06-24T03:56:09.328+00:00',
+    updated_at: '2025-06-24T03:56:09.328+00:00',
+    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    version: 1,
+    is_deleted: false,
+    deleted_at: null,
+    deleted_by: null
   }
 ]
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331 200 in 3790ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331 200 in 3408ms
  ○ Compiling /org/[orgId]/project/[projectId]/documents/[documentId] ...
- ✓ Compiled /org/[orgId]/project/[projectId]/documents/[documentId] in 6.3s (9808 modules)
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/documents/0a93b9bd-b018-4596-aceb-fcec02403ede 200 in 9301ms
- ✓ Compiled in 2.5s (4625 modules)
+ ✓ Compiled /org/[orgId]/project/[projectId]/documents/[documentId] in 5.7s (9785 modules)
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/documents/0a93b9bd-b018-4596-aceb-fcec02403ede 200 in 6790ms
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
 documents [
   {
     id: '0a93b9bd-b018-4596-aceb-fcec02403ede',
@@ -78,9 +119,25 @@ documents [
     is_deleted: false,
     deleted_at: null,
     deleted_by: null
+  },
+  {
+    id: '306e3756-0e25-47f6-a36e-04ec26e60948',
+    project_id: '4f511d15-ffa2-4ef9-a57f-69bc8fdba331',
+    name: 'Test',
+    description: null,
+    slug: 'test',
+    tags: [],
+    created_at: '2025-06-24T03:56:09.328+00:00',
+    updated_at: '2025-06-24T03:56:09.328+00:00',
+    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    version: 1,
+    is_deleted: false,
+    deleted_at: null,
+    deleted_by: null
   }
 ]
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/documents/0a93b9bd-b018-4596-aceb-fcec02403ede 200 in 779ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/documents/0a93b9bd-b018-4596-aceb-fcec02403ede 200 in 413ms
 documents [
   {
     id: '0a93b9bd-b018-4596-aceb-fcec02403ede',
@@ -97,11 +154,49 @@ documents [
     is_deleted: false,
     deleted_at: null,
     deleted_by: null
+  },
+  {
+    id: '306e3756-0e25-47f6-a36e-04ec26e60948',
+    project_id: '4f511d15-ffa2-4ef9-a57f-69bc8fdba331',
+    name: 'Test',
+    description: null,
+    slug: 'test',
+    tags: [],
+    created_at: '2025-06-24T03:56:09.328+00:00',
+    updated_at: '2025-06-24T03:56:09.328+00:00',
+    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    version: 1,
+    is_deleted: false,
+    deleted_at: null,
+    deleted_by: null
   }
 ]
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/documents/0a93b9bd-b018-4596-aceb-fcec02403ede 200 in 79ms
- ○ Compiling /org/[orgId]/auto-req-id-demo ...
- ✓ Compiled /org/[orgId]/auto-req-id-demo in 2.1s (9815 modules)
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/auto-req-id-demo 200 in 3564ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/auto-req-id-demo 200 in 77ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/auto-req-id-demo 200 in 25ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/documents/0a93b9bd-b018-4596-aceb-fcec02403ede 200 in 912ms
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ ○ Compiling /favicon.ico ...
+ ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
+./node_modules/@supabase/realtime-js/dist/main/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/supabaseServer.ts
+./src/app/(auth)/auth/actions.ts
+ GET /favicon.ico 200 in 991ms
+ GET /favicon.ico 200 in 24ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/documents/0a93b9bd-b018-4596-aceb-fcec02403ede 200 in 354ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/documents/0a93b9bd-b018-4596-aceb-fcec02403ede 200 in 34ms
