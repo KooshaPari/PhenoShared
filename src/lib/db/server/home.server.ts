@@ -77,8 +77,15 @@ export const getUserProjectsAcrossOrgsServer = async (userId: string): Promise<P
     }));
 };
 
+export interface PaginatedRecentActivity {
+    activities: RecentActivity[];
+    hasMore: boolean;
+    nextCursor?: string;
+    total: number;
+}
+
 /**
- * Get recent activity for user across all entities
+ * Get recent activity for user across all entities with pagination
  */
 export const getUserRecentActivityServer = async (userId: string, limit: number = 15): Promise<RecentActivity[]> => {
     const supabase = await createClient();
@@ -157,6 +164,115 @@ export const getUserRecentActivityServer = async (userId: string, limit: number 
     }
 
     return enrichedActivities;
+};
+
+/**
+ * Get paginated recent activity for user with cursor-based pagination
+ */
+export const getUserRecentActivityPaginatedServer = async (
+    userId: string,
+    limit: number = 15,
+    cursor?: string
+): Promise<PaginatedRecentActivity> => {
+    const supabase = await createClient();
+
+    // Build query with cursor-based pagination
+    let query = supabase
+        .from('audit_logs')
+        .select('*')
+        .eq('actor_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(limit + 1); // Fetch one extra to check if there are more
+
+    // Add cursor condition if provided
+    if (cursor) {
+        query = query.lt('created_at', cursor);
+    }
+
+    const { data: auditLogs, error } = await query;
+
+    if (error) throw error;
+
+    // Check if there are more items
+    const hasMore = auditLogs.length > limit;
+    const activities = auditLogs.slice(0, limit); // Remove the extra item
+
+    // Get total count for progress indication
+    const { count: total } = await supabase
+        .from('audit_logs')
+        .select('*', { count: 'exact' })
+        .eq('actor_id', userId);
+
+    // Enrich activities with entity names
+    const enrichedActivities: RecentActivity[] = [];
+
+    for (const log of activities) {
+        let entityName = '';
+        let projectName = '';
+        let organizationName = '';
+
+        try {
+            // Get entity name based on type
+            if (log.entity_type === 'project') {
+                const { data: project } = await supabase
+                    .from('projects')
+                    .select('name, organizations(name)')
+                    .eq('id', log.entity_id)
+                    .single();
+
+                if (project) {
+                    entityName = project.name;
+                    organizationName = project.organizations?.name || '';
+                }
+            } else if (log.entity_type === 'document') {
+                const { data: document } = await supabase
+                    .from('documents')
+                    .select('name, projects(name, organizations(name))')
+                    .eq('id', log.entity_id)
+                    .single();
+
+                if (document) {
+                    entityName = document.name;
+                    projectName = document.projects?.name || '';
+                    organizationName = document.projects?.organizations?.name || '';
+                }
+            } else if (log.entity_type === 'requirement') {
+                const { data: requirement } = await supabase
+                    .from('requirements')
+                    .select('name, documents(name, projects(name, organizations(name)))')
+                    .eq('id', log.entity_id)
+                    .single();
+
+                if (requirement) {
+                    entityName = requirement.name || 'Untitled Requirement';
+                    projectName = requirement.documents?.projects?.name || '';
+                    organizationName = requirement.documents?.projects?.organizations?.name || '';
+                }
+            }
+        } catch (error) {
+            // If entity is deleted or inaccessible, use fallback
+            entityName = 'Deleted Item';
+        }
+
+        enrichedActivities.push({
+            id: log.id,
+            action: log.action,
+            entity_type: log.entity_type,
+            entity_id: log.entity_id,
+            created_at: log.created_at,
+            metadata: log.metadata,
+            entity_name: entityName,
+            project_name: projectName,
+            organization_name: organizationName
+        });
+    }
+
+    return {
+        activities: enrichedActivities,
+        hasMore,
+        nextCursor: hasMore ? activities[activities.length - 1].created_at : undefined,
+        total: total || 0
+    };
 };
 
 /**

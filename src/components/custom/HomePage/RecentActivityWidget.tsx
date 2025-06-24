@@ -1,24 +1,29 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { 
-    FileText, 
-    FolderOpen, 
-    ListTodo, 
-    Clock, 
+import { useState, useCallback } from 'react';
+import {
+    FileText,
+    FolderOpen,
+    ListTodo,
+    Clock,
     ExternalLink,
-    Activity
+    Activity,
+    ChevronDown,
+    Loader2
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { formatDistanceToNow } from 'date-fns';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { RecentActivity } from '@/lib/db/server/home.server';
+import { RecentActivity, PaginatedRecentActivity } from '@/lib/db/server/home.server';
 
 interface RecentActivityWidgetProps {
     activities: RecentActivity[];
     userId: string;
+    totalCount?: number;
+    hasMore?: boolean;
 }
 
 const getActivityIcon = (entityType: string, action: string) => {
@@ -72,8 +77,17 @@ const itemVariants = {
     show: { opacity: 1, x: 0 },
 };
 
-export function RecentActivityWidget({ activities, userId }: RecentActivityWidgetProps) {
+export function RecentActivityWidget({
+    activities: initialActivities,
+    userId,
+    totalCount = 0,
+    hasMore: initialHasMore = false
+}: RecentActivityWidgetProps) {
     const router = useRouter();
+    const [activities, setActivities] = useState<RecentActivity[]>(initialActivities);
+    const [hasMore, setHasMore] = useState(initialHasMore);
+    const [isLoading, setIsLoading] = useState(false);
+    const [nextCursor, setNextCursor] = useState<string | undefined>();
 
     const handleActivityClick = (activity: RecentActivity) => {
         const path = getNavigationPath(activity);
@@ -86,6 +100,25 @@ export function RecentActivityWidget({ activities, userId }: RecentActivityWidge
         // Navigate to a dedicated activity page (to be implemented)
         router.push('/activity');
     };
+
+    const loadMoreActivities = useCallback(async () => {
+        if (isLoading || !hasMore) return;
+
+        setIsLoading(true);
+        try {
+            // This would typically be an API call to your backend
+            const response = await fetch(`/api/activity/paginated?userId=${userId}&cursor=${nextCursor}&limit=10`);
+            const data: PaginatedRecentActivity = await response.json();
+
+            setActivities(prev => [...prev, ...data.activities]);
+            setHasMore(data.hasMore);
+            setNextCursor(data.nextCursor);
+        } catch (error) {
+            console.error('Failed to load more activities:', error);
+        } finally {
+            setIsLoading(false);
+        }
+    }, [userId, nextCursor, hasMore, isLoading]);
 
     return (
         <Card className="h-fit">
@@ -116,7 +149,7 @@ export function RecentActivityWidget({ activities, userId }: RecentActivityWidge
                             animate="show"
                             className="space-y-3"
                         >
-                            {activities.slice(0, 8).map((activity) => (
+                            {activities.map((activity) => (
                                 <motion.div
                                     key={activity.id}
                                     variants={itemVariants}
@@ -146,13 +179,37 @@ export function RecentActivityWidget({ activities, userId }: RecentActivityWidge
                                 </motion.div>
                             ))}
                         </motion.div>
-                        
-                        {activities.length > 8 && (
+
+                        {/* Load More Button */}
+                        {hasMore && (
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={loadMoreActivities}
+                                disabled={isLoading}
+                                className="w-full mt-3"
+                            >
+                                {isLoading ? (
+                                    <>
+                                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                                        Loading...
+                                    </>
+                                ) : (
+                                    <>
+                                        <ChevronDown className="h-4 w-4 mr-2" />
+                                        Load More ({totalCount - activities.length} remaining)
+                                    </>
+                                )}
+                            </Button>
+                        )}
+
+                        {/* View All Activity Button */}
+                        {totalCount > 0 && (
                             <Button
                                 variant="ghost"
                                 size="sm"
                                 onClick={handleViewAllActivity}
-                                className="w-full mt-3"
+                                className="w-full mt-2"
                             >
                                 View All Activity
                             </Button>

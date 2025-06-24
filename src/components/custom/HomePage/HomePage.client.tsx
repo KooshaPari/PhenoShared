@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { useProfile } from '@/hooks/queries/useProfile';
 import { useUser } from '@/lib/providers/user.provider';
 import { Organization } from '@/types/base/organizations.types';
-import { ProjectWithOrg, RecentActivity, OnboardingProgress } from '@/lib/db/server/home.server';
+import { ProjectWithOrg, RecentActivity, OnboardingProgress, PaginatedRecentActivity } from '@/lib/db/server/home.server';
 
 import { RecentActivityWidget } from './RecentActivityWidget';
 import { ProjectSelectionGrid } from './ProjectSelectionGrid';
@@ -17,6 +17,7 @@ import { OnboardingWidget } from './OnboardingWidget';
 interface HomePageProps {
     initialProjects: ProjectWithOrg[];
     initialRecentActivity: RecentActivity[];
+    initialRecentActivityData: PaginatedRecentActivity;
     initialOnboardingProgress: OnboardingProgress;
     organizations: Organization[];
     userId: string;
@@ -41,6 +42,7 @@ const itemVariants = {
 export default function HomePage({
     initialProjects,
     initialRecentActivity,
+    initialRecentActivityData,
     initialOnboardingProgress,
     organizations,
     userId
@@ -115,9 +117,11 @@ export default function HomePage({
             >
                 {/* Recent Activity - Left Column */}
                 <motion.div variants={itemVariants} className="lg:col-span-1">
-                    <RecentActivityWidget 
+                    <RecentActivityWidget
                         activities={initialRecentActivity}
                         userId={userId}
+                        totalCount={initialRecentActivityData.total}
+                        hasMore={initialRecentActivityData.hasMore}
                     />
                 </motion.div>
 

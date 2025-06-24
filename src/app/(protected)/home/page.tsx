@@ -3,10 +3,11 @@ import { QueryClient, HydrationBoundary, dehydrate } from '@tanstack/react-query
 
 import LayoutView from '@/components/views/LayoutView';
 import { getAuthUserServer, getUserOrganizationsServer } from '@/lib/db/server';
-import { 
-    getUserProjectsAcrossOrgsServer, 
-    getUserRecentActivityServer, 
-    getUserOnboardingProgressServer 
+import {
+    getUserProjectsAcrossOrgsServer,
+    getUserRecentActivityServer,
+    getUserRecentActivityPaginatedServer,
+    getUserOnboardingProgressServer
 } from '@/lib/db/server/home.server';
 import { queryKeys } from '@/lib/constants/queryKeys';
 import HomePage from '@/components/custom/HomePage/HomePage.client';
@@ -18,10 +19,10 @@ export default async function HomePageRoute() {
     const userId = user.user.id;
 
     // Fetch all data in parallel for better performance
-    const [organizations, projects, recentActivity, onboardingProgress] = await Promise.all([
+    const [organizations, projects, recentActivityData, onboardingProgress] = await Promise.all([
         getUserOrganizationsServer(userId),
         getUserProjectsAcrossOrgsServer(userId),
-        getUserRecentActivityServer(userId, 15),
+        getUserRecentActivityPaginatedServer(userId, 8), // Start with 8 items
         getUserOnboardingProgressServer(userId)
     ]);
 
@@ -38,7 +39,7 @@ export default async function HomePageRoute() {
 
     await queryClient.prefetchQuery({
         queryKey: ['home', 'recent-activity', userId],
-        queryFn: async () => recentActivity,
+        queryFn: async () => recentActivityData,
     });
 
     await queryClient.prefetchQuery({
@@ -50,9 +51,10 @@ export default async function HomePageRoute() {
         <LayoutView>
             <HydrationBoundary state={dehydrate(queryClient)}>
                 <Suspense fallback={<HomePageSkeleton />}>
-                    <HomePage 
+                    <HomePage
                         initialProjects={projects}
-                        initialRecentActivity={recentActivity}
+                        initialRecentActivity={recentActivityData.activities}
+                        initialRecentActivityData={recentActivityData}
                         initialOnboardingProgress={onboardingProgress}
                         organizations={organizations}
                         userId={userId}
