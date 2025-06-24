@@ -8,6 +8,7 @@ import {
     useUpdateRequirement,
 } from '@/hooks/mutations/useRequirementMutations';
 import { supabase } from '@/lib/supabase/supabaseBrowser';
+import { generateNextReqId } from '@/lib/utils/reqIdGenerator';
 import { Json } from '@/types/base/database.types';
 import {
     ERequirementPriority,
@@ -36,50 +37,7 @@ interface UseRequirementActionsProps {
     properties: Property[] | undefined;
 }
 
-// Function to generate the next REQ-ID for a project
-async function generateNextReqId(projectId: string): Promise<string> {
-    try {
-        // Get all requirements for documents in this project
-        const { data: requirements, error } = await supabase
-            .from('requirements')
-            .select(`
-                external_id,
-                documents!inner (
-                    project_id
-                )
-            `)
-            .eq('documents.project_id', projectId)
-            .eq('is_deleted', false)
-            .not('external_id', 'is', null);
 
-        if (error) {
-            console.error('Error fetching requirements for REQ-ID generation:', error);
-            // Fallback to REQ-001 if there's an error
-            return 'REQ-001';
-        }
-
-        // Extract REQ-IDs and find the highest number
-        const reqIds = requirements
-            .map(req => req.external_id)
-            .filter(id => id && id.startsWith('REQ-'))
-            .map(id => {
-                const match = id?.match(/REQ-(\d+)/);
-                return match ? parseInt(match[1], 10) : 0;
-            })
-            .filter(num => !isNaN(num));
-
-        // Find the highest number and increment by 1
-        const maxNumber = reqIds.length > 0 ? Math.max(...reqIds) : 0;
-        const nextNumber = maxNumber + 1;
-
-        // Format with leading zeros (REQ-001, REQ-002, etc.)
-        return `REQ-${nextNumber.toString().padStart(3, '0')}`;
-    } catch (error) {
-        console.error('Error generating REQ-ID:', error);
-        // Fallback to REQ-001 if there's an error
-        return 'REQ-001';
-    }
-}
 
 export const useRequirementActions = ({
     blockId,
