@@ -10,44 +10,114 @@
      ✓ reactCompiler
 
  ✓ Starting...
- ✓ Ready in 1874ms
+ ✓ Ready in 1541ms
  ○ Compiling /middleware ...
- ✓ Compiled /middleware in 936ms (180 modules)
-AuthApiError: Invalid Refresh Token: Refresh Token Not Found {
-  __isAuthError: true,
-  status: 400,
-  code: 'refresh_token_not_found'
-}
-AuthApiError: Invalid Refresh Token: Refresh Token Not Found {
-  __isAuthError: true,
-  status: 400,
-  code: 'refresh_token_not_found'
-}
- ○ Compiling / ...
- ✓ Compiled / in 9.8s (2090 modules)
+ ✓ Compiled /middleware in 871ms (180 modules)
+ ○ Compiling /admin/populate-analytics ...
+ ⨯ ./src/app/(protected)/admin/populate-analytics/page.tsx:9:1
+Module not found: Can't resolve '@/hooks/use-toast'
+   7 | import { Label } from '@/components/ui/label';
+   8 | import { Textarea } from '@/components/ui/textarea';
+>  9 | import { toast } from '@/hooks/use-toast';
+     | ^
+  10 | import { Loader2, Database, BarChart3, Activity } from 'lucide-react';
+  11 |
+  12 | export default function PopulateAnalyticsPage() {
+
+https://nextjs.org/docs/messages/module-not-found
+ ⨯ ./src/app/(protected)/admin/populate-analytics/page.tsx:9:1
+Module not found: Can't resolve '@/hooks/use-toast'
+   7 | import { Label } from '@/components/ui/label';
+   8 | import { Textarea } from '@/components/ui/textarea';
+>  9 | import { toast } from '@/hooks/use-toast';
+     | ^
+  10 | import { Loader2, Database, BarChart3, Activity } from 'lucide-react';
+  11 |
+  12 | export default function PopulateAnalyticsPage() {
+
+https://nextjs.org/docs/messages/module-not-found
+ ⨯ ./src/app/(protected)/admin/populate-analytics/page.tsx:9:1
+Module not found: Can't resolve '@/hooks/use-toast'
+   7 | import { Label } from '@/components/ui/label';
+   8 | import { Textarea } from '@/components/ui/textarea';
+>  9 | import { toast } from '@/hooks/use-toast';
+     | ^
+  10 | import { Loader2, Database, BarChart3, Activity } from 'lucide-react';
+  11 |
+  12 | export default function PopulateAnalyticsPage() {
+
+https://nextjs.org/docs/messages/module-not-found
+ GET /admin/populate-analytics 500 in 20035ms
+ ⨯ ./src/app/(protected)/admin/populate-analytics/page.tsx:9:1
+Module not found: Can't resolve '@/hooks/use-toast'
+   7 | import { Label } from '@/components/ui/label';
+   8 | import { Textarea } from '@/components/ui/textarea';
+>  9 | import { toast } from '@/hooks/use-toast';
+     | ^
+  10 | import { Loader2, Database, BarChart3, Activity } from 'lucide-react';
+  11 |
+  12 | export default function PopulateAnalyticsPage() {
+
+https://nextjs.org/docs/messages/module-not-found
+ GET /login 500 in 11337ms
+ ✓ Compiled /login in 2.5s (9466 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /_next/static/webpack/ab87cc59fd1ded62.webpack.hot-update.json 404 in 459ms
+ GET /login 200 in 218ms
  ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
- ✓ Compiled in 1045ms (945 modules)
- GET / 200 in 10904ms
- ○ Compiling /login ...
- ✓ Compiled /login in 11.9s (8861 modules)
- GET /login 200 in 12262ms
- POST /login 200 in 495ms
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 1195ms (4925 modules)
+ GET /favicon.ico 200 in 1363ms
+ ✓ Compiled in 945ms (8885 modules)
+ GET /login 200 in 198ms
+ GET /favicon.ico 200 in 22ms
+ POST /login 200 in 439ms
  ○ Compiling /org/[orgId] ...
- ✓ Compiled /org/[orgId] in 6.1s (9277 modules)
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 7419ms
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 383ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 63ms
+ ✓ Compiled /org/[orgId] in 4.6s (9612 modules)
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 6175ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 577ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 84ms
  POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 25ms
+ ○ Compiling /admin/populate-analytics ...
+ ✓ Compiled /admin/populate-analytics in 560ms (5002 modules)
+ GET /admin/populate-analytics 200 in 1342ms
+ POST /admin/populate-analytics 200 in 38ms
+ POST /admin/populate-analytics 200 in 22ms
+ ○ Compiling /api/populate-analytics ...
+ ✓ Compiled /api/populate-analytics in 980ms (9636 modules)
+Error populating analytics data: {
+  code: 'PGRST200',
+  details: "Searched for a foreign key relationship between 'organization_members' and 'profiles' in the schema 'public', but no matches were found.",
+  hint: null,
+  message: "Could not find a relationship between 'organization_members' and 'profiles' in the schema cache"
+}
+ POST /api/populate-analytics 500 in 1966ms
+ ✓ Compiled in 1123ms (9650 modules)
+ GET /admin/populate-analytics 200 in 235ms
+ ✓ Compiled in 966ms (9650 modules)
+ GET /admin/populate-analytics 200 in 121ms
+ ✓ Compiled in 904ms (9634 modules)
+ GET /admin/populate-analytics 200 in 384ms
+ ✓ Compiled in 527ms (4632 modules)
+ GET /admin/populate-analytics 200 in 40ms
+ GET /admin/populate-analytics 200 in 560ms
+ POST /admin/populate-analytics 200 in 59ms
+ POST /admin/populate-analytics 200 in 23ms
+ ○ Compiling /api/populate-analytics ...
+ ✓ Compiled /api/populate-analytics in 564ms (5018 modules)
+ GET /admin/populate-analytics 200 in 98ms
+ POST /api/populate-analytics 200 in 2682ms
  ○ Compiling /org/[orgId]/analytics ...
- ✓ Compiled /org/[orgId]/analytics in 5.5s (10352 modules)
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 7727ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 67ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 12ms
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 565ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 33ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 27ms
+ ✓ Compiled /org/[orgId]/analytics in 6.2s (10709 modules)
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 7527ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 74ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 25ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics?tab=activity 200 in 350ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 578ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 48ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 22ms
  ○ Compiling /org/[orgId]/project/[projectId] ...
- ✓ Compiled /org/[orgId]/project/[projectId] in 3.4s (10380 modules)
+ ✓ Compiled /org/[orgId]/project/[projectId] in 2.5s (10721 modules)
 documents [
   {
     id: '0a93b9bd-b018-4596-aceb-fcec02403ede',
@@ -82,8 +152,7 @@ documents [
     deleted_by: null
   }
 ]
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331 200 in 4434ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331 200 in 3544ms
  ○ Compiling /org/[orgId]/project/[projectId]/analytics ...
- ✓ Compiled /org/[orgId]/project/[projectId]/analytics in 1247ms (10394 modules)
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/analytics 200 in 2290ms
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/analytics?tab=activity 200 in 172ms
+ ✓ Compiled /org/[orgId]/project/[projectId]/analytics in 1302ms (10735 modules)
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/analytics 200 in 2370ms
