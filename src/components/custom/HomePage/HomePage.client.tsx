@@ -13,6 +13,8 @@ import { ProjectWithOrg, RecentActivity, OnboardingProgress, PaginatedRecentActi
 import { RecentActivityWidget } from './RecentActivityWidget';
 import { ProjectSelectionGrid } from './ProjectSelectionGrid';
 import { OnboardingWidget } from './OnboardingWidget';
+import { ServiceWorkerProvider } from './ServiceWorkerProvider';
+import { PerformanceMonitor } from './PerformanceMonitor';
 
 interface HomePageProps {
     initialProjects: ProjectWithOrg[];
@@ -73,7 +75,8 @@ export default function HomePage({
     const hasProjects = initialProjects.length > 0;
 
     return (
-        <div className="container mx-auto p-6 space-y-6">
+        <ServiceWorkerProvider>
+            <div className="container mx-auto p-6 space-y-6">
             {/* Header */}
             <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -143,6 +146,10 @@ export default function HomePage({
                     />
                 </motion.div>
             </motion.div>
+
+            {/* Performance Monitor (development only) */}
+            <PerformanceMonitor />
         </div>
+        </ServiceWorkerProvider>
     );
 }

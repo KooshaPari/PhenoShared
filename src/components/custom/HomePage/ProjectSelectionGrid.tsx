@@ -2,17 +2,20 @@
 
 import { motion } from 'framer-motion';
 import { useState, useMemo } from 'react';
-import { 
-    Search, 
-    Filter, 
-    FolderOpen, 
-    Users, 
+import {
+    Search,
+    Filter,
+    FolderOpen,
+    Users,
     Calendar,
     Plus,
     Building
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { formatDistanceToNow } from 'date-fns';
+
+import { useDebounceSearch } from '@/hooks/useDebounceSearch';
+import { LazyImage } from '@/components/ui/lazy-image';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -39,27 +42,31 @@ const itemVariants = {
     show: { opacity: 1, y: 0 },
 };
 
-export function ProjectSelectionGrid({ 
-    projects, 
-    organizations, 
-    onCreateProject 
+export function ProjectSelectionGrid({
+    projects,
+    organizations,
+    onCreateProject
 }: ProjectSelectionGridProps) {
     const router = useRouter();
-    const [searchQuery, setSearchQuery] = useState('');
     const [selectedOrgFilter, setSelectedOrgFilter] = useState<string>('all');
+
+    // Use debounced search hook for better performance
+    const { searchQuery, setSearchQuery, debouncedQuery, isSearching } = useDebounceSearch();
 
     const filteredProjects = useMemo(() => {
         return projects.filter(project => {
-            const matchesSearch = project.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                project.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                project.organization.name.toLowerCase().includes(searchQuery.toLowerCase());
-            
-            const matchesOrg = selectedOrgFilter === 'all' || 
+            // Use debounced query for better performance
+            const matchesSearch = debouncedQuery === '' ||
+                                project.name.toLowerCase().includes(debouncedQuery.toLowerCase()) ||
+                                project.description?.toLowerCase().includes(debouncedQuery.toLowerCase()) ||
+                                project.organization.name.toLowerCase().includes(debouncedQuery.toLowerCase());
+
+            const matchesOrg = selectedOrgFilter === 'all' ||
                              project.organization.id === selectedOrgFilter;
-            
+
             return matchesSearch && matchesOrg;
         });
-    }, [projects, searchQuery, selectedOrgFilter]);
+    }, [projects, debouncedQuery, selectedOrgFilter]);
 
     const handleProjectClick = (project: ProjectWithOrg) => {
         router.push(`/org/${project.organization.id}/project/${project.id}`);
@@ -85,7 +92,7 @@ export function ProjectSelectionGrid({
                 <h2 className="text-xl font-semibold">Your Projects</h2>
                 
                 <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-                    {/* Search */}
+                    {/* Search with loading indicator */}
                     <div className="relative">
                         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                         <Input
@@ -94,6 +101,11 @@ export function ProjectSelectionGrid({
                             onChange={(e) => setSearchQuery(e.target.value)}
                             className="pl-10 w-full sm:w-64"
                         />
+                        {isSearching && (
+                            <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                                <div className="w-4 h-4 border-2 border-muted-foreground border-t-transparent rounded-full animate-spin" />
+                            </div>
+                        )}
                     </div>
                     
                     {/* Organization Filter */}
@@ -120,13 +132,13 @@ export function ProjectSelectionGrid({
                     <div className="text-center">
                         <FolderOpen className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
                         <h3 className="text-lg font-medium mb-2">
-                            {searchQuery || selectedOrgFilter !== 'all' 
-                                ? 'No projects found' 
+                            {debouncedQuery || selectedOrgFilter !== 'all'
+                                ? 'No projects found'
                                 : 'No projects yet'
                             }
                         </h3>
                         <p className="text-muted-foreground mb-4">
-                            {searchQuery || selectedOrgFilter !== 'all'
+                            {debouncedQuery || selectedOrgFilter !== 'all'
                                 ? 'Try adjusting your search or filter criteria.'
                                 : 'Get started by creating your first project.'
                             }
