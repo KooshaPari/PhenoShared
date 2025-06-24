@@ -18,6 +18,25 @@ export type {
 } from './base/traceability.types';
 
 export type {
+    AnalyticsActivity,
+    AnalyticsMetrics,
+    VersionHistoryItem,
+    AnalyticsFilters,
+    AnalyticsPagination,
+    AnalyticsQueryParams,
+    RestoreVersionInput,
+    RestoreVersionResult,
+    ChartDataPoint,
+    PieChartDataPoint,
+    ExportOptions,
+    AnalyticsUpdate,
+    AnalyticsDataGridProps,
+    VersionComparisonModalProps,
+    RestoreConfirmDialogProps,
+    AnalyticsDashboardProps,
+} from './analytics.types';
+
+export type {
     EEntityType,
     EAssignmentRole,
     EBillingPlan,
