@@ -21,12 +21,76 @@ export type CreateRequirementInput = Omit<
     | 'version'
 >;
 
+// Function to generate the next REQ-ID for a project
+async function generateNextReqId(projectId: string): Promise<string> {
+    try {
+        // Get all requirements for documents in this project
+        const { data: requirements, error } = await supabase
+            .from('requirements')
+            .select(`
+                external_id,
+                documents!inner (
+                    project_id
+                )
+            `)
+            .eq('documents.project_id', projectId)
+            .eq('is_deleted', false)
+            .not('external_id', 'is', null);
+
+        if (error) {
+            console.error('Error fetching requirements for REQ-ID generation:', error);
+            // Fallback to REQ-001 if there's an error
+            return 'REQ-001';
+        }
+
+        // Extract REQ-IDs and find the highest number
+        const reqIds = requirements
+            .map(req => req.external_id)
+            .filter(id => id && id.startsWith('REQ-'))
+            .map(id => {
+                const match = id?.match(/REQ-(\d+)/);
+                return match ? parseInt(match[1], 10) : 0;
+            })
+            .filter(num => !isNaN(num));
+
+        // Find the highest number and increment by 1
+        const maxNumber = reqIds.length > 0 ? Math.max(...reqIds) : 0;
+        const nextNumber = maxNumber + 1;
+
+        // Format with leading zeros (REQ-001, REQ-002, etc.)
+        return `REQ-${nextNumber.toString().padStart(3, '0')}`;
+    } catch (error) {
+        console.error('Error generating REQ-ID:', error);
+        // Fallback to REQ-001 if there's an error
+        return 'REQ-001';
+    }
+}
+
 export function useCreateRequirement() {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: async (input: CreateRequirementInput) => {
+        mutationFn: async (input: CreateRequirementInput & { project_id?: string }) => {
             console.log('Creating requirement', input);
+
+            // Get project ID from document if not provided directly
+            let projectId = input.project_id;
+            if (!projectId) {
+                const { data: document, error: docError } = await supabase
+                    .from('documents')
+                    .select('project_id')
+                    .eq('id', input.document_id)
+                    .single();
+
+                if (docError) {
+                    console.error('Error fetching document for project ID:', docError);
+                    throw docError;
+                }
+                projectId = document.project_id;
+            }
+
+            // Generate the next REQ-ID
+            const externalId = await generateNextReqId(projectId);
 
             const insertData: TablesInsert<'requirements'> = {
                 block_id: input.block_id,
@@ -35,7 +99,7 @@ export function useCreateRequirement() {
                 ai_analysis: input.ai_analysis,
                 description: input.description,
                 enchanced_requirement: input.enchanced_requirement,
-                external_id: 'REQ-001',
+                external_id: externalId,
                 format: input.format,
                 level: input.level,
                 original_requirement: input.original_requirement,

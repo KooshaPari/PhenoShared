@@ -36,6 +36,51 @@ interface UseRequirementActionsProps {
     properties: Property[] | undefined;
 }
 
+// Function to generate the next REQ-ID for a project
+async function generateNextReqId(projectId: string): Promise<string> {
+    try {
+        // Get all requirements for documents in this project
+        const { data: requirements, error } = await supabase
+            .from('requirements')
+            .select(`
+                external_id,
+                documents!inner (
+                    project_id
+                )
+            `)
+            .eq('documents.project_id', projectId)
+            .eq('is_deleted', false)
+            .not('external_id', 'is', null);
+
+        if (error) {
+            console.error('Error fetching requirements for REQ-ID generation:', error);
+            // Fallback to REQ-001 if there's an error
+            return 'REQ-001';
+        }
+
+        // Extract REQ-IDs and find the highest number
+        const reqIds = requirements
+            .map(req => req.external_id)
+            .filter(id => id && id.startsWith('REQ-'))
+            .map(id => {
+                const match = id?.match(/REQ-(\d+)/);
+                return match ? parseInt(match[1], 10) : 0;
+            })
+            .filter(num => !isNaN(num));
+
+        // Find the highest number and increment by 1
+        const maxNumber = reqIds.length > 0 ? Math.max(...reqIds) : 0;
+        const nextNumber = maxNumber + 1;
+
+        // Format with leading zeros (REQ-001, REQ-002, etc.)
+        return `REQ-${nextNumber.toString().padStart(3, '0')}`;
+    } catch (error) {
+        console.error('Error generating REQ-ID:', error);
+        // Fallback to REQ-001 if there's an error
+        return 'REQ-001';
+    }
+}
+
 export const useRequirementActions = ({
     blockId,
     documentId,
@@ -321,10 +366,26 @@ export const useRequirementActions = ({
                 // Get the last position for new requirements
                 const position = await getLastPosition();
 
+                // Get project ID from document
+                const { data: document, error: docError } = await supabase
+                    .from('documents')
+                    .select('project_id')
+                    .eq('id', documentId)
+                    .single();
+
+                if (docError) {
+                    console.error('Error fetching document for project ID:', docError);
+                    throw docError;
+                }
+
+                // Generate the next REQ-ID if not provided
+                const externalId = naturalFields?.external_id || await generateNextReqId(document.project_id);
+
                 const newRequirementData = {
                     ...requirementData,
                     created_by: userId,
                     name: naturalFields?.name || 'New Requirement', // Default name for new requirements
+                    external_id: externalId, // Use generated or provided REQ-ID
                     position, // Add the position field
                     // Ensure ai_analysis is properly initialized
                     ai_analysis: {
