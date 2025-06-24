@@ -58,48 +58,74 @@ export function KeyboardShortcutProvider({ children }: KeyboardShortcutProviderP
             }
         }, 'Go to main content', { category: SHORTCUT_CATEGORIES.NAVIGATION }),
 
-        // Clipboard shortcuts
-        createShortcut('c', async () => {
-            const selection = window.getSelection();
-            if (selection && selection.toString()) {
-                await copyText(selection.toString());
-            } else {
-                // Try to copy focused element content
-                const activeElement = document.activeElement;
-                if (activeElement && 'value' in activeElement) {
-                    await copyText((activeElement as HTMLInputElement).value);
-                } else if (activeElement && 'textContent' in activeElement) {
-                    await copyText(activeElement.textContent || '');
-                }
-            }
-        }, 'Copy selected text', { category: SHORTCUT_CATEGORIES.CLIPBOARD }),
-
-        createShortcut('v', async () => {
-            const activeElement = document.activeElement;
-            if (activeElement && ('value' in activeElement || activeElement.getAttribute('contenteditable'))) {
-                const data = await pasteFromClipboard();
-                if (data?.text) {
-                    if ('value' in activeElement) {
-                        const input = activeElement as HTMLInputElement;
-                        const start = input.selectionStart || 0;
-                        const end = input.selectionEnd || 0;
-                        const currentValue = input.value;
-                        input.value = currentValue.slice(0, start) + data.text + currentValue.slice(end);
-                        input.setSelectionRange(start + data.text.length, start + data.text.length);
-                    } else if (activeElement.getAttribute('contenteditable')) {
-                        document.execCommand('insertText', false, data.text);
+        // Clipboard shortcuts - Copy (Cmd/Ctrl+C)
+        {
+            key: 'c',
+            metaKey: typeof navigator !== 'undefined' && navigator.platform.toUpperCase().indexOf('MAC') >= 0,
+            ctrlKey: typeof navigator !== 'undefined' && navigator.platform.toUpperCase().indexOf('MAC') < 0,
+            action: async () => {
+                console.log('Copy shortcut triggered');
+                const selection = window.getSelection();
+                if (selection && selection.toString()) {
+                    await copyText(selection.toString());
+                } else {
+                    // Try to copy focused element content
+                    const activeElement = document.activeElement;
+                    if (activeElement && 'value' in activeElement) {
+                        await copyText((activeElement as HTMLInputElement).value);
+                    } else if (activeElement && 'textContent' in activeElement) {
+                        await copyText(activeElement.textContent || '');
                     }
                 }
-            }
-        }, 'Paste text', { category: SHORTCUT_CATEGORIES.CLIPBOARD }),
+            },
+            description: 'Copy selected text',
+            category: SHORTCUT_CATEGORIES.CLIPBOARD,
+            preventDefault: true
+        },
 
-        // General shortcuts
-        createShortcut('?', () => {
-            setShowHelpDialog(true);
-        }, 'Show keyboard shortcuts', { 
+        // Paste (Cmd/Ctrl+V)
+        {
+            key: 'v',
+            metaKey: typeof navigator !== 'undefined' && navigator.platform.toUpperCase().indexOf('MAC') >= 0,
+            ctrlKey: typeof navigator !== 'undefined' && navigator.platform.toUpperCase().indexOf('MAC') < 0,
+            action: async () => {
+                console.log('Paste shortcut triggered');
+                const activeElement = document.activeElement;
+                if (activeElement && ('value' in activeElement || activeElement.getAttribute('contenteditable'))) {
+                    const data = await pasteFromClipboard();
+                    if (data?.text) {
+                        if ('value' in activeElement) {
+                            const input = activeElement as HTMLInputElement;
+                            const start = input.selectionStart || 0;
+                            const end = input.selectionEnd || 0;
+                            const currentValue = input.value;
+                            input.value = currentValue.slice(0, start) + data.text + currentValue.slice(end);
+                            input.setSelectionRange(start + data.text.length, start + data.text.length);
+                        } else if (activeElement.getAttribute('contenteditable')) {
+                            document.execCommand('insertText', false, data.text);
+                        }
+                    }
+                }
+            },
+            description: 'Paste text',
+            category: SHORTCUT_CATEGORIES.CLIPBOARD,
+            preventDefault: true
+        },
+
+        // General shortcuts - Help dialog (Shift+?)
+        {
+            key: '?',
+            shiftKey: true,
+            metaKey: false,
+            ctrlKey: false,
+            action: () => {
+                console.log('Help dialog triggered');
+                setShowHelpDialog(true);
+            },
+            description: 'Show keyboard shortcuts',
             category: SHORTCUT_CATEGORIES.HELP,
-            shiftKey: true 
-        }),
+            preventDefault: true
+        },
 
         createShortcut('Escape', () => {
             // Close any open modals, dropdowns, or dialogs

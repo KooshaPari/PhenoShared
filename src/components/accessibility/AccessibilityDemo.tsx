@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useClipboard } from '@/hooks/useClipboard';
 import { useKeyboardShortcuts, createShortcut, SHORTCUT_CATEGORIES } from '@/hooks/useKeyboardShortcuts';
+import { useKeyboardShortcutContext } from '@/components/accessibility/KeyboardShortcutProvider';
+import { ShortcutTester } from '@/components/accessibility/ShortcutTester';
 
 export function AccessibilityDemo() {
     const [selectedCell, setSelectedCell] = useState<{row: number, col: number} | null>(null);
@@ -15,6 +17,7 @@ export function AccessibilityDemo() {
     ]);
     const [status, setStatus] = useState('');
     const tableRef = useRef<HTMLDivElement>(null);
+    const { showHelp } = useKeyboardShortcutContext();
 
     const { copyText, copyTableData, pasteFromClipboard } = useClipboard({
         onCopy: () => setStatus('Copied to clipboard!'),
@@ -104,6 +107,23 @@ export function AccessibilityDemo() {
         }
     }, [handleCopy, handlePaste]);
 
+    // Add keyboard event listener for debugging
+    React.useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            console.log('Key pressed:', {
+                key: e.key,
+                code: e.code,
+                shiftKey: e.shiftKey,
+                ctrlKey: e.ctrlKey,
+                metaKey: e.metaKey,
+                altKey: e.altKey
+            });
+        };
+
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, []);
+
     return (
         <div className="p-6 space-y-6">
             <div>
@@ -112,6 +132,9 @@ export function AccessibilityDemo() {
                     Test keyboard navigation, copy/paste, and accessibility features.
                 </p>
             </div>
+
+            {/* Shortcut Tester */}
+            <ShortcutTester />
 
             {/* Status display */}
             {status && (
@@ -200,11 +223,18 @@ export function AccessibilityDemo() {
                 >
                     Delete
                 </Button>
-                <Button 
+                <Button
                     onClick={() => setSelectedCell(null)}
                     variant="outline"
                 >
                     Clear Selection
+                </Button>
+                <Button
+                    onClick={showHelp}
+                    variant="secondary"
+                    shortcut="Shift+?"
+                >
+                    Show Help
                 </Button>
             </div>
 

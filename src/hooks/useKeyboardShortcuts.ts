@@ -50,22 +50,47 @@ export function useKeyboardShortcuts({
             activeElement.closest('.editable-table')
         );
 
-        // Allow certain shortcuts even in input fields (like Cmd+C, Cmd+V)
+        // Allow certain shortcuts even in input fields (like Cmd+C, Cmd+V, Shift+?)
         const allowedInInputs = ['c', 'v', 'x', 'a', 'z', 'y'];
-        const isAllowedInInput = allowedInInputs.includes(event.key.toLowerCase()) &&
-            (event.metaKey || event.ctrlKey);
+        const isAllowedInInput = (
+            (allowedInInputs.includes(event.key.toLowerCase()) && (event.metaKey || event.ctrlKey)) ||
+            (event.key === '?' && event.shiftKey) ||
+            (event.key === '/' && event.shiftKey) // Some browsers report '/' for Shift+?
+        );
 
-        // Skip if in input field and not allowed, or if in editable table
-        if ((isInputField && !isAllowedInInput) || isInEditableTable) return;
+        // Skip if in input field and not allowed, or if in editable table (but allow help shortcut everywhere)
+        const isHelpShortcut = (event.key === '?' || event.key === '/') && event.shiftKey;
+        if ((isInputField && !isAllowedInInput && !isHelpShortcut) || (isInEditableTable && !isHelpShortcut)) return;
 
         for (const shortcut of shortcutsRef.current) {
-            const keyMatches = event.key.toLowerCase() === shortcut.key.toLowerCase();
+            // Handle special case for '?' key which might be detected as '/' with shift
+            let keyMatches = false;
+            if (shortcut.key === '?' && event.key === '?' && event.shiftKey) {
+                keyMatches = true;
+            } else if (shortcut.key === '?' && event.key === '/' && event.shiftKey) {
+                keyMatches = true; // Some browsers report '/' for Shift+?
+            } else {
+                keyMatches = event.key.toLowerCase() === shortcut.key.toLowerCase();
+            }
+
             const metaMatches = !!shortcut.metaKey === !!event.metaKey;
             const ctrlMatches = !!shortcut.ctrlKey === !!event.ctrlKey;
             const shiftMatches = !!shortcut.shiftKey === !!event.shiftKey;
             const altMatches = !!shortcut.altKey === !!event.altKey;
 
+            console.log('Checking shortcut:', {
+                key: shortcut.key,
+                eventKey: event.key,
+                keyMatches,
+                metaMatches,
+                ctrlMatches,
+                shiftMatches,
+                altMatches,
+                shortcut: shortcut.description
+            });
+
             if (keyMatches && metaMatches && ctrlMatches && shiftMatches && altMatches) {
+                console.log('Shortcut matched:', shortcut.description);
                 if (shortcut.preventDefault !== false) {
                     event.preventDefault();
                     event.stopPropagation();
