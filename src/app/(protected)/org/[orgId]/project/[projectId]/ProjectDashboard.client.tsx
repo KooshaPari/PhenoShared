@@ -1,6 +1,7 @@
 'use client';
 
 import {
+    BarChart3,
     Beaker,
     FileBox,
     FolderArchive,
@@ -205,6 +206,10 @@ export default function ProjectPage() {
         }
     };
 
+    const handleGoToAnalytics = () => {
+        router.push(`/org/${params?.orgId}/project/${params?.projectId}/analytics`);
+    };
+
     const handleDeleteProject = async () => {
         if (!project || !user) return;
 
@@ -252,6 +257,16 @@ export default function ProjectPage() {
                         {project?.description ||
                             'Manage your project resources and details'}
                     </p>
+                </div>
+                <div className="flex items-center space-x-2">
+                    <Button
+                        variant="outline"
+                        className="bg-secondary text-secondary-foreground text-sm hover:bg-secondary/90"
+                        onClick={handleGoToAnalytics}
+                    >
+                        Analytics
+                        <BarChart3 className="w-4 h-4" />
+                    </Button>
                 </div>
             </div>
 

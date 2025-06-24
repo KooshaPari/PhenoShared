@@ -2,48 +2,52 @@
 > atoms.tech@0.1.0 dev
 > next dev
 
- ⚠ Port 3000 is in use, using available port 3001 instead.
    ▲ Next.js 15.3.1
-   - Local:        http://localhost:3001
-   - Network:      http://172.17.0.2:3001
+   - Local:        http://localhost:3000
+   - Network:      http://172.17.0.2:3000
    - Environments: .env.local
    - Experiments (use with caution):
      ✓ reactCompiler
 
  ✓ Starting...
- ✓ Ready in 1611ms
+ ✓ Ready in 1874ms
  ○ Compiling /middleware ...
- ✓ Compiled /middleware in 955ms (180 modules)
+ ✓ Compiled /middleware in 936ms (180 modules)
+AuthApiError: Invalid Refresh Token: Refresh Token Not Found {
+  __isAuthError: true,
+  status: 400,
+  code: 'refresh_token_not_found'
+}
+AuthApiError: Invalid Refresh Token: Refresh Token Not Found {
+  __isAuthError: true,
+  status: 400,
+  code: 'refresh_token_not_found'
+}
  ○ Compiling / ...
- ✓ Compiled / in 10.2s (2090 modules)
+ ✓ Compiled / in 9.8s (2090 modules)
  ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
- ✓ Compiled in 1062ms (945 modules)
- GET / 200 in 11374ms
- ○ Compiling /favicon.ico ...
- ✓ Compiled /favicon.ico in 4.3s (1143 modules)
- GET /favicon.ico 200 in 4468ms
+ ✓ Compiled in 1045ms (945 modules)
+ GET / 200 in 10904ms
  ○ Compiling /login ...
- ✓ Compiled /login in 13.7s (8877 modules)
- GET /login 200 in 14115ms
- ○ Compiling /home/user ...
- ✓ Compiled /home/user in 4.9s (9293 modules)
- GET /home/user 200 in 7793ms
- POST /home/user 200 in 54ms
- POST /home/user 200 in 36ms
+ ✓ Compiled /login in 11.9s (8861 modules)
+ GET /login 200 in 12262ms
+ POST /login 200 in 495ms
  ○ Compiling /org/[orgId] ...
- ✓ Compiled /org/[orgId] in 2.7s (9299 modules)
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 4053ms
+ ✓ Compiled /org/[orgId] in 6.1s (9277 modules)
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 7419ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 383ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 63ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 25ms
  ○ Compiling /org/[orgId]/analytics ...
- ✓ Compiled /org/[orgId]/analytics in 6.4s (10376 modules)
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 8355ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 82ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 32ms
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics?tab=activity 200 in 351ms
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 679ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 43ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 36ms
+ ✓ Compiled /org/[orgId]/analytics in 5.5s (10352 modules)
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 7727ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 67ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/analytics 200 in 12ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 565ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 33ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 27ms
  ○ Compiling /org/[orgId]/project/[projectId] ...
- ✓ Compiled /org/[orgId]/project/[projectId] in 2.5s (10404 modules)
+ ✓ Compiled /org/[orgId]/project/[projectId] in 3.4s (10380 modules)
 documents [
   {
     id: '0a93b9bd-b018-4596-aceb-fcec02403ede',
@@ -60,30 +64,26 @@ documents [
     is_deleted: false,
     deleted_at: null,
     deleted_by: null
+  },
+  {
+    id: '306e3756-0e25-47f6-a36e-04ec26e60948',
+    project_id: '4f511d15-ffa2-4ef9-a57f-69bc8fdba331',
+    name: 'Test',
+    description: null,
+    slug: 'test',
+    tags: [],
+    created_at: '2025-06-24T03:56:09.328+00:00',
+    updated_at: '2025-06-24T03:56:09.328+00:00',
+    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    version: 1,
+    is_deleted: false,
+    deleted_at: null,
+    deleted_by: null
   }
 ]
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331 200 in 3650ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331 200 in 4434ms
  ○ Compiling /org/[orgId]/project/[projectId]/analytics ...
- ✓ Compiled /org/[orgId]/project/[projectId]/analytics in 1401ms (10418 modules)
-documents [
-  {
-    id: '0a93b9bd-b018-4596-aceb-fcec02403ede',
-    project_id: '4f511d15-ffa2-4ef9-a57f-69bc8fdba331',
-    name: 'Sample Requirements Document',
-    description: 'A comprehensive requirements document for testing the document duplication functionality. Contains multiple blocks, requirements, and properties to validate deep copy operations.',
-    slug: 'sample-requirements-document',
-    tags: [],
-    created_at: '2025-06-12T17:48:18.951+00:00',
-    updated_at: '2025-06-12T17:48:18.951+00:00',
-    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
-    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
-    version: 1,
-    is_deleted: false,
-    deleted_at: null,
-    deleted_by: null
-  }
-]
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/analytics 200 in 3332ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/analytics 200 in 56ms
- POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/analytics 200 in 25ms
- GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/analytics?tab=activity 200 in 346ms
+ ✓ Compiled /org/[orgId]/project/[projectId]/analytics in 1247ms (10394 modules)
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/analytics 200 in 2290ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/analytics?tab=activity 200 in 172ms
