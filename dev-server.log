@@ -1,0 +1,107 @@
+
+> atoms.tech@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.3.1
+   - Local:        http://localhost:3000
+   - Network:      http://172.17.0.2:3000
+   - Environments: .env.local
+   - Experiments (use with caution):
+     ✓ reactCompiler
+
+ ✓ Starting...
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+ ✓ Ready in 1722ms
+ ○ Compiling /middleware ...
+ ✓ Compiled /middleware in 1196ms (180 modules)
+ ○ Compiling / ...
+ ✓ Compiled / in 11.1s (2090 modules)
+ GET / 200 in 12022ms
+ ✓ Compiled in 1049ms (945 modules)
+ ⚠ The "images.domains" configuration is deprecated. Please use "images.remotePatterns" configuration instead.
+ GET / 200 in 455ms
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 708ms (1143 modules)
+ GET /favicon.ico 200 in 839ms
+ ○ Compiling /login ...
+ ✓ Compiled /login in 15.3s (8876 modules)
+ GET /login 200 in 15528ms
+ POST /login 200 in 865ms
+ ○ Compiling /org/[orgId] ...
+ ✓ Compiled /org/[orgId] in 6.9s (9328 modules)
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 11328ms
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 874ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 79ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c 200 in 30ms
+ ○ Compiling /org/[orgId]/project/[projectId] ...
+ ✓ Compiled /org/[orgId]/project/[projectId] in 2.6s (9367 modules)
+documents [
+  {
+    id: '0a93b9bd-b018-4596-aceb-fcec02403ede',
+    project_id: '4f511d15-ffa2-4ef9-a57f-69bc8fdba331',
+    name: 'Sample Requirements Document',
+    description: 'A comprehensive requirements document for testing the document duplication functionality. Contains multiple blocks, requirements, and properties to validate deep copy operations.',
+    slug: 'sample-requirements-document',
+    tags: [],
+    created_at: '2025-06-12T17:48:18.951+00:00',
+    updated_at: '2025-06-12T17:48:18.951+00:00',
+    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    version: 1,
+    is_deleted: false,
+    deleted_at: null,
+    deleted_by: null
+  }
+]
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331 200 in 3790ms
+ ○ Compiling /org/[orgId]/project/[projectId]/documents/[documentId] ...
+ ✓ Compiled /org/[orgId]/project/[projectId]/documents/[documentId] in 6.3s (9808 modules)
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/documents/0a93b9bd-b018-4596-aceb-fcec02403ede 200 in 9301ms
+ ✓ Compiled in 2.5s (4625 modules)
+documents [
+  {
+    id: '0a93b9bd-b018-4596-aceb-fcec02403ede',
+    project_id: '4f511d15-ffa2-4ef9-a57f-69bc8fdba331',
+    name: 'Sample Requirements Document',
+    description: 'A comprehensive requirements document for testing the document duplication functionality. Contains multiple blocks, requirements, and properties to validate deep copy operations.',
+    slug: 'sample-requirements-document',
+    tags: [],
+    created_at: '2025-06-12T17:48:18.951+00:00',
+    updated_at: '2025-06-12T17:48:18.951+00:00',
+    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    version: 1,
+    is_deleted: false,
+    deleted_at: null,
+    deleted_by: null
+  }
+]
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/documents/0a93b9bd-b018-4596-aceb-fcec02403ede 200 in 779ms
+documents [
+  {
+    id: '0a93b9bd-b018-4596-aceb-fcec02403ede',
+    project_id: '4f511d15-ffa2-4ef9-a57f-69bc8fdba331',
+    name: 'Sample Requirements Document',
+    description: 'A comprehensive requirements document for testing the document duplication functionality. Contains multiple blocks, requirements, and properties to validate deep copy operations.',
+    slug: 'sample-requirements-document',
+    tags: [],
+    created_at: '2025-06-12T17:48:18.951+00:00',
+    updated_at: '2025-06-12T17:48:18.951+00:00',
+    created_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    updated_by: '79355ae7-3b97-4f94-95bc-060a403788d4',
+    version: 1,
+    is_deleted: false,
+    deleted_at: null,
+    deleted_by: null
+  }
+]
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/project/4f511d15-ffa2-4ef9-a57f-69bc8fdba331/documents/0a93b9bd-b018-4596-aceb-fcec02403ede 200 in 79ms
+ ○ Compiling /org/[orgId]/auto-req-id-demo ...
+ ✓ Compiled /org/[orgId]/auto-req-id-demo in 2.1s (9815 modules)
+ GET /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/auto-req-id-demo 200 in 3564ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/auto-req-id-demo 200 in 77ms
+ POST /org/46bddba6-f612-4bb8-b5d0-5b0be00c945c/auto-req-id-demo 200 in 25ms
