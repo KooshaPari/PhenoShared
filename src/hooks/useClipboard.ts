@@ -26,120 +26,66 @@ export function useClipboard(options: UseClipboardOptions = {}) {
     const copyToClipboard = useCallback(async (data: ClipboardData) => {
         try {
             setError(null);
-            
-            if (navigator.clipboard && window.isSecureContext) {
-                // Modern clipboard API
-                const clipboardItems: Record<string, Blob> = {};
-                
-                if (data.text) {
-                    clipboardItems['text/plain'] = new Blob([data.text], { type: 'text/plain' });
-                }
-                
-                if (data.html) {
-                    clipboardItems['text/html'] = new Blob([data.html], { type: 'text/html' });
-                }
-                
-                if (data.json) {
-                    clipboardItems['application/json'] = new Blob(
-                        [JSON.stringify(data.json)], 
-                        { type: 'application/json' }
-                    );
-                }
-                
-                if (data.custom) {
-                    Object.entries(data.custom).forEach(([mimeType, content]) => {
-                        clipboardItems[mimeType] = new Blob(
-                            [typeof content === 'string' ? content : JSON.stringify(content)],
-                            { type: mimeType }
-                        );
-                    });
-                }
-                
-                await navigator.clipboard.write([new ClipboardItem(clipboardItems)]);
-            } else {
+
+            // Always try the simple text approach first for better compatibility
+            if (data.text && navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(data.text);
+            } else if (data.text) {
                 // Fallback for older browsers
-                if (data.text) {
-                    const textArea = document.createElement('textarea');
-                    textArea.value = data.text;
-                    textArea.style.position = 'fixed';
-                    textArea.style.left = '-999999px';
-                    textArea.style.top = '-999999px';
-                    document.body.appendChild(textArea);
-                    textArea.focus();
-                    textArea.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(textArea);
-                } else {
-                    throw new Error('Text content required for fallback copy');
+                const textArea = document.createElement('textarea');
+                textArea.value = data.text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                textArea.style.top = '-999999px';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textArea);
+
+                if (!successful) {
+                    throw new Error('Copy command failed');
                 }
+            } else {
+                throw new Error('No text content to copy');
             }
-            
+
             setIsCopied(true);
             setTimeout(() => setIsCopied(false), timeout);
-            
+
             onCopy?.(data);
         } catch (err) {
             const error = err instanceof Error ? err : new Error('Copy failed');
             setError(error.message);
             onError?.(error);
+            console.error('Copy failed:', error);
         }
     }, [onCopy, onError, timeout]);
 
     const pasteFromClipboard = useCallback(async (): Promise<ClipboardData | null> => {
         try {
             setError(null);
-            
-            if (navigator.clipboard && window.isSecureContext) {
-                const clipboardItems = await navigator.clipboard.read();
-                const data: ClipboardData = {};
-                
-                for (const item of clipboardItems) {
-                    for (const type of item.types) {
-                        const blob = await item.getType(type);
-                        const content = await blob.text();
-                        
-                        switch (type) {
-                            case 'text/plain':
-                                data.text = content;
-                                break;
-                            case 'text/html':
-                                data.html = content;
-                                break;
-                            case 'application/json':
-                                try {
-                                    data.json = JSON.parse(content);
-                                } catch {
-                                    // Invalid JSON, treat as text
-                                    data.text = content;
-                                }
-                                break;
-                            default:
-                                if (!data.custom) data.custom = {};
-                                data.custom[type] = content;
-                        }
-                    }
-                }
-                
+
+            // Try the simple text approach first
+            if (navigator.clipboard && navigator.clipboard.readText) {
+                const text = await navigator.clipboard.readText();
+                const data: ClipboardData = { text };
+
                 setIsPasted(true);
                 setTimeout(() => setIsPasted(false), timeout);
-                
+
                 onPaste?.(data);
                 return data;
             } else {
-                // Fallback - can only get text
-                const text = await navigator.clipboard.readText();
-                const data: ClipboardData = { text };
-                
-                setIsPasted(true);
-                setTimeout(() => setIsPasted(false), timeout);
-                
-                onPaste?.(data);
-                return data;
+                throw new Error('Clipboard API not available');
             }
         } catch (err) {
             const error = err instanceof Error ? err : new Error('Paste failed');
             setError(error.message);
             onError?.(error);
+            console.error('Paste failed:', error);
             return null;
         }
     }, [onPaste, onError, timeout]);

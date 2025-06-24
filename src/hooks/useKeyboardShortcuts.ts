@@ -44,12 +44,19 @@ export function useKeyboardShortcuts({
             activeElement.getAttribute('role') === 'textbox'
         );
 
+        // Don't trigger shortcuts when in editable table context
+        const isInEditableTable = activeElement && (
+            activeElement.closest('[role="grid"]') ||
+            activeElement.closest('.editable-table')
+        );
+
         // Allow certain shortcuts even in input fields (like Cmd+C, Cmd+V)
         const allowedInInputs = ['c', 'v', 'x', 'a', 'z', 'y'];
-        const isAllowedInInput = allowedInInputs.includes(event.key.toLowerCase()) && 
+        const isAllowedInInput = allowedInInputs.includes(event.key.toLowerCase()) &&
             (event.metaKey || event.ctrlKey);
 
-        if (isInputField && !isAllowedInInput) return;
+        // Skip if in input field and not allowed, or if in editable table
+        if ((isInputField && !isAllowedInInput) || isInEditableTable) return;
 
         for (const shortcut of shortcutsRef.current) {
             const keyMatches = event.key.toLowerCase() === shortcut.key.toLowerCase();
@@ -63,7 +70,11 @@ export function useKeyboardShortcuts({
                     event.preventDefault();
                     event.stopPropagation();
                 }
-                shortcut.action();
+                try {
+                    shortcut.action();
+                } catch (error) {
+                    console.error('Shortcut action failed:', error);
+                }
                 break;
             }
         }

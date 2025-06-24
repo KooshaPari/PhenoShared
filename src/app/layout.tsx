@@ -57,9 +57,7 @@ export default function RootLayout({
                             <QueryProvider>
                                 <LiveRegionProvider>
                                     <KeyboardShortcutProvider>
-                                        <main id="main-content" tabIndex={-1}>
-                                            {children}
-                                        </main>
+                                        {children}
                                         <Toaster position="bottom-right" />
                                     </KeyboardShortcutProvider>
                                 </LiveRegionProvider>

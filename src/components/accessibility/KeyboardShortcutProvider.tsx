@@ -26,11 +26,10 @@ interface KeyboardShortcutProviderProps {
 
 export function KeyboardShortcutProvider({ children }: KeyboardShortcutProviderProps) {
     const router = useRouter();
-    const { announce } = useLiveRegionContext();
     const { copyText, pasteFromClipboard } = useClipboard({
-        onCopy: () => announce('Copied to clipboard', 'success'),
-        onPaste: () => announce('Pasted from clipboard', 'success'),
-        onError: (error) => announce(`Clipboard error: ${error.message}`, 'error'),
+        onCopy: () => console.log('Copied to clipboard'),
+        onPaste: () => console.log('Pasted from clipboard'),
+        onError: (error) => console.error(`Clipboard error: ${error.message}`),
     });
 
     const [customShortcuts, setCustomShortcuts] = React.useState<KeyboardShortcut[]>([]);
