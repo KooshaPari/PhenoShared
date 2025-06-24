@@ -1,20 +1,25 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { Rocket } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { useProfile } from '@/hooks/queries/useProfile';
+import {
+    OnboardingProgress,
+    PaginatedRecentActivity,
+    ProjectWithOrg,
+    RecentActivity,
+} from '@/lib/db/server/home.server';
 import { useUser } from '@/lib/providers/user.provider';
 import { Organization } from '@/types/base/organizations.types';
-import { ProjectWithOrg, RecentActivity, OnboardingProgress, PaginatedRecentActivity } from '@/lib/db/server/home.server';
 
-import { RecentActivityWidget } from './RecentActivityWidget';
-import { ProjectSelectionGrid } from './ProjectSelectionGrid';
-import { OnboardingWidget } from './OnboardingWidget';
-import { ServiceWorkerProvider } from './ServiceWorkerProvider';
+import { ModularDashboard } from '../Dashboard/ModularDashboard';
+import { KeyboardShortcutsHelp } from './KeyboardShortcutsHelp';
 import { PerformanceMonitor } from './PerformanceMonitor';
+import { ServiceWorkerProvider } from './ServiceWorkerProvider';
 
 interface HomePageProps {
     initialProjects: ProjectWithOrg[];
@@ -47,7 +52,7 @@ export default function HomePage({
     initialRecentActivityData,
     initialOnboardingProgress,
     organizations,
-    userId
+    userId,
 }: HomePageProps) {
     const router = useRouter();
     const { user } = useUser();
@@ -71,85 +76,64 @@ export default function HomePage({
         }
     };
 
-    const userName = profile?.full_name || user?.email?.split('@')[0] || 'there';
+    const userName =
+        profile?.full_name || user?.email?.split('@')[0] || 'there';
     const hasProjects = initialProjects.length > 0;
 
     return (
         <ServiceWorkerProvider>
             <div className="container mx-auto p-6 space-y-6">
-            {/* Header */}
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="flex flex-col md:flex-row justify-between items-start md:items-center"
-            >
-                <div>
-                    <h1 className="text-3xl font-bold tracking-tight">
-                        {greeting}, {userName}
-                    </h1>
-                    <p className="text-muted-foreground mt-1">
-                        {hasProjects 
-                            ? `You have access to ${initialProjects.length} project${initialProjects.length !== 1 ? 's' : ''} across ${organizations.length} organization${organizations.length !== 1 ? 's' : ''}.`
-                            : 'Welcome to your workspace. Get started by creating your first project.'
-                        }
-                    </p>
-                </div>
+                {/* Header */}
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.3 }}
-                    className="mt-4 md:mt-0"
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="flex flex-col md:flex-row justify-between items-start md:items-center"
                 >
-                    <Button
-                        size="lg"
-                        onClick={handleCreateProject}
-                        className="bg-primary text-primary-foreground hover:bg-primary/90"
+                    <div>
+                        <h1 className="text-3xl font-bold tracking-tight">
+                            {greeting}, {userName}
+                        </h1>
+                        <p className="text-muted-foreground mt-1">
+                            {hasProjects
+                                ? `You have access to ${initialProjects.length} project${initialProjects.length !== 1 ? 's' : ''} across ${organizations.length} organization${organizations.length !== 1 ? 's' : ''}.`
+                                : 'Welcome to your workspace. Get started by creating your first project.'}
+                        </p>
+                    </div>
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.3 }}
+                        className="mt-4 md:mt-0"
                     >
-                        Create New Project
-                    </Button>
-                </motion.div>
-            </motion.div>
-
-            {/* Main Content Grid */}
-            <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="show"
-                className="grid grid-cols-1 lg:grid-cols-4 gap-6"
-            >
-                {/* Recent Activity - Left Column */}
-                <motion.div variants={itemVariants} className="lg:col-span-1">
-                    <RecentActivityWidget
-                        activities={initialRecentActivity}
-                        userId={userId}
-                        totalCount={initialRecentActivityData.total}
-                        hasMore={initialRecentActivityData.hasMore}
-                    />
+                        <Button
+                            size="lg"
+                            onClick={handleCreateProject}
+                            className="bg-primary text-primary-foreground hover:bg-primary/90"
+                        >
+                            Create New Project
+                        </Button>
+                    </motion.div>
                 </motion.div>
 
-                {/* Project Selection - Center Column */}
-                <motion.div variants={itemVariants} className="lg:col-span-2">
-                    <ProjectSelectionGrid 
-                        projects={initialProjects}
-                        organizations={organizations}
-                        onCreateProject={handleCreateProject}
-                    />
-                </motion.div>
+                {/* Modular Dashboard */}
+                <ModularDashboard
+                    data={{
+                        organizations,
+                        projects: initialProjects,
+                        activities: initialRecentActivity,
+                        userId,
+                        user,
+                        onboardingProgress: initialOnboardingProgress,
+                    }}
+                />
 
-                {/* Onboarding Widget - Right Column */}
-                <motion.div variants={itemVariants} className="lg:col-span-1">
-                    <OnboardingWidget 
-                        progress={initialOnboardingProgress}
-                        organizations={organizations}
-                        userId={userId}
-                    />
-                </motion.div>
-            </motion.div>
+                {/* Performance Monitor (development only) */}
+                <PerformanceMonitor />
 
-            {/* Performance Monitor (development only) */}
-            <PerformanceMonitor />
-        </div>
+                {/* Keyboard Shortcuts Help */}
+                <KeyboardShortcutsHelp />
+            </div>
         </ServiceWorkerProvider>
     );
 }
