@@ -131,45 +131,50 @@ export default function SOC2DashboardDemo() {
 
     const getStatusColor = (status: string) => {
         switch (status) {
-            case 'compliant': return 'bg-green-500';
-            case 'non_compliant': return 'bg-red-500';
-            case 'in_progress': return 'bg-yellow-500';
-            case 'not_assessed': return 'bg-gray-500';
-            default: return 'bg-gray-500';
+            case 'compliant': return 'bg-green-500/80';
+            case 'non_compliant': return 'bg-red-500/80';
+            case 'in_progress': return 'bg-yellow-500/80';
+            case 'not_assessed': return 'bg-gray-500/80';
+            default: return 'bg-gray-500/80';
         }
     };
 
     const getRiskColor = (risk: string) => {
         switch (risk) {
-            case 'low': return 'text-green-600';
-            case 'medium': return 'text-yellow-600';
-            case 'high': return 'text-orange-600';
-            case 'critical': return 'text-red-600';
-            default: return 'text-gray-600';
+            case 'low': return 'text-green-400';
+            case 'medium': return 'text-yellow-400';
+            case 'high': return 'text-orange-400';
+            case 'critical': return 'text-red-400';
+            default: return 'text-gray-400';
         }
     };
 
     const getFamilyIcon = (family: string) => {
         switch (family) {
-            case 'CC1': return <Users className="h-4 w-4" />;
-            case 'CC2': return <FileText className="h-4 w-4" />;
-            case 'CC3': return <AlertTriangle className="h-4 w-4" />;
-            case 'CC4': return <Activity className="h-4 w-4" />;
-            case 'CC5': return <Settings className="h-4 w-4" />;
-            case 'CC6': return <Lock className="h-4 w-4" />;
-            case 'CC7': return <Monitor className="h-4 w-4" />;
-            case 'CC8': return <TrendingUp className="h-4 w-4" />;
-            default: return <Shield className="h-4 w-4" />;
+            case 'CC1': return <Users className="h-6 w-6 text-white" />;
+            case 'CC2': return <FileText className="h-6 w-6 text-white" />;
+            case 'CC3': return <AlertTriangle className="h-6 w-6 text-white" />;
+            case 'CC4': return <Activity className="h-6 w-6 text-white" />;
+            case 'CC5': return <Settings className="h-6 w-6 text-white" />;
+            case 'CC6': return <Lock className="h-6 w-6 text-white" />;
+            case 'CC7': return <Monitor className="h-6 w-6 text-white" />;
+            case 'CC8': return <TrendingUp className="h-6 w-6 text-white" />;
+            default: return <Shield className="h-6 w-6 text-white" />;
         }
     };
 
     if (loading) {
         return (
-            <div className="container mx-auto p-6">
-                <div className="flex items-center justify-center h-64">
-                    <div className="text-center">
-                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-                        <p className="mt-4 text-gray-600">Loading SOC2 Dashboard Demo...</p>
+            <div className="min-h-screen bg-[#0f0f0f] flex items-center justify-center">
+                <div className="text-center space-y-8">
+                    <div className="animate-spin rounded-full h-16 w-16 border-4 border-white/20 border-t-white mx-auto"></div>
+                    <div className="space-y-2">
+                        <h2 className="text-2xl font-black text-white uppercase tracking-wider">
+                            LOADING SOC2 DASHBOARD
+                        </h2>
+                        <p className="text-white/70 uppercase tracking-wide font-bold">
+                            INITIALIZING COMPLIANCE MONITORING...
+                        </p>
                     </div>
                 </div>
             </div>
@@ -177,204 +182,325 @@ export default function SOC2DashboardDemo() {
     }
 
     return (
-        <div className="container mx-auto p-6 space-y-6">
-            {/* Demo Notice */}
-            <Alert>
-                <Shield className="h-4 w-4" />
-                <AlertTitle>SOC2 Compliance Dashboard Demo</AlertTitle>
-                <AlertDescription>
-                    This is a demonstration of the SOC2 compliance monitoring dashboard. 
-                    Data shown is mock data for illustration purposes.
-                    <a href="/soc2" className="ml-2 inline-flex items-center text-blue-600 hover:text-blue-800">
-                        View Live Dashboard <ExternalLink className="h-3 w-3 ml-1" />
-                    </a>
-                </AlertDescription>
-            </Alert>
+        <div className="min-h-screen bg-[#0f0f0f] text-white">
+            {/* Hero Section */}
+            <div className="bg-[url('/../../../nodesbackground.jpg')] bg-cover bg-center relative">
+                <div className="absolute inset-0 bg-black/80" />
+                <div className="relative z-10 container mx-auto px-4 py-24">
+                    <div className="text-center space-y-8">
+                        <div className="flex items-center justify-center space-x-4 mb-8">
+                            <Shield className="h-16 w-16 text-white" />
+                            <h1 className="text-[48px] md:text-[64px] lg:text-[80px] font-black leading-none text-white uppercase">
+                                SOC2 COMPLIANCE
+                            </h1>
+                        </div>
+                        <p className="text-xl md:text-2xl font-bold text-white/90 uppercase tracking-wider">
+                            ENTERPRISE-GRADE SECURITY MONITORING
+                        </p>
 
-            {/* Header */}
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-3xl font-bold text-gray-900">SOC2 Compliance Dashboard</h1>
-                    <p className="text-gray-600">Monitor and manage SOC2 compliance across your organization</p>
+                        {/* Demo Notice */}
+                        <Alert className="max-w-2xl mx-auto bg-white/10 border-white/20 text-white">
+                            <Shield className="h-4 w-4" />
+                            <AlertTitle className="text-white">COMPLIANCE DASHBOARD DEMO</AlertTitle>
+                            <AlertDescription className="text-white/80">
+                                Real-time SOC2 compliance monitoring with automated risk assessment.
+                                <a href="/soc2" className="ml-2 inline-flex items-center text-blue-400 hover:text-blue-300 font-semibold">
+                                    VIEW LIVE DASHBOARD <ExternalLink className="h-3 w-3 ml-1" />
+                                </a>
+                            </AlertDescription>
+                        </Alert>
+                    </div>
                 </div>
-                <div className="flex items-center space-x-2">
-                    <Shield className="h-8 w-8 text-blue-600" />
-                    <span className="text-sm text-gray-500">
-                        Last updated: {new Date(summary.lastUpdated).toLocaleString()}
-                    </span>
-                </div>
+                <div className="absolute bottom-0 left-0 w-full h-1 bg-white" />
             </div>
 
-            {/* Summary Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Compliance Score</CardTitle>
-                        <CheckCircle className="h-4 w-4 text-green-600" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">{summary.compliancePercentage.toFixed(1)}%</div>
-                        <Progress value={summary.compliancePercentage} className="mt-2" />
-                    </CardContent>
-                </Card>
+            {/* Main Dashboard */}
+            <div className="container mx-auto px-4 py-16 space-y-12">
 
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Risk Score</CardTitle>
-                        <AlertTriangle className="h-4 w-4 text-orange-600" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">{summary.riskScore}/100</div>
-                        <Progress value={summary.riskScore} className="mt-2" />
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Total Controls</CardTitle>
-                        <Shield className="h-4 w-4 text-blue-600" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">{summary.totalControls}</div>
-                        <p className="text-xs text-gray-600 mt-1">
-                            {summary.compliantControls} compliant, {summary.nonCompliantControls} non-compliant
+                {/* Compliance Metrics */}
+                <div className="space-y-8">
+                    <div className="text-center">
+                        <h2 className="text-[32px] md:text-[48px] font-black text-white uppercase tracking-wider mb-4">
+                            COMPLIANCE STATUS
+                        </h2>
+                        <p className="text-white/70 text-lg uppercase tracking-wide">
+                            REAL-TIME SECURITY MONITORING & RISK ASSESSMENT
                         </p>
-                    </CardContent>
-                </Card>
+                    </div>
 
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">In Progress</CardTitle>
-                        <Clock className="h-4 w-4 text-yellow-600" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">{summary.inProgressControls}</div>
-                        <p className="text-xs text-gray-600 mt-1">
-                            {summary.notAssessedControls} not assessed
+                    {/* Key Metrics Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        {/* Compliance Score */}
+                        <Card className="bg-gradient-to-br from-green-900/20 to-green-800/20 border-green-500/30 backdrop-blur-sm">
+                            <CardHeader className="pb-4">
+                                <div className="flex items-center justify-between">
+                                    <CardTitle className="text-green-400 font-black uppercase tracking-wider text-sm">
+                                        COMPLIANCE SCORE
+                                    </CardTitle>
+                                    <CheckCircle className="h-6 w-6 text-green-400" />
+                                </div>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-[48px] font-black text-white mb-4">
+                                    {summary.compliancePercentage.toFixed(1)}%
+                                </div>
+                                <Progress
+                                    value={summary.compliancePercentage}
+                                    className="h-3 bg-green-900/30"
+                                />
+                                <p className="text-green-300 text-xs uppercase tracking-wide mt-2 font-bold">
+                                    ENTERPRISE READY
+                                </p>
+                            </CardContent>
+                        </Card>
+
+                        {/* Risk Score */}
+                        <Card className="bg-gradient-to-br from-orange-900/20 to-orange-800/20 border-orange-500/30 backdrop-blur-sm">
+                            <CardHeader className="pb-4">
+                                <div className="flex items-center justify-between">
+                                    <CardTitle className="text-orange-400 font-black uppercase tracking-wider text-sm">
+                                        RISK SCORE
+                                    </CardTitle>
+                                    <AlertTriangle className="h-6 w-6 text-orange-400" />
+                                </div>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-[48px] font-black text-white mb-4">
+                                    {summary.riskScore}<span className="text-2xl">/100</span>
+                                </div>
+                                <Progress
+                                    value={summary.riskScore}
+                                    className="h-3 bg-orange-900/30"
+                                />
+                                <p className="text-orange-300 text-xs uppercase tracking-wide mt-2 font-bold">
+                                    LOW RISK
+                                </p>
+                            </CardContent>
+                        </Card>
+
+                        {/* Total Controls */}
+                        <Card className="bg-gradient-to-br from-blue-900/20 to-blue-800/20 border-blue-500/30 backdrop-blur-sm">
+                            <CardHeader className="pb-4">
+                                <div className="flex items-center justify-between">
+                                    <CardTitle className="text-blue-400 font-black uppercase tracking-wider text-sm">
+                                        TOTAL CONTROLS
+                                    </CardTitle>
+                                    <Shield className="h-6 w-6 text-blue-400" />
+                                </div>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-[48px] font-black text-white mb-4">
+                                    {summary.totalControls}
+                                </div>
+                                <div className="space-y-1">
+                                    <p className="text-blue-300 text-xs uppercase tracking-wide font-bold">
+                                        {summary.compliantControls} COMPLIANT
+                                    </p>
+                                    <p className="text-red-300 text-xs uppercase tracking-wide font-bold">
+                                        {summary.nonCompliantControls} NON-COMPLIANT
+                                    </p>
+                                </div>
+                            </CardContent>
+                        </Card>
+
+                        {/* In Progress */}
+                        <Card className="bg-gradient-to-br from-yellow-900/20 to-yellow-800/20 border-yellow-500/30 backdrop-blur-sm">
+                            <CardHeader className="pb-4">
+                                <div className="flex items-center justify-between">
+                                    <CardTitle className="text-yellow-400 font-black uppercase tracking-wider text-sm">
+                                        IN PROGRESS
+                                    </CardTitle>
+                                    <Clock className="h-6 w-6 text-yellow-400" />
+                                </div>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-[48px] font-black text-white mb-4">
+                                    {summary.inProgressControls}
+                                </div>
+                                <div className="space-y-1">
+                                    <p className="text-yellow-300 text-xs uppercase tracking-wide font-bold">
+                                        ACTIVE ASSESSMENTS
+                                    </p>
+                                    <p className="text-gray-400 text-xs uppercase tracking-wide font-bold">
+                                        {summary.notAssessedControls} NOT ASSESSED
+                                    </p>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="space-y-8">
+                    <div className="text-center">
+                        <h2 className="text-[32px] md:text-[40px] font-black text-white uppercase tracking-wider mb-4">
+                            SECURITY CONTROLS
+                        </h2>
+                        <p className="text-white/70 text-lg uppercase tracking-wide">
+                            SOC2 TRUST SERVICE CRITERIA MONITORING
                         </p>
-                    </CardContent>
-                </Card>
-            </div>
+                    </div>
 
-            {/* Main Content */}
-            <Tabs defaultValue="controls" className="space-y-4">
-                <TabsList>
-                    <TabsTrigger value="controls">Controls</TabsTrigger>
-                    <TabsTrigger value="audit">Audit Trail</TabsTrigger>
-                    <TabsTrigger value="reports">Reports</TabsTrigger>
-                </TabsList>
+                    <Tabs defaultValue="controls" className="space-y-8">
+                        <TabsList className="bg-black/50 border border-white/20 p-2">
+                            <TabsTrigger
+                                value="controls"
+                                className="data-[state=active]:bg-white data-[state=active]:text-black font-black uppercase tracking-wider"
+                            >
+                                CONTROLS
+                            </TabsTrigger>
+                            <TabsTrigger
+                                value="audit"
+                                className="data-[state=active]:bg-white data-[state=active]:text-black font-black uppercase tracking-wider"
+                            >
+                                AUDIT TRAIL
+                            </TabsTrigger>
+                            <TabsTrigger
+                                value="reports"
+                                className="data-[state=active]:bg-white data-[state=active]:text-black font-black uppercase tracking-wider"
+                            >
+                                REPORTS
+                            </TabsTrigger>
+                        </TabsList>
 
-                <TabsContent value="controls" className="space-y-4">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>SOC2 Controls</CardTitle>
-                            <CardDescription>
-                                Monitor the status of all SOC2 Trust Service Criteria controls
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="space-y-4">
+                        <TabsContent value="controls" className="space-y-6">
+                            <div className="space-y-6">
                                 {controls.map((control) => (
-                                    <div key={control.id} className="border rounded-lg p-4">
-                                        <div className="flex items-start justify-between">
-                                            <div className="flex items-start space-x-3">
-                                                {getFamilyIcon(control.family)}
-                                                <div className="flex-1">
-                                                    <div className="flex items-center space-x-2">
-                                                        <h3 className="font-semibold">{control.id}</h3>
-                                                        <Badge 
-                                                            variant="outline" 
-                                                            className={`${getStatusColor(control.status)} text-white`}
-                                                        >
-                                                            {control.status.replace('_', ' ')}
-                                                        </Badge>
-                                                        <span className={`text-sm font-medium ${getRiskColor(control.riskLevel)}`}>
-                                                            {control.riskLevel.toUpperCase()}
-                                                        </span>
+                                    <Card key={control.id} className="bg-black/30 border-white/20 backdrop-blur-sm">
+                                        <CardContent className="p-6">
+                                            <div className="flex items-start justify-between">
+                                                <div className="flex items-start space-x-4">
+                                                    <div className="p-3 rounded-lg bg-white/10">
+                                                        {getFamilyIcon(control.family)}
                                                     </div>
-                                                    <p className="text-sm text-gray-600 mt-1">{control.name}</p>
-                                                    <p className="text-xs text-gray-500 mt-1">{control.description}</p>
-                                                    
-                                                    {control.issues.length > 0 && (
-                                                        <div className="mt-2">
-                                                            <p className="text-xs font-medium text-red-600">
-                                                                {control.issues.length} open issue(s)
-                                                            </p>
-                                                            {control.issues.map((issue) => (
-                                                                <div key={issue.id} className="text-xs text-gray-600 mt-1">
-                                                                    • {issue.title}
-                                                                </div>
-                                                            ))}
+                                                    <div className="flex-1">
+                                                        <div className="flex items-center space-x-3 mb-3">
+                                                            <h3 className="text-xl font-black text-white uppercase tracking-wider">
+                                                                {control.id}
+                                                            </h3>
+                                                            <Badge
+                                                                variant="outline"
+                                                                className={`${getStatusColor(control.status)} text-white border-0 font-black uppercase tracking-wider`}
+                                                            >
+                                                                {control.status.replace('_', ' ')}
+                                                            </Badge>
+                                                            <span className={`text-sm font-black uppercase tracking-wider ${getRiskColor(control.riskLevel)}`}>
+                                                                {control.riskLevel} RISK
+                                                            </span>
                                                         </div>
-                                                    )}
+                                                        <h4 className="text-lg font-bold text-white/90 mb-2">
+                                                            {control.name}
+                                                        </h4>
+                                                        <p className="text-white/70 text-sm mb-4">
+                                                            {control.description}
+                                                        </p>
+
+                                                        {control.issues.length > 0 && (
+                                                            <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-4">
+                                                                <p className="text-red-400 font-black uppercase tracking-wider text-sm mb-2">
+                                                                    {control.issues.length} OPEN ISSUE{control.issues.length !== 1 ? 'S' : ''}
+                                                                </p>
+                                                                {control.issues.map((issue) => (
+                                                                    <div key={issue.id} className="text-red-300 text-sm mb-1">
+                                                                        • {issue.title}
+                                                                    </div>
+                                                                ))}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                                <div className="text-right text-white/60 text-sm">
+                                                    <p className="font-bold uppercase tracking-wide">
+                                                        LAST: {new Date(control.lastAssessed).toLocaleDateString()}
+                                                    </p>
+                                                    <p className="font-bold uppercase tracking-wide">
+                                                        NEXT: {new Date(control.nextAssessment).toLocaleDateString()}
+                                                    </p>
                                                 </div>
                                             </div>
-                                            <div className="text-right text-xs text-gray-500">
-                                                <p>Last assessed: {new Date(control.lastAssessed).toLocaleDateString()}</p>
-                                                <p>Next: {new Date(control.nextAssessment).toLocaleDateString()}</p>
-                                            </div>
-                                        </div>
-                                    </div>
+                                        </CardContent>
+                                    </Card>
                                 ))}
                             </div>
-                        </CardContent>
-                    </Card>
-                </TabsContent>
+                        </TabsContent>
 
-                <TabsContent value="audit" className="space-y-4">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Recent Audit Events</CardTitle>
-                            <CardDescription>
-                                Track system access and changes for compliance monitoring
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="space-y-2">
-                                {auditEvents.map((event) => (
-                                    <div key={event.id} className="flex items-center justify-between p-3 border rounded">
-                                        <div className="flex items-center space-x-3">
-                                            <Activity className="h-4 w-4 text-blue-600" />
-                                            <div>
-                                                <p className="text-sm font-medium">
-                                                    {event.eventType.replace('_', ' ')} - {event.resource}
-                                                </p>
-                                                <p className="text-xs text-gray-500">
-                                                    User: {event.userId || 'System'} | Action: {event.action}
-                                                </p>
+                        <TabsContent value="audit" className="space-y-6">
+                            <Card className="bg-black/30 border-white/20 backdrop-blur-sm">
+                                <CardHeader className="border-b border-white/20">
+                                    <CardTitle className="text-2xl font-black text-white uppercase tracking-wider">
+                                        AUDIT TRAIL
+                                    </CardTitle>
+                                    <CardDescription className="text-white/70 uppercase tracking-wide font-bold">
+                                        REAL-TIME SYSTEM ACCESS & CHANGE MONITORING
+                                    </CardDescription>
+                                </CardHeader>
+                                <CardContent className="p-6">
+                                    <div className="space-y-4">
+                                        {auditEvents.map((event) => (
+                                            <div key={event.id} className="bg-white/5 border border-white/10 rounded-lg p-4">
+                                                <div className="flex items-center justify-between">
+                                                    <div className="flex items-center space-x-4">
+                                                        <div className="p-2 rounded-lg bg-blue-500/20">
+                                                            <Activity className="h-5 w-5 text-blue-400" />
+                                                        </div>
+                                                        <div>
+                                                            <p className="text-white font-bold uppercase tracking-wide">
+                                                                {event.eventType.replace('_', ' ')} - {event.resource}
+                                                            </p>
+                                                            <p className="text-white/60 text-sm uppercase tracking-wide">
+                                                                USER: {event.userId || 'SYSTEM'} | ACTION: {event.action}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <div className="text-right text-white/60 text-sm">
+                                                        <p className="font-bold uppercase tracking-wide">
+                                                            {new Date(event.timestamp).toLocaleString()}
+                                                        </p>
+                                                        {event.ipAddress && (
+                                                            <p className="font-bold uppercase tracking-wide">
+                                                                IP: {event.ipAddress}
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className="text-right text-xs text-gray-500">
-                                            <p>{new Date(event.timestamp).toLocaleString()}</p>
-                                            {event.ipAddress && <p>IP: {event.ipAddress}</p>}
+                                        ))}
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </TabsContent>
+
+                        <TabsContent value="reports" className="space-y-6">
+                            <Card className="bg-black/30 border-white/20 backdrop-blur-sm">
+                                <CardHeader className="border-b border-white/20">
+                                    <CardTitle className="text-2xl font-black text-white uppercase tracking-wider">
+                                        COMPLIANCE REPORTS
+                                    </CardTitle>
+                                    <CardDescription className="text-white/70 uppercase tracking-wide font-bold">
+                                        AUDIT-READY DOCUMENTATION & EVIDENCE COLLECTION
+                                    </CardDescription>
+                                </CardHeader>
+                                <CardContent className="p-12">
+                                    <div className="text-center space-y-6">
+                                        <div className="p-8 rounded-lg bg-white/5 border border-white/10">
+                                            <FileText className="h-16 w-16 text-white/60 mx-auto mb-6" />
+                                            <h3 className="text-2xl font-black text-white uppercase tracking-wider mb-4">
+                                                ENTERPRISE REPORTING
+                                            </h3>
+                                            <p className="text-white/70 text-lg uppercase tracking-wide font-bold mb-4">
+                                                AUTOMATED COMPLIANCE DOCUMENTATION
+                                            </p>
+                                            <p className="text-white/60 uppercase tracking-wide font-bold">
+                                                INTEGRATES WITH STRONGDM/COMPLY FRAMEWORK
+                                            </p>
                                         </div>
                                     </div>
-                                ))}
-                            </div>
-                        </CardContent>
-                    </Card>
-                </TabsContent>
-
-                <TabsContent value="reports" className="space-y-4">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Compliance Reports</CardTitle>
-                            <CardDescription>
-                                Generate and download compliance reports for auditors
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-center py-8">
-                                <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                                <p className="text-gray-600">Report generation available in full version</p>
-                                <p className="text-sm text-gray-500 mt-2">
-                                    Integrates with strongdm/comply framework to generate audit-ready reports
-                                </p>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </TabsContent>
-            </Tabs>
+                                </CardContent>
+                            </Card>
+                        </TabsContent>
+                    </Tabs>
+                </div>
+            </div>
         </div>
     );
 }
