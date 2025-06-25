@@ -34,21 +34,15 @@ export function OnboardingHeader() {
     };
 
     return (
-        <motion.header
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="relative z-10 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-700/50"
-        >
-            <div className="max-w-4xl mx-auto px-6 py-4">
+        <header className="border-b bg-background">
+            <div className="container mx-auto px-4 py-4">
                 <div className="flex items-center justify-between">
-                    {/* Minimal Logo */}
-                    <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-sm">
-                            <span className="text-white font-bold text-sm">A</span>
+                    {/* Logo */}
+                    <div className="flex items-center space-x-2">
+                        <div className="w-6 h-6 bg-primary rounded flex items-center justify-center">
+                            <span className="text-primary-foreground font-bold text-xs">A</span>
                         </div>
-                        <div className="text-slate-900 dark:text-white font-medium">
-                            ATOMS.TECH
-                        </div>
+                        <span className="font-semibold text-foreground">ATOMS.TECH</span>
                     </div>
 
                     {/* Exit Button */}
@@ -56,13 +50,13 @@ export function OnboardingHeader() {
                         variant="ghost"
                         size="sm"
                         onClick={handleExit}
-                        className="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full h-8 w-8 p-0"
+                        className="h-8 w-8 p-0"
                     >
                         <X className="h-4 w-4" />
                         <span className="sr-only">Exit setup</span>
                     </Button>
                 </div>
             </div>
-        </motion.header>
+        </header>
     );
 }

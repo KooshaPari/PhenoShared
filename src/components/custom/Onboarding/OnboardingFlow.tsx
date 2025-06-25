@@ -130,35 +130,32 @@ export function OnboardingFlow({
             onComplete={handleComplete}
             isCompleting={isCompleting}
         >
-            {/* Full-screen modern onboarding layout */}
-            <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-                {/* Minimal Header */}
+            {/* Clean, professional layout matching our dashboard */}
+            <div className="min-h-screen bg-background">
+                {/* Simple header */}
                 <OnboardingHeader />
 
-                {/* Main Content Area */}
-                <div className="flex-1 flex flex-col items-center justify-center px-4 py-8">
-                    {/* Progress Indicator */}
-                    <div className="w-full max-w-2xl mb-8">
-                        <OnboardingProgress
-                            currentStep={currentStep}
-                            totalSteps={totalSteps}
-                            percentage={progressPercentage}
-                        />
-                    </div>
+                {/* Main content area */}
+                <div className="flex-1 flex items-center justify-center px-4 py-12">
+                    <div className="w-full max-w-md">
+                        {/* Progress indicator */}
+                        <div className="mb-8">
+                            <OnboardingProgress
+                                currentStep={currentStep}
+                                totalSteps={totalSteps}
+                                percentage={progressPercentage}
+                            />
+                        </div>
 
-                    {/* Content Card */}
-                    <div className="w-full max-w-2xl">
+                        {/* Content card */}
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={currentStep}
-                                initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
-                                exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                                transition={{
-                                    duration: 0.4,
-                                    ease: [0.4, 0.0, 0.2, 1]
-                                }}
-                                className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden"
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -10 }}
+                                transition={{ duration: 0.2 }}
+                                className="bg-card border rounded-lg shadow-sm"
                             >
                                 <OnboardingSteps
                                     currentStep={steps[currentStep]}
@@ -166,18 +163,18 @@ export function OnboardingFlow({
                                 />
                             </motion.div>
                         </AnimatePresence>
-                    </div>
 
-                    {/* Navigation */}
-                    <div className="w-full max-w-2xl mt-8">
-                        <OnboardingNavigation
-                            currentStep={currentStep}
-                            totalSteps={totalSteps}
-                            canGoBack={currentStep > 0}
-                            canSkip={currentStep < totalSteps - 1}
-                            isLastStep={currentStep === totalSteps - 1}
-                            isCompleting={isCompleting}
-                        />
+                        {/* Navigation */}
+                        <div className="mt-6">
+                            <OnboardingNavigation
+                                currentStep={currentStep}
+                                totalSteps={totalSteps}
+                                canGoBack={currentStep > 0}
+                                canSkip={currentStep < totalSteps - 1}
+                                isLastStep={currentStep === totalSteps - 1}
+                                isCompleting={isCompleting}
+                            />
+                        </div>
                     </div>
                 </div>
             </div>
