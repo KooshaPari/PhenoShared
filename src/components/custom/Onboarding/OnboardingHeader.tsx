@@ -35,58 +35,32 @@ export function OnboardingHeader() {
 
     return (
         <motion.header
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700"
+            className="relative z-10 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-700/50"
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-16">
-                    {/* Logo and Title */}
-                    <div className="flex items-center space-x-4">
-                        <div className="flex items-center space-x-2">
-                            <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                                <span className="text-white font-bold text-sm">A</span>
-                            </div>
-                            <div>
-                                <h1 className="text-lg font-semibold text-gray-900 dark:text-white">
-                                    {getTitle()}
-                                </h1>
-                                <p className="text-sm text-gray-500 dark:text-gray-400">
-                                    {getSubtitle()}
-                                </p>
-                            </div>
+            <div className="max-w-4xl mx-auto px-6 py-4">
+                <div className="flex items-center justify-between">
+                    {/* Minimal Logo */}
+                    <div className="flex items-center space-x-3">
+                        <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-sm">
+                            <span className="text-white font-bold text-sm">A</span>
+                        </div>
+                        <div className="text-slate-900 dark:text-white font-medium">
+                            ATOMS.TECH
                         </div>
                     </div>
 
-                    {/* User Info and Exit */}
-                    <div className="flex items-center space-x-4">
-                        <div className="hidden sm:flex items-center space-x-2">
-                            <div className="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center">
-                                <span className="text-sm font-medium text-gray-600 dark:text-gray-300">
-                                    {user.user_metadata?.full_name?.[0]?.toUpperCase() || 
-                                     user.email?.[0]?.toUpperCase() || 'U'}
-                                </span>
-                            </div>
-                            <div className="text-sm">
-                                <p className="font-medium text-gray-900 dark:text-white">
-                                    {user.user_metadata?.full_name || 'User'}
-                                </p>
-                                <p className="text-gray-500 dark:text-gray-400">
-                                    {user.email}
-                                </p>
-                            </div>
-                        </div>
-
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={handleExit}
-                            className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-                        >
-                            <X className="h-4 w-4" />
-                            <span className="sr-only">Exit onboarding</span>
-                        </Button>
-                    </div>
+                    {/* Exit Button */}
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={handleExit}
+                        className="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full h-8 w-8 p-0"
+                    >
+                        <X className="h-4 w-4" />
+                        <span className="sr-only">Exit setup</span>
+                    </Button>
                 </div>
             </div>
         </motion.header>

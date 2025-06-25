@@ -130,47 +130,56 @@ export function OnboardingFlow({
             onComplete={handleComplete}
             isCompleting={isCompleting}
         >
-            <div className="min-h-screen flex flex-col">
-                {/* Header */}
+            {/* Full-screen modern onboarding layout */}
+            <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+                {/* Minimal Header */}
                 <OnboardingHeader />
 
-                {/* Progress Bar */}
-                <OnboardingProgress 
-                    currentStep={currentStep}
-                    totalSteps={totalSteps}
-                    percentage={progressPercentage}
-                />
+                {/* Main Content Area */}
+                <div className="flex-1 flex flex-col items-center justify-center px-4 py-8">
+                    {/* Progress Indicator */}
+                    <div className="w-full max-w-2xl mb-8">
+                        <OnboardingProgress
+                            currentStep={currentStep}
+                            totalSteps={totalSteps}
+                            percentage={progressPercentage}
+                        />
+                    </div>
 
-                {/* Main Content */}
-                <div className="flex-1 flex items-center justify-center p-4">
-                    <div className="w-full max-w-4xl">
+                    {/* Content Card */}
+                    <div className="w-full max-w-2xl">
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={currentStep}
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -20 }}
-                                transition={{ duration: 0.3 }}
-                                className="w-full"
+                                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                                transition={{
+                                    duration: 0.4,
+                                    ease: [0.4, 0.0, 0.2, 1]
+                                }}
+                                className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden"
                             >
-                                <OnboardingSteps 
+                                <OnboardingSteps
                                     currentStep={steps[currentStep]}
                                     stepIndex={currentStep}
                                 />
                             </motion.div>
                         </AnimatePresence>
                     </div>
-                </div>
 
-                {/* Navigation */}
-                <OnboardingNavigation 
-                    currentStep={currentStep}
-                    totalSteps={totalSteps}
-                    canGoBack={currentStep > 0}
-                    canSkip={currentStep < totalSteps - 1}
-                    isLastStep={currentStep === totalSteps - 1}
-                    isCompleting={isCompleting}
-                />
+                    {/* Navigation */}
+                    <div className="w-full max-w-2xl mt-8">
+                        <OnboardingNavigation
+                            currentStep={currentStep}
+                            totalSteps={totalSteps}
+                            canGoBack={currentStep > 0}
+                            canSkip={currentStep < totalSteps - 1}
+                            isLastStep={currentStep === totalSteps - 1}
+                            isCompleting={isCompleting}
+                        />
+                    </div>
+                </div>
             </div>
         </OnboardingProvider>
     );
