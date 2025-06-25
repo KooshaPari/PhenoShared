@@ -3,8 +3,14 @@ import { render } from '@react-email/render';
 import { ReactElement } from 'react';
 
 // Email service configuration
-const resend = new Resend(process.env.RESEND_API_KEY);
+const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'noreply@atoms.tech';
+
+// Initialize Resend only if API key is available
+let resend: Resend | null = null;
+if (RESEND_API_KEY) {
+    resend = new Resend(RESEND_API_KEY);
+}
 
 // Email types
 export interface EmailOptions {
@@ -43,6 +49,15 @@ export class EmailService {
      */
     async sendEmail(options: EmailOptions): Promise<EmailResult> {
         try {
+            // Check if Resend is configured
+            if (!resend) {
+                console.warn('Resend API key not configured. Email would be sent to:', options.to);
+                return {
+                    success: false,
+                    error: 'Email service not configured. Please set RESEND_API_KEY environment variable.',
+                };
+            }
+
             // Validate required fields
             if (!options.to || !options.subject) {
                 throw new Error('Missing required fields: to, subject');
