@@ -47,17 +47,15 @@ export default async function OnboardingPage({ searchParams }: OnboardingPagePro
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-            <Suspense fallback={<OnboardingLoadingSkeleton />}>
-                <OnboardingFlow
-                    user={user}
-                    organizations={organizations}
-                    onboardingProgress={onboardingProgress}
-                    onboardingType={onboardingType}
-                    targetOrgId={targetOrgId}
-                    initialStep={currentStep}
-                />
-            </Suspense>
-        </div>
+        <Suspense fallback={<OnboardingLoadingSkeleton />}>
+            <OnboardingFlow
+                user={user}
+                organizations={organizations}
+                onboardingProgress={onboardingProgress}
+                onboardingType={onboardingType}
+                targetOrgId={targetOrgId}
+                initialStep={currentStep}
+            />
+        </Suspense>
     );
 }

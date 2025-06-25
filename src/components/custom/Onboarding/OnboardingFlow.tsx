@@ -130,8 +130,8 @@ export function OnboardingFlow({
             onComplete={handleComplete}
             isCompleting={isCompleting}
         >
-            {/* Clean, professional layout matching our dashboard */}
-            <div className="min-h-screen bg-background">
+            {/* Clean, professional layout matching our login page */}
+            <div className="min-h-screen bg-background flex flex-col">
                 {/* Simple header */}
                 <OnboardingHeader />
 
