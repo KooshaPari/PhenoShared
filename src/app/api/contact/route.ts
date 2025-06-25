@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 
 import { supabase } from '@/lib/supabase/supabaseBrowser';
+import { emailService } from '@/lib/email/emailService';
+import { ContactFormTemplate } from '@/lib/email/templates/ContactFormTemplate';
 
 const contactSubmissionSchema = z.object({
     name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -27,17 +29,34 @@ export async function POST(request: NextRequest) {
             timestamp: new Date().toISOString(),
         });
 
-        // Simulate successful submission
-        const mockId = `contact_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+        // Generate submission ID
+        const submissionId = `contact_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
-        // TODO: Send email notification to admin
-        // This could be implemented with a service like Resend, SendGrid, or similar
+        // Send email notification to admin
+        const emailResult = await emailService.sendEmail({
+            to: process.env.ADMIN_EMAIL || 'admin@atoms.tech',
+            subject: `Contact Form: ${validatedData.subject}`,
+            template: ContactFormTemplate({
+                name: validatedData.name,
+                email: validatedData.email,
+                subject: validatedData.subject,
+                message: validatedData.message,
+                submittedAt: new Date().toLocaleString(),
+            }),
+            replyTo: validatedData.email,
+        });
+
+        // Log email result
+        if (!emailResult.success) {
+            console.error('Failed to send contact form email:', emailResult.error);
+        }
         
         return NextResponse.json(
             {
                 success: true,
                 message: 'Contact form submitted successfully',
-                id: mockId
+                id: submissionId,
+                emailSent: emailResult.success,
             },
             { status: 201 }
         );

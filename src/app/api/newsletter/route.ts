@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { emailService } from '@/lib/email/emailService';
+import { NewsletterWelcomeTemplate } from '@/lib/email/templates/NewsletterWelcomeTemplate';
 
 const newsletterSchema = z.object({
     email: z.string().email('Invalid email address'),
@@ -10,21 +12,31 @@ export async function POST(request: NextRequest) {
         const body = await request.json();
         const { email } = newsletterSchema.parse(body);
 
-        // Here you would typically:
-        // 1. Save to database
-        // 2. Add to email service (like Mailchimp, ConvertKit, etc.)
-        // 3. Send confirmation email
-        
-        // For now, we'll just log it (in production, save to database)
+        // Log subscription
         console.log(`Newsletter subscription: ${email} at ${new Date().toISOString()}`);
 
-        // Simulate some processing time
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        // Send welcome email
+        const emailResult = await emailService.sendEmail({
+            to: email,
+            subject: 'Welcome to ATOMS.TECH Newsletter!',
+            template: NewsletterWelcomeTemplate({
+                email,
+                unsubscribeUrl: `${process.env.NEXT_PUBLIC_APP_URL}/unsubscribe?email=${encodeURIComponent(email)}`,
+            }),
+        });
+
+        // Log email result
+        if (!emailResult.success) {
+            console.error('Failed to send newsletter welcome email:', emailResult.error);
+        }
+
+        // TODO: Save to database in production
 
         return NextResponse.json(
-            { 
-                success: true, 
-                message: 'Successfully subscribed to newsletter' 
+            {
+                success: true,
+                message: 'Successfully subscribed to newsletter',
+                emailSent: emailResult.success,
             },
             { status: 200 }
         );
