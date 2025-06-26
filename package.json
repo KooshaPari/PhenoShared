@@ -20,7 +20,7 @@
         "@dnd-kit/sortable": "^10.0.0",
         "@dnd-kit/utilities": "^3.2.2",
         "@excalidraw/excalidraw": "^0.18.0",
-        "@hookform/resolvers": "^5.1.1",
+        "@hookform/resolvers": "^3.10.0",
         "@icons-pack/react-simple-icons": "^13.1.0",
         "@radix-ui/react-alert-dialog": "^1.1.14",
         "@radix-ui/react-avatar": "^1.1.10",
@@ -39,7 +39,7 @@
         "@radix-ui/react-tooltip": "^1.2.7",
         "@supabase/ssr": "^0.6.1",
         "@supabase/supabase-js": "^2.50.1",
-        "@tailwindcss/postcss": "^4.1.10",
+
         "@tanstack/react-query": "^5.81.2",
         "@tanstack/react-query-devtools": "^5.81.2",
         "@tanstack/react-table": "^8.21.3",
@@ -66,7 +66,7 @@
         "lodash": "^4.17.21",
         "lodash.debounce": "^4.0.8",
         "lucide-react": "^0.523.0",
-        "next": "^15.3.4",
+        "next": "^15.3.1",
         "next-client-cookies": "^2.1.0",
         "next-themes": "^0.4.6",
         "react": "^19.1.0",
@@ -109,12 +109,8 @@
         "postcss": "^8.5.6",
         "prettier": "^3.6.0",
         "supabase": "^2.26.9",
-        "tailwindcss": "^4.1.10",
+        "tailwindcss": "^3.4.17",
         "typescript": "^5.8.3"
-    },
-    "overrides": {
-        "dompurify": "^3.2.4",
-        "nanoid": "^3.3.8"
     },
     "packageManager": "yarn@4.5.1+sha512.341db9396b6e289fecc30cd7ab3af65060e05ebff4b3b47547b278b9e67b08f485ecd8c79006b405446262142c7a38154445ef7f17c1d5d1de7d90bf9ce7054d"
 }
