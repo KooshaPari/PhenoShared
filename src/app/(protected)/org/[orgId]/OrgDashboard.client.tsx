@@ -10,6 +10,7 @@ import {
     FolderArchive,
     ListTodo,
     PenTool,
+    Shield,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -261,8 +262,8 @@ export default function OrgDashboard(props: OrgDashboardProps) {
                     className={`grid ${
                         props.organization?.type === 'enterprise'
                             ? ['admin', 'member'].includes(userRole || '')
-                                ? 'grid-cols-3'
-                                : 'grid-cols-4'
+                                ? 'grid-cols-4'
+                                : 'grid-cols-5'
                             : 'grid-cols-3'
                     } w-full`}
                 >
@@ -287,6 +288,15 @@ export default function OrgDashboard(props: OrgDashboardProps) {
                         <FileBox className="h-4 w-4" />
                         <span>Regulation Documents</span>
                     </TabsTrigger>
+                    {props.organization?.type === 'enterprise' && (
+                        <TabsTrigger
+                            value="compliance"
+                            className="flex items-center gap-2"
+                        >
+                            <Shield className="h-4 w-4" />
+                            <span>SOC2 Compliance</span>
+                        </TabsTrigger>
+                    )}
                     {props.organization?.type === 'enterprise' &&
                         !['admin', 'member'].includes(userRole || '') && (
                             <TabsTrigger
@@ -640,6 +650,53 @@ export default function OrgDashboard(props: OrgDashboardProps) {
                 {/* Documents Tab */}
                 <TabsContent value="documents" className="space-y-6">
                     <ExternalDocsPages />
+                </TabsContent>
+
+                {/* SOC2 Compliance Tab */}
+                <TabsContent value="compliance" className="space-y-6">
+                    {props.organization?.type === 'enterprise' && (
+                        <div className="space-y-6">
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle className="flex items-center gap-2">
+                                        <Shield className="h-5 w-5" />
+                                        SOC2 Compliance Dashboard
+                                    </CardTitle>
+                                    <CardDescription>
+                                        Monitor and manage SOC2 compliance across your organization
+                                    </CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="flex flex-col items-center justify-center py-8 space-y-4">
+                                        <Shield className="h-16 w-16 text-blue-600" />
+                                        <div className="text-center space-y-2">
+                                            <h3 className="text-lg font-semibold">SOC2 Compliance Monitoring</h3>
+                                            <p className="text-muted-foreground max-w-md">
+                                                Access comprehensive SOC2 compliance monitoring, control management, and audit trail tracking.
+                                            </p>
+                                        </div>
+                                        <div className="flex gap-3">
+                                            <Button
+                                                onClick={() => window.open('/soc2', '_blank')}
+                                                className="flex items-center gap-2"
+                                            >
+                                                <Shield className="h-4 w-4" />
+                                                Open SOC2 Dashboard
+                                            </Button>
+                                            <Button
+                                                variant="outline"
+                                                onClick={() => window.open('/demo/soc2', '_blank')}
+                                                className="flex items-center gap-2"
+                                            >
+                                                <BarChart3 className="h-4 w-4" />
+                                                View Demo
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    )}
                 </TabsContent>
 
                 <TabsContent value="invitations" className="space-y-6">
