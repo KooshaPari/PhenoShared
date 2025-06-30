@@ -663,33 +663,34 @@ export default function OrgDashboard(props: OrgDashboardProps) {
                                         SOC2 Compliance Dashboard
                                     </CardTitle>
                                     <CardDescription>
-                                        Monitor and manage SOC2 compliance across your organization
+                                        Monitor and manage SOC2 compliance
+                                        across your organization
                                     </CardDescription>
                                 </CardHeader>
                                 <CardContent>
                                     <div className="flex flex-col items-center justify-center py-8 space-y-4">
                                         <Shield className="h-16 w-16 text-blue-600" />
                                         <div className="text-center space-y-2">
-                                            <h3 className="text-lg font-semibold">SOC2 Compliance Monitoring</h3>
+                                            <h3 className="text-lg font-semibold">
+                                                SOC2 Compliance Monitoring
+                                            </h3>
                                             <p className="text-muted-foreground max-w-md">
-                                                Access comprehensive SOC2 compliance monitoring, control management, and audit trail tracking.
+                                                Access comprehensive SOC2
+                                                compliance monitoring, control
+                                                management, and audit trail
+                                                tracking.
                                             </p>
                                         </div>
                                         <div className="flex gap-3">
                                             <Button
-                                                onClick={() => window.open('/soc2', '_blank')}
+                                                onClick={() =>
+                                                    (window.location.href =
+                                                        '/soc2')
+                                                }
                                                 className="flex items-center gap-2"
                                             >
                                                 <Shield className="h-4 w-4" />
                                                 Open SOC2 Dashboard
-                                            </Button>
-                                            <Button
-                                                variant="outline"
-                                                onClick={() => window.open('/demo/soc2', '_blank')}
-                                                className="flex items-center gap-2"
-                                            >
-                                                <BarChart3 className="h-4 w-4" />
-                                                View Demo
                                             </Button>
                                         </div>
                                     </div>

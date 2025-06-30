@@ -230,7 +230,7 @@ function AppSidebar() {
                                             className="w-full justify-start"
                                             asChild
                                         >
-                                            <Link href="/soc2" target="_blank">
+                                            <Link href="/soc2">
                                                 <Shield className="h-3.5 w-3.5 mr-2 text-muted-foreground" />
                                                 <span className="text-xs font-medium">
                                                     SOC2 Compliance
