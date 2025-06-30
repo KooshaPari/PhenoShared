@@ -271,7 +271,7 @@ export default function SOC2Dashboard() {
                         </CardHeader>
                         <CardContent>
                             {/* Filter Bar */}
-                            <div className="flex flex-wrap gap-4 mb-6 p-4 bg-gray-50 rounded-lg">
+                            <div className="flex flex-wrap gap-4 mb-6 p-4 border rounded-lg">
                                 <div className="flex items-center gap-2">
                                     <span className="text-sm font-medium">Filter by Status:</span>
                                     <div className="flex gap-2">
@@ -293,7 +293,7 @@ export default function SOC2Dashboard() {
                                     <span className="text-sm font-medium">Filter by Family:</span>
                                     <div className="flex gap-2">
                                         {['CC1', 'CC2', 'CC3', 'CC4', 'CC5', 'CC6', 'CC7', 'CC8'].map(family => (
-                                            <Badge key={family} variant="outline" className="cursor-pointer hover:bg-blue-100">
+                                            <Badge key={family} variant="outline" className="cursor-pointer hover:bg-primary/10">
                                                 {family} ({controls.filter(c => c.family === family).length})
                                             </Badge>
                                         ))}
@@ -337,7 +337,7 @@ export default function SOC2Dashboard() {
 
                                                     {/* Issues Section */}
                                                     {control.issues.length > 0 && (
-                                                        <div className="mb-3 p-3 bg-red-50 border border-red-200 rounded">
+                                                        <div className="mb-3 p-3 border border-red-500/20 rounded bg-red-500/5">
                                                             <div className="flex items-center gap-2 mb-2">
                                                                 <AlertTriangle className="h-4 w-4 text-red-600" />
                                                                 <p className="text-sm font-medium text-red-800">
@@ -351,7 +351,7 @@ export default function SOC2Dashboard() {
                                                                             <p className="text-sm font-medium text-red-800">{issue.title}</p>
                                                                             <p className="text-xs text-red-600">{issue.description}</p>
                                                                             <div className="flex items-center gap-2 mt-1">
-                                                                                <Badge variant="outline" className="text-xs bg-red-100 text-red-800">
+                                                                                <Badge variant="outline" className="text-xs bg-red-500/20 text-red-500">
                                                                                     {issue.severity.toUpperCase()}
                                                                                 </Badge>
                                                                                 <span className="text-xs text-red-600">
@@ -360,9 +360,9 @@ export default function SOC2Dashboard() {
                                                                             </div>
                                                                         </div>
                                                                         <Badge variant="outline" className={`text-xs ${
-                                                                            issue.status === 'open' ? 'bg-red-100 text-red-800' :
-                                                                            issue.status === 'in_progress' ? 'bg-yellow-100 text-yellow-800' :
-                                                                            'bg-green-100 text-green-800'
+                                                                            issue.status === 'open' ? 'bg-red-500/20 text-red-500' :
+                                                                            issue.status === 'in_progress' ? 'bg-yellow-500/20 text-yellow-500' :
+                                                                            'bg-green-500/20 text-green-500'
                                                                         }`}>
                                                                             {issue.status.replace('_', ' ')}
                                                                         </Badge>
@@ -397,9 +397,9 @@ export default function SOC2Dashboard() {
                                                     <p><span className="font-medium">Next:</span> {new Date(control.nextAssessment).toLocaleDateString()}</p>
                                                     <div className="mt-2 pt-2 border-t">
                                                         <div className={`text-xs px-2 py-1 rounded ${
-                                                            new Date(control.nextAssessment) < new Date() ? 'bg-red-100 text-red-800' :
-                                                            new Date(control.nextAssessment) < new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) ? 'bg-yellow-100 text-yellow-800' :
-                                                            'bg-green-100 text-green-800'
+                                                            new Date(control.nextAssessment) < new Date() ? 'bg-red-500/20 text-red-500' :
+                                                            new Date(control.nextAssessment) < new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) ? 'bg-yellow-500/20 text-yellow-500' :
+                                                            'bg-green-500/20 text-green-500'
                                                         }`}>
                                                             {new Date(control.nextAssessment) < new Date() ? 'Overdue' :
                                                              new Date(control.nextAssessment) < new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) ? 'Due Soon' :
@@ -486,11 +486,11 @@ export default function SOC2Dashboard() {
                         </CardHeader>
                         <CardContent>
                             {/* Event Type Filters */}
-                            <div className="mb-4 p-3 bg-gray-50 rounded-lg">
+                            <div className="mb-4 p-3 border rounded-lg">
                                 <div className="flex flex-wrap gap-2">
                                     <span className="text-sm font-medium">Event Types:</span>
                                     {['user_login', 'data_access', 'configuration_change', 'privileged_access', 'access_denied'].map(type => (
-                                        <Badge key={type} variant="outline" className="cursor-pointer hover:bg-blue-100">
+                                        <Badge key={type} variant="outline" className="cursor-pointer hover:bg-primary/10">
                                             {type.replace('_', ' ')} ({auditEvents.filter(e => e.eventType === type).length})
                                         </Badge>
                                     ))}
@@ -503,12 +503,12 @@ export default function SOC2Dashboard() {
                                         <div className="flex items-start justify-between">
                                             <div className="flex items-start space-x-3 flex-1">
                                                 <div className={`p-2 rounded-full ${
-                                                    event.eventType === 'user_login' ? 'bg-green-100' :
-                                                    event.eventType === 'data_access' ? 'bg-blue-100' :
-                                                    event.eventType === 'configuration_change' ? 'bg-orange-100' :
-                                                    event.eventType === 'privileged_access' ? 'bg-purple-100' :
-                                                    event.eventType === 'access_denied' ? 'bg-red-100' :
-                                                    'bg-gray-100'
+                                                    event.eventType === 'user_login' ? 'bg-green-500/20' :
+                                                    event.eventType === 'data_access' ? 'bg-blue-500/20' :
+                                                    event.eventType === 'configuration_change' ? 'bg-orange-500/20' :
+                                                    event.eventType === 'privileged_access' ? 'bg-purple-500/20' :
+                                                    event.eventType === 'access_denied' ? 'bg-red-500/20' :
+                                                    'bg-muted'
                                                 }`}>
                                                     {event.eventType === 'user_login' ? <Users className="h-4 w-4 text-green-600" /> :
                                                      event.eventType === 'data_access' ? <FileText className="h-4 w-4 text-blue-600" /> :
@@ -535,7 +535,7 @@ export default function SOC2Dashboard() {
 
                                                     {/* Event Details */}
                                                     {event.details && Object.keys(event.details).length > 0 && (
-                                                        <div className="mt-2 p-2 bg-gray-50 rounded text-xs">
+                                                        <div className="mt-2 p-2 border rounded text-xs">
                                                             <span className="font-medium">Details: </span>
                                                             {Object.entries(event.details).map(([key, value]) => (
                                                                 <span key={key} className="mr-3">
@@ -721,7 +721,7 @@ export default function SOC2Dashboard() {
                                 </div>
                             </div>
 
-                            <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+                            <div className="mt-6 p-4 border rounded-lg">
                                 <h4 className="font-medium mb-2">Upcoming Assessments</h4>
                                 <div className="space-y-2">
                                     <div className="flex justify-between text-sm">
