@@ -1,3 +1,4 @@
+<DONE>
 # RND-008: NATS JetStream Production Patterns -- Multi-Tenant Stream Isolation
 
 **Status:** RESEARCH COMPLETE
