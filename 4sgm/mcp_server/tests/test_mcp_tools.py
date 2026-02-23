@@ -2,20 +2,12 @@
 
 import pytest
 import pytest_asyncio
-from datetime import datetime
 
 from ..repositories.impl.memory import (
     InMemoryProductRepository,
     InMemoryInventoryRepository,
     InMemoryCartRepository,
     InMemoryPricingRepository,
-)
-from ..exceptions import (
-    ProductNotFoundError,
-    ProductSearchError,
-    InventoryError,
-    CartError,
-    CartNotFoundError,
 )
 
 
