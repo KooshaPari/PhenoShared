@@ -4,7 +4,6 @@ PostgreSQL schema for the event-sourced ledger.
 """
 
 from sqlalchemy import (
-    JSONB,
     BigInteger,
     Column,
     DateTime,
@@ -15,7 +14,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
 )
-from sqlalchemy.dialects.postgresql import UUID as PGUUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.sql import func
 
