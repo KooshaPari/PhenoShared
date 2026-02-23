@@ -14,10 +14,11 @@ from .models import (
     # Cart models
     CartResponse, AddToCartResponse,
     RemoveFromCartResponse, CartTotalResponse,
-    CartValidationResponse, CartItem,
+    CartValidationResponse,
     # Order models
     OrderResponse,
 )
+from .models.order import CartItem as OrderCartItem
 from .models.shipping import (
     ShippingCalculationInput, ShippingCalculationResponse,
     ShippingMethodResponse, TrackingInput, TrackingResponse,
@@ -73,10 +74,10 @@ manage carts, process orders, and handle inquiries.
 
 # Initialize repository instances with in-memory implementations
 _product_repo: ProductRepository = InMemoryProductRepository()
-_inventory_repo: InMemoryInventoryRepository = InMemoryInventoryRepository()
-_pricing_repo: InMemoryPricingRepository = InMemoryPricingRepository()
-_cart_repo: InMemoryCartRepository = InMemoryCartRepository()
-_order_repo: InMemoryOrderRepository = InMemoryOrderRepository()
+_inventory_repo: InventoryRepository = InMemoryInventoryRepository()
+_pricing_repo: PricingRepository = InMemoryPricingRepository()
+_cart_repo: CartRepository = InMemoryCartRepository()
+_order_repo: OrderRepository = InMemoryOrderRepository()
 _shipping_repo: Optional[ShippingRepository] = InMemoryShippingRepository()
 _customer_repo: Optional[CustomerRepository] = InMemoryCustomerRepository()
 _rfq_repo: Optional[RFQRepository] = InMemoryRFQRepository()
@@ -191,6 +192,8 @@ async def search_products(query: str, limit: int = 10) -> dict:
                     rating=p.rating,
                     reviews=p.reviews,
                     quantity_on_hand=p.quantity_on_hand,
+                    created_at=None,
+                    updated_at=None,
                 )
                 for p in products
             ],
@@ -690,11 +693,14 @@ async def create_order(cart_id: str, user_id: str, shipping_address: str,
         if not shipping_address or len(shipping_address.strip()) < 10:
             raise InvalidOrderDataError("Shipping address must be at least 10 characters")
 
+        # Convert shipping address string to dict
+        shipping_address_dict = {"address": shipping_address}
+
         # Create order
-        order = await _order_repo.create_order(
+        order = await _order_repo.create(
             cart_id=cart_id,
-            user_id=user_id,
-            shipping_address=shipping_address,
+            customer_id=user_id,
+            shipping_address=shipping_address_dict,
             items=items,
             subtotal=subtotal,
             tax=tax,
@@ -708,16 +714,24 @@ async def create_order(cart_id: str, user_id: str, shipping_address: str,
         # Convert items to CartItem objects if present
         order_items = None
         if items:
-            order_items = [CartItem(**item) if isinstance(item, dict) else item for item in items]
+            order_items = [OrderCartItem(**item) if isinstance(item, dict) else item for item in items]
+
+        # Parse created_at timestamp
+        created_at = datetime.utcnow()
+        if order.created_at:
+            if isinstance(order.created_at, str):
+                created_at = datetime.fromisoformat(order.created_at)
+            elif isinstance(order.created_at, datetime):
+                created_at = order.created_at
 
         response = OrderResponse(
-            order_id=order["order_id"],
-            cart_id=order["cart_id"],
-            user_id=order["user_id"],
-            status=order.get("status", "confirmed"),
-            created_at=order.get("created_at", datetime.utcnow()),
-            shipping_address=order["shipping_address"],
-            tracking_number=order.get("tracking_number", f"TRK-{uuid.uuid4().hex[:8].upper()}"),
+            order_id=order.id,
+            cart_id=cart_id,
+            user_id=user_id,
+            status=order.status,
+            created_at=created_at,
+            shipping_address=shipping_address,
+            tracking_number=order.tracking_number or f"TRK-{uuid.uuid4().hex[:8].upper()}",
             items=order_items,
             subtotal=subtotal,
             tax=tax,
@@ -919,7 +933,7 @@ async def get_bulk_pricing(product_id: str, quantity: int) -> dict:
 
 
 @mcp.tool
-async def apply_coupon(coupon_code: str, cart_total: float, customer_id: str = None) -> dict:
+async def apply_coupon(coupon_code: str, cart_total: float, customer_id: Optional[str] = None) -> dict:
     """Apply coupon code to cart and calculate discount.
 
     Validates coupon code, checks expiration, and calculates
@@ -1099,12 +1113,12 @@ async def get_customer_preferences(user_id: str) -> dict:
 
 
 @mcp.tool
-async def save_customer_preferences(user_id: str, preferred_shipping: str = None,
-                                    preferred_payment: str = None,
-                                    newsletter_subscribed: bool = None,
-                                    email_notifications: bool = None,
-                                    marketing_preferences: dict = None,
-                                    favorite_products: list[str] = None) -> dict:
+async def save_customer_preferences(user_id: str, preferred_shipping: Optional[str] = None,
+                                    preferred_payment: Optional[str] = None,
+                                    newsletter_subscribed: Optional[bool] = None,
+                                    email_notifications: Optional[bool] = None,
+                                    marketing_preferences: Optional[dict] = None,
+                                    favorite_products: Optional[list[str]] = None) -> dict:
     """Save customer preferences and settings.
 
     Updates customer's preferred shipping method, payment method,
@@ -1158,7 +1172,7 @@ async def save_customer_preferences(user_id: str, preferred_shipping: str = None
 
 @mcp.tool
 async def create_rfq(items: list[dict], customer_name: str, customer_email: str,
-                    delivery_date: str = None, special_requirements: str = None) -> dict:
+                    delivery_date: Optional[str] = None, special_requirements: Optional[str] = None) -> dict:
     """Create a request for quote (RFQ).
 
     Creates a new RFQ with items, customer info, and delivery requirements.
@@ -1248,8 +1262,8 @@ async def get_rfq_status(rfq_id: str) -> dict:
 
 
 @mcp.tool
-async def accept_rfq(rfq_id: str, purchase_order_number: str = None,
-                    special_instructions: str = None) -> dict:
+async def accept_rfq(rfq_id: str, purchase_order_number: Optional[str] = None,
+                    special_instructions: Optional[str] = None) -> dict:
     """Accept a request for quote and create order.
 
     Converts RFQ to order, assigns account manager, and provides
@@ -1328,9 +1342,9 @@ async def get_shipping_methods_impl(repository: ShippingRepository) -> list[Ship
     """Implementation wrapper for get_shipping_methods."""
     try:
         methods = [
-            ShippingMethodResponse(id="standard", name="Standard Shipping", estimated_days=5, base_cost=50.0),
-            ShippingMethodResponse(id="express", name="Express Shipping", estimated_days=2, base_cost=75.0),
-            ShippingMethodResponse(id="overnight", name="Overnight Shipping", estimated_days=1, base_cost=150.0),
+            ShippingMethodResponse(id="standard", name="Standard Shipping", estimated_days=5, base_cost=50.0, description="5-7 business days delivery"),
+            ShippingMethodResponse(id="express", name="Express Shipping", estimated_days=2, base_cost=75.0, description="2-3 business days delivery"),
+            ShippingMethodResponse(id="overnight", name="Overnight Shipping", estimated_days=1, base_cost=150.0, description="1 business day delivery"),
         ]
         return methods
     except Exception as e:
@@ -1347,6 +1361,7 @@ async def track_shipment_impl(input_data: TrackingInput,
                 timestamp=datetime.utcnow(),
                 status="picked_up",
                 location="Warehouse",
+                description="Package picked up from warehouse",
             ),
         ]
 
@@ -1376,6 +1391,7 @@ async def estimate_delivery_impl(input_data: DeliveryEstimateInput,
             shipping_method=input_data.shipping_method,
             estimated_days=days,
             estimated_delivery_date=delivery_date,
+            guarantee="Money back if not delivered on time",
         )
     except Exception as e:
         raise ShippingException(str(e))
@@ -1437,6 +1453,8 @@ async def apply_coupon_impl(input_data: CouponInput,
             discount_rate=discount_rate,
             discount_amount=round(discount_amount, 2),
             new_total=round(new_total, 2),
+            error_message=None,
+            expires_at=datetime.utcnow() + timedelta(days=30),
         )
     except Exception as e:
         raise PricingException(str(e))
@@ -1446,9 +1464,9 @@ async def get_promotions_impl(repository: PricingRepository) -> list[PromotionRe
     """Implementation wrapper for get_promotions."""
     try:
         return [
-            PromotionResponse(code="SAVE10", description="10% off"),
-            PromotionResponse(code="SAVE20", description="20% off orders over $500", min_order_value=500.0),
-            PromotionResponse(code="BULK15", description="15% off bulk orders"),
+            PromotionResponse(code="SAVE10", description="10% off", discount_rate=0.10, valid_from=datetime.utcnow(), valid_until=datetime.utcnow() + timedelta(days=90), category="seasonal"),
+            PromotionResponse(code="SAVE20", description="20% off orders over $500", discount_rate=0.20, min_order_value=500.0, valid_from=datetime.utcnow(), valid_until=datetime.utcnow() + timedelta(days=90), category="bulk"),
+            PromotionResponse(code="BULK15", description="15% off bulk orders", discount_rate=0.15, valid_from=datetime.utcnow(), valid_until=datetime.utcnow() + timedelta(days=90), category="bulk"),
         ]
     except Exception as e:
         raise PricingException(str(e))
@@ -1496,6 +1514,8 @@ async def get_customer_history_impl(input_data: CustomerHistoryInput,
             total_orders=len(orders),
             total_spent=round(total_spent, 2),
             average_order_value=round(avg_value, 2),
+            first_order_date=orders[0].date if orders else None,
+            last_order_date=orders[-1].date if orders else None,
             orders=orders,
         )
     except Exception as e:
@@ -1563,6 +1583,11 @@ async def get_rfq_status_impl(input_data: GetRFQStatusInput,
             status="pending",
             created_at=datetime.utcnow(),
             quote_amount=5000.0,
+            quote_date=datetime.utcnow() + timedelta(days=1),
+            quoted_by="Sales Team",
+            valid_until=datetime.utcnow() + timedelta(days=30),
+            notes="Quote pending approval",
+            delivery_estimate="4 weeks",
         )
     except Exception as e:
         raise RFQException(str(e))
@@ -1579,6 +1604,8 @@ async def accept_rfq_impl(input_data: AcceptRFQInput,
             order_id=order_id,
             order_total=5000.0,
             next_steps="Invoice will be sent within 24 hours",
+            purchase_order_number=input_data.purchase_order_number,
+            account_manager="Account Manager",
         )
     except Exception as e:
         raise RFQException(str(e))
