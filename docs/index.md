@@ -2,6 +2,8 @@
 
 4SGM - LangGraph + MCP Server
 
+> **Canonical Docs**: [CHANGELOG.md](./CHANGELOG.md) | [WORKLOG.md](./WORKLOG.md) | [PRD.md](./PRD.md) | [SPEC.md](./SPEC.md)
+
 ## Overview
 
 4sgm is a LangGraph + MCP Server implementation.
