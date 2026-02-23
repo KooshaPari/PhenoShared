@@ -7,6 +7,10 @@ export default defineConfig({
   outDir: '../../docs-dist',
   cleanUrls: true,
   srcExclude: ['fragemented/**', 'context/**'],
+  markdown: {
+    config: (md) => md.set({ html: false })
+  },
+
   themeConfig: {
     nav: [
       { text: 'Home', link: '/' },
