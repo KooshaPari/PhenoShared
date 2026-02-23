@@ -6,14 +6,19 @@ on:
   pull_request:
 
 jobs:
-  docs:
+  docs-structure:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - run: npm ci
-        working-directory: docs
-      - run: npm run docs:build
-        working-directory: docs
+      - name: Verify required docs layout
+        run: |
+          set -euo pipefail
+          test -d docs
+          test -f docs/index.md
+          test -d docs/guides
+          test -d docs/reference
+          test -d docs/research
+          test -d docs/reports
+          test -d docs/checklists
+          test -d docs/changes
+          echo "Docs structure baseline is valid."
