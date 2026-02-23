@@ -455,16 +455,6 @@ class InMemoryCartRepository(CartRepository):
             "total": cart.total
         }
 
-    async def add_item(self, cart_id: str, product_id: str, quantity: int, unit_price: float = 0.0) -> dict:
-        """Add item to cart (flat interface compatibility)."""
-        cart = await self._add_item_internal(cart_id, product_id, quantity)
-        return {
-            "cart_id": cart.id if cart else cart_id,
-            "product_id": product_id,
-            "quantity": quantity,
-            "unit_price": unit_price
-        }
-
     async def _add_item_internal(self, cart_id: str, product_id: str, quantity: int) -> Cart:
         """Internal add_item that returns Cart object."""
         cart = self._carts.get(cart_id)
