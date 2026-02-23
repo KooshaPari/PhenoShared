@@ -5,10 +5,14 @@ import asyncio
 import sys
 from pathlib import Path
 
+import pytest
+
 # Add backend to path
 sys.path.insert(0, str(Path(__file__).parent))
 
 
+@pytest.mark.asyncio
+@pytest.mark.asyncio
 async def test_mcp_client_wrapper():
     """Test MCP client wrapper."""
     print("\nTesting MCP Client Wrapper...")
@@ -59,6 +63,7 @@ async def test_mcp_client_wrapper():
         return False
 
 
+@pytest.mark.asyncio
 async def test_mcp_tool_calling():
     """Test calling MCP tools."""
     print("\nTesting MCP Tool Calling...")
@@ -99,6 +104,7 @@ async def test_mcp_tool_calling():
         return False
 
 
+@pytest.mark.asyncio
 async def test_mcp_pricing_tools():
     """Test pricing and discount tools."""
     print("\nTesting MCP Pricing Tools...")
@@ -115,7 +121,11 @@ async def test_mcp_pricing_tools():
         print(f"✅ get_pricing: ${result['unit_price']} per unit, ${result['total']} total")
 
         # Test apply_discount
-        result = await wrapper.call_tool("apply_discount", product_id="PROD-001", discount_code="SAVE10")
+        result = await wrapper.call_tool(
+            "apply_discount",
+            product_id="PROD-001",
+            discount_code="SAVE10"
+        )
         assert "discount_rate" in result, "Should have discount rate"
         print(f"✅ apply_discount: {result['discount_rate']*100}% off")
 
@@ -134,6 +144,7 @@ async def test_mcp_pricing_tools():
         return False
 
 
+@pytest.mark.asyncio
 async def test_mcp_shipping_tools():
     """Test shipping tools."""
     print("\nTesting MCP Shipping Tools...")

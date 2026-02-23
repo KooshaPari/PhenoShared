@@ -1,3 +1,4 @@
+# TODO: DEAD CODE - verify and delete (see optimization plan)
 """Upgraded MCP tools with async, Pydantic validation, and error handling."""
 
 import logging
