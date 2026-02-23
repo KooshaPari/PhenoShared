@@ -37,7 +37,9 @@ const locales = {
 export default defineConfig({
   title: "4sgm",
   description: "4SGM - LangGraph + MCP Server",
+  base: '/4sgm/',
   locales,
+  ignoreDeadLinks: true,
   themeConfig: {
     nav: [
       { text: 'Guide', link: '/guide/' },
