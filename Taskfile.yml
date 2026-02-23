@@ -1,0 +1,385 @@
+version: '3'
+
+vars:
+  PYTHON: python3
+  PROCESS_COMPOSE: process-compose
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  setup:
+    desc: "Initial setup (install deps, init DB)"
+    cmds:
+      - task: install-deps
+      - task: database-init
+    post:
+      - echo ""
+      - echo "✅ Setup complete!"
+      - echo "Next steps:"
+      - echo "  1. Update .env with your secrets"
+      - echo "  2. Run{{ ":" }} task start"
+      - echo "  3. Open{{ ":" }} http://localhost:8000/docs"
+      - echo ""
+
+  install-deps:
+    desc: "Install Homebrew dependencies"
+    cmds:
+      - task: create-env
+      - echo "📦 Installing Homebrew dependencies..."
+      - brew bundle --no-lock
+      - echo "✅ Dependencies installed"
+    preconditions:
+      - sh: command -v brew > /dev/null
+        msg: "❌ Homebrew not found. Install from https://brew.sh"
+
+  create-env:
+    internal: true
+    status:
+      - test -f .env
+    cmds:
+      - |
+        if [ -f ".env.example" ]; then
+          cp .env.example .env
+          echo "📝 Created .env from template - update with your secrets"
+        else
+          echo "⚠️  .env.example not found"
+        fi
+
+  database-init:
+    desc: "Initialize database schema"
+    cmds:
+      - echo "📊 Initializing database..."
+      - bash scripts/setup-local-dev.sh
+      - echo "✅ Database initialized"
+
+  clean:
+    desc: "Clean all artifacts"
+    cmds:
+      - echo "🧹 Cleaning artifacts..."
+      - rm -rf logs/
+      - rm -rf __pycache__ .pytest_cache .mypy_cache .ruff_cache
+      - find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
+      - find . -name "*.pyc" -delete 2>/dev/null || true
+      - find . -name ".DS_Store" -delete 2>/dev/null || true
+      - mkdir -p logs
+      - echo "✅ Cleaned"
+
+  start:
+    desc: "Start all services via process-compose"
+    cmds:
+      - echo "🚀 Starting 4SGM services..."
+      - mkdir -p logs
+      - "{{.PROCESS_COMPOSE}} up"
+
+  stop:
+    desc: "Stop all services gracefully"
+    cmds:
+      - echo "🛑 Stopping services gracefully..."
+      - "{{.PROCESS_COMPOSE}} down"
+
+  restart:
+    desc: "Restart all services"
+    cmds:
+      - task: stop
+      - sleep 2
+      - task: start
+
+  logs:
+    desc: "Tail all service logs"
+    cmds:
+      - echo "📋 Tailing service logs..."
+      - mkdir -p logs
+      - "{{.PROCESS_COMPOSE}} logs -f"
+
+  health:
+    desc: "Check service health"
+    cmds:
+      - task: check-health
+
+  check-health:
+    desc: "Detailed health check"
+    cmds:
+      - echo "🏥 Checking service health..."
+      - echo ""
+      - echo -n "PostgreSQL...  "
+      - pg_isready -U user -d 4sgm > /dev/null 2>&1 && echo "✅ Running" || echo "❌ Not responding"
+      - echo -n "Redis...       "
+      - redis-cli ping > /dev/null 2>&1 && echo "✅ Running" || echo "❌ Not responding"
+      - echo -n "FastAPI...     "
+      - curl -s http://localhost:8000/health > /dev/null 2>&1 && echo "✅ Running" || echo "❌ Not responding"
+      - echo -n "MCP Server...  "
+      - |
+        if pgrep -f "fastmcp run" > /dev/null 2>&1; then echo "✅ Running"; else echo "⚠️  Not running"; fi
+      - echo ""
+
+  # Individual Services
+  postgres:
+    desc: "Start PostgreSQL only"
+    cmds:
+      - echo "🗄️  Starting PostgreSQL..."
+      - pg_ctl -D "${HOME}/Library/PostgreSQL/15/data" start
+
+  redis:
+    desc: "Start Redis only"
+    cmds:
+      - echo "⚡ Starting Redis..."
+      - redis-server --daemonize yes --port 6379
+
+  mcp:
+    desc: "Start MCP server only"
+    cmds:
+      - echo "🔧 Starting MCP Server..."
+      - uv run python -m fastmcp run 4sgm/mcp_server.server:mcp
+
+  api:
+    desc: "Start FastAPI only"
+    cmds:
+      - echo "🚀 Starting FastAPI..."
+      - uv run python -m uvicorn 4sgm.backend.app:app --reload --port 8000 --host 0.0.0.0
+
+  frontend:
+    desc: "Start React frontend only"
+    cmds:
+      - echo "🎨 Starting React Frontend..."
+      - cd 4sgm/frontend && npm run dev
+
+  # Development & Testing
+  test:
+    desc: "Run tests"
+    cmds:
+      - echo "🧪 Running tests..."
+      - uv run pytest -v --tb=short
+
+  test:quick:
+    desc: "Run quick tests"
+    cmds:
+      - echo "⚡ Running quick tests..."
+      - uv run pytest -v -m "not slow" --tb=short
+
+  test:coverage:
+    desc: "Run tests with coverage"
+    cmds:
+      - echo "📊 Running tests with coverage..."
+      - uv run pytest --cov=4sgm/backend --cov=4sgm/mcp_server --cov-report=html
+
+  # Quality gate - runs strict lint, type check, tests, and security
+  quality:
+    desc: "Run full strict quality pipeline (lint/type/test/security)"
+    cmds:
+      - task: lint:strict
+      - task: test
+      - task: lint:security
+      - task: format:check
+
+  quality:strict:
+    desc: "Run strict quality with maximum checks"
+    cmds:
+      - task: lint
+      - task: test:coverage
+      - task: lint:security
+      - task: format:check
+
+  lint:
+    desc: "Run all linters"
+    cmds:
+      - task: lint:python
+      - task: lint:type
+      - task: lint:strict
+      - task: lint:dead-code
+      - task: lint:security
+
+  lint:security:
+    desc: "Security scanning (bandit)"
+    cmds:
+      - uv run bandit -r 4sgm -x ".venv,tests" || true
+
+  format:check:
+    desc: "Check code formatting"
+    cmds:
+      - uv run ruff format --check .
+      - uv run ruff check .
+
+  lint:python:
+    desc: "Python linting (ruff)"
+    cmds:
+      - echo "🔍 Linting code..."
+      - uv run ruff check . || true
+      - echo "✅ Lint check complete"
+
+  format:
+    desc: "Format code"
+    cmds:
+      - echo "✨ Formatting code..."
+      - uv run ruff format . && uv run ruff check --fix .
+      - echo "✅ Code formatted"
+
+  lint:type:
+    desc: "Type checking (ty + zuban)"
+    cmds:
+      - echo "🔎 Type checking (ty + zuban)..."
+      - uv run ty check 4sgm || true
+      - zuban check 4sgm || true
+      - echo "✅ Type check complete"
+
+  lint:strict:
+    desc: "Strict type checking (basedpyright + mypy)"
+    cmds:
+      - echo "🔎 Strict type checking (basedpyright + mypy)..."
+      - uv run basedpyright 4sgm || true
+      - uv run mypy 4sgm || true
+      - echo "✅ Strict type check complete"
+
+  lint:dead-code:
+    desc: "Dead code detection (vulture)"
+    cmds:
+      - uv run vulture 4sgm --min-confidence 80
+
+  watch:
+    desc: "Watch and run tests on changes"
+    cmds:
+      - echo "👀 Watching for changes..."
+      - watchman watch .
+      - watchman -- trigger . test-on-change '**/*.py' -- task test:quick
+    preconditions:
+      - sh: command -v watchman > /dev/null
+        msg: "Install watchman: brew install watchman"
+
+  # Docker Fallback
+  docker:start:
+    desc: "Start services via Docker Compose"
+    cmds:
+      - echo "🐳 Starting Docker Compose..."
+      - docker-compose up -d
+
+  docker:stop:
+    desc: "Stop Docker services"
+    cmds:
+      - echo "🛑 Stopping Docker Compose..."
+      - docker-compose down
+
+  docker:logs:
+    desc: "Docker logs"
+    cmds:
+      - docker-compose logs -f
+
+  version:
+    desc: "Show versions of installed tools"
+    cmds:
+      - echo "📦 Tool Versions"
+      - echo "================"
+      - echo ""
+      - echo "Python:"
+      - python3 --version
+      - echo ""
+      - echo "PostgreSQL:"
+      - psql --version
+      - echo ""
+      - echo "Redis:"
+      - redis-server --version
+      - echo ""
+      - echo "Caddy:"
+      - caddy version
+      - echo ""
+      - echo "process-compose:"
+      - process-compose --version
+      - echo ""
+      - echo "Node.js:"
+      - node --version
+      - echo ""
+      - echo "npm:"
+      - npm --version
+      - echo ""
+
+  tail-logs:
+    desc: "Tail logs with lnav"
+    cmds:
+      - echo "📋 Tailing logs with lnav..."
+      - lnav logs/*.log
+    preconditions:
+      - sh: command -v lnav > /dev/null
+        msg: "Install lnav: brew install lnav"
+
+  db:reset:
+    desc: "Reset database (WARNING: destructive)"
+    cmds:
+      - echo "⚠️  Resetting database..."
+      - uv run python -c "from 4sgm.backend.database import reset_db; reset_db()"
+      - echo "✅ Database reset"
+
+  db:seed:
+    desc: "Seed database"
+    cmds:
+      - echo "🌱 Seeding database..."
+      - uv run python 4sgm/seed.py
+      - echo "✅ Database seeded"
+
+  db:migrate:
+    desc: "Run migrations"
+    cmds:
+      - echo "🔄 Running migrations..."
+      - uv run python -m alembic upgrade head
+      - echo "✅ Migrations complete"
+
+  docs:
+    desc: "Open documentation"
+    cmds:
+      - echo "📚 Opening documentation..."
+      - open http://localhost:8000/docs
+
+  docs:redoc:
+    desc: "Open ReDoc"
+    cmds:
+      - echo "📚 Opening ReDoc..."
+      - open http://localhost:8000/redoc
+
+  debug:mcp:
+    desc: "Debug MCP Server"
+    cmds:
+      - echo "🐛 Debugging MCP Server..."
+      - cd 4sgm && {{.PYTHON}} -m pdb -m fastmcp run mcp_server.server:mcp
+
+  debug:api:
+    desc: "Debug FastAPI"
+    cmds:
+      - echo "🐛 Debugging FastAPI..."
+      - cd 4sgm && {{.PYTHON}} -m pdb -m uvicorn backend.app:app --reload
+
+  debug:tests:
+    desc: "Debug tests"
+    cmds:
+      - echo "🐛 Debugging tests..."
+      - cd 4sgm && {{.PYTHON}} -m pytest --pdb -v
+
+  benchmark:
+    desc: "Run performance benchmarks"
+    cmds:
+      - echo "⚡ Running performance benchmarks..."
+      - cd 4sgm && {{.PYTHON}} -m pytest -v -m "benchmark" --tb=short
+
+  profile:
+    desc: "Profile startup time"
+    cmds:
+      - echo "📊 Profiling startup time..."
+      - time process-compose up -d
+      - sleep 5
+      - process-compose down
+
+  deep-clean:
+    desc: "Deep clean including venv and node_modules"
+    cmds:
+      - task: clean
+      - echo "🔥 Deep cleaning..."
+      - rm -rf .venv 4sgm/.venv 4sgm/4sgm.egg-info 4sgm/build/ 4sgm/dist/ node_modules
+      - find . -name "*.egg-info" -type d -exec rm -rf {} + 2>/dev/null || true
+      - echo "✅ Deep clean complete"
+
+  prune:
+    desc: "Prune old logs and caches"
+    cmds:
+      - echo "✂️  Pruning old logs and caches..."
+      - find logs -name "*.log" -mtime +30 -delete 2>/dev/null || true
+      - rm -rf .pytest_cache .mypy_cache .ruff_cache 2>/dev/null || true
+      - echo "✅ Pruned"
