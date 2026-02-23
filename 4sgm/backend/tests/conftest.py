@@ -9,11 +9,23 @@ Provides:
 - Factory fixtures for common test data
 """
 
-# Import models - try multiple import paths
+# ============================================================================
+# CRITICAL: Mock psycopg2 BEFORE any imports
+# ============================================================================
 import sys
+from unittest.mock import MagicMock
+
+# Mock psycopg2 and related modules before any imports
+psycopg2_mock = MagicMock()
+sys.modules['psycopg2'] = psycopg2_mock
+sys.modules['psycopg2.extensions'] = MagicMock()
+sys.modules['psycopg2.pool'] = MagicMock()
+sys.modules['psycopg2.compat'] = MagicMock()
+
+# Import models - try multiple import paths
 from datetime import datetime, timezone
 from pathlib import Path
-from unittest.mock import AsyncMock, Mock
+from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
 import pytest_asyncio
@@ -122,12 +134,13 @@ def test_db(engine) -> Session:
 
 
 @pytest_asyncio.fixture
-async def async_client(test_db: Session):
+async def async_client(test_db: Session, monkeypatch):
     """
     Provides an HTTP client for testing API endpoints.
 
     Args:
         test_db: Test database session
+        monkeypatch: pytest monkeypatch fixture
 
     Yields:
         Client: HTTP client for the app
@@ -135,6 +148,33 @@ async def async_client(test_db: Session):
     if app is None:
         pytest.skip("FastAPI app not available")
         return
+
+    # Mock the agent and init_agent before using the app
+    mock_agent = AsyncMock()
+    mock_message = Mock()
+    mock_message.content = "Mock response from agent"
+    
+    async def mock_ainvoke(input_dict):
+        return {
+            "messages": [
+                {"type": "human", "content": "test"},
+                mock_message
+            ]
+        }
+    
+    mock_agent.ainvoke = mock_ainvoke
+    
+    async def mock_init_agent():
+        # Don't actually initialize, just return True
+        return True
+    
+    # Patch the app module's agent and init_agent
+    try:
+        from backend import app as app_module
+        monkeypatch.setattr(app_module, "agent", mock_agent)
+        monkeypatch.setattr(app_module, "init_agent", mock_init_agent)
+    except ImportError:
+        pass
 
     def override_get_db():
         yield test_db
@@ -557,17 +597,6 @@ def mock_agent():
         }
     mock.ainvoke.side_effect = invoke_impl
     return mock
-
-
-@pytest.fixture(autouse=True)
-def mock_agent_in_app(mock_agent, monkeypatch):
-    """Automatically mock the agent in app.py for all tests."""
-    try:
-        from backend import app as app_module
-        monkeypatch.setattr(app_module, "agent", mock_agent)
-        monkeypatch.setattr(app_module, "init_agent", AsyncMock(return_value=True))
-    except ImportError:
-        pass
 
 
 # ============================================================================
