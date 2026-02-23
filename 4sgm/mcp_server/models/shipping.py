@@ -1,6 +1,6 @@
 """Shipping Pydantic models for 4SGM MCP Server."""
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, ConfigDict
 from datetime import datetime, date
 from typing import Optional, List
 
@@ -13,8 +13,8 @@ class CarrierOption(BaseModel):
     estimated_days: int = Field(..., ge=1, description="Estimated delivery days")
     service_level: Optional[str] = Field(None, description="Service level (e.g., 'Standard', 'Express')")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "carrier": "FedEx",
                 "cost": 45.99,
@@ -22,6 +22,7 @@ class CarrierOption(BaseModel):
                 "service_level": "Ground",
             }
         }
+    )
 
 
 class ShippingCalculationInput(BaseModel):
@@ -41,8 +42,8 @@ class ShippingCalculationInput(BaseModel):
             raise ValueError("Weight cannot exceed 150 lbs")
         return v
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "origin": "New York, NY",
                 "destination": "Los Angeles, CA",
@@ -50,6 +51,7 @@ class ShippingCalculationInput(BaseModel):
                 "dimensions_inches": (12, 10, 8),
             }
         }
+    )
 
 
 class ShippingCalculationResponse(BaseModel):
@@ -64,8 +66,8 @@ class ShippingCalculationResponse(BaseModel):
     carriers: List[CarrierOption] = Field(..., description="Available carrier options")
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "origin": "New York, NY",
                 "destination": "Los Angeles, CA",
@@ -84,6 +86,7 @@ class ShippingCalculationResponse(BaseModel):
                 "created_at": "2025-01-10T10:00:00",
             }
         }
+    )
 
 
 class ShippingMethodInput(BaseModel):
@@ -103,8 +106,8 @@ class ShippingMethodResponse(BaseModel):
     description: Optional[str] = Field(None, description="Method description")
     is_available: bool = Field(default=True, description="Whether method is available")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "id": "standard",
                 "name": "Standard Shipping",
@@ -114,6 +117,7 @@ class ShippingMethodResponse(BaseModel):
                 "is_available": True,
             }
         }
+    )
 
 
 class TrackingEvent(BaseModel):
@@ -142,8 +146,8 @@ class TrackingResponse(BaseModel):
     events: List[TrackingEvent] = Field(default_factory=list, description="Tracking events")
     is_delivered: bool = Field(default=False, description="Whether shipment is delivered")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "tracking_number": "TRK-ABC12345",
                 "status": "in_transit",
@@ -161,6 +165,7 @@ class TrackingResponse(BaseModel):
                 "is_delivered": False,
             }
         }
+    )
 
 
 class DeliveryEstimateInput(BaseModel):
@@ -180,8 +185,8 @@ class DeliveryEstimateResponse(BaseModel):
     estimated_delivery_date: date = Field(..., description="Estimated delivery date")
     guarantee: Optional[str] = Field(None, description="Delivery guarantee (e.g., 'Money back')")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "destination": "Los Angeles, CA",
                 "shipping_method": "express",
@@ -190,3 +195,4 @@ class DeliveryEstimateResponse(BaseModel):
                 "guarantee": "Money back if not delivered on time",
             }
         }
+    )

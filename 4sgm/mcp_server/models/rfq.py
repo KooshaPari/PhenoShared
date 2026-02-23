@@ -1,6 +1,6 @@
 """RFQ (Request for Quote) Pydantic models for 4SGM MCP Server."""
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, ConfigDict
 from datetime import datetime, timedelta
 from typing import Optional, List
 
@@ -16,7 +16,7 @@ class RFQItem(BaseModel):
 class CreateRFQInput(BaseModel):
     """Create RFQ request."""
 
-    items: List[RFQItem] = Field(..., min_items=1, description="List of items to quote")
+    items: List[RFQItem] = Field(..., min_length=1, description="List of items to quote")
     customer_name: str = Field(..., min_length=1, description="Customer name")
     customer_email: str = Field(..., description="Customer email address")
     delivery_date: Optional[datetime] = Field(None, description="Requested delivery date")
@@ -29,8 +29,8 @@ class CreateRFQInput(BaseModel):
             raise ValueError("Invalid email format")
         return v
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "items": [
                     {
@@ -45,6 +45,7 @@ class CreateRFQInput(BaseModel):
                 "special_requirements": "Rush order",
             }
         }
+    )
 
 
 class CreateRFQResponse(BaseModel):
@@ -60,8 +61,8 @@ class CreateRFQResponse(BaseModel):
     valid_until: datetime = Field(default_factory=lambda: datetime.utcnow() + timedelta(days=30))
     reference_number: str = Field(..., description="Customer reference number")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "rfq_id": "RFQ-ABC123XYZ",
                 "customer_name": "John Smith",
@@ -80,6 +81,7 @@ class CreateRFQResponse(BaseModel):
                 "reference_number": "REF-2025-001",
             }
         }
+    )
 
 
 class GetRFQStatusInput(BaseModel):
@@ -101,8 +103,8 @@ class GetRFQStatusResponse(BaseModel):
     notes: Optional[str] = Field(None, description="Additional notes")
     delivery_estimate: Optional[str] = Field(None, description="Estimated delivery timeline")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "rfq_id": "RFQ-ABC123XYZ",
                 "status": "quoted",
@@ -115,6 +117,7 @@ class GetRFQStatusResponse(BaseModel):
                 "delivery_estimate": "4 weeks",
             }
         }
+    )
 
 
 class AcceptRFQInput(BaseModel):
@@ -137,8 +140,8 @@ class AcceptRFQResponse(BaseModel):
     next_steps: str = Field(..., description="Instructions for next steps")
     account_manager: Optional[str] = Field(None, description="Assigned account manager")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "rfq_id": "RFQ-ABC123XYZ",
                 "order_id": "ORD-ORD123456",
@@ -150,3 +153,4 @@ class AcceptRFQResponse(BaseModel):
                 "account_manager": "Jane Doe",
             }
         }
+    )

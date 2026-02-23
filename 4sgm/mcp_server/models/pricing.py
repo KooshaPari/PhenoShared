@@ -1,6 +1,6 @@
 """Pricing Pydantic models for 4SGM MCP Server."""
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from datetime import datetime
 from typing import Optional
 
@@ -24,8 +24,8 @@ class BulkPricingResponse(BaseModel):
     savings: float = Field(..., ge=0, description="Total savings amount")
     tier_name: Optional[str] = Field(None, description="Pricing tier name (e.g., 'Bulk')")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "product_id": "PROD-123",
                 "quantity": 500,
@@ -37,6 +37,7 @@ class BulkPricingResponse(BaseModel):
                 "tier_name": "Bulk (500+)",
             }
         }
+    )
 
 
 class CouponInput(BaseModel):
@@ -58,8 +59,8 @@ class CouponResponse(BaseModel):
     error_message: Optional[str] = Field(None, description="Error message if coupon is invalid")
     expires_at: Optional[datetime] = Field(None, description="Coupon expiration date")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "coupon_code": "SAVE20",
                 "valid": True,
@@ -70,6 +71,7 @@ class CouponResponse(BaseModel):
                 "expires_at": "2025-12-31T23:59:59",
             }
         }
+    )
 
 
 class PromotionResponse(BaseModel):
@@ -83,8 +85,8 @@ class PromotionResponse(BaseModel):
     valid_until: Optional[datetime] = Field(None, description="Promotion end date")
     category: Optional[str] = Field(None, description="Applicable category (e.g., 'bulk', 'seasonal')")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "code": "SAVE20",
                 "description": "20% off orders over $500",
@@ -95,6 +97,7 @@ class PromotionResponse(BaseModel):
                 "category": "seasonal",
             }
         }
+    )
 
 
 class SavingsCalculationInput(BaseModel):
@@ -116,8 +119,8 @@ class SavingsCalculationResponse(BaseModel):
     final_unit_price: float = Field(..., ge=0, description="Final unit price after discount")
     final_total: float = Field(..., ge=0, description="Final total price")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "original_price": 99.99,
                 "discount_rate": 0.20,
@@ -128,3 +131,4 @@ class SavingsCalculationResponse(BaseModel):
                 "final_total": 7999.0,
             }
         }
+    )

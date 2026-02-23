@@ -1,6 +1,6 @@
 """Customer Pydantic models for 4SGM MCP Server."""
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, ConfigDict
 from datetime import datetime
 from typing import Optional, List, Dict
 
@@ -34,8 +34,8 @@ class CustomerHistoryResponse(BaseModel):
     last_order_date: Optional[datetime] = Field(None, description="Date of most recent order")
     orders: List[OrderRecord] = Field(default_factory=list, description="Recent orders")
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "user_id": "USR-123",
                 "total_orders": 5,
@@ -54,6 +54,7 @@ class CustomerHistoryResponse(BaseModel):
                 ],
             }
         }
+    )
 
 
 class CustomerPreferencesInput(BaseModel):
@@ -79,8 +80,8 @@ class CustomerPreferencesResponse(BaseModel):
     )
     last_updated: datetime = Field(default_factory=datetime.utcnow)
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "user_id": "USR-123",
                 "preferred_shipping": "express",
@@ -97,6 +98,7 @@ class CustomerPreferencesResponse(BaseModel):
                 "last_updated": "2025-01-10T10:00:00",
             }
         }
+    )
 
 
 class SavePreferencesInput(BaseModel):
@@ -124,8 +126,8 @@ class SavePreferencesInput(BaseModel):
             raise ValueError("Invalid payment method")
         return v
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "user_id": "USR-123",
                 "preferred_shipping": "express",
@@ -139,3 +141,4 @@ class SavePreferencesInput(BaseModel):
                 "favorite_products": ["PROD-123"],
             }
         }
+    )
