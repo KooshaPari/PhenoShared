@@ -5,10 +5,14 @@ import shutil
 from unittest.mock import MagicMock, AsyncMock
 
 # Add the backend path to sys.path
-sys.path.append(os.path.abspath(os.path.join(os.getcwd(), "4sgm/4sgm/backend")))
+backend_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../4sgm/backend"))
+if backend_path not in sys.path:
+    sys.path.insert(0, backend_path)
 
 from repositories.cache import CachedRepositoryWrapper
+import pytest
 
+@pytest.mark.asyncio
 async def test_multi_level_cache():
     # Setup
     namespace = "test_products"

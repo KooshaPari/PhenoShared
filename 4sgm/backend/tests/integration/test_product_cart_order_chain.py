@@ -248,7 +248,7 @@ async def test_product_not_found_in_workflow(cart_repo):
     cart = await cart_repo.create({"user_id": "user-999"})
 
     # Try to add non-existent product
-    from repositories.exceptions import ProductNotFoundError
+    from backend.repositories.exceptions import ProductNotFoundError
     with pytest.raises(ProductNotFoundError):
         await cart_repo.add_item(cart["id"], "NON-EXISTENT", quantity=1, price=99.99)
 

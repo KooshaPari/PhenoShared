@@ -524,6 +524,52 @@ def mock_customer_repo():
     return repo
 
 
+
+
+# ============================================================================
+# Agent and MCP Fixtures
+# ============================================================================
+
+
+class MockMessage:
+    """Mock message object with content attribute."""
+    def __init__(self, text):
+        self.content = text
+
+@pytest.fixture
+def mock_agent():
+    """Create mock DeepAgent for testing."""
+    mock = AsyncMock()
+    mock.ainvoke = AsyncMock(return_value={
+        "messages": [
+            {"type": "human", "content": "Mock input"},
+            {"type": "assistant", "content": "Mock response from agent"}
+        ]
+    })
+    # Override the mock to properly handle accessing .content
+    async def invoke_impl(msg_dict):
+        msg_obj = MockMessage("Mock response from agent")
+        return {
+            "messages": [
+                {"type": "human"},
+                msg_obj
+            ]
+        }
+    mock.ainvoke.side_effect = invoke_impl
+    return mock
+
+
+@pytest.fixture(autouse=True)
+def mock_agent_in_app(mock_agent, monkeypatch):
+    """Automatically mock the agent in app.py for all tests."""
+    try:
+        from backend import app as app_module
+        monkeypatch.setattr(app_module, "agent", mock_agent)
+        monkeypatch.setattr(app_module, "init_agent", AsyncMock(return_value=True))
+    except ImportError:
+        pass
+
+
 # ============================================================================
 # Marker Registration
 # ============================================================================

@@ -9,6 +9,7 @@ Run with: pytest test_repositories.py -v
 import os
 
 import pytest
+import pytest_asyncio
 
 # Set to use mock adapter for all tests
 os.environ["REPOSITORY_ADAPTER"] = "mock"
@@ -46,7 +47,7 @@ def customer_repo():
     return MockCustomerRepository()
 
 
-@pytest.fixture
+@pytest_asyncio.fixture
 async def sample_product(product_repo):
     """Create sample product for testing."""
     return await product_repo.create({
@@ -58,8 +59,35 @@ async def sample_product(product_repo):
         "category": "test"
     })
 
+@pytest_asyncio.fixture
+async def sample_products(product_repo):
+    """Create multiple sample products for testing."""
+    products = []
+    for i in range(1, 4):
+        product = await product_repo.create({
+            "sku": f"PROD-{i:03d}",
+            "name": f"Test Product {i}",
+            "description": f"A test product {i}",
+            "price": 50.00 * i,
+            "quantity_on_hand": 100,
+            "category": "test"
+        })
+        # Register in global registry for cart tests that use hardcoded IDs
+        from .adapters.mock import _product_registry
+        _product_registry[f"prod-{i}"] = {
+            "id": f"prod-{i}",
+            "sku": f"PROD-{i:03d}",
+            "name": f"Test Product {i}",
+            "price": 50.00 * i,
+        }
+        products.append(product)
+    return products
 
-@pytest.fixture
+
+
+
+
+@pytest_asyncio.fixture
 async def sample_customer(customer_repo):
     """Create sample customer for testing."""
     return await customer_repo.create({
@@ -236,7 +264,7 @@ async def test_cart_create(cart_repo, sample_customer):
 
 
 @pytest.mark.asyncio
-async def test_cart_add_item(cart_repo, sample_customer):
+async def test_cart_add_item(cart_repo, sample_customer, sample_products):
     """Test adding item to cart."""
     cart = await cart_repo.create({"customer_id": sample_customer["id"]})
 
@@ -266,7 +294,7 @@ async def test_cart_get_by_customer(cart_repo, sample_customer):
 
 
 @pytest.mark.asyncio
-async def test_cart_calculate_total(cart_repo, sample_customer):
+async def test_cart_calculate_total(cart_repo, sample_customer, sample_products):
     """Test calculating cart totals."""
     cart = await cart_repo.create({"customer_id": sample_customer["id"]})
 
@@ -284,7 +312,7 @@ async def test_cart_calculate_total(cart_repo, sample_customer):
 
 
 @pytest.mark.asyncio
-async def test_cart_remove_item(cart_repo, sample_customer):
+async def test_cart_remove_item(cart_repo, sample_customer, sample_products):
     """Test removing item from cart."""
     cart = await cart_repo.create({"customer_id": sample_customer["id"]})
     cart = await cart_repo.add_item(cart["id"], "prod-1", 1, 99.99)
@@ -296,7 +324,7 @@ async def test_cart_remove_item(cart_repo, sample_customer):
 
 
 @pytest.mark.asyncio
-async def test_cart_clear(cart_repo, sample_customer):
+async def test_cart_clear(cart_repo, sample_customer, sample_products):
     """Test clearing cart."""
     cart = await cart_repo.create({"customer_id": sample_customer["id"]})
     await cart_repo.add_item(cart["id"], "prod-1", 2, 99.99)
