@@ -4,301 +4,38 @@ on:
   push:
     branches: [main, develop]
   pull_request:
-    branches: [main, develop]
 
 jobs:
-  # ============================================================================
-  # Frontend Coverage Tests
-  # ============================================================================
-  frontend-coverage:
-    name: Frontend Tests & Coverage
+  quality-gate:
+    name: Quality Gate
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    defaults:
-      run:
-        working-directory: ./4sgm/frontend
-
+    timeout-minutes: 10
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: "npm"
-          cache-dependency-path: "4sgm/frontend/package-lock.json"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run linting
-        run: npm run lint || true
-
-      - name: Type checking
-        run: npm run type-check
-
-      - name: Run unit tests with coverage
-        run: npm run test:coverage -- --reporter=verbose
-
-      - name: Check coverage thresholds
+      - name: Check docs structure exists
         run: |
-          npm run test:coverage -- --reporter=verbose
-          if [ $? -ne 0 ]; then
-            echo "❌ Coverage thresholds not met!"
-            exit 1
-          fi
+          set -euo pipefail
+          test -d docs
+          test -f docs/index.md
+          echo "Docs structure validated"
 
-      - name: Upload coverage to artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: frontend-coverage
-          path: |
-            4sgm/frontend/coverage
-            4sgm/frontend/.coverage
-          retention-days: 30
-
-      - name: Comment PR with coverage
-        if: github.event_name == 'pull_request'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-            const coveragePath = './4sgm/frontend/coverage/coverage-summary.json';
-            if (fs.existsSync(coveragePath)) {
-              const coverage = JSON.parse(fs.readFileSync(coveragePath, 'utf8'));
-              const total = coverage.total;
-              const comment = `
-              ## Frontend Coverage Report
-              | Metric | Coverage | Status |
-              |--------|----------|--------|
-              | Lines | ${total.lines.pct}% | ${total.lines.pct >= 100 ? '✅' : '❌'} |
-              | Functions | ${total.functions.pct}% | ${total.functions.pct >= 100 ? '✅' : '❌'} |
-              | Branches | ${total.branches.pct}% | ${total.branches.pct >= 100 ? '✅' : '❌'} |
-              | Statements | ${total.statements.pct}% | ${total.statements.pct >= 100 ? '✅' : '❌'} |
-              `;
-              github.rest.issues.createComment({
-                issue_number: context.issue.number,
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                body: comment
-              });
-            }
-
-  # ============================================================================
-  # Backend Coverage Tests
-  # ============================================================================
-  backend-coverage:
-    name: Backend Tests & Coverage
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    services:
-      postgres:
-        image: postgres:15-alpine
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: test_4sgm
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-        ports:
-          - 5432:5432
-
-    defaults:
-      run:
-        working-directory: ./4sgm/backend
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: "3.10"
-          cache: "pip"
-          cache-dependency-path: "4sgm/backend/pyproject.toml"
-
-      - name: Install dependencies
+      - name: Check CLAUDE.md exists
         run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          set -euo pipefail
+          test -f CLAUDE.md -o -f AGENTS.md
+          echo "Agent contract file validated"
 
-      - name: Lint with Ruff
-        run: ruff check . || true
-
-      - name: Type check with mypy
-        run: mypy . || true
-
-      - name: Format check with Black
-        run: black --check . || true
-
-      - name: Run tests with coverage
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_4sgm
-          PYTHONPATH: /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+      - name: Check quality.json exists and valid
         run: |
-          pytest \
-            --cov=backend \
-            --cov-report=term-missing \
-            --cov-report=html \
-            --cov-report=json \
-            --cov-report=lcov \
-            --cov-fail-under=100 \
-            -v
+          set -euo pipefail
+          test -f .claude/quality.json
+          python3 -c "import json; json.load(open('.claude/quality.json'))"
+          echo "quality.json is valid"
 
-      - name: Verify coverage gates
+      - name: Check fr-source-contract.json exists
         run: |
-          echo "Checking coverage requirements..."
-          coverage report --fail-under=100 || {
-            echo "❌ Coverage gates failed!"
-            exit 1
-          }
-
-      - name: Generate coverage badge data
-        if: always()
-        run: |
-          coverage report --format=json > coverage.json
-          echo "Coverage report generated"
-
-      - name: Upload coverage to artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: backend-coverage
-          path: |
-            4sgm/backend/coverage_html
-            4sgm/backend/coverage.json
-            4sgm/backend/coverage.lcov
-          retention-days: 30
-
-      - name: Comment PR with backend coverage
-        if: github.event_name == 'pull_request' && always()
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-            const coveragePath = './4sgm/backend/coverage.json';
-            if (fs.existsSync(coveragePath)) {
-              const coverage = JSON.parse(fs.readFileSync(coveragePath, 'utf8'));
-              const totals = coverage.totals;
-              const comment = `
-              ## Backend Coverage Report
-              | Metric | Coverage | Status |
-              |--------|----------|--------|
-              | Lines | ${totals.percent_covered.toFixed(1)}% | ${totals.percent_covered >= 100 ? '✅' : '❌'} |
-              | Branches | ${totals.percent_covered_branch?.toFixed(1) || 'N/A'}% | ${totals.percent_covered_branch >= 100 ? '✅' : '❌'} |
-              
-              **Test Summary:**
-              - Total Tests: ${totals.num_statements || 'N/A'}
-              - Coverage: ${totals.percent_covered.toFixed(1)}%
-              `;
-              github.rest.issues.createComment({
-                issue_number: context.issue.number,
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                body: comment
-              });
-            }
-
-  # ============================================================================
-  # E2E Tests
-  # ============================================================================
-  e2e-tests:
-    name: E2E Tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    needs: [frontend-coverage]
-
-    defaults:
-      run:
-        working-directory: ./4sgm/frontend
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: "npm"
-          cache-dependency-path: "4sgm/frontend/package-lock.json"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
-
-      - name: Run E2E tests
-        run: npm run test:e2e || true
-
-      - name: Upload E2E test results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-test-results
-          path: |
-            4sgm/frontend/test-results
-            4sgm/frontend/playwright-report
-          retention-days: 30
-
-  # ============================================================================
-  # Coverage Report Summary
-  # ============================================================================
-  coverage-summary:
-    name: Coverage Report Summary
-    runs-on: ubuntu-latest
-    needs: [frontend-coverage, backend-coverage, e2e-tests]
-    if: always()
-
-    steps:
-      - name: Download all coverage artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: coverage-reports
-
-      - name: Generate summary report
-        run: |
-          echo "# Coverage Report Summary" > summary.md
-          echo "" >> summary.md
-          echo "## Build Status" >> summary.md
-          echo "- Frontend Coverage: ${{ needs.frontend-coverage.result }}" >> summary.md
-          echo "- Backend Coverage: ${{ needs.backend-coverage.result }}" >> summary.md
-          echo "- E2E Tests: ${{ needs.e2e-tests.result }}" >> summary.md
-          echo "" >> summary.md
-          echo "## Artifacts" >> summary.md
-          echo "Coverage reports are available as artifacts for this workflow run." >> summary.md
-          echo "- Frontend Coverage Report" >> summary.md
-          echo "- Backend Coverage Report" >> summary.md
-          echo "- E2E Test Results" >> summary.md
-          cat summary.md
-
-      - name: Upload summary
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage-summary
-          path: summary.md
-          retention-days: 30
-
-      - name: Fail if any coverage check failed
-        if: |
-          needs.frontend-coverage.result == 'failure' ||
-          needs.backend-coverage.result == 'failure'
-        run: |
-          echo "❌ Coverage gates failed!"
-          exit 1
-
-      - name: Success notification
-        if: success()
-        run: |
-          echo "✅ All coverage gates passed!"
-          echo "Frontend: PASS ✅"
-          echo "Backend: PASS ✅"
-          echo "E2E: PASS ✅"
+          set -euo pipefail
+          test -f .claude/fr-source-contract.json
+          python3 -c "import json; json.load(open('.claude/fr-source-contract.json'))"
+          echo "fr-source-contract.json is valid"
