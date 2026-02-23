@@ -4,7 +4,7 @@ export default defineConfig({
   title: 'parpour',
   description: 'Venture Autonomy Platform & CIV Sim Planning Workspace',
   srcDir: '.',
-  outDir: '../../docs-dist',
+  outDir: '../docs-dist',
   cleanUrls: true,
   srcExclude: ['fragemented/**', 'context/**'],
   markdown: {
