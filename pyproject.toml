@@ -67,4 +67,4 @@ target-version = ['py310']
 [tool.ruff]
 line-length = 100
 target-version = "py310"
-lint.ignore = ["E501", "F821", "F811", "F401"]
+lint.ignore = ["E501", "F821", "F811", "F401", "ANN"]

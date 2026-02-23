@@ -34,3 +34,6 @@ node_modules/
 
 # Local infra artifacts
 .sst/
+htmlcov/
+coverage.json
+.coverage
