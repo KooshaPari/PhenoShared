@@ -1,0 +1,14 @@
+.DS_Store
+*.log
+.env
+.task/
+node_modules/
+docs/node_modules/
+docs-dist/
+
+# generated/runtime
+coverage/
+.tmp/
+
+.claude/
+.codex/
