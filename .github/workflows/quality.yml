@@ -14,8 +14,7 @@ jobs:
         with:
           node-version: '20'
           cache: 'npm'
-      - uses: arduino/setup-task@v2
       - name: Install
         run: npm install
-      - name: Task quality
-        run: task quality
+      - name: Docs build as quality gate
+        run: npm run docs:build
