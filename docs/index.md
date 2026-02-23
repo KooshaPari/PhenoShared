@@ -1,12 +1,25 @@
-# Documentation Home
+# 4sgm
 
-This site contains user, developer, architecture, operations, and governance documentation.
+4SGM - LangGraph + MCP Server
 
-## Sections
+## Overview
 
-- Guides: practical usage and setup
-- Reference: technical details and indexes
-- Research: investigations and external context
-- Reports: status and completion reports
-- Checklists: operational and release checklists
-- Changes: proposal/design/tasks per change
+4sgm is a LangGraph + MCP Server implementation.
+
+## Features
+
+- LangGraph integration
+- MCP protocol support
+- FastAPI backend
+- Async support
+
+## Quick Start
+
+```bash
+pip install 4sgm
+```
+
+## Documentation
+
+- [Getting Started](./guide/)
+- [API Reference](./api/)
