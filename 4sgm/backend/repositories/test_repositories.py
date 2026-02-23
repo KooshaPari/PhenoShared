@@ -13,7 +13,7 @@ import pytest
 # Set to use mock adapter for all tests
 os.environ["REPOSITORY_ADAPTER"] = "mock"
 
-from repositories.adapters.mock import (
+from .adapters.mock import (
     MockCartRepository,
     MockCustomerRepository,
     MockOrderRepository,

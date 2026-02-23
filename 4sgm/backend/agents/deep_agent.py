@@ -4,8 +4,8 @@ import logging
 import os
 from typing import Any, Optional
 
-from langchain.cache import SQLiteCache
-from langchain.globals import set_llm_cache
+from langchain_core.caches import InMemoryCache
+from langchain_core.globals import set_llm_cache
 from langchain_openai import ChatOpenAI
 from langgraph.prebuilt import create_react_agent
 
@@ -20,9 +20,9 @@ logger = logging.getLogger(__name__)
 # but LangChain's global cache provides a cross-invocation disk cache.
 try:
     os.makedirs(".cache", exist_ok=True)
-    from langchain.globals import set_llm_cache
-    set_llm_cache(SQLiteCache(database_path=".cache/llm_cache.db"))
-    logger.info("LLM disk cache initialized at .cache/llm_cache.db")
+    from langchain_core.globals import set_llm_cache
+    set_llm_cache(InMemoryCache())
+    logger.info("LLM in-memory cache initialized")
 except Exception as e:
     logger.warning(f"Failed to initialize LLM cache: {e}")
 

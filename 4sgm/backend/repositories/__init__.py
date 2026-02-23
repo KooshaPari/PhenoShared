@@ -46,7 +46,7 @@ Environment Variables:
     - SUPABASE_KEY: Supabase API key
 """
 
-from repositories.base import (
+from .base import (
     BaseRepository,
     CartRepository,
     CustomerRepository,

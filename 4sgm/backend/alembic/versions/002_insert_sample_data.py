@@ -6,6 +6,7 @@ Create Date: 2025-11-16 23:31:15.000000
 
 """
 
+# noqa: E501 - Long SQL strings in migrations
 from alembic import op
 
 # revision identifiers, used by Alembic.

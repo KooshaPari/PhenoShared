@@ -1,6 +1,3 @@
-[project]
-root = "4sgm"
-
 [[modules]]
 path = "4sgm.mcp_server"
 depends_on = ["4sgm.backend"]

@@ -18,7 +18,7 @@ Example:
     ```
 """
 
-from repositories.adapters.mock import (
+from .mock import (
     MockCartRepository,
     MockCustomerRepository,
     MockInventoryRepository,
@@ -28,7 +28,7 @@ from repositories.adapters.mock import (
     MockRFQRepository,
     MockShippingRepository,
 )
-from repositories.adapters.supabase import (
+from .supabase import (
     SupabaseCartRepository,
     SupabaseCustomerRepository,
     SupabaseOrderRepository,

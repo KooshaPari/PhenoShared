@@ -37,7 +37,7 @@ import logging
 import os
 from typing import Any, Optional
 
-from repositories.cache import CachedRepositoryWrapper
+from .cache import CachedRepositoryWrapper
 
 logger = logging.getLogger(__name__)
 

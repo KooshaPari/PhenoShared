@@ -15,8 +15,21 @@ from ..models.shipping import (
     ShippingMethodResponse, TrackingResponse, DeliveryEstimateResponse,
     ShippingCalculationInput, ShippingCalculationResponse,
 )
+from ..models.pricing import (
+    PromotionResponse,
+    BulkPricingInput, BulkPricingResponse,
+    CouponInput, CouponResponse,
+    SavingsCalculationInput, SavingsCalculationResponse,
+)
+from ..models.customer import (
+    CustomerHistoryInput, CustomerHistoryResponse,
+    CustomerPreferencesInput, CustomerPreferencesResponse,
+    SavePreferencesInput,
+)
 from ..exceptions import RFQException
-from ..repositories import RFQRepository, ShippingRepository
+from ..repositories import (
+    RFQRepository, ShippingRepository, PricingRepository, CustomerRepository
+)
 
 logger = logging.getLogger(__name__)
 
