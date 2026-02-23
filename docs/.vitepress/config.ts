@@ -6,6 +6,7 @@ export default defineConfig({
   srcDir: '.',
   outDir: '../../docs-dist',
   cleanUrls: true,
+  srcExclude: ['fragemented/**', 'context/**'],
   themeConfig: {
     nav: [
       { text: 'Home', link: '/' },
