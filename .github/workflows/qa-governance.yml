@@ -5,6 +5,15 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Runner type'
+        required: false
+        default: 'self-hosted'
+        type: choice
+        options:
+          - self-hosted
+          - ubuntu-latest
 
 jobs:
   # ============================================================================
@@ -12,7 +21,7 @@ jobs:
   # ============================================================================
   quality-schema:
     name: Quality Schema Validation
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.inputs.runner || 'self-hosted' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
