@@ -12,6 +12,7 @@ else:
 
 if sys.implementation.name == "cpython" and sys.version_info < min_cpython:
     raise RuntimeError(f"Venture requires CPython {min_cpython[0]}.{min_cpython[1]}+. For PyPy, use PyPy 3.11+")
+
 if sys.implementation.name == "pypy" and sys.version_info < (3, 11):
     raise RuntimeError("Venture requires PyPy 3.11+. For CPython, use 3.14+")
 
