@@ -62,6 +62,15 @@ python_files = ["test_*.py"]
 python_functions = ["test_*"]
 addopts = "-v"
 
+[tool.uv]
+# Force safe versions of transitive dependencies
+override-dependencies = [
+    "urllib3>=2.2.3",
+    "mcp>=1.1.0",
+    "fastmcp>=0.3.0",
+    "httpx>=0.28.0",
+]
+
 [tool.black]
 line-length = 100
 target-version = ['py310']
