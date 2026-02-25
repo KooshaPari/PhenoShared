@@ -3,12 +3,55 @@ version: '3'
 vars:
   PYTHON: python3
   PROCESS_COMPOSE: process-compose
+  PYTHON_SRC: '4sgm'
+  PYTHON_TESTS: '4sgm/backend/tests'
+
+includes:
+  py:
+    taskfile: ../thegent/templates/python/Taskfile.python.yml
+    optional: true
+    vars:
+      PYTHON_SRC: '{{.PYTHON_SRC}}'
+      PYTHON_TESTS: '{{.PYTHON_TESTS}}'
+  quality:
+    taskfile: ../thegent/templates/shared/Taskfile.quality.yml
+    optional: true
+    vars:
+      GENT_ROOT: ../thegent
 
 tasks:
   default:
     cmds:
       - task --list
     silent: true
+
+  check:
+    desc: "Canonical full-project check"
+    cmds:
+      - task: py:lint
+        optional: true
+      - task: py:format:check
+        optional: true
+      - task: py:typecheck
+        optional: true
+
+  lint:
+    desc: "Run all linters"
+    cmds:
+      - task: py:lint
+        optional: true
+
+  test:
+    desc: "Run all tests"
+    cmds:
+      - task: py:test
+        optional: true
+
+  format:
+    desc: "Format code"
+    cmds:
+      - task: py:format
+        optional: true
 
   setup:
     desc: "Initial setup (install deps, init DB)"

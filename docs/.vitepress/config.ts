@@ -1,4 +1,7 @@
 import { defineConfig } from 'vitepress'
+import { resolveDocsBase } from "../../../docs-hub/.vitepress/base.config"
+
+const docsBase = resolveDocsBase()
 
 // Supported locales: en, zh-CN, zh-TW, fa, fa-Latn
 const locales = {
@@ -37,7 +40,7 @@ const locales = {
 export default defineConfig({
   title: "4sgm",
   description: "4SGM - LangGraph + MCP Server",
-  base: '/4sgm/',
+  base: docsBase,
   locales,
   ignoreDeadLinks: true,
   themeConfig: {
