@@ -1,0 +1,26 @@
+{
+  "repo": "cliproxyapi++",
+  "release": "feature-stabilization-wave-01",
+  "features": [
+    {
+      "id": "cliproxy-service-runtime-worktree-fix",
+      "name": "Service runtime and translator feature worktree stabilization",
+      "status": "in_progress",
+      "target_branch": "main",
+      "finish_plan": "Finish transport/runtime-related fixes from current worktree migration branches and validate startup/translator behavior end-to-end before proposing stacked merge order for this repo.",
+      "stack_prs": ["cp-001"],
+      "evidence": "docs/governance/feature-stabilization-freeze.md",
+      "risk": "medium"
+    },
+    {
+      "id": "cliproxy-management-usage-openapi-hardening",
+      "name": "Management API, usage extension, OpenAPI hardening backlog",
+      "status": "in_progress",
+      "target_branch": "main",
+      "finish_plan": "Finish dependent maintenance and stabilization branches for management API, usage extensions, OpenAPI sync, and translator transport handler checks without regressions.",
+      "stack_prs": ["cp-002", "cp-003", "cp-004", "cp-005"],
+      "evidence": "docs/governance/feature-stabilization-freeze.md",
+      "risk": "high"
+    }
+  ]
+}

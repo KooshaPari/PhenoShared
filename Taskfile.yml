@@ -11,6 +11,10 @@ version: '3'
 vars:
   DOCS_DIR: docs
   VENTURE_DIR: venture
+  TASK_ID: parpour
+  OWNER: unknown
+  TRACE_ID: no-trace
+  PHASE: plan
 
 tasks:
   default:
@@ -224,7 +228,7 @@ tasks:
     silent: true
 
   work:claim:
-    desc: Claim a work item (usage: task work:claim -- TASK_ID)
+    desc: "Claim a work item (usage: task work:claim -- TASK_ID)"
     cmds:
       - |
         if [ -z "{{.CLI_ARGS}}" ]; then
@@ -249,3 +253,98 @@ tasks:
     cmds:
       - task --list
     silent: true
+  # -- Agentic Governance CLI --
+
+  governance:startup:
+    desc: Emit deterministic startup artifacts and policy validation
+    cmds:
+      - |
+        python3 scripts/agentic_governance.py startup \
+          --task-id "{{.TASK_ID}}" \
+          --owner "{{.OWNER}}" \
+          --trace-id "{{.TRACE_ID}}" \
+          --phase "{{.PHASE}}" \
+          --risk medium \
+          --require-approval
+
+  governance:worktree:add:
+    desc: Add managed worktree namespace with deterministic naming and heartbeat
+    vars:
+      OWNER: owner-unknown
+      TRACE_ID: "{{.TRACE_ID}}"
+      PHASE: "{{.PHASE}}"
+      WORKTREE_TASK_ID: "{{.TASK_ID}}"
+    cmds:
+      - |
+        python3 scripts/agentic_governance.py worktree add "{{.WORKTREE_TASK_ID}}" \
+          --owner "{{.OWNER}}" \
+          --trace-id "{{.TRACE_ID}}" \
+          --phase "{{.PHASE}}"
+
+  governance:worktree:list:
+    desc: List managed worktree entries
+    cmds:
+      - python3 scripts/agentic_governance.py worktree list
+
+  governance:worktree:remove:
+    desc: Remove managed worktree namespace
+    vars:
+      NAMESPACE: unknown/namespace
+    cmds:
+      - python3 scripts/agentic_governance.py worktree remove --namespace "{{.NAMESPACE}}"
+
+  governance:worktree:prune:
+    desc: Prune stale managed worktrees
+    vars:
+      STALE_HOURS: 72
+    cmds:
+      - python3 scripts/agentic_governance.py worktree prune --stale-hours "{{.STALE_HOURS}}"
+
+  governance:task-metadata:
+    desc: Validate task metadata JSON against required schema
+    vars:
+      METADATA_FILE: "{{.TASK_ID}}.json"
+    cmds:
+      - python3 scripts/agentic_governance.py task-metadata "{{.METADATA_FILE}}"
+
+  governance:checkpoint:
+    desc: Emit deterministic checkpoint evidence bundle for a phase
+    vars:
+      TIMESTAMP: "{{now | date \"20060102T150405\"}}"
+    cmds:
+      - python3 scripts/agentic_governance.py checkpoint "{{.TASK_ID}}" --phase "{{.PHASE}}" --timestamp "{{.TIMESTAMP}}"
+
+  governance:approve:
+    desc: Record explicit approval decision
+    vars:
+      APPROVED_BY: unknown
+      APPROVAL_NOTE: "manual approval"
+      APPROVED: "true"
+    cmds:
+      - |
+        python3 scripts/agentic_governance.py approve "{{.TASK_ID}}" \
+          --approved-by "{{.APPROVED_BY}}" \
+          --approval-note "{{.APPROVAL_NOTE}}" \
+          --approved
+
+  governance:pr-guard:
+    desc: Validate stacked-PR chain topology and merge strategy constraints
+    vars:
+      CHAIN_FILE: docs/governance/stack-pr-chain.json
+    cmds:
+      - |
+        python3 scripts/agentic_governance.py pr-guard "{{.CHAIN_FILE}}" --fail-on-error
+
+  governance:stability-gate:
+    desc: Validate feature-freeze manifest before landing stack into production main
+    vars:
+      STABILITY_MANIFEST: docs/governance/feature-stabilization-manifest-parpour.json
+      REQUIRE_FINISH_PLAN: "true"
+      REQUIRE_EVIDENCE: "true"
+    cmds:
+      - |
+        python3 scripts/agentic_governance.py stability-gate "{{.STABILITY_MANIFEST}}" \
+          --main-is-prod \
+          --require-finish-plan \
+          --require-evidence \
+          --fail-on-unsafe

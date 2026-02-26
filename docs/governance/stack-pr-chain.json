@@ -1,0 +1,159 @@
+{
+  "release": "feature-stabilization-wave-01",
+  "repo": "cross-repo-wave-01",
+  "prs": [
+    {
+      "id": "h-001",
+      "repo": "heliosCLI",
+      "branch": "feature/helios-rebrand",
+      "depends_on": [],
+      "merge_style": "merge",
+      "position": 1,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-heliosCLI.json"
+    },
+    {
+      "id": "h-002",
+      "repo": "heliosCLI",
+      "branch": "feature/helios-rebrand",
+      "depends_on": ["h-001"],
+      "merge_style": "merge",
+      "position": 2,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-heliosCLI.json"
+    },
+    {
+      "id": "h-003",
+      "repo": "heliosCLI",
+      "branch": "feature/helios-rebrand",
+      "depends_on": ["h-002"],
+      "merge_style": "merge",
+      "position": 3,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-heliosCLI.json"
+    },
+    {
+      "id": "p-001",
+      "repo": "parpour",
+      "branch": "replay/gh-pages-20260225-054034",
+      "depends_on": [],
+      "merge_style": "merge",
+      "position": 1,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-parpour.json"
+    },
+    {
+      "id": "ap-001",
+      "repo": "agentapi++",
+      "branch": "origin/chore/docs-scaffold-and-test-fix",
+      "depends_on": [],
+      "merge_style": "merge",
+      "position": 1,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-agentapi-plusplus.json"
+    },
+    {
+      "id": "ap-002",
+      "repo": "agentapi++",
+      "branch": "origin/fix/add-agent-info",
+      "depends_on": ["ap-001"],
+      "merge_style": "merge",
+      "position": 2,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-agentapi-plusplus.json"
+    },
+    {
+      "id": "ap-003",
+      "repo": "agentapi++",
+      "branch": "origin/fix/slash-commands",
+      "depends_on": ["ap-002"],
+      "merge_style": "merge",
+      "position": 3,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-agentapi-plusplus.json"
+    },
+    {
+      "id": "ap-004",
+      "repo": "agentapi++",
+      "branch": "origin/fix/first-line-trimmed",
+      "depends_on": ["ap-003"],
+      "merge_style": "merge",
+      "position": 4,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-agentapi-plusplus.json"
+    },
+    {
+      "id": "ap-005",
+      "repo": "agentapi++",
+      "branch": "origin/fix/test-msg-format",
+      "depends_on": ["ap-004"],
+      "merge_style": "merge",
+      "position": 5,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-agentapi-plusplus.json"
+    },
+    {
+      "id": "ap-006",
+      "repo": "agentapi++",
+      "branch": "origin/fix/voice-input",
+      "depends_on": ["ap-005"],
+      "merge_style": "merge",
+      "position": 6,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-agentapi-plusplus.json"
+    },
+    {
+      "id": "cp-001",
+      "repo": "cliproxyapi++",
+      "branch": "origin/ci/fix-feat-cliproxy-service-runtime-worktree",
+      "depends_on": [],
+      "merge_style": "merge",
+      "position": 7,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-cliproxyapi-plusplus.json"
+    },
+    {
+      "id": "cp-002",
+      "repo": "cliproxyapi++",
+      "branch": "origin/ci/fix-feat-management-api",
+      "depends_on": ["cp-001"],
+      "merge_style": "merge",
+      "position": 8,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-cliproxyapi-plusplus.json"
+    },
+    {
+      "id": "cp-003",
+      "repo": "cliproxyapi++",
+      "branch": "origin/ci/fix-feat-usage-extensions",
+      "depends_on": ["cp-002"],
+      "merge_style": "merge",
+      "position": 9,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-cliproxyapi-plusplus.json"
+    },
+    {
+      "id": "cp-004",
+      "repo": "cliproxyapi++",
+      "branch": "origin/ci/fix-feat-sdk-openapi-cherry-pick",
+      "depends_on": ["cp-003"],
+      "merge_style": "merge",
+      "position": 10,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-cliproxyapi-plusplus.json"
+    },
+    {
+      "id": "cp-005",
+      "repo": "cliproxyapi++",
+      "branch": "origin/ci/fix-feat-transport-handlers",
+      "depends_on": ["cp-004"],
+      "merge_style": "merge",
+      "position": 11,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-cliproxyapi-plusplus.json"
+    },
+    {
+      "id": "tg-001",
+      "repo": "thegent",
+      "branch": "origin/no-litellm",
+      "depends_on": [],
+      "merge_style": "merge",
+      "position": 12,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-thegent.json"
+    },
+    {
+      "id": "tg-002",
+      "repo": "thegent",
+      "branch": "origin/fix/cli-test-fixes",
+      "depends_on": ["tg-001"],
+      "merge_style": "merge",
+      "position": 13,
+      "evidence_uri": "docs/governance/feature-stabilization-manifest-thegent.json"
+    }
+  ]
+}

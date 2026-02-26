@@ -1,0 +1,26 @@
+{
+  "repo": "thegent",
+  "release": "feature-stabilization-wave-01",
+  "features": [
+    {
+      "id": "thegent-litellm-removal-stabilization",
+      "name": "Finalize litellm removal + CLI fallback adjustments",
+      "status": "in_progress",
+      "target_branch": "main",
+      "finish_plan": "Finish and validate the in-flight litellm removal and fallback-path behavior in the active branch before proposing stacked merge order.",
+      "stack_prs": ["tg-001"],
+      "evidence": "docs/governance/feature-stabilization-freeze.md",
+      "risk": "high"
+    },
+    {
+      "id": "thegent-cli-test-hardening",
+      "name": "CLI test and export hardening stabilization",
+      "status": "in_progress",
+      "target_branch": "main",
+      "finish_plan": "Finish remaining CLI test hardening work from active fix branches and converge to a deterministic stacked merge path.",
+      "stack_prs": ["tg-002"],
+      "evidence": "docs/governance/feature-stabilization-freeze.md",
+      "risk": "medium"
+    }
+  ]
+}

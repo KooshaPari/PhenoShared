@@ -1,255 +1,142 @@
-# AGENTS.md — parpour Agent Governance
+# Documentation Organization Governance
 
-## Scope
+**CRITICAL**: This document defines the strict governance structure for organizing markdown files in the repository.
 
-This file governs the entire **parpour** project (specification and planning workspace).
+## Root-Level Files (Keep in Root)
 
-## Rules
+Only these files should remain in the project root:
+- `README.md` - Main project documentation
+- `CHANGELOG.md` - Project changelog
+- `AGENTS.md` - This governance file (AI agent instructions)
+- `CLAUDE.md` / `claude.md` - Claude-specific instructions
+- `00_START_HERE.md` - Getting started guide (if applicable)
 
-1. **Spec-first discipline**: Update Venture specs (parpour root), CIV specs (sibling project), or root specs before any implementation in sibling projects.
-2. **Determinism-first**: All specifications must define deterministic contracts. No "magic numbers" or hand-wave requirements.
-3. **Fail loudly**: Call out unknowns explicitly in "Open Questions" sections (see NEXT_STEPS.md). Never leave ambiguities unresolved.
-4. **Keep modules focused**: Each spec covers one domain (artifacts, treasury, policy, simulation loop, economy, etc.). Cross-spec dependencies are explicit.
-5. **Run quality gates** (`task quality`) before marking work complete.
-6. **Link implementation to specs**: Every task in NEXT_STEPS.md must reference spec section(s) it implements.
+## Documentation Structure
 
-## Required References
+All other `.md` files must be organized in `docs/` subdirectories:
 
-- `NEXT_STEPS.md` — Implementation roadmap with P0/P1/P2 prioritization and open questions
-- `SPECS_INDEX.md` — Master index of all 20 specification artifacts
-- `docs/governance/GOVERNANCE_SUMMARY.md` — Baseline governance inherited from kush projects
-- `docs/reference/WORK_STREAM.md` — Active work items, owners, and status tracking
-- `docs/adr/` — Architecture decision records with rationale for key choices
+```
+docs/
+├── guides/              # Implementation guides and how-tos
+│   └── quick-start/     # Quick start guides
+├── reports/             # Completion reports, summaries, status reports
+├── research/            # Research summaries, indexes, analysis
+├── reference/           # Quick references, API references
+└── checklists/          # Implementation checklists, verification lists
+```
 
-## Agent Workflows
+## File Organization Rules
 
-### Spec Review Workflow
+**When creating or moving documentation:**
 
-When reviewing a spec for completeness:
+### 1. Quick Starts → `docs/guides/quick-start/`
+- Files matching `*QUICK_START*.md` or `*QUICKSTART*.md`
+- Examples: `GRAPH_OPTIMIZATION_QUICK_START.md`, `AUTH_ROUTES_QUICK_START.md`
 
-1. Check all required sections are present (see `docs/governance/QUALITY_GATES.md`)
-2. Verify all references to other specs are resolvable (no broken links)
-3. Check for orphaned open questions (referenced in spec but not in NEXT_STEPS.md)
-4. Validate consistency with dependent specs (transitive closure)
-5. Run `task spec:validate` to confirm
+### 2. Quick References → `docs/reference/`
+- Files matching `*QUICK_REFERENCE*.md` or `*QUICK_REF*.md`
+- Examples: `NATS_QUICK_REFERENCE.md`, `CLI_QUICK_REFERENCE.md`
 
-### Work Claiming and Handoff
+### 3. Implementation Guides → `docs/guides/`
+- Files matching `*IMPLEMENTATION_GUIDE*.md` or `*GUIDE*.md`
+- General implementation documentation
+- Examples: `API_IMPLEMENTATION_GUIDE.md`, `DEPLOYMENT_GUIDE.md`
 
-1. Review NEXT_STEPS.md to identify unclaimed P0 items
-2. Update `docs/reference/WORK_STREAM.md`: add entry with `status: CLAIMED`, `owner: @your-name`, `started: YYYY-MM-DD`
-3. Implement changes to affected specs
-4. Run `task quality` to validate
-5. Update WORK_STREAM.md: `status: COMPLETED`, `completed: YYYY-MM-DD`
-6. Optionally write research notes to `docs/research/CONVERSATION_DUMP_YYYY-MM-DD.md`
+### 4. Completion Reports → `docs/reports/`
+- Files matching `*COMPLETE*.md`, `*COMPLETION*.md`, `*SUMMARY*.md`, `*REPORT*.md`
+- Phase completion files (`PHASE_*.md`)
+- Test-related reports (`*TEST*.md`)
+- Examples: `IMPLEMENTATION_COMPLETE.md`, `PHASE_1_COMPLETION_SUMMARY.md`
 
-### Cross-Project Coordination
+### 5. Research Files → `docs/research/`
+- Files matching `*RESEARCH*.md` or `*INDEX*.md`
+- Examples: `RESEARCH_SUMMARY.md`, `API_TESTS_INDEX.md`
 
-Before updating `civ` or `venture` sibling projects:
+### 6. Checklists → `docs/checklists/`
+- Files matching `*CHECKLIST*.md`
+- Examples: `IMPLEMENTATION_CHECKLIST.md`, `MIGRATION_CHECKLIST.md`
 
-1. Read relevant Venture specs in parpour root (`TECHNICAL_SPEC.md`, etc.) or CIV specs in sibling project
-2. Check `docs/reference/WORK_STREAM.md` for related ongoing work
-3. Implement changes in sibling project following their AGENTS.md rules
-4. Update parpour WORK_STREAM.md with completion status
-5. Note any spec gaps or questions discovered during implementation
+## Optionality and failure behavior
 
-## Anti-Patterns
+**Project stance (required):** **Require** dependencies where they belong; **require** clear, loud failures—no silent or “graceful” degradation.
 
-| Bad | Good |
-|-----|------|
-| Update spec during implementation | Update spec first; implement second |
-| Leave "TODO" or "???" in spec | Move to NEXT_STEPS.md "Open Questions" with owner + due date |
-| Create new spec for edge case | Add section/subsection to existing spec; link from NEXT_STEPS.md |
-| Copy-paste spec text between files | Define once; link with explicit "See {spec}, section X" references |
-| Implement without reading full spec | Read spec first; add clarification questions to NEXT_STEPS.md if needed |
-| Run quality before specs are updated | Update specs → run quality → implement |
+- **Force requirement where it belongs.** Do not make dependencies “optional” just to avoid startup or runtime failure. If a service or config is required for correctness (e.g. go-backend, temporal-host, database), treat it as required and fail when it is missing or down.
+- **Fail clearly, not silently.** You **must** use explicit failures (preflight failed, runtime error)—not continuing with reduced functionality, logging-only warnings, or hiding errors. Users and operators **must** see *what* failed (e.g. named items: `go-backend; temporal-host`) and that the process did not silently degrade.
+- **Graceful in other ways.** Be “graceful” only via: retries with visible feedback (e.g. “Waiting for X… (2/6)”); error messages that list each failing item (semicolon- or newline-separated, not one vague blob); actionable messages and non-obscure stack traces. Do *not* use optionality or silent fallbacks as a substitute for fixing or starting the real dependency.
 
-## Quality Gate Targets
-
-- **Spec coverage**: 100% of NEXT_STEPS.md P0/P1/P2 tasks traced to specs
-- **Link validity**: 0 broken links between specs (automated check: `task spec:index`)
-- **Open question resolution**: All Q1–Q8 in NEXT_STEPS.md have assigned owner + due date
-- **Markdown lint**: 0 errors from `markdownlint-cli2`
-- **Consistency**: No contradictions within a spec or between dependent specs (manual review)
-
-## Escalation
-
-If a spec is incomplete or contradictory:
-
-1. **Blockers**: Record in NEXT_STEPS.md under "Open Questions" with owner + due date
-2. **Design review**: Request sync with domain owner (listed in task description)
-3. **Ambiguity**: Add clarifying example(s) to spec; if still unclear, escalate to NEXT_STEPS.md as Q{n}
-
-## Success Criteria for Agent Task
-
-A spec-driven agent task is complete when:
-
-- [ ] All affected specs are updated
-- [ ] `task quality` passes (no regressions)
-- [ ] `task spec:validate` and `task spec:gaps` show 0 errors
-- [ ] NEXT_STEPS.md open questions are resolved or assigned (owner + due date)
-- [ ] WORK_STREAM.md is updated with completion status
-- [ ] Research notes (optional) are written to docs/research/
-
-## Governance Inheritance
-
-parpour inherits core governance from:
-
-- **Global kush project standards**: `~/.claude/CLAUDE.md` (security, no fallbacks, agent orchestration, library-first, dev philosophy)
-- **Sibling thegent governance**: `~/.claude/docs/qa-governance-detail.md`, `~/.claude/docs/thegent-domain-patterns.md`
-- **Project-specific overrides**: CLAUDE.md (this workspace, spec-first) and quality-gate.yml (markdown lint, spec coverage)
-
-See `docs/governance/GOVERNANCE_SUMMARY.md` for full baseline.
+**When working as an AI agent:** Follow this stance when adding preflight checks, startup logic, or error handling; do not suggest making required dependencies optional to “fix” failures.
 
 ---
 
-## Venture Agent Personas & Delegation Guide
+## AI Agent Instructions
 
-### Architect Agent
+**Planner agents (no code in docs/plans):** Planner agents (PM, Analyst, Architect, SM, TEA, UX Designer, Tech Writer, BMad Master) must **never write code** in documentation or plans. Equip engineer agents or others to create code or act on docs; write specs, criteria, and handoffs—not implementation. Avoid stuffing docs or plans with code where not relevant; prefer references, file paths, or brief pseudocode when necessary.
 
-**Primary Role:** Spec authoring, design review, cross-system alignment.
+**Subagent swarm (async orchestration):** If you have subagent/swarm capabilities, call task agents **async** so you are reawoken as each completes; spawn more agents or do more work then. Run a swarm: break down and isolate tasks well; **max 50 concurrent task agents at a time** (not 5). Work in between (plan, monitor); when idle you are reawoken on each completion to re-eval, spawn more, or consolidate.
 
-**Best For:**
-- Writing or updating core Venture specs (TECHNICAL_SPEC.md, TRACK_C_CONTROL_PLANE.md)
-- Designing new artifact types (e.g., new SlideSpec variant)
-- Reconciling CIV ↔ Venture integration points
-- Creating architecture decision records (ADRs)
-- Resolving architectural conflicts between domains
+**Subagent deployment: native CLI + thegent:** Use **both** native subagents (when present in CLI tools) and thegent subagents. **Native subagents:** Cursor Agent, Gemini CLI, Codex subagent, Copilot CLI, Claude Code—invoke these directly when the tool exposes subagent/agent capabilities (e.g. `cursor agent`, `codex-subagent`). **Thegent subagents:** `thegent run gemini`, `thegent run droid`, `thegent run cursor`, `thegent run codex`, `thegent run copilot`, `thegent run claude`—use thegent for unified orchestration, model passthrough, and droid dispatch. Prefer native when you need tool-specific behavior; use thegent for cross-provider orchestration, droids, or when model/env control is needed. See `docs/reference/THGENT_QUICK_REFERENCE.md`.
 
-**Example Invocation:**
-```bash
-thegent research "Propose new artifact type for financial dashboards, aligned with ARTIFACT_COMPILER_SPEC.md" \
-  --context "spec:ARTIFACT_COMPILER_SPEC.md" \
-  --context "spec:SPECS_INDEX.md"
-```
+**Codex CLI idle/poll behavior:** When wrapping up a task, end with a long wait + poll loop to simulate idle. Poll at a predictable 30s interval, and structure it so user interruption stops only the sleep/wait (not child agents), allowing the user to steer without interrupting subagents.
 
-### Code Agent
+**Phased WBS and plans with DAGs:** When generating plans, roadmaps, or implementation breakdowns, use a **phased Work Breakdown Structure (WBS)** and model **dependencies as a DAG** (directed acyclic graph). Structure work into ordered phases (e.g. Phase 1: Discovery/Scope, Phase 2: Design, Phase 3: Build, Phase 4: Test/Validate, Phase 5: Deploy/Handoff). Tasks must have explicit predecessors with no cycles; list dependencies so execution order is unambiguous. Prefer a phased WBS plus a dependency list or table: **Phase | Task ID | Description | Depends On**. Planner agents must use phased WBS and DAG-style dependencies in plans and PRDs so implementers and PMs can schedule and parallelize correctly.
 
-**Primary Role:** Implementation, refactoring, testing.
+**Agent-led environment; no user-handoff tasks:** Assume **agent-driven, agent-led** execution. User and external humans do not perform plan steps—only prompts and basic elicitation. **Never** put in plans: "Schedule external security audit", "Stakeholder Presentation", "Team Kickoff: Assign owners", "Human checkpoint", "Get approval from X", or any task that requires a human to do work. Agents produce deliverables (e.g. presentation doc, owner manifest); agents own decomposition, execution, and handoffs. **Timescales:** Use **aggressive** estimates in agent terms only (tool calls, parallel subagents, wall clock in minutes). Forbidden: "2 days", "schedule X", "assign owners". Use: "N tool calls", "~M min wall clock". See CLAUDE.md for the full timescale mapping.
 
-**Best For:**
-- Artifact compiler implementation (IR parsing, build pipeline, provenance)
-- Treasury/ledger system (double-entry accounting, reconciliation)
-- Control plane components (FSM, event bus, tool allowlists)
-- Compliance machinery (policy evaluator, audit logging)
-- Data models and schema implementations
+**When working as an AI agent:**
 
-**Example Invocation:**
-```bash
-thegent code "Implement artifact compiler build pipeline" \
-  --context "spec:ARTIFACT_COMPILER_SPEC.md" \
-  --context "spec:TRACK_A_ARTIFACT_DETERMINISM_SPEC.md" \
-  --accept-criteria "deterministic builds, provenance metadata, schema validation"
-```
+- **NEVER** create `.md` files in the project root (except the allowed files above)
+- **ALWAYS** place new documentation in the appropriate `docs/` subdirectory
+- **VERIFY** file location before creating documentation
+- **MOVE** misplaced files to correct subdirectories if found
+- **REFERENCE** this structure when users ask about documentation organization
+- **DO NOT** ask for permission or priority order; decide on your own, run needed commands, and proceed with the most critical path.
 
-### Review Agent
+**Native services over Docker; local OSS/free only:** Prefer **native** service runs (e.g. `make install-native`, process-compose) over Docker for dev. Use Docker only when native is not feasible. **Strictly prefer local, OSS, and free**—do not recommend paid online services when local or free alternatives exist; prefer self-hosted, open-source, or free-tier options.
 
-**Primary Role:** Code review, spec validation, quality assurance.
+**See also:** For context management, delegation table, dev environment, and package manager instructions see `CLAUDE.md` (or `claude.md`). For IDE-specific agent activation see `.bmad/docs/` (e.g. `claude-code-instructions.md`, `gemini-instructions.md`, `cursor-instructions.md`).
 
-**Best For:**
-- Peer review of spec changes or code
-- Cross-track validation (CIV ↔ Venture alignment)
-- Traceability audits (spec → implementation → tests)
-- Security posture review (tool allowlists, event validation, credential handling)
-- Compliance documentation review
+## Maintenance
 
-**Example Invocation:**
-```bash
-thegent review "Audit TRACK_B implementation against TECHNICAL_SPEC.md and CIV-0100" \
-  --context "spec:TRACK_B_TREASURY_COMPLIANCE_SPEC.md"
-```
+- Use the `organize_docs.sh` script to reorganize misplaced files
+- Keep root directory clean and organized
+- Review and reorganize quarterly to maintain structure
+- Update this governance document as the project evolves
 
-### Research Agent
 
-**Primary Role:** Investigation, knowledge synthesis, cross-reference validation.
+## Multi-Actor Coordination
+- **Command Debouncing**: High-impact commands (`make lint`, `make test`, `make quality`, `make validate`) MUST use `smart-command.sh` (via Makefile/Taskfile) to prevent conflicts between multiple root/subagents.
+- **Shared Service Awareness**: `process-compose` is the primary orchestrator. Use its CLI/API (e.g., `make dev-status`, `make dev-restart`) instead of raw scripts to ensure global visibility.
+- **Graceful Service Interaction**: Infrastructure and app services use "if-not-running" wrappers to allow multiple actors to share a single set of healthy processes. DO NOT force-kill shared resources.
+- **Lock Files**: Active command locks are stored in `.process-compose/locks/`. Always check for existing locks before running heavy tasks.
+- **Unified Logging**: Read aggregated logs from `.process-compose/process-compose.log`.
 
-**Best For:**
-- Exploring integration points (CIV ↔ Venture)
-- Cross-spec validation (verifying consistency across all 12 Venture specs)
-- Analyzing spec gaps and dependencies
-- Summarizing complex requirements
-- Creating traceability matrices
+## Opinionated Quality Enforcement
+- We want opinionated rules that enforce opinionated styling to a strict degree.
+- This is an exclusively agent/vibecoded project; programmatic enforcement must guard against bad quality and antipatterns.
+- Rather than disables or ignores, fix code properly.
 
-**Example Invocation:**
-```bash
-thegent research "Validate that all 5 CIV-Venture integration points (per SPECS_INDEX.md) are covered by our specs" \
-  --context "spec:SPECS_INDEX.md" \
-  --context "spec:TECHNICAL_SPEC.md,TRACK_B_TREASURY_COMPLIANCE_SPEC.md,TRACK_C_CONTROL_PLANE.md"
-```
+## Lint Violation Governance
 
-### General-Purpose Agent
+**Before filing bugs or writing code for lint violations:**
 
-**Primary Role:** Multi-step, multi-file tasks; orchestration.
+1. **Verify true violations**: Check if flagged issues are truly unused, unimplemented, or can be refactored without losing functionality
+2. **Never use ignorers**: Never add `//nolint:lintname`, `//lint-ignore`, or skip linter configurations to silence violations
+3. **Fix properly**: Address root causes—extract functions, constants, reduce complexity, not suppression
+4. **Test coverage preserved**: Ensure all fixes maintain existing test coverage; do not disable tests to pass linters
 
-**Best For:**
-- Large refactoring across multiple specs
-- Setting up governance infrastructure (Taskfile, linting, validation)
-- Creating multi-file documentation structures
-- Running validation pipelines
-- Coordinating spec updates across domains
+**Violation handling priorities:**
 
-### Delegation Decision Tree
+| Category | Action |
+|----------|--------|
+| `revive` (unused params in mocks) | Rename to `_paramName` if intentionally unused |
+| `goconst` (repeated strings) | Extract to named constants |
+| `mnd` (magic numbers) | Extract to named constants with units |
+| `gocognit` (complexity) | Extract helper functions, reduce nesting |
+| `funlen` (long functions) | Split into focused helper functions |
+| `gochecknoglobals` | Validate necessity; convert to singletons if needed |
+| `gosec` (security) | Fix immediately; no exceptions |
 
-Use this flowchart to decide when to delegate vs. execute directly:
-
-```
-Task: [Your Request]
-    │
-    ├─ "Write/update a spec"? → Architect Agent
-    ├─ "Implement code based on spec"? → Code Agent
-    ├─ "Review or validate existing work"? → Review Agent
-    ├─ "Research, validate specs, find gaps"? → Research Agent
-    ├─ "Multi-file governance setup or large refactor"? → General-Purpose Agent
-    └─ "Quick lookup, single file, <3 files"? → Execute Directly
-```
-
-### Task Taxonomies (Venture-Specific)
-
-**Spec & Architecture Domain:**
-- Design new artifact type → Architect
-- Write ADR for major decision → Architect
-- Reconcile CIV-Venture schemas → Architect + Research
-- Validate spec completeness → Research
-- Update spec for new requirement → Architect
-
-**Implementation Domain:**
-- Artifact compiler pipeline → Code
-- Treasury ledger system → Code
-- Control plane FSM & event bus → Code
-- Tool allowlist enforcement → Code
-- Audit logging & compliance → Code
-
-**Governance & Infrastructure:**
-- Taskfile setup → General-Purpose
-- QA config and linting → General-Purpose
-- Create docs/governance structure → General-Purpose
-- Traceability matrix → Research or General-Purpose
-- Cross-track validation → Research
-
-**Code Review & Validation:**
-- Security posture review → Review
-- Spec-to-code traceability → Review
-- Schema validation → Review
-- Cross-reference audit → Review
-
-### Common Venture Workflows
-
-**Feature Addition (E.g., New Artifact Type):**
-1. **Architect**: Design spec section for new artifact type
-2. **Architect**: Create ADR
-3. **Code**: Implement IR schema, build pipeline, tests
-4. **Review**: Audit code against spec, security posture
-5. **Research**: Validate SPECS_INDEX.md and cross-track dependencies
-6. **You**: Run `task quality` and merge
-
-**Cross-Track Bug Fix (CIV ↔ Venture):**
-1. **Research**: Identify which integration point is failing
-2. **Architect**: Propose fix and update specs
-3. **Code**: Implement fix with test harness
-4. **Review**: Verify determinism and replay guarantees
-5. **You**: Run validation and merge
-
-**Governance Infrastructure Setup:**
-1. **General-Purpose**: Create Taskfile.yml, qa-config.json, docs/ structure
-2. **You**: Review and adjust thresholds
-3. **Review**: Validate all linting and validation rules
-4. **You**: Run `task quality` to confirm
+**Subagent delegation for lint fixes:**
+- Group 1-3 related files per subagent by violation type
+- Production code takes priority over test code for complexity/security
+- Test code refactoring (funlen) can be delegated more aggressively

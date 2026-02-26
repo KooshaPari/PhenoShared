@@ -1,0 +1,20 @@
+{
+  "complete_features": 0,
+  "errors": [],
+  "freeze_ready": true,
+  "in_progress": 3,
+  "manifest": "docs/governance/feature-stabilization-manifest-agentapi-plusplus.json",
+  "release": "feature-stabilization-wave-01",
+  "repo": "agentapi++",
+  "status_counts": {
+    "in_progress": 3,
+    "merged": 0,
+    "not_started": 0,
+    "ready_for_stack": 1,
+    "ready_to_ship": 0,
+    "stacked": 0
+  },
+  "total_features": 4,
+  "validated_at": "2026-02-26T05:46:59+00:00",
+  "warnings": []
+}

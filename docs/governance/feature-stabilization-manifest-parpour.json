@@ -1,0 +1,22 @@
+{
+  "repo": "parpour",
+  "release": "feature-stabilization-wave-01",
+  "features": [
+    {
+      "id": "parpour-governance-freeze-tracker",
+      "name": "Feature-stabilization tracker and merged evidence for parpour",
+      "status": "in_progress",
+      "target_branch": "main",
+      "finish_plan": "Keep parpour workstream + feature-freeze manifests up to date, then stage merge-safe updates only once stacked PR dependencies and proof artifacts are available.",
+      "stack_prs": [
+        {
+          "id": "p-001",
+          "evidence_uri": "docs/governance/feature-stabilization-freeze.md",
+          "position": 1
+        }
+      ],
+      "evidence": "docs/research/RND-023-feature-stabilization-wave-021-040-execution-status.md",
+      "risk": "low"
+    }
+  ]
+}

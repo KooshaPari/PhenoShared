@@ -1,0 +1,49 @@
+{
+  "repo": "agentapi++",
+  "release": "feature-stabilization-wave-01",
+  "features": [
+    {
+      "id": "agentapi-docs-and-test-fix-baseline",
+      "name": "Docs scaffold + e2e startup message stabilizations",
+      "status": "in_progress",
+      "target_branch": "main",
+      "finish_plan": "Run end-to-end startup and doc scaffold stabilization to restore deterministic startup assertions and keep release docs aligned.",
+      "stack_prs": ["ap-001"],
+      "evidence": "docs/CHANGELOG.md",
+      "risk": "medium"
+    },
+    {
+      "id": "agentapi-agent-info-endpoint-and-routing",
+      "name": "Agent info API + slash command support",
+      "status": "ready_for_stack",
+      "target_branch": "main",
+      "finish_plan": "Complete and merge the /info endpoint work and slash command implementation as a single safe stack with API contract checks.",
+      "stack_prs": [
+        "ap-002",
+        "ap-003"
+      ],
+      "evidence": "docs/CHANGELOG.md",
+      "risk": "medium"
+    },
+    {
+      "id": "agentapi-input-and-prompt-hardening",
+      "name": "Input trimming + prompt message preservation",
+      "status": "in_progress",
+      "target_branch": "main",
+      "finish_plan": "Finish line-trim and prompt-message preservation edge cases and stabilize fixtures across first-message and multi-line flows.",
+      "stack_prs": ["ap-004"],
+      "evidence": "docs/CHANGELOG.md",
+      "risk": "low"
+    },
+    {
+      "id": "agentapi-voice-and-screen-diff-edge-cases",
+      "name": "Voice input + screen diff message fidelity",
+      "status": "in_progress",
+      "target_branch": "main",
+      "finish_plan": "Finalize Web Speech input path and screenDiff normalization behavior before adding final merge checks on API response parity.",
+      "stack_prs": ["ap-005", "ap-006"],
+      "evidence": "docs/CHANGELOG.md",
+      "risk": "high"
+    }
+  ]
+}

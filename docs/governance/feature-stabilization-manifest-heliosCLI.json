@@ -1,0 +1,38 @@
+{
+  "repo": "heliosCLI",
+  "release": "feature-stabilization-wave-01",
+  "features": [
+    {
+      "id": "helios-rebrand-and-transport-stack",
+      "name": "Helios rebrand + transport layer stabilization",
+      "status": "ready_for_stack",
+      "target_branch": "main",
+      "finish_plan": "Finalize and ship the transport-layer + rebrand path end-to-end; ensure naming, protocol registration, and startup defaults are fully validated before merge.",
+      "stack_prs": [
+        "h-001"
+      ],
+      "evidence": "docs/merged.md",
+      "risk": "high"
+    },
+    {
+      "id": "helios-thread-search-indexing",
+      "name": "Thread search/list UX and history ordering stability",
+      "status": "in_progress",
+      "target_branch": "main",
+      "finish_plan": "Finish flaky ordering and regression checks around thread search ordering and thread list rendering; align with current CI profile before adding mergeable PR.",
+      "stack_prs": [],
+      "evidence": "docs/merged.md",
+      "risk": "medium"
+    },
+    {
+      "id": "helios-child-approval-flow",
+      "name": "Child-thread approval visibility and persistence",
+      "status": "in_progress",
+      "target_branch": "main",
+      "finish_plan": "Close pending approval UX gaps, persist approval payloads through session replay, and add focused smoke validation on approval overlays.",
+      "stack_prs": [],
+      "evidence": "docs/merged.md",
+      "risk": "high"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "effective_policy": {
+    "destructive_flags_present": false,
+    "require_approval": true,
+    "risk": "medium"
+  },
+  "requested": []
+}
