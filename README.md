@@ -1,19 +1,21 @@
 # parpour
 
-Parpour is a spec-first planning and architecture repository for deterministic venture/control-plane systems.
+Spec-first planning and architecture repository for deterministic venture/control-plane systems.
 
-## Repository Scope
+## Repository Structure
 
-- Product and technical specs
-- Functional requirements and journeys
-- Governance and compliance documents
-- Documentation site and quality automation
+- `docs/` canonical documentation root
+- `docs/wiki/` architecture and domain knowledge
+- `docs/development-guide/` engineering and contribution workflows
+- `docs/document-index/` generated inventory entrypoint
+- `docs/api/` interface and contract docs
+- `docs/roadmap/` delivery sequencing and milestones
 
-## Quick Start
+## Development
 
-1. Install Node.js and project dependencies.
-2. Run `task quality`.
-3. Build docs via `npm run docs:build`.
+- `task quality` run repo quality checks
+- `cd docs && npm run docs:build` build documentation site
+- `cd docs && npm run docs:index` regenerate doc index JSON
 
 ## Canonical Specs
 
@@ -22,15 +24,3 @@ Parpour is a spec-first planning and architecture repository for deterministic v
 - `FUNCTIONAL_REQUIREMENTS.md`
 - `USER_JOURNEYS.md`
 - `SPECS_INDEX.md`
-
-## Docs and Tracking
-
-- `docs/reference/WORK_STREAM.md`
-- `docs/reference/*TRACKER*.md`
-- `docs/governance/`
-
-## CI/CD
-
-- `.github/workflows/quality.yml`
-- `.github/workflows/docs-site.yml`
-- `.github/workflows/pages.yml`
