@@ -1,10 +1,9 @@
 import DefaultTheme from 'vitepress/theme'
-import Callout from './components/Callout.vue'
-import './custom.css'
+import CategorySwitcher from '../components/CategorySwitcher.vue'
 
 export default {
-  extends: DefaultTheme,
+  ...DefaultTheme,
   enhanceApp({ app }) {
-    app.component('Callout', Callout)
+    app.component('CategorySwitcher', CategorySwitcher)
   }
 }

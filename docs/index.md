@@ -1,11 +1,5 @@
-# parpour
+# Documentation Hub
 
-Venture Autonomy Platform & CIV Sim Planning Workspace.
+<CategorySwitcher />
 
-Documentation for the parpour specification, standards, and planning tools.
-
-## Key Sections
-
-- [Guides](/guides/) — Implementation guides and best practices
-- [Specs](/specs/) — Technical specifications and planning documents
-- [Quality Gates](/QUALITY_GATES.md) — 9-gate quality system documentation
+This site is unified under five super categories: Wiki, Development Guide, Document Index, API, and Roadmap.
