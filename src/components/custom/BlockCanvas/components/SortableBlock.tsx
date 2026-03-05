@@ -7,6 +7,10 @@ import React from 'react';
 import { BlockProps } from '@/components/custom/BlockCanvas/types';
 import { cn } from '@/lib/utils';
 
+import { ChecklistBlock } from './ChecklistBlock';
+import { CodeBlock } from './CodeBlock';
+import { HeadingBlock } from './HeadingBlock';
+import { QuoteBlock } from './QuoteBlock';
 import { TableBlock } from './TableBlock';
 import { TextBlock } from './TextBlock';
 
@@ -80,6 +84,46 @@ export const SortableBlock: React.FC<BlockProps> = ({
                     onSelect={onSelect}
                     onDelete={onDelete}
                     properties={properties}
+                    dragActivators={listeners}
+                />
+            )}
+            {block.type === 'heading' && (
+                <HeadingBlock
+                    block={block}
+                    onUpdate={onUpdate}
+                    _isSelected={_isSelected}
+                    onSelect={onSelect}
+                    onDelete={onDelete}
+                    dragActivators={listeners}
+                />
+            )}
+            {block.type === 'code' && (
+                <CodeBlock
+                    block={block}
+                    onUpdate={onUpdate}
+                    _isSelected={_isSelected}
+                    onSelect={onSelect}
+                    onDelete={onDelete}
+                    dragActivators={listeners}
+                />
+            )}
+            {block.type === 'quote' && (
+                <QuoteBlock
+                    block={block}
+                    onUpdate={onUpdate}
+                    _isSelected={_isSelected}
+                    onSelect={onSelect}
+                    onDelete={onDelete}
+                    dragActivators={listeners}
+                />
+            )}
+            {block.type === 'checklist' && (
+                <ChecklistBlock
+                    block={block}
+                    onUpdate={onUpdate}
+                    _isSelected={_isSelected}
+                    onSelect={onSelect}
+                    onDelete={onDelete}
                     dragActivators={listeners}
                 />
             )}

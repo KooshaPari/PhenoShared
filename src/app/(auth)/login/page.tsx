@@ -5,7 +5,7 @@ import { AlertCircle, Loader2, Mail } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
-import { Suspense, useEffect, useState, useTransition } from 'react';
+import { Suspense, useEffect, useState, useTransition, useCallback } from 'react';
 
 import { login } from '@/app/(auth)/auth/actions';
 import { Button } from '@/components/ui/button';
@@ -27,32 +27,71 @@ function LoginForm() {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [isPending, startTransition] = useTransition();
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [timeoutId, setTimeoutId] = useState<NodeJS.Timeout | null>(null);
 
     useEffect(() => {
         router.prefetch('/home/user');
         router.prefetch('/org/[orgId]');
     }, [router]);
 
-    const handleSubmit = async (e: FormEvent) => {
+    // Clear timeout on component unmount
+    useEffect(() => {
+        return () => {
+            if (timeoutId) {
+                clearTimeout(timeoutId);
+            }
+        };
+    }, [timeoutId]);
+
+    const handleSubmit = useCallback(async (e: FormEvent) => {
         e.preventDefault();
+
+        // Prevent double submission
+        if (isSubmitting || isPending) {
+            return;
+        }
+
+        // Clear any previous errors
+        setError('');
+        setIsSubmitting(true);
+
         const formData = new FormData();
         formData.append('email', email);
         formData.append('password', password);
+
+        // Set a timeout to prevent infinite loading (30 seconds)
+        const timeout = setTimeout(() => {
+            setIsSubmitting(false);
+            setError('Login request timed out. Please try again.');
+        }, 30000);
+        setTimeoutId(timeout);
+
         startTransition(async () => {
             try {
                 const result = await login(formData);
+
+                // Clear timeout on successful response
+                clearTimeout(timeout);
+                setTimeoutId(null);
 
                 if (result.success && result.redirectTo) {
                     router.push(result.redirectTo);
                 } else {
                     setError(result.error || 'An unexpected error occurred');
+                    setIsSubmitting(false);
                 }
             } catch (error) {
+                // Clear timeout on error
+                clearTimeout(timeout);
+                setTimeoutId(null);
+
                 console.error('Error logging in:', error);
-                setError('An unexpected error occurred');
+                setError('An unexpected error occurred. Please try again.');
+                setIsSubmitting(false);
             }
         });
-    };
+    }, [email, password, isSubmitting, isPending, router, timeoutId]);
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-[url('/../../../nodesbackground.jpg')] bg-cover bg-center px-4 py-12 relative">
@@ -104,9 +143,9 @@ function LoginForm() {
                         <Button
                             type="submit"
                             className="w-full"
-                            disabled={isPending}
+                            disabled={isPending || isSubmitting}
                         >
-                            {isPending ? (
+                            {(isPending || isSubmitting) ? (
                                 <div className="flex items-center justify-center">
                                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                                     <span>Signing in...</span>

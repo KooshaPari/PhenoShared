@@ -33,6 +33,35 @@ export interface BlockContent {
     format?: string;
     image?: string;
     requirements?: Requirement[];
+    // Enhanced content types
+    heading?: {
+        level: 1 | 2 | 3 | 4 | 5 | 6;
+        text: string;
+    };
+    code?: {
+        language: string;
+        code: string;
+    };
+    quote?: {
+        text: string;
+        author?: string;
+    };
+    checklist?: {
+        items: Array<{
+            id: string;
+            text: string;
+            checked: boolean;
+        }>;
+    };
+    embed?: {
+        url: string;
+        type: 'youtube' | 'figma' | 'miro' | 'generic';
+        title?: string;
+    };
+    template?: {
+        templateId: string;
+        variables: Record<string, any>;
+    };
 }
 
 export interface BlockCanvasProps {
@@ -52,6 +81,14 @@ export interface BlockWithRequirements extends Block {
 export enum BlockType {
     text = 'text',
     table = 'table',
+    heading = 'heading',
+    image = 'image',
+    code = 'code',
+    quote = 'quote',
+    divider = 'divider',
+    checklist = 'checklist',
+    embed = 'embed',
+    template = 'template',
 }
 
 export interface BlockProps {
@@ -130,4 +167,59 @@ export interface ColumnCreateData {
     width?: number | null;
     is_hidden?: boolean | null;
     is_pinned?: boolean | null;
+}
+
+// Real-time collaboration interfaces
+export interface UserPresence {
+    userId: string;
+    userName: string;
+    userAvatar?: string;
+    blockId?: string;
+    cursorPosition?: number;
+    lastSeen: Date;
+    color: string;
+}
+
+export interface CollaborationState {
+    activeUsers: UserPresence[];
+    currentUser: UserPresence;
+    isConnected: boolean;
+}
+
+// Version history interfaces
+export interface BlockVersion {
+    id: string;
+    blockId: string;
+    version: number;
+    content: BlockContent;
+    createdAt: Date;
+    createdBy: string;
+    createdByName: string;
+    changeDescription?: string;
+}
+
+export interface VersionHistory {
+    versions: BlockVersion[];
+    currentVersion: number;
+    canRevert: boolean;
+}
+
+// Template system interfaces
+export interface BlockTemplate {
+    id: string;
+    name: string;
+    description: string;
+    category: string;
+    blocks: Partial<BlockWithRequirements>[];
+    variables: TemplateVariable[];
+    preview?: string;
+}
+
+export interface TemplateVariable {
+    key: string;
+    label: string;
+    type: 'text' | 'number' | 'date' | 'select';
+    required: boolean;
+    defaultValue?: any;
+    options?: string[];
 }

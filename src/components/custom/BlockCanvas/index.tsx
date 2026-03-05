@@ -20,8 +20,14 @@ import { Table, Type } from 'lucide-react';
 import { useParams } from 'next/navigation';
 import React, { useCallback, useEffect, useState } from 'react';
 
+import { AdvancedAIAnalysis } from '@/components/custom/BlockCanvas/components/AdvancedAIAnalysis';
+import { AISuggestionEngine } from '@/components/custom/BlockCanvas/components/AISuggestionEngine';
+import { CollaborationPresence } from '@/components/custom/BlockCanvas/components/CollaborationPresence';
+import { EnhancedBlockPalette } from '@/components/custom/BlockCanvas/components/EnhancedBlockPalette';
 import { SortableBlock } from '@/components/custom/BlockCanvas/components/SortableBlock';
 import { TableBlockLoadingState } from '@/components/custom/BlockCanvas/components/TableBlockLoadingState';
+import { VersionHistory } from '@/components/custom/BlockCanvas/components/VersionHistory';
+import { useUser } from '@/lib/providers/user.provider';
 import { useBlockActions } from '@/components/custom/BlockCanvas/hooks/useBlockActions';
 import {
     BlockCanvasProps,
@@ -42,6 +48,8 @@ export function BlockCanvas({
     documentId,
     _useTanStackTables = false,
 }: BlockCanvasProps) {
+    const { user, profile } = useUser();
+
     const rolePermissions = React.useMemo(
         () =>
             ({
@@ -336,51 +344,75 @@ export function BlockCanvas({
     }
 
     return (
-        <div className="relative min-h-[500px] space-y-4 pl-4">
-            <DndContext
-                sensors={sensors}
-                collisionDetection={closestCenter}
-                onDragStart={handleDragStart}
-                onDragEnd={handleDragEnd}
-            >
-                <SortableContext
-                    items={
-                        enhancedBlocks?.map(
-                            (block: BlockWithRequirements) => block.id,
-                        ) || []
-                    }
-                    strategy={verticalListSortingStrategy}
-                >
-                    <div className="space-y-4">{memoizedBlocks}</div>
-                </SortableContext>
-            </DndContext>
-            {canPerformAction('addBlock') && (
-                <div className="flex gap-2 mt-4 z-10 relative">
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() =>
-                            handleAddBlock(BlockType.text, {
-                                format: 'markdown',
-                                text: '',
-                            })
-                        }
-                    >
-                        <Type className="h-4 w-4" />
-                    </Button>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() =>
-                            handleAddBlock(BlockType.table, {
-                                requirements: [],
-                            })
-                        }
-                    >
-                        <Table className="h-4 w-4" />
-                    </Button>
+        <div className="relative min-h-[500px] space-y-6">
+            {/* Collaboration Header */}
+            <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                    <h2 className="text-lg font-semibold">Document Editor</h2>
+                    <VersionHistory
+                        blockId={documentId}
+                        canRevert={canPerformAction('editBlock')}
+                    />
                 </div>
-            )}
+                <CollaborationPresence
+                    documentId={documentId}
+                    currentUserId={user?.id || 'anonymous'}
+                    currentUserName={user?.display_name || 'Anonymous User'}
+                    currentUserAvatar={user?.avatar_url}
+                />
+            </div>
+
+            {/* Main Content Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Canvas Editor */}
+                <div className="lg:col-span-2 space-y-4">
+                    <div className="pl-4">
+                        <DndContext
+                            sensors={sensors}
+                            collisionDetection={closestCenter}
+                            onDragStart={handleDragStart}
+                            onDragEnd={handleDragEnd}
+                        >
+                            <SortableContext
+                                items={
+                                    enhancedBlocks?.map(
+                                        (block: BlockWithRequirements) => block.id,
+                                    ) || []
+                                }
+                                strategy={verticalListSortingStrategy}
+                            >
+                                <div className="space-y-4">{memoizedBlocks}</div>
+                            </SortableContext>
+                        </DndContext>
+                        {canPerformAction('addBlock') && (
+                            <div className="flex gap-2 mt-4 z-10 relative">
+                                <EnhancedBlockPalette
+                                    onAddBlock={handleAddBlock}
+                                    canAddBlock={canPerformAction('addBlock')}
+                                />
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* Right Column - AI Analysis & Suggestions */}
+                <div className="space-y-4">
+                    {/* AI Suggestions Engine */}
+                    <AISuggestionEngine
+                        blocks={enhancedBlocks || []}
+                        documentId={documentId}
+                        realTimeMode={true}
+                        maxSuggestions={3}
+                    />
+
+                    {/* Advanced AI Analysis */}
+                    <AdvancedAIAnalysis
+                        blocks={enhancedBlocks || []}
+                        documentId={documentId}
+                        realTimeAnalysis={true}
+                    />
+                </div>
+            </div>
         </div>
     );
 }
