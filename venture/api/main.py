@@ -6,7 +6,7 @@ Founder-facing REST API for task submission, policy management, and system contr
 import logging
 import uuid
 from contextlib import asynccontextmanager
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
@@ -51,7 +51,7 @@ async def health_check():
         "status": "OK",
         "service": "control-plane-api",
         "version": "0.1.0",
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 
 
@@ -81,7 +81,7 @@ async def create_workflow(objective: str, budget_cents: int = 100000):
         "budget_allocated": budget_cents,
         "budget_spent": 0,
         "status": "PENDING",
-        "created_at": datetime.utcnow().isoformat(),
+        "created_at": datetime.now(timezone.utc).isoformat(),
     }
     workflows[workflow_id] = workflow
 
@@ -111,7 +111,7 @@ async def cancel_workflow(workflow_id: str):
         raise HTTPException(status_code=404, detail="Workflow not found")
 
     workflows[workflow_id]["status"] = "CANCELLED"
-    workflows[workflow_id]["updated_at"] = datetime.utcnow().isoformat()
+    workflows[workflow_id]["updated_at"] = datetime.now(timezone.utc).isoformat()
 
     logger.info(f"Cancelled workflow {workflow_id}")
 
@@ -129,7 +129,7 @@ async def freeze_system(reason: str = "founder-initiated"):
     event = {
         "event_type": "control.freeze.activated.v1",
         "reason": reason,
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 
     for conn in active_connections:
@@ -148,7 +148,7 @@ async def unfreeze_system():
 
     event = {
         "event_type": "control.unfreeze.activated.v1",
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 
     for conn in active_connections:
@@ -193,7 +193,7 @@ async def publish_policy(version: str, rules: list[dict], tool_allowlists: dict 
         "version": version,
         "rules": rules,
         "tool_allowlists": tool_allowlists or {},
-        "created_at": datetime.utcnow().isoformat(),
+        "created_at": datetime.now(timezone.utc).isoformat(),
     }
 
     logger.info(f"Published policy {version}: {policy_id}")
