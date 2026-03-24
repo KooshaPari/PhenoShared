@@ -1,8 +1,5 @@
 """Tests for venture.ledger.schema module."""
 
-import pytest
-from datetime import datetime
-from uuid import uuid4
 
 from venture.ledger.schema import (
     Event,
