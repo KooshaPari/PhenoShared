@@ -1,7 +1,7 @@
 """Inventory management tools for 4SGM MCP server."""
 
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 
 from ..models import InventoryResponse, UpdateInventoryResponse
 from ..exceptions import (
@@ -91,7 +91,7 @@ def register_inventory_tools(mcp, inventory_repo: InventoryRepository):
                 product_id=inventory.product_id,
                 quantity_updated=quantity,
                 new_total=inventory.in_stock,  # BaseInventory.in_stock maps from quantity
-                timestamp=datetime.utcnow(),
+                timestamp=datetime.now(timezone.utc),
             )
             return response.model_dump()
 

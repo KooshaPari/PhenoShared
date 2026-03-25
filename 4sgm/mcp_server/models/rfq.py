@@ -1,7 +1,7 @@
 """RFQ (Request for Quote) Pydantic models for 4SGM MCP Server."""
 
 from pydantic import BaseModel, Field, field_validator, ConfigDict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional, List
 
 
@@ -58,7 +58,7 @@ class CreateRFQResponse(BaseModel):
     total_quantity: int = Field(..., ge=1, description="Total quantity requested")
     status: str = Field(default="pending", description="RFQ status")
     created_at: datetime = Field(default_factory=datetime.utcnow)
-    valid_until: datetime = Field(default_factory=lambda: datetime.utcnow() + timedelta(days=30))
+    valid_until: datetime = Field(default_factory=lambda: datetime.now(timezone.utc) + timedelta(days=30))
     reference_number: str = Field(..., description="Customer reference number")
 
     model_config = ConfigDict(

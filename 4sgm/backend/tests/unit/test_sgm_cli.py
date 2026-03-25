@@ -4,6 +4,7 @@ import pytest
 from typer.testing import CliRunner
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 # Add the project root to sys.path
 project_root = Path(__file__).parent.parent.parent.parent
@@ -33,6 +34,17 @@ class TestMCPCommand:
         """Test mcp command has default port."""
         result = runner.invoke(app, ["mcp", "--help"])
         assert "3000" in result.stdout or "port" in result.stdout.lower()
+
+    def test_mcp_command_uses_repo_package_module_path(self):
+        """Test mcp command targets the packaged MCP module path."""
+        with patch("sgm_cli.subprocess.run") as mock_run:
+            mock_run.return_value.returncode = 0
+            result = runner.invoke(app, ["mcp", "--port", "3100"])
+        assert result.exit_code == 0
+        mock_run.assert_called_once_with(
+            [sys.executable, "-m", "fastmcp", "run", "4sgm.mcp_server.server:mcp"],
+            check=True,
+        )
 
 
 class TestAPICommand:
@@ -69,6 +81,26 @@ class TestAPICommand:
         result = runner.invoke(app, ["api", "--help"])
         assert "8000" in result.stdout or "port" in result.stdout.lower()
 
+    def test_api_command_uses_repo_package_module_path(self):
+        """Test api command targets the packaged FastAPI module path."""
+        with patch("sgm_cli.subprocess.run") as mock_run:
+            mock_run.return_value.returncode = 0
+            result = runner.invoke(app, ["api", "--host", "127.0.0.1", "--port", "9000", "--no-reload"])
+        assert result.exit_code == 0
+        mock_run.assert_called_once_with(
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "4sgm.backend.app:app",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "9000",
+            ],
+            check=True,
+        )
+
 
 class TestTestCommand:
     """Tests for test command."""
@@ -77,6 +109,17 @@ class TestTestCommand:
         """Test test command help."""
         result = runner.invoke(app, ["test", "--help"])
         assert result.exit_code == 0
+
+    def test_test_command_uses_repo_relative_test_path(self):
+        """Test test command targets the backend integration test within the repo package."""
+        with patch("sgm_cli.subprocess.run") as mock_run:
+            mock_run.return_value.returncode = 0
+            result = runner.invoke(app, ["test"])
+        assert result.exit_code == 0
+        mock_run.assert_called_once_with(
+            [sys.executable, "4sgm/backend/test_mcp_integration.py"],
+            check=True,
+        )
 
 
 class TestToolsCommand:

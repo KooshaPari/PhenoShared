@@ -3,7 +3,7 @@
 import pytest
 import pytest_asyncio
 from unittest.mock import AsyncMock, patch
-from datetime import datetime
+from datetime import datetime, timezone
 
 from ..repositories.impl.memory import (
     InMemoryProductRepository,
@@ -59,7 +59,7 @@ class TestOrderToolsCoverage:
             cart_id="CART-001",
             user_id="user123",
             status="pending",
-            created_at=datetime.utcnow(),
+            created_at=datetime.now(timezone.utc),
             shipping_address="123 Main St",
             tracking_number="TRK-001",
         )

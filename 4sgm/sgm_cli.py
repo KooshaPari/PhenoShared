@@ -22,7 +22,7 @@ def mcp(
     
     try:
         subprocess.run(
-            [sys.executable, "-m", "fastmcp", "run", "mcp_server.server:mcp"],
+            [sys.executable, "-m", "fastmcp", "run", "4sgm.mcp_server.server:mcp"],
             check=True,
         )
     except KeyboardInterrupt:
@@ -50,7 +50,7 @@ def api(
             sys.executable,
             "-m",
             "uvicorn",
-            "backend.app:app",
+            "4sgm.backend.app:app",
             "--host",
             host,
             "--port",
@@ -75,7 +75,7 @@ def test():
     
     try:
         subprocess.run(
-            [sys.executable, "backend/test_mcp_integration.py"],
+            [sys.executable, "4sgm/backend/test_mcp_integration.py"],
             check=True,
         )
     except KeyboardInterrupt:
@@ -159,4 +159,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
