@@ -21,7 +21,7 @@ jobs:
       - name: Configure runner
         run: |
           cd actions-runner
-          ./config.sh --url https://github.com/KooshaPari/4sgm --token ${{ secrets.GH_RUNNER_TOKEN }} --name "4sgm-runner" --labels "self-hosted"
+          ./config.sh --url https://github.com/kooshapari/4sgm --token ${{ secrets.GH_RUNNER_TOKEN }} --name "4sgm-runner" --labels "self-hosted"
 
       - name: Run runner
         run: |

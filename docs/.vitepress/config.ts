@@ -1,6 +1,12 @@
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
 import { defineConfig } from 'vitepress'
 import { resolveDocsBase } from "../../../docs-hub/.vitepress/base.config"
 
+const docsDir = dirname(fileURLToPath(import.meta.url))
+const phenodocsRoot = resolve(docsDir, '../../../../phenodocs')
+const phenodocsTheme = resolve(phenodocsRoot, '.vitepress/theme/index.ts')
 const docsBase = resolveDocsBase()
 
 // Supported locales: en, zh-CN, zh-TW, fa, fa-Latn
@@ -43,6 +49,18 @@ export default defineConfig({
   base: docsBase,
   locales,
   ignoreDeadLinks: true,
+  vite: {
+    resolve: {
+      alias: {
+        '@phenodocs-theme': phenodocsTheme,
+      },
+    },
+    server: {
+      fs: {
+        allow: [phenodocsRoot],
+      },
+    },
+  },
   themeConfig: {
     nav: [
       { text: 'Guide', link: '/guide/' },
@@ -74,7 +92,7 @@ export default defineConfig({
       }
     ],
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/KooshaPari/4sgm' }
+      { icon: 'github', link: 'https://github.com/kooshapari/4sgm' }
     ]
   }
 })

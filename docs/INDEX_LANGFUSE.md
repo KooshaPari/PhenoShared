@@ -118,13 +118,13 @@ Langfuse Cloud Dashboard
 - **Purpose**: Project-level observability configuration
 - **Contains**: Tracing settings, callbacks, metrics, retention, privacy
 - **When to modify**: Adjust sampling rate, retention policies, privacy settings
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/.langfuse.yaml`
+- **Location**: `$HOME/temp-PRODVERCEL/485/kush/4sgm/.langfuse.yaml`
 
 #### `.env.example` (Backend)
 - **Purpose**: Environment variable template
 - **Contains**: Langfuse credentials and configuration
 - **When to modify**: When deploying (create `.env` from this template)
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/backend/.env.example`
+- **Location**: `$HOME/temp-PRODVERCEL/485/kush/4sgm/4sgm/backend/.env.example`
 
 ### Code Files
 
@@ -135,7 +135,7 @@ Langfuse Cloud Dashboard
   - `is_langfuse_enabled()` - Check if configured
   - `get_langfuse_client()` - Get direct client
 - **Integration**: Automatically attached to DeepAgent
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/backend/agents/callbacks/langfuse.py`
+- **Location**: `$HOME/temp-PRODVERCEL/485/kush/4sgm/4sgm/backend/agents/callbacks/langfuse.py`
 - **Size**: 124 lines
 
 #### `lib/langfuse.ts` (Frontend)
@@ -149,7 +149,7 @@ Langfuse Cloud Dashboard
   - `setupErrorTracking()` - Global handler
   - `setDebugMode()` - Debug mode
 - **Integration**: Optional, add to root layout
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/lib/langfuse.ts`
+- **Location**: `$HOME/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/lib/langfuse.ts`
 - **Size**: 234 lines
 
 ### Utility Scripts
@@ -163,7 +163,7 @@ Langfuse Cloud Dashboard
   4. Callback handler
   5. DeepAgent integration
 - **How to run**: `python scripts/verify_langfuse.py`
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/backend/scripts/verify_langfuse.py`
+- **Location**: `$HOME/temp-PRODVERCEL/485/kush/4sgm/4sgm/backend/scripts/verify_langfuse.py`
 - **Size**: 181 lines
 
 ### Test Files
@@ -176,7 +176,7 @@ Langfuse Cloud Dashboard
   - Client initialization (3 tests)
   - DeepAgent integration (2 tests)
 - **How to run**: `pytest tests/test_langfuse_integration.py -v`
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/backend/tests/test_langfuse_integration.py`
+- **Location**: `$HOME/temp-PRODVERCEL/485/kush/4sgm/4sgm/backend/tests/test_langfuse_integration.py`
 - **Size**: 250 lines
 
 ### Documentation Files

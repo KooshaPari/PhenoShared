@@ -51,14 +51,8 @@ requires = [
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-where = [
-    ".",
-]
-include = [
-    "backend*",
-    "mcp_server*",
-    "cli*",
-]
+where = ["4sgm"]
+include = ["backend*", "mcp_server*"]
 
 [tool.pytest.ini_options]
 testpaths = [
