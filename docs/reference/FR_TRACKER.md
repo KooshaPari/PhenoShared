@@ -1,5 +1,6 @@
-# FR TRACKER
+# Functional Requirements Tracker
 
-| Item | Status | Notes |
-|---|---|---|
-| baseline | in-progress | Scaffolded |
+| FR ID | Description | Status | Test Coverage |
+|-------|-------------|--------|---------------|
+
+Status will be populated as implementation proceeds. See `FUNCTIONAL_REQUIREMENTS.md` for the full FR list.
