@@ -1,12 +1,13 @@
 """Shopping cart management tools for 4SGM MCP server."""
 
 import logging
-from datetime import datetime, timezone
-from typing import Optional
 
 from ..models import (
-    CartResponse, AddToCartResponse, RemoveFromCartResponse,
-    CartTotalResponse, CartValidationResponse,
+    CartResponse,
+    AddToCartResponse,
+    RemoveFromCartResponse,
+    CartTotalResponse,
+    CartValidationResponse,
 )
 from ..exceptions import CartError, CartNotFoundError, CartValidationError
 from ..repositories import CartRepository
@@ -55,7 +56,6 @@ def register_cart_tools(mcp, cart_repo: CartRepository):
         except Exception as e:
             logger.error(f"Error creating cart for user {user_id}: {str(e)}")
             raise CartError(f"Failed to create cart: {str(e)}")
-
 
     @mcp.tool
     async def add_to_cart(cart_id: str, product_id: str, quantity: int) -> dict:
@@ -115,7 +115,6 @@ def register_cart_tools(mcp, cart_repo: CartRepository):
             logger.error(f"Error adding to cart {cart_id}: {str(e)}")
             raise CartError(f"Failed to add to cart: {str(e)}")
 
-
     @mcp.tool
     async def remove_from_cart(cart_id: str, product_id: str) -> dict:
         """Remove item from cart.
@@ -159,7 +158,6 @@ def register_cart_tools(mcp, cart_repo: CartRepository):
         except Exception as e:
             logger.error(f"Error removing from cart {cart_id}: {str(e)}")
             raise CartError(f"Failed to remove from cart: {str(e)}")
-
 
     @mcp.tool
     async def calculate_cart_total(cart_id: str, items: list[dict]) -> dict:
@@ -218,7 +216,6 @@ def register_cart_tools(mcp, cart_repo: CartRepository):
             logger.error(f"Error calculating cart total for {cart_id}: {str(e)}")
             raise CartError(f"Failed to calculate cart total: {str(e)}")
 
-
     @mcp.tool
     async def validate_cart(cart_id: str, items: list[dict]) -> dict:
         """Validate cart contents.
@@ -274,8 +271,6 @@ def register_cart_tools(mcp, cart_repo: CartRepository):
             logger.error(f"Error validating cart {cart_id}: {str(e)}")
             raise CartError(f"Failed to validate cart: {str(e)}")
 
-
     # ============================================================================
     # ORDER TOOLS
     # ============================================================================
-

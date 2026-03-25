@@ -67,12 +67,14 @@ def create_graph() -> StateGraph:
             item_total = unit_price * item.get("quantity", 0)
             total_price += item_total
 
-            quotes.append({
-                "sku": item.get("sku"),
-                "unit_price": unit_price,
-                "quantity": item.get("quantity"),
-                "subtotal": item_total,
-            })
+            quotes.append(
+                {
+                    "sku": item.get("sku"),
+                    "unit_price": unit_price,
+                    "quantity": item.get("quantity"),
+                    "subtotal": item_total,
+                }
+            )
 
         state["quotes"] = quotes
         state["status"] = "quotes_generated"

@@ -10,8 +10,8 @@ Create Date: 2025-11-16 23:31:15.000000
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision = '002'
-down_revision = '001'
+revision = "002"
+down_revision = "001"
 branch_labels = None
 depends_on = None
 
@@ -35,4 +35,3 @@ def upgrade() -> None:
 def downgrade() -> None:
     # Delete sample products
     op.execute("DELETE FROM products WHERE id LIKE 'prod-%'")
-

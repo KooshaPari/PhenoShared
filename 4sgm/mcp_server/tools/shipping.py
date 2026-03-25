@@ -4,9 +4,9 @@ import logging
 from typing import Optional
 
 from ..models.shipping import (
-    ShippingCalculationInput, ShippingCalculationResponse,
-    ShippingMethodResponse, TrackingInput, TrackingResponse,
-    DeliveryEstimateInput, DeliveryEstimateResponse,
+    ShippingCalculationInput,
+    TrackingInput,
+    DeliveryEstimateInput,
 )
 from ..exceptions import ShippingException
 from ..repositories import ShippingRepository
@@ -18,8 +18,12 @@ def register_shipping_tools(mcp, shipping_repo: ShippingRepository):
     """Register shipping tools with the FastMCP instance."""
 
     @mcp.tool
-    async def calculate_shipping(origin: str, destination: str, weight_lbs: float,
-                                dimensions_inches: Optional[tuple[float, float, float]] = None) -> dict:
+    async def calculate_shipping(
+        origin: str,
+        destination: str,
+        weight_lbs: float,
+        dimensions_inches: Optional[tuple[float, float, float]] = None,
+    ) -> dict:
         """Calculate shipping costs and delivery time.
 
         Validates origin, destination, and weight. Returns multiple carrier options
@@ -59,7 +63,6 @@ def register_shipping_tools(mcp, shipping_repo: ShippingRepository):
             logger.error(f"Shipping calculation error: {e}")
             raise ShippingException(str(e))
 
-
     @mcp.tool
     async def get_shipping_methods() -> list[dict]:
         """Get all available shipping methods.
@@ -85,7 +88,6 @@ def register_shipping_tools(mcp, shipping_repo: ShippingRepository):
         except Exception as e:
             logger.error(f"Shipping methods retrieval error: {e}")
             raise ShippingException(str(e))
-
 
     @mcp.tool
     async def track_shipment(tracking_number: str) -> dict:
@@ -119,9 +121,10 @@ def register_shipping_tools(mcp, shipping_repo: ShippingRepository):
             logger.error(f"Shipment tracking error: {e}")
             raise ShippingException(str(e))
 
-
     @mcp.tool
-    async def estimate_delivery(destination: str, shipping_method: str, quantity: int = 1) -> dict:
+    async def estimate_delivery(
+        destination: str, shipping_method: str, quantity: int = 1
+    ) -> dict:
         """Estimate delivery date based on destination and shipping method.
 
         Returns estimated delivery date and guarantee information
@@ -158,9 +161,6 @@ def register_shipping_tools(mcp, shipping_repo: ShippingRepository):
             logger.error(f"Delivery estimation error: {e}")
             raise ShippingException(str(e))
 
-
     # ============================================================================
     # PRICING TOOLS (Agent 7)
     # ============================================================================
-
-

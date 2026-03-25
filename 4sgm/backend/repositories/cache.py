@@ -24,7 +24,8 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
-T = TypeVar('T')
+T = TypeVar("T")
+
 
 class MultiLevelCache(Generic[T]):
     """Multi-level cache implementation: Memory -> Disk -> Network."""
@@ -35,7 +36,7 @@ class MultiLevelCache(Generic[T]):
         memory_ttl: Optional[int] = None,
         memory_maxsize: int = 100,
         disk_ttl: Optional[int] = None,
-        disk_dir: Optional[str] = None
+        disk_dir: Optional[str] = None,
     ):
         """Initialize cache levels."""
         self.namespace = namespace
@@ -60,9 +61,7 @@ class MultiLevelCache(Generic[T]):
             logger.warning("diskcache not installed, disk caching disabled")
 
     async def get_or_fetch(
-        self,
-        key: str,
-        fetch_func: Callable[[], Coroutine[Any, Any, Optional[T]]]
+        self, key: str, fetch_func: Callable[[], Coroutine[Any, Any, Optional[T]]]
     ) -> Optional[T]:
         """Get from cache or fetch and store.
 
@@ -121,6 +120,7 @@ class MultiLevelCache(Generic[T]):
             self.disk_cache.clear()
         logger.debug(f"Cache cleared: {self.namespace}")
 
+
 class CachedRepositoryWrapper:
     """Wrapper that adds caching to any repository implementation."""
 
@@ -130,14 +130,26 @@ class CachedRepositoryWrapper:
 
         # Proxied methods that should be cached
         self._cached_methods = {
-            'get', 'get_by_sku', 'get_by_email', 'get_by_customer',
-            'list', 'get_all', 'search', 'list_by_category'
+            "get",
+            "get_by_sku",
+            "get_by_email",
+            "get_by_customer",
+            "list",
+            "get_all",
+            "search",
+            "list_by_category",
         }
 
         # Methods that should invalidate cache
         self._invalidating_methods = {
-            'update', 'delete', 'create', 'update_inventory',
-            'add_item', 'remove_item', 'update_item', 'clear'
+            "update",
+            "delete",
+            "create",
+            "update_inventory",
+            "add_item",
+            "remove_item",
+            "update_item",
+            "clear",
         }
 
     def __getattr__(self, name: str) -> Any:
@@ -157,6 +169,7 @@ class CachedRepositoryWrapper:
 
     def _wrap_cached(self, name: str, func: Callable) -> Callable:
         """Wrap a method with caching logic."""
+
         @functools.wraps(func)
         async def wrapper(*args, **kwargs):
             # Create a unique key for the call
@@ -171,14 +184,13 @@ class CachedRepositoryWrapper:
                 f"{json.dumps(kwargs, sort_keys=True, default=str)}"
             )
 
-            return await self._cache.get_or_fetch(
-                cache_key,
-                lambda: func(*args, **kwargs)
-            )
+            return await self._cache.get_or_fetch(cache_key, lambda: func(*args, **kwargs))
+
         return wrapper
 
     def _wrap_invalidating(self, name: str, func: Callable) -> Callable:
         """Wrap a method that should invalidate cache."""
+
         @functools.wraps(func)
         async def wrapper(*args, **kwargs):
             result = await func(*args, **kwargs)
@@ -188,4 +200,5 @@ class CachedRepositoryWrapper:
             self._cache.clear()
 
             return result
+
         return wrapper

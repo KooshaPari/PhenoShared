@@ -46,14 +46,12 @@ class TestDatabaseConfiguration:
     def test_init_db_creates_tables(self):
         """Test init_db creates all tables."""
         # Create in-memory test engine
-        test_engine = create_engine(
-            "sqlite:///:memory:",
-            connect_args={"check_same_thread": False}
-        )
+        test_engine = create_engine("sqlite:///:memory:", connect_args={"check_same_thread": False})
 
         # Patch the engine
         with patch("database.engine", test_engine):
             from database import init_db
+
             init_db()
 
             # Verify tables were created
@@ -66,10 +64,7 @@ class TestDatabaseConfiguration:
 
     def test_init_db_idempotent(self):
         """Test init_db can be called multiple times safely."""
-        test_engine = create_engine(
-            "sqlite:///:memory:",
-            connect_args={"check_same_thread": False}
-        )
+        test_engine = create_engine("sqlite:///:memory:", connect_args={"check_same_thread": False})
 
         with patch("database.engine", test_engine):
             from database import init_db
@@ -103,9 +98,11 @@ class TestDatabaseURL:
             import importlib
 
             import database
+
             importlib.reload(database)
 
             from database import DATABASE_URL
+
             # Should use default if SUPABASE_DB_URL not set
             assert DATABASE_URL is not None
 
@@ -116,9 +113,11 @@ class TestDatabaseURL:
         import importlib
 
         import database
+
         importlib.reload(database)
 
         from database import DATABASE_URL
+
         assert "testdb" in DATABASE_URL
 
 
@@ -137,9 +136,11 @@ class TestDatabaseEngine:
             import importlib
 
             import database
+
             importlib.reload(database)
 
             from database import engine
+
             # Engine should be created with echo setting
             assert engine is not None
 
@@ -193,6 +194,7 @@ def _database_reachable():
     """Check if database is reachable."""
     try:
         from database import engine
+
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
         return True

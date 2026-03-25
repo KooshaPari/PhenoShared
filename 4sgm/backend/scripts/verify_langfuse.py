@@ -8,10 +8,7 @@ import sys
 from datetime import datetime
 
 # Setup logging
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
-)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
 
@@ -66,20 +63,14 @@ async def verify_langfuse():
         trace = client.trace(
             name="verification-test",
             user_id="test-user",
-            metadata={
-                "test": True,
-                "timestamp": datetime.now().isoformat(),
-                "version": "1.0"
-            }
+            metadata={"test": True, "timestamp": datetime.now().isoformat(), "version": "1.0"},
         )
         trace_id = trace.id
         logger.info(f"  ✓ Created trace: {trace_id}")
 
         # Add a span to the trace
         span = trace.span(
-            name="test-span",
-            input={"query": "verification test"},
-            metadata={"span_type": "test"}
+            name="test-span", input={"query": "verification test"}, metadata={"span_type": "test"}
         )
         logger.info(f"  ✓ Created span: {span.id}")
 

@@ -64,12 +64,14 @@ def pricing_repo():
 @pytest_asyncio.fixture
 async def sample_product(product_repo):
     """Create sample product."""
-    return await product_repo.create({
-        "sku": "TEST-ERROR-001",
-        "name": "Error Test Product",
-        "price": 99.99,
-        "quantity_on_hand": 50,
-    })
+    return await product_repo.create(
+        {
+            "sku": "TEST-ERROR-001",
+            "name": "Error Test Product",
+            "price": 99.99,
+            "quantity_on_hand": 50,
+        }
+    )
 
 
 @pytest.mark.asyncio
@@ -106,9 +108,7 @@ async def test_cart_add_nonexistent_product_error(cart_repo):
 
 
 @pytest.mark.asyncio
-async def test_insufficient_inventory_error_recovery(
-    inventory_repo, sample_product
-):
+async def test_insufficient_inventory_error_recovery(inventory_repo, sample_product):
     """Test recovery when inventory is insufficient."""
 
     # Get current inventory
@@ -130,9 +130,7 @@ async def test_insufficient_inventory_error_recovery(
 
 
 @pytest.mark.asyncio
-async def test_cart_state_after_failed_add(
-    cart_repo, sample_product
-):
+async def test_cart_state_after_failed_add(cart_repo, sample_product):
     """Test that cart state is consistent after failed add operation."""
 
     cart = await cart_repo.create({"user_id": "consistency-tester"})
@@ -169,13 +167,15 @@ async def test_order_creation_with_empty_cart(order_repo):
 
     # Try to create order with empty items
     try:
-        await order_repo.create({
-            "user_id": "empty-cart-user",
-            "items": [],
-            "total": 0.0,
-            "shipping_address": "123 Main St",
-            "status": "pending",
-        })
+        await order_repo.create(
+            {
+                "user_id": "empty-cart-user",
+                "items": [],
+                "total": 0.0,
+                "shipping_address": "123 Main St",
+                "status": "pending",
+            }
+        )
         # If allowed, order should be marked as invalid or rejected
     except Exception:
         # Expected: can't create order with no items
@@ -183,9 +183,7 @@ async def test_order_creation_with_empty_cart(order_repo):
 
 
 @pytest.mark.asyncio
-async def test_price_consistency_get_vs_search(
-    product_repo, sample_product
-):
+async def test_price_consistency_get_vs_search(product_repo, sample_product):
     """Test that product prices are consistent between get and search."""
 
     # Get price from get_product
@@ -200,9 +198,7 @@ async def test_price_consistency_get_vs_search(
 
 
 @pytest.mark.asyncio
-async def test_inventory_consistency_after_failed_update(
-    inventory_repo, sample_product
-):
+async def test_inventory_consistency_after_failed_update(inventory_repo, sample_product):
     """Test that inventory is consistent after failed update."""
 
     # Get initial inventory
@@ -221,9 +217,7 @@ async def test_inventory_consistency_after_failed_update(
 
 
 @pytest.mark.asyncio
-async def test_concurrent_cart_modifications_consistency(
-    cart_repo, sample_product
-):
+async def test_concurrent_cart_modifications_consistency(cart_repo, sample_product):
     """Test cart consistency with rapid modifications."""
 
     cart = await cart_repo.create({"user_id": "rapid-modifier"})
@@ -249,9 +243,7 @@ async def test_concurrent_cart_modifications_consistency(
 
 
 @pytest.mark.asyncio
-async def test_invalid_quantity_handling(
-    cart_repo, sample_product
-):
+async def test_invalid_quantity_handling(cart_repo, sample_product):
     """Test error handling for invalid quantities."""
 
     cart = await cart_repo.create({"user_id": "quantity-tester"})
@@ -282,9 +274,7 @@ async def test_invalid_quantity_handling(
 
 
 @pytest.mark.asyncio
-async def test_invalid_price_handling(
-    cart_repo, sample_product
-):
+async def test_invalid_price_handling(cart_repo, sample_product):
     """Test error handling for invalid prices."""
 
     cart = await cart_repo.create({"user_id": "price-tester"})
@@ -315,9 +305,7 @@ async def test_invalid_price_handling(
 
 
 @pytest.mark.asyncio
-async def test_order_total_validation(
-    cart_repo, order_repo, sample_product
-):
+async def test_order_total_validation(cart_repo, order_repo, sample_product):
     """Test that order total is validated against items."""
 
     cart = await cart_repo.create({"user_id": "order-validator"})
@@ -332,13 +320,15 @@ async def test_order_total_validation(
     correct_total = 2 * sample_product["price"]
 
     # Create order with correct total
-    order = await order_repo.create({
-        "user_id": "order-validator",
-        "items": cart["items"],
-        "total": correct_total,
-        "shipping_address": "123 Test St",
-        "status": "pending",
-    })
+    order = await order_repo.create(
+        {
+            "user_id": "order-validator",
+            "items": cart["items"],
+            "total": correct_total,
+            "shipping_address": "123 Test St",
+            "status": "pending",
+        }
+    )
 
     assert order["total"] == pytest.approx(correct_total, rel=0.01)
 
@@ -351,13 +341,15 @@ async def test_invalid_shipping_address_handling(order_repo):
 
     # Test empty address
     try:
-        await order_repo.create({
-            "user_id": "bad-address",
-            "items": items,
-            "total": 99.99,
-            "shipping_address": "",
-            "status": "pending",
-        })
+        await order_repo.create(
+            {
+                "user_id": "bad-address",
+                "items": items,
+                "total": 99.99,
+                "shipping_address": "",
+                "status": "pending",
+            }
+        )
         # Might be rejected or created anyway
     except Exception:
         pass
@@ -409,9 +401,7 @@ async def test_coupon_validation_before_application(pricing_repo):
 
 
 @pytest.mark.asyncio
-async def test_transaction_rollback_on_order_failure(
-    cart_repo, order_repo, sample_product
-):
+async def test_transaction_rollback_on_order_failure(cart_repo, order_repo, sample_product):
     """Test that failed order doesn't modify cart or inventory."""
 
     cart = await cart_repo.create({"user_id": "rollback-tester"})
@@ -428,13 +418,15 @@ async def test_transaction_rollback_on_order_failure(
 
     # Try to create order with invalid data
     try:
-        await order_repo.create({
-            "user_id": "rollback-tester",
-            "items": cart["items"],
-            "total": -100,  # Invalid: negative total
-            "shipping_address": "123 Main",
-            "status": "pending",
-        })
+        await order_repo.create(
+            {
+                "user_id": "rollback-tester",
+                "items": cart["items"],
+                "total": -100,  # Invalid: negative total
+                "shipping_address": "123 Main",
+                "status": "pending",
+            }
+        )
     except Exception:
         pass
 
@@ -445,9 +437,7 @@ async def test_transaction_rollback_on_order_failure(
 
 
 @pytest.mark.asyncio
-async def test_duplicate_add_idempotency(
-    cart_repo, sample_product
-):
+async def test_duplicate_add_idempotency(cart_repo, sample_product):
     """Test that adding same item twice handles correctly."""
 
     cart = await cart_repo.create({"user_id": "idempotent-tester"})

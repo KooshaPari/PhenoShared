@@ -19,7 +19,7 @@ def mcp(
     typer.echo("[bold blue]🚀 Starting MCP Server...[/bold blue]")
     typer.echo(f"  Port: {port}")
     typer.echo("  Tools: 25+\n")
-    
+
     try:
         subprocess.run(
             [sys.executable, "-m", "fastmcp", "run", "mcp_server.server:mcp"],
@@ -37,14 +37,16 @@ def mcp(
 def api(
     host: str = typer.Option("0.0.0.0", "--host", "-h", help="API host"),
     port: int = typer.Option(8000, "--port", "-p", help="API port"),
-    reload: bool = typer.Option(True, "--reload/--no-reload", help="Enable auto-reload"),
+    reload: bool = typer.Option(
+        True, "--reload/--no-reload", help="Enable auto-reload"
+    ),
 ):
     """Start FastAPI server."""
     typer.echo("[bold blue]🚀 Starting FastAPI Server...[/bold blue]")
     typer.echo(f"  Host: {host}")
     typer.echo(f"  Port: {port}")
     typer.echo(f"  Docs: http://localhost:{port}/docs\n")
-    
+
     try:
         cmd = [
             sys.executable,
@@ -58,7 +60,7 @@ def api(
         ]
         if reload:
             cmd.append("--reload")
-        
+
         subprocess.run(cmd, check=True)
     except KeyboardInterrupt:
         typer.echo("\n[yellow]⊘ Interrupted[/yellow]")
@@ -72,7 +74,7 @@ def api(
 def test():
     """Run integration tests."""
     typer.echo("[bold blue]🧪 Running Tests...[/bold blue]\n")
-    
+
     try:
         subprocess.run(
             [sys.executable, "backend/test_mcp_integration.py"],
@@ -90,7 +92,7 @@ def test():
 def tools():
     """List available MCP tools."""
     typer.echo("[bold blue]🛠️  Available MCP Tools (25+):[/bold blue]\n")
-    
+
     tools_dict = {
         "Product": [
             "get_product",
@@ -131,7 +133,7 @@ def tools():
             "accept_rfq",
         ],
     }
-    
+
     for category, tool_list in tools_dict.items():
         typer.echo(f"[bold]{category}:[/bold]")
         for tool in tool_list:
@@ -159,4 +161,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

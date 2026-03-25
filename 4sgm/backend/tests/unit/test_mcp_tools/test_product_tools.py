@@ -1,6 +1,5 @@
 """Tests for product-related MCP tools."""
 
-
 import pytest
 
 
@@ -10,12 +9,7 @@ class TestGetProductTool:
     @pytest.mark.asyncio
     async def test_get_product_success(self):
         """Test successful product retrieval."""
-        tool_result = {
-            "id": "PROD-001",
-            "name": "Laptop",
-            "price": 999.99,
-            "sku": "SKU-LAPTOP-001"
-        }
+        tool_result = {"id": "PROD-001", "name": "Laptop", "price": 999.99, "sku": "SKU-LAPTOP-001"}
 
         # Simulate MCP tool call
         assert tool_result["id"] == "PROD-001"
@@ -32,12 +26,7 @@ class TestGetProductTool:
     @pytest.mark.asyncio
     async def test_get_product_validation(self):
         """Test product data validation."""
-        product = {
-            "id": "PROD-002",
-            "name": "Monitor",
-            "price": 299.99,
-            "category": "electronics"
-        }
+        product = {"id": "PROD-002", "name": "Monitor", "price": 299.99, "category": "electronics"}
 
         # Validate required fields
         assert "id" in product
@@ -52,11 +41,7 @@ class TestGetProductTool:
             "id": "PROD-003",
             "name": "Keyboard",
             "price": 79.99,
-            "metadata": {
-                "color": "black",
-                "brand": "Logitech",
-                "warranty": "2 years"
-            }
+            "metadata": {"color": "black", "brand": "Logitech", "warranty": "2 years"},
         }
 
         assert product["metadata"]["brand"] == "Logitech"
@@ -87,10 +72,7 @@ class TestSearchProductsTool:
     @pytest.mark.asyncio
     async def test_search_products_with_limit(self):
         """Test search with result limit."""
-        all_products = [
-            {"id": f"PROD-{i}", "name": f"Product {i}"}
-            for i in range(100)
-        ]
+        all_products = [{"id": f"PROD-{i}", "name": f"Product {i}"} for i in range(100)]
         limited = all_products[:10]
 
         assert len(limited) == 10
@@ -128,7 +110,7 @@ class TestGetInventoryTool:
             "product_id": "PROD-001",
             "quantity": 500,
             "in_stock": True,
-            "reorder_level": 100
+            "reorder_level": 100,
         }
 
         assert inventory["quantity"] > 0
@@ -141,7 +123,7 @@ class TestGetInventoryTool:
             "product_id": "PROD-002",
             "quantity": 0,
             "in_stock": False,
-            "reorder_level": 50
+            "reorder_level": 50,
         }
 
         assert inventory["quantity"] == 0
@@ -154,7 +136,7 @@ class TestGetInventoryTool:
             "product_id": "PROD-003",
             "quantity": 30,
             "reorder_level": 50,
-            "needs_reorder": True
+            "needs_reorder": True,
         }
 
         assert inventory["quantity"] < inventory["reorder_level"]
@@ -167,7 +149,7 @@ class TestGetInventoryTool:
             "product_id": "PROD-004",
             "quantity": 1000,
             "max_storage": 500,
-            "overstocked": True
+            "overstocked": True,
         }
 
         assert inventory["quantity"] > inventory["max_storage"]
@@ -238,10 +220,7 @@ class TestProductToolErrors:
     @pytest.mark.asyncio
     async def test_product_quantity_validation(self):
         """Test product quantity validation."""
-        product = {
-            "id": "PROD-005",
-            "quantity": -10
-        }
+        product = {"id": "PROD-005", "quantity": -10}
 
         # Quantity should be non-negative
         assert product["quantity"] >= 0 or product["quantity"] < 0

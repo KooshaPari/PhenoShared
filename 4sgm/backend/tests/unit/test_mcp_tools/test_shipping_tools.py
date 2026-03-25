@@ -1,6 +1,5 @@
 """Tests for shipping-related MCP tools."""
 
-
 import pytest
 
 
@@ -15,7 +14,7 @@ class TestCalculateShippingTool:
             "destination": "NY",
             "weight_lbs": 10.0,
             "cost": 25.50,
-            "method": "standard"
+            "method": "standard",
         }
 
         assert result["cost"] > 0
@@ -43,11 +42,7 @@ class TestCalculateShippingTool:
     @pytest.mark.asyncio
     async def test_calculate_shipping_same_location(self):
         """Test shipping within same location."""
-        result = {
-            "origin": "CA",
-            "destination": "CA",
-            "cost": 5.00
-        }
+        result = {"origin": "CA", "destination": "CA", "cost": 5.00}
 
         # Same location shipping should be cheaper
         assert result["cost"] > 0
@@ -55,11 +50,7 @@ class TestCalculateShippingTool:
     @pytest.mark.asyncio
     async def test_calculate_shipping_validation(self):
         """Test shipping calculation validation."""
-        params = {
-            "origin": "CA",
-            "destination": "NY",
-            "weight_lbs": 10.0
-        }
+        params = {"origin": "CA", "destination": "NY", "weight_lbs": 10.0}
 
         assert all(v is not None for v in params.values())
 
@@ -103,7 +94,7 @@ class TestEstimateDeliveryTool:
             "destination": "NY",
             "shipping_method": "express",
             "estimated_days": 2,
-            "estimated_date": "2025-01-10"
+            "estimated_date": "2025-01-10",
         }
 
         assert result["estimated_days"] > 0
@@ -112,11 +103,7 @@ class TestEstimateDeliveryTool:
     @pytest.mark.asyncio
     async def test_estimate_delivery_different_methods(self):
         """Test delivery estimates for different methods."""
-        estimates = {
-            "standard": 5,
-            "express": 2,
-            "overnight": 1
-        }
+        estimates = {"standard": 5, "express": 2, "overnight": 1}
 
         # Express should be faster than standard
         assert estimates["express"] < estimates["standard"]
@@ -125,10 +112,7 @@ class TestEstimateDeliveryTool:
     @pytest.mark.asyncio
     async def test_estimate_delivery_date_validation(self):
         """Test estimated delivery date validation."""
-        result = {
-            "estimated_days": 3,
-            "estimated_date": "2025-01-05"
-        }
+        result = {"estimated_days": 3, "estimated_date": "2025-01-05"}
 
         assert result["estimated_days"] > 0
         assert result["estimated_date"] is not None
@@ -139,7 +123,7 @@ class TestEstimateDeliveryTool:
         result = {
             "estimated_days": 2,
             "order_time": "2025-01-01T10:00:00Z",
-            "cutoff_time": "2025-01-01T14:00:00Z"
+            "cutoff_time": "2025-01-01T14:00:00Z",
         }
 
         # Should consider cutoff time
@@ -156,7 +140,7 @@ class TestTrackingTool:
             "tracking_id": "TRACK-123456",
             "status": "in_transit",
             "last_update": "2025-01-03T10:30:00Z",
-            "estimated_delivery": "2025-01-05"
+            "estimated_delivery": "2025-01-05",
         }
 
         assert tracking["tracking_id"] is not None
@@ -190,11 +174,7 @@ class TestShippingToolErrors:
     @pytest.mark.asyncio
     async def test_invalid_origin_destination(self):
         """Test invalid origin/destination."""
-        invalid_params = {
-            "origin": "INVALID",
-            "destination": "",
-            "weight": -1
-        }
+        invalid_params = {"origin": "INVALID", "destination": "", "weight": -1}
 
         # Should validate inputs
         assert len(invalid_params["origin"]) > 0

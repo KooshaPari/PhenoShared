@@ -18,11 +18,15 @@ class BulkPricingResponse(BaseModel):
     product_id: str
     quantity: int = Field(..., gt=0, description="Requested quantity")
     base_price: float = Field(..., ge=0, description="Base unit price")
-    discount_rate: float = Field(..., ge=0, le=1, description="Applied discount rate (0.0-1.0)")
+    discount_rate: float = Field(
+        ..., ge=0, le=1, description="Applied discount rate (0.0-1.0)"
+    )
     unit_price: float = Field(..., ge=0, description="Final unit price after discount")
     total: float = Field(..., ge=0, description="Total price (unit_price * quantity)")
     savings: float = Field(..., ge=0, description="Total savings amount")
-    tier_name: Optional[str] = Field(None, description="Pricing tier name (e.g., 'Bulk')")
+    tier_name: Optional[str] = Field(
+        None, description="Pricing tier name (e.g., 'Bulk')"
+    )
 
     model_config = ConfigDict(
         json_schema_extra={
@@ -43,9 +47,13 @@ class BulkPricingResponse(BaseModel):
 class CouponInput(BaseModel):
     """Coupon validation and application request."""
 
-    coupon_code: str = Field(..., min_length=1, max_length=50, description="Coupon code")
+    coupon_code: str = Field(
+        ..., min_length=1, max_length=50, description="Coupon code"
+    )
     cart_total: float = Field(..., ge=0, description="Current cart total in USD")
-    customer_id: Optional[str] = Field(None, description="Customer ID for personalized coupons")
+    customer_id: Optional[str] = Field(
+        None, description="Customer ID for personalized coupons"
+    )
 
 
 class CouponResponse(BaseModel):
@@ -53,10 +61,16 @@ class CouponResponse(BaseModel):
 
     coupon_code: str
     valid: bool = Field(..., description="Whether coupon is valid")
-    discount_rate: float = Field(default=0.0, ge=0, le=1, description="Discount rate (0.0-1.0)")
-    discount_amount: float = Field(default=0.0, ge=0, description="Discount amount in USD")
+    discount_rate: float = Field(
+        default=0.0, ge=0, le=1, description="Discount rate (0.0-1.0)"
+    )
+    discount_amount: float = Field(
+        default=0.0, ge=0, description="Discount amount in USD"
+    )
     new_total: float = Field(..., ge=0, description="New cart total after discount")
-    error_message: Optional[str] = Field(None, description="Error message if coupon is invalid")
+    error_message: Optional[str] = Field(
+        None, description="Error message if coupon is invalid"
+    )
     expires_at: Optional[datetime] = Field(None, description="Coupon expiration date")
 
     model_config = ConfigDict(
@@ -79,11 +93,17 @@ class PromotionResponse(BaseModel):
 
     code: str = Field(..., description="Promotion code")
     description: str = Field(..., description="Promotion description")
-    discount_rate: Optional[float] = Field(None, ge=0, le=1, description="Discount rate if applicable")
-    min_order_value: float = Field(default=0.0, ge=0, description="Minimum order value to qualify")
+    discount_rate: Optional[float] = Field(
+        None, ge=0, le=1, description="Discount rate if applicable"
+    )
+    min_order_value: float = Field(
+        default=0.0, ge=0, description="Minimum order value to qualify"
+    )
     valid_from: Optional[datetime] = Field(None, description="Promotion start date")
     valid_until: Optional[datetime] = Field(None, description="Promotion end date")
-    category: Optional[str] = Field(None, description="Applicable category (e.g., 'bulk', 'seasonal')")
+    category: Optional[str] = Field(
+        None, description="Applicable category (e.g., 'bulk', 'seasonal')"
+    )
 
     model_config = ConfigDict(
         json_schema_extra={
@@ -116,7 +136,9 @@ class SavingsCalculationResponse(BaseModel):
     quantity: int = Field(..., ge=1, description="Quantity")
     per_unit_savings: float = Field(..., ge=0, description="Savings per unit")
     total_savings: float = Field(..., ge=0, description="Total savings for all units")
-    final_unit_price: float = Field(..., ge=0, description="Final unit price after discount")
+    final_unit_price: float = Field(
+        ..., ge=0, description="Final unit price after discount"
+    )
     final_total: float = Field(..., ge=0, description="Final total price")
 
     model_config = ConfigDict(

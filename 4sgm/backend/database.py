@@ -9,7 +9,7 @@ from sqlalchemy.pool import NullPool
 # Get database URL from environment
 DATABASE_URL = os.getenv(
     "SUPABASE_DB_URL",
-    "postgresql://postgres:ASD3on54_Pax90@db.xerrnwvpdkywwugdtlma.supabase.co:5432/postgres"
+    "postgresql://postgres:ASD3on54_Pax90@db.xerrnwvpdkywwugdtlma.supabase.co:5432/postgres",
 )
 
 # Create engine
@@ -35,5 +35,5 @@ def get_db() -> Session:
 def init_db():
     """Initialize database (create tables)."""
     from models import Base
-    Base.metadata.create_all(bind=engine, checkfirst=True)
 
+    Base.metadata.create_all(bind=engine, checkfirst=True)

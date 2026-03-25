@@ -36,12 +36,12 @@ async def test_bulk_pricing_workflow(pricing_repo):
 
     # Test different quantity tiers
     test_cases = [
-        (1, 100.0, 0.0),      # No bulk discount
-        (10, 100.0, 0.0),     # Still no discount
-        (20, 95.0, 5.0),      # 5% bulk discount
-        (50, 100.0, 10.0),    # Simulate 10% for 50+
-        (100, 100.0, 10.0),   # 10% discount
-        (500, 100.0, 15.0),   # 15% discount
+        (1, 100.0, 0.0),  # No bulk discount
+        (10, 100.0, 0.0),  # Still no discount
+        (20, 95.0, 5.0),  # 5% bulk discount
+        (50, 100.0, 10.0),  # Simulate 10% for 50+
+        (100, 100.0, 10.0),  # 10% discount
+        (500, 100.0, 15.0),  # 15% discount
         (1000, 100.0, 20.0),  # 20% discount
     ]
 

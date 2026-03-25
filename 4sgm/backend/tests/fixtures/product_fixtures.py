@@ -72,10 +72,8 @@ class ProductFactory:
         products = []
         for i in range(count):
             product_kwargs = kwargs.copy()
-            product_kwargs.setdefault(
-                "sku", f"SKU-{uuid4().hex[:8].upper()}"
-            )
-            product_kwargs.setdefault("name", f"Test Product {i+1}")
+            product_kwargs.setdefault("sku", f"SKU-{uuid4().hex[:8].upper()}")
+            product_kwargs.setdefault("name", f"Test Product {i + 1}")
             products.append(cls.create(**product_kwargs))
         return products
 

@@ -18,6 +18,7 @@ from ..rfq import RFQRepository
 @dataclass
 class _FlatInventory:
     """Inventory view with flat interface field names (in_stock, available, warehouse_locations)."""
+
     product_id: str
     in_stock: int
     reserved: int
@@ -28,52 +29,108 @@ class _FlatInventory:
 # Sample product data
 SAMPLE_PRODUCTS = {
     "LAPTOP-PRO-15": Product(
-        id="1", sku="LAPTOP-PRO-15", name="Laptop Pro 15\"",
+        id="1",
+        sku="LAPTOP-PRO-15",
+        name='Laptop Pro 15"',
         description="High-performance laptop with 16GB RAM and 512GB SSD",
-        price=1299.99, category="electronics", brand="TechPro", in_stock=True,
-        rating=4.5, reviews=128, quantity_on_hand=15
+        price=1299.99,
+        category="electronics",
+        brand="TechPro",
+        in_stock=True,
+        rating=4.5,
+        reviews=128,
+        quantity_on_hand=15,
     ),
     "MOUSE-WIRELESS": Product(
-        id="2", sku="MOUSE-WIRELESS", name="Wireless Mouse",
+        id="2",
+        sku="MOUSE-WIRELESS",
+        name="Wireless Mouse",
         description="Ergonomic wireless mouse with long battery life",
-        price=29.99, category="accessories", brand="PeriphCo", in_stock=True,
-        rating=4.2, reviews=256, quantity_on_hand=100
+        price=29.99,
+        category="accessories",
+        brand="PeriphCo",
+        in_stock=True,
+        rating=4.2,
+        reviews=256,
+        quantity_on_hand=100,
     ),
     "HUB-USB-C": Product(
-        id="3", sku="HUB-USB-C", name="USB-C Hub",
+        id="3",
+        sku="HUB-USB-C",
+        name="USB-C Hub",
         description="Multi-port USB-C hub with HDMI, USB-A, and SD card slots",
-        price=49.99, category="accessories", brand="ConnectPlus", in_stock=True,
-        rating=4.0, reviews=89, quantity_on_hand=45
+        price=49.99,
+        category="accessories",
+        brand="ConnectPlus",
+        in_stock=True,
+        rating=4.0,
+        reviews=89,
+        quantity_on_hand=45,
     ),
     "MONITOR-4K": Product(
-        id="4", sku="MONITOR-4K", name="Monitor 4K",
+        id="4",
+        sku="MONITOR-4K",
+        name="Monitor 4K",
         description="27-inch 4K UHD monitor with HDR support",
-        price=399.99, category="electronics", brand="DisplayMax", in_stock=True,
-        rating=4.7, reviews=312, quantity_on_hand=22
+        price=399.99,
+        category="electronics",
+        brand="DisplayMax",
+        in_stock=True,
+        rating=4.7,
+        reviews=312,
+        quantity_on_hand=22,
     ),
     "KEYBOARD-MECH": Product(
-        id="5", sku="KEYBOARD-MECH", name="Mechanical Keyboard",
+        id="5",
+        sku="KEYBOARD-MECH",
+        name="Mechanical Keyboard",
         description="RGB mechanical gaming keyboard with Cherry MX switches",
-        price=149.99, category="accessories", brand="KeyMaster", in_stock=True,
-        rating=4.6, reviews=445, quantity_on_hand=67
+        price=149.99,
+        category="accessories",
+        brand="KeyMaster",
+        in_stock=True,
+        rating=4.6,
+        reviews=445,
+        quantity_on_hand=67,
     ),
     "WEBCAM-HD": Product(
-        id="6", sku="WEBCAM-HD", name="Webcam HD",
+        id="6",
+        sku="WEBCAM-HD",
+        name="Webcam HD",
         description="1080p HD webcam with built-in microphone",
-        price=79.99, category="electronics", brand="VidPro", in_stock=True,
-        rating=4.1, reviews=178, quantity_on_hand=38
+        price=79.99,
+        category="electronics",
+        brand="VidPro",
+        in_stock=True,
+        rating=4.1,
+        reviews=178,
+        quantity_on_hand=38,
     ),
     "HEADPHONES-PRO": Product(
-        id="7", sku="HEADPHONES-PRO", name="Headphones Pro",
+        id="7",
+        sku="HEADPHONES-PRO",
+        name="Headphones Pro",
         description="Noise-cancelling wireless headphones with 30hr battery",
-        price=199.99, category="audio", brand="SoundMax", in_stock=True,
-        rating=4.8, reviews=523, quantity_on_hand=29
+        price=199.99,
+        category="audio",
+        brand="SoundMax",
+        in_stock=True,
+        rating=4.8,
+        reviews=523,
+        quantity_on_hand=29,
     ),
     "LAMP-LED": Product(
-        id="8", sku="LAMP-LED", name="Desk Lamp LED",
+        id="8",
+        sku="LAMP-LED",
+        name="Desk Lamp LED",
         description="Adjustable LED desk lamp with multiple brightness levels",
-        price=59.99, category="lighting", brand="BrightHome", in_stock=True,
-        rating=4.3, reviews=67, quantity_on_hand=55
+        price=59.99,
+        category="lighting",
+        brand="BrightHome",
+        in_stock=True,
+        rating=4.3,
+        reviews=67,
+        quantity_on_hand=55,
     ),
 }
 
@@ -91,11 +148,16 @@ class InMemoryProductRepository(ProductRepository):
     async def get_by_sku(self, sku: str) -> Optional[Product]:
         return self._by_sku.get(sku.upper())
 
-    async def search(self, query: str, limit: int = 10, category: Optional[str] = None) -> List[Product]:
+    async def search(
+        self, query: str, limit: int = 10, category: Optional[str] = None
+    ) -> List[Product]:
         query_lower = query.lower()
         results = []
         for product in self._products.values():
-            if query_lower in product.name.lower() or query_lower in product.description.lower():
+            if (
+                query_lower in product.name.lower()
+                or query_lower in product.description.lower()
+            ):
                 if category is None or product.category == category:
                     results.append(product)
         return results[:limit]
@@ -143,7 +205,7 @@ class InMemoryProductRepository(ProductRepository):
             "valid": rate > 0,
             "discount_rate": rate,
             "original_price": product.price,
-            "discounted_price": product.price * (1 - rate)
+            "discounted_price": product.price * (1 - rate),
         }
 
 
@@ -190,7 +252,9 @@ class InMemoryInventoryRepository(InventoryRepository):
     async def delete(self, id: str) -> bool:
         return self._inventory.pop(id, None) is not None
 
-    async def update_quantity(self, product_id: str, quantity_change: int, reason: str = "") -> Inventory:
+    async def update_quantity(
+        self, product_id: str, quantity_change: int, reason: str = ""
+    ) -> Inventory:
         inv = self._inventory.get(product_id)
         if inv:
             inv.quantity += quantity_change
@@ -226,7 +290,9 @@ class InMemoryInventoryRepository(InventoryRepository):
             in_stock=inv.quantity,
             reserved=inv.reserved,
             available=inv.quantity - inv.reserved,
-            warehouse_locations=[inv.warehouse_location] if inv.warehouse_location else []
+            warehouse_locations=[inv.warehouse_location]
+            if inv.warehouse_location
+            else [],
         )
 
     async def update_inventory(self, product_id: str, quantity_change: int):
@@ -239,7 +305,9 @@ class InMemoryInventoryRepository(InventoryRepository):
             in_stock=updated.quantity,
             reserved=updated.reserved,
             available=updated.quantity - updated.reserved,
-            warehouse_locations=[updated.warehouse_location] if updated.warehouse_location else []
+            warehouse_locations=[updated.warehouse_location]
+            if updated.warehouse_location
+            else [],
         )
 
 
@@ -247,9 +315,7 @@ class InMemoryPricingRepository(PricingRepository):
     """In-memory pricing repository."""
 
     def __init__(self):
-        self._bulk_tiers = [
-            (1000, 0.20), (500, 0.15), (100, 0.10), (20, 0.05)
-        ]
+        self._bulk_tiers = [(1000, 0.20), (500, 0.15), (100, 0.10), (20, 0.05)]
         self._coupons = {
             "SAVE10": {"rate": 0.10, "min_order": 50},
             "SAVE20": {"rate": 0.20, "min_order": 100},
@@ -295,33 +361,40 @@ class InMemoryPricingRepository(PricingRepository):
             "discount_rate": discount_rate,
             "unit_price": unit_price,
             "total": unit_price * quantity,
-            "quantity": quantity
+            "quantity": quantity,
         }
 
-    async def apply_coupon(self, coupon_code: str, cart_total: float, customer_id: Optional[str] = None) -> dict:
+    async def apply_coupon(
+        self, coupon_code: str, cart_total: float, customer_id: Optional[str] = None
+    ) -> dict:
         coupon = self._coupons.get(coupon_code.upper())
         if not coupon:
             return {"valid": False, "error": "Invalid coupon code"}
         if cart_total < coupon["min_order"]:
-            return {"valid": False, "error": f"Minimum order ${coupon['min_order']} required"}
+            return {
+                "valid": False,
+                "error": f"Minimum order ${coupon['min_order']} required",
+            }
         discount = cart_total * coupon["rate"]
         return {
             "valid": True,
             "discount_rate": coupon["rate"],
             "discount_amount": discount,
-            "final_total": cart_total - discount
+            "final_total": cart_total - discount,
         }
 
     async def get_promotions(self) -> List[dict]:
         return [p for p in self._promotions if p["active"]]
 
-    async def calculate_savings(self, original_price: float, discount_rate: float) -> dict:
+    async def calculate_savings(
+        self, original_price: float, discount_rate: float
+    ) -> dict:
         savings = original_price * discount_rate
         return {
             "original_price": original_price,
             "discount_rate": discount_rate,
             "savings": savings,
-            "final_price": original_price - savings
+            "final_price": original_price - savings,
         }
 
     async def validate_coupon(self, coupon_code: str) -> bool:
@@ -357,7 +430,7 @@ class InMemoryCartRepository(CartRepository):
             id=cart_id,
             customer_id=customer_id,
             items=[],
-            created_at=datetime.now().isoformat()
+            created_at=datetime.now().isoformat(),
         )
         self._carts[cart_id] = cart
         return cart
@@ -374,7 +447,9 @@ class InMemoryCartRepository(CartRepository):
     async def delete(self, id: str) -> bool:
         return self._carts.pop(id, None) is not None
 
-    async def add_item(self, cart_id: str, product_id: str, quantity: int, unit_price: float = 0.0):
+    async def add_item(
+        self, cart_id: str, product_id: str, quantity: int, unit_price: float = 0.0
+    ):
         """Add item to cart. Returns Cart when called from package interface, dict from flat interface."""
         return await self._add_item_internal(cart_id, product_id, quantity)
 
@@ -385,7 +460,9 @@ class InMemoryCartRepository(CartRepository):
             self._update_totals(cart)
         return cart
 
-    async def update_item_quantity(self, cart_id: str, product_id: str, quantity: int) -> Cart:
+    async def update_item_quantity(
+        self, cart_id: str, product_id: str, quantity: int
+    ) -> Cart:
         cart = self._carts.get(cart_id)
         if cart:
             for item in cart.items:
@@ -413,7 +490,7 @@ class InMemoryCartRepository(CartRepository):
             "subtotal": cart.subtotal,
             "tax": cart.tax,
             "shipping": cart.shipping,
-            "total": cart.total
+            "total": cart.total,
         }
 
     async def validate(self, cart_id: str) -> dict:
@@ -432,7 +509,7 @@ class InMemoryCartRepository(CartRepository):
             "user_id": cart.customer_id,
             "created_at": cart.created_at,
             "items": [],
-            "total": cart.total
+            "total": cart.total,
         }
 
     async def get_cart(self, cart_id: str):
@@ -448,14 +525,16 @@ class InMemoryCartRepository(CartRepository):
                     "product_id": item.product_id,
                     "quantity": item.quantity,
                     "unit_price": item.unit_price,
-                    "subtotal": item.subtotal
+                    "subtotal": item.subtotal,
                 }
                 for item in cart.items
             ],
-            "total": cart.total
+            "total": cart.total,
         }
 
-    async def _add_item_internal(self, cart_id: str, product_id: str, quantity: int) -> Cart:
+    async def _add_item_internal(
+        self, cart_id: str, product_id: str, quantity: int
+    ) -> Cart:
         """Internal add_item that returns Cart object."""
         cart = self._carts.get(cart_id)
         if not cart:
@@ -486,7 +565,7 @@ class InMemoryCartRepository(CartRepository):
             name=product.name,
             quantity=quantity,
             unit_price=product.price,
-            subtotal=product.price * quantity
+            subtotal=product.price * quantity,
         )
         cart.items.append(item)
         self._update_totals(cart)
@@ -502,7 +581,7 @@ class InMemoryCartRepository(CartRepository):
                 "product_id": item.product_id,
                 "quantity": item.quantity,
                 "unit_price": item.unit_price,
-                "subtotal": item.subtotal
+                "subtotal": item.subtotal,
             }
             for item in cart.items
         ]
@@ -523,7 +602,9 @@ class InMemoryOrderRepository(OrderRepository):
     async def get(self, order_id: str) -> Optional[Order]:
         return self._orders.get(order_id)
 
-    async def list(self, customer_id: Optional[str] = None, status: Optional[str] = None, **filters) -> List[Order]:
+    async def list(
+        self, customer_id: Optional[str] = None, status: Optional[str] = None, **filters
+    ) -> List[Order]:
         orders = list(self._orders.values())
         if customer_id:
             orders = [o for o in orders if o.customer_id == customer_id]
@@ -531,7 +612,14 @@ class InMemoryOrderRepository(OrderRepository):
             orders = [o for o in orders if o.status == status]
         return orders
 
-    async def create(self, cart_id: str, customer_id: str, shipping_address: dict, billing_address: Optional[dict] = None, **data) -> Order:
+    async def create(
+        self,
+        cart_id: str,
+        customer_id: str,
+        shipping_address: dict,
+        billing_address: Optional[dict] = None,
+        **data,
+    ) -> Order:
         order_id = f"ORD-{uuid.uuid4().hex[:8].upper()}"
         order = Order(
             id=order_id,
@@ -541,7 +629,7 @@ class InMemoryOrderRepository(OrderRepository):
             billing_address=billing_address or shipping_address,
             tracking_number=f"TRK{uuid.uuid4().hex[:10].upper()}",
             created_at=datetime.now().isoformat(),
-            **data
+            **data,
         )
         self._orders[order_id] = order
         return order
@@ -572,9 +660,17 @@ class InMemoryOrderRepository(OrderRepository):
         orders = [o for o in self._orders.values() if o.customer_id == customer_id]
         return orders[:limit]
 
-    async def create_order(self, cart_id: str, user_id: str, shipping_address: str,
-                           items=None, subtotal=None, tax=None,
-                           shipping_cost=None, total=None) -> dict:
+    async def create_order(
+        self,
+        cart_id: str,
+        user_id: str,
+        shipping_address: str,
+        items=None,
+        subtotal=None,
+        tax=None,
+        shipping_cost=None,
+        total=None,
+    ) -> dict:
         """Create order from cart (flat interface compatibility)."""
         order = await self.create(
             cart_id=cart_id,
@@ -589,7 +685,7 @@ class InMemoryOrderRepository(OrderRepository):
             "created_at": order.created_at,
             "shipping_address": shipping_address,
             "tracking_number": order.tracking_number,
-            "items": items or []
+            "items": items or [],
         }
 
     async def get_order(self, order_id: str):
@@ -611,9 +707,24 @@ class InMemoryShippingRepository(ShippingRepository):
 
     def __init__(self):
         self._methods = [
-            {"id": "standard", "name": "Standard Shipping", "price": 9.99, "days": "5-7"},
-            {"id": "express", "name": "Express Shipping", "price": 19.99, "days": "2-3"},
-            {"id": "overnight", "name": "Overnight Shipping", "price": 39.99, "days": "1"},
+            {
+                "id": "standard",
+                "name": "Standard Shipping",
+                "price": 9.99,
+                "days": "5-7",
+            },
+            {
+                "id": "express",
+                "name": "Express Shipping",
+                "price": 19.99,
+                "days": "2-3",
+            },
+            {
+                "id": "overnight",
+                "name": "Overnight Shipping",
+                "price": 39.99,
+                "days": "1",
+            },
         ]
         self._tracking: Dict[str, dict] = {}
 
@@ -635,7 +746,9 @@ class InMemoryShippingRepository(ShippingRepository):
     async def delete(self, id: str) -> bool:
         return True
 
-    async def calculate_shipping(self, origin: str, destination: str, weight_lbs: float) -> dict:
+    async def calculate_shipping(
+        self, origin: str, destination: str, weight_lbs: float
+    ) -> dict:
         base_rates = {"standard": 9.99, "express": 19.99, "overnight": 39.99}
         # Weight surcharge
         weight_surcharge = max(0, (weight_lbs - 5) * 0.50)
@@ -644,10 +757,22 @@ class InMemoryShippingRepository(ShippingRepository):
             "destination": destination,
             "weight_lbs": weight_lbs,
             "options": [
-                {"method": "standard", "price": base_rates["standard"] + weight_surcharge, "days": "5-7"},
-                {"method": "express", "price": base_rates["express"] + weight_surcharge, "days": "2-3"},
-                {"method": "overnight", "price": base_rates["overnight"] + weight_surcharge, "days": "1"},
-            ]
+                {
+                    "method": "standard",
+                    "price": base_rates["standard"] + weight_surcharge,
+                    "days": "5-7",
+                },
+                {
+                    "method": "express",
+                    "price": base_rates["express"] + weight_surcharge,
+                    "days": "2-3",
+                },
+                {
+                    "method": "overnight",
+                    "price": base_rates["overnight"] + weight_surcharge,
+                    "days": "1",
+                },
+            ],
         }
 
     async def get_shipping_methods(self) -> List[dict]:
@@ -663,8 +788,11 @@ class InMemoryShippingRepository(ShippingRepository):
             "location": "Distribution Center",
             "events": [
                 {"date": datetime.now().isoformat(), "status": "Package picked up"},
-                {"date": (datetime.now() - timedelta(hours=12)).isoformat(), "status": "In transit"},
-            ]
+                {
+                    "date": (datetime.now() - timedelta(hours=12)).isoformat(),
+                    "status": "In transit",
+                },
+            ],
         }
 
     async def estimate_delivery(self, destination: str, shipping_method: str) -> dict:
@@ -675,7 +803,7 @@ class InMemoryShippingRepository(ShippingRepository):
             "destination": destination,
             "shipping_method": shipping_method,
             "estimated_delivery": delivery_date.strftime("%Y-%m-%d"),
-            "business_days": days
+            "business_days": days,
         }
 
     async def validate_address(self, address: str) -> bool:
@@ -715,7 +843,7 @@ class InMemoryCustomerRepository(CustomerRepository):
             "user_id": user_id,
             "order_count": len(orders),
             "orders": orders[:limit],
-            "total_spent": sum(o.get("total", 0) for o in orders)
+            "total_spent": sum(o.get("total", 0) for o in orders),
         }
 
     async def get_customer_preferences(self, user_id: str) -> dict:
@@ -724,10 +852,12 @@ class InMemoryCustomerRepository(CustomerRepository):
             "user_id": user_id,
             "preferences": prefs,
             "shipping_preference": prefs.get("shipping", "standard"),
-            "notification_enabled": prefs.get("notifications", True)
+            "notification_enabled": prefs.get("notifications", True),
         }
 
-    async def save_customer_preferences(self, user_id: str, preferences: Dict[str, Any]) -> dict:
+    async def save_customer_preferences(
+        self, user_id: str, preferences: Dict[str, Any]
+    ) -> dict:
         self._preferences[user_id] = preferences
         return {"user_id": user_id, "preferences": preferences, "saved": True}
 
@@ -758,7 +888,7 @@ class InMemoryRFQRepository(RFQRepository):
             "status": "pending",
             "created_at": datetime.now().isoformat(),
             "expires_at": (datetime.now() + timedelta(days=7)).isoformat(),
-            **data
+            **data,
         }
         self._rfqs[rfq_id] = rfq
         return rfq
@@ -771,7 +901,13 @@ class InMemoryRFQRepository(RFQRepository):
     async def delete(self, id: str) -> bool:
         return self._rfqs.pop(id, None) is not None
 
-    async def create_rfq(self, customer_name: str, customer_email: str, items: list, special_requirements: Optional[str] = None) -> dict:
+    async def create_rfq(
+        self,
+        customer_name: str,
+        customer_email: str,
+        items: list,
+        special_requirements: Optional[str] = None,
+    ) -> dict:
         # Calculate estimated quote
         total = sum(item.get("quantity", 1) * 100 for item in items)  # Mock pricing
         discount = 0.15 if total > 1000 else 0.10 if total > 500 else 0.05
@@ -784,7 +920,7 @@ class InMemoryRFQRepository(RFQRepository):
             special_requirements=special_requirements,
             original_total=total,
             discount_rate=discount,
-            quoted_total=quoted_total
+            quoted_total=quoted_total,
         )
         return rfq
 
@@ -796,10 +932,12 @@ class InMemoryRFQRepository(RFQRepository):
             "rfq_id": rfq_id,
             "status": rfq.get("status"),
             "quoted_total": rfq.get("quoted_total"),
-            "expires_at": rfq.get("expires_at")
+            "expires_at": rfq.get("expires_at"),
         }
 
-    async def accept_rfq(self, rfq_id: str, purchase_order_number: Optional[str] = None) -> dict:
+    async def accept_rfq(
+        self, rfq_id: str, purchase_order_number: Optional[str] = None
+    ) -> dict:
         rfq = self._rfqs.get(rfq_id)
         if not rfq:
             return {"error": "RFQ not found"}
@@ -814,11 +952,13 @@ class InMemoryRFQRepository(RFQRepository):
             "status": "accepted",
             "order_id": order_id,
             "purchase_order_number": purchase_order_number,
-            "total": rfq.get("quoted_total")
+            "total": rfq.get("quoted_total"),
         }
 
     async def rfq_exists(self, rfq_id: str) -> bool:
         return rfq_id in self._rfqs
 
     async def get_customer_rfqs(self, customer_email: str) -> List[dict]:
-        return [r for r in self._rfqs.values() if r.get("customer_email") == customer_email]
+        return [
+            r for r in self._rfqs.values() if r.get("customer_email") == customer_email
+        ]

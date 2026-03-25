@@ -1,23 +1,20 @@
 """Additional coverage tests for MCP tools."""
 
 import pytest
-import pytest_asyncio
-from unittest.mock import AsyncMock, patch
-from datetime import datetime, timezone
+from datetime import datetime
 
 from ..repositories.impl.memory import (
     InMemoryProductRepository,
     InMemoryInventoryRepository,
-    InMemoryPricingRepository,
     InMemoryCartRepository,
-    InMemoryOrderRepository,
     InMemoryShippingRepository,
-    InMemoryCustomerRepository,
     InMemoryRFQRepository,
 )
 from ..models import (
-    ProductResponse, InventoryResponse, UpdateInventoryResponse,
-    PricingResponse, DiscountResponse,
+    ProductResponse,
+    InventoryResponse,
+    PricingResponse,
+    DiscountResponse,
     OrderResponse,
 )
 
@@ -187,10 +184,11 @@ class TestExceptionsCoverage:
     def test_exception_imports(self):
         """Test that exceptions can be imported."""
         from ..exceptions import (
-            InventoryError, InventoryNotFoundError,
-            OrderCreationError, InvalidOrderDataError,
-            PricingError, InvalidDiscountCodeError,
+            InventoryError,
+            OrderCreationError,
+            PricingError,
         )
+
         assert InventoryError is not None
         assert OrderCreationError is not None
         assert PricingError is not None

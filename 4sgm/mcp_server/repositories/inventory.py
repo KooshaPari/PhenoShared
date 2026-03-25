@@ -9,6 +9,7 @@ from .base import BaseRepository
 @dataclass
 class Inventory:
     """Inventory data model."""
+
     product_id: str
     sku: str
     quantity: int
@@ -32,7 +33,9 @@ class InventoryRepository(BaseRepository):
         pass
 
     @abstractmethod
-    async def update_quantity(self, product_id: str, quantity_change: int, reason: str = "") -> Inventory:
+    async def update_quantity(
+        self, product_id: str, quantity_change: int, reason: str = ""
+    ) -> Inventory:
         """Update inventory quantity (positive or negative)."""
         pass
 
@@ -60,6 +63,8 @@ class InventoryRepository(BaseRepository):
         """Get inventory with flat interface fields (in_stock, available, warehouse_locations)."""
         return await self.get(product_id)
 
-    async def update_inventory(self, product_id: str, quantity_change: int) -> Optional[Any]:
+    async def update_inventory(
+        self, product_id: str, quantity_change: int
+    ) -> Optional[Any]:
         """Update inventory quantity."""
         return await self.update_quantity(product_id, quantity_change)

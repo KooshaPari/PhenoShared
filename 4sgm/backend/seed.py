@@ -16,7 +16,7 @@ fake = Faker()
 # Database setup
 DATABASE_URL = os.getenv(
     "SUPABASE_DB_URL",
-    "postgresql://postgres:ASD3on54_Pax90@db.xerrnwvpdkywwugdtlma.supabase.co:5432/postgres"
+    "postgresql://postgres:ASD3on54_Pax90@db.xerrnwvpdkywwugdtlma.supabase.co:5432/postgres",
 )
 
 engine = create_engine(DATABASE_URL)
@@ -62,7 +62,7 @@ def seed_products(session, count: int = 1000):
         if len(products) >= batch_size:
             session.add_all(products)
             session.commit()
-            print(f"  ✓ Inserted {len(products)} products ({i+1}/{count})")
+            print(f"  ✓ Inserted {len(products)} products ({i + 1}/{count})")
             products = []
 
     # Insert remaining products
@@ -110,7 +110,7 @@ def seed_chat_sessions(session, count: int = 1000):
         if len(sessions) >= batch_size:
             session.add_all(sessions)
             session.commit()
-            print(f"  ✓ Inserted {len(sessions)} chat sessions ({i+1}/{count})")
+            print(f"  ✓ Inserted {len(sessions)} chat sessions ({i + 1}/{count})")
             sessions = []
 
     # Insert remaining sessions
@@ -156,7 +156,7 @@ def seed_documents(session, count: int = 1000):
         if len(documents) >= batch_size:
             session.add_all(documents)
             session.commit()
-            print(f"  ✓ Inserted {len(documents)} documents ({i+1}/{count})")
+            print(f"  ✓ Inserted {len(documents)} documents ({i + 1}/{count})")
             documents = []
 
     # Insert remaining documents
@@ -204,4 +204,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

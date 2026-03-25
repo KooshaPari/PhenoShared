@@ -59,7 +59,6 @@ def register_product_tools(mcp, product_repo: ProductRepository):
             logger.error(f"Error fetching product {product_id}: {str(e)}")
             raise ProductSearchError(f"Failed to fetch product: {str(e)}")
 
-
     @mcp.tool
     async def search_products(query: str, limit: int = 10) -> dict:
         """Search product catalog by keyword.
@@ -115,5 +114,3 @@ def register_product_tools(mcp, product_repo: ProductRepository):
         except Exception as e:
             logger.error(f"Error searching products with query '{query}': {str(e)}")
             raise ProductSearchError(f"Failed to search products: {str(e)}")
-
-

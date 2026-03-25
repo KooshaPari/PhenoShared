@@ -1,9 +1,9 @@
 """Tests for backend __main__.py entry point."""
 
-import pytest
 import sys
 from pathlib import Path
-from unittest.mock import patch, MagicMock
+
+import pytest
 
 # Add the project root to sys.path
 project_root = Path(__file__).parent.parent.parent.parent
@@ -17,6 +17,7 @@ class TestBackendMainImports:
         """Test that backend __main__ module exists."""
         try:
             from backend import __main__
+
             assert __main__ is not None
         except ImportError:
             pytest.skip("Backend __main__ module not available")
@@ -24,9 +25,11 @@ class TestBackendMainImports:
     def test_backend_main_can_be_imported(self):
         """Test that backend __main__ can be imported."""
         try:
-            import backend.__main__
-            assert True
-        except ImportError:
+            import importlib.util
+
+            spec = importlib.util.find_spec("backend.__main__")
+            assert spec is not None
+        except (ImportError, ModuleNotFoundError):
             pytest.skip("Backend __main__ module not available")
 
 
@@ -37,11 +40,13 @@ class TestRootMainImports:
         """Test that root __main__ module exists."""
         try:
             from _4sgm import __main__
+
             assert __main__ is not None
         except (ImportError, ModuleNotFoundError):
             # Try alternative import
             try:
                 import __main__
+
                 assert __main__ is not None
             except ImportError:
                 pytest.skip("Root __main__ module not available")

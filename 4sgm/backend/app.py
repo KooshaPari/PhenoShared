@@ -18,7 +18,7 @@ load_dotenv()  # Load .env file
 # Setup logging
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
 )
 logger = logging.getLogger(__name__)
 
@@ -122,12 +122,14 @@ app = FastAPI(
 # Models
 class Message(BaseModel):
     """Chat message."""
+
     text: str
     session_id: Optional[str] = None
 
 
 class Response(BaseModel):
     """Chat response."""
+
     text: str
     session_id: str
 
@@ -151,10 +153,7 @@ async def list_tools():
 
     return {
         "count": len(mcp_tools),
-        "tools": [
-            {"name": t.name, "description": t.description}
-            for t in mcp_tools
-        ],
+        "tools": [{"name": t.name, "description": t.description} for t in mcp_tools],
     }
 
 
@@ -162,6 +161,7 @@ async def list_tools():
 async def create_session():
     """Create a new session."""
     import uuid
+
     session_id = str(uuid.uuid4())
     return {
         "sessionId": session_id,
@@ -196,8 +196,7 @@ async def chat(msg: Message):
 
     if not agent:
         raise HTTPException(
-            status_code=503,
-            detail="Agent not ready - start MCP server with: 4sgm mcp"
+            status_code=503, detail="Agent not ready - start MCP server with: 4sgm mcp"
         )
 
     try:
@@ -219,9 +218,7 @@ async def chat(msg: Message):
             result = await agent.ainvoke({"messages": [{"type": "human", "content": msg.text}]})
 
             response_text = (
-                result.get("messages", [])[-1].content
-                if result.get("messages")
-                else "No response"
+                result.get("messages", [])[-1].content if result.get("messages") else "No response"
             )
 
         return Response(
@@ -275,7 +272,7 @@ async def chat_stream(msg: Message):
 async def stream_chat_sse(
     message: str,
     session_id: str = "default",
-    _conversation_history: str = "[]"  # Reserved for future use
+    _conversation_history: str = "[]",  # Reserved for future use
 ):
     """SSE streaming chat endpoint for frontend.
 
@@ -285,6 +282,7 @@ async def stream_chat_sse(
         conversation_history: JSON string of previous messages
     """
     import json
+
     global mcp_tools, agent
 
     # Lazy-load MCP tools and agent on first request
@@ -299,17 +297,13 @@ async def stream_chat_sse(
     async def generate():
         try:
             # Send metadata event
-            metadata = {
-                "type": "metadata",
-                "session_id": session_id,
-                "document_count": 0
-            }
+            metadata = {"type": "metadata", "session_id": session_id, "document_count": 0}
             yield f"data: {json.dumps(metadata)}\n\n"
 
             if not agent:
                 error_event = {
                     "type": "error",
-                    "message": "Agent not ready - MCP server may not be running"
+                    "message": "Agent not ready - MCP server may not be running",
                 }
                 yield f"data: {json.dumps(error_event)}\n\n"
                 return
@@ -335,7 +329,7 @@ async def stream_chat_sse(
                 token_event = {
                     "type": "token",
                     "data": response_text,
-                    "token_count": len(response_text.split())
+                    "token_count": len(response_text.split()),
                 }
                 yield f"data: {json.dumps(token_event)}\n\n"
                 token_count = len(response_text.split())
@@ -345,16 +339,16 @@ async def stream_chat_sse(
                     {"messages": [{"type": "human", "content": message}]}
                 ):
                     # Extract content from event
-                    if hasattr(event, 'get') and event.get("messages"):
+                    if hasattr(event, "get") and event.get("messages"):
                         for msg in event["messages"]:
-                            if hasattr(msg, 'content'):
+                            if hasattr(msg, "content"):
                                 chunk = msg.content
                                 response_text += chunk
                                 token_count += 1
                                 token_event = {
                                     "type": "token",
                                     "data": chunk,
-                                    "token_count": token_count
+                                    "token_count": token_count,
                                 }
                                 yield f"data: {json.dumps(token_event)}\n\n"
                     else:
@@ -362,11 +356,7 @@ async def stream_chat_sse(
                         chunk = str(event)
                         response_text += chunk
                         token_count += 1
-                        token_event = {
-                            "type": "token",
-                            "data": chunk,
-                            "token_count": token_count
-                        }
+                        token_event = {"type": "token", "data": chunk, "token_count": token_count}
                         yield f"data: {json.dumps(token_event)}\n\n"
 
             # Send complete event
@@ -374,16 +364,13 @@ async def stream_chat_sse(
                 "type": "complete",
                 "message": response_text,
                 "token_count": token_count,
-                "character_count": len(response_text)
+                "character_count": len(response_text),
             }
             yield f"data: {json.dumps(complete_event)}\n\n"
 
         except Exception as e:
             logger.error(f"Stream error: {e}")
-            error_event = {
-                "type": "error",
-                "message": str(e)
-            }
+            error_event = {"type": "error", "message": str(e)}
             yield f"data: {json.dumps(error_event)}\n\n"
 
     return StreamingResponse(
@@ -393,11 +380,11 @@ async def stream_chat_sse(
             "Cache-Control": "no-cache",
             "Connection": "keep-alive",
             "X-Accel-Buffering": "no",
-        }
+        },
     )
 
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
 
+    uvicorn.run(app, host="0.0.0.0", port=8000)

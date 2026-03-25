@@ -9,6 +9,7 @@ from .base import BaseRepository
 @dataclass
 class CartItem:
     """Cart item data model."""
+
     product_id: str
     sku: str
     name: str
@@ -20,6 +21,7 @@ class CartItem:
 @dataclass
 class Cart:
     """Cart data model."""
+
     id: str
     customer_id: Optional[str] = None
     items: List[CartItem] = field(default_factory=list)
@@ -45,7 +47,9 @@ class CartRepository(BaseRepository):
         pass
 
     @abstractmethod
-    async def add_item(self, cart_id: str, product_id: str, quantity: int, unit_price: float = 0.0) -> Cart:
+    async def add_item(
+        self, cart_id: str, product_id: str, quantity: int, unit_price: float = 0.0
+    ) -> Cart:
         """Add an item to the cart."""
         pass
 
@@ -55,7 +59,9 @@ class CartRepository(BaseRepository):
         pass
 
     @abstractmethod
-    async def update_item_quantity(self, cart_id: str, product_id: str, quantity: int) -> Cart:
+    async def update_item_quantity(
+        self, cart_id: str, product_id: str, quantity: int
+    ) -> Cart:
         """Update the quantity of an item in the cart."""
         pass
 

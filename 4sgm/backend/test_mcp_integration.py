@@ -59,6 +59,7 @@ async def test_mcp_client_wrapper():
     except Exception as e:
         print(f"❌ MCP client wrapper test failed: {e}")
         import traceback
+
         traceback.print_exc()
         return False
 
@@ -100,6 +101,7 @@ async def test_mcp_tool_calling():
     except Exception as e:
         print(f"❌ MCP tool calling test failed: {e}")
         import traceback
+
         traceback.print_exc()
         return False
 
@@ -122,12 +124,10 @@ async def test_mcp_pricing_tools():
 
         # Test apply_discount
         result = await wrapper.call_tool(
-            "apply_discount",
-            product_id="PROD-001",
-            discount_code="SAVE10"
+            "apply_discount", product_id="PROD-001", discount_code="SAVE10"
         )
         assert "discount_rate" in result, "Should have discount rate"
-        print(f"✅ apply_discount: {result['discount_rate']*100}% off")
+        print(f"✅ apply_discount: {result['discount_rate'] * 100}% off")
 
         # Test get_promotions
         result = await wrapper.call_tool("get_promotions")
@@ -140,6 +140,7 @@ async def test_mcp_pricing_tools():
     except Exception as e:
         print(f"❌ MCP pricing tools test failed: {e}")
         import traceback
+
         traceback.print_exc()
         return False
 
@@ -156,10 +157,7 @@ async def test_mcp_shipping_tools():
 
         # Test calculate_shipping
         result = await wrapper.call_tool(
-            "calculate_shipping",
-            origin="CA",
-            destination="NY",
-            weight_lbs=10.0
+            "calculate_shipping", origin="CA", destination="NY", weight_lbs=10.0
         )
         assert "cost" in result, "Should have cost"
         print(f"✅ calculate_shipping: ${result['cost']}")
@@ -172,9 +170,7 @@ async def test_mcp_shipping_tools():
 
         # Test estimate_delivery
         result = await wrapper.call_tool(
-            "estimate_delivery",
-            destination="NY",
-            shipping_method="express"
+            "estimate_delivery", destination="NY", shipping_method="express"
         )
         assert "estimated_days" in result, "Should have estimated days"
         print(f"✅ estimate_delivery: {result['estimated_days']} days")
@@ -184,6 +180,7 @@ async def test_mcp_shipping_tools():
     except Exception as e:
         print(f"❌ MCP shipping tools test failed: {e}")
         import traceback
+
         traceback.print_exc()
         return False
 
@@ -222,4 +219,3 @@ async def main():
 if __name__ == "__main__":
     success = asyncio.run(main())
     sys.exit(0 if success else 1)
-

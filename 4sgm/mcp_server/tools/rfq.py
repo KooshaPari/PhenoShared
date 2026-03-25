@@ -6,29 +6,45 @@ from datetime import datetime, timezone
 from typing import Optional
 
 from ..models.rfq import (
-    CreateRFQInput, CreateRFQResponse, RFQItem,
-    GetRFQStatusInput, GetRFQStatusResponse,
-    AcceptRFQInput, AcceptRFQResponse,
+    CreateRFQInput,
+    CreateRFQResponse,
+    RFQItem,
+    GetRFQStatusInput,
+    GetRFQStatusResponse,
+    AcceptRFQInput,
+    AcceptRFQResponse,
 )
 from ..models.shipping import (
-    ShippingMethodInput, DeliveryEstimateInput, TrackingInput,
-    ShippingMethodResponse, TrackingResponse, DeliveryEstimateResponse,
-    ShippingCalculationInput, ShippingCalculationResponse,
+    DeliveryEstimateInput,
+    TrackingInput,
+    ShippingMethodResponse,
+    TrackingResponse,
+    DeliveryEstimateResponse,
+    ShippingCalculationInput,
+    ShippingCalculationResponse,
 )
 from ..models.pricing import (
     PromotionResponse,
-    BulkPricingInput, BulkPricingResponse,
-    CouponInput, CouponResponse,
-    SavingsCalculationInput, SavingsCalculationResponse,
+    BulkPricingInput,
+    BulkPricingResponse,
+    CouponInput,
+    CouponResponse,
+    SavingsCalculationInput,
+    SavingsCalculationResponse,
 )
 from ..models.customer import (
-    CustomerHistoryInput, CustomerHistoryResponse,
-    CustomerPreferencesInput, CustomerPreferencesResponse,
+    CustomerHistoryInput,
+    CustomerHistoryResponse,
+    CustomerPreferencesInput,
+    CustomerPreferencesResponse,
     SavePreferencesInput,
 )
 from ..exceptions import RFQException
 from ..repositories import (
-    RFQRepository, ShippingRepository, PricingRepository, CustomerRepository
+    RFQRepository,
+    ShippingRepository,
+    PricingRepository,
+    CustomerRepository,
 )
 
 logger = logging.getLogger(__name__)
@@ -38,8 +54,13 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
     """Register RFQ tools with the FastMCP instance."""
 
     @mcp.tool
-    async def create_rfq(items: list[dict], customer_name: str, customer_email: str,
-                        delivery_date: Optional[str] = None, special_requirements: Optional[str] = None) -> dict:
+    async def create_rfq(
+        items: list[dict],
+        customer_name: str,
+        customer_email: str,
+        delivery_date: Optional[str] = None,
+        special_requirements: Optional[str] = None,
+    ) -> dict:
         """Create a request for quote (RFQ).
 
         Creates a new RFQ with items, customer info, and delivery requirements.
@@ -66,11 +87,13 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
             # Parse items
             rfq_items = []
             for item in items:
-                rfq_items.append({
-                    "product_id": item.get("product_id"),
-                    "quantity": item.get("quantity"),
-                    "specifications": item.get("specifications"),
-                })
+                rfq_items.append(
+                    {
+                        "product_id": item.get("product_id"),
+                        "quantity": item.get("quantity"),
+                        "specifications": item.get("specifications"),
+                    }
+                )
 
             # Parse delivery date if provided
             delivery_dt = None
@@ -93,7 +116,6 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         except Exception as e:
             logger.error(f"RFQ creation error: {e}")
             raise RFQException(str(e))
-
 
     @mcp.tool
     async def get_rfq_status(rfq_id: str) -> dict:
@@ -127,10 +149,12 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
             logger.error(f"RFQ status retrieval error: {e}")
             raise RFQException(str(e))
 
-
     @mcp.tool
-    async def accept_rfq(rfq_id: str, purchase_order_number: Optional[str] = None,
-                        special_instructions: Optional[str] = None) -> dict:
+    async def accept_rfq(
+        rfq_id: str,
+        purchase_order_number: Optional[str] = None,
+        special_instructions: Optional[str] = None,
+    ) -> dict:
         """Accept a request for quote and create order.
 
         Converts RFQ to order, assigns account manager, and provides
@@ -168,28 +192,42 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
             logger.error(f"RFQ acceptance error: {e}")
             raise RFQException(str(e))
 
-
     # ============================================================================
     # TOOL IMPLEMENTATION WRAPPERS
     # ============================================================================
     # These import the actual async implementations from tools_upgraded.py
 
-
-    async def calculate_shipping_impl(input_data: ShippingCalculationInput,
-                                     repository: ShippingRepository) -> ShippingCalculationResponse:
+    async def calculate_shipping_impl(
+        input_data: ShippingCalculationInput, repository: ShippingRepository
+    ) -> ShippingCalculationResponse:
         """Implementation wrapper for calculate_shipping."""
         # Base implementation - will be replaced by repository when available
         try:
             # Calculate base cost
             base_cost = input_data.weight_lbs * 0.5
-            distance_multiplier = 1.5 if "CA" in input_data.origin and "NY" in input_data.destination else 1.0
+            distance_multiplier = (
+                1.5
+                if "CA" in input_data.origin and "NY" in input_data.destination
+                else 1.0
+            )
             final_cost = base_cost * distance_multiplier
 
             # Create carriers
             from .models.shipping import CarrierOption
+
             carriers = [
-                CarrierOption(carrier="Standard", cost=final_cost, estimated_days=5, service_level="Ground"),
-                CarrierOption(carrier="Express", cost=final_cost * 1.5, estimated_days=2, service_level="Express"),
+                CarrierOption(
+                    carrier="Standard",
+                    cost=final_cost,
+                    estimated_days=5,
+                    service_level="Ground",
+                ),
+                CarrierOption(
+                    carrier="Express",
+                    cost=final_cost * 1.5,
+                    estimated_days=2,
+                    service_level="Express",
+                ),
             ]
 
             return ShippingCalculationResponse(
@@ -204,25 +242,45 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         except Exception as e:
             raise ShippingException(str(e))
 
-
-    async def get_shipping_methods_impl(repository: ShippingRepository) -> list[ShippingMethodResponse]:
+    async def get_shipping_methods_impl(
+        repository: ShippingRepository,
+    ) -> list[ShippingMethodResponse]:
         """Implementation wrapper for get_shipping_methods."""
         try:
             methods = [
-                ShippingMethodResponse(id="standard", name="Standard Shipping", estimated_days=5, base_cost=50.0, description="5-7 business days delivery"),
-                ShippingMethodResponse(id="express", name="Express Shipping", estimated_days=2, base_cost=75.0, description="2-3 business days delivery"),
-                ShippingMethodResponse(id="overnight", name="Overnight Shipping", estimated_days=1, base_cost=150.0, description="1 business day delivery"),
+                ShippingMethodResponse(
+                    id="standard",
+                    name="Standard Shipping",
+                    estimated_days=5,
+                    base_cost=50.0,
+                    description="5-7 business days delivery",
+                ),
+                ShippingMethodResponse(
+                    id="express",
+                    name="Express Shipping",
+                    estimated_days=2,
+                    base_cost=75.0,
+                    description="2-3 business days delivery",
+                ),
+                ShippingMethodResponse(
+                    id="overnight",
+                    name="Overnight Shipping",
+                    estimated_days=1,
+                    base_cost=150.0,
+                    description="1 business day delivery",
+                ),
             ]
             return methods
         except Exception as e:
             raise ShippingException(str(e))
 
-
-    async def track_shipment_impl(input_data: TrackingInput,
-                                  repository: ShippingRepository) -> TrackingResponse:
+    async def track_shipment_impl(
+        input_data: TrackingInput, repository: ShippingRepository
+    ) -> TrackingResponse:
         """Implementation wrapper for track_shipment."""
         try:
             from .models.shipping import TrackingEvent
+
             events = [
                 TrackingEvent(
                     timestamp=datetime.now(timezone.utc),
@@ -244,9 +302,9 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         except Exception as e:
             raise ShippingException(str(e))
 
-
-    async def estimate_delivery_impl(input_data: DeliveryEstimateInput,
-                                    repository: ShippingRepository) -> DeliveryEstimateResponse:
+    async def estimate_delivery_impl(
+        input_data: DeliveryEstimateInput, repository: ShippingRepository
+    ) -> DeliveryEstimateResponse:
         """Implementation wrapper for estimate_delivery."""
         try:
             days_map = {"standard": 5, "express": 2, "overnight": 1}
@@ -263,9 +321,9 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         except Exception as e:
             raise ShippingException(str(e))
 
-
-    async def get_bulk_pricing_impl(input_data: BulkPricingInput,
-                                   repository: PricingRepository) -> BulkPricingResponse:
+    async def get_bulk_pricing_impl(
+        input_data: BulkPricingInput, repository: PricingRepository
+    ) -> BulkPricingResponse:
         """Implementation wrapper for get_bulk_pricing."""
         try:
             base_price = 99.99
@@ -299,9 +357,9 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         except Exception as e:
             raise PricingException(str(e))
 
-
-    async def apply_coupon_impl(input_data: CouponInput,
-                               repository: PricingRepository) -> CouponResponse:
+    async def apply_coupon_impl(
+        input_data: CouponInput, repository: PricingRepository
+    ) -> CouponResponse:
         """Implementation wrapper for apply_coupon."""
         try:
             coupons = {
@@ -326,21 +384,44 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         except Exception as e:
             raise PricingException(str(e))
 
-
-    async def get_promotions_impl(repository: PricingRepository) -> list[PromotionResponse]:
+    async def get_promotions_impl(
+        repository: PricingRepository,
+    ) -> list[PromotionResponse]:
         """Implementation wrapper for get_promotions."""
         try:
             return [
-                PromotionResponse(code="SAVE10", description="10% off", discount_rate=0.10, valid_from=datetime.now(timezone.utc), valid_until=datetime.now(timezone.utc) + timedelta(days=90), category="seasonal"),
-                PromotionResponse(code="SAVE20", description="20% off orders over $500", discount_rate=0.20, min_order_value=500.0, valid_from=datetime.now(timezone.utc), valid_until=datetime.now(timezone.utc) + timedelta(days=90), category="bulk"),
-                PromotionResponse(code="BULK15", description="15% off bulk orders", discount_rate=0.15, valid_from=datetime.now(timezone.utc), valid_until=datetime.now(timezone.utc) + timedelta(days=90), category="bulk"),
+                PromotionResponse(
+                    code="SAVE10",
+                    description="10% off",
+                    discount_rate=0.10,
+                    valid_from=datetime.utcnow(),
+                    valid_until=datetime.utcnow() + timedelta(days=90),
+                    category="seasonal",
+                ),
+                PromotionResponse(
+                    code="SAVE20",
+                    description="20% off orders over $500",
+                    discount_rate=0.20,
+                    min_order_value=500.0,
+                    valid_from=datetime.utcnow(),
+                    valid_until=datetime.utcnow() + timedelta(days=90),
+                    category="bulk",
+                ),
+                PromotionResponse(
+                    code="BULK15",
+                    description="15% off bulk orders",
+                    discount_rate=0.15,
+                    valid_from=datetime.utcnow(),
+                    valid_until=datetime.utcnow() + timedelta(days=90),
+                    category="bulk",
+                ),
             ]
         except Exception as e:
             raise PricingException(str(e))
 
-
-    async def calculate_savings_impl(input_data: SavingsCalculationInput,
-                                    repository: PricingRepository) -> SavingsCalculationResponse:
+    async def calculate_savings_impl(
+        input_data: SavingsCalculationInput, repository: PricingRepository
+    ) -> SavingsCalculationResponse:
         """Implementation wrapper for calculate_savings."""
         try:
             per_unit_savings = input_data.original_price * input_data.discount_rate
@@ -360,16 +441,21 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         except Exception as e:
             raise PricingException(str(e))
 
-
-    async def get_customer_history_impl(input_data: CustomerHistoryInput,
-                                       repository: CustomerRepository) -> CustomerHistoryResponse:
+    async def get_customer_history_impl(
+        input_data: CustomerHistoryInput, repository: CustomerRepository
+    ) -> CustomerHistoryResponse:
         """Implementation wrapper for get_customer_history."""
         try:
             from .models.customer import OrderRecord
 
             # Mock data
             orders = [
-                OrderRecord(order_id=f"ORD-{i}", date=datetime.now(timezone.utc), total=500.0, status="completed")
+                OrderRecord(
+                    order_id=f"ORD-{i}",
+                    date=datetime.utcnow(),
+                    total=500.0,
+                    status="completed",
+                )
                 for i in range(min(5, input_data.limit))
             ]
 
@@ -388,9 +474,9 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         except Exception as e:
             raise CustomerException(str(e))
 
-
-    async def get_customer_preferences_impl(input_data: CustomerPreferencesInput,
-                                           repository: CustomerRepository) -> CustomerPreferencesResponse:
+    async def get_customer_preferences_impl(
+        input_data: CustomerPreferencesInput, repository: CustomerRepository
+    ) -> CustomerPreferencesResponse:
         """Implementation wrapper for get_customer_preferences."""
         try:
             return CustomerPreferencesResponse(
@@ -404,26 +490,30 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         except Exception as e:
             raise CustomerException(str(e))
 
-
-    async def save_customer_preferences_impl(input_data: SavePreferencesInput,
-                                            repository: CustomerRepository) -> CustomerPreferencesResponse:
+    async def save_customer_preferences_impl(
+        input_data: SavePreferencesInput, repository: CustomerRepository
+    ) -> CustomerPreferencesResponse:
         """Implementation wrapper for save_customer_preferences."""
         try:
             return CustomerPreferencesResponse(
                 user_id=input_data.user_id,
                 preferred_shipping=input_data.preferred_shipping or "standard",
                 preferred_payment=input_data.preferred_payment or "credit_card",
-                newsletter_subscribed=input_data.newsletter_subscribed if input_data.newsletter_subscribed is not None else True,
-                email_notifications=input_data.email_notifications if input_data.email_notifications is not None else True,
+                newsletter_subscribed=input_data.newsletter_subscribed
+                if input_data.newsletter_subscribed is not None
+                else True,
+                email_notifications=input_data.email_notifications
+                if input_data.email_notifications is not None
+                else True,
                 marketing_preferences=input_data.marketing_preferences or {},
                 favorite_products=input_data.favorite_products or [],
             )
         except Exception as e:
             raise CustomerException(str(e))
 
-
-    async def create_rfq_impl(input_data: CreateRFQInput,
-                             repository: RFQRepository) -> CreateRFQResponse:
+    async def create_rfq_impl(
+        input_data: CreateRFQInput, repository: RFQRepository
+    ) -> CreateRFQResponse:
         """Implementation wrapper for create_rfq."""
         try:
             total_quantity = sum(item.quantity for item in input_data.items)
@@ -440,9 +530,9 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         except Exception as e:
             raise RFQException(str(e))
 
-
-    async def get_rfq_status_impl(input_data: GetRFQStatusInput,
-                                  repository: RFQRepository) -> GetRFQStatusResponse:
+    async def get_rfq_status_impl(
+        input_data: GetRFQStatusInput, repository: RFQRepository
+    ) -> GetRFQStatusResponse:
         """Implementation wrapper for get_rfq_status."""
         try:
             return GetRFQStatusResponse(
@@ -459,9 +549,9 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         except Exception as e:
             raise RFQException(str(e))
 
-
-    async def accept_rfq_impl(input_data: AcceptRFQInput,
-                              repository: RFQRepository) -> AcceptRFQResponse:
+    async def accept_rfq_impl(
+        input_data: AcceptRFQInput, repository: RFQRepository
+    ) -> AcceptRFQResponse:
         """Implementation wrapper for accept_rfq."""
         try:
             order_id = f"ORD-{uuid.uuid4().hex[:8].upper()}"
@@ -476,5 +566,3 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
             )
         except Exception as e:
             raise RFQException(str(e))
-
-

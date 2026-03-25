@@ -21,12 +21,12 @@ from .customers import register_customers_tools
 from .rfq import register_rfq_tools
 
 __all__ = [
-    'register_product_tools',
-    'register_inventory_tools',
-    'register_pricing_tools',
-    'register_cart_tools',
-    'register_orders_tools',
-    'register_shipping_tools',
-    'register_customers_tools',
-    'register_rfq_tools',
+    "register_product_tools",
+    "register_inventory_tools",
+    "register_pricing_tools",
+    "register_cart_tools",
+    "register_orders_tools",
+    "register_shipping_tools",
+    "register_customers_tools",
+    "register_rfq_tools",
 ]

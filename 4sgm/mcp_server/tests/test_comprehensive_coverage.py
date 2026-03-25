@@ -1,8 +1,6 @@
 """Comprehensive coverage tests for all repositories and models."""
 
 import pytest
-import pytest_asyncio
-from datetime import datetime, timedelta
 
 from ..repositories.impl.memory import (
     InMemoryProductRepository,
@@ -10,9 +8,6 @@ from ..repositories.impl.memory import (
     InMemoryPricingRepository,
     InMemoryCartRepository,
     InMemoryOrderRepository,
-    InMemoryShippingRepository,
-    InMemoryCustomerRepository,
-    InMemoryRFQRepository,
 )
 
 

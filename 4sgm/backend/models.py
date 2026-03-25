@@ -10,6 +10,7 @@ Base = declarative_base()
 
 class Product(Base):
     """Product model."""
+
     __tablename__ = "products"
 
     id = Column(String, primary_key=True)
@@ -24,8 +25,8 @@ class Product(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     __table_args__ = (
-        Index('ix_products_sku', 'sku'),
-        Index('ix_products_category', 'category'),
+        Index("ix_products_sku", "sku"),
+        Index("ix_products_category", "category"),
     )
 
     def __repr__(self):
@@ -34,6 +35,7 @@ class Product(Base):
 
 class ChatSession(Base):
     """Chat session model."""
+
     __tablename__ = "chat_sessions"
 
     id = Column(String, primary_key=True)
@@ -42,9 +44,7 @@ class ChatSession(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
-    __table_args__ = (
-        Index('ix_chat_sessions_user_id', 'user_id'),
-    )
+    __table_args__ = (Index("ix_chat_sessions_user_id", "user_id"),)
 
     def __repr__(self):
         return f"<ChatSession(id={self.id}, user_id={self.user_id})>"
@@ -52,6 +52,7 @@ class ChatSession(Base):
 
 class Document(Base):
     """Document model for RAG."""
+
     __tablename__ = "documents"
 
     id = Column(String, primary_key=True)
@@ -61,10 +62,7 @@ class Document(Base):
     doc_metadata = Column(JSON)
     created_at = Column(DateTime, default=datetime.utcnow)
 
-    __table_args__ = (
-        Index('ix_documents_title', 'title'),
-    )
+    __table_args__ = (Index("ix_documents_title", "title"),)
 
     def __repr__(self):
         return f"<Document(id={self.id}, title={self.title})>"
-

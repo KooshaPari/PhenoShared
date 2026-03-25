@@ -4,8 +4,8 @@ import logging
 from typing import Optional
 
 from ..models.customer import (
-    CustomerHistoryInput, CustomerHistoryResponse,
-    CustomerPreferencesInput, CustomerPreferencesResponse,
+    CustomerHistoryInput,
+    CustomerPreferencesInput,
     SavePreferencesInput,
 )
 from ..exceptions import CustomerException
@@ -18,7 +18,9 @@ def register_customers_tools(mcp, customer_repo: CustomerRepository):
     """Register customer tools with the FastMCP instance."""
 
     @mcp.tool
-    async def get_customer_history(user_id: str, limit: int = 10, include_returns: bool = False) -> dict:
+    async def get_customer_history(
+        user_id: str, limit: int = 10, include_returns: bool = False
+    ) -> dict:
         """Get customer order history and statistics.
 
         Returns total orders, total spent, average order value,
@@ -55,7 +57,6 @@ def register_customers_tools(mcp, customer_repo: CustomerRepository):
             logger.error(f"Customer history retrieval error: {e}")
             raise CustomerException(str(e))
 
-
     @mcp.tool
     async def get_customer_preferences(user_id: str) -> dict:
         """Get customer preferences and settings.
@@ -87,14 +88,16 @@ def register_customers_tools(mcp, customer_repo: CustomerRepository):
             logger.error(f"Customer preferences retrieval error: {e}")
             raise CustomerException(str(e))
 
-
     @mcp.tool
-    async def save_customer_preferences(user_id: str, preferred_shipping: Optional[str] = None,
-                                        preferred_payment: Optional[str] = None,
-                                        newsletter_subscribed: Optional[bool] = None,
-                                        email_notifications: Optional[bool] = None,
-                                        marketing_preferences: Optional[dict] = None,
-                                        favorite_products: Optional[list[str]] = None) -> dict:
+    async def save_customer_preferences(
+        user_id: str,
+        preferred_shipping: Optional[str] = None,
+        preferred_payment: Optional[str] = None,
+        newsletter_subscribed: Optional[bool] = None,
+        email_notifications: Optional[bool] = None,
+        marketing_preferences: Optional[dict] = None,
+        favorite_products: Optional[list[str]] = None,
+    ) -> dict:
         """Save customer preferences and settings.
 
         Updates customer's preferred shipping method, payment method,
@@ -140,9 +143,6 @@ def register_customers_tools(mcp, customer_repo: CustomerRepository):
             logger.error(f"Customer preferences save error: {e}")
             raise CustomerException(str(e))
 
-
     # ============================================================================
     # RFQ TOOLS (Agent 7)
     # ============================================================================
-
-

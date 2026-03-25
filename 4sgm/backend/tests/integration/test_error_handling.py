@@ -57,10 +57,7 @@ class TestErrorResponses:
     @pytest.mark.asyncio
     async def test_503_service_unavailable(self, async_client: AsyncClient):
         """Test 503 when service unavailable."""
-        response = await async_client.post(
-            "/chat",
-            json={"text": "test", "session_id": "test"}
-        )
+        response = await async_client.post("/chat", json={"text": "test", "session_id": "test"})
 
         # Might be 503 if agent not available
         assert response.status_code in [200, 503]
@@ -74,7 +71,7 @@ class TestErrorStructure:
         """Test error response is valid JSON."""
         response = await async_client.post(
             "/chat",
-            json={"session_id": "test"}  # Missing text
+            json={"session_id": "test"},  # Missing text
         )
 
         # Should have JSON response
@@ -97,10 +94,7 @@ class TestErrorStructure:
     @pytest.mark.asyncio
     async def test_validation_error_structure(self, async_client: AsyncClient):
         """Test validation error has proper structure."""
-        response = await async_client.post(
-            "/chat",
-            json={"session_id": "test"}
-        )
+        response = await async_client.post("/chat", json={"session_id": "test"})
 
         data = response.json()
 
@@ -116,10 +110,7 @@ class TestErrorMessages:
     @pytest.mark.asyncio
     async def test_error_message_is_string(self, async_client: AsyncClient):
         """Test error messages are strings."""
-        response = await async_client.post(
-            "/chat",
-            json={"session_id": "test"}
-        )
+        response = await async_client.post("/chat", json={"session_id": "test"})
 
         if response.status_code >= 400:
             data = response.json()
@@ -130,10 +121,7 @@ class TestErrorMessages:
     @pytest.mark.asyncio
     async def test_error_not_exposing_secrets(self, async_client: AsyncClient):
         """Test error messages don't expose sensitive data."""
-        response = await async_client.post(
-            "/chat",
-            json={"session_id": "test"}
-        )
+        response = await async_client.post("/chat", json={"session_id": "test"})
 
         error_text = response.text.lower()
 
@@ -151,7 +139,7 @@ class TestErrorPropagation:
         """Test validation errors propagate correctly."""
         response = await async_client.post(
             "/chat",
-            json={}  # Empty payload
+            json={},  # Empty payload
         )
 
         # Should return validation error
@@ -163,7 +151,7 @@ class TestErrorPropagation:
         response = await async_client.post(
             "/chat",
             content=b'{"text": "test"}',
-            headers={}  # No content-type
+            headers={},  # No content-type
         )
 
         # FastAPI should handle this
@@ -175,7 +163,7 @@ class TestErrorPropagation:
         response = await async_client.post(
             "/chat",
             content=b'{"text": "test"',  # Missing closing brace
-            headers={"Content-Type": "application/json"}
+            headers={"Content-Type": "application/json"},
         )
 
         assert response.status_code == 422
@@ -185,7 +173,7 @@ class TestErrorPropagation:
         """Test wrong data type in payload."""
         response = await async_client.post(
             "/chat",
-            json={"text": 123, "session_id": "test"}  # text should be string
+            json={"text": 123, "session_id": "test"},  # text should be string
         )
 
         # Should validate type
@@ -199,17 +187,11 @@ class TestErrorRecovery:
     async def test_recover_from_validation_error(self, async_client: AsyncClient):
         """Test subsequent requests work after validation error."""
         # First request: invalid
-        response1 = await async_client.post(
-            "/chat",
-            json={"session_id": "test"}
-        )
+        response1 = await async_client.post("/chat", json={"session_id": "test"})
         assert response1.status_code >= 400
 
         # Second request: valid
-        response2 = await async_client.post(
-            "/chat",
-            json={"text": "valid", "session_id": "test"}
-        )
+        response2 = await async_client.post("/chat", json={"text": "valid", "session_id": "test"})
 
         # Second should work (or return expected status)
         assert response2.status_code in [200, 503]
@@ -233,7 +215,7 @@ class TestErrorRecovery:
         for _ in range(3):
             response = await async_client.post(
                 "/chat",
-                json={"session_id": "test"}  # Invalid
+                json={"session_id": "test"},  # Invalid
             )
             responses.append(response.status_code)
 
@@ -247,10 +229,7 @@ class TestErrorContract:
     @pytest.mark.asyncio
     async def test_error_is_serializable_for_frontend(self, async_client: AsyncClient):
         """Test errors can be serialized for JSON response."""
-        response = await async_client.post(
-            "/chat",
-            json={"session_id": "test"}
-        )
+        response = await async_client.post("/chat", json={"session_id": "test"})
 
         # Should always be serializable JSON
         try:
@@ -264,10 +243,7 @@ class TestErrorContract:
     async def test_error_status_codes_consistent(self, async_client: AsyncClient):
         """Test consistent error status codes."""
         # Validation error
-        response = await async_client.post(
-            "/chat",
-            json={"session_id": "test"}
-        )
+        response = await async_client.post("/chat", json={"session_id": "test"})
 
         # Should be 4xx error
         assert 400 <= response.status_code < 500 or response.status_code == 503
@@ -275,10 +251,7 @@ class TestErrorContract:
     @pytest.mark.asyncio
     async def test_client_can_parse_error(self, async_client: AsyncClient):
         """Test client can parse error response."""
-        response = await async_client.post(
-            "/chat",
-            json={}
-        )
+        response = await async_client.post("/chat", json={})
 
         if response.status_code >= 400:
             # Frontend can parse this
@@ -292,10 +265,7 @@ class TestEdgeCaseErrors:
     @pytest.mark.asyncio
     async def test_unicode_in_error_message(self, async_client: AsyncClient):
         """Test unicode handling in error messages."""
-        response = await async_client.post(
-            "/chat",
-            json={"text": "日本語テキスト"}
-        )
+        response = await async_client.post("/chat", json={"text": "日本語テキスト"})
 
         # Should handle unicode without breaking
         error_text = response.text
@@ -306,10 +276,7 @@ class TestEdgeCaseErrors:
         """Test handling very long error messages."""
         long_text = "A" * 100000
 
-        response = await async_client.post(
-            "/chat",
-            json={"text": long_text, "session_id": "test"}
-        )
+        response = await async_client.post("/chat", json={"text": long_text, "session_id": "test"})
 
         # Should handle without crashing
         assert response.status_code >= 200
@@ -322,7 +289,7 @@ class TestEdgeCaseErrors:
         async def error_request():
             return await async_client.post(
                 "/chat",
-                json={"session_id": "test"}  # Invalid
+                json={"session_id": "test"},  # Invalid
             )
 
         # Run 10 concurrent error requests
@@ -336,10 +303,7 @@ class TestEdgeCaseErrors:
     async def test_error_doesnt_corrupt_state(self, async_client: AsyncClient):
         """Test errors don't corrupt application state."""
         # Make error request
-        await async_client.post(
-            "/chat",
-            json={"session_id": "test"}
-        )
+        await async_client.post("/chat", json={"session_id": "test"})
 
         # Application should still be functional
         response = await async_client.get("/health")
@@ -349,10 +313,7 @@ class TestEdgeCaseErrors:
     async def test_error_logging(self, async_client: AsyncClient):
         """Test that errors are properly logged."""
         # This tests that error handling doesn't suppress logs
-        response = await async_client.post(
-            "/chat",
-            json={"session_id": "test"}
-        )
+        response = await async_client.post("/chat", json={"session_id": "test"})
 
         # Should have error status
         assert response.status_code >= 400

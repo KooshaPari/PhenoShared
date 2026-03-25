@@ -178,10 +178,7 @@ class TestChatEndpoint:
     @pytest.mark.asyncio
     async def test_chat_endpoint_basic(self, async_client: AsyncClient):
         """Test basic chat request."""
-        payload = {
-            "text": "Hello",
-            "session_id": "test-session-123"
-        }
+        payload = {"text": "Hello", "session_id": "test-session-123"}
 
         response = await async_client.post("/chat", json=payload)
 
@@ -195,10 +192,7 @@ class TestChatEndpoint:
     @pytest.mark.asyncio
     async def test_chat_endpoint_response_structure(self, async_client: AsyncClient):
         """Test chat response has correct structure."""
-        payload = {
-            "text": "What are your business hours?",
-            "session_id": "test-123"
-        }
+        payload = {"text": "What are your business hours?", "session_id": "test-123"}
 
         response = await async_client.post("/chat", json=payload)
 
@@ -223,9 +217,7 @@ class TestChatEndpoint:
     async def test_chat_endpoint_invalid_json(self, async_client: AsyncClient):
         """Test chat with invalid JSON."""
         response = await async_client.post(
-            "/chat",
-            content=b"invalid json",
-            headers={"Content-Type": "application/json"}
+            "/chat", content=b"invalid json", headers={"Content-Type": "application/json"}
         )
 
         assert response.status_code == 422  # Validation error
@@ -241,10 +233,7 @@ class TestChatEndpoint:
     @pytest.mark.asyncio
     async def test_chat_endpoint_empty_text(self, async_client: AsyncClient):
         """Test chat with empty text."""
-        payload = {
-            "text": "",
-            "session_id": "test-123"
-        }
+        payload = {"text": "", "session_id": "test-123"}
 
         response = await async_client.post("/chat", json=payload)
 
@@ -258,10 +247,7 @@ class TestChatStreamingEndpoint:
     @pytest.mark.asyncio
     async def test_stream_endpoint_returns_event_stream(self, async_client: AsyncClient):
         """Test streaming endpoint returns event-stream content type."""
-        payload = {
-            "text": "Hello",
-            "session_id": "stream-test-123"
-        }
+        payload = {"text": "Hello", "session_id": "stream-test-123"}
 
         response = await async_client.post("/chat/stream", json=payload)
 
@@ -271,10 +257,7 @@ class TestChatStreamingEndpoint:
     @pytest.mark.asyncio
     async def test_stream_endpoint_structure(self, async_client: AsyncClient):
         """Test streaming response has SSE format."""
-        payload = {
-            "text": "test message",
-            "session_id": "stream-123"
-        }
+        payload = {"text": "test message", "session_id": "stream-123"}
 
         response = await async_client.post("/chat/stream", json=payload)
 
@@ -285,10 +268,7 @@ class TestChatStreamingEndpoint:
     @pytest.mark.asyncio
     async def test_stream_endpoint_with_tools_unavailable(self, async_client: AsyncClient):
         """Test streaming endpoint with no tools loaded."""
-        payload = {
-            "text": "test",
-            "session_id": "stream-test"
-        }
+        payload = {"text": "test", "session_id": "stream-test"}
 
         response = await async_client.post("/chat/stream", json=payload)
 
@@ -316,9 +296,7 @@ class TestErrorHandling:
     async def test_unsupported_content_type(self, async_client: AsyncClient):
         """Test unsupported content type."""
         response = await async_client.post(
-            "/chat",
-            content=b"test",
-            headers={"Content-Type": "text/plain"}
+            "/chat", content=b"test", headers={"Content-Type": "text/plain"}
         )
 
         # Should still work or return 400
@@ -328,10 +306,7 @@ class TestErrorHandling:
     async def test_large_payload(self, async_client: AsyncClient):
         """Test handling of large payloads."""
         large_text = "A" * 100000  # 100KB
-        payload = {
-            "text": large_text,
-            "session_id": "test-123"
-        }
+        payload = {"text": large_text, "session_id": "test-123"}
 
         response = await async_client.post("/chat", json=payload)
 
@@ -356,10 +331,7 @@ class TestAPIContracts:
     @pytest.mark.asyncio
     async def test_chat_response_contract(self, async_client: AsyncClient):
         """Test chat response matches frontend expectations."""
-        payload = {
-            "text": "Hello",
-            "session_id": "test-123"
-        }
+        payload = {"text": "Hello", "session_id": "test-123"}
 
         response = await async_client.post("/chat", json=payload)
 
@@ -374,7 +346,7 @@ class TestAPIContracts:
         # Trigger an error
         response = await async_client.post(
             "/chat",
-            json={"session_id": "test"}  # Missing text
+            json={"session_id": "test"},  # Missing text
         )
 
         # Should have structured error

@@ -9,6 +9,7 @@ from .base import BaseRepository
 @dataclass
 class OrderItem:
     """Order item data model."""
+
     product_id: str
     sku: str
     name: str
@@ -20,6 +21,7 @@ class OrderItem:
 @dataclass
 class Order:
     """Order data model."""
+
     id: str
     customer_id: str
     status: str = "pending"
@@ -45,7 +47,14 @@ class OrderRepository(BaseRepository):
         pass
 
     @abstractmethod
-    async def create(self, cart_id: str, customer_id: str, shipping_address: dict, billing_address: Optional[dict] = None, **data) -> Order:
+    async def create(
+        self,
+        cart_id: str,
+        customer_id: str,
+        shipping_address: dict,
+        billing_address: Optional[dict] = None,
+        **data,
+    ) -> Order:
         """Create a new order from a cart."""
         pass
 
@@ -60,7 +69,9 @@ class OrderRepository(BaseRepository):
         pass
 
     @abstractmethod
-    async def list(self, customer_id: Optional[str] = None, status: Optional[str] = None, **filters) -> List[Order]:
+    async def list(
+        self, customer_id: Optional[str] = None, status: Optional[str] = None, **filters
+    ) -> List[Order]:
         """List orders with optional filters."""
         pass
 
@@ -70,6 +81,12 @@ class OrderRepository(BaseRepository):
         pass
 
     @abstractmethod
-    async def create_order(self, cart_id: str, customer_id: str, shipping_address: dict, billing_address: Optional[dict] = None) -> Order:
+    async def create_order(
+        self,
+        cart_id: str,
+        customer_id: str,
+        shipping_address: dict,
+        billing_address: Optional[dict] = None,
+    ) -> Order:
         """Create a new order from a cart."""
         pass

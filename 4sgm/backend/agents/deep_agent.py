@@ -21,6 +21,7 @@ logger = logging.getLogger(__name__)
 try:
     os.makedirs(".cache", exist_ok=True)
     from langchain_core.globals import set_llm_cache
+
     set_llm_cache(InMemoryCache())
     logger.info("LLM in-memory cache initialized")
 except Exception as e:

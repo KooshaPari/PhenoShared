@@ -60,10 +60,7 @@ def get_langfuse_handler() -> Optional[Any]:
         return handler
 
     except ImportError:
-        logger.warning(
-            "langfuse package not installed. "
-            "Install with: pip install langfuse"
-        )
+        logger.warning("langfuse package not installed. Install with: pip install langfuse")
         return None
     except Exception as e:
         logger.error(f"Failed to initialize Langfuse handler: {e}", exc_info=True)
@@ -77,9 +74,7 @@ def is_langfuse_enabled() -> bool:
     Returns:
         True if both public and secret keys are configured, False otherwise.
     """
-    return bool(
-        os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY")
-    )
+    return bool(os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"))
 
 
 def get_langfuse_client() -> Optional[Any]:

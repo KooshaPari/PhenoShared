@@ -1,6 +1,5 @@
 """Tests for base repository interface and implementations."""
 
-
 import pytest
 
 
@@ -9,36 +8,37 @@ class TestRepositoryInterface:
 
     def test_product_repo_interface(self, mock_product_repo):
         """Test product repository implements required interface."""
-        assert hasattr(mock_product_repo, 'get')
-        assert hasattr(mock_product_repo, 'list')
-        assert hasattr(mock_product_repo, 'create')
-        assert hasattr(mock_product_repo, 'update')
-        assert hasattr(mock_product_repo, 'delete')
-        assert hasattr(mock_product_repo, 'search')
+        assert hasattr(mock_product_repo, "get")
+        assert hasattr(mock_product_repo, "list")
+        assert hasattr(mock_product_repo, "create")
+        assert hasattr(mock_product_repo, "update")
+        assert hasattr(mock_product_repo, "delete")
+        assert hasattr(mock_product_repo, "search")
 
     def test_chat_session_repo_interface(self, mock_chat_session_repo):
         """Test chat session repository implements required interface."""
-        assert hasattr(mock_chat_session_repo, 'get')
-        assert hasattr(mock_chat_session_repo, 'list')
-        assert hasattr(mock_chat_session_repo, 'create')
-        assert hasattr(mock_chat_session_repo, 'update')
-        assert hasattr(mock_chat_session_repo, 'delete')
+        assert hasattr(mock_chat_session_repo, "get")
+        assert hasattr(mock_chat_session_repo, "list")
+        assert hasattr(mock_chat_session_repo, "create")
+        assert hasattr(mock_chat_session_repo, "update")
+        assert hasattr(mock_chat_session_repo, "delete")
 
     def test_document_repo_interface(self, mock_document_repo):
         """Test document repository implements required interface."""
-        assert hasattr(mock_document_repo, 'get')
-        assert hasattr(mock_document_repo, 'list')
-        assert hasattr(mock_document_repo, 'create')
-        assert hasattr(mock_document_repo, 'update')
-        assert hasattr(mock_document_repo, 'delete')
-        assert hasattr(mock_document_repo, 'search')
+        assert hasattr(mock_document_repo, "get")
+        assert hasattr(mock_document_repo, "list")
+        assert hasattr(mock_document_repo, "create")
+        assert hasattr(mock_document_repo, "update")
+        assert hasattr(mock_document_repo, "delete")
+        assert hasattr(mock_document_repo, "search")
 
     @pytest.mark.asyncio
     async def test_repo_methods_are_async(self, mock_product_repo):
         """Test repository methods are async."""
         # All methods should be coroutines
-        assert hasattr(mock_product_repo.get, '_is_coroutine') or \
-               hasattr(mock_product_repo.get, '__await__')
+        assert hasattr(mock_product_repo.get, "_is_coroutine") or hasattr(
+            mock_product_repo.get, "__await__"
+        )
 
 
 class TestProductRepository:

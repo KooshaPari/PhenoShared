@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
 # Pydantic models for request/response
 class ProductRequest(BaseModel):
     """Product creation/update request."""
+
     sku: str
     name: str
     description: Optional[str] = None
@@ -26,6 +27,7 @@ class ProductRequest(BaseModel):
 
 class ProductResponse(BaseModel):
     """Product response."""
+
     id: str
     sku: str
     name: str
@@ -37,12 +39,14 @@ class ProductResponse(BaseModel):
 
 class AddToCartRequest(BaseModel):
     """Add to cart request."""
+
     product_id: str
     quantity: int
 
 
 class OrderResponse(BaseModel):
     """Order response."""
+
     id: str
     customer_id: str
     status: str
@@ -155,8 +159,7 @@ class CartService:
         logger.info(f"Created cart for customer: {customer_id}")
         return cart
 
-    async def add_to_cart(self, customer_id: str,
-                         product_id: str, quantity: int) -> dict:
+    async def add_to_cart(self, customer_id: str, product_id: str, quantity: int) -> dict:
         """Add product to customer's cart.
 
         Args:
@@ -180,12 +183,7 @@ class CartService:
         cart = await self.get_or_create_cart(customer_id)
 
         # Add item
-        cart = await self.cart_repo.add_item(
-            cart["id"],
-            product_id,
-            quantity,
-            product["price"]
-        )
+        cart = await self.cart_repo.add_item(cart["id"], product_id, quantity, product["price"])
 
         logger.info(f"Added {quantity} of {product_id} to cart {cart['id']}")
         return cart
@@ -265,8 +263,7 @@ class OrderService:
         orders = await self.order_repo.get_pending_fulfillment()
         return orders
 
-    async def ship_order(self, order_id: str, carrier: str,
-                        tracking_number: str) -> dict:
+    async def ship_order(self, order_id: str, carrier: str, tracking_number: str) -> dict:
         """Add shipment to order.
 
         Args:
@@ -277,16 +274,11 @@ class OrderService:
         Returns:
             Updated order
         """
-        order = await self.order_repo.add_shipment(
-            order_id,
-            tracking_number,
-            carrier
-        )
+        order = await self.order_repo.add_shipment(order_id, tracking_number, carrier)
         logger.info(f"Shipped order {order_id} via {carrier}")
         return order
 
-    async def get_tracking(self, tracking_number: str,
-                          carrier: str) -> Optional[dict]:
+    async def get_tracking(self, tracking_number: str, carrier: str) -> Optional[dict]:
         """Get shipment tracking status.
 
         Args:
@@ -312,10 +304,13 @@ def create_routes(app: FastAPI):
     @app.get("/products/{product_id}", response_model=ProductResponse)
     async def get_product(
         product_id: str,
-        service = Depends(lambda: ProductService(
-            __import__("repositories.dependencies", fromlist=["get_product_repo"])
-            .get_product_repo()
-        ))
+        service=Depends(
+            lambda: ProductService(
+                __import__(
+                    "repositories.dependencies", fromlist=["get_product_repo"]
+                ).get_product_repo()
+            )
+        ),
     ):
         """Get product by ID."""
         product = await service.get_product(product_id)
@@ -326,10 +321,13 @@ def create_routes(app: FastAPI):
     @app.post("/products", response_model=ProductResponse)
     async def create_product(
         request: ProductRequest,
-        service = Depends(lambda: ProductService(
-            __import__("repositories.dependencies", fromlist=["get_product_repo"])
-            .get_product_repo()
-        ))
+        service=Depends(
+            lambda: ProductService(
+                __import__(
+                    "repositories.dependencies", fromlist=["get_product_repo"]
+                ).get_product_repo()
+            )
+        ),
     ):
         """Create new product."""
         product = await service.create_product(request)
@@ -338,10 +336,13 @@ def create_routes(app: FastAPI):
     @app.get("/products/search")
     async def search_products(
         q: str,
-        service = Depends(lambda: ProductService(
-            __import__("repositories.dependencies", fromlist=["get_product_repo"])
-            .get_product_repo()
-        ))
+        service=Depends(
+            lambda: ProductService(
+                __import__(
+                    "repositories.dependencies", fromlist=["get_product_repo"]
+                ).get_product_repo()
+            )
+        ),
     ):
         """Search products."""
         products = await service.search_products(q)
@@ -352,23 +353,19 @@ def create_routes(app: FastAPI):
     async def add_to_cart(
         customer_id: str,
         request: AddToCartRequest,
-        cart_repo = Depends(
-            __import__("repositories.dependencies", fromlist=["get_cart_repo"])
-            .get_cart_repo()
+        cart_repo=Depends(
+            __import__("repositories.dependencies", fromlist=["get_cart_repo"]).get_cart_repo()
         ),
-        product_repo = Depends(
-            __import__("repositories.dependencies", fromlist=["get_product_repo"])
-            .get_product_repo()
-        )
+        product_repo=Depends(
+            __import__(
+                "repositories.dependencies", fromlist=["get_product_repo"]
+            ).get_product_repo()
+        ),
     ):
         """Add item to customer's cart."""
         service = CartService(cart_repo, product_repo)
         try:
-            cart = await service.add_to_cart(
-                customer_id,
-                request.product_id,
-                request.quantity
-            )
+            cart = await service.add_to_cart(customer_id, request.product_id, request.quantity)
             return cart
         except ValueError as e:
             raise HTTPException(status_code=400, detail=str(e))
@@ -376,14 +373,14 @@ def create_routes(app: FastAPI):
     @app.get("/cart/{customer_id}")
     async def get_cart(
         customer_id: str,
-        cart_repo = Depends(
-            __import__("repositories.dependencies", fromlist=["get_cart_repo"])
-            .get_cart_repo()
+        cart_repo=Depends(
+            __import__("repositories.dependencies", fromlist=["get_cart_repo"]).get_cart_repo()
         ),
-        product_repo = Depends(
-            __import__("repositories.dependencies", fromlist=["get_product_repo"])
-            .get_product_repo()
-        )
+        product_repo=Depends(
+            __import__(
+                "repositories.dependencies", fromlist=["get_product_repo"]
+            ).get_product_repo()
+        ),
     ):
         """Get customer's cart summary."""
         service = CartService(cart_repo, product_repo)
@@ -394,14 +391,14 @@ def create_routes(app: FastAPI):
     @app.get("/orders/{customer_id}")
     async def get_orders(
         customer_id: str,
-        order_repo = Depends(
-            __import__("repositories.dependencies", fromlist=["get_order_repo"])
-            .get_order_repo()
+        order_repo=Depends(
+            __import__("repositories.dependencies", fromlist=["get_order_repo"]).get_order_repo()
         ),
-        shipping_repo = Depends(
-            __import__("repositories.dependencies", fromlist=["get_shipping_repo"])
-            .get_shipping_repo()
-        )
+        shipping_repo=Depends(
+            __import__(
+                "repositories.dependencies", fromlist=["get_shipping_repo"]
+            ).get_shipping_repo()
+        ),
     ):
         """Get customer's orders."""
         service = OrderService(order_repo, shipping_repo)
@@ -413,14 +410,14 @@ def create_routes(app: FastAPI):
         order_id: str,
         carrier: str,
         tracking_number: str,
-        order_repo = Depends(
-            __import__("repositories.dependencies", fromlist=["get_order_repo"])
-            .get_order_repo()
+        order_repo=Depends(
+            __import__("repositories.dependencies", fromlist=["get_order_repo"]).get_order_repo()
         ),
-        shipping_repo = Depends(
-            __import__("repositories.dependencies", fromlist=["get_shipping_repo"])
-            .get_shipping_repo()
-        )
+        shipping_repo=Depends(
+            __import__(
+                "repositories.dependencies", fromlist=["get_shipping_repo"]
+            ).get_shipping_repo()
+        ),
     ):
         """Ship an order."""
         service = OrderService(order_repo, shipping_repo)

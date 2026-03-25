@@ -1,6 +1,5 @@
 """Tests for pricing-related MCP tools."""
 
-
 import pytest
 
 
@@ -15,7 +14,7 @@ class TestGetPricingTool:
             "quantity": 100,
             "unit_price": 10.00,
             "total": 1000.00,
-            "currency": "USD"
+            "currency": "USD",
         }
 
         assert result["unit_price"] > 0
@@ -35,15 +34,12 @@ class TestGetPricingTool:
     @pytest.mark.asyncio
     async def test_get_pricing_volume_discount(self):
         """Test volume discounts."""
-        pricing = {
-            "unit_price": 10.00,
-            "quantity": 100,
-            "discount_percent": 10,
-            "total": 900.00
-        }
+        pricing = {"unit_price": 10.00, "quantity": 100, "discount_percent": 10, "total": 900.00}
 
         # Verify discount calculation
-        expected = (pricing["unit_price"] * pricing["quantity"]) * (1 - pricing["discount_percent"] / 100)
+        expected = (pricing["unit_price"] * pricing["quantity"]) * (
+            1 - pricing["discount_percent"] / 100
+        )
         assert abs(pricing["total"] - expected) < 0.01
 
     @pytest.mark.asyncio
@@ -71,7 +67,7 @@ class TestApplyDiscountTool:
             "discount_code": "SAVE10",
             "discount_rate": 0.10,
             "original_price": 100.00,
-            "discounted_price": 90.00
+            "discounted_price": 90.00,
         }
 
         assert result["discount_rate"] > 0
@@ -91,21 +87,14 @@ class TestApplyDiscountTool:
     async def test_apply_invalid_discount_code(self):
         """Test applying invalid discount code."""
         # Invalid code should not apply discount
-        result = {
-            "discount_code": "INVALID123",
-            "applied": False
-        }
+        result = {"discount_code": "INVALID123", "applied": False}
 
         assert result["applied"] is False
 
     @pytest.mark.asyncio
     async def test_apply_expired_discount(self):
         """Test applying expired discount."""
-        result = {
-            "discount_code": "EXPIRED",
-            "status": "expired",
-            "applied": False
-        }
+        result = {"discount_code": "EXPIRED", "status": "expired", "applied": False}
 
         assert result["applied"] is False
 
@@ -135,14 +124,14 @@ class TestGetPromotionsTool:
                 "name": "Spring Sale",
                 "discount": 0.20,
                 "start_date": "2025-01-01",
-                "end_date": "2025-01-31"
+                "end_date": "2025-01-31",
             },
             {
                 "id": "PROMO-2",
                 "name": "Electronics Special",
                 "discount": 0.15,
                 "start_date": "2025-01-01",
-                "end_date": "2025-12-31"
+                "end_date": "2025-12-31",
             },
         ]
 
@@ -163,7 +152,7 @@ class TestGetPromotionsTool:
             "id": "PROMO-1",
             "discount": 0.20,
             "start_date": "2025-01-01",
-            "end_date": "2025-01-31"
+            "end_date": "2025-01-31",
         }
 
         # Verify promotion has required fields
@@ -183,12 +172,7 @@ class TestBulkPricingTool:
             {"product_id": "PROD-002", "quantity": 50},
         ]
 
-        quote = {
-            "items": items,
-            "subtotal": 2500.00,
-            "bulk_discount": 250.00,
-            "total": 2250.00
-        }
+        quote = {"items": items, "subtotal": 2500.00, "bulk_discount": 250.00, "total": 2250.00}
 
         assert quote["total"] < quote["subtotal"]
         assert quote["bulk_discount"] > 0

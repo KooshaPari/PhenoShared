@@ -225,7 +225,9 @@ class TestAddToCart:
         assert result is not None
         assert result.items[0].product_id == "1"
         assert result.items[0].quantity == 2
-        assert hasattr(result.items[0], "unit_price") or "unit_price" in str(result.items[0])
+        assert hasattr(result.items[0], "unit_price") or "unit_price" in str(
+            result.items[0]
+        )
 
 
 class TestGetPricing:

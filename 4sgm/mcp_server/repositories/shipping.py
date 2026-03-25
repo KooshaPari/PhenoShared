@@ -9,7 +9,9 @@ class ShippingRepository(BaseRepository):
     """Repository for shipping operations."""
 
     @abstractmethod
-    async def calculate_shipping(self, origin: str, destination: str, weight_lbs: float) -> dict:
+    async def calculate_shipping(
+        self, origin: str, destination: str, weight_lbs: float
+    ) -> dict:
         """Calculate shipping costs and options."""
         pass
 
