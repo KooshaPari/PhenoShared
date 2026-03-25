@@ -1,7 +1,5 @@
 """Tests for venture package initialization."""
 
-import sys
-import pytest
 
 
 class TestVersionChecks:

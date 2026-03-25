@@ -1,7 +1,7 @@
 """Tests for venture.eventbus.schema module."""
 
 import pytest
-from datetime import datetime
+from datetime import datetime, timezone
 from uuid import UUID, uuid4
 
 from venture.eventbus.schema import EventEnvelopeV1, EventTypes
@@ -74,12 +74,12 @@ class TestEventEnvelopeV1:
 
     def test_event_timestamp_is_recent(self):
         """Test that event created_at is recent."""
-        before = datetime.utcnow()
+        before = datetime.now(timezone.utc)
         event = EventEnvelopeV1(
             event_type="test.event.v1",
             trace_id=uuid4(),
         )
-        after = datetime.utcnow()
+        after = datetime.now(timezone.utc)
 
         assert before <= event.created_at <= after
 
