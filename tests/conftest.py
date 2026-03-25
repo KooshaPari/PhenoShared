@@ -1,7 +1,6 @@
 """Shared pytest configuration and fixtures."""
 
 import os
-import sys
 
 # Enable CI mode for relaxed version checks
 os.environ['VENTURE_CI_MODE'] = '1'
@@ -44,10 +43,8 @@ def sample_payload():
 def mock_clock(monkeypatch):
     """Mock datetime.utcnow for testing."""
     from datetime import datetime
-    from unittest.mock import MagicMock
-    
+
     fixed_time = datetime(2026, 2, 23, 12, 0, 0)
-    mock_utcnow = MagicMock(return_value=fixed_time)
-    
+
     # Note: actual monkeypatching would be done per test if needed
     return fixed_time
