@@ -19,7 +19,9 @@ class CustomerRepository(BaseRepository):
         pass
 
     @abstractmethod
-    async def save_customer_preferences(self, user_id: str, preferences: Dict[str, any]) -> dict:
+    async def save_customer_preferences(
+        self, user_id: str, preferences: Dict[str, any]
+    ) -> dict:
         """Save customer preferences."""
         pass
 

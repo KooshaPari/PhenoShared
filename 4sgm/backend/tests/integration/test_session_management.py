@@ -130,9 +130,7 @@ class TestSessionRetrieval:
         create_resp = await async_client.post("/api/session")
         original_data = create_resp.json()
 
-        get_resp = await async_client.get(
-            f"/api/session/{original_data['sessionId']}"
-        )
+        get_resp = await async_client.get(f"/api/session/{original_data['sessionId']}")
         retrieved_data = get_resp.json()
 
         # Core fields should match
@@ -186,6 +184,7 @@ class TestSessionData:
 
         # Retrieve after delay
         import asyncio
+
         await asyncio.sleep(0.1)
 
         get_resp = await async_client.get(f"/api/session/{session_id}")
@@ -290,9 +289,7 @@ class TestSessionEdgeCases:
     @pytest.mark.asyncio
     async def test_session_with_special_characters_in_id(self, async_client: AsyncClient):
         """Test handling special characters in URL."""
-        response = await async_client.get(
-            "/api/session/test%20with%20spaces"
-        )
+        response = await async_client.get("/api/session/test%20with%20spaces")
 
         # Should handle URL encoding
         assert response.status_code in [200, 400, 404]
@@ -313,9 +310,7 @@ class TestSessionEdgeCases:
         session_id = create_resp.json()["sessionId"]
 
         # Try uppercase (UUIDs are usually case-insensitive)
-        response = await async_client.get(
-            f"/api/session/{session_id.upper()}"
-        )
+        response = await async_client.get(f"/api/session/{session_id.upper()}")
 
         # Should handle case-insensitivity
         assert response.status_code in [200, 404]

@@ -1,9 +1,8 @@
 """Extended tests for Pydantic models."""
 
-import pytest
-from datetime import datetime, date
-from pathlib import Path
 import sys
+from datetime import date, datetime
+from pathlib import Path
 
 # Add project to path
 project_root = Path(__file__).parent.parent.parent.parent
@@ -16,7 +15,7 @@ class TestProductModels:
     def test_product_response_with_all_fields(self):
         """Test ProductResponse with all fields."""
         from mcp_server.models import ProductResponse
-        
+
         response = ProductResponse(
             id="P1",
             name="Test Product",
@@ -31,7 +30,7 @@ class TestProductModels:
     def test_inventory_response_model(self):
         """Test InventoryResponse model."""
         from mcp_server.models import InventoryResponse
-        
+
         response = InventoryResponse(
             product_id="P1",
             in_stock=100,
@@ -47,7 +46,7 @@ class TestProductModels:
     def test_update_inventory_response_model(self):
         """Test UpdateInventoryResponse model."""
         from mcp_server.models import UpdateInventoryResponse
-        
+
         response = UpdateInventoryResponse(
             product_id="P1",
             quantity_updated=10,
@@ -63,7 +62,7 @@ class TestCartModels:
     def test_cart_response_model(self):
         """Test CartResponse model."""
         from mcp_server.models import CartResponse
-        
+
         response = CartResponse(
             cart_id="CART-001",
             user_id="user123",
@@ -76,7 +75,7 @@ class TestCartModels:
     def test_cart_item_response(self):
         """Test CartItemResponse model."""
         from mcp_server.models import CartItemResponse
-        
+
         item = CartItemResponse(
             product_id="P1",
             quantity=2,
@@ -95,7 +94,7 @@ class TestPricingModels:
     def test_pricing_response_model(self):
         """Test PricingResponse model."""
         from mcp_server.models import PricingResponse
-        
+
         response = PricingResponse(
             product_id="P1",
             quantity=10,
@@ -110,7 +109,7 @@ class TestPricingModels:
     def test_discount_response_valid(self):
         """Test DiscountResponse for valid discount."""
         from mcp_server.models import DiscountResponse
-        
+
         response = DiscountResponse(
             product_id="P1",
             code="SUMMER",
@@ -123,7 +122,7 @@ class TestPricingModels:
     def test_discount_response_invalid(self):
         """Test DiscountResponse for invalid discount."""
         from mcp_server.models import DiscountResponse
-        
+
         response = DiscountResponse(
             product_id="P1",
             code="INVALID",
@@ -140,7 +139,7 @@ class TestOrderModels:
     def test_order_response_model(self):
         """Test OrderResponse model."""
         from mcp_server.models import OrderResponse
-        
+
         response = OrderResponse(
             order_id="ORD-001",
             cart_id="CART-001",
@@ -162,7 +161,7 @@ class TestShippingModels:
         """Test ShippingCalculationResponse model."""
         from mcp_server.models import ShippingCalculationResponse
         from mcp_server.models.shipping import CarrierOption
-        
+
         response = ShippingCalculationResponse(
             origin="NY",
             destination="LA",
@@ -171,12 +170,7 @@ class TestShippingModels:
             final_cost=30.0,
             estimated_days=3,
             carriers=[
-                CarrierOption(
-                    carrier="FedEx",
-                    cost=30.0,
-                    estimated_days=3,
-                    service_level="Ground"
-                )
+                CarrierOption(carrier="FedEx", cost=30.0, estimated_days=3, service_level="Ground")
             ],
         )
         assert response.final_cost == 30.0
@@ -186,7 +180,7 @@ class TestShippingModels:
     def test_tracking_response(self):
         """Test TrackingResponse model."""
         from mcp_server.models import TrackingResponse
-        
+
         response = TrackingResponse(
             tracking_number="TRK-001",
             status="in_transit",
@@ -199,7 +193,7 @@ class TestShippingModels:
     def test_delivery_estimate_response(self):
         """Test DeliveryEstimateResponse model."""
         from mcp_server.models import DeliveryEstimateResponse
-        
+
         response = DeliveryEstimateResponse(
             destination="LA",
             shipping_method="express",
@@ -216,7 +210,7 @@ class TestCustomerModels:
     def test_customer_history_response(self):
         """Test CustomerHistoryResponse model."""
         from mcp_server.models import CustomerHistoryResponse
-        
+
         response = CustomerHistoryResponse(
             user_id="user1",
             total_orders=5,
@@ -230,7 +224,7 @@ class TestCustomerModels:
     def test_customer_preferences_response(self):
         """Test CustomerPreferencesResponse model."""
         from mcp_server.models import CustomerPreferencesResponse
-        
+
         response = CustomerPreferencesResponse(
             user_id="user1",
             preferred_shipping="express",

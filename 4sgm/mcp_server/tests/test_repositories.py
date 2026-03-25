@@ -51,7 +51,7 @@ class TestInMemoryProductRepository:
         assert result is not None
         assert result.id == "1"
         assert result.sku == "LAPTOP-PRO-15"
-        assert result.name == "Laptop Pro 15\""
+        assert result.name == 'Laptop Pro 15"'
         assert result.price == 1299.99
 
     @pytest.mark.asyncio
@@ -88,9 +88,7 @@ class TestInMemoryInventoryRepository:
         assert result.available == 50
 
     @pytest.mark.asyncio
-    async def test_get_inventory_returns_none_for_unknown_product(
-        self, inventory_repo
-    ):
+    async def test_get_inventory_returns_none_for_unknown_product(self, inventory_repo):
         """Test that get_inventory() returns None for unknown product."""
         result = await inventory_repo.get_inventory("unknown-product-id")
         assert result is None

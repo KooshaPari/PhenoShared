@@ -19,7 +19,9 @@ class CustomerHistoryInput(BaseModel):
     """Customer history request."""
 
     user_id: str = Field(..., description="Customer user ID")
-    limit: int = Field(default=10, ge=1, le=100, description="Maximum number of orders to return")
+    limit: int = Field(
+        default=10, ge=1, le=100, description="Maximum number of orders to return"
+    )
     include_returns: bool = Field(default=False, description="Include returned orders")
 
 
@@ -30,8 +32,12 @@ class CustomerHistoryResponse(BaseModel):
     total_orders: int = Field(..., ge=0, description="Total number of orders")
     total_spent: float = Field(..., ge=0, description="Total amount spent in USD")
     average_order_value: float = Field(..., ge=0, description="Average order value")
-    first_order_date: Optional[datetime] = Field(None, description="Date of first order")
-    last_order_date: Optional[datetime] = Field(None, description="Date of most recent order")
+    first_order_date: Optional[datetime] = Field(
+        None, description="Date of first order"
+    )
+    last_order_date: Optional[datetime] = Field(
+        None, description="Date of most recent order"
+    )
     orders: List[OrderRecord] = Field(default_factory=list, description="Recent orders")
 
     model_config = ConfigDict(
@@ -67,14 +73,24 @@ class CustomerPreferencesResponse(BaseModel):
     """Customer preferences response."""
 
     user_id: str
-    preferred_shipping: str = Field(default="standard", description="Preferred shipping method")
+    preferred_shipping: str = Field(
+        default="standard", description="Preferred shipping method"
+    )
     preferred_payment: str = Field(
         default="credit_card", description="Preferred payment method"
     )
-    newsletter_subscribed: bool = Field(default=True, description="Newsletter subscription status")
-    email_notifications: bool = Field(default=True, description="Email notifications enabled")
-    saved_addresses: int = Field(default=0, ge=0, description="Number of saved addresses")
-    favorite_products: List[str] = Field(default_factory=list, description="Favorite product IDs")
+    newsletter_subscribed: bool = Field(
+        default=True, description="Newsletter subscription status"
+    )
+    email_notifications: bool = Field(
+        default=True, description="Email notifications enabled"
+    )
+    saved_addresses: int = Field(
+        default=0, ge=0, description="Number of saved addresses"
+    )
+    favorite_products: List[str] = Field(
+        default_factory=list, description="Favorite product IDs"
+    )
     marketing_preferences: Dict[str, bool] = Field(
         default_factory=dict, description="Marketing channel preferences"
     )
@@ -105,12 +121,22 @@ class SavePreferencesInput(BaseModel):
     """Save customer preferences request."""
 
     user_id: str = Field(..., description="Customer user ID")
-    preferred_shipping: Optional[str] = Field(None, description="Preferred shipping method")
-    preferred_payment: Optional[str] = Field(None, description="Preferred payment method")
-    newsletter_subscribed: Optional[bool] = Field(None, description="Newsletter subscription")
+    preferred_shipping: Optional[str] = Field(
+        None, description="Preferred shipping method"
+    )
+    preferred_payment: Optional[str] = Field(
+        None, description="Preferred payment method"
+    )
+    newsletter_subscribed: Optional[bool] = Field(
+        None, description="Newsletter subscription"
+    )
     email_notifications: Optional[bool] = Field(None, description="Email notifications")
-    marketing_preferences: Optional[Dict[str, bool]] = Field(None, description="Marketing preferences")
-    favorite_products: Optional[List[str]] = Field(None, description="Favorite product IDs")
+    marketing_preferences: Optional[Dict[str, bool]] = Field(
+        None, description="Marketing preferences"
+    )
+    favorite_products: Optional[List[str]] = Field(
+        None, description="Favorite product IDs"
+    )
 
     @field_validator("preferred_shipping")
     @classmethod
@@ -122,7 +148,13 @@ class SavePreferencesInput(BaseModel):
     @field_validator("preferred_payment")
     @classmethod
     def validate_payment(cls, v):
-        if v and v not in ["credit_card", "debit_card", "paypal", "wire_transfer", "bank_account"]:
+        if v and v not in [
+            "credit_card",
+            "debit_card",
+            "paypal",
+            "wire_transfer",
+            "bank_account",
+        ]:
             raise ValueError("Invalid payment method")
         return v
 

@@ -7,21 +7,31 @@ from typing import Optional
 
 from ..models import OrderResponse
 from ..models.order import CartItem as OrderCartItem
-from ..exceptions import OrderCreationError, InvalidOrderDataError, CartError
+from ..exceptions import OrderCreationError, InvalidOrderDataError
 from ..repositories import OrderRepository, CartRepository, InventoryRepository
 
 logger = logging.getLogger(__name__)
 
 
-def register_orders_tools(mcp, order_repo: OrderRepository, cart_repo: CartRepository,
-                          inventory_repo: InventoryRepository):
+def register_orders_tools(
+    mcp,
+    order_repo: OrderRepository,
+    cart_repo: CartRepository,
+    inventory_repo: InventoryRepository,
+):
     """Register order tools with the FastMCP instance."""
 
     @mcp.tool
-    async def create_order(cart_id: str, user_id: str, shipping_address: str,
-                          items: Optional[list[dict]] = None, subtotal: Optional[float] = None,
-                          tax: Optional[float] = None, shipping_cost: Optional[float] = None,
-                          total: Optional[float] = None) -> dict:
+    async def create_order(
+        cart_id: str,
+        user_id: str,
+        shipping_address: str,
+        items: Optional[list[dict]] = None,
+        subtotal: Optional[float] = None,
+        tax: Optional[float] = None,
+        shipping_cost: Optional[float] = None,
+        total: Optional[float] = None,
+    ) -> dict:
         """Create order from cart.
 
         Converts cart into confirmed order with tracking number and status.
@@ -57,7 +67,9 @@ def register_orders_tools(mcp, order_repo: OrderRepository, cart_repo: CartRepos
                 raise InvalidOrderDataError("User ID cannot be empty")
 
             if not shipping_address or len(shipping_address.strip()) < 10:
-                raise InvalidOrderDataError("Shipping address must be at least 10 characters")
+                raise InvalidOrderDataError(
+                    "Shipping address must be at least 10 characters"
+                )
 
             # Convert shipping address string to dict
             shipping_address_dict = {"address": shipping_address}
@@ -80,7 +92,10 @@ def register_orders_tools(mcp, order_repo: OrderRepository, cart_repo: CartRepos
             # Convert items to CartItem objects if present
             order_items = None
             if items:
-                order_items = [OrderCartItem(**item) if isinstance(item, dict) else item for item in items]
+                order_items = [
+                    OrderCartItem(**item) if isinstance(item, dict) else item
+                    for item in items
+                ]
 
             # Parse created_at timestamp
             created_at = datetime.now(timezone.utc)
@@ -97,7 +112,8 @@ def register_orders_tools(mcp, order_repo: OrderRepository, cart_repo: CartRepos
                 status=order.status,
                 created_at=created_at,
                 shipping_address=shipping_address,
-                tracking_number=order.tracking_number or f"TRK-{uuid.uuid4().hex[:8].upper()}",
+                tracking_number=order.tracking_number
+                or f"TRK-{uuid.uuid4().hex[:8].upper()}",
                 items=order_items,
                 subtotal=subtotal,
                 tax=tax,
@@ -112,9 +128,6 @@ def register_orders_tools(mcp, order_repo: OrderRepository, cart_repo: CartRepos
             logger.error(f"Error creating order for cart {cart_id}: {str(e)}")
             raise OrderCreationError(f"Failed to create order: {str(e)}")
 
-
     # ============================================================================
     # SHIPPING TOOLS (Agent 7)
     # ============================================================================
-
-

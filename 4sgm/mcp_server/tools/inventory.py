@@ -5,7 +5,9 @@ from datetime import datetime, timezone
 
 from ..models import InventoryResponse, UpdateInventoryResponse
 from ..exceptions import (
-    InventoryNotFoundError, InsufficientInventoryError, InventoryError
+    InventoryNotFoundError,
+    InsufficientInventoryError,
+    InventoryError,
 )
 from ..repositories import InventoryRepository
 
@@ -39,7 +41,9 @@ def register_inventory_tools(mcp, inventory_repo: InventoryRepository):
 
             inventory = await inventory_repo.get_inventory(product_id)
             if not inventory:
-                raise InventoryNotFoundError(f"Inventory for product {product_id} not found")
+                raise InventoryNotFoundError(
+                    f"Inventory for product {product_id} not found"
+                )
 
             response = InventoryResponse(
                 product_id=inventory.product_id,
@@ -55,7 +59,6 @@ def register_inventory_tools(mcp, inventory_repo: InventoryRepository):
         except Exception as e:
             logger.error(f"Error fetching inventory for {product_id}: {str(e)}")
             raise InventoryError(f"Failed to fetch inventory: {str(e)}")
-
 
     @mcp.tool
     async def update_inventory(product_id: str, quantity: int) -> dict:
@@ -100,5 +103,3 @@ def register_inventory_tools(mcp, inventory_repo: InventoryRepository):
         except Exception as e:
             logger.error(f"Error updating inventory for {product_id}: {str(e)}")
             raise InventoryError(f"Failed to update inventory: {str(e)}")
-
-

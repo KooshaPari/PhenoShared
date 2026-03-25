@@ -10,6 +10,7 @@ def _database_reachable():
     """Check if database is reachable."""
     try:
         from database import engine
+
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
         return True
@@ -25,22 +26,12 @@ class TestDatabaseExceptions:
         from models import Product
 
         # Create first product
-        product1 = Product(
-            id="p1",
-            sku="DUP-SKU",
-            name="Product 1",
-            price=100.0
-        )
+        product1 = Product(id="p1", sku="DUP-SKU", name="Product 1", price=100.0)
         db_session.add(product1)
         db_session.commit()
 
         # Try to create product with same SKU
-        product2 = Product(
-            id="p2",
-            sku="DUP-SKU",
-            name="Product 2",
-            price=100.0
-        )
+        product2 = Product(id="p2", sku="DUP-SKU", name="Product 2", price=100.0)
         db_session.add(product2)
 
         with pytest.raises(Exception):
@@ -83,12 +74,7 @@ class TestDatabaseExceptions:
 
         # Create product with missing required fields should still work (no pydantic)
         # SQLAlchemy will handle constraints at DB level
-        product = Product(
-            id="test",
-            sku="SKU",
-            name="Test",
-            price=100.0
-        )
+        product = Product(id="test", sku="SKU", name="Test", price=100.0)
 
         # Product should be created without error
         assert product is not None
@@ -161,8 +147,10 @@ class TestErrorMessages:
 
     def test_custom_exception_message(self):
         """Test custom exception messages."""
+
         class ProductError(Exception):
             """Custom product error."""
+
             pass
 
         error = ProductError("Product operation failed")
@@ -234,6 +222,7 @@ class TestErrorHandlingPatterns:
     @pytest.mark.asyncio
     async def test_async_error_handling(self):
         """Test async error handling."""
+
         async def failing_task():
             raise Exception("Async error")
 
@@ -252,6 +241,7 @@ class TestExceptionEdgeCases:
 
     def test_none_exception(self):
         """Test handling of None-like error scenarios."""
+
         def get_value(val):
             if val is None:
                 return None

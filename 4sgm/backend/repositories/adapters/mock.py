@@ -42,7 +42,7 @@ class MockProductRepository:
     async def get_all(self, skip: int = 0, limit: int = 100) -> list[dict]:
         """Retrieve all products with pagination."""
         items = list(self.products.values())
-        return items[skip:skip + limit]
+        return items[skip : skip + limit]
 
     async def list(self, **filters) -> list[dict]:
         """Filter products by criteria."""
@@ -63,7 +63,7 @@ class MockProductRepository:
             "id": str(uuid.uuid4()),
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat(),
-            **data
+            **data,
         }
         self.products[product["id"]] = product
         # Register in shared registry for cross-repo validation
@@ -74,10 +74,7 @@ class MockProductRepository:
         """Update existing product."""
         if id not in self.products:
             return None
-        self.products[id].update({
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            **data
-        })
+        self.products[id].update({"updated_at": datetime.now(timezone.utc).isoformat(), **data})
         return self.products[id]
 
     async def delete(self, id: str) -> bool:
@@ -99,24 +96,23 @@ class MockProductRepository:
                 return product
         return None
 
-    async def list_by_category(self, category: str, skip: int = 0,
-                              limit: int = 100) -> list[dict]:
+    async def list_by_category(self, category: str, skip: int = 0, limit: int = 100) -> list[dict]:
         """List products in category."""
-        items = [p for p in self.products.values()
-                if p.get("category") == category]
-        return items[skip:skip + limit]
+        items = [p for p in self.products.values() if p.get("category") == category]
+        return items[skip : skip + limit]
 
-    async def search(self, query: str, skip: int = 0,
-                    limit: int = 100) -> list[dict]:
+    async def search(self, query: str, skip: int = 0, limit: int = 100) -> list[dict]:
         """Full-text search products."""
         query_lower = query.lower()
-        results = [p for p in self.products.values()
-                  if query_lower in p.get("name", "").lower()
-                  or query_lower in p.get("description", "").lower()]
-        return results[skip:skip + limit]
+        results = [
+            p
+            for p in self.products.values()
+            if query_lower in p.get("name", "").lower()
+            or query_lower in p.get("description", "").lower()
+        ]
+        return results[skip : skip + limit]
 
-    async def update_inventory(self, product_id: str,
-                              quantity_change: int) -> Optional[dict]:
+    async def update_inventory(self, product_id: str, quantity_change: int) -> Optional[dict]:
         """Update product inventory."""
         if product_id not in self.products:
             return None
@@ -129,8 +125,7 @@ class MockProductRepository:
 
     async def get_low_stock(self, threshold: int = 10) -> list[dict]:
         """Get products below stock threshold."""
-        return [p for p in self.products.values()
-               if p.get("quantity_on_hand", 0) < threshold]
+        return [p for p in self.products.values() if p.get("quantity_on_hand", 0) < threshold]
 
 
 class MockCartRepository:
@@ -147,21 +142,19 @@ class MockCartRepository:
             return None
 
         cart = self.carts[id].copy()
-        items_list = [self.items[iid] for iid in cart.get("item_ids", [])
-                      if iid in self.items]
+        items_list = [self.items[iid] for iid in cart.get("item_ids", []) if iid in self.items]
         cart["cart_items"] = items_list
         cart["items"] = items_list  # Alias for compatibility
 
         # Calculate total from items
-        total = sum(item.get("quantity", 0) * item.get("price", 0)
-                   for item in items_list)
+        total = sum(item.get("quantity", 0) * item.get("price", 0) for item in items_list)
         cart["total"] = total
 
         return cart
 
     async def get_all(self, skip: int = 0, limit: int = 100) -> list[dict]:
         """Retrieve all carts with pagination."""
-        carts_list = list(self.carts.values())[skip:skip + limit]
+        carts_list = list(self.carts.values())[skip : skip + limit]
         return [await self.get(c["id"]) or c for c in carts_list]
 
     async def list(self, **filters) -> list[dict]:
@@ -182,7 +175,7 @@ class MockCartRepository:
             "item_ids": [],
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat(),
-            **data
+            **data,
         }
         self.carts[cart["id"]] = cart
         return await self.get(cart["id"]) or cart
@@ -191,10 +184,7 @@ class MockCartRepository:
         """Update cart."""
         if id not in self.carts:
             return None
-        self.carts[id].update({
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            **data
-        })
+        self.carts[id].update({"updated_at": datetime.now(timezone.utc).isoformat(), **data})
         return await self.get(id)
 
     async def delete(self, id: str) -> bool:
@@ -214,13 +204,11 @@ class MockCartRepository:
     async def get_by_customer(self, customer_id: str) -> Optional[dict]:
         """Get active cart for customer."""
         for cart_id, cart in self.carts.items():
-            if cart.get("customer_id") == customer_id and \
-               cart.get("status") == "active":
+            if cart.get("customer_id") == customer_id and cart.get("status") == "active":
                 return await self.get(cart_id)
         return None
 
-    async def add_item(self, cart_id: str, product_id: str,
-                      quantity: int, price: float) -> dict:
+    async def add_item(self, cart_id: str, product_id: str, quantity: int, price: float) -> dict:
         """Add item to cart."""
         if cart_id not in self.carts:
             raise CartNotFoundError(cart_id)
@@ -244,7 +232,7 @@ class MockCartRepository:
             "product_id": product_id,
             "quantity": quantity,
             "price": price,
-            "created_at": datetime.now(timezone.utc).isoformat()
+            "created_at": datetime.now(timezone.utc).isoformat(),
         }
         self.carts[cart_id]["item_ids"].append(item_id)
         await self.update(cart_id, {})
@@ -271,8 +259,7 @@ class MockCartRepository:
 
         return await self.get(cart_id) or {"id": cart_id}
 
-    async def update_item(self, cart_id: str, item_id: str,
-                         quantity: int) -> dict:
+    async def update_item(self, cart_id: str, item_id: str, quantity: int) -> dict:
         """Update item quantity in cart."""
         if item_id in self.items:
             self.items[item_id]["quantity"] = quantity
@@ -299,8 +286,7 @@ class MockCartRepository:
             return {}
 
         items = cart.get("cart_items", [])
-        subtotal = sum(item.get("quantity", 0) * item.get("price", 0)
-                      for item in items)
+        subtotal = sum(item.get("quantity", 0) * item.get("price", 0) for item in items)
 
         tax = subtotal * 0.08
         shipping = 10.0 if subtotal > 0 else 0
@@ -310,7 +296,7 @@ class MockCartRepository:
             "subtotal": subtotal,
             "tax": tax,
             "shipping": shipping,
-            "total": subtotal + tax + shipping
+            "total": subtotal + tax + shipping,
         }
 
 
@@ -329,15 +315,17 @@ class MockOrderRepository:
             return None
 
         order = self.orders[id].copy()
-        order["order_items"] = [self.items[iid] for iid in order.get("item_ids", [])
-                               if iid in self.items]
-        order["shipments"] = [self.shipments[sid] for sid in order.get("shipment_ids", [])
-                             if sid in self.shipments]
+        order["order_items"] = [
+            self.items[iid] for iid in order.get("item_ids", []) if iid in self.items
+        ]
+        order["shipments"] = [
+            self.shipments[sid] for sid in order.get("shipment_ids", []) if sid in self.shipments
+        ]
         return order
 
     async def get_all(self, skip: int = 0, limit: int = 100) -> list[dict]:
         """Retrieve all orders with pagination."""
-        orders_list = list(self.orders.values())[skip:skip + limit]
+        orders_list = list(self.orders.values())[skip : skip + limit]
         return [await self.get(o["id"]) or o for o in orders_list]
 
     async def list(self, **filters) -> list[dict]:
@@ -360,7 +348,7 @@ class MockOrderRepository:
             "shipment_ids": [],
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat(),
-            **data
+            **data,
         }
         self.orders[order["id"]] = order
         return await self.get(order["id"]) or order
@@ -369,10 +357,7 @@ class MockOrderRepository:
         """Update order."""
         if id not in self.orders:
             return None
-        self.orders[id].update({
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            **data
-        })
+        self.orders[id].update({"updated_at": datetime.now(timezone.utc).isoformat(), **data})
         return await self.get(id)
 
     async def delete(self, id: str) -> bool:
@@ -390,42 +375,43 @@ class MockOrderRepository:
         """Check if order exists."""
         return id in self.orders
 
-    async def get_by_customer(self, customer_id: str,
-                             skip: int = 0, limit: int = 50) -> list[dict]:
+    async def get_by_customer(self, customer_id: str, skip: int = 0, limit: int = 50) -> list[dict]:
         """Get orders for customer."""
-        orders = [await self.get(oid) or self.orders[oid]
-                 for oid in self.orders
-                 if self.orders[oid].get("customer_id") == customer_id]
-        return sorted(orders, key=lambda o: o.get("created_at", ""),
-                     reverse=True)[skip:skip + limit]
+        orders = [
+            await self.get(oid) or self.orders[oid]
+            for oid in self.orders
+            if self.orders[oid].get("customer_id") == customer_id
+        ]
+        return sorted(orders, key=lambda o: o.get("created_at", ""), reverse=True)[
+            skip : skip + limit
+        ]
 
-    async def get_by_status(self, status: str,
-                           skip: int = 0, limit: int = 50) -> list[dict]:
+    async def get_by_status(self, status: str, skip: int = 0, limit: int = 50) -> list[dict]:
         """Get orders by status."""
-        orders = [await self.get(oid) or self.orders[oid]
-                 for oid in self.orders
-                 if self.orders[oid].get("status") == status]
-        return orders[skip:skip + limit]
+        orders = [
+            await self.get(oid) or self.orders[oid]
+            for oid in self.orders
+            if self.orders[oid].get("status") == status
+        ]
+        return orders[skip : skip + limit]
 
     async def get_line_items(self, order_id: str) -> list[dict]:
         """Get line items for order."""
         if order_id not in self.orders:
             return []
-        return [self.items[iid] for iid in self.orders[order_id].get("item_ids", [])
-               if iid in self.items]
+        return [
+            self.items[iid]
+            for iid in self.orders[order_id].get("item_ids", [])
+            if iid in self.items
+        ]
 
-    async def update_status(self, order_id: str, status: str,
-                           notes: str = "") -> Optional[dict]:
+    async def update_status(self, order_id: str, status: str, notes: str = "") -> Optional[dict]:
         """Update order status."""
         if order_id not in self.orders:
             return None
-        return await self.update(order_id, {
-            "status": status,
-            "status_notes": notes
-        })
+        return await self.update(order_id, {"status": status, "status_notes": notes})
 
-    async def add_shipment(self, order_id: str, tracking_number: str,
-                          carrier: str) -> dict:
+    async def add_shipment(self, order_id: str, tracking_number: str, carrier: str) -> dict:
         """Add shipment tracking to order."""
         if order_id not in self.orders:
             raise ValueError(f"Order {order_id} not found")
@@ -437,7 +423,7 @@ class MockOrderRepository:
             "tracking_number": tracking_number,
             "carrier": carrier,
             "status": "in_transit",
-            "created_at": datetime.now(timezone.utc).isoformat()
+            "created_at": datetime.now(timezone.utc).isoformat(),
         }
         self.orders[order_id]["shipment_ids"].append(shipment_id)
         await self.update_status(order_id, "shipped")
@@ -445,9 +431,11 @@ class MockOrderRepository:
 
     async def get_pending_fulfillment(self) -> list[dict]:
         """Get orders awaiting fulfillment."""
-        pending = [await self.get(oid) or self.orders[oid]
-                  for oid in self.orders
-                  if self.orders[oid].get("status") == "pending"]
+        pending = [
+            await self.get(oid) or self.orders[oid]
+            for oid in self.orders
+            if self.orders[oid].get("status") == "pending"
+        ]
         return sorted(pending, key=lambda o: o.get("created_at", ""))
 
 
@@ -465,14 +453,14 @@ class MockCustomerRepository:
             return None
 
         customer = self.customers[id].copy()
-        customer["customer_addresses"] = [self.addresses[aid]
-                                         for aid in customer.get("address_ids", [])
-                                         if aid in self.addresses]
+        customer["customer_addresses"] = [
+            self.addresses[aid] for aid in customer.get("address_ids", []) if aid in self.addresses
+        ]
         return customer
 
     async def get_all(self, skip: int = 0, limit: int = 100) -> list[dict]:
         """Retrieve all customers with pagination."""
-        customers_list = list(self.customers.values())[skip:skip + limit]
+        customers_list = list(self.customers.values())[skip : skip + limit]
         return [await self.get(c["id"]) or c for c in customers_list]
 
     async def list(self, **filters) -> list[dict]:
@@ -494,7 +482,7 @@ class MockCustomerRepository:
             "address_ids": [],
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat(),
-            **data
+            **data,
         }
         self.customers[customer["id"]] = customer
         return await self.get(customer["id"]) or customer
@@ -503,10 +491,7 @@ class MockCustomerRepository:
         """Update customer."""
         if id not in self.customers:
             return None
-        self.customers[id].update({
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            **data
-        })
+        self.customers[id].update({"updated_at": datetime.now(timezone.utc).isoformat(), **data})
         return await self.get(id)
 
     async def delete(self, id: str) -> bool:
@@ -529,21 +514,20 @@ class MockCustomerRepository:
                 return await self.get(customer_id)
         return None
 
-    async def list_by_status(self, status: str,
-                            skip: int = 0, limit: int = 100) -> list[dict]:
+    async def list_by_status(self, status: str, skip: int = 0, limit: int = 100) -> list[dict]:
         """List customers by status."""
-        customers = [await self.get(cid) or self.customers[cid]
-                    for cid in self.customers
-                    if self.customers[cid].get("status") == status]
-        return customers[skip:skip + limit]
+        customers = [
+            await self.get(cid) or self.customers[cid]
+            for cid in self.customers
+            if self.customers[cid].get("status") == status
+        ]
+        return customers[skip : skip + limit]
 
-    async def update_profile(self, customer_id: str,
-                            data: dict[str, Any]) -> Optional[dict]:
+    async def update_profile(self, customer_id: str, data: dict[str, Any]) -> Optional[dict]:
         """Update customer profile."""
         return await self.update(customer_id, data)
 
-    async def add_address(self, customer_id: str,
-                         address_data: dict[str, Any]) -> dict:
+    async def add_address(self, customer_id: str, address_data: dict[str, Any]) -> dict:
         """Add address to customer."""
         if customer_id not in self.customers:
             raise ValueError(f"Customer {customer_id} not found")
@@ -554,7 +538,7 @@ class MockCustomerRepository:
             "customer_id": customer_id,
             "is_default": False,
             "created_at": datetime.now(timezone.utc).isoformat(),
-            **address_data
+            **address_data,
         }
         self.addresses[address_id] = address
         self.customers[customer_id]["address_ids"].append(address_id)
@@ -565,14 +549,14 @@ class MockCustomerRepository:
         if customer_id not in self.customers:
             return []
 
-        addresses = [self.addresses[aid]
-                    for aid in self.customers[customer_id].get("address_ids", [])
-                    if aid in self.addresses]
-        return sorted(addresses, key=lambda a: a.get("is_default", False),
-                     reverse=True)
+        addresses = [
+            self.addresses[aid]
+            for aid in self.customers[customer_id].get("address_ids", [])
+            if aid in self.addresses
+        ]
+        return sorted(addresses, key=lambda a: a.get("is_default", False), reverse=True)
 
-    async def set_default_address(self, customer_id: str,
-                                 address_id: str) -> dict:
+    async def set_default_address(self, customer_id: str, address_id: str) -> dict:
         """Set default address for customer."""
         if customer_id not in self.customers:
             raise ValueError(f"Customer {customer_id} not found")
@@ -605,7 +589,7 @@ class MockShippingRepository:
     async def get_all(self, skip: int = 0, limit: int = 100) -> list[dict]:
         """Retrieve all shipping methods."""
         items = list(self.methods.values())
-        return items[skip:skip + limit]
+        return items[skip : skip + limit]
 
     async def list(self, **filters) -> list[dict]:
         """Filter shipping methods by criteria."""
@@ -621,7 +605,7 @@ class MockShippingRepository:
         method = {
             "id": str(uuid.uuid4()),
             "created_at": datetime.now(timezone.utc).isoformat(),
-            **data
+            **data,
         }
         self.methods[method["id"]] = method
         return method
@@ -644,32 +628,33 @@ class MockShippingRepository:
         """Check if shipping method exists."""
         return id in self.methods
 
-    async def get_rates(self, origin: str, destination: str,
-                       weight: float) -> list[dict]:
+    async def get_rates(self, origin: str, destination: str, weight: float) -> list[dict]:
         """Get shipping rates for route and weight."""
-        return [r for r in self.rates.values()
-               if r.get("origin") == origin
-               and r.get("destination") == destination
-               and r.get("max_weight", float("inf")) >= weight]
+        return [
+            r
+            for r in self.rates.values()
+            if r.get("origin") == origin
+            and r.get("destination") == destination
+            and r.get("max_weight", float("inf")) >= weight
+        ]
 
     async def get_by_carrier(self, carrier: str) -> list[dict]:
         """Get shipping methods for carrier."""
-        return [m for m in self.methods.values()
-               if m.get("carrier") == carrier]
+        return [m for m in self.methods.values() if m.get("carrier") == carrier]
 
-    async def track(self, tracking_number: str,
-                   carrier: str) -> Optional[dict]:
+    async def track(self, tracking_number: str, carrier: str) -> Optional[dict]:
         """Get shipment tracking status."""
-        for tracking in sorted(self.tracking.values(),
-                              key=lambda t: t.get("updated_at", ""),
-                              reverse=True):
-            if (tracking.get("tracking_number") == tracking_number
-                    and tracking.get("carrier") == carrier):
+        for tracking in sorted(
+            self.tracking.values(), key=lambda t: t.get("updated_at", ""), reverse=True
+        ):
+            if (
+                tracking.get("tracking_number") == tracking_number
+                and tracking.get("carrier") == carrier
+            ):
                 return tracking
         return None
 
-    async def create_shipment(self, order_id: str, carrier: str,
-                            service: str) -> dict:
+    async def create_shipment(self, order_id: str, carrier: str, service: str) -> dict:
         """Create shipment and generate label."""
         shipment = {
             "id": str(uuid.uuid4()),
@@ -677,14 +662,20 @@ class MockShippingRepository:
             "carrier": carrier,
             "service": service,
             "status": "label_generated",
-            "created_at": datetime.now(timezone.utc).isoformat()
+            "created_at": datetime.now(timezone.utc).isoformat(),
         }
         self.tracking[shipment["id"]] = shipment
         return shipment
 
-    async def estimate_delivery(self, carrier: str = None, destination: str = None,
-                               service: str = None, weight_lbs: float = None,
-                               shipping_method: str = None, **kwargs) -> dict:
+    async def estimate_delivery(
+        self,
+        carrier: str = None,
+        destination: str = None,
+        service: str = None,
+        weight_lbs: float = None,
+        shipping_method: str = None,
+        **kwargs,
+    ) -> dict:
         """Estimate delivery date."""
         # Use shipping_method if provided (can be carrier name)
         method = shipping_method or service or carrier or "ground"
@@ -712,9 +703,14 @@ class MockShippingRepository:
             "estimated_date": estimated_date,
         }
 
-    async def calculate_shipping(self, origin: str, destination: str,
-                                weight_lbs: float, dimensions: dict = None,
-                                dimensions_inches: tuple = None) -> dict:
+    async def calculate_shipping(
+        self,
+        origin: str,
+        destination: str,
+        weight_lbs: float,
+        dimensions: dict = None,
+        dimensions_inches: tuple = None,
+    ) -> dict:
         """Calculate shipping cost and options."""
         # Base rate calculation based on weight and distance simulation
         base_cost = 5.0 + (weight_lbs * 0.5)
@@ -756,8 +752,7 @@ class MockShippingRepository:
                 "cost": base_cost,
                 "estimated_days": 5 if not same_state else 3,
                 "delivery_date": (
-                    datetime.now(timezone.utc)
-                    + timedelta(days=5 if not same_state else 3)
+                    datetime.now(timezone.utc) + timedelta(days=5 if not same_state else 3)
                 ).isoformat(),
             },
             {
@@ -798,15 +793,30 @@ class MockShippingRepository:
     async def get_shipping_methods(self, destination: str = None) -> list[dict]:
         """Get available shipping methods."""
         return [
-            {"id": "ground", "name": "Ground Shipping", "estimated_days": "3-5",
-             "description": "Standard ground delivery within 3-5 business days",
-             "avg_delivery_days": 4, "cost_per_lb": 0.50},
-            {"id": "express", "name": "Express Shipping", "estimated_days": "1-2",
-             "description": "Expedited delivery within 1-2 business days",
-             "avg_delivery_days": 2, "cost_per_lb": 1.50},
-            {"id": "overnight", "name": "Overnight Shipping", "estimated_days": "1",
-             "description": "Next day delivery for urgent orders",
-             "avg_delivery_days": 1, "cost_per_lb": 3.00},
+            {
+                "id": "ground",
+                "name": "Ground Shipping",
+                "estimated_days": "3-5",
+                "description": "Standard ground delivery within 3-5 business days",
+                "avg_delivery_days": 4,
+                "cost_per_lb": 0.50,
+            },
+            {
+                "id": "express",
+                "name": "Express Shipping",
+                "estimated_days": "1-2",
+                "description": "Expedited delivery within 1-2 business days",
+                "avg_delivery_days": 2,
+                "cost_per_lb": 1.50,
+            },
+            {
+                "id": "overnight",
+                "name": "Overnight Shipping",
+                "estimated_days": "1",
+                "description": "Next day delivery for urgent orders",
+                "avg_delivery_days": 1,
+                "cost_per_lb": 3.00,
+            },
         ]
 
     async def track_shipment(self, tracking_number: str) -> dict:
@@ -817,9 +827,7 @@ class MockShippingRepository:
             "status": "in_transit",
             "carrier": "UPS",
             "current_location": "Distribution Center",
-            "estimated_delivery": (
-                datetime.now(timezone.utc) + timedelta(days=2)
-            ).isoformat(),
+            "estimated_delivery": (datetime.now(timezone.utc) + timedelta(days=2)).isoformat(),
             "events": [
                 {
                     "date": datetime.now(timezone.utc).isoformat(),
@@ -827,9 +835,7 @@ class MockShippingRepository:
                     "status": "In Transit",
                 },
                 {
-                    "date": (
-                        datetime.now(timezone.utc) - timedelta(days=1)
-                    ).isoformat(),
+                    "date": (datetime.now(timezone.utc) - timedelta(days=1)).isoformat(),
                     "location": "Origin Facility",
                     "status": "Shipped",
                 },
@@ -864,14 +870,12 @@ class MockRFQRepository:
             return None
 
         rfq = self.rfqs[id].copy()
-        items_list = [self.items[iid]
-                     for iid in rfq.get("item_ids", [])
-                     if iid in self.items]
+        items_list = [self.items[iid] for iid in rfq.get("item_ids", []) if iid in self.items]
         rfq["rfq_items"] = items_list
         rfq["items"] = items_list  # Alias for compatibility
-        rfq["rfq_quotes"] = [self.quotes[qid]
-                            for qid in rfq.get("quote_ids", [])
-                            if qid in self.quotes]
+        rfq["rfq_quotes"] = [
+            self.quotes[qid] for qid in rfq.get("quote_ids", []) if qid in self.quotes
+        ]
         # Add total_price alias if not present
         if "total" in rfq and "total_price" not in rfq:
             rfq["total_price"] = rfq["total"]
@@ -879,7 +883,7 @@ class MockRFQRepository:
 
     async def get_all(self, skip: int = 0, limit: int = 100) -> list[dict]:
         """Retrieve all RFQs with pagination."""
-        rfqs_list = list(self.rfqs.values())[skip:skip + limit]
+        rfqs_list = list(self.rfqs.values())[skip : skip + limit]
         return [await self.get(r["id"]) or r for r in rfqs_list]
 
     async def list(self, **filters) -> list[dict]:
@@ -902,7 +906,7 @@ class MockRFQRepository:
             "quote_ids": [],
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat(),
-            **data
+            **data,
         }
         self.rfqs[rfq["id"]] = rfq
         return await self.get(rfq["id"]) or rfq
@@ -911,10 +915,7 @@ class MockRFQRepository:
         """Update RFQ."""
         if id not in self.rfqs:
             return None
-        self.rfqs[id].update({
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            **data
-        })
+        self.rfqs[id].update({"updated_at": datetime.now(timezone.utc).isoformat(), **data})
         return await self.get(id)
 
     async def delete(self, id: str) -> bool:
@@ -932,33 +933,35 @@ class MockRFQRepository:
         """Check if RFQ exists."""
         return id in self.rfqs
 
-    async def get_by_customer(self, customer_id: str,
-                             skip: int = 0, limit: int = 50) -> list[dict]:
+    async def get_by_customer(self, customer_id: str, skip: int = 0, limit: int = 50) -> list[dict]:
         """Get RFQs for customer."""
-        rfqs = [await self.get(rid) or self.rfqs[rid]
-               for rid in self.rfqs
-               if self.rfqs[rid].get("customer_id") == customer_id]
-        return sorted(rfqs, key=lambda r: r.get("created_at", ""),
-                     reverse=True)[skip:skip + limit]
+        rfqs = [
+            await self.get(rid) or self.rfqs[rid]
+            for rid in self.rfqs
+            if self.rfqs[rid].get("customer_id") == customer_id
+        ]
+        return sorted(rfqs, key=lambda r: r.get("created_at", ""), reverse=True)[
+            skip : skip + limit
+        ]
 
-    async def get_by_status(self, status: str,
-                           skip: int = 0, limit: int = 50) -> list[dict]:
+    async def get_by_status(self, status: str, skip: int = 0, limit: int = 50) -> list[dict]:
         """Get RFQs by status."""
-        rfqs = [await self.get(rid) or self.rfqs[rid]
-               for rid in self.rfqs
-               if self.rfqs[rid].get("status") == status]
-        return rfqs[skip:skip + limit]
+        rfqs = [
+            await self.get(rid) or self.rfqs[rid]
+            for rid in self.rfqs
+            if self.rfqs[rid].get("status") == status
+        ]
+        return rfqs[skip : skip + limit]
 
     async def get_items(self, rfq_id: str) -> list[dict]:
         """Get line items for RFQ."""
         if rfq_id not in self.rfqs:
             return []
-        return [self.items[iid]
-               for iid in self.rfqs[rfq_id].get("item_ids", [])
-               if iid in self.items]
+        return [
+            self.items[iid] for iid in self.rfqs[rfq_id].get("item_ids", []) if iid in self.items
+        ]
 
-    async def add_quote(self, rfq_id: str,
-                       quote_data: dict[str, Any]) -> dict:
+    async def add_quote(self, rfq_id: str, quote_data: dict[str, Any]) -> dict:
         """Add quote response to RFQ."""
         if rfq_id not in self.rfqs:
             raise ValueError(f"RFQ {rfq_id} not found")
@@ -969,7 +972,7 @@ class MockRFQRepository:
             "rfq_id": rfq_id,
             "status": "active",
             "created_at": datetime.now(timezone.utc).isoformat(),
-            **quote_data
+            **quote_data,
         }
         self.quotes[quote_id] = quote
         self.rfqs[rfq_id]["quote_ids"].append(quote_id)
@@ -983,8 +986,7 @@ class MockRFQRepository:
 
         quote_ids = self.rfqs[rfq_id].get("quote_ids", [])
         for quote_id in quote_ids:
-            if quote_id in self.quotes and \
-               self.quotes[quote_id].get("status") == "active":
+            if quote_id in self.quotes and self.quotes[quote_id].get("status") == "active":
                 return self.quotes[quote_id]
         return None
 
@@ -998,13 +1000,16 @@ class MockRFQRepository:
 
     async def get_pending_quotes(self) -> list[dict]:
         """Get RFQs awaiting quote responses."""
-        pending = [await self.get(rid) or self.rfqs[rid]
-                  for rid in self.rfqs
-                  if self.rfqs[rid].get("status") == "open"]
+        pending = [
+            await self.get(rid) or self.rfqs[rid]
+            for rid in self.rfqs
+            if self.rfqs[rid].get("status") == "open"
+        ]
         return sorted(pending, key=lambda r: r.get("created_at", ""))
 
-    async def create_rfq(self, items: list[dict], customer_name: str,
-                        customer_email: str, **kwargs) -> dict:
+    async def create_rfq(
+        self, items: list[dict], customer_name: str, customer_email: str, **kwargs
+    ) -> dict:
         """Create RFQ with items."""
         rfq_id = str(uuid.uuid4())
 
@@ -1018,7 +1023,7 @@ class MockRFQRepository:
             "quote_ids": [],
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat(),
-            **kwargs
+            **kwargs,
         }
 
         # Calculate totals and add items
@@ -1037,7 +1042,7 @@ class MockRFQRepository:
                 "quantity": quantity,
                 "unit_price": unit_price,
                 "line_total": line_total,
-                "created_at": datetime.now(timezone.utc).isoformat()
+                "created_at": datetime.now(timezone.utc).isoformat(),
             }
             self.items[item_id] = item
             rfq["item_ids"].append(item_id)
@@ -1051,15 +1056,11 @@ class MockRFQRepository:
 
         return await self.get(rfq_id) or rfq
 
-    async def update_rfq_status(self, rfq_id: str, status: str,
-                                notes: str = "") -> Optional[dict]:
+    async def update_rfq_status(self, rfq_id: str, status: str, notes: str = "") -> Optional[dict]:
         """Update RFQ status."""
         if rfq_id not in self.rfqs:
             return None
-        return await self.update(rfq_id, {
-            "status": status,
-            "status_notes": notes
-        })
+        return await self.update(rfq_id, {"status": status, "status_notes": notes})
 
     async def get_rfq_status(self, rfq_id: str) -> Optional[dict]:
         """Get RFQ status details."""
@@ -1070,11 +1071,13 @@ class MockRFQRepository:
         # Return simplified item structure matching input format
         simplified_items = []
         for item in rfq.get("items", []):
-            simplified_items.append({
-                "product_id": item.get("product_id"),
-                "quantity": item.get("quantity"),
-                "unit_price": item.get("unit_price"),
-            })
+            simplified_items.append(
+                {
+                    "product_id": item.get("product_id"),
+                    "quantity": item.get("quantity"),
+                    "unit_price": item.get("unit_price"),
+                }
+            )
 
         return {
             "rfq_id": rfq_id,
@@ -1094,12 +1097,15 @@ class MockRFQRepository:
         order_id = str(uuid.uuid4())
         purchase_order_number = kwargs.get("purchase_order_number", f"PO-{order_id[:8]}")
 
-        await self.update(rfq_id, {
-            "status": "accepted",
-            "order_id": order_id,
-            "purchase_order_number": purchase_order_number,
-            **kwargs
-        })
+        await self.update(
+            rfq_id,
+            {
+                "status": "accepted",
+                "order_id": order_id,
+                "purchase_order_number": purchase_order_number,
+                **kwargs,
+            },
+        )
 
         rfq = await self.get(rfq_id)
         return {
@@ -1132,29 +1138,18 @@ class MockInventoryRepository:
         product = _product_registry.get(product_id)
         if product:
             qty = product.get("quantity_on_hand", 0)
-            return {
-                "product_id": product_id,
-                "in_stock": qty,
-                "available": qty,
-                "reserved": 0
-            }
+            return {"product_id": product_id, "in_stock": qty, "available": qty, "reserved": 0}
 
-        return {
-            "product_id": product_id,
-            "in_stock": 0,
-            "available": 0,
-            "reserved": 0
-        }
+        return {"product_id": product_id, "in_stock": 0, "available": 0, "reserved": 0}
 
-    async def update_inventory(self, product_id: str,
-                              available: int, reserved: int = 0) -> dict:
+    async def update_inventory(self, product_id: str, available: int, reserved: int = 0) -> dict:
         """Update inventory levels."""
         inv = {
             "product_id": product_id,
             "in_stock": available + reserved,
             "available": available,
             "reserved": reserved,
-            "updated_at": datetime.now(timezone.utc).isoformat()
+            "updated_at": datetime.now(timezone.utc).isoformat(),
         }
         self.inventory[product_id] = inv
         return inv
@@ -1173,11 +1168,9 @@ class MockInventoryRepository:
 
     async def release(self, product_id: str, quantity: int) -> dict:
         """Release reserved inventory."""
-        inv = self.inventory.get(product_id, {
-            "product_id": product_id,
-            "available": 0,
-            "reserved": 0
-        })
+        inv = self.inventory.get(
+            product_id, {"product_id": product_id, "available": 0, "reserved": 0}
+        )
         inv["reserved"] = max(0, inv.get("reserved", 0) - quantity)
         inv["available"] = inv.get("available", 0) + quantity
         inv["updated_at"] = datetime.now(timezone.utc).isoformat()
@@ -1226,7 +1219,7 @@ class MockPricingRepository:
             "unit_price": unit_price,
             "base_unit_price": base_price,
             "discount_rate": discount_rate,
-            "total_price": unit_price * quantity
+            "total_price": unit_price * quantity,
         }
 
     async def apply_coupon(self, coupon_code: str, cart_total: float) -> Optional[dict]:
@@ -1244,7 +1237,7 @@ class MockPricingRepository:
             "discount_percent": discount_percent,
             "discount_amount": discount_amount,
             "final_total": cart_total - discount_amount,
-            "is_valid": True
+            "is_valid": True,
         }
 
     async def get_promotions(self) -> list[dict]:
@@ -1255,19 +1248,20 @@ class MockPricingRepository:
                 "code": "SAVE10",
                 "description": "Save 10% on orders",
                 "discount_type": "percent",
-                "discount_amount": 10
+                "discount_amount": 10,
             },
             {
                 "id": "promo-2",
                 "code": "BULK20",
                 "description": "20% off bulk orders (1000+)",
                 "discount_type": "percent",
-                "discount_amount": 20
-            }
+                "discount_amount": 20,
+            },
         ]
 
-    async def calculate_savings(self, original_price: float,
-                               discount_rate: float, quantity: int) -> dict:
+    async def calculate_savings(
+        self, original_price: float, discount_rate: float, quantity: int
+    ) -> dict:
         """Calculate savings for discount."""
         # Clamp discount rate to max 100% (1.0)
         effective_rate = min(discount_rate, 1.0)
@@ -1286,5 +1280,5 @@ class MockPricingRepository:
             "quantity": quantity,
             "total_savings": max(0, total_savings),
             "final_price_per_unit": max(0, final_price),
-            "total_final_price": max(0, final_price * quantity)
+            "total_final_price": max(0, final_price * quantity),
         }

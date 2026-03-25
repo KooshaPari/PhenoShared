@@ -14,14 +14,18 @@ class MCPException(Exception):
 class ShippingException(MCPException):
     """Shipping-related errors."""
 
-    def __init__(self, message: str, code: str = "SHIPPING_ERROR", status_code: int = 400):
+    def __init__(
+        self, message: str, code: str = "SHIPPING_ERROR", status_code: int = 400
+    ):
         super().__init__(message, code, status_code)
 
 
 class PricingException(MCPException):
     """Pricing-related errors."""
 
-    def __init__(self, message: str, code: str = "PRICING_ERROR", status_code: int = 400):
+    def __init__(
+        self, message: str, code: str = "PRICING_ERROR", status_code: int = 400
+    ):
         super().__init__(message, code, status_code)
 
 
@@ -35,7 +39,9 @@ class RFQException(MCPException):
 class CustomerException(MCPException):
     """Customer-related errors."""
 
-    def __init__(self, message: str, code: str = "CUSTOMER_ERROR", status_code: int = 400):
+    def __init__(
+        self, message: str, code: str = "CUSTOMER_ERROR", status_code: int = 400
+    ):
         super().__init__(message, code, status_code)
 
 
@@ -73,7 +79,9 @@ class ProductSearchError(MCPException):
 class InventoryError(MCPException):
     """Inventory-related error."""
 
-    def __init__(self, message: str, code: str = "INVENTORY_ERROR", status_code: int = 400):
+    def __init__(
+        self, message: str, code: str = "INVENTORY_ERROR", status_code: int = 400
+    ):
         super().__init__(message, code, status_code)
 
 

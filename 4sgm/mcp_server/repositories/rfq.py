@@ -9,7 +9,13 @@ class RFQRepository(BaseRepository):
     """Repository for RFQ (Request for Quote) operations."""
 
     @abstractmethod
-    async def create_rfq(self, customer_name: str, customer_email: str, items: List[dict], special_requirements: Optional[str] = None) -> dict:
+    async def create_rfq(
+        self,
+        customer_name: str,
+        customer_email: str,
+        items: List[dict],
+        special_requirements: Optional[str] = None,
+    ) -> dict:
         """Create a new RFQ."""
         pass
 
@@ -19,7 +25,9 @@ class RFQRepository(BaseRepository):
         pass
 
     @abstractmethod
-    async def accept_rfq(self, rfq_id: str, purchase_order_number: Optional[str] = None) -> dict:
+    async def accept_rfq(
+        self, rfq_id: str, purchase_order_number: Optional[str] = None
+    ) -> dict:
         """Accept an RFQ and create order."""
         pass
 

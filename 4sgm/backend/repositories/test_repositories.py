@@ -50,30 +50,36 @@ def customer_repo():
 @pytest_asyncio.fixture
 async def sample_product(product_repo):
     """Create sample product for testing."""
-    return await product_repo.create({
-        "sku": "TEST-001",
-        "name": "Test Product",
-        "description": "A test product",
-        "price": 99.99,
-        "quantity_on_hand": 10,
-        "category": "test"
-    })
+    return await product_repo.create(
+        {
+            "sku": "TEST-001",
+            "name": "Test Product",
+            "description": "A test product",
+            "price": 99.99,
+            "quantity_on_hand": 10,
+            "category": "test",
+        }
+    )
+
 
 @pytest_asyncio.fixture
 async def sample_products(product_repo):
     """Create multiple sample products for testing."""
     products = []
     for i in range(1, 4):
-        product = await product_repo.create({
-            "sku": f"PROD-{i:03d}",
-            "name": f"Test Product {i}",
-            "description": f"A test product {i}",
-            "price": 50.00 * i,
-            "quantity_on_hand": 100,
-            "category": "test"
-        })
+        product = await product_repo.create(
+            {
+                "sku": f"PROD-{i:03d}",
+                "name": f"Test Product {i}",
+                "description": f"A test product {i}",
+                "price": 50.00 * i,
+                "quantity_on_hand": 100,
+                "category": "test",
+            }
+        )
         # Register in global registry for cart tests that use hardcoded IDs
         from .adapters.mock import _product_registry
+
         _product_registry[f"prod-{i}"] = {
             "id": f"prod-{i}",
             "sku": f"PROD-{i:03d}",
@@ -84,29 +90,21 @@ async def sample_products(product_repo):
     return products
 
 
-
-
-
 @pytest_asyncio.fixture
 async def sample_customer(customer_repo):
     """Create sample customer for testing."""
-    return await customer_repo.create({
-        "email": "test@example.com",
-        "name": "Test Customer",
-        "status": "active"
-    })
+    return await customer_repo.create(
+        {"email": "test@example.com", "name": "Test Customer", "status": "active"}
+    )
 
 
 # Product Repository Tests
 @pytest.mark.asyncio
 async def test_product_create(product_repo):
     """Test creating a product."""
-    product = await product_repo.create({
-        "sku": "SHOE-001",
-        "name": "Running Shoes",
-        "price": 129.99,
-        "quantity_on_hand": 50
-    })
+    product = await product_repo.create(
+        {"sku": "SHOE-001", "name": "Running Shoes", "price": 129.99, "quantity_on_hand": 50}
+    )
 
     assert product["id"] is not None
     assert product["sku"] == "SHOE-001"
@@ -144,24 +142,15 @@ async def test_product_get_by_sku(product_repo, sample_product):
 async def test_product_list_by_category(product_repo):
     """Test listing products by category."""
     # Create products in different categories
-    await product_repo.create({
-        "sku": "SHOE-001",
-        "name": "Shoes",
-        "price": 99.99,
-        "category": "footwear"
-    })
-    await product_repo.create({
-        "sku": "SOCK-001",
-        "name": "Socks",
-        "price": 9.99,
-        "category": "footwear"
-    })
-    await product_repo.create({
-        "sku": "HAT-001",
-        "name": "Hat",
-        "price": 29.99,
-        "category": "headwear"
-    })
+    await product_repo.create(
+        {"sku": "SHOE-001", "name": "Shoes", "price": 99.99, "category": "footwear"}
+    )
+    await product_repo.create(
+        {"sku": "SOCK-001", "name": "Socks", "price": 9.99, "category": "footwear"}
+    )
+    await product_repo.create(
+        {"sku": "HAT-001", "name": "Hat", "price": 29.99, "category": "headwear"}
+    )
 
     footwear = await product_repo.list_by_category("footwear")
     assert len(footwear) == 2
@@ -171,18 +160,22 @@ async def test_product_list_by_category(product_repo):
 @pytest.mark.asyncio
 async def test_product_search(product_repo):
     """Test searching products."""
-    await product_repo.create({
-        "sku": "RED-SHOE",
-        "name": "Red Running Shoes",
-        "description": "Fast and comfortable",
-        "price": 129.99
-    })
-    await product_repo.create({
-        "sku": "BLUE-SHOE",
-        "name": "Blue Casual Shoes",
-        "description": "Comfortable casual wear",
-        "price": 79.99
-    })
+    await product_repo.create(
+        {
+            "sku": "RED-SHOE",
+            "name": "Red Running Shoes",
+            "description": "Fast and comfortable",
+            "price": 129.99,
+        }
+    )
+    await product_repo.create(
+        {
+            "sku": "BLUE-SHOE",
+            "name": "Blue Casual Shoes",
+            "description": "Comfortable casual wear",
+            "price": 79.99,
+        }
+    )
 
     results = await product_repo.search("running")
     assert len(results) == 1
@@ -192,10 +185,9 @@ async def test_product_search(product_repo):
 @pytest.mark.asyncio
 async def test_product_update(product_repo, sample_product):
     """Test updating a product."""
-    updated = await product_repo.update(sample_product["id"], {
-        "price": 89.99,
-        "quantity_on_hand": 5
-    })
+    updated = await product_repo.update(
+        sample_product["id"], {"price": 89.99, "quantity_on_hand": 5}
+    )
 
     assert updated["price"] == 89.99
     assert updated["quantity_on_hand"] == 5
@@ -231,18 +223,12 @@ async def test_product_update_inventory(product_repo, sample_product):
 @pytest.mark.asyncio
 async def test_product_get_low_stock(product_repo):
     """Test getting low stock products."""
-    await product_repo.create({
-        "sku": "LOW-001",
-        "name": "Low Stock",
-        "price": 99.99,
-        "quantity_on_hand": 3
-    })
-    await product_repo.create({
-        "sku": "HIGH-001",
-        "name": "High Stock",
-        "price": 99.99,
-        "quantity_on_hand": 100
-    })
+    await product_repo.create(
+        {"sku": "LOW-001", "name": "Low Stock", "price": 99.99, "quantity_on_hand": 3}
+    )
+    await product_repo.create(
+        {"sku": "HIGH-001", "name": "High Stock", "price": 99.99, "quantity_on_hand": 100}
+    )
 
     low_stock = await product_repo.get_low_stock(threshold=10)
     assert len(low_stock) == 1
@@ -253,10 +239,7 @@ async def test_product_get_low_stock(product_repo):
 @pytest.mark.asyncio
 async def test_cart_create(cart_repo, sample_customer):
     """Test creating a cart."""
-    cart = await cart_repo.create({
-        "customer_id": sample_customer["id"],
-        "status": "active"
-    })
+    cart = await cart_repo.create({"customer_id": sample_customer["id"], "status": "active"})
 
     assert cart["id"] is not None
     assert cart["customer_id"] == sample_customer["id"]
@@ -268,12 +251,7 @@ async def test_cart_add_item(cart_repo, sample_customer, sample_products):
     """Test adding item to cart."""
     cart = await cart_repo.create({"customer_id": sample_customer["id"]})
 
-    cart = await cart_repo.add_item(
-        cart["id"],
-        product_id="prod-1",
-        quantity=2,
-        price=99.99
-    )
+    cart = await cart_repo.add_item(cart["id"], product_id="prod-1", quantity=2, price=99.99)
 
     assert len(cart["cart_items"]) == 1
     assert cart["cart_items"][0]["product_id"] == "prod-1"
@@ -283,10 +261,7 @@ async def test_cart_add_item(cart_repo, sample_customer, sample_products):
 @pytest.mark.asyncio
 async def test_cart_get_by_customer(cart_repo, sample_customer):
     """Test getting customer's active cart."""
-    cart = await cart_repo.create({
-        "customer_id": sample_customer["id"],
-        "status": "active"
-    })
+    cart = await cart_repo.create({"customer_id": sample_customer["id"], "status": "active"})
 
     retrieved = await cart_repo.get_by_customer(sample_customer["id"])
     assert retrieved is not None
@@ -339,10 +314,7 @@ async def test_cart_clear(cart_repo, sample_customer, sample_products):
 @pytest.mark.asyncio
 async def test_order_create(order_repo, sample_customer):
     """Test creating an order."""
-    order = await order_repo.create({
-        "customer_id": sample_customer["id"],
-        "total": 299.99
-    })
+    order = await order_repo.create({"customer_id": sample_customer["id"], "total": 299.99})
 
     assert order["id"] is not None
     assert order["customer_id"] == sample_customer["id"]
@@ -352,14 +324,8 @@ async def test_order_create(order_repo, sample_customer):
 @pytest.mark.asyncio
 async def test_order_get_by_customer(order_repo, sample_customer):
     """Test getting customer's orders."""
-    await order_repo.create({
-        "customer_id": sample_customer["id"],
-        "total": 100.00
-    })
-    await order_repo.create({
-        "customer_id": sample_customer["id"],
-        "total": 200.00
-    })
+    await order_repo.create({"customer_id": sample_customer["id"], "total": 100.00})
+    await order_repo.create({"customer_id": sample_customer["id"], "total": 200.00})
 
     orders = await order_repo.get_by_customer(sample_customer["id"])
 
@@ -370,13 +336,8 @@ async def test_order_get_by_customer(order_repo, sample_customer):
 @pytest.mark.asyncio
 async def test_order_get_by_status(order_repo, sample_customer):
     """Test getting orders by status."""
-    pending = await order_repo.create({
-        "customer_id": sample_customer["id"]
-    })
-    await order_repo.create({
-        "customer_id": sample_customer["id"],
-        "status": "shipped"
-    })
+    pending = await order_repo.create({"customer_id": sample_customer["id"]})
+    await order_repo.create({"customer_id": sample_customer["id"], "status": "shipped"})
 
     pending_orders = await order_repo.get_by_status("pending")
     assert len(pending_orders) >= 1
@@ -386,15 +347,9 @@ async def test_order_get_by_status(order_repo, sample_customer):
 @pytest.mark.asyncio
 async def test_order_add_shipment(order_repo, sample_customer):
     """Test adding shipment to order."""
-    order = await order_repo.create({
-        "customer_id": sample_customer["id"]
-    })
+    order = await order_repo.create({"customer_id": sample_customer["id"]})
 
-    order = await order_repo.add_shipment(
-        order["id"],
-        "1Z999999999",
-        "FedEx"
-    )
+    order = await order_repo.add_shipment(order["id"], "1Z999999999", "FedEx")
 
     assert order["status"] == "shipped"
     assert len(order["shipments"]) == 1
@@ -404,15 +359,9 @@ async def test_order_add_shipment(order_repo, sample_customer):
 @pytest.mark.asyncio
 async def test_order_update_status(order_repo, sample_customer):
     """Test updating order status."""
-    order = await order_repo.create({
-        "customer_id": sample_customer["id"]
-    })
+    order = await order_repo.create({"customer_id": sample_customer["id"]})
 
-    updated = await order_repo.update_status(
-        order["id"],
-        "processing",
-        "Preparing for shipment"
-    )
+    updated = await order_repo.update_status(order["id"], "processing", "Preparing for shipment")
 
     assert updated["status"] == "processing"
     assert updated["status_notes"] == "Preparing for shipment"
@@ -422,10 +371,7 @@ async def test_order_update_status(order_repo, sample_customer):
 @pytest.mark.asyncio
 async def test_customer_create(customer_repo):
     """Test creating a customer."""
-    customer = await customer_repo.create({
-        "email": "john@example.com",
-        "name": "John Doe"
-    })
+    customer = await customer_repo.create({"email": "john@example.com", "name": "John Doe"})
 
     assert customer["id"] is not None
     assert customer["email"] == "john@example.com"
@@ -435,10 +381,7 @@ async def test_customer_create(customer_repo):
 @pytest.mark.asyncio
 async def test_customer_get_by_email(customer_repo):
     """Test getting customer by email."""
-    created = await customer_repo.create({
-        "email": "jane@example.com",
-        "name": "Jane Doe"
-    })
+    created = await customer_repo.create({"email": "jane@example.com", "name": "Jane Doe"})
 
     customer = await customer_repo.get_by_email("jane@example.com")
 
@@ -451,12 +394,7 @@ async def test_customer_add_address(customer_repo, sample_customer):
     """Test adding address to customer."""
     address = await customer_repo.add_address(
         sample_customer["id"],
-        {
-            "street": "123 Main St",
-            "city": "Portland",
-            "state": "OR",
-            "zip": "97201"
-        }
+        {"street": "123 Main St", "city": "Portland", "state": "OR", "zip": "97201"},
     )
 
     assert address["id"] is not None
@@ -468,12 +406,10 @@ async def test_customer_add_address(customer_repo, sample_customer):
 async def test_customer_get_addresses(customer_repo, sample_customer):
     """Test getting customer's addresses."""
     await customer_repo.add_address(
-        sample_customer["id"],
-        {"street": "123 Main St", "city": "Portland"}
+        sample_customer["id"], {"street": "123 Main St", "city": "Portland"}
     )
     await customer_repo.add_address(
-        sample_customer["id"],
-        {"street": "456 Oak Ave", "city": "Seattle"}
+        sample_customer["id"], {"street": "456 Oak Ave", "city": "Seattle"}
     )
 
     addresses = await customer_repo.get_addresses(sample_customer["id"])
@@ -485,12 +421,10 @@ async def test_customer_get_addresses(customer_repo, sample_customer):
 async def test_customer_set_default_address(customer_repo, sample_customer):
     """Test setting default address."""
     await customer_repo.add_address(
-        sample_customer["id"],
-        {"street": "123 Main St", "city": "Portland"}
+        sample_customer["id"], {"street": "123 Main St", "city": "Portland"}
     )
     addr2 = await customer_repo.add_address(
-        sample_customer["id"],
-        {"street": "456 Oak Ave", "city": "Seattle"}
+        sample_customer["id"], {"street": "456 Oak Ave", "city": "Seattle"}
     )
 
     await customer_repo.set_default_address(sample_customer["id"], addr2["id"])
@@ -503,32 +437,18 @@ async def test_customer_set_default_address(customer_repo, sample_customer):
 
 # Integration tests
 @pytest.mark.asyncio
-async def test_shopping_flow(
-    product_repo,
-    cart_repo,
-    customer_repo,
-    order_repo
-):
+async def test_shopping_flow(product_repo, cart_repo, customer_repo, order_repo):
     """Test complete shopping flow: browse, add to cart, checkout."""
     # Create customer
-    customer = await customer_repo.create({
-        "email": "shopper@example.com",
-        "name": "Test Shopper"
-    })
+    customer = await customer_repo.create({"email": "shopper@example.com", "name": "Test Shopper"})
 
     # Create products
-    product1 = await product_repo.create({
-        "sku": "PROD-001",
-        "name": "Product 1",
-        "price": 99.99,
-        "quantity_on_hand": 10
-    })
-    product2 = await product_repo.create({
-        "sku": "PROD-002",
-        "name": "Product 2",
-        "price": 49.99,
-        "quantity_on_hand": 5
-    })
+    product1 = await product_repo.create(
+        {"sku": "PROD-001", "name": "Product 1", "price": 99.99, "quantity_on_hand": 10}
+    )
+    product2 = await product_repo.create(
+        {"sku": "PROD-002", "name": "Product 2", "price": 49.99, "quantity_on_hand": 5}
+    )
 
     # Create cart and add items
     cart = await cart_repo.create({"customer_id": customer["id"]})
@@ -540,10 +460,7 @@ async def test_shopping_flow(
     assert cart_total["subtotal"] == (2 * 99.99) + (1 * 49.99)
 
     # Create order
-    order = await order_repo.create({
-        "customer_id": customer["id"],
-        "total": cart_total["total"]
-    })
+    order = await order_repo.create({"customer_id": customer["id"], "total": cart_total["total"]})
 
     assert order["status"] == "pending"
     assert order["total"] == cart_total["total"]

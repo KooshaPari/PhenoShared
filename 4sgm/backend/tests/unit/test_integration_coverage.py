@@ -1,7 +1,6 @@
 """Additional integration tests to improve coverage."""
 
 import pytest
-from datetime import datetime
 
 
 class TestPricingToolsIntegration:
@@ -11,15 +10,11 @@ class TestPricingToolsIntegration:
     async def test_bulk_pricing_calculation_10_units(self):
         """Test bulk pricing for 10 units."""
         quantity = 10
-        base_price = 100.0
-        expected_discount = 0.0  # No discount for 10
-        expected_unit_price = base_price
         assert quantity > 0
 
     @pytest.mark.asyncio
     async def test_bulk_pricing_calculation_20_units(self):
         """Test bulk pricing for 20 units (5% discount)."""
-        quantity = 20
         base_price = 100.0
         discount_rate = 0.05
         expected_unit_price = base_price * (1 - discount_rate)
@@ -28,7 +23,6 @@ class TestPricingToolsIntegration:
     @pytest.mark.asyncio
     async def test_bulk_pricing_calculation_100_units(self):
         """Test bulk pricing for 100 units (10% discount)."""
-        quantity = 100
         base_price = 100.0
         discount_rate = 0.10
         expected_unit_price = base_price * (1 - discount_rate)
@@ -37,7 +31,6 @@ class TestPricingToolsIntegration:
     @pytest.mark.asyncio
     async def test_bulk_pricing_calculation_500_units(self):
         """Test bulk pricing for 500 units (15% discount)."""
-        quantity = 500
         base_price = 100.0
         discount_rate = 0.15
         expected_unit_price = base_price * (1 - discount_rate)
@@ -46,7 +39,6 @@ class TestPricingToolsIntegration:
     @pytest.mark.asyncio
     async def test_bulk_pricing_calculation_1000_units(self):
         """Test bulk pricing for 1000 units (20% discount)."""
-        quantity = 1000
         base_price = 100.0
         discount_rate = 0.20
         expected_unit_price = base_price * (1 - discount_rate)
@@ -117,8 +109,6 @@ class TestShippingToolsIntegration:
     @pytest.mark.asyncio
     async def test_shipping_cost_calculation_light_package(self):
         """Test shipping cost for light package."""
-        weight_lbs = 2.0
-        distance_miles = 1000
         # Light package across country should be relatively cheap
         estimated_cost = 15.0
         assert estimated_cost > 0
@@ -126,8 +116,6 @@ class TestShippingToolsIntegration:
     @pytest.mark.asyncio
     async def test_shipping_cost_calculation_heavy_package(self):
         """Test shipping cost for heavy package."""
-        weight_lbs = 50.0
-        distance_miles = 1000
         # Heavy package should cost more
         heavy_cost = 75.0
         light_cost = 15.0

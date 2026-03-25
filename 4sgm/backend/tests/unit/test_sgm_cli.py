@@ -1,17 +1,16 @@
 """Tests for 4SGM CLI."""
 
-import pytest
-from typer.testing import CliRunner
 import sys
 from pathlib import Path
 from unittest.mock import patch
+
+from typer.testing import CliRunner
 
 # Add the project root to sys.path
 project_root = Path(__file__).parent.parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from sgm_cli import app
-
+from sgm_cli import app  # noqa: E402 -- sys.path setup required
 
 runner = CliRunner()
 
@@ -204,6 +203,7 @@ class TestAppConfiguration:
     def test_app_is_typer_instance(self):
         """Test app is Typer instance."""
         import typer
+
         assert isinstance(app, typer.Typer)
 
 
@@ -251,4 +251,5 @@ class TestMainEntryPoint:
     def test_main_function_exists(self):
         """Test main function exists."""
         from sgm_cli import main
+
         assert callable(main)

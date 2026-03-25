@@ -1,6 +1,5 @@
 """Tests for customer-related MCP tools."""
 
-
 import pytest
 
 
@@ -15,7 +14,7 @@ class TestGetCustomerTool:
             "name": "John Doe",
             "email": "john@example.com",
             "phone": "555-1234",
-            "company": "Acme Corp"
+            "company": "Acme Corp",
         }
 
         assert customer["customer_id"] is not None
@@ -40,16 +39,16 @@ class TestGetCustomerTool:
                     "street": "123 Main St",
                     "city": "Springfield",
                     "state": "IL",
-                    "zip": "62701"
+                    "zip": "62701",
                 },
                 {
                     "type": "shipping",
                     "street": "456 Oak Ave",
                     "city": "Chicago",
                     "state": "IL",
-                    "zip": "60601"
-                }
-            ]
+                    "zip": "60601",
+                },
+            ],
         }
 
         assert len(customer["addresses"]) == 2
@@ -72,9 +71,7 @@ class TestSearchCustomersTool:
     @pytest.mark.asyncio
     async def test_search_customers_by_email(self):
         """Test searching customers by email."""
-        results = [
-            {"customer_id": "CUST-127", "email": "test@example.com"}
-        ]
+        results = [{"customer_id": "CUST-127", "email": "test@example.com"}]
 
         assert len(results) == 1
 
@@ -107,7 +104,7 @@ class TestCreateCustomerTool:
             "name": "New Customer",
             "email": "new@example.com",
             "phone": "555-5678",
-            "created_at": "2025-01-01T00:00:00Z"
+            "created_at": "2025-01-01T00:00:00Z",
         }
 
         assert customer["customer_id"] is not None
@@ -116,10 +113,7 @@ class TestCreateCustomerTool:
     @pytest.mark.asyncio
     async def test_create_customer_validation(self):
         """Test customer creation validation."""
-        customer = {
-            "name": "Test Customer",
-            "email": "test@example.com"
-        }
+        customer = {"name": "Test Customer", "email": "test@example.com"}
 
         # Validate required fields
         assert "name" in customer
@@ -128,11 +122,7 @@ class TestCreateCustomerTool:
     @pytest.mark.asyncio
     async def test_create_customer_email_validation(self):
         """Test email validation."""
-        emails = [
-            "valid@example.com",
-            "invalid.email",
-            "test@domain.co.uk"
-        ]
+        emails = ["valid@example.com", "invalid.email", "test@domain.co.uk"]
 
         for email in emails:
             assert isinstance(email, str)
@@ -147,7 +137,7 @@ class TestUpdateCustomerTool:
         updated = {
             "customer_id": "CUST-131",
             "name": "Updated Name",
-            "email": "updated@example.com"
+            "email": "updated@example.com",
         }
 
         assert updated["name"] == "Updated Name"
@@ -155,9 +145,7 @@ class TestUpdateCustomerTool:
     @pytest.mark.asyncio
     async def test_update_customer_partial(self):
         """Test partial customer update."""
-        updates = {
-            "email": "newemail@example.com"
-        }
+        updates = {"email": "newemail@example.com"}
 
         assert "email" in updates
 
@@ -166,11 +154,7 @@ class TestUpdateCustomerTool:
         """Test updating customer address."""
         address = {
             "customer_id": "CUST-132",
-            "address": {
-                "type": "shipping",
-                "street": "New Street",
-                "city": "New City"
-            }
+            "address": {"type": "shipping", "street": "New Street", "city": "New City"},
         }
 
         assert address["address"]["street"] == "New Street"
@@ -222,7 +206,7 @@ class TestGetCustomerCreditTool:
             "available_credit": 5000.00,
             "used_credit": 1500.00,
             "total_credit": 6500.00,
-            "credit_limit": 10000.00
+            "credit_limit": 10000.00,
         }
 
         assert credit["available_credit"] > 0
@@ -231,11 +215,7 @@ class TestGetCustomerCreditTool:
     @pytest.mark.asyncio
     async def test_get_customer_no_credit(self):
         """Test customer with no credit."""
-        credit = {
-            "customer_id": "CUST-134",
-            "available_credit": 0.00,
-            "total_credit": 0.00
-        }
+        credit = {"customer_id": "CUST-134", "available_credit": 0.00, "total_credit": 0.00}
 
         assert credit["available_credit"] == 0.00
 
@@ -250,7 +230,7 @@ class TestApplyCreditTool:
             "customer_id": "CUST-135",
             "amount": 100.00,
             "applied": True,
-            "remaining_credit": 4900.00
+            "remaining_credit": 4900.00,
         }
 
         assert result["applied"] is True
@@ -263,7 +243,7 @@ class TestApplyCreditTool:
             "customer_id": "CUST-136",
             "amount": 10000.00,
             "applied": False,
-            "reason": "Insufficient credit"
+            "reason": "Insufficient credit",
         }
 
         assert result["applied"] is False
@@ -293,9 +273,6 @@ class TestCustomerToolErrors:
     async def test_duplicate_email(self):
         """Test duplicate email handling."""
         # Should prevent creating customer with existing email
-        result = {
-            "success": False,
-            "error": "Email already exists"
-        }
+        result = {"success": False, "error": "Email already exists"}
 
         assert result["success"] is False

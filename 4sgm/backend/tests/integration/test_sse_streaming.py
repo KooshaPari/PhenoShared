@@ -8,7 +8,6 @@ Tests streaming functionality:
 - Frontend-backend streaming contract
 """
 
-
 import pytest
 from httpx import AsyncClient
 
@@ -21,10 +20,7 @@ class TestSSEFormat:
     @pytest.mark.asyncio
     async def test_stream_response_content_type(self, async_client: AsyncClient):
         """Test SSE response has correct content type."""
-        payload = {
-            "text": "test message",
-            "session_id": "stream-test"
-        }
+        payload = {"text": "test message", "session_id": "stream-test"}
 
         response = await async_client.post("/chat/stream", json=payload)
 
@@ -50,9 +46,7 @@ class TestSSEFormat:
         """Test stream connection remains open."""
         payload = {"text": "test", "session_id": "stream-keep-alive"}
 
-        async with async_client.stream(
-            "POST", "/chat/stream", json=payload
-        ) as response:
+        async with async_client.stream("POST", "/chat/stream", json=payload) as response:
             if response.status_code == 200:
                 # Stream should be open
                 assert response.status_code == 200
@@ -64,10 +58,7 @@ class TestStreamingMessages:
     @pytest.mark.asyncio
     async def test_stream_receives_data_events(self, async_client: AsyncClient):
         """Test stream receives data events."""
-        payload = {
-            "text": "What is your return policy?",
-            "session_id": "stream-data"
-        }
+        payload = {"text": "What is your return policy?", "session_id": "stream-data"}
 
         # Note: This requires a real streaming response
         # For unit tests, we verify the endpoint accepts streaming
@@ -80,10 +71,7 @@ class TestStreamingMessages:
     @pytest.mark.asyncio
     async def test_stream_handles_empty_message(self, async_client: AsyncClient):
         """Test stream handles empty message gracefully."""
-        payload = {
-            "text": "",
-            "session_id": "stream-empty"
-        }
+        payload = {"text": "", "session_id": "stream-empty"}
 
         response = await async_client.post("/chat/stream", json=payload)
 
@@ -100,10 +88,7 @@ class TestStreamingMessages:
             created_session_id = session_resp.json()["sessionId"]
 
             # Stream with session
-            payload = {
-                "text": "test message",
-                "session_id": created_session_id
-            }
+            payload = {"text": "test message", "session_id": created_session_id}
 
             response = await async_client.post("/chat/stream", json=payload)
             assert response.status_code in [200, 503]
@@ -116,9 +101,7 @@ class TestStreamErrorHandling:
     async def test_stream_handles_invalid_json(self, async_client: AsyncClient):
         """Test stream with invalid JSON payload."""
         response = await async_client.post(
-            "/chat/stream",
-            content=b"invalid json",
-            headers={"Content-Type": "application/json"}
+            "/chat/stream", content=b"invalid json", headers={"Content-Type": "application/json"}
         )
 
         # Should reject invalid JSON
@@ -139,10 +122,7 @@ class TestStreamErrorHandling:
         """Test stream with very long message."""
         large_text = "A" * 50000
 
-        payload = {
-            "text": large_text,
-            "session_id": "stream-large"
-        }
+        payload = {"text": large_text, "session_id": "stream-large"}
 
         response = await async_client.post("/chat/stream", json=payload)
 
@@ -173,10 +153,7 @@ class TestStreamingLifecycle:
     @pytest.mark.asyncio
     async def test_stream_completion(self, async_client: AsyncClient):
         """Test stream completes successfully."""
-        payload = {
-            "text": "test message",
-            "session_id": "stream-complete"
-        }
+        payload = {"text": "test message", "session_id": "stream-complete"}
 
         response = await async_client.post("/chat/stream", json=payload)
 
@@ -187,18 +164,11 @@ class TestStreamingLifecycle:
     @pytest.mark.asyncio
     async def test_stream_timeout_handling(self, async_client: AsyncClient):
         """Test stream handles timeouts."""
-        payload = {
-            "text": "test message",
-            "session_id": "stream-timeout"
-        }
+        payload = {"text": "test message", "session_id": "stream-timeout"}
 
         try:
             # Use short timeout
-            response = await async_client.post(
-                "/chat/stream",
-                json=payload,
-                timeout=1.0
-            )
+            response = await async_client.post("/chat/stream", json=payload, timeout=1.0)
             # Either succeeds or times out
             assert response.status_code in [200, 503]
         except Exception:
@@ -211,10 +181,7 @@ class TestStreamingLifecycle:
         import asyncio
 
         async def stream_request(text: str):
-            payload = {
-                "text": text,
-                "session_id": f"stream-concurrent-{text}"
-            }
+            payload = {"text": text, "session_id": f"stream-concurrent-{text}"}
             return await async_client.post("/chat/stream", json=payload)
 
         # Run multiple streams concurrently
@@ -237,10 +204,7 @@ class TestStreamingContract:
     @pytest.mark.asyncio
     async def test_stream_response_is_serializable(self, async_client: AsyncClient):
         """Test streaming responses are serializable."""
-        payload = {
-            "text": "test",
-            "session_id": "stream-serializable"
-        }
+        payload = {"text": "test", "session_id": "stream-serializable"}
 
         response = await async_client.post("/chat/stream", json=payload)
 
@@ -253,10 +217,7 @@ class TestStreamingContract:
         """Test stream response preserves session ID."""
         session_id = "stream-preserve-session"
 
-        payload = {
-            "text": "test message",
-            "session_id": session_id
-        }
+        payload = {"text": "test message", "session_id": session_id}
 
         response = await async_client.post("/chat/stream", json=payload)
 
@@ -292,7 +253,7 @@ class TestStreamingEdgeCases:
         """Test stream with special characters."""
         payload = {
             "text": "Test with émojis 🎉 and spëcial chärs",
-            "session_id": "stream-special-chars"
+            "session_id": "stream-special-chars",
         }
 
         response = await async_client.post("/chat/stream", json=payload)
@@ -303,10 +264,7 @@ class TestStreamingEdgeCases:
     @pytest.mark.asyncio
     async def test_stream_with_unicode(self, async_client: AsyncClient):
         """Test stream with unicode content."""
-        payload = {
-            "text": "你好世界 مرحبا العالم Привет мир",
-            "session_id": "stream-unicode"
-        }
+        payload = {"text": "你好世界 مرحبا العالم Привет мир", "session_id": "stream-unicode"}
 
         response = await async_client.post("/chat/stream", json=payload)
 
@@ -316,10 +274,7 @@ class TestStreamingEdgeCases:
     @pytest.mark.asyncio
     async def test_stream_with_html_content(self, async_client: AsyncClient):
         """Test stream with HTML content."""
-        payload = {
-            "text": "<script>alert('test')</script>",
-            "session_id": "stream-html"
-        }
+        payload = {"text": "<script>alert('test')</script>", "session_id": "stream-html"}
 
         response = await async_client.post("/chat/stream", json=payload)
 
@@ -333,7 +288,7 @@ class TestStreamingEdgeCases:
         response = await async_client.post(
             "/chat/stream",
             content=b'{"text": "test\x00null", "session_id": "test"}',
-            headers={"Content-Type": "application/json"}
+            headers={"Content-Type": "application/json"},
         )
 
         # Should handle or reject

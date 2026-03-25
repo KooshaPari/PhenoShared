@@ -286,7 +286,9 @@ async def test_expedited_vs_standard_shipping(shipping_repo):
     slowest = max(carriers, key=lambda x: x["estimated_days"])
 
     # Fastest should generally be more expensive
-    assert fastest["cost"] >= slowest["cost"] or fastest["estimated_days"] < slowest["estimated_days"]
+    assert (
+        fastest["cost"] >= slowest["cost"] or fastest["estimated_days"] < slowest["estimated_days"]
+    )
 
 
 @pytest.mark.asyncio
@@ -330,10 +332,7 @@ async def test_shipping_method_selection_strategy(shipping_repo):
     fastest = min(carriers, key=lambda x: x["estimated_days"])
 
     # Strategy 3: Best value (cost per day)
-    best_value = min(
-        carriers,
-        key=lambda x: x["cost"] / x["estimated_days"]
-    )
+    best_value = min(carriers, key=lambda x: x["cost"] / x["estimated_days"])
 
     # All strategies should select valid options
     assert cheapest["cost"] > 0

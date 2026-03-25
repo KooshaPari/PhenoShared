@@ -11,7 +11,9 @@ class CarrierOption(BaseModel):
     carrier: str = Field(..., description="Carrier name (e.g., 'FedEx', 'UPS')")
     cost: float = Field(..., ge=0, description="Shipping cost in USD")
     estimated_days: int = Field(..., ge=1, description="Estimated delivery days")
-    service_level: Optional[str] = Field(None, description="Service level (e.g., 'Standard', 'Express')")
+    service_level: Optional[str] = Field(
+        None, description="Service level (e.g., 'Standard', 'Express')"
+    )
 
     model_config = ConfigDict(
         json_schema_extra={
@@ -28,8 +30,12 @@ class CarrierOption(BaseModel):
 class ShippingCalculationInput(BaseModel):
     """Shipping calculation request."""
 
-    origin: str = Field(..., min_length=2, description="Origin location (city, state, or ZIP)")
-    destination: str = Field(..., min_length=2, description="Destination location (city, state, or ZIP)")
+    origin: str = Field(
+        ..., min_length=2, description="Origin location (city, state, or ZIP)"
+    )
+    destination: str = Field(
+        ..., min_length=2, description="Destination location (city, state, or ZIP)"
+    )
     weight_lbs: float = Field(..., gt=0, description="Package weight in pounds")
     dimensions_inches: Optional[tuple[float, float, float]] = Field(
         None, description="Package dimensions (length, width, height) in inches"
@@ -92,8 +98,12 @@ class ShippingCalculationResponse(BaseModel):
 class ShippingMethodInput(BaseModel):
     """Get available shipping methods request."""
 
-    include_international: bool = Field(default=False, description="Include international methods")
-    include_disabled: bool = Field(default=False, description="Include disabled methods")
+    include_international: bool = Field(
+        default=False, description="Include international methods"
+    )
+    include_disabled: bool = Field(
+        default=False, description="Include disabled methods"
+    )
 
 
 class ShippingMethodResponse(BaseModel):
@@ -124,7 +134,9 @@ class TrackingEvent(BaseModel):
     """Tracking event in shipment history."""
 
     timestamp: datetime
-    status: str = Field(..., description="Event status (e.g., 'picked_up', 'in_transit')")
+    status: str = Field(
+        ..., description="Event status (e.g., 'picked_up', 'in_transit')"
+    )
     location: str = Field(..., description="Event location")
     description: Optional[str] = Field(None, description="Event details")
 
@@ -139,12 +151,20 @@ class TrackingResponse(BaseModel):
     """Shipment tracking response."""
 
     tracking_number: str
-    status: str = Field(..., description="Current status (e.g., 'in_transit', 'delivered')")
+    status: str = Field(
+        ..., description="Current status (e.g., 'in_transit', 'delivered')"
+    )
     current_location: str = Field(..., description="Current location")
-    estimated_delivery: Optional[datetime] = Field(None, description="Estimated delivery date")
+    estimated_delivery: Optional[datetime] = Field(
+        None, description="Estimated delivery date"
+    )
     carrier: str = Field(..., description="Shipping carrier")
-    events: List[TrackingEvent] = Field(default_factory=list, description="Tracking events")
-    is_delivered: bool = Field(default=False, description="Whether shipment is delivered")
+    events: List[TrackingEvent] = Field(
+        default_factory=list, description="Tracking events"
+    )
+    is_delivered: bool = Field(
+        default=False, description="Whether shipment is delivered"
+    )
 
     model_config = ConfigDict(
         json_schema_extra={
@@ -172,7 +192,9 @@ class DeliveryEstimateInput(BaseModel):
     """Delivery estimate request."""
 
     destination: str = Field(..., min_length=2, description="Destination location")
-    shipping_method: str = Field(..., description="Shipping method ID (e.g., 'standard', 'express')")
+    shipping_method: str = Field(
+        ..., description="Shipping method ID (e.g., 'standard', 'express')"
+    )
     quantity: Optional[int] = Field(1, ge=1, description="Number of packages")
 
 
@@ -183,7 +205,9 @@ class DeliveryEstimateResponse(BaseModel):
     shipping_method: str
     estimated_days: int = Field(..., ge=1, description="Estimated delivery days")
     estimated_delivery_date: date = Field(..., description="Estimated delivery date")
-    guarantee: Optional[str] = Field(None, description="Delivery guarantee (e.g., 'Money back')")
+    guarantee: Optional[str] = Field(
+        None, description="Delivery guarantee (e.g., 'Money back')"
+    )
 
     model_config = ConfigDict(
         json_schema_extra={

@@ -12,7 +12,7 @@ from abc import abstractmethod
 from datetime import datetime
 from typing import Any, Optional, Protocol, TypeVar
 
-T = TypeVar('T')
+T = TypeVar("T")
 
 
 class BaseRepository(Protocol[T]):
@@ -130,8 +130,7 @@ class ProductRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def list_by_category(self, category: str, skip: int = 0,
-                              limit: int = 100) -> list[dict]:
+    async def list_by_category(self, category: str, skip: int = 0, limit: int = 100) -> list[dict]:
         """List products in a category.
 
         Args:
@@ -145,8 +144,7 @@ class ProductRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def search(self, query: str, skip: int = 0,
-                    limit: int = 100) -> list[dict]:
+    async def search(self, query: str, skip: int = 0, limit: int = 100) -> list[dict]:
         """Full-text search products.
 
         Args:
@@ -160,8 +158,7 @@ class ProductRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def update_inventory(self, product_id: str,
-                              quantity_change: int) -> Optional[dict]:
+    async def update_inventory(self, product_id: str, quantity_change: int) -> Optional[dict]:
         """Update product inventory.
 
         Args:
@@ -205,8 +202,7 @@ class CartRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def add_item(self, cart_id: str, product_id: str,
-                      quantity: int, price: float) -> dict:
+    async def add_item(self, cart_id: str, product_id: str, quantity: int, price: float) -> dict:
         """Add item to cart.
 
         Args:
@@ -234,8 +230,7 @@ class CartRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def update_item(self, cart_id: str, item_id: str,
-                         quantity: int) -> dict:
+    async def update_item(self, cart_id: str, item_id: str, quantity: int) -> dict:
         """Update item quantity in cart.
 
         Args:
@@ -280,8 +275,7 @@ class OrderRepository(BaseRepository[dict]):
     """
 
     @abstractmethod
-    async def get_by_customer(self, customer_id: str,
-                             skip: int = 0, limit: int = 50) -> list[dict]:
+    async def get_by_customer(self, customer_id: str, skip: int = 0, limit: int = 50) -> list[dict]:
         """Get orders for customer.
 
         Args:
@@ -295,8 +289,7 @@ class OrderRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def get_by_status(self, status: str,
-                           skip: int = 0, limit: int = 50) -> list[dict]:
+    async def get_by_status(self, status: str, skip: int = 0, limit: int = 50) -> list[dict]:
         """Get orders by status.
 
         Args:
@@ -322,8 +315,7 @@ class OrderRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def update_status(self, order_id: str, status: str,
-                           notes: str = "") -> Optional[dict]:
+    async def update_status(self, order_id: str, status: str, notes: str = "") -> Optional[dict]:
         """Update order status.
 
         Args:
@@ -337,8 +329,7 @@ class OrderRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def add_shipment(self, order_id: str, tracking_number: str,
-                          carrier: str) -> dict:
+    async def add_shipment(self, order_id: str, tracking_number: str, carrier: str) -> dict:
         """Add shipment tracking to order.
 
         Args:
@@ -380,8 +371,7 @@ class CustomerRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def list_by_status(self, status: str,
-                            skip: int = 0, limit: int = 100) -> list[dict]:
+    async def list_by_status(self, status: str, skip: int = 0, limit: int = 100) -> list[dict]:
         """List customers by status (active, inactive, etc.).
 
         Args:
@@ -395,8 +385,7 @@ class CustomerRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def update_profile(self, customer_id: str,
-                            data: dict[str, Any]) -> Optional[dict]:
+    async def update_profile(self, customer_id: str, data: dict[str, Any]) -> Optional[dict]:
         """Update customer profile.
 
         Args:
@@ -409,8 +398,7 @@ class CustomerRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def add_address(self, customer_id: str,
-                         address_data: dict[str, Any]) -> dict:
+    async def add_address(self, customer_id: str, address_data: dict[str, Any]) -> dict:
         """Add address to customer.
 
         Args:
@@ -435,8 +423,7 @@ class CustomerRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def set_default_address(self, customer_id: str,
-                                 address_id: str) -> dict:
+    async def set_default_address(self, customer_id: str, address_id: str) -> dict:
         """Set default address for customer.
 
         Args:
@@ -456,8 +443,7 @@ class ShippingRepository(BaseRepository[dict]):
     """
 
     @abstractmethod
-    async def get_rates(self, origin: str, destination: str,
-                       weight: float) -> list[dict]:
+    async def get_rates(self, origin: str, destination: str, weight: float) -> list[dict]:
         """Get shipping rates for route and weight.
 
         Args:
@@ -483,8 +469,7 @@ class ShippingRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def track(self, tracking_number: str,
-                   carrier: str) -> Optional[dict]:
+    async def track(self, tracking_number: str, carrier: str) -> Optional[dict]:
         """Get shipment tracking status.
 
         Args:
@@ -497,8 +482,7 @@ class ShippingRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def create_shipment(self, order_id: str, carrier: str,
-                            service: str) -> dict:
+    async def create_shipment(self, order_id: str, carrier: str, service: str) -> dict:
         """Create shipment and generate label.
 
         Args:
@@ -512,8 +496,9 @@ class ShippingRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def estimate_delivery(self, carrier: str, destination: str,
-                               service: str) -> Optional[datetime]:
+    async def estimate_delivery(
+        self, carrier: str, destination: str, service: str
+    ) -> Optional[datetime]:
         """Estimate delivery date.
 
         Args:
@@ -534,8 +519,7 @@ class RFQRepository(BaseRepository[dict]):
     """
 
     @abstractmethod
-    async def get_by_customer(self, customer_id: str,
-                             skip: int = 0, limit: int = 50) -> list[dict]:
+    async def get_by_customer(self, customer_id: str, skip: int = 0, limit: int = 50) -> list[dict]:
         """Get RFQs for customer.
 
         Args:
@@ -549,8 +533,7 @@ class RFQRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def get_by_status(self, status: str,
-                           skip: int = 0, limit: int = 50) -> list[dict]:
+    async def get_by_status(self, status: str, skip: int = 0, limit: int = 50) -> list[dict]:
         """Get RFQs by status.
 
         Args:
@@ -576,8 +559,7 @@ class RFQRepository(BaseRepository[dict]):
         ...
 
     @abstractmethod
-    async def add_quote(self, rfq_id: str, quote_data: dict[str, Any]
-                       ) -> dict:
+    async def add_quote(self, rfq_id: str, quote_data: dict[str, Any]) -> dict:
         """Add quote response to RFQ.
 
         Args:

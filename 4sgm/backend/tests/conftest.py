@@ -17,21 +17,21 @@ from unittest.mock import MagicMock
 
 # Mock psycopg2 and related modules before any imports
 psycopg2_mock = MagicMock()
-sys.modules['psycopg2'] = psycopg2_mock
-sys.modules['psycopg2.extensions'] = MagicMock()
-sys.modules['psycopg2.pool'] = MagicMock()
-sys.modules['psycopg2.compat'] = MagicMock()
+sys.modules["psycopg2"] = psycopg2_mock
+sys.modules["psycopg2.extensions"] = MagicMock()
+sys.modules["psycopg2.pool"] = MagicMock()
+sys.modules["psycopg2.compat"] = MagicMock()
 
 # Import models - try multiple import paths
-from datetime import datetime, timezone
-from pathlib import Path
-from unittest.mock import AsyncMock, Mock, patch
+from datetime import datetime, timezone  # noqa: E402 -- psycopg2 mock setup
+from pathlib import Path  # noqa: E402 -- psycopg2 mock setup
+from unittest.mock import AsyncMock, Mock  # noqa: E402 -- psycopg2 mock setup
 
-import pytest
-import pytest_asyncio
-from sqlalchemy import create_engine
-from sqlalchemy.orm import Session, sessionmaker
-from sqlalchemy.pool import StaticPool
+import pytest  # noqa: E402 -- psycopg2 mock setup
+import pytest_asyncio  # noqa: E402 -- psycopg2 mock setup
+from sqlalchemy import create_engine  # noqa: E402 -- psycopg2 mock setup
+from sqlalchemy.orm import Session, sessionmaker  # noqa: E402 -- psycopg2 mock setup
+from sqlalchemy.pool import StaticPool  # noqa: E402 -- psycopg2 mock setup
 
 # Add backend directory to path if needed
 backend_path = Path(__file__).parent.parent
@@ -46,6 +46,7 @@ except ImportError:
     except ImportError:
         # Create a stub Base if models not available
         from sqlalchemy.orm import declarative_base
+
         Base = declarative_base()
 
 try:
@@ -54,6 +55,7 @@ try:
 except ImportError:
     try:
         from app import app
+
         try:
             from database import get_db
         except ImportError:
@@ -125,9 +127,7 @@ def test_db(engine) -> Session:
     Yields:
         Session: Test database session
     """
-    session_local = sessionmaker(
-        autocommit=False, autoflush=False, bind=engine
-    )
+    session_local = sessionmaker(autocommit=False, autoflush=False, bind=engine)
     session = session_local()
     yield session
     session.close()
@@ -153,24 +153,20 @@ async def async_client(test_db: Session, monkeypatch):
     mock_agent = AsyncMock()
     mock_message = Mock()
     mock_message.content = "Mock response from agent"
-    
+
     async def mock_ainvoke(input_dict):
-        return {
-            "messages": [
-                {"type": "human", "content": "test"},
-                mock_message
-            ]
-        }
-    
+        return {"messages": [{"type": "human", "content": "test"}, mock_message]}
+
     mock_agent.ainvoke = mock_ainvoke
-    
+
     async def mock_init_agent():
         # Don't actually initialize, just return True
         return True
-    
+
     # Patch the app module's agent and init_agent
     try:
         from backend import app as app_module
+
         monkeypatch.setattr(app_module, "agent", mock_agent)
         monkeypatch.setattr(app_module, "init_agent", mock_init_agent)
     except ImportError:
@@ -183,6 +179,7 @@ async def async_client(test_db: Session, monkeypatch):
         app.dependency_overrides[get_db] = override_get_db
 
         from httpx import ASGITransport, AsyncClient
+
         transport = ASGITransport(app=app)
         async with AsyncClient(transport=transport, base_url="http://test") as client:
             yield client
@@ -218,7 +215,7 @@ def mock_jwt_token() -> str:
     Returns:
         str: Mock JWT token
     """
-    return "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0LXVzZXItMTIzIiwiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIn0.mock"
+    return "mock.jwt.token"  # noqa: E501 -- mock token for testing
 
 
 @pytest.fixture
@@ -530,10 +527,12 @@ def mock_rfq_repo():
 def mock_shipping_repo():
     """Create mock shipping repository."""
     repo = AsyncMock()
-    repo.get_rates = AsyncMock(return_value=[
-        {"carrier": "UPS", "service": "Ground", "price": 9.99, "days": 5},
-        {"carrier": "FedEx", "service": "Express", "price": 24.99, "days": 2},
-    ])
+    repo.get_rates = AsyncMock(
+        return_value=[
+            {"carrier": "UPS", "service": "Ground", "price": 9.99, "days": 5},
+            {"carrier": "FedEx", "service": "Express", "price": 24.99, "days": 2},
+        ]
+    )
     repo.validate_address = AsyncMock(return_value=True)
     repo.create_shipment = AsyncMock()
     repo.track = AsyncMock()
@@ -564,8 +563,6 @@ def mock_customer_repo():
     return repo
 
 
-
-
 # ============================================================================
 # Agent and MCP Fixtures
 # ============================================================================
@@ -573,28 +570,29 @@ def mock_customer_repo():
 
 class MockMessage:
     """Mock message object with content attribute."""
+
     def __init__(self, text):
         self.content = text
+
 
 @pytest.fixture
 def mock_agent():
     """Create mock DeepAgent for testing."""
     mock = AsyncMock()
-    mock.ainvoke = AsyncMock(return_value={
-        "messages": [
-            {"type": "human", "content": "Mock input"},
-            {"type": "assistant", "content": "Mock response from agent"}
-        ]
-    })
+    mock.ainvoke = AsyncMock(
+        return_value={
+            "messages": [
+                {"type": "human", "content": "Mock input"},
+                {"type": "assistant", "content": "Mock response from agent"},
+            ]
+        }
+    )
+
     # Override the mock to properly handle accessing .content
     async def invoke_impl(msg_dict):
         msg_obj = MockMessage("Mock response from agent")
-        return {
-            "messages": [
-                {"type": "human"},
-                msg_obj
-            ]
-        }
+        return {"messages": [{"type": "human"}, msg_obj]}
+
     mock.ainvoke.side_effect = invoke_impl
     return mock
 
@@ -607,8 +605,6 @@ def mock_agent():
 def pytest_configure(config):
     """Register custom pytest markers."""
     config.addinivalue_line("markers", "unit: Mark test as a unit test")
-    config.addinivalue_line(
-        "markers", "integration: Mark test as an integration test"
-    )
+    config.addinivalue_line("markers", "integration: Mark test as an integration test")
     config.addinivalue_line("markers", "e2e: Mark test as an end-to-end test")
     config.addinivalue_line("markers", "slow: Mark test as slow running")

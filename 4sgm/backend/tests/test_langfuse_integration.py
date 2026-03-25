@@ -15,6 +15,7 @@ from agents.callbacks.langfuse import (
 # Check if langfuse is available
 try:
     import langfuse  # noqa: F401 -- used to test availability
+
     HAS_LANGFUSE = True
 except ImportError:
     HAS_LANGFUSE = False
@@ -83,6 +84,7 @@ class TestLangfuseConfiguration:
                 import importlib
 
                 from agents.callbacks import langfuse as langfuse_module
+
                 importlib.reload(langfuse_module)
 
                 handler = langfuse_module.get_langfuse_handler()
@@ -126,6 +128,7 @@ class TestLangfuseEnvironmentVariables:
                 import importlib
 
                 from agents.callbacks import langfuse as langfuse_module
+
                 importlib.reload(langfuse_module)
 
                 langfuse_module.get_langfuse_handler()
@@ -153,6 +156,7 @@ class TestLangfuseEnvironmentVariables:
                 import importlib
 
                 from agents.callbacks import langfuse as langfuse_module
+
                 importlib.reload(langfuse_module)
 
                 langfuse_module.get_langfuse_handler()
@@ -183,6 +187,7 @@ class TestLangfuseEnvironmentVariables:
                     import importlib
 
                     from agents.callbacks import langfuse as langfuse_module
+
                     importlib.reload(langfuse_module)
 
                     handler = langfuse_module.get_langfuse_handler()
@@ -199,6 +204,7 @@ class TestLangfuseEnvironmentVariables:
                     import importlib
 
                     from agents.callbacks import langfuse as langfuse_module
+
                     importlib.reload(langfuse_module)
 
                     handler = langfuse_module.get_langfuse_handler()
@@ -227,6 +233,7 @@ class TestLangfuseClient:
                 import importlib
 
                 from agents.callbacks import langfuse as langfuse_module
+
                 importlib.reload(langfuse_module)
 
                 client = langfuse_module.get_langfuse_client()
@@ -259,6 +266,7 @@ class TestLangfuseClient:
                 import importlib
 
                 from agents.callbacks import langfuse as langfuse_module
+
                 importlib.reload(langfuse_module)
 
                 client = langfuse_module.get_langfuse_client()
@@ -288,9 +296,7 @@ class TestDeepAgentIntegration:
                                 "agents.deep_agent.get_langfuse_handler",
                                 return_value=mock_handler,
                             ):
-                                agent = create_4sgm_agent(
-                                    mcp_tools=[], enable_langfuse=True
-                                )
+                                agent = create_4sgm_agent(mcp_tools=[], enable_langfuse=True)
 
                                 # Check callbacks are attached to the returned agent
                                 assert hasattr(agent, "_callbacks")
@@ -309,9 +315,7 @@ class TestDeepAgentIntegration:
                 with patch("agents.deep_agent.order_workflow.compile"):
                     with patch("agents.deep_agent.shipping_workflow.compile"):
                         with patch("agents.deep_agent.rfq_workflow.compile"):
-                            agent = create_4sgm_agent(
-                                mcp_tools=[], enable_langfuse=False
-                            )
+                            agent = create_4sgm_agent(mcp_tools=[], enable_langfuse=False)
 
                             # Check no callbacks are attached when disabled
                             assert hasattr(agent, "_callbacks")

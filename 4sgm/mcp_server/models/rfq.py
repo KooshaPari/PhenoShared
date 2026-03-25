@@ -10,17 +10,25 @@ class RFQItem(BaseModel):
 
     product_id: str = Field(..., description="Product ID")
     quantity: int = Field(..., gt=0, description="Requested quantity")
-    specifications: Optional[str] = Field(None, description="Product specifications/notes")
+    specifications: Optional[str] = Field(
+        None, description="Product specifications/notes"
+    )
 
 
 class CreateRFQInput(BaseModel):
     """Create RFQ request."""
 
-    items: List[RFQItem] = Field(..., min_length=1, description="List of items to quote")
+    items: List[RFQItem] = Field(
+        ..., min_length=1, description="List of items to quote"
+    )
     customer_name: str = Field(..., min_length=1, description="Customer name")
     customer_email: str = Field(..., description="Customer email address")
-    delivery_date: Optional[datetime] = Field(None, description="Requested delivery date")
-    special_requirements: Optional[str] = Field(None, max_length=1000, description="Special requirements")
+    delivery_date: Optional[datetime] = Field(
+        None, description="Requested delivery date"
+    )
+    special_requirements: Optional[str] = Field(
+        None, max_length=1000, description="Special requirements"
+    )
 
     @field_validator("customer_email")
     @classmethod
@@ -58,7 +66,9 @@ class CreateRFQResponse(BaseModel):
     total_quantity: int = Field(..., ge=1, description="Total quantity requested")
     status: str = Field(default="pending", description="RFQ status")
     created_at: datetime = Field(default_factory=datetime.utcnow)
-    valid_until: datetime = Field(default_factory=lambda: datetime.now(timezone.utc) + timedelta(days=30))
+    valid_until: datetime = Field(
+        default_factory=lambda: datetime.utcnow() + timedelta(days=30)
+    )
     reference_number: str = Field(..., description="Customer reference number")
 
     model_config = ConfigDict(
@@ -94,14 +104,24 @@ class GetRFQStatusResponse(BaseModel):
     """Get RFQ status response."""
 
     rfq_id: str
-    status: str = Field(..., description="RFQ status (pending, quoted, accepted, rejected)")
+    status: str = Field(
+        ..., description="RFQ status (pending, quoted, accepted, rejected)"
+    )
     created_at: datetime
-    quote_amount: Optional[float] = Field(None, ge=0, description="Quoted amount in USD")
-    quote_date: Optional[datetime] = Field(None, description="Date when quote was provided")
-    quoted_by: Optional[str] = Field(None, description="Sales representative who provided quote")
+    quote_amount: Optional[float] = Field(
+        None, ge=0, description="Quoted amount in USD"
+    )
+    quote_date: Optional[datetime] = Field(
+        None, description="Date when quote was provided"
+    )
+    quoted_by: Optional[str] = Field(
+        None, description="Sales representative who provided quote"
+    )
     valid_until: Optional[datetime] = Field(None, description="Quote validity date")
     notes: Optional[str] = Field(None, description="Additional notes")
-    delivery_estimate: Optional[str] = Field(None, description="Estimated delivery timeline")
+    delivery_estimate: Optional[str] = Field(
+        None, description="Estimated delivery timeline"
+    )
 
     model_config = ConfigDict(
         json_schema_extra={
@@ -125,7 +145,9 @@ class AcceptRFQInput(BaseModel):
 
     rfq_id: str = Field(..., description="RFQ ID to accept")
     purchase_order_number: Optional[str] = Field(None, description="Customer PO number")
-    special_instructions: Optional[str] = Field(None, max_length=500, description="Special delivery/handling instructions")
+    special_instructions: Optional[str] = Field(
+        None, max_length=500, description="Special delivery/handling instructions"
+    )
 
 
 class AcceptRFQResponse(BaseModel):

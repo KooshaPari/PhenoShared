@@ -1,6 +1,5 @@
 """Tests for RFQ (Request for Quote) related MCP tools."""
 
-
 import pytest
 
 
@@ -13,11 +12,9 @@ class TestCreateRFQTool:
         rfq = {
             "rfq_id": "RFQ-001",
             "customer_id": "CUST-123",
-            "items": [
-                {"product_id": "PROD-001", "quantity": 100}
-            ],
+            "items": [{"product_id": "PROD-001", "quantity": 100}],
             "status": "pending",
-            "created_at": "2025-01-01T00:00:00Z"
+            "created_at": "2025-01-01T00:00:00Z",
         }
 
         assert rfq["rfq_id"] is not None
@@ -33,7 +30,7 @@ class TestCreateRFQTool:
                 {"product_id": "PROD-001", "quantity": 50},
                 {"product_id": "PROD-002", "quantity": 100},
                 {"product_id": "PROD-003", "quantity": 25},
-            ]
+            ],
         }
 
         assert len(rfq["items"]) == 3
@@ -45,11 +42,7 @@ class TestCreateRFQTool:
             "rfq_id": "RFQ-003",
             "items": [],
             "special_notes": "Delivery needed by Jan 15",
-            "contact_info": {
-                "name": "John Doe",
-                "email": "john@example.com",
-                "phone": "555-1234"
-            }
+            "contact_info": {"name": "John Doe", "email": "john@example.com", "phone": "555-1234"},
         }
 
         assert rfq["special_notes"] is not None
@@ -67,7 +60,7 @@ class TestGetRFQTool:
             "customer_id": "CUST-124",
             "status": "quoted",
             "quote_amount": 5000.00,
-            "created_at": "2025-01-01T00:00:00Z"
+            "created_at": "2025-01-01T00:00:00Z",
         }
 
         assert rfq["rfq_id"] == "RFQ-004"
@@ -88,7 +81,7 @@ class TestGetRFQTool:
             "revisions": [
                 {"version": 1, "status": "pending", "date": "2025-01-01"},
                 {"version": 2, "status": "quoted", "date": "2025-01-02"},
-            ]
+            ],
         }
 
         assert len(rfq["revisions"]) == 2
@@ -100,32 +93,21 @@ class TestUpdateRFQTool:
     @pytest.mark.asyncio
     async def test_update_rfq_items(self):
         """Test updating RFQ items."""
-        updated = {
-            "rfq_id": "RFQ-006",
-            "items": [
-                {"product_id": "PROD-001", "quantity": 150}
-            ]
-        }
+        updated = {"rfq_id": "RFQ-006", "items": [{"product_id": "PROD-001", "quantity": 150}]}
 
         assert len(updated["items"]) > 0
 
     @pytest.mark.asyncio
     async def test_update_rfq_status(self):
         """Test updating RFQ status."""
-        updated = {
-            "rfq_id": "RFQ-007",
-            "status": "accepted"
-        }
+        updated = {"rfq_id": "RFQ-007", "status": "accepted"}
 
         assert updated["status"] == "accepted"
 
     @pytest.mark.asyncio
     async def test_update_rfq_notes(self):
         """Test updating RFQ notes."""
-        updated = {
-            "rfq_id": "RFQ-008",
-            "notes": "Updated delivery requirements"
-        }
+        updated = {"rfq_id": "RFQ-008", "notes": "Updated delivery requirements"}
 
         assert updated["notes"] is not None
 
@@ -181,12 +163,9 @@ class TestQuoteRFQTool:
             "rfq_id": "RFQ-017",
             "quote_id": "QUOTE-001",
             "total_amount": 5500.00,
-            "unit_prices": {
-                "PROD-001": 50.00,
-                "PROD-002": 25.00
-            },
+            "unit_prices": {"PROD-001": 50.00, "PROD-002": 25.00},
             "valid_until": "2025-01-30",
-            "status": "quoted"
+            "status": "quoted",
         }
 
         assert quote["total_amount"] > 0
@@ -200,7 +179,7 @@ class TestQuoteRFQTool:
             "subtotal": 6000.00,
             "volume_discount": 500.00,
             "loyalty_discount": 100.00,
-            "total": 5400.00
+            "total": 5400.00,
         }
 
         assert quote["total"] < quote["subtotal"]
@@ -213,7 +192,7 @@ class TestQuoteRFQTool:
             "products_total": 5000.00,
             "shipping_cost": 250.00,
             "tax": 425.00,
-            "total": 5675.00
+            "total": 5675.00,
         }
 
         expected = quote["products_total"] + quote["shipping_cost"] + quote["tax"]
@@ -231,7 +210,7 @@ class TestAcceptRFQTool:
             "status": "accepted",
             "quote_id": "QUOTE-002",
             "order_created": True,
-            "order_id": "ORD-123"
+            "order_id": "ORD-123",
         }
 
         assert result["status"] == "accepted"
@@ -244,7 +223,7 @@ class TestAcceptRFQTool:
             "rfq_id": "RFQ-021",
             "status": "expired",
             "accepted": False,
-            "reason": "Quote expired"
+            "reason": "Quote expired",
         }
 
         assert result["accepted"] is False
@@ -256,11 +235,7 @@ class TestRejectRFQTool:
     @pytest.mark.asyncio
     async def test_reject_rfq_success(self):
         """Test successful RFQ rejection."""
-        result = {
-            "rfq_id": "RFQ-022",
-            "status": "rejected",
-            "reason": "Price too high"
-        }
+        result = {"rfq_id": "RFQ-022", "status": "rejected", "reason": "Price too high"}
 
         assert result["status"] == "rejected"
 
@@ -270,7 +245,7 @@ class TestRejectRFQTool:
         result = {
             "rfq_id": "RFQ-023",
             "status": "rejected",
-            "notes": "Customer needs lower pricing to proceed"
+            "notes": "Customer needs lower pricing to proceed",
         }
 
         assert result["notes"] is not None
@@ -298,18 +273,13 @@ class TestRFQToolErrors:
     @pytest.mark.asyncio
     async def test_rfq_empty_items(self):
         """Test RFQ with no items."""
-        rfq = {
-            "rfq_id": "RFQ-024",
-            "items": []
-        }
+        rfq = {"rfq_id": "RFQ-024", "items": []}
 
         assert len(rfq["items"]) == 0
 
     @pytest.mark.asyncio
     async def test_rfq_quote_validation(self):
         """Test quote amount validation."""
-        quote = {
-            "total_amount": 5000.00
-        }
+        quote = {"total_amount": 5000.00}
 
         assert quote["total_amount"] > 0

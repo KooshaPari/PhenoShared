@@ -3,16 +3,14 @@
 import logging
 from typing import Optional
 
-from ..models import (
-    PricingResponse, DiscountResponse,
-    BulkPricingInput, BulkPricingResponse,
-    CouponInput, CouponResponse, PromotionResponse,
-    SavingsCalculationInput, SavingsCalculationResponse,
-)
 from ..models.pricing import (
-    BulkPricingInput, BulkPricingResponse,
-    CouponInput, CouponResponse, PromotionResponse,
-    SavingsCalculationInput, SavingsCalculationResponse,
+    BulkPricingInput,
+    CouponInput,
+    SavingsCalculationInput,
+)
+from ..models import (
+    PricingResponse,
+    DiscountResponse,
 )
 from ..exceptions import PricingError, InvalidDiscountCodeError, PricingException
 from ..repositories import PricingRepository
@@ -21,6 +19,7 @@ logger = logging.getLogger(__name__)
 
 
 def register_pricing_tools(mcp, pricing_repo: PricingRepository):
+    """Register pricing tools with the FastMCP instance."""
     """Register pricing tools with the FastMCP instance."""
 
     @mcp.tool
@@ -69,9 +68,6 @@ def register_pricing_tools(mcp, pricing_repo: PricingRepository):
             logger.error(f"Error calculating pricing for {product_id}: {str(e)}")
             raise PricingError(f"Failed to calculate pricing: {str(e)}")
 
-
-
-
     @mcp.tool
     async def apply_discount(product_id: str, discount_code: str) -> dict:
         """Apply promotional discount code to product.
@@ -113,12 +109,9 @@ def register_pricing_tools(mcp, pricing_repo: PricingRepository):
             logger.error(f"Error applying discount code '{discount_code}': {str(e)}")
             raise PricingError(f"Failed to apply discount: {str(e)}")
 
-
     # ============================================================================
     # CART TOOLS
     # ============================================================================
-
-
 
     @mcp.tool
     async def get_bulk_pricing(product_id: str, quantity: int) -> dict:
@@ -152,9 +145,10 @@ def register_pricing_tools(mcp, pricing_repo: PricingRepository):
             logger.error(f"Bulk pricing error: {e}")
             raise PricingException(str(e))
 
-
     @mcp.tool
-    async def apply_coupon(coupon_code: str, cart_total: float, customer_id: Optional[str] = None) -> dict:
+    async def apply_coupon(
+        coupon_code: str, cart_total: float, customer_id: Optional[str] = None
+    ) -> dict:
         """Apply coupon code to cart and calculate discount.
 
         Validates coupon code, checks expiration, and calculates
@@ -191,7 +185,6 @@ def register_pricing_tools(mcp, pricing_repo: PricingRepository):
             logger.error(f"Coupon application error: {e}")
             raise PricingException(str(e))
 
-
     @mcp.tool
     async def get_promotions() -> list[dict]:
         """Get all active promotions.
@@ -218,9 +211,10 @@ def register_pricing_tools(mcp, pricing_repo: PricingRepository):
             logger.error(f"Promotions retrieval error: {e}")
             raise PricingException(str(e))
 
-
     @mcp.tool
-    async def calculate_savings(original_price: float, discount_rate: float, quantity: int = 1) -> dict:
+    async def calculate_savings(
+        original_price: float, discount_rate: float, quantity: int = 1
+    ) -> dict:
         """Calculate potential savings from a discount.
 
         Returns per-unit and total savings, final prices after discount.
@@ -256,9 +250,6 @@ def register_pricing_tools(mcp, pricing_repo: PricingRepository):
             logger.error(f"Savings calculation error: {e}")
             raise PricingException(str(e))
 
-
     # ============================================================================
     # CUSTOMER TOOLS (Agent 7)
     # ============================================================================
-
-

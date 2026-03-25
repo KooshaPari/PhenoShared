@@ -79,18 +79,13 @@ def get_supabase_client():
     try:
         import supabase
     except ImportError:
-        raise ImportError(
-            "supabase library not installed. "
-            "Install with: pip install supabase"
-        )
+        raise ImportError("supabase library not installed. Install with: pip install supabase")
 
     url = os.getenv("SUPABASE_URL")
     key = os.getenv("SUPABASE_KEY")
 
     if not url or not key:
-        raise ValueError(
-            "SUPABASE_URL and SUPABASE_KEY environment variables required"
-        )
+        raise ValueError("SUPABASE_URL and SUPABASE_KEY environment variables required")
 
     _supabase_client = supabase.create_client(url, key)
     logger.info("Supabase client initialized")
@@ -102,9 +97,11 @@ async def get_product_repo():
     """Get ProductRepository instance."""
     if ADAPTER == "mock":
         from repositories.adapters.mock import MockProductRepository
+
         repo = MockProductRepository()
     else:
         from repositories.adapters.supabase import SupabaseProductRepository
+
         client = get_supabase_client()
         repo = SupabaseProductRepository(client)
 
@@ -116,9 +113,11 @@ async def get_cart_repo():
     """Get CartRepository instance."""
     if ADAPTER == "mock":
         from repositories.adapters.mock import MockCartRepository
+
         repo = MockCartRepository()
     else:
         from repositories.adapters.supabase import SupabaseCartRepository
+
         client = get_supabase_client()
         repo = SupabaseCartRepository(client)
 
@@ -130,9 +129,11 @@ async def get_order_repo():
     """Get OrderRepository instance."""
     if ADAPTER == "mock":
         from repositories.adapters.mock import MockOrderRepository
+
         repo = MockOrderRepository()
     else:
         from repositories.adapters.supabase import SupabaseOrderRepository
+
         client = get_supabase_client()
         repo = SupabaseOrderRepository(client)
 
@@ -144,9 +145,11 @@ async def get_customer_repo():
     """Get CustomerRepository instance."""
     if ADAPTER == "mock":
         from repositories.adapters.mock import MockCustomerRepository
+
         repo = MockCustomerRepository()
     else:
         from repositories.adapters.supabase import SupabaseCustomerRepository
+
         client = get_supabase_client()
         repo = SupabaseCustomerRepository(client)
 
@@ -158,9 +161,11 @@ async def get_shipping_repo():
     """Get ShippingRepository instance."""
     if ADAPTER == "mock":
         from repositories.adapters.mock import MockShippingRepository
+
         repo = MockShippingRepository()
     else:
         from repositories.adapters.supabase import SupabaseShippingRepository
+
         client = get_supabase_client()
         repo = SupabaseShippingRepository(client)
 
@@ -172,9 +177,11 @@ async def get_rfq_repo():
     """Get RFQRepository instance."""
     if ADAPTER == "mock":
         from repositories.adapters.mock import MockRFQRepository
+
         repo = MockRFQRepository()
     else:
         from repositories.adapters.supabase import SupabaseRFQRepository
+
         client = get_supabase_client()
         repo = SupabaseRFQRepository(client)
 

@@ -14,7 +14,9 @@ class PricingRepository(BaseRepository):
         pass
 
     @abstractmethod
-    async def apply_coupon(self, coupon_code: str, cart_total: float, customer_id: Optional[str] = None) -> dict:
+    async def apply_coupon(
+        self, coupon_code: str, cart_total: float, customer_id: Optional[str] = None
+    ) -> dict:
         """Apply a coupon to an order."""
         pass
 
@@ -24,7 +26,9 @@ class PricingRepository(BaseRepository):
         pass
 
     @abstractmethod
-    async def calculate_savings(self, original_price: float, discount_rate: float) -> dict:
+    async def calculate_savings(
+        self, original_price: float, discount_rate: float
+    ) -> dict:
         """Calculate potential savings."""
         pass
 

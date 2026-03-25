@@ -13,4 +13,3 @@ from cli import main  # noqa: E402 -- import after sys.path manipulation
 
 if __name__ == "__main__":
     main()
-

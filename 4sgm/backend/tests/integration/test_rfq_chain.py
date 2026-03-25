@@ -319,7 +319,7 @@ async def test_multiple_rfqs_for_same_customer(rfq_repo, sample_products):
 
         rfq = await rfq_repo.create_rfq(
             items=items,
-            customer_name=f"Customer {i+1}",
+            customer_name=f"Customer {i + 1}",
             customer_email=customer_email,
         )
         rfqs.append(rfq)

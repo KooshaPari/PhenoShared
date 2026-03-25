@@ -10,6 +10,7 @@ from .base import BaseRepository
 @dataclass
 class Product:
     """Product data model."""
+
     id: str
     sku: str
     name: str
@@ -41,7 +42,9 @@ class ProductRepository(BaseRepository):
         pass
 
     @abstractmethod
-    async def search(self, query: str, limit: int = 10, category: Optional[str] = None) -> List[Product]:
+    async def search(
+        self, query: str, limit: int = 10, category: Optional[str] = None
+    ) -> List[Product]:
         """Search products by query string."""
         pass
 

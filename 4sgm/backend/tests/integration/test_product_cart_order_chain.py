@@ -129,9 +129,7 @@ async def test_complete_order_workflow(
     assert cart["total"] == 0.0
 
     # Step 5: Add items to cart
-    cart = await cart_repo.add_item(
-        cart["id"], laptop["id"], quantity=2, price=laptop["price"]
-    )
+    cart = await cart_repo.add_item(cart["id"], laptop["id"], quantity=2, price=laptop["price"])
     assert len(cart["items"]) == 1
     assert cart["items"][0]["product_id"] == laptop["id"]
     assert cart["items"][0]["quantity"] == 2
@@ -157,13 +155,15 @@ async def test_complete_order_workflow(
     assert cart["total"] == pytest.approx(expected_total, rel=0.01)
 
     # Step 8: Create order
-    order = await order_repo.create({
-        "user_id": "user-123",
-        "items": cart["items"],
-        "total": cart["total"],
-        "shipping_address": "123 Main St, New York, NY 10001",
-        "status": "pending",
-    })
+    order = await order_repo.create(
+        {
+            "user_id": "user-123",
+            "items": cart["items"],
+            "total": cart["total"],
+            "shipping_address": "123 Main St, New York, NY 10001",
+            "status": "pending",
+        }
+    )
 
     assert order is not None
     assert order["user_id"] == "user-123"
@@ -173,7 +173,9 @@ async def test_complete_order_workflow(
 
     # Step 9: Verify order items match cart
     for order_item in order["items"]:
-        cart_item = next((i for i in cart["items"] if i["product_id"] == order_item["product_id"]), None)
+        cart_item = next(
+            (i for i in cart["items"] if i["product_id"] == order_item["product_id"]), None
+        )
         assert cart_item is not None
         assert order_item["quantity"] == cart_item["quantity"]
 
@@ -206,13 +208,15 @@ async def test_cart_workflow_with_multiple_products(
     assert cart["total"] == pytest.approx(expected, rel=0.01)
 
     # Create order with all items
-    order = await order_repo.create({
-        "user_id": "user-456",
-        "items": cart["items"],
-        "total": cart["total"],
-        "shipping_address": "456 Oak Ave, Los Angeles, CA 90001",
-        "status": "pending",
-    })
+    order = await order_repo.create(
+        {
+            "user_id": "user-456",
+            "items": cart["items"],
+            "total": cart["total"],
+            "shipping_address": "456 Oak Ave, Los Angeles, CA 90001",
+            "status": "pending",
+        }
+    )
 
     assert len(order["items"]) == 3
     assert order["total"] == pytest.approx(expected, rel=0.01)
@@ -232,7 +236,9 @@ async def test_insufficient_inventory_in_workflow(
     # Try to add more items than available
     try:
         # Add reasonable quantity
-        cart = await cart_repo.add_item(cart["id"], product["id"], quantity=100, price=product["price"])
+        cart = await cart_repo.add_item(
+            cart["id"], product["id"], quantity=100, price=product["price"]
+        )
 
         # This might succeed in mock, but verify inventory check in real scenario
         # In production, inventory validation would fail
@@ -249,14 +255,13 @@ async def test_product_not_found_in_workflow(cart_repo):
 
     # Try to add non-existent product
     from backend.repositories.exceptions import ProductNotFoundError
+
     with pytest.raises(ProductNotFoundError):
         await cart_repo.add_item(cart["id"], "NON-EXISTENT", quantity=1, price=99.99)
 
 
 @pytest.mark.asyncio
-async def test_remove_item_from_cart_workflow(
-    cart_repo, sample_products
-):
+async def test_remove_item_from_cart_workflow(cart_repo, sample_products):
     """Test removing items from cart during workflow."""
 
     cart = await cart_repo.create({"user_id": "user-111"})
@@ -281,9 +286,7 @@ async def test_remove_item_from_cart_workflow(
 
 
 @pytest.mark.asyncio
-async def test_cart_persistence_across_operations(
-    cart_repo, sample_products
-):
+async def test_cart_persistence_across_operations(cart_repo, sample_products):
     """Test that cart state persists across multiple operations."""
 
     # Create cart
@@ -315,9 +318,7 @@ async def test_cart_persistence_across_operations(
 
 
 @pytest.mark.asyncio
-async def test_order_creation_captures_cart_state(
-    cart_repo, order_repo, sample_products
-):
+async def test_order_creation_captures_cart_state(cart_repo, order_repo, sample_products):
     """Test that order creation accurately captures cart state."""
 
     # Create and populate cart
@@ -335,13 +336,15 @@ async def test_order_creation_captures_cart_state(
     cart_items = cart["items"]
 
     # Create order
-    order = await order_repo.create({
-        "user_id": "user-333",
-        "items": cart_items,
-        "total": cart_total,
-        "shipping_address": "333 Pine St, Seattle, WA 98101",
-        "status": "pending",
-    })
+    order = await order_repo.create(
+        {
+            "user_id": "user-333",
+            "items": cart_items,
+            "total": cart_total,
+            "shipping_address": "333 Pine St, Seattle, WA 98101",
+            "status": "pending",
+        }
+    )
 
     # Verify order has exact cart state
     assert order["total"] == cart_total
@@ -352,9 +355,7 @@ async def test_order_creation_captures_cart_state(
 
 
 @pytest.mark.asyncio
-async def test_sequential_cart_operations(
-    cart_repo, sample_products
-):
+async def test_sequential_cart_operations(cart_repo, sample_products):
     """Test sequential add/remove operations maintain consistency."""
 
     cart = await cart_repo.create({"user_id": "user-444"})
@@ -380,9 +381,7 @@ async def test_sequential_cart_operations(
 
 
 @pytest.mark.asyncio
-async def test_bulk_order_workflow(
-    product_repo, cart_repo, order_repo, sample_products
-):
+async def test_bulk_order_workflow(product_repo, cart_repo, order_repo, sample_products):
     """Test bulk order scenario with large quantities."""
 
     cart = await cart_repo.create({"user_id": "bulk-buyer-001"})
@@ -395,13 +394,15 @@ async def test_bulk_order_workflow(
     assert cart["items"][0]["quantity"] == 100
 
     # Create bulk order
-    order = await order_repo.create({
-        "user_id": "bulk-buyer-001",
-        "items": cart["items"],
-        "total": cart["total"],
-        "shipping_address": "Bulk Warehouse, 999 Industrial Blvd, TX 75001",
-        "status": "pending",
-    })
+    order = await order_repo.create(
+        {
+            "user_id": "bulk-buyer-001",
+            "items": cart["items"],
+            "total": cart["total"],
+            "shipping_address": "Bulk Warehouse, 999 Industrial Blvd, TX 75001",
+            "status": "pending",
+        }
+    )
 
     assert order["items"][0]["quantity"] == 100
     assert order["total"] == pytest.approx(100 * sample_products[1]["price"], rel=0.01)
