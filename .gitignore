@@ -33,3 +33,4 @@ coverage/
 .github/copilot-instructions.md
 .claudeignore
 .llmignore
+worktrees/
