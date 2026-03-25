@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "generated_at": "2026-02-14T09:51:33Z",
+  "project": "4sgm",
+  "state": "onboarding",
+  "enforcement_recommendation": "advisory",
+  "declared_fr_source": "FUNCTIONAL_REQUIREMENTS.md",
+  "declared_source_exists": false,
+  "declared_fr_id_count": 0,
+  "discovered_best_source": "README.md",
+  "discovered_fr_id_count": 0
+}
