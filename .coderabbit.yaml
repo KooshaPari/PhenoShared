@@ -1,4 +1,5 @@
 reviews:
+<<<<<<< HEAD
   profile: auto  # Determined by stage detected from branch name
 
 # Stage profiles control review depth and focus areas.
@@ -35,3 +36,20 @@ profiles:
     severity: high_only
     auto_approve: false
     focus: [security, correctness]
+=======
+  profile: assertive
+  request_changes_workflow: true
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+
+pre_merge_checks:
+  docstrings:
+    mode: warning
+  title:
+    mode: warning
+  description:
+    mode: warning
+  issue_assessment:
+    mode: warning
+>>>>>>> 8ebca39 (chore: standardize CodeRabbit and Gemini review policy)
