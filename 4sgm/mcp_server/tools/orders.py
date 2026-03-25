@@ -2,7 +2,7 @@
 
 import logging
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 from ..models import OrderResponse
@@ -83,7 +83,7 @@ def register_orders_tools(mcp, order_repo: OrderRepository, cart_repo: CartRepos
                 order_items = [OrderCartItem(**item) if isinstance(item, dict) else item for item in items]
 
             # Parse created_at timestamp
-            created_at = datetime.utcnow()
+            created_at = datetime.now(timezone.utc)
             if order.created_at:
                 if isinstance(order.created_at, str):
                     created_at = datetime.fromisoformat(order.created_at)

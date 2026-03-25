@@ -2,7 +2,7 @@
 
 import logging
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 from ..models.rfq import (
@@ -225,7 +225,7 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
             from .models.shipping import TrackingEvent
             events = [
                 TrackingEvent(
-                    timestamp=datetime.utcnow(),
+                    timestamp=datetime.now(timezone.utc),
                     status="picked_up",
                     location="Warehouse",
                     description="Package picked up from warehouse",
@@ -236,7 +236,7 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
                 tracking_number=input_data.tracking_number,
                 status="in_transit",
                 current_location="Distribution Center",
-                estimated_delivery=datetime.utcnow() + timedelta(days=3),
+                estimated_delivery=datetime.now(timezone.utc) + timedelta(days=3),
                 carrier="FedEx",
                 events=events,
                 is_delivered=False,
@@ -251,7 +251,7 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         try:
             days_map = {"standard": 5, "express": 2, "overnight": 1}
             days = days_map.get(input_data.shipping_method, 5)
-            delivery_date = (datetime.utcnow() + timedelta(days=days)).date()
+            delivery_date = (datetime.now(timezone.utc) + timedelta(days=days)).date()
 
             return DeliveryEstimateResponse(
                 destination=input_data.destination,
@@ -321,7 +321,7 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
                 discount_amount=round(discount_amount, 2),
                 new_total=round(new_total, 2),
                 error_message=None,
-                expires_at=datetime.utcnow() + timedelta(days=30),
+                expires_at=datetime.now(timezone.utc) + timedelta(days=30),
             )
         except Exception as e:
             raise PricingException(str(e))
@@ -331,9 +331,9 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
         """Implementation wrapper for get_promotions."""
         try:
             return [
-                PromotionResponse(code="SAVE10", description="10% off", discount_rate=0.10, valid_from=datetime.utcnow(), valid_until=datetime.utcnow() + timedelta(days=90), category="seasonal"),
-                PromotionResponse(code="SAVE20", description="20% off orders over $500", discount_rate=0.20, min_order_value=500.0, valid_from=datetime.utcnow(), valid_until=datetime.utcnow() + timedelta(days=90), category="bulk"),
-                PromotionResponse(code="BULK15", description="15% off bulk orders", discount_rate=0.15, valid_from=datetime.utcnow(), valid_until=datetime.utcnow() + timedelta(days=90), category="bulk"),
+                PromotionResponse(code="SAVE10", description="10% off", discount_rate=0.10, valid_from=datetime.now(timezone.utc), valid_until=datetime.now(timezone.utc) + timedelta(days=90), category="seasonal"),
+                PromotionResponse(code="SAVE20", description="20% off orders over $500", discount_rate=0.20, min_order_value=500.0, valid_from=datetime.now(timezone.utc), valid_until=datetime.now(timezone.utc) + timedelta(days=90), category="bulk"),
+                PromotionResponse(code="BULK15", description="15% off bulk orders", discount_rate=0.15, valid_from=datetime.now(timezone.utc), valid_until=datetime.now(timezone.utc) + timedelta(days=90), category="bulk"),
             ]
         except Exception as e:
             raise PricingException(str(e))
@@ -369,7 +369,7 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
 
             # Mock data
             orders = [
-                OrderRecord(order_id=f"ORD-{i}", date=datetime.utcnow(), total=500.0, status="completed")
+                OrderRecord(order_id=f"ORD-{i}", date=datetime.now(timezone.utc), total=500.0, status="completed")
                 for i in range(min(5, input_data.limit))
             ]
 
@@ -435,7 +435,7 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
                 customer_email=input_data.customer_email,
                 items=input_data.items,
                 total_quantity=total_quantity,
-                reference_number=f"REF-{datetime.utcnow().year}-{uuid.uuid4().hex[:4].upper()}",
+                reference_number=f"REF-{datetime.now(timezone.utc).year}-{uuid.uuid4().hex[:4].upper()}",
             )
         except Exception as e:
             raise RFQException(str(e))
@@ -448,11 +448,11 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
             return GetRFQStatusResponse(
                 rfq_id=input_data.rfq_id,
                 status="pending",
-                created_at=datetime.utcnow(),
+                created_at=datetime.now(timezone.utc),
                 quote_amount=5000.0,
-                quote_date=datetime.utcnow() + timedelta(days=1),
+                quote_date=datetime.now(timezone.utc) + timedelta(days=1),
                 quoted_by="Sales Team",
-                valid_until=datetime.utcnow() + timedelta(days=30),
+                valid_until=datetime.now(timezone.utc) + timedelta(days=30),
                 notes="Quote pending approval",
                 delivery_estimate="4 weeks",
             )

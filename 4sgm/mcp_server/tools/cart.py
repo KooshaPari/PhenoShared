@@ -1,6 +1,7 @@
 """Shopping cart management tools for 4SGM MCP server."""
 
 import logging
+from datetime import datetime, timezone
 from typing import Optional
 
 from ..models import (
@@ -45,7 +46,7 @@ def register_cart_tools(mcp, cart_repo: CartRepository):
                 user_id=cart["user_id"],
                 items=cart.get("items", []),
                 total=cart.get("total", 0.0),
-                created_at=cart.get("created_at", datetime.utcnow()),
+                created_at=cart.get("created_at", datetime.now(timezone.utc)),
             )
             return response.model_dump()
 
