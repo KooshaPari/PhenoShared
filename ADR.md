@@ -182,6 +182,103 @@ Joule provides:
 
 ---
 
+## ADR-004: Python 3.14+ with FastAPI + Pydantic v2 as Service Runtime
+
+**Status:** ACCEPTED
+**Date:** 2026-03-01
+
+### Context
+
+All microservices (control-plane-api, policy-engine, treasury-api, artifact-compiler, compliance-engine, venture-orchestrator, agent-runtime) need a common language runtime and API framework. The decision drives every service's dependency tree, type safety approach, and developer experience.
+
+### Decision
+
+Use Python 3.14+ with FastAPI 0.115+, pydantic v2, and uvicorn[standard] as the uniform service runtime. All services share this stack. Dependency management uses `uv` (not pip or poetry).
+
+Key library choices from pyproject.toml:
+- HTTP: httpx for outbound, FastAPI for inbound
+- Database: SQLAlchemy (async) + asyncpg + alembic
+- Auth: python-jose + passlib[bcrypt]
+- Logging: structlog + OpenTelemetry
+- Config: pydantic-settings
+- Event sourcing: eventsourcing library
+
+### Alternatives Considered
+
+1. **Go microservices**: Statically compiled, excellent concurrency, lower memory footprint
+   - Pro: ideal for high-throughput services (policy-engine, orchestrator)
+   - Con: splits developer experience across two languages; slower iteration for agent-heavy workloads
+   - Rejected for MVP: Python ecosystem dominates AI/ML tooling; single-language repo is lower overhead
+
+2. **Node.js/TypeScript**: Large ecosystem, excellent async support
+   - Pro: TypeScript provides type safety; huge community
+   - Con: Python is the natural language for AI agent tooling and data processing
+   - Rejected: Python alignment with AI/agent ecosystem is more important than Node.js tooling
+
+3. **Mixed language services**: Go for performance-critical, Python for AI/agent services
+   - Deferred to v2: once bottlenecks are identified via profiling, specific services may be re-implemented in Go
+
+### Rationale
+
+- Python's AI/agent ecosystem (openai, anthropic, langchain, etc.) is unmatched
+- FastAPI + pydantic v2 gives near-Go-level request validation performance with Python ergonomics
+- async/await throughout enables high-concurrency I/O (NATS, PostgreSQL, Redis) without threads
+- Single language simplifies onboarding, shared libraries, and CI configuration
+
+### Implications
+
+- All services must use `async def` for all I/O handlers; synchronous blocking code is banned in hot paths
+- pydantic v2 models are the canonical data schema shared across services via the `schema-registry` concept
+- Python 3.14+ required; earlier versions not supported (no compatibility shims)
+
+---
+
+## ADR-005: process-compose for Local Development and Single-Node Deployment
+
+**Status:** ACCEPTED
+**Date:** 2026-03-01
+
+### Context
+
+The platform runs 10+ services (6 Python microservices + postgres + nats + redis + optional monitoring). Developer experience for local setup and single-node production deployment needs to be fast, transparent, and observable without requiring Kubernetes or Docker Compose complexity.
+
+### Decision
+
+Use process-compose (Go binary, no container runtime required) as the process orchestrator for both local development and single-node deployment. The canonical configuration lives in `process-compose.yaml` at the repo root. Services run as native processes (no containers in development), except postgres/nats/redis which may run as Docker containers for convenience.
+
+Service startup order is enforced via `depends_on` with `condition: service_healthy`. Health checks use HTTP `/health` endpoints on each service port.
+
+### Alternatives Considered
+
+1. **Docker Compose**: Industry standard for multi-service local dev
+   - Pro: familiar, excellent tooling ecosystem, works for CI
+   - Con: requires Docker daemon, slower startup, harder to inspect individual process logs in TUI
+   - Deferred: Docker Compose retained for CI and production image builds
+
+2. **Kubernetes (k3d/kind)**: Production-identical local dev
+   - Pro: exact production parity
+   - Con: extreme complexity for 10-service MVP; overkill until service mesh and autoscaling are required
+   - Rejected for MVP
+
+3. **Makefile with manual process management**: Each service started in separate terminal
+   - Pro: maximum transparency
+   - Con: no dependency ordering, no health checking, no unified log view
+   - Rejected: too fragile for multi-agent concurrent development
+
+### Rationale
+
+- process-compose provides dependency ordering + health checks + unified TUI log viewer in a single lightweight binary
+- Native process model means service code changes are picked up by hot-reload (uvicorn --reload) without container rebuilds
+- Port assignments (8000-8005 for Python services, 4222/5432/6379 for infra) are fixed and documented; no port collision risk
+
+### Implications
+
+- `process-compose up` is the canonical dev command; individual services can be restarted with `process-compose process restart <name>`
+- Log files land in `.process-compose/logs/<service>.log`; lifecycle markers are injected at start/stop
+- Health check timeout and retry config in process-compose.yaml must be tuned when new infrastructure services are added
+
+---
+
 ## ADR-004: Labor Commodification Model and Work-Hour Pricing
 
 **Status:** ACCEPTED
