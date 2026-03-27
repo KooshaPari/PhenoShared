@@ -938,3 +938,50 @@ This document specifies all functional requirements for the Venture platform, or
 | Date | Version | Author | Changes |
 |---|---|---|---|
 | 2026-02-21 | 1.0 | AI Agent | Initial comprehensive FR document, 45+ requirements across 6 domains, traceability to components and acceptance tests. |
+
+---
+
+## FR-VNT-EVTBUS: Event Bus Schema
+
+### FR-VNT-EVTBUS-001: EventEnvelopeV1 Schema
+
+**SHALL**: All Venture platform events conform to `EventEnvelopeV1` Pydantic model with required fields: `event_id` (UUID, default uuid4), `event_type` (str, pattern: `<domain>.<verb>.v<N>`), `trace_id` (UUID), `workflow_id` (UUID | None), `task_id` (UUID | None), `policy_bundle_id` (UUID | None), `created_at` (datetime, UTC), `payload` (dict).
+
+**Priority**: P0
+**Component**: All services (shared schema)
+**Acceptance Criteria**:
+- `event_type` follows `<domain>.<verb>.v<N>` convention (e.g., `policy.published.v1`)
+- `trace_id` links causally-related events across services
+- Model is importable from `venture.eventbus.schema`
+**Code:** `venture/eventbus/schema.py`
+
+### FR-VNT-EVTBUS-002: EventTypes Registry
+
+**SHALL**: `EventTypes` class SHALL define canonical domain prefixes: `policy`, `workflow`, `task`, `artifact`, `money`, `ledger`, `compliance`, `privacy`, `control`; all event_type strings SHALL start with one of these prefixes.
+
+**Priority**: P0
+**Component**: All services
+**Code:** `venture/eventbus/schema.py`
+
+---
+
+## FR-VNT-LEDGER: Database Schema
+
+### FR-VNT-LEDGER-001: Append-Only Event Table
+
+**SHALL**: PostgreSQL `events` table SHALL be append-only with columns: `id` (BigInteger PK), `event_id` (UUID unique), `event_type` (String 100, indexed), `trace_id` (UUID, indexed), `workflow_id` (UUID, nullable, indexed), `task_id` (UUID, nullable, indexed), `policy_bundle_id` (UUID, nullable), `payload` (JSONB, not null), `created_at` (DateTime UTC). Compound index on `(workflow_id, created_at)`.
+
+**Priority**: P0
+**Component**: All services (shared PostgreSQL)
+**Acceptance Criteria**:
+- No UPDATE or DELETE SQL on `events` table; append-only enforced at application layer
+- `event_id` unique constraint prevents duplicate event insertion
+**Code:** `venture/ledger/schema.py` — `Event` model
+
+### FR-VNT-LEDGER-002: Audit Checkpoint Chain
+
+**SHALL**: `audit_checkpoints` table SHALL store SHA-256 checksums over ordered event batches with fields: `id`, `batch_id` (String 50), `event_id_start` (UUID), `event_id_end` (UUID), `checksum` (String 64 — SHA-256), `created_at`; checkpoints enable tamper detection over the event log.
+
+**Priority**: P0
+**Component**: compliance-engine
+**Code:** `venture/ledger/schema.py` — `AuditCheckpoint` model
