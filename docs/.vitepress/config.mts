@@ -2,10 +2,12 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'parpour',
-  description: 'parpour',
-  outDir: '../docs-dist',
-  themeConfig: {
-    nav: [{ text: 'Home', link: '/' }],
-    sidebar: [{ text: 'Overview', link: '/' }]
-  }
+  description: 'Documentation',
+  cleanUrls: true,
+  ignoreDeadLinks: true,
+  cleanUrls: true,
+  ignoreDeadLinks: true,
+    nav: [{ text: 'Guide', link: '/guide/' }],
+    sidebar: [],
+  },
 })
