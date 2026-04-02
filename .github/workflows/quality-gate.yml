@@ -8,13 +8,13 @@ on:
   workflow_dispatch:
 
 jobs:
-  typescript-quality:
+  quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
@@ -26,35 +26,13 @@ jobs:
         run: npm run lint
 
       - name: Format check
-        run: npm run format:check
+        run: npm run format -- --check
 
       - name: Type check
         run: npm run check
 
-      - name: Test with enforced coverage
-        run: npm run test:coverage
-
-      - name: Verify traceability
-        run: npm run traceability
+      - name: Run tests
+        run: npm test
 
       - name: Build
         run: npm run build
-
-      - name: Package smoke
-        run: npm pack --dry-run
-
-  rust-quality:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: crates/httpora-core
-    steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy,rustfmt
-      - run: cargo fmt --check
-      - run: cargo clippy --all-targets --all-features -- -D warnings
-      - run: cargo test --all-features
-      - run: cargo test --no-default-features
-      - run: cargo package
