@@ -136,7 +136,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Secrets scan (trufflehog)
-        uses: trufflesecurity/trufflehog@main
+        uses: trufflesecurity/trufflehog@3fc0c2aa6648d54242e4af6fbfde0701796e4fb0  # was: @main
         with:
           path: ./
           base: ${{ github.event.repository.default_branch }}
@@ -261,7 +261,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: License scan
-        uses: fossas/fossa-action@main
+        uses: fossas/fossa-action@29693cc50323968e039056be419b32989fc5880c  # was: @main
         with:
           api-key: ${{ secrets.FOSSA_API_KEY }}
 
