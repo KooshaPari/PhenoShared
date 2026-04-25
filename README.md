@@ -98,8 +98,39 @@ QuadSGM/
 - **docs/guides/** — How-to documentation
 - **License**: MIT
 
----
+## Governance & AgilePlus
 
-**Status**: Active development  
+**All work tracked in AgilePlus**: `/repos/AgilePlus`  
+**Development Contract**: Review `CLAUDE.md` for agent operating standards and CI completeness policies.
+
+**Quality Gates**:
+```bash
+task quality              # Lint, format, type check
+task quality:full         # Full validation with format check
+task test                 # Run test suite
+task validate             # Governance & policy validation
+```
+
+## Integration with Phenotype Ecosystem
+
+QuadSGM serves as the governance reference implementation for Python projects across Phenotype-org. Other repositories adopt its patterns for consistency.
+
+**Use QuadSGM as a template for**:
+- Task-driven development workflows
+- Standardized documentation organization
+- Automated policy validation
+- CI/CD pipeline patterns
+
+## Related Projects
+
+- **[AgilePlus](../AgilePlus)** — Specification & tracking hub
+- **[phenotype-shared](../phenotype-shared)** — Shared Rust utilities
+- **[thegent](../thegent)** — Execution framework
+
+## License
+
+MIT
+
+**Status**: Active (reference implementation)  
 **Maintained by**: Phenotype Org  
 **Last Updated**: 2026-04-24
