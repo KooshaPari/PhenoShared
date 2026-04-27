@@ -6,6 +6,6 @@ on:
 
 jobs:
   sync:
-    uses: KooshaPari/phenoShared/.github/workflows/alert-sync-issues.yml@main
+    uses: KooshaPari/phenoShared/.github/workflows/alert-sync-issues.yml@05d6cec411bef7a8d7f419b60327c6610f28386e
     with:
       auto-label: auto-alert-sync
