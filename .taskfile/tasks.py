@@ -50,6 +50,10 @@ def package_runner(cwd: Path) -> str:
     return "npm"
 
 
+def has_typescript_config(cwd: Path) -> bool:
+    return any(cwd.glob("tsconfig*.json"))
+
+
 def ensure_package_dependencies(cwd: Path, runner: str) -> None:
     install_commands = {
         "bun": ["bun", "install", "--frozen-lockfile"],
@@ -183,9 +187,9 @@ def lint() -> int:
         scripts = data.get("scripts", {})
         cwd = manifest.parent
 
-        if "typecheck" in scripts and (cwd / "tsconfig.json").exists():
+        if "typecheck" in scripts and has_typescript_config(cwd):
             script = "typecheck"
-        elif "tsc" in scripts and (cwd / "tsconfig.json").exists():
+        elif "tsc" in scripts and has_typescript_config(cwd):
             script = "tsc"
         elif "eslint" in scripts:
             script = "eslint"
