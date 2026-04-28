@@ -3,8 +3,14 @@ version: "3"
 vars:
   HAS_PYPROJECT:
     sh: 'test -f pyproject.toml && echo 1 || echo 0'
+  HAS_ROOT_PACKAGE:
+    sh: 'test -f package.json && echo 1 || echo 0'
   HAS_DOCS_APP:
     sh: 'test -f docs/package.json && echo 1 || echo 0'
+  ROOT_PACKAGE_MANAGER:
+    sh: 'test -f bun.lockb -o -f bun.lock && echo bun || echo npm'
+  DOCS_PACKAGE_MANAGER:
+    sh: 'test -f docs/bun.lockb -o -f docs/bun.lock && echo bun || echo npm'
 
 tasks:
   default:
@@ -23,13 +29,18 @@ tasks:
           TMPDIR="${TASK_TMPDIR:-/var/tmp}" uv build
           ran=1
         fi
+        if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)" 2>/dev/null; then
+          echo "Building root package via {{.ROOT_PACKAGE_MANAGER}}..."
+          {{.ROOT_PACKAGE_MANAGER}} run build
+          ran=1
+        fi
         if [ "{{.HAS_DOCS_APP}}" = "1" ]; then
           if [ ! -d docs/node_modules ]; then
-            echo "Installing docs dependencies via bun..."
-            (cd docs && bun install --frozen-lockfile)
+            echo "Installing docs dependencies via {{.DOCS_PACKAGE_MANAGER}}..."
+            (cd docs && {{.DOCS_PACKAGE_MANAGER}} install --frozen-lockfile)
           fi
-          echo "Building docs site via bun..."
-          (cd docs && bun run docs:build)
+          echo "Building docs site via {{.DOCS_PACKAGE_MANAGER}}..."
+          (cd docs && {{.DOCS_PACKAGE_MANAGER}} run docs:build)
           ran=1
         fi
         if [ "$ran" -eq 0 ]; then
@@ -43,18 +54,38 @@ tasks:
       - |
         set -eu
         ran=0
-        if [ "{{.HAS_PYPROJECT}}" = "1" ]; then
-          echo "Running Python tests via uv run pytest..."
-          uv run pytest
+        if [ "{{.HAS_PYPROJECT}}" = "1" ] && [ -d tests ]; then
+          echo "Running Python tests via uv run --extra dev python -m pytest..."
+          uv run --extra dev python -m pytest
           ran=1
         fi
-        if [ "{{.HAS_DOCS_APP}}" = "1" ]; then
+        if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)" 2>/dev/null; then
+          echo "Running root package tests via {{.ROOT_PACKAGE_MANAGER}}..."
+          {{.ROOT_PACKAGE_MANAGER}} run test
+          ran=1
+        fi
+        if [ "{{.HAS_DOCS_APP}}" = "1" ] && [ -d docs/tests ]; then
           if [ ! -d docs/node_modules ]; then
-            echo "Installing docs dependencies via bun..."
-            (cd docs && bun install --frozen-lockfile)
+            echo "Installing docs dependencies via {{.DOCS_PACKAGE_MANAGER}}..."
+            (cd docs && {{.DOCS_PACKAGE_MANAGER}} install --frozen-lockfile)
           fi
-          echo "Running docs tests via bun..."
-          (cd docs && bun run docs:test)
+          if grep -R "Deno.test" docs/tests >/dev/null 2>&1; then
+            if ! command -v deno >/dev/null 2>&1; then
+              echo "Deno is required for docs tests that use Deno.test."
+              exit 1
+            fi
+            echo "Running docs unit/component tests via deno..."
+            (cd docs && deno test --allow-read tests/unit/*.test.mjs tests/component/*.test.mjs)
+          elif node -e "process.exit(require('./docs/package.json').scripts?.['docs:test'] ? 0 : 1)" 2>/dev/null; then
+            echo "Running docs tests via {{.DOCS_PACKAGE_MANAGER}}..."
+            (cd docs && {{.DOCS_PACKAGE_MANAGER}} run docs:test)
+          fi
+          if [ -n "${BASE_URL:-}" ] && [ -f docs/tests/playwright.config.ts ]; then
+            echo "Running docs e2e tests against ${BASE_URL}..."
+            (cd docs && {{.DOCS_PACKAGE_MANAGER}} run docs:test:e2e)
+          elif [ -f docs/tests/playwright.config.ts ]; then
+            echo "Skipping docs e2e tests because BASE_URL is not set."
+          fi
           ran=1
         fi
         if [ "$ran" -eq 0 ]; then
@@ -69,8 +100,22 @@ tasks:
         set -eu
         ran=0
         if [ -f pyproject.toml ]; then
-          echo "Running Ruff via uv..."
-          uv run ruff check .
+          echo "Running Ruff via uv run --extra dev python -m ruff..."
+          uv run --extra dev python -m ruff check .
+          ran=1
+        fi
+        if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && node -e "process.exit(require('./package.json').scripts?.lint ? 0 : 1)" 2>/dev/null; then
+          echo "Running root package lint via {{.ROOT_PACKAGE_MANAGER}}..."
+          {{.ROOT_PACKAGE_MANAGER}} run lint
+          ran=1
+        fi
+        if [ "{{.HAS_DOCS_APP}}" = "1" ] && (cd docs && node -e "process.exit(require('./package.json').scripts?.lint ? 0 : 1)" 2>/dev/null); then
+          if [ ! -d docs/node_modules ]; then
+            echo "Installing docs dependencies via {{.DOCS_PACKAGE_MANAGER}}..."
+            (cd docs && {{.DOCS_PACKAGE_MANAGER}} install --frozen-lockfile)
+          fi
+          echo "Running docs lint via {{.DOCS_PACKAGE_MANAGER}}..."
+          (cd docs && {{.DOCS_PACKAGE_MANAGER}} run lint)
           ran=1
         fi
         if [ "$ran" -eq 0 ]; then
@@ -83,7 +128,31 @@ tasks:
     cmds:
       - |
         set -eu
-        rm -rf .pytest_cache .ruff_cache .mypy_cache .uv .task dist build .venv node_modules docs/node_modules docs/.vitepress/dist 2>/dev/null || true
-        find . -type d -name "__pycache__" -prune -exec rm -rf {} +
-        find . -type f \( -name "*.pyc" -o -name "*.pyo" \) -delete
+        python - <<'PY'
+        from pathlib import Path
+        import shutil
+
+        paths = [
+            ".pytest_cache",
+            ".ruff_cache",
+            ".mypy_cache",
+            ".uv",
+            ".task",
+            "dist",
+            "build",
+            ".venv",
+            "node_modules",
+            "docs/node_modules",
+            "docs/.vitepress/dist",
+        ]
+        for path in paths:
+            shutil.rmtree(path, ignore_errors=True)
+
+        for cache_dir in Path(".").rglob("__pycache__"):
+            shutil.rmtree(cache_dir, ignore_errors=True)
+
+        for pattern in ("*.pyc", "*.pyo"):
+            for file_path in Path(".").rglob(pattern):
+                file_path.unlink(missing_ok=True)
+        PY
         echo "Clean complete."
