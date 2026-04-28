@@ -269,6 +269,7 @@ tasks:
           for pyproject in find("pyproject.toml"):
               targets += 1
               run(["uv", "run", "--extra", "dev", "ruff", "check", "."], pyproject.parent)
+              run(["uv", "run", "--extra", "dev", "ruff", "format", "--check", "."], pyproject.parent)
 
           for package_json in find("package.json"):
               data = json.loads(package_json.read_text())
