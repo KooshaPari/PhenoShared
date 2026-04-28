@@ -32,12 +32,27 @@ vars:
       test -f package.json && targets="${targets}node-root "
       test -f docs/package.json && targets="${targets}vitepress-docs "
       printf '%s' "${targets:-unknown}"
+  LANGUAGE_SUMMARY:
+    sh: |
+      summary=""
+      test -f pyproject.toml && summary="${summary}Python project (uv/pytest/ruff); "
+      test -f package.json && summary="${summary}root Node package ({{.ROOT_PACKAGE_MANAGER}}); "
+      test -f docs/package.json && summary="${summary}docs Node package ({{.DOCS_PACKAGE_MANAGER}}/VitePress); "
+      printf '%s' "${summary:-unknown}"
 
 tasks:
   default:
     cmds:
       - 'echo "Detected targets: {{.LANGUAGE_TARGETS}}"'
+      - 'echo "Detected stack: {{.LANGUAGE_SUMMARY}}"'
       - task --list
+    silent: true
+
+  language:
+    desc: Print detected language and toolchain targets
+    cmds:
+      - 'echo "Detected targets: {{.LANGUAGE_TARGETS}}"'
+      - 'echo "Detected stack: {{.LANGUAGE_SUMMARY}}"'
     silent: true
 
   build:
