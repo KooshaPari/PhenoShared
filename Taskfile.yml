@@ -211,6 +211,7 @@ tasks:
           from __future__ import annotations
 
           import shutil
+          import subprocess
           from pathlib import Path
 
           root = Path.cwd()
@@ -232,11 +233,31 @@ tasks:
               "out",
           }
           suffixes = (".egg-info", ".pyc", ".pyo", ".tsbuildinfo")
+          tracked = {
+              root / path
+              for path in subprocess.run(
+                  ["git", "ls-files", "-z"],
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              ).stdout.split("\0")
+              if path
+          }
 
           def visible(path: Path) -> bool:
               return not any(part in ignored for part in path.parts)
 
+          def safe_to_remove(path: Path) -> bool:
+              if path in tracked:
+                  return False
+              if path.is_dir():
+                  return not any(item == path or path in item.parents for item in tracked)
+              return True
+
           def remove(path: Path) -> None:
+              if not safe_to_remove(path):
+                  print(f"skipped tracked {path.relative_to(root)}")
+                  return
               if path.is_dir():
                   shutil.rmtree(path)
               else:
