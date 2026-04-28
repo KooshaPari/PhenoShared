@@ -179,10 +179,10 @@ tasks:
           for package_json in find("package.json"):
               data = json.loads(package_json.read_text())
               scripts = data.get("scripts", {})
-              if "lint" in scripts:
-                  script = "lint"
-              elif "eslint" in scripts:
+              if "eslint" in scripts:
                   script = "eslint"
+              elif "lint" in scripts:
+                  script = "lint"
               elif "typecheck" in scripts and (package_json.parent / "tsconfig.json").exists():
                   script = "typecheck"
               elif "tsc" in scripts and (package_json.parent / "tsconfig.json").exists():
