@@ -1,4 +1,4 @@
-<DONE>
+Status: DONE
 # RND-012: Pydantic v2 Event Schema Validation + NATS Message Serialization Contracts
 
 **Status:** RESEARCH COMPLETE

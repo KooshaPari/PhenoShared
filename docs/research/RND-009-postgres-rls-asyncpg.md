@@ -1,4 +1,4 @@
-<DONE>
+Status: DONE
 # RND-009: PostgreSQL RLS + asyncpg Performance -- Tenant Isolation and Connection Pool Patterns
 
 **Status:** RESEARCH COMPLETE

@@ -1,4 +1,4 @@
-<DONE>
+Status: DONE
 # RND-013: Artifact IR Determinism Audit
 
 **Status:** RESEARCH COMPLETE

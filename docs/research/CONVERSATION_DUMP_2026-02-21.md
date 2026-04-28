@@ -1,4 +1,4 @@
-<DONE>
+Status: DONE
 # Conversation Dump — 2026-02-21
 
 ## Session Focus
