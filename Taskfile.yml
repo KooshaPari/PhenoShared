@@ -73,9 +73,11 @@ vars:
 
 tasks:
   default:
+    desc: Show detected toolchain and common task entrypoints
     cmds:
       - 'echo "Detected targets: {{.LANGUAGE_TARGETS}}"'
       - 'echo "Detected stack: {{.LANGUAGE_SUMMARY}}"'
+      - 'echo "Common tasks: build, test, lint, clean"'
       - task --list
     silent: true
 
