@@ -7,6 +7,7 @@ tasks:
       - task --list
 
   build:
+    aliases: [b]
     desc: Build detected Python and Node/Bun projects
     cmds:
       - cmd: |
@@ -92,6 +93,7 @@ tasks:
           PY
 
   test:
+    aliases: [t]
     desc: Test detected Python and Node/Bun projects
     cmds:
       - cmd: |
@@ -201,6 +203,7 @@ tasks:
           PY
 
   lint:
+    aliases: [l]
     desc: Lint detected Python and Node/Bun projects
     cmds:
       - cmd: |
@@ -294,6 +297,7 @@ tasks:
           PY
 
   clean:
+    aliases: [c]
     desc: Remove common Python, Node, and build artifacts
     cmds:
       - cmd: |
