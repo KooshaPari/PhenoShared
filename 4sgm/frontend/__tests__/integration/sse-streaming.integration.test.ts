@@ -35,7 +35,9 @@ describe('SSE Streaming Integration', () => {
       readyState: 1,
     }
 
-    ;(global as any).EventSource = vi.fn(() => mockEventSource)
+    ;(global as any).EventSource = vi.fn(function () {
+      return mockEventSource
+    })
   })
 
   afterEach(() => {

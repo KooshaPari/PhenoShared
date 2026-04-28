@@ -29,7 +29,6 @@ export default defineConfig({
         branches: 100,
         statements: 100,
       },
-      all: true,
       include: ['src/**/*.{ts,tsx}'],
     }
   },
