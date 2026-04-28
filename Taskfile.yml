@@ -7,6 +7,8 @@ vars:
     sh: 'test -f package.json && echo 1 || echo 0'
   HAS_DOCS_APP:
     sh: 'test -f docs/package.json && echo 1 || echo 0'
+  UV_CACHE_DIR:
+    sh: 'printf "%s" "${UV_CACHE_DIR:-${TMPDIR:-/tmp}/parpour-uv-cache}"'
   ROOT_PACKAGE_MANAGER:
     sh: 'test -f bun.lockb -o -f bun.lock && echo bun || echo npm'
   DOCS_PACKAGE_MANAGER:
@@ -84,7 +86,8 @@ tasks:
         ran=0
         if [ "{{.HAS_PYPROJECT}}" = "1" ]; then
           echo "Building Python package via uv..."
-          TMPDIR="${TASK_TMPDIR:-/var/tmp}" uv build
+          mkdir -p dist
+          UV_CACHE_DIR="{{.UV_CACHE_DIR}}" TMPDIR="${TASK_TMPDIR:-/var/tmp}" uv build
           ran=1
         fi
         if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_BUILD}}" = "1" ]; then
@@ -126,7 +129,7 @@ tasks:
         ran=0
         if [ "{{.HAS_PYPROJECT}}" = "1" ] && [ -d tests ]; then
           echo "Running Python tests via uv run --extra dev python -m pytest..."
-          uv run --extra dev python -m pytest
+          UV_CACHE_DIR="{{.UV_CACHE_DIR}}" uv run --extra dev python -m pytest
           ran=1
         fi
         if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_TEST}}" = "1" ]; then
@@ -190,7 +193,7 @@ tasks:
         ran=0
         if [ -f pyproject.toml ]; then
           echo "Running Ruff via uv run --extra dev python -m ruff..."
-          uv run --extra dev python -m ruff check .
+          UV_CACHE_DIR="{{.UV_CACHE_DIR}}" uv run --extra dev python -m ruff check .
           ran=1
         fi
         if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_LINT}}" = "1" ]; then
@@ -273,6 +276,7 @@ tasks:
             ".ruff_cache",
             ".mypy_cache",
             ".uv",
+            ".uv-cache",
             ".task",
             ".coverage",
             "coverage.xml",
