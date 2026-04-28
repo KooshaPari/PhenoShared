@@ -9,7 +9,7 @@ Welcome to the complete documentation for this project. This hub provides organi
 | Document | Description |
 |----------|-------------|
 | [CHANGELOG.md](./CHANGELOG.md) | Version history and change log |
-| [WORKLOG.md](./WORKLOG.md) | Active work tracking and sprint logs |
+| [worklogs/README.md](./worklogs/README.md) | Canonical worklogs index and entry points |
 | [PRD.md](./PRD.md) | Product requirements and specifications |
 | [SPEC.md](./SPEC.md) | Technical architecture and design |
 
