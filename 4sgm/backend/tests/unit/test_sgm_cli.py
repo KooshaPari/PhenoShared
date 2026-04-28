@@ -84,7 +84,10 @@ class TestAPICommand:
         """Test api command targets the packaged FastAPI module path."""
         with patch("sgm_cli.subprocess.run") as mock_run:
             mock_run.return_value.returncode = 0
-            result = runner.invoke(app, ["api", "--host", "127.0.0.1", "--port", "9000", "--no-reload"])
+            result = runner.invoke(
+                app,
+                ["api", "--host", "127.0.0.1", "--port", "9000", "--no-reload"],
+            )
         assert result.exit_code == 0
         mock_run.assert_called_once_with(
             [

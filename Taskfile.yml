@@ -2,7 +2,7 @@ version: "3"
 
 tasks:
   build:
-    desc: Build detected language projects
+    desc: Build detected Python and Node/Bun projects
     cmds:
       - cmd: |
           set -euo pipefail
@@ -14,54 +14,50 @@ tasks:
           from pathlib import Path
 
           root = Path.cwd()
-          ignored = {
-              ".git",
-              ".venv",
-              "__pycache__",
-              ".next",
-              ".turbo",
-              ".cache",
-              "node_modules",
-          }
+          ignored = {".git", ".venv", "__pycache__", ".next", ".turbo", ".cache", "node_modules"}
 
-          def is_ignored(path: Path) -> bool:
-            return any(part in ignored for part in path.parts)
+          def visible(path: Path) -> bool:
+              return not any(part in ignored for part in path.parts)
 
           def find(name: str) -> list[Path]:
-            return [path for path in root.rglob(name) if not is_ignored(path)]
+              return sorted(path for path in root.rglob(name) if visible(path))
+
+          def package_runner(cwd: Path) -> str:
+              if (cwd / "bun.lock").exists() or (cwd / "bun.lockb").exists():
+                  return "bun"
+              if (cwd / "pnpm-lock.yaml").exists():
+                  return "pnpm"
+              if (cwd / "yarn.lock").exists():
+                  return "yarn"
+              return "npm"
 
           def run(cmd: list[str], cwd: Path) -> None:
-            rel = "." if cwd == root else str(cwd.relative_to(root))
-            print(f"==> {rel}: {' '.join(cmd)}")
-            subprocess.run(cmd, cwd=cwd, check=True)
+              rel = "." if cwd == root else str(cwd.relative_to(root))
+              print(f"==> {rel}: {' '.join(cmd)}")
+              subprocess.run(cmd, cwd=cwd, check=True)
 
           targets = 0
 
           for pyproject in find("pyproject.toml"):
-            targets += 1
-            run(["uv", "build"], pyproject.parent)
+              targets += 1
+              run(["uv", "build"], pyproject.parent)
 
           for package_json in find("package.json"):
-            data = json.loads(package_json.read_text())
-            scripts = data.get("scripts", {})
-            cwd = package_json.parent
-            if "build" in scripts:
+              data = json.loads(package_json.read_text())
+              scripts = data.get("scripts", {})
+              script = "build" if "build" in scripts else "docs:build" if "docs:build" in scripts else None
+              if script is None:
+                  continue
               targets += 1
-              run(["npm", "run", "build"], cwd)
-          for go_mod in find("go.mod"):
-            targets += 1
-            run(["go", "build", "./..."], go_mod.parent)
-
-          for cargo_toml in find("Cargo.toml"):
-            targets += 1
-            run(["cargo", "build", "--all-targets"], cargo_toml.parent)
+              runner = package_runner(package_json.parent)
+              run([runner, "run", script], package_json.parent)
 
           if targets == 0:
-            raise SystemExit("No build targets detected.")
+              raise SystemExit("No build targets detected.")
           PY
 
   test:
-    desc: Test detected language projects
+    desc: Test detected Python and Node/Bun projects
     cmds:
       - cmd: |
           set -euo pipefail
@@ -70,58 +66,77 @@ tasks:
 
           import json
           import subprocess
+          import tomllib
           from pathlib import Path
 
           root = Path.cwd()
-          ignored = {
-              ".git",
-              ".venv",
-              "__pycache__",
-              ".next",
-              ".turbo",
-              ".cache",
-              "node_modules",
-          }
+          ignored = {".git", ".venv", "__pycache__", ".next", ".turbo", ".cache", "node_modules"}
 
-          def is_ignored(path: Path) -> bool:
-            return any(part in ignored for part in path.parts)
+          def visible(path: Path) -> bool:
+              return not any(part in ignored for part in path.parts)
 
           def find(name: str) -> list[Path]:
-            return [path for path in root.rglob(name) if not is_ignored(path)]
+              return sorted(path for path in root.rglob(name) if visible(path))
+
+          def package_runner(cwd: Path) -> str:
+              if (cwd / "bun.lock").exists() or (cwd / "bun.lockb").exists():
+                  return "bun"
+              if (cwd / "pnpm-lock.yaml").exists():
+                  return "pnpm"
+              if (cwd / "yarn.lock").exists():
+                  return "yarn"
+              return "npm"
 
           def run(cmd: list[str], cwd: Path) -> None:
-            rel = "." if cwd == root else str(cwd.relative_to(root))
-            print(f"==> {rel}: {' '.join(cmd)}")
-            subprocess.run(cmd, cwd=cwd, check=True)
+              rel = "." if cwd == root else str(cwd.relative_to(root))
+              print(f"==> {rel}: {' '.join(cmd)}")
+              subprocess.run(cmd, cwd=cwd, check=True)
+
+          def nested_pyproject_dirs(cwd: Path) -> set[Path]:
+              return {p.parent for p in cwd.rglob("pyproject.toml") if p.parent != cwd and visible(p)}
+
+          def python_test_targets(pyproject: Path) -> list[str]:
+              cwd = pyproject.parent
+              config = tomllib.loads(pyproject.read_text())
+              paths = config.get("tool", {}).get("pytest", {}).get("ini_options", {}).get("testpaths", [])
+              configured = [cwd / path for path in paths if (cwd / path).exists()]
+              if configured:
+                  return [str(path.relative_to(cwd)) for path in configured]
+
+              nested = nested_pyproject_dirs(cwd)
+              tests = []
+              for path in cwd.rglob("test_*.py"):
+                  if not visible(path):
+                      continue
+                  if any(other in path.parents for other in nested):
+                      continue
+                  tests.append(str(path.relative_to(cwd)))
+              return sorted(tests)
 
           targets = 0
 
           for pyproject in find("pyproject.toml"):
-            targets += 1
-            run(["uv", "run", "pytest"], pyproject.parent)
+              test_targets = python_test_targets(pyproject)
+              if not test_targets:
+                  continue
+              targets += 1
+              run(["uv", "run", "--no-sync", "pytest", *test_targets], pyproject.parent)
 
           for package_json in find("package.json"):
-            data = json.loads(package_json.read_text())
-            scripts = data.get("scripts", {})
-            cwd = package_json.parent
-            if "test" in scripts:
+              data = json.loads(package_json.read_text())
+              script = data.get("scripts", {}).get("test")
+              if not script or "no test specified" in script:
+                  continue
               targets += 1
-              run(["npm", "test"], cwd)
-
-          for go_mod in find("go.mod"):
-            targets += 1
-            run(["go", "test", "./..."], go_mod.parent)
-
-          for cargo_toml in find("Cargo.toml"):
-            targets += 1
-            run(["cargo", "test"], cargo_toml.parent)
+              runner = package_runner(package_json.parent)
+              run([runner, "run", "test"], package_json.parent)
 
           if targets == 0:
-            raise SystemExit("No test targets detected.")
+              raise SystemExit("No test targets detected.")
           PY
 
   lint:
-    desc: Lint detected language projects
+    desc: Lint detected Python and Node/Bun projects
     cmds:
       - cmd: |
           set -euo pipefail
@@ -133,59 +148,57 @@ tasks:
           from pathlib import Path
 
           root = Path.cwd()
-          ignored = {
-              ".git",
-              ".venv",
-              "__pycache__",
-              ".next",
-              ".turbo",
-              ".cache",
-              "node_modules",
-          }
+          ignored = {".git", ".venv", "__pycache__", ".next", ".turbo", ".cache", "node_modules"}
 
-          def is_ignored(path: Path) -> bool:
-            return any(part in ignored for part in path.parts)
+          def visible(path: Path) -> bool:
+              return not any(part in ignored for part in path.parts)
 
           def find(name: str) -> list[Path]:
-            return [path for path in root.rglob(name) if not is_ignored(path)]
+              return sorted(path for path in root.rglob(name) if visible(path))
+
+          def package_runner(cwd: Path) -> str:
+              if (cwd / "bun.lock").exists() or (cwd / "bun.lockb").exists():
+                  return "bun"
+              if (cwd / "pnpm-lock.yaml").exists():
+                  return "pnpm"
+              if (cwd / "yarn.lock").exists():
+                  return "yarn"
+              return "npm"
 
           def run(cmd: list[str], cwd: Path) -> None:
-            rel = "." if cwd == root else str(cwd.relative_to(root))
-            print(f"==> {rel}: {' '.join(cmd)}")
-            subprocess.run(cmd, cwd=cwd, check=True)
+              rel = "." if cwd == root else str(cwd.relative_to(root))
+              print(f"==> {rel}: {' '.join(cmd)}")
+              subprocess.run(cmd, cwd=cwd, check=True)
 
           targets = 0
 
           for pyproject in find("pyproject.toml"):
-            targets += 1
-            run(["uv", "run", "ruff", "check", "."], pyproject.parent)
+              targets += 1
+              run(["uv", "run", "--no-sync", "ruff", "check", "."], pyproject.parent)
 
           for package_json in find("package.json"):
-            data = json.loads(package_json.read_text())
-            scripts = data.get("scripts", {})
-            cwd = package_json.parent
-            if "lint" in scripts:
+              data = json.loads(package_json.read_text())
+              scripts = data.get("scripts", {})
+              if "lint" in scripts:
+                  script = "lint"
+              elif "eslint" in scripts:
+                  script = "eslint"
+              elif "typecheck" in scripts and (package_json.parent / "tsconfig.json").exists():
+                  script = "typecheck"
+              elif "tsc" in scripts and (package_json.parent / "tsconfig.json").exists():
+                  script = "tsc"
+              else:
+                  continue
               targets += 1
-              run(["npm", "run", "lint"], cwd)
-            elif "typecheck" in scripts:
-              targets += 1
-              run(["npm", "run", "typecheck"], cwd)
-
-          for go_mod in find("go.mod"):
-            targets += 1
-            run(["go", "vet", "./..."], go_mod.parent)
-
-          for cargo_toml in find("Cargo.toml"):
-            targets += 1
-            run(["cargo", "fmt", "--check"], cargo_toml.parent)
-            run(["cargo", "clippy", "--all-targets", "--all-features", "--", "-D", "warnings"], cargo_toml.parent)
+              runner = package_runner(package_json.parent)
+              run([runner, "run", script], package_json.parent)
 
           if targets == 0:
-            raise SystemExit("No lint targets detected.")
+              raise SystemExit("No lint targets detected.")
           PY
 
   clean:
-    desc: Remove common build and cache artifacts
+    desc: Remove common Python, Node, and build artifacts
     cmds:
       - cmd: |
           set -euo pipefail
@@ -197,42 +210,37 @@ tasks:
 
           root = Path.cwd()
           ignored = {".git", ".venv", "node_modules"}
+          names = {
+              ".cache",
+              ".coverage",
+              ".mypy_cache",
+              ".next",
+              ".pytest_cache",
+              ".ruff_cache",
+              ".turbo",
+              "__pycache__",
+              "build",
+              "coverage",
+              "coverage_html",
+              "dist",
+              "htmlcov",
+              "out",
+          }
+          suffixes = (".egg-info", ".pyc", ".pyo", ".tsbuildinfo")
 
-          def is_ignored(path: Path) -> bool:
-            return any(part in ignored for part in path.parts)
+          def visible(path: Path) -> bool:
+              return not any(part in ignored for part in path.parts)
 
           def remove(path: Path) -> None:
-            if path.is_dir():
-              shutil.rmtree(path)
-              print(f"removed {path}")
-            elif path.exists():
-              path.unlink()
-              print(f"removed {path}")
+              if path.is_dir():
+                  shutil.rmtree(path)
+              else:
+                  path.unlink()
+              print(f"removed {path.relative_to(root)}")
 
-          direct_targets = [
-            root / ".pytest_cache",
-            root / ".ruff_cache",
-            root / ".mypy_cache",
-            root / ".coverage",
-            root / "coverage.xml",
-            root / "coverage.json",
-            root / "htmlcov",
-            root / "dist",
-            root / "build",
-            root / ".next",
-            root / "out",
-            root / "target",
-          ]
-          for target in direct_targets:
-            remove(target)
-
-          patterns = ("__pycache__", "*.egg-info", "*.pyc", "*.pyo", "*.tsbuildinfo")
-          for pattern in patterns:
-            for path in root.rglob(pattern):
-              if not is_ignored(path):
-                remove(path)
-
-          for path in root.rglob(".cache"):
-            if not is_ignored(path):
-              remove(path)
+          for path in sorted(root.rglob("*"), key=lambda item: len(item.parts), reverse=True):
+              if not visible(path) or not path.exists():
+                  continue
+              if path.name in names or path.name.endswith(suffixes):
+                  remove(path)
           PY
