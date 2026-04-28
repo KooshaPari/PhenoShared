@@ -2,137 +2,237 @@ version: "3"
 
 tasks:
   build:
-    desc: Build detected Python and Node packages
+    desc: Build detected language projects
     cmds:
       - cmd: |
           set -euo pipefail
+          python3 - <<'PY'
+          from __future__ import annotations
 
-          run_python_build() {
-            local dir="$1"
-            if [ -f "$dir/pyproject.toml" ]; then
-              echo "==> python build: $dir"
-              (cd "$dir" && uv build)
-            fi
+          import json
+          import subprocess
+          from pathlib import Path
+
+          root = Path.cwd()
+          ignored = {
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".next",
+              ".turbo",
+              ".cache",
+              "node_modules",
           }
 
-          run_node_script() {
-            local dir="$1"
-            local script="$2"
-            if [ -f "$dir/package.json" ] && grep -q "\"${script}\":" "$dir/package.json"; then
-              echo "==> node ${script}: $dir"
-              (cd "$dir" && npm run "$script")
-            fi
-          }
+          def is_ignored(path: Path) -> bool:
+            return any(part in ignored for part in path.parts)
 
-          run_python_build .
-          run_python_build 4sgm/backend
-          run_python_build 4sgm/mcp_server
-          run_node_script 4sgm/frontend build
+          def find(name: str) -> list[Path]:
+            return [path for path in root.rglob(name) if not is_ignored(path)]
+
+          def run(cmd: list[str], cwd: Path) -> None:
+            rel = "." if cwd == root else str(cwd.relative_to(root))
+            print(f"==> {rel}: {' '.join(cmd)}")
+            subprocess.run(cmd, cwd=cwd, check=True)
+
+          targets = 0
+
+          for pyproject in find("pyproject.toml"):
+            targets += 1
+            run(["uv", "build"], pyproject.parent)
+
+          for package_json in find("package.json"):
+            data = json.loads(package_json.read_text())
+            scripts = data.get("scripts", {})
+            cwd = package_json.parent
+            if "build" in scripts:
+              targets += 1
+              run(["npm", "run", "build"], cwd)
+          for go_mod in find("go.mod"):
+            targets += 1
+            run(["go", "build", "./..."], go_mod.parent)
+
+          for cargo_toml in find("Cargo.toml"):
+            targets += 1
+            run(["cargo", "build", "--all-targets"], cargo_toml.parent)
+
+          if targets == 0:
+            raise SystemExit("No build targets detected.")
+          PY
 
   test:
-    desc: Run detected Python and Node tests
+    desc: Test detected language projects
     cmds:
       - cmd: |
           set -euo pipefail
+          python3 - <<'PY'
+          from __future__ import annotations
 
-          run_python_tests() {
-            local dir="$1"
-            if [ -f "$dir/pyproject.toml" ]; then
-              echo "==> python test: $dir"
-              (
-                cd "$dir"
-                if [ "$dir" = "." ]; then
-                  uv run pytest 4sgm/backend/tests 4sgm/mcp_server/tests
-                else
-                  uv run pytest
-                fi
-              )
-            fi
+          import json
+          import subprocess
+          from pathlib import Path
+
+          root = Path.cwd()
+          ignored = {
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".next",
+              ".turbo",
+              ".cache",
+              "node_modules",
           }
 
-          run_node_script() {
-            local dir="$1"
-            local script="$2"
-            if [ -f "$dir/package.json" ] && grep -q "\"${script}\":" "$dir/package.json"; then
-              echo "==> node ${script}: $dir"
-              (cd "$dir" && npm run "$script")
-            fi
-          }
+          def is_ignored(path: Path) -> bool:
+            return any(part in ignored for part in path.parts)
 
-          run_python_tests .
-          run_node_script 4sgm/frontend test
+          def find(name: str) -> list[Path]:
+            return [path for path in root.rglob(name) if not is_ignored(path)]
+
+          def run(cmd: list[str], cwd: Path) -> None:
+            rel = "." if cwd == root else str(cwd.relative_to(root))
+            print(f"==> {rel}: {' '.join(cmd)}")
+            subprocess.run(cmd, cwd=cwd, check=True)
+
+          targets = 0
+
+          for pyproject in find("pyproject.toml"):
+            targets += 1
+            run(["uv", "run", "pytest"], pyproject.parent)
+
+          for package_json in find("package.json"):
+            data = json.loads(package_json.read_text())
+            scripts = data.get("scripts", {})
+            cwd = package_json.parent
+            if "test" in scripts:
+              targets += 1
+              run(["npm", "test"], cwd)
+
+          for go_mod in find("go.mod"):
+            targets += 1
+            run(["go", "test", "./..."], go_mod.parent)
+
+          for cargo_toml in find("Cargo.toml"):
+            targets += 1
+            run(["cargo", "test"], cargo_toml.parent)
+
+          if targets == 0:
+            raise SystemExit("No test targets detected.")
+          PY
 
   lint:
-    desc: Run detected Python and Node linters
+    desc: Lint detected language projects
     cmds:
       - cmd: |
           set -euo pipefail
+          python3 - <<'PY'
+          from __future__ import annotations
 
-          run_python_lint() {
-            local dir="$1"
-            if [ -f "$dir/pyproject.toml" ]; then
-              echo "==> python lint: $dir"
-              (
-                cd "$dir"
-                uv run ruff check .
-                uv run black --check .
-              )
-            fi
+          import json
+          import subprocess
+          from pathlib import Path
+
+          root = Path.cwd()
+          ignored = {
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".next",
+              ".turbo",
+              ".cache",
+              "node_modules",
           }
 
-          run_node_script() {
-            local dir="$1"
-            local script="$2"
-            if [ -f "$dir/package.json" ] && grep -q "\"${script}\":" "$dir/package.json"; then
-              echo "==> node ${script}: $dir"
-              (cd "$dir" && npm run "$script")
-            fi
-          }
+          def is_ignored(path: Path) -> bool:
+            return any(part in ignored for part in path.parts)
 
-          run_python_lint .
-          run_python_lint 4sgm/backend
-          run_python_lint 4sgm/mcp_server
-          run_node_script 4sgm/frontend lint
-          run_node_script 4sgm/frontend tsc
-          run_node_script 4sgm tsc
+          def find(name: str) -> list[Path]:
+            return [path for path in root.rglob(name) if not is_ignored(path)]
+
+          def run(cmd: list[str], cwd: Path) -> None:
+            rel = "." if cwd == root else str(cwd.relative_to(root))
+            print(f"==> {rel}: {' '.join(cmd)}")
+            subprocess.run(cmd, cwd=cwd, check=True)
+
+          targets = 0
+
+          for pyproject in find("pyproject.toml"):
+            targets += 1
+            run(["uv", "run", "ruff", "check", "."], pyproject.parent)
+
+          for package_json in find("package.json"):
+            data = json.loads(package_json.read_text())
+            scripts = data.get("scripts", {})
+            cwd = package_json.parent
+            if "lint" in scripts:
+              targets += 1
+              run(["npm", "run", "lint"], cwd)
+            elif "typecheck" in scripts:
+              targets += 1
+              run(["npm", "run", "typecheck"], cwd)
+
+          for go_mod in find("go.mod"):
+            targets += 1
+            run(["go", "vet", "./..."], go_mod.parent)
+
+          for cargo_toml in find("Cargo.toml"):
+            targets += 1
+            run(["cargo", "fmt", "--check"], cargo_toml.parent)
+            run(["cargo", "clippy", "--all-targets", "--all-features", "--", "-D", "warnings"], cargo_toml.parent)
+
+          if targets == 0:
+            raise SystemExit("No lint targets detected.")
+          PY
 
   clean:
-    desc: Remove build and cache artifacts for detected packages
+    desc: Remove common build and cache artifacts
     cmds:
       - cmd: |
           set -euo pipefail
+          python3 - <<'PY'
+          from __future__ import annotations
 
-          python3 -c 'from pathlib import Path; import shutil; paths=[Path(".pytest_cache"), Path(".ruff_cache"), Path(".mypy_cache"), Path(".coverage"), Path("coverage.json"), Path("coverage.lcov"), Path("htmlcov"), Path("build"), Path("dist"), Path("4sgm/frontend/.next"), Path("4sgm/frontend/coverage"), Path("4sgm/frontend/dist")]; [shutil.rmtree(path) if path.is_dir() else path.unlink() for path in paths if path.exists()]; [shutil.rmtree(candidate) for root in (Path("."), Path("4sgm/backend"), Path("4sgm/mcp_server"), Path("4sgm/frontend")) if root.exists() for candidate in root.rglob("__pycache__")]; [shutil.rmtree(candidate) for root in (Path("."), Path("4sgm/backend"), Path("4sgm/mcp_server"), Path("4sgm/frontend")) if root.exists() for candidate in root.rglob("*.egg-info")]'
+          import shutil
+          from pathlib import Path
 
-  quality:
-    desc: Run the common quality gate
-    cmds:
-      - task: lint
-      - task: test
+          root = Path.cwd()
+          ignored = {".git", ".venv", "node_modules"}
 
-  format:
-    desc: Format detected Python packages
-    cmds:
-      - cmd: |
-          set -euo pipefail
+          def is_ignored(path: Path) -> bool:
+            return any(part in ignored for part in path.parts)
 
-          run_python_format() {
-            local dir="$1"
-            if [ -f "$dir/pyproject.toml" ]; then
-              echo "==> python format: $dir"
-              (
-                cd "$dir"
-                uv run black .
-                uv run ruff format .
-              )
-            fi
-          }
+          def remove(path: Path) -> None:
+            if path.is_dir():
+              shutil.rmtree(path)
+              print(f"removed {path}")
+            elif path.exists():
+              path.unlink()
+              print(f"removed {path}")
 
-          run_python_format .
-          run_python_format 4sgm/backend
-          run_python_format 4sgm/mcp_server
+          direct_targets = [
+            root / ".pytest_cache",
+            root / ".ruff_cache",
+            root / ".mypy_cache",
+            root / ".coverage",
+            root / "coverage.xml",
+            root / "coverage.json",
+            root / "htmlcov",
+            root / "dist",
+            root / "build",
+            root / ".next",
+            root / "out",
+            root / "target",
+          ]
+          for target in direct_targets:
+            remove(target)
 
-  sync:
-    desc: Sync Python dependencies at the repository root
-    cmds:
-      - uv sync
+          patterns = ("__pycache__", "*.egg-info", "*.pyc", "*.pyo", "*.tsbuildinfo")
+          for pattern in patterns:
+            for path in root.rglob(pattern):
+              if not is_ignored(path):
+                remove(path)
+
+          for path in root.rglob(".cache"):
+            if not is_ignored(path):
+              remove(path)
+          PY
