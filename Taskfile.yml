@@ -1,30 +1,138 @@
-version: '3'
+version: "3"
 
 tasks:
-  lint:
-    desc: "Run all linters (ruff check + black check)"
+  build:
+    desc: Build detected Python and Node packages
     cmds:
-      - ruff check .
-      - black --check .
+      - cmd: |
+          set -euo pipefail
 
-  format:
-    desc: "Format code with black and ruff"
-    cmds:
-      - black .
-      - ruff format .
+          run_python_build() {
+            local dir="$1"
+            if [ -f "$dir/pyproject.toml" ]; then
+              echo "==> python build: $dir"
+              (cd "$dir" && uv build)
+            fi
+          }
+
+          run_node_script() {
+            local dir="$1"
+            local script="$2"
+            if [ -f "$dir/package.json" ] && grep -q "\"${script}\":" "$dir/package.json"; then
+              echo "==> node ${script}: $dir"
+              (cd "$dir" && npm run "$script")
+            fi
+          }
+
+          run_python_build .
+          run_python_build 4sgm/backend
+          run_python_build 4sgm/mcp_server
+          run_node_script 4sgm/frontend build
 
   test:
-    desc: "Run pytest"
+    desc: Run detected Python and Node tests
     cmds:
-      - pytest
+      - cmd: |
+          set -euo pipefail
+
+          run_python_tests() {
+            local dir="$1"
+            if [ -f "$dir/pyproject.toml" ]; then
+              echo "==> python test: $dir"
+              (
+                cd "$dir"
+                if [ "$dir" = "." ]; then
+                  uv run pytest 4sgm/backend/tests 4sgm/mcp_server/tests
+                else
+                  uv run pytest
+                fi
+              )
+            fi
+          }
+
+          run_node_script() {
+            local dir="$1"
+            local script="$2"
+            if [ -f "$dir/package.json" ] && grep -q "\"${script}\":" "$dir/package.json"; then
+              echo "==> node ${script}: $dir"
+              (cd "$dir" && npm run "$script")
+            fi
+          }
+
+          run_python_tests .
+          run_node_script 4sgm/frontend test
+
+  lint:
+    desc: Run detected Python and Node linters
+    cmds:
+      - cmd: |
+          set -euo pipefail
+
+          run_python_lint() {
+            local dir="$1"
+            if [ -f "$dir/pyproject.toml" ]; then
+              echo "==> python lint: $dir"
+              (
+                cd "$dir"
+                uv run ruff check .
+                uv run black --check .
+              )
+            fi
+          }
+
+          run_node_script() {
+            local dir="$1"
+            local script="$2"
+            if [ -f "$dir/package.json" ] && grep -q "\"${script}\":" "$dir/package.json"; then
+              echo "==> node ${script}: $dir"
+              (cd "$dir" && npm run "$script")
+            fi
+          }
+
+          run_python_lint .
+          run_python_lint 4sgm/backend
+          run_python_lint 4sgm/mcp_server
+          run_node_script 4sgm/frontend lint
+          run_node_script 4sgm/frontend tsc
+          run_node_script 4sgm tsc
+
+  clean:
+    desc: Remove build and cache artifacts for detected packages
+    cmds:
+      - cmd: |
+          set -euo pipefail
+
+          python3 -c 'from pathlib import Path; import shutil; paths=[Path(".pytest_cache"), Path(".ruff_cache"), Path(".mypy_cache"), Path(".coverage"), Path("coverage.json"), Path("coverage.lcov"), Path("htmlcov"), Path("build"), Path("dist"), Path("4sgm/frontend/.next"), Path("4sgm/frontend/coverage"), Path("4sgm/frontend/dist")]; [shutil.rmtree(path) if path.is_dir() else path.unlink() for path in paths if path.exists()]; [shutil.rmtree(candidate) for root in (Path("."), Path("4sgm/backend"), Path("4sgm/mcp_server"), Path("4sgm/frontend")) if root.exists() for candidate in root.rglob("__pycache__")]; [shutil.rmtree(candidate) for root in (Path("."), Path("4sgm/backend"), Path("4sgm/mcp_server"), Path("4sgm/frontend")) if root.exists() for candidate in root.rglob("*.egg-info")]'
 
   quality:
-    desc: "Run full quality checks (lint + test)"
+    desc: Run the common quality gate
     cmds:
       - task: lint
       - task: test
 
+  format:
+    desc: Format detected Python packages
+    cmds:
+      - cmd: |
+          set -euo pipefail
+
+          run_python_format() {
+            local dir="$1"
+            if [ -f "$dir/pyproject.toml" ]; then
+              echo "==> python format: $dir"
+              (
+                cd "$dir"
+                uv run black .
+                uv run ruff format .
+              )
+            fi
+          }
+
+          run_python_format .
+          run_python_format 4sgm/backend
+          run_python_format 4sgm/mcp_server
+
   sync:
-    desc: "Sync dependencies with uv"
+    desc: Sync Python dependencies at the repository root
     cmds:
       - uv sync
