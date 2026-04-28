@@ -2,30 +2,30 @@ version: "3"
 
 tasks:
   default:
-    desc: List available tasks
+    desc: List common build, test, lint, and clean tasks
     cmds:
       - task --list
 
   build:
     aliases: [b]
-    desc: Build detected Python and Node/Bun projects
+    desc: Build detected repo language targets
     cmds:
       - python3 .taskfile/tasks.py build
 
   test:
     aliases: [t]
-    desc: Test detected Python and Node/Bun projects
+    desc: Test detected repo language targets
     cmds:
       - python3 .taskfile/tasks.py test
 
   lint:
     aliases: [l]
-    desc: Lint detected Python and Node/Bun projects
+    desc: Lint detected repo language targets
     cmds:
       - python3 .taskfile/tasks.py lint
 
   clean:
     aliases: [c]
-    desc: Remove common Python, Node, and build artifacts
+    desc: Remove common language and build artifacts
     cmds:
       - python3 .taskfile/tasks.py clean
