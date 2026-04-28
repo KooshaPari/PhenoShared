@@ -36,6 +36,22 @@ tasks:
                   return "yarn"
               return "npm"
 
+          def ensure_package_dependencies(cwd: Path, runner: str) -> None:
+              install = {
+                  "bun": ["bun", "install", "--frozen-lockfile"],
+                  "pnpm": ["pnpm", "install", "--frozen-lockfile"],
+                  "yarn": ["yarn", "install", "--frozen-lockfile"],
+              }.get(runner)
+              if install is None:
+                  if not (cwd / "package-lock.json").exists() and (cwd / "node_modules").exists():
+                      return
+                  install = ["npm", "ci"] if (cwd / "package-lock.json").exists() else [
+                      "npm",
+                      "install",
+                      "--no-package-lock",
+                  ]
+              run(install, cwd)
+
           def run(cmd: list[str], cwd: Path) -> None:
               rel = "." if cwd == root else str(cwd.relative_to(root))
               print(f"==> {rel}: {' '.join(cmd)}")
@@ -55,6 +71,7 @@ tasks:
                   continue
               targets += 1
               runner = package_runner(package_json.parent)
+              ensure_package_dependencies(package_json.parent, runner)
               run([runner, "run", script], package_json.parent)
 
           if targets == 0:
@@ -91,6 +108,22 @@ tasks:
               if (cwd / "yarn.lock").exists():
                   return "yarn"
               return "npm"
+
+          def ensure_package_dependencies(cwd: Path, runner: str) -> None:
+              install = {
+                  "bun": ["bun", "install", "--frozen-lockfile"],
+                  "pnpm": ["pnpm", "install", "--frozen-lockfile"],
+                  "yarn": ["yarn", "install", "--frozen-lockfile"],
+              }.get(runner)
+              if install is None:
+                  if not (cwd / "package-lock.json").exists() and (cwd / "node_modules").exists():
+                      return
+                  install = ["npm", "ci"] if (cwd / "package-lock.json").exists() else [
+                      "npm",
+                      "install",
+                      "--no-package-lock",
+                  ]
+              run(install, cwd)
 
           def run(cmd: list[str], cwd: Path) -> None:
               rel = "." if cwd == root else str(cwd.relative_to(root))
@@ -134,6 +167,7 @@ tasks:
                   continue
               targets += 1
               runner = package_runner(package_json.parent)
+              ensure_package_dependencies(package_json.parent, runner)
               run([runner, "run", "test"], package_json.parent)
 
           if targets == 0:
@@ -170,6 +204,22 @@ tasks:
                   return "yarn"
               return "npm"
 
+          def ensure_package_dependencies(cwd: Path, runner: str) -> None:
+              install = {
+                  "bun": ["bun", "install", "--frozen-lockfile"],
+                  "pnpm": ["pnpm", "install", "--frozen-lockfile"],
+                  "yarn": ["yarn", "install", "--frozen-lockfile"],
+              }.get(runner)
+              if install is None:
+                  if not (cwd / "package-lock.json").exists() and (cwd / "node_modules").exists():
+                      return
+                  install = ["npm", "ci"] if (cwd / "package-lock.json").exists() else [
+                      "npm",
+                      "install",
+                      "--no-package-lock",
+                  ]
+              run(install, cwd)
+
           def run(cmd: list[str], cwd: Path) -> None:
               rel = "." if cwd == root else str(cwd.relative_to(root))
               print(f"==> {rel}: {' '.join(cmd)}")
@@ -196,6 +246,7 @@ tasks:
                   continue
               targets += 1
               runner = package_runner(package_json.parent)
+              ensure_package_dependencies(package_json.parent, runner)
               run([runner, "run", script], package_json.parent)
 
           if targets == 0:
