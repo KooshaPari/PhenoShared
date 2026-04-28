@@ -9,6 +9,8 @@ vars:
     sh: 'test -f docs/package.json && echo 1 || echo 0'
   UV_CACHE_DIR:
     sh: 'printf "%s" "${UV_CACHE_DIR:-${TMPDIR:-/tmp}/parpour-uv-cache}"'
+  PYTHON_REQUIRES:
+    sh: 'awk -F ''"'' ''/requires-python/ { print $2; found=1; exit } END { if (!found) print "unspecified" }'' pyproject.toml 2>/dev/null || echo unspecified'
   ROOT_PACKAGE_MANAGER:
     sh: 'test -f bun.lockb -o -f bun.lock && echo bun || echo npm'
   DOCS_PACKAGE_MANAGER:
@@ -64,7 +66,7 @@ vars:
   LANGUAGE_SUMMARY:
     sh: |
       summary=""
-      test -f pyproject.toml && summary="${summary}Python project (uv/pytest/ruff); "
+      test -f pyproject.toml && summary="${summary}Python project (uv/pytest/ruff, requires {{.PYTHON_REQUIRES}}); "
       test -f package.json && summary="${summary}root Node package ({{.ROOT_PACKAGE_MANAGER}}); "
       test -f docs/package.json && summary="${summary}docs Node package ({{.DOCS_PACKAGE_MANAGER}}/VitePress); "
       printf '%s' "${summary:-unknown}"
@@ -94,9 +96,9 @@ tasks:
         set -eu
         ran=0
         if [ "{{.HAS_PYPROJECT}}" = "1" ]; then
-          echo "Building Python package via uv..."
+          echo "Building Python wheel via uv..."
           mkdir -p dist
-          UV_CACHE_DIR="{{.UV_CACHE_DIR}}" TMPDIR="${TASK_TMPDIR:-/var/tmp}" uv build
+          UV_CACHE_DIR="{{.UV_CACHE_DIR}}" TMPDIR="${TASK_TMPDIR:-/var/tmp}" uv build --wheel
           ran=1
         fi
         if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_BUILD}}" = "1" ] && [ "{{.ROOT_BUILD_IS_DOCS_WRAPPER}}" != "1" ]; then
