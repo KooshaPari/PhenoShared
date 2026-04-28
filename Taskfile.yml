@@ -1,5 +1,11 @@
 version: "3"
 
+vars:
+  HAS_PYPROJECT:
+    sh: 'test -f pyproject.toml && echo 1 || echo 0'
+  HAS_DOCS_APP:
+    sh: 'test -f docs/package.json && echo 1 || echo 0'
+
 tasks:
   default:
     cmds:
@@ -11,48 +17,65 @@ tasks:
     cmds:
       - |
         set -eu
-        if [ -f pyproject.toml ]; then
+        ran=0
+        if [ "{{.HAS_PYPROJECT}}" = "1" ]; then
           echo "Building Python package via uv..."
           uv build
+          ran=1
         fi
-        if [ -f package.json ]; then
-          if [ -d node_modules ]; then
-            echo "Building VitePress docs via npm..."
-            npm run docs:build
-          else
-            echo "Skipping docs build: node_modules is missing. Run npm install first."
+        if [ "{{.HAS_DOCS_APP}}" = "1" ]; then
+          if [ ! -d docs/node_modules ]; then
+            echo "Installing docs dependencies via bun..."
+            (cd docs && bun install --frozen-lockfile)
           fi
+          echo "Building docs site via bun..."
+          (cd docs && bun run docs:build)
+          ran=1
+        fi
+        if [ "$ran" -eq 0 ]; then
+          echo "No supported build targets detected."
+          exit 1
         fi
 
   test:
-    desc: Run tests for detected languages
+    desc: Run detected test suites
     cmds:
       - |
         set -eu
-        if [ -f pyproject.toml ]; then
-          echo "Syncing Python dev dependencies..."
-          uv sync --extra dev
-          echo "Running Python tests via pytest..."
+        ran=0
+        if [ "{{.HAS_PYPROJECT}}" = "1" ]; then
+          echo "Running Python tests via uv run pytest..."
           uv run pytest
-        else
-          echo "Skipping Python tests: pyproject.toml not found."
+          ran=1
         fi
-        if [ -f package.json ]; then
-          echo "Skipping Node tests: no test script is defined in package.json."
+        if [ "{{.HAS_DOCS_APP}}" = "1" ]; then
+          if [ ! -d docs/node_modules ]; then
+            echo "Installing docs dependencies via bun..."
+            (cd docs && bun install --frozen-lockfile)
+          fi
+          echo "Running docs tests via bun..."
+          (cd docs && bun run docs:test)
+          ran=1
+        fi
+        if [ "$ran" -eq 0 ]; then
+          echo "No supported test suites detected."
+          exit 1
         fi
 
   lint:
-    desc: Run linters for detected languages
+    desc: Run detected linters
     cmds:
       - |
         set -eu
+        ran=0
         if [ -f pyproject.toml ]; then
-          echo "Syncing Python dev dependencies..."
-          uv sync --extra dev
-          echo "Running Ruff..."
+          echo "Running Ruff via uv..."
           uv run ruff check .
-        else
-          echo "Skipping Ruff: pyproject.toml not found."
+          ran=1
+        fi
+        if [ "$ran" -eq 0 ]; then
+          echo "No supported lint targets detected."
+          exit 1
         fi
 
   clean:
@@ -60,7 +83,7 @@ tasks:
     cmds:
       - |
         set -eu
-        rm -rf .pytest_cache .ruff_cache .mypy_cache .uv .task dist build .venv docs/.vitepress/dist 2>/dev/null || true
+        rm -rf .pytest_cache .ruff_cache .mypy_cache .uv .task dist build .venv node_modules docs/node_modules docs/.vitepress/dist 2>/dev/null || true
         find . -type d -name "__pycache__" -prune -exec rm -rf {} +
         find . -type f \( -name "*.pyc" -o -name "*.pyo" \) -delete
         echo "Clean complete."
