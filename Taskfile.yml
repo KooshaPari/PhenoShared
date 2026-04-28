@@ -25,10 +25,18 @@ vars:
     sh: 'test -f docs/package.json && (cd docs && node -e "process.exit(require(\"./package.json\").scripts?.[\"docs:test:component\"] ? 0 : 1)") 2>/dev/null && echo 1 || echo 0'
   DOCS_HAS_LINT:
     sh: 'test -f docs/package.json && (cd docs && node -e "process.exit(require(\"./package.json\").scripts?.lint ? 0 : 1)") 2>/dev/null && echo 1 || echo 0'
+  LANGUAGE_TARGETS:
+    sh: |
+      targets=""
+      test -f pyproject.toml && targets="${targets}python "
+      test -f package.json && targets="${targets}node-root "
+      test -f docs/package.json && targets="${targets}vitepress-docs "
+      printf '%s' "${targets:-unknown}"
 
 tasks:
   default:
     cmds:
+      - 'echo "Detected targets: {{.LANGUAGE_TARGETS}}"'
       - task --list
     silent: true
 
