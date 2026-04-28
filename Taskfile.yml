@@ -280,6 +280,7 @@ tasks:
             ".task",
             ".coverage",
             "coverage.xml",
+            "coverage",
             "htmlcov",
             "dist",
             "build",

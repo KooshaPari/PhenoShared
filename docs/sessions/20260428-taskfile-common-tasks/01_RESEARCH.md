@@ -18,3 +18,5 @@
   `/private/tmp/.../dist/parpour-0.1.0.tar.gz` when `dist/` has not been created yet.
 - `.uv-cache/` should stay ignored for safety if an operator overrides `UV_CACHE_DIR` into the
   repo root.
+- `task clean` should also remove the common JavaScript `coverage/` directory because the repo has
+  Node/VitePress targets in addition to Python coverage outputs.
