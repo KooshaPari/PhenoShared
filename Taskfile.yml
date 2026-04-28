@@ -19,7 +19,20 @@ tasks:
           from pathlib import Path
 
           root = Path.cwd()
-          ignored = {".git", ".venv", "__pycache__", ".next", ".turbo", ".cache", "node_modules"}
+          ignored = {
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".next",
+              ".turbo",
+              ".cache",
+              "build",
+              "coverage",
+              "dist",
+              "htmlcov",
+              "node_modules",
+              "out",
+          }
 
           def visible(path: Path) -> bool:
               return not any(part in ignored for part in path.parts)
@@ -92,7 +105,20 @@ tasks:
           from pathlib import Path
 
           root = Path.cwd()
-          ignored = {".git", ".venv", "__pycache__", ".next", ".turbo", ".cache", "node_modules"}
+          ignored = {
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".next",
+              ".turbo",
+              ".cache",
+              "build",
+              "coverage",
+              "dist",
+              "htmlcov",
+              "node_modules",
+              "out",
+          }
 
           def visible(path: Path) -> bool:
               return not any(part in ignored for part in path.parts)
@@ -187,7 +213,20 @@ tasks:
           from pathlib import Path
 
           root = Path.cwd()
-          ignored = {".git", ".venv", "__pycache__", ".next", ".turbo", ".cache", "node_modules"}
+          ignored = {
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".next",
+              ".turbo",
+              ".cache",
+              "build",
+              "coverage",
+              "dist",
+              "htmlcov",
+              "node_modules",
+              "out",
+          }
 
           def visible(path: Path) -> bool:
               return not any(part in ignored for part in path.parts)
