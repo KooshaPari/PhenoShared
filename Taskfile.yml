@@ -20,7 +20,7 @@ tasks:
         ran=0
         if [ "{{.HAS_PYPROJECT}}" = "1" ]; then
           echo "Building Python package via uv..."
-          uv build
+          TMPDIR="${TASK_TMPDIR:-/var/tmp}" uv build
           ran=1
         fi
         if [ "{{.HAS_DOCS_APP}}" = "1" ]; then
