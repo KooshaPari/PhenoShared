@@ -33,6 +33,13 @@ vars:
       fi
   ROOT_HAS_BUILD:
     sh: 'test -f package.json && node -e "process.exit(require(\"./package.json\").scripts?.build ? 0 : 1)" 2>/dev/null && echo 1 || echo 0'
+  ROOT_BUILD_IS_DOCS_WRAPPER:
+    sh: |
+      if [ -f package.json ] && [ -f docs/package.json ]; then
+        node -e 'const pkg = require("./package.json"); process.exit(pkg.scripts?.build === "vitepress build docs" ? 0 : 1)' 2>/dev/null && echo 1 || echo 0
+      else
+        echo 0
+      fi
   ROOT_HAS_TEST:
     sh: 'test -f package.json && node -e "process.exit(require(\"./package.json\").scripts?.test ? 0 : 1)" 2>/dev/null && echo 1 || echo 0'
   ROOT_HAS_LINT:
@@ -90,7 +97,7 @@ tasks:
           UV_CACHE_DIR="{{.UV_CACHE_DIR}}" TMPDIR="${TASK_TMPDIR:-/var/tmp}" uv build
           ran=1
         fi
-        if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_BUILD}}" = "1" ]; then
+        if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_BUILD}}" = "1" ] && [ "{{.ROOT_BUILD_IS_DOCS_WRAPPER}}" != "1" ]; then
           if [ ! -d node_modules ]; then
             echo "Installing root package dependencies via {{.ROOT_PACKAGE_MANAGER}}..."
             {{.ROOT_INSTALL_CMD}}
@@ -98,6 +105,8 @@ tasks:
           echo "Building root package via {{.ROOT_PACKAGE_MANAGER}}..."
           {{.ROOT_PACKAGE_MANAGER}} run build
           ran=1
+        elif [ "{{.ROOT_BUILD_IS_DOCS_WRAPPER}}" = "1" ]; then
+          echo "Skipping root build wrapper; docs workspace build covers VitePress."
         fi
         if [ "{{.HAS_DOCS_APP}}" = "1" ]; then
           if [ ! -d docs/node_modules ]; then
