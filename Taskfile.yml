@@ -11,6 +11,12 @@ vars:
     sh: 'test -f bun.lockb -o -f bun.lock && echo bun || echo npm'
   DOCS_PACKAGE_MANAGER:
     sh: 'test -f docs/bun.lockb -o -f docs/bun.lock && echo bun || echo npm'
+  ROOT_HAS_BUILD:
+    sh: 'test -f package.json && node -e "process.exit(require(\"./package.json\").scripts?.build ? 0 : 1)" 2>/dev/null && echo 1 || echo 0'
+  ROOT_HAS_TEST:
+    sh: 'test -f package.json && node -e "process.exit(require(\"./package.json\").scripts?.test ? 0 : 1)" 2>/dev/null && echo 1 || echo 0'
+  ROOT_HAS_LINT:
+    sh: 'test -f package.json && node -e "process.exit(require(\"./package.json\").scripts?.lint ? 0 : 1)" 2>/dev/null && echo 1 || echo 0'
   DOCS_HAS_BUILD:
     sh: 'test -f docs/package.json && (cd docs && node -e "process.exit(require(\"./package.json\").scripts?.[\"docs:build\"] ? 0 : 1)") 2>/dev/null && echo 1 || echo 0'
   DOCS_HAS_UNIT_TEST:
@@ -37,7 +43,11 @@ tasks:
           TMPDIR="${TASK_TMPDIR:-/var/tmp}" uv build
           ran=1
         fi
-        if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)" 2>/dev/null; then
+        if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_BUILD}}" = "1" ]; then
+          if [ ! -d node_modules ]; then
+            echo "Installing root package dependencies via {{.ROOT_PACKAGE_MANAGER}}..."
+            {{.ROOT_PACKAGE_MANAGER}} install
+          fi
           echo "Building root package via {{.ROOT_PACKAGE_MANAGER}}..."
           {{.ROOT_PACKAGE_MANAGER}} run build
           ran=1
@@ -72,7 +82,11 @@ tasks:
           uv run --extra dev python -m pytest
           ran=1
         fi
-        if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)" 2>/dev/null; then
+        if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_TEST}}" = "1" ]; then
+          if [ ! -d node_modules ]; then
+            echo "Installing root package dependencies via {{.ROOT_PACKAGE_MANAGER}}..."
+            {{.ROOT_PACKAGE_MANAGER}} install
+          fi
           echo "Running root package tests via {{.ROOT_PACKAGE_MANAGER}}..."
           {{.ROOT_PACKAGE_MANAGER}} run test
           ran=1
@@ -93,14 +107,14 @@ tasks:
             if [ "{{.DOCS_HAS_UNIT_TEST}}" = "1" ]; then
               echo "Running docs unit tests via {{.DOCS_PACKAGE_MANAGER}}..."
               (cd docs && {{.DOCS_PACKAGE_MANAGER}} run docs:test:unit)
-            elif find docs/tests/unit -maxdepth 1 -name "*.test.mjs" | grep -q .; then
+            elif [ -d docs/tests/unit ] && find docs/tests/unit -maxdepth 1 -name "*.test.mjs" | grep -q .; then
               echo "Running docs unit tests via node..."
               node --test docs/tests/unit/*.test.mjs
             fi
             if [ "{{.DOCS_HAS_COMPONENT_TEST}}" = "1" ]; then
               echo "Running docs component tests via {{.DOCS_PACKAGE_MANAGER}}..."
               (cd docs && {{.DOCS_PACKAGE_MANAGER}} run docs:test:component)
-            elif find docs/tests/component -maxdepth 1 -name "*.test.mjs" | grep -q .; then
+            elif [ -d docs/tests/component ] && find docs/tests/component -maxdepth 1 -name "*.test.mjs" | grep -q .; then
               echo "Running docs component tests via node..."
               node --test docs/tests/component/*.test.mjs
             fi
@@ -129,7 +143,11 @@ tasks:
           uv run --extra dev python -m ruff check .
           ran=1
         fi
-        if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && node -e "process.exit(require('./package.json').scripts?.lint ? 0 : 1)" 2>/dev/null; then
+        if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_LINT}}" = "1" ]; then
+          if [ ! -d node_modules ]; then
+            echo "Installing root package dependencies via {{.ROOT_PACKAGE_MANAGER}}..."
+            {{.ROOT_PACKAGE_MANAGER}} install
+          fi
           echo "Running root package lint via {{.ROOT_PACKAGE_MANAGER}}..."
           {{.ROOT_PACKAGE_MANAGER}} run lint
           ran=1
@@ -211,6 +229,9 @@ tasks:
             "docs/.vitepress/dist",
             "docs/.vitepress/cache",
             "docs/.vitepress/.temp",
+            "docs/docs/.vitepress/dist",
+            "docs/docs/.vitepress/cache",
+            "docs/docs/.vitepress/.temp",
         ]
         for path in paths:
             remove_untracked(Path(path))
