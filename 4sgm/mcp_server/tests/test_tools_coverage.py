@@ -1,7 +1,7 @@
 """Additional coverage tests for MCP tools."""
 
 import pytest
-from datetime import datetime
+from datetime import datetime, timezone
 
 from ..repositories.impl.memory import (
     InMemoryProductRepository,
