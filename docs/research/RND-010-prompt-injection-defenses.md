@@ -1,4 +1,4 @@
-<DONE>
+Status: DONE
 # RND-010: Agent Prompt Injection Defenses -- 9-Pattern Detection + Emerging Jailbreak Taxonomy
 
 **Status:** RESEARCH COMPLETE

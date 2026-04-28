@@ -39,8 +39,9 @@ tasks:
             echo "Installing docs dependencies via {{.DOCS_PACKAGE_MANAGER}}..."
             (cd docs && {{.DOCS_PACKAGE_MANAGER}} install --frozen-lockfile)
           fi
-          echo "Building docs site via {{.DOCS_PACKAGE_MANAGER}}..."
-          (cd docs && {{.DOCS_PACKAGE_MANAGER}} run docs:build)
+          echo "Building docs site via VitePress..."
+          rm -rf docs/.vitepress/.temp docs/.vitepress/cache
+          docs/node_modules/.bin/vitepress build docs
           ran=1
         fi
         if [ "$ran" -eq 0 ]; then
@@ -76,13 +77,13 @@ tasks:
             fi
             echo "Running docs unit/component tests via deno..."
             (cd docs && deno test --allow-read tests/unit/*.test.mjs tests/component/*.test.mjs)
-          elif node -e "process.exit(require('./docs/package.json').scripts?.['docs:test'] ? 0 : 1)" 2>/dev/null; then
-            echo "Running docs tests via {{.DOCS_PACKAGE_MANAGER}}..."
-            (cd docs && {{.DOCS_PACKAGE_MANAGER}} run docs:test)
+          else
+            echo "Running docs unit/component tests via node..."
+            node --test docs/tests/unit/*.test.mjs docs/tests/component/*.test.mjs
           fi
           if [ -n "${BASE_URL:-}" ] && [ -f docs/tests/playwright.config.ts ]; then
             echo "Running docs e2e tests against ${BASE_URL}..."
-            (cd docs && {{.DOCS_PACKAGE_MANAGER}} run docs:test:e2e)
+            docs/node_modules/.bin/playwright test --config docs/tests/playwright.config.ts
           elif [ -f docs/tests/playwright.config.ts ]; then
             echo "Skipping docs e2e tests because BASE_URL is not set."
           fi
@@ -156,3 +157,10 @@ tasks:
                 file_path.unlink(missing_ok=True)
         PY
         echo "Clean complete."
+
+  quality:
+    desc: Run build, test, and lint common checks
+    cmds:
+      - task: build
+      - task: test
+      - task: lint
