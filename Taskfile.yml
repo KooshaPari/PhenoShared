@@ -34,6 +34,9 @@ tasks:
 
   build:
     desc: Build detected project targets
+    summary: |
+      Builds the Python package when pyproject.toml is present and the
+      Bun/VitePress documentation app when docs/package.json is present.
     cmds:
       - |
         set -eu
@@ -73,6 +76,9 @@ tasks:
 
   test:
     desc: Run detected test suites
+    summary: |
+      Runs Python pytest coverage for the package and JavaScript documentation
+      tests using the runner detected from the docs workspace.
     cmds:
       - |
         set -eu
@@ -134,6 +140,9 @@ tasks:
 
   lint:
     desc: Run detected linters
+    summary: |
+      Runs Ruff for Python sources and package-defined lint scripts when
+      JavaScript workspaces expose them.
     cmds:
       - |
         set -eu
@@ -168,6 +177,9 @@ tasks:
 
   clean:
     desc: Remove common build and cache artifacts
+    summary: |
+      Removes common Python, JavaScript, VitePress, and Task cache/build
+      artifacts while preserving tracked repository content.
     cmds:
       - |
         set -eu
