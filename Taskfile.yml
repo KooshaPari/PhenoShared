@@ -11,6 +11,24 @@ vars:
     sh: 'test -f bun.lockb -o -f bun.lock && echo bun || echo npm'
   DOCS_PACKAGE_MANAGER:
     sh: 'test -f docs/bun.lockb -o -f docs/bun.lock && echo bun || echo npm'
+  ROOT_INSTALL_CMD:
+    sh: |
+      if [ "{{.ROOT_PACKAGE_MANAGER}}" = "bun" ]; then
+        printf 'bun install --frozen-lockfile'
+      elif [ -f package-lock.json ]; then
+        printf 'npm ci'
+      else
+        printf 'npm install'
+      fi
+  DOCS_INSTALL_CMD:
+    sh: |
+      if [ "{{.DOCS_PACKAGE_MANAGER}}" = "bun" ]; then
+        printf 'bun install --frozen-lockfile'
+      elif [ -f docs/package-lock.json ]; then
+        printf 'npm ci'
+      else
+        printf 'npm install'
+      fi
   ROOT_HAS_BUILD:
     sh: 'test -f package.json && node -e "process.exit(require(\"./package.json\").scripts?.build ? 0 : 1)" 2>/dev/null && echo 1 || echo 0'
   ROOT_HAS_TEST:
@@ -72,7 +90,7 @@ tasks:
         if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_BUILD}}" = "1" ]; then
           if [ ! -d node_modules ]; then
             echo "Installing root package dependencies via {{.ROOT_PACKAGE_MANAGER}}..."
-            {{.ROOT_PACKAGE_MANAGER}} install
+            {{.ROOT_INSTALL_CMD}}
           fi
           echo "Building root package via {{.ROOT_PACKAGE_MANAGER}}..."
           {{.ROOT_PACKAGE_MANAGER}} run build
@@ -81,7 +99,7 @@ tasks:
         if [ "{{.HAS_DOCS_APP}}" = "1" ]; then
           if [ ! -d docs/node_modules ]; then
             echo "Installing docs dependencies via {{.DOCS_PACKAGE_MANAGER}}..."
-            (cd docs && {{.DOCS_PACKAGE_MANAGER}} install --frozen-lockfile)
+            (cd docs && {{.DOCS_INSTALL_CMD}})
           fi
           if [ "{{.DOCS_HAS_BUILD}}" != "1" ]; then
             echo "No docs build script detected."
@@ -114,7 +132,7 @@ tasks:
         if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_TEST}}" = "1" ]; then
           if [ ! -d node_modules ]; then
             echo "Installing root package dependencies via {{.ROOT_PACKAGE_MANAGER}}..."
-            {{.ROOT_PACKAGE_MANAGER}} install
+            {{.ROOT_INSTALL_CMD}}
           fi
           echo "Running root package tests via {{.ROOT_PACKAGE_MANAGER}}..."
           {{.ROOT_PACKAGE_MANAGER}} run test
@@ -123,7 +141,7 @@ tasks:
         if [ "{{.HAS_DOCS_APP}}" = "1" ] && [ -d docs/tests ]; then
           if [ ! -d docs/node_modules ]; then
             echo "Installing docs dependencies via {{.DOCS_PACKAGE_MANAGER}}..."
-            (cd docs && {{.DOCS_PACKAGE_MANAGER}} install --frozen-lockfile)
+            (cd docs && {{.DOCS_INSTALL_CMD}})
           fi
           if grep -R "Deno.test" docs/tests >/dev/null 2>&1; then
             if ! command -v deno >/dev/null 2>&1; then
@@ -178,7 +196,7 @@ tasks:
         if [ "{{.HAS_ROOT_PACKAGE}}" = "1" ] && [ "{{.ROOT_HAS_LINT}}" = "1" ]; then
           if [ ! -d node_modules ]; then
             echo "Installing root package dependencies via {{.ROOT_PACKAGE_MANAGER}}..."
-            {{.ROOT_PACKAGE_MANAGER}} install
+            {{.ROOT_INSTALL_CMD}}
           fi
           echo "Running root package lint via {{.ROOT_PACKAGE_MANAGER}}..."
           {{.ROOT_PACKAGE_MANAGER}} run lint
@@ -187,7 +205,7 @@ tasks:
         if [ "{{.HAS_DOCS_APP}}" = "1" ] && [ "{{.DOCS_HAS_LINT}}" = "1" ]; then
           if [ ! -d docs/node_modules ]; then
             echo "Installing docs dependencies via {{.DOCS_PACKAGE_MANAGER}}..."
-            (cd docs && {{.DOCS_PACKAGE_MANAGER}} install --frozen-lockfile)
+            (cd docs && {{.DOCS_INSTALL_CMD}})
           fi
           echo "Running docs lint via {{.DOCS_PACKAGE_MANAGER}}..."
           (cd docs && {{.DOCS_PACKAGE_MANAGER}} run lint)
