@@ -1,5 +1,4 @@
 """Phenotype SDK initialization."""
-import os
 from pathlib import Path
 
 
@@ -19,4 +18,3 @@ def init_phenotype(repo_root: str | Path | None = None) -> None:
     # Touch the DB so schema is created on first run
     _config = phenotype_config.PhenoConfig(db_path)
     _flags = phenotype_config.FeatureFlags(db_path)
-

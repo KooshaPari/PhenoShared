@@ -1,7 +1,7 @@
 """RFQ (Request for Quote) Pydantic models for 4SGM MCP Server."""
 
 from pydantic import BaseModel, Field, field_validator, ConfigDict
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from typing import Optional, List
 
 
