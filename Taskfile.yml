@@ -1,6 +1,11 @@
 version: "3"
 
 tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
   build:
     desc: Build detected Python and Node/Bun projects
     cmds:
