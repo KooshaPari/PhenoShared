@@ -1,4 +1,5 @@
 """Phenotype SDK initialization."""
+
 from pathlib import Path
 
 
