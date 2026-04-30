@@ -188,5 +188,5 @@ Headless compiler enables CIV-Venture replay:
 ---
 
 **Decision Made By:** Venture Autonomy Platform Team
-**Implementation Lead:** TBD
+**Implementation Lead:** Venture Platform Engineering
 **Last Updated:** 2026-02-21
