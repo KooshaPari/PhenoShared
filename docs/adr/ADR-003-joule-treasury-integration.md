@@ -241,5 +241,5 @@ CIV-0104's Minimal Constraint Set Theorem provides mathematical foundation:
 ---
 
 **Decision Made By:** Venture Autonomy Platform Team
-**Implementation Lead:** TBD
+**Implementation Lead:** Venture Treasury Engineering
 **Last Updated:** 2026-02-21

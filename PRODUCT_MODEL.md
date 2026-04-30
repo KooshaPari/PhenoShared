@@ -543,7 +543,7 @@ The system continuously optimizes capital allocation:
 | **Analytics** | Venture ROI tracking, cost-per-output analysis, rebalancing recommendations | New |
 | **UI** | Portfolio dashboard (advanced), compliance cockpit, external auditor portal | New |
 
-### v2 (TBD, builds on v1)
+### v2 (future, builds on v1)
 
 **Objective:** Advanced self-governance, multi-founder entities, and institutional integrations.
 
@@ -622,4 +622,3 @@ Venture targets **founders and technical teams** who want to:
 | **Evidence chain** | Complete record of inputs, decisions, and outputs for any high-impact action |
 | **Tamper-evident** | Digitally signed and checksummed to prevent undetected modification |
 | **DSAR (Data Subject Access Request)** | Regulatory request for all data collected about an individual |
-

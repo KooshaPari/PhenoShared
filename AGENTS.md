@@ -57,7 +57,7 @@ Before updating `civ` or `venture` sibling projects:
 | Bad | Good |
 |-----|------|
 | Update spec during implementation | Update spec first; implement second |
-| Leave "TODO" or "???" in spec | Move to NEXT_STEPS.md "Open Questions" with owner + due date |
+| Leave unresolved questions in spec | Move to NEXT_STEPS.md "Open Questions" with owner + due date |
 | Create new spec for edge case | Add section/subsection to existing spec; link from NEXT_STEPS.md |
 | Copy-paste spec text between files | Define once; link with explicit "See {spec}, section X" references |
 | Implement without reading full spec | Read spec first; add clarification questions to NEXT_STEPS.md if needed |
@@ -326,4 +326,3 @@ Task: [Your Request]
 - Delegate high-context or high-churn tasks to subagents and keep parent-agent writes narrowly focused on integration.
 - Reserve parent-agent direct writes for the final decision layer.
 - Favor clean, auditable handoffs and explicit integration checkpoints.
-
