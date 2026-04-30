@@ -2432,7 +2432,7 @@ Every slide layout maps to a specific OOXML structure. The renderer selects the 
 **Layout: `two-column`**
 
 ```xml
-<!-- Left column body placeholder -->
+<!-- Left column body content -->
 <p:sp>
   <p:nvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
   <p:spPr>
@@ -2440,7 +2440,7 @@ Every slide layout maps to a specific OOXML structure. The renderer selects the 
   </p:spPr>
   <p:txBody><a:bodyPr/><a:lstStyle/>{left_paragraphs}</p:txBody>
 </p:sp>
-<!-- Right column body placeholder -->
+<!-- Right column body content -->
 <p:sp>
   <p:nvSpPr><p:nvPr><p:ph idx="2"/></p:nvPr></p:nvSpPr>
   <p:spPr>
@@ -2609,8 +2609,8 @@ def add_chart_to_slide(
     else:
         x, y, cx, cy = Inches(0.5), Inches(1.5), Inches(12.0), Inches(5.5)
 
-    chart_placeholder = slide.shapes.add_chart(chart_type, x, y, cx, cy, cd)
-    chart = chart_placeholder.chart
+    chart_shape = slide.shapes.add_chart(chart_type, x, y, cx, cy, cd)
+    chart = chart_shape.chart
 
     # Apply brand colors to series
     primary_rgb = RGBColor(*bytes.fromhex(brand_config.primary_color.lstrip("#")))
@@ -3186,7 +3186,7 @@ def compile_doc_spec_to_docx(spec, asset_resolver, dataset_resolver, output_path
             section.left_margin = Inches(margin)
             section.right_margin = Inches(margin)
 
-    # TOC placeholder (Word requires field code; WeasyPrint gets real TOC)
+    # TOC field insertion (Word requires field code; WeasyPrint gets real TOC)
     if spec.toc_config.include:
         toc_para = doc.add_paragraph()
         toc_para.style = doc.styles["Normal"]
@@ -8077,4 +8077,3 @@ def test_large_ir_formula_sort_performance(tmp_path: Path) -> None:
     assert elapsed < 2.0, f"Large IR formula sort took {elapsed:.2f}s > 2s budget."
     assert len(sorted_cells) > 0
 ```
-

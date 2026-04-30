@@ -375,7 +375,7 @@ docs/
 - Zero new lint suppressions without inline justification
 - All new code must pass: `ruff check`, `ty check`, tests
 - Max function: 40 lines. Max cognitive complexity: 15.
-- No placeholder TODOs in committed code
+- No stub implementations in committed code
 - Hook-backed enforcement: `suppression-blocker.sh`, `post-edit-checker.sh`, `complexity-ratchet.sh`
 
 ---

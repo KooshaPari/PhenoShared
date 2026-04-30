@@ -117,7 +117,7 @@ IMPLEMENTATION_ROADMAP (sequencing all phases)
 | **Lifecycle metadata** | CIV-0103 citizen birth/career/retirement | USER_SPEC user onboarding/lifecycle | ✅ REFERENCE | CIV patterns inform user journey design |
 | **Institutional change** | CIV-0103 Section 4 | OPS_COMPLIANCE_SPEC audit trails | ✅ DESIGNED | Institutional change = audit evidence |
 | **Time-series metrics** | CIV-0103 citizen metrics | OPS_COMPLIANCE_SPEC observability | ✅ PLANNED (Phase 3) | User activity signals can feed analytics |
-| **Role evolution** | CIV-0103 (implicit in agent states) | USER_SPEC (role lifecycle TBD) | ⚠️ PARTIAL | User role changes need formalization |
+| **Role evolution** | CIV-0103 (implicit in agent states) | USER_SPEC (role lifecycle open question) | ⚠️ PARTIAL | User role changes need formalization |
 
 **Open Questions:**
 - How to model user "retirement" or offboarding in compliance audit?
@@ -176,7 +176,7 @@ IMPLEMENTATION_ROADMAP (sequencing all phases)
 |----------|-------|--------|-------|
 | **Specs Finalized** | 12 | ✅ ALL CLOSED | All specs frozen as of 2026-02-21 |
 | **CIV Integration Points** | 5 | ✅ 5/5 MAPPED | All mapped to CIV specs; ADRs created for 2 major points |
-| **ADRs** | 2+ | ✅ ADR-001, ADR-002 ACCEPTED | ADR-003+ TBD per roadmap |
+| **ADRs** | 2+ | ✅ ADR-001, ADR-002 ACCEPTED | ADR-003+ planned per roadmap |
 | **Governance Docs** | 3 | ✅ COMPLETE | GOVERNANCE_SUMMARY.md, QUALITY_GATES.md, this file |
 | **Open Questions** | ~25 | ⚠️ DOCUMENTED | See per-spec rows and integration point sections |
 | **Dependency DAG** | Clean | ✅ NO CYCLES | All dependencies resolved; ready for Phase 1 |

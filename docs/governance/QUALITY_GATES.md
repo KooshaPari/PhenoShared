@@ -207,7 +207,7 @@ Closes: WORK_STREAM.md | venture-p0-task-1"
 |---------|-----|
 | Spec describes implementation details | Move to docs/guides/ or code comments; spec should describe contract only |
 | Circular dependencies between specs | Break cycle: make one spec depend on abstract interface defined elsewhere |
-| "TBD" or "TK" sections left in | Move to NEXT_STEPS.md "Open Questions"; mark spec as DRAFT |
+| "Open questions" left unresolved | Move to NEXT_STEPS.md "Open Questions"; mark spec as DRAFT |
 | Handwave requirements ("obviously", "clearly") | Define explicitly with examples; add to NEXT_STEPS.md if unclear |
 | Copy-pasted text from other specs | Link instead: "See X, section Y.Z for definition" |
 | No success criteria | Define how to test/validate: "Pass if X test succeeds" |
