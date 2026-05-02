@@ -117,7 +117,7 @@ function isValidSSEEvent(data: unknown): data is SSEEvent {
   )
 }
 
-interface UseAdvancedChatOptions {
+export interface UseAdvancedChatOptions {
   apiEndpoint?: string
   systemPrompt?: string
   maxTokens?: number

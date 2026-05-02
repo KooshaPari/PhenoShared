@@ -5,13 +5,13 @@
  * Tracks frontend events, API calls, and user interactions.
  */
 
-interface LangfuseConfig {
+export interface LangfuseConfig {
   publicKey: string
   host: string
   enabled: boolean
 }
 
-interface TraceMetadata {
+export interface TraceMetadata {
   userId?: string
   sessionId?: string
   page?: string
