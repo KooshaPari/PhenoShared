@@ -3,6 +3,7 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   title: 'parpour',
   description: 'Documentation',
+  base: '/parpour/',
   srcExclude: [
     '.generated/**',
     'changes/**',
@@ -29,7 +30,7 @@ export default defineConfig({
   cleanUrls: true,
   ignoreDeadLinks: true,
   themeConfig: {
-    nav: [{ text: 'Guide', link: '/guides/' }],
+    nav: [{ text: 'Guide', link: '/guide/' }],
     sidebar: [],
   },
 })
