@@ -60,3 +60,7 @@ coverage.json
 .github/copilot-instructions.md
 .claudeignore
 .llmignore
+
+# VitePress build artifacts (stray output at repo root)
+vp-icons.css
+assets/style.*.css

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/chat/stream": {
+      "maxDuration": 30
+    },
+    "/api/session": {},
+    "/api/session/action": {}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/chat/route": "app/api/chat/route.js",
+  "/api/chat/stream/route": "app/api/chat/stream/route.js",
+  "/api/session/[sessionId]/route": "app/api/session/[sessionId]/route.js",
+  "/api/session/action/route": "app/api/session/action/route.js",
+  "/api/session/route": "app/api/session/route.js",
+  "/cart/page": "app/cart/page.js",
+  "/category/[category]/page": "app/category/[category]/page.js",
+  "/login/page": "app/login/page.js",
+  "/page": "app/page.js",
+  "/product/[id]/page": "app/product/[id]/page.js",
+  "/register/page": "app/register/page.js",
+  "/search/page": "app/search/page.js"
+}
