@@ -160,7 +160,7 @@ echo "  git merge $WTV"
 - [ ] Tests pass: `pytest tests/test_db_migrations.py tests/test_nats_streams.py tests/test_schema_registry.py -v`
 - [ ] Coverage ≥80% for all infra modules
 - [ ] No new suppressions in code
-- [ ] All commits follow format: `feat(infra): FR-XXX-YYY description`
+- [ ] All commits follow format: `feat(infra): FR-INFRA-001 description`
 - [ ] Worktree merged to main
 - [ ] `process-compose up` starts all services successfully
 
@@ -925,7 +925,7 @@ git commit -m "merge: resolve conflicts from venture-wt-m{N}-{name}"
 
 ### Commit Message Format
 ```
-feat(module): FR-XXX-YYY Short description
+feat(module): FR-CP-001 Short description
 
 Optional longer description. What was implemented.
 Why this approach. Any tradeoffs considered.
@@ -973,7 +973,7 @@ Lint: ruff check src/module.py [PASS]
 | **Load Test** | p99 < 5s, 1000 agents | `tests/load_test.py --agents 1000` |
 | **Reconciliation** | Zero drift | Ledger balances; processor export matches |
 | **Suppressions** | Zero new | No new `# noqa`, `# pragma`, `# type: ignore` |
-| **Commits** | Clean format | All commits follow `feat(module): FR-XXX description` |
+| **Commits** | Clean format | All commits follow `feat(module): FR-CP-001 description` |
 
 ---
 
