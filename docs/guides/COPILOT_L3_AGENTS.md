@@ -12,7 +12,7 @@
 
 ```bash
 copilot -p "$(cat <<'PROMPT'
-Task: FR-XXX-YYY — Brief description
+Task: FR-CP-001 — Brief description
 
 Test first: tests/test_module.py
 - Acceptance criterion 1
@@ -25,7 +25,7 @@ Must pass:
   uv run pytest tests/test_module.py -v
   uv run ruff check src/module/file.py
 
-Commit: "feat(module): FR-XXX-YYY short description"
+Commit: "feat(module): FR-CP-001 short description"
 
 Do not: push, modify other modules, add new suppressions
 PROMPT
@@ -43,7 +43,7 @@ PROMPT
 - Include **acceptance criteria**
 - Specify **files to implement**
 - Include **validation commands**
-- Commit message format: `feat(module): FR-XXX description`
+- Commit message format: `feat(module): FR-CP-001 description`
 - Always deny `git push`
 - Run in **background** with `&` for parallel dispatch
 
@@ -269,7 +269,7 @@ uv run pytest tests/ -v --tb=short
 2. Check session: cat ~/.copilot/sessions/*/status.json
 3. Kill agent: pkill copilot (or equivalent)
 4. Re-dispatch with --resume flag:
-   copilot -p "Task: FR-XXX..." --yolo --resume
+   copilot -p "Task: FR-CP-001..." --yolo --resume
 ```
 
 ### Scenario 3: Test Failure
@@ -279,7 +279,7 @@ uv run pytest tests/ -v --tb=short
 3. User can:
    a. Re-dispatch agent with error context:
       copilot -p "$(cat <<'PROMPT'
-      Task: FR-XXX — description
+      Task: FR-CP-001 — description
       Previous attempt failed with: [error message]
       ...
       PROMPT
@@ -407,7 +407,7 @@ copilot -p "Task: FR-CP-001 — Policy engine..." --yolo \
 **Fix:**
 1. Re-dispatch:
    ```
-   Task: FR-XXX — [same task]
+   Task: FR-CP-001 — [same task]
 
    Previous attempt missing tests. You must:
    1. First write failing test in tests/test_module.py
@@ -420,21 +420,21 @@ copilot -p "Task: FR-CP-001 — Policy engine..." --yolo \
 
 ### Problem: Agent Commit Message Malformed
 
-**Symptom:** Commit message is `wip`, `fix`, or doesn't follow `feat(module): FR-XXX`
+**Symptom:** Commit message is `wip`, `fix`, or doesn't follow `feat(module): FR-CP-001`
 
 **Fix:**
 1. Amend locally (or ask agent to re-commit):
    ```bash
-   git commit --amend -m "feat(module): FR-XXX-YYY short description"
+   git commit --amend -m "feat(module): FR-CP-001 short description"
    ```
 2. Or re-dispatch with clearer instruction:
    ```
    Commit message format MUST be:
-   feat(module): FR-XXX-YYY short description
+   feat(module): FR-CP-001 short description
 
    Where:
    - module = the folder under src/ (e.g., "control-plane", "treasury")
-   - FR-XXX-YYY = the FR ID (e.g., "FR-CP-001")
+   - FR-CP-001 = the FR ID (e.g., "FR-CP-001")
    - Short description = 1-line summary
    ```
 
@@ -447,7 +447,7 @@ copilot -p "Task: FR-CP-001 — Policy engine..." --yolo \
 2. If partial work: re-dispatch with `--resume` flag
 3. Or simplify task scope:
    ```
-   Task: FR-XXX — [PART 2] Continue from previous attempt
+   Task: FR-CP-001 — [PART 2] Continue from previous attempt
 
    Previous attempt timed out. Please complete:
    - [List remaining work items]
@@ -661,7 +661,7 @@ If an agent gets stuck or times out:
 ```bash
 # Re-dispatch with continuation context
 copilot -p "$(cat <<'PROMPT'
-Task: FR-XXX — [CONTINUED] Description
+Task: FR-CP-001 — [CONTINUED] Description
 
 You were working on this task before but did not complete.
 
@@ -681,7 +681,7 @@ Implement: src/module.py
 Must pass:
   [validation commands]
 
-Commit: "feat(module): FR-XXX description"
+Commit: "feat(module): FR-CP-001 description"
 PROMPT
 )" --yolo --model gpt-5-mini \
   --add-dir "$REPO" \

@@ -35,3 +35,7 @@ coverage/
 .claudeignore
 .llmignore
 worktrees/
+
+# VitePress build artifacts (stray output at repo root)
+vp-icons.css
+assets/style.*.css
