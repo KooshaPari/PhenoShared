@@ -39,3 +39,6 @@ worktrees/
 # VitePress build artifacts (stray output at repo root)
 vp-icons.css
 assets/style.*.css
+
+# Package lockfiles (selective — only tools in use)
+bun.lock
