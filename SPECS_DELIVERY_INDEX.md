@@ -11,7 +11,7 @@
 
 ### 1. process-compose.yaml (453 lines)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/parpour/process-compose.yaml`
+**File:** `/Users/kooshapari/CodeProjects/Phenotype/repos/Parpoura/process-compose.yaml`
 
 Full Docker Compose orchestration for Venture platform running all services.
 
@@ -34,7 +34,7 @@ docker-compose -f process-compose.yaml up -d
 
 ### 2. docs/guides/TEST_FIRST_GUIDE.md (852 lines)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/parpour/docs/guides/TEST_FIRST_GUIDE.md`
+**File:** `/Users/kooshapari/CodeProjects/Phenotype/repos/Parpoura/docs/guides/TEST_FIRST_GUIDE.md`
 
 Comprehensive test-first engineering mandate for Venture development.
 
@@ -59,7 +59,7 @@ Comprehensive test-first engineering mandate for Venture development.
 
 ### 3. docs/guides/GIT_WORKTREE_GUIDE.md (575 lines)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/parpour/docs/guides/GIT_WORKTREE_GUIDE.md`
+**File:** `/Users/kooshapari/CodeProjects/Phenotype/repos/Parpoura/docs/guides/GIT_WORKTREE_GUIDE.md`
 
 Parallel development workflow using git worktrees for simultaneous milestone development.
 
@@ -87,7 +87,7 @@ git worktree remove ../venture-wt-m3-treasury
 
 ### 4. SCHEMA_PACK.md (787 lines)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/parpour/SCHEMA_PACK.md`
+**File:** `/Users/kooshapari/CodeProjects/Phenotype/repos/Parpoura/SCHEMA_PACK.md`
 
 **Expanded from 30 to 787 lines:** Full JSON Schema definitions for all core data structures.
 
@@ -109,7 +109,7 @@ git worktree remove ../venture-wt-m3-treasury
 
 ### 5. INFRASTRUCTURE_AND_TEST_SPECS.md (555 lines)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/parpour/INFRASTRUCTURE_AND_TEST_SPECS.md`
+**File:** `/Users/kooshapari/CodeProjects/Phenotype/repos/Parpoura/INFRASTRUCTURE_AND_TEST_SPECS.md`
 
 Master index and integration guide for all four core specifications.
 
@@ -129,7 +129,7 @@ Master index and integration guide for all four core specifications.
 
 ### 6. QUICK_START.md (555 lines)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/parpour/QUICK_START.md`
+**File:** `/Users/kooshapari/CodeProjects/Phenotype/repos/Parpoura/QUICK_START.md`
 
 Quick reference for immediate development setup and execution.
 
@@ -151,7 +151,7 @@ Quick reference for immediate development setup and execution.
 ## File Locations
 
 All files located in:
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/parpour/`
+`/Users/kooshapari/CodeProjects/Phenotype/repos/Parpoura/`
 
 ```
 /parpour/
