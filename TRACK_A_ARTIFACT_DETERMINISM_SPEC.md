@@ -2,7 +2,7 @@
 
 **Spec ID:** TRACK-A-ARTIFACT-DETERMINISM-v2
 **Version:** 2.0
-**Status:** active
+**Status:** CLOSED
 **Date:** 2026-02-21
 **Related Specs:**
 - `ARTIFACT_COMPILER_SPEC.md` — Artifact Compiler System: IR schemas, compiler pipeline, validation engine, headless execution model, multi-format export

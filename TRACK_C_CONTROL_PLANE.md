@@ -2,7 +2,7 @@
 
 **Spec ID:** SPEC-CTRL-PLANE-001
 **Version:** 1.0.0
-**Status:** Draft
+**Status:** CLOSED
 **Date:** 2026-02-21
 **Related Specs:**
 - `TECHNICAL_SPEC.md` — System architecture, service inventory, event sourcing model

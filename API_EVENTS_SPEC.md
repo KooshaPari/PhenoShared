@@ -2728,6 +2728,51 @@ Emitted for every double-entry ledger movement. Published after `money.intent.ex
 
 ---
 
+#### `money.ledger_entry.created.v1` *(CIV-0100 Aligned — ADR-003)*
+
+Emitted after a double-entry ledger entry is created and committed. This event is the primary ledger audit event, aligned with CIV-0100's `economy.transfer.v1` shape. Published by the ledger service and consumed by the CIV bridge (Phase 3).
+
+**Subject:** `venture.money.money.ledger_entry.created.v1`
+
+**CIV-0100 Alignment:** This event is the Venture counterpart to CIV's `economy.transfer.v1`. Both share the same double-entry accounting structure with debit/credit legs and joule-based amounts.
+
+```json
+{
+  "event_id": "550e8400-e29b-41d4-a716-446655440100",
+  "event_type": "money.ledger_entry.created.v1",
+  "trace_id": "550e8400-e29b-41d4-a716",
+  "ledger_entry_id": "ledger-2026-02-21T10:30:00Z-ABC123",
+  "checksum": "blake3:a3f4c2d1e5f6...",
+  "authorization_result": "APPROVED",
+  "total_joules": 50,
+  "accounting_entries": [
+    {
+      "account": "agent/agent-1/spend-account",
+      "direction": "debit",
+      "amount_joules": 50,
+      "category": "api_calls"
+    },
+    {
+      "account": "reserve/central",
+      "direction": "credit",
+      "amount_joules": 50,
+      "category": "api_calls"
+    }
+  ],
+  "policy_bundle_id": "policy-v1.2.3",
+  "spent_event_id": "money.spent.v1-XYZ",
+  "comment": "10 API calls, customer search, $0.50 cost",
+  "timestamp": "2026-02-21T10:30:00Z"
+}
+```
+
+**Conservation Invariant:** `sum(accounting_entries[*].amount_joules * direction_sign) == 0`
+Where `direction_sign = +1` for CREDIT and `-1` for DEBIT.
+
+**ADR-003 Reference:** Phase 2 (immutable audit log with checksums) and Phase 3 (CIV bridge emitter).
+
+---
+
 #### `money.reconciliation.mismatch.v1`
 
 Emitted when the reconciliation engine detects a balance discrepancy.

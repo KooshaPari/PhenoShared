@@ -2,7 +2,7 @@
 
 **Spec ID:** SPEC-TREASURY-001
 **Version:** 1.0.0
-**Status:** ACTIVE
+**Status:** CLOSED
 **Date:** 2026-02-21
 **Owner:** Venture Platform Engineering
 **Related Specs:**

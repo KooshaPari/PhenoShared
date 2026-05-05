@@ -771,6 +771,199 @@ active --> frozen --> recovering --> active
 
 ---
 
+## MoneyLedgerEntryV1 (CIV-0100 Aligned — ADR-003)
+
+**Version:** v1
+**Status:** stable
+**Date:** 2026-05-05
+**ADR:** ADR-003 — Joule-Treasury Integration
+
+Double-entry ledger entry schema aligned with CIV-0100 economy.transfer.v1.
+Every entry contains exactly two AccountingEntry legs (one DEBIT, one CREDIT);
+the sum of signed joules MUST equal zero (conservation invariant).
+
+### Specification
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://venture.autonomy/schemas/v1/money-ledger-entry-v1.json",
+  "title": "Money Ledger Entry v1",
+  "description": "Double-entry ledger entry aligned with CIV-0100 economy.transfer.v1. ADR-003 Phase 1.",
+  "type": "object",
+  "required": [
+    "ledger_entry_id",
+    "event_id",
+    "trace_id",
+    "timestamp",
+    "accounting_entries",
+    "authorization_result"
+  ],
+  "properties": {
+    "ledger_entry_id": {
+      "type": "string",
+      "description": "Unique entry ID in format 'ledger-{iso_timestamp}-{slug}'.",
+      "examples": ["ledger-2026-02-21T10:30:00Z-ABC123"]
+    },
+    "event_id": {
+      "type": "string",
+      "const": "money.ledger_entry.created.v1",
+      "description": "Event type emitted when this entry is created."
+    },
+    "trace_id": {
+      "type": "string",
+      "description": "Distributed trace ID for causal chaining.",
+      "examples": ["trace-XYZ789"]
+    },
+    "workflow_id": {
+      "type": ["string", "null"],
+      "description": "Workflow that triggered this entry."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp."
+    },
+    "accounting_entries": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Exactly two legs: one DEBIT, one CREDIT. Sum of signed joules = 0.",
+      "items": {
+        "$ref": "#/definitions/AccountingEntry"
+      }
+    },
+    "policy_bundle_id": {
+      "type": ["string", "null"],
+      "description": "Policy bundle version in effect."
+    },
+    "authorization_result": {
+      "type": "string",
+      "enum": ["APPROVED", "DENIED", "PARTIAL"],
+      "description": "Outcome of spend authorization policy evaluation."
+    },
+    "spent_event_id": {
+      "type": ["string", "null"],
+      "description": "Reference to the money.spent.v1 event that triggered this entry."
+    },
+    "comment": {
+      "type": ["string", "null"],
+      "description": "Human-readable description of the transaction."
+    },
+    "checksum": {
+      "type": ["string", "null"],
+      "description": "BLAKE3 checksum for tamper evidence.",
+      "examples": ["blake3:a3f4c2..."]
+    }
+  },
+  "definitions": {
+    "AccountingEntry": {
+      "type": "object",
+      "required": ["account", "direction", "amount_joules"],
+      "properties": {
+        "account": {
+          "type": "string",
+          "description": "Full account path, e.g. 'agent/agent-1/spend-account' or 'reserve/central'."
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["debit", "credit"],
+          "description": "DEBIT reduces account balance; CREDIT increases."
+        },
+        "amount_joules": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Positive joules for this leg. Sign is determined by direction."
+        },
+        "category": {
+          "type": ["string", "null"],
+          "enum": ["api_calls", "artifact_generation", "external_requests", "reserve_top_up", "revenue_receipt", "refund", "fee"],
+          "description": "Spend category for policy evaluation."
+        },
+        "description": {
+          "type": ["string", "null"],
+          "description": "Human-readable description of this leg."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "ledger_entry_id": "ledger-2026-02-21T10:30:00Z-ABC123",
+      "event_id": "money.ledger_entry.created.v1",
+      "trace_id": "trace-XYZ789",
+      "workflow_id": "workflow-ABC123",
+      "timestamp": "2026-02-21T10:30:00Z",
+      "accounting_entries": [
+        {
+          "account": "agent/agent-1/spend-account",
+          "direction": "debit",
+          "amount_joules": 50,
+          "category": "api_calls"
+        },
+        {
+          "account": "reserve/central",
+          "direction": "credit",
+          "amount_joules": 50,
+          "category": "api_calls"
+        }
+      ],
+      "policy_bundle_id": "policy-v1.2.3",
+      "authorization_result": "APPROVED",
+      "spent_event_id": "money.spent.v1-XYZ",
+      "comment": "10 API calls, customer search, $0.50 cost"
+    }
+  ]
+}
+```
+
+### CIV-0100 Alignment Notes
+
+| Field | CIV-0100 Equivalent | Notes |
+|-------|--------------------|-------|
+| `accounting_entries` | `transfers` | CIV's transfers array; same debit/credit structure |
+| `amount_joules` | `amount_joules` | Shared unit; joules = both computational (Venture) and economic (CIV) |
+| `policy_bundle_id` | (policy eval) | Links to both Venture OPS and CIV policy evaluation |
+| `checksum` | (immutability) | BLAKE3 chain for tamper evidence |
+
+### Conservation Invariant
+
+Every MoneyLedgerEntryV1 entry MUST satisfy: `sum(accounting_entries[*].amount_joules * direction_sign) == 0`
+
+Where `direction_sign = +1` for CREDIT and `-1` for DEBIT.
+
+---
+
+### Joule-to-USD Conversion API
+
+For user-facing UI displays, the internal joule unit is translated to USD via `joules_to_usd()`.
+
+**Reference implementation:** `venture/ledger/conversion.py`
+
+```python
+from venture.ledger import joules_to_usd, usd_to_joules, configure_joule_rates
+
+# Basic conversion (default rate: 1 cent = 100 joules)
+joules_to_usd(500)          # -> Decimal('5.00')  (user sees "$5.00")
+usd_to_joules(525)           # -> Decimal('52500')  (internal ledger)
+
+# Tiered rate by spend category
+configure_joule_rates(
+    category_multipliers={"api_calls": Decimal("100"), "artifact_generation": Decimal("150")}
+)
+joules_to_usd(500, category="api_calls")           # -> Decimal('5.00')
+joules_to_usd(500, category="artifact_generation") # -> Decimal('3.33')
+
+# Display helpers
+from venture.ledger import format_usd_for_display, format_joules_for_display
+format_usd_for_display(525)    # -> "$5.25"
+format_joules_for_display(52500) # -> "52,500.00 J"
+```
+
+**Risk mitigation (per ADR-003 Section "Mitigation"):** The joule unit is used internally only; user-facing displays always show USD via this conversion layer.
+
+---
+
 ## Validation Rules (Comprehensive)
 
 1. **Unknown schema version rejection**: If `schema_version` not in registry, reject entire event/task.
