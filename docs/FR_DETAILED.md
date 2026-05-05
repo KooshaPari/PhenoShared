@@ -57,7 +57,7 @@ The API MUST support workflow lifecycle operations.
 
 ### FR-API-003: Workflow Execution
 **Priority:** P1  
-**Status:** ⬜ Pending
+**Status:** ✅ Implemented
 
 The API MUST support workflow execution control.
 
@@ -68,11 +68,13 @@ The API MUST support workflow execution control.
 | POST | /workflows/{id}/resume | Resume execution |
 | POST | /workflows/{id}/cancel | Cancel execution |
 
+Implementation: POST /workflows/{id}/execute added (main.py); pause/resume via executor.suspend()/resume() (executor.py); cancel was already present.
+
 ---
 
 ### FR-API-004: WebSocket Updates
 **Priority:** P1  
-**Status:** ⬜ Pending
+**Status:** ✅ Implemented
 
 The API MUST provide WebSocket for real-time updates.
 
@@ -85,6 +87,8 @@ WS /ws/workflows/{workflow_id}
 - progress: Execution progress (0-100)
 - complete: Workflow completed
 - error: Error occurred
+
+Implementation: WS endpoint present (main.py); SSE /sse/workflows/{id} added (main.py) for FR-API-004 coverage.
 
 ---
 
@@ -134,7 +138,7 @@ The system MUST use JWT for authentication.
 
 ### FR-AUTH-002: Role-Based Access
 **Priority:** P1  
-**Status:** ⬜ Pending
+**Status:** ✅ Implemented
 
 The system MUST enforce RBAC.
 
@@ -144,11 +148,13 @@ The system MUST enforce RBAC.
 | operator | read, write, execute |
 | admin | read, write, execute, admin |
 
+Implementation: Role hierarchy (admin > operator > viewer) added (rbac.py); OPERATOR and VIEWER roles added; has_role_privilege() function; require_role() decorator.
+
 ---
 
 ### FR-AUTH-003: Token Refresh
 **Priority:** P2  
-**Status:** ⬜ Pending
+**Status:** ✅ Implemented
 
 The system MUST support token refresh.
 
@@ -157,6 +163,8 @@ POST /auth/refresh
 Body: { "refresh_token": "..." }
 Response: { "access_token": "..." }
 ```
+
+Implementation: create_refresh_token(), verify_refresh_token(), revoke_token() with in-memory deny-list; POST /auth/refresh and POST /auth/logout endpoints (main.py, auth.py).
 
 ---
 
@@ -230,7 +238,7 @@ The engine MUST support parallel task execution.
 
 ### FR-WF-005: Error Handling
 **Priority:** P0  
-**Status:** ⬜ Pending
+**Status:** ✅ Implemented
 
 The engine MUST handle errors gracefully.
 
@@ -239,13 +247,15 @@ The engine MUST handle errors gracefully.
 - Update workflow status
 - Log errors
 
+Implementation: WorkflowExecutor.retry() with exponential backoff (executor.py); WorkflowStateMachine handles FAILED and CANCELLED transitions.
+
 ---
 
 ## POLICY SYSTEM (FR-POL)
 
 ### FR-POL-001: Policy Bundles
 **Priority:** P1  
-**Status:** ⬜ Pending
+**Status:** ✅ Implemented
 
 The system MUST support policy bundles.
 
@@ -256,11 +266,13 @@ class PolicyBundle(BaseModel):
     tool_allowlists: dict[str, list[str]]
 ```
 
+Implementation: PolicyBundle, PolicyRule, RuleOperator classes (policies/engine.py).
+
 ---
 
 ### FR-POL-002: Rule Evaluation
 **Priority:** P1  
-**Status:** ⬜ Pending
+**Status:** ✅ Implemented
 
 The system MUST evaluate policy rules.
 
@@ -270,13 +282,17 @@ The system MUST evaluate policy rules.
 - in: in list
 - regex: regex match
 
+Implementation: PolicyEngine.evaluate() with all four operators (policies/engine.py).
+
 ---
 
 ### FR-POL-003: Tool Allowlists
 **Priority:** P1  
-**Status:** ⬜ Pending
+**Status:** ✅ Implemented
 
 The system MUST enforce tool allowlists per role.
+
+Implementation: PolicyEngine.check_tool_allowlist() (policies/engine.py).
 
 ---
 
@@ -303,9 +319,11 @@ class EventEnvelopeV1(BaseModel):
 
 ### FR-EVT-002: Event Publishing
 **Priority:** P1  
-**Status:** ⬜ Pending
+**Status:** ✅ Implemented
 
 The system MUST publish events to NATS.
+
+Implementation: EventPublisher.publish_event() with NATS subject naming `events.<entity>.<action>.<version>` (eventbus/publisher.py).
 
 ---
 
@@ -347,13 +365,15 @@ The system MUST use connection pooling.
 
 ### FR-SEC-001: Rate Limiting
 **Priority:** P1  
-**Status:** ⬜ Pending
+**Status:** ✅ Implemented
 
 The system MUST limit request rates.
 
 - Per-IP limits
 - Per-user limits
 - Configurable thresholds
+
+Implementation: RateLimits presets (AUTH/WRITE/READ/ADMIN/SSE), per-key limit function supporting API-key/JWT-bearer/IP fallback; slowapi Limiter with Redis or in-memory storage (middleware/rate_limit.py).
 
 ---
 
@@ -367,13 +387,15 @@ The system MUST configure CORS.
 
 ### FR-SEC-003: Input Validation
 **Priority:** P0  
-**Status:** ⬜ Pending
+**Status:** ✅ Implemented
 
 The system MUST validate all input.
 
 - Request body schemas
 - Query parameters
 - Path parameters
+
+Implementation: validate_workflow_input() and validate_policy_input() functions; ValidationMiddleware for injection pattern detection (security/validation.py).
 
 ---
 
