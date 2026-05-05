@@ -39,13 +39,14 @@ async def test_root():
 
 
 @pytest.mark.asyncio
-async def test_create_workflow():
+async def test_create_workflow(auth_headers):
     """Test workflow creation."""
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.post(
             "/workflows",
             params={"objective": "Test workflow", "budget_cents": 1000},
+            headers=auth_headers,
         )
         assert response.status_code == 200
         data = response.json()
@@ -55,7 +56,7 @@ async def test_create_workflow():
 
 
 @pytest.mark.asyncio
-async def test_list_workflows():
+async def test_list_workflows(auth_headers):
     """Test listing workflows."""
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as client:
@@ -63,9 +64,10 @@ async def test_list_workflows():
         await client.post(
             "/workflows",
             params={"objective": "Test", "budget_cents": 5000},
+            headers=auth_headers,
         )
         # List workflows
-        response = await client.get("/workflows")
+        response = await client.get("/workflows", headers=auth_headers)
         assert response.status_code == 200
         data = response.json()
         assert "workflows" in data
