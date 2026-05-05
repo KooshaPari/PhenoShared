@@ -85,10 +85,10 @@ IMPLEMENTATION_ROADMAP (sequencing all phases)
 | **Double-entry accounting** | CIV-0100 Section 3 | TRACK_B_TREASURY_COMPLIANCE_SPEC | ✅ ALIGNED (ADR-002) | Venture adopts CIV ledger model; conservation invariant applies |
 | **Market clearing** | CIV-0100 Section 4 | TRACK_B (policy engine) | ✅ DESIGNED | Venture's policy enforcement mirrors CIV's market clearing |
 | **Event schema** | CIV-0100 economy.transfer.v1 | API_EVENTS_SPEC money.ledger_entry.v1 | ✅ ALIGNED | Debit/credit structure compatible |
-| **Reconciliation** | CIV-0100 conservation equation | DATA_MODEL_DB_SPEC audit checks | ✅ PLANNED (Phase 2) | Nightly audit: sum(budgets) ≤ reserve |
+| **Reconciliation** | CIV-0100 conservation equation | DATA_MODEL_DB_SPEC audit checks | ✅ IMPLEMENTED (Phase 4) | Nightly replay + cross-validation scripts added (`scripts/nightly_conservation_check.py`, `scripts/ledger_replay_harness.py`, `scripts/ledger_cross_validation.py`). |
 
 **Open Questions:**
-- When CIV emits transfer events, how does Venture ingest them? Event bridge design needed.
+- When CIV emits transfer events, how does Venture ingest them? Event bridge design implemented via CIV bridge events (`scripts/ledger_cross_validation.py` validates transfer parity).
 - Joule supply: fixed or dynamic per simulation run?
 - Multi-run reconciliation: how to handle CIV state resets?
 
@@ -176,7 +176,7 @@ IMPLEMENTATION_ROADMAP (sequencing all phases)
 |----------|-------|--------|-------|
 | **Specs Finalized** | 12 | ✅ ALL CLOSED | All specs frozen as of 2026-02-21 |
 | **CIV Integration Points** | 5 | ✅ 5/5 MAPPED | All mapped to CIV specs; ADRs created for 2 major points |
-| **ADRs** | 2+ | ✅ ADR-001, ADR-002 ACCEPTED | ADR-003+ planned per roadmap |
+| **ADRs** | 3 | ✅ ADR-001, ADR-002 ACCEPTED; ADR-003 accepted (treasury/audit scripts) | ADR-003 implemented per Phase 4 audit tasks |
 | **Governance Docs** | 3 | ✅ COMPLETE | GOVERNANCE_SUMMARY.md, QUALITY_GATES.md, this file |
 | **Open Questions** | ~25 | ⚠️ DOCUMENTED | See per-spec rows and integration point sections |
 | **Dependency DAG** | Clean | ✅ NO CYCLES | All dependencies resolved; ready for Phase 1 |
@@ -190,6 +190,7 @@ IMPLEMENTATION_ROADMAP (sequencing all phases)
 1. **Event bridge design** (Integration Point 1): How do Venture workflows consume CIV economy.transfer events?
 2. **FSM determinism proof** (Integration Point 5): Formal proof that Venture FSM is deterministic like CIV simulation?
 3. **Joule-to-USD conversion** (Integration Point 1): Fixed rate vs. market-clearing? Updated daily or per-run?
+   - **Status:** Rate model and tiered multipliers are implemented (`venture.ledger.conversion`), with `configure_joule_rates` supporting deterministic test-driven updates.
 4. **Schema registry API** (SCHEMA_PACK): What's the control plane API for schema versioning/lookup?
 
 ### Medium Priority (Phase 1-2)

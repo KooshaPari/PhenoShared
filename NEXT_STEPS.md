@@ -214,6 +214,11 @@
 **Owner:** Venture Artifact Team + Veo/NanoBanana integration partner
 **Recommended Path:** Option 1 (fingerprint + equivalence validator) with Option 3 fallback tag
 
+### Resolution
+- **Decision:** Implement a two-tier strategy: store `ir_signature` + `render_signature` plus a semantic-equivalence fingerprint. Mark runs as `deterministic` only when render bytes match exactly; otherwise classify as `non_deterministic`, retain the semantic fingerprint, and allow cache reuse only when semantic-equivalence is confirmed.
+- **Owner recommendation:** Venture Artifact Team owns artifact validation and signature pipeline; Veo/NanoBanana integration partner provides validator calibration for provider-specific non-deterministic artifacts.
+- **Acceptance criteria:** For identical IR/toolchain/policy bundle/relevant context, replay returns either byte-identical output or passes semantic equivalence; non-deterministic mismatches emit `artifact.provenance.attested.v1` with mismatch metadata and never reuse non-matching byte cache entries.
+
 ---
 
 #### Q2. Workspace Budget Granularity
@@ -224,6 +229,11 @@
 **Resolution Needed Before:** Phase 1 completion (workspace budgets must be enforced)
 **Owner:** Venture Platform Team
 **Recommended Path:** Enforce both per-workflow and per-task caps; per-action is advisory (logged but not rejected)
+
+### Resolution
+- **Decision:** Enforce budgets at three tiers: `global_eau_cap` (workspace), `per_workflow_eau_cap` (workflow), and `per_task_eau_cap` (explicit schema field required). Add `per_action_eau_budget_advisory` as a soft cap only for telemetry and warning signals.
+- **Owner recommendation:** Venture Platform Team owns enforcement model and schema changes; Platform SRE implements alerting thresholds and per-action telemetry dashboards.
+- **Acceptance criteria:** Enforcement test matrix confirms hard caps reject at workflow and task levels with reject reason codes; soft per-action caps trigger warning events without blocking execution and are included in billing dashboards.
 
 ---
 
@@ -236,6 +246,11 @@
 **Owner:** Venture Compliance Team
 **Recommended Path:** Policies are immutable; incident response is revoke future bundles + pause affected workflows (no retroactive re-binding)
 
+### Resolution
+- **Decision:** Define rollback as forward-only: publish superseding hotfix policy bundle with explicit `supersedes_bundle_id`, freeze scope (`new_runs_only` or `all_affected`), and create a deterministic replay manifest for affected workflow IDs to run under the superseding bundle in a controlled re-evaluation window.
+- **Owner recommendation:** Venture Compliance Team leads rollback policy and freeze-control logic; Venture Platform Team implements bundle graph versioning and propagation state.
+- **Acceptance criteria:** Revoked bundles remain immutable in storage but cannot be selected for new workflow dispatch; paused workflows show explicit block reason and resume only after policy-review sign-off; rerun of manifest reproduces bound decisions with audit trail.
+
 ---
 
 #### Q4. Compliance Case Severity Classification
@@ -246,6 +261,11 @@
 **Resolution Needed Before:** Phase 2 (incident playbooks must have SLAs)
 **Owner:** Venture Ops + Finance + Compliance (stakeholder alignment)
 **Recommended Path:** Define thresholds: Class 1 (freeze) = budget overrun | root policy violation | unauthorized tool use; Class 2 (urgent review) = reconciliation drift > 0.1% | policy drift detected; Class 3 (standard review) = routine compliance check failures
+
+### Resolution
+- **Decision:** Add numeric severity scoring model: `severity = max(class, urgency_score)` where class maps to 1/2/3, and include `max_time_to_remediate` (Class 1 = 0 min, Class 2 = 4h, Class 3 = 24h). Class updates must be computed from deterministic thresholds and evidence tags.
+- **Owner recommendation:** Venture Compliance Team defines the SLA thresholds and incident taxonomies; Operations implements escalation automation and paging policy.
+- **Acceptance criteria:** Every compliance case has a machine-assigned class/score on creation, escalation SLA enforcement in the workflow, and immutable audit record including classification rationale and timestamps for escalation actions.
 
 ---
 
@@ -260,6 +280,12 @@
 **Owner:** CIV Sim Team
 **Recommended Path:** Climate energy state flows → supply constraints (e.g., renewable supply variability); economy adjusts price/allocation in same tick; deterministic order specified in CIV-0001 core loop
 
+### Resolution
+- **Decision:** Set climate→economy coupling as tick-level, synchronous feedback: climate produces `energy_delta` and `capacity_margin` each tick, then economy applies these values in the same tick before transaction matching and price updates.
+- **Owner recommendation:** CIV Sim Team owns feedback ordering in CIV-0001 integration and ensures deterministic tick sequencing; Climate team validates climate signal fidelity.
+- **Owner recommendation:** Venture Platform Team validates budget translation for cross-track spend mapping.
+- **Acceptance criteria:** Simulation replay with fixed seeds reproduces identical climate-energy/economy ordering and identical allocation outputs; changing climate inputs at tick N produces bounded deterministic effects in tick N economics only.
+
 ---
 
 #### Q6. Institutional Change Propagation Lag
@@ -270,6 +296,11 @@
 **Resolution Needed Before:** CIV simulation implementation (policy.evaluate must know institution status)
 **Owner:** CIV Sim Team
 **Recommended Path:** Institution state machine has explicit delay phase (pending → active transition happens at tick T+N); N specified in policy bundle; all delays logged in events
+
+### Resolution
+- **Decision:** Define `InstitutionActivationPolicy.delay_ticks = N` (default 1) in policy bundle metadata; `created/disbanded/merged/split` transitions are emitted in pending state then promoted to active at tick `t + N` after validation pass.
+- **Owner recommendation:** CIV Sim Team owns transition state machine and delay semantics; CIV-Venture Integration Team owns cross-trace event emission contract.
+- **Acceptance criteria:** Deterministic replay proves the same institution event sequence at fixed seeds; effects (permissions, alliance effects, diplomatic modifiers) remain inactive until T+N and are fully traceable via pending/activated events.
 
 ---
 
@@ -284,6 +315,11 @@
 **Owner:** CIV-Venture Integration Team
 **Recommended Path:** Define `CivSimulationArtifact` IR type (superset of TimelineSpec + BoardSpec); every simulation run exports artifacts via Venture's artifact build pipeline; artifacts get provenance signature
 
+### Resolution
+- **Decision:** Add a `CivSimulationArtifact` IR with fields: `artifact_type`, `simulation_run_id`, `tick_range`, `source_state_root`, `render_targets`, `policy_bundle_id`, `provenance`, and `compliance_context`; mark artifacts as auditable with immutable `version` and retention policy tags.
+- **Owner recommendation:** CIV-Venture Integration Team owns the mapping schema; Venture Artifact Team owns IR validation and pipeline hookup.
+- **Acceptance criteria:** Each CIV run emits at least one artifact record per output class (timeline, dashboard, institution snapshot, board); outputs can be reconstructed and verified from event provenance and simulation state hash.
+
 ---
 
 #### Q8. CIV Policy.Evaluate Tool in Venture: Rate-Limiting & Timeout SLA
@@ -294,6 +330,11 @@
 **Resolution Needed Before:** Phase 1 integration (tool allowlist + quota architecture)
 **Owner:** CIV-Venture Integration Team
 **Recommended Path:** Tool allowlist entry includes `per_call_budget` (e.g., `civ.policy.evaluate` costs 10 EAU/call, max 100 calls/workflow); exceed budget → reject with reason code
+
+### Resolution
+- **Decision:** Enforce explicit `per_call_budget_eau` and `per_workflow_call_budget` in tool registry for `civ.policy.evaluate`; reject calls after budget cap with `reason_code=tool_budget_exceeded` and include queue-backoff metadata (`retry_after_ms`).
+- **Owner recommendation:** Venture Platform Team sets control-plane defaults; CIV Engineering defines complexity coefficients by model variant and world scale.
+- **Acceptance criteria:** Tool calls beyond limit fail fast within p95 ≤ 250ms with structured rejection events and no simulation thread starvation; sustained load includes circuit-breaker behavior and alert when 5-min budget burn-rate exceeds threshold.
 
 ---
 
