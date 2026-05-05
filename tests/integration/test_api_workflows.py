@@ -4,12 +4,22 @@ import pytest
 from fastapi.testclient import TestClient
 
 from venture.api.main import app, workflows
+from venture.auth import create_access_token
 
 
 @pytest.fixture
-def client():
+def auth_headers():
+    """Default auth headers for protected endpoints."""
+    token = create_access_token({"sub": "test-user", "role": "admin"})
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture
+def client(auth_headers):
     """Create test client."""
-    return TestClient(app)
+    client = TestClient(app)
+    client.headers.update(auth_headers)
+    return client
 
 
 @pytest.fixture

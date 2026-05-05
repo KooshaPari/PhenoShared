@@ -5,12 +5,22 @@ from datetime import datetime
 from fastapi.testclient import TestClient
 
 from venture.api.main import app, workflows, active_connections
+from venture.auth import create_access_token
 
 
 @pytest.fixture
-def client():
-    """Create test client."""
-    return TestClient(app)
+def auth_headers():
+    """Create valid auth headers for protected endpoints."""
+    token = create_access_token({"sub": "test-user", "role": "admin"})
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture
+def client(auth_headers: dict[str, str]):
+    """Create test client with default auth headers."""
+    client = TestClient(app)
+    client.headers.update(auth_headers)
+    return client
 
 
 @pytest.fixture(autouse=True)
