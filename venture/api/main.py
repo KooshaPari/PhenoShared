@@ -1,15 +1,33 @@
 """Venture Control Plane API
 
 Founder-facing REST API for task submission, policy management, and system control.
+Full integration of all Phase 1-3 components.
 """
 
+import asyncio
 import logging
+import os
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+
+from venture.auth import create_access_token, create_refresh_token, verify_refresh_token, revoke_token
+from venture.cache import get_cache, close_cache
+from venture.database import init_database, close_database, get_db_config
+from venture.eventbus.publisher import get_publisher, close_publisher
+from venture.lifecycle import GracefulShutdown, ShutdownManager
+from venture.middleware.audit import AuditMiddleware, AuditEventType, audit_log
+from venture.middleware.rate_limit import limiter, RateLimits
+from venture.middleware.rbac import require_permission, Permission, Role, require_role
+from venture.observability.metrics import MetricsMiddleware, metrics_endpoint
+from venture.observability.tracing import init_tracing
+from venture.security.validation import validate_workflow_input, ValidationError
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -19,8 +37,47 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     """Application lifespan - startup/shutdown."""
     logger.info("Starting Venture Control Plane API...")
+
+    # Initialize tracing
+    init_tracing(
+        service_name="venture-control-plane",
+        enable_console=os.environ.get("ENVIRONMENT") != "production",
+    )
+
+    # Initialize database
+    try:
+        await init_database()
+        logger.info("Database initialized")
+    except Exception as e:
+        logger.warning(f"Database initialization skipped: {e}")
+
+    # Initialize cache
+    try:
+        cache = await get_cache()
+        logger.info("Cache initialized")
+    except Exception as e:
+        logger.warning(f"Cache initialization skipped: {e}")
+
+    # Initialize event bus
+    try:
+        publisher = await get_publisher()
+        logger.info("Event bus initialized")
+    except Exception as e:
+        logger.warning(f"Event bus initialization skipped: {e}")
+
+    # Set up graceful shutdown
+    shutdown_manager = ShutdownManager()
+
     yield
+
+    # Graceful shutdown
     logger.info("Shutting down Venture Control Plane API...")
+
+    await close_publisher()
+    await close_cache()
+    await close_database()
+
+    logger.info("Shutdown complete")
 
 
 app = FastAPI(
@@ -30,6 +87,13 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Add rate limiter state
+app.state.limiter = limiter
+
+# Add custom error handler for rate limiting
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+# Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -38,6 +102,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Add metrics middleware
+app.add_middleware(MetricsMiddleware)
+
+# Add audit logging middleware
+app.add_middleware(AuditMiddleware)
+
 
 # In-memory storage (replace with database in production)
 workflows: dict[str, dict] = {}
@@ -45,7 +115,8 @@ active_connections: list[WebSocket] = []
 
 
 @app.get("/health")
-async def health_check():
+@app.get("/health/live")
+async def health_check(request: Request):
     """System health check."""
     return {
         "status": "OK",
@@ -66,10 +137,12 @@ async def root():
 
 
 @app.post("/workflows")
-async def create_workflow(objective: str, budget_cents: int = 100000):
-    """
-    Create a new workflow.
-    
+@limiter.limit(RateLimits.WRITE)
+@audit_log(AuditEventType.WORKFLOW_CREATE)
+@require_permission(Permission.WORKFLOW_CREATE)
+async def create_workflow(request: Request, objective: str, budget_cents: int = 100000):
+    """Create a new workflow.
+
     Args:
         objective: The goal/objective of the workflow
         budget_cents: Budget allocated in cents
@@ -87,17 +160,34 @@ async def create_workflow(objective: str, budget_cents: int = 100000):
 
     logger.info(f"Created workflow {workflow_id}: {objective}")
 
+    # Publish event to NATS
+    try:
+        publisher = await get_publisher()
+        await publisher.publish_workflow_event(
+            event_type="created",
+            workflow_id=workflow_id,
+            payload=workflow,
+        )
+    except Exception as e:
+        logger.warning(f"Failed to publish workflow event: {e}")
+
     return {"workflow_id": workflow_id, **workflow}
 
 
 @app.get("/workflows")
-async def list_workflows():
+@limiter.limit(RateLimits.READ)
+@audit_log(AuditEventType.WORKFLOW_READ)
+@require_permission(Permission.WORKFLOW_READ)
+async def list_workflows(request: Request):
     """List all workflows."""
     return {"workflows": list(workflows.values())}
 
 
 @app.get("/workflows/{workflow_id}")
-async def get_workflow(workflow_id: str):
+@limiter.limit(RateLimits.READ)
+@audit_log(AuditEventType.WORKFLOW_READ)
+@require_permission(Permission.WORKFLOW_READ)
+async def get_workflow(request: Request, workflow_id: str):
     """Get workflow details."""
     if workflow_id not in workflows:
         raise HTTPException(status_code=404, detail="Workflow not found")
@@ -105,7 +195,10 @@ async def get_workflow(workflow_id: str):
 
 
 @app.post("/workflows/{workflow_id}/cancel")
-async def cancel_workflow(workflow_id: str):
+@limiter.limit(RateLimits.WRITE)
+@audit_log(AuditEventType.WORKFLOW_CANCEL)
+@require_permission(Permission.WORKFLOW_CANCEL)
+async def cancel_workflow(request: Request, workflow_id: str):
     """Cancel a workflow."""
     if workflow_id not in workflows:
         raise HTTPException(status_code=404, detail="Workflow not found")
@@ -118,11 +211,197 @@ async def cancel_workflow(workflow_id: str):
     return {"status": "CANCELLED", "workflow_id": workflow_id}
 
 
+@app.put("/workflows/{workflow_id}")
+@limiter.limit(RateLimits.WRITE)
+@audit_log(AuditEventType.WORKFLOW_UPDATE)
+@require_permission(Permission.WORKFLOW_UPDATE)
+async def update_workflow(
+    request: Request,
+    workflow_id: str,
+    objective: str | None = None,
+    budget_cents: int | None = None,
+    status: str | None = None,
+):
+    """Update a workflow (partial update)."""
+    if workflow_id not in workflows:
+        raise HTTPException(status_code=404, detail="Workflow not found")
+
+    # Validate input
+    if budget_cents is not None and budget_cents < 0:
+        raise HTTPException(status_code=422, detail="budget_cents must be non-negative")
+
+    wf = workflows[workflow_id]
+    if objective is not None:
+        wf["objective"] = objective
+    if budget_cents is not None:
+        wf["budget_allocated"] = budget_cents
+    if status is not None:
+        valid_statuses = {"PENDING", "RUNNING", "SUSPENDED", "CANCELLED"}
+        if status not in valid_statuses:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Invalid status. Must be one of: {valid_statuses}"
+            )
+        wf["status"] = status
+    wf["updated_at"] = datetime.now(timezone.utc).isoformat()
+
+    logger.info(f"Updated workflow {workflow_id}")
+
+    # Publish event
+    try:
+        publisher = await get_publisher()
+        await publisher.publish_workflow_event(
+            event_type="updated",
+            workflow_id=workflow_id,
+            payload=wf,
+        )
+    except Exception as e:
+        logger.warning(f"Failed to publish workflow event: {e}")
+
+    return wf
+
+
+@app.delete("/workflows/{workflow_id}")
+@limiter.limit(RateLimits.WRITE)
+@audit_log(AuditEventType.WORKFLOW_DELETE)
+@require_permission(Permission.WORKFLOW_DELETE)
+async def delete_workflow(request: Request, workflow_id: str):
+    """Delete a workflow."""
+    if workflow_id not in workflows:
+        raise HTTPException(status_code=404, detail="Workflow not found")
+
+    deleted = workflows.pop(workflow_id)
+
+    logger.info(f"Deleted workflow {workflow_id}")
+
+    # Publish event
+    try:
+        publisher = await get_publisher()
+        await publisher.publish_workflow_event(
+            event_type="deleted",
+            workflow_id=workflow_id,
+            payload={"workflow_id": workflow_id},
+        )
+    except Exception as e:
+        logger.warning(f"Failed to publish workflow event: {e}")
+
+    return {"deleted": True, "workflow_id": workflow_id}
+
+
+@app.post("/workflows/{workflow_id}/execute")
+@limiter.limit(RateLimits.WRITE)
+@audit_log(AuditEventType.WORKFLOW_EXECUTE)
+@require_permission(Permission.WORKFLOW_EXECUTE)
+async def execute_workflow(request: Request, workflow_id: str, workflow_type: str = "default"):
+    """Trigger workflow execution."""
+    if workflow_id not in workflows:
+        raise HTTPException(status_code=404, detail="Workflow not found")
+
+    wf = workflows[workflow_id]
+    if wf["status"] not in {"PENDING", "SUSPENDED"}:
+        raise HTTPException(
+            status_code=409,
+            detail=f"Cannot execute workflow in status {wf['status']}"
+        )
+
+    wf["status"] = "RUNNING"
+    wf["updated_at"] = datetime.now(timezone.utc).isoformat()
+    wf["workflow_type"] = workflow_type
+
+    logger.info(f"Executing workflow {workflow_id} (type={workflow_type})")
+
+    # Publish event
+    try:
+        publisher = await get_publisher()
+        await publisher.publish_workflow_event(
+            event_type="executed",
+            workflow_id=workflow_id,
+            payload=wf,
+        )
+    except Exception as e:
+        logger.warning(f"Failed to publish workflow event: {e}")
+
+    return {"status": "RUNNING", "workflow_id": workflow_id}
+
+
+@app.get("/sse/workflows/{workflow_id}")
+@limiter.limit(RateLimits.READ)
+@require_permission(Permission.WORKFLOW_READ)
+async def workflow_sse(request: Request, workflow_id: str):
+    """SSE endpoint for real-time workflow updates.
+
+    Events:
+    - status: Workflow status change
+    - progress: Execution progress (0-100)
+    - complete: Workflow completed
+    - error: Error occurred
+    """
+    async def event_generator():
+        # Send initial state
+        if workflow_id in workflows:
+            yield f"event: status\ndata: {workflows[workflow_id].get('status', 'PENDING')}\n\n"
+
+        while True:
+            await asyncio.sleep(2)
+            if workflow_id not in workflows:
+                yield f"event: error\ndata: Workflow not found\n\n"
+                break
+
+            wf = workflows[workflow_id]
+            yield f"event: status\ndata: {wf.get('status', 'UNKNOWN')}\n\n"
+
+            # Emit complete when terminal state reached
+            if wf.get("status") in {"COMPLETED", "FAILED", "CANCELLED"}:
+                yield f"event: complete\ndata: {wf.get('status')}\n\n"
+                break
+
+    return Response(
+        content=event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
+
+@app.post("/auth/refresh")
+@limiter.limit(RateLimits.AUTH)
+async def refresh_token(request: Request, refresh_token: str):
+    """Refresh an access token using a refresh token."""
+    payload = verify_refresh_token(refresh_token)
+    if payload is None:
+        raise HTTPException(status_code=401, detail="Invalid or expired refresh token")
+
+    # Create new access token
+    new_access_token = create_access_token({
+        "sub": payload.get("sub", "unknown"),
+        "role": payload.get("role", "readonly"),
+    })
+
+    return {
+        "access_token": new_access_token,
+        "token_type": "bearer",
+        "expires_in": 1800,
+    }
+
+
+@app.post("/auth/logout")
+@limiter.limit(RateLimits.AUTH)
+async def logout(request: Request, refresh_token: str | None = None):
+    """Logout and revoke tokens."""
+    if refresh_token:
+        revoke_token(refresh_token)
+    return {"status": "logged_out"}
+
+
 @app.post("/control/freeze")
-async def freeze_system(reason: str = "founder-initiated"):
-    """
-    Global pause - freeze all agent execution.
-    """
+@limiter.limit(RateLimits.ADMIN)
+@audit_log(AuditEventType.CONTROL_FREEZE)
+@require_permission(Permission.CONTROL_FREEZE)
+async def freeze_system(request: Request, reason: str = "founder-initiated"):
+    """Global pause - freeze all agent execution."""
     logger.warning(f"SYSTEM FROZEN: {reason}")
 
     # Broadcast freeze event to all connected clients
@@ -142,7 +421,10 @@ async def freeze_system(reason: str = "founder-initiated"):
 
 
 @app.post("/control/unfreeze")
-async def unfreeze_system():
+@limiter.limit(RateLimits.ADMIN)
+@audit_log(AuditEventType.CONTROL_UNFREEZE)
+@require_permission(Permission.CONTROL_FREEZE)
+async def unfreeze_system(request: Request):
     """Unfreeze the system."""
     logger.info("SYSTEM UNFROZEN")
 
@@ -184,7 +466,15 @@ async def workflow_websocket(websocket: WebSocket, workflow_id: str):
 
 # Policy endpoints
 @app.post("/policies/publish")
-async def publish_policy(version: str, rules: list[dict], tool_allowlists: dict | None = None):
+@limiter.limit(RateLimits.WRITE)
+@audit_log(AuditEventType.POLICY_PUBLISH)
+@require_permission(Permission.POLICY_PUBLISH)
+async def publish_policy(
+    request: Request,
+    version: str,
+    rules: list[dict],
+    tool_allowlists: dict | None = None
+):
     """Publish a new policy bundle."""
     policy_id = str(uuid.uuid4())
 
@@ -202,10 +492,20 @@ async def publish_policy(version: str, rules: list[dict], tool_allowlists: dict 
 
 
 @app.get("/policies")
-async def list_policies():
+@limiter.limit(RateLimits.READ)
+@audit_log(AuditEventType.POLICY_READ)
+@require_permission(Permission.POLICY_READ)
+async def list_policies(request: Request):
     """List all policy bundles."""
     # Placeholder - would query database
     return {"policies": []}
+
+
+# Metrics endpoint
+@app.get("/metrics")
+async def prometheus_metrics(request: Request):
+    """Prometheus metrics endpoint."""
+    return await metrics_endpoint(request)
 
 
 if __name__ == "__main__":
