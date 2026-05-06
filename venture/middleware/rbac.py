@@ -12,7 +12,12 @@ from fastapi import HTTPException, Request, status
 from jose import JWTError, jwt
 
 # JWT secret for role extraction (shared with venture.auth)
-_JWT_SECRET = os.environ.get("JWT_SECRET_KEY", "dev-secret-key-change-in-production")
+_JWT_SECRET = os.environ.get("JWT_SECRET_KEY")
+if not _JWT_SECRET:
+    raise RuntimeError(
+        "JWT_SECRET_KEY environment variable is required. "
+        "Generate with: python -c \"import secrets; print(secrets.token_hex(32))\""
+    )
 _JWT_ALGORITHM = "HS256"
 
 

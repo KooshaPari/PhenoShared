@@ -28,10 +28,14 @@ def _validate_tenant_id(tenant_id: str) -> None:
 
 
 def get_database_url() -> str:
-    """Get database URL from environment variable."""
-    return os.environ.get(
-        "DATABASE_URL", "postgresql+asyncpg://venture:venture@localhost:5432/venture"
-    )
+    """Get database URL from environment variable. Raises if not set."""
+    db_url = os.environ.get("DATABASE_URL")
+    if not db_url:
+        raise RuntimeError(
+            "DATABASE_URL environment variable is required. "
+            "Example: postgresql+asyncpg://user:password@localhost:5432/db"
+        )
+    return db_url
 
 
 # Database URL - configure via DATABASE_URL env var

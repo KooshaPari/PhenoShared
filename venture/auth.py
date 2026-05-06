@@ -13,8 +13,15 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwt
 
 # JWT Configuration
-SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "dev-secret-key-change-in-production")
-REFRESH_SECRET_KEY = os.environ.get("JWT_REFRESH_SECRET_KEY", SECRET_KEY + "-refresh")
+_SECRET_KEY = os.environ.get("JWT_SECRET_KEY")
+if not _SECRET_KEY:
+    raise RuntimeError(
+        "JWT_SECRET_KEY environment variable is required. "
+        "Generate with: python -c \"import secrets; print(secrets.token_hex(32))\""
+    )
+SECRET_KEY = _SECRET_KEY
+_REFRESH_SECRET_KEY = os.environ.get("JWT_REFRESH_SECRET_KEY")
+REFRESH_SECRET_KEY = _REFRESH_SECRET_KEY if _REFRESH_SECRET_KEY else (SECRET_KEY + "-refresh")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 REFRESH_TOKEN_EXPIRE_DAYS = 7
