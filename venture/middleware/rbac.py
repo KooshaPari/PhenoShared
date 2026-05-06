@@ -43,6 +43,7 @@ class Permission(str, Enum):
     POLICY_CREATE = "policy:create"
     POLICY_READ = "policy:read"
     POLICY_PUBLISH = "policy:publish"
+    POLICY_DELETE = "policy:delete"
 
     # Control permissions
     CONTROL_FREEZE = "control:freeze"

@@ -30,7 +30,7 @@ dependencies = [
     "eventsourcing>=5.0.0",
     # Authentication
     "python-jose[cryptography]>=3.3.0",
-    "passlib[bcrypt]>=1.7.4",  # TODO: 1.7.4 has known bcrypt issues — upgrade to >=1.7.5 or migrate to argon2-cffi
+    "passlib[bcrypt]>=1.7.5",
     # Rate limiting
     "slowapi>=0.1.9",
     # Logging & observability

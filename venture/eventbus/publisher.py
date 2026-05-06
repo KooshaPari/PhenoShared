@@ -257,7 +257,7 @@ class EventPublisher:
             **kwargs
         )
 
-    async def publish_event(
+    async def publish_canonical_event(
         self,
         entity: str,
         action: str,
@@ -280,7 +280,7 @@ class EventPublisher:
             Event ID
 
         Example:
-            await publisher.publish_event(
+            await publisher.publish_canonical_event(
                 entity="workflow",
                 action="executed",
                 version="v1",
