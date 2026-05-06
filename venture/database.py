@@ -4,8 +4,22 @@ PostgreSQL async connection using SQLAlchemy 2.0 with asyncpg.
 """
 
 import os
+import re
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
+
+# Strict allowlist for tenant IDs — prevents SQL injection in SET LOCAL commands
+# that do not support parameterized queries.
+_TENANT_ID_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9_-]{0,63}$")
+
+
+def _validate_tenant_id(tenant_id: str) -> None:
+    """Validate tenant_id against strict allowlist. Raises ValueError on failure."""
+    if not _TENANT_ID_RE.match(tenant_id):
+        raise ValueError(
+            f"Invalid tenant_id: {tenant_id!r}. "
+            "Must match ^[a-zA-Z][a-zA-Z0-9_-]{0,63}$"
+        )
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import AsyncAdaptedQueuePool
@@ -136,15 +150,20 @@ class DatabaseConfig:
                 result = await session.execute(...)
                 # All queries run in tenant context
         """
+        _validate_tenant_id(tenant_id)
+
         async with self.session_factory() as session:
             conn = await session.connection()
 
-            # Set tenant context on the asyncpg connection
+            # Validate tenant_id via regex before interpolation.
+            # PostgreSQL SET LOCAL does not support $1 parameter placeholders,
+            # so we must validate the string rather than parametrize it.
             await conn.execute(f"SET LOCAL venture.tenant_id = '{tenant_id}'")
 
             if set_search_path:
-                # Update search path for schema-based tenant isolation
-                await conn.execute(f"SET LOCAL search_path TO tenant_{tenant_id.replace('-', '_')}, public")
+                # Validate search_path schema name too
+                schema = tenant_id.replace("-", "_")
+                await conn.execute(f"SET LOCAL search_path TO tenant_{schema}, public")
 
             try:
                 yield session
