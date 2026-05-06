@@ -15,5 +15,6 @@
   },
   "overrides": {
     "esbuild": ">=0.25.0"
-  }
+  },
+  "packageManager": "bun@1"
 }
