@@ -6,7 +6,7 @@ import { resolveDocsBase } from "../../../docs-hub/.vitepress/base.config"
 
 const docsDir = dirname(fileURLToPath(import.meta.url))
 const phenodocsRoot = resolve(docsDir, '../../../../phenodocs')
-const phenodocsTheme = resolve(phenodocsRoot, '.vitepress/theme/index.ts')
+const phenodocsTheme = resolve(phenodocsRoot, 'docs/.vitepress/theme/index.ts')
 const docsBase = resolveDocsBase()
 
 // Supported locales: en, zh-CN, zh-TW, fa, fa-Latn
