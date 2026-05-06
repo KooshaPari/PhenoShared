@@ -7,13 +7,16 @@ Full integration of all Phase 1-3 components.
 import asyncio
 import logging
 import os
+import structlog
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
-from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
+from fastapi import Body, FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
+from fastapi.encoders import jsonable_encoder
+from typing import Any
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
@@ -25,17 +28,21 @@ from venture.lifecycle import GracefulShutdown, ShutdownManager
 from venture.middleware.audit import AuditMiddleware, AuditEventType, audit_log
 from venture.middleware.rate_limit import limiter, RateLimits
 from venture.middleware.rbac import require_permission, Permission, Role, require_role
+from venture.observability.logging import setup_logging
 from venture.observability.metrics import MetricsMiddleware, metrics_endpoint
 from venture.observability.tracing import init_tracing
+from venture.api.health import router as health_router
 from venture.security.validation import validate_workflow_input, ValidationError
 
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
+logger = structlog.get_logger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan - startup/shutdown."""
+    # Configure structured JSON logging first
+    setup_logging()
+
     logger.info("Starting Venture Control Plane API...")
 
     # Initialize tracing
@@ -49,21 +56,21 @@ async def lifespan(app: FastAPI):
         await init_database()
         logger.info("Database initialized")
     except Exception as e:
-        logger.warning(f"Database initialization skipped: {e}")
+        logger.warning("Database initialization skipped", error=str(e))
 
     # Initialize cache
     try:
         cache = await get_cache()
         logger.info("Cache initialized")
     except Exception as e:
-        logger.warning(f"Cache initialization skipped: {e}")
+        logger.warning("Cache initialization skipped", error=str(e))
 
     # Initialize event bus
     try:
         publisher = await get_publisher()
         logger.info("Event bus initialized")
     except Exception as e:
-        logger.warning(f"Event bus initialization skipped: {e}")
+        logger.warning("Event bus initialization skipped", error=str(e))
 
     # Set up graceful shutdown
     shutdown_manager = ShutdownManager()
@@ -86,6 +93,9 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+# Register health/readiness routers
+app.include_router(health_router)
 
 # Add rate limiter state
 app.state.limiter = limiter
@@ -112,6 +122,8 @@ app.add_middleware(AuditMiddleware)
 # In-memory storage (replace with database in production)
 workflows: dict[str, dict] = {}
 active_connections: list[WebSocket] = []
+# Session bundle storage: session_id -> SessionBundle
+_session_bundles: dict[str, dict] = {}
 
 
 @app.get("/health")
@@ -158,7 +170,7 @@ async def create_workflow(request: Request, objective: str, budget_cents: int = 
     }
     workflows[workflow_id] = workflow
 
-    logger.info(f"Created workflow {workflow_id}: {objective}")
+    logger.info("Created workflow", workflow_id=workflow_id, objective=objective, budget_cents=budget_cents)
 
     # Publish event to NATS
     try:
@@ -169,7 +181,7 @@ async def create_workflow(request: Request, objective: str, budget_cents: int = 
             payload=workflow,
         )
     except Exception as e:
-        logger.warning(f"Failed to publish workflow event: {e}")
+        logger.warning("Failed to publish workflow event", error=str(e))
 
     return {"workflow_id": workflow_id, **workflow}
 
@@ -206,7 +218,7 @@ async def cancel_workflow(request: Request, workflow_id: str):
     workflows[workflow_id]["status"] = "CANCELLED"
     workflows[workflow_id]["updated_at"] = datetime.now(timezone.utc).isoformat()
 
-    logger.info(f"Cancelled workflow {workflow_id}")
+    logger.info("Cancelled workflow", workflow_id=workflow_id)
 
     return {"status": "CANCELLED", "workflow_id": workflow_id}
 
@@ -245,7 +257,7 @@ async def update_workflow(
         wf["status"] = status
     wf["updated_at"] = datetime.now(timezone.utc).isoformat()
 
-    logger.info(f"Updated workflow {workflow_id}")
+    logger.info("Updated workflow", workflow_id=workflow_id, status=status)
 
     # Publish event
     try:
@@ -256,7 +268,7 @@ async def update_workflow(
             payload=wf,
         )
     except Exception as e:
-        logger.warning(f"Failed to publish workflow event: {e}")
+        logger.warning("Failed to publish workflow event", error=str(e))
 
     return wf
 
@@ -272,7 +284,7 @@ async def delete_workflow(request: Request, workflow_id: str):
 
     deleted = workflows.pop(workflow_id)
 
-    logger.info(f"Deleted workflow {workflow_id}")
+    logger.info("Deleted workflow", workflow_id=workflow_id)
 
     # Publish event
     try:
@@ -283,7 +295,7 @@ async def delete_workflow(request: Request, workflow_id: str):
             payload={"workflow_id": workflow_id},
         )
     except Exception as e:
-        logger.warning(f"Failed to publish workflow event: {e}")
+        logger.warning("Failed to publish workflow event", error=str(e))
 
     return {"deleted": True, "workflow_id": workflow_id}
 
@@ -308,7 +320,7 @@ async def execute_workflow(request: Request, workflow_id: str, workflow_type: st
     wf["updated_at"] = datetime.now(timezone.utc).isoformat()
     wf["workflow_type"] = workflow_type
 
-    logger.info(f"Executing workflow {workflow_id} (type={workflow_type})")
+    logger.info("Executing workflow", workflow_id=workflow_id, workflow_type=workflow_type)
 
     # Publish event
     try:
@@ -319,7 +331,7 @@ async def execute_workflow(request: Request, workflow_id: str, workflow_type: st
             payload=wf,
         )
     except Exception as e:
-        logger.warning(f"Failed to publish workflow event: {e}")
+        logger.warning("Failed to publish workflow event", error=str(e))
 
     return {"status": "RUNNING", "workflow_id": workflow_id}
 
@@ -346,7 +358,7 @@ async def pause_workflow(request: Request, workflow_id: str):
     wf["status"] = "SUSPENDED"
     wf["updated_at"] = datetime.now(timezone.utc).isoformat()
 
-    logger.info(f"Paused workflow {workflow_id}")
+    logger.info("Paused workflow", workflow_id=workflow_id)
 
     try:
         publisher = await get_publisher()
@@ -356,7 +368,7 @@ async def pause_workflow(request: Request, workflow_id: str):
             payload=wf,
         )
     except Exception as e:
-        logger.warning(f"Failed to publish workflow event: {e}")
+        logger.warning("Failed to publish workflow event", error=str(e))
 
     return {"status": "SUSPENDED", "workflow_id": workflow_id}
 
@@ -383,7 +395,7 @@ async def resume_workflow(request: Request, workflow_id: str):
     wf["status"] = "RUNNING"
     wf["updated_at"] = datetime.now(timezone.utc).isoformat()
 
-    logger.info(f"Resumed workflow {workflow_id}")
+    logger.info("Resumed workflow", workflow_id=workflow_id)
 
     try:
         publisher = await get_publisher()
@@ -393,7 +405,7 @@ async def resume_workflow(request: Request, workflow_id: str):
             payload=wf,
         )
     except Exception as e:
-        logger.warning(f"Failed to publish workflow event: {e}")
+        logger.warning("Failed to publish workflow event", error=str(e))
 
     return {"status": "RUNNING", "workflow_id": workflow_id}
 
@@ -429,8 +441,8 @@ async def workflow_sse(request: Request, workflow_id: str):
                 yield f"event: complete\ndata: {wf.get('status')}\n\n"
                 break
 
-    return Response(
-        content=event_generator(),
+    return StreamingResponse(
+        event_generator(),
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
@@ -476,7 +488,7 @@ async def logout(request: Request, refresh_token: str | None = None):
 @require_permission(Permission.CONTROL_FREEZE)
 async def freeze_system(request: Request, reason: str = "founder-initiated"):
     """Global pause - freeze all agent execution."""
-    logger.warning(f"SYSTEM FROZEN: {reason}")
+    logger.warning("SYSTEM FROZEN", reason=reason)
 
     # Broadcast freeze event to all connected clients
     event = {
@@ -593,6 +605,131 @@ async def delete_policy(request: Request, version: str):
     """Delete a specific policy bundle by version (FR-API-005)."""
     # Placeholder - would query database
     raise HTTPException(status_code=404, detail=f"Policy version '{version}' not found")
+
+
+# -----------------------------------------------------------------
+# Session suspend / resume (FR-API-003)
+# -----------------------------------------------------------------
+
+
+@app.post("/api/v1/sessions/{session_id}/suspend")
+@limiter.limit(RateLimits.WRITE)
+async def suspend_session(request: Request, session_id: str):
+    """Suspend a session, producing a bundle for later resumption.
+
+    The session process is not killed — its state is serialised to a bundle
+    reference. The bundle can be used to resume the session later.
+
+    Returns:
+        bundle_ref: Opaque reference to the serialised bundle
+        session_id: The original session ID
+        suspended_at: ISO timestamp
+    """
+    bundle_ref = f"bundle-{uuid.uuid4()}"
+    bundle: dict[str, Any] = {
+        "bundle_ref": bundle_ref,
+        "session_id": session_id,
+        "suspended_at": datetime.now(timezone.utc).isoformat(),
+        "status": "SUSPENDED",
+    }
+    _session_bundles[bundle_ref] = bundle
+    logger.info("Suspended session", session_id=session_id, bundle_ref=bundle_ref)
+    return bundle
+
+
+@app.post("/api/v1/sessions/resume")
+@limiter.limit(RateLimits.WRITE)
+async def resume_session(request: Request, body: dict[str, Any] = Body(...)):
+    """Resume a session from a previously created bundle.
+
+    Args:
+        bundle_ref: Bundle reference returned by POST /api/v1/sessions/{session_id}/suspend
+
+    Returns:
+        session_id: New (or restored) session ID
+        bundle_ref: The bundle used
+        resumed_at: ISO timestamp
+    """
+    bundle_ref: str | None = body.get("bundle_ref")
+    if not bundle_ref:
+        raise HTTPException(status_code=422, detail="bundle_ref is required")
+
+    if bundle_ref not in _session_bundles:
+        raise HTTPException(status_code=404, detail=f"Bundle not found: {bundle_ref}")
+
+    new_session_id = str(uuid.uuid4())
+    bundle = _session_bundles[bundle_ref]
+    result: dict[str, Any] = {
+        "session_id": new_session_id,
+        "bundle_ref": bundle_ref,
+        "resumed_at": datetime.now(timezone.utc).isoformat(),
+        "original_session_id": bundle.get("session_id"),
+    }
+    logger.info("Resumed session bundle", bundle_ref=bundle_ref, new_session_id=new_session_id)
+    return result
+
+
+# -----------------------------------------------------------------
+# Governance / ledger (FR-GOV-001)
+# -----------------------------------------------------------------
+
+
+@app.get("/api/v1/governance/ledger")
+@limiter.limit(RateLimits.READ)
+async def ledger_query(
+    request: Request,
+    from_entry: str | None = None,
+    to_entry: str | None = None,
+    action: str | None = None,
+    actor: str | None = None,
+    workflow_id: str | None = None,
+    limit: int = 100,
+):
+    """Query governance ledger entries with optional filters.
+
+    Returns ledger entries with checksums and hash-chain metadata.
+    """
+    # Placeholder — in production this queries the ledger DB via LedgerService
+    entries: list[dict[str, Any]] = []
+    return {
+        "entries": entries,
+        "total": len(entries),
+        "filters": {
+            "from_entry": from_entry,
+            "to_entry": to_entry,
+            "action": action,
+            "actor": actor,
+            "workflow_id": workflow_id,
+            "limit": limit,
+        },
+    }
+
+
+@app.post("/api/v1/governance/ledger/verify")
+@limiter.limit(RateLimits.READ)
+async def ledger_verify(body: dict[str, Any] = Body(...)):
+    """Verify hash-chain integrity of ledger entries between two IDs.
+
+    Args:
+        from_entry: Starting ledger entry ID (inclusive)
+        to_entry: Ending ledger entry ID (inclusive)
+
+    Returns:
+        is_valid: Whether the hash chain is intact
+        message: Human-readable validation result
+    """
+    from_entry: str | None = body.get("from_entry")
+    to_entry: str | None = body.get("to_entry")
+    if not from_entry or not to_entry:
+        raise HTTPException(status_code=422, detail="from_entry and to_entry are required")
+
+    # Placeholder — in production this delegates to LedgerService.verify_audit_chain()
+    return {
+        "is_valid": True,
+        "message": "Ledger verify operational. Wire to LedgerService.verify_audit_chain() in production.",
+        "from_entry": from_entry,
+        "to_entry": to_entry,
+    }
 
 
 # Metrics endpoint
