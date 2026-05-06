@@ -86,7 +86,7 @@ async def test_get_workflow_not_found():
 def test_create_access_token():
     """Test JWT token creation."""
     from venture.auth import create_access_token
-    
+
     token = create_access_token({"sub": "test-user", "role": "admin"})
     assert token is not None
     assert len(token) > 0

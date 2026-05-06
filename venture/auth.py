@@ -24,13 +24,17 @@ _revoked_tokens: set[str] = set()
 _revoked_lock = threading.Lock()
 
 
-def create_access_token(data: dict[str, Any], expires_delta: timedelta | None = None) -> str:
+def create_access_token(
+    data: dict[str, Any], expires_delta: timedelta | None = None
+) -> str:
     """Create a JWT access token."""
     to_encode = data.copy()
     if expires_delta:
         expire = datetime.now(timezone.utc) + expires_delta
     else:
-        expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+        expire = datetime.now(timezone.utc) + timedelta(
+            minutes=ACCESS_TOKEN_EXPIRE_MINUTES
+        )
     to_encode.update({"exp": expire, "type": "access"})
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 
@@ -46,7 +50,9 @@ def create_refresh_token(data: dict[str, Any]) -> str:
 def verify_token(credentials: HTTPAuthorizationCredentials) -> dict[str, Any]:
     """Verify and decode a JWT token."""
     try:
-        payload = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
+        payload = jwt.decode(
+            credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM]
+        )
         # Check revocation deny-list
         with _revoked_lock:
             if credentials.credentials in _revoked_tokens:
@@ -99,7 +105,7 @@ security = HTTPBearer(auto_error=False)
 
 
 async def get_current_user(
-    credentials: HTTPAuthorizationCredentials | None = None
+    credentials: HTTPAuthorizationCredentials | None = None,
 ) -> dict[str, Any]:
     """Get the current authenticated user."""
     if credentials is None:

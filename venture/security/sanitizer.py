@@ -18,70 +18,57 @@ class PromptSanitizer:
     # API Key patterns
     _AWS_KEY_PATTERN = re.compile(
         r'(?i)(aws[_-]?access[_-]?key[_-]?id|aws[_-]?secret[_-]?access[_-]?key)\s*[:=]\s*["\']?([A-Za-z0-9/+=]{20,})["\']?',
-        re.IGNORECASE
+        re.IGNORECASE,
     )
     _GITHUB_TOKEN_PATTERN = re.compile(
-        r'(?i)(github[_-]?token|gh[_-]?token|gho_[a-zA-Z0-9]{36})',
-        re.IGNORECASE
+        r"(?i)(github[_-]?token|gh[_-]?token|gho_[a-zA-Z0-9]{36})", re.IGNORECASE
     )
     _OPENAI_KEY_PATTERN = re.compile(
-        r'(?i)(openai[_-]?api[_-]?key|sk-[a-zA-Z0-9]{20,})',
-        re.IGNORECASE
+        r"(?i)(openai[_-]?api[_-]?key|sk-[a-zA-Z0-9]{20,})", re.IGNORECASE
     )
     _ANTHROPIC_KEY_PATTERN = re.compile(
-        r'(?i)(anthropic[_-]?api[_-]?key|sk-ant-[a-zA-Z0-9-]{20,})',
-        re.IGNORECASE
+        r"(?i)(anthropic[_-]?api[_-]?key|sk-ant-[a-zA-Z0-9-]{20,})", re.IGNORECASE
     )
 
     # Bearer token pattern
     _BEARER_TOKEN_PATTERN = re.compile(
-        r'(?i)bearer\s+([a-zA-Z0-9_=-]{20,})',
-        re.IGNORECASE
+        r"(?i)bearer\s+([a-zA-Z0-9_=-]{20,})", re.IGNORECASE
     )
 
     # Private key patterns
     _RSA_KEY_PATTERN = re.compile(
-        r'-----BEGIN\s+RSA\s+PRIVATE\s+KEY-----',
-        re.IGNORECASE
+        r"-----BEGIN\s+RSA\s+PRIVATE\s+KEY-----", re.IGNORECASE
     )
-    _EC_KEY_PATTERN = re.compile(
-        r'-----BEGIN\s+EC\s+PRIVATE\s+KEY-----',
-        re.IGNORECASE
-    )
+    _EC_KEY_PATTERN = re.compile(r"-----BEGIN\s+EC\s+PRIVATE\s+KEY-----", re.IGNORECASE)
     _ED25519_KEY_PATTERN = re.compile(
-        r'-----BEGIN\s+(OPENSSH\s+)?PRIVATE\s+KEY(\s+FILE)?-----',
-        re.IGNORECASE
+        r"-----BEGIN\s+(OPENSSH\s+)?PRIVATE\s+KEY(\s+FILE)?-----", re.IGNORECASE
     )
 
     # Database URL pattern
     _DB_URL_PATTERN = re.compile(
-        r'(?i)(postgresql|mysql|mongodb|redis|amqp)://[^\s"\']{10,}',
-        re.IGNORECASE
+        r'(?i)(postgresql|mysql|mongodb|redis|amqp)://[^\s"\']{10,}', re.IGNORECASE
     )
 
     # Generic secret patterns (in context)
     _PASSWORD_IN_CONTEXT = re.compile(
-        r'(?i)(password|passwd|pwd)\s*[:=]\s*["\']?([^\s"\']{4,})["\']?',
-        re.IGNORECASE
+        r'(?i)(password|passwd|pwd)\s*[:=]\s*["\']?([^\s"\']{4,})["\']?', re.IGNORECASE
     )
     _SECRET_IN_CONTEXT = re.compile(
-        r'(?i)secret\s*[:=]\s*["\']?([^\s"\']{4,})["\']?',
-        re.IGNORECASE
+        r'(?i)secret\s*[:=]\s*["\']?([^\s"\']{4,})["\']?', re.IGNORECASE
     )
     _TOKEN_IN_CONTEXT = re.compile(
         r'(?i)(api[_-]?token|auth[_-]?token|access[_-]?token)\s*[:=]\s*["\']?([a-zA-Z0-9_=-]{10,})["\']?',
-        re.IGNORECASE
+        re.IGNORECASE,
     )
 
     # SSH key pattern
     _SSH_KEY_PATTERN = re.compile(
-        r'ssh-(rsa|ed25519|ecdsa)\s+[A-Za-z0-9+/]+={0,3}',
-        re.IGNORECASE
+        r"ssh-(rsa|ed25519|ecdsa)\s+[A-Za-z0-9+/]+={0,3}", re.IGNORECASE
     )
 
     # Generic high-entropy string (fallback)
     _HIGH_ENTROPY = re.compile(
-        r'(?<![A-Za-z0-9])([a-zA-Z0-9]{32,}://)?[a-zA-Z0-9]{40,}(?![A-Za-z0-9])'
+        r"(?<![A-Za-z0-9])([a-zA-Z0-9]{32,}://)?[a-zA-Z0-9]{40,}(?![A-Za-z0-9])"
     )
 
     def __init__(self, replacement: str = "[REDACTED]"):
@@ -107,29 +94,35 @@ class PromptSanitizer:
         result = text
 
         # API Keys
-        result = self._AWS_KEY_PATTERN.sub(r'\1: ' + self.replacement, result)
-        result = self._GITHUB_TOKEN_PATTERN.sub('github_token: ' + self.replacement, result)
-        result = self._OPENAI_KEY_PATTERN.sub('openai_api_key: ' + self.replacement, result)
-        result = self._ANTHROPIC_KEY_PATTERN.sub('anthropic_api_key: ' + self.replacement, result)
+        result = self._AWS_KEY_PATTERN.sub(r"\1: " + self.replacement, result)
+        result = self._GITHUB_TOKEN_PATTERN.sub(
+            "github_token: " + self.replacement, result
+        )
+        result = self._OPENAI_KEY_PATTERN.sub(
+            "openai_api_key: " + self.replacement, result
+        )
+        result = self._ANTHROPIC_KEY_PATTERN.sub(
+            "anthropic_api_key: " + self.replacement, result
+        )
 
         # Bearer tokens
-        result = self._BEARER_TOKEN_PATTERN.sub('Bearer ' + self.replacement, result)
+        result = self._BEARER_TOKEN_PATTERN.sub("Bearer " + self.replacement, result)
 
         # Private keys
-        result = self._RSA_KEY_PATTERN.sub('-----BEGIN RSA PRIVATE KEY-----', result)
-        result = self._EC_KEY_PATTERN.sub('-----BEGIN EC PRIVATE KEY-----', result)
-        result = self._ED25519_KEY_PATTERN.sub('-----BEGIN PRIVATE KEY-----', result)
+        result = self._RSA_KEY_PATTERN.sub("-----BEGIN RSA PRIVATE KEY-----", result)
+        result = self._EC_KEY_PATTERN.sub("-----BEGIN EC PRIVATE KEY-----", result)
+        result = self._ED25519_KEY_PATTERN.sub("-----BEGIN PRIVATE KEY-----", result)
 
         # Database URLs
-        result = self._DB_URL_PATTERN.sub(self.replacement + '://***', result)
+        result = self._DB_URL_PATTERN.sub(self.replacement + "://***", result)
 
         # SSH keys
-        result = self._SSH_KEY_PATTERN.sub('ssh-*** ' + self.replacement, result)
+        result = self._SSH_KEY_PATTERN.sub("ssh-*** " + self.replacement, result)
 
         # Generic secrets in context
-        result = self._PASSWORD_IN_CONTEXT.sub(r'\1: ' + self.replacement, result)
-        result = self._SECRET_IN_CONTEXT.sub('secret: ' + self.replacement, result)
-        result = self._TOKEN_IN_CONTEXT.sub(r'\1: ' + self.replacement, result)
+        result = self._PASSWORD_IN_CONTEXT.sub(r"\1: " + self.replacement, result)
+        result = self._SECRET_IN_CONTEXT.sub("secret: " + self.replacement, result)
+        result = self._TOKEN_IN_CONTEXT.sub(r"\1: " + self.replacement, result)
 
         return result
 
@@ -166,12 +159,16 @@ class PromptSanitizer:
 
         for secret_type, pattern in patterns:
             for match in pattern.finditer(text):
-                secrets.append({
-                    "type": secret_type,
-                    "match": match.group(0)[:50] + "..." if len(match.group(0)) > 50 else match.group(0),
-                    "start": match.start(),
-                    "end": match.end(),
-                })
+                secrets.append(
+                    {
+                        "type": secret_type,
+                        "match": match.group(0)[:50] + "..."
+                        if len(match.group(0)) > 50
+                        else match.group(0),
+                        "start": match.start(),
+                        "end": match.end(),
+                    }
+                )
 
         return secrets
 

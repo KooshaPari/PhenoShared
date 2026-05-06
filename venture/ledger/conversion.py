@@ -62,7 +62,9 @@ class JouleRateModel:
     def cents_from_joules(self, joules: int | Decimal) -> Decimal:
         """Convert joules -> cents (user-facing USD)."""
         j = Decimal(str(joules))
-        return (j / self.base_joules_per_cent).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        return (j / self.base_joules_per_cent).quantize(
+            Decimal("0.01"), rounding=ROUND_HALF_UP
+        )
 
     def joules_from_cents(self, cents: int | Decimal) -> Decimal:
         """Convert cents (user-facing USD) -> joules (internal ledger)."""
@@ -105,6 +107,7 @@ def current_rate_model() -> JouleRateModel:
 # Public conversion API
 # ---------------------------------------------------------------------
 
+
 def joules_to_usd(joules: int | Decimal, *, category: str | None = None) -> Decimal:
     """Convert joules to USD cents for UI display.
 
@@ -122,9 +125,13 @@ def joules_to_usd(joules: int | Decimal, *, category: str | None = None) -> Deci
         Decimal('5.00')
     """
     model = _rate_model
-    effective_joules_per_cent = model.joules_per_cent(category) if category else model.base_joules_per_cent
+    effective_joules_per_cent = (
+        model.joules_per_cent(category) if category else model.base_joules_per_cent
+    )
     j = Decimal(str(joules))
-    return (j / effective_joules_per_cent).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return (j / effective_joules_per_cent).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
+    )
 
 
 def usd_to_joules(cents: int | Decimal, *, category: str | None = None) -> Decimal:
@@ -142,9 +149,13 @@ def usd_to_joules(cents: int | Decimal, *, category: str | None = None) -> Decim
         Decimal('52500')
     """
     model = _rate_model
-    effective_joules_per_cent = model.joules_per_cent(category) if category else model.base_joules_per_cent
+    effective_joules_per_cent = (
+        model.joules_per_cent(category) if category else model.base_joules_per_cent
+    )
     c = Decimal(str(cents))
-    return (c * effective_joules_per_cent).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return (c * effective_joules_per_cent).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
+    )
 
 
 def format_joules_for_display(joules: int | Decimal) -> str:

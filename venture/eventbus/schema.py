@@ -10,7 +10,6 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, ConfigDict, Field
 
 from venture.ledger.events import (
-    AuthorizationResult,
     EconomyTransferV1,
     MoneyLedgerEntryCreatedV1,
     MoneyLedgerEntryV1,
@@ -23,30 +22,24 @@ EVENT_REGISTRY: dict[str, Type[BaseModel]] = {
     # Ledger events
     "money.ledger_entry.created.v1": MoneyLedgerEntryV1,
     "money.ledger_entry_created.v1": MoneyLedgerEntryCreatedV1,
-
     # Economy events
     "economy.transfer.v1": EconomyTransferV1,
-
     # Policy events
     "policy.evaluation.result.v1": PolicyEvaluationResult,
-
     # Workflow events (generic envelope style)
     "workflow.created": dict,
     "workflow.updated": dict,
     "workflow.completed": dict,
     "workflow.failed": dict,
-
     # Task events
     "task.created": dict,
     "task.started": dict,
     "task.completed": dict,
     "task.failed": dict,
-
     # Artifact events
     "artifact.created": dict,
     "artifact.compiled": dict,
     "artifact.deployed": dict,
-
     # Compliance events
     "compliance.checked": dict,
     "compliance.violation": dict,
@@ -69,7 +62,6 @@ def parse_event(data: dict[str, Any]) -> BaseModel | dict:
         KeyError: If event_type is not found in registry.
         ValidationError: If data doesn't match the model schema.
     """
-    from pydantic import ValidationError
 
     event_type = data.get("event_type")
     if not event_type:
@@ -77,7 +69,9 @@ def parse_event(data: dict[str, Any]) -> BaseModel | dict:
 
     model_class = EVENT_REGISTRY.get(event_type)
     if model_class is None:
-        raise KeyError(f"Unknown event type: {event_type}. Register it in EVENT_REGISTRY.")
+        raise KeyError(
+            f"Unknown event type: {event_type}. Register it in EVENT_REGISTRY."
+        )
 
     # For dict-typed events, return as-is
     if model_class is dict:
@@ -142,6 +136,7 @@ def list_event_types() -> list[str]:
 # Event type constants
 class EventTypes:
     """Canonical event type prefixes."""
+
     POLICY = "policy"
     WORKFLOW = "workflow"
     TASK = "task"
@@ -166,7 +161,7 @@ class EventEnvelopeV1(BaseModel):
                 "task_id": None,
                 "policy_bundle_id": "policy-550e8400-e29b-41d4-a716-446655440002",
                 "created_at": "2026-02-23T12:00:00Z",
-                "payload": {"version": "1.0", "rules": []}
+                "payload": {"version": "1.0", "rules": []},
             }
         }
     )

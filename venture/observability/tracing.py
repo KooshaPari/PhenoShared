@@ -43,11 +43,13 @@ def init_tracing(
     global _tracer
 
     # Create resource
-    resource = Resource.create({
-        SERVICE_NAME: service_name,
-        SERVICE_VERSION: service_version,
-        "deployment.environment": os.environ.get("ENVIRONMENT", "development"),
-    })
+    resource = Resource.create(
+        {
+            SERVICE_NAME: service_name,
+            SERVICE_VERSION: service_version,
+            "deployment.environment": os.environ.get("ENVIRONMENT", "development"),
+        }
+    )
 
     # Create provider
     provider = TracerProvider(resource=resource)
@@ -60,14 +62,18 @@ def init_tracing(
     # Add OTLP exporter if endpoint provided
     if otlp_endpoint:
         try:
-            from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
+            from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import (
+                OTLPSpanExporter,
+            )
 
             otlp_exporter = OTLPSpanExporter(endpoint=otlp_endpoint)
             otlp_processor = BatchSpanProcessor(otlp_exporter)
             provider.add_span_processor(otlp_processor)
             logger.info(f"OTLP tracing enabled, endpoint: {otlp_endpoint}")
         except ImportError:
-            logger.warning("OTLP exporter not available, install opentelemetry-exporter-otlp")
+            logger.warning(
+                "OTLP exporter not available, install opentelemetry-exporter-otlp"
+            )
 
     # Set global provider
     trace.set_tracer_provider(provider)
@@ -120,6 +126,7 @@ def traced(
         async def my_function():
             ...
     """
+
     def decorator(func: Callable) -> Callable:
         span_name = name or func.__name__
 
@@ -156,6 +163,7 @@ def traced(
                     raise
 
         import asyncio
+
         if asyncio.iscoroutinefunction(func):
             return async_wrapper
         return sync_wrapper

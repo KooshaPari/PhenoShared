@@ -3,7 +3,7 @@
 import os
 
 # Enable CI mode for relaxed version checks
-os.environ['VENTURE_CI_MODE'] = '1'
+os.environ["VENTURE_CI_MODE"] = "1"
 
 import pytest
 
@@ -11,15 +11,14 @@ import pytest
 def pytest_configure(config):
     """Configure pytest."""
     # Custom markers
-    config.addinivalue_line(
-        "markers", "asyncio: mark test as requiring asyncio"
-    )
+    config.addinivalue_line("markers", "asyncio: mark test as requiring asyncio")
 
 
 @pytest.fixture
 def event_trace_id():
     """Provide a unique trace ID for testing."""
     from uuid import uuid4
+
     return uuid4()
 
 
@@ -27,6 +26,7 @@ def event_trace_id():
 def event_workflow_id():
     """Provide a unique workflow ID for testing."""
     from uuid import uuid4
+
     return uuid4()
 
 

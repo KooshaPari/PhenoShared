@@ -8,10 +8,9 @@ ADR-003 Phase 4: Audit & Validation.
 
 from __future__ import annotations
 
-import hashlib
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any, Iterator
 
 if TYPE_CHECKING:
@@ -126,10 +125,14 @@ class ReplayHarness:
             object.__setattr__(replay_entry, "replayed_at", datetime.now(timezone.utc))
             yield (replay_entry, is_valid, message)
 
-    def verify_all(self, initial_reserve: int, initial_agent_balances: dict[str, int]) -> tuple[bool, list[str]]:
+    def verify_all(
+        self, initial_reserve: int, initial_agent_balances: dict[str, int]
+    ) -> tuple[bool, list[str]]:
         """Full replay verification. Returns (all_valid, list of failure messages)."""
         failures: list[str] = []
-        for _, is_valid, message in self.replay_with_validation(initial_reserve, initial_agent_balances):
+        for _, is_valid, message in self.replay_with_validation(
+            initial_reserve, initial_agent_balances
+        ):
             if not is_valid:
                 failures.append(message)
                 logger.error("Replay verification failed: %s", message)
@@ -287,8 +290,8 @@ def cross_validate_civ_vs_venture(
     # Compute total transfer joules from CIV events (only those involving reserve)
     civ_reserve_joules = 0
     for evt in civ_transfer_events:
-        from_acc: str = evt.get("from_account", "")
-        to_acc: str = evt.get("to_account", "")
+        evt.get("from_account", "")
+        evt.get("to_account", "")
         amount: int = evt.get("amount_joules", 0)
         # Any transfer involving the reserve affects it
         civ_reserve_joules += amount
@@ -296,7 +299,7 @@ def cross_validate_civ_vs_venture(
     # Compute total spend from Venture entries (debit from reserve)
     venture_spend = 0
     matched = 0
-    venture_ids = {e.ledger_entry_id for e in venture_entries}
+    {e.ledger_entry_id for e in venture_entries}
 
     for entry in venture_entries:
         try:
@@ -304,7 +307,7 @@ def cross_validate_civ_vs_venture(
             if debit.account == reserve_account:
                 venture_spend += debit.amount_joules
                 matched += 1
-        except (ValueError, IndexError):
+        except ValueError, IndexError:
             pass
 
     discrepancy = abs(civ_reserve_joules - venture_spend)

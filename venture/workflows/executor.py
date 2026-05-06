@@ -5,7 +5,6 @@ Executes workflows and manages their lifecycle.
 
 import asyncio
 import logging
-import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Coroutine
@@ -31,12 +30,14 @@ class WorkflowContext:
 
     def record_state(self, new_state: WorkflowState, reason: str = "") -> None:
         """Record a state change in history."""
-        self.state_history.append({
-            "from": self.state.value,
-            "to": new_state.value,
-            "reason": reason,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-        })
+        self.state_history.append(
+            {
+                "from": self.state.value,
+                "to": new_state.value,
+                "reason": reason,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+            }
+        )
         self.state = new_state
 
 
@@ -80,9 +81,7 @@ class WorkflowExecutor:
         self._running: dict[str, WorkflowContext] = {}
         self._fsm = WorkflowStateMachine()
 
-    def register(
-        self, name: str, func: Callable[..., Coroutine]
-    ) -> None:
+    def register(self, name: str, func: Callable[..., Coroutine]) -> None:
         """Register a workflow execution function.
 
         Args:
@@ -140,14 +139,14 @@ class WorkflowExecutor:
             # Transition to SCHEDULED
             context.record_state(
                 self._fsm.transition(context.state, WorkflowState.SCHEDULED),
-                "workflow scheduled"
+                "workflow scheduled",
             )
             result.state = context.state
 
             # Transition to RUNNING
             context.record_state(
                 self._fsm.transition(context.state, WorkflowState.RUNNING),
-                "workflow started"
+                "workflow started",
             )
             result.state = context.state
             result.started_at = datetime.now(timezone.utc)
@@ -155,15 +154,14 @@ class WorkflowExecutor:
             # Execute with timeout
             try:
                 output = await asyncio.wait_for(
-                    workflow_func(context),
-                    timeout=timeout_seconds
+                    workflow_func(context), timeout=timeout_seconds
                 )
                 result.output = output
 
                 # Transition to COMPLETED
                 context.record_state(
                     self._fsm.transition(context.state, WorkflowState.COMPLETED),
-                    "workflow completed"
+                    "workflow completed",
                 )
                 result.state = context.state
 
@@ -171,7 +169,7 @@ class WorkflowExecutor:
                 # Transition to TIMEOUT
                 context.record_state(
                     self._fsm.transition(context.state, WorkflowState.TIMEOUT),
-                    f"workflow timed out after {timeout_seconds}s"
+                    f"workflow timed out after {timeout_seconds}s",
                 )
                 result.state = context.state
                 result.error = f"Execution timeout after {timeout_seconds} seconds"
@@ -183,7 +181,7 @@ class WorkflowExecutor:
             try:
                 context.record_state(
                     self._fsm.transition(context.state, WorkflowState.FAILED),
-                    f"invalid transition: {e}"
+                    f"invalid transition: {e}",
                 )
             except InvalidStateTransition:
                 pass
@@ -196,7 +194,7 @@ class WorkflowExecutor:
             try:
                 context.record_state(
                     self._fsm.transition(context.state, WorkflowState.FAILED),
-                    f"execution error: {e}"
+                    f"execution error: {e}",
                 )
             except InvalidStateTransition:
                 pass
@@ -232,7 +230,7 @@ class WorkflowExecutor:
         try:
             context.record_state(
                 self._fsm.transition(context.state, WorkflowState.CANCELLED),
-                "cancelled by user"
+                "cancelled by user",
             )
             return True
         except InvalidStateTransition:
@@ -258,7 +256,7 @@ class WorkflowExecutor:
         try:
             context.record_state(
                 self._fsm.transition(context.state, WorkflowState.FROZEN),
-                reason or "frozen by control plane"
+                reason or "frozen by control plane",
             )
             return True
         except InvalidStateTransition:
@@ -290,7 +288,9 @@ class WorkflowExecutor:
 
         last_result: WorkflowResult | None = None
         for attempt in range(1, max_retries + 1):
-            logger.info(f"Retry attempt {attempt}/{max_retries} for workflow {workflow_id}")
+            logger.info(
+                f"Retry attempt {attempt}/{max_retries} for workflow {workflow_id}"
+            )
             context.record_state(WorkflowState.PENDING, f"retry attempt {attempt}")
 
             result = await self.execute(
@@ -337,7 +337,7 @@ class WorkflowExecutor:
         try:
             context.record_state(
                 self._fsm.transition(context.state, WorkflowState.SUSPENDED),
-                "suspended by user"
+                "suspended by user",
             )
             return True
         except InvalidStateTransition:
@@ -361,8 +361,7 @@ class WorkflowExecutor:
 
         try:
             context.record_state(
-                self._fsm.transition(context.state, WorkflowState.RUNNING),
-                "resumed"
+                self._fsm.transition(context.state, WorkflowState.RUNNING), "resumed"
             )
             return True
         except InvalidStateTransition:

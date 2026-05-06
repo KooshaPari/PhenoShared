@@ -3,12 +3,11 @@
 NATS JetStream event subscription with replay capability.
 """
 
-import asyncio
 import json
 import logging
 import os
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Any, Callable, Awaitable
 
 import nats

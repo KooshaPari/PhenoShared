@@ -11,8 +11,6 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel
-
 
 class PolicyDecision(str, Enum):
     """Outcome of a policy rule evaluation."""
@@ -69,7 +67,9 @@ class PolicyBundle:
 
     version: str  # semantic versioning
     rules: list[PolicyRule] = field(default_factory=list)
-    tool_allowlists: dict[str, list[str]] = field(default_factory=dict)  # role -> list of allowed tools
+    tool_allowlists: dict[str, list[str]] = field(
+        default_factory=dict
+    )  # role -> list of allowed tools
 
 
 class PolicyEngine:
@@ -161,9 +161,13 @@ class PolicyEngine:
                         matched_rule=rule.name,
                         reason=f"Rule '{rule.name}' matched",
                         policy_bundle_id=bundle.version,
-                        metadata={"field": rule.field, "operator": rule.operator.value, "value": rule.value},
+                        metadata={
+                            "field": rule.field,
+                            "operator": rule.operator.value,
+                            "value": rule.value,
+                        },
                     )
-            except (KeyError, TypeError):
+            except KeyError, TypeError:
                 # Field not present - rule does not match
                 continue
 

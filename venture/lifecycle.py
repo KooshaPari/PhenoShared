@@ -6,7 +6,6 @@ Handles graceful shutdown of all system components.
 import asyncio
 import logging
 import signal
-import sys
 from contextlib import asynccontextmanager
 from typing import Callable, Awaitable
 
@@ -66,8 +65,7 @@ class GracefulShutdown:
         for sig in (signal.SIGTERM, signal.SIGINT):
             try:
                 loop.add_signal_handler(
-                    sig,
-                    lambda s=sig: asyncio.create_task(self._handle_signal(s))
+                    sig, lambda s=sig: asyncio.create_task(self._handle_signal(s))
                 )
             except NotImplementedError:
                 # Windows doesn't support add_signal_handler
@@ -94,10 +92,7 @@ class GracefulShutdown:
 
         try:
             # Run shutdown hooks with timeout
-            await asyncio.wait_for(
-                run_shutdown_hooks(),
-                timeout=self.timeout
-            )
+            await asyncio.wait_for(run_shutdown_hooks(), timeout=self.timeout)
             logger.info("Graceful shutdown complete")
         except asyncio.TimeoutError:
             logger.warning(f"Graceful shutdown timed out after {self.timeout}s")
@@ -159,11 +154,7 @@ class ShutdownManager:
         self.timeout = timeout
         self._components: dict[str, Callable[[], Awaitable[None]]] = {}
 
-    def register(
-        self,
-        name: str,
-        shutdown_fn: Callable[[], Awaitable[None]]
-    ) -> None:
+    def register(self, name: str, shutdown_fn: Callable[[], Awaitable[None]]) -> None:
         """Register a component for shutdown.
 
         Args:
@@ -183,10 +174,7 @@ class ShutdownManager:
             tasks.append(task)
 
         if tasks:
-            done, pending = await asyncio.wait(
-                tasks,
-                timeout=self.timeout
-            )
+            done, pending = await asyncio.wait(tasks, timeout=self.timeout)
 
             # Cancel any remaining tasks
             for task in pending:
@@ -197,9 +185,7 @@ class ShutdownManager:
                     pass
 
     async def _shutdown_component(
-        self,
-        name: str,
-        shutdown_fn: Callable[[], Awaitable[None]]
+        self, name: str, shutdown_fn: Callable[[], Awaitable[None]]
     ) -> None:
         """Shutdown a single component with timeout."""
         try:

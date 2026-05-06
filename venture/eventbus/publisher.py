@@ -8,7 +8,6 @@ import json
 import logging
 import os
 import uuid
-from datetime import datetime, timezone
 from typing import Any
 
 import nats
@@ -224,11 +223,7 @@ class EventPublisher:
                     raise
 
     async def publish_workflow_event(
-        self,
-        event_type: str,
-        workflow_id: str,
-        payload: dict[str, Any],
-        **kwargs
+        self, event_type: str, workflow_id: str, payload: dict[str, Any], **kwargs
     ) -> str:
         """Publish a workflow event (convenience method)."""
         return await self.publish(
@@ -236,7 +231,7 @@ class EventPublisher:
             event_type=f"workflow.{event_type}",
             workflow_id=workflow_id,
             payload=payload,
-            **kwargs
+            **kwargs,
         )
 
     async def publish_task_event(
@@ -245,7 +240,7 @@ class EventPublisher:
         task_id: str,
         workflow_id: str | None = None,
         payload: dict[str, Any] | None = None,
-        **kwargs
+        **kwargs,
     ) -> str:
         """Publish a task event (convenience method)."""
         return await self.publish(
@@ -254,7 +249,7 @@ class EventPublisher:
             task_id=task_id,
             workflow_id=workflow_id,
             payload=payload or {},
-            **kwargs
+            **kwargs,
         )
 
     async def publish_canonical_event(
@@ -263,7 +258,7 @@ class EventPublisher:
         action: str,
         version: str | None = "v1",
         payload: dict[str, Any] | None = None,
-        **kwargs
+        **kwargs,
     ) -> str:
         """Publish an event using the canonical NATS subject naming convention.
 
@@ -288,13 +283,14 @@ class EventPublisher:
             )
             # Publishes to subject: events.workflow.executed.v1
         """
-        subject = f"events.{entity}.{action}.{version}" if version else f"events.{entity}.{action}"
+        subject = (
+            f"events.{entity}.{action}.{version}"
+            if version
+            else f"events.{entity}.{action}"
+        )
         event_type = f"{entity}.{action}.{version}" if version else f"{entity}.{action}"
         return await self.publish(
-            subject=subject,
-            event_type=event_type,
-            payload=payload or {},
-            **kwargs
+            subject=subject, event_type=event_type, payload=payload or {}, **kwargs
         )
 
     async def health_check(self) -> bool:

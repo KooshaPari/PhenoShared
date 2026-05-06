@@ -9,15 +9,13 @@ ADR-003 Phase 3: CIV-0100 event bridge.
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
-from typing import TYPE_CHECKING, Any, Callable, Generic, TypeVar
+from typing import TYPE_CHECKING, Any, Callable, TypeVar
 
 if TYPE_CHECKING:
     pass
 
 from venture.ledger.events import (
     EconomyTransferV1,
-    EntryDirection,
     MoneyLedgerEntryCreatedV1,
     MoneyLedgerEntryV1,
 )
@@ -128,7 +126,9 @@ class CIVBridgeListener:
             authorization_result=entry.authorization_result,
             total_joules=entry.total_joules(),
         )
-        self._bus.publish("venture.money.ledger_entry.created.v1", outbound.model_dump())
+        self._bus.publish(
+            "venture.money.ledger_entry.created.v1", outbound.model_dump()
+        )
 
     def stats(self) -> dict[str, int]:
         return {"consumed": self._consumed_count, "errors": self._error_count}
@@ -175,7 +175,9 @@ class VentureBridgeEmitter:
             authorization_result=entry.authorization_result,
             total_joules=entry.total_joules(),
         )
-        self._bus.publish("venture.money.ledger_entry.created.v1", outbound.model_dump())
+        self._bus.publish(
+            "venture.money.ledger_entry.created.v1", outbound.model_dump()
+        )
         self._emitted_count += 1
         logger.info(
             "Venture bridge emitted: money.ledger_entry.created.v1 [%s] total=%d",
@@ -191,6 +193,7 @@ class VentureBridgeEmitter:
 # ---------------------------------------------------------------------
 # Integration test harness
 # ---------------------------------------------------------------------
+
 
 def run_integration_test(
     ledger_service: Any,
@@ -235,10 +238,14 @@ def run_integration_test(
 
     # Verify listener consumed the event
     listener_stats = listener.stats()
-    assert listener_stats["consumed"] == 1, f"Expected 1 consumed event, got {listener_stats}"
+    assert listener_stats["consumed"] == 1, (
+        f"Expected 1 consumed event, got {listener_stats}"
+    )
 
     # Verify emitter produced an outbound event
-    assert len(outbound_events) == 1, f"Expected 1 outbound event, got {len(outbound_events)}"
+    assert len(outbound_events) == 1, (
+        f"Expected 1 outbound event, got {len(outbound_events)}"
+    )
     outbound = outbound_events[0]
     assert outbound["event_type"] == "money.ledger_entry.created.v1"
     assert outbound["ledger_entry_id"].startswith("ledger-")

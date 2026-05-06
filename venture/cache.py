@@ -3,14 +3,12 @@
 Redis caching utilities for performance optimization.
 """
 
-import asyncio
 import json
 import logging
 import os
-from contextlib import asynccontextmanager
 from datetime import timedelta
 from functools import wraps
-from typing import Any, Callable, ParamSpec, TypeVar
+from typing import Any, Awaitable, Callable, ParamSpec, TypeVar
 
 import redis.asyncio as redis
 
@@ -145,9 +143,7 @@ class RedisCache:
             ttl = ttl or self.default_ttl
             serialized = json.dumps(value)
             await self._client.setex(
-                self._make_key(key),
-                timedelta(seconds=ttl),
-                serialized
+                self._make_key(key), timedelta(seconds=ttl), serialized
             )
             return True
         except Exception as e:
@@ -222,6 +218,7 @@ class RedisCache:
             async def function(a, b):
                 ...
         """
+
         def decorator(func: Callable[P, Awaitable[T]]) -> Callable[P, Awaitable[T]]:
             @wraps(func)
             async def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:
@@ -246,6 +243,7 @@ class RedisCache:
                 return result
 
             return wrapper
+
         return decorator
 
     async def clear_pattern(self, pattern: str) -> int:
@@ -300,6 +298,7 @@ class RedisCache:
             Rate limit key
         """
         import time
+
         bucket = int(time.time() // window)
         return f"ratelimit:{identifier}:{window}:{bucket}"
 

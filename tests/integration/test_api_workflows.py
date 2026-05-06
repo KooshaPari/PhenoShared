@@ -102,7 +102,7 @@ class TestWorkflowLifecycle:
     def test_list_reflects_all_created_workflows(self, client, clear_workflows):
         """Test workflow list includes all created workflows."""
         created_ids = []
-        
+
         # Create workflows
         for i in range(5):
             resp = client.post(

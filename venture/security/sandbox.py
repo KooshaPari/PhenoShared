@@ -7,11 +7,8 @@ import asyncio
 import logging
 import os
 import platform
-import signal
 import subprocess
-import sys
 from dataclasses import dataclass
-from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -69,32 +66,53 @@ class SubprocessSandbox:
             # Block dangerous syscalls
             ALLOWED_SYSCALLS = {
                 # File operations
-                seccomp_os.SYS_read, seccomp_os.SYS_write,
-                seccomp_os.SYS_open, seccomp_os.SYS_close,
-                seccomp_os.SYS_stat, seccomp_os.SYS_fstat, seccomp_os.SYS_lstat,
-                seccomp_os.SYS_poll, seccomp_os.SYS_select,
+                seccomp_os.SYS_read,
+                seccomp_os.SYS_write,
+                seccomp_os.SYS_open,
+                seccomp_os.SYS_close,
+                seccomp_os.SYS_stat,
+                seccomp_os.SYS_fstat,
+                seccomp_os.SYS_lstat,
+                seccomp_os.SYS_poll,
+                seccomp_os.SYS_select,
                 # Process
-                seccomp_os.SYS_exit, seccomp_os.SYS_getpid, seccomp_os.SYS_getuid,
-                seccomp_os.SYS_geteuid, seccomp_os.SYS_getegid,
-                seccomp_os.SYS_clone, seccomp_os.SYS_wait4, seccomp_os.SYS_kill,
+                seccomp_os.SYS_exit,
+                seccomp_os.SYS_getpid,
+                seccomp_os.SYS_getuid,
+                seccomp_os.SYS_geteuid,
+                seccomp_os.SYS_getegid,
+                seccomp_os.SYS_clone,
+                seccomp_os.SYS_wait4,
+                seccomp_os.SYS_kill,
                 # Memory
-                seccomp_os.SYS_mmap, seccomp_os.SYS_mprotect, seccomp_os.SYS_munmap,
+                seccomp_os.SYS_mmap,
+                seccomp_os.SYS_mprotect,
+                seccomp_os.SYS_munmap,
                 # Threading
-                seccomp_os.SYS_nanosleep, seccomp_os.SYS_gettid,
+                seccomp_os.SYS_nanosleep,
+                seccomp_os.SYS_gettid,
             }
 
             if self.allow_network:
-                ALLOWED_SYSCALLS.update({
-                    seccomp_os.SYS_socket, seccomp_os.SYS_connect, seccomp_os.SYS_bind,
-                    seccomp_os.SYS_listen, seccomp_os.SYS_accept, seccomp_os.SYS_sendto,
-                    seccomp_os.SYS_recvfrom, seccomp_os.SYS_sendmsg, seccomp_os.SYS_recvmsg,
-                })
+                ALLOWED_SYSCALLS.update(
+                    {
+                        seccomp_os.SYS_socket,
+                        seccomp_os.SYS_connect,
+                        seccomp_os.SYS_bind,
+                        seccomp_os.SYS_listen,
+                        seccomp_os.SYS_accept,
+                        seccomp_os.SYS_sendto,
+                        seccomp_os.SYS_recvfrom,
+                        seccomp_os.SYS_sendmsg,
+                        seccomp_os.SYS_recvmsg,
+                    }
+                )
 
             # Set up filter using libseccomp
             import ctypes
+
             libseccomp = ctypes.CDLL("libseccomp.so.2")
             SCMP_ACT_KILL = 2
-            SCMP_ARCH_X86_64 = 0xC000003E
 
             # Create filter context
             ctx = libseccomp.seccomp_init(SCMP_ACT_KILL)
@@ -123,6 +141,7 @@ class SubprocessSandbox:
             SandboxResult with execution details.
         """
         import time
+
         start_time = time.monotonic()
 
         # Merge environment
@@ -149,10 +168,9 @@ class SubprocessSandbox:
             try:
                 stdout_data, stderr_data = await asyncio.wait_for(
                     asyncio.get_event_loop().run_in_executor(
-                        None,
-                        lambda: process.communicate(input=stdin_data)
+                        None, lambda: process.communicate(input=stdin_data)
                     ),
-                    timeout=self.timeout
+                    timeout=self.timeout,
                 )
                 timed_out = False
             except asyncio.TimeoutError:
@@ -202,6 +220,7 @@ class SubprocessSandbox:
             SandboxResult with execution details.
         """
         import time
+
         start_time = time.monotonic()
 
         # Merge environment
@@ -225,8 +244,7 @@ class SubprocessSandbox:
 
             try:
                 stdout_data, stderr_data = process.communicate(
-                    input=stdin_data,
-                    timeout=self.timeout
+                    input=stdin_data, timeout=self.timeout
                 )
                 timed_out = False
             except subprocess.TimeoutExpired:

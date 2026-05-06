@@ -26,6 +26,7 @@ class ValidationError(Exception):
 # Field validators
 # -----------------------------------------------------------------------
 
+
 def _validate_type(value: Any, expected_type: type, field_name: str) -> None:
     """Validate that a value is of the expected type."""
     if not isinstance(value, expected_type):
@@ -56,9 +57,13 @@ def _validate_length(
 ) -> None:
     """Validate string length."""
     if min_len is not None and len(value) < min_len:
-        raise ValidationError(field_name, f"Length {len(value)} is below minimum {min_len}")
+        raise ValidationError(
+            field_name, f"Length {len(value)} is below minimum {min_len}"
+        )
     if max_len is not None and len(value) > max_len:
-        raise ValidationError(field_name, f"Length {len(value)} exceeds maximum {max_len}")
+        raise ValidationError(
+            field_name, f"Length {len(value)} exceeds maximum {max_len}"
+        )
 
 
 def _validate_pattern(value: str, pattern: str, field_name: str = "") -> None:
@@ -70,6 +75,7 @@ def _validate_pattern(value: str, pattern: str, field_name: str = "") -> None:
 # -----------------------------------------------------------------------
 # Workflow input validation (FR-SEC-003)
 # -----------------------------------------------------------------------
+
 
 def validate_workflow_input(
     objective: str | None = None,
@@ -92,10 +98,19 @@ def validate_workflow_input(
 
     if budget_cents is not None:
         _validate_type(budget_cents, int, "budget_cents")
-        _validate_range(budget_cents, min_val=0, max_val=10_000_000_000, field_name="budget_cents")
+        _validate_range(
+            budget_cents, min_val=0, max_val=10_000_000_000, field_name="budget_cents"
+        )
 
     if status is not None:
-        valid_statuses = {"PENDING", "RUNNING", "SUSPENDED", "COMPLETED", "FAILED", "CANCELLED"}
+        valid_statuses = {
+            "PENDING",
+            "RUNNING",
+            "SUSPENDED",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED",
+        }
         if status not in valid_statuses:
             errors.append(f"status must be one of: {valid_statuses}")
 
@@ -132,6 +147,7 @@ def validate_policy_input(
 # -----------------------------------------------------------------------
 # Validation middleware (FR-SEC-003)
 # -----------------------------------------------------------------------
+
 
 class ValidationMiddleware(BaseHTTPMiddleware):
     """Middleware that validates common request patterns.

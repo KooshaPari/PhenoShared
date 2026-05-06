@@ -5,34 +5,38 @@ Full integration of all Phase 1-3 components.
 """
 
 import asyncio
-import logging
 import os
 import structlog
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
-from fastapi import Body, FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
-from fastapi.encoders import jsonable_encoder
+from fastapi import (
+    Body,
+    FastAPI,
+    HTTPException,
+    Request,
+    WebSocket,
+    WebSocketDisconnect,
+)
 from typing import Any
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import StreamingResponse
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
-from venture.auth import create_access_token, create_refresh_token, verify_refresh_token, revoke_token
+from venture.auth import create_access_token, verify_refresh_token, revoke_token
 from venture.cache import get_cache, close_cache
-from venture.database import init_database, close_database, get_db_config
+from venture.database import init_database, close_database
 from venture.eventbus.publisher import get_publisher, close_publisher
-from venture.lifecycle import GracefulShutdown, ShutdownManager
+from venture.lifecycle import ShutdownManager
 from venture.middleware.audit import AuditMiddleware, AuditEventType, audit_log
 from venture.middleware.rate_limit import limiter, RateLimits
-from venture.middleware.rbac import require_permission, Permission, Role, require_role
+from venture.middleware.rbac import require_permission, Permission
 from venture.observability.logging import setup_logging
 from venture.observability.metrics import MetricsMiddleware, metrics_endpoint
 from venture.observability.tracing import init_tracing
 from venture.api.health import router as health_router
-from venture.security.validation import validate_workflow_input, ValidationError
 
 logger = structlog.get_logger(__name__)
 
@@ -60,20 +64,20 @@ async def lifespan(app: FastAPI):
 
     # Initialize cache
     try:
-        cache = await get_cache()
+        await get_cache()
         logger.info("Cache initialized")
     except Exception as e:
         logger.warning("Cache initialization skipped", error=str(e))
 
     # Initialize event bus
     try:
-        publisher = await get_publisher()
+        await get_publisher()
         logger.info("Event bus initialized")
     except Exception as e:
         logger.warning("Event bus initialization skipped", error=str(e))
 
     # Set up graceful shutdown
-    shutdown_manager = ShutdownManager()
+    ShutdownManager()
 
     yield
 
@@ -158,7 +162,12 @@ async def create_workflow(request: Request, objective: str, budget_cents: int = 
     }
     workflows[workflow_id] = workflow
 
-    logger.info("Created workflow", workflow_id=workflow_id, objective=objective, budget_cents=budget_cents)
+    logger.info(
+        "Created workflow",
+        workflow_id=workflow_id,
+        objective=objective,
+        budget_cents=budget_cents,
+    )
 
     # Publish event to NATS
     try:
@@ -240,7 +249,7 @@ async def update_workflow(
         if status not in valid_statuses:
             raise HTTPException(
                 status_code=422,
-                detail=f"Invalid status. Must be one of: {valid_statuses}"
+                detail=f"Invalid status. Must be one of: {valid_statuses}",
             )
         wf["status"] = status
     wf["updated_at"] = datetime.now(timezone.utc).isoformat()
@@ -270,7 +279,7 @@ async def delete_workflow(request: Request, workflow_id: str):
     if workflow_id not in workflows:
         raise HTTPException(status_code=404, detail="Workflow not found")
 
-    deleted = workflows.pop(workflow_id)
+    workflows.pop(workflow_id)
 
     logger.info("Deleted workflow", workflow_id=workflow_id)
 
@@ -292,7 +301,9 @@ async def delete_workflow(request: Request, workflow_id: str):
 @limiter.limit(RateLimits.WRITE)
 @audit_log(AuditEventType.WORKFLOW_EXECUTE)
 @require_permission(Permission.WORKFLOW_EXECUTE)
-async def execute_workflow(request: Request, workflow_id: str, workflow_type: str = "default"):
+async def execute_workflow(
+    request: Request, workflow_id: str, workflow_type: str = "default"
+):
     """Trigger workflow execution."""
     if workflow_id not in workflows:
         raise HTTPException(status_code=404, detail="Workflow not found")
@@ -300,15 +311,16 @@ async def execute_workflow(request: Request, workflow_id: str, workflow_type: st
     wf = workflows[workflow_id]
     if wf["status"] not in {"PENDING", "SUSPENDED"}:
         raise HTTPException(
-            status_code=409,
-            detail=f"Cannot execute workflow in status {wf['status']}"
+            status_code=409, detail=f"Cannot execute workflow in status {wf['status']}"
         )
 
     wf["status"] = "RUNNING"
     wf["updated_at"] = datetime.now(timezone.utc).isoformat()
     wf["workflow_type"] = workflow_type
 
-    logger.info("Executing workflow", workflow_id=workflow_id, workflow_type=workflow_type)
+    logger.info(
+        "Executing workflow", workflow_id=workflow_id, workflow_type=workflow_type
+    )
 
     # Publish event
     try:
@@ -339,8 +351,7 @@ async def pause_workflow(request: Request, workflow_id: str):
     wf = workflows[workflow_id]
     if wf["status"] != "RUNNING":
         raise HTTPException(
-            status_code=409,
-            detail=f"Cannot pause workflow in status {wf['status']}"
+            status_code=409, detail=f"Cannot pause workflow in status {wf['status']}"
         )
 
     wf["status"] = "SUSPENDED"
@@ -376,8 +387,7 @@ async def resume_workflow(request: Request, workflow_id: str):
     wf = workflows[workflow_id]
     if wf["status"] != "SUSPENDED":
         raise HTTPException(
-            status_code=409,
-            detail=f"Cannot resume workflow in status {wf['status']}"
+            status_code=409, detail=f"Cannot resume workflow in status {wf['status']}"
         )
 
     wf["status"] = "RUNNING"
@@ -410,6 +420,7 @@ async def workflow_sse(request: Request, workflow_id: str):
     - complete: Workflow completed
     - error: Error occurred
     """
+
     async def event_generator():
         # Send initial state
         if workflow_id in workflows:
@@ -418,7 +429,7 @@ async def workflow_sse(request: Request, workflow_id: str):
         while True:
             await asyncio.sleep(2)
             if workflow_id not in workflows:
-                yield f"event: error\ndata: Workflow not found\n\n"
+                yield "event: error\ndata: Workflow not found\n\n"
                 break
 
             wf = workflows[workflow_id]
@@ -449,10 +460,12 @@ async def refresh_token(request: Request, refresh_token: str):
         raise HTTPException(status_code=401, detail="Invalid or expired refresh token")
 
     # Create new access token
-    new_access_token = create_access_token({
-        "sub": payload.get("sub", "unknown"),
-        "role": payload.get("role", "readonly"),
-    })
+    new_access_token = create_access_token(
+        {
+            "sub": payload.get("sub", "unknown"),
+            "role": payload.get("role", "readonly"),
+        }
+    )
 
     return {
         "access_token": new_access_token,
@@ -547,7 +560,7 @@ async def publish_policy(
     request: Request,
     version: str,
     rules: list[dict],
-    tool_allowlists: dict | None = None
+    tool_allowlists: dict | None = None,
 ):
     """Publish a new policy bundle."""
     policy_id = str(uuid.uuid4())
@@ -653,7 +666,9 @@ async def resume_session(request: Request, body: dict[str, Any] = Body(...)):
         "resumed_at": datetime.now(timezone.utc).isoformat(),
         "original_session_id": bundle.get("session_id"),
     }
-    logger.info("Resumed session bundle", bundle_ref=bundle_ref, new_session_id=new_session_id)
+    logger.info(
+        "Resumed session bundle", bundle_ref=bundle_ref, new_session_id=new_session_id
+    )
     return result
 
 
@@ -709,7 +724,9 @@ async def ledger_verify(request: Request, body: dict[str, Any] = Body(...)):
     from_entry: str | None = body.get("from_entry")
     to_entry: str | None = body.get("to_entry")
     if not from_entry or not to_entry:
-        raise HTTPException(status_code=422, detail="from_entry and to_entry are required")
+        raise HTTPException(
+            status_code=422, detail="from_entry and to_entry are required"
+        )
 
     # Placeholder — in production this delegates to LedgerService.verify_audit_chain()
     return {
@@ -729,4 +746,5 @@ async def prometheus_metrics(request: Request):
 
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run(app, host="0.0.0.0", port=8000)

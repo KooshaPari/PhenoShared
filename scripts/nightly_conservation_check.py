@@ -137,7 +137,9 @@ def _load_entries_from_file(path: Path) -> list[MoneyLedgerEntryV1]:
             ledger_entry_id=item["ledger_entry_id"],
             trace_id=item.get("trace_id", "unknown"),
             accounting_entries=accounting,
-            authorization_result=AuthorizationResult(item.get("authorization_result", "APPROVED")),
+            authorization_result=AuthorizationResult(
+                item.get("authorization_result", "APPROVED")
+            ),
             checksum=item.get("checksum"),
         )
         entries.append(entry)
@@ -178,11 +180,16 @@ def main() -> int:
     elif entries_json := os.environ.get("VENTURE_LEDGER_ENTRIES"):
         raw = json.loads(entries_json)
         entries = [
-            MoneyLedgerEntryV1.model_validate(e) for e in (raw.get("entries", raw) if isinstance(raw, dict) else raw)
+            MoneyLedgerEntryV1.model_validate(e)
+            for e in (raw.get("entries", raw) if isinstance(raw, dict) else raw)
         ]
-        logger.info("Loaded %d entries from VENTURE_LEDGER_ENTRIES env var", len(entries))
+        logger.info(
+            "Loaded %d entries from VENTURE_LEDGER_ENTRIES env var", len(entries)
+        )
     else:
-        logger.error("No entries source provided. Use --entries or VENTURE_LEDGER_ENTRIES.")
+        logger.error(
+            "No entries source provided. Use --entries or VENTURE_LEDGER_ENTRIES."
+        )
         return 1
 
     # Parse agent balances
@@ -192,7 +199,9 @@ def main() -> int:
         logger.error("Invalid --agents JSON: %s", exc)
         return 1
 
-    check_id = args.check_id or f"nightly-{datetime.now(timezone.utc).strftime('%Y%m%d')}"
+    check_id = (
+        args.check_id or f"nightly-{datetime.now(timezone.utc).strftime('%Y%m%d')}"
+    )
 
     logger.info("Starting nightly conservation check %s", check_id)
     check = run_nightly_conservation_check(

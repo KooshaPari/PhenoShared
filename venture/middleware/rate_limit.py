@@ -5,12 +5,10 @@ Implements FR-SEC-001: per-IP and per-user rate limits with configurable thresho
 """
 
 import os
-from functools import wraps
 from typing import Callable
 
-from fastapi import Request, Response
+from fastapi import Request
 from slowapi import Limiter
-from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
 

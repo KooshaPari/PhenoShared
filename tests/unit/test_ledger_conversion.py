@@ -72,7 +72,9 @@ class TestTieredRateConversion:
         So 100 joules -> 100/200 = $0.50.
         """
         configure_joule_rates(
-            category_multipliers={"api_calls": Decimal("2.0")}  # 2x base rate (200 J/cent)
+            category_multipliers={
+                "api_calls": Decimal("2.0")
+            }  # 2x base rate (200 J/cent)
         )
         # Base rate: 100 J/cent -> 100 J = $1.00
         # api_calls rate: 200 J/cent -> 100 J = $0.50

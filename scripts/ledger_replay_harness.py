@@ -16,9 +16,8 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import logging
 import sys
-import traceback
-from datetime import datetime, timezone
 from pathlib import Path
 
 _root = str(Path(__file__).parent.parent)
@@ -47,8 +46,6 @@ AccountingEntry = _events_mod.AccountingEntry
 AuthorizationResult = _events_mod.AuthorizationResult
 EntryDirection = _events_mod.EntryDirection
 MoneyLedgerEntryV1 = _events_mod.MoneyLedgerEntryV1
-
-import logging
 
 logging.basicConfig(
     level=logging.INFO,
@@ -90,7 +87,9 @@ def _load_entries(path: Path) -> list[MoneyLedgerEntryV1]:
             ledger_entry_id=item["ledger_entry_id"],
             trace_id=item.get("trace_id", "unknown"),
             accounting_entries=accounting,
-            authorization_result=AuthorizationResult(item.get("authorization_result", "APPROVED")),
+            authorization_result=AuthorizationResult(
+                item.get("authorization_result", "APPROVED")
+            ),
             checksum=item.get("checksum"),
         )
         entries.append(entry)
@@ -184,10 +183,10 @@ def main() -> int:
     all_valid = True
     failures = 0
 
-    print(f"\n{'='*70}")
+    print(f"\n{'=' * 70}")
     print(f"  Ledger Replay: {len(entries)} entries")
     print(f"  Initial reserve: {args.reserve} J  |  Agents: {agent_balances}")
-    print(f"{'='*70}")
+    print(f"{'=' * 70}")
 
     for replay_entry, valid, message in harness.replay_with_validation(
         initial_reserve=args.reserve,
@@ -199,14 +198,18 @@ def main() -> int:
             all_valid = False
             failures += 1
 
-    print(f"{'='*70}")
+    print(f"{'=' * 70}")
 
     if args.verify_only:
         if all_valid:
             logger.info("All %d entries passed validation.", len(entries))
             return 0
         else:
-            logger.error("Replay verification failed: %d/%d entries invalid.", failures, len(entries))
+            logger.error(
+                "Replay verification failed: %d/%d entries invalid.",
+                failures,
+                len(entries),
+            )
             return 1
 
     # Default: print summary

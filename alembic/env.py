@@ -23,6 +23,7 @@ if config.config_file_name is not None:
 # Set target metadata for autogenerate support
 target_metadata = Base.metadata
 
+
 # Get database URL from environment or config
 def get_database_url() -> str:
     """Get database URL from environment or config."""
@@ -36,8 +37,7 @@ def get_database_url() -> str:
 
     # Fall back to config file value (which can be overridden with -x)
     return config.get_main_option("sqlalchemy.url") or os.environ.get(
-        "DATABASE_URL",
-        "postgresql+asyncpg://venture:venture@localhost:5432/venture"
+        "DATABASE_URL", "postgresql+asyncpg://venture:venture@localhost:5432/venture"
     )
 
 

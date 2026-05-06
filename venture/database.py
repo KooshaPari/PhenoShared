@@ -8,6 +8,11 @@ import re
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.pool import AsyncAdaptedQueuePool
+
+from venture.ledger.schema import Base
+
 # Strict allowlist for tenant IDs — prevents SQL injection in SET LOCAL commands
 # that do not support parameterized queries.
 _TENANT_ID_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9_-]{0,63}$")
@@ -21,17 +26,11 @@ def _validate_tenant_id(tenant_id: str) -> None:
             "Must match ^[a-zA-Z][a-zA-Z0-9_-]{0,63}$"
         )
 
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-from sqlalchemy.pool import AsyncAdaptedQueuePool
-
-from venture.ledger.schema import Base
-
 
 def get_database_url() -> str:
     """Get database URL from environment variable."""
     return os.environ.get(
-        "DATABASE_URL",
-        "postgresql+asyncpg://venture:venture@localhost:5432/venture"
+        "DATABASE_URL", "postgresql+asyncpg://venture:venture@localhost:5432/venture"
     )
 
 
@@ -59,7 +58,9 @@ class DatabaseConfig:
         self.pool_size = pool_size or int(os.environ.get("DB_POOL_SIZE", "10"))
         self.max_overflow = max_overflow or int(os.environ.get("DB_MAX_OVERFLOW", "20"))
         self.pool_timeout = pool_timeout or int(os.environ.get("DB_POOL_TIMEOUT", "30"))
-        self.pool_recycle = pool_recycle or int(os.environ.get("DB_POOL_RECYCLE", "3600"))
+        self.pool_recycle = pool_recycle or int(
+            os.environ.get("DB_POOL_RECYCLE", "3600")
+        )
 
         # Create async engine with connection pooling
         self.engine = create_async_engine(
@@ -181,7 +182,9 @@ class DatabaseConfig:
             "checked_in": pool.checkedin(),
             "checked_out": pool.checkedout(),
             "overflow": pool.overflow(),
-            "invalid": pool.invalidatedcount() if hasattr(pool, 'invalidatedcount') else 0,
+            "invalid": pool.invalidatedcount()
+            if hasattr(pool, "invalidatedcount")
+            else 0,
         }
 
 

@@ -100,7 +100,7 @@ class TestEventEnvelopeV1:
                 "nested": {
                     "level": 3,
                     "data": [1, 2, 3],
-                }
+                },
             },
             "rules": [{"id": "rule1", "enabled": True}],
         }
@@ -160,7 +160,7 @@ class TestEventEnvelopeV1:
     def test_all_event_type_constants_are_strings(self):
         """Test that all EventTypes constants are strings."""
         for attr in dir(EventTypes):
-            if not attr.startswith('_'):
+            if not attr.startswith("_"):
                 value = getattr(EventTypes, attr)
                 assert isinstance(value, str)
 

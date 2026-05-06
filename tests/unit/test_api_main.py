@@ -499,8 +499,11 @@ class TestSSEndpoint:
         # SSE endpoint should return a streaming response (200 OK)
         # Use client.stream() to consume the SSE stream without hanging
         import httpx
+
         with httpx.Client(app=client.app, timeout=2.0) as streaming_client:
-            with streaming_client.stream("GET", f"/sse/workflows/{workflow_id}") as resp:
+            with streaming_client.stream(
+                "GET", f"/sse/workflows/{workflow_id}"
+            ) as resp:
                 assert resp.status_code == 200
                 assert resp.headers["content-type"].startswith("text/event-stream")
                 # Read first event (initial status)
@@ -516,6 +519,7 @@ class TestAuthRefreshEndpoint:
         """Test refreshing a valid token returns new access token."""
         # Create a refresh token
         from venture.auth import create_refresh_token
+
         refresh_token = create_refresh_token({"sub": "test-user", "role": "admin"})
 
         resp = client.post(
@@ -539,6 +543,7 @@ class TestAuthRefreshEndpoint:
     def test_logout_success(self, client):
         """Test logout with refresh token succeeds."""
         from venture.auth import create_refresh_token
+
         refresh_token = create_refresh_token({"sub": "test-user", "role": "admin"})
 
         resp = client.post(

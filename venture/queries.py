@@ -3,14 +3,12 @@
 Query utilities, helpers, and optimization patterns.
 """
 
-import asyncio
 import logging
 import time
 from contextlib import asynccontextmanager
-from functools import wraps
 from typing import Any, Callable, TypeVar
 
-from sqlalchemy import select, func, and_, or_, text
+from sqlalchemy import select, func, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from venture.cache import get_cache
@@ -35,13 +33,15 @@ class QueryMetrics:
         rows: int | None = None,
     ) -> None:
         """Record a query execution."""
-        self._queries.append({
-            "query": query,
-            "table": table,
-            "duration_ms": duration_ms,
-            "rows": rows,
-            "timestamp": time.time(),
-        })
+        self._queries.append(
+            {
+                "query": query,
+                "table": table,
+                "duration_ms": duration_ms,
+                "rows": rows,
+                "timestamp": time.time(),
+            }
+        )
 
         # Record metric
         record_db_query(
@@ -52,10 +52,7 @@ class QueryMetrics:
 
     def get_slow_queries(self, threshold_ms: float = 100) -> list[dict[str, Any]]:
         """Get queries that exceeded the threshold."""
-        return [
-            q for q in self._queries
-            if q["duration_ms"] > threshold_ms
-        ]
+        return [q for q in self._queries if q["duration_ms"] > threshold_ms]
 
     def get_stats(self) -> dict[str, Any]:
         """Get query statistics."""
@@ -131,9 +128,7 @@ async def batch_query(
     offset = 0
 
     while True:
-        batch = await session.execute(
-            query_func().offset(offset).limit(batch_size)
-        )
+        batch = await session.execute(query_func().offset(offset).limit(batch_size))
         items = batch.scalars().all()
         results.extend(items)
 
@@ -209,7 +204,7 @@ async def query_timer(table: str):
     start = time.perf_counter()
     rows = None
     try:
-        yield lambda r: setattr(locals(), 'rows', r)
+        yield lambda r: setattr(locals(), "rows", r)
     finally:
         duration_ms = (time.perf_counter() - start) * 1000
         query_metrics.record(
@@ -251,7 +246,7 @@ async def cached_query(
 
     # Extract results
     items = result.scalars().all()
-    data = [dict(row) if hasattr(row, '__dict__') else row for row in items]
+    data = [dict(row) if hasattr(row, "__dict__") else row for row in items]
 
     # Cache results
     await cache.set(cache_key, data, ttl)
@@ -280,15 +275,10 @@ async def upsert(
         The inserted or updated row
     """
     # Build WHERE clause for conflict detection
-    where_clause = and_(*[
-        getattr(table.c, col) == data[col]
-        for col in unique_columns
-    ])
+    where_clause = and_(*[getattr(table.c, col) == data[col] for col in unique_columns])
 
     # Check if exists
-    existing = await session.execute(
-        select(table).where(where_clause)
-    )
+    existing = await session.execute(select(table).where(where_clause))
     row = existing.scalar_one_or_none()
 
     if row:
@@ -327,7 +317,7 @@ async def bulk_upsert(
     processed = 0
 
     for i in range(0, len(items), batch_size):
-        batch = items[i:i + batch_size]
+        batch = items[i : i + batch_size]
 
         for item in batch:
             await upsert(session, table, item, unique_columns)

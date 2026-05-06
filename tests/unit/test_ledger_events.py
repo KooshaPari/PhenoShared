@@ -3,8 +3,6 @@
 ADR-003 Phase 1: schema alignment.
 """
 
-from datetime import datetime, timezone
-
 import pytest
 
 from venture.ledger.events import (
@@ -109,7 +107,9 @@ class TestMoneyLedgerEntryV1:
         invariant check fires first; if that passes, the debit/credit check runs.
         Both checks produce ValueError.
         """
-        with pytest.raises(ValueError, match="Conservation invariant|requires at least one DEBIT"):
+        with pytest.raises(
+            ValueError, match="Conservation invariant|requires at least one DEBIT"
+        ):
             MoneyLedgerEntryV1(
                 ledger_entry_id="ledger-2026-02-21T10:30:00Z-ABC123",
                 trace_id="trace-XYZ789",
@@ -130,7 +130,9 @@ class TestMoneyLedgerEntryV1:
 
     def test_missing_credit_raises(self):
         """Entry with no CREDIT leg raises ValidationError."""
-        with pytest.raises(ValueError, match="Conservation invariant|requires at least one CREDIT"):
+        with pytest.raises(
+            ValueError, match="Conservation invariant|requires at least one CREDIT"
+        ):
             MoneyLedgerEntryV1(
                 ledger_entry_id="ledger-2026-02-21T10:30:00Z-ABC123",
                 trace_id="trace-XYZ789",

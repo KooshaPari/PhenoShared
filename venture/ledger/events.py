@@ -7,17 +7,17 @@ ADR-003 Phase 1: defines Venture's aligned event shapes.
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from decimal import Decimal
 from enum import Enum
-from typing import Annotated, Any, Literal, Self
-from uuid import UUID, uuid4
+from typing import Annotated, Literal, Self
+from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 # ---------------------------------------------------------------------
 # Enums
 # ---------------------------------------------------------------------
+
 
 class EntryDirection(str, Enum):
     """Double-entry direction: DEBIT reduces account balance, CREDIT increases."""
@@ -50,6 +50,7 @@ class LedgerEntryCategory(str, Enum):
 # AccountingEntry: single debit or credit leg
 # ---------------------------------------------------------------------
 
+
 class AccountingEntry(BaseModel):
     """Single debit or credit leg of a double-entry ledger transaction.
 
@@ -75,7 +76,9 @@ class AccountingEntry(BaseModel):
         max_length=200,
     )
     direction: EntryDirection = Field(..., description="DEBIT or CREDIT.")
-    amount_joules: Annotated[int, Field(gt=0, description="Positive integer joules for this leg.")] = Field(
+    amount_joules: Annotated[
+        int, Field(gt=0, description="Positive integer joules for this leg.")
+    ] = Field(
         ...,
         ge=1,
         description="Amount in joules. Must be positive; sign is determined by direction.",
@@ -92,12 +95,17 @@ class AccountingEntry(BaseModel):
 
     def amount_signed(self) -> int:
         """Return signed amount: positive for CREDIT, negative for DEBIT."""
-        return self.amount_joules if self.direction == EntryDirection.CREDIT else -self.amount_joules
+        return (
+            self.amount_joules
+            if self.direction == EntryDirection.CREDIT
+            else -self.amount_joules
+        )
 
 
 # ---------------------------------------------------------------------
 # MoneyLedgerEntryV1: full double-entry ledger entry
 # ---------------------------------------------------------------------
+
 
 class MoneyLedgerEntryV1(BaseModel):
     """Double-entry ledger entry aligned with CIV-0100 economy.transfer.v1.
@@ -169,7 +177,11 @@ class MoneyLedgerEntryV1(BaseModel):
     # Double-entry legs: exactly 2 (one debit, one credit)
     accounting_entries: Annotated[
         list[AccountingEntry],
-        Field(min_length=2, max_length=2, description="Exactly 2 legs: one DEBIT, one CREDIT."),
+        Field(
+            min_length=2,
+            max_length=2,
+            description="Exactly 2 legs: one DEBIT, one CREDIT.",
+        ),
     ] = Field(..., description="The two accounting legs.")
 
     policy_bundle_id: str | None = Field(
@@ -241,6 +253,7 @@ class MoneyLedgerEntryV1(BaseModel):
 # CIV-0100 bridge event shapes
 # ---------------------------------------------------------------------
 
+
 class EconomyTransferV1(BaseModel):
     """CIV-0100 economy.transfer.v1 event shape.
 
@@ -256,7 +269,9 @@ class EconomyTransferV1(BaseModel):
     from_account: str = Field(..., description="Source account path in CIV ledger.")
     to_account: str = Field(..., description="Destination account path in CIV ledger.")
     amount_joules: int = Field(..., ge=1, description="Transfer amount in joules.")
-    transfer_reason: str | None = Field(default=None, description="Reason for transfer.")
+    transfer_reason: str | None = Field(
+        default=None, description="Reason for transfer."
+    )
 
 
 class MoneyLedgerEntryCreatedV1(BaseModel):
@@ -267,29 +282,44 @@ class MoneyLedgerEntryCreatedV1(BaseModel):
     """
 
     event_id: str = Field(default_factory=lambda: str(uuid4()))
-    event_type: Literal["money.ledger_entry.created.v1"] = Field(default="money.ledger_entry.created.v1", description="Event type.")
+    event_type: Literal["money.ledger_entry.created.v1"] = Field(
+        default="money.ledger_entry.created.v1", description="Event type."
+    )
     trace_id: str = Field(..., description="Distributed trace ID.")
     ledger_entry_id: str = Field(..., description="The created ledger entry ID.")
-    checksum: str | None = Field(default=None, description="BLAKE3 checksum for tamper evidence.")
+    checksum: str | None = Field(
+        default=None, description="BLAKE3 checksum for tamper evidence."
+    )
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-    authorization_result: AuthorizationResult = Field(..., description="Policy decision.")
-    total_joules: int = Field(..., ge=0, description="Total absolute joules transacted.")
+    authorization_result: AuthorizationResult = Field(
+        ..., description="Policy decision."
+    )
+    total_joules: int = Field(
+        ..., ge=0, description="Total absolute joules transacted."
+    )
 
 
 # ---------------------------------------------------------------------
 # Policy evaluation result
 # ---------------------------------------------------------------------
 
+
 class PolicyEvaluationResult(BaseModel):
     """Result of market-clearing / conservation policy evaluation."""
 
     decision: AuthorizationResult = Field(..., description="Policy decision.")
     reason_code: str = Field(..., description="Machine-readable reason.")
-    max_allowed_joules: int = Field(..., ge=0, description="Maximum joules allowed by policy.")
+    max_allowed_joules: int = Field(
+        ..., ge=0, description="Maximum joules allowed by policy."
+    )
     requested_joules: int = Field(..., ge=0, description="Joules requested.")
     approved_joules: int = Field(..., ge=0, description="Joules actually approved.")
-    reserve_joules_remaining: int = Field(..., ge=0, description="Reserve after this transaction.")
-    policy_bundle_id: str | None = Field(default=None, description="Policy bundle used.")
+    reserve_joules_remaining: int = Field(
+        ..., ge=0, description="Reserve after this transaction."
+    )
+    policy_bundle_id: str | None = Field(
+        default=None, description="Policy bundle used."
+    )
     evaluated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 

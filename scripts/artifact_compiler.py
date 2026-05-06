@@ -24,11 +24,15 @@ def deterministic_ffmpeg_flags() -> list[str]:
         List of FFmpeg flags ensuring deterministic output.
     """
     return [
-        "--no-copy",        # Re-encode all streams
-        "--pix_fmt", "yuv420p",  # Standard pixel format for compatibility
-        "-r", "30",         # Standard frame rate
-        "-c:v", "libx264",  # H.264 codec
-        "-preset", "fast",  # Fast encoding preset
+        "--no-copy",  # Re-encode all streams
+        "--pix_fmt",
+        "yuv420p",  # Standard pixel format for compatibility
+        "-r",
+        "30",  # Standard frame rate
+        "-c:v",
+        "libx264",  # H.264 codec
+        "-preset",
+        "fast",  # Fast encoding preset
     ]
 
 
@@ -108,7 +112,8 @@ def compile_artifact(
     cmd = [
         "ffmpeg",
         "-y",  # Overwrite output
-        "-i", str(input_path),
+        "-i",
+        str(input_path),
     ]
 
     # Add deterministic flags
@@ -184,7 +189,7 @@ if __name__ == "__main__":
 
     if success:
         snapshot = snapshot_artifact(output_file)
-        print(f"\nArtifact compiled successfully:")
+        print("\nArtifact compiled successfully:")
         print(f"  Path: {snapshot['path']}")
         print(f"  Size: {snapshot['size_bytes']:,} bytes")
         print(f"  MD5:  {snapshot['md5']}")

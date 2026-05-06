@@ -103,9 +103,7 @@ class WorkflowStateMachine:
     """
 
     @staticmethod
-    def is_valid_transition(
-        from_state: WorkflowState, to_state: WorkflowState
-    ) -> bool:
+    def is_valid_transition(from_state: WorkflowState, to_state: WorkflowState) -> bool:
         """Check if a state transition is valid."""
         if from_state not in STATE_TRANSITIONS:
             return False
@@ -127,9 +125,7 @@ class WorkflowStateMachine:
         }
 
     @staticmethod
-    def transition(
-        from_state: WorkflowState, to_state: WorkflowState
-    ) -> WorkflowState:
+    def transition(from_state: WorkflowState, to_state: WorkflowState) -> WorkflowState:
         """Execute a state transition.
 
         Args:

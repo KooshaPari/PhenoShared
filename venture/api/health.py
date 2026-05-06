@@ -43,6 +43,7 @@ class HealthStatus:
 async def check_database() -> ComponentHealth:
     """Check database connectivity."""
     import time
+
     start = time.perf_counter()
 
     try:
@@ -70,6 +71,7 @@ async def check_database() -> ComponentHealth:
 async def check_nats() -> ComponentHealth:
     """Check NATS connectivity."""
     import time
+
     start = time.perf_counter()
 
     try:
@@ -96,6 +98,7 @@ async def check_nats() -> ComponentHealth:
 async def check_redis() -> ComponentHealth:
     """Check Redis connectivity."""
     import time
+
     try:
         import redis.asyncio as redis
     except ImportError:
@@ -109,6 +112,7 @@ async def check_redis() -> ComponentHealth:
 
     try:
         import os
+
         redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379")
         client = redis.from_url(redis_url)
         await client.ping()
@@ -171,6 +175,7 @@ async def readiness(request: Request):
 async def health_check(request: Request):
     """Full health check of all system components."""
     import time
+
     start = time.perf_counter()
 
     # Run all checks in parallel
@@ -228,7 +233,5 @@ async def health_details(request: Request):
 
     return {
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "components": {
-            c.name: c for c in checks
-        },
+        "components": {c.name: c for c in checks},
     }

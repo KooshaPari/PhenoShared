@@ -7,9 +7,13 @@ ADR-003 Phase 4:
 """
 
 import hashlib
-from datetime import datetime, timezone
 
-from venture.ledger.events import AccountingEntry, AuthorizationResult, EntryDirection, MoneyLedgerEntryV1
+from venture.ledger.events import (
+    AccountingEntry,
+    AuthorizationResult,
+    EntryDirection,
+    MoneyLedgerEntryV1,
+)
 from venture.ledger.audit import (
     ReplayHarness,
     cross_validate_civ_vs_venture,
@@ -68,10 +72,12 @@ class TestReplayHarness:
         harness.ingest(_sample_entry())
         harness.ingest(_sample_entry())
 
-        results = list(harness.replay_with_validation(
-            initial_reserve=1000,
-            initial_agent_balances={"agent-1": 200},
-        ))
+        results = list(
+            harness.replay_with_validation(
+                initial_reserve=1000,
+                initial_agent_balances={"agent-1": 200},
+            )
+        )
         assert len(results) == 2
         assert all(valid for _, valid, _ in results)
 
@@ -101,10 +107,12 @@ class TestReplayHarness:
         object.__setattr__(entry, "checksum", _compute_checksum(entry))
         harness.ingest(entry)
 
-        results = list(harness.replay_with_validation(
-            initial_reserve=1000,
-            initial_agent_balances={"agent-1": 0},
-        ))
+        results = list(
+            harness.replay_with_validation(
+                initial_reserve=1000,
+                initial_agent_balances={"agent-1": 0},
+            )
+        )
         assert len(results) == 1
         _, valid, message = results[0]
         assert valid is False
@@ -148,7 +156,9 @@ class TestNightlyCheck:
             ],
             authorization_result=AuthorizationResult.APPROVED,
         )
-        object.__setattr__(violation_entry, "checksum", _compute_checksum(violation_entry))
+        object.__setattr__(
+            violation_entry, "checksum", _compute_checksum(violation_entry)
+        )
 
         check = run_nightly_conservation_check(
             ledger_entries=[violation_entry],
@@ -179,7 +189,9 @@ class TestCrossValidation:
             },
         ]
 
-        ledger = LedgerService(reserve_balance_joules=10000, agent_balances={"agent-1": 200})
+        ledger = LedgerService(
+            reserve_balance_joules=10000, agent_balances={"agent-1": 200}
+        )
         # Create a debit from reserve entry manually by direct service transaction
         entry = ledger.create_double_entry_transaction(
             from_account="reserve/central",
@@ -203,7 +215,9 @@ class TestCrossValidation:
                 "amount_joules": 100,
             }
         ]
-        ledger = LedgerService(reserve_balance_joules=10000, agent_balances={"agent-1": 200})
+        ledger = LedgerService(
+            reserve_balance_joules=10000, agent_balances={"agent-1": 200}
+        )
         entry = ledger.create_double_entry_transaction(
             from_account="reserve/central",
             to_account="agent/agent-1/spend-account",

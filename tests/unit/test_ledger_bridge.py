@@ -129,11 +129,18 @@ class TestVentureBridgeEmitter:
         self.bus = InMemoryEventBus()
         self.emitter = VentureBridgeEmitter(event_bus=self.bus)
         self.received: list[dict] = []
-        self.bus.subscribe("venture.money.ledger_entry.created.v1", lambda d: self.received.append(d))
+        self.bus.subscribe(
+            "venture.money.ledger_entry.created.v1", lambda d: self.received.append(d)
+        )
 
     def test_emits_ledger_entry_created_event(self):
         """Emitter publishes money.ledger_entry.created.v1 on ledger entry creation."""
-        from venture.ledger.events import AccountingEntry, AuthorizationResult, EntryDirection, MoneyLedgerEntryV1
+        from venture.ledger.events import (
+            AccountingEntry,
+            AuthorizationResult,
+            EntryDirection,
+            MoneyLedgerEntryV1,
+        )
 
         entry = MoneyLedgerEntryV1(
             ledger_entry_id="ledger-2026-02-21T10:30:00Z-ABC123",
@@ -155,7 +162,9 @@ class TestVentureBridgeEmitter:
         self.emitter.emit_ledger_entry_created(entry, trace_id="trace-001")
         assert len(self.received) == 1
         assert self.received[0]["event_type"] == "money.ledger_entry.created.v1"
-        assert self.received[0]["ledger_entry_id"] == "ledger-2026-02-21T10:30:00Z-ABC123"
+        assert (
+            self.received[0]["ledger_entry_id"] == "ledger-2026-02-21T10:30:00Z-ABC123"
+        )
 
 
 class TestIntegrationTest:

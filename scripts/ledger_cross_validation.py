@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import logging
 import sys
 from pathlib import Path
 
@@ -44,8 +45,6 @@ AccountingEntry = _events_mod.AccountingEntry
 AuthorizationResult = _events_mod.AuthorizationResult
 EntryDirection = _events_mod.EntryDirection
 MoneyLedgerEntryV1 = _events_mod.MoneyLedgerEntryV1
-
-import logging
 
 logging.basicConfig(
     level=logging.INFO,
@@ -92,7 +91,9 @@ def _load_venture_entries(path: Path) -> list[MoneyLedgerEntryV1]:
             ledger_entry_id=item["ledger_entry_id"],
             trace_id=item.get("trace_id", "unknown"),
             accounting_entries=accounting,
-            authorization_result=AuthorizationResult(item.get("authorization_result", "APPROVED")),
+            authorization_result=AuthorizationResult(
+                item.get("authorization_result", "APPROVED")
+            ),
             checksum=item.get("checksum"),
         )
         entries.append(entry)
