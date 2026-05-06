@@ -615,6 +615,7 @@ async def delete_policy(request: Request, version: str):
 
 @app.post("/api/v1/sessions/{session_id}/suspend")
 @limiter.limit(RateLimits.WRITE)
+@require_permission(Permission.WORKFLOW_EXECUTE)
 async def suspend_session(request: Request, session_id: str):
     """Suspend a session, producing a bundle for later resumption.
 
@@ -640,6 +641,7 @@ async def suspend_session(request: Request, session_id: str):
 
 @app.post("/api/v1/sessions/resume")
 @limiter.limit(RateLimits.WRITE)
+@require_permission(Permission.WORKFLOW_EXECUTE)
 async def resume_session(request: Request, body: dict[str, Any] = Body(...)):
     """Resume a session from a previously created bundle.
 
@@ -679,6 +681,7 @@ async def resume_session(request: Request, body: dict[str, Any] = Body(...)):
 
 @app.get("/api/v1/governance/ledger")
 @limiter.limit(RateLimits.READ)
+@require_permission(Permission.WORKFLOW_READ)
 async def ledger_query(
     request: Request,
     from_entry: str | None = None,
@@ -710,6 +713,7 @@ async def ledger_query(
 
 @app.post("/api/v1/governance/ledger/verify")
 @limiter.limit(RateLimits.READ)
+@require_permission(Permission.WORKFLOW_READ)
 async def ledger_verify(request: Request, body: dict[str, Any] = Body(...)):
     """Verify hash-chain integrity of ledger entries between two IDs.
 
