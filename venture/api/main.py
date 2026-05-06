@@ -707,7 +707,7 @@ async def ledger_query(
 
 @app.post("/api/v1/governance/ledger/verify")
 @limiter.limit(RateLimits.READ)
-async def ledger_verify(body: dict[str, Any] = Body(...)):
+async def ledger_verify(request: Request, body: dict[str, Any] = Body(...)):
     """Verify hash-chain integrity of ledger entries between two IDs.
 
     Args:

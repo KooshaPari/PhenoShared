@@ -1,8 +1,12 @@
 """Venture Platform - Observability Package.
 
-Metrics, tracing, and health monitoring.
+Metrics, tracing, structured logging, and health monitoring.
 """
 
+from venture.observability.logging import (
+    setup_logging,
+    get_logger,
+)
 from venture.observability.metrics import (
     MetricsMiddleware,
     metrics_endpoint,
@@ -27,6 +31,9 @@ from venture.observability.tracing import (
 )
 
 __all__ = [
+    # Logging
+    "setup_logging",
+    "get_logger",
     # Metrics
     "MetricsMiddleware",
     "metrics_endpoint",
