@@ -324,6 +324,80 @@ async def execute_workflow(request: Request, workflow_id: str, workflow_type: st
     return {"status": "RUNNING", "workflow_id": workflow_id}
 
 
+@app.post("/workflows/{workflow_id}/pause")
+@limiter.limit(RateLimits.WRITE)
+@audit_log(AuditEventType.WORKFLOW_PAUSE)
+@require_permission(Permission.WORKFLOW_EXECUTE)
+async def pause_workflow(request: Request, workflow_id: str):
+    """Pause a running workflow (FR-API-003).
+
+    Suspends execution mid-flight, preserving state for later resumption.
+    """
+    if workflow_id not in workflows:
+        raise HTTPException(status_code=404, detail="Workflow not found")
+
+    wf = workflows[workflow_id]
+    if wf["status"] != "RUNNING":
+        raise HTTPException(
+            status_code=409,
+            detail=f"Cannot pause workflow in status {wf['status']}"
+        )
+
+    wf["status"] = "SUSPENDED"
+    wf["updated_at"] = datetime.now(timezone.utc).isoformat()
+
+    logger.info(f"Paused workflow {workflow_id}")
+
+    try:
+        publisher = await get_publisher()
+        await publisher.publish_workflow_event(
+            event_type="paused",
+            workflow_id=workflow_id,
+            payload=wf,
+        )
+    except Exception as e:
+        logger.warning(f"Failed to publish workflow event: {e}")
+
+    return {"status": "SUSPENDED", "workflow_id": workflow_id}
+
+
+@app.post("/workflows/{workflow_id}/resume")
+@limiter.limit(RateLimits.WRITE)
+@audit_log(AuditEventType.WORKFLOW_RESUME)
+@require_permission(Permission.WORKFLOW_EXECUTE)
+async def resume_workflow(request: Request, workflow_id: str):
+    """Resume a paused/suspended workflow (FR-API-003).
+
+    Re-activates a previously paused workflow.
+    """
+    if workflow_id not in workflows:
+        raise HTTPException(status_code=404, detail="Workflow not found")
+
+    wf = workflows[workflow_id]
+    if wf["status"] != "SUSPENDED":
+        raise HTTPException(
+            status_code=409,
+            detail=f"Cannot resume workflow in status {wf['status']}"
+        )
+
+    wf["status"] = "RUNNING"
+    wf["updated_at"] = datetime.now(timezone.utc).isoformat()
+
+    logger.info(f"Resumed workflow {workflow_id}")
+
+    try:
+        publisher = await get_publisher()
+        await publisher.publish_workflow_event(
+            event_type="resumed",
+            workflow_id=workflow_id,
+            payload=wf,
+        )
+    except Exception as e:
+        logger.warning(f"Failed to publish workflow event: {e}")
+
+    return {"status": "RUNNING", "workflow_id": workflow_id}
+
+
 @app.get("/sse/workflows/{workflow_id}")
 @limiter.limit(RateLimits.READ)
 @require_permission(Permission.WORKFLOW_READ)
@@ -496,9 +570,29 @@ async def publish_policy(
 @audit_log(AuditEventType.POLICY_READ)
 @require_permission(Permission.POLICY_READ)
 async def list_policies(request: Request):
-    """List all policy bundles."""
+    """List all policy bundles (FR-API-005)."""
     # Placeholder - would query database
     return {"policies": []}
+
+
+@app.get("/policies/{version}")
+@limiter.limit(RateLimits.READ)
+@audit_log(AuditEventType.POLICY_READ)
+@require_permission(Permission.POLICY_READ)
+async def get_policy(request: Request, version: str):
+    """Get a specific policy bundle by version (FR-API-005)."""
+    # Placeholder - would query database
+    raise HTTPException(status_code=404, detail=f"Policy version '{version}' not found")
+
+
+@app.delete("/policies/{version}")
+@limiter.limit(RateLimits.WRITE)
+@audit_log(AuditEventType.POLICY_DELETE)
+@require_permission(Permission.POLICY_DELETE)
+async def delete_policy(request: Request, version: str):
+    """Delete a specific policy bundle by version (FR-API-005)."""
+    # Placeholder - would query database
+    raise HTTPException(status_code=404, detail=f"Policy version '{version}' not found")
 
 
 # Metrics endpoint

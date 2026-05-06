@@ -34,11 +34,14 @@ class AuditEventType(str):
     WORKFLOW_DELETE = "workflow.delete"
     WORKFLOW_EXECUTE = "workflow.execute"
     WORKFLOW_CANCEL = "workflow.cancel"
+    WORKFLOW_PAUSE = "workflow.pause"
+    WORKFLOW_RESUME = "workflow.resume"
 
     # Policy events
     POLICY_CREATE = "policy.create"
     POLICY_PUBLISH = "policy.publish"
     POLICY_READ = "policy.read"
+    POLICY_DELETE = "policy.delete"
 
     # Control events
     CONTROL_FREEZE = "control.freeze"

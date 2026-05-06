@@ -65,11 +65,18 @@ def verify_token(credentials: HTTPAuthorizationCredentials) -> dict[str, Any]:
 
 
 def verify_refresh_token(token: str) -> dict[str, Any] | None:
-    """Verify a refresh token and return its payload, or None if invalid."""
+    """Verify a refresh token and return its payload, or None if invalid.
+
+    Checks both JWT validity and revocation deny-list per FR-AUTH-003.
+    """
     try:
         payload = jwt.decode(token, REFRESH_SECRET_KEY, algorithms=[ALGORITHM])
         if payload.get("type") != "refresh":
             return None
+        # Check revocation deny-list (FR-AUTH-003)
+        with _revoked_lock:
+            if token in _revoked_tokens:
+                return None
         return payload
     except JWTError:
         return None
