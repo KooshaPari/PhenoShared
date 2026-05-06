@@ -9,11 +9,33 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Coroutine
 
+from dataclasses import dataclass
+
+from dataclasses import dataclass
+
 from venture.workflows.state_machine import (
     InvalidStateTransition,
     WorkflowState,
     WorkflowStateMachine,
 )
+
+
+@dataclass
+class WorkflowDefinition:
+    """A workflow definition with metadata and steps."""
+
+    workflow_id: str
+    steps: list[dict] = field(default_factory=list)
+
+
+
+@dataclass
+class WorkflowDefinition:
+    """A workflow definition with metadata and steps."""
+
+    workflow_id: str
+    steps: list[dict] = field(default_factory=list)
+
 
 logger = logging.getLogger(__name__)
 
@@ -371,19 +393,15 @@ class WorkflowExecutor:
         """Get all currently running workflows."""
         return list(self._running.values())
 
-    async def _default_workflow(self, ctx: WorkflowContext) -> dict:
-        """Default workflow implementation (placeholder).
+    async def _default_workflow(self, ctx: WorkflowContext) -> WorkflowDefinition:
+        """Default workflow implementation.
 
         Override by registering your own workflow function.
         """
         logger.info(f"Executing default workflow: {ctx.workflow_id}")
         # Simulate work
         await asyncio.sleep(0.1)
-        return {
-            "workflow_id": ctx.workflow_id,
-            "status": "completed",
-            "message": "Default workflow executed successfully",
-        }
+        return WorkflowDefinition(workflow_id="default", steps=[])
 
 
 # Global executor instance
