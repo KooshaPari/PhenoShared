@@ -34,30 +34,37 @@ def clear_state():
 
 
 class TestHealthEndpoint:
-    """Test suite for health check endpoint."""
+    """Test suite for health check endpoints."""
 
-    def test_health_check_returns_ok(self, client):
-        """Test health check returns OK status."""
-        response = client.get("/health")
+    def test_liveness_returns_alive(self, client):
+        """Test liveness endpoint returns alive status."""
+        response = client.get("/health/live")
         assert response.status_code == 200
-        assert response.json()["status"] == "OK"
+        assert response.json()["status"] == "alive"
+        assert "timestamp" in response.json()
 
-    def test_health_check_includes_service_name(self, client):
-        """Test health check includes service name."""
-        response = client.get("/health")
-        assert response.json()["service"] == "control-plane-api"
-
-    def test_health_check_includes_version(self, client):
-        """Test health check includes version."""
-        response = client.get("/health")
-        assert response.json()["version"] == "0.1.0"
-
-    def test_health_check_includes_timestamp(self, client):
-        """Test health check includes ISO timestamp."""
-        response = client.get("/health")
+    def test_liveness_includes_timestamp(self, client):
+        """Test liveness endpoint includes ISO timestamp."""
+        response = client.get("/health/live")
         ts = response.json()["timestamp"]
         # Should be parseable as ISO format
         datetime.fromisoformat(ts)
+
+    def test_readiness_returns_status(self, client):
+        """Test readiness endpoint returns status."""
+        response = client.get("/health/ready")
+        assert response.status_code == 200
+        assert "status" in response.json()
+        assert "timestamp" in response.json()
+
+    def test_full_health_check_returns_components(self, client):
+        """Test full health check returns component status."""
+        response = client.get("/health")
+        assert response.status_code == 200
+        data = response.json()
+        assert data["status"] in ["healthy", "degraded", "unhealthy"]
+        assert "components" in data
+        assert "timestamp" in data
 
 
 class TestRootEndpoint:

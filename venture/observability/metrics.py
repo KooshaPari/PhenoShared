@@ -118,6 +118,38 @@ AUTH_FAILURE = Counter(
     ["reason"]
 )
 
+# =============================================================================
+# Phenotype-prefixed metrics (per observability spec)
+# =============================================================================
+
+# Agent session metrics
+PHENOTYPE_SESSION_CREATED = Counter(
+    "phenotype_session_created_total",
+    "Total sessions created",
+    ["agent_id", "model"]
+)
+
+PHENOTYPE_ACTIVE_SESSIONS = Gauge(
+    "phenotype_active_sessions",
+    "Currently active sessions",
+    ["agent_id"]
+)
+
+# Policy decision metrics
+PHENOTYPE_POLICY_DECISIONS = Counter(
+    "phenotype_policy_decisions_total",
+    "Total policy decisions",
+    ["policy_id", "decision"]
+)
+
+# Tool execution metrics
+PHENOTYPE_TOOL_EXECUTION_DURATION = Histogram(
+    "phenotype_tool_execution_duration_seconds",
+    "Tool execution duration in seconds",
+    ["tool_name"],
+    buckets=(0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 10.0)
+)
+
 
 def track_request_metrics(func: Callable) -> Callable:
     """Decorator to track request metrics."""
@@ -252,3 +284,37 @@ async def metrics_endpoint(request: Request) -> StarletteResponse:
         content=generate_latest(),
         media_type=CONTENT_TYPE_LATEST
     )
+
+
+# =============================================================================
+# Phenotype metric helper functions
+# =============================================================================
+
+def record_session_created(agent_id: str, model: str) -> None:
+    """Record a new session creation."""
+    PHENOTYPE_SESSION_CREATED.labels(agent_id=agent_id, model=model).inc()
+
+
+def set_active_sessions(agent_id: str, count: int) -> None:
+    """Set the number of active sessions for an agent."""
+    PHENOTYPE_ACTIVE_SESSIONS.labels(agent_id=agent_id).set(count)
+
+
+def increment_active_sessions(agent_id: str) -> None:
+    """Increment active sessions count for an agent."""
+    PHENOTYPE_ACTIVE_SESSIONS.labels(agent_id=agent_id).inc()
+
+
+def decrement_active_sessions(agent_id: str) -> None:
+    """Decrement active sessions count for an agent."""
+    PHENOTYPE_ACTIVE_SESSIONS.labels(agent_id=agent_id).dec()
+
+
+def record_policy_decision(policy_id: str, decision: str) -> None:
+    """Record a policy decision (allow/deny)."""
+    PHENOTYPE_POLICY_DECISIONS.labels(policy_id=policy_id, decision=decision).inc()
+
+
+def record_tool_execution(tool_name: str, duration_seconds: float) -> None:
+    """Record tool execution duration."""
+    PHENOTYPE_TOOL_EXECUTION_DURATION.labels(tool_name=tool_name).observe(duration_seconds)

@@ -126,18 +126,6 @@ active_connections: list[WebSocket] = []
 _session_bundles: dict[str, dict] = {}
 
 
-@app.get("/health")
-@app.get("/health/live")
-async def health_check(request: Request):
-    """System health check."""
-    return {
-        "status": "OK",
-        "service": "control-plane-api",
-        "version": "0.1.0",
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-    }
-
-
 @app.get("/")
 async def root():
     """API root."""

@@ -16,6 +16,13 @@ from venture.observability.metrics import (
     record_event_published,
     record_event_received,
     update_db_pool_status,
+    # Phenotype metrics helpers
+    record_session_created,
+    set_active_sessions,
+    increment_active_sessions,
+    decrement_active_sessions,
+    record_policy_decision,
+    record_tool_execution,
 )
 from venture.observability.tracing import (
     init_tracing,
@@ -43,6 +50,13 @@ __all__ = [
     "record_event_published",
     "record_event_received",
     "update_db_pool_status",
+    # Phenotype metrics helpers
+    "record_session_created",
+    "set_active_sessions",
+    "increment_active_sessions",
+    "decrement_active_sessions",
+    "record_policy_decision",
+    "record_tool_execution",
     # Tracing
     "init_tracing",
     "get_tracer",
