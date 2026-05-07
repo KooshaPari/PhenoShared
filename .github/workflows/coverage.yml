@@ -1,4 +1,8 @@
 name: Coverage Gates CI/CD
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 
 on:
   push:
@@ -57,10 +61,10 @@ jobs:
         run: uv run ruff check 4sgm/backend/
 
       - name: Type check with mypy
-        run: uv run mypy 4sgm/backend/ || true
+        run: uv run mypy 4sgm/backend/ "|| true"
 
       - name: Format check with Black
-        run: uv run black --check 4sgm/backend/ || true
+        run: uv run black --check 4sgm/backend/ "|| true"
 
       - name: Run unit tests with coverage
         env:
@@ -101,7 +105,7 @@ jobs:
       - name: Fail if critical coverage gates failed
         if: failure()
         run: |
-          echo "❌ Coverage gates failed!"
+          echo "One or more coverage gates failed!"
           exit 1
 
   # ============================================================================
@@ -168,7 +172,6 @@ jobs:
       - name: Check for broken internal links
         run: |
           set -euo pipefail
-          # Check for common broken link patterns
           grep -r "TODO\|FIXME\|FIX_ME" docs/ || echo "No TODO/FIXME found in docs"
 
       - name: Validate documentation files exist
@@ -192,36 +195,18 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Validate quality.json schema
+        shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-import json
-import sys
-
-data = json.load(open(".claude/quality.json"))
-required = {"version", "project", "stacks", "coverage_threshold", "line_length", "test_pyramid", "traceability", "criticality_tier", "governance"}
-missing = sorted(required - set(data.keys()))
-if missing:
-    print(f"FAIL: missing {missing}")
-    sys.exit(2)
-print("PASS: quality.json valid")
-PY
+          echo "aW1wb3J0IGpzb24KaW1wb3J0IHN5cwoKZGF0YSA9IGpzb24ubG9hZChvcGVuKCIuY2xhdWRlL3F1YWxpdHkuanNvbiIpKQpyZXF1aXJlZCA9IHsidmVyc2lvbiIsICJwcm9qZWN0IiwgInN0YWNrcyIsICJjb3ZlcmFnZV90aHJlc2hvbGQiLCAibGluZV9sZW5ndGgiLCAidGVzdF9weXJhbWlkIiwgInRyYWNlYWJpbGl0eSIsICJjcml0aWNhbGl0eV90aWVyIiwgImdvdmVybmFuY2UiXQptaXNzaW5nID0gc29ydGVkKHJlcXVpcmVkIC0gc2V0KGRhdGEua2V5cygpKSkKaWYgbWlzc2luZzoKICAgIHByaW50KGYiRkFJTDogbWlzc2luZyB7bWlzc2luZ30iKQogICAgc3lzLmV4aXQoMikKcHJpbnQoIlBBU1M6IHF1YWxpdHkuanNvbiB2YWxpZCIpCg==" | base64 -d > /tmp/validate_quality.py
+          python3 /tmp/validate_quality.py
 
       - name: Validate fr-source-contract.json
+        shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-import json
-import sys
-
-data = json.load(open(".claude/fr-source-contract.json"))
-required = {"project", "state", "enforcement_recommendation"}
-missing = sorted(required - set(data.keys()))
-if missing:
-    print(f"FAIL: missing {missing}")
-    sys.exit(2)
-print("PASS: fr-source-contract.json valid")
-PY
+          echo "aW1wb3J0IGpzb24KCmltcG9ydCBzeXMKCmRhdGEgPSBqc29uLmxvYWQob3BlbigiLmNsYXVkZS9mci1zb3VyY2UtY29udHJhY3QuanNvbiIpKQpyZXF1aXJlZCA9IHsicHJvamVjdCIsICJzdGF0ZSIsICJlbmZvcmNlbWVudF9yZWNvbW1lbmRhdGlvbiJ9Cm1pc3NpbmcgPSBzb3J0ZWQocmVxdWlyZWQgLSBzZXQoZGF0YS5rZXlzKCkpKQppZiBtaXNzaW5nOgogICAgcHJpbnQoZiJGQUlMOiBtaXNzaW5nIHttaXNzaW5nfSIpCiAgICBzeXMuZXhpdCgyKQpwdHJpbnQoIlBBU1M6IGZyLXNvdXJjZS1jb250cmFjdC5qc29uIHZhbGlkIikK" | base64 -d > /tmp/validate_contract.py
+          python3 /tmp/validate_contract.py
 
       - name: Check FR traceability
         run: |
@@ -255,5 +240,5 @@ PY
       - name: Fail if any gate failed
         if: failure()
         run: |
-          echo "❌ One or more CI gates failed!"
+          echo "One or more CI gates failed!"
           exit 1

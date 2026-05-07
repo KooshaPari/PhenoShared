@@ -1,4 +1,8 @@
 name: Stage Gates
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 
 on:
   pull_request:
@@ -201,8 +205,9 @@ jobs:
         run: |
           go test -coverprofile=coverage.out ./...
           COVERAGE=$(go tool cover -func=coverage.out | grep total | awk '{print int($3)}')
-          if [ "$COVERAGE" -lt "${{ steps.floor.outputs.floor }}" ]; then
-            echo "Coverage ${COVERAGE}% below floor ${{ steps.floor.outputs.floor }}%"
+          floor="${{ steps.floor.outputs.floor }}"
+          if [ "${COVERAGE}" -lt "${floor}" ]; then
+            echo "Coverage ${COVERAGE}% below floor ${floor}%"
             exit 1
           fi
       - name: Coverage (Python)
