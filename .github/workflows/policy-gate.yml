@@ -11,9 +11,11 @@ on:
 permissions:
   contents: read
   pull-requests: read
+  actions: read
 
 jobs:
   policy-gate:
+    timeout-minutes: 10
     name: policy-gate
     runs-on: ubuntu-latest
     steps:

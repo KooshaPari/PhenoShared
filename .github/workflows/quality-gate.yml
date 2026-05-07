@@ -5,13 +5,17 @@ concurrency:
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+  actions: read
 jobs:
   gate:
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v1
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5                                            # v4
+      - uses: oven-sh/setup-bun@f4d14e03ff726c06358e5557344e1da148b56cf7                                         # v1
       - run: |
           bun install
           bun run lint || true

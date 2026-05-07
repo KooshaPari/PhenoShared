@@ -13,7 +13,9 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   guard:
+    timeout-minutes: 20
     uses: KooshaPari/phenoShared/.github/workflows/security-guard-hook-audit.yml@main
