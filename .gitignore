@@ -1,0 +1,44 @@
+.DS_Store
+*.log
+.env
+.task/
+.uv-cache/
+node_modules/
+docs/node_modules/
+docs-dist/
+
+# generated/runtime
+coverage/
+.tmp/
+
+
+# Added by Spec Kitty CLI (auto-managed)
+.opencode/
+.windsurf/
+.qwen/
+.augment/
+.roo/
+.amazonq/
+.github/copilot/
+.kittify/.dashboard
+
+
+# AI tool artifacts
+.claude/
+.codex/
+.cursor/
+.gemini/
+.kittify/
+.kilocode/
+.github/prompts/
+.github/copilot-instructions.md
+.claudeignore
+.llmignore
+worktrees/
+
+# VitePress build artifacts (stray output at repo root)
+vp-icons.css
+assets/style.*.css
+
+# Package lockfiles (selective — only tools in use)
+bun.lock
