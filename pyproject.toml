@@ -1,6 +1,6 @@
 [project]
 name = "4sgm"
-version = "2.0.0"
+version = "0.1.0"
 description = "4SGM - LangGraph + MCP Server"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -19,8 +19,16 @@ dependencies = [
     "typer[all]>=0.12.0",
     "rich>=13.7.0",
     "python-dotenv>=1.0.0",
+    # Security: CVE-2026-40934, CVE-2026-40110, CVE-2026-35397, CVE-2025-61669 — jupyter-server path traversal, CORS bypass, cookie persistence, open redirect
+    "jupyter-server>=2.18.0",
+    # Security: CVE-2026-40171 — jupyterlab/notebook CommandLinker XSS token theft
+    # NOTE: jupyterlab>=4.5.8 not yet released on PyPI (latest stable: 4.5.7).
+    # Will auto-resolve when 4.5.8+ is published. Using --prerelease=allow in CI.
+    "jupyterlab>=4.5.8",
     # Security fixes
-    "python-multipart>=0.0.20",
+    "python-multipart>=0.0.26",
+    # Security: CVE-2026-42284, CVE-2026-42215 — gitpython command injection / unsafe option check
+    "gitpython>=3.1.47",
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "sqlalchemy>=2.0.0",
