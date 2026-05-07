@@ -38,17 +38,17 @@ jobs:
             exit 0
           fi
           python3 << 'PY'
-import json
-import sys
-path = ".claude/quality.json"
-data = json.load(open(path, encoding="utf-8"))
-required = {"criticality_tier", "language", "project_type"}
-missing = required - set(data.keys())
-if missing:
-    print(f"Missing required fields: {missing}")
-    sys.exit(1)
-print("Quality schema valid.")
-PY
+          import json
+          import sys
+          path = ".claude/quality.json"
+          data = json.load(open(path, encoding="utf-8"))
+          required = {"criticality_tier", "language", "project_type"}
+          missing = required - set(data.keys())
+          if missing:
+              print(f"Missing required fields: {missing}")
+              sys.exit(1)
+          print("Quality schema valid.")
+          PY
 
       - name: Validate FR source contract
         run: |
@@ -59,14 +59,14 @@ PY
             exit 2
           fi
           python3 << 'PY'
-import json
-import sys
-contract = json.load(open(".claude/fr-source-contract.json", encoding="utf-8"))
-if "functional_requirements" not in contract:
-    print("Missing functional_requirements key")
-    sys.exit(1)
-print("FR source contract valid.")
-PY
+          import json
+          import sys
+          contract = json.load(open(".claude/fr-source-contract.json", encoding="utf-8"))
+          if "functional_requirements" not in contract:
+              print("Missing functional_requirements key")
+              sys.exit(1)
+          print("FR source contract valid.")
+          PY
 
   fr-traceability:
     name: FR Test Traceability
@@ -100,15 +100,15 @@ PY
         run: |
           set -euo pipefail
           python3 << 'PY'
-import json
-import datetime
-report = {
-    "generated": datetime.datetime.utcnow().isoformat(),
-    "checks": ["fr_count", "test_count", "coverage_estimate"]
-}
-print("Traceability report generated.")
-print(json.dumps(report, indent=2))
-PY
+          import json
+          import datetime
+          report = {
+              "generated": datetime.datetime.utcnow().isoformat(),
+              "checks": ["fr_count", "test_count", "coverage_estimate"]
+          }
+          print("Traceability report generated.")
+          print(json.dumps(report, indent=2))
+          PY
 
   smart-contract:
     name: Smart Contract Governance
