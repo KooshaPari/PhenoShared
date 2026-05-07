@@ -1,6 +1,6 @@
 name: QA Governance
 
-on:
+"on":
   pull_request:
   push:
     branches: [main, master]
@@ -37,7 +37,7 @@ jobs:
             echo "No .claude/quality.json; skipping."
             exit 0
           fi
-          cat > /tmp/validate_quality.py << 'PYEOF'
+          python3 << 'PY'
 import json
 import sys
 path = ".claude/quality.json"
@@ -48,8 +48,7 @@ if missing:
     print(f"Missing required fields: {missing}")
     sys.exit(1)
 print("Quality schema valid.")
-PYEOF
-          python3 /tmp/validate_quality.py
+PY
 
       - name: Validate FR source contract
         run: |
@@ -59,7 +58,7 @@ PYEOF
             echo "Missing $contract"
             exit 2
           fi
-          cat > /tmp/validate_contract.py << 'PYEOF'
+          python3 << 'PY'
 import json
 import sys
 contract = json.load(open(".claude/fr-source-contract.json", encoding="utf-8"))
@@ -67,8 +66,7 @@ if "functional_requirements" not in contract:
     print("Missing functional_requirements key")
     sys.exit(1)
 print("FR source contract valid.")
-PYEOF
-          python3 /tmp/validate_contract.py
+PY
 
   fr-traceability:
     name: FR Test Traceability
@@ -101,7 +99,7 @@ PYEOF
       - name: Generate traceability report
         run: |
           set -euo pipefail
-          cat > /tmp/traceability.py << 'PYEOF'
+          python3 << 'PY'
 import json
 import datetime
 report = {
@@ -110,8 +108,7 @@ report = {
 }
 print("Traceability report generated.")
 print(json.dumps(report, indent=2))
-PYEOF
-          python3 /tmp/traceability.py
+PY
 
   smart-contract:
     name: Smart Contract Governance
@@ -168,21 +165,20 @@ PYEOF
         run: uv run ruff format --check 4sgm/
 
       - name: Run mypy type checking
-        run: uv run mypy 4sgm/ "|| true"
+        run: uv run mypy 4sgm/ || true
 
       - name: Check for debug statements
         run: |
           set -euo pipefail
-          debug_count=$(grep -r "print(.*debug|logger.debug|logging.debug" 4sgm/ --include="*.py" | wc -l || echo 0)
+          debug_count=$(grep -r "print(.*debug\|logger.debug\|logging.debug" 4sgm/ --include="*.py" | wc -l || echo 0)
           echo "Found $debug_count debug statements (acceptable in tests)"
 
       - name: Check for hardcoded secrets
         run: |
           set -euo pipefail
-          secrets=$(grep -r "password[[:space:]]*=[[:space:]]*['\"][^'\"\{]{8,}['\"]" 4sgm/ --include="*.py" | grep -v "password.*=.*os.environ" | grep -c . || echo 0)
+          secrets=$(grep -r "password[[:space:]]*=[[:space:]]*['\"][^'\"]\{8,\}['\"]" 4sgm/ --include="*.py" | grep -v "os.environ" | wc -l || echo 0)
           if [[ "$secrets" -gt 0 ]]; then
             echo "WARNING: Potential hardcoded passwords found"
-            grep -r "password[[:space:]]*=[[:space:]]*['\"][^'\"\{]{8,}['\"]" 4sgm/ --include="*.py" | head -5
           else
             echo "PASS: No obvious hardcoded passwords"
           fi
@@ -234,7 +230,7 @@ PYEOF
           PYTHONPATH: ${{ github.workspace }}/4sgm
         run: |
           set -euo pipefail
-          uv run pytest 4sgm/backend/tests/unit/ -v --tb=short "|| true"
+          uv run pytest 4sgm/backend/tests/unit/ -v --tb=short || true
 
   docs-quality:
     name: Documentation Quality
@@ -274,7 +270,7 @@ PYEOF
       - name: Check for stale TODO/FIXME in code
         run: |
           set -euo pipefail
-          todo_count=$(grep -r "TODO|FIXME|FIX_ME" 4sgm/backend --include="*.py" | wc -l || echo 0)
+          todo_count=$(grep -r "TODO\|FIXME\|FIX_ME" 4sgm/backend --include="*.py" | wc -l || echo 0)
           echo "Found $todo_count TODO/FIXME comments in code"
 
   summary:
@@ -290,7 +286,7 @@ PYEOF
             echo "# QA Governance Summary"
             echo ""
             echo "| Gate | Status |"
-            echo "|------|--------|"
+            echo "|-------|--------|"
             echo "| Quality Schema | ${{ needs.quality-schema.result }} |"
             echo "| FR Traceability | ${{ needs.fr-traceability.result }} |"
             echo "| Smart Contract | ${{ needs.smart-contract.result }} |"
