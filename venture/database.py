@@ -160,13 +160,16 @@ class DatabaseConfig:
         async with self.session_factory() as session:
             conn = await session.connection()
 
-            # Validate tenant_id via regex before interpolation.
-            # PostgreSQL SET LOCAL does not support $1 parameter placeholders,
-            # so we must validate the string rather than parametrize it.
+            # NOTE: PostgreSQL SET LOCAL does not support $1 parameter placeholders,
+            # so we must interpolate validated values. The tenant_id is validated
+            # against _TENANT_ID_RE above, ensuring it contains only safe characters.
+            # The schema is derived deterministically from tenant_id (replace "-" with "_").
+            # This is safe because: (1) strict allowlist regex prevents injection,
+            # (2) no user-supplied data enters these commands after validation.
             await conn.execute(f"SET LOCAL venture.tenant_id = '{tenant_id}'")
 
             if set_search_path:
-                # Validate search_path schema name too
+                # Schema name derived from validated tenant_id - safe from injection
                 schema = tenant_id.replace("-", "_")
                 await conn.execute(f"SET LOCAL search_path TO tenant_{schema}, public")
 
