@@ -25,7 +25,7 @@ jobs:
       gates: ${{ steps.detect.outputs.gates }}
       lang: ${{ steps.detect-lang.outputs.lang }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
 
       - name: Detect stage from branch
         id: detect
@@ -98,7 +98,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'format')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Format check (Rust)
         if: needs.detect-stage.outputs.lang == 'rust'
         run: cargo fmt --check
@@ -117,7 +117,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'lint')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Lint (Rust)
         if: needs.detect-stage.outputs.lang == 'rust'
         run: cargo clippy -- -D warnings
@@ -136,7 +136,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'secrets')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: Secrets scan (trufflehog)
@@ -150,7 +150,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'unit')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Unit tests (Rust)
         if: needs.detect-stage.outputs.lang == 'rust'
         run: cargo test --lib
@@ -169,7 +169,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'integration')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Integration tests (Rust)
         if: needs.detect-stage.outputs.lang == 'rust'
         run: cargo test --test '*'
@@ -188,7 +188,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'coverage-')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Determine coverage floor
         id: floor
         run: |
@@ -226,7 +226,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'sast')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: SAST (Rust)
         if: needs.detect-stage.outputs.lang == 'rust'
         run: cargo install cargo-audit && cargo audit
@@ -245,7 +245,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'dep-audit')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Dep audit (Rust)
         if: needs.detect-stage.outputs.lang == 'rust'
         run: cargo install cargo-deny && cargo deny check
@@ -264,7 +264,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'license')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: License scan
         uses: fossas/fossa-action@29693cc50323968e039056be419b32989fc5880c  # was: @main
         with:
@@ -275,7 +275,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'e2e-smoke')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Run smoke E2E tests
         run: |
           if [ -f Makefile ] && grep -q 'e2e-smoke' Makefile; then
@@ -289,7 +289,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'e2e-full')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Run full E2E tests
         run: |
           if [ -f Makefile ] && grep -q 'e2e-full' Makefile; then
@@ -303,7 +303,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'perf')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Run performance benchmarks
         run: |
           if [ -f Makefile ] && grep -q 'bench' Makefile; then
@@ -317,7 +317,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'sla-validation')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Validate SLA compliance
         run: |
           if [ -f Makefile ] && grep -q 'sla-check' Makefile; then
@@ -331,7 +331,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'coderabbit')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Trigger CodeRabbit review
         run: |
           echo "CodeRabbit review triggered for stage ${{ needs.detect-stage.outputs.stage }}"
@@ -344,7 +344,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'gca-review')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: GCA review gate
         run: echo "GCA review required for stage ${{ needs.detect-stage.outputs.stage }}. Ensure GCA sign-off before merge."
 
@@ -362,7 +362,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'sbom')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Generate SBOM
         uses: anchore/sbom-action@v0
         with:
@@ -373,7 +373,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'artifact-checksum')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Build and checksum artifacts
         run: |
           if [ -f Makefile ] && grep -q 'build' Makefile; then
@@ -384,7 +384,7 @@ jobs:
           fi
       - name: Upload checksums
         if: hashFiles('checksums.sha256') != ''
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@v4
         with:
           name: checksums
           path: checksums.sha256
@@ -394,7 +394,7 @@ jobs:
     if: contains(needs.detect-stage.outputs.gates, 'targeted-regression')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
       - name: Run targeted regression tests
         run: |
           if [ -f Makefile ] && grep -q 'regression' Makefile; then
