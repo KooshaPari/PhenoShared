@@ -38,4 +38,4 @@ Unity consumers add the project as a sibling project reference; rebuild after pu
 - **Local source of truth for agent behavior:** `AGENTS.md`
 - **Global Phenotype rules:** `~/.claude/CLAUDE.md` or `/home/user/CodeProjects/Phenotype/repos/CLAUDE.md`
 - **AgilePlus work tracking:** `cd /repos/AgilePlus && agileplus <command>` (required for non-trivial work per the CONTRIBUTING mandate)
-- **Sibling shared packages:** `phenotype-voxel`, `phenotype-terrain` (sibling Phenotype mod packages)
+- **Sibling shared packages:** `phenotype-terrain` (in-repo sibling — water is layered on top of the terrain mesh interface); downstream consumers are end-user Unity water mods.
