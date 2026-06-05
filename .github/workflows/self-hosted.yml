@@ -6,6 +6,10 @@ name: Self-Hosted Runners
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: read
+
 jobs:
   # Register a self-hosted runner
   register-runner:
