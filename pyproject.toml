@@ -1,7 +1,7 @@
 [project]
-name = "parpour"
+name = "parpoura"
 version = "0.1.0"
-description = "Autonomous AI economic civilization platform"
+description = "Specification-First Planning and Architecture deterministic venture management"
 classifiers = ["Private :: Do Not Upload"]
 readme = "README.md"
 requires-python = ">=3.14"

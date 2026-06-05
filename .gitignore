@@ -42,3 +42,8 @@ assets/style.*.css
 
 # Package lockfiles (selective — only tools in use)
 bun.lock
+
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*.pyc
