@@ -1,4 +1,7 @@
 name: self-merge-gate
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -11,4 +14,4 @@ on: [pull_request_review]
 
 jobs:
   gate:
-    uses: KooshaPari/phenoShared/.github/workflows/reusable/self-merge-gate.yml@main
+    uses: KooshaPari/phenoShared/.github/workflows/reusable/self-merge-gate.yml@72b9c6cbdb24c49189b0e7c7395d874830d1ed87

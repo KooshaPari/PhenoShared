@@ -22,3 +22,6 @@ jobs:
     with:
       languages: '["python"]'
       build-mode: 'none'
+permissions:
+  contents: read
+
