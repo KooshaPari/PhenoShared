@@ -195,6 +195,8 @@ jobs:
       run: cargo install cargo-llvm-cov
     - name: Generate coverage
       run: cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
+    - name: Coverage gate (80% threshold)
+      run: cargo llvm-cov --all-features --workspace --fail-under-lines 80
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v6
       with:
