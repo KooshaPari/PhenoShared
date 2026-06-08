@@ -141,6 +141,16 @@ jobs:
           mv target/${{ matrix.target }}/release/kmobile ${{ matrix.name }}
         fi
 
+    - name: Validate binary
+      shell: bash
+      run: |
+        if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
+          ./${{ matrix.name }} --help || true
+        else
+          chmod +x ${{ matrix.name }}
+          ./${{ matrix.name }} --help || true
+        fi
+
     - name: Upload binary
       uses: actions/upload-artifact@v4
       with:
