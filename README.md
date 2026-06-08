@@ -1,3 +1,5 @@
+pause all future + current wrk
+
 > **Work state:** DORMANT · **Progress:** `███░░░░░░░ 30%`
 > Spec-first planning/architecture workspace; rich spec docs but lightly maintained + not yet wired into the registry spine · updated 2026-06-02
 
