@@ -1,5 +1,8 @@
 # KMobile 📱
 
+> **Work state:** ACTIVE · **Progress:** `early workspace hardening` · Updated 2026-06-08 (hygiene bundle).
+
+
 > **K**ompass for **Mobile** Development - A comprehensive CLI, API, and MCP server for mobile app development and testing automation.
 
 [![Rust](https://img.shields.io/badge/rust-%23000000.svg?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
