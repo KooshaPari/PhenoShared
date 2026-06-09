@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Parpoura"
+abstract: "Spec-first planning and architecture workspace for deterministic venture/control-plane systems."
+license: MIT
+author:
+  - family-names: "Pari"
+    given-names: "Koosha"
+    alias: "KooshaPari"
+repository-code: "https://github.com/KooshaPari/Parpoura"
+url: "https://github.com/KooshaPari/Parpoura"
+keywords:
+  - planning
+  - specification
+  - architecture
+  - control-plane
