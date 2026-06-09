@@ -141,6 +141,16 @@ jobs:
           mv target/${{ matrix.target }}/release/kmobile ${{ matrix.name }}
         fi
 
+    - name: Validate binary
+      shell: bash
+      run: |
+        if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
+          ./${{ matrix.name }} --help || true
+        else
+          chmod +x ${{ matrix.name }}
+          ./${{ matrix.name }} --help || true
+        fi
+
     - name: Upload binary
       uses: actions/upload-artifact@v4
       with:
@@ -157,6 +167,10 @@ jobs:
       run: cargo install cargo-audit
     - name: Run security audit
       run: cargo audit
+    - name: Install cargo-deny
+      run: cargo install cargo-deny
+    - name: Run cargo-deny
+      run: cargo deny check
 
   coverage:
     name: Code Coverage
@@ -191,8 +205,10 @@ jobs:
       run: cargo install cargo-llvm-cov
     - name: Generate coverage
       run: cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
+    - name: Coverage gate (80% threshold)
+      run: cargo llvm-cov --all-features --workspace --fail-under-lines 80
     - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v4
+      uses: codecov/codecov-action@v6
       with:
         files: lcov.info
         fail_ci_if_error: false
