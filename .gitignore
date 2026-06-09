@@ -35,3 +35,7 @@ coverage/
 .claudeignore
 .llmignore
 worktrees/
+
+# Build artifacts (added 2026-06-08)
+__pycache__/
+target/
