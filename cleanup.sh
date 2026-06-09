@@ -1,9 +1,9 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
 # 4SGM Codebase Cleanup Script
 # Removes legacy and unnecessary files
 
-set -e
 
 echo "🧹 Cleaning up 4SGM codebase..."
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 # Environment Check Hook
 # Verifies required environment variables are set at session start

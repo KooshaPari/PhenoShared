@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 # Final Coverage Check Hook
 # Comprehensive coverage check at session end

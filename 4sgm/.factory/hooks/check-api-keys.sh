@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 # API Key Detection Hook
 # Prevents hardcoded API keys in application code (CRITICAL SECURITY)
