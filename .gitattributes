@@ -1,0 +1,18 @@
+# Auto detect text files and perform LF normalization
+* text=auto eol=lf
+
+# Docs and config
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+
+# Binary
+*.png binary
+*.jpg binary
+
+# Linguist: treat docs as documentation, exclude build/agent artifacts
+docs/ linguist-documentation=true
+.claude/ linguist-vendored
+docs-build/ linguist-vendored
