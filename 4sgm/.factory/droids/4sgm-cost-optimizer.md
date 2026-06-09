@@ -58,17 +58,17 @@ You are a cost optimization specialist focused on achieving the 4SGM project's $
 def select_llm_model(query: str, confidence: float) -> str:
     """
     Choose optimal LLM model based on query complexity.
-    
+
     - Simple queries (<50 words, high confidence): Claude Haiku (10x cheaper)
     - Complex queries: Claude 3.5 Sonnet (best quality)
     - Fallback: Claude Haiku (cost-effective)
     """
     word_count = len(query.split())
-    
+
     # Simple query with good knowledge base match
     if word_count < 50 and confidence > 0.8:
         return "claude-3-haiku-20240307"  # $0.25 per 1M tokens
-    
+
     # Complex query or low confidence
     else:
         return "claude-3-5-sonnet-20241022"  # $3 per 1M tokens
@@ -87,18 +87,18 @@ def get_cached_response(query_hash: str) -> str | None:
 def generate_response(query: str, context: str) -> str:
     """Generate response with caching"""
     query_hash = sha256(f"{query}:{context}".encode()).hexdigest()
-    
+
     # Check cache first
     cached = get_cached_response(query_hash)
     if cached:
         return cached
-    
+
     # Generate new response
     response = call_llm(query, context)
-    
+
     # Cache for future
     cache_response(query_hash, response)
-    
+
     return response
 ```
 
@@ -107,27 +107,27 @@ def generate_response(query: str, context: str) -> str:
 def optimize_context(relevant_docs: list[dict], max_tokens: int = 3000) -> str:
     """
     Optimize context to fit within token budget.
-    
+
     - Prioritize highest-scoring documents
     - Truncate documents if needed
     - Aim for 3000 tokens max (vs. 8000 possible)
     """
     context_parts = []
     total_tokens = 0
-    
+
     for doc in sorted(relevant_docs, key=lambda d: d['score'], reverse=True):
         doc_tokens = estimate_tokens(doc['content'])
-        
+
         if total_tokens + doc_tokens > max_tokens:
             # Truncate document to fit
             remaining_tokens = max_tokens - total_tokens
             truncated = truncate_to_tokens(doc['content'], remaining_tokens)
             context_parts.append(truncated)
             break
-        
+
         context_parts.append(doc['content'])
         total_tokens += doc_tokens
-    
+
     return "\n\n".join(context_parts)
 ```
 
@@ -158,20 +158,20 @@ def get_embedding(text: str) -> list[float]:
     cached = get_cached_embedding(text)
     if cached:
         return cached
-    
+
     # Level 2: Redis
     redis_key = f"embedding:{sha256(text.encode()).hexdigest()}"
     redis_cached = redis_client.get(redis_key)
     if redis_cached:
         embedding = json.loads(redis_cached)
         return embedding
-    
+
     # Level 3: API call
     embedding = generate_embedding_api(text)
-    
+
     # Cache in Redis (persistent)
     redis_client.setex(redis_key, 86400, json.dumps(embedding))  # 24h TTL
-    
+
     return embedding
 ```
 
@@ -180,29 +180,29 @@ def get_embedding(text: str) -> list[float]:
 def batch_embed_documents(documents: list[str], batch_size: int = 100) -> list[list[float]]:
     """
     Batch embed documents for data ingestion.
-    
+
     - Reduces API overhead
     - Handles rate limits
     - Tracks progress
     """
     embeddings = []
-    
+
     for i in range(0, len(documents), batch_size):
         batch = documents[i:i + batch_size]
-        
+
         # OpenAI supports batch embedding
         response = client.embeddings.create(
             model="text-embedding-3-small",
             input=batch
         )
-        
+
         batch_embeddings = [e.embedding for e in response.data]
         embeddings.extend(batch_embeddings)
-        
+
         # Rate limiting (avoid throttling)
         if i + batch_size < len(documents):
             time.sleep(1)  # 1 second between batches
-    
+
     return embeddings
 ```
 
@@ -214,18 +214,18 @@ def reuse_existing_embeddings(new_documents: list[str]) -> tuple[list[str], list
     Only generate embeddings for new documents.
     """
     existing_hashes = get_existing_document_hashes()
-    
+
     new_docs = []
     existing_docs = []
-    
+
     for doc in new_documents:
         doc_hash = sha256(doc.encode()).hexdigest()
-        
+
         if doc_hash in existing_hashes:
             existing_docs.append(doc)
         else:
             new_docs.append(doc)
-    
+
     return new_docs, existing_docs
 ```
 
@@ -289,16 +289,16 @@ $$ LANGUAGE plpgsql;
 module.exports = {
   // Optimize build output
   output: 'standalone',
-  
+
   // Reduce bundle size
   swcMinify: true,
-  
+
   // Optimize images
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200],
   },
-  
+
   // Limit serverless function size
   experimental: {
     outputFileTracingRoot: path.join(__dirname, '../../'),
@@ -326,30 +326,30 @@ class CostTracker:
             'lambda': 0.0,
             'other': 0.0
         }
-    
+
     def track_llm_call(self, model: str, input_tokens: int, output_tokens: int):
         """Track LLM API costs"""
         if model == "claude-3-5-sonnet-20241022":
             cost = (input_tokens * 0.000003) + (output_tokens * 0.000015)
         elif model == "claude-3-haiku-20240307":
             cost = (input_tokens * 0.00000025) + (output_tokens * 0.00000125)
-        
+
         self.daily_costs['llm'] += cost
-        
+
         # Alert if approaching daily budget
         if self.daily_costs['llm'] > 3.33:  # $100/month = $3.33/day
             self.alert_cost_overrun('llm')
-    
+
     def track_embedding_call(self, tokens: int):
         """Track embedding API costs"""
         cost = tokens * 0.0001 / 1_000_000  # $0.0001 per 1M tokens
         self.daily_costs['embeddings'] += cost
-    
+
     def get_monthly_projection(self) -> float:
         """Project monthly costs based on daily average"""
         total_daily = sum(self.daily_costs.values())
         return total_daily * 30
-    
+
     def alert_cost_overrun(self, service: str):
         """Send alert when costs exceed budget"""
         print(f"⚠️  Cost alert: {service} exceeding daily budget")
@@ -366,14 +366,14 @@ def check_budget_status():
     current_costs = get_month_to_date_costs()
     days_elapsed = datetime.now().day
     days_in_month = 30
-    
+
     projected_monthly = (current_costs / days_elapsed) * days_in_month
-    
+
     if projected_monthly > ALERT_THRESHOLD:
         print(f"⚠️  Projected monthly cost: ${projected_monthly:.2f}")
         print(f"   Target: ${MONTHLY_BUDGET}")
         print(f"   Over budget by: ${projected_monthly - MONTHLY_BUDGET:.2f}")
-        
+
         # Suggest optimizations
         suggest_cost_optimizations(current_costs)
 ```

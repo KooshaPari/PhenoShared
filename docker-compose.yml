@@ -95,4 +95,3 @@ volumes:
 networks:
   4sgm-network:
     driver: bridge
-

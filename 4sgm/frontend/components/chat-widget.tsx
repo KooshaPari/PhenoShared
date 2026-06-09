@@ -163,7 +163,7 @@ const buildInsights = (snapshot: SessionSnapshot): SessionInsight[] => {
 export default function ChatWidget() {
   const router = useRouter();
   const { sessionId: globalSessionId } = useSession();
-  
+
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');

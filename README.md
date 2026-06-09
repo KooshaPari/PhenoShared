@@ -100,7 +100,7 @@ QuadSGM/
 
 ## Governance & AgilePlus
 
-**All work tracked in AgilePlus**: `/repos/AgilePlus`  
+**All work tracked in AgilePlus**: `/repos/AgilePlus`
 **Development Contract**: Review `CLAUDE.md` for agent operating standards and CI completeness policies.
 
 **Quality Gates**:
@@ -131,6 +131,6 @@ QuadSGM serves as the governance reference implementation for Python projects ac
 
 MIT
 
-**Status**: Active (reference implementation)  
-**Maintained by**: Phenotype Org  
+**Status**: Active (reference implementation)
+**Maintained by**: Phenotype Org
 **Last Updated**: 2026-04-24

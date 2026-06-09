@@ -23,7 +23,7 @@ export default function CategoryPage() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [showFilters, setShowFilters] = useState(false)
   const [sortBy, setSortBy] = useState('relevance')
-  
+
   const [filters, setFilters] = useState({
     brand: '',
     priceRange: '',
@@ -123,7 +123,7 @@ export default function CategoryPage() {
   }
 
   const categoryProducts = getProductsByCategory(category)
-  
+
   const categoryNames: Record<string, string> = {
     housewares: 'Housewares',
     toys: 'Toys & Games',
@@ -182,7 +182,7 @@ export default function CategoryPage() {
           <div className={`lg:w-64 ${showFilters ? 'block' : 'hidden lg:block'}`}>
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 sticky top-8">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Filters</h3>
-              
+
               <div className="space-y-6">
                 {/* Brand Filter */}
                 <div>
@@ -282,7 +282,7 @@ export default function CategoryPage() {
               </div>
 
               <div className="flex items-center space-x-4 mt-4 sm:mt-0">
-                <button 
+                <button
                   onClick={() => setShowFilters(!showFilters)}
                   className="lg:hidden flex items-center px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm"
                 >

@@ -37,4 +37,3 @@ try {
 
 export { db };
 export type Database = DbType;
-

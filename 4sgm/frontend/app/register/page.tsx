@@ -28,7 +28,7 @@ export default function RegisterPage() {
       return
     }
     setIsLoading(true)
-    
+
     // Simulate registration process
     await new Promise(resolve => setTimeout(resolve, 2000))
     setIsLoading(false)
@@ -53,7 +53,7 @@ export default function RegisterPage() {
             <ArrowLeft className="h-5 w-5 mr-2" />
             Back to Homepage
           </Link>
-          
+
           <div className="flex items-center justify-center mb-6">
             <Package className="h-12 w-12 text-blue-600" />
             <div className="ml-3">

@@ -62,6 +62,7 @@ except ImportError:
             # Create stub get_db if database module not available
             async def get_db():
                 yield None
+
     except ImportError:
         # Skip app imports for conftest-only use
         app = None

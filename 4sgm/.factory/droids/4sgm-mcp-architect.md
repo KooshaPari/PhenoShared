@@ -52,18 +52,18 @@ app.mount("/mcp", mcp.app)
 async def tool_name(param: str, optional: int = 5) -> dict:
     """
     Clear, concise tool description.
-    
+
     Args:
         param: Description of parameter
         optional: Optional parameter with default
-    
+
     Returns:
         dict with result data
-    
+
     Example:
         >>> tool_name("query", optional=3)
         {'result': ...}
-    
+
     Raises:
         ValueError: When param is invalid
     """
@@ -71,17 +71,17 @@ async def tool_name(param: str, optional: int = 5) -> dict:
         # Validate inputs
         if not param:
             return {"error": "param is required"}
-        
+
         # Perform operation
         result = perform_operation(param, optional)
-        
+
         # Return structured response
         return {
             "success": True,
             "result": result,
             "metadata": {"param": param, "optional": optional}
         }
-    
+
     except Exception as e:
         # Return error (don't raise)
         return {
@@ -157,15 +157,15 @@ async def get_product_info(product_id: str) -> dict:
 async def search_knowledge_base(query: str) -> dict:
     """
     Search the knowledge base for information.
-    
+
     Uses RAG pipeline: embedding generation -> vector search -> confidence scoring.
-    
+
     Args:
         query: The search query (max 1000 chars)
-    
+
     Returns:
         dict with 'results' (list of documents) and 'confidence' (float 0-1)
-    
+
     Example:
         >>> search_knowledge_base("What is the shipping policy?")
         {
@@ -185,13 +185,13 @@ async def search_knowledge_base(query: str) -> dict:
 async def get_shipping_policy(destination: str) -> dict:
     """
     Get shipping policy for a specific destination state.
-    
+
     Args:
         destination: US state code (e.g., "CA", "NY", "TX")
-    
+
     Returns:
         dict with shipping policy details
-    
+
     Example:
         >>> get_shipping_policy("CA")
         {
@@ -214,17 +214,17 @@ async def escalate_to_human(
 ) -> dict:
     """
     Escalate conversation to human agent.
-    
+
     Creates support ticket and notifies support team.
-    
+
     Args:
         user_message: The user's message that triggered escalation
         context: Conversation context (last 5 messages)
         user_id: Optional user ID for tracking
-    
+
     Returns:
         dict with escalation confirmation and ticket ID
-    
+
     Example:
         >>> escalate_to_human(
         ...     "Where is my order?",

@@ -14,7 +14,7 @@
 ```
 4sgm/
 ├── 4sgm/           # Core application
-├── backend/        # FastAPI backend  
+├── backend/        # FastAPI backend
 ├── cli.py          # CLI interface
 └── tests/          # Test suite
 ```

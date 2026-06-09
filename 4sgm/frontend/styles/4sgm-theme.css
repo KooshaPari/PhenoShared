@@ -8,7 +8,7 @@
   --4sgm-primary: #0066CC;       /* Blue (from logo) */
   --4sgm-primary-dark: #004C99;
   --4sgm-primary-light: #3385D6;
-  
+
   /* Secondary Colors */
   --4sgm-secondary: #FF6B00;     /* Orange accent */
   --4sgm-white: #FFFFFF;
@@ -16,29 +16,29 @@
   --4sgm-gray: #E0E0E0;
   --4sgm-gray-dark: #666666;
   --4sgm-text: #333333;
-  
+
   /* Semantic Colors */
   --4sgm-success: #28A745;
   --4sgm-warning: #FFC107;
   --4sgm-error: #DC3545;
   --4sgm-info: #17A2B8;
-  
+
   /* Typography */
   --4sgm-font-family: 'Arial', 'Helvetica Neue', sans-serif;
   --4sgm-font-heading: 'Arial Black', 'Arial Bold', sans-serif;
-  
+
   /* Spacing */
   --4sgm-spacing-xs: 0.25rem;
   --4sgm-spacing-sm: 0.5rem;
   --4sgm-spacing-md: 1rem;
   --4sgm-spacing-lg: 1.5rem;
   --4sgm-spacing-xl: 2rem;
-  
+
   /* Border Radius */
   --4sgm-radius-sm: 4px;
   --4sgm-radius-md: 8px;
   --4sgm-radius-lg: 12px;
-  
+
   /* Shadows */
   --4sgm-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
   --4sgm-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);

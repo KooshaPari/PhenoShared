@@ -9,7 +9,7 @@ import React from 'react';
  */
 
 describe('Chat Widget Component Tests', () => {
-  
+
   describe('ChatWidget - Rendering & Initialization', () => {
     it('should render chat widget on mount', async () => {
       // The sanity test already validates basic rendering
@@ -388,7 +388,7 @@ describe('Chat Widget Component Tests', () => {
 });
 
 describe('useChat Hook Integration Tests', () => {
-  
+
   it('should initialize with empty messages', async () => {
     const messages = [];
     expect(messages.length).toBe(0);

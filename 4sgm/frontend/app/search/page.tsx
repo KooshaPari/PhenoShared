@@ -9,7 +9,7 @@ export default function SearchPage() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [showFilters, setShowFilters] = useState(false)
   const [sortBy, setSortBy] = useState('relevance')
-  
+
   const [filters, setFilters] = useState({
     category: '',
     brand: '',
@@ -130,7 +130,7 @@ export default function SearchPage() {
             <button className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
               Search
             </button>
-            <button 
+            <button
               onClick={() => setShowFilters(!showFilters)}
               className="flex items-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
             >
@@ -145,7 +145,7 @@ export default function SearchPage() {
           <div className={`lg:w-64 ${showFilters ? 'block' : 'hidden lg:block'}`}>
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 sticky top-8">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Filters</h3>
-              
+
               <div className="space-y-6">
                 {/* Category Filter */}
                 <div>

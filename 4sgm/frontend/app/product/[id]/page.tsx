@@ -53,7 +53,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <button 
+              <button
                 onClick={() => window.history.back()}
                 className="flex items-center text-gray-600 hover:text-blue-600"
               >

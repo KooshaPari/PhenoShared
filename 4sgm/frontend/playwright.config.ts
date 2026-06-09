@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * Playwright Configuration for 4SGM Chat Widget E2E Tests
- * 
+ *
  * Tests:
  * - Chat widget user interactions
  * - Message sending and receiving
@@ -15,7 +15,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
   testMatch: '**/*.spec.ts',
-  
+
   /* Run tests in files in parallel */
   fullyParallel: true,
 

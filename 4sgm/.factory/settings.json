@@ -3,14 +3,14 @@
   "projectType": "ai-chatbot",
   "primaryLanguages": ["python", "typescript"],
   "framework": "fastapi+nextjs",
-  
+
   "model": "claude-4.5-sonnet",
   "autonomyLevel": "auto-high",
-  
+
   "enableHooks": true,
   "enableCustomDroids": true,
   "enableReadinessReport": true,
-  
+
   "commandAllowlist": [
     "uvicorn main:app --reload",
     "python -m uvicorn backend.main:app --reload",
@@ -34,7 +34,7 @@
     "railway up",
     "fly deploy"
   ],
-  
+
   "commandDenylist": [
     "rm -rf backend/",
     "rm -rf frontend/",
@@ -47,7 +47,7 @@
     "DROP TABLE documents",
     "DELETE FROM documents"
   ],
-  
+
   "hooks": {
     "PreToolUse": [
       {
@@ -137,7 +137,7 @@
       }
     ]
   },
-  
+
   "customCommands": {
     "/quick-check": {
       "description": "Quick quality checks (type-check, lint, unit tests)",
@@ -160,7 +160,7 @@
       "command": "pytest backend/tests/test_rag.py -v"
     }
   },
-  
+
   "fileIgnorePatterns": [
     "**/__pycache__/**",
     "**/.venv/**",
@@ -184,7 +184,7 @@
     "test-results/**",
     "playwright-report/**"
   ],
-  
+
   "projectRules": [
     "⚠️ NO hardcoded API keys in code (use environment variables)",
     "✅ MCP-first architecture for all integrations",
@@ -196,7 +196,7 @@
     "✅ Cost optimization: <$200/month target",
     "✅ Response time: <2s p95 target"
   ],
-  
+
   "testingConfig": {
     "backendTestPattern": "backend/tests/**/*.py",
     "frontendTestPattern": "frontend/tests/**/*.{ts,tsx}",
@@ -204,7 +204,7 @@
     "coverageThreshold": 90,
     "runTestsOnFileChange": true
   },
-  
+
   "ragConfig": {
     "embeddingModel": "text-embedding-3-small",
     "embeddingDimension": 1536,
@@ -214,7 +214,7 @@
     "llmModel": "claude-3-5-sonnet-20241022",
     "llmMaxTokens": 1024
   },
-  
+
   "costLimits": {
     "monthlyBudget": 200,
     "alertThreshold": 150,

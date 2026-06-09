@@ -21,7 +21,7 @@ export function MeterWidget({
 }: MeterProps) {
   const currentNum = typeof current === 'string' ? parseFloat(current) : current
   const thresholdNum = typeof threshold === 'string' ? parseFloat(threshold) : threshold
-  
+
   const percentage = thresholdNum > 0 ? (currentNum / thresholdNum) * 100 : 0
   const barWidth = Math.min(percentage, 100)
 

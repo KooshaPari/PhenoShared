@@ -1,7 +1,7 @@
 # Pyright Strict Mode Configuration
 
-**Status**: Active strict mode enabled  
-**Date**: 2026-02-23  
+**Status**: Active strict mode enabled
+**Date**: 2026-02-23
 **Baseline Errors**: 373 (reduced from 1132 with pragmatic settings)
 
 ## Configuration

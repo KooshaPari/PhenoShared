@@ -99,4 +99,3 @@ test.describe('Reasoning Panel E2E', () => {
     await expect(header).toBeVisible();
   });
 });
-

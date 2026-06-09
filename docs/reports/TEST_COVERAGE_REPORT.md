@@ -1,8 +1,8 @@
 # Test Coverage Report - 4SGM Project
 
-**Generated:** February 23, 2026  
-**Test Framework:** pytest 9.0.2 with pytest-cov 7.0.0  
-**Python Version:** 3.12.12  
+**Generated:** February 23, 2026
+**Test Framework:** pytest 9.0.2 with pytest-cov 7.0.0
+**Python Version:** 3.12.12
 **Total Test Time:** ~17 seconds
 
 ---
@@ -287,4 +287,3 @@ python -m pytest 4sgm/backend/tests/ 4sgm/mcp_server/tests/ -v
 - MCP tests: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/mcp_server/tests/`
 - Coverage HTML: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/htmlcov/index.html`
 - Coverage JSON: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/coverage.json`
-

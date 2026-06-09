@@ -114,4 +114,3 @@ export async function searchDocuments(query: string) {
     return [];
   }
 }
-

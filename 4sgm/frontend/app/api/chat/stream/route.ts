@@ -2,7 +2,7 @@
  * Streaming Chat Endpoint
  * Proxies streaming requests from frontend to backend /stream-chat endpoint
  * Uses Server-Sent Events (SSE) for real-time token delivery
- * 
+ *
  * Flow:
  * 1. Receive SSE request from frontend
  * 2. Extract message, sessionId, history from query parameters
@@ -58,18 +58,18 @@ export const maxDuration = 30; // Allow up to 30 seconds for streaming
 
 /**
  * GET /api/chat/stream
- * 
+ *
  * Query Parameters:
  *   message (required): User's message
  *   sessionId (optional): Session identifier for conversation tracking
  *   history (optional): JSON string of previous messages
- * 
+ *
  * Returns:
  *   Server-Sent Events stream with tokens and metadata
- * 
+ *
  * Example Request:
  *   GET /api/chat/stream?message=Hello&sessionId=session123&history=[]
- * 
+ *
  * Example Response Events:
  *   - metadata: {type: "metadata", session_id: "...", document_count: ...}
  *   - token: {type: "token", data: "Hello", token_count: 5}
@@ -80,7 +80,7 @@ export const maxDuration = 30; // Allow up to 30 seconds for streaming
 export async function GET(request: Request): Promise<Response> {
   try {
     const { searchParams } = new URL(request.url);
-    
+
     // Extract query parameters
     const message = searchParams.get('message');
     const sessionId = searchParams.get('sessionId') || 'default-' + Date.now();
@@ -132,7 +132,7 @@ export async function GET(request: Request): Promise<Response> {
     if (!response.ok) {
       const errorText = await response.text();
       console.error(`[API Stream] Backend error (${response.status}): ${errorText}`);
-      
+
       return new Response(
         JSON.stringify({
           error: `Backend error: ${response.status}`,

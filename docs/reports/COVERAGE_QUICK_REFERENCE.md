@@ -1,7 +1,7 @@
 # Coverage Quick Reference
 
-**Project:** 4SGM  
-**Last Updated:** 2026-02-23  
+**Project:** 4SGM
+**Last Updated:** 2026-02-23
 **Overall Coverage:** 52.2%
 
 ## Quick Stats

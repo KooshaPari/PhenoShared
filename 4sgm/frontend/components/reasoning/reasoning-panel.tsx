@@ -16,7 +16,7 @@ type ReasoningPanelProps = {
 
 const ReasoningPanel = memo(({ open, onClose, reasoning, widgets, defaultCollapsed = false }: ReasoningPanelProps) => {
   const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
-  
+
   if (!open) return null;
 
   return (

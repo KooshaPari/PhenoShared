@@ -83,11 +83,11 @@ def calculate_confidence(response: str, relevant_docs: list[dict]) -> float:
     """
     if not relevant_docs:
         return 0.0
-    
+
     avg_similarity = sum(doc['score'] for doc in relevant_docs) / len(relevant_docs)
     length_factor = min(len(response) / 500, 1.0)
     citation_factor = 0.1 if any(doc['source'] in response for doc in relevant_docs) else 0.0
-    
+
     return (avg_similarity * 0.7) + (length_factor * 0.2) + citation_factor
 ```
 
@@ -174,14 +174,14 @@ def test_confidence_calculation():
 @pytest.mark.asyncio
 async def test_full_rag_pipeline():
     query = "What is the return policy?"
-    
+
     # Generate embedding
     embedding = generate_embedding(query)
-    
+
     # Vector search
     results = await vector_search(embedding)
     assert len(results) > 0
-    
+
     # Confidence calculation
     confidence = calculate_confidence("Response", results)
     assert confidence > 0.6
