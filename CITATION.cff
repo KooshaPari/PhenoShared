@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Parpoura in your work, please cite it as below."
+type: software
+title: Parpoura
+abstract: "Spec-first planning and architecture workspace for deterministic venture/control-plane systems."
+license: MIT
+author:
+  - family-names: Pari
+    given-names: Koosha
+    alias: KooshaPari
+repository-code: "https://github.com/KooshaPari/Parpoura"
+url: "https://github.com/KooshaPari/Parpoura"
+keywords:
+  - spec-driven-development
+  - architecture
+  - planning
+  - control-plane
+  - hexagonal
+  - vitepress
+date-released: 2026-06-08
