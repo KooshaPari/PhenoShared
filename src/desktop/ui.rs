@@ -741,3 +741,5 @@ impl AgentPanel {
         });
     }
 }
+
+<!-- ci-refresh: 2026-06-10T07:24:23Z -->
