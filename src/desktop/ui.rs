@@ -217,7 +217,8 @@ impl HardwarePanel {
                         self.gps_lat, self.gps_lon
                     );
                     // Send GPS update to hardware emulator
-                    if let Ok(mut emulator) = self.hardware_emulator.try_write() {
+                    let emulator_res = self.hardware_emulator.try_write();
+                    if let Ok(mut emulator) = emulator_res {
                         let gps_data = serde_json::json!({
                             "latitude": self.gps_lat,
                             "longitude": self.gps_lon,
@@ -322,7 +323,8 @@ impl HardwarePanel {
                 if ui.button("🔋 Update Battery").clicked() {
                     info!("🔋 Setting battery level to {}%", self.battery_level);
                     // Update battery level using hardware emulator
-                    if let Ok(mut emulator) = self.hardware_emulator.try_write() {
+                    let res = self.hardware_emulator.try_write();
+                    if let Ok(mut emulator) = res {
                         let device_id = "current_device"; // In real implementation, get actual device ID
                         let level = self.battery_level;
                         tokio::spawn(async move {

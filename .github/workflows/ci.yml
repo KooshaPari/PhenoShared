@@ -9,6 +9,9 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
+  CARGO_TERM_PROGRESS_WHEN: never
+  # Force short-format output to avoid rustc ICE on long single-line warnings
+  CARGO_TERM_MESSAGE_FORMAT: short
 
 jobs:
   test:
