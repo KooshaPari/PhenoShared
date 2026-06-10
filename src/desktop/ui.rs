@@ -237,7 +237,8 @@ impl HardwarePanel {
                 if ui.button("🌍 Random Walk").clicked() {
                     info!("🚶 Starting GPS random walk simulation");
                     // Start random walk simulation using hardware emulator
-                    if let Ok(_emulator) = self.hardware_emulator.try_read() {
+                    let emulator_res = self.hardware_emulator.try_read();
+                    if let Ok(_emulator) = emulator_res {
                         // Implement random walk
                         self.gps_lat += (rand::random::<f64>() - 0.5) * 0.001;
                         self.gps_lon += (rand::random::<f64>() - 0.5) * 0.001;
