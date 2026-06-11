@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 # Run Tests Hook
 # Runs appropriate tests based on changed file

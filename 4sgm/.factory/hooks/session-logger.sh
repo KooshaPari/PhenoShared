@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 # Session Logger Hook
 # Logs session start/end for tracking and analytics

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 # Auto-Format Hook
 # Automatically formats Python and TypeScript files

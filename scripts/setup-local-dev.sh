@@ -1,5 +1,5 @@
-#!/bin/bash
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
 
 # 4SGM Local Development Setup Script
 # This script initializes all required services for local development

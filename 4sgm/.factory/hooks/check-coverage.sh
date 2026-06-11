@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 # Coverage Check Hook
 # Verifies test coverage meets minimum thresholds
