@@ -1,30 +1,19 @@
 # kmobile Justfile
-set shell := ["bash", "-euo", "pipefail", "-c"]
+#
+# After 2026-06-11, this justfile is a thin shell that re-exports the shared
+# `phenotype.just` library (defined in just/phenotype.just). The 9 most
+# common recipes (default, build, test, lint, fmt, audit, unused, ci, docs)
+# are now defined once in the library and parameterized over the build
+# system.
+#
+# Stack-specific recipes (e.g. `clean`, `dev`) stay in this file.
+#
+# To upgrade: pull the latest phenotype.just from the central repo, or
+# vendor it as a git submodule.
 
-# Show available commands
-default:
-    @just --list
+import "just/phenotype.just"
 
-# Build the workspace
-build:
-    cargo build --workspace
-
-# Run all tests
-test:
-    cargo test --workspace
-
-# Run linting (clippy + fmt check)
-lint:
-    cargo fmt -- --check
-    cargo clippy --workspace --all-targets --all-features -- -D warnings
-
-# Auto-format code
-fmt:
-    cargo fmt
-
-# CI-like run (build + test + lint)
-ci: build test lint
-
-# Clean artifacts
+# Stack-specific: clean build artifacts.
 clean:
     cargo clean
+
