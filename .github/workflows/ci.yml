@@ -278,4 +278,3 @@ jobs:
         prerelease: false
         generate_release_notes: true
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}<!-- ci-refresh: 2026-06-10T07:21:42Z -->
