@@ -14,17 +14,17 @@ services:
     image: postgres:16-alpine
     container_name: venture_postgres
     environment:
-      POSTGRES_USER: venture
-      POSTGRES_PASSWORD: venture_dev_pass
-      POSTGRES_DB: venture_platform
+      POSTGRES_USER: ${POSTGRES_USER:-venture}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-venture_platform}
       POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=en_US.UTF-8"
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - ./data/postgres:/var/lib/postgresql/data
       - ./migrations:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "venture", "-d", "venture_platform"]
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER:-venture}", "-d", "${POSTGRES_DB:-venture_platform}"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -45,8 +45,8 @@ services:
       - --jetstream_max_store=100GB
       - --jetstream_max_mem=10GB
     ports:
-      - "4222:4222"
-      - "8222:8222"
+      - "${NATS_CLIENT_PORT:-4222}:4222"
+      - "${NATS_MONITOR_PORT:-8222}:8222"
     volumes:
       - ./data/nats:/data
       - ./config/nats.conf:/etc/nats.conf:ro
@@ -67,7 +67,7 @@ services:
     container_name: venture_redis
     command: redis-server --appendonly yes --maxmemory 2gb --maxmemory-policy allkeys-lru
     ports:
-      - "6379:6379"
+      - "${REDIS_PORT:-6379}:6379"
     volumes:
       - ./data/redis:/data
     healthcheck:
@@ -91,15 +91,15 @@ services:
     container_name: venture_policy_engine
     environment:
       SERVICE_NAME: policy-engine
-      SERVICE_PORT: 8001
+      SERVICE_PORT: ${POLICY_ENGINE_PORT:-8001}
       LOG_LEVEL: info
-      DATABASE_URL: postgresql://venture:venture_dev_pass@postgres:5432/venture_platform
-      NATS_URL: nats://nats:4222
-      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: ${DATABASE_URL}
+      NATS_URL: ${NATS_URL:-nats://nats:4222}
+      REDIS_URL: ${POLICY_ENGINE_REDIS_URL:-redis://redis:6379/0}
       PYTHONUNBUFFERED: "1"
       ENVIRONMENT: development
     ports:
-      - "8001:8001"
+      - "${POLICY_ENGINE_PORT:-8001}:${POLICY_ENGINE_PORT:-8001}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -108,7 +108,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      test: ["CMD", "curl", "-f", "${POLICY_ENGINE_HEALTH_URL:-http://localhost:8001/health}"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -119,7 +119,7 @@ services:
     volumes:
       - ./services/policy-engine:/app
       - /app/.venv
-    command: uv run fastapi run app/main.py --host 0.0.0.0 --port 8001
+    command: uv run fastapi run app/main.py --host ${POLICY_ENGINE_HOST:-0.0.0.0} --port ${POLICY_ENGINE_PORT:-8001}
 
   agent-runtime:
     build:
@@ -129,10 +129,10 @@ services:
     environment:
       SERVICE_NAME: agent-runtime
       LOG_LEVEL: info
-      DATABASE_URL: postgresql://venture:venture_dev_pass@postgres:5432/venture_platform
-      NATS_URL: nats://nats:4222
-      REDIS_URL: redis://redis:6379/1
-      POLICY_ENGINE_URL: http://policy-engine:8001
+      DATABASE_URL: ${DATABASE_URL}
+      NATS_URL: ${NATS_URL:-nats://nats:4222}
+      REDIS_URL: ${AGENT_RUNTIME_REDIS_URL:-redis://redis:6379/1}
+      POLICY_ENGINE_URL: ${POLICY_ENGINE_URL:-http://policy-engine:8001}
       PYTHONUNBUFFERED: "1"
       ENVIRONMENT: development
       WORKER_THREADS: "4"
@@ -144,7 +144,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      test: ["CMD", "curl", "-f", "${SERVICE_8002_HEALTH_URL:-http://localhost:8002/health}"]
       interval: 10s
       timeout: 3s
       retries: 5
@@ -164,22 +164,22 @@ services:
     container_name: venture_artifact_compiler
     environment:
       SERVICE_NAME: artifact-compiler
-      SERVICE_PORT: 8002
+      SERVICE_PORT: ${SERVICE_8002_PORT:-8002}
       LOG_LEVEL: info
-      DATABASE_URL: postgresql://venture:venture_dev_pass@postgres:5432/venture_platform
-      NATS_URL: nats://nats:4222
-      POLICY_ENGINE_URL: http://policy-engine:8001
+      DATABASE_URL: ${DATABASE_URL}
+      NATS_URL: ${NATS_URL:-nats://nats:4222}
+      POLICY_ENGINE_URL: ${POLICY_ENGINE_URL:-http://policy-engine:8001}
       PYTHONUNBUFFERED: "1"
       ENVIRONMENT: development
     ports:
-      - "8002:8002"
+      - "${SERVICE_8002_PORT:-8002}:${SERVICE_8002_PORT:-8002}"
     depends_on:
       policy-engine:
         condition: service_healthy
       nats:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      test: ["CMD", "curl", "-f", "${SERVICE_8002_HEALTH_URL:-http://localhost:8002/health}"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -190,7 +190,7 @@ services:
     volumes:
       - ./services/artifact-compiler:/app
       - /app/.venv
-    command: uv run fastapi run app/main.py --host 0.0.0.0 --port 8002
+    command: uv run fastapi run app/main.py --host ${SERVICE_8002_HOST:-0.0.0.0} --port ${SERVICE_8002_PORT:-8002}
 
   treasury-api:
     build:
@@ -199,16 +199,16 @@ services:
     container_name: venture_treasury_api
     environment:
       SERVICE_NAME: treasury-api
-      SERVICE_PORT: 8003
+      SERVICE_PORT: ${TREASURY_API_PORT:-8003}
       LOG_LEVEL: info
-      DATABASE_URL: postgresql://venture:venture_dev_pass@postgres:5432/venture_platform
-      NATS_URL: nats://nats:4222
-      REDIS_URL: redis://redis:6379/2
-      POLICY_ENGINE_URL: http://policy-engine:8001
+      DATABASE_URL: ${DATABASE_URL}
+      NATS_URL: ${NATS_URL:-nats://nats:4222}
+      REDIS_URL: ${TREASURY_API_REDIS_URL:-redis://redis:6379/2}
+      POLICY_ENGINE_URL: ${POLICY_ENGINE_URL:-http://policy-engine:8001}
       PYTHONUNBUFFERED: "1"
       ENVIRONMENT: development
     ports:
-      - "8003:8003"
+      - "${TREASURY_API_PORT:-8003}:${TREASURY_API_PORT:-8003}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -219,7 +219,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      test: ["CMD", "curl", "-f", "${TREASURY_API_HEALTH_URL:-http://localhost:8003/health}"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -230,7 +230,7 @@ services:
     volumes:
       - ./services/treasury-api:/app
       - /app/.venv
-    command: uv run fastapi run app/main.py --host 0.0.0.0 --port 8003
+    command: uv run fastapi run app/main.py --host ${TREASURY_API_HOST:-0.0.0.0} --port ${TREASURY_API_PORT:-8003}
 
   compliance-engine:
     build:
@@ -239,15 +239,15 @@ services:
     container_name: venture_compliance_engine
     environment:
       SERVICE_NAME: compliance-engine
-      SERVICE_PORT: 8004
+      SERVICE_PORT: ${COMPLIANCE_ENGINE_PORT:-8004}
       LOG_LEVEL: info
-      DATABASE_URL: postgresql://venture:venture_dev_pass@postgres:5432/venture_platform
-      NATS_URL: nats://nats:4222
-      POLICY_ENGINE_URL: http://policy-engine:8001
+      DATABASE_URL: ${DATABASE_URL}
+      NATS_URL: ${NATS_URL:-nats://nats:4222}
+      POLICY_ENGINE_URL: ${POLICY_ENGINE_URL:-http://policy-engine:8001}
       PYTHONUNBUFFERED: "1"
       ENVIRONMENT: development
     ports:
-      - "8004:8004"
+      - "${COMPLIANCE_ENGINE_PORT:-8004}:${COMPLIANCE_ENGINE_PORT:-8004}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -256,7 +256,7 @@ services:
       nats:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8004/health"]
+      test: ["CMD", "curl", "-f", "${COMPLIANCE_ENGINE_HEALTH_URL:-http://localhost:8004/health}"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -267,7 +267,7 @@ services:
     volumes:
       - ./services/compliance-engine:/app
       - /app/.venv
-    command: uv run fastapi run app/main.py --host 0.0.0.0 --port 8004
+    command: uv run fastapi run app/main.py --host ${COMPLIANCE_ENGINE_HOST:-0.0.0.0} --port ${COMPLIANCE_ENGINE_PORT:-8004}
 
   venture-orchestrator:
     build:
@@ -276,20 +276,20 @@ services:
     container_name: venture_orchestrator
     environment:
       SERVICE_NAME: venture-orchestrator
-      SERVICE_PORT: 8005
+      SERVICE_PORT: ${VENTURE_ORCHESTRATOR_PORT:-8005}
       LOG_LEVEL: info
-      DATABASE_URL: postgresql://venture:venture_dev_pass@postgres:5432/venture_platform
-      NATS_URL: nats://nats:4222
-      REDIS_URL: redis://redis:6379/3
-      POLICY_ENGINE_URL: http://policy-engine:8001
-      TREASURY_API_URL: http://treasury-api:8003
-      ARTIFACT_COMPILER_URL: http://artifact-compiler:8002
-      COMPLIANCE_ENGINE_URL: http://compliance-engine:8004
-      AGENT_RUNTIME_URL: http://agent-runtime:8002
+      DATABASE_URL: ${DATABASE_URL}
+      NATS_URL: ${NATS_URL:-nats://nats:4222}
+      REDIS_URL: ${VENTURE_ORCHESTRATOR_REDIS_URL:-redis://redis:6379/3}
+      POLICY_ENGINE_URL: ${POLICY_ENGINE_URL:-http://policy-engine:8001}
+      TREASURY_API_URL: ${TREASURY_API_URL:-http://treasury-api:8003}
+      ARTIFACT_COMPILER_URL: ${ARTIFACT_COMPILER_URL:-http://artifact-compiler:8002}
+      COMPLIANCE_ENGINE_URL: ${COMPLIANCE_ENGINE_URL:-http://compliance-engine:8004}
+      AGENT_RUNTIME_URL: ${AGENT_RUNTIME_URL:-http://agent-runtime:8002}
       PYTHONUNBUFFERED: "1"
       ENVIRONMENT: development
     ports:
-      - "8005:8005"
+      - "${VENTURE_ORCHESTRATOR_PORT:-8005}:${VENTURE_ORCHESTRATOR_PORT:-8005}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -306,7 +306,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8005/health"]
+      test: ["CMD", "curl", "-f", "${VENTURE_ORCHESTRATOR_HEALTH_URL:-http://localhost:8005/health}"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -317,7 +317,7 @@ services:
     volumes:
       - ./services/venture-orchestrator:/app
       - /app/.venv
-    command: uv run fastapi run app/main.py --host 0.0.0.0 --port 8005
+    command: uv run fastapi run app/main.py --host ${VENTURE_ORCHESTRATOR_HOST:-0.0.0.0} --port ${VENTURE_ORCHESTRATOR_PORT:-8005}
 
   control-plane-api:
     build:
@@ -326,19 +326,19 @@ services:
     container_name: venture_control_plane_api
     environment:
       SERVICE_NAME: control-plane-api
-      SERVICE_PORT: 8000
+      SERVICE_PORT: ${CONTROL_PLANE_API_PORT:-8000}
       LOG_LEVEL: info
-      DATABASE_URL: postgresql://venture:venture_dev_pass@postgres:5432/venture_platform
-      NATS_URL: nats://nats:4222
-      REDIS_URL: redis://redis:6379/4
-      POLICY_ENGINE_URL: http://policy-engine:8001
-      TREASURY_API_URL: http://treasury-api:8003
-      VENTURE_ORCHESTRATOR_URL: http://venture-orchestrator:8005
-      COMPLIANCE_ENGINE_URL: http://compliance-engine:8004
+      DATABASE_URL: ${DATABASE_URL}
+      NATS_URL: ${NATS_URL:-nats://nats:4222}
+      REDIS_URL: ${CONTROL_PLANE_REDIS_URL:-redis://redis:6379/4}
+      POLICY_ENGINE_URL: ${POLICY_ENGINE_URL:-http://policy-engine:8001}
+      TREASURY_API_URL: ${TREASURY_API_URL:-http://treasury-api:8003}
+      VENTURE_ORCHESTRATOR_URL: ${VENTURE_ORCHESTRATOR_URL:-http://venture-orchestrator:8005}
+      COMPLIANCE_ENGINE_URL: ${COMPLIANCE_ENGINE_URL:-http://compliance-engine:8004}
       PYTHONUNBUFFERED: "1"
       ENVIRONMENT: development
     ports:
-      - "8000:8000"
+      - "${CONTROL_PLANE_API_PORT:-8000}:${CONTROL_PLANE_API_PORT:-8000}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -355,7 +355,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      test: ["CMD", "curl", "-f", "${CONTROL_PLANE_API_HEALTH_URL:-http://localhost:8000/health}"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -366,7 +366,7 @@ services:
     volumes:
       - ./services/control-plane-api:/app
       - /app/.venv
-    command: uv run fastapi run app/main.py --host 0.0.0.0 --port 8000
+    command: uv run fastapi run app/main.py --host ${CONTROL_PLANE_API_HOST:-0.0.0.0} --port ${CONTROL_PLANE_API_PORT:-8000}
 
   # ============================================================================
   # OBSERVABILITY LAYER
@@ -379,21 +379,21 @@ services:
     container_name: venture_metrics_exporter
     environment:
       SERVICE_NAME: metrics-exporter
-      SERVICE_PORT: 9090
+      SERVICE_PORT: ${METRICS_EXPORTER_PORT:-9090}
       LOG_LEVEL: info
-      NATS_URL: nats://nats:4222
-      DATABASE_URL: postgresql://venture:venture_dev_pass@postgres:5432/venture_platform
+      NATS_URL: ${NATS_URL:-nats://nats:4222}
+      DATABASE_URL: ${DATABASE_URL}
       PYTHONUNBUFFERED: "1"
       ENVIRONMENT: development
     ports:
-      - "9090:9090"
+      - "${METRICS_EXPORTER_PORT:-9090}:${METRICS_EXPORTER_PORT:-9090}"
     depends_on:
       nats:
         condition: service_healthy
       postgres:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9090/metrics"]
+      test: ["CMD", "curl", "-f", "${METRICS_EXPORTER_HEALTH_URL:-http://localhost:9090/metrics}"]
       interval: 10s
       timeout: 3s
       retries: 5
@@ -413,21 +413,21 @@ services:
     container_name: venture_log_aggregator
     environment:
       SERVICE_NAME: log-aggregator
-      SERVICE_PORT: 5000
+      SERVICE_PORT: ${LOG_AGGREGATOR_PORT:-5000}
       LOG_LEVEL: info
-      NATS_URL: nats://nats:4222
-      DATABASE_URL: postgresql://venture:venture_dev_pass@postgres:5432/venture_platform
+      NATS_URL: ${NATS_URL:-nats://nats:4222}
+      DATABASE_URL: ${DATABASE_URL}
       PYTHONUNBUFFERED: "1"
       ENVIRONMENT: development
     ports:
-      - "5000:5000"
+      - "${LOG_AGGREGATOR_PORT:-5000}:${LOG_AGGREGATOR_PORT:-5000}"
     depends_on:
       nats:
         condition: service_healthy
       postgres:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      test: ["CMD", "curl", "-f", "${LOG_AGGREGATOR_HEALTH_URL:-http://localhost:5000/health}"]
       interval: 10s
       timeout: 3s
       retries: 5
@@ -451,3 +451,4 @@ volumes:
     driver: local
   redis_data:
     driver: local
+
