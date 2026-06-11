@@ -1,4 +1,5 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 # Setup script for local development configuration
 
 echo "=== 4SGM Chatbot Local Development Setup ==="
