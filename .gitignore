@@ -68,3 +68,10 @@ flutter_*.png
 .env
 .env.local
 .env.*.local
+
+# --- Org standard additions ---
+dist/
+coverage/
+.astro/
+_stub/bin/
+_stub/obj/
