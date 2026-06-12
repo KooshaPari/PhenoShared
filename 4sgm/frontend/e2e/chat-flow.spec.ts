@@ -30,7 +30,7 @@ async function openChatWidget(page: any) {
   const chatButton = page.locator('button[aria-label="Open chat"]').first();
   await chatButton.waitFor({ state: 'visible', timeout: 5000 });
   await chatButton.click();
-  
+
   const chatWindow = page.locator('text=4SGM Support');
   await chatWindow.waitFor({ state: 'visible', timeout: 5000 });
 }
@@ -43,7 +43,7 @@ async function getMessageInput(page: any) {
 }
 
 test.describe('Chat Widget - Complete User Journeys', () => {
-  
+
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
@@ -55,15 +55,15 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: As a customer, I want to search the knowledge base for answers
      * Acceptance: Returns relevant documents with confidence scores
      */
-    
+
     // Open chat widget
     await openChatWidget(page);
-    
+
     // Get input and send message
     const messageInput = await getMessageInput(page);
     await messageInput.fill('What are your shipping rates to California?');
     await page.keyboard.press('Enter');
-    
+
     // Verify input was cleared
     await expect(messageInput).toHaveValue('', { timeout: 2000 });
   });
@@ -74,15 +74,15 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: As a customer, I want to see sources for answers
      * Acceptance: Response includes document sources
      */
-    
+
     // Open chat widget
     await openChatWidget(page);
-    
+
     // Get input and send message
     const messageInput = await getMessageInput(page);
     await messageInput.fill('Tell me about your return policy');
     await page.keyboard.press('Enter');
-    
+
     // Verify input was cleared (message was sent)
     await expect(messageInput).toHaveValue('', { timeout: 2000 });
   });
@@ -93,15 +93,15 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: System automatically routes shipping queries to shipping tool
      * Acceptance: Shipping tool is used for shipping-related queries
      */
-    
+
     // Open chat widget
     await openChatWidget(page);
-    
+
     // Get input and send message
     const messageInput = await getMessageInput(page);
     await messageInput.fill('How much will it cost to ship 10 lbs to New York?');
     await page.keyboard.press('Enter');
-    
+
     // Verify input was cleared
     await expect(messageInput).toHaveValue('', { timeout: 2000 });
   });
@@ -112,15 +112,15 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: When confidence is low, user can escalate to human
      * Acceptance: Escalation button appears and is clickable
      */
-    
+
     // Open chat widget
     await openChatWidget(page);
-    
+
     // Get input and send a vague message
     const messageInput = await getMessageInput(page);
     await messageInput.fill('xyzabc123');
     await page.keyboard.press('Enter');
-    
+
     // Verify input was cleared
     await expect(messageInput).toHaveValue('', { timeout: 2000 });
   });
@@ -131,18 +131,18 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: Customer maintains context across multiple messages
      * Acceptance: System understands pronouns and maintains conversation state
      */
-    
+
     // Open chat widget
     await openChatWidget(page);
-    
+
     const messageInput = await getMessageInput(page);
-    
+
     // First message
     await messageInput.fill('Do you sell USB cables?');
     await page.keyboard.press('Enter');
     await page.waitForTimeout(500);
     await expect(messageInput).toHaveValue('', { timeout: 2000 });
-    
+
     // Follow-up message
     await messageInput.fill('What colors do you have?');
     await page.keyboard.press('Enter');
@@ -156,16 +156,16 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: System coordinates KB and shipping tools
      * Acceptance: Query uses both knowledge base and shipping tool
      */
-    
+
     // Open chat widget
     await openChatWidget(page);
-    
+
     const messageInput = await getMessageInput(page);
-    
+
     // Send query that needs both KB and Shipping tool
     await messageInput.fill('What is your shipping policy and how much to send a package to 10001?');
     await page.keyboard.press('Enter');
-    
+
     // Verify input was cleared
     await expect(messageInput).toHaveValue('', { timeout: 2000 });
   });
@@ -176,17 +176,17 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: System gracefully handles invalid inputs
      * Acceptance: Shows helpful error message, doesn't crash
      */
-    
+
     // Open chat widget
     await openChatWidget(page);
-    
+
     const messageInput = await getMessageInput(page);
-    
+
     // Try to send very long input
     const longInput = 'a'.repeat(10000);
     await messageInput.fill(longInput);
     await page.keyboard.press('Enter');
-    
+
     // Verify it was sent (or rejected gracefully)
     await expect(messageInput).toHaveValue('', { timeout: 2000 }).catch(() => {
       // If validation prevents sending, that's also fine
@@ -200,26 +200,26 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: Chat session persists across page reloads
      * Acceptance: Previous messages are still there after reload
      */
-    
+
     // Open chat widget
     await openChatWidget(page);
-    
+
     const messageInput = await getMessageInput(page);
-    
+
     // Send a message
     await messageInput.fill('Remember this message');
     await page.keyboard.press('Enter');
-    
+
     // Verify it was sent
     await expect(messageInput).toHaveValue('', { timeout: 2000 });
-    
+
     // Reload page
     await page.reload();
     await page.waitForLoadState('networkidle');
-    
+
     // Open chat again
     await openChatWidget(page);
-    
+
     // Verify chat still exists
     const reopenedInput = await getMessageInput(page);
     expect(reopenedInput).toBeTruthy();
@@ -231,14 +231,14 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: Chat widget works on mobile, tablet, and desktop
      * Acceptance: Layout adapts to screen size
      */
-    
+
     // Test on mobile viewport
     await page.setViewportSize({ width: 375, height: 667 });
     await openChatWidget(page);
-    
+
     const messageInput = await getMessageInput(page);
     expect(messageInput).toBeTruthy();
-    
+
     // Test on tablet
     await page.setViewportSize({ width: 768, height: 1024 });
     const messageInputTablet = await getMessageInput(page);
@@ -251,16 +251,16 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: System handles special characters correctly
      * Acceptance: Messages with emoji, symbols, etc. display correctly
      */
-    
+
     // Open chat widget
     await openChatWidget(page);
-    
+
     const messageInput = await getMessageInput(page);
-    
+
     // Send message with special characters
     await messageInput.fill('What about pricing? 💰 10% off! & more...');
     await page.keyboard.press('Enter');
-    
+
     // Verify input was cleared
     await expect(messageInput).toHaveValue('', { timeout: 2000 });
   });
@@ -271,16 +271,16 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: Keyboard users can send messages with Enter
      * Acceptance: Enter key submits message
      */
-    
+
     // Open chat widget
     await openChatWidget(page);
-    
+
     const messageInput = await getMessageInput(page);
-    
+
     // Type and press Enter
     await messageInput.type('Keyboard test message');
     await page.keyboard.press('Enter');
-    
+
     // Verify input was cleared
     await expect(messageInput).toHaveValue('', { timeout: 2000 });
   });
@@ -291,16 +291,16 @@ test.describe('Chat Widget - Complete User Journeys', () => {
      * User Story: Each message shows when it was sent
      * Acceptance: Timestamps visible on messages
      */
-    
+
     // Open chat widget
     await openChatWidget(page);
-    
+
     const messageInput = await getMessageInput(page);
-    
+
     // Send message
     await messageInput.fill('Test timestamp message');
     await page.keyboard.press('Enter');
-    
+
     // Verify input was cleared
     await expect(messageInput).toHaveValue('', { timeout: 2000 });
   });

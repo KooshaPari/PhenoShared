@@ -499,12 +499,16 @@ def register_rfq_tools(mcp, rfq_repo: RFQRepository):
                 user_id=input_data.user_id,
                 preferred_shipping=input_data.preferred_shipping or "standard",
                 preferred_payment=input_data.preferred_payment or "credit_card",
-                newsletter_subscribed=input_data.newsletter_subscribed
-                if input_data.newsletter_subscribed is not None
-                else True,
-                email_notifications=input_data.email_notifications
-                if input_data.email_notifications is not None
-                else True,
+                newsletter_subscribed=(
+                    input_data.newsletter_subscribed
+                    if input_data.newsletter_subscribed is not None
+                    else True
+                ),
+                email_notifications=(
+                    input_data.email_notifications
+                    if input_data.email_notifications is not None
+                    else True
+                ),
                 marketing_preferences=input_data.marketing_preferences or {},
                 favorite_products=input_data.favorite_products or [],
             )

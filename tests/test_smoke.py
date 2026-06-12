@@ -1,4 +1,5 @@
 """Smoke test for basic functionality."""
+
 # Traces to: FR-ORG-AUDIT-2026-04-001
 
 

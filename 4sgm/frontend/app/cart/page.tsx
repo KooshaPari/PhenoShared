@@ -42,7 +42,7 @@ export default function CartPage() {
       removeItem(id)
       return
     }
-    
+
     setCartItems(prev => prev.map(item => {
       if (item.id === id) {
         const casePack = item.cp
@@ -95,7 +95,7 @@ export default function CartPage() {
             <ShoppingCart className="h-24 w-24 text-gray-300 mx-auto mb-4" />
             <h2 className="text-2xl font-semibold text-gray-900 mb-2">Your cart is empty</h2>
             <p className="text-gray-600 mb-8">Add some products to get started with your order.</p>
-            <Link 
+            <Link
               href="/"
               className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
             >
@@ -207,7 +207,7 @@ export default function CartPage() {
           <div className="lg:col-span-1">
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 sticky top-8">
               <h2 className="text-lg font-semibold text-gray-900 mb-4">Order Summary</h2>
-              
+
               <div className="space-y-3 mb-6">
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-600">Subtotal ({getTotalItems()} units)</span>
@@ -289,7 +289,7 @@ export default function CartPage() {
 
         {/* Continue Shopping */}
         <div className="mt-8 text-center">
-          <Link 
+          <Link
             href="/"
             className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium"
           >

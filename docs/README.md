@@ -59,4 +59,3 @@ Run local index generation and checks:
 ```bash
 bash docs/scripts/generate-doc-index.sh
 ```
-

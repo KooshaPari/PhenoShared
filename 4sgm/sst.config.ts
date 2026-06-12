@@ -120,8 +120,8 @@ export default $config({
       },
       domain: {
         // Uncomment and configure for custom domain
-        // name: $app.stage === "production" 
-        //   ? "chatbot.4sgm.com" 
+        // name: $app.stage === "production"
+        //   ? "chatbot.4sgm.com"
         //   : `chatbot-${$app.stage}.4sgm.com`,
         // dns: sst.aws.dns(),
       },

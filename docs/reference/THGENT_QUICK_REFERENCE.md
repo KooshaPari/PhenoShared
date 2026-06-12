@@ -11,7 +11,7 @@ uv tool install --editable "$THEGENT_ROOT"
 # Then:
 thegent run "prompt" gemini
 
-thegent run -M gemini-3-flash "prompt" 
+thegent run -M gemini-3-flash "prompt"
 ```
 
 Use thegent CLI directly. No Makefile wrappers.

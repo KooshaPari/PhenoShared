@@ -52,4 +52,3 @@ INSERT INTO products (id, sku, name, description, price, quantity_on_hand, categ
 ('7', 'HEADPHONES-PRO', 'Headphones Pro', 'Noise-cancelling headphones', 199.99, 25, 'audio'),
 ('8', 'LAMP-LED', 'Desk Lamp LED', 'LED desk lamp', 59.99, 40, 'lighting')
 ON CONFLICT (id) DO NOTHING;
-

@@ -16,7 +16,7 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
-    
+
     // Simulate login process
     await new Promise(resolve => setTimeout(resolve, 1500))
     setIsLoading(false)
@@ -40,7 +40,7 @@ export default function LoginPage() {
           <ArrowLeft className="h-5 w-5 mr-2" />
           Back to Homepage
         </Link>
-        
+
         <div className="flex items-center justify-center mb-6">
           <Package className="h-12 w-12 text-blue-600" />
           <div className="ml-3">

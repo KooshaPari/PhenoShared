@@ -367,4 +367,3 @@ pub struct RustSupabaseRepository { ... }
 4. Keep as single repo (tight coupling makes separation impractical)
 
 **Estimated total refactor time:** 3–4 weeks (part-time), 5–7 days (full-time).
-
