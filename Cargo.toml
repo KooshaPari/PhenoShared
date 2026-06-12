@@ -122,10 +122,6 @@ name = "kmobile"
 path = "src/main.rs"
 
 [[bin]]
-name = "kmobile-mcp"
-path = "src/mcp_server.rs"
-
-[[bin]]
 name = "kmobile-desktop"
 path = "src/bin/desktop.rs"
 required-features = ["desktop"]

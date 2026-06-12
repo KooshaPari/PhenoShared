@@ -9,8 +9,11 @@ use rmcp::handler::server::wrapper::{Json, Parameters};
 use rmcp::serve_server;
 use rmcp::transport::stdio;
 use rmcp::{tool, tool_router};
+use serde_json::Value;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
+
+use kmobile::{DeviceManager, ProjectManager, SimulatorManager, TestRunner};
 
 #[derive(Parser)]
 #[command(name = "kmobile-mcp")]
@@ -77,6 +80,39 @@ struct RunTestsOutput {
 struct KMobileMcpServer {
     #[allow(dead_code)]
     config: kmobile_core::Config,
+    device_manager: DeviceManager,
+    simulator_manager: SimulatorManager,
+    project_manager: ProjectManager,
+    test_runner: TestRunner,
+}
+
+impl KMobileMcpServer {
+    async fn new(config: kmobile_core::Config) -> Result<Self> {
+        let device_manager = DeviceManager::new(&config).await?;
+        let simulator_manager = SimulatorManager::new(&config).await?;
+        let project_manager = ProjectManager::new(&config).await?;
+        let test_runner = TestRunner::new(&config).await?;
+
+        Ok(Self {
+            config,
+            device_manager,
+            simulator_manager,
+            project_manager,
+            test_runner,
+        })
+    }
+
+    fn project_state_from_status(status_json: &str) -> String {
+        match serde_json::from_str::<Value>(status_json) {
+            Ok(json) => json
+                .get("build_status")
+                .and_then(|value| value.as_str())
+                .map(ToString::to_string)
+                .filter(|value| !value.is_empty())
+                .unwrap_or_else(|| "ready".to_string()),
+            Err(_) => "ready".to_string(),
+        }
+    }
 }
 
 #[tool_router(server_handler)]
@@ -87,18 +123,17 @@ impl KMobileMcpServer {
         &self,
         Parameters(_): Parameters<EmptyInput>,
     ) -> Json<ListDevicesOutput> {
-        let devices = vec![
-            DeviceInfo {
-                id: "simulator-1".to_string(),
-                name: "iPhone 15 Pro".to_string(),
-                platform: "iOS".to_string(),
-            },
-            DeviceInfo {
-                id: "emulator-1".to_string(),
-                name: "Pixel 8".to_string(),
-                platform: "Android".to_string(),
-            },
-        ];
+        let devices = match self.device_manager.list_devices().await {
+            Ok(real_devices) => real_devices
+                .into_iter()
+                .map(|device| DeviceInfo {
+                    id: device.id,
+                    name: device.name,
+                    platform: device.platform,
+                })
+                .collect(),
+            Err(_) => vec![],
+        };
         Json(ListDevicesOutput { devices })
     }
 
@@ -108,18 +143,17 @@ impl KMobileMcpServer {
         &self,
         Parameters(_): Parameters<EmptyInput>,
     ) -> Json<ListSimulatorsOutput> {
-        let simulators = vec![
-            DeviceInfo {
-                id: "ios-17-5".to_string(),
-                name: "iPhone 15 Pro (iOS 17.5)".to_string(),
-                platform: "iOS".to_string(),
-            },
-            DeviceInfo {
-                id: "android-34".to_string(),
-                name: "Pixel 8 API 34".to_string(),
-                platform: "Android".to_string(),
-            },
-        ];
+        let simulators = match self.simulator_manager.list_simulators().await {
+            Ok(real_simulators) => real_simulators
+                .into_iter()
+                .map(|simulator| DeviceInfo {
+                    id: simulator.id,
+                    name: simulator.name,
+                    platform: simulator.platform,
+                })
+                .collect(),
+            Err(_) => vec![],
+        };
         Json(ListSimulatorsOutput { simulators })
     }
 
@@ -129,9 +163,20 @@ impl KMobileMcpServer {
         &self,
         Parameters(_): Parameters<EmptyInput>,
     ) -> Json<ProjectStatusOutput> {
+        let project_name = self
+            .config
+            .projects
+            .first()
+            .map(|project| project.name.clone())
+            .unwrap_or_else(|| "my-app".to_string());
+        let status_state = self
+            .project_manager
+            .get_project_status()
+            .await
+            .map_or_else(|_| "ready".to_string(), Self::project_state_from_status);
         Json(ProjectStatusOutput {
-            name: "my-app".to_string(),
-            state: "ready".to_string(),
+            name: project_name,
+            state: status_state,
         })
     }
 
@@ -141,11 +186,24 @@ impl KMobileMcpServer {
         &self,
         Parameters(RunTestsInput { suite, device }): Parameters<RunTestsInput>,
     ) -> Json<RunTestsOutput> {
+        let suite = suite.unwrap_or_else(|| "default".to_string());
+        let device = device.unwrap_or_else(|| "simulator".to_string());
+
+        let suite_name = if suite == "default" { None } else { Some(suite.as_str()) };
+        let device_id = if device == "simulator" { None } else { Some(device.as_str()) };
+
+        let (passed, failed) = self
+            .test_runner
+            .run_tests_with_summary(suite_name, device_id)
+            .await
+            .map(|summary| (summary.passed as usize, summary.failed as usize))
+            .unwrap_or_else(|_| (0, 1));
+
         Json(RunTestsOutput {
-            suite: suite.unwrap_or_else(|| "default".to_string()),
-            device: device.unwrap_or_else(|| "simulator".to_string()),
-            passed: 42,
-            failed: 0,
+            suite,
+            device,
+            passed,
+            failed,
         })
     }
 }
@@ -161,7 +219,7 @@ async fn main() -> Result<()> {
             .init();
     }
 
-    let server = KMobileMcpServer { config };
+    let server = KMobileMcpServer::new(config).await?;
     let transport = stdio();
     let running = serve_server(server, transport).await?;
 

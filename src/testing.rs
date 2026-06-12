@@ -126,6 +126,14 @@ impl TestRunner {
     }
 
     pub async fn run_tests(&self, suite_name: Option<&str>, device_id: Option<&str>) -> Result<()> {
+        self.run_tests_with_summary(suite_name, device_id).await.map(|_| ())
+    }
+
+    pub async fn run_tests_with_summary(
+        &self,
+        suite_name: Option<&str>,
+        device_id: Option<&str>,
+    ) -> Result<TestSummary> {
         info!(
             "Running tests - Suite: {:?}, Device: {:?}",
             suite_name, device_id
@@ -154,7 +162,7 @@ impl TestRunner {
         self.save_test_report(&report).await?;
         self.print_test_summary(&report);
 
-        Ok(())
+        Ok(report.summary)
     }
 
     async fn load_test_suite(&self, suite_name: Option<&str>) -> Result<TestSuite> {
