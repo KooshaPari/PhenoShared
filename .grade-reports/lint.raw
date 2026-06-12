@@ -1,0 +1,6 @@
+[1;33mwarning[0m[1m:[0m [1mThe top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `ruff.toml`:
+  - 'ignore' -> 'lint.ignore'[0m
+[1m[91m]8;;https://docs.astral.sh/ruff/rules/io-error\E902]8;;\ [0m[1mNo such file or directory (os error 2)[0m
+[1m[94m-->[0m src:1:1
+
+Found 1 error.

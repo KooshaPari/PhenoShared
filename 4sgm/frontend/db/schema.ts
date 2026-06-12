@@ -69,4 +69,3 @@ export const products = pgTable(
     categoryIdx: index('ix_products_category').on(table.category),
   })
 );
-

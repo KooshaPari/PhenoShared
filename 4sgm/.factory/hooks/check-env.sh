@@ -33,7 +33,7 @@ if [ ${#missing_vars[@]} -gt 0 ]; then
   echo "   export OPENAI_API_KEY=sk-xxxxx" >&2
   echo "   export SUPABASE_URL=https://xxxxx.supabase.co" >&2
   echo "   export SUPABASE_KEY=eyJxxx..." >&2
-  
+
   # Don't block, just warn
   exit 0
 fi

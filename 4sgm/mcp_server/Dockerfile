@@ -25,4 +25,3 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 
 # Run FastMCP server with HTTP transport
 CMD ["python", "-m", "fastmcp", "run", "server:mcp", "--transport", "streamable-http", "--port", "3000"]
-

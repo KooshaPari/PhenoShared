@@ -269,7 +269,7 @@ jobs:
       - run: npm ci
       - run: npm run tsc -- --noEmit > tsc-output.txt
       - run: node scripts/analyze-errors.js < tsc-output.txt
-      
+
       - name: Upload Audit Report
         uses: actions/upload-artifact@v3
         with:
@@ -338,7 +338,7 @@ async function generateHTMLReport(report: AuditReport) {
       </body>
     </html>
   `;
-  
+
   await fs.writeFile('audit-report.html', html);
 }
 ```

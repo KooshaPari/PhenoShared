@@ -1,0 +1,13 @@
+[1m============================= test session starts ==============================[0m
+platform darwin -- Python 3.14.5, pytest-9.0.3, pluggy-1.6.0 -- /opt/homebrew/opt/python@3.14/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /Users/kooshapari/CodeProjects/Phenotype/repos/QuadSGM
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.11.0, asyncio-1.4.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+[1mcollecting ... [0mcollected 1 item
+
+tests/test_smoke.py::test_smoke [32mPASSED[0m[32m                                   [100%][0m
+
+[32m============================== [32m[1m1 passed[0m[32m in 0.06s[0m[32m ===============================[0m
