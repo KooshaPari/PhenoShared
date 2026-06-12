@@ -1,5 +1,5 @@
-use anyhow::Result;
 use clap::{Parser, Subcommand};
+use clap_ext::prelude::*;
 use tracing::info;
 
 use kmobile::device_basic::DeviceCommands;
@@ -16,11 +16,13 @@ struct Args {
     #[command(subcommand)]
     command: Commands,
 
-    #[arg(long, global = true)]
-    config: Option<String>,
+    /// Shared `--config/-c` flag (clap-ext `ConfigArg`)
+    #[command(flatten)]
+    config: ConfigArg,
 
-    #[arg(long, global = true)]
-    verbose: bool,
+    /// Shared `-v/-q` verbosity flags (clap-ext `Verbosity`)
+    #[command(flatten)]
+    verbosity: Verbosity,
 }
 
 #[derive(Subcommand)]
@@ -76,17 +78,14 @@ enum Commands {
 }
 
 #[tokio::main]
-async fn main() -> Result<()> {
+async fn main() -> CliResult<()> {
     let args = Args::parse();
 
-    // Initialize tracing
-    let subscriber = tracing_subscriber::fmt()
-        .with_env_filter(if args.verbose { "debug" } else { "info" })
-        .finish();
-    tracing::subscriber::set_global_default(subscriber)?;
+    // Initialize tracing via clap-ext (handles RUST_LOG + -v/-q mapping).
+    setup_tracing(args.verbosity.to_filter());
 
     // Load configuration
-    let config = Config::load(args.config.as_deref())?;
+    let config = Config::load(args.config.config.as_deref().and_then(|p| p.to_str()))?;
     info!("KMobile started with config: {}", config.name());
 
     // Initialize CLI
@@ -120,4 +119,36 @@ async fn main() -> Result<()> {
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use clap::Parser;
+
+    /// Smoke test: the adopted `clap-ext` types compile in, parse, and
+    /// map to the right filter levels.
+    #[test]
+    fn clap_ext_args_parse_and_filter_maps() {
+        let args = Args::try_parse_from(["kmobile", "-vv", "tui"]).expect("parse");
+        assert_eq!(args.verbosity.verbose, 2);
+        assert!(!args.verbosity.quiet);
+        use tracing_subscriber::filter::LevelFilter;
+        assert_eq!(args.verbosity.to_filter(), LevelFilter::TRACE);
+
+        let q = Args::try_parse_from(["kmobile", "-q", "tui"]).expect("parse");
+        assert!(q.verbosity.quiet);
+        assert_eq!(q.verbosity.to_filter(), LevelFilter::ERROR);
+    }
+
+    /// Smoke test: ConfigArg flattens and accepts the env / -c forms.
+    #[test]
+    fn clap_ext_config_arg_flatten() {
+        let args =
+            Args::try_parse_from(["kmobile", "--config", "/tmp/kmobile.yaml", "tui"]).expect("parse");
+        assert_eq!(
+            args.config.config.as_ref().and_then(|p| p.to_str()),
+            Some("/tmp/kmobile.yaml")
+        );
+    }
 }

@@ -57,6 +57,7 @@ which = "4.4"
 # Logging and error handling
 tracing = { workspace = true }
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap-ext = { git = "https://github.com/KooshaPari/clap-ext", tag = "v0.1.0" }
 anyhow = { workspace = true }
 thiserror = { workspace = true }
 
