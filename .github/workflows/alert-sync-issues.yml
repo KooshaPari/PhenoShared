@@ -13,6 +13,6 @@ concurrency:
 
 jobs:
   sync:
-    uses: KooshaPari/phenoShared/.github/workflows/alert-sync-issues.yml@72b9c6cbdb24c49189b0e7c7395d874830d1ed87
+    uses: KooshaPari/phenoShared/.github/workflows/alert-sync-issues.yml@efff6f9fb4835d15621b6b061114707cc0967802
     with:
       auto-label: auto-alert-sync
