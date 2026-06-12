@@ -14,6 +14,9 @@ on:
 
 jobs:
   tag:
-    uses: KooshaPari/phenoShared/.github/workflows/reusable/tag-automation.yml@main
+    uses: KooshaPari/phenoShared/.github/workflows/reusable/tag-automation.yml@72b9c6cbdb24c49189b0e7c7395d874830d1ed87
     permissions:
       contents: write
+permissions:
+  contents: read
+
