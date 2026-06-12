@@ -5,6 +5,7 @@ Founder-facing REST API for task submission, policy management, and system contr
 
 import logging
 import uuid
+import os
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
@@ -210,4 +211,6 @@ async def list_policies():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    host = os.environ.get("CONTROL_PLANE_HOST", "0.0.0.0")
+    port = int(os.environ.get("CONTROL_PLANE_PORT", "8000"))
+    uvicorn.run(app, host=host, port=port)
