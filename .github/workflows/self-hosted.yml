@@ -30,3 +30,10 @@ jobs:
 
 # Alternative: Use GitHub's self-hosted runner scale-set
 # See: https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/autoscaling-with-self-hosted-runners
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
