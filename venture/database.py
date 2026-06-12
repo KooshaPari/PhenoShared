@@ -3,6 +3,7 @@
 PostgreSQL async connection using SQLAlchemy 2.0.
 """
 
+import os
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
@@ -11,7 +12,9 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from venture.ledger.schema import Base
 
 # Database URL - configure via DATABASE_URL env var
-DATABASE_URL = "postgresql+asyncpg://localhost:5432/venture"
+DATABASE_URL = os.environ.get("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL must be set in environment")
 
 
 class DatabaseConfig:
