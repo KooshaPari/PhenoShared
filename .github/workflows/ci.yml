@@ -278,3 +278,5 @@ jobs:
         prerelease: false
         generate_release_notes: true
       env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
