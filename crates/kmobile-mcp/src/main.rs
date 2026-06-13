@@ -13,7 +13,7 @@ use serde_json::Value;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-use kmobile::{DeviceManager, ProjectManager, SimulatorManager, TestRunner};
+use kmobile::{Config, DeviceManager, ProjectManager, SimulatorManager, TestRunner};
 
 #[derive(Parser)]
 #[command(name = "kmobile-mcp")]
@@ -79,7 +79,7 @@ struct RunTestsOutput {
 #[derive(Debug, Clone)]
 struct KMobileMcpServer {
     #[allow(dead_code)]
-    config: kmobile_core::Config,
+    config: Config,
     device_manager: DeviceManager,
     simulator_manager: SimulatorManager,
     project_manager: ProjectManager,
@@ -87,7 +87,7 @@ struct KMobileMcpServer {
 }
 
 impl KMobileMcpServer {
-    async fn new(config: kmobile_core::Config) -> Result<Self> {
+    async fn new(config: Config) -> Result<Self> {
         let device_manager = DeviceManager::new(&config).await?;
         let simulator_manager = SimulatorManager::new(&config).await?;
         let project_manager = ProjectManager::new(&config).await?;
@@ -173,7 +173,9 @@ impl KMobileMcpServer {
             .project_manager
             .get_project_status()
             .await
-            .map_or_else(|_| "ready".to_string(), Self::project_state_from_status);
+            .map_or_else(|_| "ready".to_string(), |status| {
+                Self::project_state_from_status(&status)
+            });
         Json(ProjectStatusOutput {
             name: project_name,
             state: status_state,
@@ -211,7 +213,7 @@ impl KMobileMcpServer {
 #[tokio::main]
 async fn main() -> Result<()> {
     let args = Args::parse();
-    let config = kmobile_core::Config::load(args.config.as_deref())?;
+    let config = Config::load(args.config.as_deref())?;
 
     if args.debug {
         tracing_subscriber::fmt()

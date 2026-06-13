@@ -172,9 +172,7 @@ impl MaterialPort for MutableInMemoryMaterialPort {
         // Still &self, so we cannot actually mutate. The mutable contract
         // is exposed via `add_asset_mut` for tests; the async API exists
         // for symmetry with the rest of the port set.
-        let size_bytes = std::fs::metadata(&path)
-            .map(|m| m.len())
-            .unwrap_or(0);
+        let size_bytes = std::fs::metadata(&path).map(|m| m.len()).unwrap_or(0);
         Ok(AssetInfo {
             id: format!("asset-{}", self.assets.len() + 1),
             kind,
@@ -208,9 +206,7 @@ impl MutableInMemoryMaterialPort {
                 "asset path must not be empty".into(),
             ));
         }
-        let size_bytes = std::fs::metadata(&path)
-            .map(|m| m.len())
-            .unwrap_or(0);
+        let size_bytes = std::fs::metadata(&path).map(|m| m.len()).unwrap_or(0);
         let info = AssetInfo {
             id: format!("asset-{}", self.assets.len() + 1),
             kind,
@@ -399,7 +395,10 @@ mod tests {
         assert_eq!(mock.calls().len(), 4);
         assert!(matches!(
             mock.calls()[0],
-            MockMaterialCall::Add { kind: AssetKind::Icon, .. }
+            MockMaterialCall::Add {
+                kind: AssetKind::Icon,
+                ..
+            }
         ));
         assert!(matches!(
             mock.calls()[1],
@@ -407,7 +406,10 @@ mod tests {
         ));
         assert!(matches!(
             mock.calls()[2],
-            MockMaterialCall::Add { kind: AssetKind::Splash, .. }
+            MockMaterialCall::Add {
+                kind: AssetKind::Splash,
+                ..
+            }
         ));
         assert!(matches!(
             mock.calls()[3],

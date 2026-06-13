@@ -106,6 +106,7 @@ pub struct TestSummary {
     pub timeout: u32,
 }
 
+#[derive(Debug, Clone)]
 pub struct TestRunner {
     config: Config,
     #[allow(dead_code)]

@@ -40,6 +40,7 @@ pub enum DeviceStatus {
     Offline,
 }
 
+#[derive(Debug, Clone)]
 pub struct DeviceManager {
     config: Config,
     android_devices: Vec<Device>,
