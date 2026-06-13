@@ -71,7 +71,6 @@ flutter_*.png
 
 # --- Org standard additions ---
 dist/
-coverage/
 .astro/
 _stub/bin/
 _stub/obj/
