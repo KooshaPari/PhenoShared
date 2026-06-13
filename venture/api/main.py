@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from phenotype_request_id.fastapi import RequestIdMiddleware
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -38,6 +39,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Request-ID middleware: see phenotype_request_id.fastapi — propagates
+# X-Request-Id from inbound requests (or generates one) so every log
+# line and every outbound service call can be correlated.
+app.add_middleware(RequestIdMiddleware)
 
 
 # In-memory storage (replace with database in production)
