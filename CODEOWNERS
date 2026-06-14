@@ -1,0 +1,8 @@
+# kmobile Codeowners
+# Primary maintainer
+* @KooshaPari
+
+# Rust workspace ownership
+/src/ @KooshaPari
+/crates/ @KooshaPari
+/.github/workflows/ @KooshaPari
