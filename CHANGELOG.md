@@ -8,7 +8,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Initial project scaffolding and governance setup.
 
 ### Changed
 
@@ -20,4 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-[Unreleased]: https://github.com/KooshaPari/Parpoura/compare/HEAD...HEAD
+## [0.1.0] - 2026-06-14
+
+### Added
+
+- Initial release with version tracking.
+
+[Unreleased]: https://github.com/KooshaPari/Parpoura/compare/0.1.0...HEAD
+[0.1.0]: https://github.com/KooshaPari/Parpoura/releases/tag/0.1.0
