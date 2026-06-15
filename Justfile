@@ -41,3 +41,6 @@ grade-html:
     @echo "=== Running grade (HTML) ==="
     ./grade.sh --html
 
+# Measure code coverage (SSOT: see grade.sh for the canonical command)
+coverage:
+    npx jest --coverage --coverageThreshold='{"global":{"branches":85,"functions":85,"lines":85,"statements":85}}'

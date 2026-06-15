@@ -1,9 +1,5 @@
 name: OpenSSF Scorecard
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 on:
   branch_protection_rule:
   schedule:
@@ -14,6 +10,10 @@ on:
 
 permissions: read-all
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   analysis:
     name: Scorecard analysis
