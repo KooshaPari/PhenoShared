@@ -8,6 +8,8 @@
 
 pub mod device;
 pub mod material;
+pub mod mcp;
+pub mod plugin;
 pub mod project;
 pub mod serialization;
 pub mod simulator;
@@ -15,6 +17,8 @@ pub mod testing;
 
 pub use device::CliDeviceAdapter;
 pub use material::CliMaterialAdapter;
+pub use mcp::CliMcpAdapter;
+pub use plugin::CliPluginAdapter;
 pub use project::CliProjectAdapter;
 pub use serialization::CliSerializationAdapter;
 pub use simulator::CliSimulatorAdapter;

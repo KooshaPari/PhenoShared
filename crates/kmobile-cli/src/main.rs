@@ -12,11 +12,11 @@ use clap::{Parser, Subcommand};
 use tracing_subscriber::EnvFilter;
 
 use kmobile_core::config::Config;
-use kmobile_core::ports::{DevicePort, MaterialPort, ProjectPort, SerializationPort, SimulatorPort, TestingPort};
+use kmobile_core::ports::{DevicePort, MaterialPort, McpPort, PluginPort, ProjectPort, SerializationPort, SimulatorPort, TestingPort};
 
 use adapters::{
-    CliDeviceAdapter, CliMaterialAdapter, CliProjectAdapter, CliSerializationAdapter,
-    CliSimulatorAdapter, CliTestingAdapter,
+    CliDeviceAdapter, CliMaterialAdapter, CliMcpAdapter, CliPluginAdapter, CliProjectAdapter,
+    CliSerializationAdapter, CliSimulatorAdapter, CliTestingAdapter,
 };
 
 /// Top-level CLI arguments.
@@ -71,6 +71,16 @@ enum Command {
     Asset {
         #[command(subcommand)]
         action: AssetCmd,
+    },
+    /// MCP tool-registry commands.
+    Mcp {
+        #[command(subcommand)]
+        action: McpCmd,
+    },
+    /// Plugin-registry commands.
+    Plugin {
+        #[command(subcommand)]
+        action: PluginCmd,
     },
     /// Print the loaded configuration in TOML form.
     DumpConfig,
@@ -130,6 +140,60 @@ enum TestCmd {
 }
 
 #[derive(Subcommand, Debug)]
+enum McpCmd {
+    /// List registered MCP tools.
+    List,
+    /// Register a new MCP tool. `kind` is `device` | `simulator` |
+    /// `project` | `testing` | `custom`. The tool is created in
+    /// the registry without a handler — the user follows up with
+    /// `register-handler` if they want to bind a CLI argv.
+    Register {
+        /// Stable, transport-agnostic tool id (e.g. `list_devices`).
+        id: String,
+        /// Human-readable tool name.
+        name: String,
+        /// Logical kind of the tool.
+        #[arg(long, default_value = "custom")]
+        kind: String,
+        /// One-line description surfaced to MCP clients.
+        #[arg(long, default_value = "")]
+        description: String,
+    },
+    /// Remove a registered MCP tool by id.
+    Deregister { id: String },
+    /// Show a single registered MCP tool by id.
+    Get { id: String },
+    /// Invoke a registered MCP tool. Arguments are passed as a
+    /// JSON object on the command line.
+    Invoke {
+        id: String,
+        #[arg(long, default_value = "{}")]
+        args: String,
+    },
+    /// Bind a CLI handler to an MCP tool id. The first argv entry
+    /// is the binary; the rest are passed as-is.
+    RegisterHandler {
+        id: String,
+        #[arg(required = true)]
+        argv: Vec<String>,
+    },
+}
+
+#[derive(Subcommand, Debug)]
+enum PluginCmd {
+    /// List registered plugins.
+    List,
+    /// Load (register) a new plugin.
+    Load { name: String },
+    /// Enable a plugin by id.
+    Enable { id: String },
+    /// Disable a plugin by id.
+    Disable { id: String },
+    /// Unload (remove) a plugin by id.
+    Unload { id: String },
+}
+
+#[derive(Subcommand, Debug)]
 enum AssetCmd {
     /// List registered assets.
     List {
@@ -171,6 +235,18 @@ fn parse_asset_kind(s: &str) -> kmobile_core::ports::AssetKind {
     }
 }
 
+/// Parse the `kind` string from the CLI into the [`kmobile_core::ports::McpToolKind`] enum.
+fn parse_mcp_kind(s: &str) -> kmobile_core::ports::McpToolKind {
+    use kmobile_core::ports::McpToolKind;
+    match s.to_ascii_lowercase().as_str() {
+        "device" => McpToolKind::Device,
+        "simulator" => McpToolKind::Simulator,
+        "project" => McpToolKind::Project,
+        "testing" | "test" => McpToolKind::Testing,
+        _ => McpToolKind::Custom,
+    }
+}
+
 #[tokio::main]
 async fn main() -> Result<()> {
     let args = Args::parse();
@@ -195,6 +271,10 @@ async fn main() -> Result<()> {
     let testing_adapter = CliTestingAdapter::new(config.clone()).await?;
     let asset_root = std::env::current_dir()?.join(".kmobile").join("assets");
     let material_adapter = CliMaterialAdapter::new(&asset_root).await?;
+    let mcp_root = std::env::current_dir()?.join(".kmobile").join("mcp-tools.json");
+    let mcp_adapter = CliMcpAdapter::new(&mcp_root).await?;
+    let plugin_root = std::env::current_dir()?.join(".kmobile").join("plugins.json");
+    let plugin_adapter = CliPluginAdapter::new(&plugin_root).await?;
     let serialization_adapter = CliSerializationAdapter::new();
 
     match args.command {
@@ -312,6 +392,77 @@ async fn main() -> Result<()> {
                     Some(a) => println!("{} {:?} {}", a.id, a.kind, a.path.display()),
                     None => println!("Not found: {id}"),
                 }
+            }
+        },
+        Command::Mcp { action } => match action {
+            McpCmd::List => {
+                for t in mcp_adapter.list_tools().await? {
+                    println!("{} - {} ({:?})", t.id, t.name, t.kind);
+                }
+            }
+            McpCmd::Register {
+                id,
+                name,
+                kind,
+                description,
+            } => {
+                use kmobile_core::ports::McpToolInfo;
+                let tool = McpToolInfo {
+                    id: id.clone(),
+                    name,
+                    kind: parse_mcp_kind(&kind),
+                    description,
+                    input_schema: None,
+                };
+                let stored = mcp_adapter.register_tool(tool).await?;
+                println!("Registered mcp tool: {} (kind={:?})", stored.id, stored.kind);
+            }
+            McpCmd::Deregister { id } => {
+                let removed = mcp_adapter.deregister_tool(&id).await?;
+                println!("Deregistered: {removed}");
+            }
+            McpCmd::Get { id } => match mcp_adapter.get_tool(&id).await? {
+                Some(t) => println!("{} - {} ({:?}): {}", t.id, t.name, t.kind, t.description),
+                None => println!("Not found: {id}"),
+            },
+            McpCmd::Invoke { id, args } => {
+                let parsed: serde_json::Value = serde_json::from_str(&args).unwrap_or(serde_json::json!({}));
+                let r = mcp_adapter.invoke_tool(&id, parsed).await?;
+                if r.success {
+                    println!("{}", serde_json::to_string_pretty(&r.output).unwrap_or_default());
+                } else {
+                    eprintln!("invocation failed: {}", r.error.unwrap_or_default());
+                }
+            }
+            McpCmd::RegisterHandler { id, argv } => {
+                mcp_adapter.register_handler(&id, argv).await?;
+                println!("Handler registered for {id}");
+            }
+        },
+        Command::Plugin { action } => match action {
+            PluginCmd::List => {
+                for p in plugin_adapter.list_plugins().await? {
+                    println!("{} - {} (state={:?})", p.id, p.name, p.state);
+                }
+            }
+            PluginCmd::Load { name } => {
+                use kmobile_core::ports::PluginSource;
+                let info = plugin_adapter
+                    .load_plugin(&name, PluginSource::Registry(name.clone()))
+                    .await?;
+                println!("Loaded plugin: {} (id={})", info.name, info.id);
+            }
+            PluginCmd::Enable { id } => {
+                let info = plugin_adapter.enable_plugin(&id).await?;
+                println!("Enabled plugin: {} (state={:?})", info.id, info.state);
+            }
+            PluginCmd::Disable { id } => {
+                let info = plugin_adapter.disable_plugin(&id).await?;
+                println!("Disabled plugin: {} (state={:?})", info.id, info.state);
+            }
+            PluginCmd::Unload { id } => {
+                let removed = plugin_adapter.unload_plugin(&id).await?;
+                println!("Unloaded: {removed}");
             }
         },
         Command::DumpConfig => {
