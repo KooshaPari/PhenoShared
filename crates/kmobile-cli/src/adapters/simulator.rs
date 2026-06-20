@@ -82,10 +82,9 @@ impl CliSimulatorAdapter {
         debug!("Running `emulator -list-avds`");
         let output = Command::new(emulator).args(["-list-avds"]).output()?;
         if !output.status.success() {
-            return Err(KMobileError::CommandError(
-                "Failed to list Android emulators".to_string(),
-            )
-            .into());
+            return Err(
+                KMobileError::CommandError("Failed to list Android emulators".to_string()).into(),
+            );
         }
         let stdout = String::from_utf8_lossy(&output.stdout);
         self.android_emulators.clear();
@@ -289,9 +288,7 @@ impl CliSimulatorAdapter {
                             .output()?;
                         if !install.status.success() {
                             let stderr = String::from_utf8_lossy(&install.stderr);
-                            return Err(
-                                KMobileError::AppInstallError(format!("{stderr}")).into()
-                            );
+                            return Err(KMobileError::AppInstallError(format!("{stderr}")).into());
                         }
                     }
                     break;

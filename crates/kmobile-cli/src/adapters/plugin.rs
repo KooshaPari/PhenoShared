@@ -74,10 +74,7 @@ impl CliPluginAdapter {
     /// Check whether a transition from `current` to `target` is
     /// allowed. Returns `Ok(())` if the transition is permitted, or
     /// an `InvalidInput` error otherwise.
-    fn check_transition(
-        current: PluginState,
-        target: PluginState,
-    ) -> Result<(), KMobileError> {
+    fn check_transition(current: PluginState, target: PluginState) -> Result<(), KMobileError> {
         use PluginState::*;
         let allowed = match (current, target) {
             // Same-state transitions are no-ops.
@@ -113,10 +110,7 @@ impl PluginPort for CliPluginAdapter {
         Ok(guard.plugins.clone())
     }
 
-    async fn get_plugin(
-        &self,
-        id: &str,
-    ) -> Result<Option<PluginInfo>, KMobileError> {
+    async fn get_plugin(&self, id: &str) -> Result<Option<PluginInfo>, KMobileError> {
         let guard = self.state.lock().await;
         Ok(guard.plugins.iter().find(|p| p.id == id).cloned())
     }
@@ -155,10 +149,7 @@ impl PluginPort for CliPluginAdapter {
         Ok(info)
     }
 
-    async fn enable_plugin(
-        &self,
-        id: &str,
-    ) -> Result<PluginInfo, KMobileError> {
+    async fn enable_plugin(&self, id: &str) -> Result<PluginInfo, KMobileError> {
         let mut guard = self.state.lock().await;
         let plugin = guard
             .plugins
@@ -176,10 +167,7 @@ impl PluginPort for CliPluginAdapter {
         Ok(info)
     }
 
-    async fn disable_plugin(
-        &self,
-        id: &str,
-    ) -> Result<PluginInfo, KMobileError> {
+    async fn disable_plugin(&self, id: &str) -> Result<PluginInfo, KMobileError> {
         let mut guard = self.state.lock().await;
         let plugin = guard
             .plugins

@@ -108,14 +108,11 @@ impl CliProjectAdapter {
             project.build_command = Some("./gradlew assembleDebug".to_string());
             project.test_command = Some("./gradlew test".to_string());
         } else if path.join("ios").exists()
-            || path
-                .read_dir()?
-                .filter_map(Result::ok)
-                .any(|e| {
-                    e.path()
-                        .extension()
-                        .is_some_and(|ext| ext == "xcodeproj" || ext == "xcworkspace")
-                })
+            || path.read_dir()?.filter_map(Result::ok).any(|e| {
+                e.path()
+                    .extension()
+                    .is_some_and(|ext| ext == "xcodeproj" || ext == "xcworkspace")
+            })
         {
             project.platform = "ios".to_string();
             project.build_command = Some("xcodebuild -scheme Debug".to_string());
@@ -270,17 +267,15 @@ command = "echo 'Test command not configured'"
     }
 
     async fn run_build_command(&self, project: &ProjectConfig) -> anyhow::Result<()> {
-        let build_command = project.build_command.as_ref().ok_or_else(|| {
-            KMobileError::ConfigError("No build command configured".to_string())
-        })?;
+        let build_command = project
+            .build_command
+            .as_ref()
+            .ok_or_else(|| KMobileError::ConfigError("No build command configured".to_string()))?;
         let mut parts = build_command.split_whitespace();
         let command = parts.next().unwrap_or("");
         let args: Vec<&str> = parts.collect();
         if command.is_empty() {
-            return Err(KMobileError::ConfigError(
-                "Build command is empty".to_string(),
-            )
-            .into());
+            return Err(KMobileError::ConfigError("Build command is empty".to_string()).into());
         }
         let output = Command::new(command)
             .args(&args)
@@ -359,27 +354,24 @@ impl ProjectPort for CliProjectAdapter {
 
     async fn build_project(&self, _target: Option<&str>) -> anyhow::Result<()> {
         info!("Building project");
-        let project = self
-            .current_project
-            .as_ref()
-            .ok_or_else(|| KMobileError::ProjectNotFound("No project in current directory".into()))?;
+        let project = self.current_project.as_ref().ok_or_else(|| {
+            KMobileError::ProjectNotFound("No project in current directory".into())
+        })?;
         self.run_build_command(project).await
     }
 
     async fn clean_project(&self) -> anyhow::Result<()> {
         info!("Cleaning project");
-        let project = self
-            .current_project
-            .as_ref()
-            .ok_or_else(|| KMobileError::ProjectNotFound("No project in current directory".into()))?;
+        let project = self.current_project.as_ref().ok_or_else(|| {
+            KMobileError::ProjectNotFound("No project in current directory".into())
+        })?;
         self.clean_for_platform(project).await
     }
 
     async fn get_project_status(&self) -> anyhow::Result<ProjectStatus> {
-        let project = self
-            .current_project
-            .as_ref()
-            .ok_or_else(|| KMobileError::ProjectNotFound("No project in current directory".into()))?;
+        let project = self.current_project.as_ref().ok_or_else(|| {
+            KMobileError::ProjectNotFound("No project in current directory".into())
+        })?;
         Ok(ProjectStatus {
             name: project.name.clone(),
             state: format!("platform={}", project.platform),

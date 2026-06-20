@@ -1,4 +1,4 @@
-use kmobile::utils::{sanitize_filename, parse_coordinates};
+use kmobile::utils::{parse_coordinates, sanitize_filename};
 
 #[test]
 fn test_sanitize_filename_replaces_invalid_chars() {

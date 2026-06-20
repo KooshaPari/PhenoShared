@@ -23,9 +23,7 @@ use tokio::sync::Mutex;
 use tracing::{debug, info, warn};
 
 use kmobile_core::error::KMobileError;
-use kmobile_core::ports::{
-    McpInvocationResult, McpPort, McpToolInfo, McpToolKind,
-};
+use kmobile_core::ports::{McpInvocationResult, McpPort, McpToolInfo, McpToolKind};
 
 /// Persisted shape of the MCP tool registry.
 #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
@@ -112,10 +110,7 @@ impl CliMcpAdapter {
     /// missing or matches the supplied arguments. The check is
     /// intentionally shallow — JSON Schema validation is the
     /// transport's job.
-    fn validate_args(
-        tool: &McpToolInfo,
-        args: &Value,
-    ) -> Result<(), KMobileError> {
+    fn validate_args(tool: &McpToolInfo, args: &Value) -> Result<(), KMobileError> {
         if tool.input_schema.is_none() {
             return Ok(());
         }
@@ -141,18 +136,12 @@ impl McpPort for CliMcpAdapter {
         Ok(guard.tools.clone())
     }
 
-    async fn get_tool(
-        &self,
-        id: &str,
-    ) -> Result<Option<McpToolInfo>, KMobileError> {
+    async fn get_tool(&self, id: &str) -> Result<Option<McpToolInfo>, KMobileError> {
         let guard = self.state.lock().await;
         Ok(guard.tools.iter().find(|t| t.id == id).cloned())
     }
 
-    async fn register_tool(
-        &self,
-        tool: McpToolInfo,
-    ) -> Result<McpToolInfo, KMobileError> {
+    async fn register_tool(&self, tool: McpToolInfo) -> Result<McpToolInfo, KMobileError> {
         if tool.id.trim().is_empty() {
             return Err(KMobileError::InvalidInput(
                 "mcp tool id must not be empty".into(),
@@ -211,9 +200,7 @@ impl McpPort for CliMcpAdapter {
                 .iter()
                 .find(|t| t.id == id)
                 .cloned()
-                .ok_or_else(|| {
-                    KMobileError::InvalidInput(format!("mcp tool not found: {id}"))
-                })?;
+                .ok_or_else(|| KMobileError::InvalidInput(format!("mcp tool not found: {id}")))?;
             let handler = guard.handlers.get(id).cloned();
             (tool, handler)
         };

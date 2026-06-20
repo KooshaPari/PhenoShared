@@ -127,7 +127,9 @@ impl TestRunner {
     }
 
     pub async fn run_tests(&self, suite_name: Option<&str>, device_id: Option<&str>) -> Result<()> {
-        self.run_tests_with_summary(suite_name, device_id).await.map(|_| ())
+        self.run_tests_with_summary(suite_name, device_id)
+            .await
+            .map(|_| ())
     }
 
     pub async fn run_tests_with_summary(

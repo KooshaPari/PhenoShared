@@ -43,8 +43,8 @@ impl SerializationPort for CliSerializationAdapter {
             .map_err(|e| KMobileError::SerializationError(e.to_string()))?;
         let value: serde_json::Value = serde_json::from_slice(&json)
             .map_err(|e| KMobileError::SerializationError(e.to_string()))?;
-        let toml_value = json_to_toml(&value)
-            .map_err(|e| KMobileError::SerializationError(e.to_string()))?;
+        let toml_value =
+            json_to_toml(&value).map_err(|e| KMobileError::SerializationError(e.to_string()))?;
         let body = toml::to_string_pretty(&toml_value)
             .map_err(|e| KMobileError::SerializationError(e.to_string()))?;
 
@@ -68,13 +68,12 @@ impl SerializationPort for CliSerializationAdapter {
         let body = tokio::fs::read_to_string(path)
             .await
             .map_err(|e| KMobileError::FileSystemError(e.to_string()))?;
-        let toml_value: TomlValue = toml::from_str(&body)
-            .map_err(|e| KMobileError::SerializationError(e.to_string()))?;
+        let toml_value: TomlValue =
+            toml::from_str(&body).map_err(|e| KMobileError::SerializationError(e.to_string()))?;
         let json_value = toml_to_json(toml_value);
         let bytes = serde_json::to_vec(&json_value)
             .map_err(|e| KMobileError::SerializationError(e.to_string()))?;
-        serde_json::from_slice(&bytes)
-            .map_err(|e| KMobileError::SerializationError(e.to_string()))
+        serde_json::from_slice(&bytes).map_err(|e| KMobileError::SerializationError(e.to_string()))
     }
 
     fn format_id(&self) -> &'static str {

@@ -12,7 +12,10 @@ use clap::{Parser, Subcommand};
 use tracing_subscriber::EnvFilter;
 
 use kmobile_core::config::Config;
-use kmobile_core::ports::{DevicePort, MaterialPort, McpPort, PluginPort, ProjectPort, SerializationPort, SimulatorPort, TestingPort};
+use kmobile_core::ports::{
+    DevicePort, MaterialPort, McpPort, PluginPort, ProjectPort, SerializationPort, SimulatorPort,
+    TestingPort,
+};
 
 use adapters::{
     CliDeviceAdapter, CliMaterialAdapter, CliMcpAdapter, CliPluginAdapter, CliProjectAdapter,
@@ -95,9 +98,17 @@ enum DeviceCmd {
     /// Install an app on a device.
     Install { id: String, app: String },
     /// Deploy the current project to a device.
-    Deploy { id: String, #[arg(long)] project: Option<String> },
+    Deploy {
+        id: String,
+        #[arg(long)]
+        project: Option<String>,
+    },
     /// Run a test suite on a device.
-    Test { id: String, #[arg(long)] suite: Option<String> },
+    Test {
+        id: String,
+        #[arg(long)]
+        suite: Option<String>,
+    },
 }
 
 #[derive(Subcommand, Debug)]
@@ -117,7 +128,10 @@ enum SimulatorCmd {
 #[derive(Subcommand, Debug)]
 enum ProjectCmd {
     /// Build the current project.
-    Build { #[arg(long)] target: Option<String> },
+    Build {
+        #[arg(long)]
+        target: Option<String>,
+    },
     /// Clean the current project.
     Clean,
     /// Print project status.
@@ -228,9 +242,7 @@ fn parse_asset_kind(s: &str) -> kmobile_core::ports::AssetKind {
         "icon" => AssetKind::Icon,
         "splash" => AssetKind::Splash,
         "signing-key" | "signing_key" | "signingkey" => AssetKind::SigningKey,
-        "push-certificate" | "push_certificate" | "pushcertificate" => {
-            AssetKind::PushCertificate
-        }
+        "push-certificate" | "push_certificate" | "pushcertificate" => AssetKind::PushCertificate,
         _ => AssetKind::Other,
     }
 }
@@ -253,7 +265,9 @@ async fn main() -> Result<()> {
 
     if args.verbose {
         tracing_subscriber::fmt()
-            .with_env_filter(EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info")))
+            .with_env_filter(
+                EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info")),
+            )
             .init();
     } else {
         tracing_subscriber::fmt()
@@ -271,15 +285,21 @@ async fn main() -> Result<()> {
     let testing_adapter = CliTestingAdapter::new(config.clone()).await?;
     let asset_root = std::env::current_dir()?.join(".kmobile").join("assets");
     let material_adapter = CliMaterialAdapter::new(&asset_root).await?;
-    let mcp_root = std::env::current_dir()?.join(".kmobile").join("mcp-tools.json");
+    let mcp_root = std::env::current_dir()?
+        .join(".kmobile")
+        .join("mcp-tools.json");
     let mcp_adapter = CliMcpAdapter::new(&mcp_root).await?;
-    let plugin_root = std::env::current_dir()?.join(".kmobile").join("plugins.json");
+    let plugin_root = std::env::current_dir()?
+        .join(".kmobile")
+        .join("plugins.json");
     let plugin_adapter = CliPluginAdapter::new(&plugin_root).await?;
     let serialization_adapter = CliSerializationAdapter::new();
 
     match args.command {
         Command::Init { name, template } => {
-            project_adapter.init_project(&name, template.as_deref()).await?;
+            project_adapter
+                .init_project(&name, template.as_deref())
+                .await?;
             println!("Initialized project: {name}");
         }
         Command::Device { action } => match action {
@@ -303,7 +323,9 @@ async fn main() -> Result<()> {
                 println!("Deployed to {id}");
             }
             DeviceCmd::Test { id, suite } => {
-                device_adapter.run_device_tests(&id, suite.as_deref()).await?;
+                device_adapter
+                    .run_device_tests(&id, suite.as_deref())
+                    .await?;
                 println!("Tests finished on {id}");
             }
         },
@@ -349,7 +371,10 @@ async fn main() -> Result<()> {
                 let r = testing_adapter
                     .run_tests(suite.as_deref(), device.as_deref())
                     .await?;
-                println!("Suite {}: {} passed, {} failed", r.suite, r.passed, r.failed);
+                println!(
+                    "Suite {}: {} passed, {} failed",
+                    r.suite, r.passed, r.failed
+                );
             }
             TestCmd::Record { output } => {
                 testing_adapter.record_test(&output).await?;
@@ -366,12 +391,26 @@ async fn main() -> Result<()> {
                     .await
                     .map_err(anyhow::Error::from)?;
                 for a in assets {
-                    println!("{} {:?} {} ({} bytes)", a.id, a.kind, a.path.display(), a.size_bytes);
+                    println!(
+                        "{} {:?} {} ({} bytes)",
+                        a.id,
+                        a.kind,
+                        a.path.display(),
+                        a.size_bytes
+                    );
                 }
             }
-            AssetCmd::Add { kind, path, project } => {
+            AssetCmd::Add {
+                kind,
+                path,
+                project,
+            } => {
                 let info = material_adapter
-                    .add_asset(project.as_deref(), parse_asset_kind(&kind), std::path::PathBuf::from(path))
+                    .add_asset(
+                        project.as_deref(),
+                        parse_asset_kind(&kind),
+                        std::path::PathBuf::from(path),
+                    )
                     .await
                     .map_err(anyhow::Error::from)?;
                 println!("Added {} ({:?})", info.id, info.kind);
@@ -415,7 +454,10 @@ async fn main() -> Result<()> {
                     input_schema: None,
                 };
                 let stored = mcp_adapter.register_tool(tool).await?;
-                println!("Registered mcp tool: {} (kind={:?})", stored.id, stored.kind);
+                println!(
+                    "Registered mcp tool: {} (kind={:?})",
+                    stored.id, stored.kind
+                );
             }
             McpCmd::Deregister { id } => {
                 let removed = mcp_adapter.deregister_tool(&id).await?;
@@ -426,10 +468,14 @@ async fn main() -> Result<()> {
                 None => println!("Not found: {id}"),
             },
             McpCmd::Invoke { id, args } => {
-                let parsed: serde_json::Value = serde_json::from_str(&args).unwrap_or(serde_json::json!({}));
+                let parsed: serde_json::Value =
+                    serde_json::from_str(&args).unwrap_or(serde_json::json!({}));
                 let r = mcp_adapter.invoke_tool(&id, parsed).await?;
                 if r.success {
-                    println!("{}", serde_json::to_string_pretty(&r.output).unwrap_or_default());
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&r.output).unwrap_or_default()
+                    );
                 } else {
                     eprintln!("invocation failed: {}", r.error.unwrap_or_default());
                 }
@@ -467,9 +513,7 @@ async fn main() -> Result<()> {
         },
         Command::DumpConfig => {
             let path = std::env::current_dir()?.join("kmobile.dump.toml");
-            serialization_adapter
-                .save(&config, &path)
-                .await?;
+            serialization_adapter.save(&config, &path).await?;
             println!("Wrote {}", path.display());
         }
     }

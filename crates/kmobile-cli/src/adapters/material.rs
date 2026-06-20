@@ -119,10 +119,7 @@ fn sanitize(name: &str) -> String {
 
 #[async_trait]
 impl MaterialPort for CliMaterialAdapter {
-    async fn list_assets(
-        &self,
-        project: Option<&str>,
-    ) -> Result<Vec<AssetInfo>, KMobileError> {
+    async fn list_assets(&self, project: Option<&str>) -> Result<Vec<AssetInfo>, KMobileError> {
         let manifest = Self::load_manifest(&self.root, project)
             .await
             .map_err(|e| KMobileError::FileSystemError(e.to_string()))?;
@@ -170,16 +167,13 @@ impl MaterialPort for CliMaterialAdapter {
             .map_err(|e| KMobileError::FileSystemError(e.to_string()))?;
         info!(
             "Added asset id={id} kind={:?} path={}",
-            info.kind, info.path.display()
+            info.kind,
+            info.path.display()
         );
         Ok(info)
     }
 
-    async fn remove_asset(
-        &self,
-        project: Option<&str>,
-        id: &str,
-    ) -> Result<bool, KMobileError> {
+    async fn remove_asset(&self, project: Option<&str>, id: &str) -> Result<bool, KMobileError> {
         {
             let guard = self.state.lock().await;
             if guard.project.as_deref() != project {

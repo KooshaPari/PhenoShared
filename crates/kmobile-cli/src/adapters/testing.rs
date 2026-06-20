@@ -173,11 +173,7 @@ impl CliTestingAdapter {
         Ok(suite)
     }
 
-    async fn run_case(
-        &self,
-        case: &TestCase,
-        device: Option<&str>,
-    ) -> anyhow::Result<CaseResult> {
+    async fn run_case(&self, case: &TestCase, device: Option<&str>) -> anyhow::Result<CaseResult> {
         let start = Instant::now();
         let mut screenshots = Vec::new();
 
@@ -274,12 +270,14 @@ impl CliTestingAdapter {
             }
             TestAction::Background => {
                 if let Some(device) = device {
-                    self.adb_input(device, &["keyevent", "KEYCODE_HOME"]).await?;
+                    self.adb_input(device, &["keyevent", "KEYCODE_HOME"])
+                        .await?;
                 }
             }
             TestAction::Foreground => {
                 if let Some(device) = device {
-                    self.adb_input(device, &["keyevent", "KEYCODE_APP_SWITCH"]).await?;
+                    self.adb_input(device, &["keyevent", "KEYCODE_APP_SWITCH"])
+                        .await?;
                 }
             }
         }
@@ -359,9 +357,7 @@ impl TestingPort for CliTestingAdapter {
         // The trait method takes `&self`, so we cannot cache the loaded
         // suite on the adapter. We re-load it here as a side-effect.
         let suite_name = suite.unwrap_or("default").to_string();
-        let path = self
-            .test_output_dir
-            .join(format!("{suite_name}.json"));
+        let path = self.test_output_dir.join(format!("{suite_name}.json"));
         let suite: TestSuite = if path.exists() {
             let content = fs::read_to_string(&path)?;
             serde_json::from_str(&content)?
@@ -432,11 +428,7 @@ impl TestingPort for CliTestingAdapter {
         Ok(())
     }
 
-    async fn run_device_tests(
-        &self,
-        id: &str,
-        suite: Option<&str>,
-    ) -> anyhow::Result<TestResult> {
+    async fn run_device_tests(&self, id: &str, suite: Option<&str>) -> anyhow::Result<TestResult> {
         info!("Running on-device tests on {id}");
         self.run_tests(suite, Some(id)).await
     }

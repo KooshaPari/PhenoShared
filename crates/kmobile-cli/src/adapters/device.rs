@@ -96,10 +96,9 @@ impl CliDeviceAdapter {
         debug!("Running `adb devices -l`");
         let output = Command::new(adb).args(["devices", "-l"]).output()?;
         if !output.status.success() {
-            return Err(KMobileError::CommandError(
-                "Failed to execute `adb devices`".to_string(),
-            )
-            .into());
+            return Err(
+                KMobileError::CommandError("Failed to execute `adb devices`".to_string()).into(),
+            );
         }
 
         let stdout = String::from_utf8_lossy(&output.stdout);
@@ -294,7 +293,8 @@ impl CliDeviceAdapter {
 #[async_trait]
 impl DevicePort for CliDeviceAdapter {
     async fn list_devices(&self) -> anyhow::Result<Vec<DeviceInfo>> {
-        let mut all: Vec<DeviceInfo> = Vec::with_capacity(self.android_devices.len() + self.ios_devices.len());
+        let mut all: Vec<DeviceInfo> =
+            Vec::with_capacity(self.android_devices.len() + self.ios_devices.len());
         for d in &self.android_devices {
             all.push(DeviceInfo {
                 id: d.id.clone(),
@@ -316,9 +316,7 @@ impl DevicePort for CliDeviceAdapter {
         info!("Connecting to device: {id}");
         if self.is_android(id) {
             let adb = self.adb_path()?;
-            let output = Command::new(adb)
-                .args(["-s", id, "get-state"])
-                .output()?;
+            let output = Command::new(adb).args(["-s", id, "get-state"]).output()?;
             if !output.status.success() {
                 return Err(KMobileError::DeviceConnectionError(id.to_string()).into());
             }
@@ -373,11 +371,7 @@ impl DevicePort for CliDeviceAdapter {
             Ok(())
         } else if self.is_ios(id) {
             let output = Command::new("xcodebuild")
-                .args([
-                    "test-without-building",
-                    "-destination",
-                    &format!("id={id}"),
-                ])
+                .args(["test-without-building", "-destination", &format!("id={id}")])
                 .output()?;
             if !output.status.success() {
                 let stderr = String::from_utf8_lossy(&output.stderr);

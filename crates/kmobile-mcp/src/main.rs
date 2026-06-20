@@ -9,9 +9,9 @@ use rmcp::handler::server::wrapper::{Json, Parameters};
 use rmcp::serve_server;
 use rmcp::transport::stdio;
 use rmcp::{tool, tool_router};
-use serde_json::Value;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 
 use kmobile::{Config, DeviceManager, ProjectManager, SimulatorManager, TestRunner};
 
@@ -118,11 +118,11 @@ impl KMobileMcpServer {
 #[tool_router(server_handler)]
 impl KMobileMcpServer {
     /// List all connected devices (iOS/Android).
-    #[tool(name = "list_devices", description = "List all connected iOS/Android devices")]
-    async fn list_devices(
-        &self,
-        Parameters(_): Parameters<EmptyInput>,
-    ) -> Json<ListDevicesOutput> {
+    #[tool(
+        name = "list_devices",
+        description = "List all connected iOS/Android devices"
+    )]
+    async fn list_devices(&self, Parameters(_): Parameters<EmptyInput>) -> Json<ListDevicesOutput> {
         let devices = match self.device_manager.list_devices().await {
             Ok(real_devices) => real_devices
                 .into_iter()
@@ -138,7 +138,10 @@ impl KMobileMcpServer {
     }
 
     /// List all available simulators.
-    #[tool(name = "list_simulators", description = "List all available simulators")]
+    #[tool(
+        name = "list_simulators",
+        description = "List all available simulators"
+    )]
     async fn list_simulators(
         &self,
         Parameters(_): Parameters<EmptyInput>,
@@ -158,7 +161,10 @@ impl KMobileMcpServer {
     }
 
     /// Get the current project status.
-    #[tool(name = "get_project_status", description = "Get the current project build status")]
+    #[tool(
+        name = "get_project_status",
+        description = "Get the current project build status"
+    )]
     async fn get_project_status(
         &self,
         Parameters(_): Parameters<EmptyInput>,
@@ -169,13 +175,10 @@ impl KMobileMcpServer {
             .first()
             .map(|project| project.name.clone())
             .unwrap_or_else(|| "my-app".to_string());
-        let status_state = self
-            .project_manager
-            .get_project_status()
-            .await
-            .map_or_else(|_| "ready".to_string(), |status| {
-                Self::project_state_from_status(&status)
-            });
+        let status_state = self.project_manager.get_project_status().await.map_or_else(
+            |_| "ready".to_string(),
+            |status| Self::project_state_from_status(&status),
+        );
         Json(ProjectStatusOutput {
             name: project_name,
             state: status_state,
@@ -183,7 +186,10 @@ impl KMobileMcpServer {
     }
 
     /// Run tests with optional suite and device.
-    #[tool(name = "run_tests", description = "Execute test suites on target devices")]
+    #[tool(
+        name = "run_tests",
+        description = "Execute test suites on target devices"
+    )]
     async fn run_tests(
         &self,
         Parameters(RunTestsInput { suite, device }): Parameters<RunTestsInput>,
@@ -191,8 +197,16 @@ impl KMobileMcpServer {
         let suite = suite.unwrap_or_else(|| "default".to_string());
         let device = device.unwrap_or_else(|| "simulator".to_string());
 
-        let suite_name = if suite == "default" { None } else { Some(suite.as_str()) };
-        let device_id = if device == "simulator" { None } else { Some(device.as_str()) };
+        let suite_name = if suite == "default" {
+            None
+        } else {
+            Some(suite.as_str())
+        };
+        let device_id = if device == "simulator" {
+            None
+        } else {
+            Some(device.as_str())
+        };
 
         let (passed, failed) = self
             .test_runner
@@ -216,9 +230,7 @@ async fn main() -> Result<()> {
     let config = Config::load(args.config.as_deref())?;
 
     if args.debug {
-        tracing_subscriber::fmt()
-            .with_env_filter("debug")
-            .init();
+        tracing_subscriber::fmt().with_env_filter("debug").init();
     }
 
     let server = KMobileMcpServer::new(config).await?;

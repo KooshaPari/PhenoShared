@@ -144,8 +144,8 @@ mod tests {
     /// Smoke test: ConfigArg flattens and accepts the env / -c forms.
     #[test]
     fn clap_ext_config_arg_flatten() {
-        let args =
-            Args::try_parse_from(["kmobile", "--config", "/tmp/kmobile.yaml", "tui"]).expect("parse");
+        let args = Args::try_parse_from(["kmobile", "--config", "/tmp/kmobile.yaml", "tui"])
+            .expect("parse");
         assert_eq!(
             args.config.config.as_ref().and_then(|p| p.to_str()),
             Some("/tmp/kmobile.yaml")
