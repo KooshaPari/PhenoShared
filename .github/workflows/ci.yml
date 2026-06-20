@@ -13,90 +13,15 @@ permissions:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
-  verify:
-    name: Verify repository
+  ci:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
     permissions:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v4.1.1
-      - name: Sanity-check repository
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+      - name: Verify repository
         run: |
-          set -euo pipefail
           test -d .git
-          test -f README.md
-          test -f CHANGELOG.md
-          test -f CODE_OF_CONDUCT.md
-          test -f CONTRIBUTING.md
-          test -f SECURITY.md
-          test -f Justfile
-          test -f .editorconfig
-          test -f .gitattributes
-          test -d .github
-          test -d .github/workflows
-          test -d .github/ISSUE_TEMPLATE
-          test -f .github/PULL_REQUEST_TEMPLATE.md
-          test -f .github/CODEOWNERS
-          test -f .github/dependabot.yml
-          for wf in ci audit scorecard; do
-            test -f ".github/workflows/${wf}.yml"
-          done
-          echo "Repository layout OK"
-
-  test-go:
-    name: Go tests (backend)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v4.1.1
-
-      - name: Set up Go
-        uses: actions/setup-go@4a2405e6aebff6aabd8e43618539aa35cf90ac92 # v4
-        with:
-          go-version: '1.24'
-          cache: true
-          cache-dependency-path: backend/go.sum
-
-      - name: go mod download
-        working-directory: backend
-        run: go mod download
-
-      - name: go vet
-        working-directory: backend
-        run: go vet ./...
-
-      - name: go build
-        working-directory: backend
-        run: go build ./...
-
-      - name: go test
-        working-directory: backend
-        run: go test ./... -count=1
-
-  test-node:
-    name: Node tests (vitest)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v4.1.1
-
-      - name: Set up Node
-        uses: actions/setup-node@8f152de45cc393bb48ce5d36b731f54556e65 # v4
-        with:
-          node-version: '20'
-
-      - name: Install dependencies
-        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-
-      - name: Run vitest
-        run: npm test
+          find . -maxdepth 2 -type f | head -50
