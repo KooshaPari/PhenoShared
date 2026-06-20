@@ -150,9 +150,4 @@ impl Config {
         std::fs::write(path, content)?;
         Ok(())
     }
-
-    /// Returns the project name from the configuration.
-    ///
-    /// # Examples
-    ///
-    /// 
+}
