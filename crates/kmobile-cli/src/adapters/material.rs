@@ -51,6 +51,7 @@ impl CliMaterialAdapter {
     }
 
     /// The root directory the adapter writes manifests under.
+    #[expect(dead_code)]
     pub fn root(&self) -> &Path {
         &self.root
     }

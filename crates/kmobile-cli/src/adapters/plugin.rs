@@ -47,6 +47,7 @@ impl CliPluginAdapter {
     }
 
     /// Borrow the registry path.
+    #[expect(dead_code)]
     pub fn registry_path(&self) -> &Path {
         &self.registry_path
     }

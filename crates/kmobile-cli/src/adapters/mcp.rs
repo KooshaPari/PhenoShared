@@ -57,6 +57,7 @@ impl CliMcpAdapter {
     }
 
     /// Borrow the registry path.
+    #[expect(dead_code)]
     pub fn registry_path(&self) -> &Path {
         &self.registry_path
     }
@@ -85,6 +86,7 @@ impl CliMcpAdapter {
     }
 
     /// Look up a stored handler by tool id.
+    #[expect(dead_code)]
     pub async fn handler_for(&self, tool_id: &str) -> Option<Vec<String>> {
         let guard = self.state.lock().await;
         guard.handlers.get(tool_id).cloned()

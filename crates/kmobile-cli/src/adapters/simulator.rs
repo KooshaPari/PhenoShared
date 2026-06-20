@@ -55,11 +55,13 @@ impl CliSimulatorAdapter {
     }
 
     /// Snapshot of the cached Android emulators.
+    #[expect(dead_code)]
     pub fn android_emulators(&self) -> &[SimulatorRecord] {
         &self.android_emulators
     }
 
     /// Snapshot of the cached iOS simulators.
+    #[expect(dead_code)]
     pub fn ios_simulators(&self) -> &[SimulatorRecord] {
         &self.ios_simulators
     }

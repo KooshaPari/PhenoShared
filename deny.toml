@@ -31,6 +31,8 @@ allow = [
     "GPL-2.0-only",
     "GPL-3.0-only",
     "AGPL-3.0-only",
+    "NCSA",
+    "LicenseRef-UFL-1.0",
 ]
 confidence-threshold = 0.8
 unused-allowed-license = "allow"

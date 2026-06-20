@@ -104,6 +104,7 @@ pub struct TestReport {
 pub struct CliTestingAdapter {
     config: Config,
     test_output_dir: PathBuf,
+    #[allow(dead_code)]
     current_suite: Option<TestSuite>,
 }
 
@@ -120,15 +121,18 @@ impl CliTestingAdapter {
     }
 
     /// Borrow the suite that was last loaded.
+    #[expect(dead_code)]
     pub fn current_suite(&self) -> Option<&TestSuite> {
         self.current_suite.as_ref()
     }
 
     /// The directory reports are written to.
+    #[expect(dead_code)]
     pub fn output_dir(&self) -> &PathBuf {
         &self.test_output_dir
     }
 
+    #[expect(dead_code)]
     async fn load_suite(&mut self, name: Option<&str>) -> anyhow::Result<TestSuite> {
         let suite_path = match name {
             Some(n) => self.test_output_dir.join(format!("{n}.json")),

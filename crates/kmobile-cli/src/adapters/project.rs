@@ -18,6 +18,7 @@ use kmobile_core::error::KMobileError;
 use kmobile_core::ports::{ProjectPort, ProjectStatus};
 
 /// State of the most recent build attempt.
+#[expect(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub enum BuildStatus {
     Success,
@@ -27,6 +28,7 @@ pub enum BuildStatus {
 }
 
 /// State of the most recent test run.
+#[expect(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub enum TestStatus {
     Passed,
@@ -36,6 +38,7 @@ pub enum TestStatus {
 }
 
 /// A project dependency entry reported in `get_project_status`.
+#[expect(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Dependency {
     pub name: String,
@@ -43,6 +46,7 @@ pub struct Dependency {
     pub status: DependencyStatus,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub enum DependencyStatus {
     Installed,
@@ -52,6 +56,7 @@ pub enum DependencyStatus {
 
 /// CLI-side [`ProjectPort`] implementation.
 pub struct CliProjectAdapter {
+    #[expect(dead_code)]
     config: Config,
     current_project: Option<ProjectConfig>,
 }
@@ -67,11 +72,13 @@ impl CliProjectAdapter {
     }
 
     /// Replace the detected project (used by tests and by `init_project`).
+    #[expect(dead_code)]
     pub fn set_current_project(&mut self, project: Option<ProjectConfig>) {
         self.current_project = project;
     }
 
     /// Borrow the currently-detected project.
+    #[expect(dead_code)]
     pub fn current_project(&self) -> Option<&ProjectConfig> {
         self.current_project.as_ref()
     }

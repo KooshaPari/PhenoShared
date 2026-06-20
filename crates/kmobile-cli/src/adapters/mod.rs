@@ -30,4 +30,5 @@ pub use testing::CliTestingAdapter;
 /// error type (`KMobileError`) is converted from `std::io::Error`,
 /// `serde_json::Error`, etc. via the `From` impls in `kmobile_core::error`.
 /// This alias keeps the call sites compact.
+#[expect(dead_code)]
 pub type Result<T> = anyhow::Result<T>;

@@ -61,11 +61,13 @@ impl CliDeviceAdapter {
     }
 
     /// Snapshot of the cached Android devices.
+    #[expect(dead_code)]
     pub fn android_devices(&self) -> &[DeviceRecord] {
         &self.android_devices
     }
 
     /// Snapshot of the cached iOS devices.
+    #[expect(dead_code)]
     pub fn ios_devices(&self) -> &[DeviceRecord] {
         &self.ios_devices
     }
