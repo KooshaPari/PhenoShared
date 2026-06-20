@@ -3,8 +3,6 @@ use std::time::{Duration, Instant};
 
 use crate::error::HttptoraError;
 
-use super::clock::{system_clock, Clock};
-
 /// Circuit breaker state.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CircuitState {
@@ -52,60 +50,41 @@ impl Default for CircuitBreakerConfig {
 /// use std::time::Duration;
 ///
 /// let cb = CircuitBreaker::new(0.5, Duration::from_secs(30));
-/// assert_eq!(cb.state().unwrap(), httpora_core::middleware::circuit_breaker::CircuitState::Closed);
+/// assert_eq!(cb.state(), httpora_core::middleware::circuit_breaker::CircuitState::Closed);
 /// ```
 pub struct CircuitBreaker {
     config: CircuitBreakerConfig,
     inner: Mutex<BreakerInner>,
-    clock: Clock,
 }
 
 struct BreakerInner {
     state: CircuitState,
-    window: Vec<bool>, // true = success, false = failure
+    window: Vec<bool>,        // true = success, false = failure
     opened_at: Option<Instant>,
     half_open_probe_count: usize,
 }
 
 impl CircuitBreaker {
-    /// Acquire the inner mutex, converting a poisoned lock into
-    /// [`HttptoraError::Poisoned`].
-    fn lock_inner(&self) -> Result<std::sync::MutexGuard<'_, BreakerInner>, HttptoraError> {
-        self.inner.lock().map_err(|e| HttptoraError::Poisoned {
-            detail: format!("circuit breaker mutex: {e}"),
-        })
-    }
-
     /// Create a circuit breaker with the default configuration overridden by
     /// the given failure threshold and reset timeout.
     pub fn new(failure_threshold: f64, reset_timeout: Duration) -> Self {
-        Self::with_config_and_clock(
-            CircuitBreakerConfig {
+        Self {
+            config: CircuitBreakerConfig {
                 failure_threshold,
                 reset_timeout,
                 ..Default::default()
             },
-            system_clock(),
-        )
-    }
-
-    pub fn new_with_clock(failure_threshold: f64, reset_timeout: Duration, clock: Clock) -> Self {
-        Self::with_config_and_clock(
-            CircuitBreakerConfig {
-                failure_threshold,
-                reset_timeout,
-                ..Default::default()
-            },
-            clock,
-        )
+            inner: Mutex::new(BreakerInner {
+                state: CircuitState::Closed,
+                window: Vec::new(),
+                opened_at: None,
+                half_open_probe_count: 0,
+            }),
+        }
     }
 
     /// Create a circuit breaker with a fully custom configuration.
     pub fn with_config(config: CircuitBreakerConfig) -> Self {
-        Self::with_config_and_clock(config, system_clock())
-    }
-
-    pub fn with_config_and_clock(config: CircuitBreakerConfig, clock: Clock) -> Self {
         Self {
             config,
             inner: Mutex::new(BreakerInner {
@@ -114,13 +93,12 @@ impl CircuitBreaker {
                 opened_at: None,
                 half_open_probe_count: 0,
             }),
-            clock,
         }
     }
 
     /// Return the current circuit state.
-    pub fn state(&self) -> Result<CircuitState, HttptoraError> {
-        Ok(self.lock_inner()?.state)
+    pub fn state(&self) -> CircuitState {
+        self.inner.lock().unwrap().state
     }
 
     /// Call before each downstream request.
@@ -128,11 +106,10 @@ impl CircuitBreaker {
     /// Returns `Ok(())` if the request may proceed, or
     /// `Err(HttptoraError::CircuitOpen)` if the circuit is open.
     pub fn before_request(&self) -> Result<(), HttptoraError> {
-        let mut inner = self.lock_inner()?;
+        let mut inner = self.inner.lock().unwrap();
 
         if inner.state == CircuitState::Open {
-            let now = (self.clock)();
-            let elapsed = now.duration_since(inner.opened_at.unwrap_or(now));
+            let elapsed = Instant::now().duration_since(inner.opened_at.unwrap_or(Instant::now()));
             if elapsed >= self.config.reset_timeout {
                 inner.state = CircuitState::HalfOpen;
                 inner.half_open_probe_count = 0;
@@ -152,32 +129,31 @@ impl CircuitBreaker {
     }
 
     /// Record a successful request outcome.
-    pub fn on_success(&self) -> Result<(), HttptoraError> {
-        let mut inner = self.lock_inner()?;
+    pub fn on_success(&self) {
+        let mut inner = self.inner.lock().unwrap();
 
         if inner.state == CircuitState::HalfOpen {
             // Probe succeeded — close the circuit.
             inner.state = CircuitState::Closed;
             inner.window.clear();
-            return Ok(());
+            return;
         }
 
         inner.window.push(true);
         if inner.window.len() > self.config.window_size {
             inner.window.remove(0);
         }
-        Ok(())
     }
 
     /// Record a failed request outcome.
-    pub fn on_failure(&self) -> Result<(), HttptoraError> {
-        let mut inner = self.lock_inner()?;
+    pub fn on_failure(&self) {
+        let mut inner = self.inner.lock().unwrap();
 
         if inner.state == CircuitState::HalfOpen {
             // Probe failed — reopen.
-            inner.opened_at = Some((self.clock)());
+            inner.opened_at = Some(Instant::now());
             inner.state = CircuitState::Open;
-            return Ok(());
+            return;
         }
 
         inner.window.push(false);
@@ -185,7 +161,6 @@ impl CircuitBreaker {
             inner.window.remove(0);
         }
         self.evaluate(&mut inner);
-        Ok(())
     }
 
     fn evaluate(&self, inner: &mut BreakerInner) {
@@ -196,7 +171,7 @@ impl CircuitBreaker {
         let rate = failures as f64 / inner.window.len() as f64;
         if rate >= self.config.failure_threshold {
             inner.state = CircuitState::Open;
-            inner.opened_at = Some((self.clock)());
+            inner.opened_at = Some(Instant::now());
         }
     }
 }
@@ -208,7 +183,7 @@ mod tests {
     #[test]
     fn circuit_starts_closed() {
         let cb = CircuitBreaker::new(0.5, Duration::from_secs(30));
-        assert_eq!(cb.state().unwrap(), CircuitState::Closed);
+        assert_eq!(cb.state(), CircuitState::Closed);
         assert!(cb.before_request().is_ok());
     }
 
@@ -223,15 +198,15 @@ mod tests {
         });
 
         // 3 successes
-        cb.on_success().unwrap();
-        cb.on_success().unwrap();
-        cb.on_success().unwrap();
-        assert_eq!(cb.state().unwrap(), CircuitState::Closed);
+        cb.on_success();
+        cb.on_success();
+        cb.on_success();
+        assert_eq!(cb.state(), CircuitState::Closed);
 
         // 2 failures — 2/5 = 0.4 >= 0.3 → trips
-        cb.on_failure().unwrap();
-        cb.on_failure().unwrap();
-        assert_eq!(cb.state().unwrap(), CircuitState::Open);
+        cb.on_failure();
+        cb.on_failure();
+        assert_eq!(cb.state(), CircuitState::Open);
         assert!(cb.before_request().is_err());
     }
 
@@ -243,16 +218,16 @@ mod tests {
             min_requests: 1,
             ..Default::default()
         });
-        cb.on_failure().unwrap(); // trips immediately (threshold 0.0)
-        assert_eq!(cb.state().unwrap(), CircuitState::Open);
+        cb.on_failure(); // trips immediately (threshold 0.0)
+        assert_eq!(cb.state(), CircuitState::Open);
 
         // Since reset_timeout is 0ms, before_request transitions to half-open
         assert!(cb.before_request().is_ok());
-        assert_eq!(cb.state().unwrap(), CircuitState::HalfOpen);
+        assert_eq!(cb.state(), CircuitState::HalfOpen);
 
         // Probe succeeds → circuit closes
-        cb.on_success().unwrap();
-        assert_eq!(cb.state().unwrap(), CircuitState::Closed);
+        cb.on_success();
+        assert_eq!(cb.state(), CircuitState::Closed);
     }
 
     #[test]
@@ -263,15 +238,15 @@ mod tests {
             min_requests: 1,
             ..Default::default()
         });
-        cb.on_failure().unwrap(); // trips
-        assert_eq!(cb.state().unwrap(), CircuitState::Open);
+        cb.on_failure(); // trips
+        assert_eq!(cb.state(), CircuitState::Open);
 
         // Transitions to half-open
         assert!(cb.before_request().is_ok());
-        assert_eq!(cb.state().unwrap(), CircuitState::HalfOpen);
+        assert_eq!(cb.state(), CircuitState::HalfOpen);
 
         // Probe fails → circuit reopens
-        cb.on_failure().unwrap();
-        assert_eq!(cb.state().unwrap(), CircuitState::Open);
+        cb.on_failure();
+        assert_eq!(cb.state(), CircuitState::Open);
     }
 }

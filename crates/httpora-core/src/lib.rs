@@ -19,18 +19,16 @@
 //! let cb = CircuitBreaker::new(0.5, Duration::from_secs(30));
 //! ```
 
-#![forbid(unsafe_code)]
-
 pub mod builder;
 pub mod error;
 pub mod middleware;
 
 pub use builder::{RequestExtractor, ResponseBuilder};
 pub use error::HttptoraError;
-pub use middleware::circuit_breaker::{CircuitBreaker, CircuitBreakerConfig, CircuitState};
-pub use middleware::cors::{CorsConfig, CorsLayer};
-#[cfg(feature = "tower")]
-pub use middleware::otel::{OtelConfig, OtelLayer};
-pub use middleware::rate_limit::{RateLimitConfig, RateLimiter};
-#[cfg(feature = "tower")]
-pub use middleware::retry::{RetryConfig, RetryLayer};
+pub use middleware::circuit_breaker::CircuitBreaker;
+pub use middleware::rate_limit::RateLimiter;
+pub use middleware::retry::{BackoffConfig, RetryConfig, RetryLayer};
+
+// Re-export key config types
+pub use middleware::circuit_breaker::CircuitBreakerConfig;
+pub use middleware::rate_limit::RateLimitConfig;
