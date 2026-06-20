@@ -36,7 +36,7 @@ jobs:
         uses: dtolnay/rust-toolchain@5b1436217c8d5b27ec84da4ce2935c4f9eb5b1a4 # stable
 
       - name: Cache cargo registry & index
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.cargo/registry
