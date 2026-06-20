@@ -4,9 +4,38 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "tuesday"
+    open-pull-requests-limit: 5
+    labels: ["dependencies", "ci"]
+    groups:
+      actions-patch:
+        applies-to: version-updates
+        update-types: ["patch"]
+  - package-ecosystem: "gomod"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
     open-pull-requests-limit: 10
+    labels: ["dependencies", "go"]
+    groups:
+      go-patch:
+        applies-to: version-updates
+        update-types: ["patch"]
+      go-minor:
+        applies-to: version-updates
+        update-types: ["minor"]
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "tuesday"
     open-pull-requests-limit: 10
+    labels: ["dependencies", "javascript"]
+    groups:
+      npm-patch:
+        applies-to: version-updates
+        update-types: ["patch"]
+      npm-minor:
+        applies-to: version-updates
+        update-types: ["minor"]

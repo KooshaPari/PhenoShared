@@ -1,2 +1,43 @@
+# CODEOWNERS — chatta
+# Order matters: later patterns override earlier ones.
+# GitHub matches the LAST matching pattern, so put most specific first.
+
 # Default owner for everything
 * @KooshaPari
+
+# Governance & CI changes require explicit owner review
+/.github/                @KooshaPari
+/.github/workflows/      @KooshaPari
+/.github/CODEOWNERS      @KooshaPari
+/Justfile                @KooshaPari
+/deny.toml               @KooshaPari
+/lefthook.yml            @KooshaPari
+/grade.sh                @KooshaPari
+/CODE_OF_CONDUCT.md      @KooshaPari
+/CONTRIBUTING.md         @KooshaPari
+/SECURITY.md             @KooshaPari
+/CHANGELOG.md            @KooshaPari
+/LICENSE                 @KooshaPari
+/LICENSE-MIT             @KooshaPari
+/LICENSE-APACHE          @KooshaPari
+/CLAUDE.md               @KooshaPari
+/AGENTS.md               @KooshaPari
+
+# Backend (Go) — owner drives backend changes
+/backend/                @KooshaPari
+/backend/go.mod          @KooshaPari
+/backend/go.sum          @KooshaPari
+
+# Frontend — owner drives frontend changes
+/frontend/               @KooshaPari
+/frontend/src/           @KooshaPari
+
+# Docs
+/docs/                   @KooshaPari
+/README.md               @KooshaPari
+/SPEC.md                 @KooshaPari
+/PRD.md                  @KooshaPari
+/CHARTER.md              @KooshaPari
+/ADR.md                  @KooshaPari
+/FUNCTIONAL_REQUIREMENTS.md @KooshaPari
+/PLAN.md                 @KooshaPari
