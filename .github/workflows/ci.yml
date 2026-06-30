@@ -200,10 +200,14 @@ jobs:
       uses: taiki-e/install-action@v2
       with:
         tool: cargo-deny
-    - name: Run cargo-deny
-      # deny.toml already encodes `multiple-versions = "warn"` and
-      # `unknown-registry = "warn"`, so a clean run is non-fatal.
-      run: cargo deny check || true
+    - name: Run cargo-deny (licenses + bans — blocking)
+      # deny.toml encodes `multiple-versions = "warn"` and `unknown-registry =
+      # "warn"` so only license violations and banned crates fail the gate.
+      # Advisories are checked separately by cargo-audit above and kept
+      # non-blocking because the advisory DB requires network access.
+      run: cargo deny check licenses bans
+    - name: Run cargo-deny (advisories — informational)
+      run: cargo deny check advisories || true
 
   coverage:
     name: Code Coverage
@@ -248,11 +252,11 @@ jobs:
     - name: Generate coverage
       run: cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
 
-    - name: Coverage summary (informational)
-      # The 80% gate is removed: it caused hard CI failures whenever a single
-      # non-trivial module landed. Coverage is still reported to Codecov
-      # below, which surfaces trends in PR comments.
-      run: cargo llvm-cov --all-features --workspace --summary-only
+    - name: Coverage gate (fail below 40%)
+      # Ratchet re-enabled (2026-06-30): 80% was removed when test coverage was
+      # thin; starting at 40% as a realistic floor for the current workspace.
+      # Raise incrementally as coverage improves (update --fail-under here).
+      run: cargo llvm-cov --all-features --workspace --summary-only --fail-under-lines 40
 
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v7

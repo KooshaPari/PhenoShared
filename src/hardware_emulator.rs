@@ -110,7 +110,7 @@ pub enum ThermalState {
 
 impl HardwareEmulator {
     pub async fn new() -> Result<Self> {
-        info!("🎛️ Initializing Hardware Emulator");
+        info!("[hw-emu] Initializing Hardware Emulator");
 
         Ok(Self {
             connected_devices: HashMap::new(),
@@ -130,7 +130,7 @@ impl HardwareEmulator {
     }
 
     pub async fn attach_to_device(&mut self, device_id: &str) -> Result<()> {
-        info!("🔌 Attaching hardware emulator to device: {}", device_id);
+        info!("[plug] Attaching hardware emulator to device: {}", device_id);
 
         let hardware_state = DeviceHardwareState {
             device_id: device_id.to_string(),
@@ -150,7 +150,7 @@ impl HardwareEmulator {
         // Start battery simulation
         self.start_battery_simulation(device_id).await?;
 
-        info!("✅ Hardware emulator attached to device: {}", device_id);
+        info!("[ok] Hardware emulator attached to device: {}", device_id);
         Ok(())
     }
 
@@ -255,7 +255,7 @@ impl HardwareEmulator {
         data: serde_json::Value,
     ) -> Result<()> {
         debug!(
-            "📡 Simulating {} sensor input for device {}: {:?}",
+            "[sensor] Simulating {} sensor input for device {}: {:?}",
             sensor_type, device_id, data
         );
 
@@ -300,7 +300,7 @@ impl HardwareEmulator {
         device_id: &str,
         config: AudioRouting,
     ) -> Result<()> {
-        info!("🎵 Starting audio routing for device: {}", device_id);
+        info!("[audio] Starting audio routing for device: {}", device_id);
 
         if let Some(device_state) = self.connected_devices.get_mut(device_id) {
             device_state.audio_routing = config.clone();
@@ -322,7 +322,7 @@ impl HardwareEmulator {
             }
             (AudioSource::TtsEngine, AudioDestination::SttEngine) => {
                 // TTS -> STT (for testing)
-                info!("🔄 Setting up TTS->STT loop for testing");
+                info!("[loop] Setting up TTS->STT loop for testing");
             }
             _ => {
                 debug!("Custom audio routing configuration");
@@ -338,7 +338,7 @@ impl HardwareEmulator {
         conditions: NetworkConditions,
     ) -> Result<()> {
         info!(
-            "🌐 Simulating network conditions for device {}: {:?}",
+            "[network] Simulating network conditions for device {}: {:?}",
             device_id, conditions
         );
 
@@ -358,7 +358,7 @@ impl HardwareEmulator {
         device_id: &str,
         pattern: HapticPattern,
     ) -> Result<()> {
-        debug!("📳 Triggering haptic feedback: {:?}", pattern);
+        debug!("[haptic] Triggering haptic feedback: {:?}", pattern);
 
         self.haptic_simulator
             .trigger_pattern(device_id, pattern)
@@ -369,7 +369,7 @@ impl HardwareEmulator {
 
     pub async fn set_battery_level(&mut self, device_id: &str, level: f32) -> Result<()> {
         info!(
-            "🔋 Setting battery level for device {}: {}%",
+            "[battery] Setting battery level for device {}: {}%",
             device_id, level
         );
 
@@ -386,7 +386,7 @@ impl HardwareEmulator {
 
     pub async fn set_charging_state(&mut self, device_id: &str, charging: bool) -> Result<()> {
         info!(
-            "🔌 Setting charging state for device {}: {}",
+            "[plug] Setting charging state for device {}: {}",
             device_id,
             if charging { "charging" } else { "not charging" }
         );
@@ -409,7 +409,7 @@ impl HardwareEmulator {
     }
 
     pub async fn start_battery_simulation(&mut self, device_id: &str) -> Result<()> {
-        info!("🔋 Starting battery simulation for device: {}", device_id);
+        info!("[battery] Starting battery simulation for device: {}", device_id);
 
         let device_id_clone = device_id.to_string();
         tokio::spawn(async move {
@@ -425,7 +425,7 @@ impl HardwareEmulator {
 
                 // In a real implementation, this would update the actual battery simulator
                 debug!(
-                    "🔋 Battery simulation tick for device: {} ({}s elapsed)",
+                    "[battery] Battery simulation tick for device: {} ({}s elapsed)",
                     device_id_clone, elapsed
                 );
 
@@ -438,7 +438,7 @@ impl HardwareEmulator {
 
     async fn start_sensor_simulation(&self, device_id: &str) -> Result<()> {
         debug!(
-            "🔄 Starting sensor simulation loops for device: {}",
+            "[loop] Starting sensor simulation loops for device: {}",
             device_id
         );
 
@@ -487,7 +487,7 @@ impl GpsSimulator {
     }
 
     async fn inject_data(&self, device_id: &str, data: serde_json::Value) -> Result<()> {
-        debug!("📍 GPS simulation for {}: {:?}", device_id, data);
+        debug!("[gps] GPS simulation for {}: {:?}", device_id, data);
         // TODO: Send GPS data to device via ADB or similar
         Ok(())
     }
@@ -502,7 +502,7 @@ impl AccelerometerSimulator {
     }
 
     async fn inject_data(&self, device_id: &str, data: serde_json::Value) -> Result<()> {
-        debug!("📱 Accelerometer simulation for {}: {:?}", device_id, data);
+        debug!("[device] Accelerometer simulation for {}: {:?}", device_id, data);
         Ok(())
     }
 }
@@ -516,7 +516,7 @@ impl GyroscopeSimulator {
     }
 
     async fn inject_data(&self, device_id: &str, data: serde_json::Value) -> Result<()> {
-        debug!("🌪️ Gyroscope simulation for {}: {:?}", device_id, data);
+        debug!("[gyro] Gyroscope simulation for {}: {:?}", device_id, data);
         Ok(())
     }
 }
@@ -530,7 +530,7 @@ impl MagnetometerSimulator {
     }
 
     async fn inject_data(&self, device_id: &str, data: serde_json::Value) -> Result<()> {
-        debug!("🧭 Magnetometer simulation for {}: {:?}", device_id, data);
+        debug!("[compass] Magnetometer simulation for {}: {:?}", device_id, data);
         Ok(())
     }
 }
@@ -544,7 +544,7 @@ impl ProximitySimulator {
     }
 
     async fn inject_data(&self, device_id: &str, data: serde_json::Value) -> Result<()> {
-        debug!("👋 Proximity simulation for {}: {:?}", device_id, data);
+        debug!("[proximity] Proximity simulation for {}: {:?}", device_id, data);
         Ok(())
     }
 }
@@ -558,7 +558,7 @@ impl AmbientLightSimulator {
     }
 
     async fn inject_data(&self, device_id: &str, data: serde_json::Value) -> Result<()> {
-        debug!("💡 Light sensor simulation for {}: {:?}", device_id, data);
+        debug!("[tip] Light sensor simulation for {}: {:?}", device_id, data);
         Ok(())
     }
 }
@@ -573,7 +573,7 @@ impl CameraSimulator {
 
     async fn inject_frame(&self, device_id: &str, image_data: Vec<u8>) -> Result<()> {
         debug!(
-            "📷 Camera simulation for {}: {} bytes",
+            "[camera] Camera simulation for {}: {} bytes",
             device_id,
             image_data.len()
         );
@@ -590,7 +590,7 @@ impl MicrophoneSimulator {
     }
 
     async fn configure_stt_output(&self, device_id: &str) -> Result<()> {
-        info!("🎙️ Configuring microphone -> STT for device: {}", device_id);
+        info!("[mic] Configuring microphone -> STT for device: {}", device_id);
         Ok(())
     }
 }
@@ -604,7 +604,7 @@ impl SpeakerSimulator {
     }
 
     async fn configure_tts_input(&self, device_id: &str) -> Result<()> {
-        info!("🔊 Configuring TTS -> speaker for device: {}", device_id);
+        info!("[vol-up] Configuring TTS -> speaker for device: {}", device_id);
         Ok(())
     }
 }
@@ -618,7 +618,7 @@ impl HapticSimulator {
     }
 
     async fn trigger_pattern(&self, device_id: &str, pattern: HapticPattern) -> Result<()> {
-        debug!("📳 Haptic pattern for {}: {:?}", device_id, pattern);
+        debug!("[haptic] Haptic pattern for {}: {:?}", device_id, pattern);
         Ok(())
     }
 }
@@ -632,7 +632,7 @@ impl NetworkSimulator {
     }
 
     async fn apply_conditions(&self, device_id: &str, conditions: NetworkConditions) -> Result<()> {
-        debug!("🌐 Network simulation for {}: {:?}", device_id, conditions);
+        debug!("[network] Network simulation for {}: {:?}", device_id, conditions);
         Ok(())
     }
 }

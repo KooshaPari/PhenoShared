@@ -130,7 +130,7 @@ struct ContextAnalyzer;
 
 impl ScreenAnalyzer {
     pub async fn new() -> Result<Self> {
-        info!("👁️ Initializing Computer Vision System for screen analysis");
+        info!("[vision] Initializing Computer Vision System for screen analysis");
 
         // Initialize face detector (placeholder when OpenCV not available)
         // let face_detector = objdetect::CascadeClassifier::new(
@@ -149,7 +149,7 @@ impl ScreenAnalyzer {
         // Initialize scene analyzer
         let scene_analyzer = SceneAnalyzer::new();
 
-        info!("✅ Computer Vision System initialized successfully");
+        info!("[ok] Computer Vision System initialized successfully");
 
         Ok(Self {
             // face_detector,
@@ -165,7 +165,7 @@ impl ScreenAnalyzer {
     }
 
     pub async fn analyze_screen(&mut self, image_data: &[u8]) -> Result<ScreenAnalysisResult> {
-        debug!("🔍 Analyzing screen image ({} bytes)", image_data.len());
+        debug!("[search] Analyzing screen image ({} bytes)", image_data.len());
 
         // Store image data
         self.current_frame = Some(image_data.to_vec());
@@ -199,7 +199,7 @@ impl ScreenAnalyzer {
         self.store_frame_in_history(&analysis_result).await?;
 
         info!(
-            "✅ Screen analysis complete: {} UI elements, {} text regions",
+            "[ok] Screen analysis complete: {} UI elements, {} text regions",
             analysis_result.ui_elements.len(),
             analysis_result.text_regions.len()
         );
@@ -208,7 +208,7 @@ impl ScreenAnalyzer {
     }
 
     async fn detect_ui_elements_simple(&self, _image_data: &[u8]) -> Result<Vec<UiElement>> {
-        debug!("🎯 Detecting UI elements");
+        debug!("[target] Detecting UI elements");
 
         // Placeholder implementation - would use computer vision techniques
         let elements = vec![
@@ -254,7 +254,7 @@ impl ScreenAnalyzer {
     */
 
     async fn extract_text_simple(&self, _image_data: &[u8]) -> Result<Vec<TextRegion>> {
-        debug!("📝 Extracting text from screen");
+        debug!("[note] Extracting text from screen");
 
         // Placeholder OCR implementation
         // In production, would integrate with Tesseract or cloud OCR services
@@ -277,7 +277,7 @@ impl ScreenAnalyzer {
 
     async fn detect_faces_simple(&self, _image_data: &[u8]) -> Result<Vec<Rectangle>> {
         // Placeholder face detection - would use OpenCV or ML models
-        debug!("👤 Face detection not implemented in placeholder mode");
+        debug!("[face] Face detection not implemented in placeholder mode");
         Ok(vec![])
     }
 
