@@ -2,6 +2,7 @@ use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs;
+use std::io::IsTerminal as _;
 use std::path::Path;
 use std::process::Command;
 use tracing::debug;
@@ -24,6 +25,30 @@ pub struct ToolInfo {
 }
 
 #[allow(dead_code)]
+
+/// Returns `emoji` when stdout is an interactive TTY and neither `NO_COLOR` nor `CI`
+/// is set; otherwise returns the plain ASCII `fallback`.  Use this for every
+/// user-visible symbol so that pipes, CI logs, and `--color=never` contexts
+/// receive clean ASCII output.
+///
+/// # Examples
+/// ```
+/// # use kmobile::utils::sym;
+/// let s = sym("\u{2705}", "[ok]");
+/// assert!(s == "\u{2705}" || s == "[ok]");
+/// ```
+#[allow(dead_code)]
+pub fn sym(emoji: &'static str, fallback: &'static str) -> &'static str {
+    let no_color = std::env::var("NO_COLOR").is_ok();
+    let in_ci = std::env::var("CI").is_ok();
+    let is_tty = std::io::stdout().is_terminal();
+    if !no_color && !in_ci && is_tty {
+        emoji
+    } else {
+        fallback
+    }
+}
+
 pub async fn detect_system_info() -> Result<SystemInfo> {
     let os = std::env::consts::OS.to_string();
     let arch = std::env::consts::ARCH.to_string();

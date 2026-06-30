@@ -99,14 +99,14 @@ struct HardwareInjector;
 
 impl DeviceBridge {
     pub async fn new(host: &str, port: u16) -> Result<Self> {
-        info!("🌉 Initializing Device Bridge for hardware emulation");
+        info!("[bridge] Initializing Device Bridge for hardware emulation");
 
         let adb_controller = AdbController::new().await?;
         let ios_controller = IosController::new().await?;
         let screen_capture = ScreenCapture::new();
         let hardware_injector = HardwareInjector::new();
 
-        info!("✅ Device Bridge initialized successfully");
+        info!("[ok] Device Bridge initialized successfully");
 
         Ok(Self {
             connected_devices: HashMap::new(),
@@ -122,7 +122,7 @@ impl DeviceBridge {
     }
 
     pub async fn connect(&mut self, device_id: &str) -> Result<()> {
-        info!("🔌 Connecting to device: {}", device_id);
+        info!("[plug] Connecting to device: {}", device_id);
 
         // Detect device type
         let device_type = self.detect_device_type(device_id).await?;
@@ -140,7 +140,7 @@ impl DeviceBridge {
         self.connected_devices
             .insert(device_id.to_string(), connection);
 
-        info!("✅ Successfully connected to device: {}", device_id);
+        info!("[ok] Successfully connected to device: {}", device_id);
         Ok(())
     }
 
@@ -168,7 +168,7 @@ impl DeviceBridge {
     }
 
     async fn connect_android_device(&mut self, device_id: &str) -> Result<DeviceConnection> {
-        info!("📱 Connecting to Android device: {}", device_id);
+        info!("[device] Connecting to Android device: {}", device_id);
 
         // Verify ADB connection
         self.adb_controller.connect_device(device_id).await?;
@@ -192,7 +192,7 @@ impl DeviceBridge {
     }
 
     async fn connect_ios_device(&mut self, device_id: &str) -> Result<DeviceConnection> {
-        info!("📱 Connecting to iOS device: {}", device_id);
+        info!("[device] Connecting to iOS device: {}", device_id);
 
         // Connect via simctl or ios-deploy
         self.ios_controller.connect_device(device_id).await?;
@@ -295,7 +295,7 @@ impl DeviceBridge {
     }
 
     pub async fn start_screen_capture(&mut self) -> Result<()> {
-        info!("📸 Starting screen capture");
+        info!("[photo] Starting screen capture");
 
         self.screen_capture.start_capture().await?;
 
@@ -319,7 +319,7 @@ impl DeviceBridge {
                     // Capture screen frame
                     // This would integrate with ADB/simctl to get screen data
 
-                    debug!("📸 Capturing frame from device: {}", device_id_clone);
+                    debug!("[photo] Capturing frame from device: {}", device_id_clone);
                 }
             });
         }
@@ -341,7 +341,7 @@ impl DeviceBridge {
     }
 
     pub async fn tap(&self, x: i32, y: i32) -> Result<()> {
-        info!("👆 Sending tap command at ({}, {})", x, y);
+        info!("[tap] Sending tap command at ({}, {})", x, y);
 
         for (device_id, connection) in &self.connected_devices {
             match connection.device_type {
@@ -363,7 +363,7 @@ impl DeviceBridge {
         sensor_type: &str,
         data: serde_json::Value,
     ) -> Result<()> {
-        debug!("📡 Injecting sensor data: {} -> {:?}", sensor_type, data);
+        debug!("[sensor] Injecting sensor data: {} -> {:?}", sensor_type, data);
 
         if let Some(connection) = self.connected_devices.get(device_id) {
             if !connection.capabilities.hardware_injection {
@@ -381,7 +381,7 @@ impl DeviceBridge {
     }
 
     pub async fn inject_audio(&self, device_id: &str, audio_data: Vec<f32>) -> Result<()> {
-        debug!("🎵 Injecting audio data: {} samples", audio_data.len());
+        debug!("[audio] Injecting audio data: {} samples", audio_data.len());
 
         self.hardware_injector
             .inject_audio(device_id, audio_data)
@@ -391,7 +391,7 @@ impl DeviceBridge {
     }
 
     pub async fn capture_audio(&self, device_id: &str) -> Result<Vec<f32>> {
-        debug!("🎙️ Capturing audio from device: {}", device_id);
+        debug!("[mic] Capturing audio from device: {}", device_id);
 
         if let Some(connection) = self.connected_devices.get(device_id) {
             match connection.device_type {
@@ -423,14 +423,14 @@ impl DeviceBridge {
         #[cfg(feature = "desktop")]
         {
             info!(
-                "🌐 Starting WebSocket server on {}:{}",
+                "[network] Starting WebSocket server on {}:{}",
                 self.host, self.port
             );
 
             let listener =
                 tokio::net::TcpListener::bind(format!("{}:{}", self.host, self.port)).await?;
             info!(
-                "✅ WebSocket server listening on {}:{}",
+                "[ok] WebSocket server listening on {}:{}",
                 self.host, self.port
             );
 
@@ -439,7 +439,7 @@ impl DeviceBridge {
             let _port = self.port;
             tokio::spawn(async move {
                 while let Ok((stream, addr)) = listener.accept().await {
-                    info!("📱 New device connection from: {}", addr);
+                    info!("[device] New device connection from: {}", addr);
                     tokio::spawn(async move {
                         if let Err(e) = handle_websocket_connection(stream).await {
                             warn!("WebSocket connection error: {}", e);
@@ -457,7 +457,7 @@ impl DeviceBridge {
     }
 
     pub async fn start_real_time_bridge(&mut self, device_id: &str) -> Result<()> {
-        info!("⚡ Starting real-time bridge for device: {}", device_id);
+        info!("[fast] Starting real-time bridge for device: {}", device_id);
 
         // Start WebSocket server for real-time communication
         self.start_websocket_server().await?;
@@ -479,7 +479,7 @@ impl DeviceBridge {
                 // - Handle hardware events
                 // - Forward input events
 
-                debug!("⚡ Real-time bridge tick for device: {}", device_id_clone);
+                debug!("[fast] Real-time bridge tick for device: {}", device_id_clone);
             }
         });
 
@@ -489,7 +489,7 @@ impl DeviceBridge {
 
 impl AdbController {
     async fn new() -> Result<Self> {
-        info!("📱 Initializing ADB Controller");
+        info!("[device] Initializing ADB Controller");
 
         // Try to find ADB
         let adb_path = which::which("adb")
@@ -596,7 +596,7 @@ impl AdbController {
 
 impl IosController {
     async fn new() -> Result<Self> {
-        info!("📱 Initializing iOS Controller");
+        info!("[device] Initializing iOS Controller");
 
         let simctl_path = which::which("simctl")
             .map(|p| p.to_string_lossy().to_string())
@@ -709,7 +709,7 @@ impl HardwareInjector {
         data: serde_json::Value,
     ) -> Result<()> {
         debug!(
-            "📡 Hardware injection for {}: {} -> {:?}",
+            "[sensor] Hardware injection for {}: {} -> {:?}",
             device_id, sensor_type, data
         );
 
@@ -723,7 +723,7 @@ impl HardwareInjector {
 
     async fn inject_audio(&self, device_id: &str, audio_data: Vec<f32>) -> Result<()> {
         debug!(
-            "🎵 Audio injection for {}: {} samples",
+            "[audio] Audio injection for {}: {} samples",
             device_id,
             audio_data.len()
         );
@@ -750,12 +750,12 @@ async fn handle_websocket_connection(stream: tokio::net::TcpStream) -> Result<()
     let ws_stream = accept_async(stream).await?;
     let (mut ws_sender, mut ws_receiver) = ws_stream.split();
 
-    info!("📱 WebSocket connection established");
+    info!("[device] WebSocket connection established");
 
     while let Some(msg) = ws_receiver.next().await {
         match msg? {
             Message::Text(text) => {
-                debug!("📨 Received message: {}", text);
+                debug!("[msg] Received message: {}", text);
 
                 // Parse and handle device messages
                 if let Ok(device_msg) = serde_json::from_str::<DeviceMessage>(&text) {
@@ -765,11 +765,11 @@ async fn handle_websocket_connection(stream: tokio::net::TcpStream) -> Result<()
                 }
             }
             Message::Binary(data) => {
-                debug!("📨 Received binary data: {} bytes", data.len());
+                debug!("[msg] Received binary data: {} bytes", data.len());
                 // Handle binary data (e.g., screen captures, audio)
             }
             Message::Close(_) => {
-                info!("📱 WebSocket connection closed");
+                info!("[device] WebSocket connection closed");
                 break;
             }
             _ => {}
@@ -795,7 +795,7 @@ struct DeviceResponse {
 
 #[allow(dead_code)]
 async fn handle_device_message(msg: DeviceMessage) -> Result<DeviceResponse> {
-    debug!("🔧 Handling device message: {}", msg.message_type);
+    debug!("[tools] Handling device message: {}", msg.message_type);
 
     match msg.message_type.as_str() {
         "screen_capture" => {

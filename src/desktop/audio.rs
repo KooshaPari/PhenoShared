@@ -73,7 +73,7 @@ pub struct AudioConfig {
 
 impl AudioProcessor {
     pub async fn new() -> Result<Self> {
-        info!("🎵 Initializing Audio Processor for hardware emulation");
+        info!("[audio] Initializing Audio Processor for hardware emulation");
 
         // Initialize audio host
         let host = cpal::default_host();
@@ -83,11 +83,11 @@ impl AudioProcessor {
         let output_device = host.default_output_device();
 
         if input_device.is_none() {
-            warn!("⚠️ No default input device found");
+            warn!("[warn] No default input device found");
         }
 
         if output_device.is_none() {
-            warn!("⚠️ No default output device found");
+            warn!("[warn] No default output device found");
         }
 
         // Initialize TTS engine
@@ -99,7 +99,7 @@ impl AudioProcessor {
         // Initialize audio router
         let audio_router = AudioRouter::new();
 
-        info!("✅ Audio Processor initialized successfully");
+        info!("[ok] Audio Processor initialized successfully");
 
         Ok(Self {
             input_device,
@@ -121,7 +121,7 @@ impl AudioProcessor {
             return Ok(());
         }
 
-        info!("🎙️ Starting audio recording for STT processing");
+        info!("[mic] Starting audio recording for STT processing");
 
         let input_device = self
             .input_device
@@ -133,7 +133,7 @@ impl AudioProcessor {
         let channels = config.channels();
 
         info!(
-            "📊 Audio input config: {}Hz, {} channels",
+            "[status] Audio input config: {}Hz, {} channels",
             sample_rate, channels
         );
 
@@ -165,7 +165,7 @@ impl AudioProcessor {
         self.input_stream = Some(stream);
         self.is_recording = true;
 
-        info!("✅ Audio recording started");
+        info!("[ok] Audio recording started");
         Ok(())
     }
 
@@ -174,7 +174,7 @@ impl AudioProcessor {
             return Ok(());
         }
 
-        info!("⏹️ Stopping audio recording");
+        info!("[stop] Stopping audio recording");
 
         if let Some(stream) = self.input_stream.take() {
             drop(stream);
@@ -182,12 +182,12 @@ impl AudioProcessor {
 
         self.is_recording = false;
 
-        info!("✅ Audio recording stopped");
+        info!("[ok] Audio recording stopped");
         Ok(())
     }
 
     pub async fn speak(&mut self, text: &str) -> Result<()> {
-        info!("🗣️ Speaking text: '{}'", text);
+        info!("[tts] Speaking text: '{}'", text);
 
         // Use TTS engine to convert text to speech
         self.tts_engine.speak(text).await?;
@@ -196,7 +196,7 @@ impl AudioProcessor {
     }
 
     pub async fn listen_and_transcribe(&mut self) -> Result<String> {
-        info!("👂 Listening for audio and transcribing...");
+        info!("[listen] Listening for audio and transcribing...");
 
         // Get audio data from buffer
         let audio_data = {
@@ -213,7 +213,7 @@ impl AudioProcessor {
         // Use STT engine to transcribe audio
         let transcript = self.stt_engine.transcribe(&audio_data).await?;
 
-        info!("📝 Transcribed: '{}'", transcript);
+        info!("[note] Transcribed: '{}'", transcript);
 
         Ok(transcript)
     }
@@ -223,7 +223,7 @@ impl AudioProcessor {
         device_id: &str,
         _audio_data: Vec<f32>,
     ) -> Result<()> {
-        debug!("🎵 Routing audio to device: {}", device_id);
+        debug!("[audio] Routing audio to device: {}", device_id);
 
         // Send audio data to mobile device
         // This would integrate with the device bridge to send audio via:
@@ -235,7 +235,7 @@ impl AudioProcessor {
     }
 
     pub async fn capture_device_audio(&mut self, device_id: &str) -> Result<Vec<f32>> {
-        debug!("🎙️ Capturing audio from device: {}", device_id);
+        debug!("[mic] Capturing audio from device: {}", device_id);
 
         // Capture audio from mobile device
         // This would integrate with device bridge to capture audio via:
@@ -247,7 +247,7 @@ impl AudioProcessor {
     }
 
     pub async fn setup_audio_loopback(&mut self, device_id: &str) -> Result<()> {
-        info!("🔄 Setting up audio loopback for device: {}", device_id);
+        info!("[loop] Setting up audio loopback for device: {}", device_id);
 
         self.audio_router.enable_loopback();
 
@@ -260,7 +260,7 @@ impl AudioProcessor {
 
     pub async fn process_real_time_audio(&mut self, device_id: &str) -> Result<()> {
         info!(
-            "⚡ Starting real-time audio processing for device: {}",
+            "[fast] Starting real-time audio processing for device: {}",
             device_id
         );
 
@@ -302,7 +302,7 @@ impl AudioProcessor {
 
 impl TtsEngine {
     async fn new() -> Result<Self> {
-        info!("🗣️ Initializing TTS Engine");
+        info!("[tts] Initializing TTS Engine");
 
         // Initialize TTS engine (if feature is enabled)
         let tts = {
@@ -354,7 +354,7 @@ impl TtsEngine {
                     return Err(anyhow::anyhow!("TTS failed: {}", e));
                 }
 
-                debug!("🗣️ TTS spoke: '{}'", text);
+                debug!("[tts] TTS spoke: '{}'", text);
             } else {
                 warn!("TTS engine not available");
                 return Err(anyhow::anyhow!("TTS engine not initialized"));
@@ -371,7 +371,7 @@ impl TtsEngine {
 
 impl SttEngine {
     async fn new() -> Result<Self> {
-        info!("👂 Initializing STT Engine");
+        info!("[listen] Initializing STT Engine");
 
         // For now, use a simple implementation
         // In production, integrate with Whisper or cloud STT services
@@ -383,7 +383,7 @@ impl SttEngine {
     }
 
     async fn transcribe(&self, audio_data: &[f32]) -> Result<String> {
-        debug!("📝 Transcribing {} samples", audio_data.len());
+        debug!("[note] Transcribing {} samples", audio_data.len());
 
         // Placeholder implementation
         // In production, this would:

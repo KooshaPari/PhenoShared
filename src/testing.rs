@@ -560,15 +560,15 @@ impl TestRunner {
     }
 
     fn print_test_summary(&self, report: &TestReport) {
-        println!("📊 Test Summary for '{}':", report.suite_name);
+        println!("{} Test Summary for '{}':", crate::utils::sym("[status]", "[status]"),  report.suite_name);
         println!("   Total: {}", report.summary.total);
-        println!("   ✅ Passed: {}", report.summary.passed);
-        println!("   ❌ Failed: {}", report.summary.failed);
-        println!("   ⏭️  Skipped: {}", report.summary.skipped);
-        println!("   ⏱️  Timeout: {}", report.summary.timeout);
+        println!("   {} Passed: {}", crate::utils::sym("[ok]", "[ok]"),  report.summary.passed);
+        println!("   {} Failed: {}", crate::utils::sym("[err]", "[err]"),  report.summary.failed);
+        println!("   [skip]  Skipped: {}", report.summary.skipped);
+        println!("   [timer]  Timeout: {}", report.summary.timeout);
 
         if report.summary.failed > 0 {
-            println!("\n❌ Failed tests:");
+            println!("\n{} Failed tests:", crate::utils::sym("[err]", "[err]"));
             for result in &report.results {
                 if matches!(result.status, TestStatus::Failed) {
                     println!(
@@ -610,13 +610,13 @@ impl TestRunner {
         let result = self.run_test_case(&test_case, None).await?;
 
         match result.status {
-            TestStatus::Passed => println!("✅ Test '{}' passed", test_case.name),
+            TestStatus::Passed => println!("{} Test '{}' passed", crate::utils::sym("[ok]", "[ok]"),  test_case.name),
             TestStatus::Failed => println!(
-                "❌ Test '{}' failed: {}",
+                "[err] Test '{}' failed: {}",
                 test_case.name,
                 result.error_message.unwrap_or_default()
             ),
-            _ => println!("⏭️ Test '{}' skipped", test_case.name),
+            _ => println!("[skip] Test '{}' skipped", test_case.name),
         }
 
         Ok(())
