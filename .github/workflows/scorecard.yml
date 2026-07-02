@@ -41,7 +41,7 @@ jobs:
           publish_results: true
       # Upload the results as a SARIF file to the "Code Scanning" tab.
       - name: "Upload artifact"
-        uses: actions/upload-artifact@6b11ca4d2ae66b385c16a9d1b2bb3c0babf3f8b1 # v4.2.6
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4.2.6
         with:
           name: SARIF file
           path: results.sarif
