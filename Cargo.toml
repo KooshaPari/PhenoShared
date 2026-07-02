@@ -1,5 +1,5 @@
 [workspace]
-members = [".", "crates/*"]
+members = [".", "crates/*", "packages/kmobile-overlay/crates/*"]
 resolver = "2"
 
 [workspace.dependencies]
@@ -17,7 +17,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 authors = ["KMobile Team"]
-repository = "https://github.com/kmobile-dev/kmobile"
+repository = "https://github.com/KooshaPari/kmobile"
 
 [package]
 name = "kmobile"
