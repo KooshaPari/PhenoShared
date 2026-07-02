@@ -28,7 +28,7 @@ jobs:
             rust: beta
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
 
     - name: Install system dependencies (Ubuntu)
       if: matrix.os == 'ubuntu-latest'
@@ -105,7 +105,7 @@ jobs:
             name: kmobile-macos-aarch64
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
 
     - name: Install system dependencies (Ubuntu)
       if: matrix.os == 'ubuntu-latest'
@@ -186,7 +186,7 @@ jobs:
     # surfaced in the GitHub UI but don't block the pipeline.
     continue-on-error: true
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - uses: dtolnay/rust-toolchain@stable
     - name: Install cargo-audit
       uses: taiki-e/install-action@v2
@@ -213,7 +213,7 @@ jobs:
     name: Code Coverage
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
 
     - name: Install system dependencies
       run: |
@@ -269,7 +269,7 @@ jobs:
     runs-on: macos-latest  # macOS for iOS simulator access
     continue-on-error: true  # simulator/simctl are flaky in CI; don't block PRs
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - uses: dtolnay/rust-toolchain@stable
 
     - name: Setup iOS Simulator
@@ -306,7 +306,7 @@ jobs:
     permissions:
       contents: write
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
 
     - name: Download all artifacts
       uses: actions/download-artifact@v8
