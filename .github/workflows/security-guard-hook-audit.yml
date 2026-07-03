@@ -15,4 +15,4 @@ on:
       - "**"
 jobs:
   guard:
-    uses: KooshaPari/phenoShared/.github/workflows/security-guard-hook-audit.yml@72b9c6cbdb24c49189b0e7c7395d874830d1ed87
+    uses: KooshaPari/phenoShared/.github/workflows/security-guard-hook-audit.yml@95d94d5d77015368ee802130bf4feaae0b3566db
