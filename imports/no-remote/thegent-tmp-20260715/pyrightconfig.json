@@ -1,0 +1,126 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/pyright/main/pyrightconfig.schema.json",
+  "include": [
+    "src",
+    "tests"
+  ],
+
+  "exclude": [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.*",
+    "**/.venv",
+    "**/venv",
+    "**/env",
+    "**/.env",
+    "**/site-packages",
+    "**/dist",
+    "**/build",
+    "**/.pytest_cache",
+    "**/.mypy_cache",
+    "**/.ruff_cache",
+    "**/.coverage",
+    "**/htmlcov",
+    "**/.tox",
+    "**/.worktrees",
+    "**/docs-dist",
+    "**/.git",
+    "**/migrations",
+    "**/__generated__",
+    "**/generated",
+    "**/.next",
+    "**/out",
+    "**/src/thegent/integrations/workstream_autosync.py",
+    "**/src/thegent/thegent_platform.py",
+    "**/src/thegent/execution.py",
+    "**/src/thegent/orchestration/execution/*.py",
+    "**/src/thegent/orchestration/resource/load_based_limits.py",
+    "**/src/thegent/orchestration/resource/token_bucket.py",
+    "**/src/thegent/shared_lsp_manager.py",
+    "**/src/thegent/sync/dead_letter_queue.py",
+    "**/src/thegent/summary.py",
+    "**/src/thegent/mcp/gateway.py",
+    "**/src/thegent/utils/routing_impl/litellm_responses_handler.py",
+    "**/src/thegent/infra/multi_runtime_diagnostics.py",
+    "**/src/thegent/discovery/mesh.py",
+    "**/src/thegent/config_provider.py",
+    "**/src/thegent/cli/apps/sync.py",
+    "**/src/thegent/agents/cliproxy_manager.py",
+    "**/src/thegent/mesh/observability.py",
+    "**/target",
+    "**/.idea",
+    "**/.vscode",
+    "**/.cursor"
+  ],
+
+  "ignore": [
+    "**/node_modules/**",
+    "**/.venv/**",
+    "**/venv/**",
+    "**/site-packages/**",
+    "**/.worktrees/**"
+  ],
+
+  "typeCheckingMode": "basic",
+
+  "reportMissingTypeStubs": false,
+  "reportMissingImports": "warning",
+  "reportMissingModuleSource": false,
+  "reportUnusedImport": true,
+  "reportUnusedClass": true,
+  "reportUnusedFunction": true,
+  "reportUnusedVariable": true,
+  "reportDuplicateImport": true,
+  "reportWildcardImportFromLibrary": false,
+  "reportOptionalMemberAccess": false,
+  "reportOptionalSubscript": false,
+
+  "pythonVersion": "3.12",
+  "pythonPlatform": "All",
+
+  "executionEnvironments": [
+    {
+      "root": "src",
+      "pythonVersion": "3.12",
+      "pythonPlatform": "All",
+      "extraPaths": [
+        "src",
+        "packages/thegent-agents/src",
+        "packages/thegent-cli/src",
+        "packages/thegent-mcp/src"
+      ]
+    },
+    {
+      "root": "tests",
+      "pythonVersion": "3.12",
+      "pythonPlatform": "All",
+      "extraPaths": [
+        "src",
+        "packages/thegent-agents/src",
+        "packages/thegent-cli/src",
+        "packages/thegent-mcp/src"
+      ]
+    },
+    {
+      "root": "packages",
+      "pythonVersion": "3.12",
+      "pythonPlatform": "All",
+      "extraPaths": [
+        "src",
+        "packages/thegent-agents/src",
+        "packages/thegent-cli/src",
+        "packages/thegent-mcp/src"
+      ]
+    }
+  ],
+
+  "stubPath": "typings",
+  "venvPath": ".",
+  "venv": ".venv",
+  "extraPaths": [
+    "src",
+    "packages/thegent-agents/src",
+    "packages/thegent-cli/src",
+    "packages/thegent-mcp/src"
+  ]
+}

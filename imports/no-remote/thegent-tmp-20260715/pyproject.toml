@@ -1,0 +1,135 @@
+[build-system]
+requires = [ "hatchling", "hatch-vcs",]
+build-backend = "hatchling.build"
+
+[project]
+name = "thegent"
+dynamic = [ "version",]
+description = "Unified agent orchestration CLI for Factory skills, droids, and multi-agent workflows"
+readme = "README.md"
+requires-python = ">=3.13"
+keywords = [ "ai", "agent", "mcp", "orchestration", "automation", "cli", "factory", "droid", "codex", "claude",]
+classifiers = [ "Development Status :: 4 - Beta", "Intended Audience :: Developers", "License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Programming Language :: Python :: 3.14", "Topic :: Software Development :: Libraries :: Python Modules", "Topic :: Scientific/Engineering :: Artificial Intelligence", "Operating System :: OS Independent",]
+dependencies = [ "httpx>=0.28.1", "typer>=0.16.0", "rich>=13.9.4", "pydantic>=2.12.5", "pydantic-settings>=2.8.1", "python-dotenv>=1.0.1", "tenacity>=9.0.0", "pyyaml>=6.0.2", "ruamel.yaml>=0.18.6", "fastmcp[tasks]>=3.0.0", "starlette>=0.46.0", "uvicorn>=0.34.0", "granian>=1.7.4", "opentelemetry-api>=1.31.0", "opentelemetry-sdk>=1.31.0", "tomlkit>=0.13.2", "rtoml>=0.12.0", "tomli>=2.2.1", "tomli_w>=1.0.0", "cachetools>=5.5.2", "PersistDict>=0.2.0", "watchdog>=6.0.0", "watchfiles>=1.0.4", "fastjsonschema>=2.21.1", "psutil>=7.0.0", "pybreaker>=1.2.0", "textual>=1.0.0", "duckduckgo-search>=7.3.2", "praw>=7.8.1", "apscheduler>=3.10.4", "feedparser>=6.0.11", "arxiv>=2.1.3", "scholarly>=1.7.11", "playwright>=1.50.0", "extism>=1.0.2; platform_system == 'Darwin' and platform_machine == 'arm64'", "ujson>=5.12.0; implementation_name == 'pypy'", "orjson; implementation_name == 'cpython'", "Pillow>=12.2.0", "structlog>=24.0.0", "GitPython>=3.1.47", "PyJWT>=2.12.0", "lxml>=6.1.0", "phenotype-py-utils @ git+https://github.com/KooshaPari/phenotype-python-sdk.git@main",]
+[[project.authors]]
+name = "Koosha Paridehpour"
+email = "kooshapari@gmail.com"
+
+[dependency-groups]
+dev = [ "mypy>=1.19.1", "pytest-asyncio>=1.3.0", "ruff>=0.15.1", "types-pyyaml>=6.0.12.20250915", "hypothesis>=6.140.0", "litellm==1.88.1",]
+
+[project.license]
+text = "MIT"
+
+[project.urls]
+Homepage = "https://github.com/kooshapari/thegent"
+Repository = "https://github.com/kooshapari/thegent"
+Documentation = "https://github.com/kooshapari/thegent#readme"
+
+[project.optional-dependencies]
+fast = [ "curl-cffi>=0.6.0",]
+dev = [ "pytest>=9.0.2", "pytest-rerunfailures>=14.0.0", "pytest-asyncio>=1.3.0", "pytest-benchmark>=4.0.0", "pytest-cov>=6.0.0", "pytest-xdist>=3.6.1", "pytest-testmon>=2.1.0,<3.0.0", "ruff>=0.15.1", "ty>=0.0.2", "basedpyright>=1.31.1", "pre-commit>=4.1.0", "tach>=0.26.0", "vulture>=2.14", "radon>=6.0", "psleak>=0.1.0", "mypy>=1.19.1", "types-pyyaml>=6.0.12.20250915", "hypothesis>=6.140.0", "litellm==1.88.1",]
+
+[project.scripts]
+thegent = "thegent.cli.apps.main:app"
+clode = "thegent.rust_wrappers:clode"
+roid = "thegent.rust_wrappers:roid"
+droid = "thegent.rust_wrappers:droid"
+dex = "thegent.rust_wrappers:dex"
+anen = "thegent.rust_wrappers:anen"
+fanta = "thegent.rust_wrappers:fanta"
+antigma = "thegent.rust_wrappers:antigma"
+
+[tool.uv]
+managed = true
+override-dependencies = [ "hf-xet==0.0.0; implementation_name == 'pypy'",]
+
+[tool.uv.sources]
+phenotype-py-utils = { git = "https://github.com/KooshaPari/phenotype-python-sdk.git", branch = "main" }
+
+[tool.uv.workspace]
+members = [ "packages/*", "modules/*",]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+exclude = [ "templates/*", "src/fastmcp/*", "src/starlette/*", "src/opentelemetry/*", "src/key_value/*", ".worktrees/*", ".shadow-*", ".shadow-run*", "src/thegent/acp/**", "src/thegent/cli/apps/sync.py", "src/thegent/cli/apps/deploy.py", "src/thegent/cli/commands/deploy*.py",]
+
+[tool.basedpyright]
+include = [ "src", "tests",]
+typeCheckingMode = "standard"
+pythonVersion = "3.13"
+reportMissingTypeStubs = false
+reportMissingImports = true
+reportUnusedImport = true
+reportUnusedClass = true
+reportUnusedFunction = true
+reportUnusedVariable = true
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+disallow_untyped_decorators = false
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+[[tool.mypy.overrides]]
+module = [ "tests.*", "scripts.*",]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+
+[tool.ruff.lint]
+select = [ "E", "W", "F", "I", "N", "UP", "S", "B", "A", "C4", "DTZ", "T20", "SIM", "TCH", "RUF", "PT", "ERA", "PL", "PERF", "FURB", "PIE", "ARG", "PTH", "ANN", "BLE", "FBT", "RET", "SLF",]
+ignore = [ "E501", "ANN101", "ANN102", "S101", "A002", "PLC0415", "PLR0913", "FBT001", "FBT002", "FBT003", "BLE001", "S603", "S607", "PLR0912", "PLR0915", "ANN001", "ANN201", "ANN202", "ANN401", "PLR2004", "S310", "ARG001", "ARG002", "PTH123", "PTH117", "S606", "RUF002", "RUF001", "S110", "S112", "PLR0911", "SIM102", "ANN003", "PERF401", "DTZ005", "B904", "PLW2901", "B008", "F811", "N818", "ERA001", "INP001", "D103", "SIM117", "E722", "E721", "F403", "W293", "PLW0127", "RUF022", "W291", "F405", "F822", "PTH113", "S604", "RET505", "FURB162", "E999", "E722", "UP017", "UP040", "UP041", "UP042", "UP043", "UP046", "UP047", "UP036", "RET504", "PLW0603", "PLW0602", "S324", "PTH105", "PTH116", "SIM103", "F841", "N806", "F401", "E402", "RUF100", "E741", "ARG005", "ANN204", "ANN002", "S108", "SIM105", "SLF001", "PTH119", "PTH110", "SIM108", "S602", "PTH101", "PLW1510", "N807", "N802", "N801", "I001", "A001", "A004", "ARG004", "DTZ006", "PLC0206", "RUF005", "RUF006", "PTH207", "PTH108", "PTH115", "PTH104", "PTH109", "PTH112", "S105", "S107", "S110", "SIM115", "B905", "B017", "UP031", "N999", "PTH106", "PTH208", "RUF003", "FURB116", "B020", "B018", "RUF034", "ARG003", "PLW1509", "UP045", "UP037", "RUF010", "FURB110", "TC003", "F821", "PLW0108", "DTZ011", "TC001", "TC002", "UP035", "S311", "PIE810", "PERF203", "S608",]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.version]
+path = "src/thegent/__init__.py"
+
+[tool.pytest.ini_options]
+pythonpath = [ "src",]
+testpaths = [ "tests",]
+norecursedirs = [ "templates", ".venv", "venv", "contracts", "archive", "docs", "benchmarks", "crates", "build", "dist", "coverage", "node_modules", ".ruff_cache", ".pytest_cache", ".mypy_cache", ".cache",]
+python_files = [ "test_*.py", "*_benchmark.py",]
+python_functions = [ "test_*", "bench_*",]
+markers = [ "unit: marks unit tests", "integration: marks tests that call real agents (deselect with -m 'not integration')", "e2e: marks end-to-end CLI tests", "slow: marks slow tests (deselect with -m 'not slow')", "asyncio: marks async tests (pytest-asyncio)", "load: marks load/stress tests", "chaos: marks chaos/resilience tests", "a11y: marks accessibility tests", "requirement: marks tests with a specific requirement ID for traceability (e.g. WL-030, FR-XXX-NNN)", "fast: marks tests safe for fast lane (no I/O, no external services)", "deep: marks integration/chaos tests that may be slow or require services (WL-134)",]
+filterwarnings = [ "ignore::DeprecationWarning", "ignore:ImportError while loading.*logfire-plugin:UserWarning", "ignore:cannot collect test class 'TestPassCheck':pytest.PytestCollectionWarning", "ignore:cannot collect test class 'TestPassVetterCheck':pytest.PytestCollectionWarning", "ignore:cannot collect test class 'TestApp' because it has a __init__ constructor:pytest.PytestCollectionWarning", "ignore:Default value .* is not JSON serializable; excluding default from JSON schema.*:pydantic.json_schema.PydanticJsonSchemaWarning",]
+
+[tool.thegent.pytest_lanes]
+fast_lane_marker = "unit and not slow and not integration and not e2e and not load and not deep and not chaos and not a11y"
+pr_lane_marker = "unit and not slow and not integration and not e2e and not load and not deep and not chaos and not a11y"
+flake_lane_marker = "unit and not slow and not integration and not e2e and not load and not deep and not chaos and not a11y"
+nightly_lane_marker = "slow or integration or e2e or load or deep or chaos or a11y"
+
+[tool.coverage.run]
+source = [ "src",]
+omit = [ "*/tests/*", "*/__pycache__/*", "*/conftest.py",]
+dynamic_context = "test_function"
+relative_files = true
+
+[tool.coverage.report]
+fail_under = 100
+ignore_errors = false
+exclude_lines = [ "pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError",]
+
+[tool.ty.src]
+include = [ "src", "tests",]
+
+[tool.ty.rules]
+unresolved-import = "ignore"
+unresolved-attribute = "warn"
+invalid-type-form = "ignore"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [ "ANN", "ARG001", "ARG002", "ARG003", "ARG005", "PLR2004", "S101", "FBT001", "FBT003", "S108", "SLF001", "ERA001", "SIM117", "PLR0915", "E741", "N806", "S104", "S105", "S106", "PT019", "PERF401", "E402", "PTH101", "S103", "PT011", "PLW2901", "S112", "BLE001", "PLC0415", "PT018",]
+"scripts/*" = [ "ANN", "T201", "W293", "W291", "PTH107", "RUF013", "S603", "S607", "BLE001", "E402", "PLC0415", "PLR0912", "PLR0915", "FBT001", "FBT002", "S110",]
+"src/thegent/governance/heliosShield_bridge.py" = [ "N999",]

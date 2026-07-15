@@ -1,0 +1,16 @@
+{
+  "name": "thegent-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.0",
+    "@playwright/test": "^1.48.0",
+    "typedoc": "^0.28.19"
+  }
+}
