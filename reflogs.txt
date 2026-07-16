@@ -1,0 +1,233 @@
+0f9f237 refs/heads/codex/agileplus-traceability@{2026-07-13T23:05:10-07:00}: commit: ci(agileplus): remove duplicate traceability workflow
+0f9f237 worktrees/codex-traceability/HEAD@{2026-07-13T23:05:10-07:00}: commit: ci(agileplus): remove duplicate traceability workflow
+32f6641 refs/heads/codex/agileplus-traceability@{2026-07-13T22:51:00-07:00}: commit: style(ci): satisfy traceability workflow lint
+32f6641 worktrees/codex-traceability/HEAD@{2026-07-13T22:51:00-07:00}: commit: style(ci): satisfy traceability workflow lint
+2914790 refs/heads/codex/agileplus-traceability@{2026-07-13T22:39:48-07:00}: commit: fix(ci): harden traceability gate inputs
+2914790 worktrees/codex-traceability/HEAD@{2026-07-13T22:39:48-07:00}: commit: fix(ci): harden traceability gate inputs
+5012517 refs/heads/codex/agileplus-traceability@{2026-07-13T19:43:08-07:00}: commit: ci(agileplus): enforce spec traceability inputs
+5012517 worktrees/codex-traceability/HEAD@{2026-07-13T19:43:08-07:00}: commit: ci(agileplus): enforce spec traceability inputs
+b288ac6 worktrees/codex-traceability/HEAD@{2026-07-13T19:10:16-07:00}: reset: moving to HEAD
+b288ac6 worktrees/codex-traceability/HEAD@{2026-07-13T19:10:15-07:00}: 
+fbfb045 refs/remotes/origin/dependabot/cargo/minor-and-patch-498eac9e4d@{2026-07-13T15:55:27-07:00}: fetch --all: storing head
+c0259eb refs/remotes/origin/integration/consolidate@{2026-07-13T15:55:27-07:00}: fetch --all: storing head
+b288ac6 refs/heads/codex/agileplus-traceability@{2026-07-12T16:52:13-07:00}: branch: Created from HEAD
+b288ac6 refs/remotes/origin/feat/dashboard-ux-audit-p0@{2026-07-08T17:15:12-07:00}: update by push
+b288ac6 refs/heads/feat/dashboard-ux-audit-p0@{2026-07-08T17:15:06-07:00}: commit: feat: phase-2 audit remediation — fuzzing targets, memory profiling, demo mode
+b288ac6 HEAD@{2026-07-08T17:15:06-07:00}: commit: feat: phase-2 audit remediation — fuzzing targets, memory profiling, demo mode
+6e16d3f refs/remotes/origin/feat/dashboard-ux-audit-p0@{2026-07-08T13:43:58-07:00}: update by push
+6e16d3f refs/heads/feat/dashboard-ux-audit-p0@{2026-07-08T13:43:48-07:00}: commit: feat: phase-1 audit remediation — CLI self-update, Electrobun shell, settings UI
+6e16d3f HEAD@{2026-07-08T13:43:48-07:00}: commit: feat: phase-1 audit remediation — CLI self-update, Electrobun shell, settings UI
+c5ce465 refs/remotes/origin/feat/dashboard-ux-audit-p0@{2026-07-08T02:49:36-07:00}: update by push
+c5ce465 refs/heads/feat/dashboard-ux-audit-p0@{2026-07-08T02:49:13-07:00}: commit: feat: add fuzzing harness (L22) and onboarding tour (L71/L72)
+c5ce465 HEAD@{2026-07-08T02:49:13-07:00}: commit: feat: add fuzzing harness (L22) and onboarding tour (L71/L72)
+84a8266 refs/remotes/origin/feat/dashboard-ux-audit-p0@{2026-07-08T02:04:49-07:00}: update by push
+84a8266 HEAD@{2026-07-08T02:04:44-07:00}: checkout: moving from 84a826685e25e07009c08c80bfd5ed4f88c6aad5 to feat/dashboard-ux-audit-p0
+84a8266 refs/heads/feat/dashboard-ux-audit-p0@{2026-07-08T02:04:43-07:00}: branch: Created from 84a8266
+84a8266 HEAD@{2026-07-08T02:04:30-07:00}: commit (amend): feat(dashboard): theme system, i18n scaffolding, skeleton/empty-state components, CI improvements
+218a3f9 HEAD@{2026-07-08T02:04:26-07:00}: commit (amend): feat(dashboard): theme system, i18n scaffolding, skeleton/empty-state components, CI improvements
+1a701cd HEAD@{2026-07-08T02:04:17-07:00}: commit: feat(dashboard): theme system, i18n scaffolding, skeleton/empty-state components, CI improvements
+a83a767 refs/remotes/origin/main@{2026-07-08T00:26:28-07:00}: fetch origin main: fast-forward
+539f701 refs/remotes/origin/feat/l107-readme-link@{2026-07-06T18:31:21-07:00}: update by push
+bcb68a7 refs/remotes/origin/main@{2026-07-06T18:30:10-07:00}: fetch origin main: fast-forward
+7a4dc73 refs/remotes/origin/feat/l105-docs-assets@{2026-07-05T23:28:03-07:00}: update by push
+7a4dc73 refs/heads/feat/l105-docs-assets@{2026-07-05T23:24:53-07:00}: commit: docs(identity): L105 animated demo media (SVG + MP4 + README)
+7a4dc73 worktrees/l105-docs-assets/HEAD@{2026-07-05T23:24:53-07:00}: commit: docs(identity): L105 animated demo media (SVG + MP4 + README)
+cfcc7d3 refs/remotes/origin/feat/l101-motion-polish@{2026-07-05T23:24:49-07:00}: update by push
+cfcc7d3 refs/heads/feat/l101-motion-polish@{2026-07-05T23:24:17-07:00}: commit: feat(brand): L101 motion polish — animated SVG variant
+cfcc7d3 worktrees/l101-motion/HEAD@{2026-07-05T23:24:17-07:00}: commit: feat(brand): L101 motion polish — animated SVG variant
+a436bff worktrees/l105-docs-assets/HEAD@{2026-07-05T23:21:40-07:00}: reset: moving to HEAD
+a436bff refs/heads/feat/l105-docs-assets@{2026-07-05T23:21:39-07:00}: branch: Created from origin/main
+a436bff refs/remotes/origin/main@{2026-07-05T23:21:39-07:00}: fetch origin main: fast-forward
+a436bff worktrees/l105-docs-assets/HEAD@{2026-07-05T23:21:39-07:00}: 
+53f343e worktrees/l101-motion/HEAD@{2026-07-05T23:21:22-07:00}: reset: moving to HEAD
+53f343e refs/heads/feat/l101-motion-polish@{2026-07-05T23:21:21-07:00}: branch: Created from origin/main
+53f343e worktrees/l101-motion/HEAD@{2026-07-05T23:21:21-07:00}: 
+20340a3 refs/remotes/origin/feat/ap-cockpit-reader@{2026-07-05T20:15:35-07:00}: update by push
+20340a3 refs/heads/feat/ap-cockpit-reader@{2026-07-05T20:15:27-07:00}: commit: feat(cli): ap cockpit read — TUI table of rubric scores per repo
+20340a3 worktrees/ap-cockpit/HEAD@{2026-07-05T20:15:27-07:00}: commit: feat(cli): ap cockpit read — TUI table of rubric scores per repo
+dbe80a4 refs/remotes/origin/feat/l104-readme-agileplus@{2026-07-05T20:13:36-07:00}: update by push
+dbe80a4 refs/heads/feat/l104-readme-agileplus@{2026-07-05T20:13:21-07:00}: commit: docs(readme): inject centered brand icon + tagline (L104)
+dbe80a4 worktrees/l104-readme-agileplus/HEAD@{2026-07-05T20:13:21-07:00}: commit: docs(readme): inject centered brand icon + tagline (L104)
+fb435e3 refs/remotes/origin/feat/ap-okf@{2026-07-05T20:13:15-07:00}: update by push
+fb435e3 refs/heads/feat/ap-okf@{2026-07-05T20:13:05-07:00}: commit: feat(cli): ap okf validate|summarize|merge subcommands (OKF v1.0)
+fb435e3 worktrees/ap-okf/HEAD@{2026-07-05T20:13:05-07:00}: commit: feat(cli): ap okf validate|summarize|merge subcommands (OKF v1.0)
+53f343e worktrees/l104-readme-agileplus/HEAD@{2026-07-05T20:07:52-07:00}: reset: moving to HEAD
+53f343e refs/heads/feat/l104-readme-agileplus@{2026-07-05T20:07:51-07:00}: branch: Created from origin/main
+53f343e worktrees/l104-readme-agileplus/HEAD@{2026-07-05T20:07:51-07:00}: 
+53f343e worktrees/ap-cockpit/HEAD@{2026-07-05T19:39:02-07:00}: reset: moving to HEAD
+53f343e worktrees/ap-cockpit/HEAD@{2026-07-05T19:38:54-07:00}: 
+53f343e refs/heads/feat/ap-cockpit-reader@{2026-07-05T19:38:53-07:00}: branch: Created from origin/main
+53f343e worktrees/ap-okf/HEAD@{2026-07-05T19:37:34-07:00}: reset: moving to HEAD
+53f343e refs/heads/feat/ap-okf@{2026-07-05T19:37:26-07:00}: branch: Created from origin/main
+53f343e worktrees/ap-okf/HEAD@{2026-07-05T19:37:26-07:00}: 
+53f343e refs/remotes/origin/main@{2026-07-05T19:36:13-07:00}: fetch origin main: fast-forward
+18985db refs/remotes/origin/agileplus-vendor-boundary@{2026-07-05T19:19:06-07:00}: update by push
+18985db HEAD@{2026-07-05T19:18:38-07:00}: commit: refactor: vendor agileplus boundary types
+04597ce refs/heads/chore/vision-pillar-audit@{2026-07-05T17:53:43-07:00}: commit: test(brand): add check-palette-overlap.sh verifier (5-family cross-palette guard)
+04597ce worktrees/vision-pillar/HEAD@{2026-07-05T17:53:43-07:00}: commit: test(brand): add check-palette-overlap.sh verifier (5-family cross-palette guard)
+5b01e1d refs/heads/chore/vision-pillar-audit@{2026-07-05T17:49:37-07:00}: commit: fix(brand): sync tokens.css Lab-Coat amber to #f97316 (MelosViz overlap)
+5b01e1d worktrees/vision-pillar/HEAD@{2026-07-05T17:49:37-07:00}: commit: fix(brand): sync tokens.css Lab-Coat amber to #f97316 (MelosViz overlap)
+6ef3ab3 refs/remotes/origin/feat/rubric-fix-list@{2026-07-05T17:48:59-07:00}: update by push
+6ef3ab3 refs/heads/feat/rubric-fix-list@{2026-07-05T17:48:51-07:00}: commit (amend): feat(cli): ap rubric fix-list — prioritized gap table for cockpit dashboards
+6ef3ab3 worktrees/fix-list-generator/HEAD@{2026-07-05T17:48:51-07:00}: commit (amend): feat(cli): ap rubric fix-list — prioritized gap table for cockpit dashboards
+e79ba54 refs/heads/feat/rubric-fix-list@{2026-07-05T17:46:15-07:00}: rebase (finish): refs/heads/feat/rubric-fix-list onto d238fe84af21764ace4ce03a341963536e8fd4b6
+e79ba54 worktrees/fix-list-generator/HEAD@{2026-07-05T17:46:15-07:00}: rebase (finish): returning to refs/heads/feat/rubric-fix-list
+e79ba54 worktrees/fix-list-generator/HEAD@{2026-07-05T17:46:15-07:00}: rebase (continue): feat(cli): ap rubric fix-list — prioritized gap table for cockpit dashboards
+d238fe8 worktrees/fix-list-generator/HEAD@{2026-07-05T17:43:35-07:00}: rebase (start): checkout origin/main
+d238fe8 refs/remotes/origin/main@{2026-07-05T17:42:32-07:00}: fetch origin main: fast-forward
+92b9767 refs/remotes/origin/feat/rubric-fix-list@{2026-07-05T17:38:47-07:00}: update by push
+92b9767 refs/heads/feat/rubric-fix-list@{2026-07-05T17:38:39-07:00}: commit: feat(cli): ap rubric fix-list — prioritized gap table for cockpit dashboards
+92b9767 worktrees/fix-list-generator/HEAD@{2026-07-05T17:38:39-07:00}: commit: feat(cli): ap rubric fix-list — prioritized gap table for cockpit dashboards
+5b95794 refs/heads/chore/vision-pillar-audit@{2026-07-05T17:31:24-07:00}: commit: feat(brand): add shared tokens.css palette library (vision-pillar L107)
+5b95794 worktrees/vision-pillar/HEAD@{2026-07-05T17:31:24-07:00}: commit: feat(brand): add shared tokens.css palette library (vision-pillar L107)
+eef51a8 worktrees/fix-list-generator/HEAD@{2026-07-05T17:21:59-07:00}: reset: moving to HEAD
+eef51a8 refs/heads/feat/rubric-fix-list@{2026-07-05T17:21:58-07:00}: branch: Created from origin/main
+eef51a8 worktrees/fix-list-generator/HEAD@{2026-07-05T17:21:58-07:00}: 
+a50734c refs/remotes/origin/docs/speckitty-migration-complete@{2026-07-05T17:21:17-07:00}: update by push
+a50734c refs/heads/docs/speckitty-migration-complete@{2026-07-05T17:21:09-07:00}: commit: docs(reports): SpecKitty migration completion report + CHANGELOG 2026.07A.0
+a50734c worktrees/p5-closeout/HEAD@{2026-07-05T17:21:09-07:00}: commit: docs(reports): SpecKitty migration completion report + CHANGELOG 2026.07A.0
+eef51a8 worktrees/p5-closeout/HEAD@{2026-07-05T17:16:31-07:00}: reset: moving to HEAD
+eef51a8 refs/heads/docs/speckitty-migration-complete@{2026-07-05T17:16:30-07:00}: branch: Created from origin/main
+eef51a8 worktrees/p5-closeout/HEAD@{2026-07-05T17:16:30-07:00}: 
+b55ad98 refs/remotes/origin/feat/cockpit-publish@{2026-07-05T17:15:54-07:00}: update by push
+b55ad98 refs/heads/feat/cockpit-publish@{2026-07-05T17:15:48-07:00}: commit: feat(cli): ap cockpit publish — NDJSON rubric scorecards
+b55ad98 worktrees/cockpit-publish/HEAD@{2026-07-05T17:15:48-07:00}: commit: feat(cli): ap cockpit publish — NDJSON rubric scorecards
+42cc4ad refs/heads/feat/agileplus-splash@{2026-07-05T17:02:01-07:00}: commit: feat(cli): add first-launch + --version splash banner (vision-pillar L98)
+42cc4ad worktrees/agileplus-splash/HEAD@{2026-07-05T17:02:01-07:00}: commit: feat(cli): add first-launch + --version splash banner (vision-pillar L98)
+eef51a8 worktrees/cockpit-publish/HEAD@{2026-07-05T16:54:13-07:00}: reset: moving to HEAD
+eef51a8 worktrees/cockpit-publish/HEAD@{2026-07-05T16:52:06-07:00}: 
+eef51a8 refs/heads/feat/cockpit-publish@{2026-07-05T16:52:05-07:00}: branch: Created from origin/main
+3fcad6b refs/remotes/origin/feat/rubric-v2-probes@{2026-07-05T16:46:03-07:00}: update by push
+3fcad6b refs/heads/feat/rubric-v2-probes@{2026-07-05T16:45:01-07:00}: commit: feat(governance): rubric v2 content-probe rules + --probes CLI flag
+3fcad6b worktrees/rubric-v2-probes/HEAD@{2026-07-05T16:45:01-07:00}: commit: feat(governance): rubric v2 content-probe rules + --probes CLI flag
+eef51a8 worktrees/agileplus-splash/HEAD@{2026-07-05T16:39:59-07:00}: reset: moving to HEAD
+eef51a8 refs/heads/feat/agileplus-splash@{2026-07-05T16:39:58-07:00}: branch: Created from origin/main
+eef51a8 worktrees/agileplus-splash/HEAD@{2026-07-05T16:39:58-07:00}: 
+eef51a8 worktrees/rubric-v2-probes/HEAD@{2026-07-05T16:31:05-07:00}: reset: moving to HEAD
+eef51a8 refs/heads/feat/rubric-v2-probes@{2026-07-05T16:31:01-07:00}: branch: Created from origin/main
+eef51a8 worktrees/rubric-v2-probes/HEAD@{2026-07-05T16:31:01-07:00}: 
+eef51a8 refs/remotes/origin/main@{2026-07-05T16:30:57-07:00}: fetch origin main: fast-forward
+3f2835d worktrees/vision-pillar/HEAD@{2026-07-05T16:22:31-07:00}: reset: moving to HEAD
+3f2835d refs/heads/chore/vision-pillar-audit@{2026-07-05T16:22:28-07:00}: branch: Created from origin/main
+3f2835d worktrees/vision-pillar/HEAD@{2026-07-05T16:22:28-07:00}: 
+6d25395 HEAD@{2026-07-05T15:41:22-07:00}: checkout: moving from spec/008-phenodag-absorption to origin/wip/agileplus-local-dump-20260626
+d3fa616 refs/remotes/origin/spec/008-phenodag-absorption@{2026-07-05T15:02:43-07:00}: update by push
+d3fa616 refs/heads/spec/008-phenodag-absorption@{2026-07-05T15:02:29-07:00}: rebase (finish): refs/heads/spec/008-phenodag-absorption onto 3f2835d8a8db4b3f7accb910d122282d49eaa84b
+d3fa616 HEAD@{2026-07-05T15:02:29-07:00}: rebase (finish): returning to refs/heads/spec/008-phenodag-absorption
+d3fa616 HEAD@{2026-07-05T15:02:29-07:00}: rebase (pick): spec: absorb phenodag into AgilePlus (spec 008, D3 YES)
+3f2835d HEAD@{2026-07-05T15:02:17-07:00}: rebase (start): checkout origin/main
+1a83c9d refs/heads/spec/008-phenodag-absorption@{2026-07-05T15:02:11-07:00}: branch: Reset to origin/spec/008-phenodag-absorption
+1a83c9d HEAD@{2026-07-05T15:02:11-07:00}: checkout: moving from 3f2835d8a8db4b3f7accb910d122282d49eaa84b to spec/008-phenodag-absorption
+3f2835d HEAD@{2026-07-05T15:01:45-07:00}: rebase (start): checkout origin/main
+3d54dbf HEAD@{2026-07-05T15:01:45-07:00}: checkout: moving from spec/008-phenodag-absorption to spec/008-phenodag-absorption
+3d54dbf HEAD@{2026-07-05T15:01:45-07:00}: rebase (abort): returning to refs/heads/spec/008-phenodag-absorption
+3d54dbf refs/heads/spec/008-phenodag-absorption@{2026-07-05T14:59:42-07:00}: commit: chore: pre-rebase snapshot
+3f2835d HEAD@{2026-07-05T14:59:42-07:00}: rebase (start): checkout origin/main
+3d54dbf HEAD@{2026-07-05T14:59:42-07:00}: commit: chore: pre-rebase snapshot
+d7c288a refs/remotes/origin/fix/agileplus-dashboard-workspace+conflicts@{2026-07-05T14:59:31-07:00}: fetch origin: storing head
+c09cdff refs/remotes/origin/fix/agileplus-dashboard-workspace-unblock@{2026-07-05T14:59:31-07:00}: fetch origin: storing head
+c0259eb refs/remotes/origin/fix/desktop-real-installer@{2026-07-05T14:59:31-07:00}: fetch origin: storing head
+96ea188 refs/remotes/origin/fix/pr769-conflict-markers@{2026-07-05T14:59:31-07:00}: fetch origin: storing head
+05241f4 HEAD@{2026-07-05T14:59:31-07:00}: checkout: moving from spec/008-phenodag-absorption to spec/008-phenodag-absorption
+2ff9dd9 refs/remotes/origin/feat/speckitty-migration@{2026-07-05T04:11:40-07:00}: update by push
+2ff9dd9 refs/heads/feat/speckitty-migration@{2026-07-05T04:11:29-07:00}: commit: feat(governance): SpecKitty → AgilePlus migration — scoring engine + ap rubric + 14 cursor shims
+2ff9dd9 worktrees/cli-test-reconcile/HEAD@{2026-07-05T04:11:29-07:00}: commit: feat(governance): SpecKitty → AgilePlus migration — scoring engine + ap rubric + 14 cursor shims
+05241f4 HEAD@{2026-07-05T03:24:50-07:00}: rebase (abort): returning to refs/heads/spec/008-phenodag-absorption
+3f2835d HEAD@{2026-07-05T03:21:03-07:00}: rebase (start): checkout origin/main
+05241f4 refs/heads/spec/008-phenodag-absorption@{2026-07-05T03:20:14-07:00}: commit: chore: pre-rebase snapshot
+05241f4 HEAD@{2026-07-05T03:20:14-07:00}: commit: chore: pre-rebase snapshot
+a8ab98d worktrees/cli-test-reconcile/HEAD@{2026-07-05T03:19:54-07:00}: reset: moving to origin/chore/cli-test-reconcile
+a8ab98d refs/heads/feat/speckitty-migration@{2026-07-05T03:19:39-07:00}: branch: Created from HEAD
+a8ab98d worktrees/cli-test-reconcile/HEAD@{2026-07-05T03:19:39-07:00}: checkout: moving from chore/cli-test-reconcile to feat/speckitty-migration
+1a83c9d HEAD@{2026-07-05T03:17:26-07:00}: checkout: moving from spec/008-phenodag-absorption to spec/008-phenodag-absorption
+3f2835d refs/remotes/origin/main@{2026-07-05T03:17:24-07:00}: fetch origin: fast-forward
+a8ab98d refs/remotes/origin/chore/cli-test-reconcile@{2026-07-05T00:52:53-07:00}: update by push
+a8ab98d refs/heads/chore/cli-test-reconcile@{2026-07-05T00:52:46-07:00}: commit: fix(cli): resolve 135 test errors — workspace indexmap + trait-sig drift + list_tests.rs -197 lines
+a8ab98d worktrees/cli-test-reconcile/HEAD@{2026-07-05T00:52:46-07:00}: commit: fix(cli): resolve 135 test errors — workspace indexmap + trait-sig drift + list_tests.rs -197 lines
+1a027ae refs/remotes/origin/chore/cli-test-reconcile@{2026-07-04T22:38:41-07:00}: update by push
+1a027ae refs/heads/chore/cli-test-reconcile@{2026-07-04T22:38:34-07:00}: commit: fix(cli): unblock workspace build — rebase onto post-#893 merged main
+1a027ae worktrees/cli-test-reconcile/HEAD@{2026-07-04T22:38:34-07:00}: commit: fix(cli): unblock workspace build — rebase onto post-#893 merged main
+cb062b2 refs/heads/chore/cli-test-reconcile@{2026-07-04T22:30:02-07:00}: rebase (finish): refs/heads/chore/cli-test-reconcile onto cb062b2734a985a9863e174a0a6e87894f4ed15d
+cb062b2 worktrees/cli-test-reconcile/HEAD@{2026-07-04T22:30:02-07:00}: rebase (finish): returning to refs/heads/chore/cli-test-reconcile
+cb062b2 worktrees/cli-test-reconcile/HEAD@{2026-07-04T22:30:02-07:00}: rebase (start): checkout origin/main
+69bf2c0 refs/stash@{2026-07-04T22:30:00-07:00}: On chore/cli-test-reconcile: codex-wip-9292-1B-2026-07-04T22:35
+9f0e4a3 worktrees/cli-test-reconcile/HEAD@{2026-07-04T22:30:00-07:00}: reset: moving to HEAD
+341b14b refs/remotes/origin/chore/sqlite-test-migration-runner@{2026-07-04T22:20:51-07:00}: update by push
+341b14b refs/heads/chore/sqlite-test-migration-runner@{2026-07-04T22:20:49-07:00}: commit: fix(sqlite): register migrations 024-026 + harden parse_up + fix upsert_requirement_id
+341b14b worktrees/sqlite-test-migration-runner/HEAD@{2026-07-04T22:20:49-07:00}: commit: fix(sqlite): register migrations 024-026 + harden parse_up + fix upsert_requirement_id
+cb062b2 worktrees/sqlite-test-migration-runner/HEAD@{2026-07-04T22:06:31-07:00}: reset: moving to HEAD
+cb062b2 refs/heads/chore/sqlite-test-migration-runner@{2026-07-04T22:06:30-07:00}: branch: Created from origin/main
+cb062b2 worktrees/sqlite-test-migration-runner/HEAD@{2026-07-04T22:06:30-07:00}: 
+838a1ad refs/remotes/origin/dependabot/cargo/minor-and-patch-d7fe5f277f@{2026-07-04T21:56:59-07:00}: fetch origin: storing head
+74bfbe6 refs/remotes/origin/fix/docs-vitepress-root-path@{2026-07-04T21:56:59-07:00}: fetch origin: storing head
+4c03634 refs/remotes/origin/fix/jsonwebtoken-cve-and-docs-branding@{2026-07-04T21:56:59-07:00}: fetch origin: storing head
+cb062b2 refs/remotes/origin/main@{2026-07-04T21:56:59-07:00}: fetch origin: fast-forward
+9f0e4a3 worktrees/cli-test-reconcile/HEAD@{2026-07-04T21:51:58-07:00}: reset: moving to HEAD
+9f0e4a3 refs/heads/chore/cli-test-reconcile@{2026-07-04T21:51:51-07:00}: branch: Created from origin/main
+9f0e4a3 worktrees/cli-test-reconcile/HEAD@{2026-07-04T21:51:51-07:00}: 
+1a83c9d refs/remotes/origin/spec/008-phenodag-absorption@{2026-07-04T21:09:35-07:00}: update by push
+1a83c9d refs/heads/spec/008-phenodag-absorption@{2026-07-04T21:09:33-07:00}: commit: spec: absorb phenodag into AgilePlus (spec 008, D3 YES)
+1a83c9d HEAD@{2026-07-04T21:09:33-07:00}: commit: spec: absorb phenodag into AgilePlus (spec 008, D3 YES)
+de0aec1 refs/heads/spec/008-phenodag-absorption@{2026-07-04T21:09:32-07:00}: branch: Created from HEAD
+de0aec1 HEAD@{2026-07-04T21:09:32-07:00}: checkout: moving from main to spec/008-phenodag-absorption
+3099928 refs/remotes/origin/feat/speckitty-pillars-catalog@{2026-07-04T20:28:45-07:00}: update by push
+3099928 refs/heads/feat/speckitty-pillars-catalog@{2026-07-04T20:28:42-07:00}: commit: fix(governance): regenerate catalog w/ canonical C09 pillar ids + tidy script
+3099928 worktrees/speckitty-catalog/HEAD@{2026-07-04T20:28:42-07:00}: commit: fix(governance): regenerate catalog w/ canonical C09 pillar ids + tidy script
+b926736 refs/remotes/origin/feat/speckitty-pillars-catalog@{2026-07-04T20:12:38-07:00}: update by push
+b926736 refs/heads/feat/speckitty-pillars-catalog@{2026-07-04T20:12:06-07:00}: commit: test(domain+sqlite+github): reconcile test compilation, +domain 153 pass / 18 ignored
+b926736 worktrees/speckitty-catalog/HEAD@{2026-07-04T20:12:06-07:00}: commit: test(domain+sqlite+github): reconcile test compilation, +domain 153 pass / 18 ignored
+6752e65 refs/heads/feat/speckitty-pillars-catalog@{2026-07-04T05:09:39-07:00}: commit: test(domain): remove duplicate mod tests (paste corruption, un-park test-suite WP)
+6752e65 worktrees/speckitty-catalog/HEAD@{2026-07-04T05:09:39-07:00}: commit: test(domain): remove duplicate mod tests (paste corruption, un-park test-suite WP)
+a983a7a refs/heads/feat/speckitty-pillars-catalog@{2026-07-04T04:50:19-07:00}: commit: fix(engine): un-park cli + build the missing github sync API — full engine compiles
+a983a7a worktrees/speckitty-catalog/HEAD@{2026-07-04T04:50:19-07:00}: commit: fix(engine): un-park cli + build the missing github sync API — full engine compiles
+b3fbad5 refs/heads/feat/speckitty-pillars-catalog@{2026-07-04T03:26:13-07:00}: commit: fix(application): un-park U10 — agileplus-application compiles (0 errors)
+b3fbad5 worktrees/speckitty-catalog/HEAD@{2026-07-04T03:26:13-07:00}: commit: fix(application): un-park U10 — agileplus-application compiles (0 errors)
+7b63b27 refs/heads/feat/speckitty-pillars-catalog@{2026-07-04T03:01:22-07:00}: commit: fix(domain): un-park U5+U7 — domain crate now compiles (0 errors, was 31)
+7b63b27 worktrees/speckitty-catalog/HEAD@{2026-07-04T03:01:22-07:00}: commit: fix(domain): un-park U5+U7 — domain crate now compiles (0 errors, was 31)
+8e2423a refs/heads/feat/speckitty-pillars-catalog@{2026-07-04T02:34:52-07:00}: commit: fix(domain): un-park U4 — async_trait on Story/Epic repository ports (14->5 errors)
+8e2423a worktrees/speckitty-catalog/HEAD@{2026-07-04T02:34:52-07:00}: commit: fix(domain): un-park U4 — async_trait on Story/Epic repository ports (14->5 errors)
+1fd0a11 refs/heads/feat/speckitty-pillars-catalog@{2026-07-04T02:29:21-07:00}: commit: fix(domain): un-park PR-A leaf fixes U1+U2+U3 (domain 20->14 errors)
+1fd0a11 worktrees/speckitty-catalog/HEAD@{2026-07-04T02:29:21-07:00}: commit: fix(domain): un-park PR-A leaf fixes U1+U2+U3 (domain 20->14 errors)
+1d6396a refs/heads/feat/speckitty-pillars-catalog@{2026-07-04T02:27:24-07:00}: commit: docs(unpark): WBS + DAG for spec-engine un-park (12 WPs, 4 PR targets, canonical-API decisions)
+1d6396a worktrees/speckitty-catalog/HEAD@{2026-07-04T02:27:24-07:00}: commit: docs(unpark): WBS + DAG for spec-engine un-park (12 WPs, 4 PR targets, canonical-API decisions)
+3a47520 refs/remotes/origin/feat/speckitty-pillars-catalog@{2026-07-03T22:04:56-07:00}: update by push
+3a47520 refs/heads/feat/speckitty-pillars-catalog@{2026-07-03T22:04:54-07:00}: commit: wip(domain): un-park step 1 — wire traceability-core, fix E0761, restore mod decls
+3a47520 worktrees/speckitty-catalog/HEAD@{2026-07-03T22:04:54-07:00}: commit: wip(domain): un-park step 1 — wire traceability-core, fix E0761, restore mod decls
+4d12759 refs/remotes/origin/feat/speckitty-pillars-catalog@{2026-07-03T21:43:49-07:00}: update by push
+4d12759 refs/heads/feat/speckitty-pillars-catalog@{2026-07-03T21:43:47-07:00}: commit: feat(governance): code_scanner.rs — repo-walk -> EvidenceItem facts (SpecKitty P2.3)
+4d12759 worktrees/speckitty-catalog/HEAD@{2026-07-03T21:43:47-07:00}: commit: feat(governance): code_scanner.rs — repo-walk -> EvidenceItem facts (SpecKitty P2.3)
+3bec533 refs/remotes/origin/feat/speckitty-pillars-catalog@{2026-07-03T21:38:26-07:00}: update by push
+3bec533 refs/heads/feat/speckitty-pillars-catalog@{2026-07-03T21:38:25-07:00}: commit: feat(governance): rubric.rs — parse+validate PILLARS-CATALOG.json (SpecKitty P2.2)
+3bec533 worktrees/speckitty-catalog/HEAD@{2026-07-03T21:38:25-07:00}: commit: feat(governance): rubric.rs — parse+validate PILLARS-CATALOG.json (SpecKitty P2.2)
+1fb711c refs/remotes/origin/feat/speckitty-pillars-catalog@{2026-07-03T21:29:46-07:00}: update by push
+1fb711c refs/heads/feat/speckitty-pillars-catalog@{2026-07-03T21:29:44-07:00}: commit: feat(governance): add PILLARS-CATALOG.json rubric artifact (force-add past *.json ignore)
+1fb711c worktrees/speckitty-catalog/HEAD@{2026-07-03T21:29:44-07:00}: commit: feat(governance): add PILLARS-CATALOG.json rubric artifact (force-add past *.json ignore)
+bf736aa refs/remotes/origin/feat/speckitty-pillars-catalog@{2026-07-03T21:29:35-07:00}: update by push
+bf736aa refs/heads/feat/speckitty-pillars-catalog@{2026-07-03T21:29:33-07:00}: commit: feat(governance): PILLARS-CATALOG.json generator (SpecKitty rubric-as-schema, P2.1)
+bf736aa worktrees/speckitty-catalog/HEAD@{2026-07-03T21:29:33-07:00}: commit: feat(governance): PILLARS-CATALOG.json generator (SpecKitty rubric-as-schema, P2.1)
+9f0e4a3 worktrees/speckitty-catalog/HEAD@{2026-07-03T21:28:24-07:00}: reset: moving to HEAD
+9f0e4a3 refs/heads/feat/speckitty-pillars-catalog@{2026-07-03T21:28:22-07:00}: branch: Created from origin/main
+9f0e4a3 worktrees/speckitty-catalog/HEAD@{2026-07-03T21:28:22-07:00}: 
+9f0e4a3 refs/remotes/origin/main@{2026-07-03T21:27:12-07:00}: fetch origin main -q: fast-forward
+076ae72 refs/remotes/origin/feat/agileplus-dashboard-deploy@{2026-07-02T23:39:54-07:00}: update by push
+076ae72 refs/heads/feat/agileplus-dashboard-deploy@{2026-07-02T23:39:15-07:00}: rebase (finish): refs/heads/feat/agileplus-dashboard-deploy onto 3897117f70e75d73248e3bece26b3b328caf7315
+de0aec1 refs/heads/feat/agileplus-dashboard-deploy@{2026-07-02T23:37:34-07:00}: branch: Created from refs/remotes/origin/feat/agileplus-dashboard-deploy
+ef2e191 refs/remotes/origin/feat/cargo-dist-msi-installer@{2026-07-02T23:37:28-07:00}: fetch origin: storing head
+710703e refs/remotes/origin/fix/dashboard-workspace-member@{2026-07-02T23:37:28-07:00}: fetch origin: storing head
+8376b37 refs/remotes/origin/fix/security-guard-precommit-skip@{2026-07-02T23:37:28-07:00}: fetch origin: storing head
+95681c7 refs/remotes/origin/fix/workspace-cli-complete@{2026-07-02T23:37:28-07:00}: fetch origin: storing head
+32e4e3a refs/remotes/origin/fix/workspace-cli-membership@{2026-07-02T23:37:28-07:00}: fetch origin: storing head
+583a808 refs/remotes/origin/fix/workspace-cli-membership-v2@{2026-07-02T23:37:28-07:00}: fetch origin: storing head
+3897117 refs/remotes/origin/main@{2026-07-02T23:37:28-07:00}: fetch origin: fast-forward
+de0aec1 refs/remotes/origin/feat/agileplus-dashboard-deploy@{2026-07-02T18:53:03-07:00}: update by push
+de0aec1 refs/heads/main@{2026-07-02T18:52:53-07:00}: commit: fix(deploy): declare tailwind postcss plugin
+de0aec1 HEAD@{2026-07-02T18:52:53-07:00}: commit: fix(deploy): declare tailwind postcss plugin
+d339500 refs/remotes/origin/feat/agileplus-dashboard-deploy@{2026-07-02T18:50:48-07:00}: update by push
+d339500 refs/heads/main@{2026-07-02T18:50:40-07:00}: commit: fix(deploy): install agileplus dashboard on vercel
+d339500 HEAD@{2026-07-02T18:50:40-07:00}: commit: fix(deploy): install agileplus dashboard on vercel
+1328a2a refs/heads/main@{2026-07-02T17:06:17-07:00}: commit: fix(deploy): target agileplus dashboard
+1328a2a HEAD@{2026-07-02T17:06:17-07:00}: commit: fix(deploy): target agileplus dashboard
+e3638f4 refs/remotes/origin/chore/overhaul-2026-06-30@{2026-06-30T01:16:19-07:00}: update by push
+42cc45a refs/heads/main@{2026-06-30T01:08:45-07:00}: clone: from https://github.com/KooshaPari/AgilePlus.git
+42cc45a refs/remotes/origin/HEAD@{2026-06-30T01:08:45-07:00}: clone: from https://github.com/KooshaPari/AgilePlus.git
+42cc45a HEAD@{2026-06-30T01:08:45-07:00}: clone: from https://github.com/KooshaPari/AgilePlus.git

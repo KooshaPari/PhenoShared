@@ -1,0 +1,64 @@
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus
+HEAD b288ac61b4c855c5eb21b6bf4456e4a70eb0731c
+branch refs/heads/feat/dashboard-ux-audit-p0
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/agileplus-splash
+HEAD 42cc4ade8c5312519a1166e00cd92ef3c133e9e8
+branch refs/heads/feat/agileplus-splash
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/ap-cockpit
+HEAD 20340a3c64719db620ae6d0eebc96ffd286a3c59
+branch refs/heads/feat/ap-cockpit-reader
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/ap-okf
+HEAD fb435e372f9a8558605564a620777934c5109516
+branch refs/heads/feat/ap-okf
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/cli-test-reconcile
+HEAD 2ff9dd975174e003a42057ce23e7353f1def810a
+branch refs/heads/feat/speckitty-migration
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/cockpit-publish
+HEAD b55ad9882ae121c11a1be8e41cfe59d7326112c6
+branch refs/heads/feat/cockpit-publish
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/codex-traceability
+HEAD 0f9f237064a1e8d028e1763070fedd717fabf8ff
+branch refs/heads/codex/agileplus-traceability
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/fix-list-generator
+HEAD 6ef3ab3b6fa1ad4dbfd961fcc531b1a66e220e62
+branch refs/heads/feat/rubric-fix-list
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/l101-motion
+HEAD cfcc7d3713f74881789861b815ef78485e6d44eb
+branch refs/heads/feat/l101-motion-polish
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/l104-readme-agileplus
+HEAD dbe80a47099a99fcedc97be1dc5629bab9ef80c2
+branch refs/heads/feat/l104-readme-agileplus
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/l105-docs-assets
+HEAD 7a4dc73916dbfe19a2038a39cd7999177ff8013b
+branch refs/heads/feat/l105-docs-assets
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/p5-closeout
+HEAD a50734c8dc70aa958aea10076cd5e209c2bbdcb4
+branch refs/heads/docs/speckitty-migration-complete
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/rubric-v2-probes
+HEAD 3fcad6b91daa29ab3758030a83bae8b0136e7ca4
+branch refs/heads/feat/rubric-v2-probes
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/speckitty-catalog
+HEAD 309992841429ab6c7811b97cedd5bdaccaabd73c
+branch refs/heads/feat/speckitty-pillars-catalog
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/sqlite-test-migration-runner
+HEAD 341b14bc33e369308c9ed3565ce4b80f766f0333
+branch refs/heads/chore/sqlite-test-migration-runner
+
+worktree /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.claude/worktrees/vision-pillar
+HEAD 04597cee4b44d41cacacaafb769ae85ffe015bf2
+branch refs/heads/chore/vision-pillar-audit
+

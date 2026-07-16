@@ -1,0 +1,27 @@
+ .github/workflows/alert-sync-issues.yml            |  22 ++++--
+ .github/workflows/deny.yml                         |  10 ---
+ .github/workflows/deploy.yml                       |  48 ++----------
+ .github/workflows/release-drafter.yml              |   3 +-
+ .github/workflows/security-guard-hook-audit.yml    |   3 +-
+ .github/workflows/self-merge-gate.yml              |   5 +-
+ .github/workflows/tag-automation.yml               |   5 +-
+ .github/workflows/vitepress-deploy.yml             |   2 +-
+ Cargo.lock                                         | Bin 40158 -> 42815 bytes
+ Taskfile.yml                                       |   7 ++
+ agileplus.db                                       | Bin 4096 -> 352256 bytes
+ agileplus.db-shm                                   | Bin 32768 -> 0 bytes
+ agileplus.db-wal                                   | Bin 1161872 -> 0 bytes
+ crates/agileplus-application/Cargo.toml            |   2 +-
+ crates/agileplus-application/src/error.rs          |   2 +-
+ crates/agileplus-cli/src/commands/dashboard.rs     |   7 +-
+ crates/agileplus-cli/src/commands/trace.rs         |  12 +--
+ crates/agileplus-cli/src/main.rs                   |   7 +-
+ crates/agileplus-cli/src/runtime.rs                |   4 +-
+ crates/agileplus-dashboard/src/routes.rs           |  57 ++++++++++++++
+ crates/agileplus-dashboard/web/package.json        |  42 ++++++-----
+ .../web/src/components/foundation/Button.test.tsx  |   7 +-
+ .../web/src/components/foundation/Input.test.tsx   |  15 ++--
+ crates/agileplus-dashboard/web/src/test/setup.ts   |   4 +
+ crates/agileplus-dashboard/web/src/types/index.ts  |  84 +++++++++++++++++++++
+ crates/agileplus-dashboard/web/vitest.config.ts    |   3 +
+ 26 files changed, 231 insertions(+), 120 deletions(-)

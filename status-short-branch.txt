@@ -1,0 +1,38 @@
+## feat/dashboard-ux-audit-p0
+ M .github/workflows/alert-sync-issues.yml
+ M .github/workflows/deny.yml
+ M .github/workflows/deploy.yml
+ M .github/workflows/release-drafter.yml
+ M .github/workflows/security-guard-hook-audit.yml
+ M .github/workflows/self-merge-gate.yml
+ M .github/workflows/tag-automation.yml
+ M .github/workflows/vitepress-deploy.yml
+ M Cargo.lock
+ M Taskfile.yml
+ M agileplus.db
+ D agileplus.db-shm
+ D agileplus.db-wal
+ M crates/agileplus-application/Cargo.toml
+ M crates/agileplus-application/src/error.rs
+ M crates/agileplus-cli/src/commands/dashboard.rs
+ M crates/agileplus-cli/src/commands/trace.rs
+ M crates/agileplus-cli/src/main.rs
+ M crates/agileplus-cli/src/runtime.rs
+ M crates/agileplus-dashboard/src/routes.rs
+ M crates/agileplus-dashboard/web/package.json
+ M crates/agileplus-dashboard/web/src/components/foundation/Button.test.tsx
+ M crates/agileplus-dashboard/web/src/components/foundation/Input.test.tsx
+ M crates/agileplus-dashboard/web/src/test/setup.ts
+ M crates/agileplus-dashboard/web/src/types/index.ts
+ M crates/agileplus-dashboard/web/vitest.config.ts
+?? .github/workflows/accessibility.yml
+?? .github/workflows/pheno-release-drafter.yml
+?? .github/workflows/pheno-security-guard-hook-audit.yml
+?? .github/workflows/pheno-self-merge-gate.yml
+?? .github/workflows/pheno-tag-automation.yml
+?? .github/workflows/pheno-vitepress-pages.yml
+?? clients/
+?? crates/agileplus-cli/src/db_path.rs
+?? crates/agileplus-dashboard/web/src/tests/
+?? docs/accessibility/
+?? scripts/seed_polyrepo_program.py

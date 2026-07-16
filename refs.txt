@@ -1,0 +1,85 @@
+refs/heads/chore/cli-test-reconcile a8ab98dbdab8e1b369af5337ff12cf369f4c5cc1 refs/remotes/origin/chore/cli-test-reconcile 
+refs/heads/chore/sqlite-test-migration-runner 341b14bc33e369308c9ed3565ce4b80f766f0333 refs/remotes/origin/chore/sqlite-test-migration-runner 
+refs/heads/chore/vision-pillar-audit 04597cee4b44d41cacacaafb769ae85ffe015bf2 refs/remotes/origin/main [ahead 3, behind 16]
+refs/heads/codex/agileplus-traceability 0f9f237064a1e8d028e1763070fedd717fabf8ff refs/heads/feat/dashboard-ux-audit-p0 [ahead 4]
+refs/heads/docs/speckitty-migration-complete a50734c8dc70aa958aea10076cd5e209c2bbdcb4 refs/remotes/origin/docs/speckitty-migration-complete 
+refs/heads/feat/agileplus-dashboard-deploy 076ae7297c344fb789300c7b8b5e651ac74f95b5 refs/remotes/origin/feat/agileplus-dashboard-deploy 
+refs/heads/feat/agileplus-splash 42cc4ade8c5312519a1166e00cd92ef3c133e9e8 refs/remotes/origin/main [ahead 1, behind 14]
+refs/heads/feat/ap-cockpit-reader 20340a3c64719db620ae6d0eebc96ffd286a3c59 refs/remotes/origin/feat/ap-cockpit-reader 
+refs/heads/feat/ap-okf fb435e372f9a8558605564a620777934c5109516 refs/remotes/origin/feat/ap-okf 
+refs/heads/feat/cockpit-publish b55ad9882ae121c11a1be8e41cfe59d7326112c6 refs/remotes/origin/feat/cockpit-publish 
+refs/heads/feat/dashboard-ux-audit-p0 b288ac61b4c855c5eb21b6bf4456e4a70eb0731c  
+refs/heads/feat/l101-motion-polish cfcc7d3713f74881789861b815ef78485e6d44eb refs/remotes/origin/feat/l101-motion-polish 
+refs/heads/feat/l104-readme-agileplus dbe80a47099a99fcedc97be1dc5629bab9ef80c2 refs/remotes/origin/feat/l104-readme-agileplus 
+refs/heads/feat/l105-docs-assets 7a4dc73916dbfe19a2038a39cd7999177ff8013b refs/remotes/origin/feat/l105-docs-assets 
+refs/heads/feat/rubric-fix-list 6ef3ab3b6fa1ad4dbfd961fcc531b1a66e220e62 refs/remotes/origin/feat/rubric-fix-list 
+refs/heads/feat/rubric-v2-probes 3fcad6b91daa29ab3758030a83bae8b0136e7ca4 refs/remotes/origin/feat/rubric-v2-probes 
+refs/heads/feat/speckitty-migration 2ff9dd975174e003a42057ce23e7353f1def810a refs/remotes/origin/chore/cli-test-reconcile [ahead 1]
+refs/heads/feat/speckitty-pillars-catalog 309992841429ab6c7811b97cedd5bdaccaabd73c refs/remotes/origin/feat/speckitty-pillars-catalog 
+refs/heads/main de0aec1fddcabe53fc2e9cd5a79823acb20363af refs/remotes/origin/main [ahead 3, behind 68]
+refs/heads/spec/008-phenodag-absorption d3fa616c8d2a895afaf468297de558d8439e45ce refs/remotes/origin/spec/008-phenodag-absorption 
+refs/remotes/origin/HEAD a83a7677ecacac0a3080e41da312d80def74fee5  
+refs/remotes/origin/agileplus-vendor-boundary 18985dbebe8cc56158b1939f9ef32b112596e35a  
+refs/remotes/origin/canary b013fbe0bae7161075f3a03cf45f37f81d79b19e  
+refs/remotes/origin/chore/cli-test-reconcile a8ab98dbdab8e1b369af5337ff12cf369f4c5cc1  
+refs/remotes/origin/chore/overhaul-2026-06-30 e3638f4325b815b1e9ffa82b207f53c90e9b55b6  
+refs/remotes/origin/chore/sqlite-test-migration-runner 341b14bc33e369308c9ed3565ce4b80f766f0333  
+refs/remotes/origin/dependabot/cargo/minor-and-patch-498eac9e4d fbfb0451b7016e88fa9cd5ff8c061654ffa8227d  
+refs/remotes/origin/dependabot/cargo/minor-and-patch-d552f36264 50eb1fdbcc09f067fa1c20440d043599b61fe2f5  
+refs/remotes/origin/dependabot/cargo/minor-and-patch-d7fe5f277f 838a1ad1da443cc0a088c80c14238226ab088730  
+refs/remotes/origin/dependabot/github_actions/dot-github/workflows/actions-91c2907dd0 76e7579b5fd9fec31b03cfe6eb700bc71b037c17  
+refs/remotes/origin/dependabot/uv/agileplus-mcp/uv-e96d533b44 5f52011dc5cc273f8d54302de93461561a4a4828  
+refs/remotes/origin/docs/speckitty-migration-complete a50734c8dc70aa958aea10076cd5e209c2bbdcb4  
+refs/remotes/origin/feat/agileplus-cargo-dist 177999fc1e5a9ddf46a384d1cdc6af43e2b97ea6  
+refs/remotes/origin/feat/agileplus-dashboard-deploy 076ae7297c344fb789300c7b8b5e651ac74f95b5  
+refs/remotes/origin/feat/agileplus-skill 357a69909af284eb90c0c2336d9fc6d956f080f9  
+refs/remotes/origin/feat/ap-cockpit-reader 20340a3c64719db620ae6d0eebc96ffd286a3c59  
+refs/remotes/origin/feat/ap-okf fb435e372f9a8558605564a620777934c5109516  
+refs/remotes/origin/feat/cargo-dist-msi-installer ef2e191cac4c81c855d3c2676164a145a6a5f1d9  
+refs/remotes/origin/feat/cockpit-publish b55ad9882ae121c11a1be8e41cfe59d7326112c6  
+refs/remotes/origin/feat/dashboard-ux-audit-p0 b288ac61b4c855c5eb21b6bf4456e4a70eb0731c  
+refs/remotes/origin/feat/l101-motion-polish cfcc7d3713f74881789861b815ef78485e6d44eb  
+refs/remotes/origin/feat/l104-readme-agileplus dbe80a47099a99fcedc97be1dc5629bab9ef80c2  
+refs/remotes/origin/feat/l105-docs-assets 7a4dc73916dbfe19a2038a39cd7999177ff8013b  
+refs/remotes/origin/feat/l107-readme-link 539f701150905fff1f8a6d79cd17636bc3f2dda4  
+refs/remotes/origin/feat/rubric-fix-list 6ef3ab3b6fa1ad4dbfd961fcc531b1a66e220e62  
+refs/remotes/origin/feat/rubric-v2-probes 3fcad6b91daa29ab3758030a83bae8b0136e7ca4  
+refs/remotes/origin/feat/speckitty-migration 2ff9dd975174e003a42057ce23e7353f1def810a  
+refs/remotes/origin/feat/speckitty-pillars-catalog 309992841429ab6c7811b97cedd5bdaccaabd73c  
+refs/remotes/origin/feat/web-api-wire fd4f04f6a7dc2d3fb87460ce21e674d217678714  
+refs/remotes/origin/feat/web-api-wire2 7e5f7289fd3d59802eb36363477b7370381375c6  
+refs/remotes/origin/fix/agileplus-changelog-nonblocking c60c9da9a7691f58d22b7dda4ddc548ef28a8e05  
+refs/remotes/origin/fix/agileplus-dashboard-workspace+conflicts d7c288a36f70e1152c7f96e126af2df760e23854  
+refs/remotes/origin/fix/agileplus-dashboard-workspace-unblock c09cdffbc7e3409f49d10edf1a0e10d8eaaef970  
+refs/remotes/origin/fix/agileplus-gitleaks 972404fa4f3610b9e5826804234313181f907bb9  
+refs/remotes/origin/fix/agileplus-wave2 6baa3111ce4f9d625982c1a1ecbb4e907dcd979e  
+refs/remotes/origin/fix/apex-domain 6baa3111ce4f9d625982c1a1ecbb4e907dcd979e  
+refs/remotes/origin/fix/asset-base-path 29cd0d22ff0484ad39c31a388389368e66645a88  
+refs/remotes/origin/fix/dashboard-workspace-member 710703ef020718b397a49d0727c2f1f60ccf5b5b  
+refs/remotes/origin/fix/desktop-real-installer c0259eb21021d477b299dd4e808d2522d4fa6203  
+refs/remotes/origin/fix/docs-vitepress-root-path 74bfbe6bb962cb28b4ee95222849c29300001598  
+refs/remotes/origin/fix/gitleaks-apex a1d8e927cf7bb7065449a9b460df987b7bc5fc5a  
+refs/remotes/origin/fix/jsonwebtoken-cve-and-docs-branding 4c03634b77dab9c84fd509e3dbbddc3e34231a85  
+refs/remotes/origin/fix/pr769-conflict-markers 96ea18894930f6c2fe61ddabf44e8bf62ea3a765  
+refs/remotes/origin/fix/release-plz-worktrees 0b8e78ba50a0490601c8fc4aee120d688054200f  
+refs/remotes/origin/fix/security-guard-precommit-skip 8376b37134f417c025f5d93baa0133133da63604  
+refs/remotes/origin/fix/workspace-cli-complete 95681c798415fb9aba4c2da7d8b88d4727e96fe6  
+refs/remotes/origin/fix/workspace-cli-membership 32e4e3a0560df10f8eee1fe72b07ccbe5893a8d9  
+refs/remotes/origin/fix/workspace-cli-membership-v2 583a8080cff6f1d10ff50753d782a8c8f7b2e26a  
+refs/remotes/origin/integration/consolidate c0259eb21021d477b299dd4e808d2522d4fa6203  
+refs/remotes/origin/main a83a7677ecacac0a3080e41da312d80def74fee5  
+refs/remotes/origin/pr/779 da967082998a0ba046c523b24acb1971e3d5b3b4  
+refs/remotes/origin/spec/008-phenodag-absorption d3fa616c8d2a895afaf468297de558d8439e45ce  
+refs/remotes/origin/wip/agileplus-local-dump-20260626 6d25395169b89427d26f43a6320f9e3f9ff295d0  
+refs/remotes/origin/wip/dag-v2.8.0-2026-06-25 c93fcfb7b23502cb5ff2b5e5e77da4b9a2cec5e5  
+refs/remotes/origin/wip/preserve-agileplus-brand-rename-20260605 c93fcfb7b23502cb5ff2b5e5e77da4b9a2cec5e5  
+refs/stash 69bf2c0ea2be9d1081623aeb158d6264a04808d4  
+refs/tags/agileplus-cli-v0.3.0 7da26b17d9d47ad26465b9f4f896fb369687b767  
+refs/tags/v0.1.0 999f640d5457c2c8fb887a235db817e2286dc014  
+refs/tags/v0.1.1 42cc45a8b355be860b8d9b2fde92a69c0b02fb6e  
+refs/tags/v0.2.0 97909772be67f42ed42c15e94ab1d5e7ceb197df  
+refs/tags/v0.2.1 e0007c999a7c4f293432fd2bf2f732f9460856a8  
+refs/tags/v0.3.0 ef2e191cac4c81c855d3c2676164a145a6a5f1d9  
+refs/tags/v0.4.0 1c4f5358616e9c2a1ac53c9d617f052c13580ac5  
+refs/tags/v0.4.1 e58908244825137fbd51814d4844c7f63ea915c0  
+refs/tags/v2026.04.0 23041641449fb8d149a965106b5bf107c58e00c1  
