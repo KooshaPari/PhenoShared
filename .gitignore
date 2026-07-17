@@ -2,3 +2,4 @@
 ios/Pods/
 node_modules/
 *.xcodeproj/xcuserdata/
+node_modules/
