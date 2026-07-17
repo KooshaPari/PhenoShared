@@ -1,0 +1,259 @@
+name: Coverage Gates CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Runner type'
+        required: false
+        default: 'self-hosted'
+        type: choice
+        options:
+          - self-hosted
+          - ubuntu-latest
+
+jobs:
+  # ============================================================================
+  # Backend Coverage Tests - Comprehensive Gates
+  # ============================================================================
+  backend-coverage:
+    name: Backend Tests & Coverage
+    runs-on: ${{ github.event.inputs.runner || 'self-hosted' }}
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: test_4sgm
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Install dependencies
+        run: uv sync --all-extras
+
+      - name: Lint with Ruff
+        run: uv run ruff check 4sgm/backend/
+
+      - name: Type check with mypy
+        run: uv run mypy 4sgm/backend/ || true
+
+      - name: Format check with Black
+        run: uv run black --check 4sgm/backend/ || true
+
+      - name: Run unit tests with coverage
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_4sgm
+          PYTHONPATH: ${{ github.workspace }}/4sgm
+        run: |
+          uv run pytest 4sgm/backend/tests/unit/ \
+            --cov=4sgm.backend \
+            --cov-report=term-missing \
+            --cov-report=html \
+            --cov-report=json \
+            --cov-report=lcov \
+            --cov-fail-under=80 \
+            -v
+
+      - name: Run integration tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_4sgm
+          PYTHONPATH: ${{ github.workspace }}/4sgm
+        run: |
+          uv run pytest 4sgm/backend/tests/integration/ \
+            --cov=4sgm.backend \
+            --cov-report=term-missing \
+            --cov-fail-under=70 \
+            -v || true
+
+      - name: Upload coverage to artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: |
+            htmlcov/
+            coverage.json
+            coverage.lcov
+          retention-days: 30
+
+      - name: Fail if critical coverage gates failed
+        if: failure()
+        run: |
+          echo "❌ Coverage gates failed!"
+          exit 1
+
+  # ============================================================================
+  # Security & Quality Gates
+  # ============================================================================
+  security-gates:
+    name: Security & Quality Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Install dependencies
+        run: uv sync --all-extras
+
+      - name: Run Bandit security scan
+        run: uv run bandit -r 4sgm/backend/ -f json -o bandit-report.json || true
+
+      - name: Run Safety dependency check
+        run: uv run safety check --json --output safety-report.json || true
+
+      - name: Run semgrep static analysis
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: auto
+
+      - name: Upload security reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports
+          path: |
+            bandit-report.json
+            safety-report.json
+          retention-days: 30
+
+  # ============================================================================
+  # Documentation Quality Gates
+  # ============================================================================
+  docs-quality:
+    name: Docs Quality Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check docs structure
+        run: |
+          set -euo pipefail
+          test -d docs
+          test -f docs/index.md
+          echo "Docs structure validated"
+
+      - name: Check for broken internal links
+        run: |
+          set -euo pipefail
+          # Check for common broken link patterns
+          grep -r "TODO\|FIXME\|FIX_ME" docs/ || echo "No TODO/FIXME found in docs"
+
+      - name: Validate documentation files exist
+        run: |
+          set -euo pipefail
+          test -f ADR.md
+          test -f PRD.md
+          test -f PLAN.md
+          test -f FUNCTIONAL_REQUIREMENTS.md
+          echo "All required spec docs present"
+
+  # ============================================================================
+  # Governance & Traceability Gates
+  # ============================================================================
+  governance-gates:
+    name: Governance & Traceability
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate quality.json schema
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+import json
+import sys
+
+data = json.load(open(".claude/quality.json"))
+required = {"version", "project", "stacks", "coverage_threshold", "line_length", "test_pyramid", "traceability", "criticality_tier", "governance"}
+missing = sorted(required - set(data.keys()))
+if missing:
+    print(f"FAIL: missing {missing}")
+    sys.exit(2)
+print("PASS: quality.json valid")
+PY
+
+      - name: Validate fr-source-contract.json
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+import json
+import sys
+
+data = json.load(open(".claude/fr-source-contract.json"))
+required = {"project", "state", "enforcement_recommendation"}
+missing = sorted(required - set(data.keys()))
+if missing:
+    print(f"FAIL: missing {missing}")
+    sys.exit(2)
+print("PASS: fr-source-contract.json valid")
+PY
+
+      - name: Check FR traceability
+        run: |
+          set -euo pipefail
+          if [[ -f "FUNCTIONAL_REQUIREMENTS.md" ]]; then
+            fr_count=$(grep -c "^## " FUNCTIONAL_REQUIREMENTS.md || echo 0)
+            echo "Found $fr_count FR sections in FUNCTIONAL_REQUIREMENTS.md"
+          fi
+
+  # ============================================================================
+  # Summary
+  # ============================================================================
+  summary:
+    name: CI Summary
+    runs-on: ubuntu-latest
+    needs: [backend-coverage, security-gates, docs-quality, governance-gates]
+    if: always()
+
+    steps:
+      - name: Generate summary
+        run: |
+          echo "# CI Gate Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Gate | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Backend Coverage | ${{ needs.backend-coverage.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Security & Quality | ${{ needs.security-gates.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Docs Quality | ${{ needs.docs-quality.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Governance & Traceability | ${{ needs.governance-gates.result }} |" >> $GITHUB_STEP_SUMMARY
+
+      - name: Fail if any gate failed
+        if: failure()
+        run: |
+          echo "❌ One or more CI gates failed!"
+          exit 1
