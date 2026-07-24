@@ -65,7 +65,7 @@ pub struct KMobileDesktopApp {
 
 impl KMobileDesktopApp {
     pub async fn new(args: &Args) -> Result<Self> {
-        info!("[target] Initializing KMobile Desktop components...");
+        info!("🎯 Initializing KMobile Desktop components...");
 
         // Initialize core components
         let device_bridge = Arc::new(RwLock::new(DeviceBridge::new(&args.host, args.port).await?));
@@ -83,7 +83,7 @@ impl KMobileDesktopApp {
         let vision_panel = VisionPanel::new(screen_analyzer.clone());
         let agent_panel = AgentPanel::new();
 
-        info!("[ok] KMobile Desktop initialized successfully");
+        info!("✅ KMobile Desktop initialized successfully");
 
         Ok(Self {
             device_bridge,
@@ -107,7 +107,7 @@ impl KMobileDesktopApp {
     }
 
     pub async fn run(self) -> Result<()> {
-        info!("[launch] Starting KMobile Desktop Application");
+        info!("🚀 Starting KMobile Desktop Application");
 
         let options = eframe::NativeOptions {
             viewport: egui::ViewportBuilder::default()
@@ -127,7 +127,7 @@ impl KMobileDesktopApp {
     }
 
     async fn connect_to_device(&mut self, device_id: &str) -> Result<()> {
-        info!("[plug] Connecting to device: {}", device_id);
+        info!("🔌 Connecting to device: {}", device_id);
 
         {
             let mut bridge = self.device_bridge.write().await;
@@ -139,13 +139,13 @@ impl KMobileDesktopApp {
         // Start screen mirroring
         self.start_screen_mirroring().await?;
 
-        info!("[ok] Successfully connected to device: {}", device_id);
+        info!("✅ Successfully connected to device: {}", device_id);
         Ok(())
     }
 
     async fn start_screen_mirroring(&mut self) -> Result<()> {
         if let Some(device_id) = &self.connected_device {
-            info!("[device] Starting screen mirroring for device: {}", device_id);
+            info!("📱 Starting screen mirroring for device: {}", device_id);
 
             let mut bridge = self.device_bridge.write().await;
             bridge.start_screen_capture().await?;
@@ -164,10 +164,10 @@ impl KMobileDesktopApp {
 
         if self.is_recording_audio {
             audio.stop_recording().await?;
-            info!("[mic] Stopped audio recording");
+            info!("🎙️ Stopped audio recording");
         } else {
             audio.start_recording().await?;
-            info!("[mic] Started audio recording");
+            info!("🎙️ Started audio recording");
         }
 
         self.is_recording_audio = !self.is_recording_audio;
@@ -184,13 +184,13 @@ impl KMobileDesktopApp {
             emulator
                 .simulate_sensor_input(device_id, sensor_type, data)
                 .await?;
-            debug!("[sensor] Simulated {} sensor input", sensor_type);
+            debug!("📡 Simulated {} sensor input", sensor_type);
         }
         Ok(())
     }
 
     async fn process_agent_command(&mut self, command: &str) -> Result<String> {
-        info!("[bot] Processing agent command: {}", command);
+        info!("🤖 Processing agent command: {}", command);
 
         // Parse natural language command and convert to actions
         let actions = self.parse_agent_command(command).await?;
@@ -238,7 +238,7 @@ impl KMobileDesktopApp {
                 let bridge = self.device_bridge.read().await;
                 let screenshot = bridge.take_screenshot().await?;
                 Ok(format!(
-                    "[photo] Screenshot taken: {}x{}",
+                    "📸 Screenshot taken: {}x{}",
                     screenshot.width, screenshot.height
                 ))
             }
@@ -246,24 +246,24 @@ impl KMobileDesktopApp {
             AgentAction::Speak(text) => {
                 let mut audio = self.audio_processor.write().await;
                 audio.speak(&text).await?;
-                Ok(format!("[tts] Spoke: '{text}'"))
+                Ok(format!("🗣️ Spoke: '{text}'"))
             }
 
             AgentAction::Listen => {
                 let mut audio = self.audio_processor.write().await;
                 let transcript = audio.listen_and_transcribe().await?;
-                Ok(format!("[listen] Heard: '{transcript}'"))
+                Ok(format!("👂 Heard: '{transcript}'"))
             }
 
             AgentAction::Tap(coords) => {
                 let bridge = self.device_bridge.read().await;
                 bridge.tap(coords.0, coords.1).await?;
-                Ok(format!("[tap] Tapped at ({}, {})", coords.0, coords.1))
+                Ok(format!("👆 Tapped at ({}, {})", coords.0, coords.1))
             }
 
             AgentAction::SimulateSensor { sensor_type, data } => {
                 self.simulate_sensor_input(&sensor_type, data).await?;
-                Ok(format!("[sensor] Simulated {sensor_type} sensor"))
+                Ok(format!("📡 Simulated {sensor_type} sensor"))
             }
         }
     }
@@ -290,42 +290,42 @@ impl eframe::App for KMobileDesktopApp {
         egui::TopBottomPanel::top("top_panel").show(ctx, |ui| {
             egui::menu::bar(ui, |ui| {
                 ui.menu_button("Device", |ui| {
-                    if ui.button("[plug] Connect Device").clicked() {
+                    if ui.button("🔌 Connect Device").clicked() {
                         // Open device connection dialog
                     }
-                    if ui.button("[device] Disconnect").clicked() {
+                    if ui.button("📱 Disconnect").clicked() {
                         // Disconnect current device
                     }
                     ui.separator();
-                    if ui.button("[loop] Refresh Devices").clicked() {
+                    if ui.button("🔄 Refresh Devices").clicked() {
                         // Refresh device list
                     }
                 });
 
                 ui.menu_button("Hardware", |ui| {
-                    ui.checkbox(&mut self.emulation_active, "[hw-emu] Enable Emulation");
+                    ui.checkbox(&mut self.emulation_active, "🎛️ Enable Emulation");
                     ui.separator();
-                    if ui.button("[sensor] GPS Simulation").clicked() {
+                    if ui.button("📡 GPS Simulation").clicked() {
                         // Open GPS simulation dialog
                     }
-                    if ui.button("[vol-up] Audio Routing").clicked() {
+                    if ui.button("🔊 Audio Routing").clicked() {
                         // Open audio routing dialog
                     }
                 });
 
                 ui.menu_button("Agent", |ui| {
-                    ui.checkbox(&mut self.agent_mode, "[bot] Agent Mode");
+                    ui.checkbox(&mut self.agent_mode, "🤖 Agent Mode");
                     ui.separator();
-                    if ui.button("[target] Run Agent Task").clicked() {
+                    if ui.button("🎯 Run Agent Task").clicked() {
                         // Open agent task dialog
                     }
                 });
 
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if let Some(device) = &self.connected_device {
-                        ui.label(format!("[device] Connected: {device}"));
+                        ui.label(format!("📱 Connected: {device}"));
                     } else {
-                        ui.label("[err] No device connected");
+                        ui.label("❌ No device connected");
                     }
                 });
             });
@@ -336,17 +336,17 @@ impl eframe::App for KMobileDesktopApp {
             .resizable(true)
             .default_width(self.left_panel_width)
             .show(ctx, |ui| {
-                ui.heading("[hw-emu] Hardware Control");
+                ui.heading("🎛️ Hardware Control");
 
-                ui.collapsing("[device] Device Connection", |ui| {
+                ui.collapsing("📱 Device Connection", |ui| {
                     self.device_panel.show(ui);
                 });
 
-                ui.collapsing("[tools] Hardware Emulation", |ui| {
+                ui.collapsing("🔧 Hardware Emulation", |ui| {
                     self.hardware_panel.show(ui);
                 });
 
-                ui.collapsing("[audio] Audio Processing", |ui| {
+                ui.collapsing("🎵 Audio Processing", |ui| {
                     self.audio_panel.show(ui);
                 });
             });
@@ -356,20 +356,20 @@ impl eframe::App for KMobileDesktopApp {
             .resizable(true)
             .default_width(self.right_panel_width)
             .show(ctx, |ui| {
-                ui.heading("[bot] AI Control");
+                ui.heading("🤖 AI Control");
 
-                ui.collapsing("[vision] Computer Vision", |ui| {
+                ui.collapsing("👁️ Computer Vision", |ui| {
                     self.vision_panel.show(ui);
                 });
 
-                ui.collapsing("[ai] Agent Interface", |ui| {
+                ui.collapsing("🧠 Agent Interface", |ui| {
                     self.agent_panel.show(ui);
                 });
             });
 
         // Central panel - Device screen mirroring
         egui::CentralPanel::default().show(ctx, |ui| {
-            ui.heading("[device] Device Screen");
+            ui.heading("📱 Device Screen");
 
             if let Some(texture) = &self.current_screen {
                 let available_size = ui.available_size();
@@ -397,7 +397,7 @@ impl eframe::App for KMobileDesktopApp {
                         let screen_y = (relative_pos.y / display_size.y * 1920.0) as i32;
 
                         info!(
-                            "[tap] User tapped at screen coordinates: ({}, {})",
+                            "👆 User tapped at screen coordinates: ({}, {})",
                             screen_x, screen_y
                         );
                         // TODO: Send tap command to device
@@ -405,8 +405,8 @@ impl eframe::App for KMobileDesktopApp {
                 }
             } else {
                 ui.centered_and_justified(|ui| {
-                    ui.label("[device] Connect a device to see its screen");
-                    ui.label("[plug] Use the left panel to connect to a device");
+                    ui.label("📱 Connect a device to see its screen");
+                    ui.label("🔌 Use the left panel to connect to a device");
                 });
             }
         });
@@ -415,25 +415,25 @@ impl eframe::App for KMobileDesktopApp {
         egui::TopBottomPanel::bottom("status_bar").show(ctx, |ui| {
             ui.horizontal(|ui| {
                 if self.emulation_active {
-                    ui.label("[green] Hardware Emulation: Active");
+                    ui.label("🟢 Hardware Emulation: Active");
                 } else {
-                    ui.label("[red] Hardware Emulation: Inactive");
+                    ui.label("🔴 Hardware Emulation: Inactive");
                 }
 
                 ui.separator();
 
                 if self.is_recording_audio {
-                    ui.label("[mic] Audio: Recording");
+                    ui.label("🎙️ Audio: Recording");
                 } else {
-                    ui.label("[mic] Audio: Idle");
+                    ui.label("🎙️ Audio: Idle");
                 }
 
                 ui.separator();
 
                 if self.agent_mode {
-                    ui.label("[bot] Agent Mode: Enabled");
+                    ui.label("🤖 Agent Mode: Enabled");
                 } else {
-                    ui.label("[bot] Agent Mode: Disabled");
+                    ui.label("🤖 Agent Mode: Disabled");
                 }
 
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {

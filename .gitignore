@@ -24,33 +24,15 @@ Cargo.lock
 *.swp
 *.swo
 *~
-*.iml
-.project
-.classpath
-.settings/
-.history/
-.ionide/
-.vs/
-*.suo
-*.user
-*.userosscache
-*.sln.docstates
-*.sublime-*
 
 # OS generated files
 Thumbs.db
-ehthumbs.db
-Desktop.ini
-.BIN/
 
 # KMobile specific
 kmobile.toml
 test-results/
 *.log
 temp/
-tmp/
-*.tmp
-*.temp
 .kmobile/
 
 # Node modules (for React Native projects)
@@ -86,105 +68,3 @@ flutter_*.png
 .env
 .env.local
 .env.*.local
-
-# --- Org standard additions ---
-dist/
-.astro/
-_stub/bin/
-_stub/obj/
-
-# Build / cache artifacts hardening
-*.o
-*.obj
-*.so
-*.dll
-*.dylib
-*.exe
-*.class
-*.jar
-*.war
-*.ear
-bin/
-obj/
-out/
-*.cache
-.cache/
-.eslintcache
-.parcel-cache/
-.webpack/
-.rollup.cache/
-.turbo/
-.next/
-.nuxt/
-*.tsbuildinfo
-*.pid
-*.seed
-*.pid.lock
-*.tgz
-*.tar.gz
-*.zip
-*.tar
-*.rar
-.pnp.*
-.yarn/cache/
-.yarn/unplugged/
-.yarn/build-state.yml
-.yarn/install-state.gz
-.pnpm-debug.log*
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
-
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.eggs/
-*.egg
-*.manifest
-*.spec
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.nox/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage.*
-.hypothesis/
-.scrapy
-docs/_build/
-
-# Java / Gradle
-gradle/
-*.gradle
-
-# Misc lock / state files
-*.lock
-!Cargo.lock
-!yarn.lock
-!package-lock.json
-!pnpm-lock.yaml
-
-# === Additional hardening ===
-*.bak
-*.orig
-*.rej
-*.profraw
-.envrc
-.direnv/
-.cargo/config.toml.local
-vendor/
-*.code-workspace
-*.lcov
-.nyc_output/
-htmlcov/
-Gemfile.lock
-composer.lock
-poetry.lock
-secrets/
-credentials/
-*.pem
-*.key
-*.crt

@@ -416,7 +416,7 @@ impl XcodeIntegration {
         hardware_emulator: Arc<RwLock<HardwareEmulator>>,
         config: XcodeConfig,
     ) -> Result<Self> {
-        info!("[xcode] Initializing Xcode Integration System");
+        info!("🍎 Initializing Xcode Integration System");
 
         // Detect Xcode installation
         let xcode_path = Self::detect_xcode_path()?;
@@ -424,10 +424,10 @@ impl XcodeIntegration {
         let xcodebuild_path = Self::detect_xcodebuild_path()?;
         let ios_deploy_path = Self::detect_ios_deploy_path();
 
-        info!("[search] Xcode detected at: {:?}", xcode_path);
-        info!("[search] simctl found: {:?}", simctl_path.is_some());
-        info!("[search] xcodebuild found: {:?}", xcodebuild_path.is_some());
-        info!("[search] ios-deploy found: {:?}", ios_deploy_path.is_some());
+        info!("🔍 Xcode detected at: {:?}", xcode_path);
+        info!("🔍 simctl found: {:?}", simctl_path.is_some());
+        info!("🔍 xcodebuild found: {:?}", xcodebuild_path.is_some());
+        info!("🔍 ios-deploy found: {:?}", ios_deploy_path.is_some());
 
         let mut integration = Self {
             xcode_path,
@@ -448,7 +448,7 @@ impl XcodeIntegration {
         // Initialize components
         integration.initialize_components().await?;
 
-        info!("[ok] Xcode Integration System initialized successfully");
+        info!("✅ Xcode Integration System initialized successfully");
         Ok(integration)
     }
 
@@ -476,7 +476,7 @@ impl XcodeIntegration {
 
     /// List all available iOS simulators
     pub async fn list_simulators(&self) -> Result<Vec<SimulatorInfo>> {
-        info!("[device] Listing available iOS simulators");
+        info!("📱 Listing available iOS simulators");
 
         let output = Command::new("xcrun")
             .args(["simctl", "list", "devices", "--json"])
@@ -522,18 +522,18 @@ impl XcodeIntegration {
             }
         }
 
-        info!("[device] Found {} simulators", simulators.len());
+        info!("📱 Found {} simulators", simulators.len());
         Ok(simulators)
     }
 
     /// Boot a specific iOS simulator
     pub async fn boot_simulator(&mut self, udid: &str) -> Result<()> {
-        info!("[launch] Booting iOS simulator: {}", udid);
+        info!("🚀 Booting iOS simulator: {}", udid);
 
         // Check if already booted
         if let Some(simulator) = self.simulator_manager.available_simulators.get(udid) {
             if matches!(simulator.state, SimulatorState::Booted) {
-                info!("[ok] Simulator {} already booted", udid);
+                info!("✅ Simulator {} already booted", udid);
                 return Ok(());
             }
         }
@@ -561,13 +561,13 @@ impl XcodeIntegration {
         let mut hardware_emulator = self.hardware_emulator.write().await;
         hardware_emulator.attach_to_device(udid).await?;
 
-        info!("[ok] Simulator {} booted successfully", udid);
+        info!("✅ Simulator {} booted successfully", udid);
         Ok(())
     }
 
     /// Shutdown a specific iOS simulator
     pub async fn shutdown_simulator(&mut self, udid: &str) -> Result<()> {
-        info!("[stop] Shutting down iOS simulator: {}", udid);
+        info!("🛑 Shutting down iOS simulator: {}", udid);
 
         let output = Command::new("xcrun")
             .args(["simctl", "shutdown", udid])
@@ -584,13 +584,13 @@ impl XcodeIntegration {
         // Remove from active simulators
         self.simulator_manager.active_simulators.remove(udid);
 
-        info!("[ok] Simulator {} shutdown successfully", udid);
+        info!("✅ Simulator {} shutdown successfully", udid);
         Ok(())
     }
 
     /// Install an app on a simulator
     pub async fn install_app_on_simulator(&mut self, udid: &str, app_path: &Path) -> Result<()> {
-        info!("[pkg] Installing app on simulator {}: {:?}", udid, app_path);
+        info!("📦 Installing app on simulator {}: {:?}", udid, app_path);
 
         let output = Command::new("xcrun")
             .args([
@@ -612,7 +612,7 @@ impl XcodeIntegration {
         // Update app list
         self.refresh_simulator_apps(udid).await?;
 
-        info!("[ok] App installed successfully on simulator {}", udid);
+        info!("✅ App installed successfully on simulator {}", udid);
         Ok(())
     }
 
@@ -622,7 +622,7 @@ impl XcodeIntegration {
         udid: &str,
         bundle_id: &str,
     ) -> Result<()> {
-        info!("[delete] Uninstalling app {} from simulator {}", bundle_id, udid);
+        info!("🗑️ Uninstalling app {} from simulator {}", bundle_id, udid);
 
         let output = Command::new("xcrun")
             .args(["simctl", "uninstall", udid, bundle_id])
@@ -640,13 +640,13 @@ impl XcodeIntegration {
         // Update app list
         self.refresh_simulator_apps(udid).await?;
 
-        info!("[ok] App {} uninstalled from simulator {}", bundle_id, udid);
+        info!("✅ App {} uninstalled from simulator {}", bundle_id, udid);
         Ok(())
     }
 
     /// Reset simulator data
     pub async fn reset_simulator(&mut self, udid: &str) -> Result<()> {
-        info!("[loop] Resetting simulator data: {}", udid);
+        info!("🔄 Resetting simulator data: {}", udid);
 
         // Shutdown first if running
         if let Some(simulator) = self.simulator_manager.available_simulators.get(udid) {
@@ -667,7 +667,7 @@ impl XcodeIntegration {
             ));
         }
 
-        info!("[ok] Simulator {} reset successfully", udid);
+        info!("✅ Simulator {} reset successfully", udid);
         Ok(())
     }
 
@@ -677,7 +677,7 @@ impl XcodeIntegration {
 
     /// Detect connected iOS devices
     pub async fn detect_connected_devices(&mut self) -> Result<Vec<PhysicalDevice>> {
-        info!("[search] Detecting connected iOS devices");
+        info!("🔍 Detecting connected iOS devices");
 
         let output = Command::new("xcrun")
             .args(["xctrace", "list", "devices"])
@@ -699,13 +699,13 @@ impl XcodeIntegration {
             }
         }
 
-        info!("[device] Found {} connected devices", devices.len());
+        info!("📱 Found {} connected devices", devices.len());
         Ok(devices)
     }
 
     /// Install an app on a physical device
     pub async fn install_app_on_device(&mut self, udid: &str, app_path: &Path) -> Result<()> {
-        info!("[pkg] Installing app on device {}: {:?}", udid, app_path);
+        info!("📦 Installing app on device {}: {:?}", udid, app_path);
 
         if let Some(ios_deploy_path) = &self.ios_deploy_path {
             let output = Command::new(ios_deploy_path)
@@ -730,7 +730,7 @@ impl XcodeIntegration {
             ));
         }
 
-        info!("[ok] App installed successfully on device {}", udid);
+        info!("✅ App installed successfully on device {}", udid);
         Ok(())
     }
 
@@ -740,7 +740,7 @@ impl XcodeIntegration {
         udid: &str,
         duration_seconds: u64,
     ) -> Result<Vec<DeviceLog>> {
-        info!("[note] Capturing device logs for {} seconds", duration_seconds);
+        info!("📝 Capturing device logs for {} seconds", duration_seconds);
 
         let output = Command::new("xcrun")
             .args([
@@ -763,13 +763,13 @@ impl XcodeIntegration {
 
         let logs = self.parse_device_logs(&String::from_utf8_lossy(&output.stdout));
 
-        info!("[note] Captured {} log entries", logs.len());
+        info!("📝 Captured {} log entries", logs.len());
         Ok(logs)
     }
 
     /// Take screenshot of device
     pub async fn take_device_screenshot(&self, udid: &str, output_path: &Path) -> Result<()> {
-        info!("[photo] Taking screenshot of device {}", udid);
+        info!("📸 Taking screenshot of device {}", udid);
 
         let output = Command::new("xcrun")
             .args([
@@ -788,13 +788,13 @@ impl XcodeIntegration {
             ));
         }
 
-        info!("[ok] Screenshot saved to {:?}", output_path);
+        info!("✅ Screenshot saved to {:?}", output_path);
         Ok(())
     }
 
     /// Start screen recording
     pub async fn start_screen_recording(&mut self, udid: &str, output_path: &Path) -> Result<()> {
-        info!("[action] Starting screen recording for device {}", udid);
+        info!("🎬 Starting screen recording for device {}", udid);
 
         let _output = Command::new("xcrun")
             .args([
@@ -815,7 +815,7 @@ impl XcodeIntegration {
             });
         }
 
-        info!("[ok] Screen recording started for device {}", udid);
+        info!("✅ Screen recording started for device {}", udid);
         Ok(())
     }
 
@@ -831,7 +831,7 @@ impl XcodeIntegration {
         destination: &str,
         configuration: BuildConfiguration,
     ) -> Result<BuildResult> {
-        info!("[build] Building and running Xcode project: {:?}", project_path);
+        info!("🔨 Building and running Xcode project: {:?}", project_path);
 
         let config_str = match configuration {
             BuildConfiguration::Debug => "Debug",
@@ -871,9 +871,9 @@ impl XcodeIntegration {
         };
 
         if success {
-            info!("[ok] Build completed successfully in {:?}", duration);
+            info!("✅ Build completed successfully in {:?}", duration);
         } else {
-            error!("[err] Build failed after {:?}", duration);
+            error!("❌ Build failed after {:?}", duration);
         }
 
         Ok(result)
@@ -887,7 +887,7 @@ impl XcodeIntegration {
         destination: &str,
         test_plan: Option<&str>,
     ) -> Result<TestResult> {
-        info!("[test] Running tests for scheme: {}", scheme);
+        info!("🧪 Running tests for scheme: {}", scheme);
 
         let mut args = vec!["-scheme", scheme, "-destination", destination, "test"];
 
@@ -918,9 +918,9 @@ impl XcodeIntegration {
         };
 
         if success {
-            info!("[ok] Tests completed successfully in {:?}", duration);
+            info!("✅ Tests completed successfully in {:?}", duration);
         } else {
-            error!("[err] Tests failed after {:?}", duration);
+            error!("❌ Tests failed after {:?}", duration);
         }
 
         Ok(result)
@@ -935,7 +935,7 @@ impl XcodeIntegration {
         export_path: &Path,
         _export_method: &str,
     ) -> Result<PathBuf> {
-        info!("[pkg] Archiving and exporting app");
+        info!("📦 Archiving and exporting app");
 
         // Archive
         let archive_output = Command::new("xcodebuild")
@@ -976,7 +976,7 @@ impl XcodeIntegration {
             ));
         }
 
-        info!("[ok] App archived and exported successfully");
+        info!("✅ App archived and exported successfully");
         Ok(export_path.to_path_buf())
     }
 
@@ -992,7 +992,7 @@ impl XcodeIntegration {
         longitude: f64,
     ) -> Result<()> {
         info!(
-            "[gps] Simulating location on device {}: {}, {}",
+            "📍 Simulating location on device {}: {}, {}",
             udid, latitude, longitude
         );
 
@@ -1026,14 +1026,14 @@ impl XcodeIntegration {
             .simulate_sensor_input(udid, "gps", location_data)
             .await?;
 
-        info!("[ok] Location simulated successfully");
+        info!("✅ Location simulated successfully");
         Ok(())
     }
 
     /// Toggle hardware keyboard
     pub async fn toggle_hardware_keyboard(&mut self, udid: &str, enabled: bool) -> Result<()> {
         info!(
-            "[type] {} hardware keyboard for device {}",
+            "⌨️ {} hardware keyboard for device {}",
             if enabled { "Enabling" } else { "Disabling" },
             udid
         );
@@ -1057,7 +1057,7 @@ impl XcodeIntegration {
 
         self.hardware_simulator.hardware_keyboard_enabled = enabled;
         info!(
-            "[ok] Hardware keyboard {} successfully",
+            "✅ Hardware keyboard {} successfully",
             if enabled { "enabled" } else { "disabled" }
         );
         Ok(())
@@ -1069,7 +1069,7 @@ impl XcodeIntegration {
         udid: &str,
         settings: AccessibilitySettings,
     ) -> Result<()> {
-        info!("[a11y] Configuring accessibility settings for device {}", udid);
+        info!("♿ Configuring accessibility settings for device {}", udid);
 
         // VoiceOver
         if settings.voice_over_enabled {
@@ -1088,7 +1088,7 @@ impl XcodeIntegration {
         // Update local settings
         self.hardware_simulator.accessibility_settings = settings;
 
-        info!("[ok] Accessibility settings configured successfully");
+        info!("✅ Accessibility settings configured successfully");
         Ok(())
     }
 
@@ -1098,7 +1098,7 @@ impl XcodeIntegration {
         udid: &str,
         notification: PushNotification,
     ) -> Result<()> {
-        info!("[device] Simulating push notification for device {}", udid);
+        info!("📱 Simulating push notification for device {}", udid);
 
         // Create temporary payload file
         let temp_file =
@@ -1128,7 +1128,7 @@ impl XcodeIntegration {
             ));
         }
 
-        info!("[ok] Push notification simulated successfully");
+        info!("✅ Push notification simulated successfully");
         Ok(())
     }
 
@@ -1138,7 +1138,7 @@ impl XcodeIntegration {
 
     /// Upload to TestFlight
     pub async fn upload_to_testflight(&mut self, ipa_path: &Path) -> Result<()> {
-        info!("[launch] Uploading to TestFlight: {:?}", ipa_path);
+        info!("🚀 Uploading to TestFlight: {:?}", ipa_path);
 
         let testflight_manager = &self.testflight_manager;
 
@@ -1169,7 +1169,7 @@ impl XcodeIntegration {
                 ));
             }
 
-            info!("[ok] Successfully uploaded to TestFlight");
+            info!("✅ Successfully uploaded to TestFlight");
         } else {
             return Err(anyhow::anyhow!("TestFlight credentials not configured"));
         }
@@ -1179,7 +1179,7 @@ impl XcodeIntegration {
 
     /// Manage provisioning profiles
     pub async fn install_provisioning_profile(&mut self, profile_path: &Path) -> Result<()> {
-        info!("[doc] Installing provisioning profile: {:?}", profile_path);
+        info!("📄 Installing provisioning profile: {:?}", profile_path);
 
         let output = Command::new("security")
             .args(["cms", "-D", "-i", profile_path.to_string_lossy().as_ref()])
@@ -1211,7 +1211,7 @@ impl XcodeIntegration {
             .profiles
             .insert(profile.uuid.clone(), profile);
 
-        info!("[ok] Provisioning profile installed successfully");
+        info!("✅ Provisioning profile installed successfully");
         Ok(())
     }
 
@@ -1222,7 +1222,7 @@ impl XcodeIntegration {
         identity: &str,
         provisioning_profile: &str,
     ) -> Result<()> {
-        info!("[sign] Signing app: {:?}", app_path);
+        info!("✍️ Signing app: {:?}", app_path);
 
         let output = Command::new("codesign")
             .args([
@@ -1244,7 +1244,7 @@ impl XcodeIntegration {
             ));
         }
 
-        info!("[ok] App signed successfully");
+        info!("✅ App signed successfully");
         Ok(())
     }
 
@@ -1356,7 +1356,7 @@ impl XcodeIntegration {
     }
 
     async fn start_device_monitoring(&mut self) -> Result<()> {
-        info!("[vision] Starting device monitoring");
+        info!("👁️ Starting device monitoring");
 
         // This would start background tasks to monitor device connections
         // and log events
@@ -1574,7 +1574,7 @@ impl XcodeIntegration {
 
     /// Execute complex workflow
     pub async fn execute_workflow(&mut self, workflow: XcodeWorkflow) -> Result<WorkflowResult> {
-        info!("[loop] Executing Xcode workflow: {:?}", workflow.name);
+        info!("🔄 Executing Xcode workflow: {:?}", workflow.name);
 
         let mut results = Vec::new();
 

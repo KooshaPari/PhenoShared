@@ -28,7 +28,7 @@ jobs:
             rust: beta
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v4
 
     - name: Install system dependencies (Ubuntu)
       if: matrix.os == 'ubuntu-latest'
@@ -51,16 +51,6 @@ jobs:
           libxft-dev \
           pkg-config
 
-    - name: Install system dependencies (Windows)
-      if: matrix.os == 'windows-latest'
-      run: |
-        # cargo-llvm-cov on Windows needs the MSVC C++ build tools and the
-        # Windows SDK. They ship with windows-latest images by default, but we
-        # also need `pkg-config`/`libclang` for crates that link C deps (alsa,
-        # etc.) — pre-install the chocolatey-managed ones.
-        choco install -y pkgconfiglite llvm 2>&1 || true
-        echo "C:\\Program Files\\LLVM\\bin" >> "$GITHUB_PATH"
-
     - name: Install Rust toolchain
       uses: dtolnay/rust-toolchain@master
       with:
@@ -68,7 +58,7 @@ jobs:
         components: rustfmt, clippy
 
     - name: Cache dependencies
-      uses: actions/cache@v6
+      uses: actions/cache@v4
       with:
         path: |
           ~/.cargo/registry
@@ -76,11 +66,11 @@ jobs:
           target
         key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
 
-    - name: Run tests (workspace, all features)
-      run: cargo test --workspace --all-features --verbose
+    - name: Run tests
+      run: cargo test --verbose
 
-    - name: Run clippy (workspace, all features, all targets)
-      run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+    - name: Run clippy
+      run: cargo clippy -- -D warnings
 
     - name: Check formatting
       run: cargo fmt -- --check
@@ -105,7 +95,7 @@ jobs:
             name: kmobile-macos-aarch64
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v4
 
     - name: Install system dependencies (Ubuntu)
       if: matrix.os == 'ubuntu-latest'
@@ -128,18 +118,13 @@ jobs:
           libxft-dev \
           pkg-config
 
-    - name: Install system dependencies (Windows)
-      if: matrix.os == 'windows-latest'
-      run: |
-        choco install -y pkgconfiglite 2>&1 || true
-
     - name: Install Rust toolchain
       uses: dtolnay/rust-toolchain@stable
       with:
         targets: ${{ matrix.target }}
 
     - name: Cache dependencies
-      uses: actions/cache@v6
+      uses: actions/cache@v4
       with:
         path: |
           ~/.cargo/registry
@@ -147,11 +132,8 @@ jobs:
           target
         key: ${{ runner.os }}-${{ matrix.target }}-cargo-${{ hashFiles('**/Cargo.lock') }}
 
-    - name: Build binary (all features)
-      # `--all-features` is required so the cross-platform desktop/audio/tui
-      # feature combos get compiled; missing system libs surface here as
-      # pkg-config failures instead of being hidden by default features.
-      run: cargo build --release --target ${{ matrix.target }} --all-features
+    - name: Build binary
+      run: cargo build --release --target ${{ matrix.target }}
 
     - name: Rename binary
       shell: bash
@@ -173,7 +155,7 @@ jobs:
         fi
 
     - name: Upload binary
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@v4
       with:
         name: ${{ matrix.name }}
         path: ${{ matrix.name }}
@@ -181,40 +163,24 @@ jobs:
   security-audit:
     name: Security Audit
     runs-on: ubuntu-latest
-    # Allow the audit/deny job to keep going even when transient advisory
-    # database issues or new unmaintained-deps warnings appear; they are
-    # surfaced in the GitHub UI but don't block the pipeline.
-    continue-on-error: true
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v4
     - uses: dtolnay/rust-toolchain@stable
     - name: Install cargo-audit
-      uses: taiki-e/install-action@v2
-      with:
-        tool: cargo-audit
+      run: cargo install cargo-audit
     - name: Run security audit
-      # `cargo audit` exits non-zero on unmaintained / notice advisories even
-      # when the project itself is unaffected. Treat those as warnings.
-      run: cargo audit --deny warnings || true
+      run: cargo audit
     - name: Install cargo-deny
-      uses: taiki-e/install-action@v2
-      with:
-        tool: cargo-deny
-    - name: Run cargo-deny (licenses + bans — blocking)
-      # deny.toml encodes `multiple-versions = "warn"` and `unknown-registry =
-      # "warn"` so only license violations and banned crates fail the gate.
-      # Advisories are checked separately by cargo-audit above and kept
-      # non-blocking because the advisory DB requires network access.
-      run: cargo deny check licenses bans
-    - name: Run cargo-deny (advisories — informational)
-      run: cargo deny check advisories || true
+      run: cargo install cargo-deny
+    - name: Run cargo-deny
+      run: cargo deny check
 
   coverage:
     name: Code Coverage
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
-
+    - uses: actions/checkout@v4
+    
     - name: Install system dependencies
       run: |
         sudo apt-get update
@@ -234,32 +200,18 @@ jobs:
           libfreetype6-dev \
           libxft-dev \
           pkg-config
-
-    # `llvm-tools-preview` was deprecated in Rust 1.80; the canonical
-    # component on current nightly is `llvm-tools`. We pin nightly to a
-    # specific date so random upstream breakage doesn't blow up the build.
-    - name: Install nightly + llvm-tools
-      uses: dtolnay/rust-toolchain@nightly
+    
+    - uses: dtolnay/rust-toolchain@nightly
       with:
-        toolchain: nightly-2025-09-01
-        components: llvm-tools
-
+        components: llvm-tools-preview
     - name: Install cargo-llvm-cov
-      uses: taiki-e/install-action@v2
-      with:
-        tool: cargo-llvm-cov
-
+      run: cargo install cargo-llvm-cov
     - name: Generate coverage
       run: cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
-
-    - name: Coverage gate (fail below 40%)
-      # Ratchet re-enabled (2026-06-30): 80% was removed when test coverage was
-      # thin; starting at 40% as a realistic floor for the current workspace.
-      # Raise incrementally as coverage improves (update --fail-under here).
-      run: cargo llvm-cov --all-features --workspace --summary-only --fail-under-lines 40
-
+    - name: Coverage gate (80% threshold)
+      run: cargo llvm-cov --all-features --workspace --fail-under-lines 80
     - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v7
+      uses: codecov/codecov-action@v6
       with:
         files: lcov.info
         fail_ci_if_error: false
@@ -267,17 +219,21 @@ jobs:
   integration-test:
     name: Integration Tests
     runs-on: macos-latest  # macOS for iOS simulator access
-    continue-on-error: true  # simulator/simctl are flaky in CI; don't block PRs
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v4
     - uses: dtolnay/rust-toolchain@stable
 
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v2
+      with:
+        api-level: 34
+        
     - name: Setup iOS Simulator
       run: |
         xcrun simctl list devices
-
+        
     - name: Cache dependencies
-      uses: actions/cache@v6
+      uses: actions/cache@v4
       with:
         path: |
           ~/.cargo/registry
@@ -285,12 +241,8 @@ jobs:
           target
         key: ${{ runner.os }}-integration-cargo-${{ hashFiles('**/Cargo.lock') }}
 
-    # The `desktop` feature pulls in cpal/rodio/winit/gilrs/eframe, which
-    # link C deps that the macOS-latest image does not always have wired up
-    # for cross-arch builds. For integration we only need the CLI/API/MCP
-    # surfaces, so we build with a minimal feature set.
-    - name: Build KMobile (minimal features)
-      run: cargo build --release --no-default-features --features cli,api,mcp
+    - name: Build KMobile
+      run: cargo build --release
 
     - name: Run integration tests
       run: |
@@ -306,16 +258,16 @@ jobs:
     permissions:
       contents: write
     steps:
-    - uses: actions/checkout@v7
-
+    - uses: actions/checkout@v4
+    
     - name: Download all artifacts
-      uses: actions/download-artifact@v8
-
+      uses: actions/download-artifact@v4
+      
     - name: List downloaded files (debug)
       run: find . -type f -name "kmobile*" -ls
-
+      
     - name: Create Release
-      uses: softprops/action-gh-release@v3
+      uses: softprops/action-gh-release@v1
       with:
         files: |
           kmobile-linux-x86_64/*
@@ -326,4 +278,4 @@ jobs:
         prerelease: false
         generate_release_notes: true
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}<!-- ci-refresh: 2026-06-10T07:21:42Z -->

@@ -39,7 +39,6 @@ pub enum SimulatorStatus {
     ShuttingDown,
 }
 
-#[derive(Debug, Clone)]
 pub struct SimulatorManager {
     config: Config,
     android_emulators: Vec<Simulator>,

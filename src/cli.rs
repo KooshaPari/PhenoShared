@@ -35,7 +35,7 @@ impl KMobileCli {
     pub async fn init_project(&self, name: &str, template: Option<&str>) -> Result<()> {
         info!("Initializing project: {}", name);
         self.project_manager.init_project(name, template).await?;
-        println!("{} Project '{name}' initialized successfully", crate::utils::sym("[ok]", "[ok]"));
+        println!("✅ Project '{name}' initialized successfully");
         Ok(())
     }
 
@@ -43,30 +43,30 @@ impl KMobileCli {
         match command {
             DeviceCommands::List => {
                 let devices = self.device_manager.list_devices().await?;
-                println!("{} Connected Devices:", crate::utils::sym("[device]", "[device]"));
+                println!("📱 Connected Devices:");
                 for device in devices {
                     println!("  {} - {} ({})", device.id, device.name, device.platform);
                 }
             }
             DeviceCommands::Connect { id } => {
                 self.device_manager.connect_device(&id).await?;
-                println!("{} Connected to device: {id}", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Connected to device: {id}");
             }
             DeviceCommands::Install { id, app } => {
                 self.device_manager.install_app(&id, &app).await?;
-                println!("{} Installed app on device: {id}", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Installed app on device: {id}");
             }
             DeviceCommands::Deploy { id, project } => {
                 self.device_manager
                     .deploy_project(&id, project.as_deref())
                     .await?;
-                println!("{} Deployed project to device: {id}", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Deployed project to device: {id}");
             }
             DeviceCommands::Test { id, suite } => {
                 self.test_runner
                     .run_device_tests(&id, suite.as_deref())
                     .await?;
-                println!("{} Tests completed on device: {id}", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Tests completed on device: {id}");
             }
         }
         Ok(())
@@ -76,26 +76,26 @@ impl KMobileCli {
         match command {
             SimulatorCommands::List => {
                 let simulators = self.simulator_manager.list_simulators().await?;
-                println!("{} Available Simulators:", crate::utils::sym("[tools]", "[tools]"));
+                println!("🔧 Available Simulators:");
                 for sim in simulators {
                     println!("  {} - {} ({})", sim.id, sim.name, sim.platform);
                 }
             }
             SimulatorCommands::Start { id } => {
                 self.simulator_manager.start_simulator(&id).await?;
-                println!("{} Started simulator: {id}", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Started simulator: {id}");
             }
             SimulatorCommands::Stop { id } => {
                 self.simulator_manager.stop_simulator(&id).await?;
-                println!("{} Stopped simulator: {id}", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Stopped simulator: {id}");
             }
             SimulatorCommands::Reset { id } => {
                 self.simulator_manager.reset_simulator(&id).await?;
-                println!("{} Reset simulator: {id}", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Reset simulator: {id}");
             }
             SimulatorCommands::Install { id, app } => {
                 self.simulator_manager.install_app(&id, &app).await?;
-                println!("{} Installed app on simulator: {id}", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Installed app on simulator: {id}");
             }
         }
         Ok(())
@@ -107,15 +107,15 @@ impl KMobileCli {
                 self.project_manager
                     .build_project(target.as_deref())
                     .await?;
-                println!("{} Project built successfully", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Project built successfully");
             }
             ProjectCommands::Clean => {
                 self.project_manager.clean_project().await?;
-                println!("{} Project cleaned", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Project cleaned");
             }
             ProjectCommands::Status => {
                 let status = self.project_manager.get_project_status().await?;
-                println!("{} Project Status: {status}", crate::utils::sym("[status]", "[status]"));
+                println!("📊 Project Status: {status}");
             }
         }
         Ok(())
@@ -127,15 +127,15 @@ impl KMobileCli {
                 self.test_runner
                     .run_tests(suite.as_deref(), device.as_deref())
                     .await?;
-                println!("{} Tests completed", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Tests completed");
             }
             TestCommands::Record { output } => {
                 self.test_runner.record_test(&output).await?;
-                println!("{} Test recorded to: {output}", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Test recorded to: {output}");
             }
             TestCommands::Replay { file } => {
                 self.test_runner.replay_test(&file).await?;
-                println!("{} Test replayed from: {file}", crate::utils::sym("[ok]", "[ok]"));
+                println!("✅ Test replayed from: {file}");
             }
         }
         Ok(())

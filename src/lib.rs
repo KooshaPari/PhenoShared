@@ -34,14 +34,6 @@ pub use config::Config;
 pub use error::{KMobileError, Result};
 pub use mcp::{McpRequest, McpResponse, McpServer};
 
-// Re-export manager / runner types so the `kmobile-mcp` adapter (and any
-// other consumer outside the workspace) can name them as `kmobile::Foo`
-// rather than reaching into the legacy `*_basic` modules directly.
-pub use device_basic::DeviceManager;
-pub use project::ProjectManager;
-pub use simulator_basic::SimulatorManager;
-pub use testing::TestRunner;
-
 // Re-export advanced modules as primary device/hardware interfaces
 pub use device_bridge as device;
 pub use hardware_emulator as simulator;

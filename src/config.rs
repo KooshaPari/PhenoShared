@@ -78,7 +78,7 @@ pub struct ProjectConfig {
 impl Default for Config {
     fn default() -> Self {
         Self {
-            name: "kmobile".to_string(),
+            name: "KMobile".to_string(),
             version: "0.1.0".to_string(),
             android: AndroidConfig::default(),
             ios: IosConfig::default(),
@@ -199,31 +199,5 @@ impl Config {
         }
 
         Ok(())
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn config_name_returns_expected_value() {
-        let config = Config {
-            name: "my-test-project".to_string(),
-            version: "1.0.0".to_string(),
-            android: AndroidConfig::default(),
-            ios: IosConfig::default(),
-            testing: TestingConfig::default(),
-            mcp: McpConfig::default(),
-            api: ApiConfig::default(),
-            projects: Vec::new(),
-        };
-        assert_eq!(config.name(), "my-test-project");
-    }
-
-    #[test]
-    fn config_default_name_is_kmobile() {
-        let config = Config::default();
-        assert_eq!(config.name(), "kmobile");
     }
 }

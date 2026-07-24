@@ -89,7 +89,7 @@ pub struct AndroidProject {
 
 impl AndroidStudioIntegration {
     pub async fn new() -> Result<Self> {
-        info!("[bot] Initializing Android Studio Integration");
+        info!("🤖 Initializing Android Studio Integration");
 
         let config = AndroidStudioConfig::detect_installation()?;
         let mut integration = Self {
@@ -106,7 +106,7 @@ impl AndroidStudioIntegration {
         integration.refresh_device_list().await?;
         integration.refresh_emulator_list().await?;
 
-        info!("[ok] Android Studio Integration initialized successfully");
+        info!("✅ Android Studio Integration initialized successfully");
         Ok(integration)
     }
 
@@ -125,7 +125,7 @@ impl AndroidStudioIntegration {
 
     /// List all available Android Virtual Devices
     pub async fn list_avds(&self) -> Result<Vec<AvdInfo>> {
-        debug!("[device] Listing available Android Virtual Devices");
+        debug!("📱 Listing available Android Virtual Devices");
 
         let avdmanager = self
             .avdmanager_path
@@ -147,13 +147,13 @@ impl AndroidStudioIntegration {
         let stdout = String::from_utf8_lossy(&output.stdout);
         let avds = self.parse_avd_list(&stdout)?;
 
-        info!("[device] Found {} Android Virtual Devices", avds.len());
+        info!("📱 Found {} Android Virtual Devices", avds.len());
         Ok(avds)
     }
 
     /// Start an Android emulator
     pub async fn start_emulator(&mut self, avd_name: &str) -> Result<String> {
-        info!("[launch] Starting Android emulator: {}", avd_name);
+        info!("🚀 Starting Android emulator: {}", avd_name);
 
         let emulator_path = self
             .emulator_path
@@ -181,7 +181,7 @@ impl AndroidStudioIntegration {
         self.active_emulators.insert(device_id.clone(), instance);
 
         info!(
-            "[ok] Emulator started successfully: {} ({})",
+            "✅ Emulator started successfully: {} ({})",
             avd_name, device_id
         );
         Ok(device_id)
@@ -189,7 +189,7 @@ impl AndroidStudioIntegration {
 
     /// Stop an Android emulator
     pub async fn stop_emulator(&mut self, device_id: &str) -> Result<()> {
-        info!("[stop] Stopping Android emulator: {}", device_id);
+        info!("⏹️ Stopping Android emulator: {}", device_id);
 
         if let Some(adb) = &self.adb_path {
             let output = AsyncCommand::new(adb)
@@ -206,13 +206,13 @@ impl AndroidStudioIntegration {
         }
 
         self.active_emulators.remove(device_id);
-        info!("[ok] Emulator stopped: {}", device_id);
+        info!("✅ Emulator stopped: {}", device_id);
         Ok(())
     }
 
     /// Install APK on device
     pub async fn install_apk(&self, device_id: &str, apk_path: &Path) -> Result<()> {
-        info!("[pkg] Installing APK on device {}: {:?}", device_id, apk_path);
+        info!("📦 Installing APK on device {}: {:?}", device_id, apk_path);
 
         let adb = self
             .adb_path
@@ -232,14 +232,14 @@ impl AndroidStudioIntegration {
             ));
         }
 
-        info!("[ok] APK installed successfully on {}", device_id);
+        info!("✅ APK installed successfully on {}", device_id);
         Ok(())
     }
 
     /// Uninstall package from device
     pub async fn uninstall_package(&self, device_id: &str, package_name: &str) -> Result<()> {
         info!(
-            "[delete] Uninstalling package {} from device {}",
+            "🗑️ Uninstalling package {} from device {}",
             package_name, device_id
         );
 
@@ -260,7 +260,7 @@ impl AndroidStudioIntegration {
             ));
         }
 
-        info!("[ok] Package uninstalled successfully from {}", device_id);
+        info!("✅ Package uninstalled successfully from {}", device_id);
         Ok(())
     }
 
@@ -271,7 +271,7 @@ impl AndroidStudioIntegration {
         variant: &str,
     ) -> Result<BuildResult> {
         info!(
-            "[build] Building Android project: {} ({})",
+            "🔨 Building Android project: {} ({})",
             project.package_name, variant
         );
 
@@ -304,9 +304,9 @@ impl AndroidStudioIntegration {
         };
 
         if success {
-            info!("[ok] Build completed successfully");
+            info!("✅ Build completed successfully");
         } else {
-            error!("[err] Build failed: {}", result.errors);
+            error!("❌ Build failed: {}", result.errors);
         }
 
         Ok(result)
@@ -320,7 +320,7 @@ impl AndroidStudioIntegration {
         longitude: f64,
     ) -> Result<()> {
         info!(
-            "[gps] Simulating GPS location on {}: {}, {}",
+            "📍 Simulating GPS location on {}: {}, {}",
             device_id, latitude, longitude
         );
 
@@ -343,13 +343,13 @@ impl AndroidStudioIntegration {
             ));
         }
 
-        info!("[ok] GPS location set successfully");
+        info!("✅ GPS location set successfully");
         Ok(())
     }
 
     /// Set battery level
     pub async fn set_battery_level(&self, device_id: &str, level: i32) -> Result<()> {
-        info!("[battery] Setting battery level on {}: {}%", device_id, level);
+        info!("🔋 Setting battery level on {}: {}%", device_id, level);
 
         let adb = self
             .adb_path
@@ -371,13 +371,13 @@ impl AndroidStudioIntegration {
             ));
         }
 
-        info!("[ok] Battery level set successfully");
+        info!("✅ Battery level set successfully");
         Ok(())
     }
 
     /// Take screenshot
     pub async fn take_screenshot(&self, device_id: &str, output_path: &Path) -> Result<()> {
-        info!("[photo] Taking screenshot from device {}", device_id);
+        info!("📸 Taking screenshot from device {}", device_id);
 
         let adb = self
             .adb_path
@@ -413,7 +413,7 @@ impl AndroidStudioIntegration {
             ));
         }
 
-        info!("[ok] Screenshot saved to {:?}", output_path);
+        info!("✅ Screenshot saved to {:?}", output_path);
         Ok(())
     }
 

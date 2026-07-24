@@ -78,7 +78,7 @@ pub struct ProjectConfig {
 impl Default for Config {
     fn default() -> Self {
         Self {
-            name: "kmobile".to_string(),
+            name: "KMobile".to_string(),
             version: "0.1.0".to_string(),
             android: AndroidConfig::default(),
             ios: IosConfig::default(),
@@ -148,6 +148,56 @@ impl Config {
     pub fn save(&self, path: &str) -> Result<()> {
         let content = toml::to_string_pretty(self)?;
         std::fs::write(path, content)?;
+        Ok(())
+    }
+
+    pub fn name(&self) -> &str {
+        &self.name
+    }
+
+    #[allow(dead_code)]
+    pub fn detect_android_sdk(&mut self) -> Result<()> {
+        // Try to detect Android SDK path
+        if let Ok(sdk_path) = std::env::var("ANDROID_SDK_ROOT") {
+            self.android.sdk_path = Some(PathBuf::from(sdk_path));
+        } else if let Ok(sdk_path) = std::env::var("ANDROID_HOME") {
+            self.android.sdk_path = Some(PathBuf::from(sdk_path));
+        }
+
+        // Try to detect ADB path
+        if let Some(sdk_path) = &self.android.sdk_path {
+            let adb_path = sdk_path.join("platform-tools").join("adb");
+            if adb_path.exists() {
+                self.android.adb_path = Some(adb_path);
+            }
+        }
+
+        Ok(())
+    }
+
+    #[allow(dead_code)]
+    pub fn detect_ios_tools(&mut self) -> Result<()> {
+        // Try to detect Xcode path
+        if let Ok(output) = std::process::Command::new("xcode-select")
+            .arg("-p")
+            .output()
+        {
+            if output.status.success() {
+                let path_str = String::from_utf8_lossy(&output.stdout);
+                let path = path_str.trim();
+                self.ios.xcode_path = Some(PathBuf::from(path));
+            }
+        }
+
+        // Try to detect simctl path
+        if let Ok(output) = std::process::Command::new("which").arg("simctl").output() {
+            if output.status.success() {
+                let path_str = String::from_utf8_lossy(&output.stdout);
+                let path = path_str.trim();
+                self.ios.simctl_path = Some(PathBuf::from(path));
+            }
+        }
+
         Ok(())
     }
 }

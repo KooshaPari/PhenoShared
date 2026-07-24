@@ -82,13 +82,13 @@ impl DevicePanel {
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui) {
-        ui.heading("[device] Device Connection");
+        ui.heading("📱 Device Connection");
 
         ui.horizontal(|ui| {
             ui.label("Search:");
             ui.text_edit_singleline(&mut self.device_search);
-            if ui.button("[search] Scan").clicked() {
-                info!("[search] Scanning for devices...");
+            if ui.button("🔍 Scan").clicked() {
+                info!("🔍 Scanning for devices...");
                 // TODO: Trigger device scan
             }
         });
@@ -111,7 +111,7 @@ impl DevicePanel {
                     } else {
                         for device_id in connected_devices {
                             ui.horizontal(|ui| {
-                                ui.label("[device]");
+                                ui.label("📱");
                                 ui.label(&device_id);
 
                                 if let Some(connection) = bridge.get_device_connection(&device_id) {
@@ -123,14 +123,14 @@ impl DevicePanel {
                                     ui.colored_label(
                                         status_color,
                                         if connection.is_connected() {
-                                            "*"
+                                            "●"
                                         } else {
-                                            "o"
+                                            "○"
                                         },
                                     );
                                 }
 
-                                if ui.button("[device]").clicked() {
+                                if ui.button("📱").clicked() {
                                     info!("Selected device: {}", device_id);
                                 }
                             });
@@ -146,16 +146,16 @@ impl DevicePanel {
         // Connection status
         ui.horizontal(|ui| {
             ui.label("Status:");
-            ui.colored_label(egui::Color32::GREEN, "[ok] Connected");
+            ui.colored_label(egui::Color32::GREEN, "✅ Connected");
         });
 
         // Quick actions
         ui.horizontal(|ui| {
-            if ui.button("[photo] Screenshot").clicked() {
-                info!("[photo] Taking screenshot");
+            if ui.button("📸 Screenshot").clicked() {
+                info!("📸 Taking screenshot");
             }
-            if ui.button("[loop] Refresh").clicked() {
-                info!("[loop] Refreshing device list");
+            if ui.button("🔄 Refresh").clicked() {
+                info!("🔄 Refreshing device list");
             }
         });
     }
@@ -181,10 +181,10 @@ impl HardwarePanel {
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui) {
-        ui.heading("[hw-emu] Hardware Emulation");
+        ui.heading("🎛️ Hardware Emulation");
 
         // GPS Controls
-        ui.collapsing("[gps] GPS / Location", |ui| {
+        ui.collapsing("📍 GPS / Location", |ui| {
             ui.horizontal(|ui| {
                 ui.label("Latitude:");
                 ui.add(
@@ -211,9 +211,9 @@ impl HardwarePanel {
             });
 
             ui.horizontal(|ui| {
-                if ui.button("[gps] Update Location").clicked() {
+                if ui.button("📍 Update Location").clicked() {
                     info!(
-                        "[gps] Updating GPS location: {}, {}",
+                        "📍 Updating GPS location: {}, {}",
                         self.gps_lat, self.gps_lon
                     );
                     // Send GPS update to hardware emulator
@@ -234,8 +234,8 @@ impl HardwarePanel {
                         });
                     }
                 }
-                if ui.button("[world] Random Walk").clicked() {
-                    info!("[walk] Starting GPS random walk simulation");
+                if ui.button("🌍 Random Walk").clicked() {
+                    info!("🚶 Starting GPS random walk simulation");
                     // Start random walk simulation using hardware emulator
                     let emulator_res = self.hardware_emulator.try_read();
                     if let Ok(_emulator) = emulator_res {
@@ -248,7 +248,7 @@ impl HardwarePanel {
         });
 
         // Motion Sensors
-        ui.collapsing("[device] Motion Sensors", |ui| {
+        ui.collapsing("📱 Motion Sensors", |ui| {
             ui.label("Accelerometer (m/s²):");
             ui.horizontal(|ui| {
                 ui.label("X:");
@@ -294,17 +294,17 @@ impl HardwarePanel {
             });
 
             ui.horizontal(|ui| {
-                if ui.button("[device] Shake Device").clicked() {
-                    info!("[device] Simulating device shake");
+                if ui.button("📱 Shake Device").clicked() {
+                    info!("📱 Simulating device shake");
                 }
-                if ui.button("[loop] Rotate Device").clicked() {
-                    info!("[loop] Simulating device rotation");
+                if ui.button("🔄 Rotate Device").clicked() {
+                    info!("🔄 Simulating device rotation");
                 }
             });
         });
 
         // Power & Network
-        ui.collapsing("[battery] Power & Network", |ui| {
+        ui.collapsing("🔋 Power & Network", |ui| {
             ui.horizontal(|ui| {
                 ui.label("Battery Level:");
                 ui.add(egui::Slider::new(&mut self.battery_level, 0.0..=100.0).suffix("%"));
@@ -321,8 +321,8 @@ impl HardwarePanel {
             });
 
             ui.horizontal(|ui| {
-                if ui.button("[battery] Update Battery").clicked() {
-                    info!("[battery] Setting battery level to {}%", self.battery_level);
+                if ui.button("🔋 Update Battery").clicked() {
+                    info!("🔋 Setting battery level to {}%", self.battery_level);
                     // Update battery level using hardware emulator
                     let res = self.hardware_emulator.try_write();
                     if let Ok(mut emulator) = res {
@@ -334,33 +334,33 @@ impl HardwarePanel {
                         });
                     }
                 }
-                if ui.button("[battery] Low Battery").clicked() {
+                if ui.button("🔋 Low Battery").clicked() {
                     self.battery_level = 5.0;
-                    info!("[battery] Simulating low battery");
+                    info!("🔋 Simulating low battery");
                 }
-                if ui.button("[offline] Offline Mode").clicked() {
-                    info!("[offline] Simulating offline mode");
+                if ui.button("📵 Offline Mode").clicked() {
+                    info!("📵 Simulating offline mode");
                 }
             });
         });
 
         // Environmental Sensors
-        ui.collapsing("[temp] Environment", |ui| {
+        ui.collapsing("🌡️ Environment", |ui| {
             ui.horizontal(|ui| {
-                if ui.button("[wake] Bright Light").clicked() {
-                    info!("[wake] Simulating bright environment");
+                if ui.button("☀️ Bright Light").clicked() {
+                    info!("☀️ Simulating bright environment");
                 }
-                if ui.button("[sleep] Dark").clicked() {
-                    info!("[sleep] Simulating dark environment");
+                if ui.button("🌙 Dark").clicked() {
+                    info!("🌙 Simulating dark environment");
                 }
             });
 
             ui.horizontal(|ui| {
-                if ui.button("[proximity] Proximity Near").clicked() {
-                    info!("[proximity] Simulating proximity sensor near");
+                if ui.button("👋 Proximity Near").clicked() {
+                    info!("👋 Simulating proximity sensor near");
                 }
-                if ui.button("[no] Proximity Far").clicked() {
-                    info!("[no] Simulating proximity sensor far");
+                if ui.button("🚫 Proximity Far").clicked() {
+                    info!("🚫 Simulating proximity sensor far");
                 }
             });
         });
@@ -382,10 +382,10 @@ impl AudioPanel {
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui) {
-        ui.heading("[audio] Audio Processing");
+        ui.heading("🎵 Audio Processing");
 
         // Text-to-Speech
-        ui.collapsing("[tts] Text-to-Speech (TTS)", |ui| {
+        ui.collapsing("🗣️ Text-to-Speech (TTS)", |ui| {
             ui.label("Text to speak:");
             ui.text_edit_multiline(&mut self.tts_text);
 
@@ -399,8 +399,8 @@ impl AudioPanel {
             });
 
             ui.horizontal(|ui| {
-                if ui.button("[tts] Speak").clicked() {
-                    info!("[tts] Speaking text: {}", self.tts_text);
+                if ui.button("🗣️ Speak").clicked() {
+                    info!("🗣️ Speaking text: {}", self.tts_text);
                     // Trigger TTS using audio processor
                     if let Ok(_processor) = self.audio_processor.try_write() {
                         let _text = self.tts_text.clone();
@@ -410,8 +410,8 @@ impl AudioPanel {
                         });
                     }
                 }
-                if ui.button("[stop] Stop").clicked() {
-                    info!("[stop] Stopping speech");
+                if ui.button("⏹️ Stop").clicked() {
+                    info!("⏹️ Stopping speech");
                     // Stop TTS using audio processor
                     if let Ok(_processor) = self.audio_processor.try_write() {
                         tokio::spawn(async move {
@@ -423,16 +423,16 @@ impl AudioPanel {
         });
 
         // Speech-to-Text
-        ui.collapsing("[listen] Speech-to-Text (STT)", |ui| {
+        ui.collapsing("👂 Speech-to-Text (STT)", |ui| {
             ui.checkbox(&mut self.stt_enabled, "Enable continuous listening");
 
             ui.horizontal(|ui| {
-                if ui.button("[mic] Start Recording").clicked() {
-                    info!("[mic] Starting audio recording");
+                if ui.button("🎙️ Start Recording").clicked() {
+                    info!("🎙️ Starting audio recording");
                     // TODO: Start recording
                 }
-                if ui.button("[stop] Stop Recording").clicked() {
-                    info!("[stop] Stopping audio recording");
+                if ui.button("⏹️ Stop Recording").clicked() {
+                    info!("⏹️ Stopping audio recording");
                     // TODO: Stop recording
                 }
             });
@@ -442,21 +442,21 @@ impl AudioPanel {
         });
 
         // Audio Routing
-        ui.collapsing("[loop] Audio Routing", |ui| {
-            ui.checkbox(&mut self.audio_loopback, "Enable TTS -> STT loopback");
+        ui.collapsing("🔄 Audio Routing", |ui| {
+            ui.checkbox(&mut self.audio_loopback, "Enable TTS → STT loopback");
 
             ui.horizontal(|ui| {
-                if ui.button("[audio] Route to Device").clicked() {
-                    info!("[audio] Routing audio to device");
+                if ui.button("🎵 Route to Device").clicked() {
+                    info!("🎵 Routing audio to device");
                 }
-                if ui.button("[mic] Capture from Device").clicked() {
-                    info!("[mic] Capturing audio from device");
+                if ui.button("🎙️ Capture from Device").clicked() {
+                    info!("🎙️ Capturing audio from device");
                 }
             });
 
             ui.label("Audio Pipeline:");
-            ui.label("[voice] Agent TTS -> [device] Device Input");
-            ui.label("[device] Device Output -> [listen] Agent STT");
+            ui.label("🎤 Agent TTS → 📱 Device Input");
+            ui.label("📱 Device Output → 👂 Agent STT");
         });
     }
 }
@@ -474,16 +474,16 @@ impl VisionPanel {
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui) {
-        ui.heading("[vision] Computer Vision");
+        ui.heading("👁️ Computer Vision");
 
         // Vision Settings
-        ui.collapsing("[cfg] Analysis Settings", |ui| {
-            ui.checkbox(&mut self.ocr_enabled, "[note] Enable OCR (Text Recognition)");
+        ui.collapsing("⚙️ Analysis Settings", |ui| {
+            ui.checkbox(&mut self.ocr_enabled, "📝 Enable OCR (Text Recognition)");
             ui.checkbox(
                 &mut self.ui_detection_enabled,
-                "[target] Enable UI Element Detection",
+                "🎯 Enable UI Element Detection",
             );
-            ui.checkbox(&mut self.face_detection_enabled, "[face] Enable Face Detection");
+            ui.checkbox(&mut self.face_detection_enabled, "👤 Enable Face Detection");
 
             ui.horizontal(|ui| {
                 ui.label("Confidence Threshold:");
@@ -492,10 +492,10 @@ impl VisionPanel {
         });
 
         // Analysis Controls
-        ui.collapsing("[search] Screen Analysis", |ui| {
+        ui.collapsing("🔍 Screen Analysis", |ui| {
             ui.horizontal(|ui| {
-                if ui.button("[photo] Analyze Current Frame").clicked() {
-                    info!("[search] Analyzing current screen frame");
+                if ui.button("📸 Analyze Current Frame").clicked() {
+                    info!("🔍 Analyzing current screen frame");
                     // Trigger screen analysis using screen analyzer
                     if let Ok(_analyzer) = self.screen_analyzer.try_read() {
                         tokio::spawn(async move {
@@ -506,8 +506,8 @@ impl VisionPanel {
                     }
                     self.last_analysis_summary = "Analysis in progress...".to_string();
                 }
-                if ui.button("[loop] Continuous Analysis").clicked() {
-                    info!("[loop] Starting continuous screen analysis");
+                if ui.button("🔄 Continuous Analysis").clicked() {
+                    info!("🔄 Starting continuous screen analysis");
                     // Start continuous analysis
                     if let Ok(_analyzer) = self.screen_analyzer.try_read() {
                         self.last_analysis_summary = "Continuous analysis started".to_string();
@@ -515,8 +515,8 @@ impl VisionPanel {
                 }
             });
 
-            if ui.button("[target] Find Clickable Elements").clicked() {
-                info!("[target] Identifying clickable elements");
+            if ui.button("🎯 Find Clickable Elements").clicked() {
+                info!("🎯 Identifying clickable elements");
                 // Find clickable elements using screen analyzer
                 if let Ok(_analyzer) = self.screen_analyzer.try_read() {
                     self.last_analysis_summary =
@@ -524,13 +524,13 @@ impl VisionPanel {
                 }
             }
 
-            if ui.button("[note] Extract All Text").clicked() {
-                info!("[note] Extracting all text from screen");
+            if ui.button("📝 Extract All Text").clicked() {
+                info!("📝 Extracting all text from screen");
             }
         });
 
         // Analysis Results
-        ui.collapsing("[status] Analysis Results", |ui| {
+        ui.collapsing("📊 Analysis Results", |ui| {
             ui.label("Last Analysis Summary:");
             egui::ScrollArea::vertical()
                 .max_height(150.0)
@@ -544,14 +544,14 @@ impl VisionPanel {
         });
 
         // Element Inspector
-        ui.collapsing("[search] Element Inspector", |ui| {
+        ui.collapsing("🔍 Element Inspector", |ui| {
             ui.label("Click on screen elements to inspect them");
             ui.horizontal(|ui| {
-                if ui.button("[target] Highlight Buttons").clicked() {
-                    info!("[target] Highlighting all buttons");
+                if ui.button("🎯 Highlight Buttons").clicked() {
+                    info!("🎯 Highlighting all buttons");
                 }
-                if ui.button("[note] Highlight Text Fields").clicked() {
-                    info!("[note] Highlighting all text fields");
+                if ui.button("📝 Highlight Text Fields").clicked() {
+                    info!("📝 Highlighting all text fields");
                 }
             });
         });
@@ -577,7 +577,7 @@ impl AgentPanel {
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui) {
-        ui.heading("[bot] Agent Interface");
+        ui.heading("🤖 Agent Interface");
 
         // Agent Mode Selection
         ui.horizontal(|ui| {
@@ -596,46 +596,46 @@ impl AgentPanel {
                 });
         });
 
-        ui.checkbox(&mut self.auto_mode, "[bot] Autonomous operation");
+        ui.checkbox(&mut self.auto_mode, "🤖 Autonomous operation");
 
         ui.separator();
 
         // Command Input
-        ui.collapsing("[msg] Natural Language Commands", |ui| {
+        ui.collapsing("💬 Natural Language Commands", |ui| {
             ui.label("Enter command:");
             ui.text_edit_multiline(&mut self.agent_command);
 
             ui.horizontal(|ui| {
-                if ui.button("[launch] Execute").clicked() {
-                    info!("[launch] Executing agent command: {}", self.agent_command);
+                if ui.button("🚀 Execute").clicked() {
+                    info!("🚀 Executing agent command: {}", self.agent_command);
                     self.command_history.push(self.agent_command.clone());
 
                     // Simulate agent response and add to response history
                     let response = match self.agent_command.as_str() {
                         cmd if cmd.contains("screenshot") => {
-                            "[ok] Screenshot captured and analyzed. Found 3 UI elements."
+                            "✅ Screenshot captured and analyzed. Found 3 UI elements."
                         }
                         cmd if cmd.contains("say") || cmd.contains("speak") => {
-                            "[ok] Message spoken successfully."
+                            "✅ Message spoken successfully."
                         }
-                        cmd if cmd.contains("listen") => "[ok] Audio captured: 'Hello, how are you?'",
+                        cmd if cmd.contains("listen") => "✅ Audio captured: 'Hello, how are you?'",
                         cmd if cmd.contains("tap") => {
-                            "[ok] Tap gesture executed at coordinates (100, 200)."
+                            "✅ Tap gesture executed at coordinates (100, 200)."
                         }
                         cmd if cmd.contains("GPS") || cmd.contains("location") => {
-                            "[ok] GPS location updated successfully."
+                            "✅ GPS location updated successfully."
                         }
-                        cmd if cmd.contains("shake") => "[ok] Device shake simulation completed.",
+                        cmd if cmd.contains("shake") => "✅ Device shake simulation completed.",
                         cmd if cmd.contains("battery") => {
-                            "[ok] Battery level updated to specified value."
+                            "✅ Battery level updated to specified value."
                         }
-                        _ => "[ok] Command executed successfully.",
+                        _ => "✅ Command executed successfully.",
                     };
                     self.response_history.push(response.to_string());
 
                     self.agent_command.clear();
                 }
-                if ui.button("[delete] Clear").clicked() {
+                if ui.button("🗑️ Clear").clicked() {
                     self.agent_command.clear();
                 }
             });
@@ -664,28 +664,28 @@ impl AgentPanel {
         });
 
         // Quick Actions
-        ui.collapsing("[fast] Quick Actions", |ui| {
+        ui.collapsing("⚡ Quick Actions", |ui| {
             ui.horizontal(|ui| {
-                if ui.button("[photo] Screenshot + Analyze").clicked() {
-                    info!("[photo] Taking screenshot and analyzing");
+                if ui.button("📸 Screenshot + Analyze").clicked() {
+                    info!("📸 Taking screenshot and analyzing");
                 }
-                if ui.button("[tts] Speak Test Message").clicked() {
-                    info!("[tts] Speaking test message");
+                if ui.button("🗣️ Speak Test Message").clicked() {
+                    info!("🗣️ Speaking test message");
                 }
             });
 
             ui.horizontal(|ui| {
-                if ui.button("[listen] Listen for 5 seconds").clicked() {
-                    info!("[listen] Listening for audio");
+                if ui.button("👂 Listen for 5 seconds").clicked() {
+                    info!("👂 Listening for audio");
                 }
-                if ui.button("[device] Simulate phone call").clicked() {
-                    info!("[device] Simulating phone call");
+                if ui.button("📱 Simulate phone call").clicked() {
+                    info!("📱 Simulating phone call");
                 }
             });
         });
 
         // Current Task
-        ui.collapsing("[list] Current Task", |ui| {
+        ui.collapsing("📋 Current Task", |ui| {
             ui.label("Task:");
             ui.text_edit_singleline(&mut self.current_task);
 
@@ -693,11 +693,11 @@ impl AgentPanel {
                 ui.label("No active task");
             } else {
                 ui.horizontal(|ui| {
-                    if ui.button("[pause] Pause").clicked() {
-                        info!("[pause] Pausing current task");
+                    if ui.button("⏸️ Pause").clicked() {
+                        info!("⏸️ Pausing current task");
                     }
-                    if ui.button("[stop] Stop").clicked() {
-                        info!("[stop] Stopping current task");
+                    if ui.button("⏹️ Stop").clicked() {
+                        info!("⏹️ Stopping current task");
                         self.current_task.clear();
                     }
                 });
@@ -705,7 +705,7 @@ impl AgentPanel {
         });
 
         // Command History
-        ui.collapsing("[log] Command History", |ui| {
+        ui.collapsing("📜 Command History", |ui| {
             egui::ScrollArea::vertical()
                 .max_height(150.0)
                 .show(ui, |ui| {
@@ -723,7 +723,7 @@ impl AgentPanel {
         });
 
         // Response History
-        ui.collapsing("[msg] Agent Responses", |ui| {
+        ui.collapsing("💬 Agent Responses", |ui| {
             egui::ScrollArea::vertical()
                 .max_height(150.0)
                 .show(ui, |ui| {
@@ -741,4 +741,3 @@ impl AgentPanel {
         });
     }
 }
-// ci-refresh: 2026-06-10T09:24:33Z

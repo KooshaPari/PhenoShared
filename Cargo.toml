@@ -1,5 +1,5 @@
 [workspace]
-members = [".", "crates/*", "packages/kmobile-overlay/crates/*"]
+members = [".", "crates/*"]
 resolver = "2"
 
 [workspace.dependencies]
@@ -7,7 +7,7 @@ anyhow = "1.0"
 thiserror = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-tokio = { version = "1.0", features = ["rt-multi-thread", "net", "macros", "sync", "time", "signal", "fs"] }
+tokio = { version = "1.0", features = ["full"] }
 tracing = "0.1"
 async-trait = "0.1"
 clap = { version = "4.4", features = ["derive", "env"] }
@@ -17,7 +17,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 authors = ["KMobile Team"]
-repository = "https://github.com/KooshaPari/kmobile"
+repository = "https://github.com/kmobile-dev/kmobile"
 
 [package]
 name = "kmobile"
@@ -57,7 +57,6 @@ which = "4.4"
 # Logging and error handling
 tracing = { workspace = true }
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-clap-ext = { git = "https://github.com/KooshaPari/clap-ext", tag = "v0.1.0" }
 anyhow = { workspace = true }
 thiserror = { workspace = true }
 
@@ -121,6 +120,10 @@ path = "src/lib.rs"
 [[bin]]
 name = "kmobile"
 path = "src/main.rs"
+
+[[bin]]
+name = "kmobile-mcp"
+path = "src/mcp_server.rs"
 
 [[bin]]
 name = "kmobile-desktop"

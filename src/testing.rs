@@ -106,7 +106,6 @@ pub struct TestSummary {
     pub timeout: u32,
 }
 
-#[derive(Debug, Clone)]
 pub struct TestRunner {
     config: Config,
     #[allow(dead_code)]
@@ -127,16 +126,6 @@ impl TestRunner {
     }
 
     pub async fn run_tests(&self, suite_name: Option<&str>, device_id: Option<&str>) -> Result<()> {
-        self.run_tests_with_summary(suite_name, device_id)
-            .await
-            .map(|_| ())
-    }
-
-    pub async fn run_tests_with_summary(
-        &self,
-        suite_name: Option<&str>,
-        device_id: Option<&str>,
-    ) -> Result<TestSummary> {
         info!(
             "Running tests - Suite: {:?}, Device: {:?}",
             suite_name, device_id
@@ -165,7 +154,7 @@ impl TestRunner {
         self.save_test_report(&report).await?;
         self.print_test_summary(&report);
 
-        Ok(report.summary)
+        Ok(())
     }
 
     async fn load_test_suite(&self, suite_name: Option<&str>) -> Result<TestSuite> {
@@ -560,15 +549,15 @@ impl TestRunner {
     }
 
     fn print_test_summary(&self, report: &TestReport) {
-        println!("{} Test Summary for '{}':", crate::utils::sym("[status]", "[status]"),  report.suite_name);
+        println!("📊 Test Summary for '{}':", report.suite_name);
         println!("   Total: {}", report.summary.total);
-        println!("   {} Passed: {}", crate::utils::sym("[ok]", "[ok]"),  report.summary.passed);
-        println!("   {} Failed: {}", crate::utils::sym("[err]", "[err]"),  report.summary.failed);
-        println!("   [skip]  Skipped: {}", report.summary.skipped);
-        println!("   [timer]  Timeout: {}", report.summary.timeout);
+        println!("   ✅ Passed: {}", report.summary.passed);
+        println!("   ❌ Failed: {}", report.summary.failed);
+        println!("   ⏭️  Skipped: {}", report.summary.skipped);
+        println!("   ⏱️  Timeout: {}", report.summary.timeout);
 
         if report.summary.failed > 0 {
-            println!("\n{} Failed tests:", crate::utils::sym("[err]", "[err]"));
+            println!("\n❌ Failed tests:");
             for result in &report.results {
                 if matches!(result.status, TestStatus::Failed) {
                     println!(
@@ -610,13 +599,13 @@ impl TestRunner {
         let result = self.run_test_case(&test_case, None).await?;
 
         match result.status {
-            TestStatus::Passed => println!("{} Test '{}' passed", crate::utils::sym("[ok]", "[ok]"),  test_case.name),
+            TestStatus::Passed => println!("✅ Test '{}' passed", test_case.name),
             TestStatus::Failed => println!(
-                "[err] Test '{}' failed: {}",
+                "❌ Test '{}' failed: {}",
                 test_case.name,
                 result.error_message.unwrap_or_default()
             ),
-            _ => println!("[skip] Test '{}' skipped", test_case.name),
+            _ => println!("⏭️ Test '{}' skipped", test_case.name),
         }
 
         Ok(())

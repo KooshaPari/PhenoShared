@@ -60,7 +60,6 @@ pub enum DependencyStatus {
     Outdated,
 }
 
-#[derive(Debug, Clone)]
 pub struct ProjectManager {
     #[allow(dead_code)]
     config: Config,

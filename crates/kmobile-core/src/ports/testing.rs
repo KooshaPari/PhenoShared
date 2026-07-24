@@ -15,11 +15,7 @@ pub struct TestResult {
 #[async_trait]
 pub trait TestingPort: Send + Sync {
     /// Run tests with optional suite and device.
-    async fn run_tests(
-        &self,
-        suite: Option<&str>,
-        device: Option<&str>,
-    ) -> anyhow::Result<TestResult>;
+    async fn run_tests(&self, suite: Option<&str>, device: Option<&str>) -> anyhow::Result<TestResult>;
     /// Record a test to a file.
     async fn record_test(&self, output: &str) -> anyhow::Result<()>;
     /// Replay a test from a file.

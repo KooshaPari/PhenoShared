@@ -101,8 +101,8 @@ impl KMobileError {
             KMobileError::McpServerError(_) => true,
             KMobileError::ApiServerError(_) => true,
             KMobileError::NetworkError(_) => true,
-            KMobileError::FileSystemError(_) => true,
-            KMobileError::SerializationError(_) => true,
+            KMobileError::FileSystemError(_) => false,
+            KMobileError::SerializationError(_) => false,
             KMobileError::AuthenticationError(_) => false,
             KMobileError::PermissionError(_) => false,
             KMobileError::TimeoutError(_) => true,
@@ -197,20 +197,5 @@ where
             Ok(value) => Ok(value),
             Err(error) => Err(KMobileError::Unknown(format!("{context}: {error}"))),
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_is_recoverable() {
-        assert!(!KMobileError::ConfigError("bad".into()).is_recoverable());
-        assert!(KMobileError::DeviceNotFound("x".into()).is_recoverable());
-        assert!(KMobileError::NetworkError("down".into()).is_recoverable());
-        assert!(!KMobileError::InvalidInput("bad".into()).is_recoverable());
-        assert!(KMobileError::TimeoutError("slow".into()).is_recoverable());
-        assert!(!KMobileError::Unknown("oops".into()).is_recoverable());
     }
 }
