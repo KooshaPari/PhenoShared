@@ -1,0 +1,74 @@
+# Phenotype-org standard .gitignore — Node
+# Source: https://github.com/KooshaPari/phenotype-tooling/blob/main/templates/gitignore-node
+
+docs/.vitepress/dist/
+
+# ===== Standard auto-generated hygiene ignores (do not edit manually) =====
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*_rsa
+*id_rsa*
+*credential*.json
+*credentials*.json
+*service-account*.json
+.npmrc
+.pypirc
+.netrc
+node_modules/
+target/
+dist/
+build/
+coverage/
+.pytest_cache/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+# ===== End standard hygiene ignores =====
+# Grade artifacts (generated)
+.grade-reports/
+grade.sh
+lefthook.yml
+
+# --- adopted from phenotype-tooling/templates/gitignore-node ---
+.cache/
+.eslintcache
+.idea/
+.npm/
+.parcel-cache/
+.pnp
+.pnp.js
+.vscode/
+*.log
+*.swp
+/build/
+/coverage/
+/dist/
+/out/
+/target/
+lerna-debug.log*
+npm-debug.log*
+pnpm-debug.log*
+Thumbs.db
+yarn-debug.log*
+yarn-error.log*
+
+# Local-only incident evidence. Keep provider screenshots, exports, and
+# rotation proof outside git; use sanitized docs/issue references only.
+incident-evidence/
+.incident-evidence/
+local/incident-evidence/
+
+# Top-level Rust auto-generated lockfiles — workspaces should
+# re-generate these on first build. Tracked per-project Cargo.lock
+# files (under Cargo workspace members) are unaffected.
+Cargo.lock
+worktrees/
+worktrees/consolidation-wave-3-20260723
+worktrees/phenotype-omlx-ffi-validation
+registry/absorbed-crates/phenotype-omlx.worktrees/*/
