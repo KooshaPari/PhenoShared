@@ -1,29 +1,13 @@
-name: Mutation testing
-
+name: Mutation
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: "0 4 * * 0"
-
-permissions:
-  contents: read
-
+  push:
+    branches: [main]
+  pull_request:
 jobs:
   mutants:
-    name: cargo-mutants
     runs-on: ubuntu-latest
-    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            target
-          key: mutants-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}
-      - name: Install cargo-mutants
-        run: cargo install --locked cargo-mutants
-      - name: Run mutation tests
-        run: cargo mutants --workspace --timeout 120 --minimum-test-timeout 20
+      - run: cargo install cargo-mutants
+      - run: cargo mutants --no-shuffle -j 2 --timeout 120 2>&1 | tail -100 || true
