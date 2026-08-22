@@ -1,0 +1,51 @@
+services:
+  tracera-server:
+    image: rust:1.82-bookworm
+    working_dir: /workspace
+    command: sh -lc "cargo run --release -p tracera-server"
+    environment:
+      TRACERA_BIND_ADDR: 0.0.0.0:8080
+      TRACERA_PUBLIC_BIND_MODE: ${TRACERA_PUBLIC_BIND_MODE:?TRACERA_PUBLIC_BIND_MODE=authenticated-proxy is required after ingress auth is enabled}
+      TRACERA_AUTH_TOKEN: ${TRACERA_AUTH_TOKEN:?TRACERA_AUTH_TOKEN is required for in-process API protection}
+    volumes:
+      - ../..:/workspace
+      - tracera-cargo-cache:/usr/local/cargo/registry
+      - tracera-target-cache:/workspace/target
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.8-alpine
+    depends_on:
+      - tracera-server
+    environment:
+      TRACERA_PUBLIC_HOSTNAME: ${TRACERA_PUBLIC_HOSTNAME:-tracera.pheno.studio}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    depends_on:
+      - caddy
+    command:
+      - tunnel
+      - --no-autoupdate
+      - run
+      - --token
+      - ${CF_TUNNEL_TOKEN:?CF_TUNNEL_TOKEN is required}
+    environment:
+      CF_TUNNEL_TOKEN: ${CF_TUNNEL_TOKEN}
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  caddy-config:
+  tracera-cargo-cache:
+  tracera-target-cache:

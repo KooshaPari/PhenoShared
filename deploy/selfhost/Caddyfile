@@ -1,0 +1,20 @@
+{$TRACERA_PUBLIC_HOSTNAME} {
+	encode zstd gzip
+
+	# WorkOS AuthKit middleware would be inserted here before the app proxy.
+	# forward_auth workos-authkit:3000 {
+	# 	uri /api/auth/caddy
+	# 	copy_headers X-WorkOS-User-Id X-WorkOS-Email X-WorkOS-Organization-Id
+	# }
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		-Server
+	}
+
+	reverse_proxy tracera-server:8080
+}

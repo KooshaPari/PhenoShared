@@ -1,0 +1,36 @@
+name: debloat-history
+on:
+  workflow_dispatch:
+    inputs:
+      confirm: { description: 'Type DEBLOAT', required: true }
+permissions:
+  contents: read
+jobs:
+  debloat:
+    if: ${{ github.event.inputs.confirm == 'DEBLOAT' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install git-filter-repo
+        run: pipx install git-filter-repo || pip install git-filter-repo
+      - name: Mirror clone
+        run: |
+          git clone --mirror https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git repo.git
+          echo "BEFORE: $(du -sh repo.git | cut -f1)"
+      - name: Strip bloat
+        run: |
+          cd repo.git
+          git filter-repo --force --strip-blobs-bigger-than 5M --path-glob '*app-builder*' --invert-paths --path-glob '*/node_modules/*' --invert-paths --path-glob '*basedpyright-errors*' --invert-paths
+          git reflog expire --expire=now --all || true
+          git gc --prune=now --aggressive || true
+          echo "AFTER: $(du -sh . | cut -f1)"
+      - name: Bundle stripped main
+        run: |
+          cd repo.git
+          git bundle create ../tracera-main-debloated.bundle main
+          ls -lh ../tracera-main-debloated.bundle
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracera-debloated-bundle
+          path: tracera-main-debloated.bundle
+          retention-days: 3

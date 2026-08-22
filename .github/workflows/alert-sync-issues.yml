@@ -1,0 +1,19 @@
+name: Alert sync issues (disabled)
+
+# Alert sync was previously powered by phenoShared, which is deprecated.
+# This workflow is intentionally disabled to stop the failing cron run.
+# To re-enable with a real implementation, restore the original step and
+# implement the sync logic.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disabled
+        run: echo "Alert sync disabled (phenoShared deprecated). See comment in this file."

@@ -1,0 +1,24 @@
+name: CodeQL (disabled — repo uses GitHub default CodeQL setup)
+
+# This workflow is intentionally disabled. GitHub's default CodeQL setup is
+# configured for this repo (see: gh api repos/KooshaPari/Tracera/code-scanning/default-setup)
+# which analyzes actions, javascript, javascript-typescript, python, rust, typescript.
+#
+# Running an advanced CodeQL workflow alongside default setup causes:
+#   "CodeQL analyses from advanced configurations cannot be processed when
+#    the default setup is enabled"
+#
+# To re-enable advanced analysis, first disable default setup in repo settings
+# (Settings -> Code security and analysis -> Code scanning -> GitHub default setup),
+# then restore the on: triggers and job below.
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Disabled — see comment in this file."

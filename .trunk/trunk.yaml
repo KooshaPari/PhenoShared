@@ -1,0 +1,12 @@
+# Trunk launcher and plugin source configuration.
+# Linter and formatter policy is auto-detected by the hosted Trunk action.
+version: 0.1
+
+cli:
+  version: 1.22.2
+
+plugins:
+  sources:
+    - id: trunk
+      ref: v1.10.2
+      uri: https://github.com/trunk-io/plugins

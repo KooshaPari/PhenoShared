@@ -1,0 +1,47 @@
+# -- Tracera Helm values (default; override per environment) --
+
+tracera:
+  replicaCount: 1
+  autoscaling:
+    enabled: false
+  image:
+    repository: ghcr.io/kooshapari/tracera
+    pullPolicy: IfNotPresent
+    tag: "v0.1.0-native-exe"
+  service:
+    type: ClusterIP
+    port: 8080
+  # The pod listener is private to the cluster Service.  The Rust gateway
+  # requires an explicit boundary assertion for any non-loopback listener;
+  # keep this paired with the ClusterIP default unless an ingress review
+  # changes both values together.
+  bindAddress: "0.0.0.0:8080"
+  publicBindMode: "private-network"
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+  nodeSelector: {}
+
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+persistence:
+  data:
+    enabled: true
+    size: 10Gi
+    storageClass: ""
+    accessModes:
+      - ReadWriteOnce
+
+# Reference a provisioned secret; chart never emits placeholder credentials.
+secrets:
+  # Provision this Secret before installing the chart.  It must contain
+  # DATABASE_URL and may contain optional ingest credentials (GITHUB_*/JIRA_*).
+  # The chart never creates the Secret or emits credentials.
+  existingSecret: "tracera-runtime"

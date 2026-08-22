@@ -1,0 +1,456 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Geist font stack — primary sans and mono accents
+   --------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --font-sans: 'Geist', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  code,
+  kbd,
+  samp,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Animation & transition design tokens (respect prefers-reduced-motion in base)
+   --------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --duration-fast: 150ms;
+    --duration-normal: 200ms;
+    --duration-slow: 300ms;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-smooth: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Keyframes for entrance and micro-interactions
+   --------------------------------------------------------------------------- */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utility classes for entrance animations (use on page/section wrappers)
+   --------------------------------------------------------------------------- */
+.animate-in-fade {
+  animation: fade-in var(--duration-normal, 200ms) var(--ease-out-smooth, ease-out) forwards;
+}
+
+.animate-in-fade-up {
+  animation: fade-in-up var(--duration-slow, 300ms) var(--ease-out-expo, ease-out) forwards;
+}
+
+.animate-in-fade-down {
+  animation: fade-in-down var(--duration-slow, 300ms) var(--ease-out-expo, ease-out) forwards;
+}
+
+.animate-in-scale {
+  animation: scale-in var(--duration-normal, 200ms) var(--ease-out-expo, ease-out) forwards;
+}
+
+.animate-in-slide-right {
+  animation: slide-in-right var(--duration-normal, 200ms) var(--ease-out-smooth, ease-out) forwards;
+}
+
+/* Stagger children (add delay to nth-child) */
+.stagger-children > * {
+  animation: fade-in-up var(--duration-slow, 300ms) var(--ease-out-expo, ease-out) forwards;
+  opacity: 0;
+}
+
+.stagger-children > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+.stagger-children > *:nth-child(2) {
+  animation-delay: 40ms;
+}
+.stagger-children > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+.stagger-children > *:nth-child(4) {
+  animation-delay: 120ms;
+}
+.stagger-children > *:nth-child(5) {
+  animation-delay: 160ms;
+}
+.stagger-children > *:nth-child(6) {
+  animation-delay: 200ms;
+}
+.stagger-children > *:nth-child(7) {
+  animation-delay: 240ms;
+}
+.stagger-children > *:nth-child(8) {
+  animation-delay: 280ms;
+}
+.stagger-children > *:nth-child(9) {
+  animation-delay: 320ms;
+}
+.stagger-children > *:nth-child(10) {
+  animation-delay: 360ms;
+}
+
+/* Initial state for entrance animations */
+.animate-in-fade,
+.animate-in-fade-up,
+.animate-in-fade-down,
+.animate-in-scale,
+.animate-in-slide-right,
+.section-entrance {
+  opacity: 0;
+}
+
+/* Section/row wrappers: optional entrance for content blocks */
+.section-entrance {
+  animation: fade-in-up var(--duration-slow, 300ms) var(--ease-out-expo, ease-out) forwards;
+  opacity: 0;
+}
+
+/* List/table row hover (use with transition utilities on the row) */
+.row-interactive {
+  transition:
+    background-color var(--duration-fast, 150ms) ease,
+    box-shadow var(--duration-fast, 150ms) ease,
+    transform var(--duration-fast, 150ms) var(--ease-out-expo, ease);
+}
+
+/* ---------------------------------------------------------------------------
+   Global interactive element styles & hover/active/focus transitions
+   --------------------------------------------------------------------------- */
+button,
+[role='button'],
+a[href],
+[onclick],
+[tabindex]:not([tabindex='-1']) {
+  cursor: pointer;
+}
+
+/* Smooth transitions for buttons */
+button:not(:disabled),
+[role='button']:not(:disabled) {
+  transition:
+    background-color var(--duration-fast, 150ms) ease,
+    color var(--duration-fast, 150ms) ease,
+    transform var(--duration-fast, 150ms) var(--ease-out-expo, ease),
+    box-shadow var(--duration-normal, 200ms) ease,
+    border-color var(--duration-fast, 150ms) ease;
+}
+
+button:not(:disabled):hover,
+[role='button']:not(:disabled):hover {
+  transition:
+    background-color var(--duration-fast, 150ms) ease,
+    color var(--duration-fast, 150ms) ease,
+    transform var(--duration-fast, 150ms) var(--ease-out-expo, ease),
+    box-shadow var(--duration-normal, 200ms) ease,
+    border-color var(--duration-fast, 150ms) ease;
+}
+
+/* Links: hover and focus transitions */
+a[href] {
+  transition:
+    color var(--duration-fast, 150ms) ease,
+    background-color var(--duration-fast, 150ms) ease,
+    opacity var(--duration-fast, 150ms) ease,
+    transform var(--duration-fast, 150ms) ease;
+}
+
+a[href]:hover {
+  transition:
+    color var(--duration-fast, 150ms) ease,
+    background-color var(--duration-fast, 150ms) ease,
+    opacity var(--duration-fast, 150ms) ease,
+    transform var(--duration-fast, 150ms) ease;
+}
+
+/* Clickable elements: visual feedback */
+[onclick] {
+  transition:
+    background-color var(--duration-fast, 150ms) ease,
+    transform var(--duration-fast, 150ms) ease,
+    box-shadow var(--duration-normal, 200ms) ease;
+}
+
+@layer base {
+  /* Light theme — clean neutral */
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 9%;
+    --radius: 0.375rem;
+
+    /* Coverage badge tokens */
+    --coverage-covered: 142 72% 29%;
+    --coverage-covered-fg: 142 76% 95%;
+    --coverage-partial: 38 92% 40%;
+    --coverage-partial-fg: 38 96% 95%;
+    --coverage-uncovered: 0 72% 51%;
+    --coverage-uncovered-fg: 0 86% 97%;
+  }
+
+  /* Geist-style dark theme — true black base, pure neutral grays */
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 5.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+
+    /* Coverage badge tokens — slightly more vibrant in dark */
+    --coverage-covered: 142 76% 36%;
+    --coverage-covered-fg: 142 80% 96%;
+    --coverage-partial: 38 92% 50%;
+    --coverage-partial-fg: 38 96% 10%;
+    --coverage-uncovered: 0 72% 51%;
+    --coverage-uncovered-fg: 0 86% 97%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Visible focus indicators for WCAG 2.1 AA compliance (2px minimum) */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role='button']:focus-visible,
+  [role='tab']:focus-visible,
+  [role='option']:focus-visible,
+  [role='menuitem']:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Focus visible for interactive divs */
+  div:focus-visible,
+  [tabindex]:not([tabindex='-1']):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Screen reader only text */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: more) {
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [role='button']:focus-visible {
+      outline-width: 3px;
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Smooth focus-visible ring transition */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role='button']:focus-visible,
+  [role='tab']:focus-visible {
+    transition:
+      outline-offset var(--duration-fast, 150ms) ease,
+      box-shadow var(--duration-fast, 150ms) ease;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Coverage status badges — COVERED / PARTIAL / UNCOVERED
+   --------------------------------------------------------------------------- */
+@layer components {
+  .badge-covered {
+    background-color: hsl(var(--coverage-covered) / 0.15);
+    color: hsl(var(--coverage-covered));
+    border: 1px solid hsl(var(--coverage-covered) / 0.3);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .badge-partial {
+    background-color: hsl(var(--coverage-partial) / 0.15);
+    color: hsl(var(--coverage-partial));
+    border: 1px solid hsl(var(--coverage-partial) / 0.3);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .badge-uncovered {
+    background-color: hsl(var(--coverage-uncovered) / 0.12);
+    color: hsl(var(--coverage-uncovered));
+    border: 1px solid hsl(var(--coverage-uncovered) / 0.25);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  /* Geist sidebar styles */
+  .geist-sidebar {
+    background-color: hsl(0 0% 3.9%);
+    border-right: 1px solid hsl(var(--border));
+  }
+
+  .dark .geist-sidebar {
+    background-color: hsl(0 0% 2%);
+  }
+
+  /* Monospace accent text */
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+}
