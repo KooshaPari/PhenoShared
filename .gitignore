@@ -1,0 +1,9 @@
+/target/
+/.venv/
+/.ipynb_checkpoints/
+/artifacts/
+/benchmarks/
+/data/*.json
+/data/*.jsonl
+/data/*.parquet
+/.worktrees/
