@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rule 30 run metadata v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generator",
+    "generator_version",
+    "created_at_utc",
+    "width",
+    "steps",
+    "boundary",
+    "initial_state_sha256",
+    "rows_sha256",
+    "row_count"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generator": { "type": "string", "minLength": 1 },
+    "generator_version": { "type": "string", "minLength": 1 },
+    "created_at_utc": { "type": "integer", "minimum": 0 },
+    "width": { "type": "integer", "minimum": 1 },
+    "steps": { "type": "integer", "minimum": 0 },
+    "boundary": { "enum": ["fixed-zero", "wrap"] },
+    "initial_state_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "rows_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "row_count": { "type": "integer", "minimum": 1 }
+  }
+}
