@@ -76,6 +76,58 @@ impl Row {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+pub struct PackedRow {
+    width: usize,
+    words: Vec<u64>,
+}
+
+impl PackedRow {
+    pub fn from_row(row: &Row) -> Self {
+        let mut packed = Self {
+            width: row.cells.len(),
+            words: vec![0; row.cells.len().div_ceil(64)],
+        };
+        for (index, cell) in row.cells.iter().enumerate() {
+            packed.set(index, *cell);
+        }
+        packed
+    }
+
+    pub fn to_row(&self) -> Result<Row, Rule30Error> {
+        Row::from_cells(
+            (0..self.width).map(|index| self.bit(index)).collect(),
+            self.width,
+        )
+    }
+
+    pub fn words(&self) -> &[u64] {
+        &self.words
+    }
+
+    fn bit(&self, index: usize) -> u8 {
+        ((self.words[index / 64] >> (index % 64)) & 1) as u8
+    }
+
+    fn set(&mut self, index: usize, value: u8) {
+        let word = &mut self.words[index / 64];
+        let mask = 1_u64 << (index % 64);
+        if value == 1 {
+            *word |= mask;
+        } else {
+            *word &= !mask;
+        }
+    }
+
+    fn clear_tail_bits(&mut self) {
+        let remainder = self.width % 64;
+        if remainder != 0 {
+            let last = self.words.last_mut().expect("nonzero width has words");
+            *last &= (1_u64 << remainder) - 1;
+        }
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Rule30Error {
     ZeroWidth,
     WidthMismatch { expected: usize, actual: usize },
@@ -217,6 +269,27 @@ pub fn next_row(config: &Rule30Config, row: &Row) -> Result<Row, Rule30Error> {
         cells.push(left ^ (center | right));
     }
     Row::from_cells(cells, config.width)
+}
+
+pub fn next_packed_row(config: &Rule30Config, row: &PackedRow) -> Result<PackedRow, Rule30Error> {
+    if row.width != config.width {
+        return Err(Rule30Error::WidthMismatch {
+            expected: config.width,
+            actual: row.width,
+        });
+    }
+    let mut next = PackedRow {
+        width: row.width,
+        words: vec![0; row.words.len()],
+    };
+    for index in 0..row.width {
+        let left = packed_neighbor(row, index, -1, config.boundary);
+        let center = row.bit(index);
+        let right = packed_neighbor(row, index, 1, config.boundary);
+        next.set(index, left ^ (center | right));
+    }
+    next.clear_tail_bits();
+    Ok(next)
 }
 
 pub fn generate_rows(
@@ -363,5 +436,14 @@ fn neighbor(cells: &[u8], index: usize, offset: isize, boundary: Boundary) -> u8
         (_, Boundary::FixedZero) => 0,
         (_, Boundary::Wrap) if offset < 0 => cells[cells.len() - 1],
         (_, Boundary::Wrap) => cells[0],
+    }
+}
+
+fn packed_neighbor(row: &PackedRow, index: usize, offset: isize, boundary: Boundary) -> u8 {
+    match (index.checked_add_signed(offset), boundary) {
+        (Some(neighbor_index), _) if neighbor_index < row.width => row.bit(neighbor_index),
+        (_, Boundary::FixedZero) => 0,
+        (_, Boundary::Wrap) if offset < 0 => row.bit(row.width - 1),
+        (_, Boundary::Wrap) => row.bit(0),
     }
 }
