@@ -7,6 +7,8 @@ pause all future + current wrk
 
 **Specification-First Planning & Architecture** — A comprehensive documentation repository for deterministic venture management and control-plane system design, following spec-driven development practices.
 
+[![AI slop inside](https://sladge.net/badge.svg)](https://sladge.net) [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/KooshaPari/Parpoura/total)](https://github.com/KooshaPari/Parpoura/releases)
+
 ## Overview
 
 Parpoura serves as the canonical planning and architecture hub for complex distributed systems and venture platforms. It emphasizes specification-first design, documented decision-making, and traceable requirements across architecture, development, and deployment phases.
