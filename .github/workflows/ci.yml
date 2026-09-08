@@ -247,7 +247,21 @@ jobs:
     needs: [lint]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b # v1
+        with:
+          ruby-version: '3.3.6'
+      - name: Install gate test dependency
+        run: gem install minitest --version 5.25.5 --no-document
+      - name: Verify gate regression controls
+        run: ruby tests/test_ci_gate.rb
       - name: Test gate
+        env:
+          LINT_RESULT: ${{ needs.lint.result }}
         run: |
-          # Test gate is currently combined with lint
-          echo "✅ All test stages passed (gated via ci / lint)"
+          # Tests run upstream; this job must propagate their aggregate result.
+          if [ "$LINT_RESULT" != "success" ]; then
+            echo "Test gate failed: ci / lint result is $LINT_RESULT"
+            exit 1
+          fi
+          echo "Test gate passed: ci / lint succeeded"
