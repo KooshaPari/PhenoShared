@@ -416,17 +416,7 @@ pub fn recover_one_stash(
         ));
     }
     let backup_branch = format!("wip/{date_tag}-stash-{}", short_uuid());
-    let cre = run_git(&["branch", &backup_branch, "HEAD"], path, None)?;
-    if !cre.ok() {
-        return Ok((
-            false,
-            "could not create wip branch from applied stash".to_string(),
-            Some(backup_branch),
-        ));
-    }
-    let msg = format!(
-        "wip: applied stash {stash_ref} ({date_tag})\n\n{diff_lines} lines"
-    );
+    let msg = format!("wip: applied stash {stash_ref} ({date_tag})\n\n{diff_lines} lines");
     if !commit_all(path, &msg)? {
         return Ok((
             false,
@@ -434,13 +424,20 @@ pub fn recover_one_stash(
             Some(backup_branch),
         ));
     }
+    // The backup must name the recovered commit, not its pre-apply parent.
+    let cre = run_git(&["branch", &backup_branch, "HEAD"], path, None)?;
+    if !cre.ok() {
+        return Ok((
+            false,
+            "could not create wip branch from committed stash".to_string(),
+            Some(backup_branch),
+        ));
+    }
     let (ok, push_msg) = push_branch_with_upstream(path, &backup_branch)?;
     if !ok {
         return Ok((
             false,
-            format!(
-                "applied+committed to local {backup_branch} (not pushed): {push_msg}"
-            ),
+            format!("applied+committed to local {backup_branch} (not pushed): {push_msg}"),
             Some(backup_branch),
         ));
     }
@@ -571,6 +568,92 @@ mod tests {
         let tmp = TempDir::new()?;
         let repo = init_git_repo(tmp.path())?;
         assert_eq!(dirty_count(&repo)?, 0);
+        Ok(())
+    }
+
+    #[test]
+    fn recovered_stash_backup_contains_tracked_and_untracked_files() -> Result<()> {
+        let tmp = TempDir::new()?;
+        let repo = init_git_repo(&tmp.path().join("repo"))?;
+        let remote = tmp.path().join("remote.git");
+        assert!(run_git(
+            &["init", "--bare", remote.to_str().unwrap()],
+            tmp.path(),
+            None
+        )?
+        .ok());
+        assert!(run_git(
+            &["remote", "add", "origin", remote.to_str().unwrap()],
+            &repo,
+            None
+        )?
+        .ok());
+        std::fs::write(repo.join("README.md"), "recovered tracked\n")?;
+        std::fs::write(repo.join("untracked.txt"), "recovered untracked\n")?;
+        assert!(run_git(&["stash", "push", "--include-untracked"], &repo, None)?.ok());
+
+        #[cfg(unix)]
+        let witness = {
+            use std::os::unix::fs::PermissionsExt;
+            let witness = tmp.path().join("stash-at-receive");
+            let quote = |path: &Path| path.to_string_lossy().replace('\'', "'\\''");
+            let hook = remote.join("hooks/post-receive");
+            std::fs::write(
+                &hook,
+                format!(
+                    "#!/bin/sh\ngit --git-dir='{}' rev-parse refs/stash > '{}'\n",
+                    quote(&repo.join(".git")),
+                    quote(&witness)
+                ),
+            )?;
+            std::fs::set_permissions(&hook, std::fs::Permissions::from_mode(0o755))?;
+            (
+                witness,
+                run_git(&["rev-parse", "refs/stash"], &repo, None)?.stdout,
+            )
+        };
+
+        let (ok, detail, backup) = recover_one_stash(&repo, "stash@{0}", "fixture")?;
+        assert!(ok, "{detail}");
+        let backup = backup.expect("successful recovery must name its backup");
+        for (file, expected) in [
+            ("README.md", "recovered tracked\n"),
+            ("untracked.txt", "recovered untracked\n"),
+        ] {
+            let actual = run_git(&["show", &format!("{backup}:{file}")], &remote, None)?;
+            assert!(
+                actual.ok(),
+                "missing recovered file {file}: {}",
+                actual.combined()
+            );
+            assert_eq!(
+                actual.stdout, expected,
+                "backup must contain recovered {file}"
+            );
+        }
+        assert_eq!(stash_count(&repo)?, 0);
+        #[cfg(unix)]
+        assert_eq!(
+            std::fs::read_to_string(witness.0)?,
+            witness.1,
+            "stash must still exist when remote receives the recovered backup"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn recovered_stash_is_retained_when_backup_push_fails() -> Result<()> {
+        let tmp = TempDir::new()?;
+        let repo = init_git_repo(tmp.path())?;
+        std::fs::write(repo.join("README.md"), "recover me\n")?;
+        assert!(run_git(&["stash", "push"], &repo, None)?.ok());
+        let original = run_git(&["rev-parse", "stash@{0}"], &repo, None)?.stdout;
+        let (ok, _, _) = recover_one_stash(&repo, "stash@{0}", "fixture")?;
+        assert!(!ok);
+        assert_eq!(
+            run_git(&["rev-parse", "stash@{0}"], &repo, None)?.stdout,
+            original
+        );
         Ok(())
     }
 
