@@ -11,7 +11,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - uses: trufflehog/actions/setup@main
-      - run: trufflehog github --only-verified --no-update
+      - uses: trufflesecurity/trufflehog@466da5b0bb161144f6afca9afe5d57975828c410f
+        with:
+          extra_args: --only-verified
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

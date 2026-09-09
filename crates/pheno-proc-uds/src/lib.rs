@@ -1,9 +1,12 @@
 //! Unix Domain Socket IPC for PhenoProc
 
 use std::path::Path;
-use tokio::net::{UnixListener, UnixStream};
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use thiserror::Error;
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::{UnixListener, UnixStream};
+
+/// Maximum payload accepted by the length-prefixed UDS protocol.
+pub const MAX_MESSAGE_SIZE: usize = 16 * 1024 * 1024;
 
 /// UDS IPC error
 #[derive(Debug, Error)]
@@ -14,6 +17,8 @@ pub enum UdsError {
     ConnectionClosed,
     #[error("invalid message")]
     InvalidMessage,
+    #[error("message size {size} exceeds maximum {max}")]
+    MessageTooLarge { size: usize, max: usize },
 }
 
 /// UDS server
@@ -58,6 +63,12 @@ impl UdsStream {
 
     pub async fn send_msg(&mut self, msg: &str) -> Result<(), UdsError> {
         let data = msg.as_bytes();
+        if data.len() > MAX_MESSAGE_SIZE {
+            return Err(UdsError::MessageTooLarge {
+                size: data.len(),
+                max: MAX_MESSAGE_SIZE,
+            });
+        }
         let len = data.len() as u32;
         self.stream.write_all(&len.to_be_bytes()).await?;
         self.stream.write_all(data).await?;
@@ -71,10 +82,16 @@ impl UdsStream {
             return Err(UdsError::ConnectionClosed);
         }
         let len = u32::from_be_bytes(len_buf) as usize;
-        
+        if len > MAX_MESSAGE_SIZE {
+            return Err(UdsError::MessageTooLarge {
+                size: len,
+                max: MAX_MESSAGE_SIZE,
+            });
+        }
+
         let mut buf = vec![0u8; len];
         self.stream.read_exact(&mut buf).await?;
-        
+
         String::from_utf8(buf).map_err(|_| UdsError::InvalidMessage)
     }
 }
@@ -111,7 +128,7 @@ mod tests {
         let _ = std::fs::remove_file(socket_path);
 
         let server = UdsServer::bind(socket_path).await.unwrap();
-        
+
         // Spawn server
         let server_handle = tokio::spawn(async move {
             let mut stream = server.accept().await.unwrap();
@@ -133,8 +150,59 @@ mod tests {
             let (r1, r2) = tokio::join!(server_handle, client_handle);
             r1.unwrap();
             r2.unwrap();
-        }).await;
+        })
+        .await;
 
+        let _ = std::fs::remove_file(socket_path);
+    }
+
+    #[tokio::test]
+    async fn test_uds_rejects_oversized_frame_before_allocation() {
+        let socket_path = "/tmp/test_uds_oversized.sock";
+        let _ = std::fs::remove_file(socket_path);
+        let server = UdsServer::bind(socket_path).await.unwrap();
+        let server_handle = tokio::spawn(async move {
+            let mut stream = server.accept().await.unwrap();
+            assert!(matches!(
+                stream.recv_msg().await,
+                Err(UdsError::MessageTooLarge { size, max })
+                    if size == MAX_MESSAGE_SIZE + 1 && max == MAX_MESSAGE_SIZE
+            ));
+        });
+        let client_handle = tokio::spawn(async move {
+            tokio::time::sleep(Duration::from_millis(20)).await;
+            let mut stream = UdsStream::connect(socket_path).await.unwrap();
+            stream
+                .stream
+                .write_all(&((MAX_MESSAGE_SIZE as u32) + 1).to_be_bytes())
+                .await
+                .unwrap();
+        });
+        timeout(Duration::from_secs(5), async {
+            let (server_result, client_result) = tokio::join!(server_handle, client_handle);
+            server_result.unwrap();
+            client_result.unwrap();
+        })
+        .await
+        .unwrap();
+        let _ = std::fs::remove_file(socket_path);
+    }
+
+    #[tokio::test]
+    async fn test_uds_send_rejects_oversized_payload() {
+        let socket_path = "/tmp/test_uds_send_oversized.sock";
+        let _ = std::fs::remove_file(socket_path);
+        let server = UdsServer::bind(socket_path).await.unwrap();
+        let server_handle = tokio::spawn(async move { server.accept().await.unwrap() });
+        tokio::time::sleep(Duration::from_millis(20)).await;
+        let mut client = UdsStream::connect(socket_path).await.unwrap();
+        let _server_stream = server_handle.await.unwrap();
+        let payload = "x".repeat(MAX_MESSAGE_SIZE + 1);
+        assert!(matches!(
+            client.send_msg(&payload).await,
+            Err(UdsError::MessageTooLarge { size, max })
+                if size == MAX_MESSAGE_SIZE + 1 && max == MAX_MESSAGE_SIZE
+        ));
         let _ = std::fs::remove_file(socket_path);
     }
 }
