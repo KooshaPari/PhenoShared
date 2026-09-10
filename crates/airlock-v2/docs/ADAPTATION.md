@@ -26,15 +26,15 @@ The registry JSON shape is preserved exactly:
 
 ```jsonc
 {
-  "/abs/path": {
-    "registered_at":    "...Z",
-    "last_check":       "...Z",
-    "last_dirty_count": 0,
-    "remote_url":       "...",
-    "primary_branch":   "main",
-    "last_auto_commit": "...Z",
-    "last_push_time":   "...Z"  // also accepts JSON null
-  }
+	"/abs/path": {
+		"registered_at": "...Z",
+		"last_check": "...Z",
+		"last_dirty_count": 0,
+		"remote_url": "...",
+		"primary_branch": "main",
+		"last_auto_commit": "...Z",
+		"last_push_time": "...Z", // also accepts JSON null
+	},
 }
 ```
 
@@ -61,7 +61,7 @@ The Rust port implements:
    all, skip the push entirely rather than fabricating a backup branch.
 2. On rejection (non-FF, rejected, network): create a backup
    `wip/<date>-<uuid8>` ref from `HEAD` and `git push --set-upstream origin
-   <wip-branch>`. A new ref is inherently fast-forwardable from the server.
+<wip-branch>`. A new ref is inherently fast-forwardable from the server.
 
 This preserves the Python's `try_push_or_snapshot` intent ("never lose
 work") while honouring the FF-only rule: **no push operation ever uses
@@ -143,7 +143,7 @@ The crate exposes two binaries:
   in-tempdir git init, confirms the `git status --porcelain` shell-out
   behaves correctly on an empty repo.
 - `git_ops::dirty_count_increments_with_modifications` — confirms untracked
-  + modified files are detected.
+  - modified files are detected.
 - `git_ops::push_branch_ff_only_returns_failure_for_missing_remote` —
   confirms push attempts against a repo with no origin fail safely.
 - `git_ops::is_inside_work_tree_recognises_repo` — discriminant.

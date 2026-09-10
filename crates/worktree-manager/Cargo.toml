@@ -21,7 +21,7 @@ path = "src/main.rs"
 
 [dependencies]
 # Core
-pheno-vcs-core = { path = "../pheno-vcs-core" }
+pheno-vcs-core = { path = "../pheno-vcs-core", version = "0.1" }
 anyhow = "1.0"
 thiserror = "2.0"
 serde = { version = "1.0", features = ["derive"] }
@@ -35,7 +35,7 @@ clap-ext = { workspace = true }
 # Logging
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-phenovcs-observability = { path = "../phenovcs-observability" }
+phenovcs-observability = { path = "../phenovcs-observability", version = "0.1" }
 tokio = { version = "1.0", features = ["rt", "rt-multi-thread", "macros"] }
 
 [dev-dependencies]
