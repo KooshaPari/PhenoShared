@@ -42,6 +42,7 @@ path = "tests/rate_limit_test.rs"
 [[test]]
 name = "retry"
 path = "tests/retry_test.rs"
+required-features = ["full"]
 
 [[test]]
 name = "circuit_breaker"
@@ -50,6 +51,11 @@ path = "tests/circuit_breaker_test.rs"
 [[test]]
 name = "cors"
 path = "tests/cors_test.rs"
+
+[[test]]
+name = "requirements"
+path = "tests/requirements_test.rs"
+required-features = ["full"]
 
 [[bench]]
 name = "httpora_bench"
