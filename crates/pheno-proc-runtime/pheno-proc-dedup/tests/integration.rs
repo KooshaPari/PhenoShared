@@ -144,8 +144,7 @@ fn test_command_lock_wrong_pid_release() {
 
 #[test]
 fn test_command_lock_expiry() {
-    let lock = CommandLock::new("hash1".into(), 100, None)
-        .with_expiry(Duration::from_millis(1));
+    let lock = CommandLock::new("hash1".into(), 100, None).with_expiry(Duration::from_millis(1));
 
     // Wait for expiry
     std::thread::sleep(Duration::from_millis(10));
@@ -260,9 +259,7 @@ fn test_lock_adapter_clear() {
     let adapter = InMemoryLockAdapter::new();
 
     for i in 0..10 {
-        adapter
-            .acquire(&format!("cmd-{i}"), i, None)
-            .unwrap();
+        adapter.acquire(&format!("cmd-{i}"), i, None).unwrap();
     }
 
     assert_eq!(adapter.list_all().len(), 10);

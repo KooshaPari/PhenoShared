@@ -122,7 +122,11 @@ fn test_shm_registry_create_open_remove_lifecycle() {
 
     // Open and read
     let opened = registry.open("lifecycle").unwrap();
-    let data = opened.lock().unwrap().read(0, b"lifecycle data".len()).unwrap();
+    let data = opened
+        .lock()
+        .unwrap()
+        .read(0, b"lifecycle data".len())
+        .unwrap();
     assert_eq!(data, b"lifecycle data");
 
     // List

@@ -111,10 +111,20 @@ mod tests {
 
     #[tokio::test]
     async fn test_uds_basic() {
-        let socket_path = "/tmp/test_uds_basic.sock";
-        let _ = std::fs::remove_file(socket_path);
+        let dir = std::env::temp_dir();
+        let ts = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let socket_path = format!(
+            "{}/test_uds_basic_{}_{}.sock",
+            dir.display(),
+            std::process::id(),
+            ts
+        );
+        let _ = std::fs::remove_file(&socket_path);
 
-        let server = UdsServer::bind(socket_path).await.unwrap();
+        let server = UdsServer::bind(&socket_path).await.unwrap();
 
         // Spawn server
         let server_handle = tokio::spawn(async move {
@@ -125,9 +135,10 @@ mod tests {
         });
 
         // Client
+        let sp = socket_path.clone();
         let client_handle = tokio::spawn(async move {
             tokio::time::sleep(Duration::from_millis(100)).await;
-            let mut stream = UdsStream::connect(socket_path).await.unwrap();
+            let mut stream = UdsStream::connect(&sp).await.unwrap();
             stream.send_msg("hello").await.unwrap();
             let response = stream.recv_msg().await.unwrap();
             assert_eq!(response, "world");
@@ -140,6 +151,6 @@ mod tests {
         })
         .await;
 
-        let _ = std::fs::remove_file(socket_path);
+        let _ = std::fs::remove_file(&socket_path);
     }
 }
