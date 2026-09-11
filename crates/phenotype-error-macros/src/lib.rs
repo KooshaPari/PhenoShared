@@ -6,21 +6,24 @@ use proc_macro::TokenStream;
 use quote::quote;
 
 /// Derive macro for `PhenotypeError` trait
+///
+/// Generates `Display` (via `Debug` formatting) and `std::error::Error` impls
+/// for the annotated type.
 #[proc_macro_derive(PhenotypeError)]
 pub fn derive_error(input: TokenStream) -> TokenStream {
-    let input = proc_macro2::TokenStream::from(input);
-    
-    // Simple implementation that generates Display and Error traits
+    let input = syn::parse_macro_input!(input as syn::DeriveInput);
+    let name = &input.ident;
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+
     let expanded = quote! {
-        // The derive macro implementation
-        impl std::fmt::Display for #input {
+        impl #impl_generics std::fmt::Display for #name #ty_generics #where_clause {
             fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
                 write!(f, "{:?}", self)
             }
         }
-        
-        impl std::error::Error for #input {}
+
+        impl #impl_generics std::error::Error for #name #ty_generics #where_clause {}
     };
-    
+
     TokenStream::from(expanded)
 }
