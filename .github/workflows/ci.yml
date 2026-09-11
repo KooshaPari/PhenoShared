@@ -98,6 +98,25 @@ jobs:
         run: |
           cargo test --workspace --no-fail-fast
 
+  bench:
+    name: Benchmarks
+    needs: detect
+    if: needs.detect.outputs.has_rust == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Compile benchmarks
+        run: cargo bench --workspace --no-run 2>&1
+      - name: Run benchmarks (smoke test)
+        run: |
+          for crate in pheno-proc-core pheno-proc-shm pheno-proc-queue pheno-proc-dedup pheno-proc-uds bifrost-routing forgecode-core phenotype_skills phenotype-daemon; do
+            echo "::group::$crate"
+            cargo bench -p "$crate" -- --quick 2>&1 || echo "::warning::bench failed for $crate"
+            echo "::endgroup::"
+          done
+
   cargo-deny:
     name: Cargo Deny (Advisories + Licenses)
     needs: detect
@@ -201,7 +220,7 @@ jobs:
   lint:
     name: ci / lint
     if: always()
-    needs: [detect, rust, cargo-deny, python, go, typescript, security, dep-review]
+    needs: [detect, rust, cargo-deny, python, go, typescript, security, dep-review, bench]
     runs-on: ubuntu-latest
     steps:
       - name: Aggregate lint gate
@@ -215,6 +234,7 @@ jobs:
             "typescript:${{ needs.typescript.result }}" \
             "security:${{ needs.security.result }}" \
             "dep-review:${{ needs.dep-review.result }}" \
+            "bench:${{ needs.bench.result }}" \
             ; do
             name="${pair%%:*}"
             result="${pair#*:}"
@@ -238,7 +258,7 @@ jobs:
   test:
     name: ci / test
     if: always()
-    needs: [lint]
+    needs: [lint, bench]
     runs-on: ubuntu-latest
     steps:
       - name: Test gate

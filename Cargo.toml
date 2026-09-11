@@ -13,6 +13,9 @@ exclude = [
     "crates/phenotype-errors",
     "crates/phenotype-error-macros",
     "crates/phenotype-config-loader",
+    # cargo-fuzz targets live in standalone Cargo.tomls
+    "crates/pheno-proc-runtime/pheno-proc-queue/fuzz",
+    "crates/pheno-proc-runtime/pheno-proc-dedup/fuzz",
 ]
 members = [
     "rust/phenotype-agent-contracts",
