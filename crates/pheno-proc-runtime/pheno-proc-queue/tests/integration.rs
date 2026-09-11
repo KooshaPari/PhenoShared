@@ -200,9 +200,7 @@ fn test_cleanup_completed() {
     queue
         .update_status(&item1.id, QueueStatus::Completed)
         .unwrap();
-    queue
-        .update_status(&item3.id, QueueStatus::Failed)
-        .unwrap();
+    queue.update_status(&item3.id, QueueStatus::Failed).unwrap();
 
     let removed = queue.cleanup_completed();
     assert_eq!(removed, 2);
