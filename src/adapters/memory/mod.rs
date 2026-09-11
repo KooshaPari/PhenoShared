@@ -154,7 +154,7 @@ pub struct SqliteMemoryAdapter {
 
 #[cfg(feature = "sqlite-memory")]
 impl SqliteMemoryAdapter {
-    /// Open (or create) a SQLite file and ensure the schema is present.
+    /// Open (or create) a `SQLite` file and ensure the schema is present.
     pub fn open(path: &str) -> Result<Self> {
         let conn = rusqlite::Connection::open(path)
             .map_err(|e| crate::domain::Error::Memory(format!("sqlite: {e}")))?;
@@ -176,6 +176,11 @@ impl SqliteMemoryAdapter {
 }
 
 #[cfg(feature = "sqlite-memory")]
+fn sqlite_limit(limit: usize) -> i64 {
+    i64::try_from(limit).unwrap_or(i64::MAX)
+}
+
+#[cfg(feature = "sqlite-memory")]
 fn parse_role(s: &str) -> crate::domain::memory::MemoryRole {
     use crate::domain::memory::MemoryRole;
     match s {
@@ -187,13 +192,12 @@ fn parse_role(s: &str) -> crate::domain::memory::MemoryRole {
 }
 
 #[cfg(feature = "sqlite-memory")]
-fn row_to_entry(ts: String, role_s: String, content: String, metadata_s: String) -> MemoryEntry {
-    let role = parse_role(&role_s);
+fn row_to_entry(ts: &str, role_s: &str, content: String, metadata_s: &str) -> MemoryEntry {
+    let role = parse_role(role_s);
     let metadata: serde_json::Value =
-        serde_json::from_str(&metadata_s).unwrap_or(serde_json::json!({}));
-    let timestamp = chrono::DateTime::parse_from_rfc3339(&ts)
-        .map(|d| d.with_timezone(&chrono::Utc))
-        .unwrap_or_else(|_| chrono::Utc::now());
+        serde_json::from_str(metadata_s).unwrap_or_else(|_| serde_json::json!({}));
+    let timestamp = chrono::DateTime::parse_from_rfc3339(ts)
+        .map_or_else(|_| chrono::Utc::now(), |d| d.with_timezone(&chrono::Utc));
     MemoryEntry {
         role,
         content,
@@ -220,6 +224,7 @@ impl MemoryPort for SqliteMemoryAdapter {
             ],
         )
         .map_err(|e| crate::domain::Error::Memory(format!("sqlite insert: {e}")))?;
+        drop(conn);
         Ok(())
     }
 
@@ -232,7 +237,7 @@ impl MemoryPort for SqliteMemoryAdapter {
             .prepare("SELECT ts, role, content, metadata FROM memories ORDER BY ts DESC LIMIT ?1")
             .map_err(|e| crate::domain::Error::Memory(format!("sqlite prepare: {e}")))?;
         let rows = stmt
-            .query_map(rusqlite::params![limit as i64], |row| {
+            .query_map(rusqlite::params![sqlite_limit(limit)], |row| {
                 Ok((
                     row.get::<_, String>(0)?,
                     row.get::<_, String>(1)?,
@@ -241,13 +246,17 @@ impl MemoryPort for SqliteMemoryAdapter {
                 ))
             })
             .map_err(|e| crate::domain::Error::Memory(format!("sqlite query: {e}")))?;
-        rows.into_iter()
+        let out: Vec<MemoryEntry> = rows
+            .into_iter()
             .map(|r| {
                 let (ts, role, content, metadata) =
                     r.map_err(|e| crate::domain::Error::Memory(format!("sqlite row: {e}")))?;
-                Ok(row_to_entry(ts, role, content, metadata))
+                Ok(row_to_entry(&ts, &role, content, &metadata))
             })
-            .collect()
+            .collect::<Result<Vec<_>>>()?;
+        drop(stmt);
+        drop(conn);
+        Ok(out)
     }
 
     fn search(&self, query: &str) -> Result<Vec<MemoryEntry>> {
@@ -272,13 +281,17 @@ impl MemoryPort for SqliteMemoryAdapter {
                 ))
             })
             .map_err(|e| crate::domain::Error::Memory(format!("sqlite query: {e}")))?;
-        rows.into_iter()
+        let out: Vec<MemoryEntry> = rows
+            .into_iter()
             .map(|r| {
                 let (ts, role, content, metadata) =
                     r.map_err(|e| crate::domain::Error::Memory(format!("sqlite row: {e}")))?;
-                Ok(row_to_entry(ts, role, content, metadata))
+                Ok(row_to_entry(&ts, &role, content, &metadata))
             })
-            .collect()
+            .collect::<Result<Vec<_>>>()?;
+        drop(stmt);
+        drop(conn);
+        Ok(out)
     }
 }
 
@@ -286,6 +299,13 @@ impl MemoryPort for SqliteMemoryAdapter {
 mod tests {
     use super::*;
     use crate::domain::memory::{MemoryEntry, MemoryRole};
+
+    #[cfg(feature = "sqlite-memory")]
+    #[test]
+    fn sqlite_limit_saturates_at_i64_max() {
+        assert_eq!(sqlite_limit(3), 3);
+        assert_eq!(sqlite_limit(usize::MAX), i64::MAX);
+    }
 
     #[test]
     fn in_memory_adapter_add_and_recent() {
