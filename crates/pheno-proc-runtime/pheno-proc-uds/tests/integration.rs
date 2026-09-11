@@ -330,3 +330,37 @@ async fn test_client_disconnect_mid_stream() {
     let _ = timeout(Duration::from_secs(5), server_handle).await;
     cleanup(&path);
 }
+
+// ---------------------------------------------------------------------------
+// Graceful shutdown: accept() returns ConnectionClosed after shutdown()
+// ---------------------------------------------------------------------------
+
+#[tokio::test]
+async fn test_shutdown_causes_accept_to_return_error() {
+    let path = sock_path("shutdown");
+    let server = UdsServer::bind(&path).await.unwrap();
+    let server = std::sync::Arc::new(server);
+
+    // Spawn a task that blocks on accept.
+    let server_clone = server.clone();
+    let server_handle = tokio::spawn(async move {
+        let result = server_clone.accept().await;
+        match result {
+            Err(pheno_proc_uds::UdsError::ConnectionClosed) => {}
+            other => panic!("expected ConnectionClosed, got {other:?}"),
+        }
+    });
+
+    // Give the accept call time to start blocking.
+    tokio::time::sleep(Duration::from_millis(50)).await;
+
+    // Signal shutdown from outside the spawned task.
+    server.shutdown();
+
+    let result = timeout(Duration::from_secs(5), server_handle).await;
+    assert!(
+        result.is_ok(),
+        "server task did not complete after shutdown"
+    );
+    cleanup(&path);
+}
