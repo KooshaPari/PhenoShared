@@ -21,4 +21,4 @@ jobs:
         run: cargo install cargo-fuzz
 
       - name: Run fuzz targets
-        run: cargo fuzz run fuzz_target -- -max_total_time=60
+        run: cargo fuzz run --fuzz-dir fuzz fuzz_target -- -max_total_time=60
