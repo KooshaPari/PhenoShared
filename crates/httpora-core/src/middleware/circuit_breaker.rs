@@ -70,9 +70,7 @@ struct BreakerInner {
 impl CircuitBreaker {
     /// Acquire the inner mutex, converting a poisoned lock into
     /// [`HttptoraError::Poisoned`].
-    fn lock_inner(
-        &self,
-    ) -> Result<std::sync::MutexGuard<'_, BreakerInner>, HttptoraError> {
+    fn lock_inner(&self) -> Result<std::sync::MutexGuard<'_, BreakerInner>, HttptoraError> {
         self.inner.lock().map_err(|e| HttptoraError::Poisoned {
             detail: format!("circuit breaker mutex: {e}"),
         })
