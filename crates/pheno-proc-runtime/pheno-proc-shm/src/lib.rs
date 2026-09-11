@@ -7,10 +7,13 @@ use thiserror::Error;
 /// Shared memory error
 #[derive(Debug, Error)]
 pub enum ShmError {
+    /// The named shared memory segment was not found.
     #[error("shared memory not found: {0}")]
     NotFound(String),
+    /// A segment with this name already exists.
     #[error("shared memory already exists: {0}")]
     AlreadyExists(String),
+    /// An underlying I/O error occurred.
     #[error("IO error: {0}")]
     Io(#[from] std::io::Error),
 }
@@ -24,6 +27,9 @@ pub struct SharedMemory {
 }
 
 impl SharedMemory {
+    /// Create a new shared memory segment with the given name and byte size.
+    ///
+    /// Allocates a zeroed buffer of `size` bytes.
     pub fn create(name: &str, size: usize) -> Result<Self, ShmError> {
         Ok(Self {
             name: name.to_string(),
@@ -31,6 +37,10 @@ impl SharedMemory {
         })
     }
 
+    /// Open an existing shared memory segment by name.
+    ///
+    /// In this in-memory implementation the segment is not found until
+    /// it has been registered via [`ShmRegistry::create`].
     pub fn open(name: &str) -> Result<Self, ShmError> {
         Ok(Self {
             name: name.to_string(),
@@ -38,6 +48,9 @@ impl SharedMemory {
         })
     }
 
+    /// Write a byte slice into the segment at the given byte offset.
+    ///
+    /// Returns an I/O error if the write would exceed the buffer bounds.
     pub fn write(&mut self, offset: usize, data: &[u8]) -> Result<(), ShmError> {
         if offset + data.len() > self.data.len() {
             return Err(ShmError::Io(std::io::Error::new(
@@ -49,6 +62,9 @@ impl SharedMemory {
         Ok(())
     }
 
+    /// Read `len` bytes starting at `offset`.
+    ///
+    /// Returns an I/O error if the read would exceed the buffer bounds.
     pub fn read(&self, offset: usize, len: usize) -> Result<Vec<u8>, ShmError> {
         if offset + len > self.data.len() {
             return Err(ShmError::Io(std::io::Error::new(
@@ -59,6 +75,7 @@ impl SharedMemory {
         Ok(self.data[offset..offset + len].to_vec())
     }
 
+    /// Return the total capacity of the shared memory segment in bytes.
     pub fn size(&self) -> usize {
         self.data.len()
     }
@@ -71,12 +88,17 @@ pub struct ShmRegistry {
 }
 
 impl ShmRegistry {
+    /// Create an empty, thread-safe shared memory registry.
     pub fn new() -> Self {
         Self {
             segments: Arc::new(Mutex::new(HashMap::new())),
         }
     }
 
+    /// Register a new shared memory segment with the given name and byte size.
+    ///
+    /// Returns an [`ShmError::AlreadyExists`] error if a segment with this
+    /// name is already registered.
     pub fn create(&self, name: &str, size: usize) -> Result<Arc<Mutex<SharedMemory>>, ShmError> {
         let mut segments = self.segments.lock().unwrap();
         if segments.contains_key(name) {
@@ -87,6 +109,9 @@ impl ShmRegistry {
         Ok(shm)
     }
 
+    /// Look up an existing shared memory segment by name.
+    ///
+    /// Returns [`ShmError::NotFound`] when the segment has not been created.
     pub fn open(&self, name: &str) -> Result<Arc<Mutex<SharedMemory>>, ShmError> {
         let segments = self.segments.lock().unwrap();
         segments
@@ -95,6 +120,9 @@ impl ShmRegistry {
             .ok_or_else(|| ShmError::NotFound(name.to_string()))
     }
 
+    /// Remove a registered segment by name.
+    ///
+    /// Returns [`ShmError::NotFound`] if the segment does not exist.
     pub fn remove(&self, name: &str) -> Result<(), ShmError> {
         let mut segments = self.segments.lock().unwrap();
         segments
@@ -103,6 +131,7 @@ impl ShmRegistry {
         Ok(())
     }
 
+    /// Return the names of all currently registered segments.
     pub fn list(&self) -> Vec<String> {
         let segments = self.segments.lock().unwrap();
         segments.keys().cloned().collect()

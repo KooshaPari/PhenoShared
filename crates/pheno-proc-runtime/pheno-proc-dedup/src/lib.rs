@@ -24,30 +24,38 @@ pub struct DedupFilter<T: Hash + Eq> {
 }
 
 impl<T: Hash + Eq> DedupFilter<T> {
+    /// Create an empty deduplication filter.
     pub fn new() -> Self {
         Self {
             seen: HashSet::new(),
         }
     }
 
+    /// Create an empty deduplication filter pre-allocated to `capacity` items.
     pub fn with_capacity(capacity: usize) -> Self {
         Self {
             seen: HashSet::with_capacity(capacity),
         }
     }
 
+    /// Insert `item` and return `true` if it was not already present.
+    ///
+    /// Returns `false` when the item was already in the set.
     pub fn check_and_insert(&mut self, item: T) -> bool {
         self.seen.insert(item)
     }
 
+    /// Remove all previously recorded items.
     pub fn clear(&mut self) {
         self.seen.clear();
     }
 
+    /// Return the number of distinct items recorded so far.
     pub fn len(&self) -> usize {
         self.seen.len()
     }
 
+    /// Return `true` if no items have been recorded.
     pub fn is_empty(&self) -> bool {
         self.seen.is_empty()
     }
@@ -61,6 +69,7 @@ pub struct BloomFilter {
 }
 
 impl BloomFilter {
+    /// Create a new bloom filter with `size` bits and `hash_count` hash functions.
     pub fn new(size: usize, hash_count: usize) -> Self {
         Self {
             bits: vec![false; size],
@@ -69,6 +78,10 @@ impl BloomFilter {
         }
     }
 
+    /// Add an item to the filter.
+    ///
+    /// After calling this method, [`BloomFilter::check`] will likely return
+    /// `true` for the same item (subject to the false-positive rate).
     pub fn add(&mut self, item: &[u8]) {
         for i in 0..self.hash_count {
             let idx = self.hash(item, i) % self.size;
@@ -76,6 +89,9 @@ impl BloomFilter {
         }
     }
 
+    /// Check whether an item is **probably** in the filter.
+    ///
+    /// May return a false positive but never a false negative.
     pub fn check(&self, item: &[u8]) -> bool {
         for i in 0..self.hash_count {
             let idx = self.hash(item, i) % self.size;
@@ -86,6 +102,10 @@ impl BloomFilter {
         true
     }
 
+    /// Check whether the item is present, and insert it if not.
+    ///
+    /// Returns `true` if the item was already probably present,
+    /// `false` if it was newly inserted.
     pub fn check_and_add(&mut self, item: &[u8]) -> bool {
         let exists = self.check(item);
         if !exists {
@@ -109,14 +129,14 @@ impl BloomFilter {
 // Command Deduplication (ported from thegent-sharecli)
 // ============================================================================
 
-/// Status of a command lock
+/// Status of a command lock.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LockStatus {
-    /// Lock is held by a process
+    /// The lock is actively held by a process.
     Locked,
-    /// Lock has been released
+    /// The lock has been explicitly released.
     Released,
-    /// Lock has expired
+    /// The lock has exceeded its TTL and is no longer valid.
     Expired,
 }
 
