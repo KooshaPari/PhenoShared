@@ -270,8 +270,8 @@ impl TracingOtelSpan {
 
         let span = tracing::info_span!(
             "router",
-            otel.kind = kind.as_str(),
-            otel.kind_code = kind.otlp_kind(),
+            otel.kind = field::Empty,
+            otel.kind_code = field::Empty,
             // 7 attribute slots:
             provider = field::Empty,
             model = field::Empty,
@@ -287,8 +287,10 @@ impl TracingOtelSpan {
             task.id = field::Empty,
             task.name = field::Empty,
             task.priority = field::Empty,
+            task.state = field::Empty,
         );
         let me = Self { span };
+        me.set_kind(kind);
         for (k, v) in attrs.iter() {
             OtelSpanExt::set_attribute(&me, k, v);
         }
