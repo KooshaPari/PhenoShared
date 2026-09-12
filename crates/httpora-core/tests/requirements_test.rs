@@ -126,7 +126,10 @@ fn fr15_request_extractor_handles_bearer_and_json() {
     let mut headers = HashMap::new();
     headers.insert("authorization".to_owned(), "Bearer token".to_owned());
     let req = request("POST", headers, br#"{"key":"value"}"#.to_vec());
-    assert_eq!(RequestExtractor::bearer_token(&req).as_deref(), Some("token"));
+    assert_eq!(
+        RequestExtractor::bearer_token(&req).as_deref(),
+        Some("token")
+    );
     assert_eq!(
         RequestExtractor::json_body(&req).unwrap(),
         serde_json::json!({ "key": "value" })

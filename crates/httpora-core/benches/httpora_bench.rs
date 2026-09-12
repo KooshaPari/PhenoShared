@@ -1,11 +1,11 @@
-use criterion::{black_box, criterion_group, criterion_main, Criterion, BenchmarkId};
+use criterion::{black_box, criterion_group, criterion_main, BenchmarkId, Criterion};
 use httpora_core::middleware::circuit_breaker::{
     CircuitBreaker, CircuitBreakerConfig, CircuitState,
 };
 use httpora_core::middleware::rate_limit::RateLimiter;
 use httpora_core::middleware::retry::{BackoffConfig, HttpMethod, RetryConfig, RetryLayer};
-use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::Arc;
 use std::time::Duration;
 
 // ---------------------------------------------------------------------------
@@ -98,8 +98,7 @@ fn bench_retry(c: &mut Criterion) {
         let retry = RetryLayer::new(3, Duration::from_millis(10));
         b.iter(|| {
             rt.block_on(async {
-                black_box(retry.execute(|| async { Ok::<_, String>(42) }).await)
-                    .ok();
+                black_box(retry.execute(|| async { Ok::<_, String>(42) }).await).ok();
             });
         });
     });
@@ -159,8 +158,7 @@ fn bench_retry(c: &mut Criterion) {
         let retry = RetryLayer::with_config(config);
         b.iter(|| {
             rt.block_on(async {
-                black_box(retry.execute(|| async { Ok::<_, String>(42) }).await)
-                    .ok();
+                black_box(retry.execute(|| async { Ok::<_, String>(42) }).await).ok();
             });
         });
     });
@@ -223,7 +221,7 @@ fn bench_circuit_breaker(c: &mut Criterion) {
         };
         let cb = CircuitBreaker::with_config(config);
         cb.on_failure().ok(); // trips immediately
-        // Transition to half-open (reset_timeout is 0)
+                              // Transition to half-open (reset_timeout is 0)
         cb.before_request().ok();
         assert_eq!(cb.state().unwrap(), CircuitState::HalfOpen);
         b.iter(|| {

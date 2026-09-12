@@ -21,9 +21,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install lefthook
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          curl -sSfL https://raw.githubusercontent.com/evilmartians/lefthook/master/install.sh | sh
-          echo "${{ github.workspace }}/bin" >> "$GITHUB_PATH"
+          LEFTHOOK_VERSION=$(gh api repos/evilmartians/lefthook/releases/latest --jq .tag_name)
+          curl -sSfL "https://github.com/evilmartians/lefthook/releases/download/${LEFTHOOK_VERSION}/lefthook_${LEFTHOOK_VERSION#v}_Linux_x86_64.gz" | gunzip > lefthook
+          chmod +x lefthook
+          echo "$PWD" >> "$GITHUB_PATH"
+          ./lefthook version
 
       - name: Detect languages
         id: detect
