@@ -62,6 +62,12 @@ pub struct SharedState {
     pub buffer_pool: Arc<RwLock<BytesPool>>,
 }
 
+impl Default for SharedState {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl SharedState {
     pub fn new() -> Self {
         Self {

@@ -5,9 +5,10 @@
 //! [`CommandGroupProcess`] via [`ProcessPort`].
 
 use anyhow::Result;
-use std::collections::HashMap;
+use dashmap::DashMap;
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex};
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::Arc;
 use std::time::Instant;
 
 pub use runtime_process::CommandGroupProcess;
@@ -15,39 +16,41 @@ pub use substrate_core::process_port::{
     ProcessHandle, ProcessPort, ProcessSpawnSpec, ProcessState,
 };
 
-/// Information about a managed process
+/// Information about a managed process.
+///
+/// Contains metadata tracked by the process pool for lifecycle management.
 #[derive(Debug, Clone)]
 pub struct ProcessInfo {
-    /// Process ID
+    /// Process ID assigned by the OS.
     pub pid: u32,
-    /// Process name
+    /// Human-readable process name.
     pub name: String,
-    /// Project name
+    /// Project this process belongs to.
     pub project: String,
-    /// Harness type (e.g., "claude", "codex")
+    /// Harness type (e.g., "claude", "codex").
     pub harness: String,
-    /// When the process started
+    /// When the process was spawned.
     pub started_at: Instant,
-    /// Current status
+    /// Current lifecycle status.
     pub status: ProcessStatus,
-    /// Memory usage in MB
+    /// Memory usage in MB (reported by the harness).
     pub memory_mb: u64,
-    /// CPU usage percentage
+    /// CPU usage percentage (if available).
     pub cpu_percent: Option<f32>,
-    /// Command arguments
+    /// Command-line arguments used to spawn the process.
     pub cmd: Vec<String>,
 }
 
-/// Process status
+/// Lifecycle status of a managed process.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ProcessStatus {
-    /// Process is running
+    /// Process is actively running.
     Running,
-    /// Process is stopped
+    /// Process has been stopped (e.g., via SIGSTOP).
     Stopped,
-    /// Process has exited
+    /// Process has exited normally.
     Exited,
-    /// Process is in error state
+    /// Process encountered an error.
     Error,
 }
 
@@ -72,68 +75,82 @@ impl From<&ProcessState> for ProcessStatus {
 }
 
 /// A managed process with lifecycle control backed by substrate [`ProcessHandle`].
+///
+/// Wraps a [`ProcessInfo`] with the underlying [`ProcessHandle`] so the pool
+/// can delegate spawn/kill/status operations to the substrate runtime.
 #[derive(Debug, Clone)]
 pub struct ManagedProcess {
-    /// Process information
+    /// Process metadata.
     pub info: ProcessInfo,
-    /// Substrate process handle for lifecycle operations
+    /// Substrate process handle for lifecycle operations.
     pub handle: ProcessHandle,
-    /// Command that was executed
+    /// The full command string that was executed.
     pub command: String,
-    /// Working directory
+    /// Working directory for the process.
     pub cwd: String,
 }
 
-/// Filter for querying processes
+/// Filter predicate for querying processes from a [`ProcessPool`].
 #[derive(Debug, Clone)]
 pub enum ProcessFilter {
-    /// Return all processes
+    /// Match all processes.
     All,
-    /// Filter by project name
+    /// Match processes belonging to a specific project.
     ByProject(String),
-    /// Filter by harness type
+    /// Match processes using a specific harness type.
     ByHarness(String),
 }
 
-/// Resource limits for a project
+/// Resource limits for a project.
+///
+/// Used by [`ProjectResources`] to enforce per-project caps on memory
+/// and process count.
 #[derive(Debug, Clone)]
 pub struct ProjectLimits {
-    /// Memory limit in MB
+    /// Maximum memory in MB.
     pub memory_limit_mb: u64,
-    /// Maximum number of processes
+    /// Maximum number of concurrent processes.
     pub max_processes: usize,
-    /// CPU affinity (optional)
+    /// Optional CPU core affinity list.
     pub cpu_affinity: Option<Vec<usize>>,
 }
 
-/// Resource tracking for a project
+/// Resource tracking for a project.
+///
+/// Uses [`DashMap`] for lock-free concurrent access. Limits are per-project;
+/// querying a project that has no limits returns the default ([4096 MB, 10 procs]).
 #[derive(Debug, Clone)]
 pub struct ProjectResources {
-    /// Current limits per project
-    limits: Arc<Mutex<HashMap<String, ProjectLimits>>>,
+    /// Current limits per project.
+    limits: Arc<DashMap<String, ProjectLimits>>,
 }
 
 impl ProjectResources {
+    /// Create a new, empty resource tracker.
     pub fn new() -> Self {
         Self {
-            limits: Arc::new(Mutex::new(HashMap::new())),
+            limits: Arc::new(DashMap::new()),
         }
     }
 
+    /// Get limits for a project, returning defaults if not explicitly set.
     pub async fn get_limits(&self, project: &str) -> ProjectLimits {
-        let limits = self.limits.lock().unwrap();
-        limits.get(project).cloned().unwrap_or(ProjectLimits {
-            memory_limit_mb: 4096,
-            max_processes: 10,
-            cpu_affinity: None,
-        })
+        self.limits
+            .get(project)
+            .map(|r| r.value().clone())
+            .unwrap_or(ProjectLimits {
+                memory_limit_mb: 4096,
+                max_processes: 10,
+                cpu_affinity: None,
+            })
     }
 
+    /// Set or update resource limits for a project.
     pub async fn set_limits(&self, project: &str, limits: ProjectLimits) {
-        let mut l = self.limits.lock().unwrap();
-        l.insert(project.to_string(), limits);
+        self.limits.insert(project.to_string(), limits);
     }
 
+    /// Check current usage against limits for a project.
     pub async fn check_limits(&self, project: &str) -> Result<ProjectLimitCheck> {
         let limits = self.get_limits(project).await;
         Ok(ProjectLimitCheck {
@@ -153,107 +170,209 @@ impl Default for ProjectResources {
     }
 }
 
-/// Result of checking project limits
+/// Result of checking project resource limits.
 #[derive(Debug, Clone)]
 pub struct ProjectLimitCheck {
+    /// Current memory usage in MB.
     pub memory_mb: u64,
+    /// Configured memory limit in MB.
     pub memory_limit_mb: u64,
+    /// Whether memory usage is within limits.
     pub memory_ok: bool,
+    /// Current number of running processes.
     pub process_count: usize,
+    /// Configured maximum process count.
     pub max_processes: usize,
+    /// Whether process count is within limits.
     pub processes_ok: bool,
 }
 
 impl ProjectLimitCheck {
+    /// Returns `true` if both memory and process limits are satisfied.
     pub fn overall_ok(&self) -> bool {
         self.memory_ok && self.processes_ok
     }
 }
 
-/// Shared runtime for pooled process execution
-#[derive(Debug)]
+/// Shared runtime for pooled process execution.
+///
+/// Manages separate pools for Node.js and Bun harness types, enforcing
+/// per-type capacity limits. Uses atomic counters for thread-safe pool
+/// tracking across spawned background tasks.
 pub struct SharedRuntime {
-    /// Max processes per harness type
+    /// Max processes per harness type.
     pub max_per_type: usize,
-    /// Node processes total
-    pub node_total: usize,
-    /// Node processes idle
-    pub node_idle: usize,
-    /// Bun processes total
-    pub bun_total: usize,
-    /// Bun processes idle
-    pub bun_idle: usize,
+    node_total: Arc<AtomicUsize>,
+    node_idle: Arc<AtomicUsize>,
+    bun_total: Arc<AtomicUsize>,
+    bun_idle: Arc<AtomicUsize>,
+}
+
+impl std::fmt::Debug for SharedRuntime {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SharedRuntime")
+            .field("max_per_type", &self.max_per_type)
+            .field("node_total", &self.node_total.load(Ordering::Relaxed))
+            .field("node_idle", &self.node_idle.load(Ordering::Relaxed))
+            .field("bun_total", &self.bun_total.load(Ordering::Relaxed))
+            .field("bun_idle", &self.bun_idle.load(Ordering::Relaxed))
+            .finish()
+    }
 }
 
 impl SharedRuntime {
+    /// Create a new shared runtime with the given per-type capacity.
+    /// All idle counters start at `max_per_type` (pool is initially fully available).
     pub fn new(max_per_type: usize) -> Self {
         Self {
             max_per_type,
-            node_total: 0,
-            node_idle: 0,
-            bun_total: 0,
-            bun_idle: 0,
+            node_total: Arc::new(AtomicUsize::new(0)),
+            node_idle: Arc::new(AtomicUsize::new(max_per_type)),
+            bun_total: Arc::new(AtomicUsize::new(0)),
+            bun_idle: Arc::new(AtomicUsize::new(max_per_type)),
         }
     }
 
+    /// Get current pool status snapshot.
     pub async fn status(&self) -> PoolStatus {
         PoolStatus {
-            node_total: self.node_total,
-            node_idle: self.node_idle,
-            bun_total: self.bun_total,
-            bun_idle: self.bun_idle,
+            node_total: self.node_total.load(Ordering::Relaxed),
+            node_idle: self.node_idle.load(Ordering::Relaxed),
+            bun_total: self.bun_total.load(Ordering::Relaxed),
+            bun_idle: self.bun_idle.load(Ordering::Relaxed),
             max_per_type: self.max_per_type,
         }
     }
 
+    /// Execute a command through the harness pool.
+    ///
+    /// Selects the pool based on `harness_type` ("node" or "bun") and
+    /// spawns a child process. Returns `(pid, message)` on success.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if the pool is at capacity or the spawn fails.
     pub async fn run_with_pool(
         &self,
         harness_type: &str,
         project: &str,
-        _cmd: &str,
+        cmd: &str,
     ) -> Result<(u32, String)> {
-        let pid = std::process::id();
+        let (idle_atomic, total_atomic) = match harness_type.to_lowercase().as_str() {
+            "node" => (self.node_idle.clone(), self.node_total.clone()),
+            "bun" => (self.bun_idle.clone(), self.bun_total.clone()),
+            other => {
+                return Err(anyhow::anyhow!(
+                    "unknown harness type: '{other}' (expected 'node' or 'bun')"
+                ))
+            }
+        };
+
+        let idle = idle_atomic.load(Ordering::Relaxed);
+        if idle == 0 {
+            return Err(anyhow::anyhow!(
+                "harness pool '{harness_type}' at capacity ({}/{})",
+                self.max_per_type,
+                self.max_per_type
+            ));
+        }
+
+        // Spawn child process
+        let mut child = tokio::process::Command::new(harness_type)
+            .args(cmd.split_whitespace())
+            .spawn()?;
+
+        let pid = child
+            .id()
+            .ok_or_else(|| anyhow::anyhow!("failed to get child pid"))?;
+
+        // Increment total, decrement idle
+        total_atomic.fetch_add(1, Ordering::Relaxed);
+        idle_atomic.fetch_sub(1, Ordering::Relaxed);
+
+        // Background task reclaims the slot when the child exits
+        let max = self.max_per_type;
+        tokio::spawn(async move {
+            let _ = child.wait().await;
+            total_atomic.fetch_sub(1, Ordering::Relaxed);
+            let prev = idle_atomic.fetch_add(1, Ordering::Relaxed);
+            if prev + 1 > max {
+                idle_atomic.store(max, Ordering::Relaxed);
+            }
+        });
+
         Ok((pid, format!("{} process for {}", harness_type, project)))
     }
 
+    /// Run a health check on the pool.
+    ///
+    /// Reports whether the pool has any capacity issues.
     pub async fn health_check(&self) -> HealthStatus {
+        let mut issues = Vec::new();
+        let nt = self.node_total.load(Ordering::Relaxed);
+        let bt = self.bun_total.load(Ordering::Relaxed);
+        if nt > self.max_per_type {
+            issues.push(format!(
+                "node pool over capacity: {}/{}",
+                nt, self.max_per_type
+            ));
+        }
+        if bt > self.max_per_type {
+            issues.push(format!(
+                "bun pool over capacity: {}/{}",
+                bt, self.max_per_type
+            ));
+        }
         HealthStatus {
-            healthy: true,
-            issues: vec![],
-            node_in_use: self.node_total - self.node_idle,
-            bun_in_use: self.bun_total - self.bun_idle,
+            healthy: issues.is_empty(),
+            issues,
+            node_in_use: nt.saturating_sub(self.node_idle.load(Ordering::Relaxed)),
+            bun_in_use: bt.saturating_sub(self.bun_idle.load(Ordering::Relaxed)),
         }
     }
 }
 
-/// Pool status summary
+/// Snapshot of pool utilization across harness types.
 #[derive(Debug, Clone)]
 pub struct PoolStatus {
+    /// Total Node processes spawned.
     pub node_total: usize,
+    /// Idle Node process slots.
     pub node_idle: usize,
+    /// Total Bun processes spawned.
     pub bun_total: usize,
+    /// Idle Bun process slots.
     pub bun_idle: usize,
+    /// Maximum processes allowed per type.
     pub max_per_type: usize,
 }
 
-/// Health check result
+/// Health check result for the process pool.
 #[derive(Debug, Clone)]
 pub struct HealthStatus {
+    /// Whether the pool is healthy (no capacity issues).
     pub healthy: bool,
+    /// Human-readable descriptions of any issues found.
     pub issues: Vec<String>,
+    /// Number of active Node processes.
     pub node_in_use: usize,
+    /// Number of active Bun processes.
     pub bun_in_use: usize,
 }
 
 /// Process pool for managing multiple processes via substrate [`CommandGroupProcess`].
+///
+/// Uses [`DashMap`] for lock-free concurrent access to the process registry.
+/// The pool enforces memory and process-count limits, and delegates spawn/kill
+/// operations to the substrate [`CommandGroupProcess`] runtime.
 pub struct ProcessPool {
-    /// All managed processes
-    processes: Arc<Mutex<HashMap<u32, ManagedProcess>>>,
-    /// Substrate-backed process lifecycle manager
+    /// All managed processes, keyed by PID.
+    processes: Arc<DashMap<u32, ManagedProcess>>,
+    /// Substrate-backed process lifecycle manager.
     runtime: CommandGroupProcess,
-    /// Maximum memory limit in MB
+    /// Maximum memory limit in MB.
     pub max_memory_mb: u64,
-    /// Maximum number of processes
+    /// Maximum number of processes.
     pub max_processes: u32,
 }
 
@@ -273,10 +392,10 @@ impl ProcessPool {
         Self::with_limits(4096, 100)
     }
 
-    /// Create a new process pool with custom limits
+    /// Create a new process pool with custom limits.
     pub fn with_limits(max_memory_mb: u64, max_processes: u32) -> Self {
         Self {
-            processes: Arc::new(Mutex::new(HashMap::new())),
+            processes: Arc::new(DashMap::new()),
             runtime: CommandGroupProcess::new(),
             max_memory_mb,
             max_processes,
@@ -288,46 +407,54 @@ impl ProcessPool {
         &self.runtime
     }
 
-    /// Add a process to the pool
+    /// Add a process to the pool.
     pub fn add(&self, process: ManagedProcess) {
-        let mut processes = self.processes.lock().unwrap();
-        processes.insert(process.info.pid, process);
+        self.processes.insert(process.info.pid, process);
     }
 
-    /// Remove a process from the pool
+    /// Remove a process from the pool.
     pub fn remove(&self, pid: u32) -> Option<ManagedProcess> {
-        let mut processes = self.processes.lock().unwrap();
-        processes.remove(&pid)
+        self.processes.remove(&pid).map(|(_, v)| v)
     }
 
-    /// Get a process by PID
+    /// Get a process by PID.
     pub fn get(&self, pid: u32) -> Option<ManagedProcess> {
-        let processes = self.processes.lock().unwrap();
-        processes.get(&pid).cloned()
+        self.processes.get(&pid).map(|r| r.value().clone())
     }
 
-    /// List all processes
+    /// List all processes.
     pub fn list(&self) -> Vec<ProcessInfo> {
-        let processes = self.processes.lock().unwrap();
-        processes.values().map(|p| p.info.clone()).collect()
+        self.processes
+            .iter()
+            .map(|r| r.value().info.clone())
+            .collect()
     }
 
-    /// Find processes matching a filter
+    /// Find processes matching a filter.
     pub fn find(&self, filter: ProcessFilter) -> Vec<ProcessInfo> {
-        let processes = self.processes.lock().unwrap();
-        match filter {
-            ProcessFilter::All => processes.values().map(|p| p.info.clone()).collect(),
-            ProcessFilter::ByProject(project) => processes
-                .values()
-                .filter(|p| p.info.project == project)
-                .map(|p| p.info.clone())
-                .collect(),
-            ProcessFilter::ByHarness(harness) => processes
-                .values()
-                .filter(|p| p.info.harness == harness)
-                .map(|p| p.info.clone())
-                .collect(),
-        }
+        self.processes
+            .iter()
+            .filter_map(|r| {
+                let p = r.value();
+                match &filter {
+                    ProcessFilter::All => Some(p.info.clone()),
+                    ProcessFilter::ByProject(project) => {
+                        if p.info.project == *project {
+                            Some(p.info.clone())
+                        } else {
+                            None
+                        }
+                    }
+                    ProcessFilter::ByHarness(harness) => {
+                        if p.info.harness == *harness {
+                            Some(p.info.clone())
+                        } else {
+                            None
+                        }
+                    }
+                }
+            })
+            .collect()
     }
 
     /// Spawn a new process via substrate [`CommandGroupProcess`]
@@ -379,57 +506,49 @@ impl ProcessPool {
         Ok(info)
     }
 
-    /// Kill a process by PID via substrate process-group kill
+    /// Kill a process by PID via substrate process-group kill.
     pub async fn kill(&self, pid: u32) -> Result<()> {
-        let handle = {
-            let processes = self.processes.lock().unwrap();
-            processes
-                .get(&pid)
-                .map(|p| p.handle)
-                .ok_or_else(|| anyhow::anyhow!("Process {pid} not found"))?
-        };
+        let handle = self
+            .processes
+            .get(&pid)
+            .map(|r| r.value().handle)
+            .ok_or_else(|| anyhow::anyhow!("Process {pid} not found"))?;
 
         self.runtime
             .kill_group(&handle)
             .await
             .map_err(|e| anyhow::anyhow!(e.to_string()))?;
 
-        let mut processes = self.processes.lock().unwrap();
-        if let Some(proc) = processes.get_mut(&pid) {
+        if let Some(mut proc) = self.processes.get_mut(&pid) {
             proc.info.status = ProcessStatus::Exited;
         }
         Ok(())
     }
 
-    /// Kill all processes
+    /// Kill all processes.
     pub async fn kill_all(&self) -> Result<()> {
-        let handles: Vec<(u32, ProcessHandle)> = {
-            let processes = self.processes.lock().unwrap();
-            processes
-                .iter()
-                .map(|(pid, proc)| (*pid, proc.handle))
-                .collect()
-        };
+        let handles: Vec<(u32, ProcessHandle)> = self
+            .processes
+            .iter()
+            .map(|r| (*r.key(), r.value().handle))
+            .collect();
 
         for (pid, handle) in handles {
             let _ = self.runtime.kill_group(&handle).await;
-            let mut processes = self.processes.lock().unwrap();
-            if let Some(proc) = processes.get_mut(&pid) {
+            if let Some(mut proc) = self.processes.get_mut(&pid) {
                 proc.info.status = ProcessStatus::Exited;
             }
         }
         Ok(())
     }
 
-    /// Refresh status for a managed process from the substrate runtime
+    /// Refresh status for a managed process from the substrate runtime.
     pub async fn refresh_status(&self, pid: u32) -> Result<ProcessStatus> {
-        let handle = {
-            let processes = self.processes.lock().unwrap();
-            processes
-                .get(&pid)
-                .map(|p| p.handle)
-                .ok_or_else(|| anyhow::anyhow!("Process {pid} not found"))?
-        };
+        let handle = self
+            .processes
+            .get(&pid)
+            .map(|r| r.value().handle)
+            .ok_or_else(|| anyhow::anyhow!("Process {pid} not found"))?;
 
         let state = self
             .runtime
@@ -438,62 +557,61 @@ impl ProcessPool {
             .map_err(|e| anyhow::anyhow!(e.to_string()))?;
         let status = ProcessStatus::from(&state);
 
-        let mut processes = self.processes.lock().unwrap();
-        if let Some(proc) = processes.get_mut(&pid) {
+        if let Some(mut proc) = self.processes.get_mut(&pid) {
             proc.info.status = status;
         }
         Ok(status)
     }
 
-    /// Get system memory usage
+    /// Get system memory usage across all managed processes.
     pub async fn system_memory_usage(&self) -> (u64, u64) {
-        let processes = self.processes.lock().unwrap();
-        let used: u64 = processes.values().map(|p| p.info.memory_mb).sum();
+        let used: u64 = self
+            .processes
+            .iter()
+            .map(|r| r.value().info.memory_mb)
+            .sum();
         (used, self.max_memory_mb)
     }
 
-    /// Get process count
+    /// Get the number of managed processes.
     pub fn count(&self) -> usize {
-        let processes = self.processes.lock().unwrap();
-        processes.len()
+        self.processes.len()
     }
 
-    /// Check if pool is at capacity
+    /// Check if pool is at capacity.
     pub fn is_full(&self) -> bool {
-        let processes = self.processes.lock().unwrap();
-        processes.len() >= self.max_processes as usize
+        self.processes.len() >= self.max_processes as usize
     }
 
-    /// Get total memory usage
+    /// Get total memory usage across all processes.
     pub fn total_memory_mb(&self) -> u64 {
-        let processes = self.processes.lock().unwrap();
-        processes.values().map(|p| p.info.memory_mb).sum()
+        self.processes
+            .iter()
+            .map(|r| r.value().info.memory_mb)
+            .sum()
     }
 
-    /// Find processes by project
+    /// Find processes by project name.
     pub fn by_project(&self, project: &str) -> Vec<ManagedProcess> {
-        let processes = self.processes.lock().unwrap();
-        processes
-            .values()
-            .filter(|p| p.info.project == project)
-            .cloned()
+        self.processes
+            .iter()
+            .filter(|r| r.value().info.project == project)
+            .map(|r| r.value().clone())
             .collect()
     }
 
-    /// Find processes by harness
+    /// Find processes by harness type.
     pub fn by_harness(&self, harness: &str) -> Vec<ManagedProcess> {
-        let processes = self.processes.lock().unwrap();
-        processes
-            .values()
-            .filter(|p| p.info.harness == harness)
-            .cloned()
+        self.processes
+            .iter()
+            .filter(|r| r.value().info.harness == harness)
+            .map(|r| r.value().clone())
             .collect()
     }
 
-    /// Clear all processes from the pool (does not kill running children)
+    /// Clear all processes from the pool (does not kill running children).
     pub fn clear(&self) {
-        let mut processes = self.processes.lock().unwrap();
-        processes.clear();
+        self.processes.clear();
     }
 }
 
