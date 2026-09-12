@@ -99,8 +99,11 @@ def serve_dashboard(port: int, dashboard: pathlib.Path, metrics: pathlib.Path):
     class H(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.path.startswith("/metrics.json"):
-                m = aggregate(metrics) if metrics.exists() else {"completed_runs": 0}
-                body = json.dumps(m).encode()
+                try:
+                    body = metrics.read_bytes()
+                    json.loads(body)
+                except (OSError, json.JSONDecodeError):
+                    body = json.dumps(aggregate(DEFAULT_RUNS)).encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(body)))

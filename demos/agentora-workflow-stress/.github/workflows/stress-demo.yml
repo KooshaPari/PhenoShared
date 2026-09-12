@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'examples/tweetclaw_workflow.rs'
-      - 'demos/agentora-workflow-stress/**'
+      - "examples/tweetclaw_workflow.rs"
+      - "demos/agentora-workflow-stress/**"
   workflow_dispatch:
 
 jobs:
@@ -22,7 +22,7 @@ jobs:
           cd demos/agentora-workflow-stress
           N=8 duration_s=15 bash scripts/stress.sh
           mkdir -p artifacts
-          python3 scripts/aggregate.py > artifacts/metrics.json
+          python3 scripts/aggregate.py --out artifacts/metrics.json
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
