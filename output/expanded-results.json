@@ -1,0 +1,59 @@
+{
+  "evaluated_at": "2026-09-12T08:47:00Z",
+  "products": {
+    "phenotype-registry": {
+      "source": "scorecards/phenotype-registry-audit.json",
+      "format": "criteria",
+      "total": 122,
+      "satisfied": 0,
+      "partial": 42,
+      "missing": 80,
+      "avg_score": 17.2
+    },
+    "substrate": {
+      "source": "scorecards/substrate-audit.json",
+      "format": "criteria",
+      "total": 140,
+      "satisfied": 126,
+      "partial": 14,
+      "missing": 0,
+      "avg_score": 95.0
+    },
+    "SessionLedger": {
+      "source": "scorecards/SessionLedger-audit.json",
+      "format": "criteria",
+      "total": 122,
+      "satisfied": 106,
+      "partial": 16,
+      "missing": 0,
+      "avg_score": 93.4
+    },
+    "sharecli": {
+      "source": "scorecards/sharecli-audit.json",
+      "format": "criteria",
+      "total": 122,
+      "satisfied": 47,
+      "partial": 75,
+      "missing": 0,
+      "avg_score": 69.3
+    },
+    "Melosviz": {
+      "source": "scorecards/Melosviz-audit.json",
+      "format": "criteria",
+      "total": 122,
+      "satisfied": 109,
+      "partial": 13,
+      "missing": 0,
+      "avg_score": 94.7
+    },
+    "Tracera-wtrees": {
+      "source": "scorecards/Tracera-wtrees-audit.json",
+      "format": "criteria",
+      "total": 47,
+      "satisfied": 47,
+      "partial": 0,
+      "missing": 0,
+      "avg_score": 100.0
+    }
+  }
+}

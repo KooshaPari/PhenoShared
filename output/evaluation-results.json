@@ -1,0 +1,60 @@
+{
+  "evaluated_at": "2026-09-12T08:45:21.205584Z",
+  "rubric_criteria_count": 4503,
+  "products": {
+    "Melosviz": {
+      "assessed": 109,
+      "failed": 13,
+      "passed": 96,
+      "pass_rate": 88.1,
+      "product": "Melosviz",
+      "card_rows": 122,
+      "unique_criteria": 109
+    },
+    "SessionLedger": {
+      "assessed": 109,
+      "failed": 16,
+      "passed": 93,
+      "pass_rate": 85.3,
+      "product": "SessionLedger",
+      "card_rows": 122,
+      "unique_criteria": 109
+    },
+    "Tracera-wtrees": {
+      "assessed": 47,
+      "failed": 0,
+      "passed": 47,
+      "pass_rate": 100.0,
+      "product": "Tracera-wtrees",
+      "card_rows": 47,
+      "unique_criteria": 47
+    },
+    "phenotype-registry": {
+      "assessed": 109,
+      "failed": 109,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "product": "phenotype-registry",
+      "card_rows": 122,
+      "unique_criteria": 109
+    },
+    "sharecli": {
+      "assessed": 109,
+      "failed": 75,
+      "passed": 34,
+      "pass_rate": 31.2,
+      "product": "sharecli",
+      "card_rows": 122,
+      "unique_criteria": 109
+    },
+    "substrate": {
+      "assessed": 127,
+      "failed": 14,
+      "passed": 113,
+      "pass_rate": 89.0,
+      "product": "substrate",
+      "card_rows": 140,
+      "unique_criteria": 127
+    }
+  }
+}
