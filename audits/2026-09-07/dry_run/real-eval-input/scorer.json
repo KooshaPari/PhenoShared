@@ -1,0 +1,5 @@
+{
+  "identity": "dry-run-evaluator",
+  "version": "v1",
+  "description": "Synthetic-only deterministic dry-run contract validator"
+}

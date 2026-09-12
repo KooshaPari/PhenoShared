@@ -1,0 +1,7 @@
+{
+  "identity": "real-eval-v1",
+  "version": "v1",
+  "description": "Card-to-rubric mapping conversion",
+  "source_format": "scorecard-json",
+  "target_format": "criterion-v2"
+}
