@@ -6,28 +6,43 @@
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "Agentora-wtrees-wt-206",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 0,
+      "missing": 124,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "AgilePlus-recovered-20260822": {
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "AgilePlus-recovered-20260822",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 13,
+      "missing": 111,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "HeliosLab": {
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "HeliosLab",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 30,
+      "missing": 94,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "Melosviz": {
       "assessed": 109,
@@ -42,28 +57,43 @@
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "OmniRoute",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 13,
+      "missing": 111,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "PhenoPlugins": {
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "PhenoPlugins",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 0,
+      "missing": 124,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "PhenoVCS": {
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "PhenoVCS",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 0,
+      "missing": 124,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "SessionLedger": {
       "assessed": 109,
@@ -78,10 +108,15 @@
       "assessed": 127,
       "failed": 83,
       "passed": 44,
-      "pass_rate": 34.6,
+      "pass_rate": 40.7,
       "product": "Tokn",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 57,
+      "partial": 26,
+      "missing": 57,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "Tracera-wtrees": {
       "assessed": 47,
@@ -96,28 +131,43 @@
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "argis-extensions",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 0,
+      "missing": 124,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "cliproxyapi-plusplus": {
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "cliproxyapi-plusplus",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 13,
+      "missing": 111,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "hwLedger": {
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "hwLedger",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 13,
+      "missing": 111,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "nanovms": {
       "assessed": 127,
@@ -126,25 +176,40 @@
       "pass_rate": 100.0,
       "product": "nanovms",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 140,
+      "partial": 0,
+      "missing": 0,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "pheno-crates-hexa-kit": {
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "pheno-crates-hexa-kit",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 0,
+      "missing": 124,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "pheno-crates-hexa-kit-templates-appgen": {
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "pheno-crates-hexa-kit-templates-appgen",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 0,
+      "missing": 124,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "pheno-harness": {
       "assessed": 127,
@@ -153,16 +218,26 @@
       "pass_rate": 100.0,
       "product": "pheno-harness",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 140,
+      "partial": 0,
+      "missing": 0,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "phenoAI": {
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "phenoAI",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 0,
+      "missing": 124,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "phenotype-registry": {
       "assessed": 109,
@@ -177,19 +252,29 @@
       "assessed": 127,
       "failed": 111,
       "passed": 16,
-      "pass_rate": 12.6,
+      "pass_rate": 11.4,
       "product": "phenotype-tooling-mergify",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 16,
+      "partial": 0,
+      "missing": 124,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "portage": {
       "assessed": 127,
       "failed": 83,
       "passed": 44,
-      "pass_rate": 34.6,
+      "pass_rate": 40.7,
       "product": "portage",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 57,
+      "partial": 48,
+      "missing": 35,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "sharecli": {
       "assessed": 109,
@@ -213,19 +298,29 @@
       "assessed": 127,
       "failed": 104,
       "passed": 23,
-      "pass_rate": 18.1,
+      "pass_rate": 16.4,
       "product": "tgt",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 23,
+      "partial": 73,
+      "missing": 44,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     },
     "thegent": {
       "assessed": 127,
       "failed": 102,
       "passed": 25,
-      "pass_rate": 19.7,
+      "pass_rate": 17.9,
       "product": "thegent",
       "card_rows": 140,
-      "unique_criteria": 127
+      "unique_criteria": 127,
+      "satisfied": 25,
+      "partial": 66,
+      "missing": 49,
+      "total_criteria": 140,
+      "scorecard_source": "audit"
     }
   }
 }
