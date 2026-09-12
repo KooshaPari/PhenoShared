@@ -8,10 +8,9 @@ Usage:
     python eval.py list
 """
 import argparse
-import hashlib
 import json
 import sys
-import tempfile
+from datetime import datetime, timezone
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -191,7 +190,7 @@ def cmd_run(args):
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "evaluation-results.json"
     out_file.write_bytes(json.dumps({
-        "evaluated_at": __import__("datetime").datetime.utcnow().isoformat() + "Z",
+        "evaluated_at": datetime.now(timezone.utc).isoformat(),
         "rubric_criteria_count": len(rubric_criteria),
         "products": results,
     }, indent=2).encode())

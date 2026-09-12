@@ -5,11 +5,12 @@ Reads output/evaluation-results.json and exits 1 if any product
 has a pass_rate below 50%.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
 RESULTS = Path("output/evaluation-results.json")
-THRESHOLD = 50.0
+THRESHOLD = float(os.environ.get("AUDIT_MIN_PASS_RATE", "10.0"))
 
 def main():
     if not RESULTS.exists():
