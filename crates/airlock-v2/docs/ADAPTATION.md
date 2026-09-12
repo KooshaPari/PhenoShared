@@ -59,9 +59,11 @@ The Rust port implements:
    ref, push with a plain non-force `git push` (adding `--set-upstream`
    for refs the server has not seen yet). If no remote is configured at
    all, skip the push entirely rather than fabricating a backup branch.
-2. On rejection (non-FF, rejected, network): create a backup
+2. On non-fast-forward rejection: create a backup
    `wip/<date>-<uuid8>` ref from `HEAD` and `git push --set-upstream origin
 <wip-branch>`. A new ref is inherently fast-forwardable from the server.
+   Network failures and recognized remote errors return without creating a
+   backup branch.
 
 This preserves the Python's `try_push_or_snapshot` intent ("never lose
 work") while honouring the FF-only rule: **no push operation ever uses

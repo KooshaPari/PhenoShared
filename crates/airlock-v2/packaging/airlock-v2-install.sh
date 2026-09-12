@@ -6,7 +6,7 @@ set -eu
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 crate_dir=$(CDPATH= cd -- "$script_dir/.." && pwd)
-repos_root=${AIRLOCK_V2_REPOS_ROOT:-$(CDPATH= cd -- "$crate_dir/../../.." && pwd)}
+repos_root=${AIRLOCK_V2_REPOS_ROOT:-$(CDPATH= cd -- "$crate_dir/../.." && pwd)}
 bin_dir=${AIRLOCK_V2_BIN_DIR:-$repos_root/.airlock/bin}
 manifest="$crate_dir/Cargo.toml"
 build_bin="$crate_dir/target/release/airlock-v2"
@@ -27,7 +27,8 @@ install -m 0755 "$script_dir/airlock-v2-cleanup.sh" "$bin_dir/airlock-v2-cleanup
     printf '%s\n' "source=PhenoVCS/crates/airlock-v2"
     printf 'version=%s\n' "$(git -C "$crate_dir" rev-parse HEAD 2>/dev/null || printf unknown)"
     printf 'installed_at=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-} >"$bin_dir/.airlock-v2-managed"
+} >"$bin_dir/.airlock-v2-managed.tmp"
+mv -f "$bin_dir/.airlock-v2-managed.tmp" "$bin_dir/.airlock-v2-managed"
 
 echo "staged airlock-v2 binary and cycle wrappers in $bin_dir"
 echo "activation is explicit: review your launchd/systemd unit, then reload it"

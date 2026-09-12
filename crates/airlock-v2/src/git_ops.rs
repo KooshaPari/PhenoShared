@@ -289,7 +289,7 @@ pub fn push_branch_ff_only(path: &Path, branch: &str) -> Result<(bool, String)> 
         .filter(|sha| !sha.is_empty());
     if let Some(remote_tip) = remote_tip {
         let ancestry = run_git(
-            &["merge-base", "--is-ancestor", remote_tip, "HEAD"],
+            &["merge-base", "--is-ancestor", remote_tip, branch],
             path,
             None,
         )?;
@@ -297,7 +297,7 @@ pub fn push_branch_ff_only(path: &Path, branch: &str) -> Result<(bool, String)> 
             return Ok((
                 false,
                 format!(
-                    "non-fast-forward: origin/{branch} ({remote_tip}) is not an ancestor of HEAD"
+                    "non-fast-forward: origin/{branch} ({remote_tip}) is not an ancestor of {branch}"
                 ),
             ));
         }
@@ -417,23 +417,42 @@ pub fn recover_one_stash(
     }
     let backup_branch = format!("wip/{date_tag}-stash-{}", short_uuid());
     let msg = format!("wip: applied stash {stash_ref} ({date_tag})\n\n{diff_lines} lines");
+
+    // Save the current branch so we can restore it after committing on the
+    // backup branch.  This prevents `commit_all` from advancing the
+    // checked-out branch (e.g. `main`) with the stash recovery commit.
+    let orig_branch = run_git(&["branch", "--show-current"], path, None)?;
+    let orig_name = orig_branch.stdout.trim().to_string();
+
+    // Create and switch to the backup branch before committing.
+    let sw = run_git(&["checkout", "-b", &backup_branch], path, None)?;
+    if !sw.ok() {
+        return Ok((
+            false,
+            format!("could not create backup branch {backup_branch}: {}", sw.combined()),
+            Some(backup_branch),
+        ));
+    }
+
     if !commit_all(path, &msg)? {
+        // Restore original branch before returning error.
+        if !orig_name.is_empty() {
+            let _ = run_git(&["checkout", &orig_name], path, None);
+        }
         return Ok((
             false,
             "could not commit applied stash".to_string(),
             Some(backup_branch),
         ));
     }
-    // The backup must name the recovered commit, not its pre-apply parent.
-    let cre = run_git(&["branch", &backup_branch, "HEAD"], path, None)?;
-    if !cre.ok() {
-        return Ok((
-            false,
-            "could not create wip branch from committed stash".to_string(),
-            Some(backup_branch),
-        ));
-    }
+
     let (ok, push_msg) = push_branch_with_upstream(path, &backup_branch)?;
+
+    // Restore the original branch.
+    if !orig_name.is_empty() {
+        let _ = run_git(&["checkout", &orig_name], path, None);
+    }
+
     if !ok {
         return Ok((
             false,
