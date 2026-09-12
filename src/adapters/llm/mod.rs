@@ -67,7 +67,7 @@ impl LLM for EchoLLM {
     }
 }
 
-/// OpenAI Chat Completions adapter. Activated by the `openai` cargo feature.
+/// `OpenAI` Chat Completions adapter. Activated by the `openai` cargo feature.
 #[cfg(feature = "openai")]
 #[derive(Debug, Clone)]
 pub struct OpenAIChatLLM {
@@ -96,12 +96,14 @@ impl OpenAIChatLLM {
     }
 
     /// Override the model.
+    #[must_use]
     pub fn model(mut self, model: impl Into<String>) -> Self {
         self.model = model.into();
         self
     }
 
-    /// Override the base URL (Azure OpenAI, vLLM, local, etc.).
+    /// Override the base URL (`Azure OpenAI`, vLLM, local, etc.).
+    #[must_use]
     pub fn base_url(mut self, base_url: impl Into<String>) -> Self {
         self.base_url = base_url.into();
         self
@@ -297,8 +299,8 @@ impl LLM for OpenAIChatLLM {
             .unwrap_or_default()
             .into_iter()
             .map(|tc| {
-                let params: serde_json::Value =
-                    serde_json::from_str(&tc.function.arguments).unwrap_or(serde_json::json!({}));
+                let params: serde_json::Value = serde_json::from_str(&tc.function.arguments)
+                    .unwrap_or_else(|_| serde_json::json!({}));
                 crate::domain::ToolCall {
                     id: tc.id,
                     name: tc.function.name,
