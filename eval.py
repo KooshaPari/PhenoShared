@@ -94,12 +94,16 @@ def simple_evaluate(rubric_rows, audit_rows):
     assessed = 0
     failed = 0
     passed = 0
+    partial = 0
     for a in audit_rows:
         key = f"{a['source']}:{a['domain']}:{a.get('legacy_id', a.get('id', ''))}"
         if key in rubric_keys:
             assessed += 1
-            if a["status"] == "unsatisfied":
+            status = a["status"]
+            if status == "unsatisfied":
                 failed += 1
+            elif status == "partial":
+                partial += 1
             else:
                 passed += 1
 
@@ -107,8 +111,49 @@ def simple_evaluate(rubric_rows, audit_rows):
         "assessed": assessed,
         "failed": failed,
         "passed": passed,
+        "partial": partial,
         "pass_rate": round(passed / assessed * 100, 1) if assessed > 0 else 0,
+        "partial_rate": round(partial / assessed * 100, 1) if assessed > 0 else 0,
     }
+
+
+def load_audit_scorecard(name):
+    """Load a rich audit scorecard if available (has source+domain fields)."""
+    for pattern in [f"{name}-audit.json", f"{name.lower()}-audit.json"]:
+        path = SCORECARDS_DIR / pattern
+        if path.exists():
+            data = json.loads(path.read_bytes())
+            criteria = data.get("criteria", [])
+            if criteria and "source" in criteria[0] and "domain" in criteria[0]:
+                return criteria
+    return None
+
+
+def evaluate_with_audit(product_name, audit_criteria, rubric_criteria):
+    """Evaluate a product using its rich audit scorecard directly."""
+    STATUS_MAP = {"satisfied": "satisfied", "partial": "partial", "missing": "unsatisfied"}
+    rubric_by_id_domain = {}
+    for c in rubric_criteria:
+        key = (c["id"], c["source"], c["domain"])
+        rubric_by_id_domain[key] = c
+
+    audit_rows = []
+    for c in audit_criteria:
+        cid = c["id"]
+        source = c.get("source", "unknown")
+        domain = c.get("domain", "unknown")
+        status = STATUS_MAP.get(c.get("status", "missing"), "unsatisfied")
+        audit_rows.append({
+            "id": cid, "source": source, "domain": domain, "status": status
+        })
+
+    rubric_subset = []
+    for a in audit_rows:
+        key = (a["id"], a["source"], a["domain"])
+        if key in rubric_by_id_domain:
+            rubric_subset.append(rubric_by_id_domain[key])
+
+    return simple_evaluate(rubric_subset, audit_rows)
 
 
 def cmd_run(args):
@@ -137,53 +182,60 @@ def cmd_run(args):
 
     results = {}
     for name, card_path in sorted(targets.items()):
-        card_criteria = load_card(card_path)
-
-        # Use resolved mapping if available, else basic mapping
-        if name in resolved.get("cards", {}):
-            mappings = resolved["cards"][name]
+        # Try rich audit scorecard first (has source+domain per criterion)
+        audit_criteria = load_audit_scorecard(name)
+        if audit_criteria:
+            result = evaluate_with_audit(name, audit_criteria, rubric_criteria)
         else:
-            # Basic mapping: match by ID, pick first rubric source
-            rubric_by_id = defaultdict(list)
-            for c in rubric_criteria:
-                rubric_by_id[c["id"]].append(c)
-            mappings = []
-            for cr in card_criteria:
-                cid = cr.get("id", "")
-                matches = rubric_by_id.get(cid, [])
-                source = matches[0]["source"] if matches else "unknown"
-                domain = matches[0]["domain"] if matches else "unknown"
-                mappings.append({
-                    "card_id": cid,
-                    "card_status": cr.get("status", "missing"),
-                    "resolved_source": source,
-                    "rubric_domain": domain,
-                    "match_type": "auto" if matches else "missing",
-                })
+            # Fall back to resolved mapping approach
+            card_criteria = load_card(card_path)
 
-        audit_rows = aggregate_card_statuses(mappings, rubric_criteria)
+            if name in resolved.get("cards", {}):
+                mappings = resolved["cards"][name]
+            else:
+                rubric_by_id = defaultdict(list)
+                for c in rubric_criteria:
+                    rubric_by_id[c["id"]].append(c)
+                mappings = []
+                for cr in card_criteria:
+                    cid = cr.get("id", "")
+                    matches = rubric_by_id.get(cid, [])
+                    source = matches[0]["source"] if matches else "unknown"
+                    domain = matches[0]["domain"] if matches else "unknown"
+                    mappings.append({
+                        "card_id": cid,
+                        "card_status": cr.get("status", "missing"),
+                        "resolved_source": source,
+                        "rubric_domain": domain,
+                        "match_type": "auto" if matches else "missing",
+                    })
 
-        # Build rubric subset (only rows that appear in audit)
-        audit_keys = set()
-        for a in audit_rows:
-            audit_keys.add((a["source"], a["domain"], a.get("id", a.get("legacy_id", ""))))
-        rubric_subset = [
-            r for r in rubric_criteria
-            if (r["source"], r["domain"], r["id"]) in audit_keys
-        ]
+            audit_rows = aggregate_card_statuses(mappings, rubric_criteria)
 
-        result = simple_evaluate(rubric_subset, audit_rows)
+            audit_keys = set()
+            for a in audit_rows:
+                audit_keys.add((a["source"], a["domain"], a.get("id", a.get("legacy_id", ""))))
+            rubric_subset = [
+                r for r in rubric_criteria
+                if (r["source"], r["domain"], r["id"]) in audit_keys
+            ]
+
+            result = simple_evaluate(rubric_subset, audit_rows)
+
         result["product"] = name
-        result["card_rows"] = len(card_criteria)
-        result["unique_criteria"] = len(audit_rows)
+        result["source"] = "audit" if audit_criteria else "mapping"
+        result["card_rows"] = len(audit_criteria) if audit_criteria else len(load_card(card_path))
+        result["unique_criteria"] = result["assessed"]
         results[name] = result
 
     # Print results
-    print(f"\n{'Product':<25} {'Criteria':>8} {'Passed':>8} {'Failed':>8} {'Rate':>8}")
-    print("-" * 61)
+    print(f"\n{'Product':<25} {'Source':>7} {'Criteria':>8} {'Passed':>8} {'Partial':>8} {'Failed':>8} {'Rate':>8}")
+    print("-" * 82)
     for name in sorted(results):
         r = results[name]
-        print(f"{name:<25} {r['assessed']:>8} {r['passed']:>8} {r['failed']:>8} {r['pass_rate']:>7.1f}%")
+        partial = r.get("partial", 0)
+        src = r.get("source", "?")[:7]
+        print(f"{name:<25} {src:>7} {r['assessed']:>8} {r['passed']:>8} {partial:>8} {r['failed']:>8} {r['pass_rate']:>7.1f}%")
 
     # Save output
     out_dir = Path(args.output) if args.output else OUTPUT_DIR
@@ -217,17 +269,24 @@ def cmd_dashboard(args):
     rows_html = ""
     for name, r in sorted_products:
         rate = r["pass_rate"]
+        partial = r.get("partial", 0)
+        source = r.get("source", "?")
         color = "#ef4444" if rate < 50 else "#f59e0b" if rate < 80 else "#22c55e"
         bar_width = rate
+        partial_width = partial / r['assessed'] * 100 if r.get('assessed', 0) > 0 else 0
+        src_color = "#60a5fa" if source == "audit" else "#94a3b8"
         rows_html += f"""
         <tr>
             <td class="font-mono font-bold">{name}</td>
+            <td class="text-right"><span style="color:{src_color}">{source}</span></td>
             <td class="text-right">{r['assessed']}</td>
             <td class="text-right text-green">{r['passed']}</td>
+            <td class="text-right" style="color:#fbbf24">{partial}</td>
             <td class="text-right text-red">{r['failed']}</td>
             <td>
                 <div class="bar-bg">
                     <div class="bar-fill" style="width:{bar_width}%;background:{color}"></div>
+                    <div class="bar-fill" style="width:{partial_width}%;background:#fbbf24;margin-left:-{partial_width}%;opacity:0.5"></div>
                 </div>
                 <span class="rate">{rate:.1f}%</span>
             </td>
@@ -273,7 +332,7 @@ def cmd_dashboard(args):
   <div class="card"><div class="label">Avg Pass Rate</div><div class="value">{avg_rate:.1f}%</div></div>
 </div>
 <table>
-<thead><tr><th>Product</th><th class="text-right">Criteria</th><th class="text-right">Passed</th><th class="text-right">Failed</th><th>Pass Rate</th></tr></thead>
+<thead><tr><th>Product</th><th class="text-right">Source</th><th class="text-right">Criteria</th><th class="text-right">Passed</th><th class="text-right">Partial</th><th class="text-right">Failed</th><th>Pass Rate</th></tr></thead>
 <tbody>{rows_html}</tbody>
 </table>
 </body>
