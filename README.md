@@ -3,6 +3,7 @@
 <!-- Slop issues are expected and intentionally present as part of an HITL-less -->
 <!-- /minimized AI-DD metaproject of learning, refining, and building brute-force -->
 <!-- training for both agents and the human operator. -->
+
 ![Downloads](https://img.shields.io/github/downloads/KooshaPari/PhenoVCS/total?style=flat-square&label=downloads&color=blue)
 ![GitHub release](https://img.shields.io/github/v/release/KooshaPari/PhenoVCS?style=flat-square&label=release)
 ![License](https://img.shields.io/github/license/KooshaPari/PhenoVCS?style=flat-square)
@@ -18,15 +19,17 @@
 > on learning, refining, and brute-force training both the agents and the
 > human operator. Bug reports and contributions are still welcome, but please
 > expect AI-generated code, comments, and documentation throughout.
+
 <!-- AI-DD-META:END -->
+
 ## Work State
 
-| Field | Value |
-|---|---|
-| Last commit | 2026-07-18 (airlock-v2 WIP + T0 core/airlock) |
-| Open issues | see GitHub |
-| Branch | `feat/a-plus-t0-core-airlock` (airlock WIP base) |
-| Focus | T0 — workspace honesty + `pheno-vcs-core` start; airlock-v2 not yet landed |
+| Field       | Value                                                                      |
+| ----------- | -------------------------------------------------------------------------- |
+| Last commit | 2026-07-18 (airlock-v2 WIP + T0 core/airlock)                              |
+| Open issues | see GitHub                                                                 |
+| Branch      | `feat/a-plus-t0-core-airlock` (airlock WIP base)                           |
+| Focus       | T0 — workspace honesty + `pheno-vcs-core` start; airlock-v2 not yet landed |
 
 Progress: ██░░░░░░░░ ~20% (scaffolding + airlock WIP — not hygiene-complete)
 
@@ -35,6 +38,7 @@ Progress: ██░░░░░░░░ ~20% (scaffolding + airlock WIP — not
 > but still WIP. Integration tests and an airlock land PR are T1+.
 
 > **Pinned references (Phenotype-org)**
+>
 > - MSRV: see rust-toolchain.toml
 > - cargo-deny config: see deny.toml
 > - cargo-audit: rustsec/audit-check@v2 weekly

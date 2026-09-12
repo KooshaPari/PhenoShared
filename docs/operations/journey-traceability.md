@@ -20,20 +20,20 @@ Each journey has a manifest JSON:
 
 ```json
 {
-  "id": "phenovcs-<journey-name>",
-  "repo": "KooshaPari/PhenoVCS",
-  "flow": "<flow-name>",
-  "owner": "phenotype-org",
-  "captured": "YYYY-MM-DD",
-  "environment": "<env-used>",
-  "keyframes": [
-    {
-      "src": "/cli-journeys/keyframes/<journey>/frame-###.png",
-      "caption": "<caption>"
-    }
-  ],
-  "tape": "<tape-id>",
-  "related": []
+	"id": "phenovcs-<journey-name>",
+	"repo": "KooshaPari/PhenoVCS",
+	"flow": "<flow-name>",
+	"owner": "phenotype-org",
+	"captured": "YYYY-MM-DD",
+	"environment": "<env-used>",
+	"keyframes": [
+		{
+			"src": "/cli-journeys/keyframes/<journey>/frame-###.png",
+			"caption": "<caption>"
+		}
+	],
+	"tape": "<tape-id>",
+	"related": []
 }
 ```
 
