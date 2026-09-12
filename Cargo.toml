@@ -1,33 +1,33 @@
 [workspace]
 members = [
-    "crates/pheno-proc-core",
-    "crates/pheno-proc-dedup",
-    "crates/pheno-proc-queue",
-    "crates/pheno-proc-shm",
-    "crates/pheno-proc-uds",
-    "crates/phenotype-bdd",
-    "crates/phenotype-config-core",
-    "crates/phenotype-contracts",
-    "crates/phenotype-core",
-    "crates/phenotype-errors",
-    "crates/phenotype-event-bus",
-    "crates/phenotype-http-client-core",
-    "crates/phenotype-policy-engine",
-    "crates/phenotype-port-traits",
-    "crates/phenotype-router-monitor",
-    "crates/phenotype-time",
-    "crates/phenotype-validation",
-    "crates/phenotype-state-machine",
-    "crates/phenotype-cache-adapter",
-    "crates/phenotype-string",
-    "crates/phenotype-async-traits",
-    "crates/phenotype-retry",
-    "crates/phenotype-health",
-    "crates/phenotype-telemetry",
-    "crates/phenotype-config-loader",
-    "crates/phenotype-project-registry",
-    "crates/phenotype-mock",
-    "crates/phenotype-error-macros",
+  "crates/pheno-proc-core",
+  "crates/pheno-proc-dedup",
+  "crates/pheno-proc-queue",
+  "crates/pheno-proc-shm",
+  "crates/pheno-proc-uds",
+  "crates/phenotype-bdd",
+  "crates/phenotype-config-core",
+  "crates/phenotype-contracts",
+  "crates/phenotype-core",
+  "crates/phenotype-errors",
+  "crates/phenotype-event-bus",
+  "crates/phenotype-http-client-core",
+  "crates/phenotype-policy-engine",
+  "crates/phenotype-port-traits",
+  "crates/phenotype-router-monitor",
+  "crates/phenotype-time",
+  "crates/phenotype-validation",
+  "crates/phenotype-state-machine",
+  "crates/phenotype-cache-adapter",
+  "crates/phenotype-string",
+  "crates/phenotype-async-traits",
+  "crates/phenotype-retry",
+  "crates/phenotype-health",
+  "crates/phenotype-telemetry",
+  "crates/phenotype-config-loader",
+  "crates/phenotype-project-registry",
+  "crates/phenotype-mock",
+  "crates/phenotype-error-macros",
 ]
 resolver = "2"
 
@@ -76,7 +76,10 @@ phenotype-project-registry = { path = "crates/phenotype-project-registry" }
 phenotype-mock = { path = "crates/phenotype-mock" }
 phenotype-error-macros = { path = "crates/phenotype-error-macros" }
 regex = "1"
-reqwest = { version = "0.12", default-features = false, features = ["json"] }
+reqwest = { version = "0.13", default-features = false, features = [
+  "json",
+  "rustls",
+] }
 proc-macro2 = "1"
 quote = "1"
 dashmap = "6.1"
