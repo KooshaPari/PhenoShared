@@ -1,19 +1,52 @@
 # CLAUDE.md — Stashly
 
-## Project Overview
+## Project Identity
+
 - **Name**: Stashly
-- **Owner**: KooshaPari
-- **Stack**: See repo source
+- **Description**: Universal caching abstraction with TTL, invalidation, and multi-backend support
+- **Location**: `remote-clones/Stashly/`
+- **Language**: Rust
+- **License**: MIT OR Apache-2.0
 
-## AgilePlus Mandate
-All work MUST be tracked in AgilePlus:
-- Reference: /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus
-- CLI: `cd /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus && agileplus <command>`
+## Architecture
 
-## Branch Discipline
-- Feature branches: `worktrees/<topic>/`
-- Canonical: `main`
-- Never commit directly to `main`
+Hexagonal (Ports & Adapters):
+- Cache trait is the port (interface)
+- Backend implementations are adapters (in-memory, Redis, Memcached, etc.)
+- TTL management is built-in
+- Eviction policies are pluggable
 
-## References
-- Parent workspace: /Users/kooshapari/CodeProjects/Phenotype/repos/CLAUDE.md
+## Quick Commands
+
+```bash
+# Build
+cargo build
+
+# Test
+cargo test
+
+# Lint
+cargo clippy --workspace -- -D warnings
+
+# Format
+cargo fmt --check
+
+# Documentation
+cargo doc --open
+```
+
+## Key Files
+
+| Path | Purpose |
+|------|---------|
+| `src/lib.rs` | Main library entry |
+| `src/cache.rs` | Cache trait definition |
+| `src/backend/` | Backend implementations |
+| `src/eviction.rs` | Eviction policies |
+
+## Testing Requirements
+
+- Unit tests for all public APIs
+- Property-based tests for cache behavior
+- Integration tests for backend adapters
+- Minimum 80% code coverage
