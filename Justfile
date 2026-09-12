@@ -1,73 +1,38 @@
-# QuadSGM Justfile
-# Fleet-standard task runner (DAG stage 4)
-# See FLEET_100TASK_DAG.md for context.
-set shell := ["bash", "-cu"]
+# justfile for QuadSGM (4sgm) — https://just.systems
+# Run `just` (or `just default`) to list recipes.
+
+set dotenv-load
+set shell := ["bash", "-uc"]
 
 default:
     @just --list
 
-install:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if [ -f package.json ]; then
-        npm ci
-    elif [ -f Cargo.toml ]; then
-        cargo fetch
-    elif [ -f pyproject.toml ] || [ -f setup.py ]; then
-        pip install -e .[dev] 2>/dev/null || pip install -r requirements.txt 2>/dev/null || true
-    elif [ -f go.mod ]; then
-        go mod download
-    fi
+# Start the dev server (FastAPI via uvicorn with reload)
+dev:
+    uv run uvicorn 4sgm.api.app:app --reload --port 8000
 
+# Produce release artifacts (wheel + sdist)
 build:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if [ -f package.json ]; then
-        npm run build 2>/dev/null || echo "no build script"
-    elif [ -f Cargo.toml ]; then
-        cargo build --workspace 2>/dev/null || cargo build
-    elif [ -f go.mod ]; then
-        go build ./...
-    fi
+    uv build
 
+# Run the test suite (pytest)
 test:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if [ -f package.json ]; then
-        npm test 2>/dev/null || echo "no test script"
-    elif [ -f Cargo.toml ]; then
-        cargo test --workspace 2>/dev/null || cargo test
-    elif [ -f go.mod ]; then
-        go test ./...
-    elif [ -d tests ]; then
-        python -m pytest tests/ 2>/dev/null || echo "no python tests"
-    fi
+    uv run pytest
 
+# Lint the project (ruff)
 lint:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if [ -f package.json ]; then
-        npm run lint 2>/dev/null || echo "no lint script"
-    elif [ -f Cargo.toml ]; then
-        cargo clippy --workspace --all-targets -- -D warnings 2>/dev/null || cargo clippy --workspace --all-targets
-    elif [ -f go.mod ]; then
-        go vet ./...
-    fi
+    uv run ruff check .
 
+# Apply formatter (ruff format)
 fmt:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if [ -f package.json ]; then
-        npx prettier --write "**/*.{ts,tsx,js,jsx,json,md}" 2>/dev/null || echo "no prettier"
-    elif [ -f Cargo.toml ]; then
-        cargo fmt --all
-    elif [ -f go.mod ]; then
-        gofmt -w .
-    fi
+    uv run ruff format .
 
-ci: install build test lint
+# Type-check (basedpyright)
+typecheck:
+    uv run basedpyright
 
+# Remove build artifacts and caches
 clean:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    rm -rf node_modules dist target build .next coverage __pycache__ 2>/dev/null || true
+    rm -rf dist build .pytest_cache .ruff_cache .mypy_cache .pyright_cache
+    rm -rf .coverage htmlcov coverage
+    find . -type d -name __pycache__ -prune -exec rm -rf {} +
