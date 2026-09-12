@@ -1,108 +1,108 @@
 {
   "product": "Tokn",
-  "source_format": "30-pillar",
+  "source_format": "enriched_pillar",
   "original_overall": 62,
   "original_grade": "C+",
   "criteria": [
     {
       "id": "A-0001",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0002",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0003",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0004",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0005",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0006",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0007",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0008",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0009",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0010",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0011",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0012",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0013",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0014",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0015",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0016",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
     {
       "id": "A-0017",
-      "status": "missing",
+      "status": "partial",
       "domain": "architecture",
       "source": "substrate-v3"
     },
@@ -192,109 +192,109 @@
     },
     {
       "id": "CQ-0001",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0002",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0003",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0004",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0005",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0006",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0007",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0008",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0009",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0010",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0011",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0012",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0013",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0014",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0015",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0016",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0017",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
     {
       "id": "CQ-0018",
-      "status": "missing",
+      "status": "partial",
       "domain": "code_quality",
       "source": "substrate-v3"
     },
@@ -401,212 +401,134 @@
       "source": "substrate-v3"
     },
     {
-      "id": "D-0001",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0002",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0003",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0004",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0005",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0006",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0007",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0008",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0009",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0010",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0011",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0012",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
-      "id": "D-0013",
-      "status": "missing",
-      "domain": "dx",
-      "source": "substrate-v3"
-    },
-    {
       "id": "O-0001",
-      "status": "missing",
+      "status": "partial",
       "domain": "observability",
       "source": "substrate-v3"
     },
     {
       "id": "O-0002",
-      "status": "missing",
+      "status": "partial",
       "domain": "observability",
       "source": "substrate-v3"
     },
     {
       "id": "O-0003",
-      "status": "missing",
+      "status": "partial",
       "domain": "observability",
       "source": "substrate-v3"
     },
     {
       "id": "O-0004",
-      "status": "missing",
+      "status": "partial",
       "domain": "observability",
       "source": "substrate-v3"
     },
     {
       "id": "O-0005",
-      "status": "missing",
+      "status": "partial",
       "domain": "observability",
       "source": "substrate-v3"
     },
     {
       "id": "O-0006",
-      "status": "missing",
+      "status": "partial",
       "domain": "observability",
       "source": "substrate-v3"
     },
     {
       "id": "O-0007",
-      "status": "missing",
+      "status": "partial",
       "domain": "observability",
       "source": "substrate-v3"
     },
     {
       "id": "O-0008",
-      "status": "missing",
+      "status": "partial",
       "domain": "observability",
       "source": "substrate-v3"
     },
     {
       "id": "O-0009",
-      "status": "missing",
+      "status": "partial",
       "domain": "observability",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0001",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0002",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0003",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0004",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0005",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0006",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0007",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0008",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0009",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0010",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0011",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0012",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0013",
-      "status": "partial",
+      "status": "satisfied",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
