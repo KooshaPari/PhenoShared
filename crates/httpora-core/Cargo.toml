@@ -27,12 +27,13 @@ serde = ["dep:serde"]
 serde_json = ["dep:serde_json"]
 
 [dev-dependencies]
-tokio = { version = "1", features = ["rt", "macros", "time"] }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "time"] }
 tower = { version = "0.5", features = ["util"] }
 pin-project = "1"
 futures-core = "0.3"
 bytes = "1"
 http = "1"
+criterion = { version = "0.5", features = ["html_reports"] }
 
 [[test]]
 name = "rate_limit"
@@ -41,6 +42,7 @@ path = "tests/rate_limit_test.rs"
 [[test]]
 name = "retry"
 path = "tests/retry_test.rs"
+required-features = ["full"]
 
 [[test]]
 name = "circuit_breaker"
@@ -49,3 +51,13 @@ path = "tests/circuit_breaker_test.rs"
 [[test]]
 name = "cors"
 path = "tests/cors_test.rs"
+
+[[test]]
+name = "requirements"
+path = "tests/requirements_test.rs"
+required-features = ["full"]
+
+[[bench]]
+name = "httpora_bench"
+path = "benches/httpora_bench.rs"
+harness = false
