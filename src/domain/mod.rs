@@ -1,15 +1,12 @@
 //! Domain layer.
 
 pub mod cache;
-pub mod entities;
-pub mod errors;
-pub mod events;
 pub mod policy;
 pub mod ports;
-pub mod value_objects;
+pub mod errors;
 
-// Re-exports (original cache.rs types — used by adapters/memory.rs and ports/driven)
+// Re-exports
 pub use cache::{CacheKey, CacheValue, Entry};
+pub use policy::{EvictionPolicy, LruPolicy, LfuPolicy, TtlPolicy};
 pub use errors::CacheError;
-pub use policy::{EvictionPolicy, LfuPolicy, LruPolicy, TtlPolicy};
 pub use ports::Cache;
