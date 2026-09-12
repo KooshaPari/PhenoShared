@@ -3,8 +3,8 @@ name: cargo-semver-checks
 on:
   pull_request:
     paths:
-      - '**/Cargo.toml'
-      - '.github/workflows/cargo-semver-checks.yml'
+      - "**/Cargo.toml"
+      - ".github/workflows/cargo-semver-checks.yml"
   workflow_dispatch:
 
 jobs:

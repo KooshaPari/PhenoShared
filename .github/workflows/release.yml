@@ -4,20 +4,16 @@ concurrency:
   cancel-in-progress: true
 
 on:
-
   push:
-    tags: ['v*']
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
       crate:
-        description: 'Specific crate to publish (empty = all publishable)'
+        description: "Specific crate to publish (empty = all publishable)"
         required: false
 
 permissions:
   contents: read
-
-
-
 
 timeout-minutes: 20
 

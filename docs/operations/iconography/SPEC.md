@@ -8,15 +8,16 @@
 
 Three icon styles are used across this repo:
 
-| Style | Description | Use case |
-|-------|-------------|----------|
-| Fluent (stroke) | Outlined, 1.5px stroke, `currentColor` | CLI tools, UI controls |
-| Material (filled+outlined) | Filled primary, outlined secondary | Navigation, actions |
-| Liquid Glass (blur) | Frosted glass effect with backdrop-blur | Decorative, hero sections |
+| Style                      | Description                             | Use case                  |
+| -------------------------- | --------------------------------------- | ------------------------- |
+| Fluent (stroke)            | Outlined, 1.5px stroke, `currentColor`  | CLI tools, UI controls    |
+| Material (filled+outlined) | Filled primary, outlined secondary      | Navigation, actions       |
+| Liquid Glass (blur)        | Frosted glass effect with backdrop-blur | Decorative, hero sections |
 
 ## Requirements
 
 All icons:
+
 - 24x24 SVG viewport
 - `currentColor` fill/stroke
 - `role="img"`

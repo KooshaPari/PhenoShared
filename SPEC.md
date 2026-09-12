@@ -25,16 +25,16 @@
 
 ## Components
 
-| Component | Location | Responsibility |
-|-----------|----------|---------------|
-| Domain | `src/worktree_manager/domain/` | Pure business logic, zero deps |
-| Models | `src/worktree_manager/domain/models.rs` | Worktree, BranchName, CleanupPolicy |
-| Errors | `src/worktree_manager/domain/errors.rs` | Descriptive error types |
-| Ports | `src/worktree_manager/ports/mod.rs` | Repository, BranchOperations traits |
-| Service | `src/worktree_manager/application/service.rs` | Use case orchestration |
-| Git Adapter | `src/worktree_manager/infrastructure/git_adapter.rs` | git subprocess adapter |
-| FS Adapter | `src/worktree_manager/infrastructure/filesystem_adapter.rs` | std::fs adapter |
-| CLI | `src/worktree_manager/cli/mod.rs` | Command implementations |
+| Component   | Location                                                    | Responsibility                      |
+| ----------- | ----------------------------------------------------------- | ----------------------------------- |
+| Domain      | `src/worktree_manager/domain/`                              | Pure business logic, zero deps      |
+| Models      | `src/worktree_manager/domain/models.rs`                     | Worktree, BranchName, CleanupPolicy |
+| Errors      | `src/worktree_manager/domain/errors.rs`                     | Descriptive error types             |
+| Ports       | `src/worktree_manager/ports/mod.rs`                         | Repository, BranchOperations traits |
+| Service     | `src/worktree_manager/application/service.rs`               | Use case orchestration              |
+| Git Adapter | `src/worktree_manager/infrastructure/git_adapter.rs`        | git subprocess adapter              |
+| FS Adapter  | `src/worktree_manager/infrastructure/filesystem_adapter.rs` | std::fs adapter                     |
+| CLI         | `src/worktree_manager/cli/mod.rs`                           | Command implementations             |
 
 ## Domain Model
 
@@ -86,47 +86,47 @@ trait CleanupOperations {
 
 ## CLI Commands
 
-| Command | Flags | Purpose |
-|---------|-------|---------|
-| `list` | | List all worktrees |
-| `create` | `--branch`, `--path` | Create worktree with branch |
-| `remove` | `<path>` | Remove worktree |
-| `lock` | `<path> --reason` | Lock worktree |
-| `unlock` | `<path>` | Unlock worktree |
-| `cleanup` | `--remove-stale --dry-run` | Clean stale worktrees |
-| `prune` | | Prune stale references |
-| `branch` | | Show current branch |
+| Command   | Flags                      | Purpose                     |
+| --------- | -------------------------- | --------------------------- |
+| `list`    |                            | List all worktrees          |
+| `create`  | `--branch`, `--path`       | Create worktree with branch |
+| `remove`  | `<path>`                   | Remove worktree             |
+| `lock`    | `<path> --reason`          | Lock worktree               |
+| `unlock`  | `<path>`                   | Unlock worktree             |
+| `cleanup` | `--remove-stale --dry-run` | Clean stale worktrees       |
+| `prune`   |                            | Prune stale references      |
+| `branch`  |                            | Show current branch         |
 
 ## Design Principles
 
-| Principle | Implementation |
-|-----------|---------------|
-| SOLID | Dependency Inversion via trait ports |
-| DRY | Shared port interfaces |
-| KISS | Simple, focused interfaces |
-| GRASP | Application Service pattern |
-| PoLA | Descriptive error types with context |
+| Principle | Implementation                       |
+| --------- | ------------------------------------ |
+| SOLID     | Dependency Inversion via trait ports |
+| DRY       | Shared port interfaces               |
+| KISS      | Simple, focused interfaces           |
+| GRASP     | Application Service pattern          |
+| PoLA      | Descriptive error types with context |
 
 ## Performance Targets
 
-| Metric | Target |
-|--------|--------|
-| List worktrees | <200ms |
-| Create worktree | <2s |
-| Remove worktree | <1s |
-| Cleanup scan | <500ms |
-| Lock/unlock | <100ms |
-| Binary size | <5MB |
+| Metric          | Target |
+| --------------- | ------ |
+| List worktrees  | <200ms |
+| Create worktree | <2s    |
+| Remove worktree | <1s    |
+| Cleanup scan    | <500ms |
+| Lock/unlock     | <100ms |
+| Binary size     | <5MB   |
 
 ## Dependencies
 
-| Crate | Purpose |
-|-------|---------|
-| `anyhow` | Error handling |
-| `thiserror` | Error derive macros |
-| `serde` / `serde_json` | Serialization |
-| `chrono` | Date/time |
-| `clap` | CLI parsing (derive) |
-| `tracing` | Structured logging |
-| `tempfile` | Test fixtures |
-| `assert_cmd` | CLI testing |
+| Crate                  | Purpose              |
+| ---------------------- | -------------------- |
+| `anyhow`               | Error handling       |
+| `thiserror`            | Error derive macros  |
+| `serde` / `serde_json` | Serialization        |
+| `chrono`               | Date/time            |
+| `clap`                 | CLI parsing (derive) |
+| `tracing`              | Structured logging   |
+| `tempfile`             | Test fixtures        |
+| `assert_cmd`           | CLI testing          |

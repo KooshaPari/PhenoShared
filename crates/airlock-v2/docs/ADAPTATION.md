@@ -53,29 +53,16 @@ care because it ignores unknown top-level keys.
 
 The Rust port implements:
 
-1. First attempt: an `ls-remote` preflight to read the remote's current
-   `HEAD` for `<branch>`, then a `git merge-base --is-ancestor` containment
-   check. If the local `HEAD` is a fast-forward descendant of the remote
-   ref, push with a plain non-force `git push` (adding `--set-upstream`
-   for refs the server has not seen yet). If no remote is configured at
-   all, skip the push entirely rather than fabricating a backup branch.
-2. On non-fast-forward rejection: create a backup
+1. First attempt: `git push --ff-only origin <branch>` — fast-forward only.
+2. On rejection (non-FF, no remote, rejected, network): create a backup
    `wip/<date>-<uuid8>` ref from `HEAD` and `git push --set-upstream origin
 <wip-branch>`. A new ref is inherently fast-forwardable from the server.
-   Network failures and recognized remote errors return without creating a
-   backup branch.
 
 This preserves the Python's `try_push_or_snapshot` intent ("never lose
 work") while honouring the FF-only rule: **no push operation ever uses
-`--force` or `--force-with-lease`**. The backup branch itself is always a
-fresh ref, so the server-side acceptance is just a regular FF-push.
-
-> Note: `git push --ff-only` is **not** a valid `git push` flag (unlike
-> `git merge`/`git pull`, which do accept `--ff-only`). An earlier version
-> of this crate used it and consequently failed silently on every push,
-> falling through to the snapshot path. The corrected implementation does
-> the fast-forward containment check manually via `ls-remote` +
-> `merge-base --is-ancestor` before the plain push.
+`--force` or `git push --push-option`**. The backup branch itself is
+always a fresh ref, so the server-side acceptance is just a regular
+FF-push.
 
 ## Dependency footprint
 
