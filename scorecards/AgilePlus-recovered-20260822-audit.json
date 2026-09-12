@@ -1,8 +1,8 @@
 {
-  "product": "phenotype-tooling",
+  "product": "AgilePlus-recovered-20260822",
   "source_format": "30-pillar",
-  "original_overall": 56,
-  "original_grade": "C-",
+  "original_overall": 52,
+  "original_grade": "D+",
   "criteria": [
     {
       "id": "A-0001",
@@ -534,79 +534,79 @@
     },
     {
       "id": "RE-0001",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0002",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0003",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0004",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0005",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0006",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0007",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0008",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0009",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0010",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0011",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0012",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
     {
       "id": "RE-0013",
-      "status": "missing",
+      "status": "partial",
       "domain": "release_engineering",
       "source": "substrate-v3"
     },
