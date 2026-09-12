@@ -1,0 +1,848 @@
+{
+  "product": "kooshapari-substrate",
+  "source_format": "substrate",
+  "original_overall": 95.0,
+  "original_grade": "A+",
+  "criteria": [
+    {
+      "id": "CQ-01",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-02",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-03",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-04",
+      "status": "partial",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-05",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-06",
+      "status": "partial",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-07",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-08",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-09",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-10",
+      "status": "partial",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-11",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-12",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-13",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-14",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-15",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-16",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-17",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CQ-18",
+      "status": "satisfied",
+      "domain": "code_quality",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-01",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-02",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-03",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-04",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-05",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-06",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-07",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-08",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-09",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-10",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-11",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-12",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-13",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-14",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-15",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-16",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "ARCH-17",
+      "status": "satisfied",
+      "domain": "architecture",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-01",
+      "status": "satisfied",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-02",
+      "status": "satisfied",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-03",
+      "status": "partial",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-04",
+      "status": "satisfied",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-05",
+      "status": "satisfied",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-06",
+      "status": "satisfied",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-07",
+      "status": "partial",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-08",
+      "status": "satisfied",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-09",
+      "status": "partial",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-10",
+      "status": "satisfied",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-11",
+      "status": "satisfied",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-12",
+      "status": "satisfied",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "TEST-13",
+      "status": "partial",
+      "domain": "testing",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "OBS-01",
+      "status": "satisfied",
+      "domain": "observability",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "OBS-02",
+      "status": "satisfied",
+      "domain": "observability",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "OBS-03",
+      "status": "satisfied",
+      "domain": "observability",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "OBS-04",
+      "status": "satisfied",
+      "domain": "observability",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "OBS-05",
+      "status": "satisfied",
+      "domain": "observability",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "OBS-06",
+      "status": "satisfied",
+      "domain": "observability",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "OBS-07",
+      "status": "satisfied",
+      "domain": "observability",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "OBS-08",
+      "status": "satisfied",
+      "domain": "observability",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "OBS-09",
+      "status": "satisfied",
+      "domain": "observability",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-01",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-02",
+      "status": "partial",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-03",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-04",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-05",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-06",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-07",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-08",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-09",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-10",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-11",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-12",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-13",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-14",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-15",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SEC-16",
+      "status": "satisfied",
+      "domain": "security",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-01",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-02",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-03",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-04",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-05",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-06",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-07",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-08",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-09",
+      "status": "partial",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-10",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-11",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-12",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-13",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-14",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-15",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-16",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DOC-17",
+      "status": "satisfied",
+      "domain": "documentation",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-01",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-02",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-03",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-04",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-05",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-06",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-07",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-08",
+      "status": "partial",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-09",
+      "status": "partial",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-10",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-11",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-12",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-13",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "CI-14",
+      "status": "satisfied",
+      "domain": "ci_cd",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SC-01",
+      "status": "satisfied",
+      "domain": "supply_chain",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SC-02",
+      "status": "satisfied",
+      "domain": "supply_chain",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SC-03",
+      "status": "satisfied",
+      "domain": "supply_chain",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SC-04",
+      "status": "satisfied",
+      "domain": "supply_chain",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SC-05",
+      "status": "satisfied",
+      "domain": "supply_chain",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SC-06",
+      "status": "satisfied",
+      "domain": "supply_chain",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SC-07",
+      "status": "satisfied",
+      "domain": "supply_chain",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SC-08",
+      "status": "satisfied",
+      "domain": "supply_chain",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SC-09",
+      "status": "partial",
+      "domain": "supply_chain",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "SC-10",
+      "status": "satisfied",
+      "domain": "supply_chain",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-01",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-02",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-03",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-04",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-05",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-06",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-07",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-08",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-09",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-10",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-11",
+      "status": "partial",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-12",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "RE-13",
+      "status": "satisfied",
+      "domain": "release_engineering",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-01",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-02",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-03",
+      "status": "partial",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-04",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-05",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-06",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-07",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-08",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-09",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-10",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-11",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-12",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    },
+    {
+      "id": "DX-13",
+      "status": "satisfied",
+      "domain": "dx",
+      "source": "substrate-v3"
+    }
+  ]
+}
