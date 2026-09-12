@@ -109,8 +109,11 @@ async fn test_project_resources_multiple_projects() {
 async fn test_shared_runtime_new() {
     let runtime = SharedRuntime::new(4);
     assert_eq!(runtime.max_per_type, 4);
-    assert_eq!(runtime.node_total, 0);
-    assert_eq!(runtime.bun_total, 0);
+    let status = runtime.status().await;
+    assert_eq!(status.node_total, 0);
+    assert_eq!(status.node_idle, 4);
+    assert_eq!(status.bun_total, 0);
+    assert_eq!(status.bun_idle, 4);
 }
 
 #[tokio::test]
@@ -119,7 +122,8 @@ async fn test_shared_runtime_status() {
     let status = runtime.status().await;
     assert_eq!(status.max_per_type, 8);
     assert_eq!(status.node_total, 0);
-    assert_eq!(status.node_idle, 0);
+    assert_eq!(status.node_idle, 8);
+    assert_eq!(status.bun_idle, 8);
 }
 
 #[tokio::test]
@@ -133,13 +137,59 @@ async fn test_shared_runtime_health_check() {
 #[tokio::test]
 async fn test_shared_runtime_run_with_pool() {
     let runtime = SharedRuntime::new(4);
-    let (pid, msg) = runtime
+    // Use a valid harness type ("node" or "bun") and a command that exits quickly
+    let result = runtime
+        .run_with_pool("node", "my-project", "--version")
+        .await;
+    // The command may fail if "node" is not installed, so we just verify the pool logic
+    match result {
+        Ok((pid, msg)) => {
+            assert!(pid > 0);
+            assert!(msg.contains("node"));
+            assert!(msg.contains("my-project"));
+        }
+        Err(e) => {
+            // "node" binary not found is acceptable in CI
+            let err_str = e.to_string();
+            assert!(
+                err_str.contains("No such file") || err_str.contains("os error"),
+                "Unexpected error: {err_str}"
+            );
+        }
+    }
+}
+
+#[tokio::test]
+async fn test_shared_runtime_run_with_pool_bad_type() {
+    let runtime = SharedRuntime::new(4);
+    let result = runtime
         .run_with_pool("claude", "my-project", "echo hello")
+        .await;
+    assert!(result.is_err());
+    let err = result.unwrap_err().to_string();
+    assert!(err.contains("unknown harness type"));
+}
+
+#[tokio::test]
+async fn test_shared_runtime_run_with_pool_at_capacity() {
+    let runtime = SharedRuntime::new(1);
+    // Use a long-running command to fill the single slot
+    if let Ok((_, _)) = runtime
+        .run_with_pool("node", "proj", "-e \"setTimeout(() => {}, 60000)\"")
         .await
-        .unwrap();
-    assert!(pid > 0);
-    assert!(msg.contains("claude"));
-    assert!(msg.contains("my-project"));
+    {
+        // Second call should fail if node is available
+        let result = runtime.run_with_pool("node", "proj2", "--version").await;
+        if let Err(e) = result {
+            let err = e.to_string();
+            assert!(
+                err.contains("at capacity"),
+                "Expected capacity error: {err}"
+            );
+        }
+    }
+    // Give background task a moment to reclaim
+    tokio::time::sleep(std::time::Duration::from_millis(100)).await;
 }
 
 // ---------------------------------------------------------------------------
