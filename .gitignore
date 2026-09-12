@@ -9,3 +9,9 @@ __pycache__/
 .env
 real-eval-input/
 history/
+
+# Large data files (artifacts, not source)
+chats/
+mac-local-audit/
+audits/*/dry_run/DRAFT-MANIFEST-REAL-INPUTS.json
+audits/*/dry_run/RESOLVED-MANIFEST.json
