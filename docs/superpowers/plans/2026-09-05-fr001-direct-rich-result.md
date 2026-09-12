@@ -16,9 +16,9 @@
 **Design:** [approved design](../specs/2026-09-05-fr001-direct-rich-result-design.md).
 
 - [ ] Inspect the test-file diff and preserve unrelated edits. Append the code
-  below using apply_patch; existing imports already supply Agent, Context,
-  Output, OutputContent, Result and async_trait. For the first negative-control
-  run only, set `out.metrics.steps = 3` instead of the shown `2`.
+      below using apply_patch; existing imports already supply Agent, Context,
+      Output, OutputContent, Result and async_trait. For the first negative-control
+      run only, set `out.metrics.steps = 3` instead of the shown `2`.
 
 ```rust
 struct RichResultAgent(u8);
@@ -107,29 +107,29 @@ whole-workspace, wrapper and session acceptance remain outside its claims.
 **Contract:** [live-model requirements](../specs/2026-09-05-fr001-direct-rich-result-design.md).
 
 - [ ] Before any live call, inspect the actual provider adapter and configured
-  endpoint's supported discovery mechanism. Identify environment-variable names
-  without printing values. Require credentials exclusively from environment;
-  never place them in command arguments, code, output artifacts or Git.
+      endpoint's supported discovery mechanism. Identify environment-variable names
+      without printing values. Require credentials exclusively from environment;
+      never place them in command arguments, code, output artifacts or Git.
 - [ ] Discover available model IDs dynamically from that endpoint. Select an
-  approximately 1-2B/free-capable model only when discovered metadata or verified
-  endpoint configuration supports that qualification. An absent size/free-route
-  guarantee is an unresolved precondition, not permission to use a paid or
-  larger fallback. Do not hard-code a remembered model name.
+      approximately 1-2B/free-capable model only when discovered metadata or verified
+      endpoint configuration supports that qualification. An absent size/free-route
+      guarantee is an unresolved precondition, not permission to use a paid or
+      larger fallback. Do not hard-code a remembered model name.
 - [ ] Verify an explicit bounded timeout in the actual adapter before running.
-  Missing endpoint/credentials, discovery failure, model unavailability or remote
-  timeout produces PRECONDITION_UNMET for live qualification. It does not turn
-  the deterministic test into a model test and is not an FR-001 failure/pass.
+      Missing endpoint/credentials, discovery failure, model unavailability or remote
+      timeout produces PRECONDITION_UNMET for live qualification. It does not turn
+      the deterministic test into a model test and is not an FR-001 failure/pass.
 - [ ] Keep live output separate from exact deterministic field assertions.
-  Report only nonsecret discovered model identity, actual command shape with
-  environment-variable names, timeout bound, exit classification and qualification
-  limits. No live command is executable from this plan until the actual adapter
-  discovery/timeout surface is verified; do not invent an endpoint path or helper.
+      Report only nonsecret discovered model identity, actual command shape with
+      environment-variable names, timeout bound, exit classification and qualification
+      limits. No live command is executable from this plan until the actual adapter
+      discovery/timeout surface is verified; do not invent an endpoint path or helper.
 - [ ] Exclude resume. Use no screenshots or full desktop captures. No UI is
-  required; any separately authorized UI operation must stay within the focused
-  foreground window/process in an isolated container or virtual-user context.
+      required; any separately authorized UI operation must stay within the focused
+      foreground window/process in an isolated container or virtual-user context.
 - [ ] Return the verified live adapter/precondition details to the coordinator
-  before live-test implementation. This task is a finite precondition review,
-  not unspecified production work and not an authorization for a paid call.
+      before live-test implementation. This task is a finite precondition review,
+      not unspecified production work and not an authorization for a paid call.
 
 ## Revision self-review
 

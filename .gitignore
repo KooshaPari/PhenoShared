@@ -26,3 +26,6 @@ target
 .env
 .env.*
 !.env.example
+
+# Forge session forensic evidence (scratch data, not repo content)
+docs/forensics/

@@ -1,8 +1,8 @@
 # Traceability Index — FR → test → impl
 
 > Phase 3 traceability layer for the `agentkit` crate. Each functional
-> requirement in `docs/specs/FR.md` is mapped to the acceptance tests
-> that exercise it and to the implementation files that realize it.
+> requirement in `docs/specs/FR.md` is mapped to candidate test and
+> implementation evidence; a mapping is not proof of full acceptance.
 > Tests live in `tests/` and are named `test_<topic>.rs`; each test
 > carries a leading comment that repeats the FR id it verifies.
 > Impl files live under `src/`. The crate name is `agentkit`; the
@@ -21,10 +21,10 @@
 | NFR-002  | `tests/test_feature_flags.rs`                     | `Cargo.toml`                                                                                         |
 | NFR-003  | `tests/test_deterministic_surface.rs`             | `src/adapters/llm/mod.rs`, `src/adapters/memory/mod.rs`, `src/domain/memory/mod.rs`                  |
 | NFR-004  | `tests/test_async_send_sync.rs`                   | `src/domain/agents/mod.rs`, `src/domain/skills/mod.rs`, `src/domain/tools/mod.rs`, `src/domain/ports/mod.rs` |
-| FR-LLM-001 | `tests/test_phenoroutermonitor_dispatch.rs`     | `crates/phenoroutermonitor/src/dispatch.rs`, `crates/phenoroutermonitor/src/router.rs`              |
-| FR-LLM-002 | `tests/test_phenoroutermonitor_provider.rs`     | `crates/phenoroutermonitor/src/provider.rs`, `crates/phenoroutermonitor/src/config.rs`            |
-| FR-LLM-003 | `tests/test_phenoroutermonitor_retry.rs`        | `crates/phenoroutermonitor/src/retry.rs`, `crates/phenoroutermonitor/src/backoff.rs`               |
-| FR-LLM-004 | `tests/test_phenoroutermonitor_telemetry.rs`    | `crates/phenoroutermonitor/src/observability.rs`, `crates/phenoroutermonitor/src/metrics.rs`       |
+| FR-LLM-001 | Re-homing: catalog test `crates/phenoai-router/tests/repoint_smoke.rs` missing locally | UNRESOLVED destination/authority; see detail |
+| FR-LLM-002 | Routing trait surface: catalog test `crates/phenoai-router/tests/router_trait.rs` missing locally | UNRESOLVED destination/authority; see detail |
+| FR-LLM-003 | ADR inheritance: catalog references [repoint document](../absorption/PHENOROUTERMONITOR_REPOINT.md), not a runtime test | UNRESOLVED ADR disposition and destination evidence |
+| FR-LLM-004 | Tier-1 governance: catalog target `registry/disposition-index.json` missing locally | UNRESOLVED gate and destination evidence |
 
 ## Per-FR detail
 
@@ -82,14 +82,20 @@
 
 ### NFR-001 — Hexagonal boundary
 
-- Module root: `src/domain/mod.rs:5-12` declares the domain submodules
-  and forbids upward imports.
-- Application depends only on domain: `src/application/mod.rs:3-6`.
-- Adapters depend on `domain::ports` only:
-  `src/adapters/llm/mod.rs:19-20` and
-  `src/adapters/memory/mod.rs:13-15`.
-- Re-exports: `src/lib.rs:6-25`.
-- Test surface: `tests/test_hexagonal_boundary.rs`.
+- Existing requirement: [NFR-001](FR.md) forbids domain imports from adapters
+  or infrastructure and declares `domain <- application <- adapters` flow.
+- `src/domain/mod.rs` declares modules/re-exports; it does not itself enforce
+  an import prohibition.
+- Observed divergence: [application imports](../../src/application/mod.rs)
+  at lines 3-4 reference `crate::adapters::substrate`. The prior claim that
+  application depends only on domain is false. This does not by itself prove
+  that domain code imports adapters or infrastructure.
+- [Test surface](../../tests/test_hexagonal_boundary.rs): three tests exercise
+  trait/type compilation and public/prelude reachability. They do not inspect
+  the dependency/import graph. Compilation cannot establish the entire boundary
+  requirement or resolve the application-layer divergence.
+- Intended layering and an appropriate graph-level acceptance check remain
+  unresolved; no architecture change is selected by this evidence correction.
 
 ### NFR-002 — Feature-flag isolation
 
@@ -123,36 +129,50 @@
   `src/domain/ports/mod.rs:58-62`.
 - Test surface: `tests/test_async_send_sync.rs`.
 
-### FR-LLM-001 — phenoRouterMonitor dispatch
+### FR-LLM-001 — phenoRouterMonitor CRATE re-homed under phenoAI
 
-- `Dispatcher` at `crates/phenoroutermonitor/src/dispatch.rs:7-58`.
-- `Router` at `crates/phenoroutermonitor/src/router.rs:9-72`.
-- Re-export: `crates/phenoroutermonitor/src/lib.rs:14-22`.
-- Test surface: `tests/test_phenoroutermonitor_dispatch.rs`.
+- Catalog meaning: re-home sources, CI, ADRs and traceability under phenoAI,
+  with a renamed crate and preserved public API.
+- Catalog test `crates/phenoai-router/tests/repoint_smoke.rs` is absent here.
+  Destination and API-preservation evidence remain unresolved.
 
-### FR-LLM-002 — phenoRouterMonitor provider
+### FR-LLM-002 — phenoAI exposes the routing trait surface
 
-- `Provider` at `crates/phenoroutermonitor/src/provider.rs:6-44`.
-- `ProviderConfig` at `crates/phenoroutermonitor/src/config.rs:8-37`.
-- Test surface: `tests/test_phenoroutermonitor_provider.rs`.
+- Catalog meaning: preserve routing configuration, selection and request
+  envelope surface while callers change package import paths.
+- Catalog test `crates/phenoai-router/tests/router_trait.rs` is absent here.
+  Destination, caller migration and API parity remain unresolved.
 
-### FR-LLM-003 — phenoRouterMonitor retry/backoff
+### FR-LLM-003 — phenoAI inherits the phenoRouterMonitor ADR set
 
-- `RetryPolicy` at `crates/phenoroutermonitor/src/retry.rs:5-33`.
-- `BackoffStrategy` at `crates/phenoroutermonitor/src/backoff.rs:7-49`.
-- Test surface: `tests/test_phenoroutermonitor_retry.rs`.
+- Catalog meaning: inherit ADRs, cross-link from phenoAI README and record
+  each ADR's disposition in traceability.
+- The catalog's [repoint document](../absorption/PHENOROUTERMONITOR_REPOINT.md)
+  exists locally. Existence alone does not prove complete ADR inheritance,
+  cross-links or per-ADR dispositions; those remain unresolved in this mapping.
 
-### FR-LLM-004 — phenoRouterMonitor observability
+### FR-LLM-004 — phenoAI Tier-1 governance coverage
 
-- `Telemetry` at `crates/phenoroutermonitor/src/observability.rs:6-58`.
-- `Metrics` at `crates/phenoroutermonitor/src/metrics.rs:9-71`.
-- Test surface: `tests/test_phenoroutermonitor_telemetry.rs`.
+- Catalog meaning: inherit workflows, deny, gitleaks, CODEOWNERS and secretscan
+  gates, with `gate-phenoRouterMonitor` recorded as `absorbed-by:phenoai`.
+- Catalog target `registry/disposition-index.json` is absent here. Gate execution,
+  authoritative registry destination and absorption status remain unresolved.
+
+These IDs and meanings are retained from [FR.md](FR.md), whose FR-LLM section
+calls phenoAI "this repository" despite this checkout being Agentora. That
+authority/destination conflict is unresolved. The former dispatch/provider/
+retry/observability labels did not match these catalog requirements; their four
+test paths and nine `crates/phenoroutermonitor/src/` paths are absent locally.
+They are recorded in the [repair report](../forensics/traceability-repair-report.md),
+not repointed to similarly named crates or claimed as acceptance evidence.
 
 ## Coverage
 
-- FRs covered by ≥1 test: **5 / 5** (FR-001..FR-005) + **4 LLM** (FR-LLM-001..FR-LLM-004, P5-4 phenoRouterMonitor absorption).
-- NFRs covered by ≥1 test: **4 / 4** (NFR-001..NFR-004).
-- Test files in `tests/`: **9** baseline + **4 LLM** (P5-4).
+- Baseline mapping lists five FR and four NFR test files; this is not a
+  requirement-completeness score or a fresh execution result.
+- NFR-001 has compilation/reachability evidence, not dependency-graph acceptance.
+- FR-LLM-001..004 acceptance is unresolved; the four former LLM test paths are
+  absent and cannot be included in a verified coverage total.
 - Implementation files referenced: `Cargo.toml`, `src/lib.rs`, every file
   in `src/domain/`, `src/application/`, `src/adapters/llm/`, and
   `src/adapters/memory/`.
