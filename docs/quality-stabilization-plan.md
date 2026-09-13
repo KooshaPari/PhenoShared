@@ -161,12 +161,19 @@
 4. Update API documentation
 
 ### hwLedger (58.3%)
-**Status:** Hardware ledger (agent still running)
-**Findings:** Agent investigating...
+**Status:** LLM capacity planner + fleet ledger + desktop inference runtime
+**Findings:**
+- Pre-alpha Phase 0 (25% progress)
+- Rust core + per-OS native GUIs (SwiftUI, WinUI 3, Qt 6, Slint)
+- 11-crate workspace: hwledger-core, -arch, -ingest, -probe, -inference, -ledger, -fleet-proto, -agent, -server, -cli, -ffi
+- Substrate dependencies: pheno-capacity (VRAM estimation)
+- Features: VRAM planning, fleet management, inference runtime, audit logging
+- Status: SCAFFOLD (mostly docs/scaffold)
+- Blocked on Apple Developer certificate renewal for macOS DMG
 **Plan:**
-1. Complete forensic investigation
-2. Add unit tests for ledger operations
-3. Ensure hardware tracking works
+1. Verify Rust workspace builds and tests pass
+2. Add unit tests for core VRAM estimation logic
+3. Ensure CLI works end-to-end
 4. Update documentation
 
 ---
