@@ -1,3 +1,7 @@
+> ⚠️ **ABSORBED** — This repo's code has been migrated to phenotype-tooling. This repo is no longer maintained.
+
+---
+
 # Tombstoned
 
 > **This repo is tombstoned. Delete when ready.**
