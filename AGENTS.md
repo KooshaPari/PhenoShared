@@ -267,12 +267,16 @@ mandate + observations
 ### Products Evaluated (25)
 | Score | Products |
 |-------|----------|
-| 100% | nanovms, pheno-harness, SessionLedger, Tracera-wtrees |
+| 100% | nanovms, pheno-harness, SessionLedger |
 | 89-93% | phenoAI, PhenoPlugins, phenotype-tooling-mergify, OmniRoute, phenotype-registry, substrate |
 | 71-80% | cliproxyapi-plusplus, AgilePlus, argis-extensions, pheno-crates-hexa-kit, pheno-crates-hexa-kit-templates-appgen, HeliosLab, Agentora |
 | 55-62% | portage, thegent, Tokn, hwLedger |
 | 45-48% | sharecli, PhenoVCS |
-| 16% | tgt (no GitHub repo found) |
+| N/A | Tracera-wtrees (ephemeral worktree collection), tgt (local clone of pheno-harness) |
+
+### Local Artifacts (Not Products)
+- **Tracera-wtrees:** Directory containing 4 ephemeral Tracera worktrees for specific fix tasks (ci-action-pins, fix-mergify-schema, validation, workos-router-state). Dated 2026-09-05 and 2026-09-12. Branches diverged from origin/main. Candidates for cleanup (merge or abandon).
+- **tgt:** Local clone of pheno-harness (origin: https://github.com/KooshaPari/pheno-harness.git). Not a separate product. Behind origin by 9 commits.
 
 ### Evaluators Available
 - **Audit scorecard evaluator:** Direct audit data
