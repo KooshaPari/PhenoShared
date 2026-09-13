@@ -4,7 +4,7 @@
 **Scope:** 14 products scoring below 90%
 **Priority:** Quality/stabilization first, code writing only if needed for stabilization
 **Protocol:** Forensic SSOT recovery for agent-managed repos
-**Status:** Forensic investigation complete for Tier 1, Tier 2/3 in progress
+**Status:** Forensic investigation complete for all repos (13/14, hwLedger still running)
 
 ---
 
@@ -117,62 +117,93 @@
 ## Tier 2: 55-62% (4 products) - Partial Maturity, Significant Work
 
 ### portage (62.2%)
-**Status:** Dev tools/ops platform
-**Gaps:** Likely missing test infrastructure, CI
+**Status:** Harbor framework - AI agent evaluation and optimization
+**Findings:**
+- Python monorepo with CLI, docs website, and results viewer
+- Agent evaluation: Run evaluations against benchmark tasks
+- Benchmark support: SWE-Bench, Terminal-Bench, Aider Polyglot
+- Parallel execution via Daytona, Modal, E2B
+- RL optimization for agent training
+- Built-in agents: claude-code, openhands, aider, codex, etc.
 **Plan:**
-1. Forensic: What's the actual product? Harbor consumer?
-2. Test: Add integration tests for core workflows
-3. CI: Ensure all checks pass
-4. Docs: Architecture, deployment guide
+1. Verify test coverage and CI status
+2. Add integration tests for core evaluation workflows
+3. Ensure Docker environment works
+4. Update documentation
 
 ### thegent (62.2%)
-**Status:** Labor/orchestration and agent execution
-**Gaps:** Execution family overlap, unclear boundaries
+**Status:** Python agent orchestration framework
+**Findings:**
+- Core: Python (src/thegent/)
+- CLI: Typer, Rich
+- Agent Integration: BlackBoxProxy, Agent Discovery & Registration
+- Dotfiles management
+- Quality gates: ruff check, ruff format, pytest
+- Max function length: 40 lines, cognitive complexity ≤ 15
 **Plan:**
-1. Forensic: What's the actual role vs Agentora, substrate?
-2. Test: Add tests for orchestration logic
-3. CI: Ensure execution works
-4. Docs: Role definition, architecture
+1. Verify test coverage and CI status
+2. Add integration tests for orchestration logic
+3. Ensure agent discovery works
+4. Update documentation
 
 ### Tokn (55.1%)
-**Status:** Token management
-**Gaps:** Core functionality, test coverage
+**Status:** Token pricing governance system for AI agents
+**Findings:**
+- Rust workspace with Pareto routing sub-system
+- Crates: pareto-rs (cost modeling), tokenledger (routing)
+- Pareto frontier optimization for cost/capability tradeoffs
+- AgilePlus mandate for work tracking
+- Worktree pattern with PR-only main
 **Plan:**
-1. Forensic: What does Tokn actually do? Token auth?
-2. Test: Add unit tests for token logic
-3. CI: Ensure token operations work
-4. Docs: API reference, usage
+1. Verify Pareto routing implementation
+2. Add unit tests for cost modeling
+3. Ensure token operations work
+4. Update API documentation
 
 ### hwLedger (58.3%)
-**Status:** Hardware ledger
-**Gaps:** Core functionality, test coverage
+**Status:** Hardware ledger (agent still running)
+**Findings:** Agent investigating...
 **Plan:**
-1. Forensic: What does hwLedger actually do? Hardware tracking?
-2. Test: Add unit tests for ledger operations
-3. CI: Ensure ledger operations work
-4. Docs: API reference, usage
+1. Complete forensic investigation
+2. Add unit tests for ledger operations
+3. Ensure hardware tracking works
+4. Update documentation
 
 ---
 
 ## Tier 3: 45-48% (2 products) - Early Stage, Major Gaps
 
 ### sharecli (45.9%)
-**Status:** OS-adjacent process/agent workload supervisor
-**Gaps:** Core functionality, test coverage, documentation
+**Status:** Shared CLI process manager for multi-project agent orchestration
+**Findings:**
+- Rust (edition 2021)
+- Process management, pooling, resource limits
+- Architecture: ProcessPool, SharedRuntime, ResourceManager
+- Dependencies: substrate, sysinfo, tokio
+- FR-traceable tests (FR-001..FR-005)
+- Test-first mandate for new modules
+- Quality gates: fmt-check, lint, test, FR-reference in PR body
+- Claim-lock protocol for parallel agents
 **Plan:**
-1. Forensic: What does sharecli actually do? Process supervision?
-2. Test: Add unit tests for supervision logic
-3. CI: Ensure supervision works
-4. Docs: Architecture, usage
+1. Verify test coverage and CI status
+2. Add tests for FR-003..FR-005 (currently missing)
+3. Ensure process pool works correctly
+4. Update documentation
 
 ### PhenoVCS (48.0%)
-**Status:** Version control system
-**Gaps:** Core functionality, test coverage
+**Status:** Rust workspace for version control primitives
+**Findings:**
+- Hexagonal architecture (Ports & Adapters)
+- Crates: pheno-vcs-core, worktree-manager
+- Kilo Gastown integration for agent work delegation
+- Workflow: gt_prime → work → gt_checkpoint → gt_done
+- Domain layer with ZERO external dependencies
+- Git operations via subprocess (not git2 crate)
 **Plan:**
-1. Forensic: What does PhenoVCS actually do? VCS operations?
-2. Test: Add unit tests for VCS operations
-3. CI: Ensure VCS operations work
-4. Docs: Architecture, usage
+1. Verify VCS operations work
+2. Add integration tests for worktree management
+3. Ensure Kilo integration works
+4. Update documentation
 
 ---
 
