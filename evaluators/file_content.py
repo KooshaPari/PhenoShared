@@ -21,12 +21,13 @@ PRODUCT_TO_REPO = {
     "PhenoVCS": "_full_PhenoVCS",
     "AgilePlus-recovered-20260822": "_full_AgilePlus",
     "cliproxyapi-plusplus": "_full_agentapi",
-    "hwLedger": "_full_landing",
+    "hwLedger": "_full_hwLedger",
     "pheno-crates-hexa-kit": "_full_HexaKit",
     "pheno-crates-hexa-kit-templates-appgen": "_full_HexaKit",
     "phenotype-tooling-mergify": "_full_tooling",
     "phenoAI": "_full_pheno",
     "PhenoPlugins": "_full_pheno",
+    "Agentora-wtrees-wt-206": "_full_Agentora",
 }
 
 # File patterns that indicate architecture maturity
