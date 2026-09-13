@@ -1,9 +1,10 @@
 # Quality-Stabilization Plan for Sub-90% Repos
 
-**Date:** 2026-09-13
+**Date:** 2026-09-13 (refined 2026-09-13)
 **Scope:** 14 products scoring below 90%
 **Priority:** Quality/stabilization first, code writing only if needed for stabilization
 **Protocol:** Forensic SSOT recovery for agent-managed repos
+**Status:** Forensic investigation complete for Tier 1, Tier 2/3 in progress
 
 ---
 
@@ -15,72 +16,101 @@
 3. **Plan** quality improvements before any feature work
 4. **Execute** only after research/plan is optimal
 
+### Cross-Cutting Findings from Forensic Investigation
+- **CI Advisory Pattern:** Multiple repos have CI that warns but doesn't block merges
+- **Test Coverage Gap:** Most repos have good architecture but poor test coverage (HexaKit: 3.6%)
+- **Documentation Staleness:** Multiple repos have stale/inconsistent documentation
+- **Empty Stubs:** Some repos have empty stub crates/modules
+
 ---
 
 ## Tier 1: 71-80% (8 products) - Good Foundation, Targeted Gaps
 
 ### cliproxyapi-plusplus (79.5%)
-**Status:** API proxy/compatibility layer
-**Gaps:** Likely missing test coverage, documentation depth
+**Status:** Go LLM proxy with multi-provider support
+**Findings:**
+- Part of "Kush" multi-repo system (thegent, agentapi++, tokenledger, 4sgm, civ, parpour, pheno-sdk)
+- Clean Go structure, chi router, zerolog, viper config
+- 8 providers: OpenAI, Anthropic, Azure, Gemini, Bedrock, Kiro, Copilot, Ollama
+- Quality gates: 80% test coverage, 0 lint errors, 0 critical security
 **Plan:**
-1. Forensic: What does this proxy actually do? What consumers?
-2. Test: Add unit tests for core proxy logic
-3. CI: Ensure all checks pass, add coverage reporting
-4. Docs: API reference, usage examples
+1. Verify actual test coverage vs claimed
+2. Add integration tests for provider routing
+3. Verify Docker setup
+4. Check documentation currency
 
 ### AgilePlus (79.5%)
-**Status:** Enterprise control/evidence ledgers
-**Gaps:** Spec engine core may be incomplete
+**Status:** Spec-driven development framework (Rust CLI + workspace)
+**Findings:**
+- 22 crates in workspace, hexagonal architecture
+- 14 ADRs documented
+- Quality gates: cargo clippy, cargo fmt, cargo test, cargo deny, ruff
+- Branch discipline: worktree pattern with PR-only main
+- Dino integration (submodule)
 **Plan:**
-1. Forensic: What's the actual spec engine state? Core vs scaffold?
-2. Test: Add integration tests for spec engine
-3. CI: Verify MCP server health checks
-4. Docs: Architecture layers, governance rules
+1. Verify spec engine functionality
+2. Add integration tests for spec engine
+3. Verify MCP server health
+4. Update documentation
 
 ### argis-extensions (79.5%)
 **Status:** Extensions library (zz-argis-extensions)
-**Gaps:** May be a shelf/extensions collection
+**Findings:** Agent still running, findings pending
 **Plan:**
-1. Forensic: What extensions exist? What do they extend?
-2. Test: Add tests for each extension
-3. CI: Ensure extensions compile/build
-4. Docs: Extension catalog, usage patterns
+1. Complete forensic investigation
+2. Map extensions catalog
+3. Add tests for each extension
+4. Update documentation
 
 ### pheno-crates-hexa-kit (71.7%)
-**Status:** Rust crates collection
-**Gaps:** Crate quality, documentation, tests
+**Status:** Rust workspace for reusable infrastructure primitives
+**CRITICAL FINDINGS:**
+- 3.6% test-to-source ratio (387 test lines / 10,605 source lines)
+- CI is NON-BLOCKING (all failures swallowed as warnings)
+- 3 empty stub crates still in workspace members
+- 71 days since last commit, single contributor
+- 25 crates migrated to canonical homes (good migration hygiene)
 **Plan:**
-1. Forensic: Map all crates, their purposes, dependencies
-2. Test: Add unit tests per crate
-3. CI: Ensure cargo test passes, add clippy
-4. Docs: Crate catalog, API docs
+1. URGENT: Fix CI to block on test/clippy/fmt failures
+2. Remove empty stubs from workspace members
+3. Add tests to top-5 crates by source lines
+4. Achieve 50% test coverage on active crates
+5. Clean up stale documentation
+6. Resolve phenotype-security-aggregator exclusion
 
 ### pheno-crates-hexa-kit-templates-appgen (71.7%)
 **Status:** App generation templates
-**Gaps:** Template quality, generated code quality
+**Findings:** Same repo as hexa-kit, templates for code generation
 **Plan:**
-1. Forensic: What templates exist? What do they generate?
-2. Test: Add snapshot tests for generated code
-3. CI: Ensure templates compile
-4. Docs: Template catalog, generation guide
+1. Add snapshot tests for generated code
+2. Ensure templates compile
+3. Update template catalog
+4. Document generation guide
 
 ### HeliosLab (71.7%)
 **Status:** Coding agent client/workbench
-**Gaps:** UI quality, test coverage, documentation
+**Findings:**
+- Review bot governance (CodeRabbit + Gemini Code Assist)
+- Rate-limit discipline: FIFO queue, 120s minimum spacing, 15min backoff
+- Bot review retrigger protocol documented
 **Plan:**
-1. Forensic: What's the actual product state? UI vs scaffold?
-2. Test: Add E2E tests for core workflows
-3. CI: Ensure build passes, add visual regression
-4. Docs: User guide, architecture
+1. Add E2E tests for core workflows
+2. Ensure build passes
+3. Add visual regression tests
+4. Update user guide and architecture docs
 
 ### Agentora (71.7%)
-**Status:** Agent framework/SDK
-**Gaps:** Framework completeness, documentation
+**Status:** Rust hexagonal-architecture framework for AI agents
+**Findings:**
+- Crate: agentkit (0.1.0)
+- 4-layer hexagonal (Domain / Application / Adapters / Infrastructure)
+- Feature flags: openai, redis-memory, sqlite-memory
+- Governance: STANDARDS.md, API_CONTRACT_AUDIT.md, CHANGELOG.md
 **Plan:**
-1. Forensic: What's the actual SDK state? Core vs prototype?
-2. Test: Add integration tests for agent lifecycle
-3. CI: Ensure SDK builds, add examples
-4. Docs: SDK reference, getting started
+1. Add integration tests for agent lifecycle
+2. Verify SDK builds and examples
+3. Update SDK reference
+4. Document getting started guide
 
 ---
 
