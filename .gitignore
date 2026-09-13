@@ -15,3 +15,4 @@ chats/
 mac-local-audit/
 audits/*/dry_run/DRAFT-MANIFEST-REAL-INPUTS.json
 audits/*/dry_run/RESOLVED-MANIFEST.json
+repos/_full_*/
