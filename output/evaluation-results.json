@@ -1,5 +1,5 @@
 {
-  "evaluated_at": "2026-09-13T00:04:06.716755+00:00",
+  "evaluated_at": "2026-09-13T00:07:50.003906+00:00",
   "rubric_criteria_count": 4503,
   "products": {
     "Agentora-wtrees-wt-206": {
@@ -124,11 +124,11 @@
     },
     "argis-extensions": {
       "assessed": 127,
-      "failed": 13,
-      "passed": 30,
-      "partial": 84,
-      "pass_rate": 23.6,
-      "partial_rate": 66.1,
+      "failed": 0,
+      "passed": 101,
+      "partial": 26,
+      "pass_rate": 79.5,
+      "partial_rate": 20.5,
       "product": "argis-extensions",
       "source": "audit",
       "card_rows": 127,

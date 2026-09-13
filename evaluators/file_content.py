@@ -28,6 +28,7 @@ PRODUCT_TO_REPO = {
     "phenoAI": "_full_pheno",
     "PhenoPlugins": "_full_pheno",
     "Agentora-wtrees-wt-206": "_full_Agentora",
+    "argis-extensions": "_full_argis",
 }
 
 # File patterns that indicate architecture maturity
