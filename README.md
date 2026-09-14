@@ -8,62 +8,32 @@
 ![AI-Only-Maintained](https://img.shields.io/badge/Planned%20%26%20Maintained%20by-AI%20Agents%20Only-red?style=flat-square)
 <!-- AI-DD-META:END -->
 
-> **Work state:** SCAFFOLD · **Progress:** `█████░░░░░ 50%`
-> Compute/Infra consolidation monorepo (nanovms + PhenoCompose + BytePort). IaC validates, crates compile, but human-apply-only gate. · updated 2026-06-24
+> **Work state:** REMODELED · **Progress:** `████░░░░░░ 40%`
+> Shared IaC/topology only. NanoVMS is canonical runtime (independent repo). PhenoCompose absorbed into NanoVMS. BytePort is independent consumer. · updated 2026-09-14
 
-# phenotype-infra — Compute/Infra Consolidation Monorepo
+# phenotype-infra — Shared IaC/Topology Layer
 
-> **Consolidation target** for nanovms (Go, 3-tier isolation) + PhenoCompose (Rust FFI + driver) + BytePort (Svelte tooling).
+> **Scope**: Shared infrastructure-as-code, topology definitions, and deployment configurations for the Phenotype ecosystem.
+> **NOT a consolidation monorepo** for product code. Products own their own repos.
 
 [![AI slop inside](https://sladge.net/badge.svg)](https://sladge.net) [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/KooshaPari/phenotype-infra/total)](https://github.com/KooshaPari/phenotype-infra/releases)
 
-This monorepo is created as part of the **L1-Alpha** wave of the Master DAG
-(Compute/Infra + Observability Consolidation). It absorbs three previously
-separate repositories into a single polyglot workspace:
+## Boundary Policy (updated 2026-09-14)
 
-| Component | Source | Language | Role |
-|-----------|--------|----------|------|
-| **nanovms-core** | `nanovms` | Go | 3-tier isolation (WASM/gVisor/Firecracker) |
-| **nvms-ffi** | `PhenoCompose/bindings/rust-ffi` | Rust | `extern "C"` FFI bindings |
-| **pheno-compose** | `PhenoCompose/pheno-compose-driver` | Rust | High-level Rust driver |
-| **byteport** | `BytePort` | Svelte/TS | Infra tooling UI |
+This repo owns **shared IaC and topology only**. Products are independent:
 
-## Architecture
+| Component | Owner | Relationship |
+|-----------|-------|-------------|
+| **NanoVMS** | `KooshaPari/nanovms` | Canonical runtime (independent repo) |
+| **PhenoCompose** | Absorbed into NanoVMS | Bridge at `nanovms/integrations/pheno-compose/` |
+| **BytePort** | `KooshaPari/BytePort` | Independent consumer (HTTP API calls to NanoVMS) |
 
-```
-phenotype-infra/
-├── crates/
-│   ├── nanovms-core/       # Go source → libnvms_core.a (via CGo)
-│   ├── nvms-ffi/           # Rust FFI bindings
-│   └── pheno-compose/      # High-level Rust driver
-├── tools/
-│   └── byteport/           # Svelte infra tooling
-├── docs/
-│   ├── adr/                # Architecture Decision Records
-│   ├── specs/              # Specifications
-│   ├── governance/         # Governance docs
-│   └── audit/              # Audit scorecards
-└── .github/workflows/      # CI/CD
-```
+**Do NOT add product code here.** Products maintain their own repositories, CI/CD, and releases.
 
-## Quick Start
+## What Remains Here
 
-```bash
-# Build Go static lib
-make nvms-c-archive
-
-# Build Rust workspace
-cargo build --workspace
-
-# Run tests
-cargo test --workspace
-
-# All checks
-cargo check --workspace
-
-# BytePort (Svelte frontend)
-cd tools/byteport && npm install && npm run dev
-```
+Shared IaC definitions, topology configs, and deployment manifests that serve
+the broader ecosystem. Product-specific code lives in product repos.
 
 ## License
 
