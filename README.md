@@ -1,3 +1,9 @@
+# zz-pause
+
+Long pause. No active development. Code preserved.
+
+---
+
 # zz-pause — long pause, large scope/shifted priorities
 
 This repo is on permanent pause. No active development. Code preserved for reference.
