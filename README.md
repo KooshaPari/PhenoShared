@@ -1,3 +1,7 @@
+# zz-pause — long pause
+
+This repo is on permanent pause. No active development. Code preserved for reference.
+
 ﻿# atoms.tech
 
 **Status:** ARCHIVED  
