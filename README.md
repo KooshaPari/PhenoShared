@@ -1,24 +1,8 @@
-# zz-AgsLag — Combined Agslag Repository
+# zz-merge — pending merge into zz-agslag
 
-This repo contains the agslag codebase including the Next.js dashboard app.
+This repo will be fully merged into zz-agslag after SSOT finalization and regression fixes.
+All code is preserved. No new development here — changes go to the target repo.
 
-## Components
+# zz-agslag-dash
 
-### MCP Cross-Agent Server
-Model Context Protocol server for cross-agent communication between different AI models.
-
-### Dashboard (Next.js)
-Agslag dashboard application built with Next.js, React, and Tailwind CSS.
-
-## Development
-
-```bash
-# Install dependencies
-pnpm install
-
-# Run dashboard dev server
-pnpm dev
-
-# Build MCP server
-pnpm build
-```
+> ⚠️ **ARCHIVED / RETIRED** — This repo is no longer maintained. Code has been absorbed or is no longer relevant.
