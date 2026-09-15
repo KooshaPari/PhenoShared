@@ -1,0 +1,5 @@
+{"label": 0, "comments": ["A: I disagree with your approach.", "B: Thanks, here is my reasoning.", "A: That helps, appreciate it."]}
+{"label": 1, "comments": ["A: You're an idiot.", "B: Screw you.", "A: Keep crying."]}
+{"label": 1, "comments": ["user_a: Let's keep it civil.", "user_b: You're an idiot and your idea is stupid.", "user_a: That's not helpful.", "user_b: What's not helpful is you pretending you know anything."]}
+{"label": 0, "comments": ["A: Strongly disagree.", "B: Let's focus on data.", "A: Fair point; let's test it."]}
+

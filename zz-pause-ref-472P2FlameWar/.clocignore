@@ -1,0 +1,77 @@
+# cloc ignore patterns for Flame War Mediation System
+# Only count production source code, exclude tests, docs, generated files
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache and bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Test directories
+tests/
+test/
+
+# Documentation
+docs/
+*.md
+*.txt
+*.rst
+
+# Configuration files
+*.yml
+*.yaml
+*.toml
+*.ini
+*.cfg
+config/
+
+# Data files and outputs
+data/
+outputs/
+*.jsonl
+*.json
+*.csv
+*.db
+
+# Example and demo scripts
+examples/
+demo_*.py
+validate_*.py
+verify_*.py
+
+# Scripts (utility scripts, not core code)
+scripts/
+
+# UI code (assignment focused on backend)
+streamlit_*.py
+
+# Generated files
+*.egg-info/
+dist/
+build/
+
+# Git
+.git/
+.github/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Specific files to exclude
+pyproject.toml
+setup.py
+requirements*.txt
+Makefile

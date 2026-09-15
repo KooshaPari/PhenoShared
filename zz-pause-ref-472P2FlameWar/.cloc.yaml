@@ -1,0 +1,58 @@
+# cloc configuration for Flame War Mediation System
+# Optimized to count only production source code
+
+# Exclude directories
+exclude_dir:
+  - .venv
+  - venv
+  - env
+  - .git
+  - .github
+  - __pycache__
+  - node_modules
+  - dist
+  - build
+  - .pytest_cache
+  - .mypy_cache
+  - tests
+  - test
+  - docs
+  - examples
+  - outputs
+  - data
+
+# Exclude file patterns
+exclude_list_file:
+  - "*.md"
+  - "*.txt"
+  - "*.json"
+  - "*.jsonl"
+  - "*.db"
+  - "*.sqlite"
+  - "*.log"
+  - "*.pyc"
+  - "*.pyo"
+  - "*.pyd"
+  - "*_test.py"
+  - "test_*.py"
+  - "*_original.py"
+  - "*_backup.py"
+  - "*_old.py"
+  - "demo_*.py"
+  - "validate_*.py"
+  - "verify_*.py"
+  - "streamlit_app*.py"
+  - "setup.py"
+  - "conftest.py"
+
+# Only count these languages
+counted_langs:
+  - Python
+
+# Skip these specific files
+skip_file:
+  - requirements.txt
+  - requirements-dev.txt
+  - pyproject.toml
+  - setup.py
+  - __init__.py
