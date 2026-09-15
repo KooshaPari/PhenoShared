@@ -6,10 +6,6 @@ This repo has been archived/absorbed. Code preserved for reference. See target r
 
 ---
 
-# Tombstoned
-
-> **This repo is tombstoned. Delete when ready.**
-
 ## Absorption Record
 
 This repository has been **absorbed into [zz-HexaKit](https://github.com/KooshaPari/zz-HexaKit) + [phenotype-registry](https://github.com/phenotype-registry)**.
