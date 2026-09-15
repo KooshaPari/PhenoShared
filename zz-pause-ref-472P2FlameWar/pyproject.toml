@@ -1,0 +1,356 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flame-war-mediation"
+version = "0.1.0"
+description = "LLM-Based Automated Conflict Detection and Mediation for Reddit"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Koosha Pari", email = "koosha@example.com"},
+    {name = "James", email = "james@example.com"}
+]
+maintainers = [
+    {name = "Koosha Pari", email = "koosha@example.com"}
+]
+keywords = ["ai", "mediation", "reddit", "conflict-detection", "llm", "machine-learning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.11"
+dependencies = [
+    # Core Web Framework
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "diskcache>=5.6.3",
+    "pyrate-limiter>=3.1.0",
+    "sqlitedict>=2.1.0",
+    "sqlmodel>=0.0.16",
+    
+    # Data & Settings
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.25.0",
+    
+    # Data Processing
+    "datasets>=2.15.0",
+    "pyarrow>=14.0.0",
+    
+    # AI/ML Dependencies
+    "transformers>=4.30.0",
+    "torch>=2.0.0",
+    "sentencepiece>=0.1.99",
+    "detoxify>=0.5.2",
+    "ollama>=0.6.0",
+    
+    # CLI & Utilities
+    "typer>=0.9.0",
+    "rich>=13.7.0",
+    "prometheus-fastapi-instrumentator>=7.0.0",
+    "structlog>=24.1.0",
+    "tenacity>=9.0.0",
+    "json-minify==0.3.0",
+    
+    # Streamlit for Dashboard
+    "streamlit>=1.28.0",
+    
+    # Database & Storage (sqlite3 is built-in)
+    # No explicit sqlite3 dependency needed
+    "optuna>=3.6.0",
+    
+    # Testing
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[dependency-groups]
+dev = [
+    # Development Tools
+    "ruff>=0.1.0",
+    "ty>=0.1.0",  # Astral's modern type checker
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "pre-commit>=3.5.0",
+    
+    # Documentation
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.4.0",
+    "mkdocstrings[python]>=0.24.0",
+    
+    # Performance & Profiling
+    "memory-profiler>=0.61.0",
+    "py-spy>=0.3.14",
+]
+
+test = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "pytest-xdist>=3.5.0",
+]
+
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.4.0",
+    "mkdocstrings[python]>=0.24.0",
+    "mkdocs-mermaid2-plugin>=1.1.0",
+]
+
+[project.scripts]
+flame = "src.main:app"
+
+[project.urls]
+Homepage = "https://github.com/kooshapari/flame-war-mediation"
+Documentation = "https://github.com/kooshapari/flame-war-mediation/docs"
+Repository = "https://github.com/kooshapari/flame-war-mediation"
+"Bug Tracker" = "https://github.com/kooshapari/flame-war-mediation/issues"
+
+
+
+[tool.ruff]
+# Same as Black.
+line-length = 88
+indent-width = 4
+
+# Assume Python 3.11+
+target-version = "py311"
+
+[tool.ruff.lint]
+# Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`)  codes by default.
+# Unlike Flake8, Ruff doesn't enable pycodestyle warnings (`W`) or
+# McCabe complexity (`C901`) by default.
+select = [
+    # Pyflakes
+    "F",
+    # Pycodestyle
+    "E",
+    # Pyupgrade
+    "UP",
+    # Flake8-bugbear
+    "B",
+    # Flake8-simplify
+    "SIM",
+    # Isort
+    "I",
+    # NumPy-specific rules
+    "NPY",
+    # Pandas-specific rules  
+    "PD",
+    # Pydocstyle
+    "D",
+    # Tryceratops
+    "TRY",
+    # Flake8-raise
+    "RSE",
+    # Flake8-return
+    "RET",
+    # Flake8-unused-arguments
+    "ARG",
+    # Flake8-self
+    "SLF",
+    # Ruff-specific rules
+    "RUF",
+]
+ignore = [
+    # Star imports are sometimes necessary for data science
+    "F405",
+    "F403",
+    # Allow long lines for docstrings and comments
+    "E501",
+    # Allow unused arguments when prefixed with underscore
+    "ARG001",
+    # Docstring conflicts
+    "D203",  # 1 blank line before class docstring
+    "D212",  # Multi-line docstring summary should start at the first line
+    "D100",  # Missing docstring in public module
+    "D104",  # Missing docstring in public package
+    "D107",  # Missing docstring in `__init__`
+]
+
+# Allow fix for all enabled rules (when `--fix`) is provided.
+fixable = ["ALL"]
+unfixable = []
+
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.format]
+# Like Black, use double quotes for strings.
+quote-style = "double"
+
+# Like Black, indent with spaces, rather than tabs.
+indent-style = "space"
+
+# Like Black, respect magic trailing commas.
+skip-magic-trailing-comma = false
+
+# Like Black, automatically detect the appropriate line ending.
+line-ending = "auto"
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+known-third-party = ["torch", "transformers", "datasets", "fastapi", "pydantic"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ty]
+# Astral TY type checker configuration
+# TY is a modern, fast Rust-based type checker that replaces MyPy
+
+[tool.ty.environment]
+python-version = "3.11"  # Target Python version
+root = ["src", "."]  # First-party search paths
+python = "/Users/kooshapari/temp-PRODVERCEL/472/P2/.venv/bin/python"  # Use venv python
+
+[tool.ty.src]
+exclude = ["tests/", "scripts/", "build/", "dist/", ".venv/", "__pycache__/"]
+
+[tool.ty.rules]
+# Enable/disable specific type checking rules
+# Early alpha version of ty has many false positives, focus on critical errors
+unresolved-import = "ignore"  # Ignore unresolved imports (ty v0.0.1-alpha.24 has issues with relative imports)
+unresolved-attribute = "ignore"  # Ignore unresolved attributes (common in early ty)
+invalid-assignment = "warn"  # Warn about invalid assignments instead of error
+invalid-argument-type = "warn"  # Warn about invalid arguments instead of error
+unsupported-operator = "ignore"  # Ignore unsupported operators (common false positive)
+index-out-of-bounds = "error"  # Error on potential index out of bounds
+invalid-return-type = "error"  # Error on invalid return types
+invalid-base = "error"  # Error on invalid base classes
+call-non-callable = "error"  # Error on calling non-callable objects
+unused-ignore-comment = "warn"  # Warn about unused type ignore comments
+
+# Module-specific configurations - relax rules for external dependencies
+[[tool.ty.overrides]]
+include = [
+    "datasets/**",
+    "transformers/**", 
+    "torch/**",
+    "sentencepiece/**",
+    "detoxify/**",
+    "ollama/**",
+    "streamlit/**",
+    "pyarrow/**",
+    "plotly/**",
+    "matplotlib/**",
+    "numpy/**",
+    "pandas/**",
+    "sklearn/**",
+]
+
+[tool.ty.overrides.rules]
+possibly-unresolved-reference = "ignore"  # Ignore unresolved references in external libs
+possibly-missing-attribute = "ignore"  # Ignore possibly missing attributes in external libs
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+  addopts = [
+    "--strict-markers",
+    "--strict-config",
+  ]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+    "llm: marks tests that require LLM API access",
+    "mediation: marks tests related to mediation functionality",
+    "detection: marks tests related to detection functionality",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/venv/*",
+    "*/.venv/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+
+[tool.hatch.version]
+path = "src/version.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests", 
+    "/scripts",
+    "/config",
+    "/docs",
+    "/requirements.txt",
+    "/README.md",
+    "/pyproject.toml",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.hatch.envs.default]
+python = "3.11"
+dependencies = [
+    "ruff>=0.1.0",
+    "ty>=0.1.0",  # Astral's modern type checker
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+]
+
+[tool.hatch.envs.default.scripts]
+lint = [
+    "ruff check {args:.}",
+    "ruff format --check {args:.}",
+    "ty check {args:src}",
+]
+format = [
+    "ruff format {args:.}",
+    "ruff check --fix {args:.}",
+    "ty check --fix {args:src}",
+]
+test = "pytest {args:tests}"
+test-cov = "pytest --cov=src --cov-report=term-missing {args:tests}"
+
+[tool.hatch.envs.docs]
+dependencies = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.4.0", 
+    "mkdocstrings[python]>=0.24.0",
+    "mkdocs-mermaid2-plugin>=1.1.0",
+]
+
+[tool.hatch.envs.docs.scripts]
+build = "mkdocs build --strict"
+serve = "mkdocs serve --dev-addr localhost:8000"
+deploy = "mkdocs gh-deploy --force"

@@ -1,0 +1,9 @@
+target,config,judgment,steering
+post,both (Delta vs baseline),-0.049278846153846256,-0.4759615384615383
+post,demonstrations (Delta vs baseline),-0.09735576923076916,0.12139423076923084
+post,neither (Delta vs baseline),0.0,0.0
+post,rubrics (Delta vs baseline),-0.08894230769230749,-0.5594951923076921
+thread,both (Delta vs baseline),-0.10011574074074092,-0.4479166666666665
+thread,demonstrations (Delta vs baseline),-0.12152777777777812,0.09143518518518512
+thread,neither (Delta vs baseline),0.0,0.0
+thread,rubrics (Delta vs baseline),-0.078125,-0.5480324074074074

@@ -1,0 +1,154 @@
+name: GitHub Project Automation
+
+on:
+  issues:
+    types: [opened, edited, closed, reopened]
+  pull_request:
+    types: [opened, edited, closed, merged]
+  issue_comment:
+    types: [created]
+
+jobs:
+  auto-assign:
+    name: Auto-assign based on task type
+    runs-on: ubuntu-latest
+    if: github.event.action == 'opened'
+    steps:
+      - name: Auto-assign Data tasks to James
+        if: contains(github.event.issue.title, '[Data]') || contains(github.event.issue.title, '[Integration]')
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.addAssignees({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              assignees: ['jrpii']
+            });
+
+      - name: Auto-assign ML tasks to Koosha
+        if: contains(github.event.issue.title, '[Detection]') || contains(github.event.issue.title, '[Emotion]') || contains(github.event.issue.title, '[Mediation]') || contains(github.event.issue.title, '[Eval]')
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.addAssignees({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              assignees: ['KooshaPari']
+            });
+
+      - name: Auto-assign Setup/Testing to Both
+        if: contains(github.event.issue.title, '[Setup]') || contains(github.event.issue.title, '[Testing]') || contains(github.event.issue.title, '[Docs]') || contains(github.event.issue.title, '[Delivery]')
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.addAssignees({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              assignees: ['jrpii', 'KooshaPari']
+            });
+
+  auto-label:
+    name: Auto-label based on content
+    runs-on: ubuntu-latest
+    if: github.event.action == 'opened' || github.event.action == 'edited'
+    steps:
+      - name: Add priority labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = context.payload.issue?.title || context.payload.pull_request?.title;
+            const body = context.payload.issue?.body || context.payload.pull_request?.body;
+            const labels = [];
+
+            // Component labels
+            if (title.includes('[Data]')) labels.push('data-collection');
+            if (title.includes('[Detection]')) labels.push('ml-detection');
+            if (title.includes('[Emotion]')) labels.push('ml-emotion');
+            if (title.includes('[Mediation]')) labels.push('ml-mediation');
+            if (title.includes('[Eval]')) labels.push('evaluation');
+            if (title.includes('[Integration]')) labels.push('integration');
+            if (title.includes('[STRETCH]')) labels.push('stretch-goal');
+
+            // Week labels
+            if (title.includes('Day 1') || title.includes('Day 2') || title.includes('Day 3') ||
+                title.includes('Day 4') || title.includes('Day 5') || title.includes('Day 6') ||
+                title.includes('Day 7')) {
+              labels.push('week-1');
+            }
+            if (title.includes('Day 8') || title.includes('Day 9') || title.includes('Day 10') ||
+                title.includes('Day 11') || title.includes('Day 12') || title.includes('Day 13') ||
+                title.includes('Day 14')) {
+              labels.push('week-2');
+            }
+            if (title.includes('Day 15') || title.includes('Day 16') || title.includes('Day 17') ||
+                title.includes('Day 18') || title.includes('Day 19') || title.includes('Day 20') ||
+                title.includes('Day 21')) {
+              labels.push('week-3');
+            }
+            if (title.includes('Day 22') || title.includes('Day 23') || title.includes('Day 24') ||
+                title.includes('Day 25') || title.includes('Day 26') || title.includes('Day 27') ||
+                title.includes('Day 28')) {
+              labels.push('week-4');
+            }
+            if (title.includes('Day 29') || title.includes('Day 30')) {
+              labels.push('week-5');
+            }
+
+            // Status labels
+            if (body?.toLowerCase().includes('blocked') || title.toLowerCase().includes('blocked')) {
+              labels.push('blocked');
+            }
+
+            if (labels.length > 0) {
+              github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.issue?.number || context.payload.pull_request?.number,
+                labels: labels
+              });
+            }
+
+  update-project-status:
+    name: Update project board on PR events
+    runs-on: ubuntu-latest
+    if: github.event.pull_request
+    steps:
+      - name: Move to In Progress on PR open
+        if: github.event.action == 'opened'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            console.log('PR opened - would update project status to In Progress');
+            // Note: Full implementation requires project GraphQL API
+
+      - name: Move to Done on PR merge
+        if: github.event.pull_request.merged == true
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            console.log('PR merged - would update project status to Done');
+            // Note: Full implementation requires project GraphQL API
+
+  milestone-reminder:
+    name: Weekly milestone reminders
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'
+    steps:
+      - name: Check milestone due dates
+        uses: actions/github-script@v7
+        with:
+          script: |
+            // Send reminder for upcoming Friday integration
+            console.log('Checking for upcoming milestones...');
+            // Implementation: Check if Friday approaching, post reminder
+
+# Scheduled job for Friday reminders
+# Uncomment when ready to enable
+# on:
+#   schedule:
+#     - cron: '0 9 * * 5'  # Every Friday at 9 AM

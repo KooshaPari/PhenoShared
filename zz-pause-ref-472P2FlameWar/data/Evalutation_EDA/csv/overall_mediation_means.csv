@@ -1,0 +1,9 @@
+target,config,overall_mediation_score
+post,both,3.846875
+post,demonstrations,4.121658653846153
+post,neither,4.109615384615385
+post,rubrics,3.784903846153846
+thread,both,3.8549537037037034
+thread,demonstrations,4.113935185185185
+thread,neither,4.129166666666666
+thread,rubrics,3.815300925925926

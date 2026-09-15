@@ -1,0 +1,125 @@
+# GitHub Labels Configuration
+# Apply with: gh label create --repo KooshaPari/P2
+
+# Priority Labels
+- name: "priority: P0"
+  description: "Critical - Must complete this week"
+  color: "d73a4a"
+
+- name: "priority: P1"
+  description: "High - Important but can slip slightly"
+  color: "ff9800"
+
+- name: "priority: P2"
+  description: "Stretch goal - Nice to have"
+  color: "ffeb3b"
+
+# Component Labels
+- name: "component: data"
+  description: "Data collection and processing"
+  color: "0075ca"
+
+- name: "component: detection"
+  description: "Flame war detection"
+  color: "7057ff"
+
+- name: "component: emotion"
+  description: "Emotion classification"
+  color: "e99695"
+
+- name: "component: mediation"
+  description: "Mediation strategy"
+  color: "a2eeef"
+
+- name: "component: evaluation"
+  description: "Evaluation framework"
+  color: "008672"
+
+- name: "component: api"
+  description: "API endpoints"
+  color: "1d76db"
+
+- name: "component: infrastructure"
+  description: "DevOps and deployment"
+  color: "5319e7"
+
+# Week Labels
+- name: "week: 1"
+  description: "Week 1: Foundation (Days 1-7)"
+  color: "c5def5"
+
+- name: "week: 2"
+  description: "Week 2: Scale + Intelligence (Days 8-14)"
+  color: "c5def5"
+
+- name: "week: 3"
+  description: "Week 3: Mediation (Days 15-21)"
+  color: "c5def5"
+
+- name: "week: 4"
+  description: "Week 4: Evaluation (Days 22-28)"
+  color: "c5def5"
+
+- name: "week: 5"
+  description: "Week 5: Delivery (Days 29-30)"
+  color: "c5def5"
+
+# Status Labels
+- name: "status: blocked"
+  description: "Blocked by dependency"
+  color: "b60205"
+
+- name: "status: help-needed"
+  description: "Needs assistance"
+  color: "d93f0b"
+
+- name: "status: in-review"
+  description: "Under review"
+  color: "fbca04"
+
+- name: "status: ready"
+  description: "Ready to start"
+  color: "0e8a16"
+
+# Type Labels
+- name: "type: bug"
+  description: "Something isn't working"
+  color: "d73a4a"
+
+- name: "type: enhancement"
+  description: "New feature or improvement"
+  color: "a2eeef"
+
+- name: "type: research"
+  description: "Research or investigation needed"
+  color: "d4c5f9"
+
+- name: "type: integration"
+  description: "Integration between components"
+  color: "ff6b6b"
+
+# Owner Labels  
+- name: "owner: james"
+  description: "Assigned to @jrpii"
+  color: "bfdadc"
+
+- name: "owner: koosha"
+  description: "Assigned to @kooshapari"
+  color: "c2e0c6"
+
+- name: "owner: both"
+  description: "Joint work required"
+  color: "fef2c0"
+
+# Special Labels
+- name: "good first issue"
+  description: "Good for newcomers"
+  color: "7057ff"
+
+- name: "documentation"
+  description: "Documentation improvements"
+  color: "0075ca"
+
+- name: "stretch-goal"
+  description: "P2 priority stretch goal"
+  color: "ffeb3b"
