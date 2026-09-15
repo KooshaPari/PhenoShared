@@ -1,51 +1,60 @@
-# atoms.tech — PLAN.md
+# AtomsBot — PLAN.md
 
 ## Implementation Roadmap
 
-### Phase 1: Foundation (Weeks 1-2)
+### Phase 1: Core Bot (Week 1)
 
 | Task | Description | Deliverable |
 |------|-------------|-------------|
-| P1.1 | Project setup | Next.js 15 + TypeScript + Tailwind |
-| P1.2 | Supabase integration | Auth, DB schema, RLS policies |
-| P1.3 | Design system | Radix UI components + theme tokens |
-| P1.4 | Layout shell | Dashboard navigation + sidebar |
+| P1.1 | Bot scaffolding | discord.js client with TypeScript |
+| P1.2 | Command registry | Slash command deployment |
+| P1.3 | Database setup | Prisma schema + migrations |
+| P1.4 | Forum mapping | /setup forums commands |
 
-### Phase 2: Core Features (Weeks 3-4)
-
-| Task | Description | Deliverable |
-|------|-------------|-------------|
-| P2.1 | Data tables | AG Grid integration with CRUD |
-| P2.2 | Projects | Create, manage, delete projects |
-| P2.3 | Organization | Multi-tenant org structure |
-| P2.4 | Settings | User preferences, org settings |
-
-### Phase 3: Advanced Features (Weeks 5-6)
+### Phase 2: GitHub Sync (Week 2)
 
 | Task | Description | Deliverable |
 |------|-------------|-------------|
-| P3.1 | Whiteboard | Excalidraw integration |
-| P3.2 | Email composer | TipTap editor + React Email |
-| P3.3 | Flow diagrams | ReactFlow for process mapping |
-| P3.4 | Analytics | Recharts dashboards |
+| P2.1 | GitHub provider | REST API integration |
+| P2.2 | Issue creation | Post → Issue sync |
+| P2.3 | Comment sync | Bidirectional comments |
+| P2.4 | Webhooks | GitHub → Discord updates |
 
-### Phase 4: Real-time (Weeks 7-8)
-
-| Task | Description | Deliverable |
-|------|-------------|-------------|
-| P4.1 | Presence | Live cursor tracking |
-| P4.2 | Collaboration | Concurrent editing |
-| P4.3 | Notifications | Real-time alerts |
-| P4.4 | Performance | Virtual scrolling, caching |
-
-### Phase 5: Polish (Weeks 9-10)
+### Phase 3: PM Providers (Week 3)
 
 | Task | Description | Deliverable |
 |------|-------------|-------------|
-| P5.1 | Testing | Playwright E2E + Jest unit |
-| P5.2 | Accessibility | WCAG 2.1 AA compliance |
-| P5.3 | Mobile | Responsive optimization |
-| P5.4 | Documentation | User + API docs |
+| P3.1 | Jira provider | Cloud API integration |
+| P3.2 | Linear provider | GraphQL integration |
+| P3.3 | Provider switcher | Runtime provider selection |
+| P3.4 | Status mapping | Custom status workflows |
+
+### Phase 4: Smart Features (Week 4)
+
+| Task | Description | Deliverable |
+|------|-------------|-------------|
+| P4.1 | Smart embeds | Rich issue previews |
+| P4.2 | Auto-refresh | Background update loop |
+| P4.3 | Modal forms | Bug/feature templates |
+| P4.4 | Team management | Role-based access |
+
+### Phase 5: Deployments (Week 5)
+
+| Task | Description | Deliverable |
+|------|-------------|-------------|
+| P5.1 | Vercel integration | Deployment tracking |
+| P5.2 | Deployment forum | /deployments commands |
+| P5.3 | Commit tracking | Auto-change log |
+| P5.4 | Status updates | Deployment progress |
+
+### Phase 6: Polish (Week 6)
+
+| Task | Description | Deliverable |
+|------|-------------|-------------|
+| P6.1 | Testing | 80% coverage with Vitest |
+| P6.2 | Rate limiting | Redis-based throttling |
+| P6.3 | Error handling | Retry + dead letter |
+| P6.4 | Documentation | Setup + usage guides |
 
 ---
 
@@ -53,17 +62,15 @@
 
 | Role | Allocation |
 |------|------------|
-| Frontend Engineer | 2 FTE |
 | Backend Engineer | 1 FTE |
-| Product Designer | 0.5 FTE |
-| QA Engineer | 0.5 FTE |
+| DevOps | 0.25 FTE |
 
 ---
 
-## Success Metrics
+## Success Criteria
 
-- [ ] Lighthouse score >90 (all categories)
-- [ ] 60fps table scrolling (10k rows)
-- [ ] <100ms query response time
-- [ ] 99.9% uptime target
-- [ ] WCAG 2.1 AA accessibility
+- [ ] <2s command response time
+- [ ] 99.9% webhook delivery
+- [ ] 3 PM providers supported
+- [ ] 80% test coverage
+- [ ] Zero credential leaks

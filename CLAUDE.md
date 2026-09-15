@@ -1,4 +1,4 @@
-# CLAUDE.md — atoms.tech
+# CLAUDE.md — AtomsBot
 
 Extends parent governance. See the following for canonical definitions:
 - **Global baseline:** `~/.claude/CLAUDE.md`
@@ -8,9 +8,9 @@ Extends parent governance. See the following for canonical definitions:
 
 ## Project Overview
 
-- **Name:** atoms.tech
-- **Description:** 
-- **Location:** repos/atoms.tech
+- **Name:** AtomsBot
+- **Description:** ## Functionality Overview
+- **Location:** repos/AtomsBot
 - **Language Stack:** [Primary languages]
 - **Status:** [Active/Archived/Experimental]
 

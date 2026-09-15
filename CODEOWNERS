@@ -1,0 +1,6 @@
+# CODEOWNERS — Phenotype org standard
+# Default owner for everything; the project lead approves all changes.
+*       @KooshaPari
+
+# GitHub Actions workflows require admin review.
+/.github/        @KooshaPari

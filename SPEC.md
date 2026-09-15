@@ -1,8 +1,8 @@
-# atoms.tech — SPEC.md
+# AtomsBot — SPEC.md
 
 ## Overview
 
-atoms.tech is a comprehensive Next.js 15 application with React 19, featuring a modern SaaS platform architecture with server-side rendering, real-time collaboration features, and a rich component library built on Radix UI primitives.
+AtomsBot is a Discord-to-GitHub integration bot that bridges Discord forum channels with GitHub repository issues. It enables bidirectional synchronization of issues, comments, labels, and status updates, with support for multiple PM providers (Jira, Linear, GitHub Projects).
 
 ---
 
@@ -10,33 +10,47 @@ atoms.tech is a comprehensive Next.js 15 application with React 19, featuring a 
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                      atoms.tech Platform                         │
+│                         AtomsBot                                 │
 ├─────────────────────────────────────────────────────────────────┤
 │  ┌──────────────────────────────────────────────────────────┐  │
-│  │                     App Router (Next.js 15)               │  │
-│  │  ┌─────────────┐ ┌─────────────┐ ┌─────────────────────┐ │  │
-│  │  │   (pages)   │ │  (routes)   │ │    API Routes       │ │  │
-│  │  │             │ │             │ │                     │ │  │
-│  │  │ • /dashboard│ │ • /app/*    │ │ • /api/trpc/*       │ │  │
-│  │  │ • /projects │ │ • /admin/*  │ │ • /api/webhooks/*   │ │  │
-│  │  │ • /settings │ │ • /auth/*   │ │ • /api/upload/*     │ │  │
-│  │  └─────────────┘ └─────────────┘ └─────────────────────┘ │  │
+│  │                  Discord Interface                        │  │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌──────────────────┐ │  │
+│  │  │   Gateway   │  │  Commands   │  │  Event Handlers  │ │  │
+│  │  │   (WS)      │  │  (Slash)    │  │                  │ │  │
+│  │  │             │  │ • /bug      │  │ • Post create    │ │  │
+│  │  │             │  │ • /feature  │  │ • Comment add    │ │  │
+│  │  │             │  │ • /assign   │  │ • Tag change     │ │  │
+│  │  │             │  │ • /status   │  │ • Lock/unlock    │ │  │
+│  │  └─────────────┘  └─────────────┘  └──────────────────┘ │  │
 │  └──────────────────────────────────────────────────────────┘  │
 │                              │                                   │
 │  ┌───────────────────────────┴──────────────────────────────┐  │
-│  │                    Feature Modules                          │  │
-│  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────────┐  │  │
-│  │  │  Tables  │ │  Canvas  │ │   Email  │ │  Analytics   │  │  │
-│  │  │(AG Grid) │ │(Excalid) │ │(Resend)  │ │(Recharts)    │  │  │
-│  │  └──────────┘ └──────────┘ └──────────┘ └──────────────┘  │  │
+│  │                   Core Services                           │  │
+│  │  ┌────────────┐ ┌────────────┐ ┌────────────┐           │  │
+│  │  │  Sync      │ │  Thread   │ │  Smart     │           │  │
+│  │  │  Engine    │ │  Manager  │ │  Embeds    │           │  │
+│  │  │            │ │            │ │            │           │  │
+│  │  │ • Queue    │ │ • Forum   │ │ • Auto     │           │  │
+│  │  │ • Retry    │ │ • Mapping │ │ • refresh  │           │  │
+│  │  │ • Batch    │ │ • State   │ │ • Dynamic  │           │  │
+│  │  └────────────┘ └────────────┘ └────────────┘           │  │
 │  └──────────────────────────────────────────────────────────┘  │
 │                              │                                   │
 │  ┌───────────────────────────┴──────────────────────────────┐  │
-│  │                  Infrastructure Layer                       │  │
+│  │              Provider Adapters (PM Layer)                 │  │
 │  │  ┌────────────┐ ┌────────────┐ ┌────────────────────┐ │  │
-│  │  │  Supabase   │ │   Zustand   │ │   React Query      │ │  │
-│  │  │  (DB/Auth)  │ │   (State)   │ │   (Server State)   │ │  │
+│  │  │   GitHub   │ │    Jira    │ │      Linear        │ │  │
+│  │  │   REST     │ │    REST    │ │     GraphQL        │ │  │
+│  │  │  GraphQL   │ │            │ │                    │ │  │
 │  │  └────────────┘ └────────────┘ └────────────────────┘ │  │
+│  └──────────────────────────────────────────────────────────┘  │
+│                              │                                   │
+│  ┌───────────────────────────┴──────────────────────────────┐  │
+│  │                  Data & Infrastructure                    │  │
+│  │  ┌────────────┐ ┌────────────┐ ┌────────────┐           │  │
+│  │  │  Prisma/   │ │   Redis    │ │   NATS     │           │  │
+│  │  │  SQLite    │ │   (Cache)  │ │   (Events) │           │  │
+│  │  └────────────┘ └────────────┘ └────────────┘           │  │
 │  └──────────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -45,99 +59,102 @@ atoms.tech is a comprehensive Next.js 15 application with React 19, featuring a 
 
 ## Components
 
-### UI Primitives (Radix-based)
+### Discord Layer
 
-| Component | Library | Usage |
-|-----------|---------|-------|
-| `Dialog` | @radix-ui/react-dialog | Modals, confirmations |
-| `Dropdown` | @radix-ui/react-dropdown-menu | Navigation menus |
-| `Tooltip` | @radix-ui/react-tooltip | Help text, hints |
-| `Tabs` | @radix-ui/react-tabs | Content organization |
-| `Toast` | Sonner | Notifications |
+| Component | Responsibility | Key Features |
+|-----------|----------------|--------------|
+| `BotClient` | Gateway connection | Intents: GUILDS, GUILD_MESSAGES |
+| `CommandRegistry` | Slash command routing | Dynamic command deployment |
+| `ForumWatcher` | Forum channel monitoring | Post lifecycle events |
+| `ModalHandler` | Form interactions | Bug report, feature modals |
 
-### Domain Components
+### Sync Engine
 
-| Component | Tech Stack | Purpose |
-|-----------|------------|---------|
-| `DataGrid` | AG Grid | Advanced data tables |
-| `Whiteboard` | Excalidraw | Collaborative drawing |
-| `EmailComposer` | TipTap + React Email | Rich email editor |
-| `FlowDiagram` | ReactFlow | Process visualization |
-| `Charts` | Recharts | Data visualization |
-| `VirtualList` | React Virtuoso | Large list rendering |
+| Component | Purpose | Implementation |
+|-----------|---------|----------------|
+| `SyncQueue` | Ordered processing | Bull-like queue with retry |
+| `ConflictResolver` | Bidirectional sync | Last-write-wins with merge |
+| `WebhookHandler` | GitHub webhooks | HMAC validation, event routing |
 
-### Layout Components
+### Smart Embeds
 
-| Component | Description |
-|-----------|-------------|
-| `DashboardShell` | Main app layout with sidebar |
-| `DataTableLayout` | Table-optimized container |
-| `SplitPane` | Resizable panes |
-| `KanbanBoard` | Drag-drop board (dnd-kit) |
+| Feature | Description |
+|---------|-------------|
+| Auto-refresh | Periodic update of dynamic fields |
+| Status badges | Real-time GitHub/Jira status |
+| Action buttons | Quick actions (close, assign) |
+| Rich metadata | Labels, milestones, assignees |
 
 ---
 
 ## Data Models
 
-### Core Entities
+### Forum Mapping
 
 ```typescript
-// User & Organization
-interface User {
+interface ForumMapping {
   id: string;
-  email: string;
-  organizations: Organization[];
-  preferences: UserPreferences;
+  forumId: string;          // Discord channel ID
+  forumIdLogical: string;   // User-defined (e.g., "backend-ai-features")
+  guildId: string;
+  provider: 'github' | 'jira' | 'linear' | 'github_projects';
+  teamConfig: TeamConfig;
   createdAt: Date;
 }
 
-interface Organization {
-  id: string;
-  name: string;
-  slug: string;
-  members: Member[];
-  settings: OrgSettings;
-}
-
-// Project/Workspace
-interface Project {
-  id: string;
-  name: string;
-  orgId: string;
-  type: 'table' | 'canvas' | 'flow';
-  collaborators: Collaborator[];
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-// Table Data (AG Grid)
-interface TableView {
-  id: string;
-  projectId: string;
-  columns: ColumnDef[];
-  rowData: RowData[];
-  filters: FilterModel;
-  sortModel: SortModel;
+interface TeamConfig {
+  teamId: string;
+  teamName: string;
+  githubRepo?: string;
+  jiraProject?: string;
+  linearTeam?: string;
+  githubProjectId?: string;
 }
 ```
 
-### Real-time Collaboration
+### Issue Sync State
 
 ```typescript
-interface CollaborationSession {
-  sessionId: string;
-  projectId: string;
-  participants: Participant[];
-  cursorPositions: Map<string, CursorPosition>;
-  activeEdits: ActiveEdit[];
+interface IssueSync {
+  id: string;
+  discordThreadId: string;
+  discordPostId: string;
+  externalIssueId: string;    // GitHub/Jira/Linear ID
+  provider: string;
+  status: 'open' | 'closed' | 'locked';
+  lastSyncedAt: Date;
+  syncVersion: number;
 }
 
-interface Participant {
-  userId: string;
-  name: string;
-  avatar: string;
-  cursor: { x: number; y: number };
-  status: 'active' | 'idle' | 'offline';
+interface CommentSync {
+  id: string;
+  issueSyncId: string;
+  discordMessageId: string;
+  externalCommentId: string;
+  author: {
+    discordUserId?: string;
+    externalUsername: string;
+  };
+  createdAt: Date;
+}
+```
+
+### PM Provider Config
+
+```typescript
+interface ProviderConfig {
+  provider: 'jira' | 'linear' | 'github_projects' | 'multi';
+  syncTargets: {
+    jira: boolean;
+    coda: boolean;
+    atoms: boolean;
+    linear: boolean;
+    githubProjects: boolean;
+  };
+  // GitHub Projects specific
+  ghProjectsProjectId?: string;
+  ghProjectsStatusFieldId?: string;
+  ghProjectsStatusOptionsJson?: Record<string, string>;
 }
 ```
 
@@ -145,98 +162,84 @@ interface Participant {
 
 ## Stack
 
-| Category | Technology | Version |
-|----------|------------|---------|
-| Framework | Next.js | 15.3.1 |
-| React | React | 19.1.0 |
-| Language | TypeScript | 5.8.3 |
-| Styling | Tailwind CSS | 3.4.17 |
-| Components | Radix UI | Latest |
-| Animation | Framer Motion | 12.19.1 |
-| Forms | React Hook Form + Zod | v7 + v3 |
-| State | Zustand | 5.0.5 |
-| Server State | TanStack Query | 5.81.2 |
-| Database | Supabase | v2 |
-| Testing | Jest + Playwright | v30 + v1.53 |
+| Layer | Technology | Purpose |
+|-------|------------|---------|
+| Runtime | Node.js + TypeScript | Bot execution |
+| Discord SDK | discord.js v14 | Gateway + REST |
+| Database | Prisma + SQLite | Persistent state |
+| Cache | Redis / ioredis | Session + rate limit |
+| Events | NATS | Internal messaging |
+| Testing | Vitest | Unit + integration |
+| Hosting | Vercel | Serverless functions |
+
+---
+
+## API Integrations
+
+### GitHub
+
+| Feature | API | Notes |
+|---------|-----|-------|
+| Issues | REST v3 | CRUD operations |
+| Comments | REST v3 | Threaded discussions |
+| Labels | REST v3 | Color + name sync |
+| Projects | GraphQL v4 | v2 Projects support |
+| Webhooks | REST | Repo-level hooks |
+
+### Jira
+
+| Feature | API | Notes |
+|---------|-----|-------|
+| Issues | REST v3 | Create, update, transition |
+| Comments | REST v3 | Issue comments |
+| Groups | REST v3 | Assignee lookup |
+| Sprints | REST v3 | Agile board integration |
+
+### Linear
+
+| Feature | API | Notes |
+|---------|-----|-------|
+| Issues | GraphQL | Create, update |
+| Cycles | GraphQL | Sprint equivalent |
+| Teams | GraphQL | Organization structure |
+
+---
+
+## Commands
+
+### Slash Commands
+
+| Command | Parameters | Description |
+|---------|------------|-------------|
+| `/bug-report` | Title, description, priority | Create detailed bug report |
+| `/feature-request` | Title, description, priority | Submit feature request |
+| `/assign` | @user | Assign issue to user |
+| `/priority` | Critical/High/Medium/Low | Set issue priority |
+| `/status` | Open/Closed/Lock/Unlock | Update issue status |
+| `/label` | add/remove + name | Manage labels |
+| `/setup` | Subcommands | Configure forums/secrets |
+| `/deployments` | start [env] | Trigger deployment workflow |
+
+### Setup Subcommands
+
+| Subcommand | Purpose |
+|------------|---------|
+| `forums set` | Map logical forum IDs to channels |
+| `secrets set` | Configure GitHub/Jira credentials |
+| `team add` | Create/link teams with roles |
+| `provider set` | Select PM provider |
+| `vercel set` | Configure Vercel integration |
 
 ---
 
 ## Performance
 
-### Rendering Strategy
-
-| Route Type | Strategy |
-|------------|----------|
-| Marketing pages | Static (SSG) |
-| Dashboard | Server + Client hydration |
-| Data tables | SSR + Virtual scrolling |
-| Real-time features | CSR + WebSocket |
-
-### Optimization Targets
-
-| Metric | Target | Measurement |
-|--------|--------|-------------|
-| First Contentful Paint | <1.5s | Lighthouse |
-| Time to Interactive | <3s | Lighthouse |
-| Bundle size (initial) | <200KB | webpack-bundle-analyzer |
-| Table scroll (10k rows) | 60fps | Chrome DevTools |
-| Query cache hit rate | >80% | React Query Devtools |
-
----
-
-## API Layer
-
-### tRPC Router Structure
-
-```typescript
-// server/routers/
-├── _app.ts              # Root router
-├── user.ts              # User operations
-├── org.ts               # Organization operations
-├── project.ts           # Project CRUD
-├── table.ts             # Table data operations
-├── canvas.ts            # Canvas/excalidraw ops
-├── collaboration.ts     # Real-time session ops
-└── webhook.ts           # External integrations
-```
-
-### Supabase Integration
-
-| Feature | Implementation |
-|---------|----------------|
-| Auth | @supabase/ssr for session management |
-| Database | Row Level Security (RLS) policies |
-| Real-time | Supabase Realtime for presence |
-| Storage | Buckets for file uploads |
-
----
-
-## Project Structure
-
-```
-atoms.tech/
-├── src/
-│   ├── app/                    # Next.js App Router
-│   │   ├── (marketing)/        # Landing pages
-│   │   ├── (dashboard)/        # App pages
-│   │   ├── api/                # API routes
-│   │   └── layout.tsx          # Root layout
-│   ├── components/
-│   │   ├── ui/                 # Radix-based primitives
-│   │   ├── forms/              # Form components
-│   │   ├── tables/             # AG Grid wrappers
-│   │   ├── canvas/             # Excalidraw integration
-│   │   └── layout/             # Shell components
-│   ├── hooks/                  # Custom React hooks
-│   ├── lib/                    # Utilities
-│   ├── server/                 # tRPC routers
-│   ├── stores/                 # Zustand stores
-│   ├── types/                  # TypeScript definitions
-│   └── styles/                 # Global styles
-├── public/                     # Static assets
-├── supabase/                   # Migrations/functions
-└── tests/                      # Playwright tests
-```
+| Metric | Target | Strategy |
+|--------|--------|----------|
+| Command latency | <2s | Async processing with ACK |
+| Webhook processing | <500ms | Queue-based handling |
+| Embed refresh | 30-300s configurable | Background job |
+| Sync reliability | 99.9% | Retry with backoff |
 
 ---
 
@@ -244,17 +247,46 @@ atoms.tech/
 
 | Layer | Implementation |
 |-------|----------------|
-| Auth | Supabase Auth with PKCE flow |
-| Authorization | RLS policies per org |
-| API | tRPC context with session validation |
-| Data | Zod validation on all inputs |
-| Files | Signed URLs with expiration |
+| Discord | Token in env, no hardcode |
+| GitHub | Fine-grained PAT |
+| Jira | API token + email |
+| Webhooks | HMAC signature verify |
+| Database | Encrypted at rest |
+
+---
+
+## Project Structure
+
+```
+AtomsBot/
+├── src/
+│   ├── discord/              # Discord.js integration
+│   │   ├── client.ts         # Bot client setup
+│   │   ├── commands/         # Slash command handlers
+│   │   ├── events/           # Gateway event handlers
+│   │   ├── modals/           # Modal form handlers
+│   │   └── components/       # Button/select handlers
+│   ├── core/                 # Business logic
+│   │   ├── sync/             # Sync engine
+│   │   ├── providers/        # PM provider adapters
+│   │   ├── forum/            # Forum management
+│   │   └── embeds/           # Smart embed system
+│   ├── infrastructure/       # External services
+│   │   ├── database/         # Prisma client
+│   │   ├── redis/            # Redis connection
+│   │   └── nats/             # NATS messaging
+│   └── utils/                # Utilities
+├── api/                      # Vercel serverless handlers
+├── prisma/                   # Database schema
+├── tests/                    # Vitest tests
+└── scripts/                  # Admin scripts
+```
 
 ---
 
 ## References
 
-- [Next.js 15 Docs](https://nextjs.org/docs)
-- [Radix UI Primitives](https://www.radix-ui.com/primitives)
-- [Supabase Documentation](https://supabase.com/docs)
-- [AG Grid React](https://www.ag-grid.com/react-data-grid/)
+- [discord.js Guide](https://discordjs.guide)
+- [GitHub REST API](https://docs.github.com/en/rest)
+- [Jira REST API](https://developer.atlassian.com/cloud/jira/platform/rest/v3)
+- [Linear GraphQL API](https://developers.linear.com/docs/graphql)

@@ -1,10 +1,10 @@
-# Work Audit — atoms.tech
+# Work Audit — AtomsBot
 
 **Index:** See `/Users/kooshapari/CodeProjects/Phenotype/repos/worklogs/README.md`
 
 ## Purpose
 
-This log records research completions, architectural decisions, issues discovered (duplication, performance, governance), work completions, and planning artifacts (fork candidates, migration plans) for atoms.tech.
+This log records research completions, architectural decisions, issues discovered (duplication, performance, governance), work completions, and planning artifacts (fork candidates, migration plans) for AtomsBot.
 
 ## Worklog Categories
 
@@ -38,7 +38,7 @@ Each entry should include:
 - **Context** (what prompted this work)
 - **Finding/Decision** (what was discovered or decided)
 - **Impact** (how it affects this project or others)
-- **Project Tags** (e.g., `atoms.tech`, `[cross-repo]`)
+- **Project Tags** (e.g., `AtomsBot`, `[cross-repo]`)
 
 ## Example
 

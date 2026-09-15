@@ -1,6 +1,6 @@
-# AGENTS.md — atoms.tech
+# AGENTS.md — AtomsBot
 
-- **Location:** repos/atoms.tech
+- **Location:** repos/AtomsBot
 
 ## Quick Links
 
@@ -13,7 +13,7 @@
 
 1. **Before implementing:** Check AgilePlus for existing specs
 2. **Quality gates:** Run linters, tests, and docs validation (see CLAUDE.md)
-3. **Worktrees:** Use `repos/atoms.tech-wtrees/<topic>/` for feature work
+3. **Worktrees:** Use `repos/AtomsBot-wtrees/<topic>/` for feature work
 4. **Integration:** Commit to canonical repo (`main`) after quality gates pass
 
 ## Project-Specific Gotchas
