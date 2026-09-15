@@ -1,3 +1,7 @@
+# zz-pause — long pause, large scope/shifted priorities
+
+This repo is on permanent pause. No active development. Code preserved for reference.
+
 <!-- AI-DD-META:START -->
 <!-- This repository is planned, maintained, and managed by AI Agents only. -->
 <!-- Slop issues are expected and intentionally present as part of an HITL-less -->
