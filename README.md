@@ -1,4 +1,8 @@
-> ⚠️ **ABSORBED** — This repo's code has been migrated to phenotype-tooling. This repo is no longer maintained.
+# zz-merge — absorbed into phenotype-tooling
+
+This repo has been archived/absorbed. Code preserved for reference. See target repo for active code.
+
+---
 
 ---
 
