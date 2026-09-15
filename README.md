@@ -1,3 +1,7 @@
+# zz-pause — long pause
+
+This repo is on permanent pause. No active development. Code preserved for reference.
+
 > ⚠️ **ABSORBED** — This repo's code has been migrated to phenotype-tooling. This repo is no longer maintained.
 
 ---
