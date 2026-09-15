@@ -1,3 +1,9 @@
+# zz-pause
+
+Long pause. No active development. Code preserved.
+
+---
+
 <!-- work-state: Phase 3 passing — tests+trace+spec complete -->
 [██████████] 100% — full spec+test+trace layer
 <!-- AI-DD-META:START -->
