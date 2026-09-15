@@ -1,7 +1,8 @@
-# zz-pause -- base repo for agslag merges
+# zz-merge — pending merge into zz-agslag
 
-This repo is on permanent pause. Code preserved for reference. No active development.
+This repo will be fully merged into zz-agslag after SSOT finalization and regression fixes.
+All code is preserved. No new development here — changes go to the target repo.
 
----
+# zz-agslag-dash
 
-# zz-agslag
+> ⚠️ **ARCHIVED / RETIRED** — This repo is no longer maintained. Code has been absorbed or is no longer relevant.
