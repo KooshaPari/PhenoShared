@@ -1,3 +1,9 @@
+# zz-pause
+
+Long pause. No active development. Code preserved.
+
+---
+
 # zz-merge — pending merge into zz-agslag
 
 This repo will be fully merged into zz-agslag after SSOT finalization and regression fixes.
