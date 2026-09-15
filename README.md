@@ -1,3 +1,7 @@
+# zz-pause — long pause, governance/traceability platform
+
+This repo is on permanent pause. No active development. Code preserved for reference.
+
 # zz-Parpoura (MIGRATED)
 
 > **Migrated to [ResearchLedger](https://github.com/KooshaPari/ResearchLedger).**
