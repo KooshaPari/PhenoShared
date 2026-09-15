@@ -1,0 +1,14 @@
+[package]
+name = "playcua-integration"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "PlayCua integration crate wiring pheno-errors, pheno-tracing, and pheno-config"
+
+[dependencies]
+pheno-errors = { workspace = true }
+pheno-tracing = { workspace = true }
+pheno-fleet-config = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]

@@ -1,0 +1,9 @@
+[package]
+name = "playcua-cli-wrapper"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+clap = { workspace = true }
+anyhow = { workspace = true }

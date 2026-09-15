@@ -19,6 +19,17 @@
 # - pheno-compose-*: Deployment composition, plugins, ports
 # - pheno-config: Configuration loading
 # - phench: Python benchmarking CLI (non-Cargo)
+#
+# PlayCua computer-use agent (migrated from KooshaPari/PlayCua):
+# - playcua-native: Main binary + sandbox bridge + MCP server
+# - playcua-app: Composition root wiring port traits
+# - playcua-bare: Bare CUA core types
+# - playcua-mobile: Mobile automation traits (Eidolon trait bridge)
+# - port-input/port-renderer/port-window-mgr: Hex-refactor port traits
+# - pheno-errors: Canonical AppError type (exit codes)
+# - pheno-flags: Env-driven feature flags
+# - pheno-tracing: JSON-to-stderr tracing subscriber
+# - playcua-cli-wrapper / playcua-integration: CLI and integration glue
 [workspace]
 members = [
     # === Core AI crates ===
@@ -61,6 +72,21 @@ members = [
     # === Gateway (PR #105) ===
     "crates/gateway",
     "crates/pheno-capacity",
+
+    # === PlayCua computer-use agent (absorbed from KooshaPari/PlayCua) ===
+    "crates/playcua-native",
+    "crates/playcua-app",
+    "crates/playcua-bare",
+    "crates/playcua-mobile",
+    "crates/port-input",
+    "crates/port-renderer",
+    "crates/port-window-mgr",
+    "crates/pheno-errors",
+    "crates/pheno-flags",
+    "crates/pheno-tracing",
+    "crates/pheno-config",
+    "crates/cli-wrapper",
+    "crates/integration",
 ]
 resolver = "3"
 
@@ -108,3 +134,31 @@ ureq = { version = "2.12", default-features = false, features = ["json"] }
 aes-gcm = "0.10"
 argon2 = { version = "0.5", features = ["std", "password-hash"] }
 rand_core = { version = "0.6", features = ["getrandom"] }
+
+# --- PlayCua computer-use agent dependencies (from KooshaPari/PlayCua) ---
+pheno-errors  = { path = "crates/pheno-errors" }
+pheno-flags   = { path = "crates/pheno-flags" }
+pheno-tracing = { path = "crates/pheno-tracing" }
+pheno-fleet-config  = { path = "crates/pheno-config" }
+port-input    = { path = "crates/port-input" }
+port-renderer = { path = "crates/port-renderer" }
+port-window-mgr = { path = "crates/port-window-mgr" }
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg"] }
+blake3 = "=1.8.5"
+fast_image_resize = "6"
+enigo = { version = "0.6", features = [] }
+xcap = "0.9"
+base64 = "0.23"
+rmcp = { version = "3.1", default-features = false, features = [
+    "server",
+    "macros",
+    "transport-io",
+    "transport-streamable-http-server",
+    "reqwest",
+] }
+schemars = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tower = "0.5"
+axum = "0.8"

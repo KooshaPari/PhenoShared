@@ -1,0 +1,19 @@
+[package]
+name = "playcua-mobile"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+description = "Mobile device automation traits and backends for PlayCua (Eidolon trait bridge)"
+repository = "https://github.com/KooshaPari/PlayCua"
+publish = false
+
+[dependencies]
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+
+# Image type for screenshots (shared with native crate)
+image = { workspace = true }
