@@ -1,4 +1,4 @@
-Work-state: active — `[#######---] 70%`
+Work-state: absorbed — canonical location: `KooshaPari/PhenoTooling/crates/pine-*`
 
 <!-- AI-DD-META:START -->
 <!-- This repository is planned, maintained, and managed by AI Agents only. -->
