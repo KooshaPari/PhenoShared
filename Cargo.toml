@@ -123,6 +123,13 @@ uuid = { version = "1.6", features = ["v4", "serde"] }
 proptest = "1.6"
 bollard = "0.21"
 futures-util = "0.3"
+
+# --- Phenotype shared infrakit crates (from PhenoInfra) ---
+phenotype-crypto = { git = "https://github.com/KooshaPari/PhenoInfra.git", rev = "e001322" }
+phenotype-cost-core = { git = "https://github.com/KooshaPari/PhenoInfra.git", rev = "e001322" }
+phenotype-health = { git = "https://github.com/KooshaPari/PhenoInfra.git", rev = "e001322" }
+phenotype-observability = { git = "https://github.com/KooshaPari/PhenoInfra.git", rev = "e001322" }
+phenotype-mcp = { git = "https://github.com/KooshaPari/PhenoInfra.git", rev = "e001322" }
 sha2 = "0.10"
 # nix: *nix API bindings (eidolon-sandbox namespaces → unshare/fork/mount).
 nix = { version = "0.31", default-features = false, features = ["sched", "signal", "mount", "fs"] }
