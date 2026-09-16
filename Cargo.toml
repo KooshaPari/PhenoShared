@@ -76,6 +76,13 @@ regex = "1.11"
 anyhow = "1.0"
 clap = { version = "4.5", features = ["derive", "env"] }
 toml = "1.1"
+
+# --- Phenotype shared infrakit crates (from PhenoInfra) ---
+phenotype-crypto = { git = "https://github.com/KooshaPari/PhenoInfra.git", rev = "e001322" }
+phenotype-health = { git = "https://github.com/KooshaPari/PhenoInfra.git", rev = "e001322" }
+phenotype-observability = { git = "https://github.com/KooshaPari/PhenoInfra.git", rev = "e001322" }
+phenotype-policy-engine = { git = "https://github.com/KooshaPari/PhenoInfra.git", rev = "e001322" }
+phenotype-mcp = { git = "https://github.com/KooshaPari/PhenoInfra.git", rev = "e001322" }
 tempfile = "3.14"
 assert_cmd = "2.0"
 predicates = "3.1"
