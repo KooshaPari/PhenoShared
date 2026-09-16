@@ -3,7 +3,7 @@
 ## Scope
 
 - Owner lane: `AD`
-- Target repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
+- Target repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
 - Requested batch: next 10 open cliproxy items
 - Implemented batch: `CPB-0511..CPB-0520`
 

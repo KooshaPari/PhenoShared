@@ -199,7 +199,7 @@ Every task must pass ALL of these:
 
 ```bash
 # Development build (all Rust crates + Python bindings)
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 maturin develop --release
 
 # Run Rust tests (specific crate)

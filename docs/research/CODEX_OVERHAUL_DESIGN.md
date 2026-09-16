@@ -886,11 +886,11 @@ codex exec - -p lightweight --json < task.txt
 
 ## 12. Related Documents
 
-- **Reference:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/research/CODEX_CLI_V2_PROTOCOL_RESEARCH_2026-02-20.md`
-- **Reference:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/research/CODEX_V2_GAP_ANALYSIS_2026-02-20.md`
-- **Reference:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/research/CODEX_CLIPROXY_CONFIG_AUDIT_AND_PLAN.md`
-- **Implementation:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
-- **Tests:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/test_unit_codex_proxy.py`
+- **Reference:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/research/CODEX_CLI_V2_PROTOCOL_RESEARCH_2026-02-20.md`
+- **Reference:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/research/CODEX_V2_GAP_ANALYSIS_2026-02-20.md`
+- **Reference:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/research/CODEX_CLIPROXY_CONFIG_AUDIT_AND_PLAN.md`
+- **Implementation:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
+- **Tests:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/test_unit_codex_proxy.py`
 
 ---
 

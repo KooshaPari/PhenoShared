@@ -2,7 +2,7 @@
 
 ## 1) Operator Commands
 
-Run these commands from `/Users/kooshapari/temp-PRODVERCEL/485/kush`:
+Run these commands from `/Users/<REDACTED>/temp-PRODVERCEL/485/kush`:
 
 1. Set execution context with these environment assignments in one shell session: `PLAN_ID=thegent-phase1-quality`, `PLAN_PATH=governance/agent-forking/plans/pilot-phase-1-thegent-quality.md`, `LEDGER=governance/agent-forking/artifacts/pilot-thegent-phase-1-ledger.jsonl`, `ARTIFACT_DIR=governance/agent-forking/artifacts`, then run `mkdir -p "$ARTIFACT_DIR"`.
 2. Audit baseline and scope with this exact sequence: `rg --files -g 'AGENTS.md'`, `ls -1 governance/agent-forking`, `ls -1 thegent/docs/ thegent/config/ thegent/Taskfile.yml` (or equivalent scope path for the target plan).

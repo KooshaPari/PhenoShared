@@ -247,7 +247,7 @@ OLLAMA_API_URL=http://localhost:11434 # Activates local LLMs
 
 ## 2. zen-mcp-server: Hexagonal MCP Reference
 
-**Local Path**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server`
+**Local Path**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server`
 **GitHub**: (Previously BeehiveInnovations, may be rebrand of PAL-MCP)
 **License**: MIT
 **Status**: Production-ready
@@ -798,7 +798,7 @@ provider_auto_selector.py
 
 ### Zen MCP (Reference Implementation)
 
-- **Local Path**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server`
+- **Local Path**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server`
 - **Architecture**: Hexagonal (domain/application/infrastructure/presentation)
 - **Key Modules**: systemprompts/, tools/, providers/, src/shared/
 

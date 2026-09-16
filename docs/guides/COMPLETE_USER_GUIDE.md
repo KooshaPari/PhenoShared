@@ -45,7 +45,7 @@ The `thegent` hook system manages git hooks and task automation with minimal ove
 ### 3.1 Basic Installation
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/bootstrap.sh | sh -s -- install
+curl -fsSL https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/bootstrap.sh | sh -s -- install
 ```
 
 ### 3.2 Full Setup

@@ -56,7 +56,7 @@ fi
 
 ### oxlint Template Configuration
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/templates/quality/oxlintrc.json`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/templates/quality/oxlintrc.json`
 
 **Current Rules Matrix**:
 

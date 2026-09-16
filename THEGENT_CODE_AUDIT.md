@@ -1,6 +1,6 @@
 # thegent Repository Code Audit
 
-**Repository:** `/Users/kooshapari/CodeProjects/Phenotype/repos/thegent`  
+**Repository:** `/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent`  
 **Audit Date:** 2026-03-02  
 **Total Python Files:** 30,049  
 **Total Lines of Code (src):** 264,174

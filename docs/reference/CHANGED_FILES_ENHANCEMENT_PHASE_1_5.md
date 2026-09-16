@@ -10,7 +10,7 @@ This document describes the Phase 1.5 enhancement to the thegent-hooks `changed-
 
 #### 1. Core Module: `changed_files.rs`
 
-Location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-hooks/src/changed_files.rs`
+Location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-hooks/src/changed_files.rs`
 
 This module provides:
 
@@ -57,7 +57,7 @@ This module provides:
 
 #### 2. CLI Integration
 
-Location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-hooks/src/main.rs`
+Location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-hooks/src/main.rs`
 
 **New Subcommands Added:**
 

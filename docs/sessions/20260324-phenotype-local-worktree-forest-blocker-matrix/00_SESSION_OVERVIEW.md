@@ -6,7 +6,7 @@ Consolidate the local worktree-forest scan into a blocker matrix that orders cle
 
 ## Scope
 
-- Local Phenotype repos under `/Users/kooshapari/CodeProjects/Phenotype/repos`
+- Local Phenotype repos under `/Users/<REDACTED>/CodeProjects/Phenotype/repos`
 - Family-level worktree matrices for the largest blocker surfaces
 - Canonical-vs-legacy layout drift, dirty roots, detached lanes, locked lanes, and prunable lanes
 
@@ -34,7 +34,7 @@ Consolidate the local worktree-forest scan into a blocker matrix that orders cle
 
 - `../20260324-phenotype-local-worktree-forest-inventory/` — forest counts and high-risk family list
 - `../20260324-helios-family-lane-matrix/` — helios / colab / helMo lane detail
-- `../20260324-phenotype-local-vs-kooshapari-account-inventory/` — local standalone roots vs authenticated GitHub account repo surface
+- `../20260324-phenotype-local-vs-<REDACTED>-account-inventory/` — local standalone roots vs authenticated GitHub account repo surface
 - `../20260324-worktree-governance-legacy-remediation/` — legacy lane blockers (for example detached `thegent` lanes)
 
 ## Status Summary

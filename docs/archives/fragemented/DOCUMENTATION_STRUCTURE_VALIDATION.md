@@ -9,7 +9,7 @@ This document validates the blueprint and provides final reference before execut
 ### Root Level After Cleanup (11 Essential Files)
 
 ```
-/Users/kooshapari/temp-PRODVERCEL/485/kush/
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/
 ├── README.md ✓
 ├── GETTING_STARTED.md ✓
 ├── CONTRIBUTING.md ✓
@@ -28,7 +28,7 @@ IMPORTANT: All other .md files should be in docs/ or .archived/
 ### Complete /docs/ Directory Tree (Exact Structure)
 
 ```
-/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/
 │
 ├── README.md
 │   └─ Purpose: Main docs entry point & navigation hub

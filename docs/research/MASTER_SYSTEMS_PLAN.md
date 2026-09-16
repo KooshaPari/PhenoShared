@@ -285,7 +285,7 @@ Agents need a way to register and manage projects centrally:
 ```yaml
 projects:
   thegent:
-    path: "/Users/kooshapari/CodeProjects/Phenotype/repos/thegent"
+    path: "/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent"
     commands:
       run: "just run"
       test: "just test"

@@ -1,7 +1,7 @@
 {
   "results": [
     {
-      "command": "ZDOTDIR=/Users/kooshapari/CodeProjects/Phenotype/repos/thegent/shell zsh -i -c exit",
+      "command": "ZDOTDIR=/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent/shell zsh -i -c exit",
       "mean": 2.0438432167011342,
       "stddev": 0.006643742299487171,
       "min": 2.0371895839998615,

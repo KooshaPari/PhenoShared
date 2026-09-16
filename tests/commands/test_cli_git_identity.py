@@ -77,6 +77,6 @@ def test_resolve_author_env_allows_direct_overrides(monkeypatch: pytest.MonkeyPa
     monkeypatch.setenv("GIT_AUTHOR_EMAIL", "ignore-me@example.com")
     monkeypatch.setenv("THGENT_GIT_AUTHOR_NAME", "override-name")
     monkeypatch.setenv("THGENT_GIT_COMMITTER_NAME", "override-committer-name")
-    resolved = identity.resolve_author_env(project_root=tmp_path, actor_profile="human", agent_id="kooshapari")
+    resolved = identity.resolve_author_env(project_root=tmp_path, actor_profile="human", agent_id="<REDACTED>")
     assert resolved["GIT_AUTHOR_NAME"] == "override-name"
     assert resolved["GIT_COMMITTER_NAME"] == "override-committer-name"

@@ -35,11 +35,11 @@ def extract_links_from_md(file_path):
 
 
 research_dirs = [
-    "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/research",
-    "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/plans",
-    "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/docset",
-    "/Users/kooshapari/temp-PRODVERCEL/485/kush/task2",
-    "/Users/kooshapari/temp-PRODVERCEL/485/kush/plangent/docs/planning",
+    "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/research",
+    "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/plans",
+    "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/docset",
+    "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/task2",
+    "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/plangent/docs/planning",
 ]
 
 all_md_links = []

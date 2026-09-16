@@ -28,7 +28,7 @@ The Pareto frontier algorithm is the core routing logic. We port it from Python 
 
 #### T1.1: Write Failing Integration Test for Pareto Route Selection
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/routing_pareto_integration_test.go`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/routing_pareto_integration_test.go`
 
 **Test:** Pareto frontier selection with hard constraints (quality threshold, cost cap, latency cap).
 
@@ -71,7 +71,7 @@ func TestParetoRoutingSelectsOptimalModelGivenConstraints(t *testing.T) {
 **Verification Command:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
 go test -run TestParetoRoutingSelectsOptimalModelGivenConstraints ./pkg/llmproxy/registry -v
 ```
 
@@ -93,10 +93,10 @@ Adds integration test for optimal model selection under hard constraints
 
 **Files:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/pareto_router.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/pareto_types.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/pareto_router.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/pareto_types.go`
 
-**Implementation:** Port the Pareto frontier algorithm from thegent Python (reference: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/pareto_router.py`, ~600 LOC).
+**Implementation:** Port the Pareto frontier algorithm from thegent Python (reference: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/pareto_router.py`, ~600 LOC).
 
 Key steps:
 
@@ -177,7 +177,7 @@ func lexicographicSelect(frontier []*RoutingCandidate) *RoutingCandidate {
 **Verification Command:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
 go test -run TestPareto ./pkg/llmproxy/registry -v
 go vet ./pkg/llmproxy/registry
 ```
@@ -200,11 +200,11 @@ Tested against hard constraints (cost, latency, quality thresholds).
 
 #### T1.3: Add TaskClassifier (Complexity Categorizer)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/task_classifier.go`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/task_classifier.go`
 
-**Test:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/task_classifier_test.go`
+**Test:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/task_classifier_test.go`
 
-**Reference:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/task_router.py` (TaskClassifier class, ~150 LOC)
+**Reference:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/task_router.py` (TaskClassifier class, ~150 LOC)
 
 Task classification determines which Pareto frontier to use:
 
@@ -297,7 +297,7 @@ func (tc *TaskClassifier) Classify(ctx context.Context, req *TaskClassificationR
 **Verification Command:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
 go test -run TestTaskClassifier ./pkg/llmproxy/registry -v
 ```
 
@@ -316,9 +316,9 @@ counts. Enables separate Pareto frontiers per complexity tier.
 
 #### T1.4: Expose /v1/routing/select HTTP Endpoint
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/api/routing_handler.go`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/api/routing_handler.go`
 
-**Test:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/api/routing_handler_test.go`
+**Test:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/api/routing_handler_test.go`
 
 **Failing HTTP Test:**
 
@@ -411,7 +411,7 @@ func (h *RoutingHandler) POSTRoutingSelect(w http.ResponseWriter, r *http.Reques
 **Verification Command:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
 go test -run TestPOSTRoutingSelect ./pkg/llmproxy/api -v
 curl -X POST http://localhost:8317/v1/routing/select \
   -H "Content-Type: application/json" \
@@ -433,7 +433,7 @@ optimal model ID, provider, estimated cost/latency/quality.
 
 #### T1.5: Parity Test — thegent.routing.ParetoRouter vs CLIProxy /v1/routing/select
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/routing/test_parity_pareto_router_vs_cliproxy.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/routing/test_parity_pareto_router_vs_cliproxy.py`
 
 **Test Strategy:** Verify thegent and CLIProxy select identical models under same constraints.
 
@@ -500,10 +500,10 @@ def test_pareto_router_parity_thegent_vs_cliproxy():
 **Verification Command:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 
 # Start CLIProxy in background
-/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/bin/cliproxy server &
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/bin/cliproxy server &
 
 # Run parity test
 pytest tests/routing/test_parity_pareto_router_vs_cliproxy.py -v -s
@@ -535,7 +535,7 @@ CLIProxy already has translators for Gemini, OpenAI, Claude, etc. We consolidate
 
 #### T2.1: Add Failing Test for ACP Adapter Registration
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/translator/acp_adapter_registry_test.go`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/translator/acp_adapter_registry_test.go`
 
 ```go
 func TestACPAdapterIsRegisteredAndAvailable(t *testing.T) {
@@ -578,7 +578,7 @@ func TestACPAdapterTransformsClaudeToACP(t *testing.T) {
 **Verification Command:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
 go test -run TestACPAdapterIsRegistered ./pkg/llmproxy/translator -v
 ```
 
@@ -599,11 +599,11 @@ Claude API requests to ACP format.
 
 **Files:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/translator/acp/acp_adapter.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/translator/acp/acp_request.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/translator/acp/acp_response.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/translator/acp/acp_adapter.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/translator/acp/acp_request.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/translator/acp/acp_response.go`
 
-**Reference:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/adapters/acp_client.py` (~10K LOC)
+**Reference:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/adapters/acp_client.py` (~10K LOC)
 
 **Minimal Implementation:**
 
@@ -652,7 +652,7 @@ func init() {
 **Verification Command:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
 go test -run TestACPAdapter ./pkg/llmproxy/translator -v
 ```
 
@@ -673,7 +673,7 @@ Reference: thegent acp_client.py
 
 #### T2.3: Consolidate Provider Adapter Tests (Parity)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/adapters/test_parity_adapters_vs_cliproxy.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/adapters/test_parity_adapters_vs_cliproxy.py`
 
 ```python
 @pytest.mark.integration
@@ -733,7 +733,7 @@ Consolidate thegent's OAuth lifecycle management into CLIProxy's auth subsystem.
 
 #### T3.1: Failing Test for OAuth Token Management in CLIProxy
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/auth/oauth_token_manager_test.go`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/auth/oauth_token_manager_test.go`
 
 ```go
 func TestOAuthTokenManagerRefreshesExpiredToken(t *testing.T) {
@@ -810,10 +810,10 @@ Tests token storage, retrieval, and automatic refresh of expired tokens.
 
 **Files:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/auth/oauth_token_manager.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/auth/oauth_types.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/auth/oauth_token_manager.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/auth/oauth_types.go`
 
-**Reference:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/integrations/` (auth-related files)
+**Reference:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/integrations/` (auth-related files)
 
 **Minimal Implementation:**
 
@@ -911,7 +911,7 @@ tokens. Thread-safe with RWMutex. Supports custom OAuth providers.
 
 #### T3.3: Parity Test for OAuth Token Handling
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/auth/test_parity_oauth_vs_cliproxy.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/auth/test_parity_oauth_vs_cliproxy.py`
 
 ```python
 @pytest.mark.integration
@@ -970,7 +970,7 @@ Consolidate thegent's quota tracking and cost accounting into CLIProxy's usage s
 
 #### T4.1: Failing Test for Quota Enforcement
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/usage/quota_enforcer_test.go`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/usage/quota_enforcer_test.go`
 
 ```go
 func TestQuotaEnforcerBlocksRequestWhenQuotaExhausted(t *testing.T) {
@@ -1048,8 +1048,8 @@ Tests quota blocking and allowance based on daily token/cost limits.
 
 **Files:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/usage/quota_enforcer.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/usage/quota_types.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/usage/quota_enforcer.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/usage/quota_types.go`
 
 **Minimal Implementation:**
 
@@ -1148,7 +1148,7 @@ that would exceed quota. Resets daily. Thread-safe with RWMutex.
 
 #### T4.3: Parity Test for Quota Tracking
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/quota/test_parity_quota_vs_cliproxy.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/quota/test_parity_quota_vs_cliproxy.py`
 
 ```python
 @pytest.mark.integration
@@ -1202,7 +1202,7 @@ Update thegent to call CLIProxy instead of LiteLLM, remove old modules, update b
 
 #### T5.1: Write Failing Test for CLIProxy Integration
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/integration/test_cliproxy_integration_routing.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/integration/test_cliproxy_integration_routing.py`
 
 ```python
 @pytest.mark.integration
@@ -1261,7 +1261,7 @@ LiteLLM. Tests request/response flow.
 
 #### T5.2: Update TheGentClient to Call CLIProxy
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/cliproxy_client.py` (new)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/cliproxy_client.py` (new)
 
 **Minimal Implementation:**
 
@@ -1377,9 +1377,9 @@ instead of LiteLLM for Pareto frontier routing. Adds CLIProxyRoutingClient.
 
 **Files to delete:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/pareto_router.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/task_router.py` (keep stub)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/pareto_frontier_calculator.py` (if exists)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/pareto_router.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/task_router.py` (keep stub)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/pareto_frontier_calculator.py` (if exists)
 
 **Update `tach.toml`:**
 
@@ -1407,7 +1407,7 @@ tach check
 **Verification Command:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 tach check
 pytest tests/ -k "not slow" -x
 ```
@@ -1430,7 +1430,7 @@ depends on config for CLIProxy URL).
 
 #### T5.4: End-to-End Integration Test (thegent → CLIProxy → Provider)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/integration/test_e2e_thegent_cliproxy_provider.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/integration/test_e2e_thegent_cliproxy_provider.py`
 
 ```python
 @pytest.mark.integration
@@ -1442,7 +1442,7 @@ def test_e2e_thegent_routes_and_calls_provider():
 
     # Start CLIProxy (if not running)
     with ProcessManager(
-        cmd="/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/bin/cliproxy server",
+        cmd="/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/bin/cliproxy server",
         port=8317,
         timeout=10,
     ) as _:
@@ -1478,7 +1478,7 @@ def test_e2e_thegent_routes_and_calls_provider():
 **Verification Command:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 pytest tests/integration/test_e2e_thegent_cliproxy_provider.py -v -s
 ```
 
@@ -1498,7 +1498,7 @@ tracking, and cost accounting.
 
 #### T5.5: Parity Verification Suite (Full System)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/integration/test_parity_legacy_vs_cliproxy_migration.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/integration/test_parity_legacy_vs_cliproxy_migration.py`
 
 **Test Strategy:** Compare behavior before (with LiteLLM) and after (with CLIProxy).
 
@@ -1559,7 +1559,7 @@ enforcement across all complexity tiers.
 
 ### T0.0: Verify All CLIProxy Endpoints Are Accessible
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/api/endpoints_integration_test.go`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/api/endpoints_integration_test.go`
 
 ```go
 func TestAllRoutingEndpointsRespond(t *testing.T) {
@@ -1586,7 +1586,7 @@ func TestAllRoutingEndpointsRespond(t *testing.T) {
 **Verification Command:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
 go test -run TestAllRoutingEndpointsRespond ./pkg/llmproxy/api -v
 ```
 

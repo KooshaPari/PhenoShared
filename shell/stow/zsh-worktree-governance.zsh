@@ -93,7 +93,7 @@ thg_airlock_register_on_cd() {
   repo_root="$(git rev-parse --show-toplevel 2>/dev/null)" || return 0
 
   # Skip if already registered (last_checked within 5 min — cheap re-check).
-  local airlock_bin="${AIRLOCK_V2_BIN:-/Users/kooshapari/CodeProjects/Phenotype/repos/.airlock/bin/airlock-v2.py}"
+  local airlock_bin="${AIRLOCK_V2_BIN:-/Users/<REDACTED>/CodeProjects/Phenotype/repos/.airlock/bin/airlock-v2.py}"
   if [[ ! -f "$airlock_bin" ]]; then
     return 0
   fi

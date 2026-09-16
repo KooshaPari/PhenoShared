@@ -1,6 +1,6 @@
 # CodeProjects/archive local health pass (2026-03-29)
 
-Scope: `/Users/kooshapari/CodeProjects/archive` top-level directories **excluding** large `.zip.zst` / `.zst` blobs (cold storage, not working trees).
+Scope: `/Users/<REDACTED>/CodeProjects/archive` top-level directories **excluding** large `.zip.zst` / `.zst` blobs (cold storage, not working trees).
 
 ## Directory signals
 

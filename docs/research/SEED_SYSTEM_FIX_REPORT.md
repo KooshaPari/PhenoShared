@@ -26,7 +26,7 @@ Fixed critical issues in the seed detection system and verified MCP integration.
 
 **Problem**: `Seed.to_dict()` called `.value` on source field, but source could be either an enum or a string (when loaded from JSON)
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/memory/seed_detector.py:59`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/memory/seed_detector.py:59`
 
 **Root Cause**:
 
@@ -74,7 +74,7 @@ def to_dict(self) -> dict:
 
 **Problem**: Confidence classification was using `>= 0.8` for "high", but test expected `> 0.8`
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/memory/seed_storage.py:242`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/memory/seed_storage.py:242`
 
 **Root Cause**: Threshold boundary was inclusive (`>=`) when it should be exclusive (`>`) to match test expectations with seeds of confidence 0.9, 0.8, 0.7, 0.4
 
@@ -100,7 +100,7 @@ else:
 
 **Problem**: Cache tests were checking hit_count and miss_count after clearing, but calling `get()` incremented the miss_count
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/memory/test_cache.py:62`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/memory/test_cache.py:62`
 
 **Root Cause**: Test was clearing cache and resetting counts to 0, then immediately calling `get()` which incremented miss_count, then asserting it was still 0
 
@@ -140,7 +140,7 @@ def test_clear(self):
 
 **Problem**: Test expected L1 hit_count to be 1 after L2 fallback, but `set()` doesn't increment hit_count
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/memory/test_cache.py:151`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/memory/test_cache.py:151`
 
 **Root Cause**: LayeredCache.get() calls `l1.set(key, value)` on L2 fallback, which doesn't count as a hit. Hit only occurs on next `get()`
 
@@ -174,7 +174,7 @@ def test_l2_fallback(self):
 
 **Problem**: test_design_pattern_architecture was expecting "design_marker" but text contained "We need" which matched explicit pattern
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/memory/test_seed_detector.py:76`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/memory/test_seed_detector.py:76`
 
 **Root Cause**: Pattern matching is hierarchical - explicit patterns are checked first and return immediately. Text "We need to rethink it" matched the explicit pattern "we need" before design pattern check
 

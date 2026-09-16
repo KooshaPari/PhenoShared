@@ -107,7 +107,7 @@ pytest tests/cli/test_specs_portability.py -v
 **Step 4: Fix - replace hardcoded path with Path(__file__).parent or config lookup**
 ```python
 # Before (line 30, approximate):
-# specs_dir = "/Users/kooshapari/..."
+# specs_dir = "/Users/<REDACTED>/..."
 # After:
 specs_dir = Path(__file__).parent.parent.parent / "specs"
 # or: from thegent.config import get_specs_dir; specs_dir = get_specs_dir()
@@ -1379,7 +1379,7 @@ git commit -m "refactor: consolidate 53 agents into ~35 (remove 8 duplicate clus
 
 **Step 1: Read all 8 existing process-compose files and find common patterns**
 ```bash
-for f in $(find /Users/kooshapari/temp-PRODVERCEL/485/kush -name "process-compose.yaml" 2>/dev/null); do
+for f in $(find /Users/<REDACTED>/temp-PRODVERCEL/485/kush -name "process-compose.yaml" 2>/dev/null); do
   echo "=== $f ===" && head -30 "$f"
 done
 ```

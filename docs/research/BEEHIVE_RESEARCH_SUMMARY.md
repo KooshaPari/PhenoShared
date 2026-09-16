@@ -47,7 +47,7 @@
 
 | Attribute        | Value                                                                       |
 | ---------------- | --------------------------------------------------------------------------- |
-| **Local Path**   | `/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server`                 |
+| **Local Path**   | `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server`                 |
 | **Architecture** | Hexagonal (domain/application/infrastructure/presentation/shared)           |
 | **Status**       | Reference implementation (locally cloned)                                   |
 | **Key Files**    | src/ (hexagonal), systemprompts/ (reusable), tools/ (langgraph), providers/ |
@@ -374,7 +374,7 @@ zen-mcp-server/src/
 ### Primary Research
 
 - **PAL-MCP**: https://github.com/BeehiveInnovations/pal-mcp-server
-- **Zen MCP** (Reference): `/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server`
+- **Zen MCP** (Reference): `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server`
 - **Mux** (Related): https://github.com/coder/mux
 - **Coder-MCP** (Related): https://github.com/coder-mcp/coder-mcp
 - **BeehiveInnovations Org**: https://github.com/BeehiveInnovations (61+ repos)

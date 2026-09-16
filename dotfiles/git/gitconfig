@@ -9,7 +9,7 @@
 	process = git-lfs filter-process
 	required = true
 [core]
-	excludesFile = /Users/kooshapari/.gitignore
+	excludesFile = /Users/<REDACTED>/.gitignore
 [credential "https://github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential

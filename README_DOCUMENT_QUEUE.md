@@ -5,7 +5,7 @@
 The document queue system is integrated into `thegent`. Ensure you're in the project root:
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 ```
 
 ## Quick Usage
@@ -17,8 +17,8 @@ from thegent.agents.document import MarkdownScanner, ScanConfig
 
 config = ScanConfig(
     locations={
-        "kush": {"path": "/Users/kooshapari/kush", "recursive": True},
-        "temp-PRODVERCEL": {"path": "/Users/kooshapari/temp-PRODVERCEL", "recursive": True},
+        "kush": {"path": "/Users/<REDACTED>/kush", "recursive": True},
+        "temp-PRODVERCEL": {"path": "/Users/<REDACTED>/temp-PRODVERCEL", "recursive": True},
     },
     min_date="2025-04",
 )
@@ -61,7 +61,7 @@ If CLI is set up, use:
 
 ```bash
 # Scan
-python3 -m thegent.cli.commands.queue scan --location kush:/Users/kooshapari/kush:true
+python3 -m thegent.cli.commands.queue scan --location kush:/Users/<REDACTED>/kush:true
 
 # List months
 python3 -m thegent.cli.commands.queue list
@@ -74,16 +74,16 @@ python3 -m thegent.cli.commands.queue next --files
 
 All integration files are in:
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/agents/document/`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/mcp/document_queue.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/cli/commands/queue.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/config/document_queue.yaml`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/agents/document/`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/mcp/document_queue.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/cli/commands/queue.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/config/document_queue.yaml`
 
 ## Original Queue Files
 
 The original queue system files are preserved in:
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/research/MARKDOWN_SCAN_QUEUE.json`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/research/process_queue.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/research/MARKDOWN_SCAN_QUEUE.json`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/research/process_queue.py`
 
 These can be used directly or migrated to use the new thegent integration.

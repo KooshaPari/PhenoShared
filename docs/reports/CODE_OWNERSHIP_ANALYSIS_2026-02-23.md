@@ -15,7 +15,7 @@
 ### CLIProxyAPI (sibling project)
 
 - **Focus:** LLM proxy, routing, provider management
-- **Location:** `/Users/kooshapari/temp-PRODVERCEL/485/API/`
+- **Location:** `/Users/<REDACTED>/temp-PRODVERCEL/485/API/`
 
 ---
 

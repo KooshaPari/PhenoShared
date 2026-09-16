@@ -24,7 +24,7 @@
 
 **Files Changed:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
 
 ### Improvement 2: Resource-Aware Spawning
 
@@ -51,7 +51,7 @@
 
 **Files Changed:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
 
 ### Improvement 3: Better JSONL Parsing
 
@@ -80,7 +80,7 @@
 
 **Files Changed:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
 
 ### Improvement 4: Config Injection
 
@@ -105,7 +105,7 @@
 
 **Files Changed:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
 
 ### Improvement 5: Better Error Handling
 
@@ -121,7 +121,7 @@
 
 **Files Changed:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
 
 ## Code Quality
 
@@ -165,7 +165,7 @@
 
 ### Implementation
 
-1. `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
+1. `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
    - Added imports: json, tempfile, uuid, dataclass, dataclasses
    - Removed unused import: wrap_with_caffeinate
    - Added 40+ lines of helper functions
@@ -176,7 +176,7 @@
 
 ### Testing
 
-1. `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/test_codex_proxy_improvements.py` (NEW)
+1. `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/test_codex_proxy_improvements.py` (NEW)
    - 28 unit tests across 8 test classes
    - Autouse fixture to reset instance counter
    - All tests pass

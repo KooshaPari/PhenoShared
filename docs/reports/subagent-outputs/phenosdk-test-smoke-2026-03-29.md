@@ -1,6 +1,6 @@
 # phenoSDK — tests, lint, and local smoke (subagent report)
 
-**Worktree:** `/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/phenoSDK/main`  
+**Worktree:** `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/phenoSDK/main`  
 **Date:** 2026-03-29
 
 ## 1. Config files (presence)
@@ -115,7 +115,7 @@ Sorted basename order under `.github/workflows/` (excluding `.cicd-backups/`).
 From repo root (`worktrees/phenoSDK/main`), after a dev install:
 
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/phenoSDK/main
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/phenoSDK/main
 python -m pip install -e ".[dev]"
 ruff check . --statistics
 pytest -q

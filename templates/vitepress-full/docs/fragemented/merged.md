@@ -1,6 +1,6 @@
 # Merged Fragmented Markdown
 
-## Source: /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/templates/vitepress-full/docs
+## Source: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/templates/vitepress-full/docs
 ## Source: index.md
 
 ---

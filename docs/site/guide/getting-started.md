@@ -11,7 +11,7 @@
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/bootstrap.sh | sh -s -- install
+curl -fsSL https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/bootstrap.sh | sh -s -- install
 ```
 
 ## Initial Setup

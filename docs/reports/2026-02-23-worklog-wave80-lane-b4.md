@@ -3,7 +3,7 @@
 ## Scope
 
 - Lane: `wave-80-lane-b4`
-- Repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`
+- Repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`
 - Request: complete next unclaimed 10-item B lane slice (`WL-10960..WL-10969`) with tests, docs, and scoped reporting.
 
 ## Deterministic Open-Item Selection

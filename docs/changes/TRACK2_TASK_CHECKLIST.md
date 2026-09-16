@@ -237,7 +237,7 @@ Before marking each task complete:
 ### After completing Task 1.1
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy
 cargo test --lib
 cargo clippy -D warnings
 cargo tarpaulin --lib --out Html --output-dir target/coverage
@@ -246,7 +246,7 @@ cargo tarpaulin --lib --out Html --output-dir target/coverage
 ### After completing Task 1.2
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 maturin develop --release
 pytest tests/unit/test_thegent_policy_binding.py -v
 ```
@@ -254,7 +254,7 @@ pytest tests/unit/test_thegent_policy_binding.py -v
 ### After completing Task 1.3
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 cargo test -p thegent-policy compliance
 maturin develop --release
 pytest tests/unit/test_compliance_checker.py -v
@@ -264,14 +264,14 @@ cargo bench -p thegent-policy compliance
 ### Before TASK 5.1 (Parity Check)
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 pytest tests/integration/test_python_rust_parity.py -v
 ```
 
 ### Before TASK 5.3 (Final Quality Gate)
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 cargo test --all
 pytest tests/ -v
 cargo clippy -p thegent-policy -p thegent-zmx -p thegent-jsonl -p thegent-metrics -- -D warnings

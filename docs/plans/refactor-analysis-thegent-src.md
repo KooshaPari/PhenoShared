@@ -1,7 +1,7 @@
 # Thegent Source Code AST Analysis Report
 
 **Date:** 2026-02-21
-**Scope:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent`
+**Scope:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent`
 **Status:** Complete analysis of core thegent codebase - complexity, dead code, duplication
 
 ---

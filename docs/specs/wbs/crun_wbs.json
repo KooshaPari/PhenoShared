@@ -5,7 +5,7 @@
     "crun-wbs-21": {
       "id": "crun-wbs-21",
       "name": "tests passing! \u2705",
-      "description": "## Files Created\n\nAll source files in: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/`\n\n- `wbs_panel.py` - Interactive tree\n- `task_detail.py` - Task details\n- `metrics_panel.py` - Project metrics\n- `app.py` - Main TUI\n\n## Next Steps",
+      "description": "## Files Created\n\nAll source files in: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/`\n\n- `wbs_panel.py` - Interactive tree\n- `task_detail.py` - Task details\n- `metrics_panel.py` - Project metrics\n- `app.py` - Main TUI\n\n## Next Steps",
       "level": 1,
       "estimated_hours": null,
       "deliverables": [],
@@ -15,7 +15,7 @@
     "crun-wbs-14": {
       "id": "crun-wbs-14",
       "name": "tests requiring full widget mounting (future work)",
-      "description": "- All core functionality verified\n\n**To Run**:\n```bash\ncd /Users/kooshapari/temp-PRODVERCEL/485/kush/crun\npytest crun/tests/test_planning_tui.py -v\n```\n\n---\n\n## Documentation\n\n### 1. Component README\n**File**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/README.md`\n\n**Contents**:\n- Installation instructions\n- Usage examples\n- Keyboard shortcuts reference\n- Layout diagrams\n- Component architecture\n- Data flow diagrams\n- Development guide\n- Troubleshooting\n\n### 2. Implementa",
+      "description": "- All core functionality verified\n\n**To Run**:\n```bash\ncd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun\npytest crun/tests/test_planning_tui.py -v\n```\n\n---\n\n## Documentation\n\n### 1. Component README\n**File**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/README.md`\n\n**Contents**:\n- Installation instructions\n- Usage examples\n- Keyboard shortcuts reference\n- Layout diagrams\n- Component architecture\n- Data flow diagrams\n- Development guide\n- Troubleshooting\n\n### 2. Implementa",
       "level": 1,
       "estimated_hours": null,
       "deliverables": [],

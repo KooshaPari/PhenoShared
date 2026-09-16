@@ -32,15 +32,15 @@ The **governance module** is the largest and most critical. It drives policy eva
 
 **File paths:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/Cargo.toml` (NEW)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/lib.rs` (NEW)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/bin/policy-cli.rs` (NEW)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/tests/integration_tests.rs` (NEW)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/tests/fixtures/` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/Cargo.toml` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/lib.rs` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/bin/policy-cli.rs` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/tests/integration_tests.rs` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/tests/fixtures/` (NEW)
 
 **Failing test first (Rust):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/tests/integration_tests.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/tests/integration_tests.rs`:
 
 ```rust
 #[test]
@@ -95,7 +95,7 @@ fn test_policy_engine_caches_evaluation() {
 
 **Failing test first (Python):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_thegent_policy_binding.py`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_thegent_policy_binding.py`:
 
 ```python
 """Test PyO3 bindings for thegent-policy Rust crate."""
@@ -127,7 +127,7 @@ def test_policy_evaluation_result_schema():
 
 **Implementation (Rust):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/Cargo.toml`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/Cargo.toml`:
 
 ```toml
 [package]
@@ -165,7 +165,7 @@ opt-level = 3
 lto = true
 ```
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/lib.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/lib.rs`:
 
 ```rust
 //! Policy engine and compliance evaluation for thegent.
@@ -262,7 +262,7 @@ impl EvaluationResultBinding {
 }
 ```
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/engine.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/engine.rs`:
 
 ```rust
 use crate::{PolicyConfig, PolicyError, ComplianceRule, EvaluationContext, EvaluationResult};
@@ -344,7 +344,7 @@ impl PolicyEngine {
 }
 ```
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/evaluator.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/evaluator.rs`:
 
 ```rust
 use serde::{Deserialize, Serialize};
@@ -389,7 +389,7 @@ pub struct EvaluationResult {
 }
 ```
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/errors.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/errors.rs`:
 
 ```rust
 use thiserror::Error;
@@ -410,7 +410,7 @@ pub enum PolicyError {
 }
 ```
 
-Create test fixture `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/tests/fixtures/test-policy.toml`:
+Create test fixture `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/tests/fixtures/test-policy.toml`:
 
 ```toml
 version = "1.0"
@@ -434,7 +434,7 @@ max_cost_per_day = "10.0"
 **Build and test:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy
 
 # Run Rust tests
 cargo test --lib
@@ -463,13 +463,13 @@ cargo tarpaulin --lib --out Html --output-dir target/coverage
 
 **File paths:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/rust_wrappers.py` (EDIT)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/pyproject.toml` (EDIT — add maturin build backend)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/Cargo.toml` (NEW — workspace)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/rust_wrappers.py` (EDIT)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/pyproject.toml` (EDIT — add maturin build backend)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/Cargo.toml` (NEW — workspace)
 
 **Failing test first (Python):**
 
-Update `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_thegent_policy_binding.py`:
+Update `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_thegent_policy_binding.py`:
 
 ```python
 """Test PyO3 bindings for thegent-policy Rust crate."""
@@ -551,7 +551,7 @@ def test_policy_error_handling(policy_config_path):
 
 **Update pyproject.toml to add maturin build backend:**
 
-Edit `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/pyproject.toml`:
+Edit `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/pyproject.toml`:
 
 ```toml
 [build-system]
@@ -565,7 +565,7 @@ features = ["python"]
 
 **Create Cargo.toml workspace:**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/Cargo.toml` (root):
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/Cargo.toml` (root):
 
 ```toml
 [workspace]
@@ -582,13 +582,13 @@ resolver = "2"
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-authors = ["Koosha Paridehpour <kooshapari@gmail.com>"]
+authors = ["Koosha Paridehpour <<REDACTED>@gmail.com>"]
 ```
 
 **Build and test:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 
 # Build Python bindings with maturin
 maturin develop --release
@@ -612,7 +612,7 @@ pytest tests/unit/test_thegent_policy_binding.py -v
 
 **Objective:** Port high-value governance functions (compliance checks, cost governance) to Rust.
 
-**Key functions to port (from `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/governance/compliance.py`):**
+**Key functions to port (from `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/governance/compliance.py`):**
 
 - `check_compliance_rule(rule, context)`
 - `evaluate_cost_policy(call_cost, agent_limits)`
@@ -621,7 +621,7 @@ pytest tests/unit/test_thegent_policy_binding.py -v
 
 **Failing test first (Rust):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/tests/compliance_tests.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/tests/compliance_tests.rs`:
 
 ```rust
 #[test]
@@ -683,7 +683,7 @@ fn test_cost_policy_enforcement() {
 
 **Failing test first (Python):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_compliance_checker.py`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_compliance_checker.py`:
 
 ```python
 """Test compliance checking via Rust."""
@@ -734,7 +734,7 @@ def test_cost_enforcement(compliance_checker):
 
 **Implementation (Rust):**
 
-Add to `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/lib.rs`:
+Add to `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/lib.rs`:
 
 ```rust
 pub mod compliance;
@@ -744,7 +744,7 @@ pub use compliance::ComplianceChecker;
 pub use cost_enforcer::CostEnforcer;
 ```
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/compliance.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/compliance.rs`:
 
 ```rust
 use crate::{ComplianceRule, EvaluationContext, EvaluationResult, PolicyError};
@@ -802,7 +802,7 @@ impl Default for ComplianceChecker {
 }
 ```
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/cost_enforcer.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/cost_enforcer.rs`:
 
 ```rust
 use std::sync::{Arc, Mutex};
@@ -855,7 +855,7 @@ impl Clone for CostEnforcer {
 }
 ```
 
-Update PyO3 bindings in `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/lib.rs`:
+Update PyO3 bindings in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/lib.rs`:
 
 ```rust
 #[cfg(feature = "python")]
@@ -942,7 +942,7 @@ impl CostEnforcerBinding {
 **Build and test:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 
 # Build with new bindings
 maturin develop --release
@@ -976,13 +976,13 @@ cargo bench -p thegent-policy compliance
 
 **File paths:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/Cargo.toml` (EDIT)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/src/session.rs` (NEW)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_zmx_session_binding.py` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/Cargo.toml` (EDIT)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/src/session.rs` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_zmx_session_binding.py` (NEW)
 
 **Failing test first (Rust):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/tests/session_tests.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/tests/session_tests.rs`:
 
 ```rust
 #[test]
@@ -1037,7 +1037,7 @@ fn test_session_state_transitions_invalid() {
 
 **Failing test first (Python):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_zmx_session_binding.py`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_zmx_session_binding.py`:
 
 ```python
 """Test session management via Rust."""
@@ -1107,7 +1107,7 @@ def test_session_invalid_transition_raises():
 
 **Implementation (Rust):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/src/session.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/src/session.rs`:
 
 ```rust
 use serde::{Deserialize, Serialize};
@@ -1221,14 +1221,14 @@ impl Session {
 }
 ```
 
-Update `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/src/lib.rs` to expose session:
+Update `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/src/lib.rs` to expose session:
 
 ```rust
 pub mod session;
 pub use session::{Session, SessionState};
 ```
 
-Add PyO3 bindings to `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/Cargo.toml`:
+Add PyO3 bindings to `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/Cargo.toml`:
 
 ```toml
 [dependencies]
@@ -1237,7 +1237,7 @@ serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 ```
 
-Add PyO3 module to `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/src/lib.rs`:
+Add PyO3 module to `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-zmx/src/lib.rs`:
 
 ```rust
 #[cfg(feature = "python")]
@@ -1306,7 +1306,7 @@ impl SessionBinding {
 **Build and test:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 
 # Build with session bindings
 maturin develop --release
@@ -1337,12 +1337,12 @@ pytest tests/unit/test_zmx_session_binding.py -v
 
 **File paths:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-jsonl/src/audit.rs` (NEW)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_audit_logger.py` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-jsonl/src/audit.rs` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_audit_logger.py` (NEW)
 
 **Failing test first (Rust):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-jsonl/tests/audit_tests.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-jsonl/tests/audit_tests.rs`:
 
 ```rust
 #[test]
@@ -1432,7 +1432,7 @@ fn test_audit_logger_read_range() {
 
 **Failing test first (Python):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_audit_logger.py`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_audit_logger.py`:
 
 ```python
 """Test audit logger via Rust."""
@@ -1531,7 +1531,7 @@ def test_audit_logger_query_by_event_type():
 
 **Implementation (Rust):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-jsonl/src/audit.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-jsonl/src/audit.rs`:
 
 ```rust
 use serde::{Deserialize, Serialize};
@@ -1693,7 +1693,7 @@ impl AuditLoggerBinding {
 }
 ```
 
-Add to `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-jsonl/src/lib.rs`:
+Add to `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-jsonl/src/lib.rs`:
 
 ```rust
 pub mod audit;
@@ -1710,7 +1710,7 @@ fn thegent_audit(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
 }
 ```
 
-Add dependency to `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-jsonl/Cargo.toml`:
+Add dependency to `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-jsonl/Cargo.toml`:
 
 ```toml
 blake3 = "1.6"
@@ -1719,7 +1719,7 @@ blake3 = "1.6"
 **Build and test:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 
 maturin develop --release
 
@@ -1748,13 +1748,13 @@ pytest tests/unit/test_audit_logger.py -v
 
 **File paths:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-metrics/Cargo.toml` (NEW)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-metrics/src/lib.rs` (NEW)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_metrics_binding.py` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-metrics/Cargo.toml` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-metrics/src/lib.rs` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_metrics_binding.py` (NEW)
 
 **Failing test first (Rust):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-metrics/tests/metrics_tests.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-metrics/tests/metrics_tests.rs`:
 
 ```rust
 #[test]
@@ -1809,7 +1809,7 @@ fn test_registry_collect() {
 
 **Failing test first (Python):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_metrics_binding.py`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_metrics_binding.py`:
 
 ```python
 """Test metrics collection via Rust."""
@@ -1868,7 +1868,7 @@ def test_metrics_export_prometheus():
 
 **Implementation (Rust):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-metrics/Cargo.toml`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-metrics/Cargo.toml`:
 
 ```toml
 [package]
@@ -1891,7 +1891,7 @@ pyo3 = { version = "0.22", features = ["extension-module"] }
 [dev-dependencies]
 ```
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-metrics/src/lib.rs`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-metrics/src/lib.rs`:
 
 ```rust
 use dashmap::DashMap;
@@ -2186,7 +2186,7 @@ impl MetricsRegistryBinding {
 **Build and test:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 
 cargo test -p thegent-metrics
 
@@ -2214,7 +2214,7 @@ pytest tests/unit/test_metrics_binding.py -v
 
 **File paths:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/integration/test_python_rust_parity.py` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/integration/test_python_rust_parity.py` (NEW)
 
 **Failing test first:**
 
@@ -2280,7 +2280,7 @@ def test_cost_boundary_parity(cost, limit, expected):
 **Build and test:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 
 maturin develop --release
 
@@ -2299,7 +2299,7 @@ pytest tests/integration/test_python_rust_parity.py -vv --tb=short
 
 **File paths:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/benchmarks/bench_governance.py` (NEW)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/benchmarks/bench_governance.py` (NEW)
 
 **Failing test first:**
 
@@ -2345,13 +2345,13 @@ def test_compliance_check_performance_rust(benchmark, large_context):
 
 **Implementation (Bash):**
 
-Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/benchmarks/bench_governance.py`:
+Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/benchmarks/bench_governance.py`:
 
 ```bash
 #!/bin/bash
 # Benchmark Python vs Rust governance implementations
 
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 
 echo "=== Governance Performance Comparison ==="
 echo ""
@@ -2395,7 +2395,7 @@ echo "Complete. Compare timings above."
 pytest tests/integration/test_python_rust_parity.py -v
 
 # 2. Backup old Python modules
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 mkdir -p .deleted-modules-backup/2026-02-22
 mv src/thegent/governance/ .deleted-modules-backup/2026-02-22/
 
@@ -2429,7 +2429,7 @@ Closes #WL-XXX"
 **Verification command:**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 
 # Rust coverage
 cargo tarpaulin \
@@ -2459,7 +2459,7 @@ pytest tests/unit/test_*_binding.py \
 
 set -e
 
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 
 echo "=== Quality Gate: Track 2 Rust Migration ==="
 

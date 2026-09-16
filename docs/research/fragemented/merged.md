@@ -2306,21 +2306,21 @@ Shows **already-completed** thegent harness features:
 
 ### Files Analyzed
 
-1. `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/reference/WORK_STREAM.md` (1-432 lines)
+1. `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/reference/WORK_STREAM.md` (1-432 lines)
    - Lines 26-89: Phases 0-5 (all marked COMPLETED)
    - Lines 91-203: Phases 6-18 (all marked PENDING)
 
-2. `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/reference/EXECUTION_KICKOFF_2026-02-18.md` (1-264 lines)
+2. `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/reference/EXECUTION_KICKOFF_2026-02-18.md` (1-264 lines)
    - Lines 72-79: Phase 2 work definition (Async snapshots)
    - Lines 91-99: Phase 3 work definition (Caching & metrics)
    - Lines 254-257: Timeline shows "Phase 2-3 (Batch 1) | 2026-02-18 13:00 | 2026-02-18 13:40"
 
-3. Code search: `find /Users/kooshapari/temp-PRODVERCEL/485/kush -type f -name "*.py" -o -name "*.sh" -o -name "*.rs"`
+3. Code search: `find /Users/<REDACTED>/temp-PRODVERCEL/485/kush -type f -name "*.py" -o -name "*.sh" -o -name "*.rs"`
    - Results: 500+ files in `/crun/` subdirectory (crun project)
    - **No files** implementing TGNT-P0._ through TGNT-P5._ tasks found
    - No harness-specific code detected
 
-4. Git status: Not a git repository at `/Users/kooshapari/temp-PRODVERCEL/485/kush`
+4. Git status: Not a git repository at `/Users/<REDACTED>/temp-PRODVERCEL/485/kush`
    - Cannot verify commit history for Phase 0-5 work
 
 ---
@@ -3140,12 +3140,12 @@ This session cluster (spanning 2026-02-16 through 2026-02-18) completed a compre
 
 **Files Created:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/project_setup_enhanced.py` (600+ lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/quality_matrix_enhanced.py` (800+ lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/task_manager_enhanced.py` (500+ lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/audit_framework.py` (600+ lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/reporting.py` (300+ lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/integration_complete.py` (400+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/project_setup_enhanced.py` (600+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/quality_matrix_enhanced.py` (800+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/task_manager_enhanced.py` (500+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/audit_framework.py` (600+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/reporting.py` (300+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/integration_complete.py` (400+ lines)
 
 ### 2. Resource Exhaustion (Memory)
 
@@ -3163,9 +3163,9 @@ This session cluster (spanning 2026-02-16 through 2026-02-18) completed a compre
 
 **Files Created:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/shared_mcp_manager.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/shared_lsp_manager.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/research/SHARED_LSP_MCP_OPTIMIZATION_PLAN.md` (comprehensive plan)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/shared_mcp_manager.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/shared_lsp_manager.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/research/SHARED_LSP_MCP_OPTIMIZATION_PLAN.md` (comprehensive plan)
 
 ### 3. Performance Bottleneck (Shell)
 
@@ -3183,14 +3183,14 @@ This session cluster (spanning 2026-02-16 through 2026-02-18) completed a compre
 
 **Files Created:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/utils/shell.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/utils/__init__.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/utils/shell.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/utils/__init__.py`
 
 **Files Modified:**
 
-- 102 hook scripts in `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/hooks/*.sh` (shebang updates)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli.py` (shell integration)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/cliproxy_manager.py` (shell integration)
+- 102 hook scripts in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/hooks/*.sh` (shebang updates)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli.py` (shell integration)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/cliproxy_manager.py` (shell integration)
 
 ### 4. Specs Generation Bottleneck
 
@@ -3208,11 +3208,11 @@ This session cluster (spanning 2026-02-16 through 2026-02-18) completed a compre
 
 **Files Created:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/specs/markdown_analyzer.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/specs/cross_project_analyzer.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/specs/prd_generator.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/specs/generate_all_specs.py`
-- Generated specs in `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/specs/`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/specs/markdown_analyzer.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/specs/cross_project_analyzer.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/specs/prd_generator.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/specs/generate_all_specs.py`
+- Generated specs in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/specs/`
 
 ### 5. Agent Delegation Friction
 
@@ -3230,9 +3230,9 @@ This session cluster (spanning 2026-02-16 through 2026-02-18) completed a compre
 
 **Files Created:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/scripts/delegate_5_items.sh`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/scripts/generate_writeups.sh`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/research/DELEGATION_SETUP.md`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/scripts/delegate_5_items.sh`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/scripts/generate_writeups.sh`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/research/DELEGATION_SETUP.md`
 
 ---
 
@@ -3240,7 +3240,7 @@ This session cluster (spanning 2026-02-16 through 2026-02-18) completed a compre
 
 ### Code Errors Fixed
 
-1. **Duplicate Import** - `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/main.py` (lines 864-866)
+1. **Duplicate Import** - `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/main.py` (lines 864-866)
    - Removed duplicate `from thegent.agents import AgentRunner` import
    - Status: ✅ Verified
 
@@ -3706,7 +3706,7 @@ Consolidate all work items into single `docs/reference/WORK_STREAM.md` with CLAI
 
 ```bash
 # Check writeup completion
-ls -lh /Users/kooshapari/temp-PRODVERCEL/485/kush/docs/research/*_PLAN.md
+ls -lh /Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/research/*_PLAN.md
 
 # Run implementation delegation
 ./scripts/delegate_5_items.sh
@@ -3804,7 +3804,7 @@ ls -lh /Users/kooshapari/temp-PRODVERCEL/485/kush/docs/research/*_PLAN.md
 1. Monitor research writeup completion
 
    ```bash
-   ls -lh /Users/kooshapari/temp-PRODVERCEL/485/kush/docs/research/*_PLAN.md
+   ls -lh /Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/research/*_PLAN.md
    ```
 
    Expected: 5 new files (TUI*COMPOSITOR*_, CROSS*PLATFORM_ISOLATION*_, etc.)
@@ -5100,7 +5100,7 @@ python3 scripts/test_agent_identity_system.py -v           # Phase 1
 3. `docs/reports/PHASE_5C_DASHBOARDS_COMPLETION_2026-02-19.md` - Report
 4. `docs/plans/PHASE_6_MEMORY_ENHANCEMENTS_SPECIFICATION.md` - Phase 6 spec
 5. `docs/research/CONVERSATION_DUMP_2026-02-19.md` - This file
-6. `~/.claude/projects/-Users-kooshapari/memory/PHASE_5C_COMPLETION_2026-02-19.md` - Memory file
+6. `~/.claude/projects/-Users-<REDACTED>/memory/PHASE_5C_COMPLETION_2026-02-19.md` - Memory file
 
 ---
 
@@ -5374,7 +5374,7 @@ Generate writeups manually or wait for code fix, then proceed with delegation.
 Once code is fixed, run:
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 ./scripts/generate_writeups.sh
 # Wait for writeups
 sleep 60
@@ -8670,7 +8670,7 @@ All systems are integrated and ready for production use! 🚀
 
 ## Master Dump (START HERE)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/research/CONVERSATION_DUMP_2026-02-18.md`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/research/CONVERSATION_DUMP_2026-02-18.md`
 
 Comprehensive synthesis of all work, decisions, and plans. Includes:
 
@@ -8778,38 +8778,38 @@ Comprehensive synthesis of all work, decisions, and plans. Includes:
 
 ### Governance System
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/project_setup_enhanced.py` (600+ lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/quality_matrix_enhanced.py` (800+ lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/task_manager_enhanced.py` (500+ lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/audit_framework.py` (600+ lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/reporting.py` (300+ lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/governance/integration_complete.py` (400+ lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/cli/commands/governance.py` (200+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/project_setup_enhanced.py` (600+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/quality_matrix_enhanced.py` (800+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/task_manager_enhanced.py` (500+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/audit_framework.py` (600+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/reporting.py` (300+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/governance/integration_complete.py` (400+ lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/cli/commands/governance.py` (200+ lines)
 
 ### Shell Optimization
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/utils/shell.py` (shell utility)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/utils/__init__.py`
-- 102 hook scripts updated: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/hooks/*.sh` (shebang to `#!/bin/zsh`)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/utils/shell.py` (shell utility)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/utils/__init__.py`
+- 102 hook scripts updated: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/hooks/*.sh` (shebang to `#!/bin/zsh`)
 
 ### Shared Servers (Ready for Implementation)
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/shared_mcp_manager.py` (stub ready)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/shared_lsp_manager.py` (stub ready)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/shared_mcp_manager.py` (stub ready)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/shared_lsp_manager.py` (stub ready)
 
 ### Specs System
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/specs/markdown_analyzer.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/specs/cross_project_analyzer.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/specs/prd_generator.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/specs/generate_all_specs.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/specs/__init__.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/specs/markdown_analyzer.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/specs/cross_project_analyzer.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/specs/prd_generator.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/specs/generate_all_specs.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/specs/__init__.py`
 
 ### Scripts & Automation
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/scripts/delegate_5_items.sh` — Delegation orchestration
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/scripts/generate_writeups.sh` — Writeup generation
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/scripts/update_hooks_to_zsh.sh` — Hook script migration
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/scripts/delegate_5_items.sh` — Delegation orchestration
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/scripts/generate_writeups.sh` — Writeup generation
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/scripts/update_hooks_to_zsh.sh` — Hook script migration
 
 ---
 
@@ -8905,7 +8905,7 @@ Comprehensive synthesis of all work, decisions, and plans. Includes:
 
 ### To Begin Phase 2 (Shared Servers)
 
-1. Review plan: Read `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/research/SHARED_LSP_MCP_OPTIMIZATION_PLAN.md`
+1. Review plan: Read `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/research/SHARED_LSP_MCP_OPTIMIZATION_PLAN.md`
 2. Implement: Flesh out shared_mcp_manager.py and shared_lsp_manager.py
 3. Test: Cross-project sharing with multiple sessions
 4. Validate: Memory usage and performance improvements
@@ -8956,9 +8956,9 @@ Comprehensive synthesis of all work, decisions, and plans. Includes:
 
 ## Files Modified This Session
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/main.py` (fixed duplicate import)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli.py` (shell optimization)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/cliproxy_manager.py` (shell + shared server integration)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/main.py` (fixed duplicate import)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli.py` (shell optimization)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/cliproxy_manager.py` (shell + shared server integration)
 - 102 hook scripts (shebang updates to zsh)
 
 ---
@@ -9089,7 +9089,7 @@ Phase 2-3 tasks in EXECUTION_KICKOFF are treated as **new work** that should be 
 
 ## Supporting Evidence
 
-**See:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/research/BLOCKER_ANALYSIS_2026-02-18.md` for detailed analysis
+**See:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/research/BLOCKER_ANALYSIS_2026-02-18.md` for detailed analysis
 
 ---
 
@@ -9115,12 +9115,12 @@ _Issued by L1 Coordinator (Claude Code) at 2026-02-18 23:57 UTC_
 Scanned all `.md` files in:
 
 - `kush/` (recursive, excluding node_modules)
-- `kooshapari/` (1 level down only)
+- `<REDACTED>/` (1 level down only)
 - `temp-PRODVERCEL/` (recursive, excluding node_modules and .venv)
 
 ## Summary by Month
 
-| Month       | Total Files | kush  | kooshapari | temp-PRODVERCEL |
+| Month       | Total Files | kush  | <REDACTED> | temp-PRODVERCEL |
 | ----------- | ----------- | ----- | ---------- | --------------- |
 | **2026-02** | 3,571       | 5     | 0          | 3,566           |
 | **2026-01** | 7,174       | 0     | 0          | 7,174           |
@@ -9238,7 +9238,7 @@ All files in `temp-PRODVERCEL/`:
 
 ## Notes
 
-- **kooshapari directory**: No markdown files found at 1 level down
+- **<REDACTED> directory**: No markdown files found at 1 level down
 - **Exclusions**: All scans exclude `node_modules/` and `.venv/` directories
 - **Full report**: See `MARKDOWN_SCAN_REPORT_2026-02-18.txt` for complete file listings
 
@@ -9519,7 +9519,7 @@ _(Run `thegent prompts last --hours 12` to populate from Claude/Codex/Cursor his
 This directory contains a comprehensive queue system for processing all markdown files found in:
 
 - `kush/` (recursive, excluding node_modules)
-- `kooshapari/` (3 levels down)
+- `<REDACTED>/` (3 levels down)
 - `temp-PRODVERCEL/` (full recursive, excluding node_modules and .venv)
 
 **Total files in queue:** 48,499 files (April 2025 - February 2026)
@@ -9595,7 +9595,7 @@ python3 process_queue.py --next
 
 ## Monthly Summary
 
-| Month   | Total  | kush | kooshapari | temp-PRODVERCEL |
+| Month   | Total  | kush | <REDACTED> | temp-PRODVERCEL |
 | ------- | ------ | ---- | ---------- | --------------- |
 | 2026-02 | 3,572  | 5    | 0          | 3,567           |
 | 2026-01 | 7,174  | 0    | 0          | 7,174           |
@@ -9611,10 +9611,10 @@ python3 process_queue.py --next
 
 ## Notes
 
-- **kooshapari directory**: No markdown files found at 3 levels down
+- **<REDACTED> directory**: No markdown files found at 3 levels down
 - **Exclusions**: All scans exclude `node_modules/` and `.venv/` directories
 - **Processing order**: Start with February 2026 and work backwards to April 2025
-- **File paths**: All paths are relative to `/Users/kooshapari/`
+- **File paths**: All paths are relative to `/Users/<REDACTED>/`
 
 ## Rescanning
 
@@ -11071,8 +11071,8 @@ Total entries: 15
 Total entries: 6
 
 - [Photos - Google Photos](https://photos.google.com/)
-- [Activity | Koosha Paridehpour | LinkedIn](https://www.linkedin.com/in/kooshapari/recent-activity/reactions/)
-- [Activity | Koosha Paridehpour | LinkedIn](https://www.linkedin.com/in/kooshapari/recent-activity/all/)
+- [Activity | Koosha Paridehpour | LinkedIn](https://www.linkedin.com/in/<REDACTED>/recent-activity/reactions/)
+- [Activity | Koosha Paridehpour | LinkedIn](https://www.linkedin.com/in/<REDACTED>/recent-activity/all/)
 - [Feed | LinkedIn](https://www.linkedin.com/feed/)
 - [Feed | LinkedIn](https://www.linkedin.com/)
 - [Kilo Code - Open source AI agent VS Code extension](https://app.kilo.ai/device-auth?code=KVED-5EQP)
@@ -11178,7 +11178,7 @@ Total entries: 5
 
 Total entries: 44
 
-- [Inbox (73) - kooshapari@gmail.com - Gmail](https://mail.google.com/mail/u/0/#inbox)
+- [Inbox (73) - <REDACTED>@gmail.com - Gmail](https://mail.google.com/mail/u/0/#inbox)
 - [Gmail](https://mail.google.com/mail/u/0/)
 - [https://mail.google.com/](https://mail.google.com/)
 - [Select Faculty Committee](https://cs.oasis.asu.edu/psc/asucsprd/EMPLOYEE/PSFT_ASUCSPRD/c/ASU_ACADEMIC_ADVISING.ASU_AA_POS_MD_FL.GBL?Action=U&MD=Y&GMenu=ASU_ACADEMIC_ADVISING&GComp=ASU_AA_POS_FL&GPage=SCC_START_PAGE_FL&scname=ASU_AA_POS_FL0&scnamem=ASU_AA_POS_FL0&STDNT_CAR_NBR=0&ACAD_CAREER=GRAD&golink=Y&PortalActualURL=https%3a%2f%2fcs.oasis.asu.edu%2fpsc%2fasucsprd%2fEMPLOYEE%2fPSFT_ASUCSPRD%2fc%2fASU_ACADEMIC_ADVISING.ASU_AA_POS_MD_FL.GBL%3fAction%3dU%26MD%3dY%26GMenu%3dASU_ACADEMIC_ADVISING%26GComp%3dASU_AA_POS_FL%26GPage%3dSCC_START_PAGE_FL%26scname%3dASU_AA_POS_FL0%26scnamem%3dASU_AA_POS_FL0%26STDNT_CAR_NBR%3d0%26ACAD_CAREER%3dGRAD%26golink%3dY&PortalRegistryName=EMPLOYEE&PortalServletURI=https%3a%2f%2fcs.oasis.asu.edu%2fpsp%2fasucsprd%2f&PortalURI=https%3a%2f%2fcs.oasis.asu.edu%2fpsc%2fasucsprd%2f&PortalHostNode=CAMP&NoCrumbs=yes&PortalKeyStruct=yes)
@@ -11378,7 +11378,7 @@ Total: ~2-2.5GB (shared) + N × (10-50MB per session) = ~2.5-3.5GB for 16 sessio
 **Scoping Down (Per-Project) - Only When Needed:**
 
 ```
-Project Root (/Users/kooshapari/temp-PRODVERCEL/485/kush)
+Project Root (/Users/<REDACTED>/temp-PRODVERCEL/485/kush)
   ├─ Shared LSP Server (1-2GB) ← Only this project's sessions
   ├─ Shared MCP Server (100-500MB) ← Only this project's sessions
   │
@@ -12538,8 +12538,8 @@ bash -c 'echo test'  0.00s user 0.00s system 32% cpu 0.023 total
 
 ```bash
 # Found bash processes:
-bash /Users/kooshapari/.claude/hooks/task-completion-verifier.sh
-bash /Users/kooshapari/.claude/hooks/quality-gate.sh
+bash /Users/<REDACTED>/.claude/hooks/task-completion-verifier.sh
+bash /Users/<REDACTED>/.claude/hooks/quality-gate.sh
 ```
 
 **Solution:** Update hooks to use zsh explicitly

@@ -14,8 +14,8 @@ description: Temporal roadmap, milestone tracking, and retrospective analysis
 
 | Feature                      | Status         | Owner      |
 | ---------------------------- | -------------- | ---------- |
-| Function name sanitization   | ✅ Done        | KooshaPari |
-| Context management stripping | ✅ Done        | KooshaPari |
+| Function name sanitization   | ✅ Done        | <REDACTED> |
+| Context management stripping | ✅ Done        | <REDACTED> |
 | Codex 429 handling           | 🔄 In Progress | -          |
 | Gemini 3.1 support           | ✅ Done        | -          |
 
@@ -98,8 +98,8 @@ Current (Feb 22):   ████ 45 ✓ Target: 40
 
 | Item                        | Owner       | Due    |
 | --------------------------- | ----------- | ------ |
-| Add integration test suite  | KooshaPari  | Mar 1  |
-| Document OAuth flow         | kooshapari  | Mar 7  |
+| Add integration test suite  | <REDACTED>  | Mar 1  |
+| Document OAuth flow         | <REDACTED>  | Mar 7  |
 | Automate issue triage       | -           | Mar 14 |
 | Review process improvements | maintainers | Mar 15 |
 

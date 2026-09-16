@@ -3,7 +3,7 @@
 
 **Date**: 2026-02-17
 **Status**: In Progress
-**Issue**: Installation error `[Errno 21] Is a directory: '/Users/kooshapari/.cursor/skills-cursor/agent-orchestra'`
+**Issue**: Installation error `[Errno 21] Is a directory: '/Users/<REDACTED>/.cursor/skills-cursor/agent-orchestra'`
 
 ---
 
@@ -20,7 +20,7 @@
 ### 1. Directory Rename ✅
 
 - `skills/agent-orchestra/` → `skills/thegent-skills/`
-- Removed conflicting symlink: `/Users/kooshapari/.cursor/skills-cursor/agent-orchestra`
+- Removed conflicting symlink: `/Users/<REDACTED>/.cursor/skills-cursor/agent-orchestra`
 
 ### 2. Code Updates ✅
 
@@ -49,7 +49,7 @@
 
 The installation error was caused by:
 
-- Existing symlink/directory at `/Users/kooshapari/.cursor/skills-cursor/agent-orchestra`
+- Existing symlink/directory at `/Users/<REDACTED>/.cursor/skills-cursor/agent-orchestra`
 - Install trying to create symlink when directory exists
 
 **Fix Applied**:
@@ -76,7 +76,7 @@ The installation error was caused by:
 ## Verification
 
 ✅ **Directory renamed**: `skills/agent-orchestra/` → `skills/thegent-skills/`
-✅ **Symlink removed**: `/Users/kooshapari/.cursor/skills-cursor/agent-orchestra`
+✅ **Symlink removed**: `/Users/<REDACTED>/.cursor/skills-cursor/agent-orchestra`
 ✅ **install.py updated**: Mappings updated for both CLAUDE_CODE_FILES and CURSOR_FILES
 ✅ **clode_main.py updated**: Help text and examples updated
 ✅ **skill.json updated**: Name field updated
@@ -87,7 +87,7 @@ The installation error was caused by:
 
 The installation error `[Errno 21] Is a directory` was caused by:
 
-- Existing symlink at `/Users/kooshapari/.cursor/skills-cursor/agent-orchestra` pointing to a directory
+- Existing symlink at `/Users/<REDACTED>/.cursor/skills-cursor/agent-orchestra` pointing to a directory
 - Install logic trying to create symlink when target already exists as directory
 
 **Fix Applied**:

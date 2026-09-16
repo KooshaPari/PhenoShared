@@ -164,7 +164,7 @@ Refactor direction:
 
 ```bash
 # thegent
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 tokei --sort code --output json \
   --exclude .git --exclude .venv --exclude .venv-cpython --exclude .venv-cpython_314 --exclude .venv-pypy \
   --exclude target --exclude target-maif --exclude node_modules --exclude docs-dist --exclude dist \
@@ -172,7 +172,7 @@ tokei --sort code --output json \
   --exclude src/opentelemetry_backup --exclude .playwright-cli
 
 # trace
-cd /Users/kooshapari/kush/trace
+cd /Users/<REDACTED>/kush/trace
 tokei --sort code --output json \
   --exclude .git --exclude .venv --exclude node_modules --exclude dist --exclude build \
   --exclude .next --exclude coverage --exclude .pytest_cache --exclude .mypy_cache

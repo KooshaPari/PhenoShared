@@ -2,7 +2,7 @@
 name = "thegent-offload"
 version = "0.1.0"
 edition = "2021"
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 description = "Distributed compute offload for thegent using Cloudflare Tunnel"
 license = "MIT"
 

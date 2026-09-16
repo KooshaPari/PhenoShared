@@ -5,8 +5,8 @@
 ## AgilePlus Integration
 
 All work MUST be tracked in AgilePlus:
-- CLI: `cd /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus && agileplus <command>`
-- Reference: `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`
+- CLI: `cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus && agileplus <command>`
+- Reference: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`
 - Create spec before implementing: `agileplus specify --title "<feature>" --description "<desc>"`
 - Update work package status: `agileplus status <feature-id> --wp <wp-id> --state <state>`
 
@@ -69,5 +69,5 @@ From repo root:
 
 ## Related Governance
 
-- Parent governance anchor: `/Users/kooshapari/CodeProjects/Phenotype/cursor-reset-tools/GOVERNANCE.md`
-- AgilePlus project: `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`
+- Parent governance anchor: `/Users/<REDACTED>/CodeProjects/Phenotype/cursor-reset-tools/GOVERNANCE.md`
+- AgilePlus project: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`

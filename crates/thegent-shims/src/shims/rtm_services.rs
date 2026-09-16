@@ -86,7 +86,7 @@ fn find_repo_root() -> Result<PathBuf, String> {
         }
     }
     // Also check standard location
-    let standard = PathBuf::from("/Users/kooshapari/CodeProjects/Phenotype/repos/Tracera");
+    let standard = PathBuf::from("/Users/<REDACTED>/CodeProjects/Phenotype/repos/Tracera");
     if standard.is_dir() {
         return Ok(standard);
     }

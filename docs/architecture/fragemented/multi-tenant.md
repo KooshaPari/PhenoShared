@@ -213,7 +213,7 @@ thegent:5c6d7e8f-9a0b-1c2d-3e4f-5a6b-7c8d:L2:reviewer-1
       "endpoints": {
         "mcp": "localhost:3847",
         "http": "http://localhost:8317",
-        "git_home": "/Users/kooshapari/temp-PRODVERCEL/485/kush"
+        "git_home": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush"
       },
       "resources": {
         "cpu_quota_percent": 40,

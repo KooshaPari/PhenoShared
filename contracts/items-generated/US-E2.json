@@ -1,7 +1,7 @@
 {
   "id": "US-E2",
   "title": "Add Timeouts to Git Commands & Output Streaming",
-  "source": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/plans/PRD.md",
+  "source": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/plans/PRD.md",
   "status": "in_progress",
   "as_a": "hook maintainer and hook dispatcher",
   "i_want_to": "ensure all git commands have reasonable timeouts and continuous output",

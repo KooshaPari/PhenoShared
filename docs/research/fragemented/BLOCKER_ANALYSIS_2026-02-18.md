@@ -163,21 +163,21 @@ Shows **already-completed** thegent harness features:
 
 ### Files Analyzed
 
-1. `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/reference/WORK_STREAM.md` (1-432 lines)
+1. `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/reference/WORK_STREAM.md` (1-432 lines)
    - Lines 26-89: Phases 0-5 (all marked COMPLETED)
    - Lines 91-203: Phases 6-18 (all marked PENDING)
 
-2. `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/reference/EXECUTION_KICKOFF_2026-02-18.md` (1-264 lines)
+2. `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/reference/EXECUTION_KICKOFF_2026-02-18.md` (1-264 lines)
    - Lines 72-79: Phase 2 work definition (Async snapshots)
    - Lines 91-99: Phase 3 work definition (Caching & metrics)
    - Lines 254-257: Timeline shows "Phase 2-3 (Batch 1) | 2026-02-18 13:00 | 2026-02-18 13:40"
 
-3. Code search: `find /Users/kooshapari/temp-PRODVERCEL/485/kush -type f -name "*.py" -o -name "*.sh" -o -name "*.rs"`
+3. Code search: `find /Users/<REDACTED>/temp-PRODVERCEL/485/kush -type f -name "*.py" -o -name "*.sh" -o -name "*.rs"`
    - Results: 500+ files in `/crun/` subdirectory (crun project)
    - **No files** implementing TGNT-P0._ through TGNT-P5._ tasks found
    - No harness-specific code detected
 
-4. Git status: Not a git repository at `/Users/kooshapari/temp-PRODVERCEL/485/kush`
+4. Git status: Not a git repository at `/Users/<REDACTED>/temp-PRODVERCEL/485/kush`
    - Cannot verify commit history for Phase 0-5 work
 
 ---

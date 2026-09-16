@@ -1,6 +1,6 @@
 
 {
-  "absorbed_from": "KooshaPari/thegent-sharecli",
+  "absorbed_from": "<REDACTED>/thegent-sharecli",
   "absorbed_at_utc": "2026-07-29T23:27:15Z",
   "source_local_path": "thegent-sharecli",
   "notes": "Deprecated duplicate helper; archived into canonical thegent/sharecli."

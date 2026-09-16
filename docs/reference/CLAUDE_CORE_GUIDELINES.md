@@ -794,7 +794,7 @@ This ensures Claude Code displays the actual failure reason instead of "No stder
 
 ## thegent-specific and workflow rules are moved to:
 
-- /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/reference/CLAUDE_THEGENT_RUNTIME_APPENDIX.md
+- /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/reference/CLAUDE_THEGENT_RUNTIME_APPENDIX.md
 
 Keep this file aligned with the appendixed doc; load both documents for the full policy set.
 

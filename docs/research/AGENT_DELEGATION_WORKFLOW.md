@@ -74,7 +74,7 @@ thegent free --do-next --repeat 5
 ### Known Issues
 
 1. **Proxy Port Mismatch:**
-   - Proxy running on port `8318` (detected: `/Users/kooshapari/.local/bin/cli-proxy-api-plus`)
+   - Proxy running on port `8318` (detected: `/Users/<REDACTED>/.local/bin/cli-proxy-api-plus`)
    - thegent trying to connect to port `8317`
    - **Status:** Proxy is running but on different port
    - **Solution:** Configure thegent to use port 8318 or restart proxy on 8317

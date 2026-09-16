@@ -71,7 +71,7 @@ Date: 2026-02-21
 
 2. Focused WL tests:
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.venv/bin/pytest -q tests/test_wl115_bench_cli.py tests/test_wl116_audio_inputs.py tests/test_wl118_ollama_doctor_slice.py tests/test_wl119_grounding_sources.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.venv/bin/pytest -q tests/test_wl115_bench_cli.py tests/test_wl116_audio_inputs.py tests/test_wl118_ollama_doctor_slice.py tests/test_wl119_grounding_sources.py`
 - Result: `24 passed in 4.79s`.
 
 ## Constraints Check

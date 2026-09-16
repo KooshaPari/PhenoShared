@@ -155,8 +155,8 @@ Designed and documented a comprehensive overhaul plan for OpenAI Codex CLI to su
 
 **Deliverables:**
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py` — enhanced with `run_lightweight()` and helpers
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/guides/CODEX_MULTI_AGENT_QUICK_START.md` (TBD)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py` — enhanced with `run_lightweight()` and helpers
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/guides/CODEX_MULTI_AGENT_QUICK_START.md` (TBD)
 - Example script: `examples/codex_multi_agent_pool.py` (TBD)
 
 ### Phase 1: Context Management — 3–4 weeks
@@ -204,7 +204,7 @@ Designed and documented a comprehensive overhaul plan for OpenAI Codex CLI to su
 
 ### 1. Enhanced `codex_proxy.py`
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
 
 **Changes:**
 
@@ -227,7 +227,7 @@ Designed and documented a comprehensive overhaul plan for OpenAI Codex CLI to su
 
 ### 2. Comprehensive Design Document
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/research/CODEX_OVERHAUL_DESIGN.md`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/research/CODEX_OVERHAUL_DESIGN.md`
 
 **Contents:**
 

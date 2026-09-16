@@ -376,7 +376,7 @@ The thegent infra/routing/MCP stack is **well-architected** with strong adherenc
 
 ### 1. CLI Commands Structure
 
-**Location:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/cli/commands/`
+**Location:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/cli/commands/`
 
 #### Command Files (3 total):
 
@@ -416,7 +416,7 @@ The thegent infra/routing/MCP stack is **well-architected** with strong adherenc
 
 ### 2. Agent Definitions Analysis
 
-**Location:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/agents/`
+**Location:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/agents/`
 
 #### Agent Portfolio:
 
@@ -464,7 +464,7 @@ The thegent infra/routing/MCP stack is **well-architected** with strong adherenc
 
 ### 3. Hooks Architecture - CRITICAL GAP
 
-**Location:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/hooks/`
+**Location:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/hooks/`
 
 #### Hook Files Found:
 
@@ -572,7 +572,7 @@ class ConfigManager:
 #### Issue 1: Hardcoded Paths (specs.py, line 30)
 
 ```python
-@click.option("--base-path", type=str, default="/Users/kooshapari/temp-PRODVERCEL/485/kush")
+@click.option("--base-path", type=str, default="/Users/<REDACTED>/temp-PRODVERCEL/485/kush")
 ```
 
 ⚠️ **Developer machine absolute path in code** - should use environment variable or config

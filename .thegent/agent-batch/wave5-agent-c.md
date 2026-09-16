@@ -66,7 +66,7 @@ Date: 2026-02-21
 
 2. Project-venv run (authoritative):
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.venv/bin/pytest -q tests/test_wl115_bench_cli.py tests/test_wl116_audio_inputs.py tests/test_wl119_grounding_sources.py tests/test_wl119_run_cli_output.py tests/test_wl118_ollama_doctor_slice.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.venv/bin/pytest -q tests/test_wl115_bench_cli.py tests/test_wl116_audio_inputs.py tests/test_wl119_grounding_sources.py tests/test_wl119_run_cli_output.py tests/test_wl118_ollama_doctor_slice.py`
 - Result: `22 passed in 31.29s`.
 
 ## Constraints Check

@@ -125,7 +125,7 @@ DELIVERABLES
    READ TIME: 10 minutes
 
 ALL FILES LOCATION:
-  /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/reference/
+  /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/reference/
 
 ================================================================================
 CORRECTED MODEL RANKING

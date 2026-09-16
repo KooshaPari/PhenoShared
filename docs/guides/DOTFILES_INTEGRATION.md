@@ -9,7 +9,7 @@ Use thegent with chezmoi, yadm, dotbot, or other dotfile managers.
 For most users, the bootstrap one-liner is enough:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/bootstrap.sh | sh -s -- install
+curl -fsSL https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/bootstrap.sh | sh -s -- install
 ```
 
 This installs thegent and runs `install -t all` + `install-shims`. No dotfile manager required.
@@ -95,7 +95,7 @@ For Nix users, home-manager is the preferred "dotfile" approach:
 
 ```nix
 # flake.nix
-inputs.thegent.url = "github:kooshapari/thegent";
+inputs.thegent.url = "github:<REDACTED>/thegent";
 
 # home.nix
 { inputs, pkgs, ... }: {

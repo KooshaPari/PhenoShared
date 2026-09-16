@@ -1,5 +1,5 @@
 {
-  "_comment": "Patch for /Users/kooshapari/CodeProjects/Phenotype/repos/thegent/package.json — apply by adding the @axe-core/playwright devDependency and the test:a11y script. The full file is preserved; this is the diff. Generated 2026-06-16.",
+  "_comment": "Patch for /Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent/package.json — apply by adding the @axe-core/playwright devDependency and the test:a11y script. The full file is preserved; this is the diff. Generated 2026-06-16.",
   "add_to_devDependencies": {
     "@axe-core/playwright": "^4.10.2"
   },

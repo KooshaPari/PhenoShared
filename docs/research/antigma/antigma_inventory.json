@@ -41,7 +41,7 @@
       }
     }
   },
-  "login_page": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-19-864Z.yml",
+  "login_page": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-19-864Z.yml",
   "auth_endpoints": [
     "[POST] https://docs.antigma.ai/login/callback/password => [200]",
     "[POST] https://docs.antigma.ai/login/callback/password => [200]",
@@ -49,10 +49,10 @@
     "[GET] https://docs.antigma.ai/_mintlify/api/user => [200]",
     "[POST] https://docs.antigma.ai/_mintlify/api/search-api-key => [200]"
   ],
-  "network_log": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/network-2026-02-20T08-34-31-227Z.log",
+  "network_log": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/network-2026-02-20T08-34-31-227Z.log",
   "pages": {
     "/start/overview": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-35-186Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-35-186Z.yml",
       "flags": [],
       "env_vars": [
         "TUI"
@@ -61,7 +61,7 @@
       "url": "https://docs.antigma.ai/start/overview"
     },
     "/start/quickstart": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-39-814Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-39-814Z.yml",
       "flags": [
         "--model",
         "--provider",
@@ -83,7 +83,7 @@
       "url": "https://docs.antigma.ai/start/quickstart"
     },
     "/usage/headless": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-43-479Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-43-479Z.yml",
       "flags": [
         "--allowed-tools",
         "--append-system-prompt",
@@ -126,7 +126,7 @@
       "url": "https://docs.antigma.ai/usage/headless"
     },
     "/usage/tui": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-47-233Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-47-233Z.yml",
       "flags": [
         "--allowed-tools",
         "--append-system-prompt",
@@ -153,7 +153,7 @@
       "url": "https://docs.antigma.ai/usage/tui"
     },
     "/concepts/core-concepts": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-50-762Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-50-762Z.yml",
       "flags": [
         "--yolo"
       ],
@@ -165,7 +165,7 @@
       "url": "https://docs.antigma.ai/concepts/core-concepts"
     },
     "/concepts/architecture": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-54-192Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-54-192Z.yml",
       "flags": [
         "--allowed-tools",
         "--disallowed-tools",
@@ -187,7 +187,7 @@
       "url": "https://docs.antigma.ai/concepts/architecture"
     },
     "/configuration/catalog": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-59-692Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-34-59-692Z.yml",
       "flags": [
         "--model",
         "--provider"
@@ -216,7 +216,7 @@
       "url": "https://docs.antigma.ai/configuration/catalog"
     },
     "/configuration/preference": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-04-896Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-04-896Z.yml",
       "flags": [
         "--model",
         "--provider"
@@ -238,7 +238,7 @@
       "url": "https://docs.antigma.ai/configuration/preference"
     },
     "/configuration/third-party-provider": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-08-511Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-08-511Z.yml",
       "flags": [
         "--model",
         "--provider"
@@ -261,7 +261,7 @@
       "url": "https://docs.antigma.ai/configuration/third-party-provider"
     },
     "/tools": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-12-723Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-12-723Z.yml",
       "flags": [
         "--allowed-tools",
         "--disallowed-tools"
@@ -280,7 +280,7 @@
       "url": "https://docs.antigma.ai/tools"
     },
     "/extend/skills": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-15-409Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-15-409Z.yml",
       "flags": [],
       "env_vars": [
         "ARGUMENTS",
@@ -292,7 +292,7 @@
       "url": "https://docs.antigma.ai/extend/skills"
     },
     "/extend/subagents": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-18-560Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-18-560Z.yml",
       "flags": [],
       "env_vars": [
         "LLM",
@@ -306,7 +306,7 @@
       "url": "https://docs.antigma.ai/extend/subagents"
     },
     "/memory": {
-      "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-21-974Z.yml",
+      "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/page-2026-02-20T08-35-21-974Z.yml",
       "flags": [],
       "env_vars": [
         "MEMORY",
@@ -317,7 +317,7 @@
     }
   },
   "runtime": {
-    "ante_bin": "/Users/kooshapari/.ante/bin/ante",
+    "ante_bin": "/Users/<REDACTED>/.ante/bin/ante",
     "version": "ante 0.0.preview6",
     "help": "Ghost in the shell\n\nUsage: ante [OPTIONS]\n\nOptions:\n  -m, --model <MODEL>\n          Override the default model name\n      --provider <PROVIDER>\n          Override the API provider (one of: anthropic, openai, openai-response, open-router, xai, local)\n      --yolo\n          Override the default policy\n      --output-format <OUTPUT_FORMAT>\n          Output format for headless mode [default: minimal] [possible values: json, human, minimal]\n  -p, --prompt <PROMPT>\n          Prompt to run in headless mode (also supports stdin when piped)\n      --system-prompt <SYSTEM_PROMPT>\n          Override the default system prompt entirely\n      --append-system-prompt <APPEND_SYSTEM_PROMPT>\n          Append content to the system prompt\n      --allowed-tools <ALLOWED_TOOLS>...\n          Only allow these tools (space-separated list, e.g., \"Read Write Bash\")\n      --disallowed-tools <DISALLOWED_TOOLS>...\n          Disallow these tools (space-separated list, e.g., \"Bash Write\")\n      --check\n          Run a verification check after the task completes (headless mode only)\n  -h, --help\n          Print help\n  -V, --version\n          Print version\n",
     "flags": [

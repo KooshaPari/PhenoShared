@@ -184,8 +184,8 @@ unset _f _f_foundry
 # <<< forge initialize <<<
 
 # #region agent log (debug 8990b0 — NDJSON: repos/.cursor/debug-8990b0.log)
-[[ -f "/Users/kooshapari/CodeProjects/Phenotype/repos/.cursor/zsh_forge_instrument.zsh" ]] && \
-    source "/Users/kooshapari/CodeProjects/Phenotype/repos/.cursor/zsh_forge_instrument.zsh"
+[[ -f "/Users/<REDACTED>/CodeProjects/Phenotype/repos/.cursor/zsh_forge_instrument.zsh" ]] && \
+    source "/Users/<REDACTED>/CodeProjects/Phenotype/repos/.cursor/zsh_forge_instrument.zsh"
 # #endregion
 
 # Deferred heavy plugins — load after first prompt renders (invisible to user)

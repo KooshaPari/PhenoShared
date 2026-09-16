@@ -34,6 +34,6 @@ export const GET: APIRoute = () =>
 
 ## Test plan
 
-- curl https://thegent.kooshapari.com/health
+- curl https://thegent.<REDACTED>.com/health
 - expect 200, content-type application/json, body `{"status":"ok","version":"0.1.0"}`
 - local: `cd apps/landing && pnpm dev` then `curl localhost:4321/health`

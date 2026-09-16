@@ -28,8 +28,8 @@ bash -c 'echo test'  0.00s user 0.00s system 32% cpu 0.023 total
 
 ```bash
 # Found bash processes:
-bash /Users/kooshapari/.claude/hooks/task-completion-verifier.sh
-bash /Users/kooshapari/.claude/hooks/quality-gate.sh
+bash /Users/<REDACTED>/.claude/hooks/task-completion-verifier.sh
+bash /Users/<REDACTED>/.claude/hooks/quality-gate.sh
 ```
 
 **Solution:** Update hooks to use zsh explicitly

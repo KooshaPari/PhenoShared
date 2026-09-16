@@ -10,7 +10,7 @@ Use a symlink so every runtime reads the canonical skill definition from the sta
 
 ```bash
 mkdir -p ~/.factory/skills
-ln -sfn /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/factory-seed/thegent-skills ~/.factory/skills/thegent-skills
+ln -sfn /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/factory-seed/thegent-skills ~/.factory/skills/thegent-skills
 ```
 
 If you prefer a configurable location, define `THEGENT_ROOT` and use the path above.
@@ -18,8 +18,8 @@ If you prefer a configurable location, define `THEGENT_ROOT` and use the path ab
 For interactive tools that load from both `~/.factory` and `~/.claude`, keep matching symlink to the same module:
 
 ```bash
-ln -sfn /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/factory-seed/thegent-skills ~/.factory/skills/thegent-skills
-ln -sfn /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/skills/thegent-skills ~/.claude/skills/thegent-skills
+ln -sfn /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/factory-seed/thegent-skills ~/.factory/skills/thegent-skills
+ln -sfn /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/skills/thegent-skills ~/.claude/skills/thegent-skills
 ```
 
 ## Agents

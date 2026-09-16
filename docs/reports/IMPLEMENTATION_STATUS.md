@@ -22,7 +22,7 @@
 
 ### 1.1 CLI and Main Entry Point
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/main.py` (1,094 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/main.py` (1,094 LOC)
 **Status:** ✓ **Complete**
 
 - Subcommand-only CLI (typer-based)
@@ -40,7 +40,7 @@
 
 ### 1.2 Agent Registry and Routing
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/registry.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/registry.py`
 **Status:** ✓ **Complete**
 
 - 12 agents supported: cursor-agent, cursor-api, gemini, codex, copilot, claude, antigravity, minimax, glm, cliproxy, roo, kilo
@@ -59,7 +59,7 @@
 
 ### 1.3 Execution Registry and Run Metadata
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/execution.py` (535 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/execution.py` (535 LOC)
 **Status:** ✓ **Complete**
 
 **RunMeta Model:**
@@ -89,7 +89,7 @@
 
 ### 1.4 Configuration Management
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/config.py` (175 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/config.py` (175 LOC)
 **Status:** ✓ **Complete**
 
 - ThegentSettings (Pydantic v2)
@@ -103,7 +103,7 @@
 
 ### 1.5 Output Parsing and Contract Normalization
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/output_parser.py` (380 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/output_parser.py` (380 LOC)
 **Status:** ✓ **Complete**
 
 - Tolerant JSONL parsing for provider outputs
@@ -117,7 +117,7 @@
 
 ### 1.6 Model Catalog and Dynamic Scraping
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/models/catalog.py` (413 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/models/catalog.py` (413 LOC)
 **Status:** ✓ **Complete**
 
 - Static model registry per provider
@@ -140,7 +140,7 @@
 
 ### 1.7 Model Scrapers Module
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/models/scrapers.py` (380 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/models/scrapers.py` (380 LOC)
 **Status:** ✓ **Complete**
 
 - Provider-specific scraping adapters
@@ -153,7 +153,7 @@
 
 ### 1.8 MCP Server Integration
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/mcp_server.py` (1,470 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/mcp_server.py` (1,470 LOC)
 **Status:** ✓ **Complete (Core) + ⚠ Partial (Advanced)**
 
 **Implemented:**
@@ -178,7 +178,7 @@
 
 ### 1.9 MCP Management Utilities
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/mcp_manage.py` (342 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/mcp_manage.py` (342 LOC)
 **Status:** ✓ **Complete**
 
 - `thegent mcp install` for cursor, claude-code, codex, droid, all
@@ -191,7 +191,7 @@
 
 ### 1.10 Clipboard Proxy Manager
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/cliproxy_manager.py` (202 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/cliproxy_manager.py` (202 LOC)
 **Status:** ✓ **Complete**
 
 - CLIProxyAPIPlus binary detection and management
@@ -204,7 +204,7 @@
 
 ### 1.11 Direct Agent Runners
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/direct_agents.py` (311 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/direct_agents.py` (311 LOC)
 **Status:** ✓ **Complete**
 
 - DirectAgentRunner base class
@@ -218,7 +218,7 @@
 
 ### 1.12 Cursor API Runner
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/cursor_api_runner.py` (153 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/cursor_api_runner.py` (153 LOC)
 **Status:** ✓ **Complete**
 
 - OpenAI-compatible HTTP API runner
@@ -231,7 +231,7 @@
 
 ### 1.13 Codex Proxy Runner
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py` (150 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py` (150 LOC)
 **Status:** ✓ **Complete**
 
 - CLIProxyAPIPlus backend invocation
@@ -243,7 +243,7 @@
 
 ### 1.14 Contract Registry and CSM
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/registry.py` (98 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/registry.py` (98 LOC)
 **Status:** ✓ **Complete** (Foundation for WP-X1)
 
 **ContractRegistry:**
@@ -264,7 +264,7 @@
 
 ### 1.15 Output Adapter and Normalization
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/adapters.py` (263 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/adapters.py` (263 LOC)
 **Status:** ✓ **Complete** (WP-X2, WP-X5 foundation)
 
 **OutputAdapter Protocol:**
@@ -292,7 +292,7 @@
 
 ### 1.16 Contract Validation
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/validation.py` (59 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/validation.py` (59 LOC)
 **Status:** ✓ **Complete** (WP-X4 foundation)
 
 - validate_csm() for semantic validation
@@ -304,7 +304,7 @@
 
 ### 1.17 Incremental XML Parser
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/parser.py` (138 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/parser.py` (138 LOC)
 **Status:** ✓ **Complete** (WP-X3)
 
 **IncrementalXMLParser:**
@@ -319,7 +319,7 @@
 
 ### 1.18 Conformance Suite
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/conformance.py` (143 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/conformance.py` (143 LOC)
 **Status:** ✓ **Complete** (WP-X5)
 
 - run_conformance_suite() for contract validation
@@ -332,7 +332,7 @@
 
 ### 1.19 Contract Telemetry
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/telemetry.py` (309 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/telemetry.py` (309 LOC)
 **Status:** ✓ **Complete** (WP-X8 foundation)
 
 **ContractTelemetry:**
@@ -348,7 +348,7 @@
 
 ### 1.20 Policy Management (Foundation)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/policy.py` (55 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/policy.py` (55 LOC)
 **Status:** ✓ **Partial** (WP-3001, WP-3003 foundation)
 
 - PolicyEngine class (stub)
@@ -360,7 +360,7 @@
 
 ### 1.21 Contract Migration
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/migration.py` (202 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/contracts/migration.py` (202 LOC)
 **Status:** ✓ **Partial** (WP-X7 foundation)
 
 - Version migration tracking
@@ -372,7 +372,7 @@
 
 ### 1.22 Execution Modes
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/modes.py` (77 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/modes.py` (77 LOC)
 **Status:** ✓ **Complete**
 
 - read-only, write, full execution modes
@@ -383,7 +383,7 @@
 
 ### 1.23 Orchestration Modes (Multi-Agent)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/orchestration_modes.py` (90 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/orchestration_modes.py` (90 LOC)
 **Status:** ✓ **Complete** (WP-1006 foundation)
 
 - modes_cmd for listing multi-agent orchestration modes
@@ -395,7 +395,7 @@
 
 ### 1.24 Agent State Machine
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/state_machine.py` (211 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/state_machine.py` (211 LOC)
 **Status:** ✓ **Complete** (WP-1004 foundation)
 
 - Deterministic state transitions (WP-1004)
@@ -408,7 +408,7 @@
 
 ### 1.25 Resilience Strategies
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/resilience.py` (122 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/resilience.py` (122 LOC)
 **Status:** ✓ **Complete** (WP-2002, WP-2003 foundation)
 
 - RetryStrategy with configurable backoff
@@ -548,7 +548,7 @@
 
 ### 1.32 Droid Integration
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/droid.py` (354 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/droid.py` (354 LOC)
 **Status:** ✓ **Complete**
 
 - Droid agent runner (generic orchestration agent)
@@ -561,7 +561,7 @@
 
 ### 1.33 Operations Registry
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/operations.py` (100 LOC)
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/operations.py` (100 LOC)
 **Status:** ✓ **Complete** (Foundation for WP-1001, WP-3001, WP-2001, WP-4001, WP-5001)
 
 - 5 operation categories: Orchestrate, Govern, Recover, Observe, Plan
@@ -574,7 +574,7 @@
 
 ### 1.34 Factory Seed Skills
 
-**Directory:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/factory-seed/agent-orchestra/`
+**Directory:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/factory-seed/agent-orchestra/`
 **Status:** ✓ **Complete**
 
 - Agent Orchestra skill: guidance for teaching agents to use thegent
@@ -1033,7 +1033,7 @@ Code modules that exist but aren't explicitly mapped to WBS work packages:
 
 ## 6. Testing Coverage
 
-**Test Files in `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/`:**
+**Test Files in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/`:**
 
 - test_unit_cli.py — CLI command tests
 - test_unit_config.py — Configuration tests
@@ -1254,7 +1254,7 @@ Code modules that exist but aren't explicitly mapped to WBS work packages:
 ---
 
 **Report Generated:** 2026-02-14
-**Report Scope:** Source code analysis of `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/`
+**Report Scope:** Source code analysis of `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/`
 **Next Review Date:** After Phase 1 completion
 
 ## Extension Phases (2026-02-15)

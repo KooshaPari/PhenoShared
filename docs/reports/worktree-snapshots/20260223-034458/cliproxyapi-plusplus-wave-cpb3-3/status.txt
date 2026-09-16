@@ -1,4 +1,4 @@
-## workstream-cpbv3-3...kooshapari/workstream-cpbv3-3 [gone]
+## workstream-cpbv3-3...<REDACTED>/workstream-cpbv3-3 [gone]
  M cmd/server/main.go
  M config.example.yaml
  M docs/install.md

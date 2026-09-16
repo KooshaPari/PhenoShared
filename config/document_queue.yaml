@@ -9,8 +9,8 @@ locations:
     max_depth: null
     excludes: []
 
-  kooshapari:
-    path: "~/kooshapari"
+  <REDACTED>:
+    path: "~/<REDACTED>"
     recursive: false
     max_depth: 3
     excludes: []

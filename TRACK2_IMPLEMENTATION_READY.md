@@ -38,9 +38,9 @@ A **complete, detailed, test-driven implementation plan** for rewriting thegent'
 ### Exact File Paths & Code
 
 Every single file path is absolute and exact:
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/Cargo.toml`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/lib.rs`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/engine.rs`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/Cargo.toml`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/lib.rs`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy/src/engine.rs`
 - (... all files included with full source code)
 
 Every Rust crate is **100% complete**:
@@ -102,13 +102,13 @@ All documentation in `/docs/changes/`:
 ### 1. Read the Plan (30 minutes)
 ```bash
 # Start with overview
-cat /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/changes/TRACK2_SUMMARY.md
+cat /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/changes/TRACK2_SUMMARY.md
 
 # Then read full plan
-cat /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/changes/track-2-hexagonal-split-tdd-plan.md
+cat /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/changes/track-2-hexagonal-split-tdd-plan.md
 
 # Use checklist during implementation
-cat /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/changes/TRACK2_TASK_CHECKLIST.md
+cat /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/changes/TRACK2_TASK_CHECKLIST.md
 ```
 
 ### 2. Start Task 1.1 (Create crate skeleton)
@@ -164,13 +164,13 @@ Copy-paste ready commands from each task section:
 
 ```bash
 # After creating thegent-policy (Task 1.1)
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates/thegent-policy
 cargo test --lib
 cargo clippy -D warnings
 cargo tarpaulin --lib --out Html --output-dir target/coverage
 
 # After PyO3 bindings (Task 1.2)
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 maturin develop --release
 pytest tests/unit/test_thegent_policy_binding.py -v
 
@@ -305,7 +305,7 @@ crates/
 
 ### Updated Files
 ```
-/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/
 ├── Cargo.toml                             (NEW root workspace)
 ├── pyproject.toml                         (UPDATED with maturin)
 ├── tests/
@@ -342,7 +342,7 @@ crates/
 All planning complete. Documentation is production-ready. Begin Task 1.1 immediately.
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 cat docs/changes/TRACK2_SUMMARY.md
 ```
 

@@ -13,7 +13,7 @@
 **Issue:** Line 30 in `cli/commands/specs.py` contained a hardcoded user-specific path:
 
 ```python
-@click.option("--base-path", type=str, default="/Users/kooshapari/temp-PRODVERCEL/485/kush")
+@click.option("--base-path", type=str, default="/Users/<REDACTED>/temp-PRODVERCEL/485/kush")
 ```
 
 This violates portability and reusability principles.
@@ -28,7 +28,7 @@ This violates portability and reusability principles.
 
 ### Task A: Dynamic Path Implementation
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/cli/commands/specs.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/cli/commands/specs.py`
 
 **Changes:**
 
@@ -55,7 +55,7 @@ This violates portability and reusability principles.
 
 ### Task B: Comprehensive Test Skeleton
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_git_parallelism.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_git_parallelism.py`
 
 **Test Coverage (21 unit tests):**
 

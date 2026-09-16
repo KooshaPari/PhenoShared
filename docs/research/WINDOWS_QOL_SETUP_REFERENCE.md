@@ -32,13 +32,13 @@ The bootstrap uses `install.ps1` for native Windows and `install.sh` for WSL2.
 **Native Windows:**
 
 ```powershell
-irm https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/install.ps1 | iex
 ```
 
 **WSL2:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/install.sh | bash
 ```
 
 ---

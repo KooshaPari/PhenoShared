@@ -14,7 +14,7 @@
 
 ### Phase 1: Discovery ✅
 
-- Explored `/Users/kooshapari/temp-PRODVERCEL/485/kush/` directory structure
+- Explored `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/` directory structure
 - Identified 13 CONVERSATION_DUMP files (thegent & sharecli sessions)
 - Found 130+ work items scattered across PLAN.md files
 

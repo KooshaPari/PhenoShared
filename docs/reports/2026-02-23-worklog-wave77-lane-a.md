@@ -2,7 +2,7 @@
 
 Scope: `CPB-A77-1..CPB-A77-10` mapped to the next open items in `docs/reference/WORK_STREAM_CLIPROXY_ALL.md` after Wave 76 (bugs items 21-30).
 
-Repo touched: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
+Repo touched: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
 
 ## Batch Mapping (Bugs 21-30)
 

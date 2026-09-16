@@ -1,6 +1,6 @@
 # LOC/SLO Dashboard (2026-02-21 10:38 UTC)
 
-> Source: (source: /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.quality/loc-metrics.json)
+> Source: (source: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.quality/loc-metrics.json)
 > Thresholds: Wave-1 E1 / `src/thegent/governance/slo.py`
 
 | Metric             | Value | Status | Threshold (Green) | Threshold (Red) |

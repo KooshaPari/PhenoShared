@@ -5,9 +5,9 @@
 <!-- Slop issues are expected and intentionally present as part of an HITL-less -->
 <!-- /minimized AI-DD metaproject of learning, refining, and building brute-force -->
 <!-- training for both agents and the human operator. -->
-![Downloads](https://img.shields.io/github/downloads/KooshaPari/thegent/total?style=flat-square&label=downloads&color=blue)
-![GitHub release](https://img.shields.io/github/v/release/KooshaPari/thegent?style=flat-square&label=release)
-![License](https://img.shields.io/github/license/KooshaPari/thegent?style=flat-square)
+![Downloads](https://img.shields.io/github/downloads/<REDACTED>/thegent/total?style=flat-square&label=downloads&color=blue)
+![GitHub release](https://img.shields.io/github/v/release/<REDACTED>/thegent?style=flat-square&label=release)
+![License](https://img.shields.io/github/license/<REDACTED>/thegent?style=flat-square)
 ![AI-Slop](https://img.shields.io/badge/AI--DD-Slop%20Expected-orange?style=flat-square)
 ![AI-Only-Maintained](https://img.shields.io/badge/Planned%20%26%20Maintained%20by-AI%20Agents%20Only-red?style=flat-square)
 ![HITL-less](https://img.shields.io/badge/HITL--less%20AI--DD-metaproject-yellow?style=flat-square)
@@ -26,7 +26,7 @@
 
 ---
 
-![CI](https://github.com/KooshaPari/thegent/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/<REDACTED>/thegent/actions/workflows/ci.yml/badge.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Rust](https://img.shields.io/badge/built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue.svg)](https://www.python.org/)
@@ -145,8 +145,8 @@ The thegent ecosystem ships **two distinct surfaces** under the same brand. New 
 
 | Surface | Language | Repo | Role |
 |---------|----------|------|------|
-| **`thegent` CLI** | Python (Typer) | this repo (`KooshaPari/thegent`) | Dotfiles manager, platform bootstrap, session orchestration, governance, multi-provider routing |
-| **`thegent-dispatch`** | Rust (clap) | [`KooshaPari/thegent-dispatch`](https://github.com/KooshaPari/thegent-dispatch) | Provider-agnostic CLI dispatcher — translates a unified prompt schema into native argv for Forge, Codex, Gemini, Copilot, Cursor, Droid, Minimax, Kimi, Claude. Also exposed as a Claude Code skill (`thegent`). |
+| **`thegent` CLI** | Python (Typer) | this repo (`<REDACTED>/thegent`) | Dotfiles manager, platform bootstrap, session orchestration, governance, multi-provider routing |
+| **`thegent-dispatch`** | Rust (clap) | [`<REDACTED>/thegent-dispatch`](https://github.com/<REDACTED>/thegent-dispatch) | Provider-agnostic CLI dispatcher — translates a unified prompt schema into native argv for Forge, Codex, Gemini, Copilot, Cursor, Droid, Minimax, Kimi, Claude. Also exposed as a Claude Code skill (`thegent`). |
 
 **Pick the right tool:**
 - Setting up a machine, managing dotfiles, running governance gates, or orchestrating an agent session? Use the **Python `thegent` CLI** below.
@@ -156,7 +156,7 @@ The thegent ecosystem ships **two distinct surfaces** under the same brand. New 
 
 ```bash
 # Install thegent-dispatch
-git clone https://github.com/KooshaPari/thegent-dispatch
+git clone https://github.com/<REDACTED>/thegent-dispatch
 cd thegent-dispatch && cargo build --release
 
 # Dispatch a prompt to Forge (primary provider)
@@ -171,7 +171,7 @@ cd thegent-dispatch && cargo build --release
   --dry-run
 ```
 
-From inside Claude Code, the same dispatch is available via the bundled `thegent` skill — see [`KooshaPari/thegent-dispatch`](https://github.com/KooshaPari/thegent-dispatch) for the full provider matrix and options.
+From inside Claude Code, the same dispatch is available via the bundled `thegent` skill — see [`<REDACTED>/thegent-dispatch`](https://github.com/<REDACTED>/thegent-dispatch) for the full provider matrix and options.
 
 ---
 
@@ -179,7 +179,7 @@ From inside Claude Code, the same dispatch is available via the bundled `thegent
 
 ```bash
 # Clone and install
-git clone https://github.com/KooshaPari/thegent
+git clone https://github.com/<REDACTED>/thegent
 cd thegent
 make install        # or: uv sync --all-extras
 make test           # or: pytest -q
@@ -209,7 +209,7 @@ thegent run free "Analyze the current directory structure"
 For Windows:
 
 ```powershell
-irm https://raw.githubusercontent.com/KooshaPari/thegent/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/install.ps1 | iex
 ```
 
 ---
@@ -310,7 +310,7 @@ Bootstrap a fresh system:
 
 ```bash
 # Install thegent
-curl -fsSL https://raw.githubusercontent.com/KooshaPari/thegent/main/scripts/bootstrap.sh | sh -s -- install
+curl -fsSL https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/bootstrap.sh | sh -s -- install
 
 # Full system bootstrap (shell, git, tools, project templates)
 thegent install -t all --scope both --full

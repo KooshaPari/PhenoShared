@@ -8,8 +8,8 @@ import { sitePath } from "../lib/site";
 // limit), but ALWAYS fall back to a committed snapshot so the page never
 // ships with "README unavailable". Refresh snapshots locally with
 // `bun run data:refresh`.
-const REPO = "KooshaPari/thegent";
-const SITE_URL = "https://thegent.kooshapari.com";
+const REPO = "<REDACTED>/thegent";
+const SITE_URL = "https://thegent.<REDACTED>.com";
 const PAGE_TITLE = "theGent - Agent runtime and orchestration system";
 const FALLBACK_DESCRIPTION =
   "theGent is a Python agent runtime with a tool registry, provider abstraction, and orchestration layer for Phenotype automation.";
@@ -86,7 +86,7 @@ const releases: any[] = (await gh<any[]>(`repos/${REPO}/releases?per_page=5`)) ?
       <header class="hero-shell mb-12">
         <div>
           <div class="mono text-xs text-[var(--muted)] mb-2">
-            <a href="https://projects.kooshapari.com" class="hover:text-[var(--accent)]">phenotype</a>
+            <a href="https://projects.<REDACTED>.com" class="hover:text-[var(--accent)]">phenotype</a>
             <span class="mx-1">/</span>
             <span>thegent</span>
           </div>
@@ -147,7 +147,7 @@ const releases: any[] = (await gh<any[]>(`repos/${REPO}/releases?per_page=5`)) ?
       <section class="readme-prose" set:html={readmeHtml}></section>
 
       <footer class="mt-16 pt-6 border-t text-xs text-[var(--muted)] mono" style="border-color: var(--border);">
-        thegent.kooshapari.com · auto-built from <a href={`https://github.com/${REPO}`} class="underline hover:text-[var(--accent)]">{REPO}</a> · part of <a href="https://projects.kooshapari.com" class="underline hover:text-[var(--accent)]">projects.kooshapari.com</a>
+        thegent.<REDACTED>.com · auto-built from <a href={`https://github.com/${REPO}`} class="underline hover:text-[var(--accent)]">{REPO}</a> · part of <a href="https://projects.<REDACTED>.com" class="underline hover:text-[var(--accent)]">projects.<REDACTED>.com</a>
       </footer>
     </main>
 

@@ -6,7 +6,7 @@
 This directory contains a comprehensive queue system for processing all markdown files found in:
 
 - `kush/` (recursive, excluding node_modules)
-- `kooshapari/` (3 levels down)
+- `<REDACTED>/` (3 levels down)
 - `temp-PRODVERCEL/` (full recursive, excluding node_modules and .venv)
 
 **Total files in queue:** 48,499 files (April 2025 - February 2026)
@@ -82,7 +82,7 @@ python3 process_queue.py --next
 
 ## Monthly Summary
 
-| Month   | Total  | kush | kooshapari | temp-PRODVERCEL |
+| Month   | Total  | kush | <REDACTED> | temp-PRODVERCEL |
 | ------- | ------ | ---- | ---------- | --------------- |
 | 2026-02 | 3,572  | 5    | 0          | 3,567           |
 | 2026-01 | 7,174  | 0    | 0          | 7,174           |
@@ -98,10 +98,10 @@ python3 process_queue.py --next
 
 ## Notes
 
-- **kooshapari directory**: No markdown files found at 3 levels down
+- **<REDACTED> directory**: No markdown files found at 3 levels down
 - **Exclusions**: All scans exclude `node_modules/` and `.venv/` directories
 - **Processing order**: Start with February 2026 and work backwards to April 2025
-- **File paths**: All paths are relative to `/Users/kooshapari/`
+- **File paths**: All paths are relative to `/Users/<REDACTED>/`
 
 ## Rescanning
 

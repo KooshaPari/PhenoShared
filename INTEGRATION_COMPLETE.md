@@ -104,7 +104,7 @@ pytest thegent/tests/test_document_queue.py -v
 
 ```bash
 # Scan for files
-thegent doc-queue scan --location kush:/Users/kooshapari/kush:true
+thegent doc-queue scan --location kush:/Users/<REDACTED>/kush:true
 
 # List months
 thegent doc-queue list

@@ -5,7 +5,7 @@ import { sitePath } from "../../lib/site";
 // Tier-3 microfrontend: /docs/* — renders source repo's docs/ tree.
 // Spec: phenotype-infra/docs/governance/path-microfrontends-tier3.md
 
-const REPO = "KooshaPari/thegent";
+const REPO = "<REDACTED>/thegent";
 const PROJECT_NAME = "theGent";
 const REPO_SLUG = "thegent";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
@@ -69,7 +69,7 @@ async function ghHtml(p: string): Promise<string | null> {
 }
 
 export async function getStaticPaths() {
-  const REPO = "KooshaPari/thegent";
+  const REPO = "<REDACTED>/thegent";
   // Recursively walk docs/ via the GitHub Trees API.
   async function walk(): Promise<string[]> {
     try {

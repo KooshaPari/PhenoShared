@@ -2,7 +2,7 @@
 
 ## Scope
 
-Continued wave-8 safe modular extraction for assigned items in `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`:
+Continued wave-8 safe modular extraction for assigned items in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`:
 
 - WL-121: expanded machine-readable boundary output with scan summary metadata.
 - WL-123: added line-oriented migration output for automation.

@@ -953,7 +953,7 @@ except CacheError as e:
 - `src/thegent/cli.py` - Pre-warm command implementation
 - `src/thegent/cli_impl.py` - TTLCache usage
 - `src/thegent/tools/cache.py` - ResourceCache implementation
-- `/Users/kooshapari/.local/bin/ultra-shim.go` - Go shim caching
+- `/Users/<REDACTED>/.local/bin/ultra-shim.go` - Go shim caching
 - `docs/research/PYTHON_FRONTMATTER_NATIVE_BACKMATTER_AUDIT_PLAN.md` - Native backmatter research
 
 ---

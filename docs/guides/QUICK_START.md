@@ -12,13 +12,13 @@
 **macOS / Linux:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/bootstrap.sh | sh -s -- install
+curl -fsSL https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/bootstrap.sh | sh -s -- install
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
-irm https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/install.ps1 | iex
 ```
 
 ### Manual (pip / uv)

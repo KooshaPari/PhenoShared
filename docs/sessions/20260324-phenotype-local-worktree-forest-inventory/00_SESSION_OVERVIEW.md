@@ -6,7 +6,7 @@ Inventory the local Phenotype worktree forest, not just standalone git roots, an
 
 ## Scope
 
-- Local directories under `/Users/kooshapari/CodeProjects/Phenotype/repos`
+- Local directories under `/Users/<REDACTED>/CodeProjects/Phenotype/repos`
 - Standalone git roots
 - Worktree-forest roots: `.worktrees`, `*-wtrees`, `*-wtress`, and `PROJECT-wtrees`
 

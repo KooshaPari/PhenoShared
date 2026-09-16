@@ -1,7 +1,7 @@
 # WL-138 Blocker Closeout 2
 
 Date: 2026-02-21
-Repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`
+Repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`
 Scope: execution-level gate closeout for WL-138 progress artifact pipeline.
 
 ## What changed

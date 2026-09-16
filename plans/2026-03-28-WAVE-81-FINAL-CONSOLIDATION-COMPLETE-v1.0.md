@@ -79,7 +79,7 @@ Only one local branch: main
 
 ### Worktree State
 ```
-/Users/kooshapari/CodeProjects/Phenotype/repos  [main]
+/Users/<REDACTED>/CodeProjects/Phenotype/repos  [main]
 1 worktree (main repo only)
 ```
 

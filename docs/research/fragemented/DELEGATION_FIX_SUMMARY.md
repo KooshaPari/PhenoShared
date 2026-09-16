@@ -66,7 +66,7 @@ Generate writeups manually or wait for code fix, then proceed with delegation.
 Once code is fixed, run:
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 ./scripts/generate_writeups.sh
 # Wait for writeups
 sleep 60

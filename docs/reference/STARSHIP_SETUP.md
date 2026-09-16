@@ -1,6 +1,6 @@
 # Starship Prompt — Long-Term Fix for Scan Timeout
 
-**Problem:** `[WARN] - (starship::utils): Executing command "/Users/kooshapari/.local/bin/git" timed out` — Starship calls git frequently (status, branch info), and the git shim was resolving the real git binary on every call, causing 8+ minute delays.
+**Problem:** `[WARN] - (starship::utils): Executing command "/Users/<REDACTED>/.local/bin/git" timed out` — Starship calls git frequently (status, branch info), and the git shim was resolving the real git binary on every call, causing 8+ minute delays.
 
 **Solution:**
 

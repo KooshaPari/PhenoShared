@@ -48,7 +48,7 @@ def test_dead_letter_replay_fixture_roundtrip(
             "--source",
             "github",
             "--board",
-            "kooshapari:1",
+            "<REDACTED>:1",
             "--limit",
             "10",
         ],

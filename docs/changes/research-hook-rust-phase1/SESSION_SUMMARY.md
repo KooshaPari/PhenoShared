@@ -383,8 +383,8 @@ crates/thegent-hooks/
 
 **Memories** (persist across sessions):
 
-- `.claude/projects/-Users-kooshapari-temp-PRODVERCEL-485-kush-thegent/memory/PHASE_1_IMPLEMENTATION_STATUS.md`
-- `.claude/projects/-Users-kooshapari-temp-PRODVERCEL-485-kush-thegent/memory/PHASE_1_BINARY_HANDOFF.md`
+- `.claude/projects/-Users-<REDACTED>-temp-PRODVERCEL-485-kush-thegent/memory/PHASE_1_IMPLEMENTATION_STATUS.md`
+- `.claude/projects/-Users-<REDACTED>-temp-PRODVERCEL-485-kush-thegent/memory/PHASE_1_BINARY_HANDOFF.md`
 
 ---
 

@@ -14,7 +14,7 @@ This indicates that something is evaluating directory contents as commands, like
 
 ## Root Cause
 
-1. **CLIProxyAPI config missing**: CLIProxyAPI is trying to load `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/config.yaml` which doesn't exist
+1. **CLIProxyAPI config missing**: CLIProxyAPI is trying to load `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/config.yaml` which doesn't exist
 2. **Shell wrapper corruption**: A wrapper script or hook is incorrectly evaluating directory contents
 
 ## Immediate Fix (Do This First)

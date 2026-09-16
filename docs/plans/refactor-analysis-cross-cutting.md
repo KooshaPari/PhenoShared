@@ -320,7 +320,7 @@ class ExternalServices(BaseSettings):
 | Context window defaults | cliproxy_models_transform.py (128000) | Unknown | Extract to model registry |
 | Retry max attempts | Likely per-tenacity call | Unknown | Config-driven |
 
-**Fix:** Create `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/constants.py` with all shared constants.
+**Fix:** Create `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/constants.py` with all shared constants.
 
 ---
 

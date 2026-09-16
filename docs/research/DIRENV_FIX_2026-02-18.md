@@ -11,7 +11,7 @@ When running `exec zsh` in the `kush` directory, direnv was encountering multipl
 
 ## Root Causes
 
-1. **Untracked flake.nix**: The `flake.nix` file in `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent` existed but wasn't tracked by git. Nix requires files to be tracked by git to use them in flakes.
+1. **Untracked flake.nix**: The `flake.nix` file in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent` existed but wasn't tracked by git. Nix requires files to be tracked by git to use them in flakes.
 
 2. **Nested function calls**: The `.envrc` file was using `cd "$local_flake" && use flake && cd -` pattern, which caused nested function calls in the direnv hook context, hitting the FUNCNEST limit.
 
@@ -22,7 +22,7 @@ When running `exec zsh` in the `kush` directory, direnv was encountering multipl
 ### 1. Added flake.nix to Git
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 rm -f .git/index.lock  # Remove stale lock file
 git add flake.nix      # Add flake.nix to git
 ```
@@ -74,13 +74,13 @@ fi
 
 ## Files Modified
 
-1. **`/Users/kooshapari/temp-PRODVERCEL/485/kush/.envrc`**
+1. **`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/.envrc`**
    - Changed `cd` pattern to use subshell
    - Added non-interactive shell check
    - Added explicit FUNCNEST export
    - Improved error handling
 
-2. **`/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/flake.nix`**
+2. **`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/flake.nix`**
    - Added to git (now tracked)
 
 ## Verification
@@ -97,7 +97,7 @@ After the fix:
 To test the fix:
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 exec zsh  # Should now work without FUNCNEST errors
 ```
 

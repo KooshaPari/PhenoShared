@@ -67,7 +67,7 @@ def test_autopilot_doctor_reports_missing_required_mappings(monkeypatch: pytest.
         bootstrap_mapping_cache_path=mapping_cache,
         bootstrap_connector="github",
         github_enabled=True,
-        github_owner="kooshapari",
+        github_owner="<REDACTED>",
         github_project_number=1,
     )
     monkeypatch.setenv("GITHUB_TOKEN", "ghp_test")
@@ -129,7 +129,7 @@ def test_single_writer_lock_blocking_marks_cycle_failed(tmp_path: Path) -> None:
     config = WorkstreamAutosyncConfig(
         enabled=True,
         github_enabled=True,
-        github_owner="kooshapari",
+        github_owner="<REDACTED>",
         github_project_number=1,
         work_stream_path=work_stream_path,
         writer_lock_enabled=True,
@@ -158,7 +158,7 @@ def test_rate_limit_failures_trigger_bounded_backoff_retries(monkeypatch: pytest
     config = WorkstreamAutosyncConfig(
         enabled=True,
         github_enabled=True,
-        github_owner="kooshapari",
+        github_owner="<REDACTED>",
         github_project_number=1,
         rate_limit_max_retries=2,
         rate_limit_initial_wait=0.01,

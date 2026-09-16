@@ -355,10 +355,10 @@ Track 1 is **DONE** when:
 
 ## References
 
-- **Pareto Frontier Algorithm:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/pareto_router.py`
-- **Task Router:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/task_router.py`
-- **ACP Client:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/adapters/acp_client.py`
-- **OAuth Lifecycle:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/integrations/` (search `oauth*`)
-- **Quota Tracking:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/integrations/connector_quota.py`
-- **CLIProxy Registry:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/`
-- **Terminal Bench 2.0:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/reference/MODEL_ROUTING_TERMINAL_BENCH_2_0_QUICK_REF.md`
+- **Pareto Frontier Algorithm:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/pareto_router.py`
+- **Task Router:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/routing/task_router.py`
+- **ACP Client:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/adapters/acp_client.py`
+- **OAuth Lifecycle:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/integrations/` (search `oauth*`)
+- **Quota Tracking:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/integrations/connector_quota.py`
+- **CLIProxy Registry:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/`
+- **Terminal Bench 2.0:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/reference/MODEL_ROUTING_TERMINAL_BENCH_2_0_QUICK_REF.md`

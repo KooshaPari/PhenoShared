@@ -670,8 +670,8 @@ Treat these files as **authoritative cross-repo governance** (same priority as p
 |----------|------|------|
 | 1 | `~/.claude/AGENTS.md` (this file) | Global agent behavior, QA hooks, delegation |
 | 2 | `~/.claude/CLAUDE.md` | Short index + pointers to CodeProjects / AgilePlus |
-| 3 | `/Users/kooshapari/CodeProjects/CLAUDE.md` | CodeProjects root: worktrees, reuse protocols, **billing**, git alignment |
-| 4 | `/Users/kooshapari/CodeProjects/AGENTS.md` | CodeProjects root: safety, canonical vs worktree usage |
+| 3 | `/Users/<REDACTED>/CodeProjects/CLAUDE.md` | CodeProjects root: worktrees, reuse protocols, **billing**, git alignment |
+| 4 | `/Users/<REDACTED>/CodeProjects/AGENTS.md` | CodeProjects root: safety, canonical vs worktree usage |
 
 **Other agent runtimes** (Cursor Composer, Codex factory/droid wrappers, thegent/forge-style orchestration) must load the same hierarchy: project docs first, then CodeProjects root, then this file.
 
@@ -682,4 +682,4 @@ Treat these files as **authoritative cross-repo governance** (same priority as p
 - **Align local `main` to `origin/main` without hard reset:** `git fetch origin && git pull --rebase origin main` (resolve conflicts; `git rebase --skip` if a commit is empty duplicate of remote).
 - **Clean read-only tracking:** `git fetch origin && git checkout -B main-tracking origin/main` (use `main-tracking` for verification when local `main` is messy).
 - **Undo only the last merge:** `git reset --merge HEAD~1` (when the last operation was an accidental merge), not a blanket discard of all local work.
-- **GitHub Actions billing:** when CI cannot run due to account limits, do not block delivery on green checks; verify **locally** (build, lint, test); use `gh pr merge --admin` when branch protection allows. Full policy: `/Users/kooshapari/CodeProjects/CLAUDE.md` (GitHub Actions Billing Constraint).
+- **GitHub Actions billing:** when CI cannot run due to account limits, do not block delivery on green checks; verify **locally** (build, lint, test); use `gh pr merge --admin` when branch protection allows. Full policy: `/Users/<REDACTED>/CodeProjects/CLAUDE.md` (GitHub Actions Billing Constraint).

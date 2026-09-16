@@ -34,7 +34,7 @@ The "permission denied" errors indicate shell corruption. Fix with:
 
 ```bash
 # From a CLEAN terminal (not the corrupted one)
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 python3 scripts/fix_shell_corruption.py
 ```
 

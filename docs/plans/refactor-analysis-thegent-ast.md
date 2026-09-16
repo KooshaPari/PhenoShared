@@ -224,7 +224,7 @@ OPPORTUNITY: Create hooks/lib/json-utils.sh for common jq patterns
 
 **`specs.py` line 30:**
 ```python
-@click.option("--base-path", type=str, default="/Users/kooshapari/temp-PRODVERCEL/485/kush")
+@click.option("--base-path", type=str, default="/Users/<REDACTED>/temp-PRODVERCEL/485/kush")
 ```
 
 **ISSUE**: Hardcoded absolute path to user's home directory makes CLI non-portable.

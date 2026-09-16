@@ -345,7 +345,7 @@ docs/
 ### Memory (1 file)
 
 ```
-~/.claude/projects/-Users-kooshapari/memory/
+~/.claude/projects/-Users-<REDACTED>/memory/
 └── SESSION_SUMMARY_2026-02-19.md (updated with all phases)
 ```
 
@@ -927,7 +927,7 @@ docs/
 ### Quick Start (5 minutes)
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 
 # Run tests
 python3 -m unittest scripts.test_agent_identity_system -v
@@ -4173,7 +4173,7 @@ All 117 pre-Phase-6 tests pass without modification.
 
 ### Phase 1: Discovery ✅
 
-- Explored `/Users/kooshapari/temp-PRODVERCEL/485/kush/` directory structure
+- Explored `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/` directory structure
 - Identified 13 CONVERSATION_DUMP files (thegent & sharecli sessions)
 - Found 130+ work items scattered across PLAN.md files
 

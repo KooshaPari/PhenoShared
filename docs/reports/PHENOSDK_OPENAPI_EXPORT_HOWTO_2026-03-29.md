@@ -13,7 +13,7 @@ cd repos/worktrees/phenoSDK/main
 uv sync --extra api
 ```
 
-## Upstream fixes in worktree (push to `KooshaPari/phenoSDK`)
+## Upstream fixes in worktree (push to `<REDACTED>/phenoSDK`)
 
 `app.openapi()` failed until **runtime imports** replaced `TYPE_CHECKING`-only imports for:
 

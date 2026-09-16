@@ -1,7 +1,7 @@
 # Worklog Wave 80 - Lane B5 (2026-02-23)
 
 - Lane: `wave-80-lane-b5`
-- Repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`
+- Repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`
 - Request: complete next unclaimed 10-item B lane slice (`WL-10970..WL-10979`) with tests, docs, and scoped reporting.
 
 ## Scope

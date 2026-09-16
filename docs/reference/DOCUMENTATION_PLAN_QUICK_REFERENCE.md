@@ -1,6 +1,6 @@
 # Documentation Reorganization - Quick Reference
 
-**Plan Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/DOCUMENTATION_REORGANIZATION_PLAN.md`
+**Plan Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/DOCUMENTATION_REORGANIZATION_PLAN.md`
 
 ## 4-Phase Execution Overview
 
@@ -124,7 +124,7 @@ Once all phases are done:
 ## Questions?
 
 Refer to the full plan:
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/DOCUMENTATION_REORGANIZATION_PLAN.md`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/DOCUMENTATION_REORGANIZATION_PLAN.md`
 
 Each worklog item has:
 

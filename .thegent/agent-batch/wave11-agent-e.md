@@ -2,7 +2,7 @@
 
 ## Scope
 
-Delivered one additional modular extraction/compatibility slice per assigned item in `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`:
+Delivered one additional modular extraction/compatibility slice per assigned item in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`:
 
 - WL-121: richer machine-readable summary counts for boundary violations.
 - WL-123: compact summary payload now includes total findings count.

@@ -96,7 +96,7 @@ docs/planning/reports/issue-wave-gh-next20-lane-3.md
 ops/homebrew/README.md
 ops/homebrew/cliproxyapi-plusplus.rb
 ops/launchd/README.md
-ops/launchd/com.kooshapari.cliproxyapi.plist
+ops/launchd/com.<REDACTED>.cliproxyapi.plist
 ops/powershell/README.md
 ops/powershell/install-cliproxy-service.ps1
 ops/powershell/start-cliproxy-service.ps1

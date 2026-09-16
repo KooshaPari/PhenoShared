@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Repo lane: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
-- Source backlog: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/reference/WORK_STREAM_CLIPROXY_ALL.md`
+- Repo lane: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
+- Source backlog: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/reference/WORK_STREAM_CLIPROXY_ALL.md`
 - Batch rule applied: next 10 open items after Lane B slice => work-stream items #11..#20.
 - Lane C batch IDs in this report: `CPB-C1..CPB-C10`.
 
@@ -86,13 +86,13 @@
 
 ## Files Changed (Lane C)
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/auth/iflow/iflow_auth.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/auth/iflow/iflow_auth_test.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/executor/aistudio_executor.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/executor/kilo_executor.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/executor/auth_status_test.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/runtime/executor/aistudio_executor.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/runtime/executor/kilo_executor.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/auth/iflow/iflow_auth.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/auth/iflow/iflow_auth_test.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/executor/aistudio_executor.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/executor/kilo_executor.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/executor/auth_status_test.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/runtime/executor/aistudio_executor.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/runtime/executor/kilo_executor.go`
 
 ## Notes
 

@@ -2092,7 +2092,7 @@ SwarmController (main orchestrator)
 ### 1. Installation
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 pip3 install psutil pyyaml
 ```
 
@@ -2564,7 +2564,7 @@ pip install psutil pyyaml
 Or install via project requirements:
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 pip install -r requirements.txt
 ```
 
@@ -2573,7 +2573,7 @@ pip install -r requirements.txt
 Start the controller in monitor mode with auto-healing enabled:
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 python scripts/swarm_controller.py --monitor --auto-heal --config config/swarm_controller_config.yaml
 ```
 

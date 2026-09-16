@@ -842,17 +842,17 @@ Significantly reduced through pheno-sdk abstractions
 
 ### FR-162: New Implementation:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp/`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp/`
 
 
 ### FR-163: Old Implementation:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/`
 
 
 ### FR-164: Pheno-SDK:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/pheno-sdk/`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/pheno-sdk/`
 
 
 ### FR-165: Code Metrics
@@ -8013,17 +8013,17 @@ Significantly reduced through pheno-sdk abstractions
 
 ### 🟡 New Implementation:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp/`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp/`
 
 
 ### 🟡 Old Implementation:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/`
 
 
 ### 🟡 Pheno-SDK:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/pheno-sdk/`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/pheno-sdk/`
 
 
 ### 🟡 Code Metrics

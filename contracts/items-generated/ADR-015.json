@@ -1,7 +1,7 @@
 {
   "id": "ADR-015",
   "title": "Immutable Audit Ledger",
-  "source": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/ADR.md",
+  "source": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/ADR.md",
   "status": "accepted",
   "context": "Agent actions must be tamper-evident for governance compliance and forensic replay. Plain JSONL files are mutable and undetectably alterable.",
   "decision": "All audit records are stored in append-only JSONL files with SHA-256 hash chaining. Each entry contains prev_hash and hash, forming a cryptographically linked chain. EvidenceLedger is the canonical implementation.",

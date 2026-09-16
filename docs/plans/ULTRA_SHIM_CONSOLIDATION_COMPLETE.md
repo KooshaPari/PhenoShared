@@ -123,7 +123,7 @@ func resolveRealSafe(name, self string) string {
 ### Compile
 
 ```bash
-cd /Users/kooshapari/.local/bin/
+cd /Users/<REDACTED>/.local/bin/
 go build -o ultra-shim ultra-shim.go
 ```
 

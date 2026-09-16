@@ -138,7 +138,7 @@
 ### PI-016: Multi-Device Cluster Operationalization
 
 - **Source**: Cursor sessions, docs-scraper (compute offload research)
-- **Description**: Operationalize existing Tailscale/Syncthing infrastructure code. Set up M1 Mac <-> RTX 3090 desktop connection. Test agent dispatch to remote device. Resolve conflict strategy (LWW vs vector clocks). Configure Cloudflare tunnel for kooshapari.com domain mapping.
+- **Description**: Operationalize existing Tailscale/Syncthing infrastructure code. Set up M1 Mac <-> RTX 3090 desktop connection. Test agent dispatch to remote device. Resolve conflict strategy (LWW vs vector clocks). Configure Cloudflare tunnel for <REDACTED>.com domain mapping.
 - **Depends on**: PI-005 (load management must work before distributing load)
 - **Effort**: L
 - **Research needed**: Y

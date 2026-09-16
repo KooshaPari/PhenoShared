@@ -4,8 +4,8 @@
 **Repo:** thegent
 **Branch:** `chore/l1-vibecoding-guard-2026-06-11`
 **HEAD:** `5cd9fb58e` docs(thegent): add AGENTS.md with do-not-touch zones for 78 dirty files
-**Tool:** pheno-vibecoding-guard 0.1.0 (installed via `pip install /Users/kooshapari/CodeProjects/Phenotype/repos/pheno-vibecoding-guard`)
-**Scan invocation (intent):** `pheno-vibecoding-guard scan /Users/kooshapari/CodeProjects/Phenotype/repos/thegent --use-default`
+**Tool:** pheno-vibecoding-guard 0.1.0 (installed via `pip install /Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-vibecoding-guard`)
+**Scan invocation (intent):** `pheno-vibecoding-guard scan /Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent --use-default`
 **Scope:** clean tracked tree. The 78 dirty files in the working tree are scope-fenced per `L1_TRIAGE_2026_06_11.md` and are NOT part of this baseline (they are an in-flight security refactor owned by another agent).
 
 ## Result
@@ -36,14 +36,14 @@ expected to call:
 
 ```python
 from pheno_vibecoding_guard import scan_repo
-result = scan_repo("/Users/kooshapari/CodeProjects/Phenotype/repos/thegent")
+result = scan_repo("/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent")
 # result.clean == True, result.violations == []
 ```
 
 ## Captured scan output
 
 ```text
-$ pheno-vibecoding-guard scan /Users/kooshapari/CodeProjects/Phenotype/repos/thegent --use-default
+$ pheno-vibecoding-guard scan /Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent --use-default
 # (would print, once upstream is fixed)
 [ok       ] agents_md_drift:        all staged files have WORKLOG.md rows
 [ok       ] worklog_needs_task_id:  task ID present

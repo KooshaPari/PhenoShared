@@ -17,7 +17,7 @@ This consolidation initiative brings together scattered governance templates, pr
 
 ### 1. CLAUDE.md Base Template ✅
 
-**Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/platforms/thegent/dotfiles/governance/`
+**Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/platforms/thegent/dotfiles/governance/`
 
 **Files**:
 
@@ -53,7 +53,7 @@ cp dotfiles/governance/CLAUDE.base.md my-project/CLAUDE.md
 
 ### 2. Pre-commit Hook Configuration ✅
 
-**Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/platforms/thegent/dotfiles/hooks/`
+**Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/platforms/thegent/dotfiles/hooks/`
 
 **Files**:
 
@@ -90,7 +90,7 @@ pre-commit install
 
 ### 3. Quality Gate Scripts ✅
 
-**Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/platforms/thegent/templates/quality/`
+**Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/platforms/thegent/templates/quality/`
 
 **Files**:
 
@@ -135,7 +135,7 @@ task quality                         # Via Taskfile
 
 ### 4. Linter Configuration Templates ✅
 
-**Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/platforms/thegent/templates/linters/`
+**Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/platforms/thegent/templates/linters/`
 
 **Files**:
 
@@ -176,7 +176,7 @@ ruff check .
 
 ### 5. Comprehensive Audit Report ✅
 
-**Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/platforms/thegent/`
+**Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/platforms/thegent/`
 
 **File**:
 
@@ -363,7 +363,7 @@ ruff check .
 ### Consolidated Templates (thegent)
 
 ```
-/Users/kooshapari/CodeProjects/Phenotype/repos/platforms/thegent/
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/platforms/thegent/
 ├── dotfiles/governance/
 │   ├── CLAUDE.base.md           (500 lines)
 │   └── README.md                (450 lines)

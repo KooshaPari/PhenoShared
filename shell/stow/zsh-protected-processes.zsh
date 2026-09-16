@@ -65,11 +65,11 @@ THEGENT_PROTECTED_PPIDS=(
 # === PROTECTED CWD PATTERNS ===
 # If a process is running in one of these dirs, it's considered agent infrastructure
 THEGENT_PROTECTED_CWD_PATTERNS=(
-  '/Users/kooshapari/CodeProjects/*'
-  '/Users/kooshapari/.forge/*'
-  '/Users/kooshapari/.claude/*'
-  '/Users/kooshapari/.codex/*'
-  '/Users/kooshapari/.local/share/forge/*'
+  '/Users/<REDACTED>/CodeProjects/*'
+  '/Users/<REDACTED>/.forge/*'
+  '/Users/<REDACTED>/.claude/*'
+  '/Users/<REDACTED>/.codex/*'
+  '/Users/<REDACTED>/.local/share/forge/*'
   '/tmp/forge-*'
   '/private/tmp/forge-*'
 )

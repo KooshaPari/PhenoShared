@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-MANIFEST="/Users/kooshapari/CodeProjects/Phenotype/repos/thegent/docs/reports/reusable-tooling-audit/phase2_expand_tooling_split.json"
-REPO_ROOT="/Users/kooshapari/CodeProjects/Phenotype/repos"
+MANIFEST="/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent/docs/reports/reusable-tooling-audit/phase2_expand_tooling_split.json"
+REPO_ROOT="/Users/<REDACTED>/CodeProjects/Phenotype/repos"
 APPLY=${APPLY:-1}
 DRY=${DRY:-}
 

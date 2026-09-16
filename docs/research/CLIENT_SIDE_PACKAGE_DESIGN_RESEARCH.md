@@ -385,7 +385,7 @@ exe = EXE(
 Source: thegent
 Section: python
 Priority: optional
-Maintainer: Koosha Paridehpour <kooshapari@gmail.com>
+Maintainer: Koosha Paridehpour <<REDACTED>@gmail.com>
 Build-Depends: debhelper (>= 13), python3-all, python3-setuptools, rustc, cargo
 Standards-Version: 4.5.1
 

@@ -3,7 +3,7 @@
 
 ## Summary
 
-This report is a dense technical synthesis of the OpenAI Codex ecosystem as it stands in February 2026, based on direct source analysis of the upstream `codex-upstream` repository at `/Users/kooshapari/temp-PRODVERCEL/485/API/codex-upstream/`, supplemented by live web research. It covers the full API surface, programmatic SDK, multi-modal inputs, app-server protocol, MCP server mode, IDE integration, and recommended overhaul approach for the thegent Codex harness.
+This report is a dense technical synthesis of the OpenAI Codex ecosystem as it stands in February 2026, based on direct source analysis of the upstream `codex-upstream` repository at `/Users/<REDACTED>/temp-PRODVERCEL/485/API/codex-upstream/`, supplemented by live web research. It covers the full API surface, programmatic SDK, multi-modal inputs, app-server protocol, MCP server mode, IDE integration, and recommended overhaul approach for the thegent Codex harness.
 
 ---
 
@@ -913,7 +913,7 @@ The Responses API is required; the proxy must translate Chat Completions to Resp
 
 ## Sources
 
-- Direct source: `/Users/kooshapari/temp-PRODVERCEL/485/API/codex-upstream/` (OpenAI Codex upstream repository)
+- Direct source: `/Users/<REDACTED>/temp-PRODVERCEL/485/API/codex-upstream/` (OpenAI Codex upstream repository)
 - [Codex SDK documentation](https://developers.openai.com/codex/sdk/)
 - [Codex CLI reference](https://developers.openai.com/codex/cli/reference/)
 - [Codex IDE extension](https://developers.openai.com/codex/ide/)

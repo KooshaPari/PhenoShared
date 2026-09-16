@@ -34,7 +34,7 @@ Mac (client)                         Windows PC (compute)
 hosts:
   windows-pc:
     host: 192.168.1.100  # or hostname via Tailscale
-    user: kooshapari
+    user: <REDACTED>
     platform: windows
     path_mapping:
       mac: "~/kush"

@@ -22,7 +22,7 @@
       "mcp__software-planning-mcp__save_plan",
       "Bash(grep -E \"\\.py$\")",
       "Bash(find:*)",
-      "Bash(git -C /Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old log --since=\"2024-10-01\" --name-only --pretty=format:)",
+      "Bash(git -C /Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old log --since=\"2024-10-01\" --name-only --pretty=format:)",
       "Bash(grep:*)",
       "Bash(thegent-git-checkout:*)",
       "Bash(mkdir:*)",
@@ -61,13 +61,13 @@
       "Bash(tree:*)",
       "Bash(while read dir)",
       "Bash(done)",
-      "Bash(for dir in /Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server/src/application/tools/*/)",
+      "Bash(for dir in /Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server/src/application/tools/*/)",
       "Bash(ls:*)",
       "Bash(test:*)",
       "Bash(for dir in agents ai code_analysis communication core deployment lsp methodology misc pm qa security universal workflows)",
       "Bash(xargs:*)",
       "Bash(cat:*)",
-      "Bash(for file in /Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server/src/application/tools/pm/*.py)",
+      "Bash(for file in /Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server/src/application/tools/pm/*.py)",
       "WebFetch(domain:console.groq.com)",
       "WebFetch(domain:microsoft.github.io)",
       "Bash(ty check atoms-mcp-prod)",
@@ -75,12 +75,12 @@
       "WebFetch(domain:en.wikipedia.org)",
       "mcp__fetch__fetch",
       "WebFetch(domain:plantuml.com)",
-      "Bash(git -C /Users/kooshapari/temp-PRODVERCEL/485/kush/atoms-mcp-prod status)",
+      "Bash(git -C /Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms-mcp-prod status)",
       "Bash(git config --file .gitmodules --name-only --get-regexp path)",
       "Bash(git submodule status)",
-      "Bash(python3 -m py_compile /Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/core/*.py /Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/shared/*.py /Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/interfaces/*.py)",
+      "Bash(python3 -m py_compile /Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/core/*.py /Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/shared/*.py /Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/interfaces/*.py)",
       "Bash(python3 -c \"\nfrom crun.core import (\n    AppState, StateManager, Observable,\n    ProjectStatus, CheckType,\n    CodeQualityOrchestrator,\n    InterfaceFactory, InterfaceMode,\n    NavigationController, NavigationTarget, NavigationState\n)\nfrom crun.shared import AppSignals\nfrom crun.interfaces.base import IInterface, IPresenter, IViewAdapter\n\nprint(''✅ All imports successful'')\nprint(f''✅ AppState fields: {len(AppState.__dataclass_fields__)}'')\nprint(f''✅ ProjectStatus values: {len(ProjectStatus)}'')\nprint(f''✅ CheckType values: {len(CheckType)}'')\nprint(f''✅ InterfaceMode values: {len(InterfaceMode)}'')\nprint(f''✅ NavigationState values: {len(NavigationState)}'')\nprint(f''✅ NavigationTarget values: {len(NavigationTarget)}'')\nprint(f''✅ AppSignals defined'')\nprint(f''✅ Interface contracts available'')\n\")",
-      "Bash(python3 -m py_compile /Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/gui/interface.py /Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tui/interface.py /Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/cli/interface.py)",
+      "Bash(python3 -m py_compile /Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/gui/interface.py /Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tui/interface.py /Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/cli/interface.py)",
       "Bash(python3 -m mypy . --ignore-missing-imports --no-error-summary)",
       "Bash(python3 -m mypy src/pheno --ignore-missing-imports --no-error-summary)",
       "Bash(thegent list-models)",
@@ -323,15 +323,15 @@
   "effortLevel": "low",
   "policyRuntime": {
     "managedBy": "agentops-policy-federation",
-    "manifest": "/Users/kooshapari/CodeProjects/Phenotype/repos/agentops-policy-federation/scripts/runtime/claude_runtime_manifest.json",
+    "manifest": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/agentops-policy-federation/scripts/runtime/claude_runtime_manifest.json",
     "hooks": {
       "pretool": "\"$HOME/.claude/bin/claude_pretool_guard.sh\""
     },
     "wrappers": {
-      "exec": "/Users/kooshapari/.claude/bin/claude_exec_guard.sh",
-      "write_check": "/Users/kooshapari/.claude/bin/claude_write_guard.sh",
-      "network_check": "/Users/kooshapari/.claude/bin/claude_network_guard.sh",
-      "pretool_hook": "/Users/kooshapari/.claude/bin/claude_pretool_guard.sh"
+      "exec": "/Users/<REDACTED>/.claude/bin/claude_exec_guard.sh",
+      "write_check": "/Users/<REDACTED>/.claude/bin/claude_write_guard.sh",
+      "network_check": "/Users/<REDACTED>/.claude/bin/claude_network_guard.sh",
+      "pretool_hook": "/Users/<REDACTED>/.claude/bin/claude_pretool_guard.sh"
     }
   }
 }

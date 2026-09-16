@@ -290,7 +290,7 @@ docs/
 ### Memory (1 file)
 
 ```
-~/.claude/projects/-Users-kooshapari/memory/
+~/.claude/projects/-Users-<REDACTED>/memory/
 └── SESSION_SUMMARY_2026-02-19.md (updated with all phases)
 ```
 

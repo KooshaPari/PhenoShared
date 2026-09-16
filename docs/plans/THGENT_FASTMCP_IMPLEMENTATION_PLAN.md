@@ -578,7 +578,7 @@ thegent ps --all
 
 # Filter by owner
 thegent ps --owner=fastmcp-p3b
-thegent ps --owner=kooshapari:thegent
+thegent ps --owner=<REDACTED>:thegent
 
 # Check status of specific session
 thegent status <session_id>
@@ -596,9 +596,9 @@ thegent logs <session_id> --follow
 
 | Phase | Session ID | Owner | Status | Notes |
 |-------|------------|-------|--------|-------|
-| 3A | 20260214T140659Z-copilot-p89542-7b1b2010 | kooshapari:thegent | exited | thegent_run async + progress + TaskConfig |
-| 3C | 20260214T140659Z-copilot-p89604-992ab1bb | kooshapari:thegent | exited | ToolResult for bg, status, wait, stop |
-| 3D | 20260214T140700Z-copilot-p89726-e962c049 | kooshapari:thegent | exited | ResourcesAsTools, PromptsAsTools |
+| 3A | 20260214T140659Z-copilot-p89542-7b1b2010 | <REDACTED>:thegent | exited | thegent_run async + progress + TaskConfig |
+| 3C | 20260214T140659Z-copilot-p89604-992ab1bb | <REDACTED>:thegent | exited | ToolResult for bg, status, wait, stop |
+| 3D | 20260214T140700Z-copilot-p89726-e962c049 | <REDACTED>:thegent | exited | ResourcesAsTools, PromptsAsTools |
 | 3B | 20260214T141123Z-cursor-p91109-12d376df | fastmcp-p3b | exited | Elicitation |
 | 4A | 20260214T141123Z-cursor-p91320-2b55bb6a | fastmcp-p4a | exited | EventStore + SSE polling |
 | 4C | 20260214T141124Z-cursor-p91512-73ddddc9 | fastmcp-p4c | exited | Lifespan |

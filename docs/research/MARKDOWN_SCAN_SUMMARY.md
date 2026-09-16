@@ -8,12 +8,12 @@
 Scanned all `.md` files in:
 
 - `kush/` (recursive, excluding node_modules)
-- `kooshapari/` (1 level down only)
+- `<REDACTED>/` (1 level down only)
 - `temp-PRODVERCEL/` (recursive, excluding node_modules and .venv)
 
 ## Summary by Month
 
-| Month       | Total Files | kush  | kooshapari | temp-PRODVERCEL |
+| Month       | Total Files | kush  | <REDACTED> | temp-PRODVERCEL |
 | ----------- | ----------- | ----- | ---------- | --------------- |
 | **2026-02** | 3,571       | 5     | 0          | 3,566           |
 | **2026-01** | 7,174       | 0     | 0          | 7,174           |
@@ -131,7 +131,7 @@ All files in `temp-PRODVERCEL/`:
 
 ## Notes
 
-- **kooshapari directory**: No markdown files found at 1 level down
+- **<REDACTED> directory**: No markdown files found at 1 level down
 - **Exclusions**: All scans exclude `node_modules/` and `.venv/` directories
 - **Full report**: See `MARKDOWN_SCAN_REPORT_2026-02-18.txt` for complete file listings
 

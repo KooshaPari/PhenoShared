@@ -3,7 +3,7 @@
 ## Scope
 
 - Lane: `wave-80-lane-c`
-- Repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`
+- Repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`
 - Request: implement next unclaimed 10 WL items with tests/docs and commit.
 
 ## Deterministic Open-Item Selection

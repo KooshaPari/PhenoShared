@@ -23,7 +23,7 @@ Think of it as a dispatcher, referee, and audit logger for AI-assisted developme
 
 ```bash
 # Recommended (macOS / Linux)
-curl -fsSL https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/bootstrap.sh | sh -s -- install
+curl -fsSL https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/bootstrap.sh | sh -s -- install
 
 # Or via uv (fastest package install)
 uv tool install thegent

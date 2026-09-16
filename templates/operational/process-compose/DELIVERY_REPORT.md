@@ -459,7 +459,7 @@ process-compose -f process-compose.yaml up
 ## Files Delivered
 
 ```
-/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/templates/operational/process-compose/
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/templates/operational/process-compose/
 ├── process-compose.base.yaml        (319 lines, 9.1 KB)
 ├── process-compose.mcp.yml          (191 lines, 6.0 KB)
 ├── process-compose.backend.yml      (262 lines, 7.3 KB)

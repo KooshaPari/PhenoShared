@@ -2,7 +2,7 @@
 
 **Script:** `docs/reports/data/gh_archive_proposed_archive_github.sh`  
 **Log:** `docs/reports/data/gh_archive_run_2026-03-29.log`  
-**Org:** `KooshaPari`
+**Org:** `<REDACTED>`
 
 ## Repos archived (23)
 

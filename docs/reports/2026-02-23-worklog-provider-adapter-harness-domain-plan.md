@@ -410,8 +410,8 @@ Mitigation: mandatory JSON summary and CI replay tests.
 Execution mode used:
 
 - dedicated worktrees:
-  - `thegent`: `/Users/kooshapari/temp-PRODVERCEL/485/kush/wt/thegent-provider-plane` (`codex/provider-plane-wave1`)
-  - `cliproxyapi-plusplus`: `/Users/kooshapari/temp-PRODVERCEL/485/kush/wt/cliproxyctl-plane` (`codex/cliproxyctl-wave1`)
+  - `thegent`: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/wt/thegent-provider-plane` (`codex/provider-plane-wave1`)
+  - `cliproxyapi-plusplus`: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/wt/cliproxyctl-plane` (`codex/cliproxyctl-wave1`)
 - child worker agents used for parallel implementation lanes (Go lane + Python lane).
 
 Implemented in `cliproxyapi-plusplus`:

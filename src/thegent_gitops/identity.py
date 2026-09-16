@@ -29,7 +29,7 @@ _HUMAN_TOKENS = {
     "human-agent",
     "human-runner",
     "koosh",
-    "kooshapari",
+    "<REDACTED>",
     "operator",
     "self",
     "user",

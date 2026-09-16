@@ -3,7 +3,7 @@
 ## Scope
 
 - Lane: `wave-80-lane-n`
-- Worktree: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
+- Worktree: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
 - Implemented slice: `CPB-0591..CPB-0600` (next 10 open items)
 
 ## Delivery Summary

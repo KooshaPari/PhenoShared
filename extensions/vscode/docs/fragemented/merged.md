@@ -1,6 +1,6 @@
 # Merged Fragmented Markdown
 
-## Source: /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/extensions/vscode/docs
+## Source: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/extensions/vscode/docs
 ## Source: protocol-contract.md
 
 # thegent VS Code Extension — Protocol Contract (WL-117)

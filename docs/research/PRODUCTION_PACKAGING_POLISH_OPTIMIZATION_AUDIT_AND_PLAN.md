@@ -207,7 +207,7 @@ description = "Agentic orchestration & governance platform"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
-authors = [{ name = "Koosha Paridehpour", email = "kooshapari@gmail.com" }]
+authors = [{ name = "Koosha Paridehpour", email = "<REDACTED>@gmail.com" }]
 keywords = ["ai", "agent", "mcp", "orchestration", "automation", "cli"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -587,7 +587,7 @@ Filename: "{app}\thegent.exe"; Parameters: "install --target all"; StatusMsg: "I
 Source: thegent
 Section: devel
 Priority: optional
-Maintainer: Koosha Paridehpour <kooshapari@gmail.com>
+Maintainer: Koosha Paridehpour <<REDACTED>@gmail.com>
 Build-Depends: debhelper (>= 11), python3-all, python3-setuptools, rustc, cargo
 Standards-Version: 4.1.3
 Homepage: https://github.com/router-for-me/thegent
@@ -645,7 +645,7 @@ python3 setup.py install --skip-build --root %{buildroot}
 %{_datadir}/thegent/templates
 
 %changelog
-* Mon Feb 17 2026 Koosha Paridehpour <kooshapari@gmail.com> - 0.1.0-1
+* Mon Feb 17 2026 Koosha Paridehpour <<REDACTED>@gmail.com> - 0.1.0-1
 - Initial release
 ```
 
@@ -9281,7 +9281,7 @@ description = "Agentic orchestration & governance platform"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
-authors = [{ name = "Koosha Paridehpour", email = "kooshapari@gmail.com" }]
+authors = [{ name = "Koosha Paridehpour", email = "<REDACTED>@gmail.com" }]
 keywords = ["ai", "agent", "mcp", "orchestration", "automation", "cli"]
 classifiers = [
     "Development Status :: 4 - Beta",

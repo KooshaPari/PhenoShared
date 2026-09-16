@@ -19,7 +19,7 @@
 DEPRECATED: This module is now a thin re-export shim. New code should use
 the decomposed modules listed in the migration note above.
 
-cliproxyapi++ (kooshapari fork) may not implement /v1/responses. This adapter:
+cliproxyapi++ (<REDACTED> fork) may not implement /v1/responses. This adapter:
 - Proxies all /v1/* to the backend
 - For POST /v1/responses: tries backend first; on 404, translates to /v1/chat/completions
 - For WebSocket /v1/responses: bridges WS to HTTP streaming (SSE)

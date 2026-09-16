@@ -481,14 +481,14 @@ For each merge target in Sections B-G:
 
 ```bash
 # Create docs structure
-mkdir -p /Users/kooshapari/temp-PRODVERCEL/485/kush/docs/{guides,api,architecture,deployment,development,concepts,troubleshooting,projects,references,archives}
-mkdir -p /Users/kooshapari/temp-PRODVERCEL/485/kush/docs/deployment/runbooks
-mkdir -p /Users/kooshapari/temp-PRODVERCEL/485/kush/.archived/conversation-dumps/{2026-02-ROOT-CLEANUP,2026-02-ATOMS-TECH-CLEANUP,2026-02-HIGH-VOLUME-PROJECTS,2026-02-OTHER-PROJECTS}
+mkdir -p /Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/{guides,api,architecture,deployment,development,concepts,troubleshooting,projects,references,archives}
+mkdir -p /Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/deployment/runbooks
+mkdir -p /Users/<REDACTED>/temp-PRODVERCEL/485/kush/.archived/conversation-dumps/{2026-02-ROOT-CLEANUP,2026-02-ATOMS-TECH-CLEANUP,2026-02-HIGH-VOLUME-PROJECTS,2026-02-OTHER-PROJECTS}
 
 # Create placeholder READMEs
-touch /Users/kooshapari/temp-PRODVERCEL/485/kush/docs/README.md
-touch /Users/kooshapari/temp-PRODVERCEL/485/kush/docs/archives/README.md
-touch /Users/kooshapari/temp-PRODVERCEL/485/kush/.archived/conversation-dumps/README.md
+touch /Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/README.md
+touch /Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/archives/README.md
+touch /Users/<REDACTED>/temp-PRODVERCEL/485/kush/.archived/conversation-dumps/README.md
 
 echo "✓ Directory structure created"
 ```
@@ -497,7 +497,7 @@ echo "✓ Directory structure created"
 
 ```bash
 # Move all Section A files to archive
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 
 # Create list of files to move
 FILES_TO_ARCHIVE=(
@@ -545,7 +545,7 @@ echo "✓ Conversation dumps archived (31 files)"
 ### **Phase 3: Consolidate Technical Docs (Section B - 3 files)**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 
 # Note: Manual content merging needed
 # 1. Read: technical-documentation-backend.md

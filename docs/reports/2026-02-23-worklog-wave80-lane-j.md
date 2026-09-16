@@ -3,7 +3,7 @@
 ## Scope
 
 - Lane: `wave-80-lane-j`
-- Target repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
+- Target repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
 - Queue basis: continue CPB sequence after Lane I (`CPB-0001..CPB-0010`)
 - Lane J window: `CPB-0011..CPB-0020`
 - Constraint: no commits

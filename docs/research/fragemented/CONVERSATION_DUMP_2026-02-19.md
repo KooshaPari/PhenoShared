@@ -442,7 +442,7 @@ python3 scripts/test_agent_identity_system.py -v           # Phase 1
 3. `docs/reports/PHASE_5C_DASHBOARDS_COMPLETION_2026-02-19.md` - Report
 4. `docs/plans/PHASE_6_MEMORY_ENHANCEMENTS_SPECIFICATION.md` - Phase 6 spec
 5. `docs/research/CONVERSATION_DUMP_2026-02-19.md` - This file
-6. `~/.claude/projects/-Users-kooshapari/memory/PHASE_5C_COMPLETION_2026-02-19.md` - Memory file
+6. `~/.claude/projects/-Users-<REDACTED>/memory/PHASE_5C_COMPLETION_2026-02-19.md` - Memory file
 
 ---
 

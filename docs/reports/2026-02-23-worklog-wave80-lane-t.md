@@ -3,7 +3,7 @@
 ## Scope
 
 - Owner: Lane T (rolling replacement)
-- Target repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
+- Target repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
 - Requested slice: next 10 open cliproxy items with tests
 - Implemented slice: `CPB-0536..CPB-0545`
 

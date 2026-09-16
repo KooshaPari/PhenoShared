@@ -1,7 +1,7 @@
 # Worklog Wave 80 - Lane B9 Part 2 (2026-02-23)
 
 - Lane: `wave-80-lane-b9`
-- Repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`
+- Repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`
 - Scope: `WL-11040..WL-11049`
 - Request: continue next unclaimed 10 items after `WL-11029` with tests, docs, and scoped reporting.
 

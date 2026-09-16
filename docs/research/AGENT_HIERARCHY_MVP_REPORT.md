@@ -46,7 +46,7 @@ The governance `AgentHierarchyManager` is tightly coupled to persistence (JSON f
 
 ## 2. Implementation Notes
 
-### File: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/hierarchy.py`
+### File: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/hierarchy.py`
 
 #### AgentCapability Enum (10 members)
 
@@ -110,7 +110,7 @@ Constructor parameters:
 
 **summary()**: Returns agent count, task counts, routing strategy, and per-agent dicts.
 
-### File: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/test_agent_hierarchy_mvp.py`
+### File: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/test_agent_hierarchy_mvp.py`
 
 ---
 

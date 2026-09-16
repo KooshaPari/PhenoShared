@@ -28,7 +28,7 @@ task dev:tui    # Start services with interactive TUI dashboard
 
 ## Do Not Touch
 
-- `services/colab/` — submodule (git@github.com:KooshaPari/colab.git); do not edit in-place
+- `services/colab/` — submodule (git@github.com:<REDACTED>/colab.git); do not edit in-place
 
 ## ⛔ FORBIDDEN: Killing Agent or Terminal Processes
 

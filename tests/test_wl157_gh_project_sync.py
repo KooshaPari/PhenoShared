@@ -33,7 +33,7 @@ def valid_config():
     """Valid GitHub Projects configuration."""
     return GHProjectConfig(
         enabled=True,
-        owner="kooshapari",
+        owner="<REDACTED>",
         number=1,
         direction="bidirectional",
         standalone_mode=True,
@@ -45,7 +45,7 @@ def disabled_config():
     """Disabled GitHub Projects configuration."""
     return GHProjectConfig(
         enabled=False,
-        owner="kooshapari",
+        owner="<REDACTED>",
         number=1,
         direction="bidirectional",
         standalone_mode=True,
@@ -92,7 +92,7 @@ class TestGHProjectConfig:
         """Config without project number fails validation."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=0,
             direction="bidirectional",
             standalone_mode=True,
@@ -103,7 +103,7 @@ class TestGHProjectConfig:
         """Read-only config allows reading only."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="read_only",
             standalone_mode=True,
@@ -115,7 +115,7 @@ class TestGHProjectConfig:
         """Write-only config allows writing only."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="write_only",
             standalone_mode=True,
@@ -164,7 +164,7 @@ class TestGHProjectAuthHandling:
         """Auth error in strict mode should raise."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="bidirectional",
             standalone_mode=False,
@@ -182,7 +182,7 @@ class TestGetProjectStatus:
         """Successful status query returns project metadata."""
         mock_data = {
             "title": "My Project",
-            "url": "https://github.com/users/kooshapari/projects/1",
+            "url": "https://github.com/users/<REDACTED>/projects/1",
             "items": [
                 {"id": "1", "title": "Task 1"},
                 {"id": "2", "title": "Task 2"},
@@ -194,7 +194,7 @@ class TestGetProjectStatus:
 
         assert result["enabled"] is True
         assert result["title"] == "My Project"
-        assert result["owner"] == "kooshapari"
+        assert result["owner"] == "<REDACTED>"
         assert result["number"] == 1
         assert result["direction"] == "bidirectional"
         assert len(result["items"]) == 2
@@ -222,7 +222,7 @@ class TestSyncToGithub:
         """Read-only config should not attempt write."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="read_only",
             standalone_mode=True,
@@ -237,7 +237,7 @@ class TestSyncToGithub:
         """Write-only config should allow write."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="write_only",
             standalone_mode=True,
@@ -296,7 +296,7 @@ class TestSyncToGithub:
         """Real write flow returns created/updated counts for mixed workstreams."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="write_only",
             standalone_mode=False,
@@ -457,7 +457,7 @@ class TestSyncToGithub:
         mock_run.side_effect = side_effect
         strict_config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="write_only",
             standalone_mode=False,
@@ -493,7 +493,7 @@ class TestSyncFromGithub:
         """Write-only config should not attempt read."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="write_only",
             standalone_mode=True,
@@ -539,7 +539,7 @@ class TestExportToCsv:
         """Read-only config should allow export."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="read_only",
             standalone_mode=True,
@@ -558,7 +558,7 @@ class TestExportToCsv:
         """Write-only config should not attempt export."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="write_only",
             standalone_mode=True,
@@ -606,7 +606,7 @@ class TestImportFromCsv:
         """Read-only config should not attempt import."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="read_only",
             standalone_mode=True,
@@ -624,7 +624,7 @@ class TestImportFromCsv:
         """Write-only config should allow import."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="write_only",
             standalone_mode=True,
@@ -643,7 +643,7 @@ class TestImportFromCsv:
         """WL-162: status and priority must be pushed to project fields."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="write_only",
             standalone_mode=True,
@@ -763,7 +763,7 @@ class TestStandaloneSafety:
         """Missing gh auth should not crash in standalone mode."""
         config = GHProjectConfig(
             enabled=True,
-            owner="kooshapari",
+            owner="<REDACTED>",
             number=1,
             direction="bidirectional",
             standalone_mode=True,

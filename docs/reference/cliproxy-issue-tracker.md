@@ -59,8 +59,8 @@ description: Issue tracking and progress for CLIProxyAPI and CLIProxyAPIPlus
 
 | Contributor | Issues Resolved |
 | ----------- | --------------- |
-| KooshaPari  | 245             |
-| kooshapari  | 180             |
+| <REDACTED>  | 245             |
+| <REDACTED>  | 180             |
 | matchch     | 45              |
 | thebtf      | 32              |
 | van14shu    | 28              |

@@ -2,7 +2,7 @@
 
 ## Scope
 
-Delivered one additional modular extraction/compatibility/test/doc slice for each assigned item in `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`:
+Delivered one additional modular extraction/compatibility/test/doc slice for each assigned item in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`:
 
 - WL-121: boundary checker line-oriented machine-readable violation output.
 - WL-123: deprecated alias checker compact machine-readable summary output.

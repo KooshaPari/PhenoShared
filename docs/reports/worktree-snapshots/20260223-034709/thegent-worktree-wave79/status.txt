@@ -29,7 +29,7 @@
  M src/thegent/orchestration/strategies/playbooks.py
  M src/thegent/protocols/jsonrpc_agent_server.py
  M tests/protocols/test_jsonrpc_agent_server_contract.py
-?? .thegent/sessions/kooshapari_thegent-worktree-wave79_88739/
+?? .thegent/sessions/<REDACTED>_thegent-worktree-wave79_88739/
 ?? .thegent/sessions/teammate_coder-0/20260223T055543Z-coder-0-p88739-bb524205.json
 ?? .thegent/sessions/teammate_coder-1/20260223T055553Z-coder-1-p88739-487522d3.json
 ?? .thegent/sessions/teammate_coder-2/20260223T055559Z-coder-2-p88739-e0d5a5a0.json

@@ -14,7 +14,7 @@ Created project-level `CLAUDE.md` governance files for two previously ungoverned
 
 ## Files Created
 
-### 1. `/Users/kooshapari/temp-PRODVERCEL/485/kush/task-tool/CLAUDE.md`
+### 1. `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/task-tool/CLAUDE.md`
 
 **Size**: 226 lines (6.1 KB)
 
@@ -41,7 +41,7 @@ Created project-level `CLAUDE.md` governance files for two previously ungoverned
 
 ---
 
-### 2. `/Users/kooshapari/temp-PRODVERCEL/485/kush/morph/CLAUDE.md`
+### 2. `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/morph/CLAUDE.md`
 
 **Size**: 278 lines (7.4 KB)
 
@@ -139,16 +139,16 @@ When working on either project, refer to the respective `CLAUDE.md`:
 
 ```bash
 # task-tool
-cat /Users/kooshapari/temp-PRODVERCEL/485/kush/task-tool/CLAUDE.md
+cat /Users/<REDACTED>/temp-PRODVERCEL/485/kush/task-tool/CLAUDE.md
 
 # morph
-cat /Users/kooshapari/temp-PRODVERCEL/485/kush/morph/CLAUDE.md
+cat /Users/<REDACTED>/temp-PRODVERCEL/485/kush/morph/CLAUDE.md
 ```
 
 ### Quick Setup (task-tool)
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/task-tool
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/task-tool
 uv sync --group dev
 source .venv/bin/activate
 uv run pytest && uv run ruff check --fix task_tool tests && uv run mypy task_tool
@@ -157,7 +157,7 @@ uv run pytest && uv run ruff check --fix task_tool tests && uv run mypy task_too
 ### Quick Setup (morph)
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/morph
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/morph
 uv sync --group dev
 source .venv/bin/activate
 uv run pytest && uv run ruff check --fix . && uv run zuban morph
@@ -196,7 +196,7 @@ Both files define identical quality gate patterns:
 ## Appendix: File Locations
 
 ```
-/Users/kooshapari/temp-PRODVERCEL/485/kush/
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/
 ├── task-tool/
 │   ├── CLAUDE.md (NEW)
 │   ├── pyproject.toml

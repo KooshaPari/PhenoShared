@@ -19,7 +19,7 @@ tags: [resilience, tenacity, retry, zero-bloat, governance]
 
 ### 1. Created Unified Resilience Module
 
-**File**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/resilience.py`
+**File**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/resilience.py`
 
 A new top-level module providing four standardized decorators using tenacity:
 
@@ -54,7 +54,7 @@ A new top-level module providing four standardized decorators using tenacity:
 
 ### 2. Created Comprehensive Test Suite
 
-**File**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_resilience.py`
+**File**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_resilience.py`
 
 27 tests covering:
 
@@ -74,7 +74,7 @@ A new top-level module providing four standardized decorators using tenacity:
 
 ### 3. Deprecated Old Resilience Module
 
-**File**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/resilience.py`
+**File**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/resilience.py`
 
 Added deprecation note explaining:
 
@@ -176,7 +176,7 @@ Priority 3: Audit remaining `while True` loops
 
 ```bash
 # Run all resilience tests
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 python -m pytest tests/unit/test_resilience.py -v
 
 # Lint and type check new module
@@ -216,12 +216,12 @@ Created a unified, governance-compliant retry system using tenacity. All four de
 
 **Files created**:
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/resilience.py` (227 lines)
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_resilience.py` (503 lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/resilience.py` (227 lines)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/unit/test_resilience.py` (503 lines)
 
 **Files modified**:
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/resilience.py` (added deprecation note)
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/resilience.py` (added deprecation note)
 
 **Metrics**:
 

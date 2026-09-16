@@ -40,7 +40,7 @@ Update with your project name, description, and purpose:
 
 ```
 All work MUST be tracked in AgilePlus:
-- Reference: /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus
+- Reference: /Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus
 - CLI: cd AgilePlus && agileplus <command>
 - Specs: AgilePlus/kitty-specs/<feature-id>/
 - Worklog: AgilePlus/.work-audit/worklog.md

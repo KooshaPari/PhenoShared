@@ -6,9 +6,9 @@ Execution pass: locate Pheno SDK, clone canonical sources, freeze GitHub org inv
 
 | Slug                              | Purpose                                     |
 | --------------------------------- | ------------------------------------------- |
-| `portfolio-audit-kooshapari-2026` | Parent portfolio program                    |
+| `portfolio-audit-<REDACTED>-2026` | Parent portfolio program                    |
 | `phenosdk-wave-a-contracts`       | SDD / ports extraction (research + planned) |
-| `kooshapari-stale-repo-triage`    | Stale bucket decisions                      |
+| `<REDACTED>-stale-repo-triage`    | Stale bucket decisions                      |
 | `codeprojects-archive-manifest`   | Local archive MANIFEST                      |
 
 Specs live under `apps/AgilePlus/kitty-specs/<slug>/` (gitignored in AgilePlus repo).
@@ -17,8 +17,8 @@ Specs live under `apps/AgilePlus/kitty-specs/<slug>/` (gitignored in AgilePlus r
 
 | Item                | Detail                                                                       |
 | ------------------- | ---------------------------------------------------------------------------- |
-| **GitHub (active)** | `KooshaPari/phenoSDK` — `main`, last push **2026-02-23**                     |
-| **GitHub (legacy)** | `KooshaPari/pheno-sdk` — **archived** on GitHub; **`phenoSDK` is canonical** |
+| **GitHub (active)** | `<REDACTED>/phenoSDK` — `main`, last push **2026-02-23**                     |
+| **GitHub (legacy)** | `<REDACTED>/pheno-sdk` — **archived** on GitHub; **`phenoSDK` is canonical** |
 | **Local clone**     | `repos/worktrees/phenoSDK/main`                                              |
 
 ## Scale (phenoSDK)
@@ -49,7 +49,7 @@ Specs live under `apps/AgilePlus/kitty-specs/<slug>/` (gitignored in AgilePlus r
 
 ## Local manifest (outside monorepo)
 
-`/Users/kooshapari/CodeProjects/archive/MANIFEST.md` — directory + blob inventory.
+`/Users/<REDACTED>/CodeProjects/archive/MANIFEST.md` — directory + blob inventory.
 
 ## atoms.tech
 

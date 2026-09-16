@@ -1,7 +1,7 @@
 {
   "id": "US-E3",
   "title": "Atomic File Operations",
-  "source": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/plans/PRD.md",
+  "source": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/plans/PRD.md",
   "status": "pending",
   "as_a": "concurrent agent coordinator",
   "i_want_to": "safely write to shared files",

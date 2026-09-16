@@ -13,7 +13,7 @@ import tailwindcss from '@tailwindcss/vite';
  *     src/lib/rtl.ts → isRtl(locale).
  */
 export default defineConfig({
-  site: 'https://thegent.kooshapari.com',
+  site: 'https://thegent.<REDACTED>.com',
   base: process.env.GITHUB_PAGES === 'true' ? '/thegent' : '/',
   vite: {
     plugins: [tailwindcss()],

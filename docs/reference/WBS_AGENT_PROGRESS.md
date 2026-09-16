@@ -427,8 +427,8 @@
 | OPT-PROC-03                      | agent-free                 | 2026-02-16T14:54:57.813686+00:00 |
 | WP-1201                          | agent-free                 | 2026-02-16T14:55:42.203766+00:00 |
 | WP-0002                          | agent-free                 | 2026-02-16T14:55:43.747895+00:00 |
-| WP-5004                          | kooshapari@MacBookPro.lan1 | 2026-02-16T14:57:39.086067+00:00 |
-| WP-6007                          | kooshapari@MacBookPro.lan1 | 2026-02-16T14:57:40.316725+00:00 |
+| WP-5004                          | <REDACTED>@MacBookPro.lan1 | 2026-02-16T14:57:39.086067+00:00 |
+| WP-6007                          | <REDACTED>@MacBookPro.lan1 | 2026-02-16T14:57:40.316725+00:00 |
 
 ---
 
@@ -437,7 +437,7 @@
 | item-xp-1 | auto-launch | 2026-02-19T11:41:36.421523+00:00 |
 | item-xp-1 | auto-launch | 2026-02-19T11:45:53.730053+00:00 |
 | item-xp-1 | auto-launch | 2026-02-19T11:51:36.441897+00:00 |
-| occ-verify-clean | kooshapari-43046 | 2026-02-20T12:26:23.864659+00:00 |
+| occ-verify-clean | <REDACTED>-43046 | 2026-02-20T12:26:23.864659+00:00 |
 | CLIP-BUG-01 | codex-closeout | 2026-02-23T02:44:17.959645+00:00 |
 | CLIP-BUG-02 | codex-closeout | 2026-02-23T02:44:18.796073+00:00 |
 | CLIP-BUG-03 | codex-closeout | 2026-02-23T02:44:20.057073+00:00 |

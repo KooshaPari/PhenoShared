@@ -32,7 +32,7 @@ I've implemented comprehensive fixes for the shell corruption issue:
 **From a CLEAN terminal** (not the corrupted one):
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 bash scripts/emergency_fix_shell.sh
 ```
 
@@ -70,7 +70,7 @@ thegent mcp migrate-unimount --client codex
 
 The shell corruption was caused by:
 
-1. **Missing CLIProxyAPI config**: When CLIProxyAPI tried to load `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/config.yaml` and it didn't exist, it caused errors
+1. **Missing CLIProxyAPI config**: When CLIProxyAPI tried to load `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/config.yaml` and it didn't exist, it caused errors
 2. **Config errors propagating**: These errors caused command wrapping issues
 3. **Directory evaluation**: Something was evaluating directory contents as commands (likely a wrapper script or hook)
 

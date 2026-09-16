@@ -3,10 +3,10 @@ import type { RenderRule } from 'vitepress'
 
 // Map project names to their docs-dist paths
 const PROJECT_PATHS: Record<string, string> = {
-  'thegent': '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs-dist/main',
-  'jobhunter': '/Users/kooshapari/Dev/job-hunter/docs-dist',
-  'heliosShield': '/Users/kooshapari/temp-PRODVERCEL-485/kush/heliosShield/docs-dist',
-  'trace': '/Users/kooshapari/kush/trace/docs-dist',
+  'thegent': '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs-dist/main',
+  'jobhunter': '/Users/<REDACTED>/Dev/job-hunter/docs-dist',
+  'heliosShield': '/Users/<REDACTED>/temp-PRODVERCEL-485/kush/heliosShield/docs-dist',
+  'trace': '/Users/<REDACTED>/kush/trace/docs-dist',
 }
 
 export function crossProjectLinks(md: MarkdownIt) {

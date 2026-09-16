@@ -381,8 +381,8 @@ Total entries: 15
 Total entries: 6
 
 - [Photos - Google Photos](https://photos.google.com/)
-- [Activity | Koosha Paridehpour | LinkedIn](https://www.linkedin.com/in/kooshapari/recent-activity/reactions/)
-- [Activity | Koosha Paridehpour | LinkedIn](https://www.linkedin.com/in/kooshapari/recent-activity/all/)
+- [Activity | Koosha Paridehpour | LinkedIn](https://www.linkedin.com/in/<REDACTED>/recent-activity/reactions/)
+- [Activity | Koosha Paridehpour | LinkedIn](https://www.linkedin.com/in/<REDACTED>/recent-activity/all/)
 - [Feed | LinkedIn](https://www.linkedin.com/feed/)
 - [Feed | LinkedIn](https://www.linkedin.com/)
 - [Kilo Code - Open source AI agent VS Code extension](https://app.kilo.ai/device-auth?code=KVED-5EQP)
@@ -488,7 +488,7 @@ Total entries: 5
 
 Total entries: 44
 
-- [Inbox (73) - kooshapari@gmail.com - Gmail](https://mail.google.com/mail/u/0/#inbox)
+- [Inbox (73) - <REDACTED>@gmail.com - Gmail](https://mail.google.com/mail/u/0/#inbox)
 - [Gmail](https://mail.google.com/mail/u/0/)
 - [https://mail.google.com/](https://mail.google.com/)
 - [Select Faculty Committee](https://cs.oasis.asu.edu/psc/asucsprd/EMPLOYEE/PSFT_ASUCSPRD/c/ASU_ACADEMIC_ADVISING.ASU_AA_POS_MD_FL.GBL?Action=U&MD=Y&GMenu=ASU_ACADEMIC_ADVISING&GComp=ASU_AA_POS_FL&GPage=SCC_START_PAGE_FL&scname=ASU_AA_POS_FL0&scnamem=ASU_AA_POS_FL0&STDNT_CAR_NBR=0&ACAD_CAREER=GRAD&golink=Y&PortalActualURL=https%3a%2f%2fcs.oasis.asu.edu%2fpsc%2fasucsprd%2fEMPLOYEE%2fPSFT_ASUCSPRD%2fc%2fASU_ACADEMIC_ADVISING.ASU_AA_POS_MD_FL.GBL%3fAction%3dU%26MD%3dY%26GMenu%3dASU_ACADEMIC_ADVISING%26GComp%3dASU_AA_POS_FL%26GPage%3dSCC_START_PAGE_FL%26scname%3dASU_AA_POS_FL0%26scnamem%3dASU_AA_POS_FL0%26STDNT_CAR_NBR%3d0%26ACAD_CAREER%3dGRAD%26golink%3dY&PortalRegistryName=EMPLOYEE&PortalServletURI=https%3a%2f%2fcs.oasis.asu.edu%2fpsp%2fasucsprd%2f&PortalURI=https%3a%2f%2fcs.oasis.asu.edu%2fpsc%2fasucsprd%2f&PortalHostNode=CAMP&NoCrumbs=yes&PortalKeyStruct=yes)

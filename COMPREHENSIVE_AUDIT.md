@@ -1,7 +1,7 @@
 # Comprehensive Tech Stack & Library Audit - Kush Projects
 
 **Generated**: 2026-02-21
-**Scope**: All projects in /Users/kooshapari/temp-PRODVERCEL/485/kush/
+**Scope**: All projects in /Users/<REDACTED>/temp-PRODVERCEL/485/kush/
 
 ---
 
@@ -37,13 +37,13 @@
 Found **7 duplicate process-compose.yaml** files:
 
 ```
-/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/process-compose.yaml
-/Users/kooshapari/temp-PRODVERCEL/485/kush/civ/process-compose.yaml
-/Users/kooshapari/temp-PRODVERCEL/485/kush/craph/process-compose.yaml
-/Users/kooshapari/temp-PRODVERCEL/485/kush/morph/process-compose.yaml
-/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/process-compose.yaml
-/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server/process-compose.yaml
-/Users/kooshapari/temp-PRODVERCEL/485/kush/trace/config/process-compose.yaml
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/process-compose.yaml
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/civ/process-compose.yaml
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/craph/process-compose.yaml
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/morph/process-compose.yaml
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/process-compose.yaml
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server/process-compose.yaml
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/trace/config/process-compose.yaml
 ```
 
 **Solution**: Extract to shared template in `thegent/templates/operational/process-compose/`

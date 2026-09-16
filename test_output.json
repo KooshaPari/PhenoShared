@@ -38,7 +38,7 @@
     "schema_version": "health-schema-v1",
     "scope_key": {
       "all": false,
-      "owner": "kooshapari:thegent",
+      "owner": "<REDACTED>:thegent",
       "payload_type": "session_contract_health_report",
       "policy_profile": "custom",
       "strict": false,
@@ -77,7 +77,7 @@
     "schema_version": "health-schema-v1",
     "scope_key": {
       "all": false,
-      "owner": "kooshapari:thegent",
+      "owner": "<REDACTED>:thegent",
       "payload_type": "session_contract_health_report",
       "policy_profile": "custom",
       "strict": false,
@@ -97,17 +97,17 @@
   "scope_all": false,
   "scope_key": {
     "all": false,
-    "owner": "kooshapari:thegent",
+    "owner": "<REDACTED>:thegent",
     "payload_type": "session_contract_health_report",
     "policy_profile": "custom",
     "strict": false,
     "top_blocked": 25
   },
-  "scope_key_json": "{\"all\": false, \"owner\": \"kooshapari:thegent\",
+  "scope_key_json": "{\"all\": false, \"owner\": \"<REDACTED>:thegent\",
 \"payload_type\": \"session_contract_health_report\", \"policy_profile\":
 \"custom\", \"strict\": false, \"top_blocked\": 25}",
   "scope_min_healthy_ratio": null,
-  "scope_owner": "kooshapari:thegent",
+  "scope_owner": "<REDACTED>:thegent",
   "scope_payload_type": "session_contract_health_report",
   "scope_policy_profile": "custom",
   "scope_strict": false,
@@ -164,7 +164,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -192,7 +192,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -220,7 +220,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -248,7 +248,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -276,7 +276,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -304,7 +304,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -332,7 +332,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -360,7 +360,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -388,7 +388,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -416,7 +416,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -444,7 +444,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -472,7 +472,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -500,7 +500,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -528,7 +528,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -556,7 +556,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -584,7 +584,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -612,7 +612,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -640,7 +640,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -668,7 +668,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,
@@ -696,7 +696,7 @@
       "schema_version": "health-schema-v1",
       "scope_key": {
         "all": false,
-        "owner": "kooshapari:thegent",
+        "owner": "<REDACTED>:thegent",
         "payload_type": "session_contract_health_report",
         "policy_profile": "custom",
         "strict": false,

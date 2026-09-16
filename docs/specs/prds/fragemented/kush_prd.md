@@ -51969,32 +51969,32 @@ O(n) for serialization
 
 
 
-### FR-1834: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
+### FR-1834: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
 
 - Package initialization with exports
 
 
-### FR-1835: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
+### FR-1835: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
 
 (356 lines)
 
 
-### FR-1836: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
+### FR-1836: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
 
 (431 lines)
 
 
-### FR-1837: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
+### FR-1837: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
 
 (511 lines)
 
 
-### FR-1838: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
+### FR-1838: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
 
 (432 lines)
 
 
-### FR-1839: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
+### FR-1839: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
 
 (472 lines)
 
@@ -53219,17 +53219,17 @@ Automatic validation of planning rules
 All planning docs in Git
 
 
-### FR-2084: 1. Core Parser Implementation (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/parser.py)
+### FR-2084: 1. Core Parser Implementation (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/parser.py)
 
 
 
 
-### FR-2085: 2. Comprehensive Test Suite (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/test_parser.py)
+### FR-2085: 2. Comprehensive Test Suite (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/test_parser.py)
 
 
 
 
-### FR-2086: 3. Module Exports (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/__init__.py)
+### FR-2086: 3. Module Exports (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/__init__.py)
 
 
 
@@ -108166,32 +108166,32 @@ O(n) for serialization
 
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
 
 - Package initialization with exports
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
 
 (356 lines)
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
 
 (431 lines)
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
 
 (511 lines)
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
 
 (432 lines)
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
 
 (472 lines)
 
@@ -109416,17 +109416,17 @@ Automatic validation of planning rules
 All planning docs in Git
 
 
-### 🟡 1. Core Parser Implementation (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/parser.py)
+### 🟡 1. Core Parser Implementation (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/parser.py)
 
 
 
 
-### 🟡 2. Comprehensive Test Suite (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/test_parser.py)
+### 🟡 2. Comprehensive Test Suite (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/test_parser.py)
 
 
 
 
-### 🟡 3. Module Exports (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/__init__.py)
+### 🟡 3. Module Exports (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/__init__.py)
 
 
 
@@ -113999,12 +113999,12 @@ src/
 - Future Extensions
 - Programmatic API
 - Phase 4 Possibilities
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
 - EVM Standards
 - Clean Code
 - Task Types

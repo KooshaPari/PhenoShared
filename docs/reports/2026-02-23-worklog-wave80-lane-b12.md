@@ -1,7 +1,7 @@
 # Worklog Wave 80 - Lane B12 (2026-02-23)
 
 - Lane: `wave-80-lane-b12`
-- Repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`
+- Repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`
 - Scope: `WL-11080..WL-11089`
 - Request: continue next unclaimed 10 WL items after `WL-11069` with tests/docs only and lane-scoped commit.
 

@@ -301,7 +301,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate specs, WBS, and PRDs for all projects")
     parser.add_argument("--max-projects", type=int, help="Maximum number of projects to analyze")
     parser.add_argument("--max-files", type=int, default=200, help="Maximum files per project")
-    parser.add_argument("--base-path", type=str, default="/Users/kooshapari/temp-PRODVERCEL/485/kush")
+    parser.add_argument("--base-path", type=str, default="/Users/<REDACTED>/temp-PRODVERCEL/485/kush")
 
     args = parser.parse_args()
 

@@ -281,8 +281,8 @@ This creates a report with:
 
 ### Community
 
-- GitHub Issues: https://github.com/kooshapari/thegent/issues
-- Documentation: https://github.com/kooshapari/thegent#readme
+- GitHub Issues: https://github.com/<REDACTED>/thegent/issues
+- Documentation: https://github.com/<REDACTED>/thegent#readme
 
 ## Diagnostic Commands
 

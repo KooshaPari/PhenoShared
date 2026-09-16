@@ -14,12 +14,12 @@ Use `thegent` subcommands, not legacy positional form.
 
 Canonical standalone project path (replace with your checkout path if moved):
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`
 
 Install or refresh globally:
 
 ```bash
-uv tool install --editable /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+uv tool install --editable /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 ```
 
 Verify:

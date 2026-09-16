@@ -10,7 +10,7 @@ Operational runbook for Lane B spike checks:
 
 ## Prerequisites
 
-- Run from repo root: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`
+- Run from repo root: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`
 - `task` installed
 - `vale` installed and on `PATH`
 - Python runtime available through `uv`

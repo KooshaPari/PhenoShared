@@ -3,7 +3,7 @@
 # Review each repo, then run with: bash docs/reports/data/gh_archive_proposed_archive_github.sh
 # Requires: gh auth, org owner rights. Already-archived repos will error — skip those lines.
 set -euo pipefail
-ORG="${GITHUB_ORG:-KooshaPari}"
+ORG="${GITHUB_ORG:-<REDACTED>}"
 for repo in \
   vibeproxy router-docs P2 472-P2-Flame-War ccusage \
   KDesktopVirt KVirtualStage RIP-Fitness-App kmobile \

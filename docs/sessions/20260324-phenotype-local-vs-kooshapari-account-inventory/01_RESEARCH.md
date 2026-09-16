@@ -58,7 +58,7 @@
 - `trace`
 - `trash-cli`
 
-## GitHub Repositories For KooshaPari
+## GitHub Repositories For <REDACTED>
 
 This list is the public API surface captured before the authenticated account-wide scan.
 

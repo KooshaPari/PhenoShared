@@ -56,7 +56,7 @@ Total: ~2-2.5GB (shared) + N × (10-50MB per session) = ~2.5-3.5GB for 16 sessio
 **Scoping Down (Per-Project) - Only When Needed:**
 
 ```
-Project Root (/Users/kooshapari/temp-PRODVERCEL/485/kush)
+Project Root (/Users/<REDACTED>/temp-PRODVERCEL/485/kush)
   ├─ Shared LSP Server (1-2GB) ← Only this project's sessions
   ├─ Shared MCP Server (100-500MB) ← Only this project's sessions
   │

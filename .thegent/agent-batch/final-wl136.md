@@ -1,7 +1,7 @@
 # WL-136 Final Batch Report
 
 Date: 2026-02-21
-Repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`
+Repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`
 
 ## Scope Completed
 

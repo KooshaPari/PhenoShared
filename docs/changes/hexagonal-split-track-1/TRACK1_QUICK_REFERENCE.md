@@ -69,7 +69,7 @@
 **Routing (T1.x):**
 
 ```
-/Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/
 ├─ pkg/llmproxy/registry/
 │  ├─ pareto_router.go (NEW - T1.2)
 │  ├─ pareto_types.go (NEW - T1.2)
@@ -116,7 +116,7 @@
 **Routing (T5.x):**
 
 ```
-/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/
 ├─ src/thegent/routing/
 │  ├─ cliproxy_client.py (NEW - T5.2)
 │  ├─ task_router.py (EDIT - T5.2, thin wrapper)
@@ -144,11 +144,11 @@
 
 ```bash
 # T1.1: Create failing test
-touch /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/routing_pareto_integration_test.go
+touch /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/routing_pareto_integration_test.go
 # (Edit file with test code from plan)
 
 # Run test (expect failure)
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
 go test -run TestParetoRoutingSelectsOptimalModelGivenConstraints ./pkg/llmproxy/registry -v
 
 # T1.2: Implement Pareto router
@@ -179,11 +179,11 @@ curl -X POST http://localhost:8317/v1/routing/select \
 
 ```bash
 # T5.1: Create failing test
-touch /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/integration/test_cliproxy_integration_routing.py
+touch /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/integration/test_cliproxy_integration_routing.py
 # (Edit file)
 
 # Run test (expect failure)
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 pytest tests/integration/test_cliproxy_integration_routing.py -v
 
 # T5.2: Implement CLIProxy client
@@ -259,13 +259,13 @@ thegent free "Work Stream 5: Thegent integration (T5.1–T5.5)" --do-next --repe
 
 ```bash
 # Go (CLIProxy)
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
 go test ./pkg/llmproxy/... -v -race
 go vet ./pkg/llmproxy/...
 go fmt ./pkg/llmproxy/...
 
 # Python (thegent)
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 pytest tests/ -k "parity or integration or e2e" -v
 pytest tests/ -x  # Stop on first failure
 tach check
@@ -296,7 +296,7 @@ After all tasks complete:
 1. **CLIProxy must be running** for thegent parity tests:
 
    ```bash
-   /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/bin/cliproxy server &
+   /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/bin/cliproxy server &
    ```
 
 2. **Test tolerance for floats:**
@@ -325,7 +325,7 @@ After all tasks complete:
 
 ```bash
 # 1. Start CLIProxy
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
 go build -o bin/cliproxy ./cmd/cliproxy
 ./bin/cliproxy server &
 
@@ -340,11 +340,11 @@ curl -X POST http://localhost:8317/v1/routing/select \
   -d '{"taskComplexity":"NORMAL","maxCostPerCall":0.01,"maxLatencyMs":5000,"minQualityScore":0.75}' | jq
 
 # 4. Run thegent parity test
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 pytest tests/routing/test_parity_pareto_router_vs_cliproxy.py -v
 
 # 5. Verify all CLIProxy endpoints
-go test -run TestAllRoutingEndpoints /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/api -v
+go test -run TestAllRoutingEndpoints /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/api -v
 ```
 
 Done! Track 1 is complete.

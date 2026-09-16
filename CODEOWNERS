@@ -2,62 +2,62 @@
 # https://help.github.com/articles/about-code-owners/
 
 # Default owners for everything in the repo
-* @kooshapari
+* @<REDACTED>
 
 # Core CLI and main entry points
-/src/thegent/main.py @kooshapari
-/src/thegent/cli/ @kooshapari
+/src/thegent/main.py @<REDACTED>
+/src/thegent/cli/ @<REDACTED>
 
 # MCP Server
-/sub-projects/thegent-mcp/ @kooshapari
+/sub-projects/thegent-mcp/ @<REDACTED>
 
 # Agent orchestration
-/src/thegent/orchestration/ @kooshapari
-/src/thegent/agents/ @kooshapari
+/src/thegent/orchestration/ @<REDACTED>
+/src/thegent/agents/ @<REDACTED>
 
 # Governance and policy
-/src/thegent/governance/ @kooshapari
+/src/thegent/governance/ @<REDACTED>
 
 # Storage and persistence
-/src/thegent/storage/ @kooshapari
+/src/thegent/storage/ @<REDACTED>
 
 # TUI components
-/src/thegent/tui/ @kooshapari
+/src/thegent/tui/ @<REDACTED>
 
 # Integration with external services
-/src/thegent/integrations/ @kooshapari
+/src/thegent/integrations/ @<REDACTED>
 
 # Configuration
-/src/thegent/config* @kooshapari
+/src/thegent/config* @<REDACTED>
 
 # Rust crates
-/crates/ @kooshapari
+/crates/ @<REDACTED>
 
 # CI/CD
-/.github/workflows/ @kooshapari
-/.github/pull_request_template.md @kooshapari
-/.github/RULESET_BASELINE.md @kooshapari
-/.github/prompts/ @kooshapari
+/.github/workflows/ @<REDACTED>
+/.github/pull_request_template.md @<REDACTED>
+/.github/RULESET_BASELINE.md @<REDACTED>
+/.github/prompts/ @<REDACTED>
 
 # Documentation
-/docs/ @kooshapari
+/docs/ @<REDACTED>
 
 # Tests - same owners as the code they test
-/tests/ @kooshapari
+/tests/ @<REDACTED>
 
 # Scripts
-/scripts/ @kooshapari
+/scripts/ @<REDACTED>
 
 # CLIProxyAPI-related code (targeted for migration to cliproxyapi-plusplus)
-/src/thegent/cliproxy_adapter.py @kooshapari
-/src/thegent/*cliproxy*.py @kooshapari
-/src/thegent/utils/routing_impl/ @kooshapari
+/src/thegent/cliproxy_adapter.py @<REDACTED>
+/src/thegent/*cliproxy*.py @<REDACTED>
+/src/thegent/utils/routing_impl/ @<REDACTED>
 
 # Execution and hot paths (priority for Rust migration)
-/src/thegent/execution.py @kooshapari
-/src/thegent/doctor.py @kooshapari
-/src/thegent/infra/ @kooshapari
+/src/thegent/execution.py @<REDACTED>
+/src/thegent/doctor.py @<REDACTED>
+/src/thegent/infra/ @<REDACTED>
 
 # Planning and workstream
-/src/thegent/planning/ @kooshapari
-/src/thegent/sync/ @kooshapari
+/src/thegent/planning/ @<REDACTED>
+/src/thegent/sync/ @<REDACTED>

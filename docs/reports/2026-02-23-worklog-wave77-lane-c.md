@@ -2,7 +2,7 @@
 
 Scope: `CPB-C1..CPB-C10` mapped to the next 10 open cliproxy items after the prior Lane B slice in `docs/reference/WORK_STREAM_CLIPROXY_ALL.md` => work-stream items `#21..#30`.
 
-Repo touched: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
+Repo touched: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
 
 ## Batch Mapping
 

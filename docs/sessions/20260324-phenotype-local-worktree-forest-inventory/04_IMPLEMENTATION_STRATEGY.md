@@ -13,6 +13,6 @@
 
 ## Reusable Commands
 
-- `find /Users/kooshapari/CodeProjects/Phenotype/repos -maxdepth 2 -type d \( -name '.worktrees' -o -name '*-wtrees' -o -name '*-wtress' \)`
+- `find /Users/<REDACTED>/CodeProjects/Phenotype/repos -maxdepth 2 -type d \( -name '.worktrees' -o -name '*-wtrees' -o -name '*-wtress' \)`
 - `git -C <repo> worktree list --porcelain`
 - `git -C <repo> status --short`

@@ -26,7 +26,7 @@ Added robust error handling to hook script:
 4. **Graceful degradation:** Exit 0 (skip validation) if temp file operations fail
 
 ### Changes Made
-- `/Users/kooshapari/.claude/hooks/pre-write-validator.sh`:
+- `/Users/<REDACTED>/.claude/hooks/pre-write-validator.sh`:
   - Line 52-56: Python case - added fallback temp file creation
   - Line 67-70: Shell case - added fallback temp file creation and file checks
   - Line 83-87: TOML case - added fallback temp file creation

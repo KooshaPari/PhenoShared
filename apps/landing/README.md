@@ -1,19 +1,19 @@
 # thegent landing
 
-Production landing page at `thegent.kooshapari.com` for [KooshaPari/thegent](https://github.com/KooshaPari/thegent), the Python agent runtime and orchestration system in the Phenotype ecosystem.
+Production landing page at `thegent.<REDACTED>.com` for [<REDACTED>/thegent](https://github.com/<REDACTED>/thegent), the Python agent runtime and orchestration system in the Phenotype ecosystem.
 
 ## Purpose
 
 `apps/landing` is the repo-owned Tier-2 brand surface for theGent. It gives the runtime a stable domain, pulls public project metadata at build time, and exposes path-based microfrontends for docs, QA, observability, and pull-request previews.
 
-The site can still be mirrored to GitHub Pages at `https://kooshapari.github.io/thegent/`; links are generated through `src/lib/site.ts` so the Vercel custom-domain build and Pages base-path build both work.
+The site can still be mirrored to GitHub Pages at `https://<REDACTED>.github.io/thegent/`; links are generated through `src/lib/site.ts` so the Vercel custom-domain build and Pages base-path build both work.
 
 ## Architecture
 
 - **Frontend:** Astro 6 static site
 - **Styling:** Tailwind CSS 4 with Phenotype CSS tokens
 - **Deployment:** Vercel plus GitHub Pages mirror
-- **Domain:** `thegent.kooshapari.com` via Cloudflare CNAME
+- **Domain:** `thegent.<REDACTED>.com` via Cloudflare CNAME
 - **Data sources:** GitHub API, committed QA snapshots, PhenoObservability UI
 
 ## Local Development
@@ -42,7 +42,7 @@ task landing:preview
 
 ## Path Microfrontends
 
-Per Phenotype org-pages policy, `thegent.kooshapari.com` hosts these surfaces:
+Per Phenotype org-pages policy, `thegent.<REDACTED>.com` hosts these surfaces:
 
 | Path             | Status                        | Purpose                                                 |
 | ---------------- | ----------------------------- | ------------------------------------------------------- |
@@ -95,6 +95,6 @@ If a GitHub Pages mirror is kept, build with `GITHUB_PAGES=true`, which makes As
 
 ## Related
 
-- [theGent](https://github.com/KooshaPari/thegent)
-- [projects.kooshapari.com](https://github.com/KooshaPari/portfolio)
+- [theGent](https://github.com/<REDACTED>/thegent)
+- [projects.<REDACTED>.com](https://github.com/<REDACTED>/portfolio)
 - [Site infrastructure](docs/governance/site-infrastructure.md)

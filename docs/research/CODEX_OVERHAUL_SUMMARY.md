@@ -22,7 +22,7 @@ A comprehensive lightweight & scalable overhaul of OpenAI Codex CLI has been des
 
 ### 1. Design Document (28 KB)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/research/CODEX_OVERHAUL_DESIGN.md`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/research/CODEX_OVERHAUL_DESIGN.md`
 
 **Sections:**
 
@@ -39,7 +39,7 @@ A comprehensive lightweight & scalable overhaul of OpenAI Codex CLI has been des
 
 ### 2. Code Enhancements (100 LOC added)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`
 
 **New Functions:**
 
@@ -59,7 +59,7 @@ A comprehensive lightweight & scalable overhaul of OpenAI Codex CLI has been des
 
 ### 3. Research & Findings (14 KB)
 
-**File:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/research/CONVERSATION_DUMP_2026-02-20_CODEX_OVERHAUL.md`
+**File:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/research/CONVERSATION_DUMP_2026-02-20_CODEX_OVERHAUL.md`
 
 **Contents:**
 

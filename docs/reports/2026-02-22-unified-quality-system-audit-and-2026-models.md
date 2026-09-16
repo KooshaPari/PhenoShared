@@ -1,7 +1,7 @@
 # Unified Quality System Audit + 2026 Model Research
 
 Date: 2026-02-22
-Scope: `thegent` + available sibling repos in `/Users/kooshapari/temp-PRODVERCEL/485/kush`
+Scope: `thegent` + available sibling repos in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush`
 
 ## Executive Answer
 
@@ -60,8 +60,8 @@ Current state is best described as:
 - `atoms-mcp-prod` has strong test/marker/lint/type infra (pytest markers, ruff, mypy, xdist), but appears as a separate quality system rather than unified runtime.
   - Files: `atoms-mcp-prod/pyproject.toml`, `atoms-mcp-prod/Taskfile.yml`
 - Not locally present in this workspace snapshot:
-  - `/Users/kooshapari/temp-PRODVERCEL/485/kush/kwality`
-  - `/Users/kooshapari/temp-PRODVERCEL/485/kush/atomsAgent`
+  - `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/kwality`
+  - `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atomsAgent`
 
 ## Gap: Why this is not yet the full “Unified Quality Tool”
 

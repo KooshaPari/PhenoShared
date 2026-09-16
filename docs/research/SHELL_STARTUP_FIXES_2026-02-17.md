@@ -11,7 +11,7 @@
 
 ### 1. direnv Flake Search Error ✅ FIXING
 
-**Error:** `path '/Users/kooshapari/temp-PRODVERCEL/485/kush' does not contain a 'flake.nix', searching up`
+**Error:** `path '/Users/<REDACTED>/temp-PRODVERCEL/485/kush' does not contain a 'flake.nix', searching up`
 **Root Cause:** direnv searching from parent directory, flake.nix is in `thegent/` subdirectory
 **Fix:** Updated `.envrc` to check subdirectories (thegent) for flake.nix
 

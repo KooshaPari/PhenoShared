@@ -244,10 +244,10 @@ func (a *ACPAdapter) Translate(_ context.Context, req *ChatCompletionRequest) (*
 
 ## References
 
-- Python ACP Adapter: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/mcp/server_dispatch_helpers.py`
-- Go ACP Adapter: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/translator/acp/acp_adapter.go`
-- ACPClient: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/adapters/acp_client.py`
-- Test File: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/tests/adapters/test_parity_adapters_vs_cliproxy.py`
+- Python ACP Adapter: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/mcp/server_dispatch_helpers.py`
+- Go ACP Adapter: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/translator/acp/acp_adapter.go`
+- ACPClient: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/adapters/acp_client.py`
+- Test File: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tests/adapters/test_parity_adapters_vs_cliproxy.py`
 
 ## Related ADRs/RFCs
 

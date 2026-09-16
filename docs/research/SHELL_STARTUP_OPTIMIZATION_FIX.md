@@ -12,7 +12,7 @@
 Commands like this were hanging:
 
 ```bash
-. ~/.zshenv && cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent && test -f flake.nix && echo "flake.nix exists" && head -3 flake.nix
+. ~/.zshenv && cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent && test -f flake.nix && echo "flake.nix exists" && head -3 flake.nix
 ```
 
 **Root Cause:** The `.envrc` file was using `use flake` which triggers direnv to evaluate the Nix flake. This evaluation takes ~3m 40s because it needs to:
@@ -82,11 +82,11 @@ fi
 
 ```bash
 # Test with bash
-time (bash -c '. ~/.zshenv && cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent && test -f flake.nix && echo "flake.nix exists" && head -3 flake.nix')
+time (bash -c '. ~/.zshenv && cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent && test -f flake.nix && echo "flake.nix exists" && head -3 flake.nix')
 # Result: 0.016s ✅
 
 # Test with zsh
-time (zsh -c '. ~/.zshenv && cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent && test -f flake.nix && echo "flake.nix exists" && head -3 flake.nix')
+time (zsh -c '. ~/.zshenv && cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent && test -f flake.nix && echo "flake.nix exists" && head -3 flake.nix')
 # Result: ~0.01s ✅
 ```
 

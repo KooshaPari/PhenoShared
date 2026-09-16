@@ -308,7 +308,7 @@ _thegent_gh_is_comment_payload() {
     esac
   done
 
-  [[ "${body:l}" == *"@kooshapari"* ]]
+  [[ "${body:l}" == *"@<REDACTED>"* ]]
 }
 
 _thegent_gh_write_command() {
@@ -445,16 +445,16 @@ _thegent_gh_is_reply_command() {
   if _thegent_gh_write_command "$@"; then
     local owner
     owner="$(_thegent_gh_repo_owner "$@")"
-    if [[ "${owner:l}" != "kooshapari" ]]; then
+    if [[ "${owner:l}" != "<REDACTED>" ]]; then
       if ! _thegent_gh_is_reply_command "$@"; then
-        echo "[thegent] blocked: read-only governance mode for gh outside KooshaPari namespace: ${1:-gh} ${2:-}" >&2
-        echo "[thegent] outside KooshaPari namespace, only allowed writes are explicit @kooshapari replies on issue/pr comment/review." >&2
-        echo "[thegent] include --repo KooshaPari/<repo> to bypass, or include '@kooshapari' in payload for reply exceptions." >&2
+        echo "[thegent] blocked: read-only governance mode for gh outside <REDACTED> namespace: ${1:-gh} ${2:-}" >&2
+        echo "[thegent] outside <REDACTED> namespace, only allowed writes are explicit @<REDACTED> replies on issue/pr comment/review." >&2
+        echo "[thegent] include --repo <REDACTED>/<repo> to bypass, or include '@<REDACTED>' in payload for reply exceptions." >&2
         return 1
       fi
 
       if ! _thegent_gh_is_comment_payload "$@"; then
-        echo "[thegent] blocked: write reply requires explicit @kooshapari mention in the provided body." >&2
+        echo "[thegent] blocked: write reply requires explicit @<REDACTED> mention in the provided body." >&2
         return 1
       fi
     fi

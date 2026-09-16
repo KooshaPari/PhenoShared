@@ -41,7 +41,7 @@ SwarmController (main orchestrator)
 ### 1. Installation
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 pip3 install psutil pyyaml
 ```
 

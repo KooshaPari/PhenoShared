@@ -2,7 +2,7 @@
 
 ## Scope
 
-Delivered one additional modular extraction/compatibility slice per assigned item in `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`:
+Delivered one additional modular extraction/compatibility slice per assigned item in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`:
 
 - WL-121: extended boundary checker compact summary with clean-file count.
 - WL-123: extended deprecated alias compact summary with unmapped deprecated count.

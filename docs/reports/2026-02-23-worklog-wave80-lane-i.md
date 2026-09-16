@@ -3,7 +3,7 @@
 ## Scope
 
 - Owner lane: `wave-80-lane-i`
-- Target repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
+- Target repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
 - Request: implement next 10 open cliproxy items with tests; no commits.
 
 ## Deterministic Open-Item Selection

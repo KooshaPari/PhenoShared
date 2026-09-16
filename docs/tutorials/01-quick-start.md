@@ -13,13 +13,13 @@ Get thegent up and running in 5 minutes.
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/bootstrap.sh | sh -s -- install
+curl -fsSL https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/bootstrap.sh | sh -s -- install
 ```
 
 ### From Source
 
 ```bash
-git clone https://github.com/kooshapari/thegent
+git clone https://github.com/<REDACTED>/thegent
 cd thegent
 pip install -e .
 ```

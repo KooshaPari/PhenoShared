@@ -114,8 +114,8 @@ scoop install tailscale
 
 ```bash
 # In WSL, access secrets via the Windows-mounted filesystem
-export SOPS_AGE_KEY_FILE=/mnt/c/Users/kooshapari/.config/age/phenotype.key
-export PHENOTYPE_SOPS_SECRETS=/mnt/c/Users/kooshapari/.local/state/phenotype/secrets/secrets.env.age
+export SOPS_AGE_KEY_FILE=/mnt/c/Users/<REDACTED>/.config/age/phenotype.key
+export PHENOTYPE_SOPS_SECRETS=/mnt/c/Users/<REDACTED>/.local/state/phenotype/secrets/secrets.env.age
 
 # Or mount the encrypted secrets into WSL
 # Add to /etc/wsl.conf on Windows side:
@@ -398,7 +398,7 @@ mesh hs
 orbctl list
 
 # Check Headscale logs
-orb bash -c 'tail -50 /home/kooshapari/headscale/headscale.log'
+orb bash -c 'tail -50 /home/<REDACTED>/headscale/headscale.log'
 
 # Verify API
 curl http://192.168.139.156:8080/health

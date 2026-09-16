@@ -402,7 +402,7 @@ docs/
 ### Quick Start (5 minutes)
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 
 # Run tests
 python3 -m unittest scripts.test_agent_identity_system -v

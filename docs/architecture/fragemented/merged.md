@@ -173,7 +173,7 @@ def initialize_agent_identity(project: str, role: str, tier: str):
         "mcp": "127.0.0.1:3847",
         "mcp_scheme": "stdio",
         "http": "http://127.0.0.1:8317",
-        "git_home": "/Users/kooshapari/temp-PRODVERCEL/485/kush"
+        "git_home": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush"
       },
       "resource_quota": {
         "cpu_percent": 40,
@@ -209,7 +209,7 @@ def initialize_agent_identity(project: str, role: str, tier: str):
       ],
       "endpoints": {
         "mcp": "127.0.0.1:3847",
-        "message_queue": "/Users/kooshapari/.claude/civilization/queues/kush:runner-1.mq"
+        "message_queue": "/Users/<REDACTED>/.claude/civilization/queues/kush:runner-1.mq"
       },
       "resource_quota": {
         "cpu_percent": 15,
@@ -277,7 +277,7 @@ def initialize_agent_identity(project: str, role: str, tier: str):
     {
       "name": "kush",
       "created_at": "2026-02-10T08:00:00Z",
-      "git_home": "/Users/kooshapari/temp-PRODVERCEL/485/kush",
+      "git_home": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush",
       "agents": [
         "kush:8d3f2c1a-5e7b-4d2f-9e1c-6a8b3f2d1e0a:L1:claude-code",
         "kush:a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d:L2:runner-1",
@@ -296,7 +296,7 @@ def initialize_agent_identity(project: str, role: str, tier: str):
     {
       "name": "atoms",
       "created_at": "2026-02-15T12:30:00Z",
-      "git_home": "/Users/kooshapari/atoms",
+      "git_home": "/Users/<REDACTED>/atoms",
       "agents": [
         "atoms:7e8f9a0b-1c2d-3e4f-5a6b-7c8d-9e0f:L1:claude",
         "atoms:3d4e5f6a-7b8c-9d0e-1f2a-3b4c-5d6e:L3:cursor-01"
@@ -662,7 +662,7 @@ Query: resolve("kush:8d3f2c1a-5e7b-4d2f-9e1c-6a8b3f2d1e0a:L1:claude-code")
              "endpoints": {
                "mcp": "127.0.0.1:3847",
                "http": "http://127.0.0.1:8317",
-               "git_home": "/Users/kooshapari/temp-PRODVERCEL/485/kush"
+               "git_home": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush"
              }
            }
 ```
@@ -2146,7 +2146,7 @@ thegent:5c6d7e8f-9a0b-1c2d-3e4f-5a6b-7c8d:L2:reviewer-1
       "endpoints": {
         "mcp": "localhost:3847",
         "http": "http://localhost:8317",
-        "git_home": "/Users/kooshapari/temp-PRODVERCEL/485/kush"
+        "git_home": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush"
       },
       "resources": {
         "cpu_quota_percent": 40,

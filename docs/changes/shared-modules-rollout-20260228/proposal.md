@@ -22,13 +22,13 @@ composition.
 ## Active Worktrees (Bootstrapped)
 
 1. `helios-cli` lane:
-   `/Users/kooshapari/CodeProjects/Phenotype/repos/.worktrees/helios-cli--mod-policy-gate-v1`
+   `/Users/<REDACTED>/CodeProjects/Phenotype/repos/.worktrees/helios-cli--mod-policy-gate-v1`
    branch `mod/policy-gate-v1`
 2. `thegent` composition lane:
-   `/Users/kooshapari/CodeProjects/Phenotype/repos/.worktrees/thegent--mod-app-composition-v1`
+   `/Users/<REDACTED>/CodeProjects/Phenotype/repos/.worktrees/thegent--mod-app-composition-v1`
    branch `mod/thegent-app-composition-v1`
 3. `cliproxyapi-plusplus` lane:
-   `/Users/kooshapari/CodeProjects/Phenotype/repos/.worktrees/cliproxyapi-plusplus--mod-proxy-auth-access-sdk-v1`
+   `/Users/<REDACTED>/CodeProjects/Phenotype/repos/.worktrees/cliproxyapi-plusplus--mod-proxy-auth-access-sdk-v1`
    branch `mod/proxy-auth-access-sdk-v1`
 
 ## Success Criteria

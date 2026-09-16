@@ -280,7 +280,7 @@ All Phase 2.1 components are ready. To use them:
 
 ```bash
 # Activate project
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 
 # Import and use
 python -c "from governance.providers import ProviderRegistry; r = ProviderRegistry(); print(len(r.list_providers()))"

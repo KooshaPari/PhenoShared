@@ -59,7 +59,7 @@ In `pyproject.toml`, under `[project] dependencies`, add after the `praw` line:
 **Step 3: Install**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent && uv sync
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent && uv sync
 ```
 
 **Step 4: Run test**

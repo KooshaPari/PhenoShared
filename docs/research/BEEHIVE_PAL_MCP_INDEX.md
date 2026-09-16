@@ -55,7 +55,7 @@
 
 ### Secondary: zen-mcp-server (Reference)
 
-**Local Path**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server`
+**Local Path**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server`
 **Status**: Production-ready reference implementation
 
 **Why it's useful**: Shows hexagonal architecture (domain/application/infrastructure/presentation) applied to multi-model MCP server. Directly applicable to thegent's structure.

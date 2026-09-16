@@ -194,7 +194,7 @@ def process_directory(root: Path) -> None:
             f.write_text(rewritten, encoding="utf-8")
 
 
-BASE = Path("/Users/kooshapari/CodeProjects/Phenotype/repos/thegent-wtrees/workspace/packages")
+BASE = Path("/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent-wtrees/workspace/packages")
 
 PACKAGES = [
     BASE / "thegent-core/src/thegent_core",

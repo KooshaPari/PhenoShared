@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPOS_ROOT="/Users/kooshapari/CodeProjects/Phenotype/repos"
-MANIFEST="/Users/kooshapari/CodeProjects/Phenotype/repos/thegent/docs/reports/reusable-tooling-audit/phase1_tooling_split_plan.json"
+REPOS_ROOT="/Users/<REDACTED>/CodeProjects/Phenotype/repos"
+MANIFEST="/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent/docs/reports/reusable-tooling-audit/phase1_tooling_split_plan.json"
 DRY_RUN=${DRY_RUN:-1}
 
 python - <<'PY'
@@ -10,9 +10,9 @@ import json, os, pathlib, shutil, argparse
 from pathlib import Path
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--manifest", default="/Users/kooshapari/CodeProjects/Phenotype/repos/thegent/docs/reports/reusable-tooling-audit/phase1_tooling_split_plan.json")
+parser.add_argument("--manifest", default="/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent/docs/reports/reusable-tooling-audit/phase1_tooling_split_plan.json")
 parser.add_argument("--apply", action="store_true")
-parser.add_argument("--repo-root", default="/Users/kooshapari/CodeProjects/Phenotype/repos")
+parser.add_argument("--repo-root", default="/Users/<REDACTED>/CodeProjects/Phenotype/repos")
 args = parser.parse_args()
 
 payload = json.loads(Path(args.manifest).read_text())

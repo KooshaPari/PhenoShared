@@ -120,7 +120,7 @@ A complete **test-driven development** roadmap for rewriting thegent's Python in
 
 ```bash
 # Development build
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 maturin develop --release
 
 # Run all Rust tests

@@ -22,7 +22,7 @@ Successfully consolidated environment variable access in two critical thegent fi
 
 ## Files Modified
 
-### 1. `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/dex_main.py`
+### 1. `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/dex_main.py`
 
 **Changes**: 3 occurrences
 
@@ -95,7 +95,7 @@ def _get_codex_env(provider: str, model: str) -> dict[str, str]:
 
 ---
 
-### 2. `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/install.py`
+### 2. `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/install.py`
 
 **Changes**: 5 occurrences
 
@@ -271,7 +271,7 @@ Settings parameter added: 5 functions ✓
 
 ## Settings Fields Used
 
-All fields exist in `ThegentSettings` (confirmed in `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/config.py`):
+All fields exist in `ThegentSettings` (confirmed in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/config.py`):
 
 | Field                  | Type           | Location               | Validator                                             |
 | ---------------------- | -------------- | ---------------------- | ----------------------------------------------------- |
@@ -396,12 +396,12 @@ thegent install --dry-run
 ## Files Changed Summary
 
 ```
-✓ /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/dex_main.py
+✓ /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/dex_main.py
   - 3 environment consolidations
   - 0 breaking changes
   - Syntax: OK
 
-✓ /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/install.py
+✓ /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/install.py
   - 5 environment consolidations
   - 0 breaking changes
   - Syntax: OK

@@ -2,20 +2,20 @@
 
 ## Goal
 
-Inventory local standalone git roots under `Phenotype/repos`, compare them to the public `KooshaPari` GitHub repo surface, and record exact overlap and gaps.
+Inventory local standalone git roots under `Phenotype/repos`, compare them to the public `<REDACTED>` GitHub repo surface, and record exact overlap and gaps.
 
 ## Scope
 
-- Local standalone git roots under `/Users/kooshapari/CodeProjects/Phenotype/repos`
-- Public GitHub repositories under `KooshaPari`
+- Local standalone git roots under `/Users/<REDACTED>/CodeProjects/Phenotype/repos`
+- Public GitHub repositories under `<REDACTED>`
 - Case-insensitive basename comparison only
 
 ## Method
 
 - Local inventory counted only directories with a direct `.git` entry at the repo root.
 - Worktree lanes, archived mirrors, and nested non-root workspaces were not counted as standalone repos.
-- GitHub inventory initially came from the public `GET /users/kooshapari/repos?per_page=100&page=N`
-  endpoint, then from authenticated `gh repo list KooshaPari --visibility public|private`.
+- GitHub inventory initially came from the public `GET /users/<REDACTED>/repos?per_page=100&page=N`
+  endpoint, then from authenticated `gh repo list <REDACTED> --visibility public|private`.
 
 ## Snapshot
 

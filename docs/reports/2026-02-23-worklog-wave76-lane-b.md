@@ -2,7 +2,7 @@
 
 Scope: `CPB-B1..CPB-B10` mapped to the next open items in `docs/reference/WORK_STREAM_CLIPROXY_ALL.md` after Lane A slice (items 11-20).
 
-Repo touched: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
+Repo touched: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
 
 ## Reconciliation Note
 
@@ -91,10 +91,10 @@ Repo touched: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
 
 ## Files Verified (Authoritative Baseline)
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/translator/gemini/common/sanitize.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/translator/gemini/common/sanitize_test.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/api/handlers/management/handler.go`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/api/handlers/management/management_extra_test.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/translator/gemini/common/sanitize.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/translator/gemini/common/sanitize_test.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/api/handlers/management/handler.go`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus/pkg/llmproxy/api/handlers/management/management_extra_test.go`
 
 ## Verification Commands
 

@@ -23,7 +23,7 @@ class TestIsAgentInCmd:
     def test_codex(self) -> None:
         assert is_agent_in_cmd("/usr/local/bin/codex") is True
         assert is_agent_in_cmd("codex run task") is True
-        assert is_agent_in_cmd("/Users/kooshapari/.ante/bin/ante --model glm-5") is True
+        assert is_agent_in_cmd("/Users/<REDACTED>/.ante/bin/ante --model glm-5") is True
         assert is_agent_in_cmd("fanta --model MiniMax-M2.5") is True
 
     def test_non_agent(self) -> None:

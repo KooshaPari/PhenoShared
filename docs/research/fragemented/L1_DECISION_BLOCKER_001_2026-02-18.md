@@ -66,7 +66,7 @@ Phase 2-3 tasks in EXECUTION_KICKOFF are treated as **new work** that should be 
 
 ## Supporting Evidence
 
-**See:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/docs/research/BLOCKER_ANALYSIS_2026-02-18.md` for detailed analysis
+**See:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs/research/BLOCKER_ANALYSIS_2026-02-18.md` for detailed analysis
 
 ---
 

@@ -1,7 +1,7 @@
 # Blocker Closeout 3 — WL-120 / WL-136
 
 Date: 2026-02-21
-Repo: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`
+Repo: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`
 
 ## Scope Executed
 

@@ -1,6 +1,6 @@
 # Merged Fragmented Markdown
 
-## Source: /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/templates/projects/ag-dd/docs
+## Source: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/templates/projects/ag-dd/docs
 ## Source: reference/WORK_STREAM.md
 
 # WORK_STREAM

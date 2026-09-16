@@ -24,7 +24,7 @@ Built a **definitive parity matrix** comparing Codex (current state) against fou
 
 ### Understood Codex Current State
 
-From `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`:
+From `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py`:
 
 - Runs via Rust binary at `codex exec - --skip-git-repo-check`
 - Supports multiple sandbox modes: `--sandbox workspace-write`, `--full-auto`
@@ -189,7 +189,7 @@ Metrics: success rate, latency, tokens, tool calls, overall score
 
 ## Data Sources
 
-- **Codex**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py` (558 lines)
+- **Codex**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/agents/codex_proxy.py` (558 lines)
 - **Claude Code**: [Official Docs](https://code.claude.com/docs/en/overview), [GitHub Changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - **Gemini CLI**: [GitHub Repo](https://github.com/google-gemini/gemini-cli), [Hooks Guide](https://developers.googleblog.com/tailor-gemini-cli-to-your-workflow-with-hooks/)
 - **Copilot Workspace**: [Agent Mode Preview](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode), [Agent Skills Docs](https://code.visualstudio.com/docs/copilot/customization/agent-skills)
@@ -202,7 +202,7 @@ Metrics: success rate, latency, tokens, tool calls, overall score
 
 ### Primary Artifact
 
-**File**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/reference/HARNESS_PARITY_MATRIX.md`
+**File**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/reference/HARNESS_PARITY_MATRIX.md`
 
 **Contents**:
 

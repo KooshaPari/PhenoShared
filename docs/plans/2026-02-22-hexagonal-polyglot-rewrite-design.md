@@ -2,7 +2,7 @@
 
 **Date:** 2026-02-22
 **Status:** Draft — Pending Plan
-**Owner:** kooshapari
+**Owner:** <REDACTED>
 **Approach:** B+C Hybrid — Simultaneous hexagonal split + polyglot rewrites (non-incremental)
 
 ---

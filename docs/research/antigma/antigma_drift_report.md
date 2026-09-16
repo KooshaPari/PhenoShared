@@ -1,7 +1,7 @@
 # Antigma Docs vs Runtime Drift Report
 
 - Generated: 2026-02-20T08:35:22.734249+00:00
-- Runtime binary: `/Users/kooshapari/.ante/bin/ante`
+- Runtime binary: `/Users/<REDACTED>/.ante/bin/ante`
 - Runtime version: `ante 0.0.preview6`
 
 ## Auth Flow Evidence
@@ -29,5 +29,5 @@
 
 ## Artifacts
 
-- Inventory JSON: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/research/antigma/antigma_inventory.json`
-- Network log: `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/network-2026-02-20T08-34-31-227Z.log`
+- Inventory JSON: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/research/antigma/antigma_inventory.json`
+- Network log: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/.playwright-cli/network-2026-02-20T08-34-31-227Z.log`

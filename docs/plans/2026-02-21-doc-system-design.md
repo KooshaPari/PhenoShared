@@ -295,7 +295,7 @@ srcExclude: [
 
 New `docs-hub/` at workspace root:
 ```
-/Users/kooshapari/temp-PRODVERCEL/485/kush/docs-hub/
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/docs-hub/
 ├── .vitepress/
 │   ├── config.ts          # Hub config with cross-project-links to thegent + trace
 │   └── sidebar.ts         # Auto-generated from both project sidebars

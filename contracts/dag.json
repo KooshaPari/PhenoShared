@@ -1,8 +1,8 @@
-{"generated_at":"2026-02-16T14:02:37Z","project_dir":"/Users/kooshapari","sources":{
-  "plan": "/Users/kooshapari/PLAN.md",
-  "item_index": "/Users/kooshapari/contracts/items-index.json",
-  "functional_requirements": "/Users/kooshapari/FUNCTIONAL_REQUIREMENTS.md",
-  "prd": "/Users/kooshapari/PRD.md",
-  "adr": "/Users/kooshapari/ADR.md",
-  "user_journeys": "/Users/kooshapari/USER_JOURNEYS.md"
+{"generated_at":"2026-02-16T14:02:37Z","project_dir":"/Users/<REDACTED>","sources":{
+  "plan": "/Users/<REDACTED>/PLAN.md",
+  "item_index": "/Users/<REDACTED>/contracts/items-index.json",
+  "functional_requirements": "/Users/<REDACTED>/FUNCTIONAL_REQUIREMENTS.md",
+  "prd": "/Users/<REDACTED>/PRD.md",
+  "adr": "/Users/<REDACTED>/ADR.md",
+  "user_journeys": "/Users/<REDACTED>/USER_JOURNEYS.md"
 },"node_count":0,"edge_count":0,"spec_edge_count":0,"nodes":[],"edges":[]}

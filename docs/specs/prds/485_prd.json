@@ -41470,7 +41470,7 @@
     {
       "id": "485-feat-1814",
       "title": "Public",
-      "description": "`https://dashboard.kooshapari.com` (via Cloudflare tunnel)",
+      "description": "`https://dashboard.<REDACTED>.com` (via Cloudflare tunnel)",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -41478,7 +41478,7 @@
     {
       "id": "485-feat-1815",
       "title": "OAuth",
-      "description": "`https://dashboard.kooshapari.com/api/oauth/start`",
+      "description": "`https://dashboard.<REDACTED>.com/api/oauth/start`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -42094,7 +42094,7 @@
     {
       "id": "485-feat-1892",
       "title": "Tunnel",
-      "description": "Should create dedicated tunnel at zen.kooshapari.com",
+      "description": "Should create dedicated tunnel at zen.<REDACTED>.com",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -42134,7 +42134,7 @@
     {
       "id": "485-feat-1897",
       "title": "Dedicated Tunnel",
-      "description": "Creates zen.kooshapari.com tunnel (not unified)",
+      "description": "Creates zen.<REDACTED>.com tunnel (not unified)",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -42478,7 +42478,7 @@
     {
       "id": "485-feat-1940",
       "title": "After",
-      "description": "TunnelManager creates dedicated zen.kooshapari.com tunnel",
+      "description": "TunnelManager creates dedicated zen.<REDACTED>.com tunnel",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -44142,7 +44142,7 @@
     {
       "id": "485-feat-2148",
       "title": "Reference",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/Byteport/byteport.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/Byteport/byteport.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -44150,7 +44150,7 @@
     {
       "id": "485-feat-2149",
       "title": "New Implementation",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server/zen_launcher.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server/zen_launcher.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -44158,7 +44158,7 @@
     {
       "id": "485-feat-2150",
       "title": "Entry Point",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server/start_zen_production.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server/start_zen_production.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -44166,7 +44166,7 @@
     {
       "id": "485-feat-2151",
       "title": "Old Implementation",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server/scripts/zen_monitor_v2.py` (kept as fallback)",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server/scripts/zen_monitor_v2.py` (kept as fallback)",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -44294,7 +44294,7 @@
     {
       "id": "485-feat-2167",
       "title": "Tunnel",
-      "description": "Dedicated tunnel at zen.kooshapari.com",
+      "description": "Dedicated tunnel at zen.<REDACTED>.com",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -46022,7 +46022,7 @@
     {
       "id": "485-feat-2383",
       "title": "Setup Tunnel",
-      "description": "- Creates https://zen.kooshapari.com",
+      "description": "- Creates https://zen.<REDACTED>.com",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -49830,7 +49830,7 @@
     {
       "id": "485-feat-2859",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/archive_backup_20251009.tar.gz`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/archive_backup_20251009.tar.gz`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50446,7 +50446,7 @@
     {
       "id": "485-feat-2936",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/infrastructure.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/infrastructure.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50478,7 +50478,7 @@
     {
       "id": "485-feat-2940",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/auth/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/auth/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50542,7 +50542,7 @@
     {
       "id": "485-feat-2948",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/vector.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/vector.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50574,7 +50574,7 @@
     {
       "id": "485-feat-2952",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/tests/framework/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/tests/framework/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50638,7 +50638,7 @@
     {
       "id": "485-feat-2960",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50790,7 +50790,7 @@
     {
       "id": "485-feat-2979",
       "title": "File:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/server.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/server.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50822,7 +50822,7 @@
     {
       "id": "485-feat-2983",
       "title": "Directory:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/tools/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/tools/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50854,7 +50854,7 @@
     {
       "id": "485-feat-2987",
       "title": "File:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/infrastructure.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/infrastructure.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50886,7 +50886,7 @@
     {
       "id": "485-feat-2991",
       "title": "File:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/vector.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/vector.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50902,7 +50902,7 @@
     {
       "id": "485-feat-2993",
       "title": "File:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/session.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/session.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50918,7 +50918,7 @@
     {
       "id": "485-feat-2995",
       "title": "Directory:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/auth/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/auth/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -50942,7 +50942,7 @@
     {
       "id": "485-feat-2998",
       "title": "Directory:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/tests/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/tests/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -51006,7 +51006,7 @@
     {
       "id": "485-feat-3006",
       "title": "Directory:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/infrastructure/sql/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/infrastructure/sql/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -51022,7 +51022,7 @@
     {
       "id": "485-feat-3008",
       "title": "File:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/infrastructure/factory.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/infrastructure/factory.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -51038,7 +51038,7 @@
     {
       "id": "485-feat-3010",
       "title": "Directory:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/lib-sdks/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/lib-sdks/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -54486,7 +54486,7 @@
     {
       "id": "485-feat-3441",
       "title": "URL:",
-      "description": "https://atomcp.kooshapari.com (via CloudFlare tunnel)",
+      "description": "https://atomcp.<REDACTED>.com (via CloudFlare tunnel)",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -54534,7 +54534,7 @@
     {
       "id": "485-feat-3447",
       "title": "URL:",
-      "description": "https://atomcp.kooshapari.com",
+      "description": "https://atomcp.<REDACTED>.com",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -55614,7 +55614,7 @@
     {
       "id": "485-feat-3582",
       "title": "Git branch mapping",
-      "description": "- `main` \u2192 production (`atomcp.kooshapari.com`)",
+      "description": "- `main` \u2192 production (`atomcp.<REDACTED>.com`)",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -55958,7 +55958,7 @@
     {
       "id": "485-feat-3625",
       "title": "Local",
-      "description": "`python start_local_server.py` \u2192 CloudFlare tunnel \u2192 `https://atomcp.kooshapari.com`",
+      "description": "`python start_local_server.py` \u2192 CloudFlare tunnel \u2192 `https://atomcp.<REDACTED>.com`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -55974,7 +55974,7 @@
     {
       "id": "485-feat-3627",
       "title": "Production",
-      "description": "`git push origin main` \u2192 Vercel auto-deploy \u2192 `https://atomcp.kooshapari.com`",
+      "description": "`git push origin main` \u2192 Vercel auto-deploy \u2192 `https://atomcp.<REDACTED>.com`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -98352,7 +98352,7 @@
     {
       "id": "485-feat-1814",
       "title": "Public",
-      "description": "`https://dashboard.kooshapari.com` (via Cloudflare tunnel)",
+      "description": "`https://dashboard.<REDACTED>.com` (via Cloudflare tunnel)",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -98360,7 +98360,7 @@
     {
       "id": "485-feat-1815",
       "title": "OAuth",
-      "description": "`https://dashboard.kooshapari.com/api/oauth/start`",
+      "description": "`https://dashboard.<REDACTED>.com/api/oauth/start`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -98976,7 +98976,7 @@
     {
       "id": "485-feat-1892",
       "title": "Tunnel",
-      "description": "Should create dedicated tunnel at zen.kooshapari.com",
+      "description": "Should create dedicated tunnel at zen.<REDACTED>.com",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -99016,7 +99016,7 @@
     {
       "id": "485-feat-1897",
       "title": "Dedicated Tunnel",
-      "description": "Creates zen.kooshapari.com tunnel (not unified)",
+      "description": "Creates zen.<REDACTED>.com tunnel (not unified)",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -99360,7 +99360,7 @@
     {
       "id": "485-feat-1940",
       "title": "After",
-      "description": "TunnelManager creates dedicated zen.kooshapari.com tunnel",
+      "description": "TunnelManager creates dedicated zen.<REDACTED>.com tunnel",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -101024,7 +101024,7 @@
     {
       "id": "485-feat-2148",
       "title": "Reference",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/Byteport/byteport.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/Byteport/byteport.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -101032,7 +101032,7 @@
     {
       "id": "485-feat-2149",
       "title": "New Implementation",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server/zen_launcher.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server/zen_launcher.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -101040,7 +101040,7 @@
     {
       "id": "485-feat-2150",
       "title": "Entry Point",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server/start_zen_production.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server/start_zen_production.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -101048,7 +101048,7 @@
     {
       "id": "485-feat-2151",
       "title": "Old Implementation",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/zen-mcp-server/scripts/zen_monitor_v2.py` (kept as fallback)",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/zen-mcp-server/scripts/zen_monitor_v2.py` (kept as fallback)",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -101176,7 +101176,7 @@
     {
       "id": "485-feat-2167",
       "title": "Tunnel",
-      "description": "Dedicated tunnel at zen.kooshapari.com",
+      "description": "Dedicated tunnel at zen.<REDACTED>.com",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -102904,7 +102904,7 @@
     {
       "id": "485-feat-2383",
       "title": "Setup Tunnel",
-      "description": "- Creates https://zen.kooshapari.com",
+      "description": "- Creates https://zen.<REDACTED>.com",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -106712,7 +106712,7 @@
     {
       "id": "485-feat-2859",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/archive_backup_20251009.tar.gz`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/archive_backup_20251009.tar.gz`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107328,7 +107328,7 @@
     {
       "id": "485-feat-2936",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/infrastructure.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/infrastructure.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107360,7 +107360,7 @@
     {
       "id": "485-feat-2940",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/auth/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/auth/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107424,7 +107424,7 @@
     {
       "id": "485-feat-2948",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/vector.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/vector.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107456,7 +107456,7 @@
     {
       "id": "485-feat-2952",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/tests/framework/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/tests/framework/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107520,7 +107520,7 @@
     {
       "id": "485-feat-2960",
       "title": "Location:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107672,7 +107672,7 @@
     {
       "id": "485-feat-2979",
       "title": "File:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/server.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/server.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107704,7 +107704,7 @@
     {
       "id": "485-feat-2983",
       "title": "Directory:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/tools/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/tools/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107736,7 +107736,7 @@
     {
       "id": "485-feat-2987",
       "title": "File:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/infrastructure.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/infrastructure.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107768,7 +107768,7 @@
     {
       "id": "485-feat-2991",
       "title": "File:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/vector.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/vector.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107784,7 +107784,7 @@
     {
       "id": "485-feat-2993",
       "title": "File:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/session.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/config/session.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107800,7 +107800,7 @@
     {
       "id": "485-feat-2995",
       "title": "Directory:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/auth/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/auth/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107824,7 +107824,7 @@
     {
       "id": "485-feat-2998",
       "title": "Directory:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/tests/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/tests/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107888,7 +107888,7 @@
     {
       "id": "485-feat-3006",
       "title": "Directory:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/infrastructure/sql/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/infrastructure/sql/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107904,7 +107904,7 @@
     {
       "id": "485-feat-3008",
       "title": "File:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/infrastructure/factory.py`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/infrastructure/factory.py`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -107920,7 +107920,7 @@
     {
       "id": "485-feat-3010",
       "title": "Directory:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/lib-sdks/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/lib-sdks/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -111368,7 +111368,7 @@
     {
       "id": "485-feat-3441",
       "title": "URL:",
-      "description": "https://atomcp.kooshapari.com (via CloudFlare tunnel)",
+      "description": "https://atomcp.<REDACTED>.com (via CloudFlare tunnel)",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -111416,7 +111416,7 @@
     {
       "id": "485-feat-3447",
       "title": "URL:",
-      "description": "https://atomcp.kooshapari.com",
+      "description": "https://atomcp.<REDACTED>.com",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -112496,7 +112496,7 @@
     {
       "id": "485-feat-3582",
       "title": "Git branch mapping",
-      "description": "- `main` \u2192 production (`atomcp.kooshapari.com`)",
+      "description": "- `main` \u2192 production (`atomcp.<REDACTED>.com`)",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -112840,7 +112840,7 @@
     {
       "id": "485-feat-3625",
       "title": "Local",
-      "description": "`python start_local_server.py` \u2192 CloudFlare tunnel \u2192 `https://atomcp.kooshapari.com`",
+      "description": "`python start_local_server.py` \u2192 CloudFlare tunnel \u2192 `https://atomcp.<REDACTED>.com`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -112856,7 +112856,7 @@
     {
       "id": "485-feat-3627",
       "title": "Production",
-      "description": "`git push origin main` \u2192 Vercel auto-deploy \u2192 `https://atomcp.kooshapari.com`",
+      "description": "`git push origin main` \u2192 Vercel auto-deploy \u2192 `https://atomcp.<REDACTED>.com`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []

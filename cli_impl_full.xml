@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="129" skipped="0" tests="385" time="39.367" timestamp="2026-02-22T22:55:13.166570-07:00" hostname="Kooshas-Laptop.local"><testcase classname="tests.test_unit_cli_impl_coverage_d.TestResolveCwdExceptionFallback" name="test_resolve_cwd_exception_in_cache_key_uses_fallback" time="0.003"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_coverage_d.TestResolveCwdExceptionFallback object at 0x112ead1d0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_resolve_cwd_exception_in_0')
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="129" skipped="0" tests="385" time="39.367" timestamp="2026-02-22T22:55:13.166570-07:00" hostname="Kooshas-Laptop.local"><testcase classname="tests.test_unit_cli_impl_coverage_d.TestResolveCwdExceptionFallback" name="test_resolve_cwd_exception_in_cache_key_uses_fallback" time="0.003"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_coverage_d.TestResolveCwdExceptionFallback object at 0x112ead1d0&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_resolve_cwd_exception_in_0')
 
     def test_resolve_cwd_exception_in_cache_key_uses_fallback(self, tmp_path) -&gt; None:
         """When expanduser().resolve() raises on first call, the fallback cache key is used (line 79-80)."""
 &gt;       from thegent.cli.commands.impl import _CWD_CACHE, _resolve_cwd
-E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
+E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
 
-tests/test_unit_cli_impl_coverage_d.py:50: ImportError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionScopeDirsFallbackExists" name="test_fallback_returned_when_no_glob_match_but_dir_exists" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestNormalizeOutputFormatEmpty" name="test_empty_string_returns_default" time="0.057" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestRunBackgroundSessionObserverException" name="test_exception_reading_meta_returns_early" time="0.076" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestRunBackgroundSessionObserverException" name="test_invalid_started_at_utc_caught" time="0.027" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestValidateAgentEmpty" name="test_empty_agent_returns_error" time="0.000" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestValidateAgentEmpty" name="test_whitespace_agent_returns_error" time="0.000" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestValidateDagTaskIdAndDepId" name="test_invalid_task_id_in_validate_dag" time="0.001"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_coverage_d.TestValidateDagTaskIdAndDepId object at 0x112eada90&gt;,)
+tests/test_unit_cli_impl_coverage_d.py:50: ImportError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionScopeDirsFallbackExists" name="test_fallback_returned_when_no_glob_match_but_dir_exists" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestNormalizeOutputFormatEmpty" name="test_empty_string_returns_default" time="0.057" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestRunBackgroundSessionObserverException" name="test_exception_reading_meta_returns_early" time="0.076" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestRunBackgroundSessionObserverException" name="test_invalid_started_at_utc_caught" time="0.027" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestValidateAgentEmpty" name="test_empty_agent_returns_error" time="0.000" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestValidateAgentEmpty" name="test_whitespace_agent_returns_error" time="0.000" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestValidateDagTaskIdAndDepId" name="test_invalid_task_id_in_validate_dag" time="0.001"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_coverage_d.TestValidateDagTaskIdAndDepId object at 0x112eada90&gt;,)
 keywargs = {}
 
     @wraps(func)
@@ -54,9 +54,9 @@ self = &lt;unittest.mock._patch object at 0x112ea65f0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestValidateDagTaskIdAndDepId" name="test_invalid_dep_id_in_validate_dag" time="0.000"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_coverage_d.TestValidateDagTaskIdAndDepId object at 0x112eade50&gt;,)
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestValidateDagTaskIdAndDepId" name="test_invalid_dep_id_in_validate_dag" time="0.000"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_coverage_d.TestValidateDagTaskIdAndDepId object at 0x112eade50&gt;,)
 keywargs = {}
 
     @wraps(func)
@@ -104,7 +104,7 @@ self = &lt;unittest.mock._patch object at 0x112ea7bd0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
 ../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestDagPath" name="test_none_cwd_returns_none_none" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestDagPath" name="test_valid_cwd_returns_dag_path" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestLoadObserveSummarySnapshotsOSError" name="test_oserror_returns_empty" time="0.024" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestCompactHealthSnapshotLogOSError" name="test_oserror_on_read_returns_early" time="0.053" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestCompactHealthSnapshotLogOSError" name="test_oserror_on_write_returns_early" time="0.003" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestLoadPreviousHealthSnapshotEdges" name="test_oserror_returns_none" time="0.002" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestLoadPreviousHealthSnapshotEdges" name="test_empty_lines_and_bad_json_skipped" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestAppendHealthSnapshotOSError" name="test_oserror_on_write_does_not_raise" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSweepImpl" name="test_sweep_no_issues" time="0.887" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSweepImpl" name="test_sweep_with_budget_exceeded" time="0.969" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSweepImpl" name="test_sweep_with_audit" time="0.107" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSweepImpl" name="test_sweep_sla_breach_alert" time="0.818" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestEscalateListAndResolveImpl" name="test_escalate_list_impl" time="0.048" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestEscalateListAndResolveImpl" name="test_escalate_resolve_impl" time="0.062" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListSessionContractsImpl" name="test_untracked_session" time="0.472"><failure message="AssertionError: assert 50 == 1&#10; +  where 50 = len([{'agent': 'zen', 'contract_health': 'missing', 'contract_issues': [], 'contract_state': 'untracked', ...}, {'agent': ... ...}, {'agent': 'kilo', 'contract_health': 'missing', 'contract_issues': [], 'contract_state': 'untracked', ...}, ...])">self = &lt;tests.test_unit_cli_impl_coverage_d.TestListSessionContractsImpl object at 0x112eaf610&gt;
 mock_ps = &lt;MagicMock name='ps_impl' id='4613305216'&gt;
@@ -538,7 +538,7 @@ E        +    where &lt;built-in method get of dict object at 0x1134b5dc0&gt; = 
 tests/test_unit_cli_impl_coverage_d.py:989: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendImplSnapshotParsing" name="test_oserror_reading_snapshots" time="0.094" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendImplSnapshotParsing" name="test_multiple_snapshots_with_timestamps" time="0.083" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendImplSnapshotParsing" name="test_empty_line_and_bad_json_in_snapshots" time="0.076"><failure message="assert 5 == 0">self = &lt;tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendImplSnapshotParsing object at 0x112e51e00&gt;
 mock_path = &lt;MagicMock name='_health_snapshot_log_path' id='4620501744'&gt;
 mock_max = &lt;MagicMock name='_health_snapshot_max_lines' id='4620501408'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_empty_line_and_bad_json_i0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_empty_line_and_bad_json_i0')
 
     @patch("thegent.cli.commands.impl._health_snapshot_max_lines", return_value=5000)
     @patch("thegent.cli.commands.impl._health_snapshot_log_path")
@@ -556,7 +556,7 @@ E       assert 5 == 0
 tests/test_unit_cli_impl_coverage_d.py:1057: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendImplSnapshotParsing" name="test_snapshot_with_invalid_timestamp" time="0.046" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendImplSnapshotParsing" name="test_non_matching_record_type_skipped" time="0.085"><failure message="assert 5 == 0">self = &lt;tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendImplSnapshotParsing object at 0x112ccb0b0&gt;
 mock_path = &lt;MagicMock name='_health_snapshot_log_path' id='4620502752'&gt;
 mock_max = &lt;MagicMock name='_health_snapshot_max_lines' id='4620504432'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_non_matching_record_type_0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_non_matching_record_type_0')
 
     @patch("thegent.cli.commands.impl._health_snapshot_max_lines", return_value=5000)
     @patch("thegent.cli.commands.impl._health_snapshot_log_path")
@@ -578,7 +578,7 @@ E       assert 5 == 0
 tests/test_unit_cli_impl_coverage_d.py:1104: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendImplSnapshotParsing" name="test_non_matching_scope_key_skipped" time="0.060"><failure message="assert 5 == 0">self = &lt;tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendImplSnapshotParsing object at 0x112ceead0&gt;
 mock_path = &lt;MagicMock name='_health_snapshot_log_path' id='4620502080'&gt;
 mock_max = &lt;MagicMock name='_health_snapshot_max_lines' id='4620502416'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_non_matching_scope_key_sk0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_non_matching_scope_key_sk0')
 
     @patch("thegent.cli.commands.impl._health_snapshot_max_lines", return_value=5000)
     @patch("thegent.cli.commands.impl._health_snapshot_log_path")
@@ -601,7 +601,7 @@ E       assert 5 == 0
 tests/test_unit_cli_impl_coverage_d.py:1122: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode" name="test_exit_code_from_int_in_meta" time="0.023"><failure message="KeyError: 'exit_code'">self = &lt;tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode object at 0x112f54190&gt;
 mock_pid = &lt;MagicMock name='_is_pid_running' id='4620504768'&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4620505104'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_exit_code_from_int_in_met0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_exit_code_from_int_in_met0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     @patch("thegent.cli.commands.impl._is_pid_running", return_value=False)
@@ -626,7 +626,7 @@ E       KeyError: 'exit_code'
 tests/test_unit_cli_impl_coverage_d.py:1147: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode" name="test_exit_code_from_rc_file" time="0.056"><failure message="KeyError: 'exit_code'">self = &lt;tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode object at 0x112f542d0&gt;
 mock_pid = &lt;MagicMock name='_is_pid_running' id='4620505776'&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4620506448'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_exit_code_from_rc_file0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_exit_code_from_rc_file0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     @patch("thegent.cli.commands.impl._is_pid_running", return_value=False)
@@ -664,7 +664,7 @@ E       KeyError: 'exit_code'
 tests/test_unit_cli_impl_coverage_d.py:1179: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode" name="test_exit_code_from_numeric_string" time="0.035"><failure message="KeyError: 'exit_code'">self = &lt;tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode object at 0x112e52060&gt;
 mock_pid = &lt;MagicMock name='_is_pid_running' id='4620507456'&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4620507120'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_exit_code_from_numeric_st0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_exit_code_from_numeric_st0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     @patch("thegent.cli.commands.impl._is_pid_running", return_value=False)
@@ -689,7 +689,7 @@ E       KeyError: 'exit_code'
 tests/test_unit_cli_impl_coverage_d.py:1198: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode" name="test_exit_code_no_rc_file_returns_none" time="0.032"><failure message="KeyError: 'exit_code'">self = &lt;tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode object at 0x112e52190&gt;
 mock_pid = &lt;MagicMock name='_is_pid_running' id='4620508128'&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4620508800'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_exit_code_no_rc_file_retu0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_exit_code_no_rc_file_retu0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     @patch("thegent.cli.commands.impl._is_pid_running", return_value=False)
@@ -725,7 +725,7 @@ E       KeyError: 'exit_code'
 tests/test_unit_cli_impl_coverage_d.py:1228: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode" name="test_exit_code_rc_file_oserror" time="0.032"><failure message="KeyError: 'exit_code'">self = &lt;tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode object at 0x112ccb530&gt;
 mock_pid = &lt;MagicMock name='_is_pid_running' id='4620509808'&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4620509472'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_exit_code_rc_file_oserror0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_exit_code_rc_file_oserror0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     @patch("thegent.cli.commands.impl._is_pid_running", return_value=False)
@@ -763,7 +763,7 @@ E       KeyError: 'exit_code'
 tests/test_unit_cli_impl_coverage_d.py:1260: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode" name="test_running_exit_code_is_none" time="0.025"><failure message="KeyError: 'exit_code'">self = &lt;tests.test_unit_cli_impl_coverage_d.TestStatusImplResolveExitCode object at 0x112ceebe0&gt;
 mock_pid = &lt;MagicMock name='_is_pid_running' id='4620510816'&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4620510480'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_running_exit_code_is_none0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_running_exit_code_is_none0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     @patch("thegent.cli.commands.impl._is_pid_running", return_value=True)
@@ -796,7 +796,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
                ^^^^^^^^^^^^^^^^^^^
 E       KeyError: 'exit_code'
 
-tests/test_unit_cli_impl_coverage_d.py:1290: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestInspectImplLogError" name="test_log_error_captured" time="0.091" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListDroidsImpl" name="test_lists_droids_sorted" time="0.001"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'list_droid_names'">args = (&lt;tests.test_unit_cli_impl_coverage_d.TestListDroidsImpl object at 0x112f54550&gt;,)
+tests/test_unit_cli_impl_coverage_d.py:1290: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestInspectImplLogError" name="test_log_error_captured" time="0.091" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListDroidsImpl" name="test_lists_droids_sorted" time="0.001"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'list_droid_names'">args = (&lt;tests.test_unit_cli_impl_coverage_d.TestListDroidsImpl object at 0x112f54550&gt;,)
 keywargs = {}
 
     @wraps(func)
@@ -844,7 +844,7 @@ self = &lt;unittest.mock._patch object at 0x112ef8d70&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'list_droid_names'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'list_droid_names'
 
 ../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListModelsImpl" name="test_contract_view" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListModelsImpl" name="test_by_model_view" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListModelsImpl" name="test_fallback_without_scraped" time="0.000" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListModelsImpl" name="test_scraped_success" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListModelsImpl" name="test_scraped_exception_falls_back" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListModelsImpl" name="test_all_providers_without_filter" time="0.004" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestDagListImplAmbiguousCwd" name="test_ambiguous_cwd_returns_error" time="0.002"><failure message="AssertionError: assert 'error' in {'frontmatter': {}, 'tasks': [{'agent': 'copilot', 'depends_on': '—', 'evidence': '20260216T131828Z-copilot-p62721-482....}, {'agent': 'copilot', 'depends_on': '—', 'evidence': '20260216T131828Z-copilot-p62721-431601c3', 'id': 'WP3', ...}]}">self = &lt;tests.test_unit_cli_impl_coverage_d.TestDagListImplAmbiguousCwd object at 0x112f54910&gt;
 mock_cwd = &lt;MagicMock name='_resolve_cwd' id='4620514512'&gt;
@@ -857,7 +857,7 @@ mock_cwd = &lt;MagicMock name='_resolve_cwd' id='4620514512'&gt;
 &gt;       assert "error" in result
 E       AssertionError: assert 'error' in {'frontmatter': {}, 'tasks': [{'agent': 'copilot', 'depends_on': '—', 'evidence': '20260216T131828Z-copilot-p62721-482....}, {'agent': 'copilot', 'depends_on': '—', 'evidence': '20260216T131828Z-copilot-p62721-431601c3', 'id': 'WP3', ...}]}
 
-tests/test_unit_cli_impl_coverage_d.py:1458: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestDagRawImplAmbiguousCwd" name="test_ambiguous_cwd_returns_error" time="0.001"><failure message="assert 'Error' in '# DAG\nversion: &quot;1&quot;\nproject: thegent\nowner: kooshapari\n\n## Tasks\n\n\n\n\n\n| id | agent | prompt | depends_on | ...21-6ae330b0 |\n| WP3 | copilot | @.factory/prompts/WP3.md | — | running | 20260216T131828Z-copilot-p62721-431601c3 |\n'">self = &lt;tests.test_unit_cli_impl_coverage_d.TestDagRawImplAmbiguousCwd object at 0x112f54a50&gt;
+tests/test_unit_cli_impl_coverage_d.py:1458: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestDagRawImplAmbiguousCwd" name="test_ambiguous_cwd_returns_error" time="0.001"><failure message="assert 'Error' in '# DAG\nversion: &quot;1&quot;\nproject: thegent\nowner: <REDACTED>\n\n## Tasks\n\n\n\n\n\n| id | agent | prompt | depends_on | ...21-6ae330b0 |\n| WP3 | copilot | @.factory/prompts/WP3.md | — | running | 20260216T131828Z-copilot-p62721-431601c3 |\n'">self = &lt;tests.test_unit_cli_impl_coverage_d.TestDagRawImplAmbiguousCwd object at 0x112f54a50&gt;
 mock_cwd = &lt;MagicMock name='_resolve_cwd' id='4620514848'&gt;
 
     @patch("thegent.cli.commands.impl._resolve_cwd", return_value=None)
@@ -866,7 +866,7 @@ mock_cwd = &lt;MagicMock name='_resolve_cwd' id='4620514848'&gt;
     
         result = dag_raw_impl()
 &gt;       assert "Error" in result
-E       assert 'Error' in '# DAG\nversion: "1"\nproject: thegent\nowner: kooshapari\n\n## Tasks\n\n\n\n\n\n| id | agent | prompt | depends_on | ...21-6ae330b0 |\n| WP3 | copilot | @.factory/prompts/WP3.md | — | running | 20260216T131828Z-copilot-p62721-431601c3 |\n'
+E       assert 'Error' in '# DAG\nversion: "1"\nproject: thegent\nowner: <REDACTED>\n\n## Tasks\n\n\n\n\n\n| id | agent | prompt | depends_on | ...21-6ae330b0 |\n| WP3 | copilot | @.factory/prompts/WP3.md | — | running | 20260216T131828Z-copilot-p62721-431601c3 |\n'
 
 tests/test_unit_cli_impl_coverage_d.py:1473: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestObserveSummaryImplInternals" name="test_observe_summary_with_z_suffix_datetime" time="0.107" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestObserveSummaryImplInternals" name="test_observe_summary_no_escalate_by" time="0.113" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestObserveSummaryImplInternals" name="test_observe_summary_invalid_trend_samples" time="0.119" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestObserveSummaryImplInternals" name="test_observe_summary_negative_trend_samples" time="0.101" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestObserveSummaryImplInternals" name="test_observe_summary_with_trend_snapshots" time="0.120"><failure message="assert 4 == 3">self = &lt;tests.test_unit_cli_impl_coverage_d.TestObserveSummaryImplInternals object at 0x112f64050&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4620513840'&gt;
@@ -943,8 +943,8 @@ mock_append = &lt;MagicMock name='_append_observe_summary_snapshot' id='46192435
 &gt;       assert trend["trend_snapshot_invalid_timestamps"] == 2
 E       assert 0 == 2
 
-tests/test_unit_cli_impl_coverage_d.py:1914: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestObserveSummaryTrendTimestamps" name="test_trend_delta_with_baseline" time="0.163" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestObserveSummaryTrendTimestamps" name="test_observe_summary_delta_none_when_value_is_none" time="0.147" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestPsImplMetaReadException" name="test_invalid_meta_json_skipped" time="0.304" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestBgImplEdges" name="test_bg_impl_sandbox_env_filter" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_coverage_d.TestBgImplEdges object at 0x112f551d0&gt;,)
-keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_bg_impl_sandbox_env_filte0')}
+tests/test_unit_cli_impl_coverage_d.py:1914: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestObserveSummaryTrendTimestamps" name="test_trend_delta_with_baseline" time="0.163" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestObserveSummaryTrendTimestamps" name="test_observe_summary_delta_none_when_value_is_none" time="0.147" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestPsImplMetaReadException" name="test_invalid_meta_json_skipped" time="0.304" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestBgImplEdges" name="test_bg_impl_sandbox_env_filter" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_coverage_d.TestBgImplEdges object at 0x112f551d0&gt;,)
+keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_bg_impl_sandbox_env_filte0')}
 
     @wraps(func)
     def patched(*args, **keywargs):
@@ -991,10 +991,10 @@ self = &lt;unittest.mock._patch object at 0x112efb310&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestBgImplEdges" name="test_bg_impl_subprocess_error_closes_handles" time="0.001"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_coverage_d.TestBgImplEdges object at 0x112f55310&gt;,)
-keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_bg_impl_subprocess_error_0')}
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestBgImplEdges" name="test_bg_impl_subprocess_error_closes_handles" time="0.001"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_coverage_d.TestBgImplEdges object at 0x112f55310&gt;,)
+keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_bg_impl_subprocess_error_0')}
 
     @wraps(func)
     def patched(*args, **keywargs):
@@ -1041,7 +1041,7 @@ self = &lt;unittest.mock._patch object at 0x112efbaf0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
 ../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListModelsImplContractView" name="test_include_contract_calls_to_contract_view" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListModelsImplContractView" name="test_by_model_with_refresh" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestListModelsImplScrapedRefresh" name="test_scraped_with_refresh" time="0.001" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthGateImplPaths" name="test_gate_passes_when_all_healthy" time="0.178"><failure message="assert False is True">self = &lt;tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthGateImplPaths object at 0x112f556d0&gt;
 mock_audit = &lt;MagicMock name='session_contract_audit_impl' id='4619253280'&gt;
@@ -1078,13 +1078,13 @@ mock_append = &lt;MagicMock name='_append_health_snapshot' id='4619252944'&gt;
 &gt;       assert result["pass"] is True
 E       assert False is True
 
-tests/test_unit_cli_impl_coverage_d.py:2273: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthGateImplPaths" name="test_gate_no_worse_baseline_with_no_previous" time="0.223" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestObserveSummaryDeltaEdgeCases" name="test_delta_with_non_numeric_returns_none" time="0.155" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestResolveCwdNoneCd" name="test_none_cd_with_git_dir" time="0.001"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_coverage_d.TestResolveCwdNoneCd object at 0x112f55a90&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_none_cd_with_git_dir0')
+tests/test_unit_cli_impl_coverage_d.py:2273: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthGateImplPaths" name="test_gate_no_worse_baseline_with_no_previous" time="0.223" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestObserveSummaryDeltaEdgeCases" name="test_delta_with_non_numeric_returns_none" time="0.155" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestResolveCwdNoneCd" name="test_none_cd_with_git_dir" time="0.001"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_coverage_d.TestResolveCwdNoneCd object at 0x112f55a90&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_none_cd_with_git_dir0')
 
     def test_none_cd_with_git_dir(self, tmp_path) -&gt; None:
         """When cd is None, should use Path.cwd() and check for .git."""
 &gt;       from thegent.cli.commands.impl import _CWD_CACHE, _resolve_cwd
-E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
+E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
 
 tests/test_unit_cli_impl_coverage_d.py:2362: ImportError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestInspectImplOwnerLookup" name="test_owner_based_lookup" time="0.043"><failure message="assert 0 == 2&#10; +  where 0 = len([])">self = &lt;tests.test_unit_cli_impl_coverage_d.TestInspectImplOwnerLookup object at 0x112f55bd0&gt;
 mock_ps = &lt;MagicMock name='ps_impl' id='4619249584'&gt;
@@ -1105,7 +1105,7 @@ E        +  where 0 = len([])
 tests/test_unit_cli_impl_coverage_d.py:2390: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendBlockedRatio" name="test_invalid_blocked_ratio_skipped" time="0.066" /><testcase classname="tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendEmptyTimestamp" name="test_empty_captured_at_skipped" time="0.056"><failure message="assert 5 == 1">self = &lt;tests.test_unit_cli_impl_coverage_d.TestSessionContractHealthTrendEmptyTimestamp object at 0x112f55e50&gt;
 mock_path = &lt;MagicMock name='_health_snapshot_log_path' id='4619251600'&gt;
 mock_max = &lt;MagicMock name='_health_snapshot_max_lines' id='4619251936'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_empty_captured_at_skipped0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_empty_captured_at_skipped0')
 
     @patch("thegent.cli.commands.impl._health_snapshot_max_lines", return_value=5000)
     @patch("thegent.cli.commands.impl._health_snapshot_log_path")
@@ -1136,29 +1136,29 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 &gt;       assert result["snapshot_count"] == 1
 E       assert 5 == 1
 
-tests/test_unit_cli_impl_coverage_d.py:2468: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestResolveCwdFactoryIndicator" name="test_factory_dir_resolves_cwd" time="0.002"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_final_gaps.TestResolveCwdFactoryIndicator object at 0x112e39a90&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_factory_dir_resolves_cwd0')
+tests/test_unit_cli_impl_coverage_d.py:2468: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestResolveCwdFactoryIndicator" name="test_factory_dir_resolves_cwd" time="0.002"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_final_gaps.TestResolveCwdFactoryIndicator object at 0x112e39a90&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_factory_dir_resolves_cwd0')
 
     def test_factory_dir_resolves_cwd(self, tmp_path) -&gt; None:
         """When cwd has .factory dir (no .git), line 101 is hit."""
 &gt;       from thegent.cli.commands.impl import _CWD_CACHE, _resolve_cwd
-E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
+E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
 
-tests/test_unit_cli_impl_final_gaps.py:43: ImportError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestResolveCwdPyprojectIndicator" name="test_pyproject_resolves_cwd" time="0.001"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_final_gaps.TestResolveCwdPyprojectIndicator object at 0x112e39bd0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_pyproject_resolves_cwd0')
+tests/test_unit_cli_impl_final_gaps.py:43: ImportError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestResolveCwdPyprojectIndicator" name="test_pyproject_resolves_cwd" time="0.001"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_final_gaps.TestResolveCwdPyprojectIndicator object at 0x112e39bd0&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_pyproject_resolves_cwd0')
 
     def test_pyproject_resolves_cwd(self, tmp_path) -&gt; None:
         """When cwd has pyproject.toml (no .git, no .factory), line 103 is hit."""
 &gt;       from thegent.cli.commands.impl import _CWD_CACHE, _resolve_cwd
-E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
+E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
 
-tests/test_unit_cli_impl_final_gaps.py:64: ImportError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestResolveCwdParentFactoryIndicator" name="test_parent_factory_resolves_parent" time="0.001"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_final_gaps.TestResolveCwdParentFactoryIndicator object at 0x112e39d10&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_parent_factory_resolves_p0')
+tests/test_unit_cli_impl_final_gaps.py:64: ImportError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestResolveCwdParentFactoryIndicator" name="test_parent_factory_resolves_parent" time="0.001"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_final_gaps.TestResolveCwdParentFactoryIndicator object at 0x112e39d10&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_parent_factory_resolves_p0')
 
     def test_parent_factory_resolves_parent(self, tmp_path) -&gt; None:
         """When parent has .factory but cwd doesn't, line 104-105 is hit."""
 &gt;       from thegent.cli.commands.impl import _CWD_CACHE, _resolve_cwd
-E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
+E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
 
 tests/test_unit_cli_impl_final_gaps.py:84: ImportError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestDefaultOwnerTagProcessId" name="test_include_process_id_sets_pid_scope" time="0.050" /><testcase classname="tests.test_unit_cli_impl_final_gaps.TestSessionScopeDirsFallbackBranch" name="test_fallback_dir_exists_returns_it" time="0.001" /><testcase classname="tests.test_unit_cli_impl_final_gaps.TestNormalizeOutputFormatEmptyFallthrough" name="test_whitespace_only_env_returns_default" time="0.029" /><testcase classname="tests.test_unit_cli_impl_final_gaps.TestLoadPreviousHealthSnapshotAllBranches" name="test_empty_and_bad_json_and_wrong_type_skipped" time="0.003" /><testcase classname="tests.test_unit_cli_impl_final_gaps.TestParseUtcZSuffixInvalid" name="test_z_suffix_invalid_returns_none" time="0.134" /><testcase classname="tests.test_unit_cli_impl_final_gaps.TestObserveSummaryDeltaTypeError" name="test_delta_with_non_numeric_baseline" time="0.200"><failure message="assert 0.0 is None">self = &lt;tests.test_unit_cli_impl_final_gaps.TestObserveSummaryDeltaTypeError object at 0x112e3a490&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4623716704'&gt;
@@ -1221,9 +1221,9 @@ mock_append = &lt;MagicMock name='_append_observe_summary_snapshot' id='46237170
 &gt;       assert result["trend_summary"]["total_events_delta"] is None
 E       assert 0.0 is None
 
-tests/test_unit_cli_impl_final_gaps.py:302: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplModelFirstNoRoute" name="test_model_no_route_returns_error" time="0.081" /><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplModelFirstNoProviders" name="test_model_no_route_no_providers" time="0.037" /><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplDeprecatedContract" name="test_deprecated_contract_passes_through" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplDeprecatedContract object at 0x112e3a850&gt;
+tests/test_unit_cli_impl_final_gaps.py:302: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplModelFirstNoRoute" name="test_model_no_route_returns_error" time="0.081" /><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplModelFirstNoProviders" name="test_model_no_route_no_providers" time="0.037" /><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplDeprecatedContract" name="test_deprecated_contract_passes_through" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplDeprecatedContract object at 0x112e3a850&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4623531184'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_deprecated_contract_passe0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_deprecated_contract_passe0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     def test_deprecated_contract_passes_through(self, mock_settings_cls, tmp_path) -&gt; None:
@@ -1313,11 +1313,11 @@ self = &lt;unittest.mock._patch object at 0x112d3d710&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplInputGuardrailFail" name="test_input_guardrail_blocks_run" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplInputGuardrailFail object at 0x112e3a990&gt;
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplInputGuardrailFail" name="test_input_guardrail_blocks_run" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplInputGuardrailFail object at 0x112e3a990&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4622189632'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_input_guardrail_blocks_ru0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_input_guardrail_blocks_ru0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     def test_input_guardrail_blocks_run(self, mock_settings_cls, tmp_path) -&gt; None:
@@ -1383,11 +1383,11 @@ self = &lt;unittest.mock._patch object at 0x10ca089f0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplInputGuardrailException" name="test_input_guardrail_exception_passes_through" time="0.003"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplInputGuardrailException object at 0x112e3aad0&gt;
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplInputGuardrailException" name="test_input_guardrail_exception_passes_through" time="0.003"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplInputGuardrailException object at 0x112e3aad0&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4622191984'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_input_guardrail_exception0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_input_guardrail_exception0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     def test_input_guardrail_exception_passes_through(self, mock_settings_cls, tmp_path) -&gt; None:
@@ -1480,10 +1480,10 @@ self = &lt;unittest.mock._patch object at 0x10ca08bb0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyOverride" name="test_policy_deny_with_override_reason" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyOverride object at 0x112e3ac10&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_policy_deny_with_override0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyOverride" name="test_policy_deny_with_override_reason" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyOverride object at 0x112e3ac10&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_policy_deny_with_override0')
 
     def test_policy_deny_with_override_reason(self, tmp_path) -&gt; None:
         """When policy=deny and override_reason given, lines 1901-1906 fire."""
@@ -1528,10 +1528,10 @@ self = &lt;unittest.mock._patch object at 0x10ca09010&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyOverrideCached" name="test_policy_deny_with_cached_override" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyOverrideCached object at 0x112e3ad50&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_policy_deny_with_cached_o0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyOverrideCached" name="test_policy_deny_with_cached_override" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyOverrideCached object at 0x112e3ad50&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_policy_deny_with_cached_o0')
 
     def test_policy_deny_with_cached_override(self, tmp_path) -&gt; None:
         """When policy=deny and has_unexpired cached override, lines 1908-1910 fire."""
@@ -1576,10 +1576,10 @@ self = &lt;unittest.mock._patch object at 0x10ca092b0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyWarn" name="test_policy_warn_prints_warning" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyWarn object at 0x112e3ae90&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_policy_warn_prints_warnin0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyWarn" name="test_policy_warn_prints_warning" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplPolicyWarn object at 0x112e3ae90&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_policy_warn_prints_warnin0')
 
     def test_policy_warn_prints_warning(self, tmp_path) -&gt; None:
         """When policy=warn, line 1939 fires (console.print warning)."""
@@ -1624,10 +1624,10 @@ self = &lt;unittest.mock._patch object at 0x10ca09630&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplFallbackAppend" name="test_provider_fallback_agents_appended" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplFallbackAppend object at 0x112e3afd0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_provider_fallback_agents_0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplFallbackAppend" name="test_provider_fallback_agents_appended" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplFallbackAppend object at 0x112e3afd0&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_provider_fallback_agents_0')
 
     def test_provider_fallback_agents_appended(self, tmp_path) -&gt; None:
         """When get_fallback_agents returns agents not in list, lines 1965-1966 fire."""
@@ -1672,10 +1672,10 @@ self = &lt;unittest.mock._patch object at 0x10ca099b0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplParserQualityRouting" name="test_parser_quality_enabled_reorders" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplParserQualityRouting object at 0x112e3b110&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_parser_quality_enabled_re0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplParserQualityRouting" name="test_parser_quality_enabled_reorders" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplParserQualityRouting object at 0x112e3b110&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_parser_quality_enabled_re0')
 
     def test_parser_quality_enabled_reorders(self, tmp_path) -&gt; None:
         """When routing_parser_quality_enabled=True, line 1983 fires."""
@@ -1721,10 +1721,10 @@ self = &lt;unittest.mock._patch object at 0x10ca09d30&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory" name="test_circuit_breaker_open_skips_provider" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory object at 0x112e3b250&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_circuit_breaker_open_skip0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory" name="test_circuit_breaker_open_skips_provider" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory object at 0x112e3b250&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_circuit_breaker_open_skip0')
 
     def test_circuit_breaker_open_skips_provider(self, tmp_path) -&gt; None:
         """When circuit_breaker.is_open returns True, runner_factory returns None (lines 2001-2003)."""
@@ -1789,10 +1789,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0a0b0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory" name="test_runner_factory_wraps_and_records_failure" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory object at 0x112e3b390&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_runner_factory_wraps_and_0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory" name="test_runner_factory_wraps_and_records_failure" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory object at 0x112e3b390&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_runner_factory_wraps_and_0')
 
     def test_runner_factory_wraps_and_records_failure(self, tmp_path) -&gt; None:
         """The wrapped runner records circuit breaker failures on nonzero exit (lines 2012-2018)."""
@@ -1860,10 +1860,10 @@ self = &lt;unittest.mock._patch object at 0x10ca09390&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory" name="test_runner_factory_success_path" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory object at 0x112e50e90&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_runner_factory_success_pa0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory" name="test_runner_factory_success_path" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCircuitBreakerAndRunnerFactory object at 0x112e50e90&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_runner_factory_success_pa0')
 
     def test_runner_factory_success_path(self, tmp_path) -&gt; None:
         """The wrapped runner with model injection (lines 2008-2018, 2020-2026)."""
@@ -1927,10 +1927,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0a890&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplUnknownContractCritical" name="test_critical_lane_unknown_contract_fails" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplUnknownContractCritical object at 0x112e3b4d0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_critical_lane_unknown_con0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplUnknownContractCritical" name="test_critical_lane_unknown_contract_fails" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplUnknownContractCritical object at 0x112e3b4d0&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_critical_lane_unknown_con0')
 
     def test_critical_lane_unknown_contract_fails(self, tmp_path) -&gt; None:
         """When lane=critical and contract is fallback-plain, lines 2054-2056 fire."""
@@ -1985,10 +1985,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0aa50&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplUsageLimit" name="test_usage_limit_error_class" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplUsageLimit object at 0x112e3b610&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_usage_limit_error_class0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplUsageLimit" name="test_usage_limit_error_class" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplUsageLimit object at 0x112e3b610&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_usage_limit_error_class0')
 
     def test_usage_limit_error_class(self, tmp_path) -&gt; None:
         """When is_usage_limit returns True, error_class='usage_limit' (line 2063)."""
@@ -2033,10 +2033,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0af90&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplApiError" name="test_api_error_class" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplApiError object at 0x112e3b750&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_api_error_class0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplApiError" name="test_api_error_class" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplApiError object at 0x112e3b750&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_api_error_class0')
 
     def test_api_error_class(self, tmp_path) -&gt; None:
         """When exit_code != 0 and not usage_limit, error_class='api_error' (line 2065)."""
@@ -2082,10 +2082,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0b310&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCostTracking" name="test_cost_tracking_enabled" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCostTracking object at 0x112e3b890&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_cost_tracking_enabled0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCostTracking" name="test_cost_tracking_enabled" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCostTracking object at 0x112e3b890&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_cost_tracking_enabled0')
 
     def test_cost_tracking_enabled(self, tmp_path) -&gt; None:
         """When THGENT_COST_TRACKING=true, lines 2070-2078 fire."""
@@ -2130,10 +2130,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0b690&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCostTracking" name="test_cost_tracking_exception" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCostTracking object at 0x112e3b9d0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_cost_tracking_exception0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCostTracking" name="test_cost_tracking_exception" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCostTracking object at 0x112e3b9d0&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_cost_tracking_exception0')
 
     def test_cost_tracking_exception(self, tmp_path) -&gt; None:
         """When CostEstimator raises, cost_usd=None (line 2078 pass)."""
@@ -2178,10 +2178,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0ba10&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCsmAndContract" name="test_csm_in_payload" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCsmAndContract object at 0x112e3bb10&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_csm_in_payload0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCsmAndContract" name="test_csm_in_payload" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCsmAndContract object at 0x112e3bb10&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_csm_in_payload0')
 
     def test_csm_in_payload(self, tmp_path) -&gt; None:
         """When csm is present, lines 2119-2120 add csm to payload."""
@@ -2236,10 +2236,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0bd90&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCsmAndContract" name="test_include_contract_in_payload" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCsmAndContract object at 0x112e3bc50&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_include_contract_in_paylo0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunImplCsmAndContract" name="test_include_contract_in_payload" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunImplCsmAndContract object at 0x112e3bc50&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_include_contract_in_paylo0')
 
     def test_include_contract_in_payload(self, tmp_path) -&gt; None:
         """When include_contract=True, lines 2122-2124 add route data."""
@@ -2284,11 +2284,11 @@ self = &lt;unittest.mock._patch object at 0x10ca30050&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestBgImplDomainFlag" name="test_domain_flag_appended" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestBgImplDomainFlag object at 0x112e3bd90&gt;
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestBgImplDomainFlag" name="test_domain_flag_appended" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestBgImplDomainFlag object at 0x112e3bd90&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4626211104'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_domain_flag_appended0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_domain_flag_appended0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     def test_domain_flag_appended(self, mock_settings_cls, tmp_path) -&gt; None:
@@ -2350,7 +2350,7 @@ self = &lt;unittest.mock._patch object at 0x10ca30670&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
 ../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRemediationLinesNoIssues" name="test_no_issues_returns_no_blocked_message" time="0.211"><failure message="assert 50 == 0">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRemediationLinesNoIssues object at 0x112e3bed0&gt;
 mock_audit = &lt;MagicMock name='session_contract_audit_impl' id='4626212784'&gt;
@@ -2491,7 +2491,7 @@ E        +    where &lt;built-in method get of dict object at 0x113e5f9c0&gt; = 
 tests/test_unit_cli_impl_final_gaps.py:1259: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestHealthTrendGateScope" name="test_gate_payload_type_adds_min_healthy" time="0.064"><failure message="assert 5 == 0">self = &lt;tests.test_unit_cli_impl_final_gaps.TestHealthTrendGateScope object at 0x112eac410&gt;
 mock_path = &lt;MagicMock name='_health_snapshot_log_path' id='4619240176'&gt;
 mock_max = &lt;MagicMock name='_health_snapshot_max_lines' id='4619239840'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_gate_payload_type_adds_mi0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_gate_payload_type_adds_mi0')
 
     @patch("thegent.cli.commands.impl._health_snapshot_max_lines", return_value=5000)
     @patch("thegent.cli.commands.impl._health_snapshot_log_path")
@@ -2513,7 +2513,7 @@ E       assert 5 == 0
 tests/test_unit_cli_impl_final_gaps.py:1282: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestHealthTrendMaxItemsBreak" name="test_limit_stops_at_max_items" time="0.066" /><testcase classname="tests.test_unit_cli_impl_final_gaps.TestHealthTrendTsParseError" name="test_invalid_timestamp_window_none" time="0.080"><failure message="assert 1770 is None">self = &lt;tests.test_unit_cli_impl_final_gaps.TestHealthTrendTsParseError object at 0x112eac690&gt;
 mock_path = &lt;MagicMock name='_health_snapshot_log_path' id='4623712336'&gt;
 mock_max = &lt;MagicMock name='_health_snapshot_max_lines' id='4623713344'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_invalid_timestamp_window_0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_invalid_timestamp_window_0')
 
     @patch("thegent.cli.commands.impl._health_snapshot_max_lines", return_value=5000)
     @patch("thegent.cli.commands.impl._health_snapshot_log_path")
@@ -2561,7 +2561,7 @@ tests/test_unit_cli_impl_final_gaps.py:1380: AssertionError</failure></testcase>
 mock_status = &lt;MagicMock name='_resolve_session_status' id='4619251936'&gt;
 mock_pid = &lt;MagicMock name='_is_pid_running' id='4619251600'&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4619241520'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_non_numeric_string_exit_c0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_non_numeric_string_exit_c0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     @patch("thegent.cli.commands.impl._is_pid_running", return_value=False)
@@ -2597,7 +2597,7 @@ E       KeyError: 'exit_code'
 
 tests/test_unit_cli_impl_final_gaps.py:1469: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestEventsImplBadJsonContinue" name="test_bad_json_skipped" time="0.058"><failure message="AssertionError: assert 100 == 2&#10; +  where 100 = len([{'agent': 'copilot', 'arbitration': None, 'attach_target': None, 'audit_path': None, ...}, {'cost_usd': 0.002287, 'du...ation_s': 4.228150844573975, 'ended_at_utc': '2026-02-23T03:35:34.561413+00:00', 'error_class': 'api_error', ...}, ...])">self = &lt;tests.test_unit_cli_impl_final_gaps.TestEventsImplBadJsonContinue object at 0x112eaca50&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4619253280'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_bad_json_skipped0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_bad_json_skipped0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     def test_bad_json_skipped(self, mock_settings_cls, tmp_path) -&gt; None:
@@ -2621,7 +2621,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       AssertionError: assert 100 == 2
 E        +  where 100 = len([{'agent': 'copilot', 'arbitration': None, 'attach_target': None, 'audit_path': None, ...}, {'cost_usd': 0.002287, 'du...ation_s': 4.228150844573975, 'ended_at_utc': '2026-02-23T03:35:34.561413+00:00', 'error_class': 'api_error', ...}, ...])
 
-tests/test_unit_cli_impl_final_gaps.py:1496: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestListAgentsImpl" name="test_returns_agents_with_backends" time="0.001"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'list_agent_names'">args = (&lt;tests.test_unit_cli_impl_final_gaps.TestListAgentsImpl object at 0x112eacb90&gt;,)
+tests/test_unit_cli_impl_final_gaps.py:1496: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestListAgentsImpl" name="test_returns_agents_with_backends" time="0.001"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'list_agent_names'">args = (&lt;tests.test_unit_cli_impl_final_gaps.TestListAgentsImpl object at 0x112eacb90&gt;,)
 keywargs = {}
 
     @wraps(func)
@@ -2669,10 +2669,10 @@ self = &lt;unittest.mock._patch object at 0x112e06510&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'list_agent_names'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'list_agent_names'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunnerFactoryGetRunnerNone" name="test_get_runner_none_returns_none" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunnerFactoryGetRunnerNone object at 0x112eaccd0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_get_runner_none_returns_n0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRunnerFactoryGetRunnerNone" name="test_get_runner_none_returns_none" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestRunnerFactoryGetRunnerNone object at 0x112eaccd0&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_get_runner_none_returns_n0')
 
     def test_get_runner_none_returns_none(self, tmp_path) -&gt; None:
         """When get_runner returns None, runner_factory returns None (line 2023)."""
@@ -2736,7 +2736,7 @@ self = &lt;unittest.mock._patch object at 0x112f44e50&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
 ../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_final_gaps.TestRemediationLinesEmptyIssues" name="test_empty_issues_on_blocked_row" time="0.251" /><testcase classname="tests.test_unit_cli_impl_final_gaps.TestHealthReportBaselineLines" name="test_report_baseline_regression" time="0.219"><failure message="KeyError: 'decision_reasons'">self = &lt;tests.test_unit_cli_impl_final_gaps.TestHealthReportBaselineLines object at 0x112eacf50&gt;
 mock_audit = &lt;MagicMock name='session_contract_audit_impl' id='4619242192'&gt;
@@ -2801,21 +2801,21 @@ mock_append = &lt;MagicMock name='_append_health_snapshot' id='4619242528'&gt;
                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       KeyError: 'decision_reasons'
 
-tests/test_unit_cli_impl_final_gaps.py:1670: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveCwdCacheException" name="test_cache_hit_returns_cached_value" time="0.001"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_gaps.TestResolveCwdCacheException object at 0x10c99b610&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_cache_hit_returns_cached_0')
+tests/test_unit_cli_impl_final_gaps.py:1670: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveCwdCacheException" name="test_cache_hit_returns_cached_value" time="0.001"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_gaps.TestResolveCwdCacheException object at 0x10c99b610&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_cache_hit_returns_cached_0')
 
     def test_cache_hit_returns_cached_value(self, tmp_path) -&gt; None:
         """When the cache has a non-expired entry, the cached value is returned."""
 &gt;       from thegent.cli.commands.impl import _CWD_CACHE
-E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
+E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
 
-tests/test_unit_cli_impl_gaps.py:100: ImportError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveCwdCacheException" name="test_expired_cache_is_refreshed" time="0.001"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_gaps.TestResolveCwdCacheException object at 0x112c7ac10&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_expired_cache_is_refreshe0')
+tests/test_unit_cli_impl_gaps.py:100: ImportError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveCwdCacheException" name="test_expired_cache_is_refreshed" time="0.001"><failure message="ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)">self = &lt;tests.test_unit_cli_impl_gaps.TestResolveCwdCacheException object at 0x112c7ac10&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_expired_cache_is_refreshe0')
 
     def test_expired_cache_is_refreshed(self, tmp_path) -&gt; None:
         """When the cache entry is expired (TTL passed), the resolution runs again."""
 &gt;       from thegent.cli.commands.impl import _CWD_CACHE
-E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
+E       ImportError: cannot import name '_CWD_CACHE' from 'thegent.cli.commands.impl' (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py)
 
 tests/test_unit_cli_impl_gaps.py:116: ImportError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_explicit_model_returned_as_is" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_cursor_agent_uses_default_cursor_model" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_cursor_alias_uses_default_cursor_model" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_gemini_uses_default_gemini_model" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_copilot_uses_default_copilot_model" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_claude_uses_default_claude_model" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_codex_uses_default_codex_model" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_codex_full_mode_uses_high_model" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_antigravity_uses_default_antigravity_model" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_minimax_returns_hardcoded" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_glm_returns_hardcoded" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_roo_returns_hardcoded" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_kilo_returns_hardcoded" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveAgentModel" name="test_unknown_agent_returns_none" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestNormalizeOutputFormat" name="test_json_format" time="0.039" /><testcase classname="tests.test_unit_cli_impl_gaps.TestNormalizeOutputFormat" name="test_md_format" time="0.034" /><testcase classname="tests.test_unit_cli_impl_gaps.TestNormalizeOutputFormat" name="test_rich_format" time="0.029" /><testcase classname="tests.test_unit_cli_impl_gaps.TestNormalizeOutputFormat" name="test_unknown_nonempty_falls_back_to_rich" time="0.042" /><testcase classname="tests.test_unit_cli_impl_gaps.TestNormalizeOutputFormat" name="test_none_uses_default" time="0.030" /><testcase classname="tests.test_unit_cli_impl_gaps.TestNormalizeOutputFormat" name="test_none_with_custom_default" time="0.041" /><testcase classname="tests.test_unit_cli_impl_gaps.TestNormalizeOutputFormat" name="test_env_override" time="0.031" /><testcase classname="tests.test_unit_cli_impl_gaps.TestRunBackgroundSessionObserver" name="test_no_meta_path_env_returns_early" time="0.042" /><testcase classname="tests.test_unit_cli_impl_gaps.TestRunBackgroundSessionObserver" name="test_meta_path_not_exists_returns_early" time="0.022" /><testcase classname="tests.test_unit_cli_impl_gaps.TestRunBackgroundSessionObserver" name="test_updates_meta_and_rc_on_success" time="0.034" /><testcase classname="tests.test_unit_cli_impl_gaps.TestRunBackgroundSessionObserver" name="test_timed_out_flag_preserved" time="0.037" /><testcase classname="tests.test_unit_cli_impl_gaps.TestRunBackgroundSessionObserver" name="test_rc_write_oserror_ignored" time="0.046" /><testcase classname="tests.test_unit_cli_impl_gaps.TestSessionScopeDirs" name="test_empty_owner_returns_empty" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestSessionScopeDirs" name="test_fallback_when_no_glob_match" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestSessionStatusFor" name="test_not_found_on_missing_session" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestSessionStatusFor" name="test_running_status" time="0.002" /><testcase classname="tests.test_unit_cli_impl_gaps.TestSessionStatusFor" name="test_exited_with_rc" time="0.002" /><testcase classname="tests.test_unit_cli_impl_gaps.TestSessionStatusFor" name="test_exited_no_rc" time="0.002" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEnsureHeaders" name="test_evidence_header_added_after_status" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEnsureHeaders" name="test_evidence_header_not_added_when_already_present" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEnsureHeaders" name="test_evidence_header_appended_when_no_status_column" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEnsureHeaders" name="test_evidence_header_empty_headers_initialized" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEnsureHeaders" name="test_contract_version_header_added" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEnsureHeaders" name="test_contract_version_header_not_added_when_no_tasks_have_it" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEnsureHeaders" name="test_contract_version_appended_when_no_status" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEnsureHeaders" name="test_contract_version_empty_headers_returns_early" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestDagUpdateTask" name="test_update_all_fields" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestDagUpdateTask" name="test_update_nonexistent_task_returns_false" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolvePrompt" name="test_inline_prompt_returned" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolvePrompt" name="test_file_reference_resolved" time="0.031" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolvePrompt" name="test_file_reference_missing_returns_raw" time="0.003" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryTimestamp" name="test_none_returns_none" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryTimestamp" name="test_empty_returns_none" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryTimestamp" name="test_valid_iso_parsed" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryTimestamp" name="test_z_suffix_handled" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryTimestamp" name="test_naive_datetime_gets_utc" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryTimestamp" name="test_invalid_returns_none" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryEnvHelpers" name="test_env_float_missing_returns_default" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryEnvHelpers" name="test_env_float_invalid_returns_default" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryEnvHelpers" name="test_env_float_valid" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryEnvHelpers" name="test_env_int_missing_returns_default" time="0.002" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryEnvHelpers" name="test_env_int_invalid_returns_default" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseObserveSummaryEnvHelpers" name="test_env_int_valid" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestObserveSummaryFreshnessBucket" name="test_none_returns_unknown" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestObserveSummaryFreshnessBucket" name="test_negative_returns_future" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestObserveSummaryFreshnessBucket" name="test_within_fresh" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestObserveSummaryFreshnessBucket" name="test_within_warm" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestObserveSummaryFreshnessBucket" name="test_within_stale" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestObserveSummaryFreshnessBucket" name="test_beyond_stale_is_critical" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestClassifyObserveSummaryTrendHealth" name="test_disabled_returns_disabled_health" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestClassifyObserveSummaryTrendHealth" name="test_good_health_with_full_coverage" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestClassifyObserveSummaryTrendHealth" name="test_degraded_health_with_penalties" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestClassifyObserveSummaryTrendHealth" name="test_critical_freshness_penalty" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestClassifyObserveSummaryTrendHealth" name="test_future_freshness_penalty" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestClassifyObserveSummaryTrendHealth" name="test_coverage_none_no_penalty" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestLoadObserveSummarySnapshots" name="test_no_file_returns_empty" time="0.077"><failure message="AssertionError: assert [{'avg_confid...t': 0.0, ...}] == []&#10;  &#10;  Left contains 5 more items, first extra item: {'avg_confidence': 0.0, 'backlog_count': 0, 'captured_at_utc': '2025-01-01T00:00:00Z', 'drift_semantic_rate_pct': 0.0, ...}&#10;  Use -v to get more diff">self = &lt;tests.test_unit_cli_impl_gaps.TestLoadObserveSummarySnapshots object at 0x112d58b90&gt;
 
@@ -2829,7 +2829,7 @@ E         Left contains 5 more items, first extra item: {'avg_confidence': 0.0, 
 E         Use -v to get more diff
 
 tests/test_unit_cli_impl_gaps.py:804: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestLoadObserveSummarySnapshots" name="test_matching_by_trend_scope_signature" time="0.029"><failure message="AssertionError: assert 5 == 1&#10; +  where 5 = len([{'avg_confidence': 0.0, 'backlog_count': 0, 'captured_at_utc': '2025-01-01T00:00:00Z', 'drift_semantic_rate_pct': 0.0..._confidence': 0.0, 'backlog_count': 0, 'captured_at_utc': '2025-01-01T00:00:00Z', 'drift_semantic_rate_pct': 0.0, ...}])">self = &lt;tests.test_unit_cli_impl_gaps.TestLoadObserveSummarySnapshots object at 0x112d58cd0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_matching_by_trend_scope_s0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_matching_by_trend_scope_s0')
 
     def test_matching_by_trend_scope_signature(self, tmp_path) -&gt; None:
         log_path = tmp_path / "snapshots.jsonl"
@@ -2846,7 +2846,7 @@ E       AssertionError: assert 5 == 1
 E        +  where 5 = len([{'avg_confidence': 0.0, 'backlog_count': 0, 'captured_at_utc': '2025-01-01T00:00:00Z', 'drift_semantic_rate_pct': 0.0..._confidence': 0.0, 'backlog_count': 0, 'captured_at_utc': '2025-01-01T00:00:00Z', 'drift_semantic_rate_pct': 0.0, ...}])
 
 tests/test_unit_cli_impl_gaps.py:817: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestLoadObserveSummarySnapshots" name="test_matching_by_scope_signature" time="0.045"><failure message="AssertionError: assert 5 == 1&#10; +  where 5 = len([{'avg_confidence': 0.0, 'backlog_count': 0, 'captured_at_utc': '2025-01-01T00:00:00Z', 'drift_semantic_rate_pct': 0.0..._confidence': 0.0, 'backlog_count': 0, 'captured_at_utc': '2025-01-01T00:00:00Z', 'drift_semantic_rate_pct': 0.0, ...}])">self = &lt;tests.test_unit_cli_impl_gaps.TestLoadObserveSummarySnapshots object at 0x112cc3360&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_matching_by_scope_signatu0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_matching_by_scope_signatu0')
 
     def test_matching_by_scope_signature(self, tmp_path) -&gt; None:
         log_path = tmp_path / "snapshots.jsonl"
@@ -2863,7 +2863,7 @@ E       AssertionError: assert 5 == 1
 E        +  where 5 = len([{'avg_confidence': 0.0, 'backlog_count': 0, 'captured_at_utc': '2025-01-01T00:00:00Z', 'drift_semantic_rate_pct': 0.0..._confidence': 0.0, 'backlog_count': 0, 'captured_at_utc': '2025-01-01T00:00:00Z', 'drift_semantic_rate_pct': 0.0, ...}])
 
 tests/test_unit_cli_impl_gaps.py:830: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestLoadObserveSummarySnapshots" name="test_matching_by_scope_key_json" time="0.055"><failure message="assert 0 == 1&#10; +  where 0 = len([])">self = &lt;tests.test_unit_cli_impl_gaps.TestLoadObserveSummarySnapshots object at 0x112cc3490&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_matching_by_scope_key_jso0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_matching_by_scope_key_jso0')
 
     def test_matching_by_scope_key_json(self, tmp_path) -&gt; None:
         log_path = tmp_path / "snapshots.jsonl"
@@ -2881,7 +2881,7 @@ E       assert 0 == 1
 E        +  where 0 = len([])
 
 tests/test_unit_cli_impl_gaps.py:844: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestLoadObserveSummarySnapshots" name="test_limit_respected" time="0.035" /><testcase classname="tests.test_unit_cli_impl_gaps.TestLoadObserveSummarySnapshots" name="test_non_matching_records_skipped" time="0.069"><failure message="AssertionError: assert [{'avg_confid...t': 0.0, ...}] == []&#10;  &#10;  Left contains 5 more items, first extra item: {'avg_confidence': 0.0, 'backlog_count': 0, 'captured_at_utc': '2025-01-01T00:00:00Z', 'drift_semantic_rate_pct': 0.0, ...}&#10;  Use -v to get more diff">self = &lt;tests.test_unit_cli_impl_gaps.TestLoadObserveSummarySnapshots object at 0x112ced150&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_non_matching_records_skip0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_non_matching_records_skip0')
 
     def test_non_matching_records_skipped(self, tmp_path) -&gt; None:
         log_path = tmp_path / "snapshots.jsonl"
@@ -3115,7 +3115,7 @@ E           For further information visit https://errors.pydantic.dev/2.12/v/gre
 
 .venv/lib/python3.14/site-packages/pydantic_settings/main.py:242: ValidationError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestCoerceIssueTypes" name="test_none_returns_empty" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestCoerceIssueTypes" name="test_dict_returns_keys" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestCoerceIssueTypes" name="test_list_returns_strings" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestCoerceIssueTypes" name="test_tuple_returns_strings" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestCoerceIssueTypes" name="test_set_returns_strings" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestCoerceIssueTypes" name="test_scalar_returns_single_item" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestLoadPreviousHealthSnapshot" name="test_no_file_returns_none" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestLoadPreviousHealthSnapshot" name="test_matching_scope_key_found" time="0.002" /><testcase classname="tests.test_unit_cli_impl_gaps.TestLoadPreviousHealthSnapshot" name="test_no_matching_scope_returns_none" time="0.006" /><testcase classname="tests.test_unit_cli_impl_gaps.TestLoadPreviousHealthSnapshot" name="test_invalid_json_lines_skipped" time="0.003" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveHealthPolicy" name="test_strict_ci_profile" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveHealthPolicy" name="test_warn_only_profile" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveHealthPolicy" name="test_prod_release_profile" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveHealthPolicy" name="test_unknown_profile_uses_custom" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveHealthPolicy" name="test_no_profile_uses_custom" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveHealthPolicy" name="test_negative_ratio_clamped_to_zero" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestResolveHealthPolicy" name="test_ratio_above_one_clamped_to_one" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestHealthScopeKey" name="test_gate_includes_min_healthy_ratio" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestHealthScopeKey" name="test_report_includes_top_blocked" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestHealthScopeKey" name="test_other_type_has_no_extra_keys" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestHashPayload" name="test_hash_health_payload_ignores_timestamp" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestHashPayload" name="test_hash_observe_summary_payload_ignores_timestamp" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestObserveSummaryTrendScope" name="test_scope_structure" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestObserveSummaryTrendScope" name="test_hash_is_deterministic" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestAppendHealthSnapshot" name="test_report_payload_extracts_issue_types" time="0.002" /><testcase classname="tests.test_unit_cli_impl_gaps.TestAppendHealthSnapshot" name="test_gate_payload_extracts_from_blocked_sessions" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestAppendObserveSummarySnapshot" name="test_oserror_on_write_handled" time="0.152" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseDagFullEdgeCases" name="test_no_frontmatter" time="0.002" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseDagFullEdgeCases" name="test_empty_table" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseDagFullEdgeCases" name="test_after_table_content_preserved" time="0.002" /><testcase classname="tests.test_unit_cli_impl_gaps.TestValidateDagDoneWithoutEvidence" name="test_done_without_evidence_flagged" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestValidateDagDoneWithoutEvidence" name="test_done_with_evidence_passes" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestGetReadyTaskIds" name="test_pending_with_satisfied_deps" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestGetReadyTaskIds" name="test_pending_with_unsatisfied_deps" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestGetReadyTaskIds" name="test_cancelled_dep_satisfies" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestGetReadyTaskIds" name="test_skipped_dep_satisfies" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestGetReadyTaskIds" name="test_no_deps_is_ready" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestGetReadyTaskIds" name="test_non_pending_not_included" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestCheckDagCycles" name="test_no_cycle" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestCheckDagCycles" name="test_simple_cycle_detected" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestCheckDagCycles" name="test_unknown_dep_reported" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestCheckDagCycles" name="test_self_cycle_detected" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestAtomicWrite" name="test_write_creates_file" time="0.002" /><testcase classname="tests.test_unit_cli_impl_gaps.TestAtomicWrite" name="test_write_with_backup" time="0.004" /><testcase classname="tests.test_unit_cli_impl_gaps.TestAtomicWrite" name="test_write_without_backup_no_bak_file" time="0.002" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEnsureDagFile" name="test_existing_file_parsed" time="0.002" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEnsureDagFile" name="test_missing_file_creates_empty_doc" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestSerializeDag" name="test_round_trip_preserves_tasks" time="0.001" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEscapeCell" name="test_pipe_escaped" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestEscapeCell" name="test_newline_replaced_with_space" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestValidateTaskId" name="test_valid_id" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestValidateTaskId" name="test_empty_id" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestValidateTaskId" name="test_invalid_id_chars" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseDependsOn" name="test_dash_returns_empty" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseDependsOn" name="test_csv_parsed" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestParseDependsOn" name="test_empty_returns_empty" time="0.000" /><testcase classname="tests.test_unit_cli_impl_gaps.TestGetServerMetaImpl" name="test_returns_expected_keys" time="0.004" /><testcase classname="tests.test_unit_cli_impl_gaps.TestGetDataProtectionStatusImpl" name="test_returns_status_dict" time="0.060"><failure message="assert False is True">self = &lt;tests.test_unit_cli_impl_gaps.TestGetDataProtectionStatusImpl object at 0x112d5bed0&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4619245216'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_returns_status_dict0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_returns_status_dict0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     def test_returns_status_dict(self, mock_settings_cls, tmp_path) -&gt; None:
@@ -3138,7 +3138,7 @@ E       assert False is True
 
 tests/test_unit_cli_impl_gaps.py:1568: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestGetDataProtectionStatusImpl" name="test_nonexistent_dir_reports_no_restriction" time="0.029"><failure message="assert True is False">self = &lt;tests.test_unit_cli_impl_gaps.TestGetDataProtectionStatusImpl object at 0x112dac050&gt;
 mock_settings_cls = &lt;MagicMock name='ThegentSettings' id='4619245552'&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_nonexistent_dir_reports_n0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_nonexistent_dir_reports_n0')
 
     @patch("thegent.cli.commands.impl.ThegentSettings")
     def test_nonexistent_dir_reports_no_restriction(self, mock_settings_cls, tmp_path) -&gt; None:
@@ -3157,7 +3157,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       assert True is False
 
 tests/test_unit_cli_impl_gaps.py:1585: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_gaps.TestHealthSnapshotLogPath" name="test_env_override" time="0.026" /><testcase classname="tests.test_unit_cli_impl_gaps.TestHealthSnapshotLogPath" name="test_default_path" time="0.027" /><testcase classname="tests.test_unit_cli_impl_session.TestIsPidRunning" name="test_negative_pid_returns_false" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestIsPidRunning" name="test_zero_pid_returns_false" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestIsPidRunning" name="test_running_pid" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestIsPidRunning" name="test_dead_pid" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestScopeKey" name="test_alphanumeric_passthrough" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestScopeKey" name="test_special_chars_replaced" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestSessionPaths" name="test_returns_expected_keys" time="0.001"><failure message="TypeError: session_paths() takes 0 positional arguments but 2 were given">self = &lt;tests.test_unit_cli_impl_session.TestSessionPaths object at 0x112dad310&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_returns_expected_keys0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_returns_expected_keys0')
 
     def test_returns_expected_keys(self, tmp_path) -&gt; None:
         # @trace FR-CLI-106
@@ -3182,7 +3182,7 @@ tests/test_unit_cli_impl_session.py:91: TypeError</failure></testcase><testcase 
 E       TypeError: new_session_id() takes 0 positional arguments but 2 were given
 
 tests/test_unit_cli_impl_session.py:96: TypeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestReadSaveSessionMeta" name="test_round_trip" time="0.002" /><testcase classname="tests.test_unit_cli_impl_session.TestReadSaveSessionMeta" name="test_read_missing_raises" time="0.002" /><testcase classname="tests.test_unit_cli_impl_session.TestFindSessionMeta" name="test_find_direct" time="0.003" /><testcase classname="tests.test_unit_cli_impl_session.TestFindSessionMeta" name="test_find_in_scope_dir" time="0.003" /><testcase classname="tests.test_unit_cli_impl_session.TestFindSessionMeta" name="test_not_found_raises" time="0.002" /><testcase classname="tests.test_unit_cli_impl_session.TestResolveSessionStatus" name="test_running" time="0.001" /><testcase classname="tests.test_unit_cli_impl_session.TestResolveSessionStatus" name="test_exited_with_exit_code_in_payload" time="0.001" /><testcase classname="tests.test_unit_cli_impl_session.TestResolveSessionStatus" name="test_exited_with_rc_file" time="0.003"><failure message="AssertionError: assert 'exited' == 'exited:42'&#10;  &#10;  - exited:42&#10;  ?       ---&#10;  + exited">self = &lt;tests.test_unit_cli_impl_session.TestResolveSessionStatus object at 0x112d8d6e0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_exited_with_rc_file0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_exited_with_rc_file0')
 
     def test_exited_with_rc_file(self, tmp_path) -&gt; None:
         # @trace FR-CLI-116
@@ -3197,7 +3197,7 @@ E         ?       ---
 E         + exited
 
 tests/test_unit_cli_impl_session.py:174: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestResolveSessionStatus" name="test_exited_fallback_no_code" time="0.001" /><testcase classname="tests.test_unit_cli_impl_session.TestResolveSessionStatus" name="test_exited_rc_file_invalid" time="0.002" /><testcase classname="tests.test_unit_cli_impl_session.TestInjectTimeConstraint" name="test_appends_budget" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestInjectTimeConstraint" name="test_summary_mode_adds_output_format" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestInjectTimeConstraint" name="test_no_summary_mode" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestResolveAgentModel" name="test_explicit_model_returned" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestResolveAgentModel" name="test_claude_default" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestResolveAgentModel" name="test_codex_full_mode" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestResolveAgentModel" name="test_codex_normal_mode" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestResolveAgentModel" name="test_unknown_agent_returns_none" time="0.000" /><testcase classname="tests.test_unit_cli_impl_session.TestResolveAgentModel" name="test_minimax_hardcoded" time="0.001" /><testcase classname="tests.test_unit_cli_impl_session.TestNormalizeOutputFormat" name="test_json_passthrough" time="0.023" /><testcase classname="tests.test_unit_cli_impl_session.TestNormalizeOutputFormat" name="test_md_passthrough" time="0.040" /><testcase classname="tests.test_unit_cli_impl_session.TestNormalizeOutputFormat" name="test_default_rich" time="0.066" /><testcase classname="tests.test_unit_cli_impl_session.TestNormalizeOutputFormat" name="test_env_var_override" time="0.100" /><testcase classname="tests.test_unit_cli_impl_session.TestOwnerTag" name="test_compose_basic" time="0.002" /><testcase classname="tests.test_unit_cli_impl_session.TestOwnerTag" name="test_compose_with_scope" time="0.004" /><testcase classname="tests.test_unit_cli_impl_session.TestOwnerTag" name="test_default_owner_tag_explicit_env" time="0.232" /><testcase classname="tests.test_unit_cli_impl_session.TestRunBackgroundSessionObserver" name="test_updates_meta_on_exit" time="0.274" /><testcase classname="tests.test_unit_cli_impl_session.TestRunBackgroundSessionObserver" name="test_timed_out_flag" time="0.082" /><testcase classname="tests.test_unit_cli_impl_session.TestRunBackgroundSessionObserver" name="test_no_meta_path_is_noop" time="0.114" /><testcase classname="tests.test_unit_cli_impl_session.TestStatusImpl" name="test_running_session" time="0.279"><failure message="KeyError: 'status'">self = &lt;tests.test_unit_cli_impl_session.TestStatusImpl object at 0x112daec10&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_running_session0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_running_session0')
 
     def test_running_session(self, tmp_path) -&gt; None:
         # @trace FR-CLI-138
@@ -3228,7 +3228,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       KeyError: 'status'
 
 tests/test_unit_cli_impl_session.py:392: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestStatusImpl" name="test_finished_session_with_rc_file" time="0.154"><failure message="KeyError: 'status'">self = &lt;tests.test_unit_cli_impl_session.TestStatusImpl object at 0x112daed50&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_finished_session_with_rc_0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_finished_session_with_rc_0')
 
     def test_finished_session_with_rc_file(self, tmp_path) -&gt; None:
         # @trace FR-CLI-139
@@ -3255,7 +3255,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       KeyError: 'status'
 
 tests/test_unit_cli_impl_session.py:416: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestStatusImpl" name="test_session_not_found" time="0.131" /><testcase classname="tests.test_unit_cli_impl_session.TestStatusImpl" name="test_include_contract_metadata" time="0.220"><failure message="KeyError: 'route_contract'">self = &lt;tests.test_unit_cli_impl_session.TestStatusImpl object at 0x112d8e650&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_include_contract_metadata0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_include_contract_metadata0')
 
     def test_include_contract_metadata(self, tmp_path) -&gt; None:
         # @trace FR-CLI-141
@@ -3282,7 +3282,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       KeyError: 'route_contract'
 
 tests/test_unit_cli_impl_session.py:448: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestStopImpl" name="test_stop_running_session" time="0.055"><failure message="KeyError: 'status'">self = &lt;tests.test_unit_cli_impl_session.TestStopImpl object at 0x112daee90&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_stop_running_session0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_stop_running_session0')
 
     def test_stop_running_session(self, tmp_path) -&gt; None:
         # @trace FR-CLI-142
@@ -3307,7 +3307,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       KeyError: 'status'
 
 tests/test_unit_cli_impl_session.py:475: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestStopImpl" name="test_stop_force_kill" time="0.107"><failure message="KeyError: 'status'">self = &lt;tests.test_unit_cli_impl_session.TestStopImpl object at 0x112daefd0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_stop_force_kill0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_stop_force_kill0')
 
     def test_stop_force_kill(self, tmp_path) -&gt; None:
         # @trace FR-CLI-143
@@ -3332,7 +3332,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       KeyError: 'status'
 
 tests/test_unit_cli_impl_session.py:496: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestStopImpl" name="test_stop_already_stopped" time="0.112"><failure message="KeyError: 'status'">self = &lt;tests.test_unit_cli_impl_session.TestStopImpl object at 0x112d8e780&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_stop_already_stopped0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_stop_already_stopped0')
 
     def test_stop_already_stopped(self, tmp_path) -&gt; None:
         # @trace FR-CLI-144
@@ -3356,7 +3356,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       KeyError: 'status'
 
 tests/test_unit_cli_impl_session.py:516: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestStopImpl" name="test_stop_os_error" time="0.155"><failure message="KeyError: 'status'">self = &lt;tests.test_unit_cli_impl_session.TestStopImpl object at 0x112d8e8b0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_stop_os_error0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_stop_os_error0')
 
     def test_stop_os_error(self, tmp_path) -&gt; None:
         # @trace FR-CLI-145
@@ -3381,7 +3381,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       KeyError: 'status'
 
 tests/test_unit_cli_impl_session.py:536: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestStopImpl" name="test_stop_session_not_found" time="0.124" /><testcase classname="tests.test_unit_cli_impl_session.TestWaitImpl" name="test_wait_already_done" time="0.114"><failure message="KeyError: 'exit_code'">self = &lt;tests.test_unit_cli_impl_session.TestWaitImpl object at 0x112daf110&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_wait_already_done0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_wait_already_done0')
 
     def test_wait_already_done(self, tmp_path) -&gt; None:
         # @trace FR-CLI-147
@@ -3407,7 +3407,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       KeyError: 'exit_code'
 
 tests/test_unit_cli_impl_session.py:572: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestWaitImpl" name="test_wait_timeout" time="0.002"><failure message="AttributeError: module 'thegent.cli.commands.impl' has no attribute 'time'">self = &lt;tests.test_unit_cli_impl_session.TestWaitImpl object at 0x112daf250&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_wait_timeout0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_wait_timeout0')
 
     def test_wait_timeout(self, tmp_path) -&gt; None:
         # @trace FR-CLI-148
@@ -3520,7 +3520,7 @@ name = 'thegent.cli.commands.impl.time'
 E           AttributeError: module 'thegent.cli.commands.impl' has no attribute 'time'
 
 ../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/pkgutil.py:473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestWaitImpl" name="test_wait_session_not_found" time="0.054" /><testcase classname="tests.test_unit_cli_impl_session.TestLogsImpl" name="test_stdout_logs" time="0.087"><failure message="AssertionError: assert 'line1' in 'Error: Session not found: sess-log'">self = &lt;tests.test_unit_cli_impl_session.TestLogsImpl object at 0x112daf390&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_stdout_logs0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_stdout_logs0')
 
     def test_stdout_logs(self, tmp_path) -&gt; None:
         # @trace FR-CLI-100
@@ -3536,7 +3536,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       AssertionError: assert 'line1' in 'Error: Session not found: sess-log'
 
 tests/test_unit_cli_impl_session.py:627: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestLogsImpl" name="test_stderr_logs" time="0.047"><failure message="AssertionError: assert 'err1' in 'Error: Session not found: sess-log2'">self = &lt;tests.test_unit_cli_impl_session.TestLogsImpl object at 0x112daf4d0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_stderr_logs0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_stderr_logs0')
 
     def test_stderr_logs(self, tmp_path) -&gt; None:
         # @trace FR-CLI-101
@@ -3552,7 +3552,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       AssertionError: assert 'err1' in 'Error: Session not found: sess-log2'
 
 tests/test_unit_cli_impl_session.py:640: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestLogsImpl" name="test_tail_lines" time="0.045"><failure message="AssertionError: assert 1 == 5&#10; +  where 1 = len(['Error: Session not found: sess-tail'])">self = &lt;tests.test_unit_cli_impl_session.TestLogsImpl object at 0x112d8eb10&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_tail_lines0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_tail_lines0')
 
     def test_tail_lines(self, tmp_path) -&gt; None:
         # @trace FR-CLI-102
@@ -3570,7 +3570,7 @@ E       AssertionError: assert 1 == 5
 E        +  where 1 = len(['Error: Session not found: sess-tail'])
 
 tests/test_unit_cli_impl_session.py:653: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestLogsImpl" name="test_log_file_missing" time="0.052"><failure message="AssertionError: assert 'Log file missing' in 'Error: Session not found: sess-nolog'">self = &lt;tests.test_unit_cli_impl_session.TestLogsImpl object at 0x112d8ec40&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_log_file_missing0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_log_file_missing0')
 
     def test_log_file_missing(self, tmp_path) -&gt; None:
         # @trace FR-CLI-103
@@ -3584,7 +3584,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       AssertionError: assert 'Log file missing' in 'Error: Session not found: sess-nolog'
 
 tests/test_unit_cli_impl_session.py:663: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestLogsImpl" name="test_session_not_found" time="0.060" /><testcase classname="tests.test_unit_cli_impl_session.TestPsImpl" name="test_list_own_sessions" time="0.091"><failure message="assert 0 == 1&#10; +  where 0 = len([])">self = &lt;tests.test_unit_cli_impl_session.TestPsImpl object at 0x112daf610&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_list_own_sessions0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_list_own_sessions0')
 
     def test_list_own_sessions(self, tmp_path) -&gt; None:
         # @trace FR-CLI-105
@@ -3614,7 +3614,7 @@ E       assert 0 == 1
 E        +  where 0 = len([])
 
 tests/test_unit_cli_impl_session.py:702: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestPsImpl" name="test_list_all_sessions" time="0.492"><failure message="AssertionError: assert 50 == 2&#10; +  where 50 = len([{'agent': 'claude', 'attach_target': None, 'correlation_id': None, 'id': 'run_53ea7338', ...}, {'agent': 'antigravity..._a163d251', ...}, {'agent': 'opencode', 'attach_target': None, 'correlation_id': None, 'id': 'run_8fbd3168', ...}, ...])">self = &lt;tests.test_unit_cli_impl_session.TestPsImpl object at 0x112daf750&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_list_all_sessions0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_list_all_sessions0')
 
     def test_list_all_sessions(self, tmp_path) -&gt; None:
         # @trace FR-CLI-106
@@ -3647,7 +3647,7 @@ E       AssertionError: assert 50 == 2
 E        +  where 50 = len([{'agent': 'claude', 'attach_target': None, 'correlation_id': None, 'id': 'run_53ea7338', ...}, {'agent': 'antigravity..._a163d251', ...}, {'agent': 'opencode', 'attach_target': None, 'correlation_id': None, 'id': 'run_8fbd3168', ...}, ...])
 
 tests/test_unit_cli_impl_session.py:731: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestPsImpl" name="test_owner_filter" time="0.104" /><testcase classname="tests.test_unit_cli_impl_session.TestPsImpl" name="test_prompt_preview_truncation" time="0.089"><failure message="IndexError: list index out of range">self = &lt;tests.test_unit_cli_impl_session.TestPsImpl object at 0x112d8eea0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_prompt_preview_truncation0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_prompt_preview_truncation0')
 
     def test_prompt_preview_truncation(self, tmp_path) -&gt; None:
         # @trace FR-CLI-108
@@ -3677,7 +3677,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       IndexError: list index out of range
 
 tests/test_unit_cli_impl_session.py:789: IndexError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestPsImpl" name="test_include_contract" time="0.119"><failure message="IndexError: list index out of range">self = &lt;tests.test_unit_cli_impl_session.TestPsImpl object at 0x112cca450&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_include_contract0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_include_contract0')
 
     def test_include_contract(self, tmp_path) -&gt; None:
         # @trace FR-CLI-109
@@ -3707,7 +3707,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       IndexError: list index out of range
 
 tests/test_unit_cli_impl_session.py:815: IndexError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestInspectImpl" name="test_single_session" time="0.069"><failure message="AssertionError: assert 'hello world' in 'Error: Session not found: sess-insp'">self = &lt;tests.test_unit_cli_impl_session.TestInspectImpl object at 0x112daf890&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_single_session0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_single_session0')
 
     def test_single_session(self, tmp_path) -&gt; None:
         # @trace FR-CLI-110
@@ -3735,7 +3735,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       AssertionError: assert 'hello world' in 'Error: Session not found: sess-insp'
 
 tests/test_unit_cli_impl_session.py:845: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestInspectImpl" name="test_multiple_sessions" time="0.207" /><testcase classname="tests.test_unit_cli_impl_session.TestInspectImpl" name="test_inspect_with_owner_discovery" time="0.077"><failure message="assert 0 &gt;= 1&#10; +  where 0 = len([])">self = &lt;tests.test_unit_cli_impl_session.TestInspectImpl object at 0x112d8efd0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_inspect_with_owner_discov0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_inspect_with_owner_discov0')
 
     def test_inspect_with_owner_discovery(self, tmp_path) -&gt; None:
         # @trace FR-CLI-112
@@ -3765,7 +3765,7 @@ E       assert 0 &gt;= 1
 E        +  where 0 = len([])
 
 tests/test_unit_cli_impl_session.py:893: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestInspectImpl" name="test_inspect_empty_returns_empty" time="0.002" /><testcase classname="tests.test_unit_cli_impl_session.TestHistoryImpl" name="test_returns_registry_runs" time="0.082"><failure message="AssertionError: assert 50 == 2&#10; +  where 50 = len([{'agent': 'claude', 'arbitration': None, 'attach_target': None, 'audit_path': None, ...}, {'agent': 'antigravity', 'a...dit_path': None, ...}, {'agent': 'opencode', 'arbitration': None, 'attach_target': None, 'audit_path': None, ...}, ...])">self = &lt;tests.test_unit_cli_impl_session.TestHistoryImpl object at 0x112dafb10&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_returns_registry_runs0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_returns_registry_runs0')
 
     def test_returns_registry_runs(self, tmp_path) -&gt; None:
         # @trace FR-CLI-114
@@ -3786,7 +3786,7 @@ E       AssertionError: assert 50 == 2
 E        +  where 50 = len([{'agent': 'claude', 'arbitration': None, 'attach_target': None, 'audit_path': None, ...}, {'agent': 'antigravity', 'a...dit_path': None, ...}, {'agent': 'opencode', 'arbitration': None, 'attach_target': None, 'audit_path': None, ...}, ...])
 
 tests/test_unit_cli_impl_session.py:920: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestHistoryImpl" name="test_custom_limit" time="0.072"><failure message="AssertionError: Expected 'list_runs' to be called once. Called 0 times.">self = &lt;tests.test_unit_cli_impl_session.TestHistoryImpl object at 0x112dafc50&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_custom_limit0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_custom_limit0')
 
     def test_custom_limit(self, tmp_path) -&gt; None:
         # @trace FR-CLI-115
@@ -3820,7 +3820,7 @@ msg = "Expected 'list_runs' to be called once. Called 0 times."
 E           AssertionError: Expected 'list_runs' to be called once. Called 0 times.
 
 ../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:996: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestEventsImpl" name="test_returns_events" time="0.097"><failure message="AssertionError: assert 100 == 3&#10; +  where 100 = len([{'cost_usd': 0.002287, 'duration_s': 3.3625781536102295, 'ended_at_utc': '2026-02-23T03:35:18.935047+00:00', 'error_c...ass': 'api_error', ...}, {'agent': 'gemini', 'arbitration': None, 'attach_target': None, 'audit_path': None, ...}, ...])">self = &lt;tests.test_unit_cli_impl_session.TestEventsImpl object at 0x112dafd90&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_returns_events0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_returns_events0')
 
     def test_returns_events(self, tmp_path) -&gt; None:
         # @trace FR-CLI-116
@@ -3843,7 +3843,7 @@ E       AssertionError: assert 100 == 3
 E        +  where 100 = len([{'cost_usd': 0.002287, 'duration_s': 3.3625781536102295, 'ended_at_utc': '2026-02-23T03:35:18.935047+00:00', 'error_c...ass': 'api_error', ...}, {'agent': 'gemini', 'arbitration': None, 'attach_target': None, 'audit_path': None, ...}, ...])
 
 tests/test_unit_cli_impl_session.py:958: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestEventsImpl" name="test_filter_by_run_id" time="0.097"><failure message="assert 0 == 1&#10; +  where 0 = len([])">self = &lt;tests.test_unit_cli_impl_session.TestEventsImpl object at 0x112dafed0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_filter_by_run_id0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_filter_by_run_id0')
 
     def test_filter_by_run_id(self, tmp_path) -&gt; None:
         # @trace FR-CLI-117
@@ -3865,7 +3865,7 @@ E       assert 0 == 1
 E        +  where 0 = len([])
 
 tests/test_unit_cli_impl_session.py:975: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestEventsImpl" name="test_empty_registry" time="0.123"><failure message="AssertionError: assert [{'cost_usd':...ne, ...}, ...] == []&#10;  &#10;  Left contains 100 more items, first extra item: {'cost_usd': 0.002287, 'duration_s': 3.3625781536102295, 'ended_at_utc': '2026-02-23T03:35:18.935047+00:00', 'error_class': 'api_error', ...}&#10;  Use -v to get more diff">self = &lt;tests.test_unit_cli_impl_session.TestEventsImpl object at 0x112d8f230&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_empty_registry0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_empty_registry0')
 
     def test_empty_registry(self, tmp_path) -&gt; None:
         # @trace FR-CLI-118
@@ -3880,7 +3880,7 @@ E         Left contains 100 more items, first extra item: {'cost_usd': 0.002287,
 E         Use -v to get more diff
 
 tests/test_unit_cli_impl_session.py:984: AssertionError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestEventsImpl" name="test_limit" time="0.086" /><testcase classname="tests.test_unit_cli_impl_session.TestSessionMetaImpl" name="test_returns_meta" time="0.084"><failure message="KeyError: 'session_id'">self = &lt;tests.test_unit_cli_impl_session.TestSessionMetaImpl object at 0x112e38050&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_returns_meta0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_returns_meta0')
 
     def test_returns_meta(self, tmp_path) -&gt; None:
         # @trace FR-CLI-120
@@ -3901,8 +3901,8 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
                ^^^^^^^^^^^^^^^^^^^^
 E       KeyError: 'session_id'
 
-tests/test_unit_cli_impl_session.py:1021: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestSessionMetaImpl" name="test_not_found" time="0.041" /><testcase classname="tests.test_unit_cli_impl_session.TestBuildContinuationPrompt" name="test_single_session_continuation" time="0.004" /><testcase classname="tests.test_unit_cli_impl_session.TestBuildContinuationPrompt" name="test_empty_session_ids" time="0.001" /><testcase classname="tests.test_unit_cli_impl_session.TestSessionDir" name="test_creates_dir" time="0.002" /><testcase classname="tests.test_unit_cli_impl_session.TestSessionScopeDirs" name="test_finds_matching_dirs" time="0.003" /><testcase classname="tests.test_unit_cli_impl_session.TestSessionScopeDirs" name="test_empty_owner_returns_empty" time="0.001" /><testcase classname="tests.test_unit_cli_impl_session.TestBgImpl" name="test_bg_basic" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_session.TestBgImpl object at 0x112e38910&gt;,)
-keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_bg_basic0')}
+tests/test_unit_cli_impl_session.py:1021: KeyError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestSessionMetaImpl" name="test_not_found" time="0.041" /><testcase classname="tests.test_unit_cli_impl_session.TestBuildContinuationPrompt" name="test_single_session_continuation" time="0.004" /><testcase classname="tests.test_unit_cli_impl_session.TestBuildContinuationPrompt" name="test_empty_session_ids" time="0.001" /><testcase classname="tests.test_unit_cli_impl_session.TestSessionDir" name="test_creates_dir" time="0.002" /><testcase classname="tests.test_unit_cli_impl_session.TestSessionScopeDirs" name="test_finds_matching_dirs" time="0.003" /><testcase classname="tests.test_unit_cli_impl_session.TestSessionScopeDirs" name="test_empty_owner_returns_empty" time="0.001" /><testcase classname="tests.test_unit_cli_impl_session.TestBgImpl" name="test_bg_basic" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_session.TestBgImpl object at 0x112e38910&gt;,)
+keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_bg_basic0')}
 
     @wraps(func)
     def patched(*args, **keywargs):
@@ -3949,10 +3949,10 @@ self = &lt;unittest.mock._patch object at 0x112db4850&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestBgImpl" name="test_bg_with_owner" time="0.008"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_session.TestBgImpl object at 0x112e38a50&gt;,)
-keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_bg_with_owner0')}
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestBgImpl" name="test_bg_with_owner" time="0.008"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_session.TestBgImpl object at 0x112e38a50&gt;,)
+keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_bg_with_owner0')}
 
     @wraps(func)
     def patched(*args, **keywargs):
@@ -3999,10 +3999,10 @@ self = &lt;unittest.mock._patch object at 0x112d3f150&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestBgImpl" name="test_bg_ambiguous_cwd" time="0.004"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_session.TestBgImpl object at 0x112d8f490&gt;,)
-keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_bg_ambiguous_cwd0')}
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestBgImpl" name="test_bg_ambiguous_cwd" time="0.004"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_session.TestBgImpl object at 0x112d8f490&gt;,)
+keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_bg_ambiguous_cwd0')}
 
     @wraps(func)
     def patched(*args, **keywargs):
@@ -4049,10 +4049,10 @@ self = &lt;unittest.mock._patch object at 0x112d3ecf0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestBgImpl" name="test_bg_contract_version_rejected" time="0.003"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_session.TestBgImpl object at 0x112d8f5c0&gt;,)
-keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_bg_contract_version_rejec0')}
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestBgImpl" name="test_bg_contract_version_rejected" time="0.003"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_session.TestBgImpl object at 0x112d8f5c0&gt;,)
+keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_bg_contract_version_rejec0')}
 
     @wraps(func)
     def patched(*args, **keywargs):
@@ -4099,10 +4099,10 @@ self = &lt;unittest.mock._patch object at 0x112d3def0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestBgImpl" name="test_bg_with_continuation" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_session.TestBgImpl object at 0x112cca570&gt;,)
-keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_bg_with_continuation0')}
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestBgImpl" name="test_bg_with_continuation" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">args = (&lt;tests.test_unit_cli_impl_session.TestBgImpl object at 0x112cca570&gt;,)
+keywargs = {'tmp_path': PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_bg_with_continuation0')}
 
     @wraps(func)
     def patched(*args, **keywargs):
@@ -4149,10 +4149,10 @@ self = &lt;unittest.mock._patch object at 0x112d3d630&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_basic_success" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112e38cd0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_run_basic_success0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_basic_success" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112e38cd0&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_run_basic_success0')
 
     def test_run_basic_success(self, tmp_path) -&gt; None:
         # @trace FR-CLI-132
@@ -4192,10 +4192,10 @@ self = &lt;unittest.mock._patch object at 0x10ca30830&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_policy_deny" time="0.008"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112e38b90&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_run_policy_deny0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_policy_deny" time="0.008"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112e38b90&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_run_policy_deny0')
 
     def test_run_policy_deny(self, tmp_path) -&gt; None:
         # @trace FR-CLI-133
@@ -4237,10 +4237,10 @@ self = &lt;unittest.mock._patch object at 0x10ca30750&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_agent_returns_none" time="0.003"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112d8f6f0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_run_agent_returns_none0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_agent_returns_none" time="0.003"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112d8f6f0&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_run_agent_returns_none0')
 
     def test_run_agent_returns_none(self, tmp_path) -&gt; None:
         # @trace FR-CLI-134
@@ -4283,10 +4283,10 @@ self = &lt;unittest.mock._patch object at 0x10ca09ef0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_timed_out" time="0.006"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112d8f820&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_run_timed_out0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_timed_out" time="0.006"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112d8f820&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_run_timed_out0')
 
     def test_run_timed_out(self, tmp_path) -&gt; None:
         # @trace FR-CLI-135
@@ -4335,10 +4335,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0a190&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_ambiguous_cwd" time="0.003"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112cca9f0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_run_ambiguous_cwd0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_ambiguous_cwd" time="0.003"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112cca9f0&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_run_ambiguous_cwd0')
 
     def test_run_ambiguous_cwd(self, tmp_path) -&gt; None:
         # @trace FR-CLI-136
@@ -4386,10 +4386,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0bbd0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_with_model_first_routing" time="0.006"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112cee360&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_run_with_model_first_rout0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_with_model_first_routing" time="0.006"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112cee360&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_run_with_model_first_rout0')
 
     def test_run_with_model_first_routing(self, tmp_path) -&gt; None:
         # @trace FR-CLI-137
@@ -4489,10 +4489,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0b850&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_contract_version_rejected" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112ced6a0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_run_contract_version_reje0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_contract_version_rejected" time="0.002"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112ced6a0&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_run_contract_version_reje0')
 
     def test_run_contract_version_rejected(self, tmp_path) -&gt; None:
         # @trace FR-CLI-138
@@ -4548,10 +4548,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0bd90&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
-../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_include_contract_flag" time="0.003"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112e26750&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_run_include_contract_flag0')
+../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestRunImpl" name="test_run_include_contract_flag" time="0.003"><failure message="AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'">self = &lt;tests.test_unit_cli_impl_session.TestRunImpl object at 0x112e26750&gt;
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_run_include_contract_flag0')
 
     def test_run_include_contract_flag(self, tmp_path) -&gt; None:
         # @trace FR-CLI-139
@@ -4591,10 +4591,10 @@ self = &lt;unittest.mock._patch object at 0x10ca0baf0&gt;
 &gt;           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
+E           AttributeError: &lt;module 'thegent.cli.commands.impl' from '/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/cli/commands/impl.py'&gt; does not have the attribute 'resolve_agent'
 
 ../../../../.local/share/uv/python/cpython-3.14-macos-aarch64-none/lib/python3.14/unittest/mock.py:1473: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestResolveCwd" name="test_explicit_cd" time="0.002"><failure message="AttributeError: module 'thegent.cli.commands.impl' has no attribute '_CWD_CACHE'">self = &lt;tests.test_unit_cli_impl_session.TestResolveCwd object at 0x112e38e10&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_explicit_cd0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_explicit_cd0')
 
     def test_explicit_cd(self, tmp_path) -&gt; None:
         # @trace FR-CLI-140
@@ -4604,7 +4604,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       AttributeError: module 'thegent.cli.commands.impl' has no attribute '_CWD_CACHE'
 
 tests/test_unit_cli_impl_session.py:1589: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestResolveCwd" name="test_explicit_cd_nonexistent" time="0.002"><failure message="AttributeError: module 'thegent.cli.commands.impl' has no attribute '_CWD_CACHE'">self = &lt;tests.test_unit_cli_impl_session.TestResolveCwd object at 0x112e38f50&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_explicit_cd_nonexistent0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_explicit_cd_nonexistent0')
 
     def test_explicit_cd_nonexistent(self, tmp_path) -&gt; None:
         # @trace FR-CLI-141
@@ -4613,7 +4613,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       AttributeError: module 'thegent.cli.commands.impl' has no attribute '_CWD_CACHE'
 
 tests/test_unit_cli_impl_session.py:1595: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestResolveCwd" name="test_auto_detect_git" time="0.001"><failure message="AttributeError: module 'thegent.cli.commands.impl' has no attribute '_CWD_CACHE'">self = &lt;tests.test_unit_cli_impl_session.TestResolveCwd object at 0x112d8fa80&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_auto_detect_git0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_auto_detect_git0')
 
     def test_auto_detect_git(self, tmp_path) -&gt; None:
         # @trace FR-CLI-142
@@ -4622,7 +4622,7 @@ tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/p
 E       AttributeError: module 'thegent.cli.commands.impl' has no attribute '_CWD_CACHE'
 
 tests/test_unit_cli_impl_session.py:1602: AttributeError</failure></testcase><testcase classname="tests.test_unit_cli_impl_session.TestResolveCwd" name="test_no_project_indicators" time="0.006"><failure message="AttributeError: module 'thegent.cli.commands.impl' has no attribute '_CWD_CACHE'">self = &lt;tests.test_unit_cli_impl_session.TestResolveCwd object at 0x112d8fbb0&gt;
-tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-kooshapari/pytest-1015/test_no_project_indicators0')
+tmp_path = PosixPath('/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/pytest-of-<REDACTED>/pytest-1015/test_no_project_indicators0')
 
     def test_no_project_indicators(self, tmp_path) -&gt; None:
         # @trace FR-CLI-143

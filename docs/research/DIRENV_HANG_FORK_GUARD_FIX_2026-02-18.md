@@ -109,7 +109,7 @@ _setup_venv() {
 
 ```bash
 # Should load quickly without hang
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 direnv allow
 
 # Should complete in <1s
@@ -131,7 +131,7 @@ DIRENV_IN_ENVRC=1 zsh -c 'source ~/.zsh_safeguards.zsh && _thegent_fork_guard'
 ## Files Modified
 
 - `shell/.zsh_safeguards.zsh` - Skip fork guard during direnv, improved error handling
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/.envrc` - Add `DIRENV_IN_ENVRC` marker, optimize venv activation
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/.envrc` - Add `DIRENV_IN_ENVRC` marker, optimize venv activation
 - `shell/.zshenv` - Skip direnv hook in non-interactive shells
 
 ---

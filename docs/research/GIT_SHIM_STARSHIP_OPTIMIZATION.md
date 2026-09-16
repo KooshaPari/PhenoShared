@@ -19,7 +19,7 @@ This happened on **every** git invocation, causing Starship to timeout after 8+ 
 **Error:**
 
 ```
-[WARN] - (starship::utils): Executing command "/Users/kooshapari/.local/bin/git" timed out.
+[WARN] - (starship::utils): Executing command "/Users/<REDACTED>/.local/bin/git" timed out.
 [WARN] - (starship::utils): You can set command_timeout in your config to a higher value to allow longer-running commands to keep executing.
 ```
 

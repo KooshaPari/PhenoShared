@@ -1315,7 +1315,7 @@
     {
       "id": "byeport-dump-feat-161",
       "title": "New Implementation:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -1323,7 +1323,7 @@
     {
       "id": "byeport-dump-feat-162",
       "title": "Old Implementation:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -1331,7 +1331,7 @@
     {
       "id": "byeport-dump-feat-163",
       "title": "Pheno-SDK:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/pheno-sdk/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/pheno-sdk/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -12782,7 +12782,7 @@
     {
       "id": "byeport-dump-feat-161",
       "title": "New Implementation:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -12790,7 +12790,7 @@
     {
       "id": "byeport-dump-feat-162",
       "title": "Old Implementation:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/atoms_mcp-old/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/atoms_mcp-old/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -12798,7 +12798,7 @@
     {
       "id": "byeport-dump-feat-163",
       "title": "Pheno-SDK:",
-      "description": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/pheno-sdk/`",
+      "description": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/pheno-sdk/`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []

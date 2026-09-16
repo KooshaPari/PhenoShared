@@ -1,4 +1,4 @@
-# Hardened `zsh` Variant (Kooshapari Machine)
+# Hardened `zsh` Variant (<REDACTED> Machine)
 
 Targeted for:
 

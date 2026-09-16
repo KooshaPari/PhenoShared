@@ -62,7 +62,7 @@ def list_months(queue_data: dict):
 def main():
     parser = argparse.ArgumentParser(description="Process markdown file queue")
     parser.add_argument("--month", help="Process specific month (YYYY-MM)")
-    parser.add_argument("--location", help="Filter by location (kush, kooshapari, temp-PRODVERCEL)")
+    parser.add_argument("--location", help="Filter by location (kush, <REDACTED>, temp-PRODVERCEL)")
     parser.add_argument("--next", action="store_true", help="Get next month to process")
     parser.add_argument("--list", action="store_true", help="List all months")
     parser.add_argument("--files", action="store_true", help="Output file list")

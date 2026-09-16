@@ -57460,7 +57460,7 @@
     },
     {
       "id": "kush-feat-1833",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`",
       "description": "- Package initialization with exports",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -57468,7 +57468,7 @@
     },
     {
       "id": "kush-feat-1834",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`",
       "description": "(356 lines)",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -57476,7 +57476,7 @@
     },
     {
       "id": "kush-feat-1835",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`",
       "description": "(431 lines)",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -57484,7 +57484,7 @@
     },
     {
       "id": "kush-feat-1836",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`",
       "description": "(511 lines)",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -57492,7 +57492,7 @@
     },
     {
       "id": "kush-feat-1837",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`",
       "description": "(432 lines)",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -57500,7 +57500,7 @@
     },
     {
       "id": "kush-feat-1838",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`",
       "description": "(472 lines)",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -59460,7 +59460,7 @@
     },
     {
       "id": "kush-feat-2083",
-      "title": "1. Core Parser Implementation (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/parser.py)",
+      "title": "1. Core Parser Implementation (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/parser.py)",
       "description": "",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -59468,7 +59468,7 @@
     },
     {
       "id": "kush-feat-2084",
-      "title": "2. Comprehensive Test Suite (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/test_parser.py)",
+      "title": "2. Comprehensive Test Suite (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/test_parser.py)",
       "description": "",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -59476,7 +59476,7 @@
     },
     {
       "id": "kush-feat-2085",
-      "title": "3. Module Exports (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/__init__.py)",
+      "title": "3. Module Exports (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/__init__.py)",
       "description": "",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -121654,7 +121654,7 @@
     },
     {
       "id": "kush-feat-1833",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`",
       "description": "- Package initialization with exports",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -121662,7 +121662,7 @@
     },
     {
       "id": "kush-feat-1834",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`",
       "description": "(356 lines)",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -121670,7 +121670,7 @@
     },
     {
       "id": "kush-feat-1835",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`",
       "description": "(431 lines)",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -121678,7 +121678,7 @@
     },
     {
       "id": "kush-feat-1836",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`",
       "description": "(511 lines)",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -121686,7 +121686,7 @@
     },
     {
       "id": "kush-feat-1837",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`",
       "description": "(432 lines)",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -121694,7 +121694,7 @@
     },
     {
       "id": "kush-feat-1838",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`",
       "description": "(472 lines)",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -123654,7 +123654,7 @@
     },
     {
       "id": "kush-feat-2083",
-      "title": "1. Core Parser Implementation (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/parser.py)",
+      "title": "1. Core Parser Implementation (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/parser.py)",
       "description": "",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -123662,7 +123662,7 @@
     },
     {
       "id": "kush-feat-2084",
-      "title": "2. Comprehensive Test Suite (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/test_parser.py)",
+      "title": "2. Comprehensive Test Suite (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/test_parser.py)",
       "description": "",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -123670,7 +123670,7 @@
     },
     {
       "id": "kush-feat-2085",
-      "title": "3. Module Exports (/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/__init__.py)",
+      "title": "3. Module Exports (/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/dsl/__init__.py)",
       "description": "",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -130759,12 +130759,12 @@
     "Future Extensions",
     "Programmatic API",
     "Phase 4 Possibilities",
-    "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`",
-    "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`",
-    "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`",
-    "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`",
-    "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`",
-    "`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`",
+    "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`",
+    "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`",
+    "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`",
+    "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`",
+    "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`",
+    "`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`",
     "EVM Standards",
     "Clean Code",
     "Task Types",

@@ -19,8 +19,8 @@ decision-complete before implementation.
   `src/thegent/governance/heliosShield_bridge.py`, and `crates/harness-native/`
 - `docs/specs/contracts/sharecli-boundary-contracts.md`
 - `docs/specs/contracts/sharecli-boundary-drift-check.md`
-- `KooshaPari/sharecli`, cloned locally at `C:\Users\koosh\migration-work\sharecli`
-- `KooshaPari/thegent-sharecli`, cloned locally at
+- `<REDACTED>/sharecli`, cloned locally at `C:\Users\koosh\migration-work\sharecli`
+- `<REDACTED>/thegent-sharecli`, cloned locally at
   `C:\Users\koosh\migration-work\thegent-sharecli`
 
 Remote and local checkout note: both `sharecli` and `thegent-sharecli` exist.

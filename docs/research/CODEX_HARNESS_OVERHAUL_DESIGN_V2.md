@@ -936,7 +936,7 @@ session-end-memory.sh
 - `CODEX_CLI_V2_PROTOCOL_RESEARCH_2026-02-20.md` — wire protocol research
 - `CODEX_V2_GAP_ANALYSIS_2026-02-20.md` — detailed gap analysis
 - `CODEX_CLIPROXY_CONFIG_AUDIT_AND_PLAN.md` — codex_proxy.py audit
-- Upstream source: `/Users/kooshapari/temp-PRODVERCEL/485/API/codex-upstream/`
+- Upstream source: `/Users/<REDACTED>/temp-PRODVERCEL/485/API/codex-upstream/`
   - `codex-rs/core/src/project_doc.rs` — AGENTS.md loading
   - `codex-rs/core/src/skills/` — skills system
   - `codex-rs/exec/src/cli.rs` — exec CLI flags

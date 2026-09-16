@@ -434,7 +434,7 @@ Change original PENDING item status to `CLAIMED`:
 Immediately commit and push to ensure visibility:
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 git add docs/reference/WORK_STREAM.md
 git commit -m "Claim TGNT-P6.1: Per-agent GIT_INDEX_FILE management"
 git push origin main
@@ -503,7 +503,7 @@ Update related documents:
 #### 6. Commit & Push
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 git add docs/reference/WORK_STREAM.md docs/reference/PLAN_STATUS.md
 git commit -m "Complete TGNT-P6.1: Per-agent GIT_INDEX_FILE management
 
@@ -3261,7 +3261,7 @@ A: Call `registry.update_heartbeat(agent_id)` periodically. Agents without updat
 
 ```bash
 # Make sure you're in project directory
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush
 
 # Run tests
 python3 -m unittest scripts.test_agent_identity_system -v

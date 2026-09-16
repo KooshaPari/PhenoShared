@@ -14,7 +14,7 @@ Each test skips gracefully if CLIProxy server (localhost:8317) is not running.
 
 Reference:
   - Plan: docs/changes/hexagonal-split-track-1/TRACK1_TDD_IMPLEMENTATION_PLAN.md
-  - CLIProxy: /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
+  - CLIProxy: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus
 
 @trace FR-MIGRATION-PARITY-001 FR-MIGRATION-PARITY-002
 @trace FR-ROUTING-PARITY-001 FR-ADAPTERS-PARITY-001 FR-AUTH-PARITY-001 FR-QUOTA-PARITY-001

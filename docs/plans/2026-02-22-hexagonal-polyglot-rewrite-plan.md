@@ -66,7 +66,7 @@ All tracks start simultaneously. Cutover for each track is gated by parity tests
 **T1.1 — Failing Pareto routing test**
 
 ```go
-// File: /Users/kooshapari/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/pareto_test.go
+// File: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/CLIProxyAPI-plusplus/pkg/llmproxy/registry/pareto_test.go
 func TestParetoSelectsOptimalModel(t *testing.T) {
     router := NewParetoRouter(testProviders())
     req := &RoutingRequest{
@@ -139,7 +139,7 @@ async def complete(messages: list[dict], model: str, **kwargs) -> dict:
 **T2.1.1 — Create thegent-policy skeleton**
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/crates
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/crates
 cargo new --lib thegent-policy
 ```
 

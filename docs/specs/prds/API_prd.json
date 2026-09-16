@@ -1671,7 +1671,7 @@
     {
       "id": "API-feat-207",
       "title": "Main README",
-      "description": "See `/Users/kooshapari/temp-PRODVERCEL/485/API/README.md`",
+      "description": "See `/Users/<REDACTED>/temp-PRODVERCEL/485/API/README.md`",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -6430,8 +6430,8 @@
     },
     {
       "id": "API-feat-802",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/API/argis/`",
-      "description": "2. **`/Users/kooshapari/temp-PRODVERCEL/485/API/argis-build/`**",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/API/argis/`",
+      "description": "2. **`/Users/<REDACTED>/temp-PRODVERCEL/485/API/argis-build/`**",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -6687,7 +6687,7 @@
     {
       "id": "API-feat-834",
       "title": "Issues",
-      "description": "[GitHub Issues](https://github.com/kooshapari/argisroute/issues)",
+      "description": "[GitHub Issues](https://github.com/<REDACTED>/argisroute/issues)",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -6695,7 +6695,7 @@
     {
       "id": "API-feat-835",
       "title": "Discussions",
-      "description": "[GitHub Discussions](https://github.com/kooshapari/argisroute/discussions)",
+      "description": "[GitHub Discussions](https://github.com/<REDACTED>/argisroute/discussions)",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -6718,7 +6718,7 @@
     },
     {
       "id": "API-feat-838",
-      "title": "[Cliproxy](https://github.com/kooshapari/cliproxy)",
+      "title": "[Cliproxy](https://github.com/<REDACTED>/cliproxy)",
       "description": "- CLI proxy abstraction",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -17906,7 +17906,7 @@
     {
       "id": "API-feat-207",
       "title": "Main README",
-      "description": "See `/Users/kooshapari/temp-PRODVERCEL/485/API/README.md`",
+      "description": "See `/Users/<REDACTED>/temp-PRODVERCEL/485/API/README.md`",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -22677,8 +22677,8 @@
     },
     {
       "id": "API-feat-802",
-      "title": "`/Users/kooshapari/temp-PRODVERCEL/485/API/argis/`",
-      "description": "2. **`/Users/kooshapari/temp-PRODVERCEL/485/API/argis-build/`**",
+      "title": "`/Users/<REDACTED>/temp-PRODVERCEL/485/API/argis/`",
+      "description": "2. **`/Users/<REDACTED>/temp-PRODVERCEL/485/API/argis-build/`**",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -22934,7 +22934,7 @@
     {
       "id": "API-feat-834",
       "title": "Issues",
-      "description": "[GitHub Issues](https://github.com/kooshapari/argisroute/issues)",
+      "description": "[GitHub Issues](https://github.com/<REDACTED>/argisroute/issues)",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -22942,7 +22942,7 @@
     {
       "id": "API-feat-835",
       "title": "Discussions",
-      "description": "[GitHub Discussions](https://github.com/kooshapari/argisroute/discussions)",
+      "description": "[GitHub Discussions](https://github.com/<REDACTED>/argisroute/discussions)",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -22965,7 +22965,7 @@
     },
     {
       "id": "API-feat-838",
-      "title": "[Cliproxy](https://github.com/kooshapari/cliproxy)",
+      "title": "[Cliproxy](https://github.com/<REDACTED>/cliproxy)",
       "description": "- CLI proxy abstraction",
       "priority": "medium",
       "acceptance_criteria": [],

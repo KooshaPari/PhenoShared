@@ -2,7 +2,7 @@
 
 ## Scope
 
-Implemented assigned wave-6 slices in `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`:
+Implemented assigned wave-6 slices in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`:
 
 - WL-121: boundary checker config doc table with allow/block examples.
 - WL-123: deprecated alias migration output with markdown table option.

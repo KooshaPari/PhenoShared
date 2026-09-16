@@ -268,7 +268,7 @@ const config = defineConfig({
     outline: 'deep',
 
     editLink: {
-      pattern: 'https://github.com/kooshapari/temp-PRODVERCEL/485/kush/thegent/edit/main/docs/:path',
+      pattern: 'https://github.com/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/edit/main/docs/:path',
       text: 'Edit this page on GitHub'
     },
   },

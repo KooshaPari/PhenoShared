@@ -1,7 +1,7 @@
 {
   "id": "ADR-017",
   "title": "Unified Quality Control Plane (GitHub SARIF-Native First)",
-  "source": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/ADR.md",
+  "source": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/ADR.md",
   "status": "accepted",
   "context": "Unified quality work introduced multiple new checkers and hook artifacts, but no explicit long-term control-plane choice existed between Sonar-backed hybrid vs GitHub-native SARIF.",
   "decision": "Adopt GitHub+SARIF-native as the default control plane for 2026 rollout, with optional Sonar bridge as a non-default adapter.",

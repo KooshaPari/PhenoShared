@@ -1,4 +1,4 @@
-# KooshaPari GitHub: staleness and archival map (2026-03-29)
+# <REDACTED> GitHub: staleness and archival map (2026-03-29)
 
 Source export: `docs/reports/data/KOOSHPARI_GITHUB_REPOS_2026-03-29.tsv`  
 Derived buckets: `docs/reports/data/KOOSHPARI_REPOS_STALE_BUCKETS.tsv`  
@@ -45,7 +45,7 @@ Includes historical archives and the 2026-03-29 batch runs (23 + 5 repos), minus
 ## Regenerate data
 
 ```bash
-gh repo list KooshaPari --limit 1000 --json name,isArchived,pushedAt,isPrivate \
+gh repo list <REDACTED> --limit 1000 --json name,isArchived,pushedAt,isPrivate \
   | jaq -r 'sort_by(.pushedAt) | reverse | .[] | "\(.pushedAt)\t\(.name)\tarchived=\(.isArchived)\tprivate=\(.isPrivate)"' \
   > docs/reports/data/KOOSHPARI_GITHUB_REPOS_YYYY-MM-DD.tsv
 ```

@@ -2,29 +2,29 @@
 
 **Source:** subagent read-only listing. Use with `KOOSHPARI_GITHUB_REPOS_*.tsv` to attach remotes.
 
-## `/Users/kooshapari/CodeProjects/orphans` (13)
+## `/Users/<REDACTED>/CodeProjects/orphans` (13)
 
 | Folder         | Suggested remote / disposition                                      |
 | -------------- | ------------------------------------------------------------------- |
-| agslag-new     | Check `KooshaPari/agslag` family; duplicate lineage.                |
+| agslag-new     | Check `<REDACTED>/agslag` family; duplicate lineage.                |
 | can-2          | Local only unless matching remote exists.                           |
-| canvasApp      | Verify `KooshaPari/canvasApp`; else local only.                     |
+| canvasApp      | Verify `<REDACTED>/canvasApp`; else local only.                     |
 | experiments    | Local only.                                                         |
 | heliosHarness  | Compare `heliosApp` / `heliosCLI`; GitHub `heliosHarness` archived. |
-| hoohacks       | Verify `KooshaPari/hoohacks`.                                       |
+| hoohacks       | Verify `<REDACTED>/hoohacks`.                                       |
 | infrastructure | Local only unless tied to specific infra repo.                      |
 | ob             | Local only.                                                         |
 | personal-docs  | Local only.                                                         |
 | schizo         | Local only unless known remote.                                     |
-| smartcp        | Verify `KooshaPari/smartcp` or similar.                             |
+| smartcp        | Verify `<REDACTED>/smartcp` or similar.                             |
 | swift          | Local only unless clone of repo named `swift`.                      |
 | test-vendor    | Local fixtures.                                                     |
 
-## `/Users/kooshapari/CodeProjects/Dev`
+## `/Users/<REDACTED>/CodeProjects/Dev`
 
 | Folder     | Suggested remote / disposition                   |
 | ---------- | ------------------------------------------------ |
-| job-hunter | Verify `KooshaPari/job-hunter` or personal fork. |
+| job-hunter | Verify `<REDACTED>/job-hunter` or personal fork. |
 
 ## Archive README gaps addressed
 

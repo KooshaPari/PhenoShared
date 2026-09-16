@@ -2,7 +2,7 @@
 
 **Date:** 2026-02-21
 **Auditor:** Agent 1 - thegent Core Audit
-**Scope:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src/thegent/`
+**Scope:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src/thegent/`
 
 ---
 
@@ -782,7 +782,7 @@ scholarly.google_scholar_author() → BeautifulSoup scraping → pandas → DOCX
 ## Agent 7: trace Architecture/API/WIP Audit
 
 **Audit Date**: 2026-02-21
-**Status**: Comprehensive architecture audit of `/Users/kooshapari/temp-PRODVERCEL/485/kush/trace/` - dev paused pending thegent integration
+**Status**: Comprehensive architecture audit of `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/trace/` - dev paused pending thegent integration
 
 ### System Overview
 
@@ -1028,7 +1028,7 @@ trace/
 **Type**: Agent-native, multi-view requirements traceability system
 **Architecture**: Polyglot (Python backend + Go backend + TypeScript frontend + Temporal workflows)
 **License**: MIT
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/trace/`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/trace/`
 
 ### 1. Languages & Frameworks
 

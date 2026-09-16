@@ -58,7 +58,7 @@ Updated in `cliproxyapi-plusplus`:
 Command run:
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus
 go test ./cmd/cliproxyctl -count=1
 ```
 

@@ -2534,7 +2534,7 @@ shape. AUDIT-4 closure is therefore a *hardening* lane, not a
 * **DAG tick**: `+1` (this hand-off). Local commit
   `99d6079ef` on `wip/2026-07-18-cockpit-sota-hardening`,
   23 commits ahead of `main`. **Not pushed** to the archived
-  upstream `KooshaPari/thegent.git` per the directive.
+  upstream `<REDACTED>/thegent.git` per the directive.
 
 ## 2026-07-19: Phase 3/4 Continuation — AUDIT-22/24/26 + F-1..F-5 closure lane
 
@@ -2773,7 +2773,7 @@ full window.
 * **DAG tick**: `+1` (this hand-off). Local commit lands on
   `wip/2026-07-18-cockpit-sota-hardening`, 24 commits ahead
   of `main` after this commit. **Not pushed** to the archived
-  upstream `KooshaPari/thegent.git` per the directive.
+  upstream `<REDACTED>/thegent.git` per the directive.
   Other worktree (`wip/2026-07-17-bundle-zsh-scripts-into-thegent`)
   is preserved and untouched.
 
@@ -2838,7 +2838,7 @@ worktree remains untouched.
 * **DAG tick**: `+1` (this hand-off). Local commit on
   `wip/2026-07-18-cockpit-sota-hardening`, 25 commits ahead of
   `main` after this commit. **Not pushed** to the archived
-  upstream `KooshaPari/thegent.git` per the directive.
+  upstream `<REDACTED>/thegent.git` per the directive.
   Other worktree (`wip/2026-07-17-bundle-zsh-scripts-into-thegent`)
   is preserved and untouched.
 
@@ -2974,7 +2974,7 @@ are all in files outside the UX-cockpit/SOTA scope.
 * **DAG tick**: `+1` (this hand-off). Local commit on
   `wip/2026-07-18-cockpit-sota-hardening`, 26 commits ahead of
   `main` after this commit. **Not pushed** to the archived
-  upstream `KooshaPari/thegent.git` per the directive.
+  upstream `<REDACTED>/thegent.git` per the directive.
   Other worktree (`wip/2026-07-17-bundle-zsh-scripts-into-thegent`)
   is preserved and untouched.
 
@@ -3186,7 +3186,7 @@ WORKLOG append).
 * **DAG tick**: `+1` (this hand-off). Local commit lands on
   `wip/2026-07-18-cockpit-sota-hardening`, 28 commits ahead
   of `main` after this commit. **Not pushed** to the archived
-  upstream `KooshaPari/thegent.git` per the directive.
+  upstream `<REDACTED>/thegent.git` per the directive.
   Other worktree (`wip/2026-07-17-bundle-zsh-scripts-into-thegent`)
   is preserved and untouched.
 * **Next unblocked lane**: V4-1.2.x (L2 SOTA Rust crates upgrade)
@@ -3304,7 +3304,7 @@ the captured stdout so the plain-text a11y contract holds.
   `api_key|secret|password|passwd|bearer|aws_access|private_key|ghp_|sk-[A-Za-z0-9]{8}|BEGIN RSA|BEGIN OPENSSH|BEGIN PRIVATE`)
   on all 3 touched files → **0 matches**.
 * `bundle-zsh-scripts` worktree at
-  `/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
+  `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
   preserved untouched (HEAD still `830d7af86`).
 
 ### 7. Files Touched
@@ -3360,7 +3360,7 @@ Net diff: **3 files modified, ~97 insertions, ~20 deletions**.
 * **DAG tick**: `+1` (this hand-off). Local commit `3e0532b3a` lands
   on `wip/2026-07-18-cockpit-sota-hardening`, **29 commits ahead of
   `main`** after this commit. **Not pushed** to the archived upstream
-  `KooshaPari/thegent.git` per the directive.
+  `<REDACTED>/thegent.git` per the directive.
   Other worktree (`wip/2026-07-17-bundle-zsh-scripts-into-thegent`)
   is preserved and untouched.
 
@@ -3411,7 +3411,7 @@ called `cli.stop_cmd` which Python resolved to the stub itself, causing
 - **ruff check** clean on all 4 touched files.
 - **ruff format** clean on all 4 touched files.
 - **Secret scan** clean (regex on api_key/secret/password/bearer/private_key/ghp_/sk-/BEGIN markers → 0 matches).
-- **bundle-zsh-scripts worktree** at `/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts` preserved (HEAD still `830d7af86`, 0 dirty entries).
+- **bundle-zsh-scripts worktree** at `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts` preserved (HEAD still `830d7af86`, 0 dirty entries).
 
 ### Commits
 
@@ -3510,7 +3510,7 @@ the sub-app to the real implementation logic.
   (`api_key|secret|token|password|passwd|bearer|aws_access|private_key`):
   0 matches across both touched files.
 * Bundle-zsh-scripts worktree at
-  `/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
+  `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
   preserved untouched (HEAD still `830d7af86`, 0 dirty entries).
 
 ### Files Touched
@@ -3573,7 +3573,7 @@ the sub-app to the real implementation logic.
 * **Local commit**: `c7ff287bd` lands on
   `wip/2026-07-18-cockpit-sota-hardening`, **31 commits ahead of
   `main`** after this commit. **Not pushed** to the archived upstream
-  `KooshaPari/thegent.git` per the directive.
+  `<REDACTED>/thegent.git` per the directive.
 
 ## Lane Hand-off (2026-07-19) — WL-224/WL-225 plan workstream stub thickening
 
@@ -3644,7 +3644,7 @@ the sub-app to the real implementation logic.
 * **Local commit**: `f42752eae` lands on
   `wip/2026-07-18-cockpit-sota-hardening`, **32 commits ahead of
   `main`** after this commit. **Not pushed** to the archived upstream
-  `KooshaPari/thegent.git` per the directive.
+  `<REDACTED>/thegent.git` per the directive.
 
 ## Lane Hand-off (2026-07-19) — diskcache optional-dep skip-guard (post-WL-224/WL-225 collection-error closure)
 
@@ -3697,7 +3697,7 @@ the sub-app to the real implementation logic.
   * Secret scan (`api_key|secret|token|password|passwd|bearer|
     aws_access|private_key`): 0 matches across all 3 touched files.
   * Bundle-zsh-scripts worktree at
-    `/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
+    `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
     preserved untouched (HEAD still `830d7af86`, working tree clean).
 
 ### Unblocked Next (after this lane)
@@ -3739,7 +3739,7 @@ the sub-app to the real implementation logic.
 * **Local commit**: `bec09879c` lands on
   `wip/2026-07-18-cockpit-sota-hardening`, **34 commits ahead of
   `main`** after this commit. **Not pushed** to the archived upstream
-  `KooshaPari/thegent.git` per the directive.
+  `<REDACTED>/thegent.git` per the directive.
 
 ## Lane Hand-off (2026-07-19) — CachePreWarmer FR-CACHE-003 contract closure
 
@@ -3820,7 +3820,7 @@ the sub-app to the real implementation logic.
     the file was last touched by `1b3067098` (PR #1151), pre-existed
     the prior diskcache lane baseline.
   * Bundle-zsh-scripts worktree at
-    `/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
+    `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
     preserved untouched (HEAD still `830d7af86`, working tree clean).
 
 ### Unblocked Next (after this lane)
@@ -3862,7 +3862,7 @@ the sub-app to the real implementation logic.
   **38 commits ahead of `main`** after the three-commit stack
   `3cdd4b8fa` (impl) + `b1ec041e6` (SHA stamp) + `071e3fd51` (count
   stamp) land. **Not pushed** to the archived upstream
-  `KooshaPari/thegent.git` per the directive.
+  `<REDACTED>/thegent.git` per the directive.
 
 ## 2026-07-19: Phase 3/4 Continuation — F-15 + UX polish lane (sub-command help + error envelopes)
 
@@ -4009,7 +4009,7 @@ future `ruff --fix` run cannot reintroduce it.
   (`35c897b0c`) reproduces the same failure pattern with
   zero changes from this lane.
 * Bundle-zsh-scripts worktree at
-  `/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
+  `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
   preserved untouched (HEAD still `830d7af86`, working tree
   clean).
 
@@ -4037,7 +4037,7 @@ future `ruff --fix` run cannot reintroduce it.
   `wip/2026-07-18-cockpit-sota-hardening`, **41 commits ahead
   of `main`** after this commit lands (implementation
   `fa4bd9261` + count stamp `87c06d088`). **Not pushed** to
-  the archived upstream `KooshaPari/thegent.git` per the
+  the archived upstream `<REDACTED>/thegent.git` per the
   directive. Other worktree
   (`wip/2026-07-17-bundle-zsh-scripts-into-thegent`) is
   preserved and untouched.
@@ -4176,7 +4176,7 @@ rendering path.
 * Function-length invariant (`≤ 40 lines/function`): longest
   function in the lane is `print_exc` at 11 lines.
 * `bundle-zsh-scripts` worktree at
-  `/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
+  `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
   preserved untouched (HEAD still `830d7af86`, working tree
   clean).
 
@@ -4243,7 +4243,7 @@ rendering path.
 * **Local commit**: `80ce0a97c` lands on
   `wip/2026-07-18-cockpit-sota-hardening`, **42 commits
   ahead of `main`** after this commit. **Not pushed** to the
-  archived upstream `KooshaPari/thegent.git` per the
+  archived upstream `<REDACTED>/thegent.git` per the
   directive. Other worktree
   (`wip/2026-07-17-bundle-zsh-scripts-into-thegent`) is
   preserved and untouched.
@@ -4348,7 +4348,7 @@ operator-facing envelope site in the `apps/` tree.
 * **Local commit**: `9e46b7083` lands on
   `wip/2026-07-18-cockpit-sota-hardening`, **43 commits
   ahead of `main`** after this commit. **Not pushed** to
-  the archived upstream `KooshaPari/thegent.git` per the
+  the archived upstream `<REDACTED>/thegent.git` per the
   directive. Other worktree
   (`wip/2026-07-17-bundle-zsh-scripts-into-thegent`) is
   preserved and untouched.
@@ -4528,7 +4528,7 @@ also SAFE-by-construction and excluded from the static audit.
 * **Local commit**: `e270b4f1d` lands on
   `wip/2026-07-18-cockpit-sota-hardening`, **46 commits
   ahead of `main`** after this commit. **Not pushed** to
-  the archived upstream `KooshaPari/thegent.git` per the
+  the archived upstream `<REDACTED>/thegent.git` per the
   directive. Other worktree
   (`wip/2026-07-17-bundle-zsh-scripts-into-thegent`) is
   preserved and untouched.
@@ -4691,7 +4691,7 @@ so a future refactor cannot broaden the audit scope.
   `idempotency_token` CLI arg is a parameter name, not a
   secret).
 * Bundle-zsh-scripts worktree at
-  `/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
+  `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
   preserved untouched (HEAD still `830d7af86`, working tree
   clean).
 * Function-length invariant (`≤ 40 lines/function`): the
@@ -4782,7 +4782,7 @@ Net diff: **4 files modified + 1 file created = 5 files,
 * **Local commit**: `ed5e950ff` lands on
   `wip/2026-07-18-cockpit-sota-hardening`, **49 commits
   ahead of `main`** after this commit. **Not pushed** to
-  the archived upstream `KooshaPari/thegent.git` per the
+  the archived upstream `<REDACTED>/thegent.git` per the
   directive. Other worktree
   (`wip/2026-07-17-bundle-zsh-scripts-into-thegent`) is
   preserved and untouched.
@@ -4924,7 +4924,7 @@ lines, 27 tests, 8 test classes):
   `idempotency_token` CLI arg is a parameter name, not a
   secret, and is not present in either source file).
 * Bundle-zsh-scripts worktree at
-  `/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
+  `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/thegent/bundle-zsh-scripts`
   preserved untouched (HEAD still `830d7af86`, working tree
   clean).
 * Function-length invariant (`≤ 40 lines/function`):
@@ -5010,7 +5010,7 @@ Net diff: **2 files modified + 1 file created = 3 files,
 * **Local commit**: `4dc7b1489` lands on
   `wip/2026-07-18-cockpit-sota-hardening`, **51 commits
   ahead of `main`** after this commit. **Not pushed** to
-  the archived upstream `KooshaPari/thegent.git` per the
+  the archived upstream `<REDACTED>/thegent.git` per the
   directive. Other worktree
   (`wip/2026-07-17-bundle-zsh-scripts-into-thegent`) is
   preserved and untouched.
@@ -7706,7 +7706,7 @@ expanded resource/tool surface to full coverage).
 - No commits to upstream push (branch `wip/2026-07-22-thegent-local-preservation` is preserved at `c1fe77e32` ahead of origin — local-only, no force-push)
 - No secrets touched; override test fixtures use isolated `tmp_path`
   `session_dir` so a stale operator override at
-  `/Users/kooshapari/.cache/thegent/sessions/overrides/local.critical.confidence.json`
+  `/Users/<REDACTED>/.cache/thegent/sessions/overrides/local.critical.confidence.json`
   (expiring at epoch 1784696909, ~4 min after start of session) cannot
   poison the assertions
 - File-modify scope: `src/thegent/mcp/server/__init__.py` (Lane A); one
@@ -7877,7 +7877,7 @@ for this resumed session).
   is preserved at `c1fe77e32` ahead of origin — local-only, no force-push).
 - No secrets touched; override test fixtures use isolated `tmp_path`
   `session_dir` so the stale operator override at
-  `/Users/kooshapari/.cache/thegent/sessions/overrides/local.critical.confidence.json`
+  `/Users/<REDACTED>/.cache/thegent/sessions/overrides/local.critical.confidence.json`
   cannot poison the assertions.
 - File-modify scope:
   - `src/thegent/governance/policy_engine.py` (Lane 2 — cache invalidation)
@@ -11466,7 +11466,7 @@ Working tree target branch: `wip/2026-07-22-thegent-local-preservation`
 
 ## AUDIT-LANE-PLANNING-TESTS-001 — fix 11 pre-existing planning test failures
 
-**Branch:** `fix/planning-tests` (worktree `/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/thegent/fix-planning-tests`)
+**Branch:** `fix/planning-tests` (worktree `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worktrees/thegent/fix-planning-tests`)
 **Base:** `wip/2026-07-22-thegent-local-preservation` @ `bbd36a177`
 **DAG tick:** +1
 

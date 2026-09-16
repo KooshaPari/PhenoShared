@@ -34708,12 +34708,12 @@ Immediate after debounce
 
 ### FR-1550: Main README
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/README.md`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/README.md`
 
 
 ### FR-1551: Planning Guide
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/README.md`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/README.md`
 
 
 ### FR-1552: Quick Starts
@@ -34723,17 +34723,17 @@ All `QUICK_START_*.md` files
 
 ### FR-1553: Monte Carlo Demo
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/examples/monte_carlo_demo.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/examples/monte_carlo_demo.py`
 
 
 ### FR-1554: AI Generation
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/ai/examples/`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/ai/examples/`
 
 
 ### FR-1555: Full Project
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/examples/planning/web-app/`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/examples/planning/web-app/`
 
 
 ### FR-1556: ty
@@ -35593,12 +35593,12 @@ No benchmarks for scalability validation
 
 ### FR-1727: `.planning/` Directory Structure
 
-- Location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/.planning/`
+- Location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/.planning/`
 
 
 ### FR-1728: Templates Library
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/templates/`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/templates/`
 
 
 ### FR-1729: PERT Calculations
@@ -35623,7 +35623,7 @@ No benchmarks for scalability validation
 
 ### FR-1733: Gantt Chart Data Generation
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/pert/gantt.py`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/pert/gantt.py`
 
 
 ### FR-1734: GitHub Issues Sync
@@ -35638,22 +35638,22 @@ No benchmarks for scalability validation
 
 ### FR-1736: Git Integration (Commit Parsing)
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/git_parser.py`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/git_parser.py`
 
 
 ### FR-1737: Git Hooks
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/git_hooks.py`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/git_hooks.py`
 
 
 ### FR-1738: File Watchers
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/file_watcher.py`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/file_watcher.py`
 
 
 ### FR-1739: Webhook Handling
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/webhooks.py`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/webhooks.py`
 
 
 ### FR-1740: PRD → WBS Generation
@@ -35673,12 +35673,12 @@ No benchmarks for scalability validation
 
 ### FR-1743: Schema Migration Framework
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/migrations/`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/migrations/`
 
 
 ### FR-1744: Template System
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/templates/`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/templates/`
 
 
 ### FR-1745: Unit Tests
@@ -35698,7 +35698,7 @@ No benchmarks for scalability validation
 
 ### FR-1748: Performance Benchmarks
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/benchmarks/planning/`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/benchmarks/planning/`
 
 
 ### FR-1749: Templates Library
@@ -35793,7 +35793,7 @@ No benchmarks for scalability validation
 
 ### FR-1767: Test File
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/test_interactive_plan_builder.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/test_interactive_plan_builder.py`
 
 **Acceptance Criteria:**
 - ✅ WBS task ID uniqueness
@@ -35975,7 +35975,7 @@ No benchmarks for scalability validation
 
 ### FR-1768: Documentation
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/TEST_INTERACTIVE_PLAN_BUILDER.md`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/TEST_INTERACTIVE_PLAN_BUILDER.md`
 
 **Acceptance Criteria:**
 - ✅ WBS task ID uniqueness
@@ -45436,8 +45436,8 @@ Qualitative specification of requirements and goals
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -45992,8 +45992,8 @@ Quantitative task breakdown with hierarchy
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -46548,8 +46548,8 @@ Implementation strategy and critical path analysis
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -47104,8 +47104,8 @@ Best case, everything goes perfectly (20th percentile)
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -47660,8 +47660,8 @@ Realistic expectation (50th percentile)
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -48216,8 +48216,8 @@ Worst case, problems occur (80th percentile)
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -48772,8 +48772,8 @@ Variance < 5, known technology, experienced team
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -49328,8 +49328,8 @@ Variance 5-10, some unknowns, mixed experience
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -49884,8 +49884,8 @@ Variance 10-20, new technology, external dependencies
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -50440,8 +50440,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -50996,8 +50996,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -51552,8 +51552,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -52108,8 +52108,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -52664,8 +52664,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -53220,8 +53220,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -53776,8 +53776,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -54332,8 +54332,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -54888,8 +54888,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -55444,8 +55444,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -56000,8 +56000,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -56556,8 +56556,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -57112,8 +57112,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -57668,8 +57668,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -58224,8 +58224,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -58780,8 +58780,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -59336,8 +59336,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -59892,8 +59892,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -60448,8 +60448,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -61004,8 +61004,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -61560,8 +61560,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -62116,8 +62116,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -62672,8 +62672,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -63228,8 +63228,8 @@ Add 20% buffer
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -63784,8 +63784,8 @@ Add 50% buffer
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -64340,8 +64340,8 @@ Add 100-200% buffer
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -64896,8 +64896,8 @@ Go
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -65452,8 +65452,8 @@ NATS
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -66008,8 +66008,8 @@ Kubernetes + Docker
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -66564,8 +66564,8 @@ PostgreSQL for config, Redis for cache
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -67120,8 +67120,8 @@ Prometheus + Grafana
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -67676,8 +67676,8 @@ HTTP/HTTPS request routing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -68232,8 +68232,8 @@ Authentication & Authorization
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -68788,8 +68788,8 @@ Authentication & Authorization
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -69344,8 +69344,8 @@ Authentication & Authorization
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -69900,8 +69900,8 @@ Authentication & Authorization
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -70456,8 +70456,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -71012,8 +71012,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -71568,8 +71568,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -72124,8 +72124,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -72680,8 +72680,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -73236,8 +73236,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -73792,8 +73792,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -74348,8 +74348,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -74904,8 +74904,8 @@ Yes
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -75460,8 +75460,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -76016,8 +76016,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -76572,8 +76572,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -77128,8 +77128,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -77684,8 +77684,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -78240,8 +78240,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -78796,8 +78796,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -79352,8 +79352,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -79908,8 +79908,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -80464,8 +80464,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -81020,8 +81020,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -81576,8 +81576,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -82132,8 +82132,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -82688,8 +82688,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -83244,8 +83244,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -83800,8 +83800,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -84356,8 +84356,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -84912,8 +84912,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -85468,8 +85468,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -86024,8 +86024,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -86580,8 +86580,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -87136,8 +87136,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -87692,8 +87692,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -88248,8 +88248,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -88804,8 +88804,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -89360,8 +89360,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -89916,8 +89916,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -90472,8 +90472,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -91028,8 +91028,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -91584,8 +91584,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -92140,8 +92140,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -92696,8 +92696,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -93252,8 +93252,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -93808,8 +93808,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -94364,8 +94364,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -94920,8 +94920,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -95476,8 +95476,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -96032,8 +96032,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -96588,8 +96588,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -97144,8 +97144,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -97700,8 +97700,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -98256,8 +98256,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -98812,8 +98812,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -99368,8 +99368,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -99924,8 +99924,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -100480,8 +100480,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -101036,8 +101036,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -101592,8 +101592,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -102148,8 +102148,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -102704,8 +102704,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -103260,8 +103260,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -103816,8 +103816,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -104372,8 +104372,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -104928,8 +104928,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -105484,8 +105484,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -106040,8 +106040,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -106596,8 +106596,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -107152,8 +107152,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -107708,8 +107708,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -108264,8 +108264,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -108820,8 +108820,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -109376,8 +109376,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -109932,8 +109932,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -110488,8 +110488,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -111044,8 +111044,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -111600,8 +111600,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -112156,8 +112156,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -112712,8 +112712,8 @@ Missing quantifiable success criteria
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -113268,8 +113268,8 @@ Not documenting technical/budget/timeline constraints
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -113824,8 +113824,8 @@ Not defining who will use the product
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -114380,8 +114380,8 @@ Including too many "nice to have" features
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -114936,8 +114936,8 @@ Tasks under 4 hours → Combine related tasks
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -115492,8 +115492,8 @@ Tasks over 80 hours → Break down further
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -116048,8 +116048,8 @@ Tasks that can't start without others
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -116604,8 +116604,8 @@ Not accounting for testing, debugging, integration
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -117160,8 +117160,8 @@ Not including any slack time for unknowns
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -117716,8 +117716,8 @@ Assuming tasks can all run in parallel
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -118272,8 +118272,8 @@ Not adding buffer time for critical path
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -118828,8 +118828,8 @@ Not accounting for team availability
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -119384,8 +119384,8 @@ Using most-likely instead of expected durations
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -119940,8 +119940,8 @@ Not planning how to track progress
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -120496,8 +120496,8 @@ Overwhelming the team, poor code quality
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -121052,8 +121052,8 @@ Slowing down progress unnecessarily
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -121608,8 +121608,8 @@ Missing critical issues early
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -122164,8 +122164,8 @@ Too short = false failures, too long = hung tasks
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -122720,8 +122720,8 @@ Not planning for human involvement
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -123276,8 +123276,8 @@ Always begin with the problem statement
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -123832,8 +123832,8 @@ Include an executive summary at the top
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -124388,8 +124388,8 @@ Every goal needs measurable success criteria
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -124944,8 +124944,8 @@ Use MoSCoW (Must/Should/Could/Won't) method
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -125500,8 +125500,8 @@ Include user stories for each major feature
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -126056,8 +126056,8 @@ Include user stories for each major feature
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -126612,8 +126612,8 @@ Include user stories for each major feature
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -127168,8 +127168,8 @@ Foundation & Setup
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -127724,8 +127724,8 @@ than manual creation
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -128280,8 +128280,8 @@ across all planning documents automatically
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -128836,8 +128836,8 @@ through comprehensive validation
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -129392,8 +129392,8 @@ with built-in workflow support
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -129948,8 +129948,8 @@ with external tools like GitHub, Jira, and Asana
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -172854,27 +172854,27 @@ of critical_path.py
 
 ### FR-2754: Fix:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/pert/critical_path.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/pert/critical_path.py`
 
 
 ### FR-2755: Update:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/test_planning_pert.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/test_planning_pert.py`
 
 
 ### FR-2756: Create:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_advanced.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_advanced.py`
 
 
 ### FR-2757: Create:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_errors.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_errors.py`
 
 
 ### FR-2758: Create:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_performance.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_performance.py`
 
 
 ### FR-2759: Optimistic
@@ -194553,32 +194553,32 @@ O(n) for serialization
 
 
 
-### FR-3625: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
+### FR-3625: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
 
 - Package initialization with exports
 
 
-### FR-3626: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
+### FR-3626: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
 
 (356 lines)
 
 
-### FR-3627: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
+### FR-3627: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
 
 (431 lines)
 
 
-### FR-3628: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
+### FR-3628: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
 
 (511 lines)
 
 
-### FR-3629: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
+### FR-3629: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
 
 (432 lines)
 
 
-### FR-3630: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
+### FR-3630: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
 
 (472 lines)
 
@@ -245717,12 +245717,12 @@ Immediate after debounce
 
 ### 🟡 Main README
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/README.md`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/README.md`
 
 
 ### 🟡 Planning Guide
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/README.md`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/README.md`
 
 
 ### 🟡 Quick Starts
@@ -245732,17 +245732,17 @@ All `QUICK_START_*.md` files
 
 ### 🟡 Monte Carlo Demo
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/examples/monte_carlo_demo.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/examples/monte_carlo_demo.py`
 
 
 ### 🟡 AI Generation
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/ai/examples/`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/ai/examples/`
 
 
 ### 🟡 Full Project
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/examples/planning/web-app/`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/examples/planning/web-app/`
 
 
 ### 🟡 ty
@@ -246602,12 +246602,12 @@ No benchmarks for scalability validation
 
 ### 🟡 `.planning/` Directory Structure
 
-- Location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/.planning/`
+- Location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/.planning/`
 
 
 ### 🟡 Templates Library
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/templates/`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/templates/`
 
 
 ### 🟡 PERT Calculations
@@ -246632,7 +246632,7 @@ No benchmarks for scalability validation
 
 ### 🟡 Gantt Chart Data Generation
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/pert/gantt.py`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/pert/gantt.py`
 
 
 ### 🟡 GitHub Issues Sync
@@ -246647,22 +246647,22 @@ No benchmarks for scalability validation
 
 ### 🟡 Git Integration (Commit Parsing)
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/git_parser.py`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/git_parser.py`
 
 
 ### 🟡 Git Hooks
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/git_hooks.py`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/git_hooks.py`
 
 
 ### 🟡 File Watchers
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/file_watcher.py`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/file_watcher.py`
 
 
 ### 🟡 Webhook Handling
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/webhooks.py`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/integrations/webhooks.py`
 
 
 ### 🟡 PRD → WBS Generation
@@ -246682,12 +246682,12 @@ No benchmarks for scalability validation
 
 ### 🟡 Schema Migration Framework
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/migrations/`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/migrations/`
 
 
 ### 🟡 Template System
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/templates/`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/templates/`
 
 
 ### 🟡 Unit Tests
@@ -246707,7 +246707,7 @@ No benchmarks for scalability validation
 
 ### 🟡 Performance Benchmarks
 
-- Expected location: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/benchmarks/planning/`
+- Expected location: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/benchmarks/planning/`
 
 
 ### 🟡 Templates Library
@@ -246802,7 +246802,7 @@ No benchmarks for scalability validation
 
 ### 🟡 Test File
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/test_interactive_plan_builder.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/test_interactive_plan_builder.py`
 
 **Acceptance Criteria:**
 - ✅ WBS task ID uniqueness
@@ -246984,7 +246984,7 @@ No benchmarks for scalability validation
 
 ### 🟡 Documentation
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/TEST_INTERACTIVE_PLAN_BUILDER.md`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/TEST_INTERACTIVE_PLAN_BUILDER.md`
 
 **Acceptance Criteria:**
 - ✅ WBS task ID uniqueness
@@ -256445,8 +256445,8 @@ Qualitative specification of requirements and goals
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -257001,8 +257001,8 @@ Quantitative task breakdown with hierarchy
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -257557,8 +257557,8 @@ Implementation strategy and critical path analysis
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -258113,8 +258113,8 @@ Best case, everything goes perfectly (20th percentile)
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -258669,8 +258669,8 @@ Realistic expectation (50th percentile)
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -259225,8 +259225,8 @@ Worst case, problems occur (80th percentile)
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -259781,8 +259781,8 @@ Variance < 5, known technology, experienced team
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -260337,8 +260337,8 @@ Variance 5-10, some unknowns, mixed experience
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -260893,8 +260893,8 @@ Variance 10-20, new technology, external dependencies
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -261449,8 +261449,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -262005,8 +262005,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -262561,8 +262561,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -263117,8 +263117,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -263673,8 +263673,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -264229,8 +264229,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -264785,8 +264785,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -265341,8 +265341,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -265897,8 +265897,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -266453,8 +266453,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -267009,8 +267009,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -267565,8 +267565,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -268121,8 +268121,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -268677,8 +268677,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -269233,8 +269233,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -269789,8 +269789,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -270345,8 +270345,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -270901,8 +270901,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -271457,8 +271457,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -272013,8 +272013,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -272569,8 +272569,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -273125,8 +273125,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -273681,8 +273681,8 @@ Variance > 20, research required, high uncertainty
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -274237,8 +274237,8 @@ Add 20% buffer
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -274793,8 +274793,8 @@ Add 50% buffer
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -275349,8 +275349,8 @@ Add 100-200% buffer
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -275905,8 +275905,8 @@ Go
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -276461,8 +276461,8 @@ NATS
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -277017,8 +277017,8 @@ Kubernetes + Docker
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -277573,8 +277573,8 @@ PostgreSQL for config, Redis for cache
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -278129,8 +278129,8 @@ Prometheus + Grafana
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -278685,8 +278685,8 @@ HTTP/HTTPS request routing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -279241,8 +279241,8 @@ Authentication & Authorization
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -279797,8 +279797,8 @@ Authentication & Authorization
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -280353,8 +280353,8 @@ Authentication & Authorization
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -280909,8 +280909,8 @@ Authentication & Authorization
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -281465,8 +281465,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -282021,8 +282021,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -282577,8 +282577,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -283133,8 +283133,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -283689,8 +283689,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -284245,8 +284245,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -284801,8 +284801,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -285357,8 +285357,8 @@ Horizontal scaling
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -285913,8 +285913,8 @@ Yes
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -286469,8 +286469,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -287025,8 +287025,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -287581,8 +287581,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -288137,8 +288137,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -288693,8 +288693,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -289249,8 +289249,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -289805,8 +289805,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -290361,8 +290361,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -290917,8 +290917,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -291473,8 +291473,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -292029,8 +292029,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -292585,8 +292585,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -293141,8 +293141,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -293697,8 +293697,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -294253,8 +294253,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -294809,8 +294809,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -295365,8 +295365,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -295921,8 +295921,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -296477,8 +296477,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -297033,8 +297033,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -297589,8 +297589,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -298145,8 +298145,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -298701,8 +298701,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -299257,8 +299257,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -299813,8 +299813,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -300369,8 +300369,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -300925,8 +300925,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -301481,8 +301481,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -302037,8 +302037,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -302593,8 +302593,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -303149,8 +303149,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -303705,8 +303705,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -304261,8 +304261,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -304817,8 +304817,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -305373,8 +305373,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -305929,8 +305929,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -306485,8 +306485,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -307041,8 +307041,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -307597,8 +307597,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -308153,8 +308153,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -308709,8 +308709,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -309265,8 +309265,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -309821,8 +309821,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -310377,8 +310377,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -310933,8 +310933,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -311489,8 +311489,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -312045,8 +312045,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -312601,8 +312601,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -313157,8 +313157,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -313713,8 +313713,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -314269,8 +314269,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -314825,8 +314825,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -315381,8 +315381,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -315937,8 +315937,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -316493,8 +316493,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -317049,8 +317049,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -317605,8 +317605,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -318161,8 +318161,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -318717,8 +318717,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -319273,8 +319273,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -319829,8 +319829,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -320385,8 +320385,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -320941,8 +320941,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -321497,8 +321497,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -322053,8 +322053,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -322609,8 +322609,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -323165,8 +323165,8 @@ Design, Implementation, Testing
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -323721,8 +323721,8 @@ Missing quantifiable success criteria
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -324277,8 +324277,8 @@ Not documenting technical/budget/timeline constraints
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -324833,8 +324833,8 @@ Not defining who will use the product
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -325389,8 +325389,8 @@ Including too many "nice to have" features
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -325945,8 +325945,8 @@ Tasks under 4 hours → Combine related tasks
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -326501,8 +326501,8 @@ Tasks over 80 hours → Break down further
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -327057,8 +327057,8 @@ Tasks that can't start without others
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -327613,8 +327613,8 @@ Not accounting for testing, debugging, integration
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -328169,8 +328169,8 @@ Not including any slack time for unknowns
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -328725,8 +328725,8 @@ Assuming tasks can all run in parallel
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -329281,8 +329281,8 @@ Not adding buffer time for critical path
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -329837,8 +329837,8 @@ Not accounting for team availability
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -330393,8 +330393,8 @@ Using most-likely instead of expected durations
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -330949,8 +330949,8 @@ Not planning how to track progress
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -331505,8 +331505,8 @@ Overwhelming the team, poor code quality
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -332061,8 +332061,8 @@ Slowing down progress unnecessarily
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -332617,8 +332617,8 @@ Missing critical issues early
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -333173,8 +333173,8 @@ Too short = false failures, too long = hung tasks
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -333729,8 +333729,8 @@ Not planning for human involvement
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -334285,8 +334285,8 @@ Always begin with the problem statement
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -334841,8 +334841,8 @@ Include an executive summary at the top
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -335397,8 +335397,8 @@ Every goal needs measurable success criteria
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -335953,8 +335953,8 @@ Use MoSCoW (Must/Should/Could/Won't) method
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -336509,8 +336509,8 @@ Include user stories for each major feature
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -337065,8 +337065,8 @@ Include user stories for each major feature
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -337621,8 +337621,8 @@ Include user stories for each major feature
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -338177,8 +338177,8 @@ Foundation & Setup
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -338733,8 +338733,8 @@ than manual creation
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -339289,8 +339289,8 @@ across all planning documents automatically
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -339845,8 +339845,8 @@ through comprehensive validation
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -340401,8 +340401,8 @@ with built-in workflow support
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -340957,8 +340957,8 @@ with external tools like GitHub, Jira, and Asana
 - *Next Steps:**
 - minute quick start tutorial
 - *Support:**
-- Documentation: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
-- Examples: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
+- Documentation: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/README.md`
+- Examples: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/unified/examples.py`
 - Issues: Report bugs and request features via GitHub
 - --
 - *Version History:**
@@ -383863,27 +383863,27 @@ of critical_path.py
 
 ### 🟡 Fix:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/pert/critical_path.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/pert/critical_path.py`
 
 
 ### 🟡 Update:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/test_planning_pert.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/test_planning_pert.py`
 
 
 ### 🟡 Create:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_advanced.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_advanced.py`
 
 
 ### 🟡 Create:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_errors.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_errors.py`
 
 
 ### 🟡 Create:
 
-`/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_performance.py`
+`/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/tests/test_critical_path_performance.py`
 
 
 ### 🟡 Optimistic
@@ -405562,32 +405562,32 @@ O(n) for serialization
 
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
 
 - Package initialization with exports
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
 
 (356 lines)
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
 
 (431 lines)
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
 
 (511 lines)
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
 
 (432 lines)
 
 
-### 🟡 `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
+### 🟡 `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
 
 (472 lines)
 
@@ -422258,7 +422258,7 @@ Not configured
 
 ## Files Created
 
-All source files in: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/`
+All source files in: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/`
 
 - `wbs_panel.py` - Interactive tree
 - `task_detail.py` - Task details
@@ -422273,7 +422273,7 @@ All source files in: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/plann
 
 **To Run**:
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/crun
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun
 pytest crun/tests/test_planning_tui.py -v
 ```
 
@@ -422282,7 +422282,7 @@ pytest crun/tests/test_planning_tui.py -v
 ## Documentation
 
 ### 1. Component README
-**File**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/README.md`
+**File**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/tui/README.md`
 
 **Contents**:
 - Installation instructions
@@ -425074,12 +425074,12 @@ If schedule is at risk, cut these features (in order):
 - Future Extensions
 - Programmatic API
 - Phase 4 Possibilities
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/__init__.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/burndown.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/variance.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/risk_register.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/dashboard.py`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/crun/crun/planning/reports/exporters.py`
 - EVM Standards
 - Clean Code
 - Frontend

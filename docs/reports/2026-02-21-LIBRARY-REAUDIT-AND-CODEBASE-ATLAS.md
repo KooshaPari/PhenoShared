@@ -131,7 +131,7 @@ This confirms Python dominates the active engineering surface even after excludi
 
 ```bash
 # Full repo line distribution
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/thegent
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent
 tokei --sort lines --exclude .git --exclude .venv --exclude .venv-cpython --exclude .venv-cpython_314 --exclude .venv-pypy --exclude .shadow-DEL-18ef --exclude .shadow-DEL-361a --exclude .shadow-DEL-4558 --exclude .shadow-DEL-5a4f --exclude .shadow-DEL-68b2 --exclude .shadow-DEL-7dc3 --exclude .shadow-DEL-7e53 --exclude .shadow-DEL-848e --exclude .shadow-DEL-9455 --exclude .shadow-DEL-9aac --exclude .shadow-DEL-a310 --exclude .shadow-DEL-a420 --exclude .shadow-DEL-a732 --exclude target --exclude node_modules --exclude docs-dist --exclude dist --exclude artifacts --exclude logs --exclude recordings --exclude playwright-report --exclude test-results
 
 # Focused engineering surface

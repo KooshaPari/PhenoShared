@@ -2,7 +2,7 @@
 
 **Date:** 2026-03-29  
 **Status:** Initial Consolidation Complete  
-**Location:** `/Users/kooshapari/CodeProjects/Phenotype/repos/thegent/dotfiles/`
+**Location:** `/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent/dotfiles/`
 
 ---
 
@@ -220,18 +220,18 @@ git config --list | grep user
 ## Files & Paths
 
 **Consolidated Dotfiles Location:**  
-`/Users/kooshapari/CodeProjects/Phenotype/repos/thegent/dotfiles/`
+`/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent/dotfiles/`
 
 **Installation Script:**  
-`/Users/kooshapari/CodeProjects/Phenotype/repos/thegent/dotfiles/INSTALL.sh`
+`/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent/dotfiles/INSTALL.sh`
 
 **Documentation:**  
-`/Users/kooshapari/CodeProjects/Phenotype/repos/thegent/dotfiles/README.md`
+`/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent/dotfiles/README.md`
 
 **Related Governance:**
-- Project CLAUDE.md: `/Users/kooshapari/CodeProjects/Phenotype/repos/thegent/CLAUDE.md`
-- Global CLAUDE.md: `/Users/kooshapari/.claude/CLAUDE.md` (symlinked)
-- Global AGENTS.md: `/Users/kooshapari/.claude/AGENTS.md` → `dotfiles/claude/AGENTS.md`
+- Project CLAUDE.md: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent/CLAUDE.md`
+- Global CLAUDE.md: `/Users/<REDACTED>/.claude/CLAUDE.md` (symlinked)
+- Global AGENTS.md: `/Users/<REDACTED>/.claude/AGENTS.md` → `dotfiles/claude/AGENTS.md`
 
 ---
 

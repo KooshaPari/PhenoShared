@@ -123,8 +123,8 @@ Primary evaluated items:
 - `cvs-health/mcbizmod`: Ignore
 - `chunkhound/chunkhound`: Pilot
 - `bgauryy/octocode-mcp` / `Muvon/octocode`: Pilot
-- `KooshaPari/odin-*`: Ignore for current agent-stack roadmap
-- `KooshaPari/Frostify`: Reference
+- `<REDACTED>/odin-*`: Ignore for current agent-stack roadmap
+- `<REDACTED>/Frostify`: Reference
 
 ## Recommended Stack for This Batch
 

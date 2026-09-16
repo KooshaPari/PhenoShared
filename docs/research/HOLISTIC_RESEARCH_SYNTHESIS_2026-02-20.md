@@ -44,7 +44,7 @@ Current state: Phase 1-2 of the polyglot migration is complete (Python frontmatt
 ### Theme 5: Distributed Multi-Device Computing
 
 - **Recurring ask**: "what happened to our distrib compute/device research (my desktop pc + laptop as client)", "m1/macOS; NVIDIA 3090ti, Ryzen 7 5800X W11 / WSL2"
-- **Related prompts**: "setup-tailscale-nodes", "setup-syncthing-workspace", "Cloudflare tunneling via kooshapari.com"
+- **Related prompts**: "setup-tailscale-nodes", "setup-syncthing-workspace", "Cloudflare tunneling via <REDACTED>.com"
 - **Current status**: Tailscale node config and Syncthing workspace sync both implemented. RemoteExecutor in Python implemented. Actual multi-device cluster not yet operational -- infrastructure code exists but integration/testing pending.
 
 ### Theme 6: Agent Process Safety and Self-Healing
@@ -222,7 +222,7 @@ Current state: Phase 1-2 of the polyglot migration is complete (Python frontmatt
 **Sources**: Docs scraper, Cursor sessions
 **Summary**:
 
-- 20+ projects under /Users/kooshapari/temp-PRODVERCEL/485/kush/
+- 20+ projects under /Users/<REDACTED>/temp-PRODVERCEL/485/kush/
 - Key siblings: plangent (multi-agent planning), kimaki (voice AI), smolgents (delegation), crun (DSL), atoms-mcp (knowledge), trace (requirements traceability), usage (AI usage tracking)
 - heliosShield and sharecli fully absorbed into thegent
 - Cross-project features borrowed: plangent sub-agents, dex flash agents, MCP tools

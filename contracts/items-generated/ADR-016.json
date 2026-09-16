@@ -1,7 +1,7 @@
 {
   "id": "ADR-016",
   "title": "Two Python Surfaces (Core Runtime vs Tooling/Test)",
-  "source": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/ADR.md",
+  "source": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/ADR.md",
   "status": "accepted",
   "context": "WL-120/WL-136 identified mixed-purpose Python surfaces that increased runtime coupling and slowed decomposition progress.",
   "decision": "Ratify two explicit Python surfaces and require command domains to import extracted implementation modules directly (e.g., dag_impl.py, work_stream_impl.py) instead of routing through impl.py where extraction exists.",

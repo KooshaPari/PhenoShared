@@ -1,7 +1,7 @@
 # Trace Python AST Analysis Report
 
 **Date:** 2026-02-21
-**Scope:** `/Users/kooshapari/temp-PRODVERCEL/485/kush/trace/src/tracertm`
+**Scope:** `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/trace/src/tracertm`
 **Status:** Complete analysis of Python services, library patterns, complexity hotspots
 
 ---

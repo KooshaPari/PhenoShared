@@ -1,7 +1,7 @@
 {
   "id": "US-E4",
   "title": "Git Caching",
-  "source": "/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/docs/plans/PRD.md",
+  "source": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/docs/plans/PRD.md",
   "status": "pending",
   "as_a": "performance optimizer",
   "i_want_to": "cache git results",

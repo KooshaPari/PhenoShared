@@ -14,7 +14,7 @@ AgilePlus is the project management and methodology framework used for tracking 
 
 All work MUST be tracked in AgilePlus:
 
-- **Reference CLI**: `cd /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus && agileplus <command>`
+- **Reference CLI**: `cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus && agileplus <command>`
 - **Work Packages**: All tasks are represented as beads (issues) in the AgilePlus system
 - **Convoys**: Groupings of related work packages that ship together
 
@@ -117,7 +117,7 @@ All markdown files must use UTF-8 encoding:
 
 ```bash
 # Validate encoding (in AgilePlus repo)
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus
 agileplus validate-encoding --all --fix
 ```
 
@@ -240,6 +240,6 @@ thegent worktree state <change-anchor> <new-state>
 
 ## References
 
-- AgilePlus CLI: `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`
+- AgilePlus CLI: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`
 - AgilePlus Evidence Ledger: `agileplus/evidence_ledger.jsonl`
 - thegent AGENTS.md: Project-specific agent rules

@@ -3,22 +3,22 @@
 ## Scope
 
 - `othneildrew/Best-README-Template`
-- `KooshaPari/kwality`
-- `KooshaPari/KodeVibe-Go`
-- Related KooshaPari repos for pattern comparison (`KodeVibe`, `KWatch`, `KlipDot`, `KommandLineAutomation`, `GDK`, `kLLM`)
+- `<REDACTED>/kwality`
+- `<REDACTED>/KodeVibe-Go`
+- Related <REDACTED> repos for pattern comparison (`KodeVibe`, `KWatch`, `KlipDot`, `KommandLineAutomation`, `GDK`, `kLLM`)
 - Secret-scanning operational guidance based on GitHub + tool primary docs (`gitleaks`, `trufflehog`, `detect-secrets`)
 
 ## Source Inventory
 
 - Best README template: https://github.com/othneildrew/Best-README-Template
-- kwality: https://github.com/KooshaPari/kwality
-- KodeVibe-Go: https://github.com/KooshaPari/KodeVibe-Go
-- KodeVibe: https://github.com/KooshaPari/KodeVibe
-- KWatch: https://github.com/KooshaPari/KWatch
-- KlipDot: https://github.com/KooshaPari/KlipDot
-- KommandLineAutomation: https://github.com/KooshaPari/KommandLineAutomation
-- GDK: https://github.com/KooshaPari/GDK
-- kLLM: https://github.com/KooshaPari/kLLM
+- kwality: https://github.com/<REDACTED>/kwality
+- KodeVibe-Go: https://github.com/<REDACTED>/KodeVibe-Go
+- KodeVibe: https://github.com/<REDACTED>/KodeVibe
+- KWatch: https://github.com/<REDACTED>/KWatch
+- KlipDot: https://github.com/<REDACTED>/KlipDot
+- KommandLineAutomation: https://github.com/<REDACTED>/KommandLineAutomation
+- GDK: https://github.com/<REDACTED>/GDK
+- kLLM: https://github.com/<REDACTED>/kLLM
 - GitHub push protection docs: https://docs.github.com/code-security/secret-scanning/protecting-pushes-with-secret-scanning
 - GitHub CLI push-block handling: https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line
 - GitHub alert resolution: https://docs.github.com/en/code-security/secret-scanning/managing-alerts-from-secret-scanning/resolving-alerts
@@ -112,7 +112,7 @@ Priority improvements:
 3. Add troubleshooting table keyed by concrete error strings.
 4. Normalize naming/paths and run link checker in CI.
 
-### 4) Cross-repo KooshaPari pattern review
+### 4) Cross-repo <REDACTED> pattern review
 
 Observed strengths:
 

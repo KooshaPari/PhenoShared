@@ -2,7 +2,7 @@
 
 - Lane: `E3 (cliproxy)`
 - Window: `CPB-0701` to `CPB-0710`
-- Worktree: `/Users/kooshapari/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
+- Worktree: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/cliproxyapi-plusplus`
 - Scope policy: lane-only changes; no unrelated reverts.
 
 ## Claim Summary

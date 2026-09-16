@@ -13,7 +13,7 @@ export default defineConfig({
       { text: 'Operations', link: '/operations/' },
       { text: 'Reference', link: '/reference/' },
       { text: 'API', link: '/api/' },
-      { text: 'GitHub', link: 'https://github.com/kooshapari/thegent' },
+      { text: 'GitHub', link: 'https://github.com/<REDACTED>/thegent' },
     ],
 
     sidebar: {
@@ -71,11 +71,11 @@ export default defineConfig({
     returnToTopLabel: 'Back to top',
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/kooshapari/thegent' },
+      { icon: 'github', link: 'https://github.com/<REDACTED>/thegent' },
     ],
 
     editLink: {
-      pattern: 'https://github.com/kooshapari/thegent/edit/main/docs/site/:path',
+      pattern: 'https://github.com/<REDACTED>/thegent/edit/main/docs/site/:path',
       text: 'Edit this page on GitHub',
     },
 

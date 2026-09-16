@@ -9,13 +9,13 @@ This guide provides step-by-step instructions for installing thegent on differen
 **macOS / Linux:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/bootstrap.sh | sh -s -- install
+curl -fsSL https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/bootstrap.sh | sh -s -- install
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
-irm https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/install.ps1 | iex
 ```
 
 The bootstrap runs: install thegent → `install -t all` → `install-shims` → `setup` → `doctor`. For Nix users, see [Nix + home-manager](#nix--home-manager-declarative) for declarative setup.
@@ -65,13 +65,13 @@ pipx install thegent
 **Unix:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/bootstrap.sh | sh -s -- install
+curl -fsSL https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/bootstrap.sh | sh -s -- install
 ```
 
 **Windows:**
 
 ```powershell
-irm https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/install.ps1 | iex
 ```
 
 Installs via uv → pipx → pip, then runs `thegent install -t all`, `thegent install-shims`, `thegent setup`, and `thegent doctor`. Options: `--no-setup` (CLI only), `--full` (setup --full), `THGENT_BOOTSTRAP_DEPS=1` (install ripgrep, fd, jq).
@@ -102,7 +102,7 @@ This runs: `install -t all`, `install-shims`, optional `install-shims --system` 
 If missing, setup now attempts to auto-install it from Go:
 
 ```bash
-go install github.com/kooshapari/cliproxyapi-plusplus/cmd/server@latest
+go install github.com/<REDACTED>/cliproxyapi-plusplus/cmd/server@latest
 
 # If your environment cannot install this package from remote, setup also
 # auto-builds from a local `cliproxyapi-plusplus` checkout when available:
@@ -138,7 +138,7 @@ brew install thegent
 #### Nix
 
 ```bash
-nix profile install github:kooshapari/thegent
+nix profile install github:<REDACTED>/thegent
 ```
 
 #### Nix + home-manager (declarative)
@@ -147,7 +147,7 @@ Add thegent to your flake and home-manager config. On `home-manager switch`, the
 
 ```nix
 # flake.nix
-inputs.thegent.url = "github:kooshapari/thegent";
+inputs.thegent.url = "github:<REDACTED>/thegent";
 
 # home.nix
 { inputs, pkgs, ... }: {
@@ -205,7 +205,7 @@ sudo yum install thegent
 #### Nix
 
 ```bash
-nix profile install github:kooshapari/thegent
+nix profile install github:<REDACTED>/thegent
 ```
 
 #### pip
@@ -219,13 +219,13 @@ pip3 install thegent
 #### Bootstrap (one command)
 
 ```powershell
-irm https://raw.githubusercontent.com/kooshapari/thegent/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/install.ps1 | iex
 ```
 
 #### winget (Recommended)
 
 ```powershell
-winget install kooshapari.thegent
+winget install <REDACTED>.thegent
 ```
 
 #### pip
@@ -236,7 +236,7 @@ pip install thegent
 
 #### MSI Installer
 
-1. Download the latest `thegent-setup.exe` from the [GitHub Releases](https://github.com/kooshapari/thegent/releases) page.
+1. Download the latest `thegent-setup.exe` from the [GitHub Releases](https://github.com/<REDACTED>/thegent/releases) page.
 2. Run the installer and follow the on-screen instructions.
 
 ---

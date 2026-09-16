@@ -1,7 +1,7 @@
 {
   "results": [
     {
-      "command": "bash -lc 'source \"/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/hooks/lib/common.sh\"; JQ_CMD=\"$(command -v jq 2>/dev/null || echo jq)\"; RG_CMD=\"$(command -v rg 2>/dev/null || true)\"; FD_CMD=\"$(command -v fd 2>/dev/null || true)\"; echo \"$JQ_CMD$RG_CMD$FD_CMD\" >/dev/null'",
+      "command": "bash -lc 'source \"/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/hooks/lib/common.sh\"; JQ_CMD=\"$(command -v jq 2>/dev/null || echo jq)\"; RG_CMD=\"$(command -v rg 2>/dev/null || true)\"; FD_CMD=\"$(command -v fd 2>/dev/null || true)\"; echo \"$JQ_CMD$RG_CMD$FD_CMD\" >/dev/null'",
       "mean": 2.7878912413399997,
       "stddev": 2.3125216017479375,
       "median": 1.49206224094,

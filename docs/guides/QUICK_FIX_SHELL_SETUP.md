@@ -71,7 +71,7 @@ After running `exec zsh` in your terminal:
    echo $PATH | grep -o "$HOME/.local/bin"
    ```
 
-   Should show: `/Users/kooshapari/.local/bin`
+   Should show: `/Users/<REDACTED>/.local/bin`
 
 2. **Verify Node.js:**
 

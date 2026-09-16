@@ -140,7 +140,7 @@ Phase 2 tasks:
 
 ```bash
 # Ensure src/ is in PYTHONPATH
-export PYTHONPATH=/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent/src:$PYTHONPATH
+export PYTHONPATH=/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/src:$PYTHONPATH
 python3 -c "from thegent.isolation import SubUserIsolationProvider"
 ```
 

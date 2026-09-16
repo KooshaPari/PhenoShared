@@ -2,7 +2,7 @@
 
 ## Scope
 
-Implemented assigned wave-7 do-next slices in `/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent`:
+Implemented assigned wave-7 do-next slices in `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent`:
 
 - WL-121: boundary checker machine-readable output while preserving advisory/strict behavior.
 - WL-123: deprecated alias migration machine-readable output.
