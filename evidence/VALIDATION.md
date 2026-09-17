@@ -24,3 +24,15 @@ The media calibration clip is synthetic test content, not a screen recording or 
 Installer tests use temporary files/fixtures and verify safeguards. They do not prove a clean apply against an independently cloned live PR87 checkout. The installer includes exact inspected source blob guards and refuses current-source drift. Run dry-run, actual package typechecks and the receiving-agent backlog before adoption.
 
 Native .ai/.psd/.aep/.blend/.riv production outputs were not manufactured or claimed. The code's native API details need installed-host validation. No app binaries, credentials or font files are shipped.
+
+## Results and Observation Dates
+
+Observation date for this section is `2026-09-15`, read from the `evidence/ITERATION-NOTES.md` file observation date. The iteration notes file carries no per-iteration dates, so individual iteration dates are recorded as UNKNOWN rather than inferred.
+
+| Iteration | Result | Observation date |
+|---|---|---|
+| 1 | Chromium rejected file URL and loopback HTTP navigation with ERR_BLOCKED_BY_ADMINISTRATOR; lane narrowed to loading the package HTML fixture via Playwright `set_content`. Navigation remains untested. | UNKNOWN |
+| 2 | First desktop screenshot captured an in-progress reset interpolation; test now waits for the computed transform to settle before asserting and capturing. | UNKNOWN |
+| 3 | Playwright `wait_for_function` conflicted with the page CSP; page policy retained, test uses bounded external polling of the existing element's computed transform. | UNKNOWN |
+| 4 | Container git cloning failed (no external DNS/network); repository claims rest on connector source reads, not a local build. | UNKNOWN |
+| 5 | Native Adobe, Blender, Rive and Remotion execution were unavailable; the limitation is carried through docs, backlog and the validation report. | UNKNOWN |
