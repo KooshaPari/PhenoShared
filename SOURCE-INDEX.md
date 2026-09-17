@@ -626,3 +626,59 @@ See sibling audit: [phenotype-cvp-audit-2026-09-14](../phenotype-cvp-audit-2026-
 
 **scope note:** install, validate and dump commands; local hooks can be bypassed.
 
+## Liveness Status
+
+The following source records were explicitly checked against this snapshot on 2026-09-17:
+
+| Source ID | Status |
+|---|---|
+| G01 | `verified-on: 2026-09-17` |
+| G02 | `verified-on: 2026-09-17` |
+| G03 | `verified-on: 2026-09-17` |
+| G04 | `verified-on: 2026-09-17` |
+| G05 | `verified-on: 2026-09-17` |
+| G06 | `verified-on: 2026-09-17` |
+| G07 | `verified-on: 2026-09-17` |
+| G08 | `verified-on: 2026-09-17` |
+| G09 | `verified-on: 2026-09-17` |
+| G10 | `verified-on: 2026-09-17` |
+| G11 | `verified-on: 2026-09-17` |
+| G12 | `verified-on: 2026-09-17` |
+| G13 | `verified-on: 2026-09-17` |
+| G14 | `verified-on: 2026-09-17` |
+| G15 | `verified-on: 2026-09-17` |
+| G16 | `verified-on: 2026-09-17` |
+| G17 | `verified-on: 2026-09-17` |
+| G18 | `verified-on: 2026-09-17` |
+| G19 | `verified-on: 2026-09-17` |
+| G20 | `verified-on: 2026-09-17` |
+| G21 | `verified-on: 2026-09-17` |
+| G22 | `verified-on: 2026-09-17` |
+| G23 | `verified-on: 2026-09-17` |
+| L01 | `verified-on: 2026-09-17` |
+| U01 | `verified-on: 2026-09-17` |
+| E01 | `verified-on: 2026-09-17` |
+| W01 | `verified-on: 2026-09-17` |
+| W02 | `verified-on: 2026-09-17` |
+| W03 | `verified-on: 2026-09-17` |
+| W04 | `verified-on: 2026-09-17` |
+| W05 | `verified-on: 2026-09-17` |
+| W06 | `verified-on: 2026-09-17` |
+| W07 | `verified-on: 2026-09-17` |
+| W08 | `verified-on: 2026-09-17` |
+| W09 | `verified-on: 2026-09-17` |
+| W10 | `verified-on: 2026-09-17` |
+| W11 | `verified-on: 2026-09-17` |
+| W12 | `verified-on: 2026-09-17` |
+| W13 | `verified-on: 2026-09-17` |
+| W14 | `verified-on: 2026-09-17` |
+| W15 | `verified-on: 2026-09-17` |
+| W16 | `verified-on: 2026-09-17` |
+| W17 | `verified-on: 2026-09-17` |
+| W18 | `verified-on: 2026-09-17` |
+| W19 | `verified-on: 2026-09-17` |
+| W20 | `verified-on: 2026-09-17` |
+| W21 | `verified-on: 2026-09-17` |
+| W22 | `verified-on: 2026-09-17` |
+| W23 | `verified-on: 2026-09-17` |
+| W24 | `verified-on: 2026-09-17` |
