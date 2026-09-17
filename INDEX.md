@@ -21,7 +21,7 @@ Start with [START-HERE.md](START-HERE.md), [the revision notes](REVISION-1.1.md)
 | [SPECIFICATION.md](SPECIFICATION.md) | Editable policy, work plan or reference |
 | [SSOT_AUTHORITY.md](SSOT_AUTHORITY.md) | Editable policy, work plan or reference |
 | [START-HERE.md](START-HERE.md) | Editable policy, work plan or reference |
-| [qa/DOSSIER-TEMPLATE.md](qa/DOSSIER-TEMPLATE.md) | Reusable structure for all product dossiers; 34 existing dossiers exist |
+| [qa/DOSSIER-TEMPLATE.md](qa/DOSSIER-TEMPLATE.md) | Reusable common-section template. Verified 2026-09-17: all 34 current product dossiers exist, including `products/.github/DOSSIER.md`. Inventory coverage is not acceptance or active-owner status. |
 | [TRACEABILITY.md](TRACEABILITY.md) | Editable policy, work plan or reference |
 | [VALIDATION_REPORT.md](VALIDATION_REPORT.md) | Editable policy, work plan or reference |
 | [adr/ADR-001.md](adr/ADR-001.md) | Editable policy, work plan or reference |
