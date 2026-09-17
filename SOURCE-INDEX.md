@@ -682,3 +682,5 @@ The following source records were explicitly checked against this snapshot on 20
 | W22 | `verified-on: 2026-09-17` |
 | W23 | `verified-on: 2026-09-17` |
 | W24 | `verified-on: 2026-09-17` |
+
+**Candidate rejection status:** No explicit rejections recorded; revisit before canonicalizing future candidates.
