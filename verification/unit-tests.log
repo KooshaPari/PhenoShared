@@ -1,0 +1,45 @@
+test_cli_returns_structural_status_only (test_packet.PacketTests.test_cli_returns_structural_status_only) ... ok
+test_duplicate_and_unknown_evidence (test_packet.PacketTests.test_duplicate_and_unknown_evidence) ... ok
+test_invalid_example_and_invalid_schema (test_packet.PacketTests.test_invalid_example_and_invalid_schema) ... ok
+test_missing_and_empty_dataset (test_packet.PacketTests.test_missing_and_empty_dataset) ... ok
+test_missing_schema_dependency_fails_explicitly (test_packet.PacketTests.test_missing_schema_dependency_fails_explicitly) ... ok
+test_tree_cycle (test_packet.PacketTests.test_tree_cycle) ... ok
+test_tree_start_branch_and_duplicate (test_packet.PacketTests.test_tree_start_branch_and_duplicate) ... ok
+test_unknown_decision_references (test_packet.PacketTests.test_unknown_decision_references) ... ok
+test_unknown_work_and_findings (test_packet.PacketTests.test_unknown_work_and_findings) ... ok
+test_valid_packet (test_packet.PacketTests.test_valid_packet) ... ok
+test_valid_packet_schemas (test_packet.PacketTests.test_valid_packet_schemas) ... ok
+test_work_cycle (test_packet.PacketTests.test_work_cycle) ... ok
+test_collector_cli_output_and_error (test_tools.CommandLineTests.test_collector_cli_output_and_error) ... ok
+test_receipt_cli_valid_and_invalid (test_tools.CommandLineTests.test_receipt_cli_valid_and_invalid) ... ok
+test_archives_and_symlinks_are_not_executed (test_tools.GitTests.test_archives_and_symlinks_are_not_executed) ... ok
+test_bad_json_makes_collection_incomplete (test_tools.GitTests.test_bad_json_makes_collection_incomplete) ... ok
+test_reads_pinned_commit_not_dirty_worktree (test_tools.GitTests.test_reads_pinned_commit_not_dirty_worktree) ... ok
+test_check_mutates (test_tools.ManifestTests.test_check_mutates) ... ok
+test_floating_inputs_not_automatic_failure (test_tools.ManifestTests.test_floating_inputs_not_automatic_failure) ... ok
+test_history_is_not_live_adoption (test_tools.ManifestTests.test_history_is_not_live_adoption) ... ok
+test_legacy_version_not_command_name (test_tools.ManifestTests.test_legacy_version_not_command_name) ... ok
+test_malformed_manifest_not_silently_accepted (test_tools.ManifestTests.test_malformed_manifest_not_silently_accepted) ... ok
+test_multiple_project_flags (test_tools.ManifestTests.test_multiple_project_flags) ... ok
+test_noncanonical_runner_is_only_a_candidate (test_tools.ManifestTests.test_noncanonical_runner_is_only_a_candidate) ... ok
+test_oxfmt_declaration (test_tools.ManifestTests.test_oxfmt_declaration) ... ok
+test_python_minimum_and_target_are_distinct (test_tools.ManifestTests.test_python_minimum_and_target_are_distinct) ... ok
+test_size_profile_observation (test_tools.ManifestTests.test_size_profile_observation) ... ok
+test_two_distinct_invocations_are_not_multiple_selection (test_tools.ManifestTests.test_two_distinct_invocations_are_not_multiple_selection) ... ok
+test_workflow_ref (test_tools.ManifestTests.test_workflow_ref) ... ok
+test_critical_requires_all (test_tools.ReceiptTests.test_critical_requires_all) ... ok
+test_duplicate_unknown_and_malformed_rows (test_tools.ReceiptTests.test_duplicate_unknown_and_malformed_rows) ... ok
+test_empty_family_set (test_tools.ReceiptTests.test_empty_family_set) ... ok
+test_good_structure_only (test_tools.ReceiptTests.test_good_structure_only) ... ok
+test_independent_floors_not_averaged (test_tools.ReceiptTests.test_independent_floors_not_averaged) ... ok
+test_missing_evidence_and_explicit_failed_behavior (test_tools.ReceiptTests.test_missing_evidence_and_explicit_failed_behavior) ... ok
+test_missing_tool_and_failed_exit (test_tools.ReceiptTests.test_missing_tool_and_failed_exit) ... ok
+test_nan_boolean_and_overcoverage_rejected (test_tools.ReceiptTests.test_nan_boolean_and_overcoverage_rejected) ... ok
+test_skipped_is_not_pass (test_tools.ReceiptTests.test_skipped_is_not_pass) ... ok
+test_wrong_revision (test_tools.ReceiptTests.test_wrong_revision) ... ok
+test_zero_denominator (test_tools.ReceiptTests.test_zero_denominator) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 2.013s
+
+OK
