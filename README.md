@@ -1,4 +1,4 @@
-# Phenotype atlas and assurance program — v1.3
+# Phenotype atlas and assurance program — v1.4
 
 ## Current v1.4 capability / design / proof / grading amendment
 
@@ -11,7 +11,7 @@
 
 This docs/ corpus covers explanatory codebase atlases, rationale and constraints, granular specifications, independent assurance, dissatisfaction, dependency-backed semantic compression, ecosystem-first evolution, recursive applets, native reciprocal integration, comparative pilots and current viable products.
 
-The current graph contains **166 proposed program requirements and 132 planned work packages**. Revision 1.3 adds 56 federation requirements, 56 planned acceptance scenarios, 12 work packages, SPEC-12 and ADR-014, two illustrative schemas, 24 owner-specific federation notes and 35 reference checks. The full reference suite has 238 passing tests; these do not qualify products. Older count/result statements in dated reports describe their original snapshots.
+The current graph contains **204 proposed program requirements and 140 planned work packages**. Revision 1.3 adds 56 federation requirements, 56 planned acceptance scenarios, 12 work packages, SPEC-12 and ADR-014, two illustrative schemas, 24 owner-specific federation notes and 35 reference checks. The full reference suite has 393 passing tests; these do not qualify products. Older count/result statements in dated reports describe their original snapshots.
 
 ## Primary navigation
 
