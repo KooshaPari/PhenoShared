@@ -628,59 +628,61 @@ See sibling audit: [phenotype-cvp-audit-2026-09-14](../phenotype-cvp-audit-2026-
 
 ## Liveness Status
 
+Presence re-indexed 2026-09-17; per-source network liveness NOT verified in this pass.
+
 The following source records were explicitly checked against this snapshot on 2026-09-17:
 
 | Source ID | Status |
 |---|---|
-| G01 | `verified-on: 2026-09-17` |
-| G02 | `verified-on: 2026-09-17` |
-| G03 | `verified-on: 2026-09-17` |
-| G04 | `verified-on: 2026-09-17` |
-| G05 | `verified-on: 2026-09-17` |
-| G06 | `verified-on: 2026-09-17` |
-| G07 | `verified-on: 2026-09-17` |
-| G08 | `verified-on: 2026-09-17` |
-| G09 | `verified-on: 2026-09-17` |
-| G10 | `verified-on: 2026-09-17` |
-| G11 | `verified-on: 2026-09-17` |
-| G12 | `verified-on: 2026-09-17` |
-| G13 | `verified-on: 2026-09-17` |
-| G14 | `verified-on: 2026-09-17` |
-| G15 | `verified-on: 2026-09-17` |
-| G16 | `verified-on: 2026-09-17` |
-| G17 | `verified-on: 2026-09-17` |
-| G18 | `verified-on: 2026-09-17` |
-| G19 | `verified-on: 2026-09-17` |
-| G20 | `verified-on: 2026-09-17` |
-| G21 | `verified-on: 2026-09-17` |
-| G22 | `verified-on: 2026-09-17` |
-| G23 | `verified-on: 2026-09-17` |
-| L01 | `verified-on: 2026-09-17` |
-| U01 | `verified-on: 2026-09-17` |
-| E01 | `verified-on: 2026-09-17` |
-| W01 | `verified-on: 2026-09-17` |
-| W02 | `verified-on: 2026-09-17` |
-| W03 | `verified-on: 2026-09-17` |
-| W04 | `verified-on: 2026-09-17` |
-| W05 | `verified-on: 2026-09-17` |
-| W06 | `verified-on: 2026-09-17` |
-| W07 | `verified-on: 2026-09-17` |
-| W08 | `verified-on: 2026-09-17` |
-| W09 | `verified-on: 2026-09-17` |
-| W10 | `verified-on: 2026-09-17` |
-| W11 | `verified-on: 2026-09-17` |
-| W12 | `verified-on: 2026-09-17` |
-| W13 | `verified-on: 2026-09-17` |
-| W14 | `verified-on: 2026-09-17` |
-| W15 | `verified-on: 2026-09-17` |
-| W16 | `verified-on: 2026-09-17` |
-| W17 | `verified-on: 2026-09-17` |
-| W18 | `verified-on: 2026-09-17` |
-| W19 | `verified-on: 2026-09-17` |
-| W20 | `verified-on: 2026-09-17` |
-| W21 | `verified-on: 2026-09-17` |
-| W22 | `verified-on: 2026-09-17` |
-| W23 | `verified-on: 2026-09-17` |
-| W24 | `verified-on: 2026-09-17` |
+| G01 | `presence-only, network unverified` |
+| G02 | `presence-only, network unverified` |
+| G03 | `presence-only, network unverified` |
+| G04 | `presence-only, network unverified` |
+| G05 | `presence-only, network unverified` |
+| G06 | `presence-only, network unverified` |
+| G07 | `presence-only, network unverified` |
+| G08 | `presence-only, network unverified` |
+| G09 | `presence-only, network unverified` |
+| G10 | `presence-only, network unverified` |
+| G11 | `presence-only, network unverified` |
+| G12 | `presence-only, network unverified` |
+| G13 | `presence-only, network unverified` |
+| G14 | `presence-only, network unverified` |
+| G15 | `presence-only, network unverified` |
+| G16 | `presence-only, network unverified` |
+| G17 | `presence-only, network unverified` |
+| G18 | `presence-only, network unverified` |
+| G19 | `presence-only, network unverified` |
+| G20 | `presence-only, network unverified` |
+| G21 | `presence-only, network unverified` |
+| G22 | `presence-only, network unverified` |
+| G23 | `presence-only, network unverified` |
+| L01 | `presence-only, network unverified` |
+| U01 | `presence-only, network unverified` |
+| E01 | `presence-only, network unverified` |
+| W01 | `presence-only, network unverified` |
+| W02 | `presence-only, network unverified` |
+| W03 | `presence-only, network unverified` |
+| W04 | `presence-only, network unverified` |
+| W05 | `presence-only, network unverified` |
+| W06 | `presence-only, network unverified` |
+| W07 | `presence-only, network unverified` |
+| W08 | `presence-only, network unverified` |
+| W09 | `presence-only, network unverified` |
+| W10 | `presence-only, network unverified` |
+| W11 | `presence-only, network unverified` |
+| W12 | `presence-only, network unverified` |
+| W13 | `presence-only, network unverified` |
+| W14 | `presence-only, network unverified` |
+| W15 | `presence-only, network unverified` |
+| W16 | `presence-only, network unverified` |
+| W17 | `presence-only, network unverified` |
+| W18 | `presence-only, network unverified` |
+| W19 | `presence-only, network unverified` |
+| W20 | `presence-only, network unverified` |
+| W21 | `presence-only, network unverified` |
+| W22 | `presence-only, network unverified` |
+| W23 | `presence-only, network unverified` |
+| W24 | `presence-only, network unverified` |
 
 **Candidate rejection status:** No explicit rejections recorded; revisit before canonicalizing future candidates.
