@@ -3,6 +3,7 @@
 # PhenoDesign: role-specific atlas and qualification
 
 **Role:** Shared visual identity, tokens, components and creative-source custody. **Class:** supporting-surface. **Repository ID:** 1169864396.
+status: aspirational
 
 This is a proposed scope record, not permission to revive, move, delete, publish or create a repository. For pooled foundations, count packages and independently maintained contracts rather than treating a shared folder as one product. The contemplated Pheno consolidation is not executed by this package.
 

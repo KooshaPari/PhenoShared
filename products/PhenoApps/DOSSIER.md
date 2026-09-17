@@ -3,6 +3,7 @@
 # PhenoApps: role-specific atlas and qualification
 
 **Role:** Possible bounded application collection. **Class:** conditional-target. **Repository ID:** 1272990345.
+status: aspirational
 
 This is a proposed scope record, not permission to revive, move, delete, publish or create a repository. For pooled foundations, count packages and independently maintained contracts rather than treating a shared folder as one product. The contemplated Pheno consolidation is not executed by this package.
 

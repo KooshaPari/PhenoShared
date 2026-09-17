@@ -3,6 +3,7 @@
 # PhenoTooling: role-specific atlas and qualification
 
 **Role:** Quality, developer workflow and absorbed tool capabilities. **Class:** pooled-foundation. **Repository ID:** 1220333985.
+status: aspirational
 
 This is a proposed scope record, not permission to revive, move, delete, publish or create a repository. For pooled foundations, count packages and independently maintained contracts rather than treating a shared folder as one product. The contemplated Pheno consolidation is not executed by this package.
 

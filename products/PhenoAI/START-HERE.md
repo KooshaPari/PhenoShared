@@ -4,7 +4,7 @@
 
 This folder addresses **KooshaPari/phenoAI** (stable ID: `1201987910`). Before any action, confirm the repository still exists and capture its current default branch and tip SHA with `git ls-remote`.
 
-Read [current state](STATE.md), [next outcomes](NEXT-ACTIONS.md), and [the retained requirements prompt](AGENT-PROMPT.md). Then consult the [inherited dossier](DOSSIER.md) and [pilot](PILOT.json) where present for detailed capabilities and comparisons.
+Read [current state](STATE.md), [next outcomes](NEXT-ACTIONS.md), and [the retained requirements prompt](AGENT-PROMPT.md). Then consult the [inherited dossier](DOSSIER.md) for detailed capabilities and comparisons.
 
 If a real owner is established, that owner's first output is a delta worker receipt with actual branch/worktree, source/build/install identity, acceptance target, exact evidence, blockers and the next useful action. Until then this packet is reference material only.
 
