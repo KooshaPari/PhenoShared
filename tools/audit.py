@@ -13,7 +13,18 @@ import re
 import shlex
 import subprocess
 import sys
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:
+    try:
+        import tomli as tomllib
+    except ModuleNotFoundError:
+        print(
+            "FATAL: Python 3.11+ or the 'tomli' package is required.\n"
+            "  Install via: pip install tomli",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
 from pathlib import Path, PurePosixPath
 from typing import Any
 
