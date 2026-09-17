@@ -1,4 +1,4 @@
-HISTORICAL SNAPSHOT (2026-09-14): Superseded by docs-3/qa/CVP-EXECUTION-CONTRACT.md. Do not use for current policy. Sibling audit: [phenotype-canonicalization/README.md](../phenotype-canonicalization/README.md)
+HISTORICAL SNAPSHOT (2026-09-14): docs-3 is archived at docs/_archive/docs-3. Retained for traceability only; not current policy. Sibling audit: [phenotype-canonicalization/README.md](../phenotype-canonicalization/README.md)
 
 # Phenotype CVP Audit - 2026-09-14
 
