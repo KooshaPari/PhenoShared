@@ -33,3 +33,7 @@ If a repository already uses stronger JSON/YAML schemas, prompt capture, artifac
 ## Revision 1.3 — reciprocal application composition
 
 [The federation amendment](federation/README.md) extends recursive applets into independently useful, automatically discoverable, host-relative applications. Installation, binding, service instance, UI perspective and data authority are separate. App Center is optional; no implicit permission/data/source merge is allowed. Native/host-specific lowering and qualified lifecycle replace a universal embedding promise. New proposed requirements are FED-01-01 through FED-07-08, linked through SPEC-12, ADR-014 and WP-FED-01 through WP-FED-12. Actual product evidence remains absent until executed by the authorized owners.
+
+## Review evidence (non-authoritative)
+
+[reviews/INDEX.md](reviews/INDEX.md) indexes cross-packet review material. Reviews are non-authoritative evidence, not new policy; they grant no lifecycle approval and never override the authorities in the table above.
