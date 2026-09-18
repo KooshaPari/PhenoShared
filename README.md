@@ -7,7 +7,7 @@
 
 **Latest amendment: reciprocal application federation.** Start with [START-HERE.md](START-HERE.md), then the current owner's packet. One existing chat per repository remains the execution model; older ten-seat/pair plans are historical and superseded. The 24-owner September 16 snapshot is inherited, not freshly observed in this amendment.
 
-[What changed](CHANGELOG-V1.3.md) · [Federation contract](federation/README.md) · [17-page reading edition](federation/RECIPROCAL-APPLICATION-FEDERATION.pdf) · [Owner addendum](prompts/RECIPROCAL-FEDERATION-ADDENDUM.md) · [Validation](federation/VALIDATION.md)
+[Federation contract](federation/README.md) · [17-page reading edition](federation/RECIPROCAL-APPLICATION-FEDERATION.pdf) · [Owner addendum](prompts/RECIPROCAL-FEDERATION-ADDENDUM.md) · [Validation](federation/VALIDATION.md)
 
 This docs/ corpus covers explanatory codebase atlases, rationale and constraints, granular specifications, independent assurance, dissatisfaction, dependency-backed semantic compression, ecosystem-first evolution, recursive applets, native reciprocal integration, comparative pilots and current viable products.
 
@@ -16,10 +16,10 @@ The current graph contains **204 proposed program requirements and 140 planned w
 ## Primary navigation
 
 - [Current owner index](portfolio/CURRENT-REPO-INDEX.md) and each products/<name>/START-HERE.md.
-- [Program specification](SPECIFICATION.md), [HLD](HLD.md), [ALD](ALD.md), [LLD](LLD.md), [authority](SSOT_AUTHORITY.md) and [traceability](TRACEABILITY.md).
+- [Program specification](SPECIFICATION.md), [HLD](HLD.md), [ALD](ALD.md), [LLD](LLD.md), [authority](SSOT_AUTHORITY.md) and [traceability](proof/TRACEABILITY.md).
 - [Ecosystem-first evolution](architecture/ECOSYSTEM-FIRST-EVOLUTION.md) and [applet contract](architecture/APPLET-CONTRACT.md).
 - [Federation product](federation/PRODUCT-CONTRACT.md), [experience](federation/EXPERIENCE-CONTRACT.md), [runtime](federation/RUNTIME-ARCHITECTURE.md), [security/data](federation/SECURITY-AND-DATA.md), [lifecycle](federation/LIFECYCLE-AND-RECOVERY.md), [platform reuse](federation/PLATFORM-LOWERING.md), [comparative proof](federation/RESEARCH-AND-PILOT.md).
-- [Existing state reading edition](report/STATE-AND-OWNER-HANDOFF-2026-09-16.pdf) and [original broad program reading edition](report/ATLAS-ASSURANCE-PROGRAM.pdf), retained unchanged as dated context.
+Older reading editions were retired; the current additive reading edition is [proof/CAPABILITY-DESIGN-PROOF-GRADING.pdf](proof/CAPABILITY-DESIGN-PROOF-GRADING.pdf).
 
 ## Interpretation
 

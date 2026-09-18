@@ -12,13 +12,12 @@
 ## Priority documents
 
 - [One-chat contract](prompts/ONE-CHAT-PER-REPOSITORY.md)
-- [State evaluation and package coverage](report/STATE-EVALUATION-2026-09-16.md)
 - [Current owner/subject mapping](portfolio/CURRENT-REPO-INDEX.md)
 - [Master coordinator](prompts/MASTER-COORDINATOR.md)
 - [Ecosystem-first contract](prompts/ECOSYSTEM-FIRST-ADDENDUM.md)
 - [Validation scope](VALIDATION-V1.2.md)
 
-[Current 13-page reading edition](report/STATE-AND-OWNER-HANDOFF-2026-09-16.pdf) accompanies the per-repo packets.
+Per-repo packets accompany each product folder; the [current reading edition](proof/CAPABILITY-DESIGN-PROOF-GRADING.pdf) is additive context.
 
 ## What this is and is not
 

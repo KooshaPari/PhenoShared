@@ -5,7 +5,7 @@
 [Read the contract](proof/README.md), [PDF](proof/CAPABILITY-DESIGN-PROOF-GRADING.pdf), [agent addendum](prompts/CAPABILITY-PROOF-GRADING-ADDENDUM.md), [all 24 owner roles](proof/OWNER-MATRIX.md), and [executed validation](proof/VALIDATION.md). Every current subject folder includes `PROOF-AND-GRADE.md`. This amendment permits scoped numerical grades, makes embedded UI optional, and preserves all critical assurance and permission limits. Older counts, allocation descriptions and PDFs remain historical; see records/package-summary.json for current package facts.
 
 
-Start with [START-HERE.md](START-HERE.md), [the revision notes](REVISION-1.1.md), [the focused addendum](prompts/ECOSYSTEM-FIRST-ADDENDUM.md) and [the PDF](report/ATLAS-ASSURANCE-PROGRAM.pdf).
+Start with [START-HERE.md](START-HERE.md), [the focused addendum](prompts/ECOSYSTEM-FIRST-ADDENDUM.md).
 
 | Path | Role |
 |---|---|
@@ -16,14 +16,13 @@ Start with [START-HERE.md](START-HERE.md), [the revision notes](REVISION-1.1.md)
 | [PRD.md](PRD.md) | Editable policy, work plan or reference |
 | [README.md](README.md) | Editable policy, work plan or reference |
 | [REQUIREMENTS.md](REQUIREMENTS.md) | Editable policy, work plan or reference |
-| [REVISION-1.1.md](REVISION-1.1.md) | Editable policy, work plan or reference |
 | [ROADMAP.md](ROADMAP.md) | Editable policy, work plan or reference |
 | [SPECIFICATION.md](SPECIFICATION.md) | Editable policy, work plan or reference |
 | [SSOT_AUTHORITY.md](SSOT_AUTHORITY.md) | Editable policy, work plan or reference |
 | [START-HERE.md](START-HERE.md) | Editable policy, work plan or reference |
 | [qa/DOSSIER-TEMPLATE.md](qa/DOSSIER-TEMPLATE.md) | Reusable common-section template. Verified 2026-09-17: all 34 current product dossiers exist, including `products/.github/DOSSIER.md`. Inventory coverage is not acceptance or active-owner status. |
-| [TRACEABILITY.md](TRACEABILITY.md) | Editable policy, work plan or reference |
-| [VALIDATION_REPORT.md](VALIDATION_REPORT.md) | Editable policy, work plan or reference |
+| [proof/TRACEABILITY.md](proof/TRACEABILITY.md) | Editable policy, work plan or reference |
+| [adr/016-capability-proof-numeric-grading.md](adr/016-capability-proof-numeric-grading.md) | Editable policy, work plan or reference |
 | [adr/ADR-001.md](adr/ADR-001.md) | Editable policy, work plan or reference |
 | [adr/ADR-002.md](adr/ADR-002.md) | Editable policy, work plan or reference |
 | [adr/ADR-003.md](adr/ADR-003.md) | Editable policy, work plan or reference |
@@ -37,6 +36,7 @@ Start with [START-HERE.md](START-HERE.md), [the revision notes](REVISION-1.1.md)
 | [adr/ADR-011.md](adr/ADR-011.md) | Editable policy, work plan or reference |
 | [adr/ADR-012.md](adr/ADR-012.md) | Editable policy, work plan or reference |
 | [adr/ADR-013.md](adr/ADR-013.md) | Editable policy, work plan or reference |
+| [adr/ADR-014.md](adr/ADR-014.md) | Editable policy, work plan or reference |
 | [architecture/APPLET-CONTRACT.md](architecture/APPLET-CONTRACT.md) | Editable policy, work plan or reference |
 | [architecture/ATLAS-EXTRACTION.md](architecture/ATLAS-EXTRACTION.md) | Editable policy, work plan or reference |
 | [architecture/DEPENDENCY-ADOPTION.md](architecture/DEPENDENCY-ADOPTION.md) | Editable policy, work plan or reference |
@@ -98,7 +98,6 @@ Start with [START-HERE.md](START-HERE.md), [the revision notes](REVISION-1.1.md)
 | [qa/NEGATIVE-CONTROLS.md](qa/NEGATIVE-CONTROLS.md) | Editable policy, work plan or reference |
 | [references/PRIOR-EVIDENCE.md](references/PRIOR-EVIDENCE.md) | Editable policy, work plan or reference |
 | [references/SOURCES.md](references/SOURCES.md) | Editable policy, work plan or reference |
-| [report/README.md](report/README.md) | Editable policy, work plan or reference |
 | [research/AGENT-FRAMEWORK-DEEP-PILOT.md](research/AGENT-FRAMEWORK-DEEP-PILOT.md) | Editable policy, work plan or reference |
 | [research/COMPARATIVE-PILOT-PROTOCOL.md](research/COMPARATIVE-PILOT-PROTOCOL.md) | Editable policy, work plan or reference |
 | [research/SOTA-AND-CLAIMS.md](research/SOTA-AND-CLAIMS.md) | Editable policy, work plan or reference |
@@ -149,6 +148,26 @@ Start with [START-HERE.md](START-HERE.md), [the revision notes](REVISION-1.1.md)
 | [specs/011-security/research.md](specs/011-security/research.md) | Editable policy, work plan or reference |
 | [specs/011-security/spec.md](specs/011-security/spec.md) | Editable policy, work plan or reference |
 | [specs/011-security/tasks.md](specs/011-security/tasks.md) | Editable policy, work plan or reference |
+| [specs/012-reciprocal-federation/plan.md](specs/012-reciprocal-federation/plan.md) | Editable policy, work plan or reference |
+| [specs/012-reciprocal-federation/research.md](specs/012-reciprocal-federation/research.md) | Editable policy, work plan or reference |
+| [specs/012-reciprocal-federation/spec.md](specs/012-reciprocal-federation/spec.md) | Editable policy, work plan or reference |
+| [specs/012-reciprocal-federation/tasks.md](specs/012-reciprocal-federation/tasks.md) | Editable policy, work plan or reference |
+| [specs/013-capability-composition/plan.md](specs/013-capability-composition/plan.md) | Editable policy, work plan or reference |
+| [specs/013-capability-composition/research.md](specs/013-capability-composition/research.md) | Editable policy, work plan or reference |
+| [specs/013-capability-composition/spec.md](specs/013-capability-composition/spec.md) | Editable policy, work plan or reference |
+| [specs/013-capability-composition/tasks.md](specs/013-capability-composition/tasks.md) | Editable policy, work plan or reference |
+| [specs/014-agent-bridge/plan.md](specs/014-agent-bridge/plan.md) | Editable policy, work plan or reference |
+| [specs/014-agent-bridge/research.md](specs/014-agent-bridge/research.md) | Editable policy, work plan or reference |
+| [specs/014-agent-bridge/spec.md](specs/014-agent-bridge/spec.md) | Editable policy, work plan or reference |
+| [specs/014-agent-bridge/tasks.md](specs/014-agent-bridge/tasks.md) | Editable policy, work plan or reference |
+| [specs/015-design-traceability/plan.md](specs/015-design-traceability/plan.md) | Editable policy, work plan or reference |
+| [specs/015-design-traceability/research.md](specs/015-design-traceability/research.md) | Editable policy, work plan or reference |
+| [specs/015-design-traceability/spec.md](specs/015-design-traceability/spec.md) | Editable policy, work plan or reference |
+| [specs/015-design-traceability/tasks.md](specs/015-design-traceability/tasks.md) | Editable policy, work plan or reference |
+| [specs/016-machine-grading/plan.md](specs/016-machine-grading/plan.md) | Editable policy, work plan or reference |
+| [specs/016-machine-grading/research.md](specs/016-machine-grading/research.md) | Editable policy, work plan or reference |
+| [specs/016-machine-grading/spec.md](specs/016-machine-grading/spec.md) | Editable policy, work plan or reference |
+| [specs/016-machine-grading/tasks.md](specs/016-machine-grading/tasks.md) | Editable policy, work plan or reference |
 | [specs/FORMAT-ADAPTER.md](specs/FORMAT-ADAPTER.md) | Editable policy, work plan or reference |
 | [validation/REPRODUCE.md](validation/REPRODUCE.md) | Editable policy, work plan or reference |
 | [work/CONSUMER-IMPACT-TEMPLATE.md](work/CONSUMER-IMPACT-TEMPLATE.md) | Editable policy, work plan or reference |
@@ -157,4 +176,6 @@ Start with [START-HERE.md](START-HERE.md), [the revision notes](REVISION-1.1.md)
 
 ## v1.3 federation
 
-[Federation contract and index](federation/README.md) · [Owner matrix](federation/OWNER-MATRIX.md) · [Reference validation](federation/VALIDATION.md).
+[Federation contract and index](federation/README.md) · [Owner matrix](federation/OWNER-MATRIX.md) · [Reference validation](federation/VALIDATION.md) · [Product contract](federation/PRODUCT-CONTRACT.md) · [Experience contract](federation/EXPERIENCE-CONTRACT.md) · [Runtime architecture](federation/RUNTIME-ARCHITECTURE.md) · [Security and data](federation/SECURITY-AND-DATA.md) · [Lifecycle and recovery](federation/LIFECYCLE-AND-RECOVERY.md) · [Acceptance](federation/ACCEPTANCE.md) · [Requirements](federation/REQUIREMENTS.md) · [Work plan](federation/WORK-PLAN.md) · [Platform reuse](federation/PLATFORM-LOWERING.md).
+
+The `federation/` directory holds 15 markdown documents plus schemas, plans and validation artifacts; the links above cover the key contracts, not every file. GAP-AUDIT.md, RESEARCH-AND-PILOT.md and SOURCES.md are also present.
