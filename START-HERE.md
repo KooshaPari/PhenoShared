@@ -53,13 +53,13 @@ Skill activation is another dry-run by default; add `--apply` after review. Forg
 
 ## File Inventory
 
-Per-file delivery status. `complete` = authored and exercised by the recorded checks, or preserved unchanged. `partial` = authored but its acceptance/host execution is unverified, or its integrity record is now stale. `stub` = placeholder only. No file is classified `stub` in this pass. `reference/frontend-3d-agent-kit/` is the complete original v1 kit, preserved and not requalified. `MANIFEST.sha256` is `partial`: the prior deletion of root `AGENT-HANDOFF.md` plus this pass of documentation edits make its hashes drift from the tree.
+Per-file delivery status. `complete` = authored and exercised by the recorded checks, or preserved unchanged. `partial` = authored but its acceptance/host execution is unverified, or its integrity record is now stale. `stub` = placeholder only. No file is classified `stub` in this pass. `reference/frontend-3d-agent-kit/` is the complete original v1 kit, preserved and not requalified. `MANIFEST.sha256` is `complete`: it was refreshed in commit 032e2d8 after the handoff merge and now verifies clean against the tree (177/177 files match their recorded sha256 hashes).
 
 | file | status |
 |---|---|
 | `INVENTORY.md` | complete |
 | `LICENSE` | complete |
-| `MANIFEST.sha256` | partial |
+| `MANIFEST.sha256` | complete |
 | `START-HERE.md` | complete |
 | `THIRD-PARTY-NOTICES.md` | complete |
 | `docs/ADOBE-HOSTS.md` | complete |
