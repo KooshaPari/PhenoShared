@@ -1,0 +1,154 @@
+import Foundation
+
+public struct JSONRPCMessage: Codable, Sendable {
+    public var jsonrpc: String?
+    public var id: JSONValue?
+    public var method: String?
+    public var params: JSONValue?
+    public var result: JSONValue?
+    public var error: JSONRPCFailure?
+
+    public init(jsonrpc: String? = "2.0", id: JSONValue? = nil, method: String? = nil, params: JSONValue? = nil, result: JSONValue? = nil, error: JSONRPCFailure? = nil) {
+        self.jsonrpc = jsonrpc
+        self.id = id
+        self.method = method
+        self.params = params
+        self.result = result
+        self.error = error
+    }
+}
+
+public struct JSONRPCFailure: Codable, Sendable, Error {
+    public let code: Int
+    public let message: String
+
+    public init(code: Int, message: String) {
+        self.code = code
+        self.message = message
+    }
+}
+
+public actor JSONRPCClient {
+    private let request: URLRequest
+    private var socket: URLSessionWebSocketTask?
+    private var readTask: Task<Void, Never>?
+    private var nextID = 0
+    private var pending: [String: CheckedContinuation<JSONValue, Error>] = [:]
+    private var listeners: [UUID: AsyncStream<JSONRPCMessage>.Continuation] = [:]
+
+    public init(url: URL, bearerToken: String?) {
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 20
+        if let bearerToken, !bearerToken.isEmpty {
+            request.setValue("Bearer \(bearerToken)", forHTTPHeaderField: "Authorization")
+        }
+        self.request = request
+    }
+
+    public func connect() throws {
+        guard socket == nil else { return }
+        let task = URLSession.shared.webSocketTask(with: request)
+        socket = task
+        task.resume()
+        readTask = Task { [weak self] in
+            await self?.readMessages()
+        }
+    }
+
+    public func events() -> AsyncStream<JSONRPCMessage> {
+        let id = UUID()
+        let (stream, continuation) = AsyncStream.makeStream(of: JSONRPCMessage.self)
+        listeners[id] = continuation
+        continuation.onTermination = { [weak self] _ in
+            Task { await self?.removeListener(id) }
+        }
+        return stream
+    }
+
+    public func call(_ method: String, params: JSONValue = .object([:])) async throws -> JSONValue {
+        guard let socket else { throw URLError(.notConnectedToInternet) }
+        nextID += 1
+        let id = String(nextID)
+        let message = JSONRPCMessage(id: .string(id), method: method, params: params)
+        let data = try JSONEncoder().encode(message)
+        return try await withCheckedThrowingContinuation { continuation in
+            pending[id] = continuation
+            Task { [weak self] in
+                do {
+                    try await socket.send(.data(data))
+                } catch {
+                    await self?.failRequest(id, error: error)
+                }
+            }
+        }
+    }
+
+    public func notify(_ method: String, params: JSONValue = .object([:])) async throws {
+        guard let socket else { throw URLError(.notConnectedToInternet) }
+        let message = JSONRPCMessage(method: method, params: params)
+        try await socket.send(.data(JSONEncoder().encode(message)))
+    }
+
+    public func close() {
+        readTask?.cancel()
+        readTask = nil
+        socket?.cancel(with: .normalClosure, reason: nil)
+        socket = nil
+        for continuation in pending.values {
+            continuation.resume(throwing: URLError(.cancelled))
+        }
+        pending.removeAll()
+        for continuation in listeners.values {
+            continuation.finish()
+        }
+        listeners.removeAll()
+    }
+
+    private func readMessages() async {
+        guard let socket else { return }
+        do {
+            while !Task.isCancelled {
+                let incoming = try await socket.receive()
+                let data: Data
+                switch incoming {
+                case .data(let value): data = value
+                case .string(let value): data = Data(value.utf8)
+                @unknown default: continue
+                }
+                let message = try JSONDecoder().decode(JSONRPCMessage.self, from: data)
+                if let id = message.id, let key = id.stringValue, let continuation = pending.removeValue(forKey: key) {
+                    if let failure = message.error {
+                        continuation.resume(throwing: failure)
+                    } else if let result = message.result {
+                        continuation.resume(returning: result)
+                    } else {
+                        continuation.resume(throwing: URLError(.cannotParseResponse))
+                    }
+                } else {
+                    for continuation in listeners.values {
+                        continuation.yield(message)
+                    }
+                }
+            }
+        } catch {
+            for continuation in pending.values {
+                continuation.resume(throwing: error)
+            }
+            pending.removeAll()
+            for continuation in listeners.values {
+                continuation.finish()
+            }
+            listeners.removeAll()
+            socket.cancel(with: .goingAway, reason: nil)
+            self.socket = nil
+        }
+    }
+
+    private func removeListener(_ id: UUID) {
+        listeners.removeValue(forKey: id)
+    }
+
+    private func failRequest(_ id: String, error: Error) {
+        pending.removeValue(forKey: id)?.resume(throwing: error)
+    }
+}

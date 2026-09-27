@@ -7,10 +7,18 @@
 - Repository remote: `KooshaPari/HarnessDesk`, private. No existing local or remote repository was found before creation.
 - Contract: [`docs/CLIENT-CONTRACT.md`](docs/CLIENT-CONTRACT.md), version 0.1 proposal, records protocol boundaries, stable identity/cursor rules, capability semantics, privacy, and end-to-end acceptance gates.
 - Source qualifications: ACP v1 optional `session/list` and structured elicitation are capability-negotiated; `session/request_permission` controls are exposed only when the bridge can resolve the exact pending operation. KCode and Forge capability evidence is owned by their adapters and must be pinned to actual builds.
-- First slice status: native app/session-browser implementation not started. No app capability is claimed.
+- First slice status: native app/session-browser implementation is in progress. Separate iOS/macOS app entrypoints, XcodeGen project, shared Swift package, JSON-RPC WebSocket client, ACP capability-gated session-list flow, and truthful connect/empty/error UI are present. No terminal, transcript detail, prompt/cancel, approvals, speech, file/diff, or push capability is yet claimed.
 - Tooling observed: local Xcode 26.0, iOS/macOS 26.0 SDKs, xcodegen 2.45.4, 19 available simulators including 8 iPhone simulators, and 3 valid signing identities (identity details intentionally not copied). No Happier app/CLI was found in the standard local paths searched.
-- Remote compute status: `desktop-kooshapari-desk` failed DNS resolution and was absent from the local Tailscale status view at this observation. This is not proof that all remote compute is unavailable; inspect SSH aliases and documented compute inventory before assigning heavy Rust/deploy work.
-- Validation: documentation and metadata checks only. No screenshots, builds, runtime trials, tests, or installs have been performed.
+- Remote compute status: SSH aliases `desk`, `kooshapari-desk`, `kooshapari-desk-1`, and `kooshapari-desk-2` exist; matching Tailscale peers were all offline and BatchMode probes timed out. This is the likely desktop family, currently unreachable; do not repeat peer probes until the operator reports it online.
+- Validation: contract `git diff --check` passed; XcodeGen 2.45.4 generated `HarnessDesk.xcodeproj`. `swift test --package-path Packages/HarnessDeskCore` was started locally to resolve/build the pinned SwiftTerm 1.19.0 dependency; the active run was still compiling SwiftTerm at the last process check, with no pass/fail result yet. No app runtime trial or screenshots.
+- Resource placement: local Swift/XcodeGen and focused client package validation fit the 16 GB workstation. Reserve large KCode/Forge workspace builds and production deployment for the stronger remote host after it is online; the HarnessDesk bridge will remain a small independently validated crate unless profiling proves otherwise.
+
+## Client WIP checkpoint (2026-09-27)
+
+- Last pushed commit: `ec044c6` (`docs(contract): define HarnessDesk bridge and acceptance gates`). The first native implementation slice is uncommitted WIP; no feature branch/PR yet.
+- Files started: `.gitignore`, `project.yml`, `HarnessDesk.xcodeproj/`, `Apps/iOS/HarnessDeskApp.swift`, `Apps/macOS/HarnessDeskApp.swift`, `Packages/HarnessDeskCore/Package.swift`, `Sources/HarnessDeskCore/{JSONValue,JSONRPCClient,SessionBrowserModel,SessionBrowserView}.swift`, and `Tests/HarnessDeskCoreTests/JSONValueTests.swift`.
+- Current next action: collect the active SwiftPM build result, fix compiler errors, then run local iOS Simulator and macOS target builds. Do not claim runtime/client-host integration until a real host bridge is available.
+- Current design detail: control WebSocket negotiates `bridge/initialize`; it opens an ACP custom-transport WebSocket with `acp/open` mode `browse`; the app sends ACP `initialize` and calls `session/list` only when advertised. This is a read-only browser, no mock sessions or pretend controls.
 
 ## Remaining product scope
 
