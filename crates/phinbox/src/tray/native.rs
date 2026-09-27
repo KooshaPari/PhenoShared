@@ -27,12 +27,18 @@ enum TrayCmd {
 
 // ── Static storage (single-instance desktop app) ────────────────────────
 //
-// SAFETY: All access happens from the macOS main thread.  `poll_tray()` is
-// called exclusively from an NSTimer scheduled on the main RunLoop.
+// `TrayIcon` is `!Send` (Objective-C refs are single-threaded under ARC), so
+// it lives in a thread-local cell touched only from the main thread (create +
+// `poll_tray` via NSTimer). The channel halves are `Send` and use `Mutex`
+// statics, so no `unsafe` appears anywhere in this module (`unsafe_code =
+// "deny"` in Cargo.toml stays honest).
 
-static mut TRAY_ICON: Option<tray_icon::TrayIcon> = None;
-static mut CMD_RX: Option<Receiver<TrayCmd>> = None;
-static mut EV_TX: Option<Sender<TrayEvent>> = None;
+thread_local! {
+    static TRAY_ICON: std::cell::RefCell<Option<tray_icon::TrayIcon>> =
+        const { std::cell::RefCell::new(None) };
+}
+static CMD_RX: std::sync::Mutex<Option<Receiver<TrayCmd>>> = std::sync::Mutex::new(None);
+static EV_TX: std::sync::Mutex<Option<Sender<TrayEvent>>> = std::sync::Mutex::new(None);
 
 /// Create the native tray icon on the calling thread (must be the main thread).
 ///
@@ -86,13 +92,10 @@ pub fn create_native_tray(cfg: TrayConfig) -> TrayResult<Arc<dyn Tray>> {
     let (cmd_tx, cmd_rx) = channel::<TrayCmd>();
     let (ev_tx, ev_rx) = channel::<TrayEvent>();
 
-    // Store in statics for the main-thread pump.
-    // SAFETY: single-instance app, all access from main thread.
-    unsafe {
-        TRAY_ICON = Some(tray_icon);
-        CMD_RX = Some(cmd_rx);
-        EV_TX = Some(ev_tx);
-    }
+    // Store for the main-thread pump (thread-local + Mutex; no unsafe).
+    TRAY_ICON.with(|slot| *slot.borrow_mut() = Some(tray_icon));
+    *CMD_RX.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(cmd_rx);
+    *EV_TX.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(ev_tx);
 
     Ok(Arc::new(StaticTray { cmd_tx, ev_rx: std::sync::Mutex::new(ev_rx), cfg }))
 }
@@ -100,41 +103,40 @@ pub fn create_native_tray(cfg: TrayConfig) -> TrayResult<Arc<dyn Tray>> {
 /// Drain pending commands and forward tray events.
 /// Call this from an NSTimer on the main thread (e.g. every 100ms).
 pub fn poll_tray() {
-    // SAFETY: called only from main thread after `create_native_tray`.
-    let (cmd_rx, ev_tx) = unsafe {
-        match (&CMD_RX, &EV_TX) {
-            (Some(rx), Some(tx)) => (rx, tx),
-            _ => return, // tray not initialized
-        }
-    };
-
-    // Drain commands → apply to TrayIcon.
-    loop {
-        match cmd_rx.try_recv() {
-            Ok(TrayCmd::SetBadge { text }) => {
-                unsafe {
-                    if let Some(ref tray) = TRAY_ICON {
-                        let _ = tray.set_title(Some(text.clone()));
-                        let tip = format!("phinbox inbox · {} pending", text);
-                        let _ = tray.set_tooltip(Some(tip));
-                    }
+    // Drain commands → apply to TrayIcon (not initialized → no-op).
+    {
+        let guard = CMD_RX.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let Some(cmd_rx) = guard.as_ref() else { return };
+        loop {
+            match cmd_rx.try_recv() {
+                Ok(TrayCmd::SetBadge { text }) => {
+                    TRAY_ICON.with(|slot| {
+                        if let Some(tray) = slot.borrow().as_ref() {
+                            let _ = tray.set_title(Some(text.clone()));
+                            let tip = format!("phinbox inbox · {} pending", text);
+                            let _ = tray.set_tooltip(Some(tip));
+                        }
+                    });
                 }
-            }
-            Ok(TrayCmd::SetTooltip { text }) => {
-                unsafe {
-                    if let Some(ref tray) = TRAY_ICON {
-                        let _ = tray.set_tooltip(Some(text));
-                    }
+                Ok(TrayCmd::SetTooltip { text }) => {
+                    TRAY_ICON.with(|slot| {
+                        if let Some(tray) = slot.borrow().as_ref() {
+                            let _ = tray.set_tooltip(Some(text));
+                        }
+                    });
                 }
+                Ok(TrayCmd::Shutdown) => {
+                    TRAY_ICON.with(|slot| *slot.borrow_mut() = None);
+                    return;
+                }
+                Err(std::sync::mpsc::TryRecvError::Empty) => break,
+                Err(std::sync::mpsc::TryRecvError::Disconnected) => break,
             }
-            Ok(TrayCmd::Shutdown) => {
-                unsafe { TRAY_ICON = None; }
-                return;
-            }
-            Err(std::sync::mpsc::TryRecvError::Empty) => break,
-            Err(std::sync::mpsc::TryRecvError::Disconnected) => break,
         }
     }
+
+    let ev_guard = EV_TX.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    let Some(ev_tx) = ev_guard.as_ref() else { return };
 
     // Forward tray-icon click events.
     if let Ok(ev) = tray_icon::TrayIconEvent::receiver().try_recv() {
@@ -240,8 +242,6 @@ fn make_placeholder_icon() -> TrayResult<Icon> {
     let mut rgba = Vec::with_capacity((SIZE * SIZE * 4) as usize);
     for y in 0..SIZE {
         for x in 0..SIZE {
-            let cx = x as f32 - 7.5;
-            let cy = y as f32 - 7.5;
             // Envelope body: rounded rect from (2,4) to (13,12)
             let in_body = x >= 2 && x <= 13 && y >= 4 && y <= 12;
             // V-flap: lines from (2,4) to (7.5,8) to (13,4)

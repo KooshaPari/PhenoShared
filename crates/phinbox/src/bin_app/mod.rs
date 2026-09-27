@@ -135,6 +135,10 @@ fn wait_for_termination() {
     extern "C" fn handler(_sig: c_int) {
         std::process::exit(0);
     }
+    // SAFETY: libc `signal()` with a bare `extern "C"` handler whose only body
+    // is `process::exit` (async-signal-safe); process-global registration is
+    // the intent — these are the daemon's termination paths.
+    #[allow(unsafe_code)] // FFI boundary: libc signal registration (deny stays for everything else)
     unsafe {
         signal(2, handler); // SIGINT
         signal(15, handler); // SIGTERM

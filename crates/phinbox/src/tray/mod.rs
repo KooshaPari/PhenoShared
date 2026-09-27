@@ -271,6 +271,11 @@ mod tests {
         assert!(tray.try_recv().is_none());
     }
 
+    // Native backend cannot be constructed off the desktop main thread —
+    // muda asserts main-thread Menu creation, and cargo runs tests on worker
+    // threads. The tray-native path is exercised by launching the packaged
+    // `phinbox-app` (which builds the tray on its main thread), not here.
+    #[cfg(not(feature = "tray-native"))]
     #[test]
     fn build_tray_returns_something() {
         let t = build_tray(TrayConfig::new(

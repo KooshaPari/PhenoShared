@@ -27,7 +27,7 @@ use std::thread;
 
 use crate::error::ElicitError;
 use crate::inbox::notify::NotifyChannels;
-use crate::tray::{build_tray, Tray, TrayConfig};
+use crate::tray::{build_tray, NoopTray, Tray, TrayConfig};
 use tracing::{info, warn};
 
 pub use lockfile::{live_url, read_lockfile, LockfilePayload};
@@ -128,16 +128,27 @@ pub fn start_daemon(cfg: DaemonConfig) -> Result<DaemonHandle, ElicitError> {
                 t
             }
             Err(e) => {
+                // build_tray is currently infallible (it falls back to
+                // NoopTray itself); if that ever changes, degrade to noop
+                // instead of panicking — tray attachment is best-effort and
+                // must never block boot.
                 warn!(error = %e, "tray attach failed; daemon will run without tray");
-                build_tray(TrayConfig::new(
+                Arc::new(NoopTray::new(TrayConfig::new(
                     tray_url.clone(),
                     cfg.inbox_root.clone(),
-                ))
-                .unwrap()
+                )))
             }
         }
     } else {
-        build_tray(TrayConfig::new(tray_url.clone(), cfg.inbox_root.clone())).unwrap()
+        // `enable_tray: false` (--no-tray): stay on the noop backend. Do NOT
+        // call build_tray here — under `tray-native` it creates a real
+        // NSStatusItem/muda Menu on whatever thread starts the daemon (which
+        // is not the desktop main thread), panicking in muda's main-thread
+        // assertion and silently attaching a tray the operator disabled.
+        Arc::new(NoopTray::new(TrayConfig::new(
+            tray_url.clone(),
+            cfg.inbox_root.clone(),
+        )))
     };
 
     // ---- worker 1: HTTP server ------------------------------------

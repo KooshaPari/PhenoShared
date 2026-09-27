@@ -131,6 +131,11 @@ pub(crate) fn create_tray_and_run_event_loop(
     eprintln!("phinbox: tray icon created (backend: {})", tray.backend_name());
 
     // Schedule an NSTimer on the main RunLoop to pump tray events.
+    // SAFETY: `scheduledTimerWithTimeInterval:repeats:block:` is called on the
+    // main thread with a block that only invokes `poll_tray` (thread-local
+    // state, no captured refs escaping); the run loop retains the repeating
+    // timer for its lifetime — our `Retained` owns exactly one reference.
+    #[allow(unsafe_code)] // FFI boundary: Objective-C NSTimer scheduling (deny stays for everything else)
     unsafe {
         let mut block = block2::StackBlock::new(|_timer: std::ptr::NonNull<NSTimer>| {
             phinbox::tray::poll_tray();
