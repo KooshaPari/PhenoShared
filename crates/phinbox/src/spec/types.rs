@@ -238,7 +238,7 @@ pub enum DateTimeKind {
 }
 
 /// The value the human entered. Tagged enum mirrors [`FieldSpec`]'s kinds.
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[schemars(tag = "kind", content = "value", rename_all = "snake_case")]
 #[serde(tag = "kind", content = "value", rename_all = "snake_case")]
 pub enum FieldValue {
