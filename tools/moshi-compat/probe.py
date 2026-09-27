@@ -8,7 +8,7 @@ import struct
 import time
 import subprocess
 import tempfile
-from project import write_fixture
+from project import write_fixture, project
 
 BINARY = '/opt/homebrew/bin/moshi-hook'
 
@@ -92,7 +92,13 @@ def main():
             report['isolationProbeExit'] = probe.returncode
             report['isolationProbeError'] = probe.stderr.strip().replace(str(root), '<isolated-root>')
             report['isolatedConfigCreated'] = any((root / 'config').rglob('config.toml'))
-            if probe.returncode:
+            with tempfile.TemporaryDirectory(prefix='harnessdesk-sandbox-control-') as outside:
+                target = Path(outside).resolve() / 'forbidden-write'
+                denied = subprocess.run([str(sandbox), '-f', str(profile), '/usr/bin/touch', str(target)],
+                                        env=env, capture_output=True, timeout=5)
+                report['sandboxNegativeControl'] = {'writeDenied': denied.returncode != 0,
+                                                    'outsideFileAbsent': not target.exists()}
+            if probe.returncode or not all(report['sandboxNegativeControl'].values()):
                 report['gateFailure'] = 'Isolation preflight failed; daemon not started'
             else:
                 for setting, value in [('usage-collection', 'off'), ('scan-ports', 'none')]:
@@ -117,6 +123,16 @@ def main():
                         except OSError:
                             time.sleep(.1)
                     report['gatewayProbe'] = websocket_probe(port, manifest['sessionId'], rollout)
+                    report['replayProbe'] = websocket_probe(port, manifest['sessionId'])
+                    report['wrongNamespaceProbe'] = websocket_probe(port, project('Forge')[0]['sessionId'])
+                    with rollout.open('a') as corrupt:
+                        corrupt.write('{malformed synthetic record\n')
+                    report['corruptRecordProbe'] = websocket_probe(port, manifest['sessionId'])
+                    with rollout.open('a') as recovered:
+                        recovered.write(json.dumps({'timestamp': '2026-09-27T00:00:02.000Z',
+                            'type': 'response_item', 'payload': {'type': 'message', 'role': 'assistant',
+                            'content': [{'type': 'output_text', 'text': 'Synthetic recovery after corrupt row.'}]}}) + '\n')
+                    report['recoveryProbe'] = websocket_probe(port, manifest['sessionId'])
                     report['customSourceProbe'] = websocket_probe(port, manifest['sessionId'], source='jcode')
                     report['gatewayTranscriptRead'] = ('BACKLOG_OBSERVED' if
                         report['gatewayProbe'].get('frame', {}).get('type') == 'backlog' else 'UNKNOWN')

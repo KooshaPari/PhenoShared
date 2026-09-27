@@ -18,6 +18,10 @@
   "isolationProbeExit": 0,
   "isolationProbeError": "",
   "isolatedConfigCreated": true,
+  "sandboxNegativeControl": {
+    "writeDenied": true,
+    "outsideFileAbsent": true
+  },
   "gatewayProbe": {
     "httpStatus": "HTTP/1.1 101 Switching Protocols",
     "frame": {
@@ -90,16 +94,236 @@
       "totalLines": 4
     }
   },
+  "replayProbe": {
+    "httpStatus": "HTTP/1.1 101 Switching Protocols",
+    "frame": {
+      "source": "codex",
+      "type": "backlog",
+      "cursor": "eyJ2IjoxLCJzb3VyY2UiOiJjb2RleCIsInNlc3Npb24iOiIwZWYzYzVhZi0zZjlkLTVlOGUtODMxNi05ZGQ1MGIxNTM2MWMiLCJiYWNrZW5kIjoiZmlsZSIsImxpbmUiOjQsIm9mZnNldCI6MTA1MSwiZGlnZXN0IjoiM2Y4ZGU4ZTg0NTQ5MTU4ODAzOGYxZjAyM2Y3MzM3NTQ3ODI4MTk5NDM2NWMyN2E2NDQ3MDI3MThhM2ZiNDQ3NSJ9",
+      "entries": [
+        {
+          "line": 1,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:00.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "Synthetic fixture: say hello."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "line": 2,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:00.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Jcode [virtual Codex]: Hello from the synthetic transcript."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "line": 3,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:01.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Synthetic appended update."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "startLine": 1,
+      "totalLines": 4,
+      "hasMore": true
+    }
+  },
+  "wrongNamespaceProbe": {
+    "httpStatus": "HTTP/1.1 101 Switching Protocols",
+    "frame": {
+      "source": "codex",
+      "type": "backlog",
+      "cursor": "eyJ2IjoxLCJzb3VyY2UiOiJjb2RleCIsInNlc3Npb24iOiI1ZGIyMTg1Ni0zM2U5LTVhOGMtYWQxNy1lY2Y2NjZmNTIyYzAiLCJiYWNrZW5kIjoiZmlsZSIsImxpbmUiOjAsIm9mZnNldCI6MCwiZGlnZXN0IjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9",
+      "startLine": 0,
+      "totalLines": 0,
+      "hasMore": false
+    }
+  },
+  "corruptRecordProbe": {
+    "httpStatus": "HTTP/1.1 101 Switching Protocols",
+    "frame": {
+      "source": "codex",
+      "type": "backlog",
+      "cursor": "eyJ2IjoxLCJzb3VyY2UiOiJjb2RleCIsInNlc3Npb24iOiIwZWYzYzVhZi0zZjlkLTVlOGUtODMxNi05ZGQ1MGIxNTM2MWMiLCJiYWNrZW5kIjoiZmlsZSIsImxpbmUiOjUsIm9mZnNldCI6MTA3OSwiZGlnZXN0IjoiNTJjZmJiYmFlZTY1YjZmNGMwNjMzZWVhNjM0YTlmNTE1ZTJhMzU2NGQwYTJjNjk5MDdkMDM2Mzg4ZTk4NjY0OSJ9",
+      "entries": [
+        {
+          "line": 1,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:00.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "Synthetic fixture: say hello."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "line": 2,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:00.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Jcode [virtual Codex]: Hello from the synthetic transcript."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "line": 3,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:01.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Synthetic appended update."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "startLine": 1,
+      "totalLines": 5,
+      "hasMore": true
+    }
+  },
+  "recoveryProbe": {
+    "httpStatus": "HTTP/1.1 101 Switching Protocols",
+    "frame": {
+      "source": "codex",
+      "type": "backlog",
+      "cursor": "eyJ2IjoxLCJzb3VyY2UiOiJjb2RleCIsInNlc3Npb24iOiIwZWYzYzVhZi0zZjlkLTVlOGUtODMxNi05ZGQ1MGIxNTM2MWMiLCJiYWNrZW5kIjoiZmlsZSIsImxpbmUiOjYsIm9mZnNldCI6MTI4NiwiZGlnZXN0IjoiY2I5YWJjMDRhZGE2NTJmNWY0NDRkNWE2MWIxN2NhYmNiNmM4OTNlZmFhODUxNTQxMGI3MGQ4ZTZhOTJlOTUxZiJ9",
+      "entries": [
+        {
+          "line": 1,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:00.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "Synthetic fixture: say hello."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "line": 2,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:00.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Jcode [virtual Codex]: Hello from the synthetic transcript."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "line": 3,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:01.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Synthetic appended update."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "line": 5,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:02.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Synthetic recovery after corrupt row."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "startLine": 1,
+      "totalLines": 6,
+      "hasMore": true
+    }
+  },
   "customSourceProbe": {
     "httpStatus": "HTTP/1.1 400 Bad Request"
   },
+  "gatewayTranscriptRead": "BACKLOG_OBSERVED",
   "gateFailure": "Pane registration and visible header identity remain unproven",
   "daemonExit": 0,
   "daemonObservations": [
-    "\"gateway: listening\" listen=127.0.0.1:58690",
+    "\"gateway: listening\" listen=127.0.0.1:60053",
     "\"usage collection disabled; background fetch and upload skipped\" hint=\"moshi-hook set usage-collection on\"",
     "\"daemon: no HostID \u2014 running socket-only (no remote approvals)\"",
     "\"socket listening\" network=unix address=<isolated-root>/hook.sock"
-  ],
-  "gatewayTranscriptRead": "BACKLOG_OBSERVED"
+  ]
 }

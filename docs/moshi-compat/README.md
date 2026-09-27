@@ -76,3 +76,20 @@ Primary source pin: OpenAI Codex
 Moshi's docs describe newer CLI versions too; this receipt applies only to the
 observed 0.3.25 host gateway. The client/native ACP route remains the primary
 implementation; this experiment supplies a bounded fallback feasibility result.
+
+## Additional negative controls
+
+The actual gateway replay returned the original messages plus the appended
+message after reconnect. A missing Forge virtual UUID returned an empty backlog
+(totalLines 0), not the Jcode transcript; version 0.3.25 therefore differs from
+the newer documentation's suggested missing-transcript HTTP 404 behavior.
+A malformed synthetic JSONL row was skipped while the three valid message rows
+remained readable; a later valid row after the malformed one was also recovered.
+`probe-result.json` retains these exact frames.
+
+A separate sandbox negative control attempted to create a harmless file in a
+second temporary directory outside the allowed root. The OS denied the write,
+and the file remained absent. The probe will not launch its daemon unless this
+negative control passes. This proves enforced write confinement rather than
+assuming environment-variable isolation. No genuine configuration or session
+file was used as a write target for the control.
