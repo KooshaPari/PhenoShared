@@ -1,0 +1,78 @@
+# Moshi virtual Codex experiment
+
+Status: experimental; **not full Jcode/Forge support**. No production installation.
+
+The installed `moshi-hook 0.3.25` gateway read a synthetic, isolated Codex-format
+transcript and streamed both `backlog` and a later `append`. Direct source `jcode`
+returned HTTP 400. The app's private parser, pane registration, visible header
+alias, prompt/cancel routing and approval handling remain unproven.
+
+| Gate | Observed result |
+| --- | --- |
+| Isolated config/state/socket | Passed under macOS sandbox |
+| Independent Codex state root | Passed; synthetic fixture only |
+| `source=codex` transcript lookup | HTTP 101, synthetic backlog |
+| Append streaming | Synthetic appended message received |
+| `source=jcode` registration shortcut | HTTP 400; rejected |
+| Distinct Jcode/Forge virtual IDs | Four unit tests pass |
+| Visible transcript identity | Label preserved in raw gateway row |
+| Native app header identity | UNKNOWN; app not exercised |
+| Custom pane registration | UNKNOWN; no live panes altered |
+| Same-session prompts/cancel | Not exercised |
+| Questions/approvals | Disabled in this experiment |
+
+A raw gateway row is not proof that the native app renders it correctly. The
+visible fixture label is `Jcode [virtual Codex]`; the internal parser key remains
+`codex`. If the app cannot preserve the visible identity in its header/inbox,
+reject this compatibility route rather than ship misleading harness identity.
+
+## Reproduce
+
+Run from this repository on macOS with the installed CLI:
+
+```sh
+python3 -m unittest discover -s tools/moshi-compat -p 'test_*.py' -v
+python3 tools/moshi-compat/probe.py
+```
+
+The probe uses a fresh temporary tree and removes only that tree afterward. It
+starts and terminates only its own child daemon. It does not invoke install,
+pair, service, update, hook registration, tmux or Herdr commands. No real session
+is loaded; no provider API request, push, screenshot or recording occurs.
+
+The child receives explicit MOSHI_CONFIG_DIR, MOSHI_HOOK_CONFIG_DIR,
+MOSHI_STATE_DIR, MOSHI_SOCKET_PATH, XDG_CONFIG_HOME, XDG_STATE_HOME and CODEX_HOME
+values inside the temporary tree. No HOME override is used. Settings disable
+background discovery, port scanning and usage collection. The daemon uses an
+unused loopback gateway port, a loopback API base URL and no host pairing.
+Sandbox policy denies all writes outside the temporary tree and reads of normal
+Codex/Moshi state; network access is limited to local sockets/loopback. If the
+isolation preflight fails, the daemon is not started.
+
+The first preflight failed because `/var` is a macOS alias of `/private/var`.
+Resolving the temporary path before constructing the sandbox profile fixed that
+isolation path mismatch. `probe-result.json` records the successful run, including
+socket-only/no-HostID and usage-disabled observations. No license checks or
+entitlements were bypassed; no app trial/paid action was attempted.
+
+## Schema provenance and boundaries
+
+Projection is a deliberately small synthetic subset: session_meta followed by
+response_item/message records. It is not a claim to implement every Codex event.
+The fixture generator supports Jcode and Forge namespaced UUIDs and never writes
+into an existing state directory. It rejects the normal or environment-selected
+Codex home, including symlink aliases. No genuine transcripts or credentials
+were read or copied into fixtures.
+
+Primary source pin: OpenAI Codex
+`32f578485143354d1c321840a3e990aabdbaca9c` (retrieved 2026-09-27):
+
+- [Rollout envelope](https://github.com/openai/codex/blob/32f578485143354d1c321840a3e990aabdbaca9c/codex-rs/history/src/lib.rs)
+- [Rollout wire variants](https://github.com/openai/codex/blob/32f578485143354d1c321840a3e990aabdbaca9c/codex-rs/history/src/rollout_payload.rs)
+- [Session metadata](https://github.com/openai/codex/blob/32f578485143354d1c321840a3e990aabdbaca9c/codex-rs/protocol/src/protocol.rs)
+- [Response item content](https://github.com/openai/codex/blob/32f578485143354d1c321840a3e990aabdbaca9c/codex-rs/protocol/src/models.rs)
+- [Moshi transcript diagnostics](https://getmoshi.app/docs/debug-chat-view)
+
+Moshi's docs describe newer CLI versions too; this receipt applies only to the
+observed 0.3.25 host gateway. The client/native ACP route remains the primary
+implementation; this experiment supplies a bounded fallback feasibility result.
