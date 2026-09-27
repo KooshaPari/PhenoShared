@@ -1,0 +1,105 @@
+{
+  "synthetic": true,
+  "actionsEnabled": false,
+  "parserRecognition": "UNKNOWN",
+  "paneRegistration": "UNKNOWN",
+  "visibleHeaderLabel": "UNKNOWN",
+  "liveStateTouched": false,
+  "binaryVersion": "moshi-hook version 0.3.25",
+  "virtualSession": {
+    "sessionId": "0ef3c5af-3f9d-5e8e-8316-9dd50b15361c",
+    "label": "Jcode [virtual Codex]",
+    "harness": "Jcode",
+    "parserSource": "codex",
+    "synthetic": true,
+    "actionsEnabled": false,
+    "schemaCommit": "32f578485143354d1c321840a3e990aabdbaca9c"
+  },
+  "isolationProbeExit": 0,
+  "isolationProbeError": "",
+  "isolatedConfigCreated": true,
+  "gatewayProbe": {
+    "httpStatus": "HTTP/1.1 101 Switching Protocols",
+    "frame": {
+      "source": "codex",
+      "type": "backlog",
+      "cursor": "eyJ2IjoxLCJzb3VyY2UiOiJjb2RleCIsInNlc3Npb24iOiIwZWYzYzVhZi0zZjlkLTVlOGUtODMxNi05ZGQ1MGIxNTM2MWMiLCJiYWNrZW5kIjoiZmlsZSIsImxpbmUiOjMsIm9mZnNldCI6ODU1LCJkaWdlc3QiOiIyMWExZjE3ODlkYWQ3YzBhYjU5ZGU5YTRlNzA0ZWEzYjlhMWMxNTFjODNkOGJlNDZiYmJhZTc1ZWE4MTUwZmE2In0",
+      "entries": [
+        {
+          "line": 1,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:00.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "Synthetic fixture: say hello."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "line": 2,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:00.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Jcode [virtual Codex]: Hello from the synthetic transcript."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "startLine": 1,
+      "totalLines": 3,
+      "hasMore": true
+    },
+    "append": {
+      "source": "codex",
+      "type": "append",
+      "cursor": "eyJ2IjoxLCJzb3VyY2UiOiJjb2RleCIsInNlc3Npb24iOiIwZWYzYzVhZi0zZjlkLTVlOGUtODMxNi05ZGQ1MGIxNTM2MWMiLCJiYWNrZW5kIjoiZmlsZSIsImxpbmUiOjQsIm9mZnNldCI6MTA1MSwiZGlnZXN0IjoiM2Y4ZGU4ZTg0NTQ5MTU4ODAzOGYxZjAyM2Y3MzM3NTQ3ODI4MTk5NDM2NWMyN2E2NDQ3MDI3MThhM2ZiNDQ3NSJ9",
+      "entries": [
+        {
+          "line": 3,
+          "raw": {
+            "timestamp": "2026-09-27T00:00:01.000Z",
+            "type": "response_item",
+            "payload": {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Synthetic appended update."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "totalLines": 4
+    }
+  },
+  "customSourceProbe": {
+    "httpStatus": "HTTP/1.1 400 Bad Request"
+  },
+  "gateFailure": "Pane registration and visible header identity remain unproven",
+  "daemonExit": 0,
+  "daemonObservations": [
+    "\"gateway: listening\" listen=127.0.0.1:58690",
+    "\"usage collection disabled; background fetch and upload skipped\" hint=\"moshi-hook set usage-collection on\"",
+    "\"daemon: no HostID \u2014 running socket-only (no remote approvals)\"",
+    "\"socket listening\" network=unix address=<isolated-root>/hook.sock"
+  ],
+  "gatewayTranscriptRead": "BACKLOG_OBSERVED"
+}
