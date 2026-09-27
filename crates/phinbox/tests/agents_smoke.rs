@@ -269,7 +269,8 @@ fn phinbox_smoke_reports_ok() {
         .expect("failed to run phinbox smoke");
 
     let stderr = String::from_utf8_lossy(&output.stderr);
-    // smoke should exit 0 even if the popup times out (it reports OK or popup timeout)
+    // smoke should exit 0 whenever the renderer answered, was dismissed, or
+    // timed out — it verifies the popup pipeline, not the human's answer.
     assert!(
         output.status.success(),
         "phinbox smoke exited with {:?} — stderr: {}",

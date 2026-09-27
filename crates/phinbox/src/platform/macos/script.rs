@@ -7,16 +7,18 @@ pub(super) fn build_script(spec: &PromptSpec) -> Result<String, ElicitError> {
     let body = applescript_escape(&spec.question)?;
     let title = applescript_escape(&format!("phinbox · {}", spec.title))?;
 
-    let default = match &spec.field {
-        FieldSpec::Text { default, .. } => default.clone().unwrap_or_default(),
-        FieldSpec::LongText { default, .. } => default.clone().unwrap_or_default(),
-        FieldSpec::Integer { default, .. } => default.map(|v| v.to_string()).unwrap_or_default(),
+    let default_arg = match &spec.field {
+        // Text-ish fields must always render an input box — `display dialog`
+        // only shows `default answer "..."` as the text field, so an empty
+        // default previously meant a prompt with nowhere to type.
+        FieldSpec::Text { default, .. } | FieldSpec::LongText { default, .. } => {
+            format!(" default answer {}", applescript_escape(&default.clone().unwrap_or_default())?)
+        }
+        FieldSpec::Integer { default, .. } => format!(
+            " default answer {}",
+            applescript_escape(&default.map(|v| v.to_string()).unwrap_or_default())?
+        ),
         _ => String::new(),
-    };
-    let default_arg = if default.is_empty() {
-        String::new()
-    } else {
-        format!(" default answer {}", applescript_escape(&default)?)
     };
 
     let icon = match spec.urgency {
@@ -45,8 +47,20 @@ pub(super) fn build_script(spec: &PromptSpec) -> Result<String, ElicitError> {
         r#"
 try
     set theResponse to display dialog {body} with title {title}{default_arg} with icon {icon}{hidden_clause} buttons {{{cancel_q}, {confirm_q}}} default button {default_btn}{timeout_clause}
+    try
+        if (gave up of theResponse) then
+            return "timed_out|||"
+        end if
+    end try
     set theButton to button returned of theResponse
-    set theText to text returned of theResponse
+    -- `text returned` only exists when the dialog was built with
+    -- `default answer`; reading it on a button-only dialog raises
+    -- "Can't get text returned", which previously failed the whole
+    -- smoke/popup path. Guard it so non-text fields return "".
+    set theText to ""
+    try
+        set theText to text returned of theResponse
+    end try
     if theButton is {confirm_q} then
         return "answered|" & theButton & "|" & theText & "|"
     else

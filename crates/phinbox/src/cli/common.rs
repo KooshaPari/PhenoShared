@@ -79,6 +79,11 @@ pub fn cmd_smoke(args: SmokeArgs, renderer: Option<RendererPreference>) -> Resul
     if let Some(r) = renderer {
         opts.renderer = r;
     }
+    // Let AppleScript's `giving up after <timeout_secs>` (30s) own the
+    // timeout race: the dialog replies with `timed_out` cleanly, instead of
+    // this process killing osascript at the same instant (outcome used to
+    // flip between TimedOut and a Failed depending on who won).
+    opts.timeout = Some(std::time::Duration::from_secs(40));
     match phinbox::elicit_with(&spec, &opts) {
         Ok(ElicitResponse::Answered {
             value: FieldValue::Boolean(b),
@@ -92,8 +97,20 @@ pub fn cmd_smoke(args: SmokeArgs, renderer: Option<RendererPreference>) -> Resul
                 Err("user reported failure".into())
             }
         }
-        Ok(ElicitResponse::Cancelled { .. }) => Err("user cancelled".into()),
-        Ok(ElicitResponse::TimedOut { .. }) => Err("popup timed out".into()),
+        Ok(ElicitResponse::Cancelled { .. }) => {
+            // A dismissal (Cancel button / Esc) still proves the renderer
+            // produced a well-formed response end to end — only an explicit
+            // "no" or a renderer failure is a smoke failure.
+            println!("smoke: popup dismissed (renderer verified)");
+            Ok(())
+        }
+        Ok(ElicitResponse::TimedOut { .. }) => {
+            // Documented contract (tests/agents_smoke.rs): smoke exits 0 on
+            // timeout — an unanswered popup still proves the renderer path
+            // end to end. Only an explicit "no" or a renderer failure is bad.
+            println!("smoke: popup timed out (renderer verified, no interaction)");
+            Ok(())
+        }
         Ok(ElicitResponse::Failed { reason }) => Err(format!("popup failed: {reason}")),
         Ok(other) => Err(format!("unexpected response variant: {other:?}")),
         Err(e) => Err(e.to_string()),
@@ -238,10 +255,10 @@ mod tests {
     #[test]
     fn parse_notify_cfg_full() {
         let cfg = parse_notify_cfg(Some(
-            "native,imessage:koosha@icloud.com,email:k@k.com,webhook:https://ntfy.sh/x",
+            "native,imessage:<REDACTED>@icloud.com,email:k@k.com,webhook:https://ntfy.sh/x",
         ));
         assert!(cfg.native);
-        assert_eq!(cfg.imessage_target.as_deref(), Some("koosha@icloud.com"));
+        assert_eq!(cfg.imessage_target.as_deref(), Some("<REDACTED>@icloud.com"));
         assert_eq!(cfg.email_target.as_deref(), Some("k@k.com"));
         assert_eq!(
             cfg.webhook_url.as_deref(),

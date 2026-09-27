@@ -115,7 +115,9 @@ fn perform_handshake(h: &mut McpHandle) {
         }
     });
     h.send(&init);
-    let resp = h.recv_id(1, Duration::from_secs(3)).expect("initialize response");
+    // 3s flaked under full-suite CPU contention (phinbox-mcp startup + parallel
+    // test binaries); the handshake itself completes in <0.1s when isolated.
+    let resp = h.recv_id(1, Duration::from_secs(10)).expect("initialize response");
     assert_eq!(resp["jsonrpc"], "2.0");
     assert!(
         resp["result"]["serverInfo"]["name"].as_str() == Some("phinbox"),
