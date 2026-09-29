@@ -150,7 +150,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
 
   Future<void> buildMask({Rect? crop})async{
     if(source==null||maskBusy)return;final token=++maskGeneration;
-    setState((){maskBusy=true;message=Platform.isIOS?'Apple Vision is finding the person locally…':'Native ONNX Runtime is building the person matte locally…';});
+    setState((){maskBusy=true;message=Platform.isIOS?'Apple Vision is finding the person locally…':'Native subject segmentation is finding the person locally…';});
     final scratch=<File>[];
     try{
       var input=widget.pose.path;
@@ -266,14 +266,15 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     })));
 }
 
-
 class FitHud extends StatelessWidget{
   const FitHud({super.key,required this.result,required this.mode,required this.preparing});
   final FitResult? result;final String mode;final bool preparing;
   @override Widget build(BuildContext context){
-    final r=result,score=r?.score??0;
-    final color=r==null?Colors.grey:HSVColor.fromAHSV(1,score*1.2,.80,.96).toColor();
-    final hint=preparing?'Preparing pose…':(r?.hint??'Find your body in frame');
+    // A missing reference or insufficient observations is not a zero-accuracy pose.
+    final r=result;
+    final reliable=!preparing&&r!=null&&r.visible>=6&&r.perJoint.isNotEmpty;
+    final color=!reliable?Colors.grey:HSVColor.fromAHSV(1,r.score*1.2,.80,.96).toColor();
+    final hint=preparing?'Reference joints unavailable':(r?.hint??'Find your body in frame');
     if(mode=='minimal'){
       return IgnorePointer(child:Align(alignment:Alignment.centerLeft,child:Container(
         width:24,height:24,decoration:BoxDecoration(shape:BoxShape.circle,color:Colors.black45,
@@ -288,17 +289,15 @@ class FitHud extends StatelessWidget{
         Container(width:9,height:9,decoration:BoxDecoration(shape:BoxShape.circle,color:color,
           boxShadow:[BoxShadow(blurRadius:8,color:color.withValues(alpha:.45))])),
         const SizedBox(width:7),
-        Text(r==null?'—':'undefined',style:TextStyle(color:color,fontSize:13,fontWeight:FontWeight.w800)),
+        Text(reliable?'${r.score}':'—',style:TextStyle(color:color,fontSize:13,fontWeight:FontWeight.w800)),
         const SizedBox(width:7),
         Flexible(child:Text(hint,maxLines:1,overflow:TextOverflow.ellipsis,
-          style:const TextStyle(fontSize:11,fontWeight:FontWeight.w650))),
-        if(r!=null&&r.adaptivePressure>0)...[
-          const SizedBox(width:6),
-          Text('ADAPT undefined%',style:Theme.of(context).textTheme.labelSmall)
-        ],
-        if(mode=='coach'&&r!=null)...[
+          style:const TextStyle(fontSize:11,fontWeight:FontWeight.w600))),
+        // Articulated adaptation is not currently connected/qualified. Do not
+        // display an ADAPT percentage for an effect the camera did not render.
+        if(mode=='coach'&&reliable)...[
           const SizedBox(width:7),
-          Text('undefined/undefined',style:Theme.of(context).textTheme.labelSmall)
+          Text('${r.visible}/${r.total}',style:Theme.of(context).textTheme.labelSmall)
         ]
       ]))));
   }
