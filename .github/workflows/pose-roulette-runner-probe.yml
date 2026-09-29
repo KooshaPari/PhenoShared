@@ -1,0 +1,23 @@
+name: Pose Roulette runner probe
+run-name: Pose Roulette runner admission · ${{ github.sha }}
+on:
+  push:
+    branches: [pose-roulette/native]
+    paths: [.github/workflows/pose-roulette-runner-probe.yml]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pose-roulette-runner-probe
+  cancel-in-progress: true
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm hosted runner can execute without checkout, dependencies, or secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'Runner admitted: %s / %s\n' "$RUNNER_OS" "$RUNNER_ARCH"
+          printf 'Python: '; python3 --version
+          printf '### Runner admission succeeded\n\nNo repository checkout, third-party actions, or secrets were used.\n' >> "$GITHUB_STEP_SUMMARY"
