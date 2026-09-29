@@ -45,3 +45,26 @@
   compilation. One Rust test run (`-j 2`) and incremental Swift package check.
   Validation results will be recorded after completion; no app/runtime claim.
 - See `docs/HOST-BRIDGE.md` for concrete unfinished implementation gates.
+
+### Supervised ACP connections
+
+- `acp/open` now requires a client-generated UUID `connectionId`; retrying that
+  identity for the same device/adapter/mode returns the same logical connection.
+  Different-device or different-adapter reuse is rejected; capacity is 32.
+- The host supervisor owns the adapter subprocess independently of a WebSocket.
+  A single device attachment may reconnect using `/acp/ID?after=FRAME_COUNT`.
+  Original ACP IDs remain unchanged and separate logical connections use separate
+  adapter processes. Replay retains at most 2048 frames / 8 MiB in memory.
+- Expired replay requires resynchronization. Detached adapters expire after
+  30 minutes; explicit close or device revocation ends the adapter connection.
+  This still needs exact KCode/Forge evidence that ending their ACP adapter
+  leaves the underlying persistent harness runtime alive.
+- Six bridge tests passed, including two actual isolated Python subprocesses with
+  the same request ID, detach before response, replay/reconnect, exclusive attach,
+  replay expiration, token revocation and scoped path negatives. This proves the
+  supervisor mechanics, not real-harness acceptance. Swift package compiled and
+  2/2 existing codec tests passed. Draft PR: https://github.com/KooshaPari/HarnessDesk/pull/2
+- Durable restart replay and native automatic reconnect remain pending. macOS CPU
+  build experiment uses per-invocation `EXCLUDED_SOURCE_FILE_NAMES=Shaders.metal`;
+  pinned SwiftTerm defaults to CPU rendering, but includes shader processing
+  unconditionally in its package. No dependency checkout modifications.

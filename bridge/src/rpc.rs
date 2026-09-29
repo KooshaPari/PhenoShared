@@ -102,13 +102,34 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                 .iter()
                 .find(|a| a.harness_id == harness && a.executable.is_file())
             {
-                let connection_id = uuid::Uuid::new_v4().to_string();
-                app.opens.lock().unwrap().insert(
+                let Some(connection_id) = params.get("connectionId").and_then(Value::as_str) else {
+                    return error(id, -32602, "client-generated connectionId required");
+                };
+                if uuid::Uuid::parse_str(connection_id).is_err() {
+                    return error(id, -32602, "connectionId must be UUID");
+                }
+                let connection_id = connection_id.to_owned();
+                let mut opens = app.opens.lock().unwrap();
+                if let Some(existing) = opens.get(&connection_id) {
+                    if existing.owner != device.device_id
+                        || existing.adapter.harness_id != harness
+                        || existing.mode != mode
+                    {
+                        return error(id, -32004, "connection identity mismatch");
+                    }
+                    return json!({"jsonrpc":"2.0","id":id,"result":{
+                        "connectionId":connection_id,"endpoint":format!("/acp/{}",connection_id),"transportVersion":"1"}});
+                }
+                if opens.len() >= 32 {
+                    return error(id, -32004, "connection capacity reached");
+                }
+                opens.insert(
                     connection_id.clone(),
                     Open {
                         owner: device.device_id.clone(),
                         adapter: adapter.clone(),
                         mode: mode.into(),
+                        runtime: Arc::new(std::sync::Mutex::new(None)),
                     },
                 );
                 Ok(json!({"connectionId":connection_id,
@@ -125,7 +146,11 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                 .unwrap_or("");
             let mut opens = app.opens.lock().unwrap();
             if opens.get(key).is_some_and(|o| o.owner == device.device_id) {
-                opens.remove(key);
+                if let Some(open) = opens.remove(key) {
+                    if let Some(runtime) = open.runtime.lock().unwrap().as_ref() {
+                        runtime.stop.notify_one();
+                    }
+                }
                 Ok(json!({"closed":true}))
             } else {
                 Err("connection unknown")

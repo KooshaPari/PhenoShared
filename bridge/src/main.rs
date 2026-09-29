@@ -3,18 +3,19 @@ mod auth;
 mod config;
 mod files;
 mod rpc;
+mod runtime;
 
 use acp::Open;
 use auth::Registry;
 use axum::{
-    extract::{Path as RoutePath, State, WebSocketUpgrade},
+    extract::{Path as RoutePath, Query, State, WebSocketUpgrade},
     http::{header::AUTHORIZATION, HeaderMap, StatusCode},
     response::IntoResponse,
     routing::get,
     Router,
 };
 use config::Config;
-use futures_util::{SinkExt, StreamExt};
+use futures_util::StreamExt;
 use serde_json::Value;
 use std::{
     collections::HashMap,
@@ -62,31 +63,33 @@ async fn rpc_upgrade(
     let Some(device) = bearer(&headers, &app) else {
         return StatusCode::UNAUTHORIZED.into_response();
     };
-    ws.on_upgrade(move |mut socket| async move {
-        let mut connection = rpc::Connection::new(Some(device));
-        while let Some(Ok(axum::extract::ws::Message::Text(raw))) = socket.next().await {
-            let req: Value = match serde_json::from_str(&raw) {
-                Ok(value) => value,
-                Err(_) => break,
-            };
-            let response = rpc::handle(&app, &mut connection, req);
-            if socket
-                .send(axum::extract::ws::Message::Text(
-                    response.to_string().into(),
-                ))
-                .await
-                .is_err()
-            {
-                break;
+    ws.max_message_size(1024 * 1024)
+        .on_upgrade(move |mut socket| async move {
+            let mut connection = rpc::Connection::new(Some(device));
+            while let Some(Ok(axum::extract::ws::Message::Text(raw))) = socket.next().await {
+                let req: Value = match serde_json::from_str(&raw) {
+                    Ok(value) => value,
+                    Err(_) => break,
+                };
+                let response = rpc::handle(&app, &mut connection, req);
+                if socket
+                    .send(axum::extract::ws::Message::Text(
+                        response.to_string().into(),
+                    ))
+                    .await
+                    .is_err()
+                {
+                    break;
+                }
             }
-        }
-    })
-    .into_response()
+        })
+        .into_response()
 }
 
 async fn acp_upgrade(
     State(app): State<Arc<App>>,
     RoutePath(id): RoutePath<String>,
+    Query(query): Query<HashMap<String, String>>,
     headers: HeaderMap,
     ws: WebSocketUpgrade,
 ) -> impl IntoResponse {
@@ -94,9 +97,9 @@ async fn acp_upgrade(
         return StatusCode::UNAUTHORIZED.into_response();
     };
     let open = {
-        let mut opens = app.opens.lock().unwrap();
+        let opens = app.opens.lock().unwrap();
         if opens.get(&id).is_some_and(|o| o.owner == device.device_id) {
-            opens.remove(&id)
+            opens.get(&id).cloned()
         } else {
             None
         }
@@ -104,7 +107,16 @@ async fn acp_upgrade(
     let Some(open) = open else {
         return StatusCode::NOT_FOUND.into_response();
     };
-    ws.on_upgrade(move |socket| acp::proxy(socket, app, open, device))
+    ws.max_message_size(1024 * 1024)
+        .on_upgrade(move |socket| {
+            acp::proxy(
+                socket,
+                app,
+                open,
+                device,
+                query.get("after").and_then(|s| s.parse().ok()).unwrap_or(0),
+            )
+        })
         .into_response()
 }
 
@@ -195,7 +207,7 @@ async fn main() -> io::Result<()> {
                     "unknown workspace",
                 ));
             }
-            let token = app.registry.pair(&args[3], workspaces)?;
+
             let path = Path::new(&args[4]);
             if path.exists() {
                 return Err(io::Error::new(
@@ -205,6 +217,7 @@ async fn main() -> io::Result<()> {
             }
             use std::io::Write;
             let mut file = auth::private_file(path)?;
+            let token = app.registry.pair(&args[3], workspaces)?;
             file.write_all(token.as_bytes())?;
             file.sync_all()?;
             println!("paired {}; token written to private file", args[3]);

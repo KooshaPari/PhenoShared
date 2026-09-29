@@ -34,7 +34,9 @@ pending. Client token entry is ephemeral; persistent Keychain pairing is pending
 
 ## Gates still open
 
-- Host-owned process continuity, durable replay, reconnect and ID isolation.
+- Durable restart replay and native reconnect UI. In-memory host supervision now
+  retains bounded output across physical socket loss; adapter-lifecycle behavior
+  still needs qualification against actual KCode and Forge builds.
 - Herdr PTY attachment/input/resize and terminal rendering.
 - Private-interface TLS and certificate trust/pairing.
 - Explicit controller takeover; prompt/cancel and exact pending questions.

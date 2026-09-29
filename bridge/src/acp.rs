@@ -1,6 +1,6 @@
 use crate::{auth::Device, config::Adapter, App};
 use axum::extract::ws::{Message, WebSocket};
-use futures_util::{SinkExt, StreamExt};
+use futures_util::StreamExt;
 use serde_json::Value;
 use std::{collections::HashSet, sync::Arc};
 use tokio::{
@@ -14,6 +14,7 @@ pub struct Open {
     pub owner: String,
     pub adapter: Adapter,
     pub mode: String,
+    pub runtime: Arc<std::sync::Mutex<Option<Arc<crate::runtime::Runtime>>>>,
 }
 
 fn id(value: &Value) -> Option<String> {
@@ -89,7 +90,63 @@ fn permitted_client_request(
     }
 }
 
-pub async fn proxy(mut ws: WebSocket, app: Arc<App>, open: Open, device: Device) {
+pub async fn proxy(mut ws: WebSocket, app: Arc<App>, open: Open, device: Device, mut cursor: u64) {
+    let runtime = {
+        let mut slot = open.runtime.lock().unwrap();
+        slot.get_or_insert_with(|| {
+            let (input, receiver) = mpsc::channel(64);
+            let runtime = crate::runtime::Runtime::new(input);
+            tokio::spawn(supervise(
+                app.clone(),
+                open.clone(),
+                device.clone(),
+                runtime.clone(),
+                receiver,
+            ));
+            runtime
+        })
+        .clone()
+    };
+    let Ok(_attachment) = runtime.attach(cursor) else {
+        let _ = ws.send(Message::Close(None)).await;
+        return;
+    };
+    loop {
+        let notified = runtime.changed.notified();
+        let Ok((frames, ended)) = runtime.after(cursor) else {
+            break;
+        };
+        for (sequence, raw) in frames {
+            if ws.send(Message::Text(raw.into())).await.is_err() {
+                return;
+            }
+            cursor = sequence;
+        }
+        if ended {
+            break;
+        }
+        tokio::select! {
+            _ = notified => {},
+            incoming = ws.next() => {
+                match incoming {
+                    Some(Ok(Message::Text(raw))) => {
+                        if runtime.input.send(raw.to_string()).await.is_err() { break; }
+                    }
+                    Some(Ok(Message::Ping(_))) | Some(Ok(Message::Pong(_))) => {},
+                    _ => break,
+                }
+            }
+        }
+    }
+}
+
+async fn supervise(
+    app: Arc<App>,
+    open: Open,
+    device: Device,
+    runtime: Arc<crate::runtime::Runtime>,
+    mut input: mpsc::Receiver<String>,
+) {
     let mut child = match Command::new(&open.adapter.executable)
         .args(&open.adapter.args)
         .kill_on_drop(true)
@@ -100,7 +157,7 @@ pub async fn proxy(mut ws: WebSocket, app: Arc<App>, open: Open, device: Device)
     {
         Ok(child) => child,
         Err(_) => {
-            let _ = ws.send(Message::Close(None)).await;
+            runtime.end();
             return;
         }
     };
@@ -123,10 +180,16 @@ pub async fn proxy(mut ws: WebSocket, app: Arc<App>, open: Open, device: Device)
     let mut agent_pending = HashSet::new();
     let mut owned = HashSet::new();
     let mut new_requests = HashSet::new();
+    let mut lifecycle = tokio::time::interval(std::time::Duration::from_secs(30));
     loop {
         tokio::select! {
-            incoming = ws.next() => {
-                let Some(Ok(Message::Text(raw))) = incoming else { break; };
+            _ = lifecycle.tick() => {
+                if runtime.detached_expired() || app.registry.authenticate_token_hash(&device.token_hash).is_none() { break; }
+            },
+            _ = runtime.stop.notified() => { break; },
+            incoming = input.recv() => {
+                if app.registry.authenticate_token_hash(&device.token_hash).is_none() { break; }
+                let Some(raw) = incoming else { break; };
                 let Some(value) = valid_frame(&raw) else { break; };
                 if let Some(method) = value.get("method").and_then(Value::as_str) {
                     if !permitted_client_request(&value, &open, &device, &app, &owned) { break; }
@@ -154,21 +217,14 @@ pub async fn proxy(mut ws: WebSocket, app: Arc<App>, open: Open, device: Device)
                         }
                     }
                 } else { break; }
-                if ws.send(Message::Text(raw.into())).await.is_err() { break; }
+                runtime.append(raw);
             }
         }
     }
     let _ = child.kill().await;
+    runtime.end();
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn ids_keep_type() {
-        assert_ne!(
-            id(&serde_json::json!({"id":1})),
-            id(&serde_json::json!({"id":"1"}))
-        );
-    }
-}
+#[path = "acp_tests.rs"]
+mod tests;

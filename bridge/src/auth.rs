@@ -81,6 +81,7 @@ impl Registry {
     }
 
     pub fn authenticate(&self, token: &str) -> Option<Device> {
+        self.refresh().ok()?;
         let candidate = hash(token);
         self.devices
             .lock()
@@ -91,12 +92,21 @@ impl Registry {
     }
 
     pub fn authenticate_token_hash(&self, token_hash: &str) -> Option<Device> {
+        self.refresh().ok()?;
         self.devices
             .lock()
             .unwrap()
             .values()
             .find(|d| !d.revoked && constant_time_eq(&d.token_hash, token_hash))
             .cloned()
+    }
+
+    fn refresh(&self) -> io::Result<()> {
+        check_private(&self.path)?;
+        let data = fs::read(&self.path)?;
+        let devices = serde_json::from_slice(&data).map_err(io::Error::other)?;
+        *self.devices.lock().unwrap() = devices;
+        Ok(())
     }
 
     fn save(&self) -> io::Result<()> {
@@ -160,7 +170,7 @@ mod tests {
         let token = r.pair("phone-1", vec!["project".into()]).unwrap();
         assert_eq!(r.authenticate(&token).unwrap().workspaces, vec!["project"]);
         assert!(Registry::open(&p).unwrap().authenticate(&token).is_some());
-        assert!(r.revoke("phone-1").unwrap());
+        assert!(Registry::open(&p).unwrap().revoke("phone-1").unwrap());
         assert!(r.authenticate(&token).is_none());
     }
 }

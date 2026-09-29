@@ -100,6 +100,7 @@ public final class SessionBrowserModel {
 
         do {
             let opened = try await control.call("acp/open", params: .object([
+                "connectionId": .string(UUID().uuidString),
                 "harnessId": .string(id),
                 "mode": .string("browse")
             ]))
