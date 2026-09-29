@@ -137,18 +137,24 @@ class PosePreprocessor {
     try {
       final image=await pictureFile(pose.path,maxSide:2200);
       final w=image.width,h=image.height; image.dispose();
-      Map<String,PosePoint> points={};
-      try { points=await _landmarks(_fastPose,pose.path,w,h).timeout(fastBudget); }
+      final needPose=pose.prep.landmarks.isEmpty;
+      final needMask=pose.maskPath==null;
+      // Start independent perception lanes together. A slow/failed pose model
+      // must not delay an already-useful cutout, and vice versa.
+      final poseFuture=needPose?_landmarks(_fastPose,pose.path,w,h).timeout(fastBudget):Future.value(pose.prep.landmarks);
+      final maskFuture=needMask?_fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path)).timeout(fastBudget):Future<mlseg.SegmentationMask?>.value(null);
+      Map<String,PosePoint> points=pose.prep.landmarks;
+      mlseg.SegmentationMask? fastMask;
+      try { points=await poseFuture; }
       catch(e){ problem='Pose: $e'; }
-      try {
-        final mask=await _fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path)).timeout(fastBudget);
-        if(mask!=null){
-          await deck.setMask(pose,await _maskPng(mask));
-        } else {
+      try { fastMask=await maskFuture; }
+      catch(e){ problem=[problem,'Cutout: $e'].whereType<String>().join(' · '); }
+      if(needMask){
+        if(fastMask!=null){
+          await deck.setMask(pose,await _maskPng(fastMask));
+        } else if(problem==null||!problem.contains('Cutout:')){
           problem=[problem,'Fast cutout unavailable'].whereType<String>().join(' · ');
         }
-      } catch(e) {
-        problem=[problem,'Cutout: $e'].whereType<String>().join(' · ');
       }
       pose.prep.landmarks=points;
       if(points.isNotEmpty)pose.prep.semantics=describePose(points).json();
@@ -176,15 +182,19 @@ class PosePreprocessor {
     String? warning=pose.prep.error;
     final image=await pictureFile(pose.path,maxSide:2200);
     final w=image.width,h=image.height;image.dispose();
+    final output='${deck.root}/${pose.id}-mask-quality.png';
+    // Accurate landmarks and quality segmentation are independent upgrades;
+    // run them concurrently so one cannot serially double preparation time.
+    final accurateFuture=_landmarks(_qualityPose,pose.path,w,h).timeout(qualityBudget);
+    final matteFuture=Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget);
     try {
-      final accurate=await _landmarks(_qualityPose,pose.path,w,h).timeout(qualityBudget);
+      final accurate=await accurateFuture;
       if(accurate.isNotEmpty){pose.prep.landmarks=accurate;pose.prep.semantics=describePose(accurate).json();}
     } catch(e) {
       warning=[warning,'Accurate pose: $e'].whereType<String>().join(' · ');
     }
     try {
-      final output='${deck.root}/${pose.id}-mask-quality.png';
-      final generated=await Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget);
+      final generated=await matteFuture;
       if(await File(generated).exists()){
         final stable='${deck.root}/${pose.id}-mask.png';
         await File(generated).copy(stable);
