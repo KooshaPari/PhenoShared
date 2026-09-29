@@ -1,5 +1,5 @@
 from pathlib import Path
-import re, sys, yaml
+import re, sys
 
 root=Path(__file__).resolve().parents[1]
 fail=[]
@@ -15,6 +15,7 @@ check("pubspec has SemVer-like product version",bool(m and re.fullmatch(r"\d+\.\
 capture=(root/"lib/capture.dart").read_text()
 guide=(root/"lib/guide.dart").read_text()
 prepare=(root/"ci/prepare.py").read_text()
+preprocess=(root/"lib/preprocess.dart").read_text()
 app_delegate=(root/"platform/ios/AppDelegate.swift").read_text()
 recap=(root/"platform/ios/RecapRenderer.swift").read_text()
 
@@ -26,6 +27,9 @@ check("iOS recap renderer exists", "class RecapRenderer" in recap)
 check("prepare script embeds recap renderer into registered AppDelegate source", "ios_dest.write_text" in prepare and "recap.read_text()" in prepare)
 check("Android bridge is copied into namespace path", 'space/phenotype/pose/MainActivity.kt' in prepare)
 check("native source uses subject segmentation wording, not nonexistent native ONNX claim", "Native ONNX Runtime" not in capture)
+check("native fast pose and cutout futures start before either is awaited", "final poseFuture=" in preprocess and "final maskFuture=" in preprocess and preprocess.index("final maskFuture=")<preprocess.index("try { points=await poseFuture;"))
+check("native quality pose and matte futures start before either is awaited", "final accurateFuture=" in preprocess and "final matteFuture=" in preprocess and preprocess.index("final matteFuture=")<preprocess.index("final accurate=await accurateFuture"))
+check("source preflight has no undeclared third-party Python dependency", "import yaml" not in Path(__file__).read_text())
 
 if fail:
     print("\nFAILED:",", ".join(fail))
