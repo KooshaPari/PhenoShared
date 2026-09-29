@@ -1,0 +1,33 @@
+from pathlib import Path
+import re, sys, yaml
+
+root=Path(__file__).resolve().parents[1]
+fail=[]
+
+def check(name,ok):
+    print(("PASS " if ok else "FAIL ")+name)
+    if not ok: fail.append(name)
+
+pub=(root/"pubspec.yaml").read_text()
+m=re.search(r"^version:\s*([^\s]+)",pub,re.M)
+check("pubspec has SemVer-like product version",bool(m and re.fullmatch(r"\d+\.\d+\.\d+\+\d+",m.group(1))))
+
+capture=(root/"lib/capture.dart").read_text()
+guide=(root/"lib/guide.dart").read_text()
+prepare=(root/"ci/prepare.py").read_text()
+app_delegate=(root/"platform/ios/AppDelegate.swift").read_text()
+recap=(root/"platform/ios/RecapRenderer.swift").read_text()
+
+check("native HUD contains no literal undefined", "'undefined'" not in capture and '"undefined"' not in capture)
+check("native HUD uses supported Flutter font weights", "FontWeight.w650" not in capture)
+check("active GuideLayer source has no undeclared warp fields", not any(token in guide for token in ["warp.isEmpty","canonical.isEmpty","adaptiveX:adaptiveX"]))
+check("iOS AppDelegate references recap renderer", "RecapRenderer" in app_delegate)
+check("iOS recap renderer exists", "class RecapRenderer" in recap)
+check("prepare script embeds recap renderer into registered AppDelegate source", "ios_dest.write_text" in prepare and "recap.read_text()" in prepare)
+check("Android bridge is copied into namespace path", 'space/phenotype/pose/MainActivity.kt' in prepare)
+check("native source uses subject segmentation wording, not nonexistent native ONNX claim", "Native ONNX Runtime" not in capture)
+
+if fail:
+    print("\nFAILED:",", ".join(fail))
+    sys.exit(1)
+print("\nNative static source preflight passed.")
