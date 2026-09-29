@@ -237,3 +237,21 @@
   SHA256 recorded in the structured report. Published records omit transcripts
   and credentials. Native model-to-actor verification is the next local gate;
   native UI, physical device, voice, APNs delivery and full continuity remain open.
+
+### 2026-09-29 13:51 PDT: native Swift actor integration and signing control
+
+- Opt-in `AdapterInteractionTests` passed1/1 against the isolated real Forge
+  actor: Foundation WebSocket transport, native transcript model passive attach,
+  explicit control, native form validation, original callback response and turn
+  completion. Build210.65s; test8.749s. This is native model integration, not UI
+  navigation/IME/accessibility or physical-device acceptance.
+- The initial test compile exposed a nested Swift Testing macro expansion error;
+  split the required schema/fields checks and the focused rerun passed. The
+  witness is disabled without a private manifest and rejects non-loopback URLs.
+- The signed no-APNs control copy stayed alive5 seconds. Only its restricted
+  entitlement differs; production source entitlements remain present. This
+  supports the AMFI provisioning diagnosis and does not qualify the APNs build.
+- KCode's refreshed fixture reached a30-second startup limit while re-signing its
+  executable under host contention; the author is adjusting the fixture route.
+  Its prior original callback wire evidence is retained, and native-model
+  qualification remains pending for KCode.

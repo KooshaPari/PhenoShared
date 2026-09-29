@@ -57,6 +57,14 @@
     {
       "file": ".qualification/receipts/2026-09-29/harnessdesk-mac-development-provision.log",
       "sha256": "a4d8b8a2e18e95452a8f5178dc719744467db006940838e39d6611d92356dfbb"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-native-actor-test2.log",
+      "sha256": "2c5fb6743b2149556b2ce45acbbe160bf032ef08d485c5c0601b22b0410ef82c"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-no-push-control.log",
+      "sha256": "6a92b7c3404dc75fc8638a52cbf0b7f005d405ae2d4a1599cd34b259e9a01c64"
     }
   ],
   "gates": {
@@ -133,6 +141,28 @@
     "nativeMacProvisioning": {
       "status": "not qualified",
       "observed": "Xcode automatic provisioning has no account/profile for selected existing Development identity team; Developer ID static signing succeeds but restricted APNs profile is absent"
+    },
+    "nativeSwiftForgeOriginalQuestion": {
+      "status": "passed",
+      "test": "AdapterInteractionTests.nativeModelResolvesOriginalActorQuestion",
+      "testFileSha256": "36b203dcddd9fb494fb363ef81a3a67671ea2a6fc2e3a807f72c8855c904d874",
+      "artifactSource": "0d4146b55da305e7ac0d275b109f17dea9c8ee14",
+      "testsPassed": 1,
+      "seconds": 8.749,
+      "uiAcceptance": false,
+      "checks": [
+        "Foundation WebSocket client",
+        "passive attach then explicit control",
+        "native form validation",
+        "original request response",
+        "turn completion"
+      ]
+    },
+    "signedMacWithoutPushNegativeControl": {
+      "status": "passed",
+      "secondsAlive": 5,
+      "qualifiesProductionAPNsBuild": false,
+      "difference": "restricted APNs entitlement removed only from isolated control copy"
     }
   }
 }
