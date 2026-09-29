@@ -18,10 +18,26 @@ No reference may remain indefinitely queued/working. Every inference has a deadl
 ## R58 — Real demo recordings are acceptance fixtures
 User-supplied recordings are regression evidence for loading, blocking-state, liveness, segmentation quality, camera transitions, and grading UI. Mocked tests alone cannot close these requirements.
 
+## R59 — Adaptive segmentation preconditioning
+For suspicious references only, derive temporary inference candidates with subject ROI, superscaling, bounded contrast/brightness normalization, mild desaturation, restrained sharpening/denoise, and low-resolution contrast rescue. The original/reference bytes never change.
+
+## R60 — Human-shape noise validation
+Candidate masks must be checked against visible body/core landmarks, coverage, connected components and chosen-person consistency. Unsupported scenic islands are removed; plausible limb fragments remain.
+
+## R61 — Canonical pose semantics and DOF
+Compile deterministic posture/arm/leg family, critical joints, angles/spans and hard freedom limits from the measured skeleton. This state feeds grading and bounded guide adaptation.
+
+## R62 — Optional on-device semantic interpreter
+Evaluate Apple Foundation Models and Android Gemini Nano/AICore as an advisory semantic layer over canonical geometry/reference imagery. They may describe ambiguity and prioritize joints, but do not own pixel segmentation, measured landmarks or match truth.
+
+## R63 — Explicit external-provider authorization boundary
+A user's ChatGPT connection inside Apple Intelligence/Siri/Writing Tools is not assumed to expose an API credential to Pose Roulette. Any direct GPT/provider integration is separately authorized and optional.
+
 ## Current critical path
-1. Validate v4.5 on deployed Safari / target iPhone.
-2. Real segmentation benchmark and person-centric refinement.
-3. Bounded adaptive canonical guide.
-4. Resolve hosted-runner admission and produce real APK/IPA.
-5. Physical camera/device acceptance.
-6. IG template/post handoff and optional Snap qualification.
+1. Real Safari/Vercel validation of v4.8 liveness + supplied hard references.
+2. Gallery-quality segmentation benchmark and native subject-selection paths.
+3. Complete articulated bounded adaptive guide beyond current width-only adaptation.
+4. Resolve hosted-runner admission and produce actual APK/IPA.
+5. Physical camera/perception acceptance.
+6. Runtime-gated Apple Foundation Models / Android Gemini Nano semantic adapters.
+7. IG template/post handoff and optional Snap qualification.
