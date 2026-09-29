@@ -46,13 +46,50 @@ Future<void> copyOriginal(File source, File destination) async {
   }
 }
 
+class PosePoint {
+  const PosePoint(this.x,this.y,this.z,this.confidence);
+  final double x,y,z,confidence;
+  Map<String,dynamic> json()=>{'x':x,'y':y,'z':z,'confidence':confidence};
+  factory PosePoint.fromJson(Map<String,dynamic> j)=>PosePoint(
+    (j['x'] as num).toDouble(),(j['y'] as num).toDouble(),
+    (j['z'] as num? ?? 0).toDouble(),(j['confidence'] as num? ?? 1).toDouble());
+}
+
+class PosePreparation {
+  PosePreparation({this.ready=false,this.stage='Queued',this.quality='none',this.error,
+    Map<String,PosePoint>? landmarks,int? updatedAt})
+      : landmarks=landmarks??{},updatedAt=updatedAt??DateTime.now().millisecondsSinceEpoch;
+  bool ready;
+  String stage,quality;
+  String? error;
+  Map<String,PosePoint> landmarks;
+  int updatedAt;
+  Map<String,dynamic> json()=>{'ready':ready,'stage':stage,'quality':quality,'error':error,
+    'updatedAt':updatedAt,'landmarks':landmarks.map((k,v)=>MapEntry(k,v.json()))};
+  factory PosePreparation.fromJson(Object? raw){
+    if(raw is! Map)return PosePreparation();
+    final j=Map<String,dynamic>.from(raw);
+    final points=<String,PosePoint>{};
+    if(j['landmarks'] is Map){
+      for(final entry in (j['landmarks'] as Map).entries){
+        if(entry.value is Map)points['${entry.key}']=PosePoint.fromJson(Map<String,dynamic>.from(entry.value));
+      }
+    }
+    return PosePreparation(ready:j['ready']==true,stage:j['stage'] as String? ?? 'Queued',
+      quality:j['quality'] as String? ?? 'none',error:j['error'] as String?,
+      landmarks:points,updatedAt:j['updatedAt'] as int?);
+  }
+}
+
 class Pose {
-  Pose(this.id, this.name, this.path, {this.used = false, this.maskPath});
+  Pose(this.id, this.name, this.path, {this.used = false, this.maskPath, PosePreparation? prep})
+    : prep=prep??PosePreparation();
   final String id, path;
   String name;
   bool used;
   String? maskPath;
-  Map<String, dynamic> json() => {'id':id,'name':name,'used':used,'masked':maskPath != null};
+  PosePreparation prep;
+  Map<String, dynamic> json() => {'id':id,'name':name,'used':used,'masked':maskPath != null,'prep':prep.json()};
 }
 class Draw {
   Draw({required this.winnerId, required this.wheelPath, required this.start,
@@ -101,7 +138,8 @@ class Deck extends ChangeNotifier {
       if (!await File(path).exists()) continue;
       final mask = '$root/$id-mask.png';
       poses.add(Pose(id,p['name'] as String? ?? 'Pose',path,used:p['used'] == true,
-        maskPath:p['masked'] == true && await File(mask).exists() ? mask : null));
+        maskPath:p['masked'] == true && await File(mask).exists() ? mask : null,
+        prep:PosePreparation.fromJson(p['prep'])));
     }
     if (j['lastDraw'] != null) lastDraw = Draw.fromJson(Map<String,dynamic>.from(j['lastDraw']));
     if (j['lastShot'] != null) {
@@ -152,7 +190,8 @@ class Deck extends ChangeNotifier {
     for(final pose in poses) {
       list.add({'name':pose.name,'used':pose.used,
         'image':'data:image/png;base64,${base64Encode(await File(pose.path).readAsBytes())}',
-        if(pose.maskPath != null) 'mask':'data:image/png;base64,${base64Encode(await File(pose.maskPath!).readAsBytes())}'});
+        if(pose.maskPath != null) 'mask':'data:image/png;base64,${base64Encode(await File(pose.maskPath!).readAsBytes())}',
+        'preparation':pose.prep.json()});
     }
     final json = jsonEncode({'format':'pose-roulette','version':1,'noRepeats':noRepeats,
       'round':round,'lastIndex':poses.indexWhere((p)=>p.id == lastId),'photos':list});
@@ -184,6 +223,13 @@ class Deck extends ChangeNotifier {
             final im = await decodePicture(mask.contentAsBytes(),maxSide:1280);
             try { await setMask(pose,await pngBytes(im)); } finally { im.dispose(); }
           }
+        }
+        if(e['preparation'] is Map){
+          final imported=PosePreparation.fromJson(e['preparation']);
+          pose.prep.landmarks=imported.landmarks;
+          pose.prep.ready=pose.maskPath!=null && imported.ready;
+          pose.prep.stage=pose.prep.ready?'Imported ready':'Queued';
+          pose.prep.quality=pose.prep.ready?imported.quality:'none';
         }
         if(empty && j['lastIndex'] == i) lastId = pose.id;
         added++;
