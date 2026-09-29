@@ -1,12 +1,22 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.5.2 · early-access web app**
+**Current release: v0.6.0 · early-access web app**
 
 New numbers start here; the earlier names remain visible so saved ZIPs and older messages still make sense. The new package carries forward v5.0’s app behavior and adds clearer release identity and a readable change history.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
 ## Unreleased
+
+## [v0.6.0] — 2026-09-29 — Strong sideways silhouettes can keep aligning
+
+**Availability:** Web package only. Native source is not feature-parity or installable yet.
+
+- Strong mask-only matches can remain a SHAPE? lock when head/feet direction is ambiguous instead of returning to WAIT.
+- The uncertainty is shown explicitly and does not become an anatomical score.
+- On the supplied reclining target/recreation manual-mask oracle, the current registration path keeps a 68% approximate shape lock; a standing negative remains rejected at 46%.
+
+**Still open:** production neural segmentation on those images, physical iPhone/Pixel validation, and APK/IPA delivery.
 
 ## [v0.5.2] — 2026-09-29 — Export the exact camera failure instead of describing it
 
