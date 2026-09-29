@@ -22,6 +22,7 @@ class PosePreprocessor {
   final Queue<Pose> _fastQueue = Queue<Pose>(), _qualityQueue = Queue<Pose>();
   final Set<String> _fastQueued = {}, _qualityQueued = {};
   bool _fastRunning=false,_qualityRunning=false,_disposed=false;
+  static const fastBudget=Duration(seconds:8), qualityBudget=Duration(seconds:20);
 
   int get fastPending => _fastQueue.length + (_fastRunning ? 1 : 0);
   int get qualityPending => _qualityQueue.length + (_qualityRunning ? 1 : 0);
@@ -136,10 +137,10 @@ class PosePreprocessor {
       final image=await pictureFile(pose.path,maxSide:2200);
       final w=image.width,h=image.height; image.dispose();
       Map<String,PosePoint> points={};
-      try { points=await _landmarks(_fastPose,pose.path,w,h); }
+      try { points=await _landmarks(_fastPose,pose.path,w,h).timeout(fastBudget); }
       catch(e){ problem='Pose: $e'; }
       try {
-        final mask=await _fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path));
+        final mask=await _fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path)).timeout(fastBudget);
         if(mask!=null){
           await deck.setMask(pose,await _maskPng(mask));
         } else {
@@ -149,16 +150,16 @@ class PosePreprocessor {
         problem=[problem,'Cutout: $e'].whereType<String>().join(' · ');
       }
       pose.prep.landmarks=points;
-      pose.prep.ready=true; // Never hold the wheel hostage. Whole-reference overlay is always usable.
-      pose.prep.quality=pose.maskPath==null?'original':'fast';
-      pose.prep.stage=pose.maskPath==null?'Ready · original overlay':'Ready · refining';
+      pose.prep.ready=pose.maskPath!=null;
+      pose.prep.quality=pose.maskPath==null?'none':'fast';
+      pose.prep.stage=pose.maskPath==null?'Guide unavailable · capture still works':'Ready · refining';
       pose.prep.error=problem;
       pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
       await deck.save();
     } catch(e) {
-      pose.prep.ready=true;
-      pose.prep.quality='original';
-      pose.prep.stage='Ready · preprocessing degraded';
+      pose.prep.ready=false;
+      pose.prep.quality='none';
+      pose.prep.stage='Guide unavailable · capture still works';
       pose.prep.error='$e';
       pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
       await deck.save();
@@ -174,14 +175,14 @@ class PosePreprocessor {
     final image=await pictureFile(pose.path,maxSide:2200);
     final w=image.width,h=image.height;image.dispose();
     try {
-      final accurate=await _landmarks(_qualityPose,pose.path,w,h);
+      final accurate=await _landmarks(_qualityPose,pose.path,w,h).timeout(qualityBudget);
       if(accurate.isNotEmpty) pose.prep.landmarks=accurate;
     } catch(e) {
       warning=[warning,'Accurate pose: $e'].whereType<String>().join(' · ');
     }
     try {
       final output='${deck.root}/${pose.id}-mask-quality.png';
-      final generated=await Native.matte(pose.path,output,quality:'quality');
+      final generated=await Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget);
       if(await File(generated).exists()){
         final stable='${deck.root}/${pose.id}-mask.png';
         await File(generated).copy(stable);
