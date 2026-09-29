@@ -1,12 +1,31 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.5.0 · previously v5.0 · early-access web app**
+**Current release: v0.5.1 · early-access web app**
 
 New numbers start here; the earlier names remain visible so saved ZIPs and older messages still make sense. The new package carries forward v5.0’s app behavior and adds clearer release identity and a readable change history.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
 ## Unreleased
+
+## [v0.5.1] — 2026-09-29 — Better diagnostics when something gets stuck
+
+**Availability:** Web package.
+
+This patch makes troubleshooting a bad camera or preparation session much easier without changing the pose-matching algorithms.
+
+### Improved
+
+- Camera diagnostics download as a JSON file as well as copying when clipboard access is available.
+- The report includes safe processing stages, tracking state, TPS availability, online/visibility state and camera settings, but excludes image bytes and camera device/group IDs.
+- Version stamps remain consistent without invalidating the deck or prepared-reference cache.
+
+### Still open / qualification
+
+- This patch does not claim a segmentation, grading, camera-quality or speed improvement.
+- APK/IPA and physical iPhone/Pixel acceptance remain open.
+- The optional TPS renderer can still require network access in the current web package.
+
 
 Not released yet — tracked separately, no delivery date promised.
 
