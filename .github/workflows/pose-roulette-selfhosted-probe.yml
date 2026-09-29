@@ -1,0 +1,19 @@
+name: Pose Roulette self-hosted probe
+on:
+  push:
+    branches: [pose-roulette/native]
+    paths: [.github/workflows/pose-roulette-selfhosted-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: [self-hosted, podman, wsl2, fedora44]
+    timeout-minutes: 3
+    steps:
+      - name: Probe assigned runner
+        run: |
+          echo "runner=$RUNNER_NAME os=$RUNNER_OS arch=$RUNNER_ARCH"
+          command -v python3 || true
+          command -v java || true
+          command -v flutter || true
+          command -v podman || true
