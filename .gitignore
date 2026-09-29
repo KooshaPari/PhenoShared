@@ -7,3 +7,5 @@ xcuserdata/
 *.p12
 
 bridge/target/
+
+.qualification/

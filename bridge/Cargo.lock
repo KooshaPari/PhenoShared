@@ -315,6 +315,7 @@ dependencies = [
  "hex",
  "hyper-util",
  "rand 0.8.8",
+ "rustix",
  "rustls-pemfile",
  "serde",
  "serde_json",

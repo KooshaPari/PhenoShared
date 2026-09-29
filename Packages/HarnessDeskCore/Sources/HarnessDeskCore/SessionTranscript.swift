@@ -65,12 +65,14 @@ public final class SessionTranscriptModel {
         defer { acquiring = false }
         do {
             entries = []
+            await channel.clearRequests(sessionID: session.sessionId)
             let result = try await channel.call("session/load", params: .object([
                 "sessionId": .string(session.sessionId), "cwd": .string(session.cwd),
                 "mcpServers": .array([]), "_meta": .object([controllerKey: .bool(true)])
             ]))
             controlled = result["_meta"]?[controllerKey] == .bool(true)
             status = controlled ? "Control acquired" : "View only - control not granted"
+            if controlled { for request in await channel.requests() { receive(request) } }
         } catch { self.error = error.localizedDescription; controlled = false }
     }
 
@@ -123,6 +125,7 @@ public final class SessionTranscriptModel {
         if let key = controllerKey, update["_meta"]?[key] == .bool(false) {
             controlled = false
             pending = []
+            Task { await channel.clearRequests(sessionID: session.sessionId) }
             status = "Control lost - view only"
         }
         switch kind {

@@ -35,7 +35,7 @@ public actor JSONRPCClient {
     private var reconnectAttempts = 0
     private var socket: URLSessionWebSocketTask?
     private var readTask: Task<Void, Never>?
-    private var nextID = 0
+    private var incomingRequests: [String: JSONRPCMessage] = [:]
     private var deadlines: [String: Task<Void, Never>] = [:]
     private var pending: [String: CheckedContinuation<JSONValue, Error>] = [:]
     private var listeners: [UUID: AsyncStream<JSONRPCMessage>.Continuation] = [:]
@@ -64,6 +64,7 @@ public actor JSONRPCClient {
         let id = UUID()
         let (stream, continuation) = AsyncStream.makeStream(of: JSONRPCMessage.self)
         listeners[id] = continuation
+        for request in incomingRequests.values { continuation.yield(request) }
         continuation.onTermination = { [weak self] _ in
             Task { await self?.removeListener(id) }
         }
@@ -72,8 +73,7 @@ public actor JSONRPCClient {
 
     public func call(_ method: String, params: JSONValue = .object([:]), timeout: Duration? = .seconds(30)) async throws -> JSONValue {
         guard let socket else { throw URLError(.notConnectedToInternet) }
-        nextID += 1
-        let id = String(nextID)
+        let id = UUID().uuidString
         let message = JSONRPCMessage(id: .string(id), method: method, params: params)
         let data = try JSONEncoder().encode(message)
         return try await withCheckedThrowingContinuation { continuation in
@@ -102,8 +102,22 @@ public actor JSONRPCClient {
 
     public func respond(to id: JSONValue, result: JSONValue) async throws {
         guard let socket else { throw URLError(.notConnectedToInternet) }
+        incomingRequests.removeValue(forKey: requestKey(id))
         let message = JSONRPCMessage(id: id, result: result)
         try await socket.send(.string(String(decoding: try JSONEncoder().encode(message), as: UTF8.self)))
+    }
+
+    public func requests() -> [JSONRPCMessage] { Array(incomingRequests.values) }
+
+    public func clearRequests(sessionID: String) {
+        incomingRequests = incomingRequests.filter {
+            let params = $0.value.params
+            return (params?["sessionId"]?.stringValue ?? params?["_meta"]?["io.phenotype/sessionId"]?.stringValue) != sessionID
+        }
+    }
+
+    private func requestKey(_ id: JSONValue) -> String {
+        (try? JSONEncoder().encode(id).base64EncodedString()) ?? "invalid"
     }
 
     public func close() {
@@ -121,6 +135,7 @@ public actor JSONRPCClient {
             continuation.finish()
         }
         listeners.removeAll()
+        incomingRequests.removeAll()
     }
 
     private func readMessages() async {
@@ -146,6 +161,9 @@ public actor JSONRPCClient {
                         continuation.resume(throwing: URLError(.cannotParseResponse))
                     }
                 } else {
+                    if message.method != nil, let id = message.id {
+                        incomingRequests[requestKey(id)] = message
+                    }
                     for continuation in listeners.values {
                         continuation.yield(message)
                     }

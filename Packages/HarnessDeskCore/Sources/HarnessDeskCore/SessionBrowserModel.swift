@@ -28,11 +28,13 @@ public final class SessionBrowserModel {
     public var pairingToken = ""
     public private(set) var hostName: String?
     public private(set) var adapters: [HarnessAdapter] = []
+    public private(set) var workspaces: [String] = []
     public private(set) var isConnecting = false
     public private(set) var isConnected = false
     public private(set) var errorMessage: String?
 
     private var control: JSONRPCClient?
+    private var fileCapabilities = Set<String>()
     private var agentCapabilities: [String: JSONValue] = [:]
     private var connectionIDs: [String: String] = [:]
     private var agentChannels: [String: JSONRPCClient] = [:]
@@ -81,6 +83,8 @@ public final class SessionBrowserModel {
             UserDefaults.standard.set(hostAddress, forKey: "HarnessDesk.lastHost")
             hostName = hello["hostName"]?.stringValue ?? hello["hostId"]?.stringValue ?? "Paired host"
             isConnected = true
+            fileCapabilities = Set((hello["capabilities"]?.objectValue ?? [:]).filter { $0.value == .string("1") }.map(\.key))
+            workspaces = fileCapabilities.isSuperset(of: ["filesList", "filesRead"]) ? (hello["workspaces"]?.arrayValue ?? []).compactMap(\.stringValue) : []
             guard let definitions = hello["adapters"]?.arrayValue else {
                 throw BridgeClientError.invalidResponse("Host response omitted the adapter list.")
             }
@@ -100,6 +104,7 @@ public final class SessionBrowserModel {
         let currentControl = control
         let currentChannels = Array(agentChannels.values)
         let currentIDs = Array(connectionIDs.values)
+        for adapter in connectionIDs.keys { UserDefaults.standard.removeObject(forKey: connectionStorageKey(adapter)) }
         connectionIDs.removeAll()
         control = nil
         agentChannels.removeAll()
@@ -114,6 +119,7 @@ public final class SessionBrowserModel {
         isConnected = false
         hostName = nil
         adapters = []
+        workspaces = []
         errorMessage = nil
     }
 
@@ -126,11 +132,19 @@ public final class SessionBrowserModel {
         }
 
         do {
-            let opened = try await control.call("acp/open", params: .object([
-                "connectionId": .string(UUID().uuidString),
-                "harnessId": .string(id),
-                "mode": .string("browse")
+            let storageKey = connectionStorageKey(id)
+            var connectionID = UserDefaults.standard.string(forKey: storageKey) ?? UUID().uuidString
+            var opened = try await control.call("acp/open", params: .object([
+                "connectionId": .string(connectionID), "harnessId": .string(id), "mode": .string("browse")
             ]))
+            if opened["ended"] == .bool(true) {
+                _ = try await control.call("acp/close", params: .object(["connectionId": .string(connectionID)]))
+                connectionID = UUID().uuidString
+                opened = try await control.call("acp/open", params: .object([
+                    "connectionId": .string(connectionID), "harnessId": .string(id), "mode": .string("browse")
+                ]))
+            }
+            UserDefaults.standard.set(connectionID, forKey: storageKey)
             if let connectionID = opened["connectionId"]?.stringValue { connectionIDs[id] = connectionID }
             guard let endpointText = opened["endpoint"]?.stringValue,
                   let endpoint = URL(string: endpointText, relativeTo: controlURL)?.absoluteURL else {
@@ -142,11 +156,14 @@ public final class SessionBrowserModel {
             }
             let channel = JSONRPCClient(url: endpoint, bearerToken: opened["connectionToken"]?.stringValue ?? pairingToken, replayable: opened["replay"] == .bool(true))
             try await channel.connect()
-            let initialized = try await channel.call("initialize", params: .object([
+            let initialized: JSONValue
+            if let hello = opened["agentHello"], hello.objectValue != nil { initialized = hello }
+            else { initialized = try await channel.call("initialize", params: .object([
                 "protocolVersion": .number(1),
                 "clientCapabilities": .object(["elicitation": .object(["form": .object([:])])]),
                 "clientInfo": .object(["name": .string("HarnessDesk"), "version": .string(HarnessDeskBuild.version)])
             ]))
+            }
             agentChannels[id] = channel
             agentCapabilities[id] = initialized["agentCapabilities"]
             let supportsList = initialized["agentCapabilities"]?["sessionCapabilities"]?["list"] != nil
@@ -186,6 +203,11 @@ public final class SessionBrowserModel {
         }
     }
 
+    public func files(in workspace: String) -> WorkspaceFilesModel? {
+        guard workspaces.contains(workspace), let control else { return nil }
+        return WorkspaceFilesModel(workspace: workspace, channel: control, capabilities: fileCapabilities)
+    }
+
     public func transcript(for session: HarnessSession) -> SessionTranscriptModel? {
         guard agentCapabilities[session.harnessId]?["loadSession"] == .bool(true),
               let channel = agentChannels[session.harnessId] else { return nil }
@@ -202,7 +224,12 @@ public final class SessionBrowserModel {
         return created
     }
 
+    private func connectionStorageKey(_ adapter: String) -> String {
+        "HarnessDesk.connection." + hostAddress + "." + adapter
+    }
+
     private func closeConnections() async {
+        for adapter in connectionIDs.keys { UserDefaults.standard.removeObject(forKey: connectionStorageKey(adapter)) }
         for id in connectionIDs.values {
             _ = try? await control?.call("acp/close", params: .object(["connectionId": .string(id)]), timeout: .seconds(2))
         }

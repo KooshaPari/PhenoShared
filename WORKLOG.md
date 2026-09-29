@@ -99,3 +99,25 @@
 - Remaining: logical connection recovery after app kill, persistent harness/device
   end-to-end interactions, Herdr PTY, local voice, file TOCTOU hardening and
   diff/preview/attachments, notifications, signing/install and acceptance coverage.
+
+### App restart and descriptor file scope checkpoint
+
+- Native reconnect persists logical connection IDs and reuses the host's cached
+  ACP initialization result, avoiding duplicate initialize/new runtime creation.
+  Client request IDs are UUIDs across launches; pending request cache preserves
+  exact incoming IDs until a response or lease loss. Authenticated wire retry
+  test passed; native six-test suite passed after these changes.
+- File paths now walk directory descriptors with NOFOLLOW, bounded regular-file
+  reads, atomic descriptor-relative writes and optimistic revision checks.
+  Native workspace browse/edit/text-preview/diff controls negotiate capabilities.
+  Diff runs Git with external drivers/text conversion/fsmonitor disabled, scoped
+  by fchdir to the authorized root descriptor.
+- Prior file traversal/symlink test passed after descriptor conversion. The new
+  concurrent replacement/revision test awaits execution: first compile found
+  rustix fchdir belongs to `process`, fixed in source and formatter passed.
+- Resource gate: at 08:17 PDT free disk dropped to3.9GiB from9.3GiB while unrelated
+  workloads ran. All this worker's builds had finished. No further builds or
+  archive extraction until headroom stabilizes; source work can continue.
+- Qualified KCode artifact ID11041499191 is downloading to ignored `.qualification`
+  (compressed66,718,871bytes, expected SHA256 recorded by KCode owner). Installed
+  launcher is untouched; artifact has not yet been executed or qualified here.

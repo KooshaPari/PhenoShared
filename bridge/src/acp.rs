@@ -175,7 +175,9 @@ async fn supervise(
                         if policy.agent_pending.insert(key,session).is_some() { break; }
                     }
                 } else if let Some(key) = id(&value) {
+                    let initializing = policy.pending.get(&key).is_some_and(|request| request["method"] == "initialize");
                     if !policy.response(&key,&mut value,&device,&app) { break; }
+                    if initializing && value.get("result").is_some() { runtime.set_hello(value["result"].clone()); }
                 } else { break; }
                 if runtime.append(value.to_string()).is_err() { break; }
             }

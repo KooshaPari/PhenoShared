@@ -88,6 +88,13 @@ async fn websocket_replay_and_open_retry_keep_one_process() {
         .unwrap();
     assert_eq!(replay.to_text().unwrap(), response.to_text().unwrap());
     assert_eq!(fs::read_to_string(marker).unwrap(), "start\n");
+    let reopened = rpc::handle(
+        &app,
+        &mut control,
+        json!({"jsonrpc":"2.0","id":"new-client","method":"acp/open","params":{"harnessId":"synthetic","mode":"browse","connectionId":id}}),
+    );
+    assert_eq!(reopened["result"]["agentHello"]["ok"], true);
+    assert_eq!(reopened["result"]["ended"], false);
     let restored = connections::load(&app.config).unwrap();
     assert_eq!(restored.len(), 1);
     assert!(

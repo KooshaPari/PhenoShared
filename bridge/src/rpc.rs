@@ -20,6 +20,13 @@ fn error(id: Value, code: i64, message: &str) -> Value {
     json!({"jsonrpc":"2.0","id":id,"error":{"code":code,"message":message}})
 }
 
+fn opened(id: &str, open: &Open) -> Value {
+    let runtime = open.runtime.lock().unwrap();
+    json!({"connectionId":id,"endpoint":format!("/acp/{id}"),"transportVersion":"1",
+        "replay":true,"agentHello":runtime.as_ref().and_then(|r| r.hello()),
+        "ended":runtime.as_ref().is_some_and(|r| r.ended())})
+}
+
 pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value {
     let id = req.get("id").cloned().unwrap_or(Value::Null);
     if req.get("jsonrpc").and_then(Value::as_str) != Some("2.0")
@@ -67,7 +74,7 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
         return json!({"jsonrpc":"2.0","id":id,"result":{
             "protocolVersion":"1","bridgeInstanceId":app.instance_id,
             "hostId":app.config.host_id,"hostName":app.config.host_name,
-            "adapters":adapters,"capabilities":{"filesList":"1","filesRead":"1","filesWrite":"1"},
+            "adapters":adapters,"capabilities":{"filesList":"1","filesRead":"1","filesWrite":"1","filesDiff":"1","filesPreview":"1"},
             "workspaces":device.workspaces
         }});
     }
@@ -114,11 +121,12 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                     if existing.owner != device.device_id
                         || existing.adapter.harness_id != harness
                         || existing.mode != mode
+                        || existing.adapter.executable != adapter.executable
+                        || existing.adapter.args != adapter.args
                     {
                         return error(id, -32004, "connection identity mismatch");
                     }
-                    return json!({"jsonrpc":"2.0","id":id,"result":{
-                        "connectionId":connection_id,"endpoint":format!("/acp/{}",connection_id),"transportVersion":"1","replay":true}});
+                    return json!({"jsonrpc":"2.0","id":id,"result":opened(&connection_id,existing)});
                 }
                 if opens.len() >= 32 {
                     return error(id, -32004, "connection capacity reached");
@@ -143,9 +151,7 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                     opens.remove(&connection_id);
                     return error(id, -32004, "connection persistence failed");
                 }
-                Ok(json!({"connectionId":connection_id,
-                    "endpoint":format!("/acp/{}",connection_id),
-                    "transportVersion":"1","replay":true}))
+                Ok(opened(&connection_id, opens.get(&connection_id).unwrap()))
             } else {
                 Err("adapter unavailable")
             }
@@ -171,7 +177,10 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
             }
         }
         "files/list" => crate::files::list(app, device, &params).map_err(|_| "file access denied"),
-        "files/read" => crate::files::read(app, device, &params).map_err(|_| "file access denied"),
+        "files/read" | "files/preview" => {
+            crate::files::read(app, device, &params).map_err(|_| "file access denied")
+        }
+        "files/diff" => crate::files::diff(app, device, &params).map_err(|_| "diff unavailable"),
         "files/write" => {
             crate::files::write(app, device, &params).map_err(|_| "file access denied")
         }

@@ -20,6 +20,8 @@ pub struct Runtime {
 
 #[derive(serde::Serialize, serde::Deserialize)]
 struct History {
+    #[serde(default)]
+    hello: Option<serde_json::Value>,
     frames: VecDeque<(u64, String)>,
     next: u64,
     ended: bool,
@@ -40,6 +42,7 @@ impl Runtime {
             storage: None,
             input,
             state: Mutex::new(History {
+                hello: None,
                 frames: VecDeque::new(),
                 next: 1,
                 ended: false,
@@ -80,6 +83,16 @@ impl Runtime {
                 .collect(),
             history.ended,
         ))
+    }
+
+    pub fn hello(&self) -> Option<serde_json::Value> {
+        self.state.lock().unwrap().hello.clone()
+    }
+    pub fn set_hello(&self, hello: serde_json::Value) {
+        self.state.lock().unwrap().hello = Some(hello);
+    }
+    pub fn ended(&self) -> bool {
+        self.state.lock().unwrap().ended
     }
 
     pub fn persistent(input: mpsc::Sender<String>, path: std::path::PathBuf) -> Arc<Self> {

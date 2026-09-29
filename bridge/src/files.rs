@@ -1,60 +1,18 @@
 use crate::{auth::Device, App};
+use rustix::{
+    fd::OwnedFd,
+    fs::{self as unix, AtFlags, FileType, Mode, OFlags, CWD},
+};
 use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
 use std::{
-    fs, io,
-    path::{Component, Path, PathBuf},
+    ffi::OsString,
+    fs,
+    io::{self, Read, Write},
+    path::{Component, Path},
 };
 
-fn resolve(
-    app: &App,
-    device: &Device,
-    workspace: &str,
-    relative: &str,
-    allow_missing: bool,
-) -> io::Result<PathBuf> {
-    if !device.workspaces.iter().any(|w| w == workspace) {
-        return Err(io::Error::new(
-            io::ErrorKind::PermissionDenied,
-            "workspace denied",
-        ));
-    }
-    let root = app
-        .config
-        .workspaces
-        .get(workspace)
-        .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "workspace unknown"))?
-        .canonicalize()?;
-    let mut target = root.clone();
-    for component in Path::new(relative).components() {
-        match component {
-            Component::Normal(part) => {
-                target.push(part);
-                match fs::symlink_metadata(&target) {
-                    Ok(m) if m.file_type().is_symlink() => {
-                        return Err(io::Error::new(
-                            io::ErrorKind::PermissionDenied,
-                            "symlink denied",
-                        ))
-                    }
-                    Ok(_) => {}
-                    Err(e) if e.kind() == io::ErrorKind::NotFound && allow_missing => {}
-                    Err(e) => return Err(e),
-                }
-            }
-            Component::CurDir => {}
-            _ => {
-                return Err(io::Error::new(
-                    io::ErrorKind::PermissionDenied,
-                    "invalid path",
-                ))
-            }
-        }
-    }
-    if !target.starts_with(root) {
-        return Err(io::Error::new(io::ErrorKind::PermissionDenied, "escape"));
-    }
-    Ok(target)
-}
+const LIMIT: u64 = 1024 * 1024;
 
 fn input<'a>(params: &'a Value, name: &str) -> io::Result<&'a str> {
     params
@@ -63,134 +21,226 @@ fn input<'a>(params: &'a Value, name: &str) -> io::Result<&'a str> {
         .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, format!("missing {name}")))
 }
 
-pub fn list(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
-    let workspace = input(params, "workspaceId")?;
-    let relative = input(params, "path")?;
-    let path = resolve(app, device, workspace, relative, false)?;
-    let mut entries = Vec::new();
-    for entry in fs::read_dir(path)?.take(501) {
-        let entry = entry?;
-        let kind = entry.file_type()?;
-        if kind.is_symlink() {
-            continue;
-        }
-        entries.push(json!({"name": entry.file_name().to_string_lossy(),
-            "kind": if kind.is_dir() { "directory" } else { "file" }}));
-    }
-    if entries.len() > 500 {
+fn parts(path: &str) -> io::Result<Vec<OsString>> {
+    Path::new(path)
+        .components()
+        .filter_map(|part| match part {
+            Component::CurDir => None,
+            Component::Normal(name) => Some(Ok(name.into())),
+            _ => Some(Err(io::Error::new(
+                io::ErrorKind::PermissionDenied,
+                "invalid relative path",
+            ))),
+        })
+        .collect()
+}
+
+fn directory(parent: impl std::os::fd::AsFd, name: &Path) -> io::Result<OwnedFd> {
+    Ok(unix::openat(
+        parent,
+        name,
+        OFlags::RDONLY | OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC,
+        Mode::empty(),
+    )?)
+}
+
+fn root(app: &App, device: &Device, workspace: &str) -> io::Result<OwnedFd> {
+    if !device.workspaces.iter().any(|id| id == workspace) {
         return Err(io::Error::new(
-            io::ErrorKind::InvalidData,
-            "directory too large",
+            io::ErrorKind::PermissionDenied,
+            "workspace denied",
         ));
     }
+    let path = app
+        .config
+        .workspaces
+        .get(workspace)
+        .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "workspace unknown"))?
+        .canonicalize()?;
+    let mut fd = directory(CWD, Path::new("/"))?;
+    for part in path.components() {
+        if let Component::Normal(name) = part {
+            fd = directory(&fd, Path::new(name))?;
+        }
+    }
+    Ok(fd)
+}
+
+fn parent(app: &App, device: &Device, params: &Value) -> io::Result<(OwnedFd, OsString)> {
+    let mut fd = root(app, device, input(params, "workspaceId")?)?;
+    let mut parts = parts(input(params, "path")?)?;
+    let name = parts
+        .pop()
+        .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "file path required"))?;
+    for part in parts {
+        fd = directory(&fd, Path::new(&part))?;
+    }
+    Ok((fd, name))
+}
+
+fn contents(parent: &OwnedFd, name: &OsString) -> io::Result<String> {
+    let fd = unix::openat(
+        parent,
+        Path::new(name),
+        OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::CLOEXEC | OFlags::NONBLOCK,
+        Mode::empty(),
+    )?;
+    let file = fs::File::from(fd);
+    if !file.metadata()?.is_file() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "regular files only",
+        ));
+    }
+    let mut data = String::new();
+    file.take(LIMIT + 1).read_to_string(&mut data)?;
+    if data.len() as u64 > LIMIT {
+        return Err(io::Error::new(io::ErrorKind::InvalidData, "file too large"));
+    }
+    Ok(data)
+}
+
+fn revision(text: &str) -> String {
+    hex::encode(Sha256::digest(text.as_bytes()))
+}
+
+pub fn list(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
+    let mut fd = root(app, device, input(params, "workspaceId")?)?;
+    for part in parts(input(params, "path")?)? {
+        fd = directory(&fd, Path::new(&part))?;
+    }
+    let mut entries = Vec::new();
+    for entry in unix::Dir::read_from(&fd)? {
+        let entry = entry?;
+        let name = entry.file_name().to_string_lossy();
+        if name == "." || name == ".." {
+            continue;
+        }
+        let stat = unix::statat(&fd, entry.file_name(), AtFlags::SYMLINK_NOFOLLOW)?;
+        let kind = FileType::from_raw_mode(stat.st_mode);
+        if kind != FileType::RegularFile && kind != FileType::Directory {
+            continue;
+        }
+        entries.push(
+            json!({"name":name,"kind":if kind == FileType::Directory {"directory"} else {"file"}}),
+        );
+        if entries.len() > 500 {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "directory too large",
+            ));
+        }
+    }
+    entries.sort_by_key(|row| row["name"].as_str().unwrap_or("").to_owned());
     Ok(json!({"entries":entries}))
 }
 
 pub fn read(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
-    let path = resolve(
-        app,
-        device,
-        input(params, "workspaceId")?,
-        input(params, "path")?,
-        false,
-    )?;
-    if fs::metadata(&path)?.len() > 1024 * 1024 {
-        return Err(io::Error::new(io::ErrorKind::InvalidData, "file too large"));
-    }
-    let content = fs::read_to_string(path)?;
-    Ok(json!({"content":content}))
+    let (parent, name) = parent(app, device, params)?;
+    let content = contents(&parent, &name)?;
+    Ok(json!({"revision":revision(&content),"content":content,"mimeType":"text/plain"}))
 }
 
 pub fn write(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
-    let path = resolve(
-        app,
-        device,
-        input(params, "workspaceId")?,
-        input(params, "path")?,
-        true,
-    )?;
+    let (parent, name) = parent(app, device, params)?;
     let content = input(params, "content")?;
-    if content.len() > 1024 * 1024 {
+    if content.len() as u64 > LIMIT {
         return Err(io::Error::new(
             io::ErrorKind::InvalidInput,
             "content too large",
         ));
     }
-    let parent = path
-        .parent()
-        .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "path"))?;
-    if !parent.is_dir() {
-        return Err(io::Error::new(io::ErrorKind::NotFound, "parent"));
+    let mode = match unix::statat(&parent, Path::new(&name), AtFlags::SYMLINK_NOFOLLOW) {
+        Ok(stat) if FileType::from_raw_mode(stat.st_mode) == FileType::RegularFile => {
+            Mode::from_bits_truncate(stat.st_mode & 0o777)
+        }
+        Ok(_) => {
+            return Err(io::Error::new(
+                io::ErrorKind::PermissionDenied,
+                "regular files only",
+            ))
+        }
+        Err(rustix::io::Errno::NOENT) => Mode::RUSR | Mode::WUSR,
+        Err(error) => return Err(error.into()),
+    };
+    if let Some(expected) = params.get("expectedRevision").and_then(Value::as_str) {
+        if revision(&contents(&parent, &name)?) != expected {
+            return Err(io::Error::new(
+                io::ErrorKind::AlreadyExists,
+                "file changed; reload before saving",
+            ));
+        }
     }
-    if path.is_dir() {
-        return Err(io::Error::new(io::ErrorKind::InvalidInput, "directory"));
-    }
-    let temp = parent.join(format!(".harnessdesk-{}.tmp", uuid::Uuid::new_v4()));
-    use std::io::Write;
-    let mut file = crate::auth::private_file(&temp)?;
+    let temp = format!(".harnessdesk-{}.tmp", uuid::Uuid::new_v4());
+    let fd = unix::openat(
+        &parent,
+        temp.as_str(),
+        OFlags::WRONLY | OFlags::CREATE | OFlags::EXCL | OFlags::NOFOLLOW | OFlags::CLOEXEC,
+        mode,
+    )?;
+    let mut file = fs::File::from(fd);
     let result = (|| {
         file.write_all(content.as_bytes())?;
         file.sync_all()?;
-        fs::rename(&temp, &path)
+        unix::renameat(&parent, temp.as_str(), &parent, Path::new(&name))?;
+        Ok::<(), io::Error>(())
     })();
     if result.is_err() {
-        let _ = fs::remove_file(temp);
+        let _ = unix::unlinkat(&parent, temp.as_str(), AtFlags::empty());
     }
     result?;
-    Ok(json!({"written":content.len()}))
+    Ok(json!({"written":content.len(),"revision":revision(content)}))
+}
+
+pub fn diff(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
+    let (parent, name) = parent(app, device, params)?;
+    contents(&parent, &name)?;
+    let root = root(app, device, input(params, "workspaceId")?)?;
+    let mut command = std::process::Command::new("git");
+    command
+        .args([
+            "--no-pager",
+            "-c",
+            "core.fsmonitor=false",
+            "diff",
+            "--no-ext-diff",
+            "--no-textconv",
+            "--no-color",
+            "HEAD",
+            "--",
+            input(params, "path")?,
+        ])
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .env("GIT_CONFIG_GLOBAL", "/dev/null")
+        .env("GIT_OPTIONAL_LOCKS", "0")
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::null());
+    use std::os::unix::process::CommandExt;
+    // fchdir is async-signal-safe; the owned descriptor fixes the authorized root.
+    unsafe {
+        command.pre_exec(move || rustix::process::fchdir(&root).map_err(io::Error::from));
+    }
+    let mut child = command.spawn()?;
+    let mut bytes = Vec::new();
+    child
+        .stdout
+        .take()
+        .unwrap()
+        .take(LIMIT + 1)
+        .read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > LIMIT {
+        let _ = child.kill();
+        let _ = child.wait();
+        return Err(io::Error::new(io::ErrorKind::InvalidData, "diff too large"));
+    }
+    if !child.wait()?.success() {
+        return Err(io::Error::other("diff unavailable"));
+    }
+    let content = String::from_utf8(bytes).map_err(io::Error::other)?;
+    Ok(json!({"content":content,"base":"HEAD","trackedOnly":true}))
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::{auth::Registry, config::Config};
-    use std::{collections::HashMap, sync::Mutex};
-    #[test]
-    fn scope_and_escapes() {
-        let d = tempfile::tempdir().unwrap();
-        let root = d.path().join("root");
-        fs::create_dir(&root).unwrap();
-        let registry = Registry::open(&d.path().join("devices")).unwrap();
-        let token = registry.pair("device", vec!["allowed".into()]).unwrap();
-        let device = registry.authenticate(&token).unwrap();
-        let app = App {
-            config: Config {
-                host_id: "h".into(),
-                host_name: "h".into(),
-                socket: d.path().join("s"),
-                listen: "127.0.0.1:0".into(),
-                tls: None,
-                adapters: vec![],
-                workspaces: HashMap::from([("allowed".into(), root.clone())]),
-            },
-            registry,
-            opens: Mutex::new(HashMap::new()),
-            instance_id: "test".into(),
-        };
-        let p = json!({"workspaceId":"allowed","path":"a.txt","content":"hello"});
-        write(&app, &device, &p).unwrap();
-        assert_eq!(read(&app, &device, &p).unwrap()["content"], "hello");
-        assert!(read(
-            &app,
-            &device,
-            &json!({"workspaceId":"allowed","path":"../outside"})
-        )
-        .is_err());
-        #[cfg(unix)]
-        {
-            std::os::unix::fs::symlink(d.path(), root.join("link")).unwrap();
-            assert!(read(
-                &app,
-                &device,
-                &json!({"workspaceId":"allowed","path":"link/outside"})
-            )
-            .is_err());
-        }
-        assert!(read(
-            &app,
-            &device,
-            &json!({"workspaceId":"other","path":"a.txt"})
-        )
-        .is_err());
-    }
-}
+#[path = "files_tests.rs"]
+mod tests;

@@ -12,6 +12,9 @@ public struct SessionBrowserView: View {
         } detail: {
             sessionList
         }
+        .task {
+            if !model.hostAddress.isEmpty && !model.pairingToken.isEmpty { await model.connect() }
+        }
     }
 
     private var connectionSidebar: some View {
@@ -47,6 +50,15 @@ public struct SessionBrowserView: View {
                 }
             }
 
+            if model.isConnected && !model.workspaces.isEmpty {
+                Section("Workspace files") {
+                    ForEach(model.workspaces, id: \.self) { workspace in
+                        if let files = model.files(in: workspace) {
+                            NavigationLink(workspace) { WorkspaceFilesView(model: files) }
+                        }
+                    }
+                }
+            }
             if !model.adapters.isEmpty {
                 Section("Harnesses") {
                     ForEach(model.adapters) { adapter in
