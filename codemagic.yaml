@@ -1,0 +1,50 @@
+workflows:
+  pose-roulette-android-debug:
+    name: Pose Roulette Android APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      flutter: 3.35.7
+      java: 17
+    scripts:
+      - name: Generate isolated Flutter project
+        script: python3 apps/pose-roulette/ci/prepare.py "$CM_BUILD_DIR/.cm/pose-roulette"
+      - name: Resolve and test
+        script: |
+          cd "$CM_BUILD_DIR/.cm/pose-roulette"
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Build installable APK
+        script: |
+          cd "$CM_BUILD_DIR/.cm/pose-roulette"
+          flutter build apk --debug --target-platform android-arm64
+          cp build/app/outputs/flutter-apk/app-debug.apk "$CM_BUILD_DIR/PoseRoulette-Pixel9ProXL-debug.apk"
+    artifacts:
+      - PoseRoulette-Pixel9ProXL-debug.apk
+
+  pose-roulette-ios-unsigned:
+    name: Pose Roulette iOS compile check
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: 3.35.7
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Generate isolated Flutter project
+        script: python3 apps/pose-roulette/ci/prepare.py "$CM_BUILD_DIR/.cm/pose-roulette"
+      - name: Resolve and test
+        script: |
+          cd "$CM_BUILD_DIR/.cm/pose-roulette"
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Compile unsigned iOS app
+        script: |
+          cd "$CM_BUILD_DIR/.cm/pose-roulette"
+          flutter build ios --release --no-codesign
+          ditto -c -k --keepParent build/ios/iphoneos/Runner.app "$CM_BUILD_DIR/PoseRoulette-iOS-UNSIGNED.app.zip"
+    artifacts:
+      - PoseRoulette-iOS-UNSIGNED.app.zip
+      - /tmp/xcodebuild_logs/*.log
