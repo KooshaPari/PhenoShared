@@ -16,12 +16,15 @@ fn scope_and_escapes() {
             socket: d.path().join("s"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            herdr: None,
+            terminals: vec![],
             adapters: vec![],
             workspaces: HashMap::from([("allowed".into(), root.clone())]),
         },
         registry,
         opens: Mutex::new(HashMap::new()),
         instance_id: "test".into(),
+        terminals: Mutex::new(HashMap::new()),
     };
     let p = json!({"workspaceId":"allowed","path":"a.txt","content":"hello"});
     write(&app, &device, &p).unwrap();
@@ -69,12 +72,15 @@ fn replacement_races_do_not_follow_symlinks_and_revisions_fail_closed() {
             socket: d.path().join("s"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            herdr: None,
+            terminals: vec![],
             adapters: vec![],
             workspaces: HashMap::from([("allowed".into(), root.clone())]),
         },
         registry,
         opens: Mutex::new(HashMap::new()),
         instance_id: "test".into(),
+        terminals: Mutex::new(HashMap::new()),
     };
     let swap_root = root.clone();
     let swap = std::thread::spawn(move || {

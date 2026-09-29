@@ -121,3 +121,24 @@
 - Qualified KCode artifact ID11041499191 is downloading to ignored `.qualification`
   (compressed66,718,871bytes, expected SHA256 recorded by KCode owner). Installed
   launcher is untouched; artifact has not yet been executed or qualified here.
+
+### Source-only PTY and voice checkpoint under storage pressure
+
+- Installed Herdr0.9.1 has `agent attach TARGET [--takeover]`, a direct pane
+  terminal route. Added host-owned portable-PTY source wrapping that CLI, exact
+  native-session/pane/workspace validation before attach, explicit input mode,
+  bounded output replay, resize/input, and detached lifetime limits. SwiftTerm
+  native surfaces and terminal controls are wired. This is not compiled or
+  runtime-qualified yet; the installed Herdr source is not copied or forked.
+- Added on-device SpeechAnalyzer source for macOS/iOS26, explicit microphone
+  access only on Record, explicit speech-asset download, editable draft and a
+  separate Insert action. No audio capture or model download was performed.
+  New voice/terminal Swift source parses; type/build/runtime checks are pending.
+- Both native targets' usage descriptions were regenerated with XcodeGen.
+- KCode artifact11041499191 archive verified SHA256
+  `93ef176cc82d33a37c38ef86c6a0d7dd8ca3e8c45e964ec613cf13284f525783`;
+  extracted binary would be276,614,976bytes. Extraction remains deferred.
+- Storage fell to706MiB free at08:31PDT despite this worker having no active
+  builds. Reclaimed only this task's433MiB Rust incremental cache after checking
+  no Cargo process used bridge/Cargo.toml. Built binaries/apps, logs, source,
+  recovered managed worktree and all unrelated state are retained. No new builds.

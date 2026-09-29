@@ -152,12 +152,15 @@ mod tests {
                 socket: dir.path().join("s"),
                 listen: "127.0.0.1:0".into(),
                 tls: None,
+                herdr: None,
+                terminals: vec![],
                 adapters: vec![],
                 workspaces: HashMap::from([("root".into(), dir.path().into())]),
             },
             registry,
             opens: Mutex::new(HashMap::new()),
             instance_id: "i".into(),
+            terminals: Mutex::new(HashMap::new()),
         };
         let open = Open {
             owner: "device".into(),

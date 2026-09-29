@@ -86,6 +86,8 @@ public final class SessionTranscriptModel {
                 "sessionId": .string(session.sessionId),
                 "prompt": .array([.object(["type": .string("text"), "text": .string(text)])])
             ]), timeout: nil)
+            pending = []
+            await channel.clearRequests(sessionID: session.sessionId)
             status = result["stopReason"]?.stringValue ?? "Turn finished"
             if draft == text { draft = "" }
         } catch { self.error = "Prompt outcome is uncertain: \(error.localizedDescription)" }
@@ -99,7 +101,12 @@ public final class SessionTranscriptModel {
         } catch { self.error = error.localizedDescription }
     }
 
+    public func dismissRequest(_ request: PendingInteraction) {
+        pending.removeAll { $0.id == request.id }
+    }
+
     public func respond(_ request: PendingInteraction, result: JSONValue) async {
+        guard request.expiresAt.map({ $0 > Date() }) ?? true else { dismissRequest(request); return }
         guard controlled, pending.contains(where: { $0.id == request.id }) else { return }
         pending.removeAll { $0.id == request.id }
         do {
@@ -152,7 +159,7 @@ public struct SessionTranscriptView: View {
             Text(model.status).foregroundStyle(.secondary)
             if let error = model.error { Text(error).foregroundStyle(.red) }
             if let request = model.pending.first {
-                InteractionView(request: request) { result in
+                InteractionView(request: request, dismiss: { model.dismissRequest(request) }) { result in
                     Task { await model.respond(request, result: result) }
                 }
             }
@@ -167,10 +174,14 @@ public struct SessionTranscriptView: View {
                 }
             }
             if model.controlled {
+                if #available(macOS 26.0, iOS 26.0, *) {
+                    VoiceDraftView { text in model.draft += (model.draft.isEmpty ? "" : "\n") + text }
+                }
                 TextEditor(text: $model.draft).frame(minHeight: 80, maxHeight: 150)
                     .accessibilityLabel("Prompt draft")
                 HStack {
                     Button("Send") { Task { await model.send() } }
+                        .keyboardShortcut(.return, modifiers: .command)
                         .disabled(model.sending || model.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     if model.sending { Button("Cancel turn") { Task { await model.cancel() } } }
                 }

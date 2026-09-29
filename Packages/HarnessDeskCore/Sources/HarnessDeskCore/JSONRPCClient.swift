@@ -151,6 +151,7 @@ public actor JSONRPCClient {
                 }
                 let message = try JSONDecoder().decode(JSONRPCMessage.self, from: data)
                 receivedFrames += 1
+                reconnectAttempts = 0
                 if message.method == nil, let id = message.id, let key = id.stringValue, let continuation = pending.removeValue(forKey: key) {
                     deadlines.removeValue(forKey: key)?.cancel()
                     if let failure = message.error {
@@ -171,6 +172,7 @@ public actor JSONRPCClient {
             }
         } catch {
             if replayable, socket.closeCode.rawValue != 4009, !Task.isCancelled, reconnectAttempts < 3 {
+                socket.cancel(with: .goingAway, reason: nil)
                 reconnectAttempts += 1
                 do {
                     try await Task.sleep(for: .seconds(reconnectAttempts))

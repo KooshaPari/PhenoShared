@@ -29,11 +29,14 @@ public final class SessionBrowserModel {
     public private(set) var hostName: String?
     public private(set) var adapters: [HarnessAdapter] = []
     public private(set) var workspaces: [String] = []
+    public private(set) var terminals: [RemoteTerminal] = []
     public private(set) var isConnecting = false
     public private(set) var isConnected = false
     public private(set) var errorMessage: String?
 
     private var control: JSONRPCClient?
+    private var connectedURL: URL?
+    private var connectedToken = ""
     private var fileCapabilities = Set<String>()
     private var agentCapabilities: [String: JSONValue] = [:]
     private var connectionIDs: [String: String] = [:]
@@ -70,6 +73,8 @@ public final class SessionBrowserModel {
             let client = JSONRPCClient(url: controlURL, bearerToken: pairingToken)
             try await client.connect()
             control = client
+            connectedURL = controlURL
+            connectedToken = pairingToken
             let hello = try await client.call("bridge/initialize", params: .object([
                 "protocolVersions": .array([.string("1")]),
                 "client": .object(["name": .string("HarnessDesk"), "version": .string(HarnessDeskBuild.version)]),
@@ -85,6 +90,11 @@ public final class SessionBrowserModel {
             isConnected = true
             fileCapabilities = Set((hello["capabilities"]?.objectValue ?? [:]).filter { $0.value == .string("1") }.map(\.key))
             workspaces = fileCapabilities.isSuperset(of: ["filesList", "filesRead"]) ? (hello["workspaces"]?.arrayValue ?? []).compactMap(\.stringValue) : []
+            terminals = (hello["terminals"]?.arrayValue ?? []).compactMap {
+                guard let id = $0["terminalId"]?.stringValue, let session = $0["sessionId"]?.stringValue,
+                      let pane = $0["paneId"]?.stringValue, let herdr = $0["herdrSession"]?.stringValue else { return nil }
+                return RemoteTerminal(id: id, sessionID: session, paneID: pane, herdrSession: herdr)
+            }
             guard let definitions = hello["adapters"]?.arrayValue else {
                 throw BridgeClientError.invalidResponse("Host response omitted the adapter list.")
             }
@@ -120,6 +130,7 @@ public final class SessionBrowserModel {
         hostName = nil
         adapters = []
         workspaces = []
+        terminals = []
         errorMessage = nil
     }
 
@@ -201,6 +212,11 @@ public final class SessionBrowserModel {
         } catch {
             return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: false, sessions: [], issue: error.localizedDescription)
         }
+    }
+
+    public func terminal(_ terminal: RemoteTerminal) -> RemoteTerminalModel? {
+        guard let control, let connectedURL else { return nil }
+        return RemoteTerminalModel(terminal: terminal, control: control, origin: connectedURL, token: connectedToken)
     }
 
     public func files(in workspace: String) -> WorkspaceFilesModel? {

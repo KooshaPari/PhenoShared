@@ -22,6 +22,19 @@ public struct PendingInteraction: Identifiable {
         self.params = params
     }
 
+    public var expiresAt: Date? {
+        let value = params["expiresAt"] ?? params["_meta"]?["io.phenotype/expiresAt"]
+        if let text = value?.stringValue {
+            let formatter = ISO8601DateFormatter()
+            formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            return formatter.date(from: text) ?? ISO8601DateFormatter().date(from: text)
+        }
+        if case .number(let epoch) = value {
+            return Date(timeIntervalSince1970: epoch > 100_000_000_000 ? epoch / 1000 : epoch)
+        }
+        return nil
+    }
+
     public var title: String {
         params["message"]?.stringValue ?? params["toolCall"]?["title"]?.stringValue ?? "Agent request"
     }

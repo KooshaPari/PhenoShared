@@ -21,12 +21,15 @@ async fn subprocesses_isolate_same_ids_and_survive_detach() {
             socket: dir.path().join("socket"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            herdr: None,
+            terminals: vec![],
             adapters: vec![],
             workspaces: HashMap::new(),
         },
         registry,
         opens: Mutex::new(HashMap::new()),
         instance_id: "test".into(),
+        terminals: Mutex::new(HashMap::new()),
     });
     let mut runtimes = vec![];
     let mut tasks = vec![];

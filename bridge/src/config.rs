@@ -23,6 +23,18 @@ pub struct Tls {
 
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct TerminalBinding {
+    pub terminal_id: String,
+    pub harness_id: String,
+    pub session_id: String,
+    pub workspace_id: String,
+    pub herdr_session: String,
+    pub pane_id: String,
+    pub agent_name: String,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Config {
     pub host_id: String,
     pub host_name: String,
@@ -30,6 +42,10 @@ pub struct Config {
     pub listen: String,
     #[serde(default)]
     pub tls: Option<Tls>,
+    #[serde(default)]
+    pub herdr: Option<PathBuf>,
+    #[serde(default)]
+    pub terminals: Vec<TerminalBinding>,
     pub adapters: Vec<Adapter>,
     pub workspaces: HashMap<String, PathBuf>,
 }
@@ -48,6 +64,20 @@ impl Config {
                 io::ErrorKind::InvalidInput,
                 "invalid host or adapter",
             ));
+        }
+        if let Some(herdr) = &config.herdr {
+            if !herdr.is_absolute() || !herdr.is_file() {
+                return Err(io::Error::other("invalid Herdr executable"));
+            }
+        }
+        if config.terminals.iter().any(|t| {
+            t.terminal_id.is_empty()
+                || t.pane_id.is_empty()
+                || t.herdr_session.is_empty()
+                || t.agent_name.is_empty()
+                || !config.workspaces.contains_key(&t.workspace_id)
+        }) {
+            return Err(io::Error::other("invalid terminal binding"));
         }
         for root in config.workspaces.values() {
             if !root.is_absolute() || !root.is_dir() {

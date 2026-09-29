@@ -50,6 +50,15 @@ public struct SessionBrowserView: View {
                 }
             }
 
+            if model.isConnected && !model.terminals.isEmpty {
+                Section("Herdr terminals") {
+                    ForEach(model.terminals) { terminal in
+                        if let detail = model.terminal(terminal) {
+                            NavigationLink(terminal.id) { RemoteTerminalView(model: detail) }
+                        }
+                    }
+                }
+            }
             if model.isConnected && !model.workspaces.isEmpty {
                 Section("Workspace files") {
                     ForEach(model.workspaces, id: \.self) { workspace in

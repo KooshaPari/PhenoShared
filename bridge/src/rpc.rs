@@ -71,11 +71,18 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                 })
             })
             .collect();
+        let mut capabilities = json!({"filesList":"1","filesRead":"1","filesWrite":"1","filesDiff":"1","filesPreview":"1"});
+        if app.config.herdr.is_some() && !app.config.terminals.is_empty() {
+            for key in ["terminalAttach", "terminalInput", "terminalResize"] {
+                capabilities[key] = json!("1");
+            }
+        }
         return json!({"jsonrpc":"2.0","id":id,"result":{
             "protocolVersion":"1","bridgeInstanceId":app.instance_id,
             "hostId":app.config.host_id,"hostName":app.config.host_name,
-            "adapters":adapters,"capabilities":{"filesList":"1","filesRead":"1","filesWrite":"1","filesDiff":"1","filesPreview":"1"},
-            "workspaces":device.workspaces
+            "adapters":adapters,"capabilities":capabilities,
+            "workspaces":device.workspaces,
+            "terminals":if app.config.herdr.is_some(){app.config.terminals.iter().filter(|t|device.workspaces.contains(&t.workspace_id)).collect::<Vec<_>>()}else{vec![]}
         }});
     }
     if !connection.initialized {
@@ -175,6 +182,10 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
             } else {
                 Err("connection unknown")
             }
+        }
+        "terminal/attach" | "terminal/input" | "terminal/resize" | "terminal/detach" => {
+            crate::terminal::handle(app, device, method, &params)
+                .map_err(|_| "terminal operation denied or unavailable")
         }
         "files/list" => crate::files::list(app, device, &params).map_err(|_| "file access denied"),
         "files/read" | "files/preview" => {

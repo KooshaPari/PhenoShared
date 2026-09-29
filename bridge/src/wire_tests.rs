@@ -25,12 +25,15 @@ async fn websocket_replay_and_open_retry_keep_one_process() {
             socket: temp.path().join("s"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            herdr: None,
+            terminals: vec![],
             adapters: vec![adapter],
             workspaces: HashMap::new(),
         },
         registry,
         opens: Mutex::new(HashMap::new()),
         instance_id: "test".into(),
+        terminals: Mutex::new(HashMap::new()),
     });
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();

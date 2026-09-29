@@ -2,6 +2,7 @@ import SwiftUI
 
 public struct InteractionView: View {
     public let request: PendingInteraction
+    public let dismiss: () -> Void
     public let respond: (JSONValue) -> Void
     @State private var text: [String: String] = [:]
     @State private var flags: [String: Bool] = [:]
@@ -9,6 +10,14 @@ public struct InteractionView: View {
     @State private var error: String?
 
     public var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { timeline in
+            if let expires = request.expiresAt, expires <= timeline.date {
+                GroupBox("Request expired") { Button("Dismiss") { dismiss() } }
+            } else { content }
+        }
+    }
+
+    private var content: some View {
         GroupBox(request.title) {
             VStack(alignment: .leading, spacing: 12) {
                 if request.method == "session/request_permission" {

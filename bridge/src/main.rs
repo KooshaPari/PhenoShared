@@ -4,8 +4,10 @@ mod auth;
 mod config;
 mod connections;
 mod files;
+mod pty;
 mod rpc;
 mod runtime;
+mod terminal;
 mod transport;
 
 use acp::Open;
@@ -32,6 +34,7 @@ use tokio::{
 };
 
 pub struct App {
+    terminals: Mutex<HashMap<String, terminal::Open>>,
     config: Config,
     registry: Registry,
     opens: Mutex<HashMap<String, Open>>,
@@ -51,6 +54,7 @@ fn app(config_path: &Path) -> io::Result<Arc<App>> {
         registry,
         opens: Mutex::new(opens),
         instance_id: uuid::Uuid::new_v4().to_string(),
+        terminals: Mutex::new(HashMap::new()),
     }))
 }
 
@@ -124,6 +128,37 @@ async fn acp_upgrade(
         .into_response()
 }
 
+async fn terminal_upgrade(
+    State(app): State<Arc<App>>,
+    RoutePath(id): RoutePath<String>,
+    Query(query): Query<HashMap<String, String>>,
+    headers: HeaderMap,
+    ws: WebSocketUpgrade,
+) -> impl IntoResponse {
+    let Some(device) = bearer(&headers, &app) else {
+        return StatusCode::UNAUTHORIZED.into_response();
+    };
+    let open = app
+        .terminals
+        .lock()
+        .unwrap()
+        .get(&id)
+        .filter(|o| o.owner == device.device_id)
+        .cloned();
+    let Some(open) = open else {
+        return StatusCode::NOT_FOUND.into_response();
+    };
+    ws.max_message_size(65536)
+        .on_upgrade(move |socket| {
+            terminal::stream(
+                socket,
+                open.pty,
+                query.get("after").and_then(|v| v.parse().ok()).unwrap_or(0),
+            )
+        })
+        .into_response()
+}
+
 async fn unix_connection(stream: tokio::net::UnixStream, app: Arc<App>) -> io::Result<()> {
     let (reader, mut writer) = stream.into_split();
     let mut lines = BufReader::new(reader).lines();
@@ -156,9 +191,30 @@ async fn serve(app: Arc<App>) -> io::Result<()> {
         use std::os::unix::fs::PermissionsExt;
         fs::set_permissions(&app.config.socket, fs::Permissions::from_mode(0o600))?;
     }
+    let cleanup = app.clone();
+    tokio::spawn(async move {
+        let mut timer = tokio::time::interval(std::time::Duration::from_secs(1));
+        loop {
+            timer.tick().await;
+            cleanup.terminals.lock().unwrap().retain(|_, open| {
+                if open.pty.expired()
+                    || cleanup
+                        .registry
+                        .authenticate_token_hash(&open.token_hash)
+                        .is_none()
+                {
+                    open.pty.stop();
+                    false
+                } else {
+                    true
+                }
+            });
+        }
+    });
     let router = Router::new()
         .route("/control/v1", get(rpc_upgrade))
         .route("/acp/{id}", get(acp_upgrade))
+        .route("/terminal/{id}", get(terminal_upgrade))
         .with_state(app.clone());
     let tls = app
         .config

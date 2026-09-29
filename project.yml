@@ -24,6 +24,8 @@ targets:
         PRODUCT_NAME: HarnessDesk
         SWIFT_VERSION: "5.0"
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Record audio for an editable on-device voice draft.
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: Transcribe speech locally into an editable draft.
         INFOPLIST_KEY_CFBundleDisplayName: HarnessDesk
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -44,6 +46,8 @@ targets:
         PRODUCT_NAME: HarnessDesk
         SWIFT_VERSION: "5.0"
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Record audio for an editable on-device voice draft.
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: Transcribe speech locally into an editable draft.
         INFOPLIST_KEY_CFBundleDisplayName: HarnessDesk
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
         MARKETING_VERSION: 0.1.0
