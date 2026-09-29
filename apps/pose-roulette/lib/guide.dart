@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'domain.dart';
+import 'pose_fit.dart';
 
 Matrix4 guideTransform(Size size, ui.Image image, double x, double y, double scale, double angle, bool mirror, {double adaptiveX=1}) {
   final fit=min(size.width/image.width,size.height/image.height)*scale;
