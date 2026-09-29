@@ -17,13 +17,9 @@ public struct SessionBrowserView: View {
     private var connectionSidebar: some View {
         Form {
             Section("Host connection") {
-                TextField("WebSocket URL", text: $model.hostAddress)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .keyboardType(.URL)
-                SecureField("Pairing token", text: $model.pairingToken)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
+                hostAddressField
+                pairingTokenField
+                LabeledContent("Device ID", value: model.deviceId).textSelection(.enabled)
                 Button {
                     Task { await model.connect() }
                 } label: {
@@ -61,6 +57,31 @@ public struct SessionBrowserView: View {
         .navigationTitle("HarnessDesk")
     }
 
+    @ViewBuilder
+    private var hostAddressField: some View {
+        #if os(iOS)
+        TextField("WebSocket URL", text: $model.hostAddress)
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .keyboardType(.URL)
+        #else
+        TextField("WebSocket URL", text: $model.hostAddress)
+            .autocorrectionDisabled()
+        #endif
+    }
+
+    @ViewBuilder
+    private var pairingTokenField: some View {
+        #if os(iOS)
+        SecureField("Pairing token", text: $model.pairingToken)
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+        #else
+        SecureField("Pairing token", text: $model.pairingToken)
+            .autocorrectionDisabled()
+        #endif
+    }
+
     private var sessionList: some View {
         Group {
             if !model.isConnected {
@@ -85,7 +106,13 @@ public struct SessionBrowserView: View {
                                     .foregroundStyle(.secondary)
                             }
                             ForEach(adapter.sessions) { session in
-                                SessionRow(session: session)
+                                if let transcript = model.transcript(for: session) {
+                                    NavigationLink {
+                                        SessionTranscriptView(model: transcript)
+                                    } label: { SessionRow(session: session) }
+                                } else {
+                                    SessionRow(session: session)
+                                }
                             }
                         }
                     }

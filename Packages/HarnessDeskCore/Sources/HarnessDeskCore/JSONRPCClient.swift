@@ -33,6 +33,7 @@ public actor JSONRPCClient {
     private var socket: URLSessionWebSocketTask?
     private var readTask: Task<Void, Never>?
     private var nextID = 0
+    private var deadlines: [String: Task<Void, Never>] = [:]
     private var pending: [String: CheckedContinuation<JSONValue, Error>] = [:]
     private var listeners: [UUID: AsyncStream<JSONRPCMessage>.Continuation] = [:]
 
@@ -73,9 +74,13 @@ public actor JSONRPCClient {
         let data = try JSONEncoder().encode(message)
         return try await withCheckedThrowingContinuation { continuation in
             pending[id] = continuation
+            deadlines[id] = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(30)) } catch { return }
+                await self?.failRequest(id, error: URLError(.timedOut))
+            }
             Task { [weak self] in
                 do {
-                    try await socket.send(.data(data))
+                    try await socket.send(.string(String(decoding: data, as: UTF8.self)))
                 } catch {
                     await self?.failRequest(id, error: error)
                 }
@@ -86,7 +91,7 @@ public actor JSONRPCClient {
     public func notify(_ method: String, params: JSONValue = .object([:])) async throws {
         guard let socket else { throw URLError(.notConnectedToInternet) }
         let message = JSONRPCMessage(method: method, params: params)
-        try await socket.send(.data(JSONEncoder().encode(message)))
+        try await socket.send(.string(String(decoding: try JSONEncoder().encode(message), as: UTF8.self)))
     }
 
     public func close() {
@@ -98,6 +103,8 @@ public actor JSONRPCClient {
             continuation.resume(throwing: URLError(.cancelled))
         }
         pending.removeAll()
+        for task in deadlines.values { task.cancel() }
+        deadlines.removeAll()
         for continuation in listeners.values {
             continuation.finish()
         }
@@ -116,7 +123,8 @@ public actor JSONRPCClient {
                 @unknown default: continue
                 }
                 let message = try JSONDecoder().decode(JSONRPCMessage.self, from: data)
-                if let id = message.id, let key = id.stringValue, let continuation = pending.removeValue(forKey: key) {
+                if message.method == nil, let id = message.id, let key = id.stringValue, let continuation = pending.removeValue(forKey: key) {
+                    deadlines.removeValue(forKey: key)?.cancel()
                     if let failure = message.error {
                         continuation.resume(throwing: failure)
                     } else if let result = message.result {
@@ -135,6 +143,8 @@ public actor JSONRPCClient {
                 continuation.resume(throwing: error)
             }
             pending.removeAll()
+        for task in deadlines.values { task.cancel() }
+        deadlines.removeAll()
             for continuation in listeners.values {
                 continuation.finish()
             }
@@ -149,6 +159,7 @@ public actor JSONRPCClient {
     }
 
     private func failRequest(_ id: String, error: Error) {
+        deadlines.removeValue(forKey: id)?.cancel()
         pending.removeValue(forKey: id)?.resume(throwing: error)
     }
 }

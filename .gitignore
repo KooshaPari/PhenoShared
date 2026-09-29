@@ -5,3 +5,5 @@ xcuserdata/
 .DS_Store
 *.mobileprovision
 *.p12
+
+bridge/target/

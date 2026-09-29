@@ -33,6 +33,7 @@ public final class SessionBrowserModel {
     public private(set) var errorMessage: String?
 
     private var control: JSONRPCClient?
+    private var agentCapabilities: [String: JSONValue] = [:]
     private var agentChannels: [String: JSONRPCClient] = [:]
 
     public init() {}
@@ -54,7 +55,7 @@ public final class SessionBrowserModel {
                 "protocolVersions": .array([.string("1")]),
                 "client": .object(["name": .string("HarnessDesk"), "version": .string(HarnessDeskBuild.version)]),
                 "deviceId": .string(deviceId),
-                "capabilities": .object(["eventReplay": .bool(true), "notifications": .bool(true)])
+                "capabilities": .object(["eventReplay": .bool(false), "notifications": .bool(false)])
             ]))
             hostName = hello["hostName"]?.stringValue ?? hello["hostId"]?.stringValue ?? "Paired host"
             isConnected = true
@@ -78,6 +79,7 @@ public final class SessionBrowserModel {
         let currentChannels = Array(agentChannels.values)
         control = nil
         agentChannels.removeAll()
+        agentCapabilities.removeAll()
         Task {
             await currentControl?.close()
             for channel in currentChannels { await channel.close() }
@@ -105,20 +107,39 @@ public final class SessionBrowserModel {
                   let endpoint = URL(string: endpointText, relativeTo: controlURL)?.absoluteURL else {
                 throw BridgeClientError.invalidResponse("Adapter returned no valid ACP endpoint.")
             }
+            guard endpoint.host == controlURL.host, endpoint.port == controlURL.port,
+                  endpoint.scheme == controlURL.scheme else {
+                throw BridgeClientError.invalidResponse("ACP endpoint changed the paired host origin.")
+            }
             let channel = JSONRPCClient(url: endpoint, bearerToken: opened["connectionToken"]?.stringValue ?? pairingToken)
             try await channel.connect()
             let initialized = try await channel.call("initialize", params: .object([
                 "protocolVersion": .number(1),
-                "clientCapabilities": .object(["elicitation": .object(["form": .object([:])])]),
+                "clientCapabilities": .object([:]),
                 "clientInfo": .object(["name": .string("HarnessDesk"), "version": .string(HarnessDeskBuild.version)])
             ]))
             agentChannels[id] = channel
+            agentCapabilities[id] = initialized["agentCapabilities"]
             let supportsList = initialized["agentCapabilities"]?["sessionCapabilities"]?["list"] != nil
             guard supportsList else {
                 return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: false, sessions: [], issue: "This agent does not advertise ACP session listing.")
             }
-            let result = try await channel.call("session/list")
-            let sessions = (result["sessions"]?.arrayValue ?? []).compactMap { row -> HarnessSession? in
+            var rows: [JSONValue] = []
+            var cursor: String?
+            var seen = Set<String>()
+            repeat {
+                let params: JSONValue = cursor.map { .object(["cursor": .string($0)]) } ?? .object([:])
+                let result = try await channel.call("session/list", params: params)
+                guard let page = result["sessions"]?.arrayValue else {
+                    throw BridgeClientError.invalidResponse("Agent omitted sessions.")
+                }
+                rows.append(contentsOf: page)
+                cursor = result["nextCursor"]?.stringValue
+                if let cursor, !seen.insert(cursor).inserted {
+                    throw BridgeClientError.invalidResponse("Agent repeated a pagination cursor.")
+                }
+            } while cursor != nil
+            let sessions = rows.compactMap { row -> HarnessSession? in
                 guard let sessionId = row["sessionId"]?.stringValue,
                       let cwd = row["cwd"]?.stringValue else { return nil }
                 return HarnessSession(
@@ -136,7 +157,13 @@ public final class SessionBrowserModel {
         }
     }
 
-    private var deviceId: String {
+    public func transcript(for session: HarnessSession) -> SessionTranscriptModel? {
+        guard agentCapabilities[session.harnessId]?["loadSession"] == .bool(true),
+              let channel = agentChannels[session.harnessId] else { return nil }
+        return SessionTranscriptModel(session: session, channel: channel)
+    }
+
+    public var deviceId: String {
         let key = "HarnessDesk.deviceId"
         if let existing = UserDefaults.standard.string(forKey: key) { return existing }
         let created = UUID().uuidString
@@ -149,6 +176,7 @@ public final class SessionBrowserModel {
         control = nil
         for channel in agentChannels.values { await channel.close() }
         agentChannels.removeAll()
+        agentCapabilities.removeAll()
     }
 
     private func makeControlURL(_ input: String) throws -> URL {

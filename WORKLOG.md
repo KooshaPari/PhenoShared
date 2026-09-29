@@ -29,3 +29,19 @@
 5. Structured transcript, prompt/cancel, correlated question/permission decisions.
 6. Editable local voice draft, scoped files/attachments/diff/preview, accurate notifications.
 7. Simulator/device/live-host gates, then local and hosted release evidence as available.
+
+## 2026-09-29 recovery and transport alignment
+
+- Original interrupted Rust source retained in detached managed worktree `e341`;
+  copied source and Cargo lock only into this branch. Worker stderr proves ENOSPC
+  interruption, not completion. No unrelated tree or process was modified.
+- Aligned host `/control/v1` and text WebSocket frames; ACP origin check prevents
+  a returned endpoint from receiving a pairing token on another origin.
+- Removed unimplemented client replay/notification/elicitation advertisements;
+  added bounded RPC deadlines, paginated session listing and exact-ID view-only
+  history/live transcript selection gated by ACP `loadSession`.
+- Restored earlier shared macOS input-modifier and build-version fixes.
+- Local placement: 25 GiB free initially, 24 GiB during bounded offline Rust
+  compilation. One Rust test run (`-j 2`) and incremental Swift package check.
+  Validation results will be recorded after completion; no app/runtime claim.
+- See `docs/HOST-BRIDGE.md` for concrete unfinished implementation gates.
