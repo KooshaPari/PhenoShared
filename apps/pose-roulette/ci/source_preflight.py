@@ -37,6 +37,8 @@ check("Dart bridge exposes native reference pose", "poseImage(String input)" in 
 check("iOS preprocessing prefers native Vision reference pose", "Platform.isIOS?_nativeReferencePose" in preprocess)
 check("Android quality matte requests confidence mask", "enableForegroundConfidenceMask" in android_bridge and "foregroundConfidenceMask" in android_bridge)
 check("Android quality matte no longer saves foreground RGB as a mask", "foregroundBitmap" not in android_bridge)
+check("native camera has an honest guide preparation surface", "class GuidePrepOverlay" in capture and "Continue without guide" in capture and "LinearProgressIndicator" in capture)
+check("native camera does not deliberately show a ghost reference while mask is missing", "if(mask==null&&!guideBypass&&mode!='off')" in capture)
 
 if fail:
     print("\nFAILED:",", ".join(fail))
