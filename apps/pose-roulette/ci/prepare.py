@@ -70,7 +70,13 @@ if android_bridge.exists():
     if recap.exists(): shutil.copy2(recap,dest.parent/"RecapRenderer.kt")
 ios_bridge=src/"platform/ios/AppDelegate.swift"
 if ios_bridge.exists():
-    shutil.copy2(ios_bridge,target/"ios/Runner/AppDelegate.swift")
+    ios_dest=target/"ios/Runner/AppDelegate.swift"
+    shutil.copy2(ios_bridge,ios_dest)
+    # A file copied into ios/Runner is not automatically part of the Xcode
+    # Compile Sources phase. Keep the generated project simple by appending
+    # the reviewed RecapRenderer declaration to AppDelegate.swift, which is
+    # already a registered Runner source file.
     recap=src/"platform/ios/RecapRenderer.swift"
-    if recap.exists(): shutil.copy2(recap,target/"ios/Runner/RecapRenderer.swift")
+    if recap.exists():
+        ios_dest.write_text(ios_dest.read_text()+"\n\n// ---- Pose Roulette recap renderer ----\n"+recap.read_text())
 print(target)
