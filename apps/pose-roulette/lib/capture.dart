@@ -22,6 +22,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   final mlpose.PoseDetector livePose=mlpose.PoseDetector(options:mlpose.PoseDetectorOptions(
     mode:mlpose.PoseDetectionMode.stream,model:mlpose.PoseDetectionModel.base));
   bool poseInFlight=false;int lastPoseMs=0;FitResult? fit;Map<String,PosePoint> livePoints={};
+  bool guideBypass=false;int guideWaitSeconds=0;Timer? guideTicker;
   String coachMode='standard',loadedMaskPath='';
   double x=0,y=0,scale=1,angle=0,opacity=.28,dim=.35,blur=5;
   double baseScale=1,baseAngle=0,zoom=1,minZoom=1,maxZoom=1,exposure=0,minExposure=0,maxExposure=0;
@@ -31,6 +32,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     super.initState();mirror=widget.initialMirror;WidgetsBinding.instance.addObserver(this);
     widget.deck.addListener(syncPreparedAssets);
     subscription=Native.events.stream.listen((e){if(e.method=='shutter')capture();});
+    guideTicker=Timer.periodic(const Duration(seconds:1),(_){if(mounted&&mask==null&&!guideBypass)setState(()=>guideWaitSeconds++);});
     Native.cameraActive(true);initialize();
   }
   Future<void> initialize()async{
@@ -72,7 +74,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     }else if(state==AppLifecycleState.resumed&&controller==null&&!opening&&!shooting&&cameras.isNotEmpty){openCamera();}
   }
   @override void dispose(){
-    generation++;maskGeneration++;WidgetsBinding.instance.removeObserver(this);widget.deck.removeListener(syncPreparedAssets);subscription?.cancel();
+    generation++;maskGeneration++;WidgetsBinding.instance.removeObserver(this);widget.deck.removeListener(syncPreparedAssets);subscription?.cancel();guideTicker?.cancel();
     Native.cameraActive(false);controller?.dispose();livePose.close();source?.dispose();mask?.dispose();super.dispose();
   }
   void report(Object e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}
@@ -97,7 +99,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     try{
       final fresh=await pictureFile(path,maxSide:1280);
       if(!mounted){fresh.dispose();return;}
-      final old=mask;setState((){mask=fresh;loadedMaskPath=path;mode='outline';
+      final old=mask;setState((){mask=fresh;loadedMaskPath=path;if(!guideBypass)mode='outline';
         message=widget.pose.prep.quality=='native-quality'?'Detailed local guide ready.':'Fast guide ready; quality refinement continues in the background.';});old?.dispose();
     }catch(_){}
   }
@@ -256,6 +258,11 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         onScaleStart:(d){focal=d.localFocalPoint;baseScale=scale;baseAngle=angle;},
         onScaleUpdate:(d){setState((){x+=(d.localFocalPoint.dx-focal.dx)/w;y+=(d.localFocalPoint.dy-focal.dy)/h;
           focal=d.localFocalPoint;scale=(baseScale*d.scale).clamp(.25,3.0);angle=(baseAngle+d.rotation).clamp(-pi,pi);});}),
+      if(mask==null&&!guideBypass&&mode!='off')Positioned.fill(child:GuidePrepOverlay(
+        stage:widget.pose.prep.stage,waitingSeconds:guideWaitSeconds,busy:maskBusy,
+        onBuild:maskBusy?null:()=>buildMask(),
+        onBypass:()=>setState((){guideBypass=true;mode='off';message='Guide bypassed. Clean capture remains available.';}),
+        onBack:()=>Navigator.maybePop(context))),
       if(countdown>0)Center(child:Text('$countdown',style:const TextStyle(fontSize:100,fontWeight:FontWeight.bold,shadows:[Shadow(blurRadius:12)])))
     ]))));
   });
@@ -264,6 +271,51 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       if(c.maxWidth>c.maxHeight)return Row(children:[Expanded(child:preview()),SizedBox(width:min(370,c.maxWidth*.44),child:controls())]);
       return Column(children:[Expanded(child:preview()),SizedBox(height:min(330,c.maxHeight*.43),child:controls())]);
     })));
+}
+
+class GuidePrepOverlay extends StatelessWidget{
+  const GuidePrepOverlay({super.key,required this.stage,required this.waitingSeconds,required this.busy,
+    required this.onBuild,required this.onBypass,required this.onBack});
+  final String stage;final int waitingSeconds;final bool busy;
+  final VoidCallback? onBuild;final VoidCallback onBypass,onBack;
+  @override Widget build(BuildContext context){
+    final takingLong=waitingSeconds>=10;
+    return ColoredBox(color:Colors.black.withValues(alpha:.74),child:Center(child:ConstrainedBox(
+      constraints:const BoxConstraints(maxWidth:360),child:Card(
+        color:const Color(0xee1c1920),child:Padding(padding:const EdgeInsets.all(18),child:Column(
+          mainAxisSize:MainAxisSize.min,children:[
+            SizedBox(width:84,height:84,child:CustomPaint(painter:_PrepSkeletonPainter())),
+            const SizedBox(height:14),
+            Text('Preparing pose guide',style:Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height:6),
+            Text(stage.isEmpty?'Starting local person analysis…':stage,textAlign:TextAlign.center),
+            const SizedBox(height:12),
+            const LinearProgressIndicator(),
+            const SizedBox(height:8),
+            Text('Waiting here: ${waitingSeconds}s · ETA: ${takingLong?'taking longer than usual':'measuring…'}',
+              style:Theme.of(context).textTheme.bodySmall,textAlign:TextAlign.center),
+            const SizedBox(height:14),
+            if(onBuild!=null)FilledButton.tonal(onPressed:onBuild,child:Text(busy?'Building guide…':'Prioritize guide now')),
+            Wrap(alignment:WrapAlignment.center,spacing:8,children:[
+              TextButton(onPressed:onBypass,child:const Text('Continue without guide')),
+              TextButton(onPressed:onBack,child:const Text('Back'))
+            ]),
+            Text('Camera can initialize underneath this screen. No unfinished reference is shown as a cutout.',
+              textAlign:TextAlign.center,style:Theme.of(context).textTheme.bodySmall)
+          ]))))));
+  }
+}
+class _PrepSkeletonPainter extends CustomPainter{
+  @override void paint(Canvas c,Size s){
+    final p=Paint()..color=const Color(0xffd9b7f2)..strokeWidth=4..strokeCap=StrokeCap.round..style=PaintingStyle.stroke;
+    Offset q(double x,double y)=>Offset(s.width*x,s.height*y);
+    c.drawCircle(q(.5,.16),s.width*.09,p);
+    for(final e in const [[.5,.25,.5,.55],[.5,.33,.24,.48],[.5,.33,.76,.48],[.5,.55,.32,.82],[.5,.55,.68,.82]]){
+      c.drawLine(q(e[0],e[1]),q(e[2],e[3]),p);
+    }
+    c.drawCircle(q(.5,.55),3,p..style=PaintingStyle.fill);
+  }
+  @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
 
 class FitHud extends StatelessWidget{
