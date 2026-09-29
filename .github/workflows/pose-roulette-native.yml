@@ -1,6 +1,11 @@
 name: Pose Roulette native
 run-name: Pose Roulette native · ${{ github.ref_name }}
 on:
+  push:
+    branches: [pose-roulette/native]
+    paths:
+      - 'apps/pose-roulette/**'
+      - '.github/workflows/pose-roulette-native.yml'
   workflow_dispatch:
     inputs:
       platform:
