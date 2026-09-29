@@ -91,6 +91,20 @@ class PosePreprocessor {
     }
   }
 
+  Future<Map<String,PosePoint>> _nativeReferencePose(String path) async {
+    final raw=await Native.poseImage(path);
+    final points=<String,PosePoint>{};
+    for(final entry in raw.entries){
+      if(entry.value is! Map)continue;
+      final j=Map<String,dynamic>.from(entry.value as Map);
+      final x=j['x'],y=j['y'],z=j['z'],confidence=j['confidence'];
+      if(x is num&&y is num&&confidence is num){
+        points[entry.key]=PosePoint(x.toDouble(),y.toDouble(),z is num?z.toDouble():0,confidence.toDouble().clamp(0,1));
+      }
+    }
+    return points;
+  }
+
   Future<Map<String,PosePoint>> _landmarks(mlpose.PoseDetector detector, String path, int width, int height) async {
     final poses=await detector.processImage(mlpose.InputImage.fromFilePath(path));
     if (poses.isEmpty) return {};
@@ -141,7 +155,9 @@ class PosePreprocessor {
       final needMask=pose.maskPath==null;
       // Start independent perception lanes together. A slow/failed pose model
       // must not delay an already-useful cutout, and vice versa.
-      final poseFuture=needPose?_landmarks(_fastPose,pose.path,w,h).timeout(fastBudget):Future.value(pose.prep.landmarks);
+      final poseFuture=needPose
+        ?(Platform.isIOS?_nativeReferencePose(pose.path):_landmarks(_fastPose,pose.path,w,h)).timeout(fastBudget)
+        :Future.value(pose.prep.landmarks);
       final maskFuture=needMask?_fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path)).timeout(fastBudget):Future<mlseg.SegmentationMask?>.value(null);
       Map<String,PosePoint> points=pose.prep.landmarks;
       mlseg.SegmentationMask? fastMask;
@@ -185,7 +201,9 @@ class PosePreprocessor {
     final output='${deck.root}/${pose.id}-mask-quality.png';
     // Accurate landmarks and quality segmentation are independent upgrades;
     // run them concurrently so one cannot serially double preparation time.
-    final accurateFuture=_landmarks(_qualityPose,pose.path,w,h).timeout(qualityBudget);
+    final accurateFuture=Platform.isIOS
+      ?Future.value(pose.prep.landmarks)
+      :_landmarks(_qualityPose,pose.path,w,h).timeout(qualityBudget);
     final matteFuture=Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget);
     try {
       final accurate=await accurateFuture;
