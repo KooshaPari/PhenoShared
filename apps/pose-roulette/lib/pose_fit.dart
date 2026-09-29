@@ -3,8 +3,10 @@ import 'domain.dart';
 
 class FitResult {
   const FitResult({required this.score,required this.shape,required this.framing,
-    required this.hint,required this.perJoint,required this.visible,required this.total});
-  final int score,shape,framing,visible,total;
+    required this.hint,required this.perJoint,required this.visible,required this.total,
+    this.adaptiveX=1,this.adaptivePressure=0,this.canonicalSpread=100});
+  final int score,shape,framing,visible,total,adaptivePressure,canonicalSpread;
+  final double adaptiveX;
   final String hint;
   final Map<String,double> perJoint;
 }
@@ -84,6 +86,29 @@ FitResult comparePoses(Map<String,PosePoint> target,Map<String,PosePoint> live){
   final framing=(100*_clamp01(1-centerError/0.28-sizeRatio/0.75)).round().clamp(0,100);
   final score=(shape*.78+framing*.22).round().clamp(0,100);
 
+  // Bounded adaptive display guide. This never changes score/shape/framing.
+  // It only lets the rendered silhouette move part-way toward a same-family
+  // live pose while keeping the canonical pose as the source of truth.
+  double span(Map<String,PosePoint> p,String a,String b){
+    final x=p[a],y=p[b];if(x==null||y==null)return double.nan;
+    return (x.x-y.x).abs();
+  }
+  final tArm=span(a,'leftWrist','rightWrist'),lArm=span(b,'leftWrist','rightWrist');
+  final tStance=span(a,'leftAnkle','rightAnkle'),lStance=span(b,'leftAnkle','rightAnkle');
+  final logs=<double>[];
+  if(tArm.isFinite&&lArm.isFinite&&tArm>.001&&lArm>.001)logs.add(log(lArm/tArm));
+  if(tStance.isFinite&&lStance.isFinite&&tStance>.001&&lStance>.001)logs.add(log(lStance/tStance));
+  var adaptiveX=1.0,adaptivePressure=0,canonicalSpread=100;
+  if(logs.isNotEmpty){
+    final raw=logs.reduce((x,y)=>x+y)/logs.length;
+    canonicalSpread=(100*exp(-2*raw.abs())).round().clamp(0,100);
+    if(shape>=42&&framing>=35&&raw.abs()<=.34){
+      final bounded=(raw*.58).clamp(-.095,.095);
+      adaptiveX=exp(bounded);
+      adaptivePressure=(100*(bounded.abs()/.095).clamp(0.0,1.0)).round();
+    }
+  }
+
   String hint='Hold it — you are lined up.';
   final dx=sa.cx-sb.cx,dy=sa.cy-sb.cy,ratio=sb.h/sa.h;
   if(dx.abs()>.055) hint=dx>0?'Move right →':'← Move left';
@@ -97,5 +122,6 @@ FitResult comparePoses(Map<String,PosePoint> target,Map<String,PosePoint> live){
     if(ddx.abs()>ddy.abs())hint=ddx>0?'Move your $part right →':'Move your $part left ←';
     else hint=ddy>0?'Lower your $part ↓':'Raise your $part ↑';
   } else if(score<85) hint='Fine-tune the outline';
-  return FitResult(score:score,shape:shape,framing:framing,hint:hint,perJoint:per,visible:visible,total:_important.length);
+  return FitResult(score:score,shape:shape,framing:framing,hint:hint,perJoint:per,visible:visible,total:_important.length,
+    adaptiveX:adaptiveX,adaptivePressure:adaptivePressure,canonicalSpread:canonicalSpread);
 }
