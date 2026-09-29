@@ -34,18 +34,58 @@ class _GuidePainter extends CustomPainter {
   _GuidePainter(this.source,this.mask,this.mode,this.opacity,this.x,this.y,this.scale,this.angle,this.mirror,this.signalColor);
   final ui.Image source;final ui.Image? mask;final String mode;
   final double opacity,x,y,scale,angle;final bool mirror;final Color? signalColor;
+
+  void _drawWarped(Canvas canvas,ui.Image image,Paint paint){
+    if(warp.isEmpty||canonical.isEmpty){
+      canvas.drawImage(image,Offset.zero,paint);return;
+    }
+    const cols=8,rows=10;
+    final positions=<Offset>[],tex=<Offset>[];
+    for(var gy=0;gy<=rows;gy++){
+      final ny=gy/rows;
+      for(var gx=0;gx<=cols;gx++){
+        final nx=gx/cols;
+        var sx=0.0,sy=0.0,sw=0.0;
+        for(final e in warp.entries){
+          final c=canonical[e.key];if(c==null)continue;
+          final dx=nx-c.x,dy=ny-c.y,d2=dx*dx+dy*dy;
+          final influence=exp(-d2/.035)*e.value.weight;
+          sx+=e.value.dx*influence;sy+=e.value.dy*influence;sw+=influence;
+        }
+        if(sw>0){sx/=max(1.0,sw);sy/=max(1.0,sw);}
+        positions.add(Offset((nx+sx)*image.width,(ny+sy)*image.height));
+        tex.add(Offset(nx*image.width,ny*image.height));
+      }
+    }
+    final indices=<int>[];
+    for(var gy=0;gy<rows;gy++)for(var gx=0;gx<cols;gx++){
+      final a=gy*(cols+1)+gx,b=a+1,c=(gy+1)*(cols+1)+gx,d=c+1;
+      indices.addAll([a,c,b,b,c,d]);
+    }
+    final vertices=ui.Vertices(ui.VertexMode.triangles,positions,textureCoordinates:tex,indices:indices);
+    final shader=ui.ImageShader(image,TileMode.clamp,TileMode.clamp,Matrix4.identity().storage);
+    final p=Paint()
+      ..shader=shader
+      ..blendMode=paint.blendMode
+      ..color=paint.color
+      ..colorFilter=paint.colorFilter
+      ..imageFilter=paint.imageFilter
+      ..filterQuality=paint.filterQuality;
+    canvas.drawVertices(vertices,BlendMode.srcOver,p);
+    vertices.dispose();
+  }
   @override void paint(Canvas canvas,Size size){
     final rect=Rect.fromLTWH(0,0,source.width.toDouble(),source.height.toDouble());
     final m=mask;
     canvas.save();canvas.transform(guideTransform(size,source,x,y,scale,angle,mirror,adaptiveX:adaptiveX).storage);
     canvas.saveLayer(rect.inflate(12),Paint()..color=Colors.white.withValues(alpha:opacity));
     if(m==null||mode=='ghost'){
-      canvas.drawImage(source,Offset.zero,Paint()..filterQuality=FilterQuality.medium);
+      _drawWarped(canvas,source,Paint()..filterQuality=FilterQuality.medium);
     }else{
       final mr=Rect.fromLTWH(0,0,m.width.toDouble(),m.height.toDouble());
       if(mode=='cutout'){
-        canvas.drawImage(source,Offset.zero,Paint());
-        canvas.drawImageRect(m,mr,rect,Paint()..blendMode=BlendMode.dstIn..filterQuality=FilterQuality.medium);
+        _drawWarped(canvas,source,Paint());
+        _drawWarped(canvas,m,Paint()..blendMode=BlendMode.dstIn..filterQuality=FilterQuality.medium);
       }else{
         canvas.drawImageRect(m,mr,rect,Paint()
           ..colorFilter=ColorFilter.mode(signalColor??const Color(0xffeed4ff),BlendMode.srcIn)
