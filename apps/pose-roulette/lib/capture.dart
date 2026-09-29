@@ -248,7 +248,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       if(s!=null)GuideLayer(source:s,mask:mask,mode:mode,opacity:opacity,dim:dim,blur:blur,
         x:x,y:y,scale:scale,angle:angle,mirror:mirror,signalColor:coachMode=='off'?null:(fit==null?Colors.grey:HSVColor.fromAHSV(1,fit!.score*1.2,.78,.95).toColor())),
       if(coachMode=='coach'&&livePoints.isNotEmpty)CustomPaint(painter:LiveSkeletonPainter(livePoints,fit)),
-      if(coachMode!='off')Positioned(top:12,right:12,left:12,child:FitHud(
+      if(coachMode!='off')Positioned(bottom:16,left:12,right:12,child:FitHud(
         result:fit,mode:coachMode,preparing:widget.pose.prep.landmarks.isEmpty)),
       GestureDetector(behavior:HitTestBehavior.opaque,
         onTapUp:(d)async{try{final point=Offset((d.localPosition.dx/w).clamp(0.0,1.0),(d.localPosition.dy/h).clamp(0.0,1.0));
@@ -272,25 +272,31 @@ class FitHud extends StatelessWidget{
   final FitResult? result;final String mode;final bool preparing;
   @override Widget build(BuildContext context){
     final r=result,score=r?.score??0;
-    final color=r==null?Colors.grey:HSVColor.fromAHSV(1,score*1.2,.78,.95).toColor();
-    final hint=preparing?'Preparing pose model…':(r?.hint??'Step into frame');
-    return IgnorePointer(child:Align(alignment:Alignment.topCenter,child:Container(
-      constraints:const BoxConstraints(maxWidth:360),
-      padding:mode=='minimal'?const EdgeInsets.all(7):const EdgeInsets.symmetric(horizontal:10,vertical:7),
-      decoration:BoxDecoration(color:Colors.black45,borderRadius:BorderRadius.circular(999),
-        border:Border.all(color:color.withValues(alpha:.55))),
-      child:mode=='minimal'
-        ? SizedBox(width:12,height:12,child:DecoratedBox(decoration:BoxDecoration(color:color,shape:BoxShape.circle)))
-        : Row(mainAxisSize:MainAxisSize.min,children:[
-            Container(width:10,height:10,decoration:BoxDecoration(color:color,shape:BoxShape.circle)),
-            const SizedBox(width:7),
-            if(r!=null)...[Text('${r.score}',style:TextStyle(fontSize:12,fontWeight:FontWeight.w800,color:color)),const SizedBox(width:6)],
-            Flexible(child:Text(hint,maxLines:1,overflow:TextOverflow.ellipsis,
-              style:const TextStyle(fontSize:11,fontWeight:FontWeight.w700))),
-            if(mode=='coach'&&r!=null)...[const SizedBox(width:7),
-              Text('P${r.shape} F${r.framing}',style:Theme.of(context).textTheme.labelSmall)]
-          ])
-    )));
+    final color=r==null?Colors.grey:HSVColor.fromAHSV(1,score*1.2,.80,.96).toColor();
+    final hint=preparing?'Preparing pose…':(r?.hint??'Find your body in frame');
+    if(mode=='minimal'){
+      return IgnorePointer(child:Align(alignment:Alignment.centerLeft,child:Container(
+        width:24,height:24,decoration:BoxDecoration(shape:BoxShape.circle,color:Colors.black45,
+          border:Border.all(color:color,width:4),boxShadow:[BoxShadow(blurRadius:8,color:color.withValues(alpha:.28))]))));
+    }
+    return IgnorePointer(child:Align(alignment:Alignment.center,child:Container(
+      constraints:const BoxConstraints(maxWidth:330),
+      padding:const EdgeInsets.symmetric(horizontal:10,vertical:7),
+      decoration:BoxDecoration(color:Colors.black.withValues(alpha:.56),borderRadius:BorderRadius.circular(999),
+        border:Border.all(color:color.withValues(alpha:.55),width:1)),
+      child:Row(mainAxisSize:MainAxisSize.min,children:[
+        Container(width:9,height:9,decoration:BoxDecoration(shape:BoxShape.circle,color:color,
+          boxShadow:[BoxShadow(blurRadius:8,color:color.withValues(alpha:.45))])),
+        const SizedBox(width:7),
+        Text(r==null?'—':'undefined',style:TextStyle(color:color,fontSize:13,fontWeight:FontWeight.w800)),
+        const SizedBox(width:7),
+        Flexible(child:Text(hint,maxLines:1,overflow:TextOverflow.ellipsis,
+          style:const TextStyle(fontSize:11,fontWeight:FontWeight.w650))),
+        if(mode=='coach'&&r!=null)...[
+          const SizedBox(width:7),
+          Text('undefined/undefined',style:Theme.of(context).textTheme.labelSmall)
+        ]
+      ]))));
   }
 }
 
