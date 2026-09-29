@@ -1,15 +1,15 @@
 {
   "product": "Pose Roulette",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "legacy_baseline": "v5.0",
   "release_date": "2026-09-29",
   "channel": "early-access",
-  "web_package_build": 3,
-  "release_kind": "Patch: opt-in private replay + native preprocessing concurrency source",
+  "web_package_build": 4,
+  "release_kind": "Web minor: strong orientation-ambiguous silhouettes remain usable as SHAPE? locks",
   "platforms": {
-    "web": "packaged for Vercel; deployment not performed by this change",
-    "android": "not delivered",
-    "ios": "not delivered"
+    "web": "packaged for Vercel; deployment not performed here",
+    "android": "native source checkpoint 0.5.2+2; not delivered",
+    "ios": "native source checkpoint 0.5.2+2; not delivered"
   },
   "data_contract": {
     "deck_export_format": "pose-roulette",
@@ -21,10 +21,11 @@
     "pose-roulette-v5.0-vercel.zip": "db4759f3770a59a363cc879f03f87edad6263b93d1c3cfae68527494aa86736b",
     "pose-roulette-v5.0-source.zip": "90262fdf6d379c199e7349b5b3cf03dc39d1717c50f19a6ba5382f24e4ca997f"
   },
-  "native_source_observed": "a320a11bfded89a867d11be8ee6a6ba7b1210a12",
+  "native_source_observed": "a5224ec8f20c9895448e418e0dd17c2965294201",
   "qualification": {
     "physical_devices": "not newly tested",
     "models": "not newly benchmarked",
     "native_binaries": "none produced"
-  }
+  },
+  "native_source_version": "0.5.2+2"
 }
