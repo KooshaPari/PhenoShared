@@ -4,10 +4,11 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'domain.dart';
 
-Matrix4 guideTransform(Size size, ui.Image image, double x, double y, double scale, double angle, bool mirror) {
+Matrix4 guideTransform(Size size, ui.Image image, double x, double y, double scale, double angle, bool mirror, {double adaptiveX=1}) {
   final fit=min(size.width/image.width,size.height/image.height)*scale;
+  final ax=adaptiveX.clamp(.90,1.10);
   return Matrix4.identity()..translate(size.width*(.5+x),size.height*(.5+y))
-    ..rotateZ(angle)..scale(mirror?-fit:fit,fit)..translate(-image.width/2,-image.height/2);
+    ..rotateZ(angle)..scale((mirror?-fit:fit)*ax,fit)..translate(-image.width/2,-image.height/2);
 }
 class GuideLayer extends StatelessWidget {
   const GuideLayer({super.key,required this.source,required this.mask,required this.mode,
@@ -22,7 +23,7 @@ class GuideLayer extends StatelessWidget {
       if(matte!=null&&(mode=='outline'||mode=='cutout'))ClipRect(child:ShaderMask(
         blendMode:BlendMode.dstOut,
         shaderCallback:(_)=>ui.ImageShader(matte,TileMode.decal,TileMode.decal,
-          guideTransform(size,matte,x,y,scale,angle,mirror).storage),
+          guideTransform(size,matte,x,y,scale,angle,mirror,adaptiveX:adaptiveX).storage),
         child:BackdropFilter(filter:ui.ImageFilter.blur(sigmaX:blur,sigmaY:blur),
           child:ColoredBox(color:Colors.black.withValues(alpha:dim))))),
       CustomPaint(painter:_GuidePainter(source,matte,mode,opacity,x,y,scale,angle,mirror,signalColor))
@@ -36,7 +37,7 @@ class _GuidePainter extends CustomPainter {
   @override void paint(Canvas canvas,Size size){
     final rect=Rect.fromLTWH(0,0,source.width.toDouble(),source.height.toDouble());
     final m=mask;
-    canvas.save();canvas.transform(guideTransform(size,source,x,y,scale,angle,mirror).storage);
+    canvas.save();canvas.transform(guideTransform(size,source,x,y,scale,angle,mirror,adaptiveX:adaptiveX).storage);
     canvas.saveLayer(rect.inflate(12),Paint()..color=Colors.white.withValues(alpha:opacity));
     if(m==null||mode=='ghost'){
       canvas.drawImage(source,Offset.zero,Paint()..filterQuality=FilterQuality.medium);
