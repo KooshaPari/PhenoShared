@@ -207,3 +207,33 @@
   inventory currently reports only shutdown simulated devices. Signing,
   simulator install/launch and original live-actor callback witnesses continue as
   separate gates; the current wire witness stays bound to the recorded artifacts.
+
+### 2026-09-29 13:33 PDT: original actor callbacks and signing diagnosis
+
+- Original-tool integration passed through the real authenticated bridge for
+  Forge0d4146b and KCode5ad1daf. Each reused the isolated persistent session,
+  acquired explicit control, answered the original held question after a physical
+  WebSocket detach, exercised allow/reject/cancel against original operations,
+  and rejected a duplicate response. Forge's runtime ID matched the live TUI
+  actor. KCode does not expose a runtime generation; it remains UNKNOWN.
+- Forge allow executed its marker once; reject/cancel did not create their
+  markers. KCode reject/cancel left its marker absent before allow wrote it.
+  Original tool-result answer evidence was observed. These witnesses exclude
+  the authors' newly identified pending-reload/cleanup and journal-eviction
+  sequences; revised artifacts will be qualified separately.
+- Signed a copy of the macOS app using the existing Developer ID identity,
+  secure timestamp and hardened runtime. Strict deep signature verification
+  passed. The isolated installed copy was killed at launch: process-scoped AMFI
+  logs explicitly report no matching profile for the restricted APNs entitlement.
+  This is a failed signed-runtime gate despite the valid static signature.
+- Xcode automatic development provisioning also reported no account/profile for
+  the selected installed development identity. Credential retrieval routes are
+  being reconciled separately; no secrets are published in this repository.
+- Dedicated simulator installation timed out after120 seconds, but its filesystem
+  confirms the correct app bundle was installed. The simulator was shut down
+  cleanly before a bounded reboot/launch attempt. No screenshots or recordings.
+- Structured evidence lives in `docs/qualification/2026-09-29-native-bridge.json`.
+  Raw local receipts are preserved under ignored `.qualification/receipts/`, with
+  SHA256 recorded in the structured report. Published records omit transcripts
+  and credentials. Native model-to-actor verification is the next local gate;
+  native UI, physical device, voice, APNs delivery and full continuity remain open.
