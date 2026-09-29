@@ -1,6 +1,14 @@
 workflows:
   pose-roulette-android-debug:
     name: Pose Roulette Android APK
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: pose-roulette/native
+          include: true
+          source: true
+      cancel_previous_builds: true
     max_build_duration: 60
     instance_type: linux_x2
     environment:
@@ -25,6 +33,14 @@ workflows:
 
   pose-roulette-ios-unsigned:
     name: Pose Roulette iOS compile check
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: pose-roulette/native
+          include: true
+          source: true
+      cancel_previous_builds: true
     max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
