@@ -1,12 +1,32 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.5.1 · early-access web app**
+**Current release: v0.5.2 · early-access web app**
 
 New numbers start here; the earlier names remain visible so saved ZIPs and older messages still make sense. The new package carries forward v5.0’s app behavior and adds clearer release identity and a readable change history.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
 ## Unreleased
+
+## [v0.5.2] — 2026-09-29 — Export the exact camera failure instead of describing it
+
+**Availability:** Web package.
+
+This patch adds an explicit local private replay export and improves native preparation concurrency in source.
+
+### Added
+
+- Private replay export for reproducible camera/perception failures after explicit confirmation.
+- Replay contains private images only in the downloaded file and is never uploaded automatically.
+
+### Improved
+
+- Native reference preprocessing source now starts pose and cutout lanes together, rather than making one wait for the other.
+
+### Still open / qualification
+
+- This does not claim improved segmentation or pose accuracy.
+- Native compilation, APK/IPA delivery, and target-phone validation remain open.
 
 ## [v0.5.1] — 2026-09-29 — Better diagnostics when something gets stuck
 
