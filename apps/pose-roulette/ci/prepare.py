@@ -21,6 +21,8 @@ gradle=target/"android/app/build.gradle.kts"
 g=gradle.read_text()
 g=re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion","minSdk = 24",g)
 g=g.replace('applicationId = "space.phenotype.pose_roulette"','applicationId = "space.phenotype.pose"')
+if 'play-services-mlkit-subject-segmentation' not in g:
+    g += '\n\ndependencies {\n    implementation("com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1")\n}\n'
 gradle.write_text(g)
 manifest=target/"android/app/src/main/AndroidManifest.xml"
 m=manifest.read_text()
