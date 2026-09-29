@@ -16,6 +16,10 @@ class Native {
     final result = await channel.invokeMethod<bool>('saveMedia',{'path':path,'video':video});
     if(result != true) throw StateError('The system did not confirm saving this file.');
   }
+  static Future<Map<String,dynamic>> poseImage(String input) async {
+    final raw = await channel.invokeMapMethod<String,dynamic>('poseImage', {'input':input});
+    return raw == null ? <String,dynamic>{} : Map<String,dynamic>.from(raw);
+  }
   static Future<String> recap(Map<String,dynamic> input) async {
     final result = await channel.invokeMethod<String>('recap',input);
     if(result == null) throw StateError('The encoder returned no video.');
