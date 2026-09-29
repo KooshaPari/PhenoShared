@@ -69,5 +69,8 @@ if android_bridge.exists():
     recap=src/"platform/android/RecapRenderer.kt"
     if recap.exists(): shutil.copy2(recap,dest.parent/"RecapRenderer.kt")
 ios_bridge=src/"platform/ios/AppDelegate.swift"
-if ios_bridge.exists(): shutil.copy2(ios_bridge,target/"ios/Runner/AppDelegate.swift")
+if ios_bridge.exists():
+    shutil.copy2(ios_bridge,target/"ios/Runner/AppDelegate.swift")
+    recap=src/"platform/ios/RecapRenderer.swift"
+    if recap.exists(): shutil.copy2(recap,target/"ios/Runner/RecapRenderer.swift")
 print(target)
