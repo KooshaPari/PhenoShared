@@ -7,6 +7,7 @@ import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart' as
 import 'package:google_mlkit_selfie_segmentation/google_mlkit_selfie_segmentation.dart' as mlseg;
 import 'domain.dart';
 import 'native.dart';
+import 'pose_semantics.dart';
 
 class PosePreprocessor {
   PosePreprocessor(this.deck)
@@ -150,6 +151,7 @@ class PosePreprocessor {
         problem=[problem,'Cutout: $e'].whereType<String>().join(' · ');
       }
       pose.prep.landmarks=points;
+      if(points.isNotEmpty)pose.prep.semantics=describePose(points).json();
       pose.prep.ready=pose.maskPath!=null;
       pose.prep.quality=pose.maskPath==null?'none':'fast';
       pose.prep.stage=pose.maskPath==null?'Guide unavailable · capture still works':'Ready · refining';
@@ -176,7 +178,7 @@ class PosePreprocessor {
     final w=image.width,h=image.height;image.dispose();
     try {
       final accurate=await _landmarks(_qualityPose,pose.path,w,h).timeout(qualityBudget);
-      if(accurate.isNotEmpty) pose.prep.landmarks=accurate;
+      if(accurate.isNotEmpty){pose.prep.landmarks=accurate;pose.prep.semantics=describePose(accurate).json();}
     } catch(e) {
       warning=[warning,'Accurate pose: $e'].whereType<String>().join(' · ');
     }
