@@ -14,6 +14,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import kotlin.math.roundToInt
 
 class MainActivity: FlutterActivity() {
     private val channelName = "space.phenotype.pose/native"
@@ -72,19 +73,32 @@ class MainActivity: FlutterActivity() {
     private fun qualityMatte(input: String, output: String, reply: MethodChannel.Result) {
         try {
             val options = SubjectSegmenterOptions.Builder()
-                .enableForegroundBitmap()
+                .enableForegroundConfidenceMask()
                 .build()
             val segmenter = SubjectSegmentation.getClient(options)
             val image = InputImage.fromFilePath(this, Uri.fromFile(File(input)))
             segmenter.process(image)
                 .addOnSuccessListener { segmented ->
                     try {
-                        val bitmap = segmented.foregroundBitmap
-                            ?: throw IllegalStateException("Subject segmentation returned no bitmap")
-                        FileOutputStream(output).use { stream ->
-                            if (!bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, stream)) {
-                                throw IllegalStateException("Could not encode subject mask")
+                        val confidence = segmented.foregroundConfidenceMask
+                            ?: throw IllegalStateException("Subject segmentation returned no confidence mask")
+                        confidence.rewind()
+                        val colors = IntArray(image.width * image.height)
+                        for (i in colors.indices) {
+                            val a = (confidence.get().coerceIn(0f, 1f) * 255f).roundToInt()
+                            colors[i] = android.graphics.Color.argb(a, 255, 255, 255)
+                        }
+                        val bitmap = android.graphics.Bitmap.createBitmap(
+                            colors, image.width, image.height, android.graphics.Bitmap.Config.ARGB_8888
+                        )
+                        try {
+                            FileOutputStream(output).use { stream ->
+                                if (!bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, stream)) {
+                                    throw IllegalStateException("Could not encode subject confidence mask")
+                                }
                             }
+                        } finally {
+                            bitmap.recycle()
                         }
                         reply.success(output)
                     } catch (e: Exception) {
