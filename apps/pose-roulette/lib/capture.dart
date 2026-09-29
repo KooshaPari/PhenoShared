@@ -5,9 +5,11 @@ import 'dart:ui' as ui;
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart' as mlpose;
 import 'domain.dart';
 import 'guide.dart';
 import 'native.dart';
+import 'pose_fit.dart';
 
 class CapturePage extends StatefulWidget{
   const CapturePage({super.key,required this.deck,required this.pose,required this.draw,required this.initialMirror});
@@ -17,19 +19,24 @@ class CapturePage extends StatefulWidget{
 class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   CameraController? controller;List<CameraDescription> cameras=[];int cameraIndex=0,generation=0,maskGeneration=0;
   ui.Image? source,mask;bool opening=false,shooting=false,maskBusy=false,mirror=false;
+  final mlpose.PoseDetector livePose=mlpose.PoseDetector(options:mlpose.PoseDetectorOptions(
+    mode:mlpose.PoseDetectionMode.stream,model:mlpose.PoseDetectionModel.base));
+  bool poseInFlight=false;int lastPoseMs=0;FitResult? fit;Map<String,PosePoint> livePoints={};
+  String coachMode='standard',loadedMaskPath='';
   double x=0,y=0,scale=1,angle=0,opacity=.28,dim=.35,blur=5;
   double baseScale=1,baseAngle=0,zoom=1,minZoom=1,maxZoom=1,exposure=0,minExposure=0,maxExposure=0;
   Offset focal=Offset.zero;String mode='outline',message='Starting native camera…';int timer=0,countdown=0;
   FlashMode flash=FlashMode.off;StreamSubscription<MethodCall>? subscription;
   @override void initState(){
     super.initState();mirror=widget.initialMirror;WidgetsBinding.instance.addObserver(this);
+    widget.deck.addListener(syncPreparedAssets);
     subscription=Native.events.stream.listen((e){if(e.method=='shutter')capture();});
     Native.cameraActive(true);initialize();
   }
   Future<void> initialize()async{
     try{
       source=await pictureFile(widget.pose.path);
-      if(widget.pose.maskPath!=null)mask=await pictureFile(widget.pose.maskPath!);
+      await syncPreparedAssets();
       cameras=await availableCameras();
       if(cameras.isEmpty)throw StateError('No camera was reported by the device.');
       final back=cameras.indexWhere((c)=>c.lensDirection==CameraLensDirection.back);cameraIndex=max(0,back);
@@ -40,7 +47,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     if(cameras.isEmpty||!mounted)return;final token=++generation;
     setState(()=>opening=true);
     final old=controller;controller=null;await old?.dispose();
-    final next=CameraController(cameras[cameraIndex],ResolutionPreset.max,enableAudio:false);
+    final next=CameraController(cameras[cameraIndex],ResolutionPreset.max,enableAudio:false,
+      imageFormatGroup:Platform.isAndroid?ImageFormatGroup.nv21:ImageFormatGroup.bgra8888);
     try{
       await next.initialize();
       if(!mounted||generation!=token){await next.dispose();return;}
@@ -53,6 +61,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         message='Native still capture · maximum requested resolution. This is not a video-frame screenshot.';
       });
       await next.setZoomLevel(zoom);
+      await next.startImageStream((image)=>onPoseFrame(next,image,token));
     }catch(e){await next.dispose();if(mounted&&generation==token)setState(()=>message='Could not start this camera: $e');}
     finally{if(mounted&&generation==token)setState(()=>opening=false);}
   }
@@ -63,8 +72,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     }else if(state==AppLifecycleState.resumed&&controller==null&&!opening&&!shooting&&cameras.isNotEmpty){openCamera();}
   }
   @override void dispose(){
-    generation++;maskGeneration++;WidgetsBinding.instance.removeObserver(this);subscription?.cancel();
-    Native.cameraActive(false);controller?.dispose();source?.dispose();mask?.dispose();super.dispose();
+    generation++;maskGeneration++;WidgetsBinding.instance.removeObserver(this);widget.deck.removeListener(syncPreparedAssets);subscription?.cancel();
+    Native.cameraActive(false);controller?.dispose();livePose.close();source?.dispose();mask?.dispose();super.dispose();
   }
   void report(Object e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}
   Future<void> capture()async{
@@ -75,6 +84,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         if(!mounted||generation!=token)return;setState(()=>countdown=remaining);await Future<void>.delayed(const Duration(seconds:1));
       }
       if(!mounted||generation!=token)return;setState(()=>countdown=0);HapticFeedback.mediumImpact();
+      if(c.value.isStreamingImages)await c.stopImageStream();
       final file=await c.takePicture();
       final shot=await widget.deck.keepShot(file.path,widget.pose,widget.draw);
       if(mounted)Navigator.pop(context,shot);
@@ -95,7 +105,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         try{await file.writeAsBytes(await pngBytes(im));}finally{im.dispose();}input=file.path;
       }
       final file=File('${widget.deck.root}/mask-work-${uniqueId()}.png');scratch.add(file);
-      await Native.matte(input,file.path);
+      await Native.matte(input,file.path,quality:'quality');
       if(!mounted||token!=maskGeneration)return;
       var result=await pictureFile(file.path,maxSide:1280);
       if(crop!=null){
@@ -121,7 +131,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     if(!mounted||result==null)return;
     if(result.crop!=null){await buildMask(crop:result.crop);return;}
     if(result.png!=null){
-      await widget.deck.setMask(widget.pose,result.png!);final image=await decodePicture(result.png!,maxSide:1280);
+      await widget.deck.setMask(widget.pose,result.png!);widget.pose.prep.quality='manual';widget.pose.prep.stage='Ready';widget.pose.prep.ready=true;await widget.deck.save();final image=await decodePicture(result.png!,maxSide:1280);
       if(!mounted){image.dispose();return;}final old=mask;setState((){mask=image;mode='outline';message='Your corrected mask is saved with the reference.';});old?.dispose();
     }
   }
@@ -130,6 +140,13 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       label:value.toStringAsFixed(1),onChanged:change))]);
   Widget controls()=>SingleChildScrollView(padding:const EdgeInsets.fromLTRB(14,4,14,12),child:Column(children:[
     Text(message,textAlign:TextAlign.center,style:Theme.of(context).textTheme.bodySmall),
+    const SizedBox(height:8),
+    SegmentedButton<String>(segments:const [
+      ButtonSegment(value:'minimal',label:Text('Minimal')),
+      ButtonSegment(value:'standard',label:Text('Standard')),
+      ButtonSegment(value:'coach',label:Text('Coach')),
+      ButtonSegment(value:'off',label:Text('Off'))],
+      selected:{coachMode},onSelectionChanged:(s)=>setState(()=>coachMode=s.first)),
     const SizedBox(height:8),
     Row(children:[Expanded(child:FilledButton.tonal(onPressed:maskBusy||source==null?null:()=>buildMask(),
       child:Text(maskBusy?'Building guide…':'Build AI guide'))),const SizedBox(width:8),
@@ -173,6 +190,9 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       CameraPreview(cam),
       if(s!=null)GuideLayer(source:s,mask:mask,mode:mode,opacity:opacity,dim:dim,blur:blur,
         x:x,y:y,scale:scale,angle:angle,mirror:mirror),
+      if(coachMode=='coach'&&livePoints.isNotEmpty)CustomPaint(painter:LiveSkeletonPainter(livePoints,fit)),
+      if(coachMode!='off')Positioned(top:12,right:12,left:12,child:FitHud(
+        result:fit,mode:coachMode,preparing:widget.pose.prep.landmarks.isEmpty)),
       GestureDetector(behavior:HitTestBehavior.opaque,
         onTapUp:(d)async{try{final point=Offset((d.localPosition.dx/w).clamp(0.0,1.0),(d.localPosition.dy/h).clamp(0.0,1.0));
           await cam.setFocusPoint(point);await cam.setExposurePoint(point);HapticFeedback.selectionClick();}catch(e){report(e);}},
@@ -187,4 +207,48 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       if(c.maxWidth>c.maxHeight)return Row(children:[Expanded(child:preview()),SizedBox(width:min(370,c.maxWidth*.44),child:controls())]);
       return Column(children:[Expanded(child:preview()),SizedBox(height:min(330,c.maxHeight*.43),child:controls())]);
     })));
+}
+
+
+class FitHud extends StatelessWidget{
+  const FitHud({super.key,required this.result,required this.mode,required this.preparing});
+  final FitResult? result;final String mode;final bool preparing;
+  @override Widget build(BuildContext context){
+    final r=result,score=r?.score??0;
+    final color=r==null?Colors.grey:HSVColor.fromAHSV(1,score*1.2,.78,.95).toColor();
+    final hint=preparing?'Preparing pose model in background…':(r?.hint??'Step into frame for live matching');
+    return IgnorePointer(child:Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      Container(width:72,height:72,decoration:BoxDecoration(shape:BoxShape.circle,color:Colors.black54,
+        border:Border.all(color:color,width:5),boxShadow:const [BoxShadow(blurRadius:12,color:Colors.black45)]),
+        alignment:Alignment.center,child:Text(r==null?'—':'${r.score}',style:const TextStyle(fontSize:22,fontWeight:FontWeight.w800))),
+      if(mode!='minimal')...[
+        const SizedBox(width:10),Expanded(child:Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:9),
+          decoration:BoxDecoration(color:Colors.black54,borderRadius:BorderRadius.circular(14)),
+          child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+            Text(hint,style:const TextStyle(fontWeight:FontWeight.w700)),
+            if(mode=='coach'&&r!=null)Text('Pose ${r.shape} · framing ${r.framing} · ${r.visible}/${r.total} joints',
+              style:Theme.of(context).textTheme.bodySmall)
+          ])))]
+    ]));
+  }
+}
+
+class LiveSkeletonPainter extends CustomPainter{
+  LiveSkeletonPainter(this.points,this.fit);
+  final Map<String,PosePoint> points;final FitResult? fit;
+  @override void paint(Canvas canvas,Size size){
+    for(final bone in fitBones){
+      final a=points[bone[0]],b=points[bone[1]];if(a==null||b==null||a.confidence<.35||b.confidence<.35)continue;
+      final q=min(fit?.perJoint[bone[0]]??.4,fit?.perJoint[bone[1]]??.4);
+      final color=HSVColor.fromAHSV(.95,q*120,.82,.98).toColor();
+      canvas.drawLine(Offset(a.x*size.width,a.y*size.height),Offset(b.x*size.width,b.y*size.height),
+        Paint()..color=color..strokeWidth=4..strokeCap=StrokeCap.round);
+    }
+    for(final e in points.entries){
+      if(e.value.confidence<.45)continue;final q=fit?.perJoint[e.key]??.4;
+      canvas.drawCircle(Offset(e.value.x*size.width,e.value.y*size.height),4,
+        Paint()..color=HSVColor.fromAHSV(.95,q*120,.82,.98).toColor());
+    }
+  }
+  @override bool shouldRepaint(covariant LiveSkeletonPainter old)=>true;
 }
