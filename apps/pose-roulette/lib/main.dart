@@ -10,6 +10,7 @@ import 'domain.dart';
 import 'native.dart';
 import 'capture.dart';
 import 'review.dart';
+import 'preprocess.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized(); Native.initialize();
@@ -41,18 +42,20 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
   final deck=Deck(); final images=<String,ui.Image>{};
   late final AnimationController animation;
+  late final PosePreprocessor preprocessor;
   List<Pose> wheelPoses=[];
   double rotation=0,start=0,travel=0;
   bool ready=false,busy=false,spinning=false;
   @override void initState() {
     super.initState();
+    preprocessor=PosePreprocessor(deck);
     animation=AnimationController(vsync:this,duration:const Duration(milliseconds:3400))
       ..addListener(()=>setState(()=>rotation=start+travel*(1-pow(1-animation.value,4))));
     deck.addListener(changed); load();
   }
   void changed(){if(mounted)setState((){});}
   Future<void> load() async {
-    try { await deck.load(); rotation=deck.lastDraw?.target??0; await thumbnails(); }
+    try { await deck.load(); rotation=deck.lastDraw?.target??0; await thumbnails(); preprocessor.start(); }
     catch(e){if(mounted)inform(context,'Saved deck could not fully load: $e');}
     if(mounted)setState(()=>ready=true);
   }
@@ -64,7 +67,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
     if(mounted)setState(()=>wheelPoses=deck.eligible.isEmpty?List.of(deck.poses):deck.eligible);
   }
   @override void dispose() {
-    deck.removeListener(changed); deck.dispose(); animation.dispose();
+    deck.removeListener(changed); preprocessor.dispose(); deck.dispose(); animation.dispose();
     for(final image in images.values){image.dispose();}
     super.dispose();
   }
@@ -73,8 +76,10 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
     var count=0;
     try {
       final picks=await ImagePicker().pickMultiImage(maxWidth:2000,maxHeight:2000,imageQuality:95);
-      for(final file in picks){await deck.addReference(await file.readAsBytes(),file.name);count++;}
+      final added=<Pose>[];
+      for(final file in picks){final pose=await deck.addReference(await file.readAsBytes(),file.name);added.add(pose);count++;}
       await deck.save(); await thumbnails();
+      for(final pose in added)preprocessor.enqueue(pose);
       if(mounted&&count>0)inform(context,'Added $count references.');
     }catch(e){await deck.save();await thumbnails();if(mounted)inform(context,'Added $count. $e');}
     finally{if(mounted)setState(()=>busy=false);}
@@ -85,7 +90,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
       if(action=='import') {
         final selected=await FilePicker.platform.pickFiles(type:FileType.custom,allowedExtensions:['json']);
         final path=selected?.files.single.path;
-        if(path!=null){final added=await deck.importDeck(File(path));await thumbnails();if(mounted)inform(context,'Imported $added valid references. Invalid entries were skipped.');}
+        if(path!=null){final added=await deck.importDeck(File(path));await thumbnails();preprocessor.start();if(mounted)inform(context,'Imported $added valid references. Preprocessing continues in the background.');}
       } else if(action=='export') {
         final file=await deck.exportDeck();await shareFile(file.path,'Pose Roulette deck');
       } else if(action=='round') { await deck.resetRound();await thumbnails(); }
@@ -167,11 +172,20 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
               child:ClipRRect(borderRadius:BorderRadius.circular(14),child:Stack(fit:StackFit.expand,children:[
                 Image.file(File(p.path),fit:BoxFit.cover,cacheWidth:240),
                 if(p.used)const Positioned(top:6,left:6,child:CircleAvatar(radius:13,child:Icon(Icons.check,size:18))),
+                Positioned(left:6,bottom:34,child:Container(
+                  padding:const EdgeInsets.symmetric(horizontal:7,vertical:4),
+                  decoration:BoxDecoration(color:p.prep.quality=='native-quality'?Colors.green.shade800:Colors.black54,borderRadius:BorderRadius.circular(9)),
+                  child:Text(p.prep.ready?(p.prep.quality=='native-quality'?'READY+':'READY'):'PREP',style:const TextStyle(fontSize:10,fontWeight:FontWeight.w700)))),
                 Positioned(right:0,top:0,child:IconButton(tooltip:'Remove reference',onPressed:locked?null:()=>remove(p),
                   icon:const Icon(Icons.close,size:20),style:IconButton.styleFrom(backgroundColor:Colors.black38))),
                 Align(alignment:Alignment.bottomCenter,child:Container(width:double.infinity,color:Colors.black54,
                   padding:const EdgeInsets.all(6),child:Text(p.name,maxLines:1,overflow:TextOverflow.ellipsis)))])));}),
-          const SizedBox(height:20),const Text('Native preview · Pixel 9 Pro XL / iPhone 17 Pro Max targets\nCamera quality and hardware features depend on actual device support.',textAlign:TextAlign.center)
+          const SizedBox(height:20),Text(
+            'Preprocessing never blocks the wheel. Fast guides land first; quality refinement keeps running in the background. '
+            'If you reach a pose before a feature is ready, that feature catches up there.',
+            textAlign:TextAlign.center,style:Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height:8),
+          const Text('Native preview · Pixel 9 Pro XL / iPhone 17 Pro Max targets\nCamera quality and hardware features depend on actual device support.',textAlign:TextAlign.center)
         ])))))));
   }
 }
