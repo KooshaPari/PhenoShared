@@ -57,15 +57,17 @@ class PosePoint {
 
 class PosePreparation {
   PosePreparation({this.ready=false,this.stage='Queued',this.quality='none',this.error,
-    Map<String,PosePoint>? landmarks,int? updatedAt})
-      : landmarks=landmarks??{},updatedAt=updatedAt??DateTime.now().millisecondsSinceEpoch;
+    Map<String,PosePoint>? landmarks,Map<String,dynamic>? semantics,int? updatedAt})
+      : landmarks=landmarks??{},semantics=semantics,updatedAt=updatedAt??DateTime.now().millisecondsSinceEpoch;
   bool ready;
   String stage,quality;
   String? error;
   Map<String,PosePoint> landmarks;
+  Map<String,dynamic>? semantics;
   int updatedAt;
   Map<String,dynamic> json()=>{'ready':ready,'stage':stage,'quality':quality,'error':error,
-    'updatedAt':updatedAt,'landmarks':landmarks.map((k,v)=>MapEntry(k,v.json()))};
+    'updatedAt':updatedAt,'landmarks':landmarks.map((k,v)=>MapEntry(k,v.json())),
+    if(semantics!=null)'semantics':semantics};
   factory PosePreparation.fromJson(Object? raw){
     if(raw is! Map)return PosePreparation();
     final j=Map<String,dynamic>.from(raw);
@@ -77,7 +79,8 @@ class PosePreparation {
     }
     return PosePreparation(ready:j['ready']==true,stage:j['stage'] as String? ?? 'Queued',
       quality:j['quality'] as String? ?? 'none',error:j['error'] as String?,
-      landmarks:points,updatedAt:j['updatedAt'] as int?);
+      landmarks:points,semantics:j['semantics'] is Map?Map<String,dynamic>.from(j['semantics']):null,
+      updatedAt:j['updatedAt'] as int?);
   }
 }
 
