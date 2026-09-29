@@ -34,6 +34,11 @@ import CoreImage
           result(FlutterError(code:"ARG",message:"Missing matte path",details:nil)); return
         }
         self.qualityMatte(input:input, output:output, result:result)
+      case "poseImage":
+        guard let args = call.arguments as? [String:Any], let input=args["input"] as? String else {
+          result(FlutterError(code:"ARG",message:"Missing pose image path",details:nil)); return
+        }
+        self.bodyPose(input:input, result:result)
       case "recap":
         guard let args=call.arguments as? [String:Any] else {
           result(FlutterError(code:"ARG",message:"Missing recap arguments",details:nil)); return
@@ -46,6 +51,43 @@ import CoreImage
     }
     GeneratedPluginRegistrant.register(with: self)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  private func bodyPose(input:String, result:@escaping FlutterResult) {
+    DispatchQueue.global(qos:.userInitiated).async {
+      do {
+        let request = VNDetectHumanBodyPoseRequest()
+        let handler = VNImageRequestHandler(url: URL(fileURLWithPath: input), options: [:])
+        try handler.perform([request])
+        guard let observation = request.results?.first else {
+          DispatchQueue.main.async { result([String:Any]()) }
+          return
+        }
+        let points = try observation.recognizedPoints(.all)
+        let wanted:[(String,VNHumanBodyPoseObservation.JointName)] = [
+          ("nose",.nose),
+          ("leftShoulder",.leftShoulder),("rightShoulder",.rightShoulder),
+          ("leftElbow",.leftElbow),("rightElbow",.rightElbow),
+          ("leftWrist",.leftWrist),("rightWrist",.rightWrist),
+          ("leftHip",.leftHip),("rightHip",.rightHip),
+          ("leftKnee",.leftKnee),("rightKnee",.rightKnee),
+          ("leftAnkle",.leftAnkle),("rightAnkle",.rightAnkle)
+        ]
+        var output=[String:[String:Double]]()
+        for (name,joint) in wanted {
+          guard let point=points[joint], point.confidence > 0 else { continue }
+          output[name]=[
+            "x":Double(point.location.x),
+            "y":Double(1-point.location.y),
+            "z":0,
+            "confidence":Double(point.confidence)
+          ]
+        }
+        DispatchQueue.main.async { result(output) }
+      } catch {
+        DispatchQueue.main.async { result(FlutterError(code:"POSE",message:error.localizedDescription,details:nil)) }
+      }
+    }
   }
 
   private func qualityMatte(input:String, output:String, result:@escaping FlutterResult) {
