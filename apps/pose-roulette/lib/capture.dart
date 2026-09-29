@@ -292,6 +292,10 @@ class FitHud extends StatelessWidget{
         const SizedBox(width:7),
         Flexible(child:Text(hint,maxLines:1,overflow:TextOverflow.ellipsis,
           style:const TextStyle(fontSize:11,fontWeight:FontWeight.w650))),
+        if(r!=null&&r.adaptivePressure>0)...[
+          const SizedBox(width:6),
+          Text('ADAPT undefined%',style:Theme.of(context).textTheme.labelSmall)
+        ],
         if(mode=='coach'&&r!=null)...[
           const SizedBox(width:7),
           Text('undefined/undefined',style:Theme.of(context).textTheme.labelSmall)
