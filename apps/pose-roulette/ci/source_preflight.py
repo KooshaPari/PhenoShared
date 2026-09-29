@@ -30,6 +30,10 @@ check("native source uses subject segmentation wording, not nonexistent native O
 check("native fast pose and cutout futures start before either is awaited", "final poseFuture=" in preprocess and "final maskFuture=" in preprocess and preprocess.index("final maskFuture=")<preprocess.index("try { points=await poseFuture;"))
 check("native quality pose and matte futures start before either is awaited", "final accurateFuture=" in preprocess and "final matteFuture=" in preprocess and preprocess.index("final matteFuture=")<preprocess.index("final accurate=await accurateFuture"))
 check("source preflight has no undeclared third-party Python dependency", "import yaml" not in Path(__file__).read_text())
+check("iOS static reference pose uses Apple Vision", '"poseImage"' in app_delegate and "VNDetectHumanBodyPoseRequest" in app_delegate)
+native=(root/"lib/native.dart").read_text()
+check("Dart bridge exposes native reference pose", "poseImage(String input)" in native)
+check("iOS preprocessing prefers native Vision reference pose", "Platform.isIOS?_nativeReferencePose" in preprocess)
 
 if fail:
     print("\nFAILED:",", ".join(fail))
