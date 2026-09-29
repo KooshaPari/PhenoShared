@@ -1,14 +1,19 @@
 import 'dart:math';
 import 'domain.dart';
 
+class AdaptiveWarpPoint {
+  const AdaptiveWarpPoint(this.dx,this.dy,this.weight);
+  final double dx,dy,weight;
+}
 class FitResult {
   const FitResult({required this.score,required this.shape,required this.framing,
     required this.hint,required this.perJoint,required this.visible,required this.total,
-    this.adaptiveX=1,this.adaptivePressure=0,this.canonicalSpread=100});
+    this.adaptiveX=1,this.adaptivePressure=0,this.canonicalSpread=100,this.warp=const {}});
   final int score,shape,framing,visible,total,adaptivePressure,canonicalSpread;
   final double adaptiveX;
   final String hint;
   final Map<String,double> perJoint;
+  final Map<String,AdaptiveWarpPoint> warp;
 }
 
 const fitBones=<List<String>>[
@@ -99,6 +104,7 @@ FitResult comparePoses(Map<String,PosePoint> target,Map<String,PosePoint> live){
   if(tArm.isFinite&&lArm.isFinite&&tArm>.001&&lArm>.001)logs.add(log(lArm/tArm));
   if(tStance.isFinite&&lStance.isFinite&&tStance>.001&&lStance>.001)logs.add(log(lStance/tStance));
   var adaptiveX=1.0,adaptivePressure=0,canonicalSpread=100;
+  final warp=<String,AdaptiveWarpPoint>{};
   if(logs.isNotEmpty){
     final raw=logs.reduce((x,y)=>x+y)/logs.length;
     canonicalSpread=(100*exp(-2*raw.abs())).round().clamp(0,100);
@@ -106,6 +112,25 @@ FitResult comparePoses(Map<String,PosePoint> target,Map<String,PosePoint> live){
       final bounded=(raw*.58).clamp(-.095,.095);
       adaptiveX=exp(bounded);
       adaptivePressure=(100*(bounded.abs()/.095).clamp(0.0,1.0)).round();
+    }
+  }
+
+  // Per-joint bounded warp for the *displayed guide only*. The canonical
+  // reference and score remain unchanged. This lets the silhouette register
+  // against a near pose before coaching the residual difference.
+  if(shape>=38&&framing>=25){
+    const maxJointShift=.085;
+    for(final key in _important){
+      final t=target[key],l=live[key];
+      if(t==null||l==null)continue;
+      final conf=min(t.confidence,l.confidence);
+      if(conf<.48)continue;
+      final dx=(l.x-t.x).clamp(-maxJointShift,maxJointShift);
+      final dy=(l.y-t.y).clamp(-maxJointShift,maxJointShift);
+      final mag=sqrt(dx*dx+dy*dy);
+      // Do not let a large mismatch drag the guide all the way to the user.
+      final gain=(1-(mag/maxJointShift)*.35).clamp(.42,.72);
+      warp[key]=AdaptiveWarpPoint(dx*gain,dy*gain,conf);
     }
   }
 
@@ -123,5 +148,5 @@ FitResult comparePoses(Map<String,PosePoint> target,Map<String,PosePoint> live){
     else hint=ddy>0?'Lower your $part ↓':'Raise your $part ↑';
   } else if(score<85) hint='Fine-tune the outline';
   return FitResult(score:score,shape:shape,framing:framing,hint:hint,perJoint:per,visible:visible,total:_important.length,
-    adaptiveX:adaptiveX,adaptivePressure:adaptivePressure,canonicalSpread:canonicalSpread);
+    adaptiveX:adaptiveX,adaptivePressure:adaptivePressure,canonicalSpread:canonicalSpread,warp:warp);
 }
