@@ -17,6 +17,7 @@ guide=(root/"lib/guide.dart").read_text()
 prepare=(root/"ci/prepare.py").read_text()
 preprocess=(root/"lib/preprocess.dart").read_text()
 app_delegate=(root/"platform/ios/AppDelegate.swift").read_text()
+android_bridge=(root/"platform/android/MainActivity.kt").read_text()
 recap=(root/"platform/ios/RecapRenderer.swift").read_text()
 
 check("native HUD contains no literal undefined", "'undefined'" not in capture and '"undefined"' not in capture)
@@ -34,6 +35,8 @@ check("iOS static reference pose uses Apple Vision", '"poseImage"' in app_delega
 native=(root/"lib/native.dart").read_text()
 check("Dart bridge exposes native reference pose", "poseImage(String input)" in native)
 check("iOS preprocessing prefers native Vision reference pose", "Platform.isIOS?_nativeReferencePose" in preprocess)
+check("Android quality matte requests confidence mask", "enableForegroundConfidenceMask" in android_bridge and "foregroundConfidenceMask" in android_bridge)
+check("Android quality matte no longer saves foreground RGB as a mask", "foregroundBitmap" not in android_bridge)
 
 if fail:
     print("\nFAILED:",", ".join(fail))
