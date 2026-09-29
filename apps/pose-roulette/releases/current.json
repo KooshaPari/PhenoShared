@@ -1,11 +1,11 @@
 {
   "product": "Pose Roulette",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "legacy_baseline": "v5.0",
   "release_date": "2026-09-29",
   "channel": "early-access",
-  "web_package_build": 1,
-  "release_kind": "SemVer migration + user-facing changelog; existing v5.0 behavior carried forward",
+  "web_package_build": 2,
+  "release_kind": "Patch: downloadable privacy-minimized diagnostics and release consistency",
   "platforms": {
     "web": "packaged for Vercel; deployment not performed by this change",
     "android": "not delivered",
@@ -21,7 +21,7 @@
     "pose-roulette-v5.0-vercel.zip": "db4759f3770a59a363cc879f03f87edad6263b93d1c3cfae68527494aa86736b",
     "pose-roulette-v5.0-source.zip": "90262fdf6d379c199e7349b5b3cf03dc39d1717c50f19a6ba5382f24e4ca997f"
   },
-  "native_source_observed": "62e3ac63dda3156e4b82fe9251ca4cf8efb96479",
+  "native_source_observed": "c6e846bd97568d2cc2a60222bcf376e99bb61e1e",
   "qualification": {
     "physical_devices": "not newly tested",
     "models": "not newly benchmarked",
