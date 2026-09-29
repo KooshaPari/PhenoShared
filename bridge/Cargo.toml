@@ -15,5 +15,10 @@ sha2 = "0.10"
 tokio = { version = "1", features = ["full"] }
 uuid = { version = "1", features = ["v4", "serde"] }
 
+hyper-util = { version = "0.1", features = ["server-auto", "service", "tokio"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-pemfile = "2"
+
 [dev-dependencies]
+tokio-tungstenite = "0.29"
 tempfile = "3"

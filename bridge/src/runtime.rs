@@ -9,6 +9,7 @@ use std::{
 use tokio::sync::{mpsc, Notify};
 
 pub struct Runtime {
+    storage: Option<std::path::PathBuf>,
     pub input: mpsc::Sender<String>,
     state: Mutex<History>,
     pub changed: Notify,
@@ -17,6 +18,7 @@ pub struct Runtime {
     detached_at: Mutex<std::time::Instant>,
 }
 
+#[derive(serde::Serialize, serde::Deserialize)]
 struct History {
     frames: VecDeque<(u64, String)>,
     next: u64,
@@ -35,6 +37,7 @@ impl Drop for Attachment {
 impl Runtime {
     pub fn new(input: mpsc::Sender<String>) -> Arc<Self> {
         Arc::new(Self {
+            storage: None,
             input,
             state: Mutex::new(History {
                 frames: VecDeque::new(),
@@ -79,7 +82,27 @@ impl Runtime {
         ))
     }
 
-    pub fn append(&self, raw: String) {
+    pub fn persistent(input: mpsc::Sender<String>, path: std::path::PathBuf) -> Arc<Self> {
+        let mut runtime = Self::new(input);
+        Arc::get_mut(&mut runtime).unwrap().storage = Some(path);
+        runtime
+    }
+
+    pub fn restore(path: std::path::PathBuf) -> io::Result<Arc<Self>> {
+        let (input, _) = mpsc::channel(1);
+        let runtime = Self::persistent(input, path.clone());
+        if path.exists() {
+            let data = std::fs::read(&path)?;
+            let mut history: History = serde_json::from_slice(&data).map_err(io::Error::other)?;
+            history.ended = true;
+            *runtime.state.lock().unwrap() = history;
+        } else {
+            runtime.end();
+        }
+        Ok(runtime)
+    }
+
+    pub fn append(&self, raw: String) -> io::Result<()> {
         let mut history = self.state.lock().unwrap();
         let sequence = history.next;
         history.next += 1;
@@ -90,8 +113,17 @@ impl Runtime {
                 history.bytes -= raw.len();
             }
         }
+        if let Some(path) = &self.storage {
+            let temp = path.with_extension(format!("{}.tmp", uuid::Uuid::new_v4()));
+            let mut file = crate::auth::private_file(&temp)?;
+            use std::io::Write;
+            file.write_all(&serde_json::to_vec(&*history).map_err(io::Error::other)?)?;
+            file.sync_all()?;
+            std::fs::rename(temp, path)?;
+        }
         drop(history);
         self.changed.notify_one();
+        Ok(())
     }
 
     pub fn detached_expired(&self) -> bool {
@@ -114,9 +146,9 @@ mod tests {
         let runtime = Runtime::new(tx);
         let first = runtime.attach(0).unwrap();
         assert!(runtime.attach(0).is_err());
-        runtime.append("response-one".into());
+        runtime.append("response-one".into()).unwrap();
         drop(first);
-        runtime.append("response-two".into());
+        runtime.append("response-two".into()).unwrap();
         let _next = runtime.attach(1).unwrap();
         assert_eq!(
             runtime.after(1).unwrap().0,
@@ -129,9 +161,23 @@ mod tests {
         let (tx, _) = mpsc::channel(4);
         let runtime = Runtime::new(tx);
         for _ in 0..2049 {
-            runtime.append("frame".into());
+            runtime.append("frame".into()).unwrap();
         }
         assert!(runtime.after(0).is_err());
         assert_eq!(runtime.after(1).unwrap().0.len(), 2048);
+    }
+    #[test]
+    fn restart_preserves_cursor_and_ends_runtime() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("frames");
+        let (tx, _) = mpsc::channel(1);
+        let runtime = Runtime::persistent(tx, path.clone());
+        runtime.append("first".into()).unwrap();
+        runtime.append("second".into()).unwrap();
+        drop(runtime);
+        let restored = Runtime::restore(path).unwrap();
+        let (frames, ended) = restored.after(1).unwrap();
+        assert_eq!(frames, vec![(2, "second".into())]);
+        assert!(ended);
     }
 }

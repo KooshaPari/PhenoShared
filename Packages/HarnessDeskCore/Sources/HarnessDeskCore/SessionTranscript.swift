@@ -15,10 +15,17 @@ public final class SessionTranscriptModel {
     public private(set) var entries: [TranscriptEntry] = []
     public private(set) var status = "Not loaded"
     public private(set) var error: String?
+    public var draft = ""
+    public private(set) var controlled = false
+    public private(set) var sending = false
+    public private(set) var acquiring = false
+    public private(set) var pending: [PendingInteraction] = []
+    public let controllerKey: String?
     private let channel: JSONRPCClient
     private var observer: Task<Void, Never>?
 
-    public init(session: HarnessSession, channel: JSONRPCClient) {
+    public init(session: HarnessSession, channel: JSONRPCClient, controllerKey: String? = nil) {
+        self.controllerKey = controllerKey
         self.session = session
         self.channel = channel
     }
@@ -35,6 +42,8 @@ public final class SessionTranscriptModel {
                 self?.receive(event)
             }
             self?.status = "Disconnected"
+            self?.controlled = false
+            self?.pending = []
         }
         do {
             _ = try await channel.call("session/load", params: .object([
@@ -50,16 +59,72 @@ public final class SessionTranscriptModel {
         }
     }
 
+    public func takeControl() async {
+        guard let controllerKey, !acquiring else { return }
+        acquiring = true
+        defer { acquiring = false }
+        do {
+            entries = []
+            let result = try await channel.call("session/load", params: .object([
+                "sessionId": .string(session.sessionId), "cwd": .string(session.cwd),
+                "mcpServers": .array([]), "_meta": .object([controllerKey: .bool(true)])
+            ]))
+            controlled = result["_meta"]?[controllerKey] == .bool(true)
+            status = controlled ? "Control acquired" : "View only - control not granted"
+        } catch { self.error = error.localizedDescription; controlled = false }
+    }
+
+    public func send() async {
+        guard controlled, !sending, !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        let text = draft
+        sending = true
+        defer { sending = false }
+        do {
+            let result = try await channel.call("session/prompt", params: .object([
+                "sessionId": .string(session.sessionId),
+                "prompt": .array([.object(["type": .string("text"), "text": .string(text)])])
+            ]), timeout: nil)
+            status = result["stopReason"]?.stringValue ?? "Turn finished"
+            if draft == text { draft = "" }
+        } catch { self.error = "Prompt outcome is uncertain: \(error.localizedDescription)" }
+    }
+
+    public func cancel() async {
+        guard controlled else { return }
+        do {
+            try await channel.notify("session/cancel", params: .object(["sessionId": .string(session.sessionId)]))
+            status = "Cancellation requested"
+        } catch { self.error = error.localizedDescription }
+    }
+
+    public func respond(_ request: PendingInteraction, result: JSONValue) async {
+        guard controlled, pending.contains(where: { $0.id == request.id }) else { return }
+        pending.removeAll { $0.id == request.id }
+        do {
+            try await channel.respond(to: request.requestID, result: result)
+            status = "Decision sent"
+        } catch { self.error = error.localizedDescription }
+    }
+
     public func stop() {
         observer?.cancel()
         observer = nil
     }
 
     private func receive(_ event: JSONRPCMessage) {
+        if let interaction = PendingInteraction(event: event, sessionID: session.sessionId), controlled {
+            if !pending.contains(where: { $0.id == interaction.id }) { pending.append(interaction) }
+            return
+        }
         guard event.method == "session/update",
               event.params?["sessionId"]?.stringValue == session.sessionId,
               let update = event.params?["update"],
               let kind = update["sessionUpdate"]?.stringValue else { return }
+        if let key = controllerKey, update["_meta"]?[key] == .bool(false) {
+            controlled = false
+            pending = []
+            status = "Control lost - view only"
+        }
         switch kind {
         case "user_message_chunk", "agent_message_chunk", "agent_thought_chunk":
             if let text = update["content"]?["text"]?.stringValue {
@@ -83,6 +148,11 @@ public struct SessionTranscriptView: View {
             Text(model.session.sessionId).font(.caption).textSelection(.enabled)
             Text(model.status).foregroundStyle(.secondary)
             if let error = model.error { Text(error).foregroundStyle(.red) }
+            if let request = model.pending.first {
+                InteractionView(request: request) { result in
+                    Task { await model.respond(request, result: result) }
+                }
+            }
             if model.entries.isEmpty {
                 ContentUnavailableView("No transcript received", systemImage: "text.bubble")
             } else {
@@ -92,6 +162,17 @@ public struct SessionTranscriptView: View {
                         Text(entry.text).textSelection(.enabled)
                     }
                 }
+            }
+            if model.controlled {
+                TextEditor(text: $model.draft).frame(minHeight: 80, maxHeight: 150)
+                    .accessibilityLabel("Prompt draft")
+                HStack {
+                    Button("Send") { Task { await model.send() } }
+                        .disabled(model.sending || model.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    if model.sending { Button("Cancel turn") { Task { await model.cancel() } } }
+                }
+            } else if model.controllerKey != nil {
+                Button("Take control") { Task { await model.takeControl() } }.disabled(model.acquiring)
             }
         }
         .padding()

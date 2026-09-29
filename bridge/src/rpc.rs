@@ -86,7 +86,7 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
     }
     let result = match method {
         "bridge/health" => Ok(json!({"ready":true,"hostId":app.config.host_id,
-            "bridgeInstanceId":app.instance_id,"remoteTls":false,
+            "bridgeInstanceId":app.instance_id,"remoteTls":app.config.tls.is_some(),
             "apns":false,"herdrTerminal":false})),
         "acp/open" => {
             let harness = params
@@ -118,7 +118,7 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                         return error(id, -32004, "connection identity mismatch");
                     }
                     return json!({"jsonrpc":"2.0","id":id,"result":{
-                        "connectionId":connection_id,"endpoint":format!("/acp/{}",connection_id),"transportVersion":"1"}});
+                        "connectionId":connection_id,"endpoint":format!("/acp/{}",connection_id),"transportVersion":"1","replay":true}});
                 }
                 if opens.len() >= 32 {
                     return error(id, -32004, "connection capacity reached");
@@ -129,12 +129,23 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                         owner: device.device_id.clone(),
                         adapter: adapter.clone(),
                         mode: mode.into(),
+                        history: crate::connections::history_path(&app.config, &connection_id).ok(),
                         runtime: Arc::new(std::sync::Mutex::new(None)),
                     },
                 );
+                if crate::connections::save(
+                    &app.config,
+                    &connection_id,
+                    opens.get(&connection_id).unwrap(),
+                )
+                .is_err()
+                {
+                    opens.remove(&connection_id);
+                    return error(id, -32004, "connection persistence failed");
+                }
                 Ok(json!({"connectionId":connection_id,
                     "endpoint":format!("/acp/{}",connection_id),
-                    "transportVersion":"1"}))
+                    "transportVersion":"1","replay":true}))
             } else {
                 Err("adapter unavailable")
             }
@@ -146,6 +157,9 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                 .unwrap_or("");
             let mut opens = app.opens.lock().unwrap();
             if opens.get(key).is_some_and(|o| o.owner == device.device_id) {
+                if crate::connections::close(&app.config, key).is_err() {
+                    return error(id, -32004, "connection close persistence failed");
+                }
                 if let Some(open) = opens.remove(key) {
                     if let Some(runtime) = open.runtime.lock().unwrap().as_ref() {
                         runtime.stop.notify_one();

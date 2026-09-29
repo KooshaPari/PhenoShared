@@ -2,7 +2,7 @@ use crate::{auth::Device, config::Adapter, App};
 use axum::extract::ws::{Message, WebSocket};
 use futures_util::StreamExt;
 use serde_json::Value;
-use std::{collections::HashSet, sync::Arc};
+use std::sync::Arc;
 use tokio::{
     io::{AsyncBufReadExt, AsyncWriteExt, BufReader},
     process::Command,
@@ -14,6 +14,7 @@ pub struct Open {
     pub owner: String,
     pub adapter: Adapter,
     pub mode: String,
+    pub history: Option<std::path::PathBuf>,
     pub runtime: Arc<std::sync::Mutex<Option<Arc<crate::runtime::Runtime>>>>,
 }
 
@@ -34,68 +35,15 @@ fn valid_frame(raw: &str) -> Option<Value> {
     Some(value)
 }
 
-fn inside(device: &Device, app: &App, path: &str) -> bool {
-    let Ok(target) = std::fs::canonicalize(path) else {
-        return false;
-    };
-    device
-        .workspaces
-        .iter()
-        .filter_map(|name| app.config.workspaces.get(name))
-        .filter_map(|root| std::fs::canonicalize(root).ok())
-        .any(|root| target.starts_with(root))
-}
-
-fn permitted_client_request(
-    value: &Value,
-    open: &Open,
-    device: &Device,
-    app: &App,
-    owned: &HashSet<String>,
-) -> bool {
-    let Some(method) = value.get("method").and_then(Value::as_str) else {
-        return true;
-    };
-    let params = value.get("params").unwrap_or(&Value::Null);
-    match method {
-        "initialize" => true,
-        "session/list" => true,
-        "session/new" if open.mode == "new" => {
-            params
-                .get("cwd")
-                .and_then(Value::as_str)
-                .is_some_and(|p| inside(device, app, p))
-                && params
-                    .get("mcpServers")
-                    .and_then(Value::as_array)
-                    .is_some_and(Vec::is_empty)
-        }
-        "session/load" if open.mode == "browse" => {
-            params
-                .get("cwd")
-                .and_then(Value::as_str)
-                .is_some_and(|p| inside(device, app, p))
-                && params
-                    .get("mcpServers")
-                    .and_then(Value::as_array)
-                    .is_some_and(Vec::is_empty)
-                && params.get("_meta").is_none()
-                && params.get("additionalDirectories").is_none()
-        }
-        "session/prompt" | "session/cancel" => params
-            .get("sessionId")
-            .and_then(Value::as_str)
-            .is_some_and(|s| owned.contains(s)),
-        _ => false,
-    }
-}
-
 pub async fn proxy(mut ws: WebSocket, app: Arc<App>, open: Open, device: Device, mut cursor: u64) {
     let runtime = {
         let mut slot = open.runtime.lock().unwrap();
         slot.get_or_insert_with(|| {
             let (input, receiver) = mpsc::channel(64);
-            let runtime = crate::runtime::Runtime::new(input);
+            let runtime = match open.history.clone() {
+                Some(path) => crate::runtime::Runtime::persistent(input, path),
+                None => crate::runtime::Runtime::new(input),
+            };
             tokio::spawn(supervise(
                 app.clone(),
                 open.clone(),
@@ -108,12 +56,23 @@ pub async fn proxy(mut ws: WebSocket, app: Arc<App>, open: Open, device: Device,
         .clone()
     };
     let Ok(_attachment) = runtime.attach(cursor) else {
-        let _ = ws.send(Message::Close(None)).await;
+        let _ = ws
+            .send(Message::Close(Some(axum::extract::ws::CloseFrame {
+                code: 4009,
+                reason: "connection attached or cursor invalid; resync required".into(),
+            })))
+            .await;
         return;
     };
     loop {
         let notified = runtime.changed.notified();
         let Ok((frames, ended)) = runtime.after(cursor) else {
+            let _ = ws
+                .send(Message::Close(Some(axum::extract::ws::CloseFrame {
+                    code: 4009,
+                    reason: "replay cursor expired; resync required".into(),
+                })))
+                .await;
             break;
         };
         for (sequence, raw) in frames {
@@ -176,10 +135,7 @@ async fn supervise(
             }
         }
     });
-    let mut client_pending = HashSet::new();
-    let mut agent_pending = HashSet::new();
-    let mut owned = HashSet::new();
-    let mut new_requests = HashSet::new();
+    let mut policy = crate::acp_policy::Policy::default();
     let mut lifecycle = tokio::time::interval(std::time::Duration::from_secs(30));
     loop {
         tokio::select! {
@@ -191,33 +147,37 @@ async fn supervise(
                 if app.registry.authenticate_token_hash(&device.token_hash).is_none() { break; }
                 let Some(raw) = incoming else { break; };
                 let Some(value) = valid_frame(&raw) else { break; };
-                if let Some(method) = value.get("method").and_then(Value::as_str) {
-                    if !permitted_client_request(&value, &open, &device, &app, &owned) { break; }
+                if value.get("method").and_then(Value::as_str).is_some() {
+                    if !policy.permits(&value, &open, &device, &app) { break; }
                     if let Some(key) = id(&value) {
-                        if !client_pending.insert(key.clone()) { break; }
-                        if method == "session/new" { new_requests.insert(key); }
+                        if policy.pending.insert(key,value.clone()).is_some() { break; }
                     }
                 } else if let Some(key) = id(&value) {
-                    if !agent_pending.remove(&key) { break; }
+                    if !policy.agent_pending.remove(&key).is_some_and(|session| policy.owned.contains(&session)) { break; }
                 } else { break; }
                 if stdin.write_all(raw.as_bytes()).await.is_err() || stdin.write_all(b"\n").await.is_err() { break; }
             }
             from_agent = rx.recv() => {
                 let Some(raw) = from_agent else { break; };
-                let Some(value) = valid_frame(&raw) else { break; };
+                let Some(mut value) = valid_frame(&raw) else { break; };
+                policy.update(&value);
                 if value.get("method").is_some() {
                     if let Some(key) = id(&value) {
-                        if !agent_pending.insert(key) { break; }
+                        let session = value["params"]["sessionId"].as_str().or_else(|| value["params"]["_meta"]["io.phenotype/sessionId"].as_str()).unwrap_or("").to_owned();
+                        if !policy.owned.contains(&session) {
+                            let result = if value["method"] == "session/request_permission" {
+                                serde_json::json!({"outcome":{"outcome":"cancelled"}})
+                            } else { serde_json::json!({"action":"cancel"}) };
+                            let reply = serde_json::json!({"jsonrpc":"2.0","id":value["id"],"result":result}).to_string();
+                            if stdin.write_all(format!("{reply}\n").as_bytes()).await.is_err() { break; }
+                            continue;
+                        }
+                        if policy.agent_pending.insert(key,session).is_some() { break; }
                     }
                 } else if let Some(key) = id(&value) {
-                    if !client_pending.remove(&key) { break; }
-                    if new_requests.remove(&key) {
-                        if let Some(session) = value.pointer("/result/sessionId").and_then(Value::as_str) {
-                            owned.insert(session.to_owned());
-                        }
-                    }
+                    if !policy.response(&key,&mut value,&device,&app) { break; }
                 } else { break; }
-                runtime.append(raw);
+                if runtime.append(value.to_string()).is_err() { break; }
             }
         }
     }

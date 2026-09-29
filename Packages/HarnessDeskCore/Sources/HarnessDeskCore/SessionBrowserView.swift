@@ -37,6 +37,8 @@ public struct SessionBrowserView: View {
                         model.disconnect()
                     }
                 }
+                Button("Forget stored pairing", role: .destructive) { model.forgetHost() }
+                    .disabled(model.hostAddress.isEmpty || model.isConnecting)
                 if let errorMessage = model.errorMessage {
                     Text(errorMessage)
                         .font(.callout)

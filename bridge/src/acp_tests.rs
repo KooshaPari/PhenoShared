@@ -20,6 +20,7 @@ async fn subprocesses_isolate_same_ids_and_survive_detach() {
             host_name: "test".into(),
             socket: dir.path().join("socket"),
             listen: "127.0.0.1:0".into(),
+            tls: None,
             adapters: vec![],
             workspaces: HashMap::new(),
         },
@@ -39,6 +40,7 @@ async fn subprocesses_isolate_same_ids_and_survive_detach() {
             owner: device.device_id.clone(),
             adapter,
             mode: "browse".into(),
+            history: None,
             runtime: Arc::new(Mutex::new(None)),
         };
         tasks.push(tokio::spawn(supervise(

@@ -1,9 +1,12 @@
 mod acp;
+mod acp_policy;
 mod auth;
 mod config;
+mod connections;
 mod files;
 mod rpc;
 mod runtime;
+mod transport;
 
 use acp::Open;
 use auth::Registry;
@@ -42,10 +45,11 @@ fn registry_path(config: &Path) -> PathBuf {
 fn app(config_path: &Path) -> io::Result<Arc<App>> {
     let config = Config::load(config_path)?;
     let registry = Registry::open(&registry_path(config_path))?;
+    let opens = connections::load(&config)?;
     Ok(Arc::new(App {
         config,
         registry,
-        opens: Mutex::new(HashMap::new()),
+        opens: Mutex::new(opens),
         instance_id: uuid::Uuid::new_v4().to_string(),
     }))
 }
@@ -156,7 +160,13 @@ async fn serve(app: Arc<App>) -> io::Result<()> {
         .route("/control/v1", get(rpc_upgrade))
         .route("/acp/{id}", get(acp_upgrade))
         .with_state(app.clone());
-    let http = axum::serve(tcp, router);
+    let tls = app
+        .config
+        .tls
+        .as_ref()
+        .map(transport::tls_acceptor)
+        .transpose()?;
+    let http = transport::serve(tcp, router, tls);
     tokio::select! {
         result = http => result?,
         result = async {
@@ -187,7 +197,7 @@ async fn main() -> io::Result<()> {
     match args[1].as_str() {
         "check" => {
             println!(
-                "host {}: config valid; {} configured adapter(s); loopback transport only",
+                "host {}: config valid; {} configured adapter(s); configuration accepted",
                 app.config.host_id,
                 app.config.adapters.len()
             );
@@ -235,3 +245,6 @@ async fn main() -> io::Result<()> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod wire_tests;

@@ -68,3 +68,34 @@
   build experiment uses per-invocation `EXCLUDED_SOURCE_FILE_NAMES=Shaders.metal`;
   pinned SwiftTerm defaults to CPU rendering, but includes shader processing
   unconditionally in its package. No dependency checkout modifications.
+
+### Durable recovery, pairing and interaction source checkpoint
+
+- Connection manifests and bounded frame snapshots are persisted under the
+  configured socket's `.connections` sibling directory (0700, files0600).
+  Restart restores ended history/cursors and never silently respawns an adapter.
+  The native transport resumes physical disconnects from its received-frame count
+  with three bounded retries, stops on explicit resync errors and never resends
+  prompts. App-process restart restoration of logical connections is still queued.
+- TLS via Rustls accepts only private/loopback binds; non-loopback requires a
+  configured certificate and private key. Native remote URLs require trusted WSS;
+  pairing tokens are stored in device-local Keychain after successful negotiation.
+- Explicit takeover uses negotiated harness-specific interactionController metadata.
+  Prompt/cancel require a successful matching grant; controller loss clears pending
+  interactions. Bridge requires discovered exact session/workspace identity and
+  validates grant/loss. Native permission choices retain exact option IDs; forms
+  support typed primitive and indexed single/multiple choices and refuse secrets.
+  KCode/Forge owners are qualifying their corresponding ownership implementations.
+- Validation: bridge nine-test suite passed (including scoped grant/loss, durable
+  replay, authenticated WebSocket retry -> one child and actual two-child ID
+  isolation). Separate TLS wire test passed trusted-certificate success and
+  untrusted-certificate rejection. Swift six-test suite passed including form
+  negatives and process-owned AppKit CPU terminal display, without captures.
+- Both macOS and iOS Simulator app targets built successfully with per-invocation
+  `EXCLUDED_SOURCE_FILE_NAMES=Shaders.metal`, signing disabled, and only the audited
+  SwiftTerm plugin exemption. Initial iOS retry required a fresh source-file plan
+  after new Swift files were added. This is build evidence, not installed device
+  UI or actual host/harness acceptance. Optional GPU shader path remains unqualified.
+- Remaining: logical connection recovery after app kill, persistent harness/device
+  end-to-end interactions, Herdr PTY, local voice, file TOCTOU hardening and
+  diff/preview/attachments, notifications, signing/install and acceptance coverage.

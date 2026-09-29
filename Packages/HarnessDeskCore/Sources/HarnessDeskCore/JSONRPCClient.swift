@@ -30,6 +30,9 @@ public struct JSONRPCFailure: Codable, Sendable, Error {
 
 public actor JSONRPCClient {
     private let request: URLRequest
+    private let replayable: Bool
+    private var receivedFrames = 0
+    private var reconnectAttempts = 0
     private var socket: URLSessionWebSocketTask?
     private var readTask: Task<Void, Never>?
     private var nextID = 0
@@ -37,7 +40,8 @@ public actor JSONRPCClient {
     private var pending: [String: CheckedContinuation<JSONValue, Error>] = [:]
     private var listeners: [UUID: AsyncStream<JSONRPCMessage>.Continuation] = [:]
 
-    public init(url: URL, bearerToken: String?) {
+    public init(url: URL, bearerToken: String?, replayable: Bool = false) {
+        self.replayable = replayable
         var request = URLRequest(url: url)
         request.timeoutInterval = 20
         if let bearerToken, !bearerToken.isEmpty {
@@ -66,7 +70,7 @@ public actor JSONRPCClient {
         return stream
     }
 
-    public func call(_ method: String, params: JSONValue = .object([:])) async throws -> JSONValue {
+    public func call(_ method: String, params: JSONValue = .object([:]), timeout: Duration? = .seconds(30)) async throws -> JSONValue {
         guard let socket else { throw URLError(.notConnectedToInternet) }
         nextID += 1
         let id = String(nextID)
@@ -74,9 +78,11 @@ public actor JSONRPCClient {
         let data = try JSONEncoder().encode(message)
         return try await withCheckedThrowingContinuation { continuation in
             pending[id] = continuation
-            deadlines[id] = Task { [weak self] in
-                do { try await Task.sleep(for: .seconds(30)) } catch { return }
-                await self?.failRequest(id, error: URLError(.timedOut))
+            if let timeout {
+                deadlines[id] = Task { [weak self] in
+                    do { try await Task.sleep(for: timeout) } catch { return }
+                    await self?.failRequest(id, error: URLError(.timedOut))
+                }
             }
             Task { [weak self] in
                 do {
@@ -91,6 +97,12 @@ public actor JSONRPCClient {
     public func notify(_ method: String, params: JSONValue = .object([:])) async throws {
         guard let socket else { throw URLError(.notConnectedToInternet) }
         let message = JSONRPCMessage(method: method, params: params)
+        try await socket.send(.string(String(decoding: try JSONEncoder().encode(message), as: UTF8.self)))
+    }
+
+    public func respond(to id: JSONValue, result: JSONValue) async throws {
+        guard let socket else { throw URLError(.notConnectedToInternet) }
+        let message = JSONRPCMessage(id: id, result: result)
         try await socket.send(.string(String(decoding: try JSONEncoder().encode(message), as: UTF8.self)))
     }
 
@@ -123,6 +135,7 @@ public actor JSONRPCClient {
                 @unknown default: continue
                 }
                 let message = try JSONDecoder().decode(JSONRPCMessage.self, from: data)
+                receivedFrames += 1
                 if message.method == nil, let id = message.id, let key = id.stringValue, let continuation = pending.removeValue(forKey: key) {
                     deadlines.removeValue(forKey: key)?.cancel()
                     if let failure = message.error {
@@ -139,6 +152,26 @@ public actor JSONRPCClient {
                 }
             }
         } catch {
+            if replayable, socket.closeCode.rawValue != 4009, !Task.isCancelled, reconnectAttempts < 3 {
+                reconnectAttempts += 1
+                do {
+                    try await Task.sleep(for: .seconds(reconnectAttempts))
+                    guard self.socket != nil else { return }
+                    var next = request
+                    if let url = next.url, var parts = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+                        var query = parts.queryItems ?? []
+                        query.removeAll { $0.name == "after" }
+                        query.append(URLQueryItem(name: "after", value: String(receivedFrames)))
+                        parts.queryItems = query
+                        next.url = parts.url
+                    }
+                    let replacement = URLSession.shared.webSocketTask(with: next)
+                    self.socket = replacement
+                    replacement.resume()
+                    await readMessages()
+                    return
+                } catch {}
+            }
             for continuation in pending.values {
                 continuation.resume(throwing: error)
             }

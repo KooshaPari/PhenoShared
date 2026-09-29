@@ -34,9 +34,26 @@ public final class SessionBrowserModel {
 
     private var control: JSONRPCClient?
     private var agentCapabilities: [String: JSONValue] = [:]
+    private var connectionIDs: [String: String] = [:]
     private var agentChannels: [String: JSONRPCClient] = [:]
 
-    public init() {}
+    public init() {
+        hostAddress = UserDefaults.standard.string(forKey: "HarnessDesk.lastHost") ?? ""
+        if !hostAddress.isEmpty {
+            do { pairingToken = try PairingStore.token(for: hostAddress) ?? "" }
+            catch { errorMessage = error.localizedDescription }
+        }
+    }
+
+    public func forgetHost() {
+        disconnect()
+        do {
+            try PairingStore.forget(host: hostAddress)
+            UserDefaults.standard.removeObject(forKey: "HarnessDesk.lastHost")
+            pairingToken = ""
+            hostAddress = ""
+        } catch { errorMessage = error.localizedDescription }
+    }
 
     public func connect() async {
         guard !isConnecting else { return }
@@ -57,6 +74,11 @@ public final class SessionBrowserModel {
                 "deviceId": .string(deviceId),
                 "capabilities": .object(["eventReplay": .bool(false), "notifications": .bool(false)])
             ]))
+            guard hello["protocolVersion"] == .string("1") else {
+                throw BridgeClientError.invalidResponse("Host selected an unsupported protocol version.")
+            }
+            try PairingStore.save(token: pairingToken, for: hostAddress)
+            UserDefaults.standard.set(hostAddress, forKey: "HarnessDesk.lastHost")
             hostName = hello["hostName"]?.stringValue ?? hello["hostId"]?.stringValue ?? "Paired host"
             isConnected = true
             guard let definitions = hello["adapters"]?.arrayValue else {
@@ -77,10 +99,15 @@ public final class SessionBrowserModel {
     public func disconnect() {
         let currentControl = control
         let currentChannels = Array(agentChannels.values)
+        let currentIDs = Array(connectionIDs.values)
+        connectionIDs.removeAll()
         control = nil
         agentChannels.removeAll()
         agentCapabilities.removeAll()
         Task {
+            for id in currentIDs {
+                _ = try? await currentControl?.call("acp/close", params: .object(["connectionId": .string(id)]), timeout: .seconds(2))
+            }
             await currentControl?.close()
             for channel in currentChannels { await channel.close() }
         }
@@ -104,6 +131,7 @@ public final class SessionBrowserModel {
                 "harnessId": .string(id),
                 "mode": .string("browse")
             ]))
+            if let connectionID = opened["connectionId"]?.stringValue { connectionIDs[id] = connectionID }
             guard let endpointText = opened["endpoint"]?.stringValue,
                   let endpoint = URL(string: endpointText, relativeTo: controlURL)?.absoluteURL else {
                 throw BridgeClientError.invalidResponse("Adapter returned no valid ACP endpoint.")
@@ -112,11 +140,11 @@ public final class SessionBrowserModel {
                   endpoint.scheme == controlURL.scheme else {
                 throw BridgeClientError.invalidResponse("ACP endpoint changed the paired host origin.")
             }
-            let channel = JSONRPCClient(url: endpoint, bearerToken: opened["connectionToken"]?.stringValue ?? pairingToken)
+            let channel = JSONRPCClient(url: endpoint, bearerToken: opened["connectionToken"]?.stringValue ?? pairingToken, replayable: opened["replay"] == .bool(true))
             try await channel.connect()
             let initialized = try await channel.call("initialize", params: .object([
                 "protocolVersion": .number(1),
-                "clientCapabilities": .object([:]),
+                "clientCapabilities": .object(["elicitation": .object(["form": .object([:])])]),
                 "clientInfo": .object(["name": .string("HarnessDesk"), "version": .string(HarnessDeskBuild.version)])
             ]))
             agentChannels[id] = channel
@@ -161,7 +189,9 @@ public final class SessionBrowserModel {
     public func transcript(for session: HarnessSession) -> SessionTranscriptModel? {
         guard agentCapabilities[session.harnessId]?["loadSession"] == .bool(true),
               let channel = agentChannels[session.harnessId] else { return nil }
-        return SessionTranscriptModel(session: session, channel: channel)
+        let metadata = agentCapabilities[session.harnessId]?["_meta"]
+        let key = ["jcode.interactionController", "io.phenotype/interactionController"].first { metadata?[$0] == .bool(true) }
+        return SessionTranscriptModel(session: session, channel: channel, controllerKey: key)
     }
 
     public var deviceId: String {
@@ -173,6 +203,10 @@ public final class SessionBrowserModel {
     }
 
     private func closeConnections() async {
+        for id in connectionIDs.values {
+            _ = try? await control?.call("acp/close", params: .object(["connectionId": .string(id)]), timeout: .seconds(2))
+        }
+        connectionIDs.removeAll()
         await control?.close()
         control = nil
         for channel in agentChannels.values { await channel.close() }
@@ -185,8 +219,11 @@ public final class SessionBrowserModel {
         guard var components = URLComponents(string: text),
               let scheme = components.scheme?.lowercased(),
               ["ws", "wss"].contains(scheme),
-              components.host != nil else {
+              components.host != nil, components.user == nil, components.password == nil else {
             throw BridgeClientError.invalidAddress
+        }
+        if scheme == "ws", !["localhost", "127.0.0.1", "::1", "[::1]"].contains(components.host!.lowercased()) {
+            throw BridgeClientError.invalidResponse("Remote hosts require a trusted wss:// TLS connection.")
         }
         if !components.path.hasSuffix("/control/v1") {
             let basePath = components.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))

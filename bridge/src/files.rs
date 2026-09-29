@@ -159,6 +159,7 @@ mod tests {
                 host_name: "h".into(),
                 socket: d.path().join("s"),
                 listen: "127.0.0.1:0".into(),
+                tls: None,
                 adapters: vec![],
                 workspaces: HashMap::from([("allowed".into(), root.clone())]),
             },
