@@ -7,8 +7,8 @@ class Native {
   static void initialize() {
     channel.setMethodCallHandler((call) async { events.add(call); });
   }
-  static Future<String> matte(String input, String output) async {
-    final result = await channel.invokeMethod<String>('matte', {'input':input,'output':output});
+  static Future<String> matte(String input, String output, {String quality='quality'}) async {
+    final result = await channel.invokeMethod<String>('matte', {'input':input,'output':output,'quality':quality});
     if(result == null) throw StateError('The native person-mask request returned no image.');
     return result;
   }
