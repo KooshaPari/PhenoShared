@@ -2,6 +2,7 @@ import SwiftUI
 
 public struct SessionBrowserView: View {
     @State private var model = SessionBrowserModel()
+    @State private var notifications = NotificationManager.shared
 
     public init() {}
 
@@ -10,10 +11,26 @@ public struct SessionBrowserView: View {
             connectionSidebar
                 .navigationSplitViewColumnWidth(min: 260, ideal: 310)
         } detail: {
-            sessionList
+            NavigationStack {
+                sessionList.navigationDestination(item: $model.selectedSession) { session in
+                    if let transcript = model.transcript(for: session) { SessionTranscriptView(model: transcript) }
+                }
+            }
+        }
+        .onChange(of: notifications.route) { _, route in
+            if let route {
+                Task {
+                    await model.open(route)
+                    if notifications.route == route { notifications.route = nil }
+                }
+            }
         }
         .task {
             if !model.hostAddress.isEmpty && !model.pairingToken.isEmpty { await model.connect() }
+            if let route = notifications.route {
+                await model.open(route)
+                if notifications.route == route { notifications.route = nil }
+            }
         }
     }
 
@@ -50,6 +67,13 @@ public struct SessionBrowserView: View {
                 }
             }
 
+            if model.isConnected && model.notificationsSupported {
+                Section("Notifications") {
+                    Button("Register this device") { Task { await model.enableNotifications() } }
+                    Button("Revoke registration") { Task { await model.disableNotifications() } }
+                    if !notifications.status.isEmpty { Text(notifications.status).font(.caption) }
+                }
+            }
             if model.isConnected && !model.terminals.isEmpty {
                 Section("Herdr terminals") {
                     ForEach(model.terminals) { terminal in

@@ -172,12 +172,15 @@ async fn supervise(
                             if stdin.write_all(format!("{reply}\n").as_bytes()).await.is_err() { break; }
                             continue;
                         }
-                        if policy.agent_pending.insert(key,session).is_some() { break; }
+                        if policy.agent_pending.insert(key,session.clone()).is_some() { break; }
+                        if let Some(notifications)=&app.notifications {notifications.enqueue(app.clone(),&device,&open.adapter.harness_id,&session,"decision_required");}
                     }
                 } else if let Some(key) = id(&value) {
+                    let completed=policy.pending.get(&key).filter(|r|r["method"]=="session/prompt").and_then(|r|r["params"]["sessionId"].as_str()).map(str::to_owned);
                     let initializing = policy.pending.get(&key).is_some_and(|request| request["method"] == "initialize");
                     if !policy.response(&key,&mut value,&device,&app) { break; }
                     if initializing && value.get("result").is_some() { runtime.set_hello(value["result"].clone()); }
+                    if value.get("result").is_some(){if let (Some(notifications),Some(session))=(&app.notifications,completed){notifications.enqueue(app.clone(),&device,&open.adapter.harness_id,&session,"turn_finished");}}
                 } else { break; }
                 if runtime.append(value.to_string()).is_err() { break; }
             }

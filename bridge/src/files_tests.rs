@@ -10,12 +10,14 @@ fn scope_and_escapes() {
     let token = registry.pair("device", vec!["allowed".into()]).unwrap();
     let device = registry.authenticate(&token).unwrap();
     let app = App {
+        notifications: None,
         config: Config {
             host_id: "h".into(),
             host_name: "h".into(),
             socket: d.path().join("s"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            apns: None,
             herdr: None,
             terminals: vec![],
             adapters: vec![],
@@ -66,12 +68,14 @@ fn replacement_races_do_not_follow_symlinks_and_revisions_fail_closed() {
     let token = registry.pair("device", vec!["allowed".into()]).unwrap();
     let device = registry.authenticate(&token).unwrap();
     let app = App {
+        notifications: None,
         config: Config {
             host_id: "h".into(),
             host_name: "h".into(),
             socket: d.path().join("s"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            apns: None,
             herdr: None,
             terminals: vec![],
             adapters: vec![],

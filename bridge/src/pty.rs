@@ -58,10 +58,6 @@ impl Pty {
         command.args(args);
         command.cwd(cwd);
         command.env("TERM", "xterm-256color");
-        let child = pair
-            .slave
-            .spawn_command(command)
-            .map_err(io::Error::other)?;
         let mut reader = pair.master.try_clone_reader().map_err(io::Error::other)?;
         let mut writer = pair.master.take_writer().map_err(io::Error::other)?;
         let mut child = pair
@@ -174,5 +170,54 @@ impl Pty {
 
     pub fn stop(&self) {
         let _ = self.child.lock().unwrap().kill();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[tokio::test]
+    async fn real_pty_keeps_output_while_detached_and_resizes() {
+        let temp = tempfile::tempdir().unwrap();
+        let terminal=Pty::start(Path::new("/bin/sh"),&["-c".into(),r#"printf '\033[31mPTY_READY\033[0m\n'; read answer; printf 'ANSWER:%s\n' "$answer"; stty size"#.into()],temp.path(),80,24).unwrap();
+        struct Cleanup(Arc<Pty>);
+        impl Drop for Cleanup {
+            fn drop(&mut self) {
+                self.0.stop();
+            }
+        }
+        let _cleanup = Cleanup(terminal.clone());
+        let attachment = terminal.attach(0).unwrap();
+        assert!(terminal.attach(0).is_err());
+        drop(attachment);
+        terminal.resize(103, 37).unwrap();
+        terminal.input(b"synthetic-witness\n".to_vec()).unwrap();
+        tokio::time::timeout(Duration::from_secs(10), async {
+            loop {
+                let wake = terminal.changed.notified();
+                if terminal.ended.load(Ordering::Acquire) {
+                    break;
+                }
+                wake.await;
+            }
+        })
+        .await
+        .unwrap();
+        let _reattached = terminal.attach(0).unwrap();
+        let output: Vec<u8> = terminal
+            .frames(0)
+            .unwrap()
+            .iter()
+            .flat_map(|frame| {
+                base64::engine::general_purpose::STANDARD
+                    .decode(&frame.data)
+                    .unwrap()
+            })
+            .collect();
+        let output = String::from_utf8_lossy(&output);
+        assert!(output.contains("PTY_READY"));
+        assert!(output.contains("ANSWER:synthetic-witness"));
+        assert!(output.contains("37 103"));
+        assert!(terminal.resize(0, 37).is_err());
     }
 }

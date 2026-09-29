@@ -19,12 +19,14 @@ async fn websocket_replay_and_open_retry_keep_one_process() {
             "import sys,json,time\nopen(sys.argv[1],'a').write('start\\n')\nfor line in sys.stdin:\n r=json.loads(line); time.sleep(.1); print(json.dumps({'jsonrpc':'2.0','id':r['id'],'result':{'ok':True}}),flush=True)".into(), marker.to_string_lossy().into()],
     };
     let app = Arc::new(App {
+        notifications: None,
         config: Config {
             host_id: "h".into(),
             host_name: "h".into(),
             socket: temp.path().join("s"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            apns: None,
             herdr: None,
             terminals: vec![],
             adapters: vec![adapter],

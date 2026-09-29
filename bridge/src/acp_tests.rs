@@ -15,12 +15,14 @@ async fn subprocesses_isolate_same_ids_and_survive_detach() {
     let token = registry.pair("test", vec![]).unwrap();
     let device = registry.authenticate(&token).unwrap();
     let app = Arc::new(App {
+        notifications: None,
         config: Config {
             host_id: "test".into(),
             host_name: "test".into(),
             socket: dir.path().join("socket"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            apns: None,
             herdr: None,
             terminals: vec![],
             adapters: vec![],

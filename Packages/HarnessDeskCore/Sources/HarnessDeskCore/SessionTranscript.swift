@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import SwiftUI
+import UniformTypeIdentifiers
 
 public struct TranscriptEntry: Identifiable {
     public let id = UUID()
@@ -16,6 +17,9 @@ public final class SessionTranscriptModel {
     public private(set) var status = "Not loaded"
     public private(set) var error: String?
     public var draft = ""
+    public var attachments: [PromptAttachment] = []
+    public let imageAttachments: Bool
+    public let embeddedAttachments: Bool
     public private(set) var controlled = false
     public private(set) var sending = false
     public private(set) var acquiring = false
@@ -24,7 +28,9 @@ public final class SessionTranscriptModel {
     private let channel: JSONRPCClient
     private var observer: Task<Void, Never>?
 
-    public init(session: HarnessSession, channel: JSONRPCClient, controllerKey: String? = nil) {
+    public init(session: HarnessSession, channel: JSONRPCClient, controllerKey: String? = nil, imageAttachments: Bool = false, embeddedAttachments: Bool = false) {
+        self.imageAttachments = imageAttachments
+        self.embeddedAttachments = embeddedAttachments
         self.controllerKey = controllerKey
         self.session = session
         self.channel = channel
@@ -76,20 +82,37 @@ public final class SessionTranscriptModel {
         } catch { self.error = error.localizedDescription; controlled = false }
     }
 
+    public func attach(_ urls: [URL]) {
+        do {
+            let added = try urls.map { try PromptAttachment.load($0, images: imageAttachments, embedded: embeddedAttachments) }
+            guard attachments.count + added.count <= 2 else {
+                throw BridgeClientError.invalidResponse("Attach up to two files per prompt.")
+            }
+            attachments += added
+        } catch { self.error = error.localizedDescription }
+    }
+
     public func send() async {
-        guard controlled, !sending, !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        guard controlled, !sending, !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !attachments.isEmpty else { return }
         let text = draft
+        let submittedAttachments = attachments
+        let blocks = (text.isEmpty ? [] : [JSONValue.object(["type": .string("text"), "text": .string(text)])]) + submittedAttachments.map(\.content)
+        guard ((try? JSONEncoder().encode(JSONValue.array(blocks)).count) ?? Int.max) < 900_000 else {
+            error = "The prompt and attachments exceed the connection size limit."
+            return
+        }
         sending = true
         defer { sending = false }
         do {
             let result = try await channel.call("session/prompt", params: .object([
                 "sessionId": .string(session.sessionId),
-                "prompt": .array([.object(["type": .string("text"), "text": .string(text)])])
+                "prompt": .array(blocks)
             ]), timeout: nil)
             pending = []
             await channel.clearRequests(sessionID: session.sessionId)
             status = result["stopReason"]?.stringValue ?? "Turn finished"
             if draft == text { draft = "" }
+            attachments.removeAll { item in submittedAttachments.contains(where: { $0.id == item.id }) }
         } catch { self.error = "Prompt outcome is uncertain: \(error.localizedDescription)" }
     }
 
@@ -151,6 +174,7 @@ public final class SessionTranscriptModel {
 
 public struct SessionTranscriptView: View {
     @State var model: SessionTranscriptModel
+    @State private var choosingAttachment = false
 
     public var body: some View {
         VStack(alignment: .leading) {
@@ -179,10 +203,19 @@ public struct SessionTranscriptView: View {
                 }
                 TextEditor(text: $model.draft).frame(minHeight: 80, maxHeight: 150)
                     .accessibilityLabel("Prompt draft")
+                ForEach(model.attachments) { attachment in
+                    HStack {
+                        Text("\(attachment.name) (\(attachment.bytes) bytes)").font(.caption)
+                        Button("Remove") { model.attachments.removeAll { $0.id == attachment.id } }.disabled(model.sending)
+                    }
+                }
                 HStack {
+                    if model.imageAttachments || model.embeddedAttachments {
+                        Button("Attach file") { choosingAttachment = true }.disabled(model.sending)
+                    }
                     Button("Send") { Task { await model.send() } }
                         .keyboardShortcut(.return, modifiers: .command)
-                        .disabled(model.sending || model.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .disabled(model.sending || (model.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && model.attachments.isEmpty))
                     if model.sending { Button("Cancel turn") { Task { await model.cancel() } } }
                 }
             } else if model.controllerKey != nil {
@@ -193,6 +226,9 @@ public struct SessionTranscriptView: View {
         .navigationTitle(model.session.title ?? "Session")
         .task { await model.load() }
         .onDisappear { model.stop() }
+        .fileImporter(isPresented: $choosingAttachment, allowedContentTypes: model.embeddedAttachments ? [.data] : [.image], allowsMultipleSelection: true) { result in
+            if case .success(let urls) = result { model.attach(urls) }
+        }
     }
 
     private func label(_ kind: String) -> String {

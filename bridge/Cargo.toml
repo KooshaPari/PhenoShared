@@ -21,6 +21,7 @@ rustls-pemfile = "2"
 rustix = { version = "1", features = ["fs", "process"] }
 
 portable-pty = "0.8.1"
+ring = "0.17"
 
 [dev-dependencies]
 tokio-tungstenite = "0.29"

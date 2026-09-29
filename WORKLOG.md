@@ -142,3 +142,68 @@
   builds. Reclaimed only this task's433MiB Rust incremental cache after checking
   no Cargo process used bridge/Cargo.toml. Built binaries/apps, logs, source,
   recovered managed worktree and all unrelated state are retained. No new builds.
+
+### 2026-09-29 13:00 PDT: compiled PTY, voice, attachment and notification checkpoint
+
+- Storage recovered sufficiently for sequential one-job local compilation. No
+  unrelated processes or caches were stopped or removed.
+- Current bridge full test invocation compiled and passed 12/13 tests, including
+  file replacement/revision negative controls, TLS trust, authenticated replay,
+  ACP detach isolation and controller policy. The sole failure was the synthetic
+  PTY fixture's Rust escape producing a NUL byte; changed that fixture to a raw
+  string. Its focused rerun passed 1/1 (12 filtered), exercising real PTY ANSI
+  output, input, detached buffering and resize. This is not a Herdr pane witness.
+- Current Swift package build succeeded (297.85 seconds), with 6/6 tests passing
+  (3.364 seconds): JSON-RPC identity, interaction forms and CPU SwiftTerm rendering.
+  New notification, attachment, discovery and transcript sources typechecked.
+  Earlier resource-related signal-137 build attempts are superseded by this
+  successful package invocation, not by an installed-app claim.
+- Native attachments use the platform file picker, security-scoped access,
+  byte/image bounds and explicit selection; host files use authorized roots. Notification registration/revocation, APNs delivery source,
+  privacy-limited payloads and native route handling are wired. SpeechAnalyzer
+  and host PTY source are compiled. Actual microphone/denial/interruption, APNs
+  delivery/deep-link routing, real Herdr attach, accessibility/IME, client
+  kill/suspend and signed install remain unqualified.
+- Evidence logs: `/tmp/harnessdesk-resume-rust2.log`,
+  `/tmp/harnessdesk-pty-test.log`, `/tmp/harnessdesk-resume-swift3.log`.
+  Actual adapter artifacts and bridge witness are the next gate; upstream
+  artifact qualification logs are not counted as HarnessDesk integration.
+
+### 2026-09-29 13:10 PDT: actual adapter discovery through authenticated bridge
+
+- Built the bridge executable and exercised real corrected KCode and Forge
+  macOS artifacts through authenticated `/control/v1` and `/acp/<id>` sockets
+  in isolated temporary state. Both passed initialize, actual session list,
+  reconnect replay of the original initialize, and fail-closed rejection of an
+  unowned prompt. KCode listed the one synthetic persisted session; Forge's
+  isolated empty home correctly listed zero. No existing operator session ran.
+- The witness exposed a real control-channel bug: WebSocket Ping caused the
+  Text-only receive loop to close. Fixed Ping/Pong handling, rebuilt, then both
+  artifact witnesses passed including an explicit Ping before initialization.
+- Qualified artifact sources: KCode `5ad1daf749c87f51682834c211fa2b62a3810664`,
+  artifact11057792506; Forge `0d4146b55da305e7ac0d275b109f17dea9c8ee14`,
+  artifact11058227107. Runtime evidence: `/tmp/harnessdesk-adapter-witness.log`.
+- This qualifies the discovery/replay/negative-control wire slice. Owned live
+  actor attachment, questions/approval callbacks, native UI interaction and
+  real-device continuity are still open. Upstream callback tests remain distinct.
+- Corrected Apple APNs signing entitlements to `development` for Debug while
+  preserving `sandbox` as the host transport environment. Added queued-send
+  registration revalidation after revocation and cold-launch notification route
+  consumption. Live APNs and signed-install acceptance remain open.
+
+### 2026-09-29 13:18 PDT: native targets rebuilt and Mac launch observed
+
+- Both current native targets built after corrected XcodeGen regeneration:
+  `HarnessDeskMac` and generic iOS Simulator `HarnessDeskIOS`, Debug, unsigned,
+  one Xcode job, CPU SwiftTerm (`EXCLUDED_SOURCE_FILE_NAMES=Shaders.metal`).
+  Logs: `/tmp/harnessdesk-resume-mac.log` and
+  `/tmp/harnessdesk-resume-ios2.log`. The successful pipeline did not sign or
+  install on a physical device.
+- Launched the resulting macOS executable with process-only observation and an
+  empty host override (no stored host reconnect). It remained alive after four
+  seconds and was terminated by its exact child PID. No screenshots, microphone
+  capture, user-session interaction or accessibility/IME acceptance occurred.
+- Local keychain inventory contains three valid signing identities. Device CLI
+  inventory currently reports only shutdown simulated devices. Signing,
+  simulator install/launch and original live-actor callback witnesses continue as
+  separate gates; the current wire witness stays bound to the recorded artifacts.

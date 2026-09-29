@@ -19,6 +19,8 @@
 		62334B2E8FD7561ACF914AF9 /* HarnessDeskIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HarnessDeskIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		79A9A0CA0E0CBA6F459DDDD1 /* HarnessDeskCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = HarnessDeskCore; path = Packages/HarnessDeskCore; sourceTree = SOURCE_ROOT; };
 		C81B5C0CDEA017F9805259AE /* HarnessDeskMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HarnessDeskMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D60479583A776ED938B4C544 /* HarnessDesk.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HarnessDesk.entitlements; sourceTree = "<group>"; };
+		DB52856C5F892C3C199D607C /* HarnessDesk.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HarnessDesk.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -70,6 +72,7 @@
 		802B073EDC981CA95701A9B9 /* macOS */ = {
 			isa = PBXGroup;
 			children = (
+				DB52856C5F892C3C199D607C /* HarnessDesk.entitlements */,
 				16A338ECACB2A20C94718C3D /* HarnessDeskApp.swift */,
 			);
 			path = macOS;
@@ -87,6 +90,7 @@
 		F0A3D80F672992292AE2D97C /* iOS */ = {
 			isa = PBXGroup;
 			children = (
+				D60479583A776ED938B4C544 /* HarnessDesk.entitlements */,
 				3D29C4C88E717435135F9168 /* HarnessDeskApp.swift */,
 			);
 			path = iOS;
@@ -196,12 +200,16 @@
 		1D50232439ED0D8B135018E6 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				APNS_ENTITLEMENT_ENVIRONMENT = production;
+				APNS_ENVIRONMENT = production;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Apps/iOS/HarnessDesk.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = HarnessDesk;
+				INFOPLIST_KEY_HarnessDeskPushEnvironment = "$(APNS_ENVIRONMENT)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record audio for an editable on-device voice draft.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe speech locally into an editable draft.";
@@ -221,12 +229,16 @@
 		4DAA38915A0235D5A761DBB8 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				APNS_ENTITLEMENT_ENVIRONMENT = development;
+				APNS_ENVIRONMENT = sandbox;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Apps/macOS/HarnessDesk.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = HarnessDesk;
+				INFOPLIST_KEY_HarnessDeskPushEnvironment = "$(APNS_ENVIRONMENT)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record audio for an editable on-device voice draft.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe speech locally into an editable draft.";
@@ -301,12 +313,16 @@
 		8C4ECE2C8EFEDEFC139D0AB0 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				APNS_ENTITLEMENT_ENVIRONMENT = production;
+				APNS_ENVIRONMENT = production;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Apps/macOS/HarnessDesk.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = HarnessDesk;
+				INFOPLIST_KEY_HarnessDeskPushEnvironment = "$(APNS_ENVIRONMENT)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record audio for an editable on-device voice draft.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe speech locally into an editable draft.";
@@ -325,12 +341,16 @@
 		A230DFF0AAA92C6F4F864F22 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				APNS_ENTITLEMENT_ENVIRONMENT = development;
+				APNS_ENVIRONMENT = sandbox;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Apps/iOS/HarnessDesk.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = HarnessDesk;
+				INFOPLIST_KEY_HarnessDeskPushEnvironment = "$(APNS_ENVIRONMENT)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record audio for an editable on-device voice draft.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe speech locally into an editable draft.";

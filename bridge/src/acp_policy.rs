@@ -146,12 +146,14 @@ mod tests {
         let device = registry.authenticate(&token).unwrap();
         let cwd = dir.path().to_str().unwrap();
         let app = App {
+            notifications: None,
             config: Config {
                 host_id: "h".into(),
                 host_name: "h".into(),
                 socket: dir.path().join("s"),
                 listen: "127.0.0.1:0".into(),
                 tls: None,
+                apns: None,
                 herdr: None,
                 terminals: vec![],
                 adapters: vec![],

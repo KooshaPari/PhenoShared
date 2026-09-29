@@ -77,6 +77,9 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                 capabilities[key] = json!("1");
             }
         }
+        if app.notifications.is_some() {
+            capabilities["notifications"] = json!("1");
+        }
         return json!({"jsonrpc":"2.0","id":id,"result":{
             "protocolVersion":"1","bridgeInstanceId":app.instance_id,
             "hostId":app.config.host_id,"hostName":app.config.host_name,
@@ -101,7 +104,7 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
     let result = match method {
         "bridge/health" => Ok(json!({"ready":true,"hostId":app.config.host_id,
             "bridgeInstanceId":app.instance_id,"remoteTls":app.config.tls.is_some(),
-            "apns":false,"herdrTerminal":false})),
+            "apns":app.notifications.is_some(),"herdrTerminal":false})),
         "acp/open" => {
             let harness = params
                 .get("harnessId")
@@ -187,6 +190,14 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
             crate::terminal::handle(app, device, method, &params)
                 .map_err(|_| "terminal operation denied or unavailable")
         }
+        "notifications/register" | "notifications/revoke" => app
+            .notifications
+            .as_ref()
+            .ok_or("notifications unavailable")
+            .and_then(|n| {
+                n.handle(device, method, &params)
+                    .map_err(|_| "notification registration failed")
+            }),
         "files/list" => crate::files::list(app, device, &params).map_err(|_| "file access denied"),
         "files/read" | "files/preview" => {
             crate::files::read(app, device, &params).map_err(|_| "file access denied")

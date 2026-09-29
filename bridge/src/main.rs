@@ -1,9 +1,11 @@
 mod acp;
 mod acp_policy;
+mod apns;
 mod auth;
 mod config;
 mod connections;
 mod files;
+mod notifications;
 mod pty;
 mod rpc;
 mod runtime;
@@ -34,6 +36,7 @@ use tokio::{
 };
 
 pub struct App {
+    notifications: Option<Arc<notifications::Notifications>>,
     terminals: Mutex<HashMap<String, terminal::Open>>,
     config: Config,
     registry: Registry,
@@ -49,7 +52,18 @@ fn app(config_path: &Path) -> io::Result<Arc<App>> {
     let config = Config::load(config_path)?;
     let registry = Registry::open(&registry_path(config_path))?;
     let opens = connections::load(&config)?;
+    let notifications = config
+        .apns
+        .clone()
+        .map(|settings| {
+            notifications::Notifications::new(
+                settings,
+                config.socket.with_extension("notifications.json"),
+            )
+        })
+        .transpose()?;
     Ok(Arc::new(App {
+        notifications,
         config,
         registry,
         opens: Mutex::new(opens),
@@ -74,7 +88,14 @@ async fn rpc_upgrade(
     ws.max_message_size(1024 * 1024)
         .on_upgrade(move |mut socket| async move {
             let mut connection = rpc::Connection::new(Some(device));
-            while let Some(Ok(axum::extract::ws::Message::Text(raw))) = socket.next().await {
+            while let Some(Ok(message)) = socket.next().await {
+                let raw = match message {
+                    axum::extract::ws::Message::Text(raw) => raw,
+                    axum::extract::ws::Message::Ping(_) | axum::extract::ws::Message::Pong(_) => {
+                        continue
+                    }
+                    _ => break,
+                };
                 let req: Value = match serde_json::from_str(&raw) {
                     Ok(value) => value,
                     Err(_) => break,

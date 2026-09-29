@@ -27,6 +27,9 @@ public final class SessionBrowserModel {
     public var hostAddress = ""
     public var pairingToken = ""
     public private(set) var hostName: String?
+    public private(set) var hostID = ""
+    public private(set) var notificationsSupported = false
+    public var selectedSession: HarnessSession?
     public private(set) var adapters: [HarnessAdapter] = []
     public private(set) var workspaces: [String] = []
     public private(set) var terminals: [RemoteTerminal] = []
@@ -38,9 +41,9 @@ public final class SessionBrowserModel {
     private var connectedURL: URL?
     private var connectedToken = ""
     private var fileCapabilities = Set<String>()
-    private var agentCapabilities: [String: JSONValue] = [:]
-    private var connectionIDs: [String: String] = [:]
-    private var agentChannels: [String: JSONRPCClient] = [:]
+    var agentCapabilities: [String: JSONValue] = [:]
+    var connectionIDs: [String: String] = [:]
+    var agentChannels: [String: JSONRPCClient] = [:]
 
     public init() {
         hostAddress = UserDefaults.standard.string(forKey: "HarnessDesk.lastHost") ?? ""
@@ -86,6 +89,10 @@ public final class SessionBrowserModel {
             }
             try PairingStore.save(token: pairingToken, for: hostAddress)
             UserDefaults.standard.set(hostAddress, forKey: "HarnessDesk.lastHost")
+            hostID = hello["hostId"]?.stringValue ?? ""
+            UserDefaults.standard.set(hostAddress, forKey: "HarnessDesk.host." + hostID)
+            notificationsSupported = hello["capabilities"]?["notifications"] == .string("1")
+            if notificationsSupported { await NotificationManager.shared.restore(host: hostID, channel: client) }
             hostName = hello["hostName"]?.stringValue ?? hello["hostId"]?.stringValue ?? "Paired host"
             isConnected = true
             fileCapabilities = Set((hello["capabilities"]?.objectValue ?? [:]).filter { $0.value == .string("1") }.map(\.key))
@@ -134,84 +141,27 @@ public final class SessionBrowserModel {
         errorMessage = nil
     }
 
-    private func loadSessions(for definition: JSONValue, control: JSONRPCClient, controlURL: URL) async throws -> HarnessAdapter {
-        let id = definition["harnessId"]?.stringValue ?? ""
-        let name = definition["displayName"]?.stringValue ?? id
-        let version = definition["adapterVersion"]?.stringValue ?? "unknown"
-        guard !id.isEmpty, definition["acp"]?["available"] == .bool(true) else {
-            return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: false, sessions: [], issue: "ACP is not available for this adapter.")
-        }
+    public func enableNotifications() async {
+        if notificationsSupported, let control { await NotificationManager.shared.enable(host: hostID, channel: control) }
+    }
 
-        do {
-            let storageKey = connectionStorageKey(id)
-            var connectionID = UserDefaults.standard.string(forKey: storageKey) ?? UUID().uuidString
-            var opened = try await control.call("acp/open", params: .object([
-                "connectionId": .string(connectionID), "harnessId": .string(id), "mode": .string("browse")
-            ]))
-            if opened["ended"] == .bool(true) {
-                _ = try await control.call("acp/close", params: .object(["connectionId": .string(connectionID)]))
-                connectionID = UUID().uuidString
-                opened = try await control.call("acp/open", params: .object([
-                    "connectionId": .string(connectionID), "harnessId": .string(id), "mode": .string("browse")
-                ]))
+    public func disableNotifications() async {
+        if let control { await NotificationManager.shared.revoke(host: hostID, channel: control) }
+    }
+
+    public func open(_ route: NotificationRoute) async {
+        if hostID != route.hostID || !isConnected {
+            guard let address = UserDefaults.standard.string(forKey: "HarnessDesk.host." + route.hostID) else {
+                errorMessage = "The notification refers to an unpaired host."
+                return
             }
-            UserDefaults.standard.set(connectionID, forKey: storageKey)
-            if let connectionID = opened["connectionId"]?.stringValue { connectionIDs[id] = connectionID }
-            guard let endpointText = opened["endpoint"]?.stringValue,
-                  let endpoint = URL(string: endpointText, relativeTo: controlURL)?.absoluteURL else {
-                throw BridgeClientError.invalidResponse("Adapter returned no valid ACP endpoint.")
-            }
-            guard endpoint.host == controlURL.host, endpoint.port == controlURL.port,
-                  endpoint.scheme == controlURL.scheme else {
-                throw BridgeClientError.invalidResponse("ACP endpoint changed the paired host origin.")
-            }
-            let channel = JSONRPCClient(url: endpoint, bearerToken: opened["connectionToken"]?.stringValue ?? pairingToken, replayable: opened["replay"] == .bool(true))
-            try await channel.connect()
-            let initialized: JSONValue
-            if let hello = opened["agentHello"], hello.objectValue != nil { initialized = hello }
-            else { initialized = try await channel.call("initialize", params: .object([
-                "protocolVersion": .number(1),
-                "clientCapabilities": .object(["elicitation": .object(["form": .object([:])])]),
-                "clientInfo": .object(["name": .string("HarnessDesk"), "version": .string(HarnessDeskBuild.version)])
-            ]))
-            }
-            agentChannels[id] = channel
-            agentCapabilities[id] = initialized["agentCapabilities"]
-            let supportsList = initialized["agentCapabilities"]?["sessionCapabilities"]?["list"] != nil
-            guard supportsList else {
-                return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: false, sessions: [], issue: "This agent does not advertise ACP session listing.")
-            }
-            var rows: [JSONValue] = []
-            var cursor: String?
-            var seen = Set<String>()
-            repeat {
-                let params: JSONValue = cursor.map { .object(["cursor": .string($0)]) } ?? .object([:])
-                let result = try await channel.call("session/list", params: params)
-                guard let page = result["sessions"]?.arrayValue else {
-                    throw BridgeClientError.invalidResponse("Agent omitted sessions.")
-                }
-                rows.append(contentsOf: page)
-                cursor = result["nextCursor"]?.stringValue
-                if let cursor, !seen.insert(cursor).inserted {
-                    throw BridgeClientError.invalidResponse("Agent repeated a pagination cursor.")
-                }
-            } while cursor != nil
-            let sessions = rows.compactMap { row -> HarnessSession? in
-                guard let sessionId = row["sessionId"]?.stringValue,
-                      let cwd = row["cwd"]?.stringValue else { return nil }
-                return HarnessSession(
-                    harnessId: id,
-                    harnessName: name,
-                    sessionId: sessionId,
-                    cwd: cwd,
-                    title: row["title"]?.stringValue,
-                    updatedAt: row["updatedAt"]?.stringValue
-                )
-            }
-            return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: true, sessions: sessions)
-        } catch {
-            return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: false, sessions: [], issue: error.localizedDescription)
+            do { pairingToken = try PairingStore.token(for: address) ?? "" }
+            catch { errorMessage = error.localizedDescription; return }
+            hostAddress = address
+            await connect()
         }
+        selectedSession = adapters.flatMap(\.sessions).first { $0.harnessId == route.harnessID && $0.sessionId == route.sessionID }
+        if selectedSession == nil { errorMessage = "The notified session is unavailable or no longer listed." }
     }
 
     public func terminal(_ terminal: RemoteTerminal) -> RemoteTerminalModel? {
@@ -229,7 +179,7 @@ public final class SessionBrowserModel {
               let channel = agentChannels[session.harnessId] else { return nil }
         let metadata = agentCapabilities[session.harnessId]?["_meta"]
         let key = ["jcode.interactionController", "io.phenotype/interactionController"].first { metadata?[$0] == .bool(true) }
-        return SessionTranscriptModel(session: session, channel: channel, controllerKey: key)
+        return SessionTranscriptModel(session: session, channel: channel, controllerKey: key, imageAttachments: agentCapabilities[session.harnessId]?["promptCapabilities"]?["image"] == .bool(true), embeddedAttachments: agentCapabilities[session.harnessId]?["promptCapabilities"]?["embeddedContext"] == .bool(true))
     }
 
     public var deviceId: String {
@@ -240,7 +190,7 @@ public final class SessionBrowserModel {
         return created
     }
 
-    private func connectionStorageKey(_ adapter: String) -> String {
+    func connectionStorageKey(_ adapter: String) -> String {
         "HarnessDesk.connection." + hostAddress + "." + adapter
     }
 

@@ -43,6 +43,8 @@ pub struct Config {
     #[serde(default)]
     pub tls: Option<Tls>,
     #[serde(default)]
+    pub apns: Option<crate::apns::Config>,
+    #[serde(default)]
     pub herdr: Option<PathBuf>,
     #[serde(default)]
     pub terminals: Vec<TerminalBinding>,
