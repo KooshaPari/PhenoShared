@@ -41,3 +41,28 @@ A user's ChatGPT connection inside Apple Intelligence/Siri/Writing Tools is not 
 5. Physical camera/perception acceptance.
 6. Runtime-gated Apple Foundation Models / Android Gemini Nano semantic adapters.
 7. IG template/post handoff and optional Snap qualification.
+
+
+## v0.5.2 follow-through
+
+### P0 — validation / delivery
+- Validate ROUGH SHAPE, private replay and model-asset preparation on Safari/iPhone 17 Pro Max and Chrome/Pixel 9 Pro XL.
+- Keep tentative shape lock non-anatomical; promote to BODY/POSE only with qualified landmark evidence.
+- Verify service-worker/provider caching behavior and cold/warm model timing on both phones.
+- Use private replay to localize any remaining segmentation vs registration vs grading failure.
+- Resolve native runner availability/routing; produce real Android compile evidence, then APK.
+- Produce iOS unsigned compile evidence before requesting signing inputs.
+
+### P1 — matching quality
+- Benchmark current rigid/principal-axis/TPS ladder against the supplied hard-pose corpus using real model outputs.
+- Preserve canonical error, adaptation magnitude and residual as separate values.
+- Reject false-positive rough locks with held-out non-human and wrong-person masks.
+
+### P1 — processing
+- Measure cold/warm model setup and per-reference fast/detail timings.
+- Keep inference progress indeterminate unless the runtime emits real progress; use transfer bytes only for model downloads.
+
+### P2 — social / optional intelligence
+- Instagram/Edits template-ready assets and verified handoff.
+- Snapchat Camera Kit/Creative Kit only after core device acceptance.
+- Apple Foundation Models / Gemini Nano semantic interpretation remains advisory and cannot override canonical geometry.
