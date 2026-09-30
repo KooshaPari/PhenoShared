@@ -380,7 +380,7 @@ class FitHud extends StatelessWidget{
         Container(width:9,height:9,decoration:BoxDecoration(shape:BoxShape.circle,color:color,
           boxShadow:[BoxShadow(blurRadius:8,color:color.withValues(alpha:.45))])),
         const SizedBox(width:7),
-        Text(poseReliable?'\${r.score}':shapeReliable?'SHAPE':'—',style:TextStyle(color:color,fontSize:13,fontWeight:FontWeight.w800)),
+        Text(poseReliable?'${r.score}':shapeReliable?'SHAPE':'—',style:TextStyle(color:color,fontSize:13,fontWeight:FontWeight.w800)),
         const SizedBox(width:7),
         Flexible(child:Text(hint,maxLines:1,overflow:TextOverflow.ellipsis,
           style:const TextStyle(fontSize:11,fontWeight:FontWeight.w600))),
@@ -388,10 +388,10 @@ class FitHud extends StatelessWidget{
         // display an ADAPT percentage for an effect the camera did not render.
         if(mode=='coach'&&poseReliable)...[
           const SizedBox(width:7),
-          Text('\${r.visible}/\${r.total}',style:Theme.of(context).textTheme.labelSmall)
+          Text('${r.visible}/${r.total}',style:Theme.of(context).textTheme.labelSmall)
         ] else if(mode=='coach'&&shapeReliable)...[
           const SizedBox(width:7),
-          Text('approx \${s!.shapeScore}',style:Theme.of(context).textTheme.labelSmall)
+          Text('approx ${s!.shapeScore}',style:Theme.of(context).textTheme.labelSmall)
         ]
       ]))));
   }
