@@ -1,12 +1,24 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.6.0 · early-access web app**
+**Current release: v0.7.0 · early-access web app**
 
 New numbers start here; the earlier names remain visible so saved ZIPs and older messages still make sense. The new package carries forward v5.0’s app behavior and adds clearer release identity and a readable change history.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
 ## Unreleased
+
+## [v0.7.0] — 2026-09-30 — Template-ready clips for Instagram / Edits
+
+**Availability:** Web package only. Native source is not feature-parity or installable yet.
+
+- After a shot, build three ordered silent vertical clips for the actual spin, selected pose and final-photo hold.
+- The pack also includes the selected reference, untouched clean original, a versioned manifest, and the subject cutout when one already exists.
+- Multi-file Share to editor uses the system share sheet when available; individual file saves remain the fallback.
+- Template/music selection stays inside Instagram / Edits; Pose Roulette does not copy or bundle external template audio.
+
+**Still open:** real iPhone/Pixel editor-handoff acceptance, direct professional-account publishing, native parity, and APK/IPA delivery.
+
 
 ## [v0.6.0] — 2026-09-29 — Strong sideways silhouettes can keep aligning
 

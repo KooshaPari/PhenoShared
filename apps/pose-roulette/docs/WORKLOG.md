@@ -58,3 +58,14 @@ These are source/static/synthetic checks. Real Safari/Vercel segmentation qualit
 - GitHub self-hosted probes for [self-hosted, heavy, home] and [self-hosted, podman, wsl2, fedora44] are accepted but remain queued. This indicates workflow parsing/admission succeeded but no matching online runner has executed either job.
 
 Next: physical Safari/Chrome validation, then actual native compile once a runner path executes.
+
+
+## 2026-09-30 · v0.7.0 Instagram / Edits template pack
+
+- Added three separate silent vertical edit clips for spin, selected pose, and final-photo hold.
+- Pack also includes selected reference, byte-preserved clean original, versioned manifest, and prepared cutout when available.
+- Added capability-checked multi-file share-sheet handoff and individual-save fallback; no claim of completed Instagram publish.
+- Browser smoke uses a synthetic camera and real Chromium canvas MediaRecorder: 11/11 template-pack checks, including clean-original byte preservation and zero page errors in the tested flow.
+- This release does not alter segmentation or pose-grading algorithms.
+
+Native delivery remains blocked independently: hosted/self-hosted probes are queued or pre-run failed; no APK/IPA yet.

@@ -40,7 +40,7 @@ A user's ChatGPT connection inside Apple Intelligence/Siri/Writing Tools is not 
 4. Resolve hosted-runner admission and produce actual APK/IPA.
 5. Physical camera/perception acceptance.
 6. Runtime-gated Apple Foundation Models / Android Gemini Nano semantic adapters.
-7. IG template/post handoff and optional Snap qualification.
+7. Verify the v0.7.0 Instagram/Edits template-pack handoff on the target phones; direct publishing and optional Snap qualification remain separate.
 
 
 ## v0.5.2 follow-through
@@ -63,6 +63,21 @@ A user's ChatGPT connection inside Apple Intelligence/Siri/Writing Tools is not 
 - Keep inference progress indeterminate unless the runtime emits real progress; use transfer bytes only for model downloads.
 
 ### P2 — social / optional intelligence
-- Instagram/Edits template-ready assets and verified handoff.
+- v0.7.0 implements web template-ready spin/selection/final clips + reference/original pack. Physical Instagram/Edits handoff verification remains open.
 - Snapchat Camera Kit/Creative Kit only after core device acceptance.
 - Apple Foundation Models / Gemini Nano semantic interpretation remains advisory and cannot override canonical geometry.
+
+
+## v0.7.0 social-export follow-through
+
+### Implemented in web package
+- Three ordered silent vertical clips: actual spin, selected pose, final-photo hold.
+- Reference + untouched clean original + manifest; prepared cutout when available.
+- Multi-file Web Share handoff when supported, plus individual-save fallback.
+- Music/template selection intentionally remains in Instagram / Edits.
+
+### Still open
+- Physical iPhone/Pixel editor-handoff acceptance and destination-specific behavior.
+- Reusable Pose Roulette template experiment inside Instagram / Edits.
+- Direct Instagram professional-account publishing, which remains permission/account-gated.
+- Native app parity for template-pack export.

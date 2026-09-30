@@ -58,11 +58,6 @@ jobs:
           flutter-version: '3.35.7'
           channel: stable
           cache: true
-      - name: Explain unavailable GitHub signing path
-        if: github.event_name == 'workflow_dispatch' && inputs.sign_ios
-        run: |
-          echo "GitHub signing is not configured: ci/sign-ios.sh is absent. Use the configured Codemagic ad hoc signing workflow with authorized signing credentials."
-          exit 1
       - run: python3 ci/source_preflight.py
       - run: python3 ci/prepare.py "$RUNNER_TEMP/pose-roulette-project"
       - run: |
@@ -96,6 +91,11 @@ jobs:
           flutter-version: '3.35.7'
           channel: stable
           cache: true
+      - name: Explain unavailable GitHub signing path
+        if: github.event_name == 'workflow_dispatch' && inputs.sign_ios
+        run: |
+          echo "GitHub signing is not configured: ci/sign-ios.sh is absent. Use the configured Codemagic ad hoc signing workflow with authorized signing credentials."
+          exit 1
       - run: python3 ci/source_preflight.py
       - run: python3 ci/prepare.py "$RUNNER_TEMP/pose-roulette-project"
       - run: |
