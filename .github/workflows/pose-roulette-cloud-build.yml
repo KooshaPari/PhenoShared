@@ -2,7 +2,9 @@ name: Pose Roulette cloud build
 on:
   pull_request:
     branches: [apps-extract]
-    paths: [.github/workflows/pose-roulette-cloud-build.yml]
+    paths:
+      - .github/workflows/pose-roulette-cloud-build.yml
+      - apps/pose-roulette/**
   workflow_dispatch:
     inputs:
       target:
@@ -23,11 +25,10 @@ jobs:
   android:
     if: ${{ github.event_name == 'pull_request' || inputs.target == 'android' || inputs.target == 'both' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: pose-roulette/native
           sparse-checkout: |
             apps/pose-roulette
           persist-credentials: false
@@ -48,7 +49,7 @@ jobs:
         working-directory: ${{ runner.temp }}/pose-roulette-project
         run: |
           flutter pub get
-          flutter analyze --no-fatal-infos
+          flutter analyze
           flutter test
       - name: Build arm64 APK
         working-directory: ${{ runner.temp }}/pose-roulette-project
@@ -66,13 +67,12 @@ jobs:
           retention-days: 14
 
   ios:
-    if: ${{ inputs.target == 'ios' || inputs.target == 'both' }}
+    if: ${{ github.event_name != 'pull_request' && (inputs.target == 'ios' || inputs.target == 'both') }}
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: pose-roulette/native
           sparse-checkout: |
             apps/pose-roulette
           persist-credentials: false
@@ -89,7 +89,7 @@ jobs:
         working-directory: ${{ runner.temp }}/pose-roulette-project
         run: |
           flutter pub get
-          flutter analyze --no-fatal-infos
+          flutter analyze
           flutter test
       - name: Build unsigned iOS app
         working-directory: ${{ runner.temp }}/pose-roulette-project
@@ -98,6 +98,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/delivery"
           ditto -c -k --keepParent "$RUNNER_TEMP/pose-roulette-project/build/ios/iphoneos/Runner.app" "$RUNNER_TEMP/delivery/PoseRoulette-iOS-UNSIGNED.app.zip"
+          shasum -a 256 "$RUNNER_TEMP/delivery/PoseRoulette-iOS-UNSIGNED.app.zip" > "$RUNNER_TEMP/delivery/SHA256SUMS.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: pose-roulette-ios-unsigned
