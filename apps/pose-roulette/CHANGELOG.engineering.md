@@ -4,6 +4,15 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 
 ## Unreleased / remaining execution
 
+### Native source after v0.5.2 checkpoint
+
+- Added a live on-device silhouette lane using the existing ML Kit selfie-segmentation dependency so the native camera can approximately align a prepared cutout when anatomical pose confidence is insufficient.
+- Added canonical silhouette statistics, principal-axis/size comparison, an explicit Auto-align control, and SHAPE-only feedback that does not pretend to be an anatomical score.
+- Expanded static source preflight around the new path. Direct connected-source assertions pass 13/13; Flutter compilation and physical-device behavior are still unverified.
+- The prior self-hosted GitHub probe for labels `self-hosted,podman,wsl2,fedora44` remains queued, so no matching online self-hosted runner is evidenced.
+- Added a root Codemagic fallback. Android and unsigned iOS use macOS M2 workflows; the signed ad hoc iOS workflow is credential-gated and deliberately separate. No Codemagic build has been claimed until the repository is actually connected and a run completes.
+
+
 - Native build admission, compilation, signing and physical installation remain open.
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
