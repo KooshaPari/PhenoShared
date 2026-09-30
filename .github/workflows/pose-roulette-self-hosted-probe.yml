@@ -1,0 +1,22 @@
+name: Pose Roulette self-hosted probe
+on:
+  push:
+    branches: [pose-roulette/native]
+    paths: [.github/workflows/pose-roulette-self-hosted-probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: [self-hosted, heavy, home]
+    timeout-minutes: 5
+    steps:
+      - name: Probe runner
+        shell: bash
+        run: |
+          set -euxo pipefail
+          uname -a || true
+          which flutter || true
+          which java || true
+          which adb || true
+          echo "runner=$RUNNER_NAME os=$RUNNER_OS arch=$RUNNER_ARCH"
