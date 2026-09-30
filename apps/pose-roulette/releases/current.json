@@ -1,11 +1,11 @@
 {
   "product": "Pose Roulette",
-  "version": "0.6.0",
+  "version": "0.5.2",
   "legacy_baseline": "v5.0",
-  "release_date": "2026-09-29",
+  "release_date": "2026-09-30",
   "channel": "early-access",
   "web_package_build": 3,
-  "release_kind": "Minor: editable social clip pack + opt-in private replay diagnostics",
+  "release_kind": "Patch: sideways/reclining reference pose rescue",
   "platforms": {
     "web": "packaged for Vercel; deployment not performed here",
     "android": "native source checkpoint 0.5.2+2; not delivered",
