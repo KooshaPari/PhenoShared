@@ -1,11 +1,11 @@
 {
   "product": "Pose Roulette",
-  "version": "0.5.2",
-  "legacy_baseline": "v5.0",
+  "version": "0.7.0",
+  "legacy_baseline": "v0.6.0",
   "release_date": "2026-09-30",
   "channel": "early-access",
-  "web_package_build": 3,
-  "release_kind": "Web patch: tentative rough-shape lock, private replay, and model-asset preparation",
+  "web_package_build": 4,
+  "release_kind": "Web minor: Instagram/Edits template-ready clip pack and multi-file editor handoff",
   "platforms": {
     "web": "packaged for Vercel; deployment not performed here",
     "android": "native source checkpoint 0.5.2+2; not delivered",
@@ -24,7 +24,7 @@
   "native_source_observed": "851d58dabf4dda59acdf4d5c73ad86771fef007b",
   "qualification": {
     "physical_devices": "not newly tested",
-    "models": "not newly benchmarked",
+    "models": "no segmentation/pose model change in v0.7.0",
     "native_binaries": "none produced"
   },
   "native_source_version": "0.5.2+2"
