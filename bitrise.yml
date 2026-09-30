@@ -58,3 +58,6 @@ workflows:
                 python3 "$BITRISE_SOURCE_DIR/apps/pose-roulette/ci/package_delivery.py" --project "$PWD" --destination "$BITRISE_DEPLOY_DIR/ios" --platform ios --variant unsigned --source-revision "$source_revision"
       - deploy-to-bitrise-io@2:
           is_always_run: true
+meta:
+  bitrise.io:
+    stack: osx-xcode-26.6.x
