@@ -1,0 +1,22 @@
+name: Pose Roulette Fedora runner probe
+on:
+  push:
+    branches: [pose-roulette/native]
+    paths: [.github/workflows/pose-roulette-fedora-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: [self-hosted, podman, wsl2, fedora44]
+    timeout-minutes: 5
+    steps:
+      - name: Probe Fedora runner
+        shell: bash
+        run: |
+          set -euxo pipefail
+          uname -a || true
+          which flutter || true
+          which java || true
+          which adb || true
+          which podman || true
+          echo "runner=$RUNNER_NAME os=$RUNNER_OS arch=$RUNNER_ARCH"
