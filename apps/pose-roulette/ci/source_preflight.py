@@ -1,5 +1,5 @@
 from pathlib import Path
-import re, sys
+import re, sys, ast
 
 root=Path(__file__).resolve().parents[1]
 fail=[]
@@ -30,11 +30,11 @@ check("Android bridge is copied into namespace path", 'space/phenotype/pose/Main
 check("native source uses subject segmentation wording, not nonexistent native ONNX claim", "Native ONNX Runtime" not in capture)
 check("native fast pose and cutout futures start before either is awaited", "final poseFuture=" in preprocess and "final maskFuture=" in preprocess and preprocess.index("final maskFuture=")<preprocess.index("try { points=await poseFuture;"))
 check("native quality pose and matte futures start before either is awaited", "final accurateFuture=" in preprocess and "final matteFuture=" in preprocess and preprocess.index("final matteFuture=")<preprocess.index("final accurate=await accurateFuture"))
-check("source preflight has no undeclared third-party Python dependency", "import yaml" not in Path(__file__).read_text())
+check("source preflight has no undeclared third-party Python dependency", not any((isinstance(n, ast.Import) and any(a.name.split(".")[0] not in sys.stdlib_module_names for a in n.names)) or (isinstance(n, ast.ImportFrom) and (n.module or "").split(".")[0] not in sys.stdlib_module_names) for n in ast.walk(ast.parse(Path(__file__).read_text()))))
 check("iOS static reference pose uses Apple Vision", '"poseImage"' in app_delegate and "VNDetectHumanBodyPoseRequest" in app_delegate)
 native=(root/"lib/native.dart").read_text()
 check("Dart bridge exposes native reference pose", "poseImage(String input)" in native)
-check("iOS preprocessing prefers native Vision reference pose", "Platform.isIOS?_nativeReferencePose" in preprocess)
+check("iOS preprocessing prefers native Vision reference pose", bool(re.search(r"Platform\.isIOS\s*\?\s*_nativeReferencePose\(path\)", preprocess)))
 check("Android quality matte requests confidence mask", "enableForegroundConfidenceMask" in android_bridge and "foregroundConfidenceMask" in android_bridge)
 check("Android quality matte no longer saves foreground RGB as a mask", "foregroundBitmap" not in android_bridge)
 check("native camera has an honest guide preparation surface", "class GuidePrepOverlay" in capture and "Continue without guide" in capture and "LinearProgressIndicator" in capture)
@@ -54,3 +54,4 @@ if fail:
     print("\nFAILED:",", ".join(fail))
     sys.exit(1)
 print("\nNative static source preflight passed.")
+

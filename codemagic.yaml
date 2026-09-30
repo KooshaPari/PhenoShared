@@ -29,11 +29,9 @@ workflows:
           set -euo pipefail
           cd "$CM_BUILD_DIR/.cm/pose-roulette"
           flutter build apk --debug --target-platform android-arm64
-          cp build/app/outputs/flutter-apk/app-debug.apk "$CM_BUILD_DIR/PoseRoulette-Android-arm64-development-signed.apk"
-          shasum -a 256 "$CM_BUILD_DIR/PoseRoulette-Android-arm64-development-signed.apk" > "$CM_BUILD_DIR/PoseRoulette-Android-SHA256SUMS.txt"
+          python3 "$CM_BUILD_DIR/apps/pose-roulette/ci/package_delivery.py" --project "$PWD" --destination "$CM_BUILD_DIR/pose-delivery/android" --platform android --variant debug --source-revision "$CM_COMMIT"
     artifacts:
-      - PoseRoulette-Android-arm64-development-signed.apk
-      - PoseRoulette-Android-SHA256SUMS.txt
+      - pose-delivery/android/**
 
   pose-roulette-ios-unsigned:
     name: Pose Roulette iOS unsigned compile
@@ -64,11 +62,9 @@ workflows:
           set -euo pipefail
           cd "$CM_BUILD_DIR/.cm/pose-roulette"
           flutter build ios --release --no-codesign
-          ditto -c -k --keepParent build/ios/iphoneos/Runner.app "$CM_BUILD_DIR/PoseRoulette-iOS-UNSIGNED-NOT-INSTALLABLE.app.zip"
-          shasum -a 256 "$CM_BUILD_DIR/PoseRoulette-iOS-UNSIGNED-NOT-INSTALLABLE.app.zip" > "$CM_BUILD_DIR/PoseRoulette-iOS-unsigned-SHA256SUMS.txt"
+          python3 "$CM_BUILD_DIR/apps/pose-roulette/ci/package_delivery.py" --project "$PWD" --destination "$CM_BUILD_DIR/pose-delivery/ios" --platform ios --variant unsigned --source-revision "$CM_COMMIT"
     artifacts:
-      - PoseRoulette-iOS-UNSIGNED-NOT-INSTALLABLE.app.zip
-      - PoseRoulette-iOS-unsigned-SHA256SUMS.txt
+      - pose-delivery/ios/**
       - /tmp/xcodebuild_logs/*.log
 
   pose-roulette-ios-adhoc:
@@ -131,3 +127,4 @@ workflows:
       - pose-delivery/*.ipa
       - pose-delivery/SHA256SUMS.txt
       - /tmp/xcodebuild_logs/*.log
+
