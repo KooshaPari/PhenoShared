@@ -4,8 +4,8 @@
   "legacy_baseline": "v5.0",
   "release_date": "2026-09-29",
   "channel": "early-access",
-  "web_package_build": 4,
-  "release_kind": "Web minor: strong orientation-ambiguous silhouettes remain usable as SHAPE? locks",
+  "web_package_build": 3,
+  "release_kind": "Minor: editable social clip pack + opt-in private replay diagnostics",
   "platforms": {
     "web": "packaged for Vercel; deployment not performed here",
     "android": "native source checkpoint 0.5.2+2; not delivered",
@@ -21,7 +21,7 @@
     "pose-roulette-v5.0-vercel.zip": "db4759f3770a59a363cc879f03f87edad6263b93d1c3cfae68527494aa86736b",
     "pose-roulette-v5.0-source.zip": "90262fdf6d379c199e7349b5b3cf03dc39d1717c50f19a6ba5382f24e4ca997f"
   },
-  "native_source_observed": "a5224ec8f20c9895448e418e0dd17c2965294201",
+  "native_source_observed": "8b4a2d91e18bfa5a622159e6af16cdb9149a7a06",
   "qualification": {
     "physical_devices": "not newly tested",
     "models": "not newly benchmarked",
