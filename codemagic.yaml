@@ -1,66 +1,133 @@
 workflows:
   pose-roulette-android-debug:
-    name: Pose Roulette Android APK
-    triggering:
-      events:
-        - push
-      branch_patterns:
-        - pattern: pose-roulette/native
-          include: true
-          source: true
-      cancel_previous_builds: true
+    name: Pose Roulette Android installable alpha
     max_build_duration: 60
-    instance_type: linux_x2
+    # mac_mini_m2 is deliberately used here: Codemagic's individual free plan
+    # includes macOS M2 minutes, whereas Linux instances require billing.
+    instance_type: mac_mini_m2
     environment:
       flutter: 3.35.7
       java: 17
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - $HOME/.gradle/caches
     scripts:
+      - name: Static source preflight
+        script: python3 apps/pose-roulette/ci/source_preflight.py
       - name: Generate isolated Flutter project
         script: python3 apps/pose-roulette/ci/prepare.py "$CM_BUILD_DIR/.cm/pose-roulette"
-      - name: Resolve and test
+      - name: Resolve, analyze and test
         script: |
+          set -euo pipefail
           cd "$CM_BUILD_DIR/.cm/pose-roulette"
           flutter pub get
           flutter analyze --no-fatal-infos
           flutter test
-      - name: Build installable APK
+      - name: Build Pixel arm64 development-signed APK
         script: |
+          set -euo pipefail
           cd "$CM_BUILD_DIR/.cm/pose-roulette"
           flutter build apk --debug --target-platform android-arm64
-          cp build/app/outputs/flutter-apk/app-debug.apk "$CM_BUILD_DIR/PoseRoulette-Pixel9ProXL-debug.apk"
+          cp build/app/outputs/flutter-apk/app-debug.apk "$CM_BUILD_DIR/PoseRoulette-Android-arm64-development-signed.apk"
+          shasum -a 256 "$CM_BUILD_DIR/PoseRoulette-Android-arm64-development-signed.apk" > "$CM_BUILD_DIR/PoseRoulette-Android-SHA256SUMS.txt"
     artifacts:
-      - PoseRoulette-Pixel9ProXL-debug.apk
+      - PoseRoulette-Android-arm64-development-signed.apk
+      - PoseRoulette-Android-SHA256SUMS.txt
 
   pose-roulette-ios-unsigned:
-    name: Pose Roulette iOS compile check
-    triggering:
-      events:
-        - push
-      branch_patterns:
-        - pattern: pose-roulette/native
-          include: true
-          source: true
-      cancel_previous_builds: true
+    name: Pose Roulette iOS unsigned compile
     max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
       flutter: 3.35.7
       xcode: latest
       cocoapods: default
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - $HOME/Library/Caches/CocoaPods
     scripts:
+      - name: Static source preflight
+        script: python3 apps/pose-roulette/ci/source_preflight.py
       - name: Generate isolated Flutter project
         script: python3 apps/pose-roulette/ci/prepare.py "$CM_BUILD_DIR/.cm/pose-roulette"
-      - name: Resolve and test
+      - name: Resolve, analyze and test
         script: |
+          set -euo pipefail
           cd "$CM_BUILD_DIR/.cm/pose-roulette"
           flutter pub get
           flutter analyze --no-fatal-infos
           flutter test
       - name: Compile unsigned iOS app
         script: |
+          set -euo pipefail
           cd "$CM_BUILD_DIR/.cm/pose-roulette"
           flutter build ios --release --no-codesign
-          ditto -c -k --keepParent build/ios/iphoneos/Runner.app "$CM_BUILD_DIR/PoseRoulette-iOS-UNSIGNED.app.zip"
+          ditto -c -k --keepParent build/ios/iphoneos/Runner.app "$CM_BUILD_DIR/PoseRoulette-iOS-UNSIGNED-NOT-INSTALLABLE.app.zip"
+          shasum -a 256 "$CM_BUILD_DIR/PoseRoulette-iOS-UNSIGNED-NOT-INSTALLABLE.app.zip" > "$CM_BUILD_DIR/PoseRoulette-iOS-unsigned-SHA256SUMS.txt"
     artifacts:
-      - PoseRoulette-iOS-UNSIGNED.app.zip
+      - PoseRoulette-iOS-UNSIGNED-NOT-INSTALLABLE.app.zip
+      - PoseRoulette-iOS-unsigned-SHA256SUMS.txt
+      - /tmp/xcodebuild_logs/*.log
+
+  pose-roulette-ios-adhoc:
+    name: Pose Roulette iOS signed ad hoc IPA
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      # Create this encrypted group in Codemagic only when signing is requested.
+      # Required variables:
+      # APP_STORE_CONNECT_ISSUER_ID
+      # APP_STORE_CONNECT_KEY_IDENTIFIER
+      # APP_STORE_CONNECT_PRIVATE_KEY
+      # CERTIFICATE_PRIVATE_KEY
+      groups:
+        - pose_roulette_ios_signing
+      vars:
+        BUNDLE_ID: "space.phenotype.pose"
+      flutter: 3.35.7
+      xcode: latest
+      cocoapods: default
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - $HOME/Library/Caches/CocoaPods
+    scripts:
+      - name: Static source preflight
+        script: python3 apps/pose-roulette/ci/source_preflight.py
+      - name: Generate isolated Flutter project
+        script: python3 apps/pose-roulette/ci/prepare.py "$CM_BUILD_DIR/.cm/pose-roulette"
+      - name: Resolve, analyze and test
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/.cm/pose-roulette"
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Initialize signing keychain
+        script: keychain initialize
+      - name: Fetch or create ad hoc signing files
+        script: |
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_ADHOC \
+            --strict-match-identifier \
+            --create
+      - name: Add signing certificate
+        script: keychain add-certificates
+      - name: Apply provisioning profile
+        script: |
+          cd "$CM_BUILD_DIR/.cm/pose-roulette"
+          xcode-project use-profiles
+      - name: Build signed IPA
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/.cm/pose-roulette"
+          flutter build ipa --release
+          mkdir -p "$CM_BUILD_DIR/pose-delivery"
+          cp build/ios/ipa/*.ipa "$CM_BUILD_DIR/pose-delivery/"
+          shasum -a 256 "$CM_BUILD_DIR"/pose-delivery/*.ipa > "$CM_BUILD_DIR/pose-delivery/SHA256SUMS.txt"
+    artifacts:
+      - pose-delivery/*.ipa
+      - pose-delivery/SHA256SUMS.txt
       - /tmp/xcodebuild_logs/*.log
