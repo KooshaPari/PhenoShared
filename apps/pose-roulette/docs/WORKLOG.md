@@ -46,3 +46,15 @@ These are source/static/synthetic checks. Real Safari/Vercel segmentation qualit
 - Physical-device camera/perception acceptance
 - Apple Foundation Models / Android Gemini Nano optional semantic adapters
 - IG/Snap optional integrations
+
+
+## 2026-09-30 · v0.5.2 rough-shape recovery and reproducible diagnostics
+
+- Web package adds a tentative ROUGH SHAPE registration tier for difficult near matches. It remains non-anatomical and is gated by shape plausibility.
+- A manual silhouette oracle derived from the supplied reference/recreation pair reaches tentative lock at 45% rigid / 46% adapted overlap; source image bytes are intentionally excluded from the fixture.
+- Added explicit consent-gated private replay export with downscaled frame, reference/live masks, landmarks and alignment state. Normal diagnostics remain image-free.
+- Added optional model-file warm/cache path with real transfer-byte progress when available.
+- Native source version metadata aligned to 0.5.2; no APK/IPA claim.
+- GitHub self-hosted probes for [self-hosted, heavy, home] and [self-hosted, podman, wsl2, fedora44] are accepted but remain queued. This indicates workflow parsing/admission succeeded but no matching online runner has executed either job.
+
+Next: physical Safari/Chrome validation, then actual native compile once a runner path executes.
