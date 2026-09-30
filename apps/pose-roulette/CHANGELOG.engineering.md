@@ -1,0 +1,226 @@
+# Pose Roulette — engineering change record
+
+This file supports the product-facing CHANGELOG.md; it is not the default release announcement. Retrospective entries distinguish original implementation claims from later counterevidence. Historical test counts are historical reports, not tests rerun during this versioning task.
+
+## Unreleased / remaining execution
+
+- Native build admission, compilation, signing and physical installation remain open.
+- Do not backport claims of working web deformation into native delivery status.
+- Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
+
+## v0.5.0 — 2026-09-29
+
+Web package.
+
+- Migration changes only presentation, release metadata, release-history tooling and packaging. Perception, scoring, registration and capture algorithms are unchanged from the preserved v5.0 web package.
+- Preserve preprocessing schema token 4.9.0-human-aware-preprocess, model cache key and deck export schema 1. App version and data/model schema versions are separate namespaces.
+- The former v5.0 TPS runtime remains an optional external module; this packaging pass does not certify it.
+
+### Evidence / provenance
+
+- `pose-roulette-v5.0-source.zip::RELEASE-v5.0.md`
+- `pose-roulette-v5.0-vercel.zip`
+- `conversation: current changelog/SemVer request`
+
+## v4.9 — 2026-09-29
+
+Web package.
+
+- Bounded principal-axis deformation after rigid SHAPE registration. A candidate is used only if overlap improves; canonical and adapted overlap stay separate.
+- Historical evidence: 18 registration and 20 capability-browser assertions with synthetic/mocked perception. No new execution claimed here.
+
+### Evidence / provenance
+
+- `pose-roulette-v4.9-source.zip::RELEASE-v4.9.md`
+- `pose-roulette-v4.9-vercel.zip`
+
+## v4.8 — 2026-09-29
+
+Web package.
+
+- Independent live Image Segmenter lane; rigid mask registration; capability-driven SEARCH/SHAPE/POSE.
+- Audit identified early return on empty canonical landmarks. Counterexample repairs address empty-input, camera-roll and hidden-wrist semantics.
+- Native source repairs were separate from the delivered web package; no native compilation or binary was established.
+
+### Evidence / provenance
+
+- `pose-roulette-v4.8-source.zip::RELEASE-v4.8.md`
+- `pose-roulette-v4.8-vercel.zip`
+
+## v4.7 — 2026-09-29
+
+Web package.
+
+- Parallel fast matte/pose lanes; human-support/component heuristics; enhanced ROI candidate selection; deterministic semantic/DOF scaffold.
+- The 13 progress checks were source-string contracts, not end-to-end proof of inference liveness.
+- Foundation Models/Gemini and direct GPT authorization work remained architecture/backlog, not implemented app access.
+
+### Evidence / provenance
+
+- `pose-roulette-v4.7-source.zip::README.md`
+- `pose-roulette-v4.7-vercel.zip`
+- `Pose-Roulette-Audit-and-Plan.zip::CURRENT-STATE-AND-NEXT.md`
+
+## v4.6 checkpoint — 2026-09-29
+
+Source checkpoint.
+
+- Preserved as an unconfirmed-release checkpoint, not retroactively promoted to shipped. Original filenames and source annotations retained.
+
+### Evidence / provenance
+
+- `pose-roulette-v4.6/pose-roulette.html`
+- `pose-roulette-v4.6/BACKLOG-ADDENDUM.md`
+- `conversation: v4.6 implementation interval`
+
+## v4.5 — 2026-09-29
+
+Web package.
+
+- Loading surface plus timeout/fallback attempts and ROI matting.
+- Later audited as incomplete liveness evidence; report user failure as a regression, not a completed fix.
+
+### Evidence / provenance
+
+- `pose-roulette-v4.5-source.zip::README.md`
+- `pose-roulette-v4.5-vercel.zip`
+- `conversation: V45 gets stuck at 34% and permanently at 72%`
+
+## v4.4 — 2026-09-29
+
+Web package.
+
+- Compact HUD and silhouette-signal color in web; native changes were separate source commits and not evidence of native delivery.
+
+### Evidence / provenance
+
+- `pose-roulette-v4.4-vercel.zip`
+- `pose-roulette-v4.4-source.zip::public/coach.js`
+- `conversation: bar popup is overwhelming`
+
+## v4.3 — 2026-09-29
+
+Web package.
+
+- SEARCH/FRAME/POSE state checks, pose-mask consistency checks and spread-sensitive metrics.
+- Treat model-mask/landmark agreement as correlated evidence, not independent proof of human presence.
+
+### Evidence / provenance
+
+- `pose-roulette-v4.3-source.zip::README.md`
+- `pose-roulette-v4.3-vercel.zip`
+- `conversation: v4.3 user feedback and demo recordings`
+
+## v4.2 — 2026-09-29
+
+Web package.
+
+- Fast-first plus quality queue, priority requests and separate live/reference workers. Historical copied public README still said 1.3.0.
+
+### Evidence / provenance
+
+- `pose-roulette-v4.2-source.zip::README.md`
+- `pose-roulette-v4.2-vercel.zip`
+
+## v4.1 — 2026-09-29
+
+Web package.
+
+- README and some embedded version labels retained 1.3/4.0 values; the package label and executable modules, not copied README headings alone, identify this release.
+- The public code contains upload preparation, coach and three recap templates. A report-only claim would understate that package, but a proven performance claim would overstate it.
+
+### Evidence / provenance
+
+- `pose-roulette-v4.1-vercel.zip::preprocess.js`
+- `pose-roulette-v4.1-vercel.zip::coach.js`
+- `pose-roulette-v4.1-vercel.zip::recap-art.js`
+
+## v4.0 groundwork — 2026-09-29
+
+Source checkpoint.
+
+- Source version token 4.0.0-mpfull1-modnet7aaa survives in the v4.1 preparation module. No retroactive v4.0 Git tag or fabricated artifact.
+
+### Evidence / provenance
+
+- `pose-roulette-v4.1-vercel.zip::preprocess.js`
+- `pose-roulette-v4.1-source.zip::patch_camera_v4.py`
+
+## v3.0.1 — 2026-09-29
+
+Web package · camera-era branch.
+
+- Distinct archive, not declared byte-identical to v1.3. Preserve the three-part legacy name instead of inventing an arithmetic SemVer conversion.
+- Historical recap evidence includes a real encoded synthetic clip; camera and neural inputs were simulated.
+
+### Evidence / provenance
+
+- `pose-roulette-v3.0.1-source.zip::README.md`
+- `pose-roulette-v3.0.1-source.zip::docs/INTENT-AUDIT.md`
+- `pose-roulette-v3.0.1-vercel.zip`
+
+## camera v1.3 — 2026-09-29
+
+Web package · camera-era branch.
+
+- MODNet/ONNX path, local correction tools, byte-preserving still route and separate encoded recap.
+- Legacy camera-v1.3 and v3.0.1 are overlapping development lineages; do not relabel them as one identical release.
+
+### Evidence / provenance
+
+- `pose-roulette-camera-v1.3-source.zip::README.md`
+- `pose-roulette-camera-v1.3-vercel.zip`
+
+## camera v1.2 — 2026-09-29
+
+Source checkpoint · camera prototype.
+
+- Camera prototype referenced both v1.2 and v2-style internal test filenames. Do not invent an independent public v2.x release from test names alone.
+
+### Evidence / provenance
+
+- `pose-camera-v1.2/README.md`
+- `pose-camera-v1.2/pose-roulette.html`
+- `pose-roulette-v3.0.1-source.zip::test-results/camera-v2-log.txt`
+
+## v1.0.2 / Vercel drop — 2026-09-28
+
+Web package.
+
+- The recovered drop embeds app-version 1.0.2. Unversioned replacement artifacts are retained by filename/hash rather than assigned invented patch numbers.
+
+### Evidence / provenance
+
+- `pose-roulette-drop.zip::index.html`
+- `pose-roulette-drop.zip::vercel.json`
+- `conversation: Zero change. Vercel deploy?`
+
+## Initial startup fixes — 2026-09-28
+
+Web artifact.
+
+- No dependable standalone semantic release number recovered for the fixed HTML artifact. Keep its exact filename and historical report.
+
+### Evidence / provenance
+
+- `pose-roulette-fixed.zip`
+- `conversation: Add photo btn grayed out; Zero change`
+
+## Initial release / v1.0 era — 2026-09-28
+
+Web package.
+
+- Original user-requested baseline. Files include standalone HTML, static site, optional Python development server and browser fixtures.
+- Exact initial patch-level chronology is not recovered; do not fabricate v1.0.1/v1.1 tags to fill gaps.
+
+### Evidence / provenance
+
+- `pose-roulette-source.zip::pose-roulette/README.md`
+- `pose-roulette.zip`
+- `pose-roulette-v1.0.html`
+
+## Audit constraints
+
+The local evidence-versioning/history-provenance.json records checksums for every recoverable cited artifact and member. It does not infer historical publication times from the mounted file modification dates. Archive mutation is avoided: old ZIPs stay untouched; their hashes are recorded. Retrospective labels provide navigation, not fabricated release tags.
+
+The previous v5.0 source contained a stale root build_web.py targeting a different local camera-v1.2 folder and an old 1.3.0 help label. The migration package archives that generator and uses the current public/ tree, a single VERSION file, and local release-note rendering. The model/processing cache version is deliberately unchanged.

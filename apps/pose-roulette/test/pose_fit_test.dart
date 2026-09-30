@@ -1,0 +1,42 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pose_roulette/domain.dart';
+import 'package:pose_roulette/pose_fit.dart';
+
+Map<String,PosePoint> basePose(){
+  PosePoint p(double x,double y)=>PosePoint(x,y,0,1);
+  return {
+    'nose':p(.5,.14),
+    'leftShoulder':p(.35,.30),'rightShoulder':p(.65,.30),
+    'leftElbow':p(.26,.46),'rightElbow':p(.74,.46),
+    'leftWrist':p(.21,.60),'rightWrist':p(.79,.60),
+    'leftHip':p(.40,.56),'rightHip':p(.60,.56),
+    'leftKnee':p(.39,.73),'rightKnee':p(.61,.73),
+    'leftAnkle':p(.38,.94),'rightAnkle':p(.62,.94),
+  };
+}
+
+void main(){
+  test('adaptive guide remains canonical-score neutral',(){
+    final target=basePose(),live=basePose();
+    live['leftWrist']=const PosePoint(.17,.60,0,1);
+    live['rightWrist']=const PosePoint(.83,.60,0,1);
+    live['leftAnkle']=const PosePoint(.32,.94,0,1);
+    live['rightAnkle']=const PosePoint(.68,.94,0,1);
+    final result=comparePoses(target,live);
+    expect(result.adaptiveX,greaterThan(1));
+    expect(result.adaptiveX,lessThanOrEqualTo(1.10));
+    expect(result.adaptivePressure,greaterThan(0));
+    expect(result.score,lessThan(100));
+  });
+
+  test('adaptive guide refuses extreme spread drift',(){
+    final target=basePose(),live=basePose();
+    live['leftWrist']=const PosePoint(.02,.60,0,1);
+    live['rightWrist']=const PosePoint(.98,.60,0,1);
+    live['leftAnkle']=const PosePoint(.10,.94,0,1);
+    live['rightAnkle']=const PosePoint(.90,.94,0,1);
+    final result=comparePoses(target,live);
+    expect(result.adaptiveX,1);
+    expect(result.adaptivePressure,0);
+  });
+}

@@ -1,0 +1,46 @@
+from pathlib import Path
+import re, sys
+
+root=Path(__file__).resolve().parents[1]
+fail=[]
+
+def check(name,ok):
+    print(("PASS " if ok else "FAIL ")+name)
+    if not ok: fail.append(name)
+
+pub=(root/"pubspec.yaml").read_text()
+m=re.search(r"^version:\s*([^\s]+)",pub,re.M)
+check("pubspec has SemVer-like product version",bool(m and re.fullmatch(r"\d+\.\d+\.\d+\+\d+",m.group(1))))
+
+capture=(root/"lib/capture.dart").read_text()
+guide=(root/"lib/guide.dart").read_text()
+prepare=(root/"ci/prepare.py").read_text()
+preprocess=(root/"lib/preprocess.dart").read_text()
+app_delegate=(root/"platform/ios/AppDelegate.swift").read_text()
+android_bridge=(root/"platform/android/MainActivity.kt").read_text()
+recap=(root/"platform/ios/RecapRenderer.swift").read_text()
+
+check("native HUD contains no literal undefined", "'undefined'" not in capture and '"undefined"' not in capture)
+check("native HUD uses supported Flutter font weights", "FontWeight.w650" not in capture)
+check("active GuideLayer source has no undeclared warp fields", not any(token in guide for token in ["warp.isEmpty","canonical.isEmpty","adaptiveX:adaptiveX"]))
+check("iOS AppDelegate references recap renderer", "RecapRenderer" in app_delegate)
+check("iOS recap renderer exists", "class RecapRenderer" in recap)
+check("prepare script embeds recap renderer into registered AppDelegate source", "ios_dest.write_text" in prepare and "recap.read_text()" in prepare)
+check("Android bridge is copied into namespace path", 'space/phenotype/pose/MainActivity.kt' in prepare)
+check("native source uses subject segmentation wording, not nonexistent native ONNX claim", "Native ONNX Runtime" not in capture)
+check("native fast pose and cutout futures start before either is awaited", "final poseFuture=" in preprocess and "final maskFuture=" in preprocess and preprocess.index("final maskFuture=")<preprocess.index("try { points=await poseFuture;"))
+check("native quality pose and matte futures start before either is awaited", "final accurateFuture=" in preprocess and "final matteFuture=" in preprocess and preprocess.index("final matteFuture=")<preprocess.index("final accurate=await accurateFuture"))
+check("source preflight has no undeclared third-party Python dependency", "import yaml" not in Path(__file__).read_text())
+check("iOS static reference pose uses Apple Vision", '"poseImage"' in app_delegate and "VNDetectHumanBodyPoseRequest" in app_delegate)
+native=(root/"lib/native.dart").read_text()
+check("Dart bridge exposes native reference pose", "poseImage(String input)" in native)
+check("iOS preprocessing prefers native Vision reference pose", "Platform.isIOS?_nativeReferencePose" in preprocess)
+check("Android quality matte requests confidence mask", "enableForegroundConfidenceMask" in android_bridge and "foregroundConfidenceMask" in android_bridge)
+check("Android quality matte no longer saves foreground RGB as a mask", "foregroundBitmap" not in android_bridge)
+check("native camera has an honest guide preparation surface", "class GuidePrepOverlay" in capture and "Continue without guide" in capture and "LinearProgressIndicator" in capture)
+check("native camera does not deliberately show a ghost reference while mask is missing", "if(mask==null&&!guideBypass&&mode!='off')" in capture)
+
+if fail:
+    print("\nFAILED:",", ".join(fail))
+    sys.exit(1)
+print("\nNative static source preflight passed.")
