@@ -1,0 +1,60 @@
+format_version: "11"
+default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
+project_type: flutter
+workflows:
+  prepare:
+    steps:
+      - activate-ssh-key@4:
+          run_if: '{{getenv "SSH_RSA_PRIVATE_KEY" | ne ""}}'
+      - git-clone: {}
+      - flutter-installer@1:
+          inputs:
+            - version: "3.35.7"
+      - script@1:
+          title: Generate and verify isolated Pose Roulette project
+          inputs:
+            - content: |-
+                #!/usr/bin/env bash
+                set -euo pipefail
+                cd "$BITRISE_SOURCE_DIR"
+                mkdir -p "$BITRISE_DEPLOY_DIR"
+                python3 apps/pose-roulette/ci/source_preflight.py 2>&1 | tee "$BITRISE_DEPLOY_DIR/preflight.log"
+                java -version
+                flutter --version --machine > "$BITRISE_DEPLOY_DIR/flutter-toolchain.json"
+                python3 apps/pose-roulette/ci/prepare.py "$BITRISE_SOURCE_DIR/.bitrise/pose-roulette"
+                cd "$BITRISE_SOURCE_DIR/.bitrise/pose-roulette"
+                flutter pub get 2>&1 | tee "$BITRISE_DEPLOY_DIR/pub-get.log"
+                flutter analyze --no-fatal-infos 2>&1 | tee "$BITRISE_DEPLOY_DIR/analyze.log"
+                flutter test 2>&1 | tee "$BITRISE_DEPLOY_DIR/tests.log"
+  pose-roulette-android:
+    before_run:
+      - prepare
+    steps:
+      - script@1:
+          title: Compile and package arm64 Android alpha
+          inputs:
+            - content: |-
+                #!/usr/bin/env bash
+                set -euo pipefail
+                cd "$BITRISE_SOURCE_DIR/.bitrise/pose-roulette"
+                flutter build apk --debug --target-platform android-arm64 2>&1 | tee "$BITRISE_DEPLOY_DIR/android-build.log"
+                source_revision="$(git -C "$BITRISE_SOURCE_DIR" rev-parse HEAD)"
+                python3 "$BITRISE_SOURCE_DIR/apps/pose-roulette/ci/package_delivery.py" --project "$PWD" --destination "$BITRISE_DEPLOY_DIR/android" --platform android --variant debug --source-revision "$source_revision"
+      - deploy-to-bitrise-io@2:
+          is_always_run: true
+  pose-roulette-ios-unsigned:
+    before_run:
+      - prepare
+    steps:
+      - script@1:
+          title: Compile and package unsigned iOS evidence
+          inputs:
+            - content: |-
+                #!/usr/bin/env bash
+                set -euo pipefail
+                cd "$BITRISE_SOURCE_DIR/.bitrise/pose-roulette"
+                flutter build ios --release --no-codesign 2>&1 | tee "$BITRISE_DEPLOY_DIR/ios-build.log"
+                source_revision="$(git -C "$BITRISE_SOURCE_DIR" rev-parse HEAD)"
+                python3 "$BITRISE_SOURCE_DIR/apps/pose-roulette/ci/package_delivery.py" --project "$PWD" --destination "$BITRISE_DEPLOY_DIR/ios" --platform ios --variant unsigned --source-revision "$source_revision"
+      - deploy-to-bitrise-io@2:
+          is_always_run: true
