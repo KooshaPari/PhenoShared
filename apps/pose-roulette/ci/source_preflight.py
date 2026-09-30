@@ -40,6 +40,16 @@ check("Android quality matte no longer saves foreground RGB as a mask", "foregro
 check("native camera has an honest guide preparation surface", "class GuidePrepOverlay" in capture and "Continue without guide" in capture and "LinearProgressIndicator" in capture)
 check("native camera does not deliberately show a ghost reference while mask is missing", "if(mask==null&&!guideBypass&&mode!='off')" in capture)
 
+check("native camera imports live selfie segmentation", "google_mlkit_selfie_segmentation" in capture)
+check("native camera has independent silhouette lane", "_onSilhouetteFrame" in capture and "unawaited(_onSilhouetteFrame" in capture)
+check("native camera derives canonical silhouette from prepared mask", "SilhouetteStats.fromRgba" in capture)
+check("native camera exposes auto-align fallback", "Auto-align guide" in capture and "shapeReliable" in capture)
+check("native source has no escaped Dart interpolation", r"\\${" not in capture)
+silhouette=(root/"lib/silhouette_fit.dart").read_text()
+check("native silhouette matcher exists", "class SilhouetteStats" in silhouette and "compareSilhouettes" in silhouette)
+check("native silhouette matcher estimates principal axis", "atan2(2*cxy" in silhouette)
+check("native silhouette tests exist", (root/"test/silhouette_fit_test.dart").exists())
+
 if fail:
     print("\nFAILED:",", ".join(fail))
     sys.exit(1)
