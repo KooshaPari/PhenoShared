@@ -125,6 +125,57 @@ class PosePreprocessor {
     return points;
   }
 
+
+  int _poseSupport(Map<String,PosePoint> points) =>
+      points.values.where((p)=>p.confidence>.55).length;
+
+  Map<String,PosePoint> _unrotate(Map<String,PosePoint> points,int quarter) {
+    final q=((quarter%4)+4)%4;
+    if(q==0)return points;
+    return points.map((key,p) {
+      double x=p.x,y=p.y;
+      if(q==1){final nx=y;final ny=1-x;x=nx;y=ny;}
+      else if(q==2){x=1-x;y=1-y;}
+      else if(q==3){final nx=1-y;final ny=x;x=nx;y=ny;}
+      return MapEntry(key,PosePoint(x,y,p.z,p.confidence));
+    });
+  }
+
+  Future<String> _rotatedTemp(String path,int quarter) async {
+    final src=await pictureFile(path,maxSide:2200);
+    final swap=quarter.isOdd,w=swap?src.height:src.width,h=swap?src.width:src.height;
+    final recorder=ui.PictureRecorder(),canvas=ui.Canvas(recorder);
+    canvas.translate(w/2,h/2);canvas.rotate(quarter*pi/2);
+    canvas.drawImage(src,ui.Offset(-src.width/2,-src.height/2),ui.Paint());
+    final picture=recorder.endRecording(),image=await picture.toImage(w,h);
+    picture.dispose();src.dispose();
+    final file=File('${deck.root}/pose-rotate-${uniqueId()}.png');
+    try{await file.writeAsBytes(await pngBytes(image),flush:true);}finally{image.dispose();}
+    return file.path;
+  }
+
+  Future<Map<String,PosePoint>> _rotationRescue(
+      String path, Future<Map<String,PosePoint>> Function(String,int,int) detect) async {
+    final original=await pictureFile(path,maxSide:2200);
+    final ow=original.width,oh=original.height;original.dispose();
+    var best=await detect(path,ow,oh),bestSupport=_poseSupport(best);
+    if(bestSupport>=10)return best;
+    for(final quarter in const [1,3,2]){
+      String? temp;
+      try{
+        temp=await _rotatedTemp(path,quarter);
+        final swap=quarter.isOdd;
+        final candidate=await detect(temp,swap?oh:ow,swap?ow:oh);
+        final support=_poseSupport(candidate);
+        if(support>bestSupport){best=_unrotate(candidate,quarter);bestSupport=support;}
+        if(bestSupport>=10)break;
+      }finally{
+        if(temp!=null){try{final f=File(temp);if(await f.exists())await f.delete();}catch(_){}}
+      }
+    }
+    return best;
+  }
+
   Future<Uint8List> _maskPng(mlseg.SegmentationMask mask) async {
     final w=mask.width,h=mask.height;
     final raw=Uint8List(w*h*4);
@@ -156,7 +207,9 @@ class PosePreprocessor {
       // Start independent perception lanes together. A slow/failed pose model
       // must not delay an already-useful cutout, and vice versa.
       final poseFuture=needPose
-        ?(Platform.isIOS?_nativeReferencePose(pose.path):_landmarks(_fastPose,pose.path,w,h)).timeout(fastBudget)
+        ?_rotationRescue(pose.path,(path,width,height)=>Platform.isIOS
+            ?_nativeReferencePose(path)
+            :_landmarks(_fastPose,path,width,height)).timeout(fastBudget)
         :Future.value(pose.prep.landmarks);
       final maskFuture=needMask?_fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path)).timeout(fastBudget):Future<mlseg.SegmentationMask?>.value(null);
       Map<String,PosePoint> points=pose.prep.landmarks;
@@ -201,9 +254,11 @@ class PosePreprocessor {
     final output='${deck.root}/${pose.id}-mask-quality.png';
     // Accurate landmarks and quality segmentation are independent upgrades;
     // run them concurrently so one cannot serially double preparation time.
-    final accurateFuture=Platform.isIOS
+    final accurateFuture=pose.prep.landmarks.length>=10
       ?Future.value(pose.prep.landmarks)
-      :_landmarks(_qualityPose,pose.path,w,h).timeout(qualityBudget);
+      :_rotationRescue(pose.path,(path,width,height)=>Platform.isIOS
+          ?_nativeReferencePose(path)
+          :_landmarks(_qualityPose,path,width,height)).timeout(qualityBudget);
     final matteFuture=Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget);
     try {
       final accurate=await accurateFuture;
