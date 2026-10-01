@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import uuid
+import unicodedata
 
 NAMESPACE = uuid.UUID('f7ac5079-dad5-486c-8379-d6eac1b89385')
 TIMESTAMP = '2026-09-27T00:00:00.000Z'
@@ -39,11 +40,21 @@ def protected_roots():
     return tuple(path.resolve() for path in roots)
 
 
+def overlapping_roots(left, right):
+    # Conservative on case-sensitive volumes too: no case/Unicode alias may
+    # weaken the protected-root boundary on default case-insensitive APFS.
+    def components(path):
+        return tuple(unicodedata.normalize('NFD', part).casefold()
+                     for part in path.resolve().parts)
+    left_parts, right_parts = components(left), components(right)
+    common = min(len(left_parts), len(right_parts))
+    return left_parts[:common] == right_parts[:common]
+
+
 def write_fixture(root, harness='Jcode'):
     root = Path(root)
     resolved = root.resolve()
-    if any(resolved == path or path in resolved.parents
-           for path in protected_roots()):
+    if any(overlapping_roots(resolved, path) for path in protected_roots()):
         raise ValueError('Refusing genuine Codex state location')
     if root.exists() or root.is_symlink():
         raise ValueError('Fixture root must be new and empty')
