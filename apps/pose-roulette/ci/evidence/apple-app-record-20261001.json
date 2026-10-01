@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "observedAt": "2026-10-01",
+  "appleSignIn": "verified after user completed manual login",
+  "teamId": "GCT2BN8WLL",
+  "bundleIdentifier": "space.phenotype.pose",
+  "bundleRegistered": true,
+  "appName": "Pose Roulette",
+  "appId": "6818312899",
+  "sku": "pose-roulette-ios",
+  "primaryLanguage": "en-US",
+  "platform": "iOS",
+  "appRecordCreated": true,
+  "testflightUrl": "https://appstoreconnect.apple.com/teams/d2e8211c-db4c-4733-9e1e-1db18e244ba3/apps/6818312899/testflight",
+  "testflightBuilds": 0,
+  "xcodeCloud": {
+    "available": true,
+    "existingProduct": "FocalPointApp",
+    "poseRouletteWorkflow": false
+  },
+  "codemagic": {
+    "unsignedCompilePassed": true,
+    "developerPortalIntegration": "not connected",
+    "requiredInputs": [
+      "API key name",
+      "Issuer ID",
+      "Key ID",
+      "p8 API key"
+    ],
+    "newAccessGranted": false
+  },
+  "signedIPA": false,
+  "deviceAccepted": false
+}
