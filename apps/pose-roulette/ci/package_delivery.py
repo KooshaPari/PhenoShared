@@ -2,6 +2,18 @@
 from pathlib import Path
 import argparse, datetime, hashlib, json, os, re, shutil, subprocess, zipfile
 
+def build_provenance(environ=None):
+    """Record the actual host without exporting unrelated environment data."""
+    environ = os.environ if environ is None else environ
+    for provider, variable in (
+        ('bitrise', 'BITRISE_BUILD_SLUG'),
+        ('codemagic', 'CM_BUILD_ID'),
+        ('github', 'GITHUB_RUN_ID'),
+    ):
+        if environ.get(variable):
+            return {'provider': provider, 'runId': environ[variable]}
+    return {'provider': 'other', 'runId': None}
+
 def package(project, destination, platform, variant, source_revision):
     project, destination = Path(project).resolve(), Path(destination).resolve()
     version = re.search(r'^version:\s*(\S+)', (project/'pubspec.yaml').read_text(), re.M).group(1)
@@ -50,8 +62,7 @@ def package(project, destination, platform, variant, source_revision):
         'installableFormat': installable, 'signing': signing,
         'builtAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
         'flutter': flutter, 'dependencyLockSha256': digest(lock),
-        'provider': 'codemagic' if os.getenv('CM_BUILD_ID') else 'github' if os.getenv('GITHUB_RUN_ID') else 'other',
-        'runId': os.getenv('CM_BUILD_ID') or os.getenv('GITHUB_RUN_ID'),
+        **build_provenance(),
         'evidence': {'compiled': True, 'deviceInstalled': False, 'deviceAccepted': False},
     }
     (destination/'BUILD-MANIFEST.json').write_text(json.dumps(manifest, indent=2)+'\n')
