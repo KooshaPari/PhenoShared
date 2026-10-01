@@ -363,9 +363,9 @@ class FitHud extends StatelessWidget{
     final r=result,s=silhouette;
     final poseReliable=!preparing&&r!=null&&r.visible>=6&&r.perJoint.isNotEmpty;
     final shapeReliable=s?.reliable==true;
-    final signal=poseReliable?r!.score:(shapeReliable?s!.shapeScore:0);
+    final signal=poseReliable?r.score:(shapeReliable?s!.shapeScore:0);
     final color=!(poseReliable||shapeReliable)?Colors.grey:HSVColor.fromAHSV(1,signal*1.2,.80,.96).toColor();
-    final hint=poseReliable?r!.hint:shapeReliable?s!.hint:(preparing?'Reference joints unavailable · using silhouette when possible':'Find your body in frame');
+    final hint=poseReliable?r.hint:shapeReliable?s!.hint:(preparing?'Reference joints unavailable · using silhouette when possible':'Find your body in frame');
     if(mode=='minimal'){
       return IgnorePointer(child:Align(alignment:Alignment.centerLeft,child:Container(
         width:24,height:24,decoration:BoxDecoration(shape:BoxShape.circle,color:Colors.black45,

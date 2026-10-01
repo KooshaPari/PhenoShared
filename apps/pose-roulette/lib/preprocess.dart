@@ -201,7 +201,7 @@ class PosePreprocessor {
     String? problem;
     try {
       final image=await pictureFile(pose.path,maxSide:2200);
-      final w=image.width,h=image.height; image.dispose();
+      image.dispose();
       final needPose=pose.prep.landmarks.isEmpty;
       final needMask=pose.maskPath==null;
       // Start independent perception lanes together. A slow/failed pose model
@@ -250,7 +250,7 @@ class PosePreprocessor {
     await deck.save();
     String? warning=pose.prep.error;
     final image=await pictureFile(pose.path,maxSide:2200);
-    final w=image.width,h=image.height;image.dispose();
+    image.dispose();
     final output='${deck.root}/${pose.id}-mask-quality.png';
     // Accurate landmarks and quality segmentation are independent upgrades;
     // run them concurrently so one cannot serially double preparation time.
