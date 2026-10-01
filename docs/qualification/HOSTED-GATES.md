@@ -43,3 +43,16 @@ No Linux Swift test claim is made: the shared package is an Apple UI package.
 Future Apple build commands must retain `CODE_SIGNING_ALLOWED=NO` and the known
 CPU SwiftTerm workaround `EXCLUDED_SOURCE_FILE_NAMES=Shaders.metal`; neither
 constitutes installed-device or APNs acceptance.
+
+
+## Updated operator authorization
+
+The operator subsequently explicitly authorized billed standard runners.
+Superseding the hold above: run one bounded Ubuntu job and a separate standard
+`macos-26` job. No larger runners, secrets, artifacts or caches are configured.
+Opt-in PR labels `qualify-bridge` and `qualify-apple` permit first-run qualification
+before workflow_dispatch is available on the default branch. No synchronize or
+push triggers rerun jobs automatically. Apple job caps at40minutes; bridge20.
+Swift package tests omit opt-in real-actor fixtures. Unsigned app builds do not
+claim simulator launch or device/UI/APNs acceptance. These launch paths remain
+separate because earlier local unsigned simulator launch attempts timed out.
