@@ -340,3 +340,13 @@ receipts supersede earlier WIP/pending descriptions only for the same gate.
   its exact bytes inside the preserved verified ZIP. Executed binaries and
   receipts remain. No unrelated cache, simulator directory or user data was
   manually removed.
+
+## 2026-10-01: manual hosted bridge gate prepared
+
+- Added a manual-only standard Ubuntu bridge-test workflow,20minute job limit,
+  read-only permissions, pinned checkout and no artifact/cache storage.
+- No dispatch: private repository included quota and enforced zero paid spend
+  were not verifiable with the current credential. No billing/auth changes made.
+- Apple Swift package and unsigned app builds remain hosted-pending; macOS jobs
+  were omitted per the free-tier execution boundary. Entitlements unchanged.
+- See `docs/qualification/HOSTED-GATES.md`. No local build/test or heavy I/O.
