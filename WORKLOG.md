@@ -255,3 +255,18 @@
   executable under host contention; the author is adjusting the fixture route.
   Its prior original callback wire evidence is retained, and native-model
   qualification remains pending for KCode.
+
+### 2026-10-01: resumed attachment checkpoint (tests observed September29)
+
+- Preserved and committed the verified attachment guard change: reject more than
+  two selections before reading any file. The prior implementation loaded every
+  selection before checking the count.
+- Five focused attachment tests passed on September29 (0.477 seconds), covering
+  text/binary embedding, byte bounds, unsupported/invalid content, the8192-pixel
+  image boundary and rejection before file I/O. The first attempt exited137 with
+  no diagnostic; the one-job retry passed. These are local controls, not a native
+  file-picker/device workflow claim. Logs and hashes are preserved in receipts.
+- After the host pause, October1 checks found the expected worktree diff and
+  owned fixture processes; no stale PID was used for cleanup. Free storage is
+  now4.0GiB. New builds/install attempts are paused while bounded cached-artifact
+  witnesses and evidence preservation continue.

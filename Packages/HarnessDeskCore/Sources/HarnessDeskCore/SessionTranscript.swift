@@ -84,10 +84,10 @@ public final class SessionTranscriptModel {
 
     public func attach(_ urls: [URL]) {
         do {
-            let added = try urls.map { try PromptAttachment.load($0, images: imageAttachments, embedded: embeddedAttachments) }
-            guard attachments.count + added.count <= 2 else {
+            guard urls.count <= 2 - attachments.count else {
                 throw BridgeClientError.invalidResponse("Attach up to two files per prompt.")
             }
+            let added = try urls.map { try PromptAttachment.load($0, images: imageAttachments, embedded: embeddedAttachments) }
             attachments += added
         } catch { self.error = error.localizedDescription }
     }

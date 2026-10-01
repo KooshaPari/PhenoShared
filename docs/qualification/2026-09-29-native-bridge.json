@@ -65,6 +65,10 @@
     {
       "file": ".qualification/receipts/2026-09-29/harnessdesk-no-push-control.log",
       "sha256": "6a92b7c3404dc75fc8638a52cbf0b7f005d405ae2d4a1599cd34b259e9a01c64"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-attachment-tests2.log",
+      "sha256": "70a5fe0a7c86ed20ae8aeb8a18492d4a0533c21dc16919b17840f7deca2d4b65"
     }
   ],
   "gates": {
@@ -163,6 +167,20 @@
       "secondsAlive": 5,
       "qualifiesProductionAPNsBuild": false,
       "difference": "restricted APNs entitlement removed only from isolated control copy"
+    },
+    "attachments": {
+      "status": "passed local negative controls",
+      "testDate": "2026-09-29",
+      "testsPassed": 5,
+      "checks": [
+        "selected UTF8 and binary embedding",
+        "256 KiB accepted; one extra byte rejected",
+        "unsupported content rejected",
+        "invalid image rejected",
+        "8192-pixel boundary accepted; 8193 rejected",
+        "selection count rejected before file I/O"
+      ],
+      "nativePickerWorkflow": "not qualified"
     }
   }
 }
