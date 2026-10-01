@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "version": "0.5.2+2",
+  "sourceRevision": "10476c8ab3d234e4143b9020914623ad7e4ff391",
+  "build": "https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6abeb00a7394575b200a3509",
+  "status": "finished",
+  "duration": "5m36s",
+  "podInstallSeconds": 24.1,
+  "xcodeBuildSeconds": 78.8,
+  "bundleIdentifier": "space.phenotype.pose",
+  "artifact": "PoseRoulette-0.5.2-ios-UNSIGNED-NOT-INSTALLABLE.app.zip",
+  "compressedSizeDisplay": "28.97 MB",
+  "sha256FromManifest": "0a085b143133129390fedb526021fa6e5cdf10b828f92dce3953a69be0d20b28",
+  "flutter": "3.35.7",
+  "dart": "3.9.2",
+  "dependencyLockSha256": "f8ddc4a2982066e7fad03d345e365d8549912616611a0fd572fb5e53f190ad14",
+  "compiled": true,
+  "signed": false,
+  "installable": false,
+  "deviceInstalled": false,
+  "deviceAccepted": false,
+  "testflightUploaded": false,
+  "appleAccess": "Secure sign-in declined; authentication stopped; membership and signing access unverified",
+  "trace": {
+    "W01_4": "Both Android and unsigned iOS compiled",
+    "W12_signing": "Open",
+    "nativeCompiledPlatforms": "2/2",
+    "nativeInstallableFormats": "1/2",
+    "physicalAcceptance": "0/2"
+  }
+}
