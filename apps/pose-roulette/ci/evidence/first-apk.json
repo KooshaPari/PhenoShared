@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "product": "Pose Roulette",
+  "nativeVersion": "0.5.2+2",
+  "android": {
+    "sourceRevision": "46bde8b31ee651b40da5d4b8af9c916f4461e826",
+    "buildUrl": "https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6abeab503250e73fa66eff78",
+    "provider": "codemagic",
+    "machine": "Mac mini M2",
+    "analyzer": {
+      "gate": "passed",
+      "informationalIssues": 34,
+      "errors": 0,
+      "warnings": 0
+    },
+    "flutterTests": {
+      "level": "L1",
+      "passed": 7
+    },
+    "compiled": true,
+    "artifactPublished": true,
+    "artifact": "PoseRoulette-0.5.2-android-arm64-debug.apk",
+    "sizeDisplay": "120.49 MB",
+    "sha256FromBuildManifest": "5374db70f283f3b75ab3ef8ea9df73861ae19c787418f97d57eee2228b031186",
+    "dependencyLockSha256": "f8ddc4a2982066e7fad03d345e365d8549912616611a0fd572fb5e53f190ad14",
+    "flutter": "3.35.7",
+    "dart": "3.9.2",
+    "signing": "development key; not store distribution",
+    "localDownloadVerified": false,
+    "downloadAttempts": "APK click 60s timeout; metadata ZIP downloadMedia 15s timeout; no local attachment",
+    "deviceInstalled": false,
+    "deviceAccepted": false,
+    "lastWorkflowState": "publishing / cleaning up",
+    "artifactUrl": "https://api.codemagic.io/artifacts/897bcbe5-04c1-4c09-816c-c369fc0b158d/ec6d874c-57eb-40d0-a1b2-9eb567d3d67e/PoseRoulette-0.5.2-android-arm64-debug.apk",
+    "metadataZipUrl": "https://api.codemagic.io/artifacts/1a0169f8-433d-4beb-a025-a8cfaaa30e56/54ffea6e-79fd-46d9-9d8c-30a15070b42c/PhenoApps_2_artifacts.zip"
+  },
+  "ios": {
+    "buildUrl": "https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6abeb00a7394575b200a3509",
+    "sourceRevision": "10476c8ab3d234e4143b9020914623ad7e4ff391",
+    "workflow": "pose-roulette-ios-unsigned",
+    "lastState": "queued",
+    "installable": false
+  },
+  "trace": {
+    "W01_4": "Android compile passed; iOS pending",
+    "W01_5": "Android artifact published; local download and update preservation unverified",
+    "R32": "Compiled APK published; T23 physical install remains open",
+    "T22": "Android compiler/artifact evidence observed",
+    "T23": "Not executed"
+  },
+  "counts": {
+    "compiledPublishedNativeFormats": 1,
+    "targetPlatforms": 2,
+    "physicallyAcceptedPlatforms": 0
+  },
+  "billing": "Free M2 workflow; no card or subscription enabled"
+}
