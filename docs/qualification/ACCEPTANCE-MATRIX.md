@@ -28,3 +28,14 @@ free storage was 277 MiB; do not infer current headroom from that historical val
 No new builds, installations, model downloads or broad cache cleanup accompany
 this documentation update. The combined-fixture failure is retained even though
 both isolated reruns passed: isolation and elapsed time both changed.
+
+
+## Hosted execution dependency (2026-10-01)
+
+A [manual Ubuntu bridge workflow](HOSTED-GATES.md) is prepared but not dispatched.
+Standard GitHub-hosted jobs in this private repository consume included plan
+quota and can incur charges beyond it; Ubuntu is not automatically free.
+Current credentials cannot inspect billing usage, so included headroom and
+zero-paid-spend enforcement remain unverified. All new hosted jobs are held.
+Apple package/app gates remain pending, and low local disk prevents full local
+builds. No funds, billing settings, credential scopes or entitlements changed.
