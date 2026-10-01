@@ -1,11 +1,11 @@
 {
   "product": "Pose Roulette",
-  "version": "0.7.1-rc.3",
+  "version": "0.7.1-rc.4",
   "legacy_baseline": "v0.7.0",
   "release_date": "2026-10-01",
   "channel": "release-candidate",
-  "web_package_build": 6,
-  "release_kind": "Variant reconciliation and replay release identity",
+  "web_package_build": 7,
+  "release_kind": "Storage status recovery",
   "platforms": {
     "web": "release candidate; deployment evidence recorded separately",
     "android": "not delivered",

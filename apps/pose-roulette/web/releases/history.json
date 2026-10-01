@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.3",
+  "current_version": "0.7.1-rc.4",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,31 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-4",
+      "label": "v0.7.1-rc.4",
+      "semver": "0.7.1-rc.4",
+      "title": "Storage help reflects recovery",
+      "date": "2026-10-01",
+      "availability": "Web release candidate; phone acceptance pending",
+      "summary": "Clears stale storage warnings after storage becomes available or a later save succeeds.",
+      "changes": {
+        "Fixed": [
+          "Help distinguishes startup storage checks from failure and clears the warning when storage recovers."
+        ]
+      },
+      "limits": [
+        "This fixes status presentation, not proof of physical-phone persistence.",
+        "Native build and device acceptance remain separate."
+      ],
+      "engineering": [
+        "storageStatus assigns help for opening, failed and available storage on every update.",
+        "L2 VM regression exercises actual function across startup, failure and recovery."
+      ],
+      "evidence": [
+        "tests-reliability/storage-status.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-3",
       "label": "v0.7.1-rc.3",

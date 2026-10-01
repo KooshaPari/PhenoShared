@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('public/index.html','utf8');
+const source=html.slice(html.indexOf('  function storageStatus()'),html.indexOf('  function openDatabase()'));
+const els=Object.fromEntries(['storageHelp','storageLabel','storageBadge'].map(k=>[k,{textContent:'',classList:{toggle(){}}}]));
+const c={db:null,storageFailed:false,restoring:true,saveCount:0,$:id=>els[id]};vm.createContext(c);vm.runInContext(source,c);
+c.storageStatus();assert.match(els.storageHelp.textContent,/still being checked/);
+c.restoring=false;c.storageStatus();assert.match(els.storageHelp.textContent,/cannot be saved/);
+c.db={};c.storageStatus();assert.doesNotMatch(els.storageHelp.textContent,/cannot be saved/);
+c.storageFailed=true;c.storageStatus();assert.match(els.storageHelp.textContent,/cannot be saved/);
+c.storageFailed=false;c.storageStatus();assert.equal(els.storageLabel.textContent,'Saved on this device');assert.doesNotMatch(els.storageHelp.textContent,/cannot be saved/);
+console.log('PASS L2 actual storageStatus handles startup, unavailable, recovered, failed and recovered storage');

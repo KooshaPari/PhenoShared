@@ -8,6 +8,17 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.4 — 2026-10-01
+
+Web release candidate; phone acceptance pending.
+
+- storageStatus assigns help for opening, failed and available storage on every update.
+- L2 VM regression exercises actual function across startup, failure and recovery.
+
+### Evidence / provenance
+
+- `tests-reliability/storage-status.test.cjs`
+
 ## v0.7.1-rc.3 — 2026-10-01
 
 Web release candidate; phone acceptance pending.

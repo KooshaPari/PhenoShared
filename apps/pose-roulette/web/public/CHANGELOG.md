@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.3 · early-access web app**
+**Current release: v0.7.1-rc.4 · early-access web app**
 
-Replay reports the release actually in use. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Storage help reflects recovery. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,21 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.4] — 2026-10-01 — Storage help reflects recovery
+
+**Availability:** Web release candidate; phone acceptance pending.
+
+Clears stale storage warnings after storage becomes available or a later save succeeds.
+
+### Fixed
+
+- Help distinguishes startup storage checks from failure and clears the warning when storage recovers.
+
+### Still open / qualification
+
+- This fixes status presentation, not proof of physical-phone persistence.
+- Native build and device acceptance remain separate.
 
 ## [v0.7.1-rc.3] — 2026-10-01 — Replay reports the release actually in use
 
