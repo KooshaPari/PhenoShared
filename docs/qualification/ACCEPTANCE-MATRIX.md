@@ -1,0 +1,30 @@
+# Source-to-acceptance matrix
+
+As of 2026-10-01. Governing requirements: [CLIENT-CONTRACT](../CLIENT-CONTRACT.md),
+section 6. Source presence and historical build results are separate from current
+end-to-end acceptance. No row below claims full product acceptance.
+
+Current receipt index: [2026-10-01-native-bridge.json](2026-10-01-native-bridge.json).
+Earlier build and negative-control evidence is retained in [WORKLOG](../../WORKLOG.md).
+Product source is `40d3d9a`; bridge source is unchanged since `4eff3ba`.
+
+| Contract row | Source / implementation | Observed evidence | Remaining acceptance |
+|---|---|---|---|
+| Native client | Separate Apps/iOS and Apps/macOS targets; SessionBrowserView; TerminalSurface | Earlier unsigned CPU-renderer builds; process-only Mac launch; SwiftTerm test | Current native navigation, keyboard/IME, accessibility and terminal interaction on Mac and simulator/device; GPU path unqualified |
+| Session browser | SessionBrowserModel; SessionBrowserDiscovery; ACP host bridge | Actual adapter discovery/replay; isolated final Forge and corrected KCode native model passes | Native UI selection; concurrent multi-harness acceptance; KCode runtime generation remains UNKNOWN |
+| Transcript/status | SessionTranscript and reconnect transport | Authenticated replay and native model callbacks | Full UI history/live ordering and deduplication across device lifecycle; inferred-state presentation |
+| Prompt/cancel | Negotiated controller ownership and correlated command handling | Original callback allow/reject/cancel/duplicate controls; final Forge evicted retry returns command_result_expired with actor sequence 2143 unchanged | Full prompt/retry/cancel workflow per device/profile; all timeout/stale/wrong-session controls at UI level |
+| Questions/approvals | Native forms and exact pending request correlation | Final isolated native model original-question witnesses: Forge 1/1, KCode 1/1; original-tool wire callbacks | Native UI decision paths and full section6 negative-control set; combined-fixture startup cause unresolved |
+| Voice | VoiceDraft; on-device SpeechAnalyzer; editable insertion flow | Source compiled in earlier Swift package build | Actual local transcription, explicit submit, locale/model unavailable, denial and interruption on Mac/iPhone; no microphone capture performed |
+| Files/preview | WorkspaceFiles; PromptAttachment; bridge files.rs | Descriptor-root traversal/symlink/revision negatives; five focused attachment tests, including count rejection before reads | Native picker, scoped read/write, diff/preview, permission denial and attachment submission workflows on target devices |
+| Notifications | NotificationManager; bridge notifications.rs; APNs entitlements and revoke/revalidation | Source/build evidence; minimal payload and routing implementation | Real APNs delivery, correct host/session deep links, revoked/offline/expired behavior and payload inspection; matching profile not yet obtained |
+| Continuity | Persisted logical connection identity; host supervisor/replay; separate terminal stream | WebSocket detach/reconnect preserves original callbacks; durable bridge recovery controls | Kill/close/suspend actual client during synthetic task and resume without loss/duplication; real Herdr pane continuity |
+| Release quality | Xcode targets and signing configuration | Earlier unsigned builds; signed runtime attempt did not qualify APNs; simulator install/launch commands timed out | Governing 85% coverage floors, independent controls, signed install/device/update/rollback evidence; hosted CI remains separate |
+
+## Current execution boundary
+
+All six qualification fixtures were stopped after the cached stage. Last observed
+free storage was 277 MiB; do not infer current headroom from that historical value.
+No new builds, installations, model downloads or broad cache cleanup accompany
+this documentation update. The combined-fixture failure is retained even though
+both isolated reruns passed: isolation and elapsed time both changed.

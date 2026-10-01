@@ -1,5 +1,23 @@
 # HarnessDesk execution record
 
+## Current status (2026-10-01)
+
+The entries below are chronological evidence, not a current task queue. Later
+receipts supersede earlier WIP/pending descriptions only for the same gate.
+
+- PR2 cached wire/native-model stage is complete at product source `40d3d9a`;
+  both final Forge and corrected KCode isolated native model witnesses passed.
+- The combined-fixture startup failure remains UNKNOWN. All six owned fixtures
+  were stopped. No build/install or cache cleanup is planned under the last
+  observed 277 MiB free-space constraint.
+- Full product acceptance remains open. See the
+  [source-to-acceptance matrix](docs/qualification/ACCEPTANCE-MATRIX.md) and
+  [October1 receipt index](docs/qualification/2026-10-01-native-bridge.json).
+- Next qualification: resolve combined-fixture startup independently, exercise
+  native UI/device continuity and remaining capability workflows, then retain
+  signing/install/release evidence. APNs profile request remains unanswered.
+
+
 ## 2026-09-27 — authorized creation and first slice
 
 - Scope: new private KooshaPari repository, native SwiftUI iPhone/macOS client and persistent host bridge for local coding harnesses.
@@ -13,14 +31,14 @@
 - Validation: contract `git diff --check` passed; XcodeGen 2.45.4 generated `HarnessDesk.xcodeproj`. Local `swift test --package-path Packages/HarnessDeskCore` completed as session 48006 with exit 1 after compiling SwiftTerm 1.19.0. Compiler findings: iOS-only TextField modifiers were used in shared macOS code; the `HarnessDeskBuild` declaration was removed but remains referenced. Other redundant SwiftPM invocations had ended by the final process check; no unrelated processes were stopped. No app runtime trial or screenshots.
 - Resource placement: local Swift/XcodeGen and focused client package validation fit the 16 GB workstation. Reserve large KCode/Forge workspace builds and production deployment for the stronger remote host after it is online; the HarnessDesk bridge will remain a small independently validated crate unless profiling proves otherwise.
 
-## Client WIP checkpoint (2026-09-27)
+## Historical client WIP checkpoint (2026-09-27)
 
 - Last pushed commit: `ec044c6` (`docs(contract): define HarnessDesk bridge and acceptance gates`). The first native implementation slice is uncommitted WIP; no feature branch/PR yet.
 - Files started: `.gitignore`, `project.yml`, `HarnessDesk.xcodeproj/`, `Apps/iOS/HarnessDeskApp.swift`, `Apps/macOS/HarnessDeskApp.swift`, `Packages/HarnessDeskCore/Package.swift`, `Sources/HarnessDeskCore/{JSONValue,JSONRPCClient,SessionBrowserModel,SessionBrowserView}.swift`, and `Tests/HarnessDeskCoreTests/JSONValueTests.swift`.
 - Current next action: fix the two compiler findings in `SessionBrowserView.swift` and `SessionBrowserModel.swift`, rerun the single Swift package test command, then build both Xcode targets. Do not claim runtime/client-host integration until a real host bridge is available.
 - Current design detail: control WebSocket negotiates `bridge/initialize`; it opens an ACP custom-transport WebSocket with `acp/open` mode `browse`; the app sends ACP `initialize` and calls `session/list` only when advertised. This is a read-only browser, no mock sessions or pretend controls.
 
-## Remaining product scope
+## Original product scope (historical; current gates above)
 
 1. Contract review with root, KCode, and Forge owners; record compatible adapter schemas.
 2. Buildable SwiftUI iOS/macOS targets, shared Swift domain and actual host pairing/health/session browser.
@@ -284,8 +302,8 @@
 - The first cached native model run against both final fixtures failed on Forge:
   passive load attached the expected runtime, then explicit-control load returned
   `runtime startup failed: exit status:1`. The owner remained reachable with the
-  same runtime. KCode was not reached. Isolated-environment cached reruns are
-  underway; no new native success is claimed from the wire results.
+  same runtime. KCode was not reached. Isolated-environment cached reruns subsequently passed as recorded below;
+  wire results alone do not establish native success.
 - Current outcomes and preserved raw-receipt hashes are indexed in the October1
   qualification JSON. Storage has fallen to2.7GiB; no new builds or installs in
   this stage. APNs-enabled signed runtime still requires its matching profile.
