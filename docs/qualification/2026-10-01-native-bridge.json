@@ -7,7 +7,8 @@
       "source": "61efe6e0aaadddce4490b9ea521dbd6f40c45c25",
       "zipSha256": "e472d7bc24db05368ba72992ffddfeca675e50ef983ea92714abddf90852301a",
       "binarySha256": "d21713f6b7779babd6425a2c2882dbfcfc2043ee773d18786e420ea75e8806cc",
-      "binaryBytes": 215291576
+      "binaryBytes": 215291576,
+      "postWitnessBinarySha256": "d21713f6b7779babd6425a2c2882dbfcfc2043ee773d18786e420ea75e8806cc"
     },
     "kcode": {
       "zipSha256": "607dcd961aeda6c297cf27cb62c3a3780832e54a524d492eb6c9d1977d9fd891",
@@ -16,7 +17,9 @@
       "branchSource": "6afaaff2aaee77775d7e925f6579a04941d68d92",
       "equalSourceTree": "cdf93dbf5a84aec329061df45173ad2169f9de0f",
       "runCopyBeforeOct1Sha256": "ca081bbc566128d9a7190c8f5ab088f7880419873416a9ea0435c61e62b503c4",
-      "selfSignsOnLaunch": true
+      "selfSignsOnLaunch": true,
+      "runCopyAfterOct1WitnessSha256": "ca081bbc566128d9a7190c8f5ab088f7880419873416a9ea0435c61e62b503c4",
+      "pristineStorage": "verified artifact.zip entry jcode; extracted duplicate removed"
     }
   },
   "gates": {
@@ -43,7 +46,7 @@
       "reexecuted": false
     },
     "nativeFinalArtifacts": {
-      "status": "in progress",
+      "status": "both isolated native model witnesses passed; combined fixture failure unresolved",
       "firstCombinedAttempt": {
         "status": "failed",
         "adapter": "forge",
@@ -56,13 +59,23 @@
         "kcodeReached": false,
         "rootCause": "UNKNOWN; retained separately from the later isolated pass"
       },
-      "next": "corrected KCode cached native witness",
+      "next": "native UI/device and remaining acceptance gates; signed APNs profile required",
       "forgeIsolated": {
         "status": "passed",
         "testsPassed": 1,
         "seconds": 56.326,
         "build": "cached --skip-build",
         "actorSource": "61efe6e0aaadddce4490b9ea521dbd6f40c45c25",
+        "uiAcceptance": false
+      },
+      "kcodeIsolated": {
+        "status": "passed",
+        "testsPassed": 1,
+        "seconds": 19.198,
+        "build": "cached --skip-build",
+        "actorSource": "6afaaff2aaee77775d7e925f6579a04941d68d92",
+        "binaryBuildCheckout": "507fea85d002b1d7d7cf7dc2c93eafd530806706",
+        "runtimeGeneration": "not exposed; unknown",
         "uiAcceptance": false
       }
     },
@@ -103,6 +116,10 @@
     {
       "file": ".qualification/receipts/2026-10-01/native-forge-isolated.log",
       "sha256": "52f522d437ad6fd54eb95e0d80d400b64f9b125afaf1a722e8969edc02b0efe0"
+    },
+    {
+      "file": ".qualification/receipts/2026-10-01/native-kcode-isolated.log",
+      "sha256": "1a3e9b09766d6d3ea0a644310953adf9c588c4e66aef381fdce3b6f4d66751b2"
     }
   ],
   "limitations": [

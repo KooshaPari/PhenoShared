@@ -302,3 +302,23 @@
 - Corrected KCode's fresh fixture initially observed a socket path before its
   listener became connectable. The private qualification helper now retries that
   connectability race within a bounded deadline. No product code was changed.
+
+### 2026-10-01: corrected KCode cached native model gate
+
+- Corrected KCode6afaaff2a (binary checkout507fea85, identical source tree per
+  artifact receipt) passed the cached native model original-question witness1/1
+  in19.198 seconds. Final Forge's isolated native witness also passed. No new
+  build or installation was performed for these runs.
+- This completes the requested cached wire/native-model stage, not full client
+  qualification. The combined-fixture startup error remains unresolved, and
+  native UI/IME/accessibility, voice, APNs delivery, device continuity and release
+  quality gates remain open. KCode runtime generation is still not exposed.
+- KCode re-signs its executable at launch. The verified ZIP/pristine hash and
+  before/after run-copy hashes are recorded separately. Final Forge's binary
+  hash was also checked after execution.
+- Under continued host storage pressure, removed only this repo's unused Swift
+  ModuleCache and Rust incremental caches after checking open handles. Also
+  removed the unused extracted KCode pristine duplicate only after re-hashing
+  its exact bytes inside the preserved verified ZIP. Executed binaries and
+  receipts remain. No unrelated cache, simulator directory or user data was
+  manually removed.
