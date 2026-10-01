@@ -19,6 +19,7 @@ workflows:
                 cd "$BITRISE_SOURCE_DIR"
                 mkdir -p "$BITRISE_DEPLOY_DIR"
                 python3 apps/pose-roulette/ci/source_preflight.py 2>&1 | tee "$BITRISE_DEPLOY_DIR/preflight.log"
+                python3 -m unittest discover -s apps/pose-roulette/ci -p 'test_delivery.py' -v 2>&1 | tee "$BITRISE_DEPLOY_DIR/packaging-tests.log"
                 java -version
                 flutter --version --machine > "$BITRISE_DEPLOY_DIR/flutter-toolchain.json"
                 python3 apps/pose-roulette/ci/prepare.py "$BITRISE_SOURCE_DIR/.bitrise/pose-roulette"
