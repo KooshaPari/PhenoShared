@@ -8,6 +8,18 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.3 — 2026-10-01
+
+Web release candidate; phone acceptance pending.
+
+- Replay version comes from meta app-version; wiring assertion prevents hardcoded drift.
+- Compared only authoritative top-level public/ archive members, excluding embedded v47src snapshots.
+
+### Evidence / provenance
+
+- `evidence-reliability/variant-reconciliation.json`
+- `tests-reliability/wiring.test.cjs`
+
 ## v0.7.1-rc.2 — 2026-10-01
 
 Web release candidate; phone acceptance pending.

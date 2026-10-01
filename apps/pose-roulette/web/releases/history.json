@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.2",
+  "current_version": "0.7.1-rc.3",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,35 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-3",
+      "label": "v0.7.1-rc.3",
+      "semver": "0.7.1-rc.3",
+      "title": "Replay reports the release actually in use",
+      "date": "2026-10-01",
+      "availability": "Web release candidate; phone acceptance pending",
+      "summary": "Keeps private diagnostic exports aligned with the running web release and records the source-variant reconciliation.",
+      "changes": {
+        "Fixed": [
+          "Private replay files inherit the page release identity instead of reporting an older candidate."
+        ],
+        "Verified in source": [
+          "All 35 public files from the supplied 0.5.2 archive remain represented: 16 byte-identical and 19 changed. All 34 from 0.6.0 remain represented: 15 identical and 19 changed. File presence is not functional acceptance."
+        ]
+      },
+      "limits": [
+        "The old v4.8 hosting-project name is a legacy label, not the deployed app version.",
+        "Native milestone, actual model quality and physical-device acceptance remain open."
+      ],
+      "engineering": [
+        "Replay version comes from meta app-version; wiring assertion prevents hardcoded drift.",
+        "Compared only authoritative top-level public/ archive members, excluding embedded v47src snapshots."
+      ],
+      "evidence": [
+        "evidence-reliability/variant-reconciliation.json",
+        "tests-reliability/wiring.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-2",
       "label": "v0.7.1-rc.2",

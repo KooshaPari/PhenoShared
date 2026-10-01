@@ -1,4 +1,4 @@
-/* Pose Roulette 0.7.1-rc.2 — camera, progress gating and reference-only compositing.
+/* Pose Roulette 0.7.1-rc.3 — camera, progress gating and reference-only compositing.
  * Original still/system-camera blobs are NEVER re-encoded or drawn into a canvas.
  * Only the explicitly accepted video-frame fallback is encoded as JPEG.
  */
@@ -516,7 +516,7 @@
   $('cameraDiagnostics').addEventListener('click',async()=>{
     const photos=window.PoseDeck?.photos?.()||[],prep={total:photos.length,ready:0,warnings:0,stages:{}};
     for(const p of photos){const st=p.prep?.stage||'unknown';prep.stages[st]=(prep.stages[st]||0)+1;if(p.prep?.ready)prep.ready++;if(p.prep?.warning)prep.warnings++;}
-    const info={version:'0.7.1-rc.2',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
+    const info={version:'0.7.1-rc.3',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
       preprocessing:{version:window.PosePreparation?.VERSION||null,...prep,lifecycle:window.PosePreparation?.diagnostics?.()||null},tps:{available:window.PoseTPS?.available?.()||false,error:window.PoseTPS?.error?.()||null,module:window.PoseTPS?.module||null,mesh:window.PoseTPS?.validation?.()||null},
       userAgent:navigator.userAgent,secureContext:window.isSecureContext,visibility:document.visibilityState,online:navigator.onLine,
       preview:{width:video.videoWidth,height:video.videoHeight},stillCapture:!!S.ic,settings:S.track?.getSettings(),photoCapabilities:S.photoCaps};
@@ -531,7 +531,7 @@
     if(!S.pose)throw new Error('Select a pose before exporting a replay bundle.');
     const p=window.PoseDeck?.get(S.pose.id),reference=imageDataURL(S.source,{max:1280,type:'image/jpeg',quality:.90}),mask=imageDataURL(S.mask,{max:1280,type:'image/png'}),live=liveOverride??detailed?.frameDataURL??await liveFrameDataURL();
     const safeSettings={...(S.track?.getSettings?.()||{})};delete safeSettings.deviceId;delete safeSettings.groupId;
-    return {format:'pose-roulette-private-replay',schema:1,privacy:'PRIVATE — contains image pixels; share intentionally',version:'0.7.1-rc.1',generatedAt:new Date().toISOString(),
+    return {format:'pose-roulette-private-replay',schema:1,privacy:'PRIVATE — contains image pixels; share intentionally',version:document.querySelector('meta[name="app-version"]')?.content||'unknown',generatedAt:new Date().toISOString(),
       pose:{id:S.pose.id,name:S.pose.name,prep:p?.prep||null},camera:{preview:{width:video.videoWidth,height:video.videoHeight},facing:S.facing,settings:safeSettings},
       guide:{x:S.x,y:S.y,scale:S.scale,angle:S.angle,mirror:S.mirror,autoAlign:S.autoAlign,registration:S.registration||null,tps:!!S.tps,tpsError:S.tpsError||null},
       tracking:window.PoseCoach?.diagnostics?.()||null,detailedTracking:detailed,frameCoherence:'Exported camera frame and live mask use the same snapshot. Live pose is separately timestamped.',

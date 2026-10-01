@@ -16,6 +16,7 @@ check('Migration version is not a floating-point conversion',v=='0.5.0' if curre
 check('Current manifest/history/VERSION agree',current['version']==hist['current_version']==v)
 index=(pub/'index.html').read_text();camera=(pub/'camera.js').read_text();sw=(pub/'sw.js').read_text()
 check('Page metadata uses current version',f'<meta name="app-version" content="{v}">' in index)
+check('README version matches and public copy agrees',(ROOT/'README.md').read_text().startswith(f'# Pose Roulette v{v}\n') and (ROOT/'README.md').read_bytes()==(pub/'README.md').read_bytes())
 check('Help version uses current version',f'id="appVersion">Pose Roulette · v{v}' in index)
 check('Startup notice uses current version',f'Pose Roulette {v} has not started.' in index)
 check('Camera diagnostic version uses current version',f"const info={{version:'{v}'" in camera)

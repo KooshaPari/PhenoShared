@@ -1,11 +1,12 @@
 {
   "suite": "Release identity and history integrity",
-  "passed": 25,
+  "passed": 26,
   "checks": [
     "Product version is strict SemVer",
     "Migration version is not a floating-point conversion",
     "Current manifest/history/VERSION agree",
     "Page metadata uses current version",
+    "README version matches and public copy agrees",
     "Help version uses current version",
     "Startup notice uses current version",
     "Camera diagnostic version uses current version",

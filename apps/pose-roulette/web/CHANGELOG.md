@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.2 · early-access web app**
+**Current release: v0.7.1-rc.3 · early-access web app**
 
-Preparation recovers from stalled browser storage. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Replay reports the release actually in use. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,25 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.3] — 2026-10-01 — Replay reports the release actually in use
+
+**Availability:** Web release candidate; phone acceptance pending.
+
+Keeps private diagnostic exports aligned with the running web release and records the source-variant reconciliation.
+
+### Fixed
+
+- Private replay files inherit the page release identity instead of reporting an older candidate.
+
+### Verified in source
+
+- All 35 public files from the supplied 0.5.2 archive remain represented: 16 byte-identical and 19 changed. All 34 from 0.6.0 remain represented: 15 identical and 19 changed. File presence is not functional acceptance.
+
+### Still open / qualification
+
+- The old v4.8 hosting-project name is a legacy label, not the deployed app version.
+- Native milestone, actual model quality and physical-device acceptance remain open.
 
 ## [v0.7.1-rc.2] — 2026-10-01 — Preparation recovers from stalled browser storage
 
