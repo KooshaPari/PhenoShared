@@ -32,19 +32,23 @@ def project(harness, conversation='synthetic-demo'):
             'actionsEnabled': False, 'schemaCommit': SCHEMA_COMMIT}, rows
 
 
+def protected_roots():
+    roots = [Path.home() / '.codex']
+    if os.environ.get('CODEX_HOME'):
+        roots.append(Path(os.environ['CODEX_HOME']).expanduser())
+    return tuple(path.resolve() for path in roots)
+
+
 def write_fixture(root, harness='Jcode'):
     root = Path(root)
     resolved = root.resolve()
-    protected = [Path.home() / '.codex']
-    if os.environ.get('CODEX_HOME'):
-        protected.append(Path(os.environ['CODEX_HOME']).expanduser())
-    if any(resolved == path.resolve() or path.resolve() in resolved.parents
-           for path in protected):
+    if any(resolved == path or path in resolved.parents
+           for path in protected_roots()):
         raise ValueError('Refusing genuine Codex state location')
     if root.exists() or root.is_symlink():
         raise ValueError('Fixture root must be new and empty')
-    root.mkdir(parents=True, mode=0o700)
     manifest, rows = project(harness)
+    root.mkdir(parents=True, mode=0o700)
     sessions = root / 'sessions' / '2026' / '09' / '27'
     sessions.mkdir(parents=True)
     rollout = sessions / f'rollout-2026-09-27T00-00-00-{manifest["sessionId"]}.jsonl'

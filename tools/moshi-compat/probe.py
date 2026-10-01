@@ -8,7 +8,7 @@ import struct
 import time
 import subprocess
 import tempfile
-from project import write_fixture, project
+from project import write_fixture, project, protected_roots
 
 BINARY = '/opt/homebrew/bin/moshi-hook'
 
@@ -57,6 +57,7 @@ def main():
     report = {'synthetic': True, 'actionsEnabled': False,
               'parserRecognition': 'UNKNOWN', 'paneRegistration': 'UNKNOWN',
               'visibleHeaderLabel': 'UNKNOWN', 'liveStateTouched': False}
+    protected = protected_roots()
     report['binaryVersion'] = subprocess.check_output([BINARY, '--version'], text=True).strip()
     with tempfile.TemporaryDirectory(prefix='harnessdesk-moshi-') as directory:
         root = Path(directory).resolve()
@@ -83,6 +84,9 @@ def main():
                            f'(allow file-write* (subpath {json.dumps(str(root))}))\n'
                            f'(deny file-read* (subpath {json.dumps(str(Path.home() / ".codex"))}))\n'
                            f'(deny file-read* (subpath {json.dumps(str(Path.home() / "Library/Application Support/Moshi"))}))\n')
+        with profile.open('a') as policy:
+            for path in protected:
+                policy.write(f'(deny file-read* (subpath {json.dumps(str(path))}))\n')
         if not sandbox.exists():
             report['gateFailure'] = 'No enforceable sandbox available; daemon not started'
         else:

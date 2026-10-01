@@ -418,3 +418,16 @@ Atomic0600 snapshot tests cover delivery-before-commit and commit-before-ack.
 Exact RED/GREEN and scope are in `docs/qualification/2026-10-02-client-restart.json`.
 Independent review is requested. Actual harness/device suspend, UI, terminal
 continuity and current-source unsigned app builds remain separate open gates.
+
+## 2026-10-01: Moshi PR1 isolated source checkpoint
+
+- Work remains solely in the existing `HarnessDesk-moshi-compat` worktree;
+  native PR2 files were not modified.
+- Added a pure synthetic read-only routing contract and exact projection binding.
+  Unknown/mismatched pane/session identity and all mutations fail closed.
+- Extended gateway sandbox source to protect custom canonical CODEX_HOME reads;
+  invalid fixture harness now fails before any directory creation.
+- Twelve lightweight Python tests passed. No build/install/download or daemon
+  rerun; native visible header, registration and actual control remain UNKNOWN.
+- See `docs/moshi-compat/README.md` for the explicit experiment boundary and next
+  gates. This is not full Moshi harness adaptation.
