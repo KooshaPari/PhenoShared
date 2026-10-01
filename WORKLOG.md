@@ -270,3 +270,35 @@
   owned fixture processes; no stale PID was used for cleanup. Free storage is
   now4.0GiB. New builds/install attempts are paused while bounded cached-artifact
   witnesses and evidence preservation continue.
+
+### 2026-10-01: final Forge cached wire witnesses
+
+- Final Forge61efe6e0 artifact verified against ZIP and embedded binary/source
+  receipts. Original question/permission callbacks passed through authenticated
+  HarnessDesk WebSocket transport, including detach, allow/reject/cancel and
+  duplicate-response controls.
+- A real2100-event actor flood evicted a completed command's terminal receipt.
+  A fresh authenticated ACP attachment retried that exact command UUID/text and
+  received -32602 `command_result_expired`; actor sequence remained2143 to2143.
+  No reexecution occurred. This closes the specifically tested eviction sequence.
+- The first cached native model run against both final fixtures failed on Forge:
+  passive load attached the expected runtime, then explicit-control load returned
+  `runtime startup failed: exit status:1`. The owner remained reachable with the
+  same runtime. KCode was not reached. Isolated-environment cached reruns are
+  underway; no new native success is claimed from the wire results.
+- Current outcomes and preserved raw-receipt hashes are indexed in the October1
+  qualification JSON. Storage has fallen to2.7GiB; no new builds or installs in
+  this stage. APNs-enabled signed runtime still requires its matching profile.
+
+### 2026-10-01: isolated final Forge native model gate
+
+- A cached native model rerun with only the Forge fixture environment passed1/1
+  in56.326 seconds against final61efe6e0. It exercised the actual Foundation
+  transport, passive load, explicit control, native form handling, original
+  callback response and completion. No source build or installation was run.
+- The earlier combined-fixture `runtime startup failed` response is retained;
+  isolation and elapsed time both changed, so its root cause remains UNKNOWN.
+  The pass does not establish concurrent multi-harness or native UI acceptance.
+- Corrected KCode's fresh fixture initially observed a socket path before its
+  listener became connectable. The private qualification helper now retries that
+  connectability race within a bounded deadline. No product code was changed.
