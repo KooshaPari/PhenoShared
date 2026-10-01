@@ -1,0 +1,35 @@
+PASS L1 superseded job cannot transition or overwrite terminal result
+PASS L1 actual elapsed stage duration and deadline, no percentage
+PASS L1 all five terminal states are final
+PASS L1 three watchdog ticks of one observation cannot acquire BODY
+PASS L1 three fast frames cannot skip persistence duration
+PASS L1 fresh mask acquires SHAPE without any joints or anatomical score
+PASS L1 BODY transient loss retains state but immediately disables stale coaching
+PASS L1 expired and future evidence cannot coach
+PASS L1 lock resets after long observation gap and rejects duplicate timestamps
+PASS L1 identity mesh passes and reports separate residual metrics
+PASS L1 legitimate mirrored rigid baseline does not count as inversion
+PASS L1 mesh inversion rejected against unmirrored rigid baseline
+PASS L1 excessive displacement rejected
+PASS L1 nonfinite output and missing baseline rejected
+PASS L1 quarter-turn 0 inverse coordinates and asymmetric mask
+PASS L1 quarter-turn 1 inverse coordinates and asymmetric mask
+PASS L1 quarter-turn 2 inverse coordinates and asymmetric mask
+PASS L1 quarter-turn 3 inverse coordinates and asymmetric mask
+PASS L1 missing pose points never count as confident rotation rescue
+PASS L1 semantic state explicitly retains unknown posture and occluded wrists
+PASS L1 mask-only human-shape score accepts connected plausible silhouette without landmarks
+PASS L1 landmark evidence is sampled safely and improves torso-supported mask score
+PASS L1 mask scorer penalizes disconnected foreground islands
+PASS L1 mask scorer rejects frame-filling scenic blob without landmarks
+PASS L2 mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated
+PASS L2 hanging providers terminate through fast and quality budgets
+PASS L2 cancelled decode cannot publish a late guide
+PASS L2 superseded generation cannot overwrite successful retry with timeout error
+PASS L2 removed reference cannot be resurrected by late work
+PASS L1 real TPS identity solver passes mesh validator
+PASS L1 bounded local TPS deformation passes with measured residuals
+PASS L1 unsafe TPS deformation rejected
+PASS L0 merged controls, replay helpers, dependency order, release metadata, consent and JavaScript syntax
+PASS L2 strong reference skips rotation passes
+PASS L2 weak reference rescues and maps landmarks back without inventing world-space rotation

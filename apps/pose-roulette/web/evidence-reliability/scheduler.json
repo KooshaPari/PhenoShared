@@ -1,0 +1,14 @@
+{
+  "level": "L2",
+  "environment": "Node VM, mocked canvas/model/storage",
+  "passed": 7,
+  "tests": [
+    "mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated",
+    "hanging providers terminate through fast and quality budgets",
+    "cancelled decode cannot publish a late guide",
+    "superseded generation cannot overwrite successful retry with timeout error",
+    "removed reference cannot be resurrected by late work",
+    "hung cache after inference failure cannot hold preparation queue indefinitely",
+    "rejected cache preserves usable guide and terminal warning"
+  ]
+}

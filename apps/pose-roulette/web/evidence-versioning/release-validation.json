@@ -1,0 +1,37 @@
+{
+  "suite": "Release identity and history integrity",
+  "passed": 25,
+  "checks": [
+    "Product version is strict SemVer",
+    "Migration version is not a floating-point conversion",
+    "Current manifest/history/VERSION agree",
+    "Page metadata uses current version",
+    "Help version uses current version",
+    "Startup notice uses current version",
+    "Camera diagnostic version uses current version",
+    "App-shell service worker uses current version",
+    "Manifest version uses current version",
+    "Public release identity matches source identity",
+    "What is new link exists only once",
+    "Change history opens separately",
+    "No storage/cache invalidation from mere rename",
+    "Deck format and schema retained",
+    "Independent technical and user notes",
+    "No duplicate release ids",
+    "New baseline is latest and initial release survives",
+    "Unconfirmed v4.0 and v4.6 are not marked shipped",
+    "Known 34/72 stall retained in history",
+    "No native binary falsely declared delivered",
+    "No phantom old v2.x release",
+    "Public history is self-contained",
+    "All note assets are cached together",
+    "App-shell precache paths exist",
+    "Readable notes share one reviewed history generator"
+  ],
+  "does_not_certify": [
+    "Actual neural inference",
+    "Target-phone cameras",
+    "Native compile or installation",
+    "Resolution of previous processing/matching bugs"
+  ]
+}

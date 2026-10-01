@@ -1,0 +1,6 @@
+PASS missing body is unknown, not upright
+PASS camera roll cannot change physical posture
+PASS open elbows with hidden wrists stay occluded, not compact
+PASS hidden wrists never become mandatory critical joints
+PASS crossed-leg descriptor is camera-roll invariant
+PASS no pose tolerance is claimed qualified

@@ -1,0 +1,27 @@
+PASS identical visible poses score 100
+PASS identical landscape poses remain valid after aspect correction
+PASS translation preserves shape but reduces framing and requests preview-right
+PASS small subject requests step closer without changing shape
+PASS similar shape with wrong framing cannot receive a perfect score
+PASS missing person produces no numeric grade
+PASS invisible model guesses never create a confident score
+PASS occluded torso invalidates frame-based recommendations
+PASS hidden limbs are excluded instead of assigned zero accuracy
+PASS incorrect arm lowers pose score and emits visible movement hint
+PASS letterboxed guide transform preserves geometry
+PASS mirrored guide changes both coordinates and left/right correspondence
+PASS selfie view and mirrored guide cancel correspondence swap
+PASS selfie preview and unmirrored reference score visible intended pose
+PASS bounded estimates over perturbed poses
+PASS no NaN coordinates are interpreted as valid observations
+PASS hint changes require three stable observations
+PASS invalid observation clears accumulated score and hint
+PASS wide spread pose explicitly notices narrower arms
+PASS wide reference does not grade if a defining wrist disappears
+PASS scene hallucination is rejected by the live person silhouette gate
+PASS landmarks detached from the segmented person are rejected
+PASS tiny person is framed before pose scoring
+PASS silhouette spread independently penalizes a much narrower person matte
+PASS same-family moderate spread enables bounded adaptive guide without changing canonical score
+PASS adaptive guide never chases a materially different spread beyond envelope
+PASS adaptive display assistance does not inflate canonical score

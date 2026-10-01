@@ -1,0 +1,8 @@
+{
+  "version": "0.7.1-rc.2",
+  "L1": 27,
+  "L2": 10,
+  "L0_release_identity": 25,
+  "model_inference": "not tested",
+  "device_acceptance": "not tested"
+}
