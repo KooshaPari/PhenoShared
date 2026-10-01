@@ -126,3 +126,12 @@ Next gates: sandboxed gateway requalification when resources permit; actual
 Moshi header/registration evidence through an explicitly isolated app profile;
 then an independently authorized exact-session adapter/control design. Do not
 enable actions or point Moshi at genuine Codex state to bypass those gates.
+
+### Independent review repair
+
+Root guards now compare normalized path components in both ancestor directions,
+conservatively rejecting case/Unicode aliases even on case-sensitive volumes.
+An actual case-insensitive-volume regression verified that differently cased
+fixture paths refer to the same directory and remain blocked. All18 tests pass.
+Host/pane UUID inputs use a JSON array, so embedded colons cannot alias another
+pair. These remain synthetic controls; real pane/action support is disabled.

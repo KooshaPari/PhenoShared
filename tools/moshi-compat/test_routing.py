@@ -52,6 +52,16 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(manifest['origin'], 'harnessdesk-synthetic-fixture')
         self.assertFalse(manifest['actionsEnabled'])
 
+    def test_colon_containing_components_do_not_collide(self):
+        first = self.router.register('Forge', 'synthetic-chat',
+                                     'synthetic-a:synthetic-b', 'synthetic-c')
+        second = self.router.register('Forge', 'synthetic-chat',
+                                      'synthetic-a', 'synthetic-b:synthetic-c')
+        self.assertNotEqual(first.virtual_session, second.virtual_session)
+        for route in (first, second):
+            self.assertEqual(self.router.resolve(route.virtual_session, route.host,
+                             route.harness, route.conversation, route.pane), route)
+
     def test_revoked_route_fails(self):
         self.router.revoke(self.route.virtual_session)
         with self.assertRaises(ValueError):

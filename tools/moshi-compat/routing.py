@@ -1,6 +1,7 @@
 """Read-only synthetic routing contract; never invokes a harness or terminal."""
 from dataclasses import dataclass
 import uuid
+import json
 from project import project
 
 
@@ -25,7 +26,7 @@ class FixtureRouter:
             raise ValueError('Only explicitly synthetic identities are accepted')
         manifest, _ = project(harness, conversation)
         # Host and pane are part of the projection identity, not interchangeable IDs.
-        identity = str(uuid.uuid5(uuid.UUID(manifest['sessionId']), f'{host}:{pane}'))
+        identity = str(uuid.uuid5(uuid.UUID(manifest['sessionId']), json.dumps([host, pane], ensure_ascii=True, separators=(',', ':'))))
         route = Route(host, harness, conversation, pane, identity, manifest['label'])
         if identity in self._routes:
             raise ValueError('Route already registered')

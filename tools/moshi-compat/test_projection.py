@@ -43,6 +43,51 @@ class ProjectionTests(unittest.TestCase):
                 write_fixture(root, 'Codex')
             self.assertFalse(root.exists())
 
+    def test_protected_descendant_rejects_parent_fixture(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'fresh'
+            with patch.dict(os.environ, {'CODEX_HOME': str(root / 'sessions')}):
+                with self.assertRaises(ValueError):
+                    write_fixture(root)
+            self.assertFalse(root.exists())
+
+    def test_case_aliases_fail_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'ProtectedCodex'
+            root.mkdir()
+            with patch.dict(os.environ, {'CODEX_HOME': str(root)}):
+                for alias in ['protectedcodex', 'PROTECTEDCODEX']:
+                    with self.subTest(alias=alias), self.assertRaises(ValueError):
+                        write_fixture(Path(directory) / alias / 'fixture')
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_actual_volume_case_alias_is_protected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'ProtectedCodex'
+            root.mkdir()
+            alias = Path(directory) / 'protectedcodex'
+            if not alias.exists():
+                self.skipTest('Volume is case-sensitive; conservative alias test still runs')
+            self.assertTrue(root.samefile(alias))
+            with patch.dict(os.environ, {'CODEX_HOME': str(root)}):
+                with self.assertRaises(ValueError):
+                    write_fixture(alias / 'fixture')
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_case_alias_protected_descendant_rejects_parent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'Fresh'
+            with patch.dict(os.environ, {'CODEX_HOME': str(Path(directory) / 'fresh' / 'sessions')}):
+                with self.assertRaises(ValueError):
+                    write_fixture(root)
+            self.assertFalse(root.exists())
+
+    def test_sibling_prefix_remains_distinct(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.dict(os.environ, {'CODEX_HOME': str(Path(directory) / 'codex')}):
+                _, rollout = write_fixture(Path(directory) / 'codex-fixture')
+                self.assertTrue(rollout.exists())
+
     def test_unknown_harness_fails(self):
         with self.assertRaises(ValueError):
             project('Codex')

@@ -431,3 +431,14 @@ continuity and current-source unsigned app builds remain separate open gates.
   rerun; native visible header, registration and actual control remain UNKNOWN.
 - See `docs/moshi-compat/README.md` for the explicit experiment boundary and next
   gates. This is not full Moshi harness adaptation.
+
+## 2026-10-01: independent PR1 review fixes
+
+- Protected root comparisons now normalize Unicode/case conservatively and
+  reject overlap in both directions, before fixture creation. This blocks case
+  aliases on the observed case-insensitive volume and protected descendants.
+- Routing UUID input encodes host/pane as an unambiguous JSON array, preventing
+  colon-containing component collisions.
+-18/18 lightweight synthetic tests passed, including an actual-volume samefile
+  case-alias witness (not skipped). No genuine Codex state or actions touched;
+  no builds, downloads, installation or daemon run. Independent rereview pending.
