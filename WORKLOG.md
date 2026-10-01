@@ -350,3 +350,16 @@ receipts supersede earlier WIP/pending descriptions only for the same gate.
 - Apple Swift package and unsigned app builds remain hosted-pending; macOS jobs
   were omitted per the free-tier execution boundary. Entitlements unchanged.
 - See `docs/qualification/HOSTED-GATES.md`. No local build/test or heavy I/O.
+
+
+## 2026-10-01: standard hosted jobs authorized and triggered
+
+- Operator explicitly authorized billed standard runners, superseding the prior
+  quota hold. Prepared/reviewed narrow PR-label triggers; no automatic push runs.
+- Source4122b386bd00867a97840d5023115f41ccb7eeb3: Ubuntu bridge run36924018021,
+  Apple macos-26 run36924026034. Limits20/40minutes; no larger runners, secrets,
+  artifacts or caches. Cross-label counterpart workflows skip without a runner.
+- Swift package/model tests and unsigned Mac/iOS simulator builds are included;
+  live actor fixture, simulator launch, signing/APNs and device/UI remain excluded.
+- Dispatch accepted; results pending. Billing amount unavailable with current
+  credential. No local builds or genuine session activity.

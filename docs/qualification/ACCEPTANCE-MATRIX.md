@@ -39,3 +39,15 @@ Current credentials cannot inspect billing usage, so included headroom and
 zero-paid-spend enforcement remain unverified. All new hosted jobs are held.
 Apple package/app gates remain pending, and low local disk prevents full local
 builds. No funds, billing settings, credential scopes or entitlements changed.
+
+
+### Superseding authorization and hosted run
+
+Operator explicitly authorized billed standard runners after the hold above.
+One Ubuntu bridge job (run36924018021,20minute cap) and one standard macos-26
+Apple job (run36924026034,40minute cap) were triggered at source4122b386bd00867a97840d5023115f41ccb7eeb3.
+No larger runners, secrets, artifacts or caches. Results are pending; source
+workflow creation/dispatch does not establish success. Apple gate includes Swift
+package tests and unsigned Mac/iOS simulator builds, excluding real-actor fixture
+and UI/device/APNs/launch acceptance. Billing amount remains unavailable through
+the current credential; duration/runner evidence will be reported separately.
