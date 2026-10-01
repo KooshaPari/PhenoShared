@@ -36,6 +36,13 @@ class ProjectionTests(unittest.TestCase):
                         write_fixture(path)
             self.assertEqual(list(protected.iterdir()), [])
 
+    def test_invalid_harness_creates_no_tree(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'invalid'
+            with self.assertRaises(ValueError):
+                write_fixture(root, 'Codex')
+            self.assertFalse(root.exists())
+
     def test_unknown_harness_fails(self):
         with self.assertRaises(ValueError):
             project('Codex')

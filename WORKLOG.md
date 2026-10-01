@@ -21,3 +21,17 @@
 5. Structured transcript, prompt/cancel, correlated question/permission decisions.
 6. Editable local voice draft, scoped files/attachments/diff/preview, accurate notifications.
 7. Simulator/device/live-host gates, then local and hosted release evidence as available.
+
+
+## 2026-10-01: Moshi PR1 isolated source checkpoint
+
+- Work remains solely in the existing `HarnessDesk-moshi-compat` worktree;
+  native PR2 files were not modified.
+- Added a pure synthetic read-only routing contract and exact projection binding.
+  Unknown/mismatched pane/session identity and all mutations fail closed.
+- Extended gateway sandbox source to protect custom canonical CODEX_HOME reads;
+  invalid fixture harness now fails before any directory creation.
+- Twelve lightweight Python tests passed. No build/install/download or daemon
+  rerun; native visible header, registration and actual control remain UNKNOWN.
+- See `docs/moshi-compat/README.md` for the explicit experiment boundary and next
+  gates. This is not full Moshi harness adaptation.

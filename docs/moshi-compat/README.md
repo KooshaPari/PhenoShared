@@ -93,3 +93,36 @@ and the file remained absent. The probe will not launch its daemon unless this
 negative control passes. This proves enforced write confinement rather than
 assuming environment-variable isolation. No genuine configuration or session
 file was used as a write target for the control.
+
+
+## October1 source-only routing checkpoint
+
+The experiment remains a synthetic, read-only feasibility probe. It does not
+register a Moshi pane or implement a usable Jcode/Forge adapter. The literal
+`Jcode [virtual Codex]` / `Forge [virtual Codex]` label, synthetic origin and
+`actionsEnabled: false` remain explicit; native header rendering is UNKNOWN.
+
+`routing.py` adds an in-memory fixture contract with separate host, harness,
+native session, pane and virtual session identities. Only explicitly synthetic
+host/session/pane names can register. Unknown, mismatched, duplicated or revoked
+bindings fail closed. Projection preserves the route's exact virtual ID and
+records its native fixture session/pane. Every action except transcript lookup
+is rejected, including prompt, cancel, approval and terminal input. No external
+process, socket or harness action is invoked by this router.
+
+The installed gateway probe now denies reads of the caller's canonicalized
+custom CODEX_HOME as well as normal Codex home (including symlink aliases).
+Fixture validation occurs before directory creation. All writes remain subject
+to the existing OS sandbox allow-root policy. The daemon was not rerun for this
+checkpoint; these sandbox policy changes are source evidence only.
+
+Twelve lightweight Python tests passed without bytecode output. They cover
+projection identity, isolated roots, alias rejection, binding mismatch, pane
+conflicts, revocation and mutation denial. No build, download, installation,
+real pane registration or genuine Codex action/state access was performed.
+Last reported disk headroom was277MiB; this stage created only small source/docs.
+
+Next gates: sandboxed gateway requalification when resources permit; actual
+Moshi header/registration evidence through an explicitly isolated app profile;
+then an independently authorized exact-session adapter/control design. Do not
+enable actions or point Moshi at genuine Codex state to bypass those gates.
