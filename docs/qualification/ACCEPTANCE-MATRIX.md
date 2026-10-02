@@ -83,3 +83,15 @@ simulator, installs/launches, checks exact process identity across15seconds, the
 terminates only that app and shuts down/deletes its own simulator. Each CLI call
 has a bounded timeout. No captures, visual inspection, caches, artifacts, secrets,
 APNs signing or physical device gates. No launch success is claimed while queued.
+
+
+## Corrected simulator process gate passed (2026-10-02)
+
+Run37054891391 at head5b9a9d7 / checkout76b88d5 passed unsigned build, install,
+launch and exact-process survival15seconds on iPhone SE3 / iOS26.5. Job179seconds.
+Owned app terminate, simulator shutdown and delete each returned0. Receipt:
+`docs/qualification/2026-10-02-simulator.json`. Earlier run37053788968 failed
+before installation because the selector chose an incompatible iPod; retained
+as a harness defect, corrected by exact runtime-supported iPhone selection.
+No UI/visual, APNs, live-harness continuity or physical-device acceptance follows
+from process survival. No capture or duplicate job was performed.

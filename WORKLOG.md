@@ -382,3 +382,15 @@ receipts supersede earlier WIP/pending descriptions only for the same gate.
   queued with20minute cap. No broad matrix or second eligible job was started.
 - Process-only install/launch/survival receipt is pending; rendered UI, actual
   Moshi registration, APNs and physical-device acceptance remain unqualified.
+
+
+## Corrected simulator process gate passed (2026-10-02)
+
+Run37054891391 at head5b9a9d7 / checkout76b88d5 passed unsigned build, install,
+launch and exact-process survival15seconds on iPhone SE3 / iOS26.5. Job179seconds.
+Owned app terminate, simulator shutdown and delete each returned0. Receipt:
+`docs/qualification/2026-10-02-simulator.json`. Earlier run37053788968 failed
+before installation because the selector chose an incompatible iPod; retained
+as a harness defect, corrected by exact runtime-supported iPhone selection.
+No UI/visual, APNs, live-harness continuity or physical-device acceptance follows
+from process survival. No capture or duplicate job was performed.
