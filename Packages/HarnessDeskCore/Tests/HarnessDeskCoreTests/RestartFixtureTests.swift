@@ -9,7 +9,8 @@ struct RestartFixtureTests {
         let phase = ProcessInfo.processInfo.environment["HARNESSDESK_RESTART_PHASE"] ?? "before"
         let manifest = try JSONDecoder().decode([String: String].self,
             from: Data(contentsOf: root.appendingPathComponent("manifest.json")))
-        let endpoint = try #require(URL(string: try #require(manifest["endpoint"])))
+        let endpointText = try #require(manifest["endpoint"])
+        let endpoint = try #require(URL(string: endpointText))
         #expect(endpoint.host == "127.0.0.1")
         let client = JSONRPCClient(url: endpoint, bearerToken: nil, replayable: true)
         let stream = await client.events()
