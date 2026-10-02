@@ -363,3 +363,12 @@ receipts supersede earlier WIP/pending descriptions only for the same gate.
   live actor fixture, simulator launch, signing/APNs and device/UI remain excluded.
 - Dispatch accepted; results pending. Billing amount unavailable with current
   credential. No local builds or genuine session activity.
+
+## 2026-10-02: native Virtual Codex preview
+
+- Explicit sidebar navigation opens bundled synthetic Jcode/Forge previews with
+  conspicuous Virtual Codex/read-only labeling and distinct exact session/pane IDs.
+- Fixtures derive from PR1 source2c84eb4. Native model recomputes UUIDs and rejects
+  tampered provenance, route mismatches, duplicate bindings and all mutations.
+- Four model tests added; hosted Apple validation pending. No local builds due
+  observed628MiB disk; no real sessions, state, control or Moshi registration.

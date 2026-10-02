@@ -11,7 +11,8 @@ let package = Package(
     targets: [
         .target(
             name: "HarnessDeskCore",
-            dependencies: [.product(name: "SwiftTerm", package: "SwiftTerm")]
+            dependencies: [.product(name: "SwiftTerm", package: "SwiftTerm")],
+            resources: [.process("Fixtures")]
         ),
         .testTarget(name: "HarnessDeskCoreTests", dependencies: ["HarnessDeskCore"])
     ]

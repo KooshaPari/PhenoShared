@@ -36,6 +36,9 @@ public struct SessionBrowserView: View {
 
     private var connectionSidebar: some View {
         Form {
+            Section("Synthetic preview") {
+                NavigationLink("Virtual Codex - read only") { VirtualCodexView() }
+            }
             Section("Host connection") {
                 hostAddressField
                 pairingTokenField

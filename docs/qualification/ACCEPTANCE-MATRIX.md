@@ -51,3 +51,23 @@ workflow creation/dispatch does not establish success. Apple gate includes Swift
 package tests and unsigned Mac/iOS simulator builds, excluding real-actor fixture
 and UI/device/APNs/launch acceptance. Billing amount remains unavailable through
 the current credential; duration/runner evidence will be reported separately.
+
+## Native Virtual Codex synthetic preview (2026-10-02)
+
+The native sidebar now explicitly opens a read-only `Virtual Codex` preview.
+Its bundled Jcode/Forge projection comes from reviewed PR1 source2c84eb4.
+Synthetic host, native session, pane and virtual UUID are displayed separately.
+The model recomputes PR1 UUIDv5 identities, validates provenance/labels, rejects
+conflicting registrations and requires an exact five-field binding for lookup.
+All mutations are rejected; no bridge, Moshi or genuine Codex route is used.
+
+Four new model tests cover bundled projection identity, labels, disabled actions,
+every mismatched identity field, tampering, duplicate registration and wrong
+transcript identity. Hosted validation is pending for this source stage.
+UI source/build evidence will not prove actual rendered navigation/accessibility
+or Moshi header/pane registration. APNs provisioning is outside this stage.
+
+Historical hosted results: Ubuntu36924018021 passed13 bridge tests; Apple36924026034
+passed the package suite (12 reported, opt-in actor test skipped) and unsigned
+Mac/iOS simulator builds using Xcode26.6. Both checked out merge045b43d from
+PR head4122b38. These results predate the Virtual Codex UI changes.
