@@ -405,3 +405,16 @@ from process survival. No capture or duplicate job was performed.
 - Added crash-before-commit/commit-before-ack,0600, wrong-connection, logical ID
   durability and passive-ownership checks; no prompt resends or genuine sessions.
 - Candidate requires hosted validation before acceptance; no local build on low disk.
+
+
+## Synthetic native client restart GREEN
+
+Run37063735589 atfc32a87 / mergee3c74b0 passed the resumed native client test and
+four checkpoint regressions (job74seconds). First client self-SIGKILLs after its
+first applied event; isolated host completes event2; second process resumes
+after1 and reconstructs ordered event1,event2 with one prompt/session, two
+connections, no unexpected request resend and no restored control ownership.
+Atomic0600 snapshot tests cover delivery-before-commit and commit-before-ack.
+Exact RED/GREEN and scope are in `docs/qualification/2026-10-02-client-restart.json`.
+Independent review is requested. Actual harness/device suspend, UI, terminal
+continuity and current-source unsigned app builds remain separate open gates.

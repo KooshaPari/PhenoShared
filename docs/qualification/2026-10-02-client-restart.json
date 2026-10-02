@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-02",
+  "scope": "isolated synthetic host and native Swift client process restart",
+  "red": {
+    "run": 37063265336,
+    "head": "a48d21e1edc8c2a86c48cb33c22e6757f88d4404",
+    "actualSequence": 1,
+    "expectedSequence": 2,
+    "clientTermination": "owned test process SIGKILL after first event"
+  },
+  "green": {
+    "run": 37063735589,
+    "head": "fc32a8719c42ef140bb33661bd5ce20e46b41911",
+    "checkout": "e3c74b0ad52a3c55e4a95ef8310def2e64456e24",
+    "runner": "macos-26",
+    "jobSeconds": 74,
+    "resumedClientTestsPassed": 1,
+    "checkpointTestsPassed": 4,
+    "transcript": [
+      "event-1",
+      "event-2"
+    ],
+    "resumeAfter": 1,
+    "promptCount": 1,
+    "sessionCount": 1,
+    "connections": 2,
+    "unexpectedResends": 0,
+    "restoredControl": false,
+    "checkpointMode": "0600",
+    "crashWindows": [
+      "delivered but not atomically committed replays",
+      "committed before acknowledgement restores without duplication"
+    ]
+  },
+  "otherFailures": [
+    {
+      "run": 37062402537,
+      "kind": "fixture compilation failure; not target RED"
+    },
+    {
+      "run": 37062923433,
+      "kind": "ordinary process exit duplicates first event"
+    }
+  ],
+  "exclusions": [
+    "actual harness actor",
+    "physical device/suspend",
+    "UI or screenshots",
+    "raw terminal continuity",
+    "power-loss durability",
+    "current source unsigned app builds"
+  ]
+}
