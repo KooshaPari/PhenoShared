@@ -63,6 +63,9 @@ class Handler(socketserver.StreamRequestHandler):
             f'Connection: Upgrade\r\nSec-WebSocket-Accept: {accept}\r\n\r\n').encode())
         self.wfile.flush()
         after = int(parse_qs(url.query).get('after', ['0'])[0])
+        with lock:
+            with (root / 'connections.jsonl').open('a') as output:
+                output.write(json.dumps({'connectionId': connection, 'after': after}) + '\n')
         # Initial client sends one prompt. Resumed client only receives replay.
         if not (root / 'host.json').exists():
             first, second = exact(self.rfile, 2)
@@ -80,6 +83,31 @@ class Handler(socketserver.StreamRequestHandler):
                 prompts += 1
             # Prompt completion is a third frame, after both events.
             threading.Thread(target=task, daemon=True).start()
+        def observe_requests():
+            global prompts
+            try:
+                while True:
+                    opcode, flags = exact(self.rfile, 2)
+                    length = flags & 127
+                    if length == 126:
+                        length = struct.unpack('!H', exact(self.rfile, 2))[0]
+                    if length > 65535 or not flags & 128:
+                        return
+                    mask = exact(self.rfile, 4)
+                    raw = exact(self.rfile, length)
+                    if opcode & 15 == 8:
+                        return
+                    if opcode & 15 != 1:
+                        continue
+                    value = json.loads(bytes(b ^ mask[i % 4] for i, b in enumerate(raw)))
+                    with lock:
+                        with (root / 'unexpected-requests.jsonl').open('a') as output:
+                            output.write(json.dumps(value) + '\n')
+                        if value.get('method') == 'session/prompt':
+                            prompts += 1
+            except (EOFError, OSError, ValueError):
+                pass
+        threading.Thread(target=observe_requests, daemon=True).start()
         self.connection.settimeout(10)
         try:
             for index in range(after, 2):

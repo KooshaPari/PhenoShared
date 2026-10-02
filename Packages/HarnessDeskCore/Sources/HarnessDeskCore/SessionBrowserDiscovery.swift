@@ -11,18 +11,19 @@ extension SessionBrowserModel {
 
         do {
             let storageKey = connectionStorageKey(id)
-            var connectionID = UserDefaults.standard.string(forKey: storageKey) ?? UUID().uuidString
+            let checkpointRoot = try ACPConnectionIdentity.root()
+            var connectionID = try ACPConnectionIdentity.loadOrCreate(root: checkpointRoot, key: storageKey)
             var opened = try await control.call("acp/open", params: .object([
                 "connectionId": .string(connectionID), "harnessId": .string(id), "mode": .string("browse")
             ]))
             if opened["ended"] == .bool(true) {
                 _ = try await control.call("acp/close", params: .object(["connectionId": .string(connectionID)]))
-                connectionID = UUID().uuidString
+                ACPConnectionIdentity.forget(key: storageKey)
+                connectionID = try ACPConnectionIdentity.loadOrCreate(root: checkpointRoot, key: storageKey)
                 opened = try await control.call("acp/open", params: .object([
                     "connectionId": .string(connectionID), "harnessId": .string(id), "mode": .string("browse")
                 ]))
             }
-            UserDefaults.standard.set(connectionID, forKey: storageKey)
             if let connectionID = opened["connectionId"]?.stringValue { connectionIDs[id] = connectionID }
             guard let endpointText = opened["endpoint"]?.stringValue,
                   let endpoint = URL(string: endpointText, relativeTo: controlURL)?.absoluteURL else {
@@ -32,7 +33,11 @@ extension SessionBrowserModel {
                   endpoint.scheme == controlURL.scheme else {
                 throw BridgeClientError.invalidResponse("ACP endpoint changed the paired host origin.")
             }
-            let channel = JSONRPCClient(url: endpoint, bearerToken: opened["connectionToken"]?.stringValue ?? pairingToken, replayable: opened["replay"] == .bool(true))
+            guard UUID(uuidString: connectionID) != nil else {
+                throw BridgeClientError.invalidResponse("Invalid persisted connection identity.")
+            }
+            let checkpointURL = checkpointRoot.appendingPathComponent(connectionID + ".json")
+            let channel = JSONRPCClient(url: endpoint, bearerToken: opened["connectionToken"]?.stringValue ?? pairingToken, replayable: opened["replay"] == .bool(true), checkpointURL: checkpointURL)
             try await channel.connect()
             let initialized: JSONValue
             if let hello = opened["agentHello"], hello.objectValue != nil { initialized = hello }

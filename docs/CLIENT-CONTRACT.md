@@ -128,3 +128,19 @@ The first client slice is limited to a real buildable app shell, host pairing/he
 - ACP v1 cancellation: <https://agentclientprotocol.com/protocol/v1/cancellation>
 - ACP v1 transport rules: <https://agentclientprotocol.com/protocol/v1/transports>
 - SwiftTerm upstream project and MIT license: <https://github.com/migueldeicaza/SwiftTerm>.
+
+## Native restart checkpoint implementation
+
+Native ACP transport commits its applied text/tool transcript projection and
+received-frame cursor as one private atomic checkpoint bound to the exact ACP
+endpoint/connection. It never advances the resume cursor before that commit.
+Logical connection UUID is persisted before `acp/open`. Snapshot restoration and
+live subscription registration are one actor operation, preventing a gap between
+them. A successfully loaded session can restore its projection without sending
+a new load/prompt. Incomplete history loads require a fresh authoritative load.
+
+Restoration never restores interaction ownership or executable pending decisions.
+Control requires a new negotiated grant. Prompt requests are never resent by
+transport recovery. Invalid identity/checkpoint or retention limits fail closed.
+This implementation concerns structured text/tool projection; raw terminal replay,
+full device suspend semantics and power-loss durability remain separate gates.

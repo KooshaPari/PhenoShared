@@ -31,6 +31,9 @@ public struct JSONRPCFailure: Codable, Sendable, Error {
 public actor JSONRPCClient {
     private let request: URLRequest
     private let replayable: Bool
+    private let checkpointStore: ACPCheckpointStore?
+    private var checkpoint: ACPCheckpoint?
+    private var loadingSessions: [String: String] = [:]
     private var receivedFrames = 0
     private var reconnectAttempts = 0
     private var socket: URLSessionWebSocketTask?
@@ -40,8 +43,9 @@ public actor JSONRPCClient {
     private var pending: [String: CheckedContinuation<JSONValue, Error>] = [:]
     private var listeners: [UUID: AsyncStream<JSONRPCMessage>.Continuation] = [:]
 
-    public init(url: URL, bearerToken: String?, replayable: Bool = false) {
+    public init(url: URL, bearerToken: String?, replayable: Bool = false, checkpointURL: URL? = nil) {
         self.replayable = replayable
+        self.checkpointStore = checkpointURL.map { ACPCheckpointStore(url: $0, endpoint: url.absoluteString) }
         var request = URLRequest(url: url)
         request.timeoutInterval = 20
         if let bearerToken, !bearerToken.isEmpty {
@@ -52,7 +56,20 @@ public actor JSONRPCClient {
 
     public func connect() throws {
         guard socket == nil else { return }
-        let task = URLSession.shared.webSocketTask(with: request)
+        var initial = request
+        if let checkpointStore {
+            let restored = try checkpointStore.load()
+            checkpoint = restored
+            receivedFrames = restored.cursor
+            if var parts = URLComponents(url: request.url!, resolvingAgainstBaseURL: false) {
+                var query = parts.queryItems ?? []
+                query.removeAll { $0.name == "after" }
+                query.append(URLQueryItem(name: "after", value: String(receivedFrames)))
+                parts.queryItems = query
+                initial.url = parts.url
+            }
+        }
+        let task = URLSession.shared.webSocketTask(with: initial)
         socket = task
         task.resume()
         readTask = Task { [weak self] in
@@ -71,9 +88,25 @@ public actor JSONRPCClient {
         return stream
     }
 
+    func transcriptEvents(sessionID: String) -> ([PersistedTranscriptEntry], Bool, AsyncStream<JSONRPCMessage>) {
+        // Snapshot and listener registration share one actor turn: no event gap.
+        let stream = events()
+        return (checkpoint?.transcripts[sessionID] ?? [],
+                checkpoint?.loadedSessions.contains(sessionID) ?? false, stream)
+    }
+
     public func call(_ method: String, params: JSONValue = .object([:]), timeout: Duration? = .seconds(30)) async throws -> JSONValue {
         guard let socket else { throw URLError(.notConnectedToInternet) }
         let id = UUID().uuidString
+        if method == "session/load", let sessionID = params["sessionId"]?.stringValue {
+            if var next = checkpoint, let checkpointStore {
+                next.transcripts[sessionID] = []
+                next.loadedSessions.remove(sessionID)
+                try checkpointStore.save(next)
+                checkpoint = next
+            }
+            loadingSessions[id] = sessionID
+        }
         let message = JSONRPCMessage(id: .string(id), method: method, params: params)
         let data = try JSONEncoder().encode(message)
         return try await withCheckedThrowingContinuation { continuation in
@@ -150,7 +183,16 @@ public actor JSONRPCClient {
                 @unknown default: continue
                 }
                 let message = try JSONDecoder().decode(JSONRPCMessage.self, from: data)
-                receivedFrames += 1
+                if var next = checkpoint, let checkpointStore {
+                    let loaded = (message.id?.stringValue).flatMap { loadingSessions[$0] }
+                    next.apply(message, loadedSession: loaded)
+                    try checkpointStore.save(next)
+                    checkpoint = next
+                    receivedFrames = next.cursor
+                } else {
+                    receivedFrames += 1
+                }
+                if let id = message.id?.stringValue { loadingSessions.removeValue(forKey: id) }
                 reconnectAttempts = 0
                 if message.method == nil, let id = message.id, let key = id.stringValue, let continuation = pending.removeValue(forKey: key) {
                     deadlines.removeValue(forKey: key)?.cancel()
@@ -171,7 +213,7 @@ public actor JSONRPCClient {
                 }
             }
         } catch {
-            if replayable, socket.closeCode.rawValue != 4009, !Task.isCancelled, reconnectAttempts < 3 {
+            if !(error is CheckpointError), replayable, socket.closeCode.rawValue != 4009, !Task.isCancelled, reconnectAttempts < 3 {
                 socket.cancel(with: .goingAway, reason: nil)
                 reconnectAttempts += 1
                 do {

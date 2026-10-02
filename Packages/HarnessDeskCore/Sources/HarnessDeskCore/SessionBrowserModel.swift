@@ -121,7 +121,7 @@ public final class SessionBrowserModel {
         let currentControl = control
         let currentChannels = Array(agentChannels.values)
         let currentIDs = Array(connectionIDs.values)
-        for adapter in connectionIDs.keys { UserDefaults.standard.removeObject(forKey: connectionStorageKey(adapter)) }
+        for adapter in connectionIDs.keys { ACPConnectionIdentity.forget(key: connectionStorageKey(adapter)) }
         connectionIDs.removeAll()
         control = nil
         agentChannels.removeAll()
@@ -195,7 +195,7 @@ public final class SessionBrowserModel {
     }
 
     private func closeConnections() async {
-        for adapter in connectionIDs.keys { UserDefaults.standard.removeObject(forKey: connectionStorageKey(adapter)) }
+        for adapter in connectionIDs.keys { ACPConnectionIdentity.forget(key: connectionStorageKey(adapter)) }
         for id in connectionIDs.values {
             _ = try? await control?.call("acp/close", params: .object(["connectionId": .string(id)]), timeout: .seconds(2))
         }

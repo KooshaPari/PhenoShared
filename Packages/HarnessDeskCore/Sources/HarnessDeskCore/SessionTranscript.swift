@@ -41,7 +41,10 @@ public final class SessionTranscriptModel {
         entries = []
         error = nil
         status = "Loading history"
-        let events = await channel.events()
+        let (restored, alreadyLoaded, events) = await channel.transcriptEvents(sessionID: session.sessionId)
+        entries = restored.map { TranscriptEntry(kind: $0.kind, text: $0.text) }
+        controlled = false
+        pending = []
         observer = Task { [weak self] in
             for await event in events {
                 guard !Task.isCancelled else { return }
@@ -51,6 +54,12 @@ public final class SessionTranscriptModel {
             self?.controlled = false
             self?.pending = []
         }
+        if alreadyLoaded {
+            status = "Restored - view only"
+            return
+        }
+        // Incomplete prior history loads are replaced by a fresh authoritative load.
+        entries = []
         do {
             _ = try await channel.call("session/load", params: .object([
                 "sessionId": .string(session.sessionId),

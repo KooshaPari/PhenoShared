@@ -95,3 +95,15 @@ before installation because the selector chose an incompatible iPod; retained
 as a harness defect, corrected by exact runtime-supported iPhone selection.
 No UI/visual, APNs, live-harness continuity or physical-device acceptance follows
 from process survival. No capture or duplicate job was performed.
+
+## Native process restart regression (2026-10-02)
+
+- Fixture compile failure37062402537 atc5d2e3d was not a behavioral regression.
+- Ordinary-exit regression37062923433 at1b7335f received event1 instead of2.
+- Killed-process regression37063265336 ata48d21e reproduced the same duplicate:
+  first Swift client self-SIGKILLs after event1; isolated host completes event2;
+  new Swift process receives event1 again. Host reports one prompt and one session.
+- Candidate repair persists exact logical connection ID and atomic0600 cursor plus
+  applied transcript projection, restores snapshot+subscription without a gap,
+  and keeps ownership passive. Hosted GREEN is pending for the candidate.
+- This gate uses an isolated protocol fixture, not an actual harness/device or UI.

@@ -394,3 +394,14 @@ before installation because the selector chose an incompatible iPod; retained
 as a harness defect, corrected by exact runtime-supported iPhone selection.
 No UI/visual, APNs, live-harness continuity or physical-device acceptance follows
 from process survival. No capture or duplicate job was performed.
+
+## 2026-10-02: killed Swift client restart RED and candidate repair
+
+- RED37063265336 ata48d21e: owned Swift test SIGKILL after first event; host task
+  completes while absent; restarted client receives duplicate event1 instead of2.
+  Host session/prompt counts stay1. Earlier fixture compiler failure is separate.
+- Candidate persists logical ID before opening and commits applied transcript plus
+  cursor atomically in0600 state; restore and subscribe share one actor turn.
+- Added crash-before-commit/commit-before-ack,0600, wrong-connection, logical ID
+  durability and passive-ownership checks; no prompt resends or genuine sessions.
+- Candidate requires hosted validation before acceptance; no local build on low disk.

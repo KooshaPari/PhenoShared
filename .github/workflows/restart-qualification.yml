@@ -30,3 +30,4 @@ jobs:
           sleep 2
           cat "$HARNESSDESK_RESTART_ROOT/host.json"
           HARNESSDESK_RESTART_PHASE=after swift test --package-path Packages/HarnessDeskCore --skip-build --filter RestartFixtureTests
+          swift test --package-path Packages/HarnessDeskCore --skip-build --filter ACPCheckpointTests
