@@ -372,3 +372,13 @@ receipts supersede earlier WIP/pending descriptions only for the same gate.
   tampered provenance, route mismatches, duplicate bindings and all mutations.
 - Four model tests added; hosted Apple validation pending. No local builds due
   observed628MiB disk; no real sessions, state, control or Moshi registration.
+
+
+## 2026-10-02: virtual native source qualifies; process launch queued
+
+- Apple run37052522843 at1f76645 passed:16 reported tests/6 suites including four
+  VirtualCodexTests; real-actor opt-in skipped. Mac/iOS unsigned builds passed.
+- Added dedicated simulator lifecycle script/workflow at6a1ea29; run37053788968
+  queued with20minute cap. No broad matrix or second eligible job was started.
+- Process-only install/launch/survival receipt is pending; rendered UI, actual
+  Moshi registration, APNs and physical-device acceptance remain unqualified.

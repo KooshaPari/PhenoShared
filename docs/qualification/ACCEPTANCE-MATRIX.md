@@ -63,7 +63,9 @@ All mutations are rejected; no bridge, Moshi or genuine Codex route is used.
 
 Four new model tests cover bundled projection identity, labels, disabled actions,
 every mismatched identity field, tampering, duplicate registration and wrong
-transcript identity. Hosted validation is pending for this source stage.
+transcript identity. Hosted Apple run37052522843 passed at1f76645:16 reported tests in6 suites,
+including all four VirtualCodexTests; opt-in actor test skipped. Unsigned Mac
+and iOS simulator builds passed. Actual checkout was PR merge e174cd0.
 UI source/build evidence will not prove actual rendered navigation/accessibility
 or Moshi header/pane registration. APNs provisioning is outside this stage.
 
@@ -71,3 +73,13 @@ Historical hosted results: Ubuntu36924018021 passed13 bridge tests; Apple3692402
 passed the package suite (12 reported, opt-in actor test skipped) and unsigned
 Mac/iOS simulator builds using Xcode26.6. Both checked out merge045b43d from
 PR head4122b38. These results predate the Virtual Codex UI changes.
+
+
+### Dedicated simulator process qualification
+
+Source6a1ea29 adds a manual-label standard macos-26 job,20minute overall cap.
+Run37053788968 is queued. It builds an unsigned simulator app, creates a fresh
+simulator, installs/launches, checks exact process identity across15seconds, then
+terminates only that app and shuts down/deletes its own simulator. Each CLI call
+has a bounded timeout. No captures, visual inspection, caches, artifacts, secrets,
+APNs signing or physical device gates. No launch success is claimed while queued.
