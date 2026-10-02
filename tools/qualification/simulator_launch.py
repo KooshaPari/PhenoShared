@@ -9,10 +9,23 @@ import time
 
 
 def run(*args, timeout=60):
-    result = subprocess.run(args, check=True, text=True, capture_output=True, timeout=timeout)
+    result = subprocess.run(args, text=True, capture_output=True, timeout=timeout)
     if result.stderr:
         print(result.stderr, file=sys.stderr, flush=True)
+    result.check_returncode()
     return result.stdout.strip()
+
+
+def supported_iphone(runtime, types):
+    supported = {d['identifier'] for d in runtime.get('supportedDeviceTypes', [])}
+    candidates = sorted(d['identifier'] for d in types
+                        if d['identifier'].startswith('com.apple.CoreSimulator.SimDeviceType.iPhone-')
+                        and d['identifier'] in supported)
+    if not candidates:
+        raise RuntimeError('Runtime exposes no explicitly supported iPhone type')
+    selected = candidates[-1]
+    assert selected in supported and '.iPhone-' in selected
+    return selected
 
 
 def main():
@@ -25,11 +38,10 @@ def main():
         raise RuntimeError('No available iOS simulator runtime; no download attempted')
     runtime = max(available, key=lambda r: tuple(int(n) for n in r['version'].split('.')))
     types = json.loads(run('xcrun', 'simctl', 'list', 'devicetypes', '--json'))['devicetypes']
-    iphones = [d for d in types if d.get('productFamily') == 'iPhone']
-    if not iphones:
-        raise RuntimeError('No iPhone simulator device type')
+    iphone = supported_iphone(runtime, types)
+    print(json.dumps({'selectedRuntime': runtime['identifier'], 'selectedDeviceType': iphone}), flush=True)
     device = run('xcrun', 'simctl', 'create', 'HarnessDesk-isolated-qualification',
-                 iphones[-1]['identifier'], runtime['identifier'])
+                 iphone, runtime['identifier'])
     receipt = {'runtime': runtime['identifier'], 'device': device, 'bundle': bundle,
                'source': run('git', 'rev-parse', 'HEAD'), 'observationSeconds': 15,
                'visualAcceptance': False}
