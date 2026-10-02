@@ -128,3 +128,67 @@ workflows:
       - pose-delivery/SHA256SUMS.txt
       - /tmp/xcodebuild_logs/*.log
 
+
+  # Manual only. Requires the user-installed Developer Portal integration with
+  # this exact name and an App Store provisioning profile/certificate.
+  pose-roulette-ios-testflight:
+    name: Pose Roulette signed IPA and internal TestFlight upload
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Pose Roulette TestFlight
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: space.phenotype.pose
+      vars:
+        APP_STORE_APPLE_ID: "6818312899"
+      flutter: 3.35.7
+      xcode: latest
+      cocoapods: default
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - $HOME/Library/Caches/CocoaPods
+    scripts:
+      - name: Static source preflight
+        script: python3 apps/pose-roulette/ci/source_preflight.py
+      - name: Generate isolated Flutter project
+        script: python3 apps/pose-roulette/ci/prepare.py "$CM_BUILD_DIR/.cm/pose-roulette"
+      - name: Resolve, analyze and test
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/.cm/pose-roulette"
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Apply App Store provisioning for internal testing
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/.cm/pose-roulette"
+          xcode-project use-profiles --custom-export-options='{"testFlightInternalTestingOnly": true}'
+      - name: Build signed IPA with unique build number
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/.cm/pose-roulette"
+          BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")
+          if [[ -z "$BUILD_NUMBER" ]]; then BUILD_NUMBER=2; fi
+          [[ "$BUILD_NUMBER" =~ ^[0-9]+$ ]]
+          flutter build ipa --release --build-number="$((BUILD_NUMBER + 1))" --export-options-plist=/Users/builder/export_options.plist
+          mkdir -p "$CM_BUILD_DIR/pose-delivery/testflight"
+          IPA_FILES=(build/ios/ipa/*.ipa)
+          test "${#IPA_FILES[@]}" -eq 1
+          test -s "${IPA_FILES[0]}"
+          cp "${IPA_FILES[0]}" "$CM_BUILD_DIR/pose-delivery/testflight/PoseRoulette-0.5.2-ios-appstore.ipa"
+          cp pubspec.lock "$CM_BUILD_DIR/pose-delivery/testflight/"
+          cd "$CM_BUILD_DIR/pose-delivery/testflight"
+          shasum -a 256 *.ipa pubspec.lock > SHA256SUMS.txt
+    artifacts:
+      - pose-delivery/testflight/**
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        # Upload and internal testing only; no external beta/App Store review.
+        submit_to_testflight: false
+        submit_to_app_store: false
