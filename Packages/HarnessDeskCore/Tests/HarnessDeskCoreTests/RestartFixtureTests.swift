@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 import Testing
 @testable import HarnessDeskCore
 
@@ -23,6 +24,11 @@ struct RestartFixtureTests {
         var iterator = stream.makeAsyncIterator()
         let event = try #require(await iterator.next())
         #expect(event.params?["sequence"] == .number(phase == "before" ? 1 : 2))
+        if phase == "before" {
+            try Data("event-1 applied; killing owned test process".utf8)
+                .write(to: root.appendingPathComponent("killed-client"), options: .atomic)
+            kill(getpid(), SIGKILL)
+        }
         await client.close()
     }
 }
