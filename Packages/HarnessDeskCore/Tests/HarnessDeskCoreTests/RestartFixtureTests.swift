@@ -1,0 +1,27 @@
+import Foundation
+import Testing
+@testable import HarnessDeskCore
+
+struct RestartFixtureTests {
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["HARNESSDESK_RESTART_ROOT"] != nil))
+    func clientProcessRestartReplaysOnlyUnappliedEvents() async throws {
+        let root = URL(fileURLWithPath: try #require(ProcessInfo.processInfo.environment["HARNESSDESK_RESTART_ROOT"]))
+        let phase = ProcessInfo.processInfo.environment["HARNESSDESK_RESTART_PHASE"] ?? "before"
+        let manifest = try JSONDecoder().decode([String: String].self,
+            from: Data(contentsOf: root.appendingPathComponent("manifest.json")))
+        let endpoint = try #require(URL(string: try #require(manifest["endpoint"])))
+        #expect(endpoint.host == "127.0.0.1")
+        let client = JSONRPCClient(url: endpoint, bearerToken: nil, replayable: true)
+        let stream = await client.events()
+        try await client.connect()
+        if phase == "before" {
+            Task { _ = try? await client.call("session/prompt", params: .object([
+                "sessionId": .string("synthetic-restart"), "prompt": .array([])
+            ]), timeout: .seconds(5)) }
+        }
+        var iterator = stream.makeAsyncIterator()
+        let event = try #require(await iterator.next())
+        #expect(event.params?["sequence"] == .number(phase == "before" ? 1 : 2))
+        await client.close()
+    }
+}
