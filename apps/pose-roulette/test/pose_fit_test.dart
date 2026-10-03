@@ -16,6 +16,18 @@ Map<String,PosePoint> basePose(){
 }
 
 void main(){
+  test('nonfinite torso cannot produce coaching or adaptation',(){
+    final live=basePose();live['leftHip']=const PosePoint(double.nan,.56,0,1);
+    final result=comparePoses(basePose(),live);
+    expect(result.score,0);expect(result.warp,isEmpty);expect(result.adaptivePressure,0);
+  });
+  test('unmeasured wrist is omitted from scores and warp',(){
+    final live=basePose();live['leftWrist']=const PosePoint(.21,.60,double.infinity,1);
+    final result=comparePoses(basePose(),live);
+    expect(result.perJoint.containsKey('leftWrist'),false);
+    expect(result.warp.containsKey('leftWrist'),false);
+    expect(result.visible,12);
+  });
   test('adaptive guide remains canonical-score neutral',(){
     final target=basePose(),live=basePose();
     live['leftWrist']=const PosePoint(.17,.60,0,1);
