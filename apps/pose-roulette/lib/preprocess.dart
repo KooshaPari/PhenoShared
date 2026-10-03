@@ -111,7 +111,7 @@ class PosePreprocessor {
       if(entry.value is! Map)continue;
       final j=Map<String,dynamic>.from(entry.value as Map);
       final x=j['x'],y=j['y'],z=j['z'],confidence=j['confidence'];
-      if(x is num&&y is num&&confidence is num){
+      if(x is num&&y is num&&confidence is num&&x.isFinite&&y.isFinite&&confidence.isFinite&&(z is! num||z.isFinite)){
         points[entry.key]=PosePoint(x.toDouble(),y.toDouble(),z is num?z.toDouble():0,confidence.toDouble().clamp(0,1));
       }
     }
@@ -129,6 +129,7 @@ class PosePreprocessor {
     }
     final points=<String,PosePoint>{};
     for (final landmark in best.landmarks.values) {
+      if(!landmark.x.isFinite||!landmark.y.isFinite||!landmark.z.isFinite||!landmark.likelihood.isFinite)continue;
       points[landmark.type.name]=PosePoint(
         (landmark.x/width).clamp(-.5,1.5),
         (landmark.y/height).clamp(-.5,1.5),
