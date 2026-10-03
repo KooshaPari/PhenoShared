@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-03",
+  "sourceRevision": "bd36dddaf5624de8e98783b532fd825acadcef63",
+  "wbs": [
+    "W03.6",
+    "W05.8",
+    "W05.9",
+    "W01.6"
+  ],
+  "changes": [
+    "quality failure preserves usable guide and cannot label absent mask ready",
+    "preprocessing revision ownership rejects disposed, removed, superseded and manual results at publication boundaries",
+    "parallel perception futures receive immediate error observers",
+    "camera loss, camera switching and 1.2 second evidence expiry clear stale coaching",
+    "nonfinite anatomical measurements excluded from scores and adaptation"
+  ],
+  "evidence": [
+    {
+      "level": "L0",
+      "suite": "native static preflight",
+      "passed": 31
+    },
+    {
+      "level": "L1",
+      "suite": "delivery packaging with simulated output",
+      "passed": 5
+    },
+    {
+      "level": "L1",
+      "suite": "Flutter pose regressions",
+      "status": "pending hosted execution",
+      "newTests": 2
+    }
+  ],
+  "build": {
+    "provider": "codemagic",
+    "id": "6ac0c5a57394575b200aa969",
+    "status": "building",
+    "workflow": "pose-roulette-android-debug",
+    "machine": "mac_mini_m2",
+    "freeMinutesUsedBeforeBuild": 29,
+    "freeMinutesAllowance": 500,
+    "subscriptionEnabled": false
+  },
+  "limitations": [
+    "No target-phone acceptance for this source revision",
+    "No actual segmentation benchmark for this source revision",
+    "Ownership checks do not cancel underlying platform inference",
+    "Safety timeout is an engineering limit, not a calibrated device ETA"
+  ],
+  "ios": {
+    "status": "paused",
+    "reason": "Owner will resume signing at home"
+  },
+  "spend": 0
+}
