@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-03",
-  "sourceRevision": "bd36dddaf5624de8e98783b532fd825acadcef63",
+  "sourceRevision": "1d793d99a3a8bfb65671f9bb148e752f5c6df1f4",
   "wbs": [
     "W03.6",
     "W05.8",
@@ -13,7 +13,10 @@
     "preprocessing revision ownership rejects disposed, removed, superseded and manual results at publication boundaries",
     "parallel perception futures receive immediate error observers",
     "camera loss, camera switching and 1.2 second evidence expiry clear stale coaching",
-    "nonfinite anatomical measurements excluded from scores and adaptation"
+    "nonfinite anatomical measurements excluded from scores and adaptation",
+    "failed shutter/save restarts live streaming",
+    "nonfinite detector coordinates excluded before persistence",
+    "single delivery ZIP includes APK and provenance"
   ],
   "evidence": [
     {
@@ -28,20 +31,26 @@
     },
     {
       "level": "L1",
-      "suite": "Flutter pose regressions",
-      "status": "pending hosted execution",
-      "newTests": 2
+      "suite": "hosted Flutter tests",
+      "passed": 9
     }
   ],
   "build": {
     "provider": "codemagic",
-    "id": "6ac0c5a57394575b200aa969",
-    "status": "building",
+    "id": "6ac0c7447394575b200aa9be",
+    "status": "finished",
+    "durationSeconds": 425,
     "workflow": "pose-roulette-android-debug",
     "machine": "mac_mini_m2",
-    "freeMinutesUsedBeforeBuild": 29,
-    "freeMinutesAllowance": 500,
-    "subscriptionEnabled": false
+    "version": "0.5.3+3",
+    "flutterTestsPassed": 9,
+    "analyzerInfoCount": 34,
+    "artifact": "PoseRoulette-0.5.3-android-arm64-debug.apk",
+    "sha256": "253235addc83a4c1e4ccae156ff56300121205730bda246b8acd9d65b118ce80",
+    "retrieved": true,
+    "independentArtifactAndMetadataHashesVerified": 4,
+    "deviceInstalled": false,
+    "deviceAccepted": false
   },
   "limitations": [
     "No target-phone acceptance for this source revision",
@@ -53,5 +62,17 @@
     "status": "paused",
     "reason": "Owner will resume signing at home"
   },
-  "spend": 0
+  "spend": 0,
+  "firstBuild": {
+    "provider": "codemagic",
+    "id": "6ac0c5a57394575b200aa969",
+    "status": "finished",
+    "workflow": "pose-roulette-android-debug",
+    "machine": "mac_mini_m2",
+    "freeMinutesUsedBeforeBuild": 29,
+    "freeMinutesAllowance": 500,
+    "subscriptionEnabled": false,
+    "durationSeconds": 329,
+    "flutterTestsPassed": 9
+  }
 }
