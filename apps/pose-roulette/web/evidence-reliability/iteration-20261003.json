@@ -1,0 +1,43 @@
+{
+  "version": "0.7.1-rc.5",
+  "date": "2026-10-03",
+  "sourceRevision": "7704be864c47a69eea0e1ff1fa9c94eef6fa7516",
+  "wbs": [
+    "W05.9",
+    "W12.3"
+  ],
+  "checks": [
+    {
+      "level": "L1",
+      "suite": "core safety and TPS",
+      "passed": 30
+    },
+    {
+      "level": "L2",
+      "suite": "worker, scheduler, storage integration",
+      "passed": 12
+    },
+    {
+      "level": "L1",
+      "suite": "registration geometry",
+      "passed": 20
+    },
+    {
+      "level": "L0",
+      "suite": "release identity",
+      "passed": 26
+    },
+    {
+      "level": "L0",
+      "suite": "runtime wiring",
+      "status": "passed"
+    }
+  ],
+  "deployment": {
+    "status": "pending",
+    "reason": "Vercel deployment connector unavailable in current session"
+  },
+  "actualModelInference": "not newly executed",
+  "targetPhoneEvidence": "not newly executed",
+  "spend": 0
+}
