@@ -26,6 +26,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   final mlseg.SelfieSegmenter liveSegment=mlseg.SelfieSegmenter(
     mode:mlseg.SegmenterMode.stream,enableRawSizeMask:true);
   bool poseInFlight=false,silhouetteInFlight=false;int lastPoseMs=0,lastSilhouetteMs=0;
+  int lastPoseEvidenceMs=0,lastSilhouetteEvidenceMs=0;
   FitResult? fit;SilhouetteStats? referenceSilhouette;SilhouetteMatch? silhouetteMatch;
   Map<String,PosePoint> livePoints={};
   bool guideBypass=false,autoAlign=true,manualAlignment=false;int guideWaitSeconds=0;Timer? guideTicker;
@@ -38,7 +39,15 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     super.initState();mirror=widget.initialMirror;WidgetsBinding.instance.addObserver(this);
     widget.deck.addListener(syncPreparedAssets);
     subscription=Native.events.stream.listen((e){if(e.method=='shutter')capture();});
-    guideTicker=Timer.periodic(const Duration(seconds:1),(_){if(mounted&&mask==null&&!guideBypass)setState(()=>guideWaitSeconds++);});
+    guideTicker=Timer.periodic(const Duration(seconds:1),(_){
+      if(!mounted)return;
+      final now=DateTime.now().millisecondsSinceEpoch;
+      setState((){
+        if(mask==null&&!guideBypass)guideWaitSeconds++;
+        if(now-lastPoseEvidenceMs>1200){fit=null;livePoints={};}
+        if(now-lastSilhouetteEvidenceMs>1200)silhouetteMatch=null;
+      });
+    });
     Native.cameraActive(true);initialize();
   }
   Future<void> initialize()async{
@@ -53,7 +62,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   }
   Future<void> openCamera()async{
     if(cameras.isEmpty||!mounted)return;final token=++generation;
-    setState(()=>opening=true);
+    setState((){opening=true;fit=null;livePoints={};silhouetteMatch=null;});
     final old=controller;controller=null;await old?.dispose();
     final next=CameraController(cameras[cameraIndex],ResolutionPreset.max,enableAudio:false,
       imageFormatGroup:Platform.isAndroid?ImageFormatGroup.nv21:ImageFormatGroup.bgra8888);
@@ -76,7 +85,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   @override void didChangeAppLifecycleState(AppLifecycleState state){
     final c=controller;
     if(state==AppLifecycleState.inactive&&c!=null&&c.value.isInitialized&&!shooting){
-      generation++;controller=null;c.dispose();if(mounted)setState(()=>message='Camera paused.');
+      generation++;controller=null;c.dispose();if(mounted)setState((){fit=null;livePoints={};silhouetteMatch=null;message='Camera paused.';});
     }else if(state==AppLifecycleState.resumed&&controller==null&&!opening&&!shooting&&cameras.isNotEmpty){openCamera();}
   }
   @override void dispose(){
@@ -140,13 +149,16 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     silhouetteInFlight=true;lastSilhouetteMs=now;
     try{
       final result=await liveSegment.processImage(input);
-      if(result==null||!mounted||generation!=token)return;
+      if(!mounted||generation!=token)return;
+      if(DateTime.now().millisecondsSinceEpoch-now>1200){setState(()=>silhouetteMatch=null);return;}
+      if(result==null){setState(()=>silhouetteMatch=null);return;}
       final stats=SilhouetteStats.fromConfidence(result.confidences,result.width,result.height,stride:2);
       if(stats==null){if(mounted)setState(()=>silhouetteMatch=null);return;}
       final match=compareSilhouettes(ref,stats);
       if(!mounted||generation!=token)return;
       setState((){
         silhouetteMatch=match;
+        lastSilhouetteEvidenceMs=now;
         if(match.reliable&&autoAlign&&!manualAlignment&&(fit==null||widget.pose.prep.landmarks.isEmpty)){
           x=(x*.80+match.dx*.20).clamp(-.45,.45);
           y=(y*.80+match.dy*.20).clamp(-.45,.45);
@@ -168,7 +180,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     try{
       final results=await livePose.processImage(input);
       if(!mounted||generation!=token)return;
-      if(results.isEmpty){setState(()=>fit=null);return;}
+      if(DateTime.now().millisecondsSinceEpoch-now>1200){setState((){fit=null;livePoints={};});return;}
+      if(results.isEmpty){setState((){fit=null;livePoints={};});return;}
       final pose=results.first;
       final rotated=c.description.sensorOrientation==90||c.description.sensorOrientation==270;
       final logicalW=(rotated?image.height:image.width).toDouble(),logicalH=(rotated?image.width:image.height).toDouble();
@@ -180,8 +193,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       }
       final target=transformReference(widget.pose.prep.landmarks,x:x,y:y,scale:scale,angle:angle,mirror:mirror);
       final result=target.isEmpty?null:comparePoses(target,points);
-      setState((){livePoints=points;fit=result;});
-    }catch(_){if(mounted)setState(()=>fit=null);}
+      setState((){livePoints=points;fit=result;lastPoseEvidenceMs=now;});
+    }catch(_){if(mounted&&generation==token)setState((){fit=null;livePoints={};});}
     finally{poseInFlight=false;}
   }
 
