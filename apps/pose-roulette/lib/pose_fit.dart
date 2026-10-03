@@ -66,6 +66,10 @@ RectStats? _stats(Map<String,PosePoint> p){
 class RectStats{const RectStats(this.cx,this.cy,this.w,this.h);final double cx,cy,w,h;}
 
 FitResult comparePoses(Map<String,PosePoint> target,Map<String,PosePoint> live){
+  bool valid(PosePoint p)=>p.x.isFinite&&p.y.isFinite&&p.z.isFinite&&
+      p.confidence.isFinite&&p.confidence>=0&&p.confidence<=1;
+  target={for(final e in target.entries)if(valid(e.value))e.key:e.value};
+  live={for(final e in live.entries)if(valid(e.value))e.key:e.value};
   final a=_local(target),b=_local(live),sa=_stats(target),sb=_stats(live);
   if(a==null||b==null||sa==null||sb==null)return const FitResult(
     score:0,shape:0,framing:0,hint:'Step fully into frame — shoulders and hips are needed.',perJoint:{},visible:0,total:13);
