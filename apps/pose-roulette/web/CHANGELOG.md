@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.4 · early-access web app**
+**Current release: v0.7.1-rc.5 · early-access web app**
 
-Storage help reflects recovery. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Adaptive guides reject invalid geometry. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -10,12 +10,27 @@ Storage help reflects recovery. Earlier labels remain visible so saved ZIPs and 
 
 Not released yet — tracked separately, no delivery date promised.
 
-- Installable Android APK and signed iPhone IPA, including phone-only installation and updates.
+- Android physical-device installation and acceptance; signed iPhone IPA after owner resumes signing.
 - Real-phone validation of matching, cutout quality, processing time and camera quality; remaining reliability work.
 - Optional Snapchat effects/sharing, stronger remote segmentation and on-device semantic-model interpretation.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.5] — 2026-10-03 — Adaptive guides reject invalid geometry
+
+**Availability:** Web release candidate; deployment pending.
+
+Rejects malformed mesh dimensions, anchors and nonfinite residuals so the guide falls back to rigid alignment.
+
+### Fixed
+
+- Invalid mesh inputs cannot pass safety checks through NaN comparisons.
+- Malformed solver output and invalid anchor residuals are rejected.
+
+### Still open / qualification
+
+- Safety thresholds remain engineering defaults; model and physical-phone calibration are pending.
 
 ## [v0.7.1-rc.4] — 2026-10-01 — Storage help reflects recovery
 
