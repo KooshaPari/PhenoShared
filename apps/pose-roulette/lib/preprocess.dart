@@ -9,6 +9,14 @@ import 'domain.dart';
 import 'native.dart';
 import 'pose_semantics.dart';
 
+class _Lane<T> {
+  const _Lane(this.value,this.error);
+  final T? value;
+  final Object? error;
+}
+Future<_Lane<T>> _observe<T>(Future<T> future) => future.then(
+    (value)=>_Lane<T>(value,null),onError:(Object error)=>_Lane<T>(null,error));
+
 class PosePreprocessor {
   PosePreprocessor(this.deck)
       : _fastPose = mlpose.PoseDetector(options: mlpose.PoseDetectorOptions(
@@ -22,6 +30,9 @@ class PosePreprocessor {
   final mlseg.SelfieSegmenter _fastMask;
   final Queue<Pose> _fastQueue = Queue<Pose>(), _qualityQueue = Queue<Pose>();
   final Set<String> _fastQueued = {}, _qualityQueued = {};
+  final Map<String,int> _revisions = {};
+  bool _owns(Pose pose,int revision) => !_disposed && deck.poses.contains(pose) &&
+      _revisions[pose.id]==revision && pose.prep.quality!='manual';
   bool _fastRunning=false,_qualityRunning=false,_disposed=false;
   static const fastBudget=Duration(seconds:8), qualityBudget=Duration(seconds:20);
 
@@ -38,6 +49,7 @@ class PosePreprocessor {
   void enqueue(Pose pose) {
     if (_disposed || _fastQueued.contains(pose.id)) return;
     _fastQueued.add(pose.id);
+    _revisions[pose.id]=(_revisions[pose.id]??0)+1;
     pose.prep.stage='Queued';
     pose.prep.error=null;
     pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
@@ -52,10 +64,11 @@ class PosePreprocessor {
     try {
       while (_fastQueue.isNotEmpty && !_disposed) {
         final pose=_fastQueue.removeFirst();
-        _fastQueued.remove(pose.id);
-        if (!deck.poses.contains(pose)) continue;
-        await _fast(pose);
-        if (deck.poses.contains(pose)) _enqueueQuality(pose);
+        try {
+          if (!deck.poses.contains(pose)) continue;
+          await _fast(pose);
+          if (!_disposed && deck.poses.contains(pose)) _enqueueQuality(pose);
+        } finally { _fastQueued.remove(pose.id); }
       }
     } finally {
       _fastRunning=false;
@@ -195,6 +208,7 @@ class PosePreprocessor {
   }
 
   Future<void> _fast(Pose pose) async {
+    final revision=_revisions[pose.id]??0;
     pose.prep.stage='Fast guide';
     pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
     await deck.save();
@@ -206,25 +220,29 @@ class PosePreprocessor {
       final needMask=pose.maskPath==null;
       // Start independent perception lanes together. A slow/failed pose model
       // must not delay an already-useful cutout, and vice versa.
-      final poseFuture=needPose
+      final poseFuture=_observe(needPose
         ?_rotationRescue(pose.path,(path,width,height)=>Platform.isIOS
             ?_nativeReferencePose(path)
             :_landmarks(_fastPose,path,width,height)).timeout(fastBudget)
-        :Future.value(pose.prep.landmarks);
-      final maskFuture=needMask?_fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path)).timeout(fastBudget):Future<mlseg.SegmentationMask?>.value(null);
+        :Future.value(pose.prep.landmarks));
+      final maskFuture=_observe(needMask?_fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path)).timeout(fastBudget):Future<mlseg.SegmentationMask?>.value(null));
       Map<String,PosePoint> points=pose.prep.landmarks;
       mlseg.SegmentationMask? fastMask;
-      try { points=await poseFuture; }
-      catch(e){ problem='Pose: $e'; }
-      try { fastMask=await maskFuture; }
-      catch(e){ problem=[problem,'Cutout: $e'].whereType<String>().join(' · '); }
+      final poseResult=await poseFuture,maskResult=await maskFuture;
+      points=poseResult.value??points;fastMask=maskResult.value;
+      if(poseResult.error!=null)problem='Pose: ${poseResult.error}';
+      if(maskResult.error!=null)problem=[problem,'Cutout: ${maskResult.error}'].whereType<String>().join(' · ');
+      if(!_owns(pose,revision))return;
       if(needMask){
         if(fastMask!=null){
-          await deck.setMask(pose,await _maskPng(fastMask));
+          final bytes=await _maskPng(fastMask);
+          if(!_owns(pose,revision))return;
+          await deck.setMask(pose,bytes);
         } else if(problem==null||!problem.contains('Cutout:')){
           problem=[problem,'Fast cutout unavailable'].whereType<String>().join(' · ');
         }
       }
+      if(!_owns(pose,revision))return;
       pose.prep.landmarks=points;
       if(points.isNotEmpty)pose.prep.semantics=describePose(points).json();
       pose.prep.ready=pose.maskPath!=null;
@@ -234,9 +252,10 @@ class PosePreprocessor {
       pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
       await deck.save();
     } catch(e) {
-      pose.prep.ready=false;
-      pose.prep.quality='none';
-      pose.prep.stage='Guide unavailable · capture still works';
+      if(!_owns(pose,revision))return;
+      pose.prep.ready=pose.maskPath!=null;
+      pose.prep.quality=pose.prep.ready?pose.prep.quality:'none';
+      pose.prep.stage=pose.prep.ready?'Ready · refinement unavailable':'Guide unavailable · capture still works';
       pose.prep.error='$e';
       pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
       await deck.save();
@@ -245,40 +264,63 @@ class PosePreprocessor {
 
   Future<void> _quality(Pose pose) async {
     if (_disposed || !deck.poses.contains(pose)) return;
+    final revision=_revisions.putIfAbsent(pose.id,()=>0);
+    try { await _qualityAttempt(pose,revision); }
+    catch(e) {
+      if(!_owns(pose,revision))return;
+      pose.prep.ready=pose.maskPath!=null;
+      pose.prep.stage=pose.prep.ready?'Ready · refinement unavailable':'Guide unavailable · capture still works';
+      pose.prep.error='Quality refinement: $e';
+      pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
+      // Persistence failure must not strand the remaining preparation queue.
+      try { await deck.save(); } catch(_) {}
+    }
+  }
+
+  Future<void> _qualityAttempt(Pose pose,int revision) async {
     pose.prep.stage='Ready · background quality pass';
     pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
     await deck.save();
     String? warning=pose.prep.error;
     final image=await pictureFile(pose.path,maxSide:2200);
     image.dispose();
-    final output='${deck.root}/${pose.id}-mask-quality.png';
+    final output='${deck.root}/${pose.id}-mask-quality-${uniqueId()}.png';
     // Accurate landmarks and quality segmentation are independent upgrades;
     // run them concurrently so one cannot serially double preparation time.
-    final accurateFuture=pose.prep.landmarks.length>=10
+    final accurateFuture=_observe(pose.prep.landmarks.length>=10
       ?Future.value(pose.prep.landmarks)
       :_rotationRescue(pose.path,(path,width,height)=>Platform.isIOS
           ?_nativeReferencePose(path)
-          :_landmarks(_qualityPose,path,width,height)).timeout(qualityBudget);
-    final matteFuture=Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget);
+          :_landmarks(_qualityPose,path,width,height)).timeout(qualityBudget));
+    final matteFuture=_observe(Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget));
     try {
-      final accurate=await accurateFuture;
+      final result=await accurateFuture;
+      if(result.error!=null)throw result.error!;
+      final accurate=result.value!;
+      if(!_owns(pose,revision))return;
       if(accurate.isNotEmpty){pose.prep.landmarks=accurate;pose.prep.semantics=describePose(accurate).json();}
     } catch(e) {
       warning=[warning,'Accurate pose: $e'].whereType<String>().join(' · ');
     }
     try {
-      final generated=await matteFuture;
+      final result=await matteFuture;
+      if(result.error!=null)throw result.error!;
+      final generated=result.value!;
+      if(!_owns(pose,revision))return;
       if(await File(generated).exists()){
+        if(!_owns(pose,revision))return;
         final stable='${deck.root}/${pose.id}-mask.png';
         await File(generated).copy(stable);
+        if(!_owns(pose,revision))return;
         pose.maskPath=stable;
         pose.prep.quality='native-quality';
       }
     } catch(e) {
       warning=[warning,'Quality cutout: $e'].whereType<String>().join(' · ');
     }
-    pose.prep.ready=true;
-    pose.prep.stage='Ready';
+    if(!_owns(pose,revision))return;
+    pose.prep.ready=pose.maskPath!=null;
+    pose.prep.stage=pose.prep.ready?'Ready':'Guide unavailable · capture still works';
     pose.prep.error=warning;
     pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
     await deck.save();
