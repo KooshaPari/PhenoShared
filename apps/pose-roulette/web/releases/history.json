@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.4",
+  "current_version": "0.7.1-rc.5",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -9,13 +9,38 @@
   "unreleased": {
     "title": "Not released yet \u2014 tracked separately, no delivery date promised",
     "items": [
-      "Installable Android APK and signed iPhone IPA, including phone-only installation and updates.",
+      "Android physical-device installation and acceptance; signed iPhone IPA after owner resumes signing.",
       "Real-phone validation of matching, cutout quality, processing time and camera quality; remaining reliability work.",
       "Optional Snapchat effects/sharing, stronger remote segmentation and on-device semantic-model interpretation.",
       "Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open."
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-5",
+      "label": "v0.7.1-rc.5",
+      "semver": "0.7.1-rc.5",
+      "title": "Adaptive guides reject invalid geometry",
+      "date": "2026-10-03",
+      "availability": "Web release candidate; deployment pending",
+      "summary": "Rejects malformed mesh dimensions, anchors and nonfinite residuals so the guide falls back to rigid alignment.",
+      "changes": {
+        "Fixed": [
+          "Invalid mesh inputs cannot pass safety checks through NaN comparisons.",
+          "Malformed solver output and invalid anchor residuals are rejected."
+        ]
+      },
+      "limits": [
+        "Safety thresholds remain engineering defaults; model and physical-phone calibration are pending."
+      ],
+      "engineering": [
+        "Three L1 regressions cover invalid bounds, malformed output and unsampled nonfinite anchors."
+      ],
+      "evidence": [
+        "tests-reliability/core.test.cjs",
+        "tests-reliability/tps.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-4",
       "label": "v0.7.1-rc.4",
