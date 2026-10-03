@@ -74,6 +74,12 @@ def package(project, destination, platform, variant, source_revision):
         '- Unsigned iOS output is not installable. Signing and a distribution path remain separate gates.\n')
     names = [name, 'pubspec.lock', 'BUILD-MANIFEST.json', 'KNOWN-ISSUES.md']
     (destination/'SHA256SUMS.txt').write_text(''.join(f'{digest(destination/n)}  {n}\n' for n in names))
+    if platform == 'android':
+        # One portable delivery contains the APK and its provenance together.
+        bundle = destination/f'PoseRoulette-{product_version}-android-arm64-{variant}-delivery.zip'
+        with zipfile.ZipFile(bundle, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+            for n in names + ['SHA256SUMS.txt']:
+                archive.write(destination/n, n)
     return manifest
 
 if __name__ == '__main__':
