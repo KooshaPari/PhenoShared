@@ -42,4 +42,11 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(result['provider'],'bitrise');self.assertEqual(result['runId'],'fixture-run')
         for line in (self.root/'out/SHA256SUMS.txt').read_text().splitlines():
             digest,name=line.split('  ');self.assertNotIn('/',name);self.assertEqual(digest,delivery.hashlib.sha256((self.root/'out'/name).read_bytes()).hexdigest())
+        bundle=self.root/'out/PoseRoulette-0.5.2-android-arm64-debug-delivery.zip'
+        with zipfile.ZipFile(bundle) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(set(archive.namelist()),{result['artifact'],'pubspec.lock','BUILD-MANIFEST.json','KNOWN-ISSUES.md','SHA256SUMS.txt'})
+            for line in archive.read('SHA256SUMS.txt').decode().splitlines():
+                digest,name=line.split('  ')
+                self.assertEqual(digest,delivery.hashlib.sha256(archive.read(name)).hexdigest())
 if __name__=='__main__':unittest.main()
