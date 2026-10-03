@@ -95,7 +95,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   void report(Object e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}
   Future<void> capture()async{
     final c=controller;if(c==null||!c.value.isInitialized||shooting||opening)return;
-    setState(()=>shooting=true);final token=generation;
+    setState(()=>shooting=true);final token=generation;var saved=false;
     try{
       for(var remaining=timer;remaining>0;remaining--){
         if(!mounted||generation!=token)return;setState(()=>countdown=remaining);await Future<void>.delayed(const Duration(seconds:1));
@@ -104,9 +104,16 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       if(c.value.isStreamingImages)await c.stopImageStream();
       final file=await c.takePicture();
       final shot=await widget.deck.keepShot(file.path,widget.pose,widget.draw);
+      saved=true;
       if(mounted)Navigator.pop(context,shot);
     }catch(e){report(e);}
-    finally{if(mounted)setState((){shooting=false;countdown=0;});}
+    finally{
+      if(!saved&&mounted&&generation==token&&controller==c&&c.value.isInitialized&&!c.value.isStreamingImages){
+        try { await c.startImageStream((image)=>onPoseFrame(c,image,token)); }
+        catch(e){report(e);}
+      }
+      if(mounted)setState((){shooting=false;countdown=0;});
+    }
   }
   Future<void> syncPreparedAssets()async{
     final path=widget.pose.maskPath;
