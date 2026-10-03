@@ -1,15 +1,15 @@
 {
   "product": "Pose Roulette",
-  "version": "0.7.1-rc.4",
+  "version": "0.7.1-rc.5",
   "legacy_baseline": "v0.7.0",
-  "release_date": "2026-10-01",
+  "release_date": "2026-10-03",
   "channel": "release-candidate",
-  "web_package_build": 7,
-  "release_kind": "Storage status recovery",
+  "web_package_build": 8,
+  "release_kind": "Adaptive mesh validation hardening",
   "platforms": {
     "web": "release candidate; deployment evidence recorded separately",
-    "android": "not delivered",
-    "ios": "not delivered"
+    "android": "0.5.2 development APK compiled; reliability rebuild pending; phone acceptance pending",
+    "ios": "unsigned compile succeeded; signing paused by owner"
   },
   "data_contract": {
     "deck_export_format": "pose-roulette",
@@ -25,6 +25,6 @@
   "qualification": {
     "physical_devices": "not newly tested",
     "models": "not newly benchmarked",
-    "native_binaries": "none produced"
+    "native_binaries": "Android development APK produced; unsigned iOS app is not installable"
   }
 }
