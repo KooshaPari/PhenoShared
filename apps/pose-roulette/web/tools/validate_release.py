@@ -34,7 +34,7 @@ check('No duplicate release ids',len(hist['releases'])==len({r['id'] for r in hi
 check('New baseline is latest and initial release survives',hist['releases'][0]['semver']==v and hist['releases'][-1]['id']=='legacy-first')
 check('Unconfirmed v4.0 and v4.6 are not marked shipped',all(r['availability']=='Source checkpoint' for r in hist['releases'] if r['id'] in ['checkpoint-4-0','checkpoint-4-6']))
 check('Known 34/72 stall retained in history',any('34%' in s and '72%' in s for r in hist['releases'] for s in r['limits']))
-check('No native binary falsely declared delivered',all(current['platforms'][k]=='not delivered' for k in ['android','ios']))
+check('Native compile is separate from physical acceptance', 'phone acceptance pending' in current['platforms']['android'] and 'signing paused' in current['platforms']['ios'])
 check('No phantom old v2.x release',not any(r['label'].startswith('v2.') for r in hist['releases']))
 # Self-contained public page must not send data to third-party services.
 page=(pub/'changelog.html').read_text()
