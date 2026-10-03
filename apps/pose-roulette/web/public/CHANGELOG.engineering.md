@@ -8,6 +8,17 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.5 — 2026-10-03
+
+Web release candidate; deployment pending.
+
+- Three L1 regressions cover invalid bounds, malformed output and unsampled nonfinite anchors.
+
+### Evidence / provenance
+
+- `tests-reliability/core.test.cjs`
+- `tests-reliability/tps.test.cjs`
+
 ## v0.7.1-rc.4 — 2026-10-01
 
 Web release candidate; phone acceptance pending.
