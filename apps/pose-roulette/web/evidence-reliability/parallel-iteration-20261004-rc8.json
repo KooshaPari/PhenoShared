@@ -14,9 +14,17 @@
     "releaseIdentity": {"level": "L0", "checksPassed": 26},
     "registration": {"level": "L1", "casesPassed": 22}
   },
+  "liveBrowserSmoke": {
+    "level": "L2",
+    "deploymentSourceCommit": "33f20a998df002849cd1fab1b50076111ba37fd9",
+    "observedAppVersion": "0.7.1-rc.8",
+    "journey": "synthetic spin → selected pose → original attachment → cancel template export → immediate retry",
+    "result": "Ready · 7 files: three actual browser MediaRecorder MP4 clips, reference image, clean original, JSON manifest and subject cutout",
+    "actualBrowserMediaRecorder": true,
+    "downloadedByteIdentity": false
+  },
   "limits": {
-    "deployment": "pending live release verification",
-    "actualBrowserEncoderCancellation": false,
+    "actualBrowserEncoderCancellation": "cancel and retry completed in the live browser; no in-flight final-clip cancel was separately exercised",
     "l3DifficultReferenceModelInference": false,
     "l4TargetPhoneBehavior": false,
     "l5RepeatedUserAcceptance": false,
