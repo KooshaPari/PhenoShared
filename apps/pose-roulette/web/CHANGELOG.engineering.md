@@ -8,6 +8,17 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.6 — 2026-10-04
+
+Web release candidate; deployment evidence recorded separately.
+
+- Semantic visibility requires finite confidence within the accepted range.
+- Added missing-knee, invalid-confidence and occluded-wrist regressions.
+
+### Evidence / provenance
+
+- `tests-v4/semantics.test.cjs`
+
 ## v0.7.1-rc.5 — 2026-10-03
 
 Web release candidate; deployment pending.
