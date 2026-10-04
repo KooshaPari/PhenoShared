@@ -70,6 +70,10 @@ check("native candidate limb rotation has an independent safety bound", "cos(pi/
 check("native landmark projection uses the displayed contain-fit viewport", "viewportWidth:guideViewport.width" in capture and (root/"test/guide_projection_test.dart").exists())
 check("manual preparation has an overall deadline", "_buildMaskAttempt(crop,token,job).timeout(const Duration(seconds:30))" in capture)
 check("native semantics does not infer physical posture from camera roll", "const posture='unknown-posture'" in (root/"lib/pose_semantics.dart").read_text())
+domain=(root/"lib/domain.dart").read_text()
+check("deck persists mask filename and resolves it on reload", "'maskPath':maskPath==null?null:File(maskPath!).uri.pathSegments.last" in domain and "_storedMask(id,p['maskPath'],p['masked']==true)" in domain)
+check("deck reload validates mask name, existence, and canonical containment", "^[0-9A-Za-z-]+\\.png$" in domain and "resolveSymbolicLinks" in domain and "File(canonicalFile).parent.path!=canonicalRoot" in domain)
+check("unique automatic, quality, and manual mask paths have reload coverage", all(s in (root/"test/deck_mask_storage_test.dart").read_text() for s in ["123-manual-456.png","123-mask-quality-789.png","mask symlink outside deck storage is rejected","queued saves retain the latest mask snapshot"]))
 if fail:
     print("\nFAILED:",", ".join(fail))
     sys.exit(1)
