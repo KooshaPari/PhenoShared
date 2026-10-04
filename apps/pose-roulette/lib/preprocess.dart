@@ -8,14 +8,7 @@ import 'package:google_mlkit_selfie_segmentation/google_mlkit_selfie_segmentatio
 import 'domain.dart';
 import 'native.dart';
 import 'pose_semantics.dart';
-
-class _Lane<T> {
-  const _Lane(this.value,this.error);
-  final T? value;
-  final Object? error;
-}
-Future<_Lane<T>> _observe<T>(Future<T> future) => future.then(
-    (value)=>_Lane<T>(value,null),onError:(Object error)=>_Lane<T>(null,error));
+import 'preparation_lane.dart';
 
 class PosePreprocessor {
   PosePreprocessor(this.deck)
@@ -47,14 +40,14 @@ class PosePreprocessor {
   }
 
   void enqueue(Pose pose) {
-    if (_disposed || _fastQueued.contains(pose.id)) return;
+    if (_disposed || !deck.poses.contains(pose) || pose.prep.quality=='manual' || _fastQueued.contains(pose.id)) return;
     _fastQueued.add(pose.id);
     _revisions[pose.id]=(_revisions[pose.id]??0)+1;
     pose.prep.stage='Queued';
     pose.prep.error=null;
     pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
     _fastQueue.add(pose);
-    deck.save();
+    _persist(pose);
     _pumpFast();
   }
 
@@ -208,50 +201,90 @@ class PosePreprocessor {
     }
   }
 
+  // Persistence is bounded independently of perception. Disk errors are visible
+  // warnings and cannot stop the rest of the preparation queue.
+  Future<void> _persist(Pose pose) async {
+    try { await deck.save().timeout(fastBudget); }
+    catch(e) {
+      pose.prep.error=[pose.prep.error,'Cache write: $e'].whereType<String>().join(' · ');
+    }
+  }
+
+  Future<void> _checkImage(String path) async {
+    // The continuation disposes even if the caller's timeout has already fired.
+    await pictureFile(path,maxSide:2200).then((image)=>image.dispose()).timeout(fastBudget);
+  }
+
+  Future<bool> _publishMask(Pose pose,int revision,Uint8List bytes,String quality) async {
+    final file=File('${deck.root}/${pose.id}-mask-auto-${uniqueId()}.png');
+    final write=file.writeAsBytes(bytes,flush:true);
+    try { await write.timeout(fastBudget); }
+    catch(e) {
+      // A timeout cannot cancel filesystem IO. Delete this unique output if the
+      // abandoned write eventually finishes; it never becomes a guide pointer.
+      write.then((_) async { try { await file.delete(); } catch(_) {} },
+          onError:(Object _) {});
+      rethrow;
+    }
+    if(!_owns(pose,revision)){
+      try { await file.delete(); } catch(_) {}
+      return false;
+    }
+    // A unique file avoids overwriting the manual editor's stable mask while
+    // awaiting IO. Ownership check and pointer publication have no async gap.
+    pose.maskPath=file.path;
+    pose.prep.quality=quality;
+    pose.prep.ready=pose.maskPath!=null;
+    pose.prep.stage='Ready · refining';
+    pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
+    await _persist(pose);
+    return true;
+  }
+
   Future<void> _fast(Pose pose) async {
     final revision=_revisions[pose.id]??0;
+    if(!_owns(pose,revision))return;
     pose.prep.stage='Fast guide';
     pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
-    await deck.save();
     String? problem;
     try {
-      final image=await pictureFile(pose.path,maxSide:2200);
-      image.dispose();
+      await _persist(pose);
+      await _checkImage(pose.path);
+      if(!_owns(pose,revision))return;
       final needPose=pose.prep.landmarks.isEmpty;
       final needMask=pose.maskPath==null;
-      // Start independent perception lanes together. A slow/failed pose model
-      // must not delay an already-useful cutout, and vice versa.
-      final poseFuture=_observe(needPose
+      // Both observers attach immediately. Each publishes independently, before
+      // the aggregate awaits, so mask-first readiness never requires joints.
+      final poseFuture=observePreparationLane(needPose
         ?_rotationRescue(pose.path,(path,width,height)=>Platform.isIOS
             ?_nativeReferencePose(path)
             :_landmarks(_fastPose,path,width,height)).timeout(fastBudget)
-        :Future.value(pose.prep.landmarks));
-      final maskFuture=_observe(needMask?_fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path)).timeout(fastBudget):Future<mlseg.SegmentationMask?>.value(null));
-      Map<String,PosePoint> points=pose.prep.landmarks;
-      mlseg.SegmentationMask? fastMask;
+        :Future.value(pose.prep.landmarks),publish:(points) async {
+          if(!_owns(pose,revision))return;
+          pose.prep.landmarks=points;
+          if(points.isNotEmpty)pose.prep.semantics=describePose(points).json();
+          pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
+          await _persist(pose);
+        });
+      final maskFuture=observePreparationLane(needMask
+        ?_fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path)).timeout(fastBudget)
+        :Future<mlseg.SegmentationMask?>.value(null),publish:(fastMask) async {
+          if(!needMask||fastMask==null||!_owns(pose,revision))return;
+          final bytes=await _maskPng(fastMask).timeout(fastBudget);
+          if(!_owns(pose,revision))return;
+          await _publishMask(pose,revision,bytes,'fast');
+        });
       final poseResult=await poseFuture,maskResult=await maskFuture;
-      points=poseResult.value??points;fastMask=maskResult.value;
       if(poseResult.error!=null)problem='Pose: ${poseResult.error}';
       if(maskResult.error!=null)problem=[problem,'Cutout: ${maskResult.error}'].whereType<String>().join(' · ');
+      else if(needMask&&maskResult.value==null)problem=[problem,'Fast cutout unavailable'].whereType<String>().join(' · ');
       if(!_owns(pose,revision))return;
-      if(needMask){
-        if(fastMask!=null){
-          final bytes=await _maskPng(fastMask);
-          if(!_owns(pose,revision))return;
-          await deck.setMask(pose,bytes);
-        } else if(problem==null||!problem.contains('Cutout:')){
-          problem=[problem,'Fast cutout unavailable'].whereType<String>().join(' · ');
-        }
-      }
-      if(!_owns(pose,revision))return;
-      pose.prep.landmarks=points;
-      if(points.isNotEmpty)pose.prep.semantics=describePose(points).json();
       pose.prep.ready=pose.maskPath!=null;
-      pose.prep.quality=pose.maskPath==null?'none':'fast';
-      pose.prep.stage=pose.maskPath==null?'Guide unavailable · capture still works':'Ready · refining';
-      pose.prep.error=problem;
+      pose.prep.stage=pose.prep.ready?'Ready · refining':'Guide unavailable · capture still works';
+      pose.prep.error=[pose.prep.error,problem].whereType<String>().join(' · ');
+      if(pose.prep.error!.isEmpty)pose.prep.error=null;
       pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
-      await deck.save();
+      await _persist(pose);
     } catch(e) {
       if(!_owns(pose,revision))return;
       pose.prep.ready=pose.maskPath!=null;
@@ -259,7 +292,7 @@ class PosePreprocessor {
       pose.prep.stage=pose.prep.ready?'Ready · refinement unavailable':'Guide unavailable · capture still works';
       pose.prep.error='$e';
       pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
-      await deck.save();
+      await _persist(pose);
     }
   }
 
@@ -274,26 +307,26 @@ class PosePreprocessor {
       pose.prep.error='Quality refinement: $e';
       pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
       // Persistence failure must not strand the remaining preparation queue.
-      try { await deck.save(); } catch(_) {}
+      try { await _persist(pose); } catch(_) {}
     }
   }
 
   Future<void> _qualityAttempt(Pose pose,int revision) async {
     pose.prep.stage='Ready · background quality pass';
     pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
-    await deck.save();
+    await _persist(pose);
     String? warning=pose.prep.error;
-    final image=await pictureFile(pose.path,maxSide:2200);
-    image.dispose();
+    await _checkImage(pose.path);
+    if(!_owns(pose,revision))return;
     final output='${deck.root}/${pose.id}-mask-quality-${uniqueId()}.png';
     // Accurate landmarks and quality segmentation are independent upgrades;
     // run them concurrently so one cannot serially double preparation time.
-    final accurateFuture=_observe(pose.prep.landmarks.length>=10
+    final accurateFuture=observePreparationLane(pose.prep.landmarks.length>=10
       ?Future.value(pose.prep.landmarks)
       :_rotationRescue(pose.path,(path,width,height)=>Platform.isIOS
           ?_nativeReferencePose(path)
           :_landmarks(_qualityPose,path,width,height)).timeout(qualityBudget));
-    final matteFuture=_observe(Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget));
+    final matteFuture=observePreparationLane(Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget));
     try {
       final result=await accurateFuture;
       if(result.error!=null)throw result.error!;
@@ -310,10 +343,9 @@ class PosePreprocessor {
       if(!_owns(pose,revision))return;
       if(await File(generated).exists()){
         if(!_owns(pose,revision))return;
-        final stable='${deck.root}/${pose.id}-mask.png';
-        await File(generated).copy(stable);
-        if(!_owns(pose,revision))return;
-        pose.maskPath=stable;
+        // Native output is already unique; publish the pointer, never copy over
+        // a path shared with manual corrections.
+        pose.maskPath=generated;
         pose.prep.quality='native-quality';
       }
     } catch(e) {
@@ -324,7 +356,7 @@ class PosePreprocessor {
     pose.prep.stage=pose.prep.ready?'Ready':'Guide unavailable · capture still works';
     pose.prep.error=warning;
     pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
-    await deck.save();
+    await _persist(pose);
   }
 
   Future<void> dispose() async {
