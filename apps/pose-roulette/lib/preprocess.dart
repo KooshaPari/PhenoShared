@@ -9,6 +9,7 @@ import 'domain.dart';
 import 'native.dart';
 import 'pose_semantics.dart';
 import 'preparation_lane.dart';
+import 'preparation_job.dart';
 
 class PosePreprocessor {
   PosePreprocessor(this.deck)
@@ -24,16 +25,24 @@ class PosePreprocessor {
   final Queue<Pose> _fastQueue = Queue<Pose>(), _qualityQueue = Queue<Pose>();
   final Set<String> _fastQueued = {}, _qualityQueued = {};
   final Map<String,int> _revisions = {};
+  final Map<String,PreparationJob> _activeJobs = {};
   bool _owns(Pose pose,int revision) => !_disposed && deck.poses.contains(pose) &&
       _revisions[pose.id]==revision && pose.prep.quality!='manual';
   bool _fastRunning=false,_qualityRunning=false,_disposed=false;
   static const fastBudget=Duration(seconds:8), qualityBudget=Duration(seconds:20);
+  static const fastJobBudget=Duration(seconds:45), qualityJobBudget=Duration(seconds:45);
+  int get _now=>DateTime.now().millisecondsSinceEpoch;
 
   int get fastPending => _fastQueue.length + (_fastRunning ? 1 : 0);
   int get qualityPending => _qualityQueue.length + (_qualityRunning ? 1 : 0);
 
   void start() {
     for (final pose in deck.poses) {
+      // A persisted active attempt cannot still be running after process restart.
+      if(pose.prep.job?.active==true){
+        pose.prep.job!.finish('failed',_now);
+        pose.prep.error='Previous processing was interrupted. Retrying locally.';
+      }
       if (!pose.prep.ready || pose.prep.landmarks.isEmpty || pose.maskPath == null) enqueue(pose);
       else if (pose.prep.quality != 'native-quality' && pose.prep.quality != 'manual') _enqueueQuality(pose);
     }
@@ -42,6 +51,7 @@ class PosePreprocessor {
   void enqueue(Pose pose) {
     if (_disposed || !deck.poses.contains(pose) || pose.prep.quality=='manual' || _fastQueued.contains(pose.id)) return;
     _fastQueued.add(pose.id);
+    _activeJobs[pose.id]?.finish('superseded',_now);
     _revisions[pose.id]=(_revisions[pose.id]??0)+1;
     pose.prep.stage='Queued';
     pose.prep.error=null;
@@ -59,7 +69,7 @@ class PosePreprocessor {
         final pose=_fastQueue.removeFirst();
         try {
           if (!deck.poses.contains(pose)) continue;
-          await _fast(pose);
+          await _runJob(pose,()=>_fast(pose),fastJobBudget,'decode');
           if (!_disposed && deck.poses.contains(pose)) _enqueueQuality(pose);
         } finally { _fastQueued.remove(pose.id); }
       }
@@ -85,9 +95,10 @@ class PosePreprocessor {
       while (_qualityQueue.isNotEmpty && !_disposed) {
         if (_fastRunning || _fastQueue.isNotEmpty) break;
         final pose=_qualityQueue.removeFirst();
-        _qualityQueued.remove(pose.id);
-        if (!deck.poses.contains(pose) || pose.prep.quality=='manual') continue;
-        await _quality(pose);
+        try {
+          if (!deck.poses.contains(pose) || pose.prep.quality=='manual') continue;
+          await _runJob(pose,()=>_quality(pose),qualityJobBudget,'quality-refinement');
+        } finally { _qualityQueued.remove(pose.id); }
       }
     } finally {
       _qualityRunning=false;
@@ -95,6 +106,41 @@ class PosePreprocessor {
         Future<void>.delayed(const Duration(milliseconds:80),_pumpQuality);
       }
     }
+  }
+
+  Future<void> _runJob(Pose pose,Future<void> Function() work,Duration budget,String stage) async {
+    final revision=_revisions.putIfAbsent(pose.id,()=>0);
+    if(!_owns(pose,revision))return;
+    final job=PreparationJob(jobId:uniqueId(),generation:revision,
+      sourceRevision:pose.path,startedAt:_now,deadline:_now+budget.inMilliseconds,
+      attempt:(pose.prep.job?.attempt??0)+1,stage:stage);
+    _activeJobs[pose.id]=job;pose.prep.job=job;
+    try {
+      await work().timeout(budget);
+      if(!_owns(pose,revision)||pose.prep.job!=job){job.finish('superseded',_now);return;}
+      job.finish(pose.maskPath==null?'failed':pose.prep.error==null?'ready':'ready-with-warning',_now,
+        revision:revision);
+    } catch(e) {
+      if(!_owns(pose,revision)||pose.prep.job!=job){job.finish('superseded',_now);return;}
+      // Invalidate every late callback before making the timeout outcome visible.
+      _revisions[pose.id]=revision+1;
+      pose.prep.ready=pose.maskPath!=null;
+      pose.prep.stage=pose.prep.ready?'Ready · refinement stopped':'Taking longer than usual · Retry or continue without guide';
+      pose.prep.error='$e';pose.prep.updatedAt=_now;
+      job.finish(pose.prep.ready?'ready-with-warning':'failed',_now,
+        revision:pose.prep.ready?revision:null);
+    } finally {
+      if(_activeJobs[pose.id]==job)_activeJobs.remove(pose.id);
+      if(!_disposed&&deck.poses.contains(pose)&&pose.prep.job==job){
+        if(job.active)job.finish(pose.prep.quality=='manual'?'superseded':'cancelled',_now);
+        await _persist(pose);
+      }
+    }
+  }
+
+  void _stage(Pose pose,String stage){
+    final job=_activeJobs[pose.id];
+    if(job?.active==true&&job==pose.prep.job)job!.enter(stage,_now);
   }
 
   Future<Map<String,PosePoint>> _nativeReferencePose(String path) async {
@@ -185,6 +231,10 @@ class PosePreprocessor {
 
   Future<Uint8List> _maskPng(mlseg.SegmentationMask mask) async {
     final w=mask.width,h=mask.height;
+    if(w<=0||h<=0||w*h>16000000||mask.confidences.length!=w*h||
+        mask.confidences.any((c)=>!c.isFinite||c<0||c>1)){
+      throw const FormatException('Invalid segmentation mask dimensions or confidence.');
+    }
     final raw=Uint8List(w*h*4);
     for(var i=0;i<w*h;i++){
       final a=(mask.confidences[i].clamp(0.0,1.0)*255).round();
@@ -204,6 +254,7 @@ class PosePreprocessor {
   // Persistence is bounded independently of perception. Disk errors are visible
   // warnings and cannot stop the rest of the preparation queue.
   Future<void> _persist(Pose pose) async {
+    _stage(pose,'cache-write');
     try { await deck.save().timeout(fastBudget); }
     catch(e) {
       pose.prep.error=[pose.prep.error,'Cache write: $e'].whereType<String>().join(' · ');
@@ -249,12 +300,14 @@ class PosePreprocessor {
     String? problem;
     try {
       await _persist(pose);
+      _stage(pose,'decode');
       await _checkImage(pose.path);
       if(!_owns(pose,revision))return;
       final needPose=pose.prep.landmarks.isEmpty;
       final needMask=pose.maskPath==null;
       // Both observers attach immediately. Each publishes independently, before
       // the aggregate awaits, so mask-first readiness never requires joints.
+      _stage(pose,'parallel-segmentation-and-pose');
       final poseFuture=observePreparationLane(needPose
         ?_rotationRescue(pose.path,(path,width,height)=>Platform.isIOS
             ?_nativeReferencePose(path)
@@ -270,6 +323,7 @@ class PosePreprocessor {
         ?_fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path)).timeout(fastBudget)
         :Future<mlseg.SegmentationMask?>.value(null),publish:(fastMask) async {
           if(!needMask||fastMask==null||!_owns(pose,revision))return;
+          _stage(pose,'mask-validation');
           final bytes=await _maskPng(fastMask).timeout(fastBudget);
           if(!_owns(pose,revision))return;
           await _publishMask(pose,revision,bytes,'fast');
@@ -316,11 +370,13 @@ class PosePreprocessor {
     pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
     await _persist(pose);
     String? warning=pose.prep.error;
+    _stage(pose,'decode');
     await _checkImage(pose.path);
     if(!_owns(pose,revision))return;
     final output='${deck.root}/${pose.id}-mask-quality-${uniqueId()}.png';
     // Accurate landmarks and quality segmentation are independent upgrades;
     // run them concurrently so one cannot serially double preparation time.
+    _stage(pose,'quality-refinement');
     final accurateFuture=observePreparationLane(pose.prep.landmarks.length>=10
       ?Future.value(pose.prep.landmarks)
       :_rotationRescue(pose.path,(path,width,height)=>Platform.isIOS
@@ -361,6 +417,8 @@ class PosePreprocessor {
 
   Future<void> dispose() async {
     _disposed=true;_fastQueue.clear();_qualityQueue.clear();
+    for(final job in _activeJobs.values){job.finish('cancelled',_now);}
+    _activeJobs.clear();
     await _fastPose.close();await _qualityPose.close();await _fastMask.close();
   }
 }
