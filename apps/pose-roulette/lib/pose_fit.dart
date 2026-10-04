@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'domain.dart';
+import 'anchor_safety.dart';
 
 class AdaptiveWarpPoint {
   const AdaptiveWarpPoint(this.dx,this.dy,this.weight);
@@ -122,7 +123,8 @@ FitResult comparePoses(Map<String,PosePoint> target,Map<String,PosePoint> live){
   // Per-joint bounded warp for the *displayed guide only*. The canonical
   // reference and score remain unchanged. This lets the silhouette register
   // against a near pose before coaching the residual difference.
-  if(shape>=38&&framing>=25){
+  if(shape>=65&&framing>=35&&visible>=8&&
+      (logs.isEmpty||logs.every((value)=>value.abs()<=.34))){
     const maxJointShift=.085;
     for(final key in _important){
       final t=target[key],l=live[key];
@@ -136,6 +138,15 @@ FitResult comparePoses(Map<String,PosePoint> target,Map<String,PosePoint> live){
       final gain=(1-(mag/maxJointShift)*.35).clamp(.42,.72);
       warp[key]=AdaptiveWarpPoint(dx*gain,dy*gain,conf);
     }
+    final source=<String,Point<double>>{}, adapted=<String,Point<double>>{};
+    for(final entry in warp.entries){
+      final p=target[entry.key]!, w=entry.value;
+      source[entry.key]=Point(p.x,p.y);
+      adapted[entry.key]=Point(p.x+w.dx,p.y+w.dy);
+    }
+    // These are candidate anchors, not a qualified TPS/image mesh. The active
+    // guide renderer remains rigid; any future interpolation needs mesh checks.
+    if(!qualifyAnchors(source,adapted).accepted)warp.clear();
   }
 
   String hint='Hold it — you are lined up.';
