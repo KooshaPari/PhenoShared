@@ -77,6 +77,7 @@ domain=(root/"lib/domain.dart").read_text()
 check("deck persists mask filename and resolves it on reload", "'maskPath':maskPath==null?null:File(maskPath!).uri.pathSegments.last" in domain and "_storedMask(id,p['maskPath'],p['masked']==true)" in domain)
 check("deck reload validates mask name, existence, and canonical containment", "^[0-9A-Za-z-]+\\.png$" in domain and "resolveSymbolicLinks" in domain and "File(canonicalFile).parent.path!=canonicalRoot" in domain)
 check("unique automatic, quality, and manual mask paths have reload coverage", all(s in (root/"test/deck_mask_storage_test.dart").read_text() for s in ["123-manual-456.png","123-mask-quality-789.png","mask symlink outside deck storage is rejected","queued saves retain the latest mask snapshot"]))
+check("independent preparation lanes have measured timing and explicit outcomes", all(name in preprocess for name in ["'pose-extraction'","'fast-segmentation'","'quality-pose'","'quality-matte'","_measuredLane"]) and "'modelInitialization':'indeterminate'" in (root/"lib/preparation_job.dart").read_text())
 if fail:
     print("\nFAILED:",", ".join(fail))
     sys.exit(1)

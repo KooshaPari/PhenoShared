@@ -7,6 +7,18 @@ Map<String,Point<double>> torso()=>{
   'leftHip':const Point(.42,.6),'rightHip':const Point(.58,.6),
 };
 void main(){
+  test('distributed adaptation energy rejects individually bounded shifts',(){
+    final source=torso();
+    final excessive=source.map((k,p)=>MapEntry(k,Point(p.x+.05,p.y)));
+    // Every point moves less than the .065 local limit; triangles retain
+    // their orientation and area. The independent total-energy budget still
+    // protects canonical rigid fallback from broad guide displacement.
+    expect(qualifyAnchors(source,excessive).reason,'adaptation-energy');
+    final bounded=source.map((k,p)=>MapEntry(k,Point(p.x+.04,p.y)));
+    final result=qualifyAnchors(source,bounded);
+    expect(result.accepted,true);
+    expect(result.meanSquaredDisplacement,closeTo(.0016,1e-12));
+  });
   test('preserved limb length cannot authorize large local angular adaptation',(){
     final source=torso()
       ..['leftElbow']=const Point(.3,.4)

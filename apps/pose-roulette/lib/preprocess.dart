@@ -1,4 +1,5 @@
 import 'dart:collection';
+import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
@@ -141,6 +142,14 @@ class PosePreprocessor {
   void _stage(Pose pose,String stage){
     final job=_activeJobs[pose.id];
     if(job?.active==true&&job==pose.prep.job)job!.enter(stage,_now);
+  }
+  Future<T> _measuredLane<T>(Pose pose,String name,Future<T> Function() run,{bool reused=false})async{
+    final job=_activeJobs[pose.id];job?.startLane(name,_now);
+    try{
+      final value=await run();job?.finishLane(name,reused?'reused':'completed',_now);return value;
+    }catch(error){
+      job?.finishLane(name,error is TimeoutException?'timed-out':'failed',_now);rethrow;
+    }
   }
 
   Future<Map<String,PosePoint>> _nativeReferencePose(String path) async {
@@ -308,20 +317,20 @@ class PosePreprocessor {
       // Both observers attach immediately. Each publishes independently, before
       // the aggregate awaits, so mask-first readiness never requires joints.
       _stage(pose,'parallel-segmentation-and-pose');
-      final poseFuture=observePreparationLane(needPose
+      final poseFuture=observePreparationLane(_measuredLane(pose,'pose-extraction',()=>needPose
         ?_rotationRescue(pose.path,(path,width,height)=>Platform.isIOS
             ?_nativeReferencePose(path)
             :_landmarks(_fastPose,path,width,height)).timeout(fastBudget)
-        :Future.value(pose.prep.landmarks),publish:(points) async {
+        :Future.value(pose.prep.landmarks),reused:!needPose),publish:(points) async {
           if(!_owns(pose,revision))return;
           pose.prep.landmarks=points;
           if(points.isNotEmpty)pose.prep.semantics=describePose(points).json();
           pose.prep.updatedAt=DateTime.now().millisecondsSinceEpoch;
           await _persist(pose);
         });
-      final maskFuture=observePreparationLane(needMask
+      final maskFuture=observePreparationLane(_measuredLane(pose,'fast-segmentation',()=>needMask
         ?_fastMask.processImage(mlseg.InputImage.fromFilePath(pose.path)).timeout(fastBudget)
-        :Future<mlseg.SegmentationMask?>.value(null),publish:(fastMask) async {
+        :Future<mlseg.SegmentationMask?>.value(null),reused:!needMask),publish:(fastMask) async {
           if(!needMask||fastMask==null||!_owns(pose,revision))return;
           _stage(pose,'mask-validation');
           final bytes=await _maskPng(fastMask).timeout(fastBudget);
@@ -377,12 +386,12 @@ class PosePreprocessor {
     // Accurate landmarks and quality segmentation are independent upgrades;
     // run them concurrently so one cannot serially double preparation time.
     _stage(pose,'quality-refinement');
-    final accurateFuture=observePreparationLane(pose.prep.landmarks.length>=10
+    final accurateFuture=observePreparationLane(_measuredLane(pose,'quality-pose',()=>pose.prep.landmarks.length>=10
       ?Future.value(pose.prep.landmarks)
       :_rotationRescue(pose.path,(path,width,height)=>Platform.isIOS
           ?_nativeReferencePose(path)
-          :_landmarks(_qualityPose,path,width,height)).timeout(qualityBudget));
-    final matteFuture=observePreparationLane(Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget));
+          :_landmarks(_qualityPose,path,width,height)).timeout(qualityBudget),reused:pose.prep.landmarks.length>=10));
+    final matteFuture=observePreparationLane(_measuredLane(pose,'quality-matte',()=>Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget)));
     try {
       final result=await accurateFuture;
       if(result.error!=null)throw result.error!;
