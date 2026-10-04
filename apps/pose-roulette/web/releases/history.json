@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.9",
+  "current_version": "0.7.1-rc.10",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,22 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-10",
+      "label": "v0.7.1-rc.10",
+      "semver": "0.7.1-rc.10",
+      "title": "Save failures appear beside your active guide",
+      "date": "2026-10-04",
+      "availability": "Web release candidate; deployment evidence recorded separately",
+      "summary": "A failed corrected-guide save now shows a warning immediately in the active camera, while keeping your existing guide.",
+      "changes": {
+        "Fixed": ["Corrected-guide save warnings appear even when the camera already displays a mask."],
+        "Improved": ["A successful edit retry clears the persistence warning without reloading or replacing the active guide."]
+      },
+      "limits": ["L2 tests use mocked camera state and storage; actual browser/device failure recovery remains unqualified."],
+      "engineering": ["Explicit persistenceWarning signal reaches the active camera before its existing-mask early return. Two actual-handler L2 regressions cover visible warning/no reload and unrelated or inactive camera isolation; scheduler asserts successful retry clears the signal. Eleven scheduler cases and all eleven reliability files pass."],
+      "evidence": ["tests-reliability/persistence-warning-ui.test.cjs", "tests-reliability/scheduler.test.cjs", "evidence-reliability/visible-cache-warning-release-20261004.json"]
+    },
     {
       "id": "v0-7-1-rc-9",
       "label": "v0.7.1-rc.9",

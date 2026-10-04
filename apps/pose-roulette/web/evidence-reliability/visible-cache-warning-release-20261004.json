@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-04",
+  "release": "0.7.1-rc.10",
+  "activeWarningUi": {
+    "level": "L2",
+    "passed": 2,
+    "command": "node tests-reliability/persistence-warning-ui.test.cjs",
+    "environment": "Actual extracted camera preparation handler; mocked DOM and camera state",
+    "cases": ["Existing active mask displays persistence warning without guide reload or replacement", "Unrelated pose and inactive camera cannot display warning"]
+  },
+  "scheduler": {"level": "L2", "passed": 11, "additionalAssertions": "Failed save exposes explicit persistenceWarning; successful manual edit retry clears it"},
+  "fullSuite": {"command": "node --test tests-reliability/*.test.cjs", "filesPassed": 11, "levels": ["L0", "L1", "L2"], "note": "File count is not product acceptance case count."},
+  "deploymentVerified": false,
+  "actualModelInferenceNewlyVerified": false,
+  "physicalTargetPhoneNewlyVerified": false
+}

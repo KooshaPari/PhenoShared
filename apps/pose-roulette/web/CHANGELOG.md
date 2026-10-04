@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.9 · early-access web app**
+**Current release: v0.7.1-rc.10 · early-access web app**
 
-Corrected guides warn when saving fails. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Save failures appear beside your active guide. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,24 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.10] — 2026-10-04 — Save failures appear beside your active guide
+
+**Availability:** Web release candidate; deployment evidence recorded separately.
+
+A failed corrected-guide save now shows a warning immediately in the active camera, while keeping your existing guide.
+
+### Fixed
+
+- Corrected-guide save warnings appear even when the camera already displays a mask.
+
+### Improved
+
+- A successful edit retry clears the persistence warning without reloading or replacing the active guide.
+
+### Still open / qualification
+
+- L2 tests use mocked camera state and storage; actual browser/device failure recovery remains unqualified.
 
 ## [v0.7.1-rc.9] — 2026-10-04 — Corrected guides warn when saving fails
 

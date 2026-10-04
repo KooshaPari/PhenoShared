@@ -8,6 +8,18 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.10 — 2026-10-04
+
+Web release candidate; deployment evidence recorded separately.
+
+- Explicit persistenceWarning signal reaches the active camera before its existing-mask early return. Two actual-handler L2 regressions cover visible warning/no reload and unrelated or inactive camera isolation; scheduler asserts successful retry clears the signal. Eleven scheduler cases and all eleven reliability files pass.
+
+### Evidence / provenance
+
+- `tests-reliability/persistence-warning-ui.test.cjs`
+- `tests-reliability/scheduler.test.cjs`
+- `evidence-reliability/visible-cache-warning-release-20261004.json`
+
 ## v0.7.1-rc.9 — 2026-10-04
 
 Web release candidate; deployment evidence recorded separately.

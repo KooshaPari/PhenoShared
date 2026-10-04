@@ -1,11 +1,11 @@
 {
   "product": "Pose Roulette",
-  "version": "0.7.1-rc.9",
+  "version": "0.7.1-rc.10",
   "legacy_baseline": "v0.7.0",
   "release_date": "2026-10-04",
   "channel": "release-candidate",
-  "web_package_build": 12,
-  "release_kind": "Corrected guide cache failure warning",
+  "web_package_build": 13,
+  "release_kind": "Visible corrected-guide save warning in active camera",
   "platforms": {
     "web": "release candidate; deployment evidence recorded separately",
     "android": "0.5.6 arm64 development APK compiled; physical phone acceptance pending",

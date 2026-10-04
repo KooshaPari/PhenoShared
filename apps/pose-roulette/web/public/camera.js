@@ -1,4 +1,4 @@
-/* Pose Roulette 0.7.1-rc.9 — camera, progress gating and reference-only compositing.
+/* Pose Roulette 0.7.1-rc.10 — camera, progress gating and reference-only compositing.
  * Original still/system-camera blobs are NEVER re-encoded or drawn into a canvas.
  * Only the explicitly accepted video-frame fallback is encoded as JPEG.
  */
@@ -375,6 +375,7 @@
   window.addEventListener('pose-preparation',event=>{
     if(!S.active||event.detail?.id!==S.pose?.id)return;
     const detail=event.detail||{};setGuideGate(detail);
+    if(detail.persistenceWarning)status(detail.persistenceWarning);
     if(!detail.ready||S.baseMask||!$('shotReview').hidden||!$('maskEditor').hidden)return;
     loadPose().then(()=>{guideGate.hidden=true;status('Guide ready. Background refinement may continue without blocking you.');}).catch(e=>{S.guideLoadError=e.message;setGuideGate({...detail,ready:false,status:'error',warning:e.message});});
   });
@@ -518,7 +519,7 @@
   $('cameraDiagnostics').addEventListener('click',async()=>{
     const photos=window.PoseDeck?.photos?.()||[],prep={total:photos.length,ready:0,warnings:0,stages:{}};
     for(const p of photos){const st=p.prep?.stage||'unknown';prep.stages[st]=(prep.stages[st]||0)+1;if(p.prep?.ready)prep.ready++;if(p.prep?.warning)prep.warnings++;}
-    const info={version:'0.7.1-rc.9',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
+    const info={version:'0.7.1-rc.10',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
       preprocessing:{version:window.PosePreparation?.VERSION||null,...prep,lifecycle:window.PosePreparation?.diagnostics?.()||null},tps:{available:window.PoseTPS?.available?.()||false,error:window.PoseTPS?.error?.()||null,module:window.PoseTPS?.module||null,mesh:window.PoseTPS?.validation?.()||null},
       userAgent:navigator.userAgent,secureContext:window.isSecureContext,visibility:document.visibilityState,online:navigator.onLine,
       preview:{width:video.videoWidth,height:video.videoHeight},stillCapture:!!S.ic,settings:S.track?.getSettings(),photoCapabilities:S.photoCaps};

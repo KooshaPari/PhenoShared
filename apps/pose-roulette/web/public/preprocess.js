@@ -352,9 +352,9 @@
     const assetsResult=await within((async()=>{const c=await source(p.blob),base=await source(maskBlob);return {c,base,assets:await derived(p,c,base)};})(),15000,'Corrected guide preparation timed out. Retry the edit.');
     if(!owns(p,revision))return;const {c,base,assets}=assetsResult;p.mask=maskBlob;
     p.prep={...(p.prep||{}),version:VERSION,status:'ready',stage:'Ready',ready:true,quality:'manual',...assets,
-      landmarks:p.prep?.landmarks||[],worldLandmarks:p.prep?.worldLandmarks||[],silhouette:silhouetteStats(base,p.prep?.landmarks||[],c.width,c.height),manualMask:true,warning:'Hand-corrected mask. Body landmarks are unchanged; crop/re-upload if the target person changed.',updatedAt:Date.now()};
+      landmarks:p.prep?.landmarks||[],worldLandmarks:p.prep?.worldLandmarks||[],silhouette:silhouetteStats(base,p.prep?.landmarks||[],c.width,c.height),manualMask:true,persistenceWarning:null,warning:'Hand-corrected mask. Body landmarks are unchanged; crop/re-upload if the target person changed.',updatedAt:Date.now()};
     const cached=await persist(p,revision);if(!owns(p,revision))return;
-    if(!cached)p.prep.warning=[p.prep.warning,'Corrected guide is usable for this session; cache write failed. Save or retry before reloading.'].filter(Boolean).join(' · ');
+    if(!cached){p.prep.persistenceWarning='Corrected guide is usable for this session; cache write failed. Save or retry before reloading.';p.prep.warning=[p.prep.warning,p.prep.persistenceWarning].filter(Boolean).join(' · ');}
     notify(p);await prime(p);
     }catch(error){
       if(!owns(p,revision))return;
