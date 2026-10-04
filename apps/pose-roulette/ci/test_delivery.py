@@ -8,7 +8,7 @@ class DeliveryTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name);self.project=self.root/'project';self.project.mkdir()
-        (self.project/'pubspec.yaml').write_text('version: 0.5.2+2\n')
+        (self.project/'pubspec.yaml').write_text('version: 0.5.8+8\n')
         environment=patch.dict(os.environ, {}, clear=True)
         environment.start();self.addCleanup(environment.stop)
     def package(self):
@@ -42,7 +42,7 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(result['provider'],'bitrise');self.assertEqual(result['runId'],'fixture-run')
         for line in (self.root/'out/SHA256SUMS.txt').read_text().splitlines():
             digest,name=line.split('  ');self.assertNotIn('/',name);self.assertEqual(digest,delivery.hashlib.sha256((self.root/'out'/name).read_bytes()).hexdigest())
-        bundle=self.root/'out/PoseRoulette-0.5.2-android-arm64-debug-delivery.zip'
+        bundle=self.root/'out/PoseRoulette-0.5.8-android-arm64-debug-delivery.zip'
         with zipfile.ZipFile(bundle) as archive:
             self.assertIsNone(archive.testzip())
             self.assertEqual(set(archive.namelist()),{result['artifact'],'pubspec.lock','BUILD-MANIFEST.json','KNOWN-ISSUES.md','SHA256SUMS.txt'})
