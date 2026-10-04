@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
+import 'preparation_job.dart';
 
 const tau = pi * 2;
 double wrapAngle(double x) => (x % tau + tau) % tau;
@@ -57,7 +58,7 @@ class PosePoint {
 
 class PosePreparation {
   PosePreparation({this.ready=false,this.stage='Queued',this.quality='none',this.error,
-    Map<String,PosePoint>? landmarks,Map<String,dynamic>? semantics,int? updatedAt})
+    Map<String,PosePoint>? landmarks,Map<String,dynamic>? semantics,int? updatedAt,this.job})
       : landmarks=landmarks??{},semantics=semantics,updatedAt=updatedAt??DateTime.now().millisecondsSinceEpoch;
   bool ready;
   String stage,quality;
@@ -65,9 +66,10 @@ class PosePreparation {
   Map<String,PosePoint> landmarks;
   Map<String,dynamic>? semantics;
   int updatedAt;
+  PreparationJob? job;
   Map<String,dynamic> json()=>{'ready':ready,'stage':stage,'quality':quality,'error':error,
     'updatedAt':updatedAt,'landmarks':landmarks.map((k,v)=>MapEntry(k,v.json())),
-    if(semantics!=null)'semantics':semantics};
+    if(semantics!=null)'semantics':semantics,if(job!=null)'job':job!.json()};
   factory PosePreparation.fromJson(Object? raw){
     if(raw is! Map)return PosePreparation();
     final j=Map<String,dynamic>.from(raw);
@@ -80,7 +82,7 @@ class PosePreparation {
     return PosePreparation(ready:j['ready']==true,stage:j['stage'] as String? ?? 'Queued',
       quality:j['quality'] as String? ?? 'none',error:j['error'] as String?,
       landmarks:points,semantics:j['semantics'] is Map?Map<String,dynamic>.from(j['semantics']):null,
-      updatedAt:j['updatedAt'] as int?);
+      updatedAt:j['updatedAt'] as int?,job:PreparationJob.fromJson(j['job']));
   }
 }
 
