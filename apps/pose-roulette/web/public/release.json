@@ -1,14 +1,14 @@
 {
   "product": "Pose Roulette",
-  "version": "0.7.1-rc.5",
+  "version": "0.7.1-rc.6",
   "legacy_baseline": "v0.7.0",
-  "release_date": "2026-10-03",
+  "release_date": "2026-10-04",
   "channel": "release-candidate",
-  "web_package_build": 8,
-  "release_kind": "Adaptive mesh validation hardening",
+  "web_package_build": 9,
+  "release_kind": "Uncertainty-aware semantic handles",
   "platforms": {
     "web": "release candidate; deployment evidence recorded separately",
-    "android": "0.5.2 development APK compiled; reliability rebuild pending; phone acceptance pending",
+    "android": "0.5.3 development APK compiled; 0.5.4 reliability build running; phone acceptance pending",
     "ios": "unsigned compile succeeded; signing paused by owner"
   },
   "data_contract": {
@@ -21,7 +21,7 @@
     "pose-roulette-v5.0-vercel.zip": "db4759f3770a59a363cc879f03f87edad6263b93d1c3cfae68527494aa86736b",
     "pose-roulette-v5.0-source.zip": "90262fdf6d379c199e7349b5b3cf03dc39d1717c50f19a6ba5382f24e4ca997f"
   },
-  "native_source_observed": "62e3ac63dda3156e4b82fe9251ca4cf8efb96479",
+  "native_source_observed": "d5984c54c554fa6b938c9ff749bddb142ac8f220",
   "qualification": {
     "physical_devices": "not newly tested",
     "models": "not newly benchmarked",
