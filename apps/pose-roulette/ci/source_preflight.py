@@ -55,7 +55,7 @@ check("parallel perception errors have immediate observers", "observePreparation
 check("late preprocessing requires current ownership", "_owns(pose,revision)" in preprocess)
 check("stale camera evidence expires", "now-lastPoseEvidenceMs>1200" in capture and "now-lastSilhouetteEvidenceMs>1200" in capture)
 check("automatic mask publication never overwrites manual cache path", "mask-auto-${uniqueId()}" in preprocess and "File(generated).copy(stable)" not in preprocess)
-check("manual ownership precedes asynchronous correction write", capture.index("widget.pose.prep.quality='manual';") < capture.index("await widget.deck.setMask(widget.pose,result.png!)"))
+check("manual ownership precedes asynchronous correction publication", capture.index("widget.pose.prep.quality='manual';") < capture.index("Future<void> _publishManual") and "manual-${uniqueId()}" in capture and "checkManual(token,job)" in capture)
 check("manual guides are excluded from fast queue", "pose.prep.quality=='manual' || _fastQueued" in preprocess)
 check("preparation lane regression tests exist", (root/"test/preparation_lane_test.dart").exists())
 check("native lifecycle carries persisted identity and terminal outcome", "PreparationJob.fromJson(j['job'])" in (root/"lib/domain.dart").read_text() and "sourceRevision" in (root/"lib/preparation_job.dart").read_text())
@@ -63,6 +63,9 @@ check("native whole-job timeout invalidates late publication", "await work().tim
 check("native failed preparation stops the indefinite progress indicator", "if(!stopped)const LinearProgressIndicator()" in capture and "Retry guide" in capture)
 check("native tracking only exposes qualified body coaching", "tracking.state==TrackingState.body" in capture and "qualifiedFit" in capture)
 check("native anatomical candidates have independent safety qualification", "qualifyAnchors" in (root/"lib/pose_fit.dart").read_text() and (root/"test/anchor_safety_test.dart").exists())
+check("native landmark projection uses the displayed contain-fit viewport", "viewportWidth:guideViewport.width" in capture and (root/"test/guide_projection_test.dart").exists())
+check("manual preparation has an overall deadline", "_buildMaskAttempt(crop,token,job).timeout(const Duration(seconds:30))" in capture)
+check("native semantics does not infer physical posture from camera roll", "const posture='unknown-posture'" in (root/"lib/pose_semantics.dart").read_text())
 if fail:
     print("\nFAILED:",", ".join(fail))
     sys.exit(1)
