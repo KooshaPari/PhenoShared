@@ -33,14 +33,23 @@ String _friendly(String key)=>key.replaceAllMapped(RegExp(r'([A-Z])'),(m)=>' ${m
 
 Map<String,PosePoint> transformReference(Map<String,PosePoint> source,{
   required double x,required double y,required double scale,required double angle,required bool mirror,
+  double? sourceWidth,double? sourceHeight,double? viewportWidth,double? viewportHeight,
 }) {
   final out=<String,PosePoint>{},cs=cos(angle),sn=sin(angle);
+  final hasGeometry=[sourceWidth,sourceHeight,viewportWidth,viewportHeight].any((v)=>v!=null);
+  if(hasGeometry&&[sourceWidth,sourceHeight,viewportWidth,viewportHeight].any(
+      (v)=>v==null||!v.isFinite||v<=0))return out;
+  if(![x,y,scale,angle].every((v)=>v.isFinite)||scale<=0)return out;
+  final fit=hasGeometry?min(viewportWidth!/sourceWidth!,viewportHeight!/sourceHeight!):1.0;
   for(final e in source.entries){
+    if(![e.value.x,e.value.y,e.value.z,e.value.confidence].every((v)=>v.isFinite))continue;
     var px=e.value.x-.5,py=e.value.y-.5;
+    if(hasGeometry){px*=sourceWidth!*fit;py*=sourceHeight!*fit;}
     if(mirror)px=-px;
     px*=scale;py*=scale;
     final rx=px*cs-py*sn,ry=px*sn+py*cs;
-    out[e.key]=PosePoint(.5+x+rx,.5+y+ry,e.value.z,e.value.confidence);
+    out[e.key]=PosePoint(.5+x+rx/(hasGeometry?viewportWidth!:1),
+      .5+y+ry/(hasGeometry?viewportHeight!:1),e.value.z,e.value.confidence);
   }
   return out;
 }
