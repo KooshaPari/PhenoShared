@@ -6,7 +6,7 @@ Updated: 2026-10-04
 
 Codemagic is the working hosted build provider. Earlier GitHub Actions admission failures occurred before runner steps and are separate from application compilation.
 
-The current Android checkpoint is `0.5.6+6`. Recorded build [6ac217347394575b200aed57](https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6ac217347394575b200aed57) finished against source `452c37db2eecaedefca60f3db8cf8912c21c0648`: 43 L0 checks, 37 L1 hosted Flutter tests and Android compilation passed. Retrieved APK/ZIP CRC and all four enclosed SHA-256 checks passed. See `ci/evidence/reliability-parallel-iteration-20261004.json`.
+The current Android checkpoint is `0.5.7+7`. Recorded build [6ac2aa007394575b200b111b](https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6ac2aa007394575b200b111b) finished against source `0223b0ce88163d712c6656754be0686e1a532e30`: 45 L0 checks, 43 L1 hosted Flutter tests and Android compilation passed in 5m51s. Retrieved APK/ZIP CRC and all four enclosed SHA-256 checks passed. APK SHA-256: `38c4b6538a06078ec6439b4ed4a7931d7f10efacab56fe2bfe44242d6abce739`. See `ci/evidence/reliability-recovery-20261004.json`.
 
 Earlier unsigned iOS compilation succeeded; that does not establish compilation of this checkpoint or an installable IPA. iOS signing is paused at the owner's direction. No signed IPA or successful TestFlight upload is established by current evidence. Difficult-reference model benchmarks, physical-device acceptance, repeated user acceptance and calibrated device timings remain pending.
 
