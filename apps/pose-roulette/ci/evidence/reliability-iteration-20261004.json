@@ -1,1 +1,60 @@
-cat: native/apps/pose-roulette/ci/evidence/reliability-iteration-20261004.json: No such file or directory
+{
+  "schema": 1,
+  "date": "2026-10-04",
+  "workUnits": [
+    "W03.6",
+    "W04.8",
+    "W01.6"
+  ],
+  "scope": "Independent native perception publication, manual mask ownership and bounded queue persistence",
+  "sourceRevision": "d5984c54c554fa6b938c9ff749bddb142ac8f220",
+  "build": {
+    "provider": "Codemagic",
+    "runId": "6ac20b047394575b200aea86",
+    "status": "finished",
+    "durationSeconds": 296,
+    "version": "0.5.4+4",
+    "url": "https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6ac20b047394575b200aea86",
+    "developmentSigning": true
+  },
+  "evidence": {
+    "L0": {
+      "sourcePreflightChecks": 35
+    },
+    "L1": {
+      "hostedFlutterTests": 12,
+      "packagingUnitTests": 5
+    },
+    "compiler": {
+      "androidArm64Apk": true,
+      "analyzerGatePassed": true,
+      "informationalFindings": 36
+    },
+    "artifactIntegrity": {
+      "sha256": "01b07b26b99dbc90f2ffda9b808ae92bc2678fee12e88c8ee2076eee1a73d08b",
+      "bytes": 126346594,
+      "enclosedHashesVerified": 4,
+      "apkAndZipCrcPassed": true
+    },
+    "L3": {
+      "newModelQualityBenchmark": false
+    },
+    "L4": {
+      "deviceInstalled": false,
+      "deviceAccepted": false
+    }
+  },
+  "changes": [
+    "Mask and joints publish independently before aggregate await.",
+    "Manual corrections claim ownership before cache writes; automatic output uses unique paths.",
+    "Manual guides skip fast queue; decode checks and preparation cache waits have bounded waits.",
+    "All source preflight checks now affect failing exit status."
+  ],
+  "limitations": [
+    "Partial W03.6 hardening; native first-class job lifecycle schema remains open.",
+    "Timeouts do not cancel underlying ML or filesystem operation.",
+    "Model benchmarks and physical-device evidence remain pending.",
+    "Retired automatic mask files can remain; no aggressive cache purge added.",
+    "iOS signing paused by owner."
+  ]
+}
