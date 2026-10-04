@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.6 · early-access web app**
+**Current release: v0.7.1-rc.7 · early-access web app**
 
-Occluded joints stay uncertain. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Corrected cutouts recover; mirrored joints align honestly. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,28 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.7] — 2026-10-04 — Corrected cutouts recover; mirrored joints align honestly
+
+**Availability:** Web release candidate; deployment evidence recorded separately.
+
+Manual mask preparation terminates with honest recovery; mirrored BODY fitting uses visible anatomical correspondence.
+
+### Fixed
+
+- Failed cached guide decoding can retry instead of reusing a rejected promise.
+- Manual mask preparation has a bounded lifecycle, rejects superseded work and retains usable assets on replacement failure.
+- Invalid joint confidence cannot produce a valid BODY transform.
+- Mirrored registration qualifies the paired joint rather than the wrong same-index joint.
+
+### Improved
+
+- Recap cancellation interrupts stalled preparation and releases the export for retry.
+- Failed, cancelled or timed-out recap image decoding can retry the same photo.
+
+### Still open / qualification
+
+- Numerical and mocked tests do not qualify difficult-image model accuracy or physical-phone acceptance.
 
 ## [v0.7.1-rc.6] — 2026-10-04 — Occluded joints stay uncertain
 
