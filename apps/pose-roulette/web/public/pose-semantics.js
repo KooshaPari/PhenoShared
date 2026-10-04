@@ -3,7 +3,7 @@
  * Missing joints stay unknown. Optional SLM interpretations remain advisory.
  */
 (()=>{'use strict';
- const V=p=>!!p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Math.min(p.visibility??0,p.presence??0)>=.55;
+ const V=p=>!!p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&[p.visibility,p.presence].every(c=>Number.isFinite(c)&&c>=.55&&c<=1);
  const mid=(a,b)=>V(a)&&V(b)?{x:(a.x+b.x)/2,y:(a.y+b.y)/2}:null;
  const d=(a,b)=>a&&b?Math.hypot(a.x-b.x,a.y-b.y):NaN;
  const safe=v=>Number.isFinite(v)?v:null;
@@ -28,9 +28,9 @@
   const critical=[11,12,23,24].filter(i=>V(p[i])).map(i=>({11:'leftShoulder',12:'rightShoulder',23:'leftHip',24:'rightHip'})[i]);
   if(elbowsWide)critical.push('leftElbow','rightElbow');
   if(wristsVisible&&armSpan>1.2)critical.push('leftWrist','rightWrist');
-  if(legs!=='unknown')critical.push('leftKnee','rightKnee','leftAnkle','rightAnkle');
+  if(legs!=='unknown')for(const [i,name] of [[25,'leftKnee'],[26,'rightKnee'],[27,'leftAnkle'],[28,'rightAnkle']]){if(V(p[i]))critical.push(name);}
   const observed={screenOrientation:axis?safe(Math.atan2(axis.x,-axis.y)*180/Math.PI):null,elbows:elbowsWide===null?'unknown':elbowsWide?'open':'not-open',wrists:wristsVisible?'visible':'occluded-or-low-confidence'};
-  const unknown=['physical-support','physical-posture'];if(!wristsVisible)unknown.push('wrist-placement');if(legs==='unknown')unknown.push('leg-configuration');
+  const unknown=['physical-support','physical-posture'];if(!wristsVisible)unknown.push('wrist-placement');if(legs==='unknown')unknown.push('leg-configuration');if(!V(lk))unknown.push('left-knee-geometry');if(!V(rk))unknown.push('right-knee-geometry');
   const confidence=Object.fromEntries([11,12,13,14,15,16,23,24,25,26,27,28].map(i=>[i,V(p[i])?Math.min(p[i].visibility??0,p[i].presence??0):0]));
   return {observed,inferred:{armConfiguration:arms,legConfiguration:legs},unknown,confidence,definingFeatures:critical,flexibleFeatures:[],family:`unknown|${arms}|${legs}`,posture:'unknown',arms,legs,critical,
    metrics:{imageTorsoAngle:axis?safe(Math.atan2(axis.x,-axis.y)*180/Math.PI):null,armSpan,stance,leftElbow:angle(ls,le,lw),rightElbow:angle(rs,re,rw),leftKnee:angle(lh,lk,la),rightKnee:angle(rh,rk,ra)},
