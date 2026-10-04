@@ -58,8 +58,12 @@ check("automatic mask publication never overwrites manual cache path", "mask-aut
 check("manual ownership precedes asynchronous correction write", capture.index("widget.pose.prep.quality='manual';") < capture.index("await widget.deck.setMask(widget.pose,result.png!)"))
 check("manual guides are excluded from fast queue", "pose.prep.quality=='manual' || _fastQueued" in preprocess)
 check("preparation lane regression tests exist", (root/"test/preparation_lane_test.dart").exists())
+check("native lifecycle carries persisted identity and terminal outcome", "PreparationJob.fromJson(j['job'])" in (root/"lib/domain.dart").read_text() and "sourceRevision" in (root/"lib/preparation_job.dart").read_text())
+check("native whole-job timeout invalidates late publication", "await work().timeout(budget)" in preprocess and "_revisions[pose.id]=revision+1" in preprocess)
+check("native failed preparation stops the indefinite progress indicator", "if(!stopped)const LinearProgressIndicator()" in capture and "Retry guide" in capture)
+check("native tracking only exposes qualified body coaching", "tracking.state==TrackingState.body" in capture and "qualifiedFit" in capture)
+check("native anatomical candidates have independent safety qualification", "qualifyAnchors" in (root/"lib/pose_fit.dart").read_text() and (root/"test/anchor_safety_test.dart").exists())
 if fail:
     print("\nFAILED:",", ".join(fail))
     sys.exit(1)
 print("\nNative static source preflight passed.")
-
