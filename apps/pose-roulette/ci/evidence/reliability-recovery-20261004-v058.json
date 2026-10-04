@@ -7,11 +7,23 @@
   "machine": "Mac mini M2",
   "durationSeconds": 425,
   "evidenceLevels": {
-    "L0": {"sourcePreflightChecksPassed": 48},
-    "L1": {"hostedFlutterTestsPassed": 48, "deliveryPackagingTestsPassed": 5},
-    "L3": {"difficultReferenceModelInference": false},
-    "L4": {"targetPhoneInstalled": false, "targetPhoneAccepted": false},
-    "L5": {"repeatedUserAcceptance": false}
+    "L0": {
+      "sourcePreflightChecksPassed": 48
+    },
+    "L1": {
+      "hostedFlutterTestsPassed": 48,
+      "deliveryPackagingTestsPassed": 5
+    },
+    "L3": {
+      "difficultReferenceModelInference": false
+    },
+    "L4": {
+      "targetPhoneInstalled": false,
+      "targetPhoneAccepted": false
+    },
+    "L5": {
+      "repeatedUserAcceptance": false
+    }
   },
   "artifact": {
     "platform": "Android",
@@ -39,5 +51,20 @@
     "No new difficult-reference model benchmark was performed",
     "Native manual terminal metadata durability remains partially open",
     "Native active guide renderer remains rigid; TPS is not claimed as rendered or device-qualified"
-  ]
+  ],
+  "iosUnsignedCompile": {
+    "runId": "6ac2b1767394575b200b1351",
+    "sourceRevision": "44c5ba10715cc52b27531452050f26026c563fab",
+    "durationSeconds": 222,
+    "provider": "Codemagic",
+    "machine": "Mac mini M2",
+    "xcodeCompileSeconds": 70.5,
+    "artifactFilename": "PoseRoulette-0.5.8-ios-UNSIGNED-NOT-INSTALLABLE.app.zip",
+    "artifactSha256": "8a67a549b81b688fc8f9b5d8319839ab9b1e74c664d80dcad3c45f02142f85c9",
+    "signing": "unsigned",
+    "installableFormat": false,
+    "deviceInstalled": false,
+    "deviceAccepted": false,
+    "testFlightUploaded": false
+  }
 }

@@ -70,3 +70,8 @@ Next: physical Safari/Chrome validation, then actual native compile once a runne
 - Persist the selected manual or refined mask filename in deck metadata so a restart restores the actual guide asset instead of assuming the legacy fixed filename.
 - Resolve only pose-owned PNG filenames within deck storage; missing paths and symlinks outside that directory are rejected. Legacy `masked: true` records without a path retain fixed-name compatibility.
 - Added five real filesystem save/reload regressions, including queued writes and symlink containment. Hosted Dart execution and Android compilation are pending; device acceptance remains open.
+
+
+## 2026-10-04 · v0.5.8+9 manual-mask terminal durability
+
+A manual mask is a candidate until its first deck snapshot completes. Timeout, cancellation, or failed persistence now restores the previous path synchronously before writing bounded terminal metadata. Serialized deck writes place that compensating terminal snapshot after an already-queued candidate save. Late attempts cannot roll back a newer job or a confirmed guide. Added four filesystem/state regressions. Candidate anatomical adaptation also rejects >30° local limb-direction changes and falls back to rigid alignment. Hosted Flutter execution is required; local Flutter/Dart is unavailable. No model or device acceptance is claimed.

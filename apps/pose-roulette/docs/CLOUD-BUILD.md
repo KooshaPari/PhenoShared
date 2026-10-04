@@ -8,7 +8,11 @@ Codemagic is the working hosted build provider. Earlier GitHub Actions admission
 
 The current Android checkpoint is `0.5.8+8`. Recorded build [6ac2ad6c7394575b200b1213](https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6ac2ad6c7394575b200b1213) finished against source `76d5e9f8f13b0e4a1b6c290ce71bdbef98731038`: 48 L0 checks, 48 hosted Flutter tests and Android compilation passed in 7m5s. Retrieved APK/ZIP CRC and all four enclosed SHA-256 checks passed. APK SHA-256: `984169e10d2746b96ecfdd1d8c88c9930a775fe347fa2265776504e5be1494e0`. The new mask-path round-trip tests ran in this hosted suite. See `ci/evidence/reliability-recovery-20261004-v058.json`.
 
-Earlier unsigned iOS compilation succeeded; that does not establish compilation of this checkpoint or an installable IPA. iOS signing is paused at the owner's direction. No signed IPA or successful TestFlight upload is established by current evidence. Difficult-reference model benchmarks, physical-device acceptance, repeated user acceptance and calibrated device timings remain pending.
+The current iOS unsigned compile also succeeded on source `44c5ba10715cc52b27531452050f26026c563fab` in [Codemagic run 6ac2b1767394575b200b1351](https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6ac2b1767394575b200b1351). Xcode reported a 70.5-second compile and produced a 64.2 MB `Runner.app`, packaged as `PoseRoulette-0.5.8-ios-UNSIGNED-NOT-INSTALLABLE.app.zip` (SHA-256 `8a67a549b81b688fc8f9b5d8319839ab9b1e74c664d80dcad3c45f02142f85c9`). Code signing was disabled; the output is not an installable IPA. Signing remains paused at the owner's direction. No signed IPA or TestFlight upload is established. Difficult-reference model benchmarks, physical-device acceptance, repeated user acceptance and calibrated device timings remain pending.
+
+
+
+The next reliability candidate is `0.5.8+9`. It adds a terminal persistence snapshot after synchronous rollback of unconfirmed mask candidates and rejects large local limb-direction changes before adaptive guide selection. Hosted tests and compilation are pending for the corrected `apps/pose-roulette` source path; do not use an artifact from a differently rooted checkout as evidence for this candidate. The v0.5.8+8 APK remains the current delivered Android checkpoint until that run succeeds.
 
 ## Four configured workflows
 

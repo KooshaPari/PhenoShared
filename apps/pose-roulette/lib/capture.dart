@@ -15,6 +15,7 @@ import 'pose_fit.dart';
 import 'silhouette_fit.dart';
 import 'tracking.dart';
 import 'preparation_job.dart';
+import 'manual_mask_commit.dart';
 
 class CapturePage extends StatefulWidget{
   const CapturePage({super.key,required this.deck,required this.pose,required this.draw,required this.initialMirror});
@@ -31,6 +32,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   bool poseInFlight=false,silhouetteInFlight=false;int lastPoseMs=0,lastSilhouetteMs=0;
   int lastPoseEvidenceMs=0,lastSilhouetteEvidenceMs=0;
   final tracking=EvidenceTracker();
+  ManualMaskCommit? manualCommit;
   Size guideViewport=Size.zero;
   FitResult? fit;SilhouetteStats? referenceSilhouette;SilhouetteMatch? silhouetteMatch;
   Map<String,PosePoint> livePoints={};
@@ -97,7 +99,9 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   @override void dispose(){
     final manual=widget.pose.prep.job;
     if(manual!=null&&manual.active&&manual.jobId.startsWith('manual-')){
+      manualCommit?.rollback();
       manual.finish('cancelled',DateTime.now().millisecondsSinceEpoch);
+      persistManualTerminal(manual);
     }
     generation++;maskGeneration++;WidgetsBinding.instance.removeObserver(this);widget.deck.removeListener(syncPreparedAssets);subscription?.cancel();guideTicker?.cancel();
     Native.cameraActive(false);controller?.dispose();livePose.close();liveSegment.close();source?.dispose();mask?.dispose();super.dispose();
@@ -236,7 +240,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       await _buildMaskAttempt(crop,token,job).timeout(const Duration(seconds:30));
     }catch(e){
       if(mounted&&token==maskGeneration){
-        maskGeneration++;job.finish(mask==null?'failed':'ready-with-warning',DateTime.now().millisecondsSinceEpoch);
+        maskGeneration++;manualCommit?.rollback();job.finish(mask==null?'failed':'ready-with-warning',DateTime.now().millisecondsSinceEpoch);
+        persistManualTerminal(job);
         setState(()=>message=e is TimeoutException?'Taking longer than usual. Retry or continue without guide.':'AI mask failed: $e. Previous guide retained; Edit remains available.');
       }
     }finally{if(mounted&&(token==maskGeneration||job.terminalState!=null))setState(()=>maskBusy=false);}
@@ -248,7 +253,17 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     final job=PreparationJob(jobId:'manual-${uniqueId()}',generation:token,
       sourceRevision:widget.pose.path,startedAt:now,deadline:now+30000,
       attempt:(widget.pose.prep.job?.attempt??0)+1,stage:'manual-segmentation');
-    widget.pose.prep.job=job;return job;
+    manualCommit=null;widget.pose.prep.job=job;return job;
+  }
+  void persistManualTerminal(PreparationJob job){
+    if(!identical(widget.pose.prep.job,job)||job.active||!widget.deck.poses.contains(widget.pose))return;
+    // save() takes its snapshot synchronously and serializes writes. Any pending
+    // candidate snapshot is followed by this restored-path terminal snapshot.
+    unawaited(widget.deck.save().timeout(const Duration(seconds:5)).catchError((Object error){
+      if(mounted&&identical(widget.pose.prep.job,job)){
+        setState(()=>message='Guide processing ended; recovery metadata was not confirmed saved. $error');
+      }
+    }));
   }
   void checkManual(int token,PreparationJob job){
     if(!mounted||token!=maskGeneration||!widget.deck.poses.contains(widget.pose)||
@@ -299,24 +314,20 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     final rgba=await image.toByteData(format:ui.ImageByteFormat.rawRgba);
     checkManual(token,job);
     final stats=rgba==null?null:SilhouetteStats.fromRgba(rgba.buffer.asUint8List(),image.width,image.height,stride:2);
-    final previousPath=widget.pose.maskPath;
-    final previousReady=widget.pose.prep.ready,previousStage=widget.pose.prep.stage;
     final file=File('${widget.deck.root}/${widget.pose.id}-manual-${uniqueId()}.png');
     await file.writeAsBytes(bytes,flush:true);
     checkManual(token,job);
-    widget.pose.prep.quality='manual';widget.pose.maskPath=file.path;
-    widget.pose.prep.stage='Ready';widget.pose.prep.ready=true;
+    widget.pose.prep.quality='manual';
+    final commit=ManualMaskCommit(widget.pose,job,file.path);manualCommit=commit;commit.stage();
     try{
       await widget.deck.save();checkManual(token,job);
     }catch(_){
-      if(widget.pose.maskPath==file.path){
-        widget.pose.maskPath=previousPath;
-        if(widget.pose.prep.job==job){widget.pose.prep.ready=previousReady;widget.pose.prep.stage=previousStage;}
-      }
+      if(commit.rollback())persistManualTerminal(job);
       rethrow;
     }
-    widget.pose.prep.stage='Ready';widget.pose.prep.ready=true;
+    commit.confirm();
     job.finish('ready',DateTime.now().millisecondsSinceEpoch,revision:token);
+    persistManualTerminal(job);
     final old=mask;setState((){mask=image;referenceSilhouette=stats;loadedMaskPath=file.path;mode='outline';tracking.reset();fit=null;livePoints={};silhouetteMatch=null;});old?.dispose();
   }
   Future<void> edit()async{
@@ -339,7 +350,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         await attempt().timeout(const Duration(seconds:30));
         if(mounted&&token==maskGeneration)setState(()=>message='Your corrected mask is saved with the reference.');
       }catch(e){
-        if(mounted&&token==maskGeneration){maskGeneration++;job.finish(mask==null?'failed':'ready-with-warning',DateTime.now().millisecondsSinceEpoch);
+        if(mounted&&token==maskGeneration){maskGeneration++;manualCommit?.rollback();job.finish(mask==null?'failed':'ready-with-warning',DateTime.now().millisecondsSinceEpoch);
+          persistManualTerminal(job);
           setState(()=>message='Correction was not confirmed saved. Previous guide retained. Retry Edit. $e');}
       }finally{if(mounted&&(token==maskGeneration||job.terminalState!=null))setState(()=>maskBusy=false);}
     }
