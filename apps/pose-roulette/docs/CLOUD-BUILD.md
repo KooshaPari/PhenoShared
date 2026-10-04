@@ -6,7 +6,7 @@ Updated: 2026-10-04
 
 Codemagic is the working hosted build provider. Earlier GitHub Actions admission failures occurred before runner steps and are separate from application compilation.
 
-The current Android checkpoint is `0.5.7+7`. Recorded build [6ac2aa007394575b200b111b](https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6ac2aa007394575b200b111b) finished against source `0223b0ce88163d712c6656754be0686e1a532e30`: 45 L0 checks, 43 L1 hosted Flutter tests and Android compilation passed in 5m51s. Retrieved APK/ZIP CRC and all four enclosed SHA-256 checks passed. APK SHA-256: `38c4b6538a06078ec6439b4ed4a7931d7f10efacab56fe2bfe44242d6abce739`. See `ci/evidence/reliability-recovery-20261004.json`.
+The current Android checkpoint is `0.5.8+8`. Recorded build [6ac2ad6c7394575b200b1213](https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6ac2ad6c7394575b200b1213) finished against source `76d5e9f8f13b0e4a1b6c290ce71bdbef98731038`: 48 L0 checks, 48 hosted Flutter tests and Android compilation passed in 7m5s. Retrieved APK/ZIP CRC and all four enclosed SHA-256 checks passed. APK SHA-256: `984169e10d2746b96ecfdd1d8c88c9930a775fe347fa2265776504e5be1494e0`. The new mask-path round-trip tests ran in this hosted suite. See `ci/evidence/reliability-recovery-20261004-v058.json`.
 
 Earlier unsigned iOS compilation succeeded; that does not establish compilation of this checkpoint or an installable IPA. iOS signing is paused at the owner's direction. No signed IPA or successful TestFlight upload is established by current evidence. Difficult-reference model benchmarks, physical-device acceptance, repeated user acceptance and calibrated device timings remain pending.
 
