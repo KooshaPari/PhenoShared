@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.5",
+  "current_version": "0.7.1-rc.6",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,34 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-6",
+      "label": "v0.7.1-rc.6",
+      "semver": "0.7.1-rc.6",
+      "title": "Occluded joints stay uncertain",
+      "date": "2026-10-04",
+      "availability": "Web release candidate; deployment evidence recorded separately",
+      "summary": "Stance can remain useful with hidden knees, while unmeasured knees and invalid joint confidence cannot become defining coaching handles.",
+      "changes": {
+        "Fixed": [
+          "Missing knees are excluded from defining pose features even when visible ankles establish stance.",
+          "Nonfinite or out-of-range joint confidence is rejected by the semantic layer."
+        ],
+        "Improved": [
+          "Unknown knee geometry is explicit; open elbows remain useful when wrists are occluded."
+        ]
+      },
+      "limits": [
+        "Geometry fixtures are L1 evidence; difficult-reference model and physical-device calibration remain pending."
+      ],
+      "engineering": [
+        "Semantic visibility requires finite confidence within the accepted range.",
+        "Added missing-knee, invalid-confidence and occluded-wrist regressions."
+      ],
+      "evidence": [
+        "tests-v4/semantics.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-5",
       "label": "v0.7.1-rc.5",
