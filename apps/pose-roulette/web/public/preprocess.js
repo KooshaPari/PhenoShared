@@ -333,16 +333,33 @@
     if(!p?.prep?.ready)return null;
     const existing=decoded.get(p.id);if(existing&&existing.stamp===p.prep.updatedAt)return existing.value;
     const prep=p.prep;
-    const value=within(Promise.all([...['source','mask','cutout','outline','edges'].map(k=>source(prep[k])),source(p.mask||prep.mask)]).then(([source,mask,cutout,outline,edges,baseMask])=>({source,mask,baseMask,cutout,outline,edges,landmarks:prep.landmarks||[],record:prep})),10000,'Saved guide could not be decoded. Retry guide.');
+    const value=within(Promise.all([...['source','mask','cutout','outline','edges'].map(k=>source(prep[k])),source(p.mask||prep.mask)]).then(([source,mask,cutout,outline,edges,baseMask])=>({source,mask,baseMask,cutout,outline,edges,landmarks:prep.landmarks||[],record:prep})),10000,'Saved guide could not be decoded. Retry guide.').catch(error=>{
+      // Failed decodes are not reusable assets. Do not permanently memoize a
+      // rejected promise; also do not evict a newer generation's successful cache.
+      if(decoded.get(p.id)?.value===value)decoded.delete(p.id);
+      throw error;
+    });
     decoded.set(p.id,{stamp:prep.updatedAt,value});while(decoded.size>3)decoded.delete(decoded.keys().next().value);return value;
   }
   async function repair(p,maskBlob){
     if(!p)return;jobs.finish(jobs.current.get(p.id),'superseded');
-    versions.set(p.id,(versions.get(p.id)||0)+1);decoded.delete(p.id);const revision=versions.get(p.id);p.mask=maskBlob;
-    const c=await source(p.blob),base=await source(maskBlob),assets=await derived(p,c,base);if(versions.get(p.id)!==revision)return;
+    versions.set(p.id,(versions.get(p.id)||0)+1);decoded.delete(p.id);const revision=versions.get(p.id);
+    for(const queue of [fastQueue,qualityQueue]){let i;while((i=queue.indexOf(p.id))>=0)queue.splice(i,1);}
+    if(currentFast?.id===p.id){PoseReferenceEngine.destroy('Manual mask superseded automatic preparation');PoseMasks.cancel();}
+    else if(currentQuality?.id===p.id)PoseMasks.cancel();
+    const job=jobs.start(p.id,{generation:revision,sourceRevision:sources.get(p.id)?.revision??1,stage:'manual-mask-validation',budgetMs:30000,attempt:1});
+    try{
+    const assetsResult=await within((async()=>{const c=await source(p.blob),base=await source(maskBlob);return {c,base,assets:await derived(p,c,base)};})(),15000,'Corrected guide preparation timed out. Retry the edit.');
+    if(!owns(p,revision))return;const {c,base,assets}=assetsResult;p.mask=maskBlob;
     p.prep={...(p.prep||{}),version:VERSION,status:'ready',stage:'Ready',ready:true,quality:'manual',...assets,
       landmarks:p.prep?.landmarks||[],worldLandmarks:p.prep?.worldLandmarks||[],silhouette:silhouetteStats(base,p.prep?.landmarks||[],c.width,c.height),manualMask:true,warning:'Hand-corrected mask. Body landmarks are unchanged; crop/re-upload if the target person changed.',updatedAt:Date.now()};
     await persist(p,revision);if(!owns(p,revision))return;notify(p);await prime(p);
+    }catch(error){
+      if(!owns(p,revision))return;
+      // Preserve the previous usable guide when only the replacement failed.
+      p.prep={...(p.prep||{}),status:p.prep?.ready?'ready-fast':'error',stage:p.prep?.ready?'Usable now':'Could not prepare corrected guide',warning:error.message,note:'Retry the edit or reload its cached guide. Existing usable assets remain available.',updatedAt:Date.now()};notify(p);
+      throw error;
+    }finally{jobs.finish(job,p.prep?.ready?(p.prep?.warning?'ready-with-warning':'ready'):'failed',p.prep?.ready?revision:null);}
   }
   function mount(){
     const el=document.createElement('section');el.id='prepPanel';el.className='prep-panel';el.hidden=true;
@@ -369,7 +386,7 @@
   window.addEventListener('pagehide',()=>clearInterval(ticker));
   window.addEventListener('pose-deck-add',e=>{for(const p of e.detail)enqueue(p);});
   window.addEventListener('pose-selected',e=>{const p=window.PoseDeck.photos().find(p=>p.id===e.detail.id);if(!p)return;prioritize(p.id);if(p.prep?.ready)prime(p).catch(()=>{});});
-  window.addEventListener('pose-mask-updated',e=>{const p=window.PoseDeck.photos().find(p=>p.id===e.detail.id);repair(p,e.detail.blob).catch(err=>{if(p){record(p,'error','Could not cache corrected guide',err.message);}});});
+  window.addEventListener('pose-mask-updated',e=>{const p=window.PoseDeck.photos().find(p=>p.id===e.detail.id);repair(p,e.detail.blob).catch(()=>{});});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!stopped){pumpFast();pumpQuality();}renderStatus();});
   window.PoseDeck.hydrated().then(()=>{
     for(const p of window.PoseDeck.photos()){
