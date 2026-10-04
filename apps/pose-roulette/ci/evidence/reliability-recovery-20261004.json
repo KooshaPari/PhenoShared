@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2026-10-04",
+  "product": "Pose Roulette native",
+  "version": "0.5.7+7",
+  "sourceRevision": "0223b0ce88163d712c6656754be0686e1a532e30",
+  "ci": {
+    "provider": "Codemagic",
+    "buildId": "6ac2aa007394575b200b111b",
+    "url": "https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6ac2aa007394575b200b111b",
+    "status": "finished",
+    "durationSeconds": 351,
+    "staticPreflight": {"level": "L0", "passed": 45},
+    "flutterTests": {"level": "L1", "passed": 43, "environment": "actual hosted Flutter test runner"},
+    "androidCompile": "passed; arm64 debug APK compiled",
+    "artifactIntegrity": "retrieved delivery ZIP and APK CRC pass; four enclosed SHA-256 entries pass",
+    "apkSha256": "38c4b6538a06078ec6439b4ed4a7931d7f10efacab56fe2bfe44242d6abce739"
+  },
+  "changes": [
+    "After negative pose evidence, BODY coaching requires three new ordered positive frames before recovery.",
+    "After negative mask evidence, SHAPE requires three new mask frames; independent qualified masks remain useful while pose recovers.",
+    "Candidate anchor safety rejects local limb-direction changes greater than 30 degrees even when displacement and bone-length limits pass."
+  ],
+  "limits": {
+    "nativeGuideRendererRigid": true,
+    "renderedNativeTpsMeshAcceptance": false,
+    "targetPhoneInstalled": false,
+    "difficultReferenceL3ModelBenchmark": false,
+    "physicalPhoneL4": false,
+    "repeatedAcceptanceL5": false,
+    "developmentSigning": "debug signing; not store distribution",
+    "iosSigning": "paused by owner",
+    "timeoutsCancelUnderlyingMlOrIo": false,
+    "manualPreparationJobDurability": "partial"
+  },
+  "spending": "free Codemagic M2 allowance; permanent zero spend"
+}
