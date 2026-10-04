@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.11 · early-access web app**
+**Current release: v0.7.1-rc.12 · early-access web app**
 
-Delayed detector misses cannot erase a newer shape lock. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Uncertain joints leave useful silhouettes usable. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,25 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.12] — 2026-10-04 — Uncertain joints leave useful silhouettes usable
+
+**Availability:** Web release candidate; deployment evidence recorded separately.
+
+Missing, invalid or off-image landmark confidence no longer changes mask quality scoring or protects stray mask islands.
+
+### Fixed
+
+- Mask scoring does not treat missing confidence as a confident joint.
+- Invalid confidence or off-image landmarks cannot contribute anatomical support or protect noise.
+
+### Improved
+
+- A usable silhouette retains its mask-only quality score when skeleton evidence is unreliable.
+
+### Still open / qualification
+
+- Synthetic numerical regressions only; actual segmentation models, difficult-image quality and physical-phone acceptance remain unqualified.
 
 ## [v0.7.1-rc.11] — 2026-10-04 — Delayed detector misses cannot erase a newer shape lock
 

@@ -29,4 +29,11 @@ test('mask-only human-shape score accepts connected plausible silhouette without
 test('landmark evidence is sampled safely and improves torso-supported mask score',()=>{const {w,h,a}=personRaster(),good=[];for(const i of [11,12,23,24])good[i]={x:.5,y:.5,visibility:.95,presence:.95};const supported=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,good);assert(supported.hasJointEvidence);assert(supported.coreSupport>.99);const bad=[];for(const i of [11,12,23,24])bad[i]={x:.05,y:.05,visibility:.95,presence:.95};assert(maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,bad).score<supported.score);});
 test('mask scorer penalizes disconnected foreground islands',()=>{const {w,h,a,rect}=personRaster(),clean=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,[]);rect(1,160,22,181);const fragmented=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,[]);assert(fragmented.components.islandCount>=1);assert(fragmented.components.connectivity<clean.components.connectivity);assert(fragmented.score<clean.score);});
 test('mask scorer rejects frame-filling scenic blob without landmarks',()=>{const w=100,h=160,a=new Uint8Array(w*h);a.fill(255);const r=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,[]);assert(!r.hasJointEvidence);assert(r.score<.30,JSON.stringify(r));});
+test('unmeasured or invalid landmarks cannot penalize a usable mask-only silhouette',()=>{
+  const {w,h,a}=personRaster(),baseline=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,[]);
+  for(const point of [{x:.05,y:.05},{x:.05,y:.05,visibility:Infinity,presence:.9},{x:.05,y:.05,visibility:1.1,presence:.9},{x:.05,y:.05,visibility:.9,presence:NaN},{x:-.2,y:.5,visibility:.9,presence:.9},{x:.5,y:1.2,visibility:.9,presence:.9}]){
+    const points=[];for(const i of [11,12,23,24])points[i]=point;
+    const result=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,points);assert.equal(result.hasJointEvidence,false);assert.equal(result.score,baseline.score);assert.equal(result.components.connectivity,baseline.components.connectivity);
+  }
+});
 fs.writeFileSync('evidence-reliability/core.json',JSON.stringify({level:'L1',passed:tests.length,tests},null,2));

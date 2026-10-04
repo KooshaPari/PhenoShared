@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-04",
+  "release": "0.7.1-rc.12",
+  "core": {"level": "L1", "passed": 28, "command": "node tests-reliability/core.test.cjs", "environment": "Actual numerical routines and mask scorer with synthetic rasters", "newRegression": "Six missing, nonfinite, out-of-range or off-image landmark variants retain mask-only quality score and connectivity without joint evidence"},
+  "fullSuite": {"command": "node --test tests-reliability/*.test.cjs", "filesPassed": 11, "levels": ["L0", "L1", "L2"], "note": "File count is not product acceptance case count."},
+  "releaseIdentityChecksPassed": 26,
+  "publicAssetChecksumsVerified": 38,
+  "deploymentVerified": false,
+  "actualModelInferenceNewlyVerified": false,
+  "physicalTargetPhoneNewlyVerified": false
+}

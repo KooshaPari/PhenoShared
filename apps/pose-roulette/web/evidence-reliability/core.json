@@ -1,6 +1,6 @@
 {
   "level": "L1",
-  "passed": 27,
+  "passed": 28,
   "tests": [
     "superseded job cannot transition or overwrite terminal result",
     "actual elapsed stage duration and deadline, no percentage",
@@ -28,6 +28,7 @@
     "mask-only human-shape score accepts connected plausible silhouette without landmarks",
     "landmark evidence is sampled safely and improves torso-supported mask score",
     "mask scorer penalizes disconnected foreground islands",
-    "mask scorer rejects frame-filling scenic blob without landmarks"
+    "mask scorer rejects frame-filling scenic blob without landmarks",
+    "unmeasured or invalid landmarks cannot penalize a usable mask-only silhouette"
   ]
 }

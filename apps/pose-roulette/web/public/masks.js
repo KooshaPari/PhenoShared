@@ -4,7 +4,7 @@
   const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
   const BODY=[11,12,13,14,15,16,23,24,25,26,27,28],CORE=[11,12,23,24];
   let worker=null,job=0,pending=null;
-  const visible=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Math.min(p.visibility??1,p.presence??1)>=.35;
+  const visible=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1&&Number.isFinite(p.visibility)&&Number.isFinite(p.presence)&&p.visibility>=.35&&p.visibility<=1&&p.presence>=.35&&p.presence<=1;
   function precondition(source,roi,w,h,variant='normal'){
     const input=canvas(w,h),ctx=input.getContext('2d',{willReadFrequently:true});
     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';

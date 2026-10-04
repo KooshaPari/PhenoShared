@@ -8,6 +8,18 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.12 — 2026-10-04
+
+Web release candidate; deployment evidence recorded separately.
+
+- Shared masks.js landmark predicate now requires finite normalized in-image coordinates and finite visibility/presence in [0.35,1]. Six malformed/unmeasured evidence variants preserve exact mask-only score and connectivity. Twenty-eight L1 core cases and all eleven reliability files pass.
+
+### Evidence / provenance
+
+- `tests-reliability/core.test.cjs`
+- `evidence-reliability/core.json`
+- `evidence-reliability/mask-evidence-release-20261004.json`
+
 ## v0.7.1-rc.11 — 2026-10-04
 
 Web release candidate; deployment evidence recorded separately.
