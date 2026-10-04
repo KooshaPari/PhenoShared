@@ -12,9 +12,15 @@
       const c=canvas(Math.max(1,Math.round(im.width*k)),Math.max(1,Math.round(im.height*k)));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c;
     }finally{URL.revokeObjectURL(url);}
   }
-  function preparePhoto(blob){if(!prepared.has(blob))prepared.set(blob,decode(blob));return prepared.get(blob);}
+  function preparePhoto(blob){
+    if(!prepared.has(blob)){
+      const promise=decode(blob).catch(error=>{if(prepared.get(blob)===promise)prepared.delete(blob);throw error;});
+      prepared.set(blob,promise);
+    }
+    return prepared.get(blob);
+  }
   function match(id){return latest?.winnerId===id?latest:null;}
-  function cancel(){if(active)active.cancelled=true;}
+  function cancel(){active?.cancel();}
   function supported(){return typeof MediaRecorder!=='undefined'&&typeof HTMLCanvasElement.prototype.captureStream==='function';}
   function sound(context,destination,start,duration,style){
     const gain=context.createGain();gain.gain.value=style==='editorial'?.12:.22;gain.connect(destination);
@@ -40,16 +46,21 @@
     if(!supported())throw new Error('This browser cannot export a canvas video. Your original photo is unaffected.');
     if(!spin)throw new Error('Spin a pose first. A different or invented spin will not be substituted.');
     if(active)throw new Error('A recap is already being rendered.');
-    const token={cancelled:false};active=token;
-    let stream,recorder,frame,wake,ended,renderer,audio,audioDestination,watchdog,drainTimer,encodingError=null;
-    const hidden=()=>{if(document.hidden)token.cancelled=true;};document.addEventListener('visibilitychange',hidden);
+    let rejectCancellation;
+    const cancellation=new Promise((_,reject)=>{rejectCancellation=reject;});cancellation.catch(()=>{});
+    const token={cancelled:false,cancel(){this.cancelled=true;rejectCancellation(new Error('Recap cancelled. Your original photo is still available.'));}};active=token;
+    async function bounded(promise,ms,message){let timer;try{return await Promise.race([promise,cancellation,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);})]);}finally{clearTimeout(timer);}}
+    let stream,recorder,frame,wake,ended,renderer,audio,audioDestination,watchdog,drainTimer,preparedPhoto,imagesReady=false,encodingError=null;
+    const hidden=()=>{if(document.hidden)token.cancel();};document.addEventListener('visibilitychange',hidden);
     try{
       // Create/resume under the original button gesture, before asynchronous image work.
-      if(options.sound){try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio){audio=new Audio();audioDestination=audio.createMediaStreamDestination();await audio.resume();if(audio.state!=='running'){await audio.close();audio=null;audioDestination=null;}}}catch(_){audio=null;audioDestination=null;}}
+      if(options.sound){try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio){audio=new Audio();audioDestination=audio.createMediaStreamDestination();await bounded(audio.resume(),5000,'Audio startup timed out; export will be silent.');if(audio.state!=='running'){audio.close().catch(()=>{});audio=null;audioDestination=null;}}}catch(_){if(audio)audio.close().catch(()=>{});audio=null;audioDestination=null;}}
+      if(token.cancelled)throw new Error('Recap cancelled. Your original photo is still available.');
       progress('Preparing the edit. The clean original stays untouched…');
-      const [wheel,pose,shot,cutout]=await Promise.all([image(spin.wheel),
+      preparedPhoto=preparePhoto(photo);
+      const [wheel,pose,shot,cutout]=await bounded(Promise.all([image(spin.wheel),
         referencePrepared?.source instanceof Blob?decode(referencePrepared.source):decode(reference),
-        preparePhoto(photo),referencePrepared?.cutout instanceof Blob?decode(referencePrepared.cutout,1200):null]);
+        preparedPhoto,referencePrepared?.cutout instanceof Blob?decode(referencePrepared.cutout,1200):null]),20000,'Recap image preparation timed out. Retry or use a smaller image.');imagesReady=true;
       if(token.cancelled)throw new Error('Recap cancelled. Your photo is still available.');
       const hasAudio=!!audioDestination;
       const types=hasAudio?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm']:['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
@@ -71,12 +82,14 @@
         recorder.onerror=e=>{encodingError=e.error||new Error('Video encoding failed.');reject(encodingError);};
         recorder.onstop=()=>resolve();
       });ended.catch(()=>{});
-      if(navigator.wakeLock)try{wake=await navigator.wakeLock.request('screen');}catch(_){}
+      let wakeAbandoned=false;
+      if(navigator.wakeLock)try{const pending=navigator.wakeLock.request('screen');pending.then(lock=>{if(wakeAbandoned||token.cancelled||active!==token)lock.release().catch(()=>{});}).catch(()=>{});wake=await bounded(pending,2000,'Wake lock unavailable.');}catch(_){wakeAbandoned=true;}
+      if(token.cancelled)throw new Error('Recap cancelled. Your original photo is still available.');
       recorder.start(250);
       const startAudio=audio?.currentTime||0;
       if(audio&&!segment)sound(audio,audioDestination,startAudio,duration/1000,options.style||'snap');
       const started=performance.now();let last=-Infinity,rendered=0;
-      await new Promise((resolve,reject)=>{
+      await Promise.race([cancellation,new Promise((resolve,reject)=>{
         watchdog=setTimeout(()=>{cancelAnimationFrame(frame);reject(new Error('Video export timed out. Keep this tab visible and retry at 720p.'));},duration*2.5+6000);
         function tick(now){
           if(token.cancelled||encodingError){reject(encodingError||new Error('Recap cancelled. Your original photo is still available.'));return;}
@@ -84,10 +97,10 @@
           if(elapsed-last>=1000/fps-2){renderer.draw(offset+Math.min(elapsed,duration));last=elapsed;rendered++;progress(`Rendering ${options.segment?.label||options.style||'snap'} · ${Math.min(100,Math.round(elapsed/duration*100))}% · keep this tab open`);}
           if(elapsed>=duration){resolve();}else frame=requestAnimationFrame(tick);
         }frame=requestAnimationFrame(tick);
-      });
+      })]);
       clearTimeout(watchdog);
       if(recorder.state!=='inactive')recorder.stop();
-      await Promise.race([ended,new Promise((_,reject)=>{drainTimer=setTimeout(()=>reject(new Error('The encoder did not finish. Retry at 720p.')),10000);})]);clearTimeout(drainTimer);
+      await Promise.race([ended,cancellation,new Promise((_,reject)=>{drainTimer=setTimeout(()=>reject(new Error('The encoder did not finish. Retry at 720p.')),10000);})]);clearTimeout(drainTimer);
       if(token.cancelled)throw new Error('Recap cancelled. Your original is still available.');
       const type=recorder.mimeType||mimeType,blob=new Blob(chunks,{type});if(!blob.size)throw new Error('The encoder returned an empty video.');
       const ext=type.toLowerCase().includes('mp4')?'mp4':'webm';
@@ -95,9 +108,12 @@
       return {blob,name:`${base}.${ext}`,width,height,duration:duration/1000,type,sound:hasAudio&&!segment,style:options.style||'snap',renderedFrames:rendered,
         warning:rendered<duration/1000*fps*.65?'This device rendered slowly. Try 720p or Reduce motion.':options.sound&&!hasAudio?'Sound was unavailable in this browser; this export is silent.':''};
     }finally{
+      if(!imagesReady&&prepared.get(photo)===preparedPhoto)prepared.delete(photo);
       clearTimeout(watchdog);clearTimeout(drainTimer);document.removeEventListener('visibilitychange',hidden);cancelAnimationFrame(frame);
       if(recorder&&recorder.state!=='inactive')recorder.stop();ended?.catch(()=>{});stream?.getTracks().forEach(t=>t.stop());
-      if(audio)try{await audio.close();}catch(_){}if(wake)wake.release().catch(()=>{});renderer?.dispose();if(active===token)active=null;
+      // Teardown APIs can also stall. Never hold the next export hostage to them.
+      if(active===token)active=null;
+      if(audio)try{audio.close().catch(()=>{});}catch(_){}if(wake)wake.release().catch(()=>{});renderer?.dispose();
     }
   }
   window.PoseRecap={create,cancel,match,supported,preparePhoto};
