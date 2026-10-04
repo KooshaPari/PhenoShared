@@ -245,7 +245,10 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     if(!mounted||result==null)return;
     if(result.crop!=null){await buildMask(crop:result.crop);return;}
     if(result.png!=null){
-      await widget.deck.setMask(widget.pose,result.png!);widget.pose.prep.quality='manual';widget.pose.prep.stage='Ready';widget.pose.prep.ready=true;await widget.deck.save();final image=await decodePicture(result.png!,maxSide:1280);
+      // Claim ownership before asynchronous cache writes so background workers
+      // cannot replace this correction between setMask and the quality flag.
+      widget.pose.prep.quality='manual';
+      await widget.deck.setMask(widget.pose,result.png!);widget.pose.prep.stage='Ready';widget.pose.prep.ready=true;await widget.deck.save();final image=await decodePicture(result.png!,maxSide:1280);
       if(!mounted){image.dispose();return;}final old=mask;setState((){mask=image;mode='outline';message='Your corrected mask is saved with the reference.';});old?.dispose();
     }
   }
