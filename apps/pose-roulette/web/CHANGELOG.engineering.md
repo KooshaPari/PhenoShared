@@ -8,6 +8,18 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.7 — 2026-10-04
+
+Web release candidate; deployment evidence recorded separately.
+
+- Ten L2 scheduler and twenty-two L1 registration cases pass; native lifecycle, tracking and candidate anchors are separately qualified. Native TPS rendering remains open.
+
+### Evidence / provenance
+
+- `tests-reliability/scheduler.test.cjs`
+- `tests-v48/registration.test.cjs`
+- `tests-reliability/recap-recovery.test.cjs`
+
 ## v0.7.1-rc.6 — 2026-10-04
 
 Web release candidate; deployment evidence recorded separately.
