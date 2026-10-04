@@ -1,1 +1,48 @@
-cat: work072/evidence-reliability/iteration-20261004.json: No such file or directory
+{
+  "schema": 1,
+  "date": "2026-10-04",
+  "version": "0.7.1-rc.6",
+  "workUnits": [
+    "W05.10"
+  ],
+  "sourceRevision": "8f67b0b9a6abb6732d8d6c92b615277880acd052",
+  "changes": [
+    "Visible ankles cannot invent hidden knees as defining features.",
+    "Semantic confidence must be finite and in range.",
+    "Missing knee geometry stays unknown; open elbows remain useful with occluded wrists."
+  ],
+  "evidence": {
+    "L0": {
+      "releaseIdentityChecks": 26,
+      "assetHashesVerified": 38,
+      "wiringPassed": true
+    },
+    "L1": {
+      "coreAndTpsCases": 30,
+      "registrationCases": 20,
+      "poseFitCases": 27,
+      "semanticFixtureGroups": 4
+    },
+    "L2": {
+      "mockedSchedulerWorkerStorageCases": 12,
+      "liveReleaseIdentity": "v0.7.1-rc.6 in help"
+    },
+    "L3": {
+      "newModelBenchmark": false
+    },
+    "L4": {
+      "physicalPhoneAcceptance": false
+    }
+  },
+  "deployment": {
+    "status": "success",
+    "provider": "Vercel",
+    "deploymentId": "BcPjST94L5Pu4V8eNhJk9Av9RvNK",
+    "liveUrl": "https://pose-roulette-v48-vercel.vercel.app/",
+    "githubStatus": "Deployment has completed"
+  },
+  "limitations": [
+    "L1/L2 do not qualify hard-pose model accuracy or phone behavior.",
+    "Live identity was verified; no new physical camera or full recap acceptance corpus."
+  ]
+}
