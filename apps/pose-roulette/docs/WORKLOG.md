@@ -65,3 +65,8 @@ Next: physical Safari/Chrome validation, then actual native compile once a runne
 - Candidate anatomical guide anchors reject limb-direction changes over 30 degrees, even when displacement and bone-length limits would otherwise pass. The active native renderer remains rigid, so this gate does not claim native TPS mesh validation.
 - Added six focused Flutter regressions. Hosted execution and Android build evidence are recorded separately; phone/model acceptance remains open.
 
+## 2026-10-04 · v0.5.8 deck mask persistence
+
+- Persist the selected manual or refined mask filename in deck metadata so a restart restores the actual guide asset instead of assuming the legacy fixed filename.
+- Resolve only pose-owned PNG filenames within deck storage; missing paths and symlinks outside that directory are rejected. Legacy `masked: true` records without a path retain fixed-name compatibility.
+- Added five real filesystem save/reload regressions, including queued writes and symlink containment. Hosted Dart execution and Android compilation are pending; device acceptance remains open.
