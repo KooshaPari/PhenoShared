@@ -1,4 +1,7 @@
-/* Pose Roulette 0.7.1-rc.10 — camera, progress gating and reference-only compositing.
+Warning: truncated output (original token count: 14583)
+Total output lines: 601
+
+/* Pose Roulette 0.7.1-rc.11 — camera, progress gating and reference-only compositing.
  * Original still/system-camera blobs are NEVER re-encoded or drawn into a canvas.
  * Only the explicitly accepted video-frame fallback is encoded as JPEG.
  */
@@ -262,110 +265,7 @@
   $('editMask').addEventListener('click',openEditor);$('closeMaskEditor').addEventListener('click',closeEditor);$('applyMask').addEventListener('click',applyEditor);
   $('editorAI').addEventListener('click',()=>buildMask(true));$('buildGuide').addEventListener('click',()=>buildMask(false));$('cancelMaskBuild').addEventListener('click',()=>{cancelMask();status('AI cancelled. Your existing guide is unchanged.');});
   $('editorCancelAI').addEventListener('click',()=>{cancelMask();$('editorStatus').textContent='AI cancelled. You can continue editing by hand.';});
-  ['maskThreshold','maskSoftness','internalLines'].forEach(id=>$(id).addEventListener('change',()=>{processMask();changeGuide();}));
-  ['outsideDim','outsideBlur'].forEach(id=>$(id).addEventListener('input',drawGuide));
-  new ResizeObserver(editorLayout).observe($('maskEditorStage'));
-  function cleanTemplatePack(){
-    S.templateVersion=(S.templateVersion||0)+1;PoseRecap.cancel();S.templateBusy=false;S.templatePack=null;S.templateOffered=false;
-    for(const url of S.templateURLs)URL.revokeObjectURL(url);S.templateURLs=[];
-    $('templatePackActions').hidden=true;$('templatePackDownloads').replaceChildren();$('makeTemplatePack').disabled=!S.spin||!PoseRecap.supported();$('cancelTemplatePack').hidden=true;
-    $('templatePackStatus').textContent='Not built yet.';
-  }
-  function cleanRecap(){
-    cleanTemplatePack();PoseRecap.cancel();S.recapVersion++;S.recapBusy=false;if(S.recapURL)URL.revokeObjectURL(S.recapURL);S.recapURL=null;S.recap=null;S.recapOffered=false;
-    $('recapPreview').pause();$('recapPreview').removeAttribute('src');$('recapPreview').hidden=true;$('recapActions').hidden=true;$('makeRecap').disabled=false;$('cancelRecap').hidden=true;
-  }
-  function setupRecap(){
-    cleanRecap();const spin=S.spin;
-    $('makeRecap').disabled=!spin||!PoseRecap.supported();$('makeTemplatePack').disabled=!spin||!PoseRecap.supported();
-    $('recapStatus').textContent=!spin?'This reference was not selected by the latest spin. Spin a pose to make a recap.':!PoseRecap.supported()?'Video export is unavailable in this browser. The original photo is unaffected.':'Choose your edit. Actual spin → selected reference → clean original. 8.2 seconds, optional original beat / FX. MP4 when supported; otherwise WebM.';
-  }
-  async function makeRecap(){
-    if(!S.shot||!S.pose||!S.spin||S.recapBusy)return;const version=++S.recapVersion,shot=S.shot;
-    S.recapBusy=true;$('makeRecap').disabled=true;$('cancelRecap').hidden=false;
-    try{
-      const result=await PoseRecap.create({spin:S.spin,photo:shot,reference:S.pose.blob,referencePrepared:window.PoseDeck?.get(S.pose.id)?.prep,options:{style:document.querySelector('.recap-style[aria-pressed="true"]')?.dataset.style||'snap',quality:$('recapQuality').value,sound:$('recapSound').checked,reducedMotion:$('recapReducedMotion').checked,caption:$('recapCaption').value.trim()},progress:t=>{if(version===S.recapVersion)$('recapStatus').textContent=t;}});
-      if(version!==S.recapVersion||S.shot!==shot)return;
-      S.recap=result;if(S.recapURL)URL.revokeObjectURL(S.recapURL);S.recapURL=URL.createObjectURL(result.blob);S.recapOffered=false;
-      $('recapPreview').src=S.recapURL;$('recapPreview').muted=!result.sound;$('recapPreview').hidden=false;$('recapActions').hidden=false;$('downloadRecap').href=S.recapURL;$('downloadRecap').download=result.name;
-      $('recapStatus').textContent='Ready · '+result.width+' × '+result.height+' · '+(result.blob.size/1048576).toFixed(1)+' MB · '+(result.type.includes('mp4')?'MP4':'WebM')+(result.sound?' · original sound':' · silent')+'. Save this separately. Your original photo has not been changed.'+(result.warning?' '+result.warning:'');
-    }catch(e){if(version===S.recapVersion)$('recapStatus').textContent=e.message;}
-    finally{if(version===S.recapVersion){S.recapBusy=false;$('makeRecap').disabled=false;$('cancelRecap').hidden=true;}}
-  }
-  $('makeRecap').addEventListener('click',makeRecap);$('cancelRecap').addEventListener('click',()=>PoseRecap.cancel());
-  $('downloadRecap').addEventListener('click',()=>{S.recapOffered=true;});
-  $('shareRecap').addEventListener('click',async()=>{
-    if(!S.recap)return;const file=new File([S.recap.blob],S.recap.name,{type:S.recap.blob.type});
-    if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Pose Roulette recap'});S.recapOffered=true;}catch(e){if(e.name!=='AbortError')$('recapStatus').textContent='Share failed. Use Download video instead.';}}
-    else{$('recapStatus').textContent='File sharing is unavailable for this video type. Use Download video.';$('downloadRecap').focus();}
-  });
-
-
-  function extFor(blob,fallback='jpg'){
-    const t=(blob?.type||'').toLowerCase();return t.includes('png')?'png':t.includes('webp')?'webp':t.includes('heic')||t.includes('heif')?'heic':t.includes('mp4')?'mp4':t.includes('webm')?'webm':fallback;
-  }
-  async function makeTemplatePack(){
-    if(!S.shot||!S.pose||!S.spin||S.templateBusy||S.recapBusy)return;
-    const version=S.templateVersion=(S.templateVersion||0)+1,shot=S.shot,pose=S.pose,spin=S.spin,style=document.querySelector('.recap-style[aria-pressed="true"]')?.dataset.style||'snap';
-    const owns=()=>S.templateVersion===version&&S.templateBusy&&S.shot===shot&&S.pose===pose&&S.spin===spin;
-    S.templateBusy=true;S.templateOffered=false;$('makeTemplatePack').disabled=true;$('cancelTemplatePack').hidden=false;$('templatePackActions').hidden=true;
-    for(const url of S.templateURLs)URL.revokeObjectURL(url);S.templateURLs=[];$('templatePackDownloads').replaceChildren();
-    const common={spin,photo:shot,reference:pose.blob,referencePrepared:window.PoseDeck?.get(pose.id)?.prep};
-    const opts={style,quality:'720',sound:false,reducedMotion:$('recapReducedMotion').checked,caption:$('recapCaption').value.trim()};
-    try{
-      const clips=[];
-      for(const seg of [
-        {start:0,end:3150,label:'1 / spin',fileBase:'01-spin'},
-        {start:3150,end:4450,label:'2 / selected pose',fileBase:'02-selected-pose'},
-        {start:4450,end:8200,label:'3 / final photo',fileBase:'03-final-photo-hold'}]){
-        if(!owns())return;
-        const result=await PoseRecap.create({...common,options:{...opts,segment:seg},progress:t=>{if(owns())$('templatePackStatus').textContent=t;}});
-        if(!owns())return;
-        clips.push({blob:result.blob,name:result.name,type:result.blob.type});
-      }
-      if(!owns())return;
-      const ref=pose.blob,refName='04-reference.'+extFor(ref),photoName='05-clean-original.'+extFor(shot);
-      const manifest={format:'pose-roulette-template-pack',version:1,appVersion:document.querySelector('meta[name="app-version"]')?.content||'unknown',createdAt:new Date().toISOString(),poseName:S.pose.name||'Pose',style,
-        order:['01-spin','02-selected-pose','03-final-photo-hold','04-reference','05-clean-original'],notes:'Silent clips. Choose licensed music/template inside Instagram or Edits. Clean original is unchanged.'};
-      const files=[...clips,{blob:ref,name:refName,type:ref.type||'image/jpeg'},{blob:shot,name:photoName,type:shot.type||'image/jpeg'},
-        {blob:new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}),name:'pose-template-pack.json',type:'application/json'}];
-      const prep=window.PoseDeck?.get(S.pose.id)?.prep;if(prep?.cutout instanceof Blob)files.push({blob:prep.cutout,name:'06-subject-cutout.png',type:'image/png'});
-      S.templatePack=files;
-      for(const item of files){const url=URL.createObjectURL(item.blob);S.templateURLs.push(url);const a=document.createElement('a');a.className='camera-download';a.href=url;a.download=item.name;a.textContent='Save '+item.name;$('templatePackDownloads').appendChild(a);}
-      $('templatePackActions').hidden=false;$('templatePackStatus').textContent=`Ready · ${files.length} files · 3 silent clips + reference + clean original${prep?.cutout instanceof Blob?' + cutout':''}. Choose music/template inside Instagram / Edits.`;
-    }catch(e){if(S.templateVersion===version)$('templatePackStatus').textContent=e.message||String(e);}
-    finally{if(S.templateVersion===version){S.templateBusy=false;$('makeTemplatePack').disabled=!S.spin||!PoseRecap.supported();$('cancelTemplatePack').hidden=true;}}
-  }
-  $('makeTemplatePack').addEventListener('click',makeTemplatePack);
-  $('cancelTemplatePack').addEventListener('click',()=>{S.templateVersion=(S.templateVersion||0)+1;S.templateBusy=false;PoseRecap.cancel();$('makeTemplatePack').disabled=!S.spin||!PoseRecap.supported();$('cancelTemplatePack').hidden=true;$('templatePackStatus').textContent='Template export cancelled. Retry when ready.';});
-  $('shareTemplatePack').addEventListener('click',async()=>{
-    if(!S.templatePack?.length)return;const files=S.templatePack.map(x=>new File([x.blob],x.name,{type:x.type||x.blob.type||'application/octet-stream'}));
-    if(navigator.canShare?.({files})){
-      try{await navigator.share({files,title:'Pose Roulette template clips',text:'Choose a template and licensed music inside Instagram / Edits.'});S.templateOffered=true;$('templatePackStatus').textContent='Share sheet opened. Choose Instagram / Edits if available, or save the files and import them there.';}
-      catch(e){if(e.name!=='AbortError')$('templatePackStatus').textContent='Multi-file sharing failed. Save the clips individually below and import them into Instagram / Edits.';}
-    }else $('templatePackStatus').textContent='This browser cannot share all files together. Save the clips individually below and import them into Instagram / Edits.';
-  });
-  async function loadPose(){
-    const canonical=window.PoseDeck?.get(S.pose?.id);
-    if(canonical){S.pose={...S.pose,blob:canonical.blob,mask:canonical.mask,prep:canonical.prep};}
-    if(canonical?.prep?.ready){
-      const version=++S.sourceVersion;
-      const prepared=await PosePreparation.prime(canonical);
-      if(version!==S.sourceVersion||!S.active)return;
-      if(prepared){
-        Object.assign(S,prepared);S.guideLoadError=null;S.baseMask=prepared.baseMask||prepared.mask;
-        S.maskRevision++;S.outsideKey=null;resetGuide();
-        S.mirror=$('mirrorBtn').getAttribute('aria-pressed')==='true';$('mirrorGuide').setAttribute('aria-pressed',String(S.mirror));
-        changeGuide();guideGate.hidden=true;if(canonical.prep.warning)status(canonical.prep.warning);
-        return;
-      }
-    }
-    // Never display a translucent raw reference as though it were a finished guide.
-    // If preprocessing is unfinished the live camera may start behind a blocking,
-    // explicit progress surface; the guide appears only when a real mask is ready.
-    cancelMask();++S.sourceVersion;S.guideVersion++;S.source=null;S.guide=null;S.edges=null;S.cutout=null;S.outline=null;S.baseMask=null;S.mask=null;S.outsideKey=null;
-    overlay.getContext('2d').clearRect(0,0,overlay.width,overlay.height);$('outsideGuide').hidden=true;
-    setGuideGate(canonical?.prep||S.pose?.prep||{});
+  ['maskThreshold','maskSoftness','internalLines'].forEach(id=>$(id).addEventListen…2583 tokens truncated…rep||{});
     status('Preparing the selected pose guide locally. Camera capture is available only if you explicitly bypass the guide.');
   }
 
@@ -519,7 +419,7 @@
   $('cameraDiagnostics').addEventListener('click',async()=>{
     const photos=window.PoseDeck?.photos?.()||[],prep={total:photos.length,ready:0,warnings:0,stages:{}};
     for(const p of photos){const st=p.prep?.stage||'unknown';prep.stages[st]=(prep.stages[st]||0)+1;if(p.prep?.ready)prep.ready++;if(p.prep?.warning)prep.warnings++;}
-    const info={version:'0.7.1-rc.10',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
+    const info={version:'0.7.1-rc.11',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
       preprocessing:{version:window.PosePreparation?.VERSION||null,...prep,lifecycle:window.PosePreparation?.diagnostics?.()||null},tps:{available:window.PoseTPS?.available?.()||false,error:window.PoseTPS?.error?.()||null,module:window.PoseTPS?.module||null,mesh:window.PoseTPS?.validation?.()||null},
       userAgent:navigator.userAgent,secureContext:window.isSecureContext,visibility:document.visibilityState,online:navigator.onLine,
       preview:{width:video.videoWidth,height:video.videoHeight},stillCapture:!!S.ic,settings:S.track?.getSettings(),photoCapabilities:S.photoCaps};

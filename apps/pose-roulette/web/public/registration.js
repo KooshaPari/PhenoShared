@@ -160,8 +160,11 @@
     constructor(){this.reset();}
     reset(){this.result=null;this.pending=null;this.count=0;this.at=0;this.firstAt=0;this.observedAt=-Infinity;}
     update(result,now){
-      if(!result?.valid){this.reset();return null;}
       if(!Number.isFinite(now)||now<=this.observedAt)return this.result;
+      // Negative detector results obey the same observation ordering as hits.
+      // A late miss must not destroy a newer lock; a fresh miss must also prevent
+      // older positive frames from starting acquisition again.
+      if(!result?.valid){this.reset();this.observedAt=now;return null;}
       if(now-this.observedAt>650)this.reset();
       const candidate=this.pending;
       const stable=candidate&&Math.hypot(candidate.matrix[4]-result.matrix[4],candidate.matrix[5]-result.matrix[5])<.18&&Math.abs(wrap(candidate.angle-result.angle))<.40;

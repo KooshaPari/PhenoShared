@@ -1,6 +1,9 @@
+Warning: truncated output (original token count: 12720)
+Total output lines: 1029
+
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.10",
+  "current_version": "0.7.1-rc.11",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +19,22 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-11",
+      "label": "v0.7.1-rc.11",
+      "semver": "0.7.1-rc.11",
+      "title": "Delayed detector misses cannot erase a newer shape lock",
+      "date": "2026-10-04",
+      "availability": "Web release candidate; deployment evidence recorded separately",
+      "summary": "Tracking processes hits and misses in observation order so delayed results cannot undo newer alignment evidence.",
+      "changes": {
+        "Fixed": ["Late or duplicate misses cannot erase a newer SHAPE lock.", "After a fresh miss, older positive frames cannot restart lock acquisition."],
+        "Improved": ["Fresh evidence still requires three supporting observations before reacquiring alignment."]
+      },
+      "limits": ["Numerical synthetic-mask evidence only; difficult real-image model inference and target-phone validation remain pending."],
+      "engineering": ["Registration Lock.update gates negative evidence by finite increasing observation timestamps before clearing state, and retains the watermark after a fresh miss. Twenty-three L1 registration cases and all eleven reliability files pass."],
+      "evidence": ["tests-v48/registration.test.cjs", "evidence-v48/registration-tests.json", "evidence-reliability/registration-order-release-20261004.json"]
+    },
     {
       "id": "v0-7-1-rc-10",
       "label": "v0.7.1-rc.10",
@@ -433,61 +452,7 @@
         ],
         "Upgrade note": [
           "Use the same Vercel address and browser to retain your existing local deck. This rename does not change the deck format or request reprocessing of prepared references.",
-          "Keep earlier ZIPs under their original names. v0.5.0 is a new, documented migration package, not a silent replacement of an old file."
-        ]
-      },
-      "limits": [
-        "Still an early-access web app. APK and IPA files have not been delivered.",
-        "Real iPhone/Pixel accuracy, camera quality and speed remain unverified. The newest articulated guide also still needs real-device loading and rendering checks.",
-        "This release-history update does not resolve the remaining segmentation, stalled-processing, or difficult-pose acceptance work by itself."
-      ],
-      "evidence": [
-        "pose-roulette-v5.0-source.zip::RELEASE-v5.0.md",
-        "pose-roulette-v5.0-vercel.zip",
-        "conversation: current changelog/SemVer request"
-      ],
-      "engineering": [
-        "Migration changes only presentation, release metadata, release-history tooling and packaging. Perception, scoring, registration and capture algorithms are unchanged from the preserved v5.0 web package.",
-        "Preserve preprocessing schema token 4.9.0-human-aware-preprocess, model cache key and deck export schema 1. App version and data/model schema versions are separate namespaces.",
-        "The former v5.0 TPS runtime remains an optional external module; this packaging pass does not certify it."
-      ],
-      "legacy": [
-        "v5.0",
-        "5.0.0"
-      ],
-      "semver": "0.5.0",
-      "retrospective": false,
-      "date_basis": "Recorded in the conversation and preserved source artifacts; no exact release time assigned."
-    },
-    {
-      "id": "legacy-4-9",
-      "label": "v4.9",
-      "title": "The guide can meet a near-matching silhouette partway",
-      "date": "2026-09-29",
-      "availability": "Web package",
-      "summary": "After finding a similar outline, the guide gained a small amount of shape adjustment rather than only moving and rotating.",
-      "changes": {
-        "Improved": [
-          "A broadly similar silhouette can widen or narrow slightly to make it easier to line up.",
-          "How much the guide adapts and how closely the original pose matches are kept separate. Automatic alignment can be switched off."
-        ]
-      },
-      "limits": [
-        "This was a small whole-shape adjustment, not independent bending of every limb.",
-        "Real-phone matching quality was not established by the automated checks."
-      ],
-      "evidence": [
-        "pose-roulette-v4.9-source.zip::RELEASE-v4.9.md",
-        "pose-roulette-v4.9-vercel.zip"
-      ],
-      "engineering": [
-        "Bounded principal-axis deformation after rigid SHAPE registration. A candidate is used only if overlap improves; canonical and adapted overlap stay separate.",
-        "Historical evidence: 18 registration and 20 capability-browser assertions with synthetic/mocked perception. No new execution claimed here."
-      ],
-      "legacy": [
-        "v4.9"
-      ],
-      "lookup_alias": "0.4.9",
+          "Keep earlier ZIPs under their original nam…720 tokens truncated…p_alias": "0.4.9",
       "retrospective": true,
       "date_basis": "Recorded in the conversation and preserved source artifacts; no exact release time assigned.",
       "semver": null

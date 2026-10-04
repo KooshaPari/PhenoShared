@@ -75,4 +75,10 @@ check('mirrored body registration uses visible paired joints rather than same-in
   assert(fitted.matrix.every(Number.isFinite));
 });
 // Record every executed regression, including the TPS and malformed-evidence cases.
+check('late negative observations cannot erase a newer acquired shape lock',()=>{
+  const lock=new R.Lock(),fit=R.maskFit(ref,ref);lock.update(fit,100);lock.update(fit,200);const acquired=lock.update(fit,300);assert(acquired);
+  assert.equal(lock.update({valid:false},150),acquired);assert.equal(lock.update({valid:false},NaN),acquired);assert.equal(lock.update({valid:false},300),acquired);
+  assert.equal(lock.update({valid:false},400),null);assert.equal(lock.update(fit,350),null);assert.equal(lock.count,0);
+  assert.equal(lock.update(fit,500),null);assert.equal(lock.update(fit,600),null);assert(lock.update(fit,700));
+});
 fs.writeFileSync('evidence-v48/registration-tests.json',JSON.stringify({level:'L1',kind:'real numerical algorithm on synthetic masks; no model inference',passed:tests.length,tests},null,2));

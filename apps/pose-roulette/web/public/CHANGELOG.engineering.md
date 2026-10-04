@@ -8,6 +8,18 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.11 — 2026-10-04
+
+Web release candidate; deployment evidence recorded separately.
+
+- Registration Lock.update gates negative evidence by finite increasing observation timestamps before clearing state, and retains the watermark after a fresh miss. Twenty-three L1 registration cases and all eleven reliability files pass.
+
+### Evidence / provenance
+
+- `tests-v48/registration.test.cjs`
+- `evidence-v48/registration-tests.json`
+- `evidence-reliability/registration-order-release-20261004.json`
+
 ## v0.7.1-rc.10 — 2026-10-04
 
 Web release candidate; deployment evidence recorded separately.
