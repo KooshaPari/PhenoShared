@@ -14,7 +14,17 @@
     "levels": ["L0", "L1", "L2"],
     "note": "Test-file count is not an acceptance-case count; legacy scripts contain multiple assertions."
   },
-  "deploymentVerified": false,
+  "deploymentVerified": {
+    "level": "L2",
+    "provider": "Vercel",
+    "deploymentId": "dpl_CweXy3Y3RqLyFzuKBx3cii6bCvVD",
+    "deploymentSourceCommit": "0d370fb382e89b946d9351cf64175620a3222d62",
+    "state": "READY",
+    "target": "production",
+    "canonicalUrl": "https://pose-roulette-v48-vercel.vercel.app/",
+    "liveAppVersion": "0.7.1-rc.9",
+    "journey": "open live app, confirm UI renders and app-version metadata matches RC9"
+  },
   "actualModelInferenceNewlyVerified": false,
   "physicalTargetPhoneNewlyVerified": false,
   "processingEtaCalibrated": false
