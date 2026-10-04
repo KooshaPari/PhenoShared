@@ -1,85 +1,48 @@
-# Pose Roulette cloud-build recovery
+# Pose Roulette cloud builds
 
-Updated: 2026-09-30
+Updated: 2026-10-04
 
-## Current blocker
+## Execution and evidence
 
-The GitHub-hosted Pose Roulette workflows have repeatedly failed before a hosted runner executes any step. The dedicated self-hosted probe for labels `[self-hosted, podman, wsl2, fedora44]` has remained queued, so there is no evidence of an online matching runner available to this repository.
+Codemagic is the working hosted build provider. Earlier GitHub Actions admission failures occurred before runner steps and are separate from application compilation.
 
-This is an infrastructure-admission problem separate from application compilation. The source still must compile cleanly once a runner is available.
+The current Android checkpoint is `0.5.6+6`. Recorded build [6ac217347394575b200aed57](https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6ac217347394575b200aed57) finished against source `452c37db2eecaedefca60f3db8cf8912c21c0648`: 43 L0 checks, 37 L1 hosted Flutter tests and Android compilation passed. Retrieved APK/ZIP CRC and all four enclosed SHA-256 checks passed. See `ci/evidence/reliability-parallel-iteration-20261004.json`.
 
-## Ready fallback: Codemagic
+Earlier unsigned iOS compilation succeeded; that does not establish compilation of this checkpoint or an installable IPA. iOS signing is paused at the owner's direction. No signed IPA or successful TestFlight upload is established by current evidence. Difficult-reference model benchmarks, physical-device acceptance, repeated user acceptance and calibrated device timings remain pending.
 
-`/codemagic.yaml` defines three **manual-start** workflows:
+## Four configured workflows
 
-1. **Pose Roulette Android installable alpha**
-   - macOS M2 builder so an individual Codemagic account can use the included free minutes.
-   - no signing secrets required.
-   - runs the static preflight, generates the isolated Flutter project, resolves packages, analyzes, tests, and produces:
-     - `PoseRoulette-Android-arm64-development-signed.apk`
-     - SHA-256 checksum.
+Root `/codemagic.yaml` defines four workflows with no automatic triggering configured. All use `mac_mini_m2`, Flutter `3.35.7` and a maximum duration of 60 minutes. Each runs source preflight, generates an isolated Flutter project, resolves dependencies, analyzes and tests before compiling.
 
-2. **Pose Roulette iOS unsigned compile**
-   - no Apple signing credentials required.
-   - runs preflight/analyze/tests and produces an unsigned `.app.zip`.
-   - this artifact proves compilation but is **not installable on an iPhone**.
+| Workflow ID | Display name | Output and prerequisites |
+|---|---|---|
+| `pose-roulette-android-debug` | Pose Roulette Android installable alpha | Development-signed arm64 debug APK and metadata under `pose-delivery/android/`. No operator signing secret. Java 17. |
+| `pose-roulette-ios-unsigned` | Pose Roulette iOS unsigned compile | Unsigned app ZIP and metadata under `pose-delivery/ios/`. No Apple signing credential. Not installable. |
+| `pose-roulette-ios-testflight` | Pose Roulette signed IPA and internal TestFlight upload | Requires integration named exactly `Pose Roulette TestFlight`, App Store signing files, bundle `space.phenotype.pose` and Apple app ID `6818312899`. Queries/increments the TestFlight build number and uses an internal-testing-only export option. Setup/execution unverified. |
+| `pose-roulette-ios-adhoc` | Pose Roulette iOS signed ad hoc IPA | Requires encrypted group `pose_roulette_ios_signing`, ad hoc signing files and registered-device eligibility. Fetches/creates `IOS_APP_ADHOC` files for `space.phenotype.pose`. Successful execution unverified. |
 
-3. **Pose Roulette iOS signed ad hoc IPA**
-   - intentionally does not auto-run.
-   - requires an encrypted Codemagic environment group called `pose_roulette_ios_signing` with:
-     - `APP_STORE_CONNECT_ISSUER_ID`
-     - `APP_STORE_CONNECT_KEY_IDENTIFIER`
-     - `APP_STORE_CONNECT_PRIVATE_KEY`
-     - `CERTIFICATE_PRIVATE_KEY`
-   - uses bundle ID `space.phenotype.pose`.
-   - fetches/creates `IOS_APP_ADHOC` signing files and produces a signed IPA.
-   - an eligible iPhone must already be registered in the Apple Developer account for an ad hoc profile.
+Both iOS workflows use Xcode latest and default CocoaPods. TestFlight publishing uses integration authentication with `submit_to_testflight: false` and `submit_to_app_store: false`. Record upload, Apple processing and tester availability separately after execution; the workflow name proves none of these. The current YAML copies the signed artifact to hardcoded `PoseRoulette-0.5.2-ios-appstore.ipa` despite the newer source version. Verify version from the built app before delivery; this document does not repair workflow code.
 
-No credential belongs in GitHub, this document, or chat.
+## Access and consumer bindings
 
-## One-time connection when execution is desired
+Android/unsigned iOS require the existing Codemagic GitHub connection to `KooshaPari/PhenoApps`, intended source branch and root YAML. Reliability builds use `pose-roulette/reliability-build-evidence-20260930`; avoid older branch names from historical setup instructions.
 
-Android and unsigned iOS need only the repository connection:
+TestFlight uses provider integration and App Store provisioning. Ad hoc requires these named variables in `pose_roulette_ios_signing`:
 
-1. Open Codemagic under an **individual** account.
-2. Connect GitHub and add `KooshaPari/PhenoApps`.
-3. Select branch `pose-roulette/native`.
-4. Codemagic detects root `codemagic.yaml`.
-5. Start **Pose Roulette Android installable alpha** first.
-6. Download the APK artifact if green.
-7. Then run **Pose Roulette iOS unsigned compile**.
+- `APP_STORE_CONNECT_ISSUER_ID`
+- `APP_STORE_CONNECT_KEY_IDENTIFIER`
+- `APP_STORE_CONNECT_PRIVATE_KEY`
+- `CERTIFICATE_PRIVATE_KEY`
 
-No user laptop is involved.
+App Store and ad hoc profiles differ. Ad hoc devices must be registered and included in the profile. Global provider secrets can use the authorized central Infisical plane; app ID, bundle ID, integration name, distribution class and consumer grant remain explicit bindings. This document does not assert vault migration or live credential presence. Secret values belong outside source, chat and logs.
 
-For signed iOS, add the Apple signing environment group only after unsigned compilation is green. Do not spend signing/debugging effort before the compiler path is proven.
+## Spending and delivery boundaries
 
-## Why macOS M2 for Android too?
+M2 was selected for the individual's included macOS minutes. Verify remaining free quota/entitlement before execution; source configuration is not current billing evidence. Permanent zero spend: no credit card, paid plan/trial or paid resources. Hosted compilation needs no user laptop.
 
-Codemagic's current individual plan includes 500 macOS M2 build minutes per month. Linux/Windows builds do not receive free minutes and Linux X2 requires billing. Android can build on macOS M2, so the fallback deliberately uses the free-eligible builder for both platforms.
+- Debug Android APK: installable alpha; production signing/device acceptance remain separate.
+- Unsigned iOS ZIP: compile evidence only.
+- Ad hoc IPA: eligible registered devices only.
+- App Store IPA: signing/export evidence; upload, processing, tester availability and installation need separate evidence.
 
-Official references:
-- https://docs.codemagic.io/billing/pricing/
-- https://docs.codemagic.io/yaml-basic-configuration/yaml-getting-started/
-- https://docs.codemagic.io/yaml-quick-start/building-a-flutter-app/
-- https://docs.codemagic.io/yaml-code-signing/signing-ios/
-- https://github.com/codemagic-ci-cd/cli-tools/blob/master/docs/app-store-connect/fetch-signing-files.md
-
-## Release semantics
-
-- An unsigned iOS app proves compile only.
-- A debug/development-signed Android APK is installable but is not a production release.
-- A signed ad hoc IPA is installable only on devices in its provisioning profile.
-- A source commit, CI configuration, or queued workflow is never presented as a binary.
-- The web and native versions can temporarily differ while native parity/compilation remain incomplete; release notes must say so.
-
-## Next evidence gate
-
-The first successful cloud run must retain:
-- Flutter/Dart version,
-- Java/Xcode version,
-- source commit SHA,
-- analyzer/test output,
-- artifact SHA-256,
-- exact signing identity/profile type where applicable.
-
-Only after that evidence exists should the corresponding implementation rows move from source-only to compiled/installable.
+Retain source SHA, tool versions, analyzer/test results, artifact hashes, signing/profile class and build URL. Distinguish L0 source, L1 unit logic, L3 model inference, L4 physical-device behavior and L5 repeated acceptance. Configuration and queued runs never count as binary delivery.

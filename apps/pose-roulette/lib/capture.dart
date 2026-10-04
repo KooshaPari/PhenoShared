@@ -180,7 +180,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         silhouetteMatch=match;
         lastSilhouetteEvidenceMs=now;
         tracking.observeMask(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:match.reliable);
-        if(tracking.state!=TrackingState.search&&match.reliable&&autoAlign&&!manualAlignment&&(fit==null||widget.pose.prep.landmarks.isEmpty)){
+        if(tracking.state!=TrackingState.search&&tracking.shapeAvailable(DateTime.now().millisecondsSinceEpoch)&&match.reliable&&autoAlign&&!manualAlignment&&(fit==null||widget.pose.prep.landmarks.isEmpty)){
           x=(x*.80+match.dx*.20).clamp(-.45,.45);
           y=(y*.80+match.dy*.20).clamp(-.45,.45);
           scale=(scale*.82+match.scale*.18).clamp(.35,2.5);

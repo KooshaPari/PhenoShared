@@ -53,8 +53,16 @@ AnchorSafety qualifyAnchors(Map<String,Point<double>> source,
     if (!bone.every(source.containsKey)) continue;
     final original=source[bone[0]]!.distanceTo(source[bone[1]]!);
     final changed=adapted[bone[0]]!.distanceTo(adapted[bone[1]]!);
+    if(!original.isFinite||!changed.isFinite)return reject('nonfinite-bone');
     if (original<.01) return reject('degenerate-bone');
     if (changed/original<.65 || changed/original>1.45) return reject('bone-distortion');
+    // Length/area bounds alone admit a sharp elbow or knee-direction change.
+    // This is a local guide candidate, so large angular adaptation must fall
+    // back to canonical rigid geometry even if the limb length is preserved.
+    final a=source[bone[0]]!, b=source[bone[1]]!;
+    final c=adapted[bone[0]]!, d=adapted[bone[1]]!;
+    final cosine=((b.x-a.x)*(d.x-c.x)+(b.y-a.y)*(d.y-c.y))/(original*changed);
+    if(!cosine.isFinite||cosine<cos(pi/6))return reject('bone-direction');
   }
   energy/=source.length;
   if (!energy.isFinite || energy>.002) return reject('adaptation-energy');

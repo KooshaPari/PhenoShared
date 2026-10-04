@@ -43,4 +43,45 @@ void main(){
     t.reset();
     expect(t.bodyAvailable(1600),false);
   });
+  test('held BODY cannot resume coaching after one recovery frame',(){
+    final t=EvidenceTracker();
+    for(final at in [0,100,200]){t.observePose(frameAt:at,now:at,reliable:true);}
+    t.observePose(frameAt:300,now:300,reliable:false);
+    t.observePose(frameAt:400,now:400,reliable:true);
+    expect(t.state,TrackingState.body);
+    expect(t.bodyAvailable(400),false);
+    t.observePose(frameAt:500,now:500,reliable:true);
+    expect(t.bodyAvailable(500),false);
+    t.observePose(frameAt:600,now:600,reliable:true);
+    expect(t.bodyAvailable(600),true);
+  });
+  test('held SHAPE must requalify after unreliable mask',(){
+    final t=EvidenceTracker();
+    for(final at in [0,100,200]){t.observeMask(frameAt:at,now:at,reliable:true);}
+    t.observeMask(frameAt:300,now:300,reliable:false);
+    t.observeMask(frameAt:400,now:400,reliable:true);
+    expect(t.state,TrackingState.shape);
+    expect(t.shapeAvailable(400),false);
+    t.observeMask(frameAt:500,now:500,reliable:true);
+    t.observeMask(frameAt:600,now:600,reliable:true);
+    expect(t.shapeAvailable(600),true);
+  });
+  test('pose recovery does not suppress independently qualified mask',(){
+    final t=EvidenceTracker();
+    for(final at in [0,100,200]){
+      t.observeMask(frameAt:at,now:at,reliable:true);
+      t.observePose(frameAt:at,now:at,reliable:true);
+    }
+    t.observePose(frameAt:300,now:300,reliable:false);
+    t.observePose(frameAt:400,now:400,reliable:true);
+    expect(t.bodyAvailable(400),false);
+    expect(t.shapeAvailable(400),true);
+  });
+  test('out-of-order positive cannot repair a newer negative',(){
+    final t=EvidenceTracker();
+    for(final at in [0,100,200]){t.observePose(frameAt:at,now:at,reliable:true);}
+    t.observePose(frameAt:400,now:400,reliable:false);
+    t.observePose(frameAt:300,now:400,reliable:true);
+    expect(t.bodyAvailable(400),false);
+  });
 }

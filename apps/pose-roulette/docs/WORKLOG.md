@@ -59,13 +59,9 @@ These are source/static/synthetic checks. Real Safari/Vercel segmentation qualit
 
 Next: physical Safari/Chrome validation, then actual native compile once a runner path executes.
 
+## 2026-10-04 · v0.5.7 tracking recovery and candidate-warp guard
 
-## 2026-09-30 · v0.7.0 Instagram / Edits template pack
+- Negative live pose evidence now requires three fresh, ordered pose frames before BODY coaching resumes. SHAPE likewise requires three new mask frames after a negative mask; a separately qualified mask remains useful while pose recovers.
+- Candidate anatomical guide anchors reject limb-direction changes over 30 degrees, even when displacement and bone-length limits would otherwise pass. The active native renderer remains rigid, so this gate does not claim native TPS mesh validation.
+- Added six focused Flutter regressions. Hosted execution and Android build evidence are recorded separately; phone/model acceptance remains open.
 
-- Added three separate silent vertical edit clips for spin, selected pose, and final-photo hold.
-- Pack also includes selected reference, byte-preserved clean original, versioned manifest, and prepared cutout when available.
-- Added capability-checked multi-file share-sheet handoff and individual-save fallback; no claim of completed Instagram publish.
-- Browser smoke uses a synthetic camera and real Chromium canvas MediaRecorder: 11/11 template-pack checks, including clean-original byte preservation and zero page errors in the tested flow.
-- This release does not alter segmentation or pose-grading algorithms.
-
-Native delivery remains blocked independently: hosted/self-hosted probes are queued or pre-run failed; no APK/IPA yet.

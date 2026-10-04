@@ -7,6 +7,24 @@ Map<String,Point<double>> torso()=>{
   'leftHip':const Point(.42,.6),'rightHip':const Point(.58,.6),
 };
 void main(){
+  test('preserved limb length cannot authorize large local angular adaptation',(){
+    final source=torso()
+      ..['leftElbow']=const Point(.3,.4)
+      ..['leftWrist']=const Point(.3,.5);
+    final adapted=Map<String,Point<double>>.of(source)
+      ..['leftWrist']=const Point(.36,.48);
+    expect(source['leftElbow']!.distanceTo(source['leftWrist']!),
+      closeTo(adapted['leftElbow']!.distanceTo(adapted['leftWrist']!),1e-9));
+    expect(qualifyAnchors(source,adapted).reason,'bone-direction');
+  });
+  test('small limb adjustment remains admissible',(){
+    final source=torso()
+      ..['leftElbow']=const Point(.3,.4)
+      ..['leftWrist']=const Point(.3,.5);
+    final adapted=Map<String,Point<double>>.of(source)
+      ..['leftWrist']=const Point(.31,.5);
+    expect(qualifyAnchors(source,adapted).accepted,true);
+  });
   test('small rigid translation qualifies anchors',(){
     final source=torso();
     final shifted=source.map((k,p)=>MapEntry(k,Point(p.x+.02,p.y+.01)));
