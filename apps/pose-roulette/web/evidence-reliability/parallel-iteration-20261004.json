@@ -1,0 +1,64 @@
+{
+  "recordedAt": "2026-10-04",
+  "product": "Pose Roulette web",
+  "release": "0.7.1-rc.7",
+  "liveSourceRevision": "6415d4b20fe00788d4957e6dd35b903831842017",
+  "tests": [
+    {
+      "level": "L2",
+      "suite": "tests-reliability/scheduler.test.cjs",
+      "passed": 10,
+      "environment": "Node VM executing actual preprocessing module with mocked DOM, canvas, models and persistence",
+      "newRegressions": [
+        "Failed decoded asset cache retries without changing guide revision",
+        "Manual correction decode deadline preserves existing usable mask and terminates with warning",
+        "Superseded manual correction cannot overwrite automatic retry or publish its stale failure"
+      ]
+    },
+    {
+      "level": "L2",
+      "suite": "tests-reliability/recap-recovery.test.cjs",
+      "passed": 4,
+      "environment": "Node VM executing actual recap module with mocked image, audio and browser APIs; no actual codec",
+      "regressions": [
+        "Cancellation during hanging image preparation promptly releases export lock; same-photo retry works",
+        "Image preparation timeout terminates and permits same-photo retry",
+        "Rejected prepared-photo cache is evicted for same-blob retry",
+        "Cancellation during hanging audio startup does not wait for audio close"
+      ]
+    },
+    {
+      "level": "L1",
+      "suite": "tests-v48/registration.test.cjs",
+      "passed": 22,
+      "environment": "Actual numerical registration algorithms on synthetic masks and joints",
+      "newRegressions": [
+        "Nonfinite or out-of-range torso confidence cannot produce BODY transform",
+        "Mirrored partial-visibility registration qualifies anatomically paired live joints"
+      ]
+    }
+  ],
+  "aggregateReliabilityRun": {
+    "command": "node --test tests-reliability/*.test.cjs",
+    "filesPassed": 9,
+    "nodeTestsPassed": 12,
+    "note": "Node reports eight legacy script files as single tests and the new recap file as four tests. Embedded assertions are not twelve total product acceptance tests. This run mixes L0 wiring, L1 numerical and L2 mocked integration evidence."
+  },
+  "liveSyntheticRecap": {
+    "level": "L2",
+    "reportedBy": "Parent release-verification agent",
+    "durationSeconds": 8.309063,
+    "width": 720,
+    "height": 1280,
+    "scope": "Normal synthetic browser recap flow and preview metadata; not physical-device acceptance",
+    "liveCancellationVerified": false
+  },
+  "limits": {
+    "l3DifficultReferenceModelInferenceVerified": false,
+    "l4TargetPhoneBehaviorVerified": false,
+    "l5RepeatedUserAcceptanceVerified": false,
+    "downloadedOriginalByteIdentityVerified": false,
+    "liveRecapCancellationVerified": false,
+    "processingEtaCalibrated": false
+  }
+}
