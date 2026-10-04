@@ -12,6 +12,7 @@ import 'guide.dart';
 import 'native.dart';
 import 'pose_fit.dart';
 import 'silhouette_fit.dart';
+import 'tracking.dart';
 
 class CapturePage extends StatefulWidget{
   const CapturePage({super.key,required this.deck,required this.pose,required this.draw,required this.initialMirror});
@@ -27,6 +28,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     mode:mlseg.SegmenterMode.stream,enableRawSizeMask:true);
   bool poseInFlight=false,silhouetteInFlight=false;int lastPoseMs=0,lastSilhouetteMs=0;
   int lastPoseEvidenceMs=0,lastSilhouetteEvidenceMs=0;
+  final tracking=EvidenceTracker();
   FitResult? fit;SilhouetteStats? referenceSilhouette;SilhouetteMatch? silhouetteMatch;
   Map<String,PosePoint> livePoints={};
   bool guideBypass=false,autoAlign=true,manualAlignment=false;int guideWaitSeconds=0;Timer? guideTicker;
@@ -46,6 +48,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         if(mask==null&&!guideBypass)guideWaitSeconds++;
         if(now-lastPoseEvidenceMs>1200){fit=null;livePoints={};}
         if(now-lastSilhouetteEvidenceMs>1200)silhouetteMatch=null;
+        tracking.advance(now);
       });
     });
     Native.cameraActive(true);initialize();
@@ -62,7 +65,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   }
   Future<void> openCamera()async{
     if(cameras.isEmpty||!mounted)return;final token=++generation;
-    setState((){opening=true;fit=null;livePoints={};silhouetteMatch=null;});
+    setState((){opening=true;fit=null;livePoints={};silhouetteMatch=null;tracking.reset();});
     final old=controller;controller=null;await old?.dispose();
     final next=CameraController(cameras[cameraIndex],ResolutionPreset.max,enableAudio:false,
       imageFormatGroup:Platform.isAndroid?ImageFormatGroup.nv21:ImageFormatGroup.bgra8888);
@@ -85,7 +88,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   @override void didChangeAppLifecycleState(AppLifecycleState state){
     final c=controller;
     if(state==AppLifecycleState.inactive&&c!=null&&c.value.isInitialized&&!shooting){
-      generation++;controller=null;c.dispose();if(mounted)setState((){fit=null;livePoints={};silhouetteMatch=null;message='Camera paused.';});
+      generation++;controller=null;c.dispose();if(mounted)setState((){fit=null;livePoints={};silhouetteMatch=null;tracking.reset();message='Camera paused.';});
     }else if(state==AppLifecycleState.resumed&&controller==null&&!opening&&!shooting&&cameras.isNotEmpty){openCamera();}
   }
   @override void dispose(){
@@ -123,7 +126,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       final rgba=await fresh.toByteData(format:ui.ImageByteFormat.rawRgba);
       final stats=rgba==null?null:SilhouetteStats.fromRgba(rgba.buffer.asUint8List(),fresh.width,fresh.height,stride:2);
       if(!mounted){fresh.dispose();return;}
-      final old=mask;setState((){mask=fresh;referenceSilhouette=stats;loadedMaskPath=path;if(!guideBypass)mode='outline';
+      final old=mask;setState((){mask=fresh;referenceSilhouette=stats;loadedMaskPath=path;
+        tracking.reset();fit=null;livePoints={};silhouetteMatch=null;if(!guideBypass)mode='outline';
         message=widget.pose.prep.quality=='native-quality'?'Detailed local guide ready.':'Fast guide ready; quality refinement continues in the background.';});old?.dispose();
     }catch(_){}
   }
@@ -156,17 +160,18 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     silhouetteInFlight=true;lastSilhouetteMs=now;
     try{
       final result=await liveSegment.processImage(input);
-      if(!mounted||generation!=token)return;
+      if(!mounted||generation!=token||!identical(referenceSilhouette,ref))return;
       if(DateTime.now().millisecondsSinceEpoch-now>1200){setState(()=>silhouetteMatch=null);return;}
-      if(result==null){setState(()=>silhouetteMatch=null);return;}
+      if(result==null){setState((){silhouetteMatch=null;tracking.observeMask(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});return;}
       final stats=SilhouetteStats.fromConfidence(result.confidences,result.width,result.height,stride:2);
-      if(stats==null){if(mounted)setState(()=>silhouetteMatch=null);return;}
+      if(stats==null){if(mounted)setState((){silhouetteMatch=null;tracking.observeMask(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});return;}
       final match=compareSilhouettes(ref,stats);
       if(!mounted||generation!=token)return;
       setState((){
         silhouetteMatch=match;
         lastSilhouetteEvidenceMs=now;
-        if(match.reliable&&autoAlign&&!manualAlignment&&(fit==null||widget.pose.prep.landmarks.isEmpty)){
+        tracking.observeMask(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:match.reliable);
+        if(tracking.state!=TrackingState.search&&match.reliable&&autoAlign&&!manualAlignment&&(fit==null||widget.pose.prep.landmarks.isEmpty)){
           x=(x*.80+match.dx*.20).clamp(-.45,.45);
           y=(y*.80+match.dy*.20).clamp(-.45,.45);
           scale=(scale*.82+match.scale*.18).clamp(.35,2.5);
@@ -188,19 +193,24 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       final results=await livePose.processImage(input);
       if(!mounted||generation!=token)return;
       if(DateTime.now().millisecondsSinceEpoch-now>1200){setState((){fit=null;livePoints={};});return;}
-      if(results.isEmpty){setState((){fit=null;livePoints={};});return;}
+      if(results.isEmpty){setState((){fit=null;livePoints={};tracking.observePose(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});return;}
       final pose=results.first;
       final rotated=c.description.sensorOrientation==90||c.description.sensorOrientation==270;
       final logicalW=(rotated?image.height:image.width).toDouble(),logicalH=(rotated?image.width:image.height).toDouble();
       final points=<String,PosePoint>{};
       for(final landmark in pose.landmarks.values){
+        if(!landmark.x.isFinite||!landmark.y.isFinite||!landmark.z.isFinite||
+            !landmark.likelihood.isFinite||landmark.likelihood<0||landmark.likelihood>1)continue;
         var nx=(landmark.x/logicalW).clamp(-.5,1.5),ny=(landmark.y/logicalH).clamp(-.5,1.5);
         if(c.description.lensDirection==CameraLensDirection.front)nx=1-nx;
         points[landmark.type.name]=PosePoint(nx,ny,landmark.z/max(logicalW,logicalH),landmark.likelihood.clamp(0,1));
       }
       final target=transformReference(widget.pose.prep.landmarks,x:x,y:y,scale:scale,angle:angle,mirror:mirror);
       final result=target.isEmpty?null:comparePoses(target,points);
-      setState((){livePoints=points;fit=result;lastPoseEvidenceMs=now;});
+      setState((){livePoints=points;fit=result;lastPoseEvidenceMs=now;
+        tracking.observePose(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,
+          reliable:result!=null&&result.visible>=6&&result.perJoint.isNotEmpty);
+      });
     }catch(_){if(mounted&&generation==token)setState((){fit=null;livePoints={};});}
     finally{poseInFlight=false;}
   }
@@ -263,7 +273,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       ButtonSegment(value:'standard',label:Text('Standard')),
       ButtonSegment(value:'coach',label:Text('Coach')),
       ButtonSegment(value:'off',label:Text('Off'))],
-      selected:{coachMode},onSelectionChanged:(s)=>setState(()=>coachMode=s.first)),
+      selected:{coachMode},onSelectionChanged:(s)=>setState((){coachMode=s.first;tracking.reset();fit=null;silhouetteMatch=null;livePoints={};})),
     const SizedBox(height:8),
     Row(children:[Expanded(child:FilledButton.tonal(onPressed:maskBusy||source==null?null:()=>buildMask(),
       child:Text(maskBusy?'Building guide…':'Build AI guide'))),const SizedBox(width:8),
@@ -306,13 +316,16 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     final portrait=MediaQuery.orientationOf(context)==Orientation.portrait;
     final ratio=portrait?1/cam.value.aspectRatio:cam.value.aspectRatio;
     final w=min(c.maxWidth,c.maxHeight*ratio),h=w/ratio;
+    final qualifiedFit=tracking.state==TrackingState.body&&
+      tracking.bodyAvailable(DateTime.now().millisecondsSinceEpoch)?fit:null;
     return Center(child:SizedBox(width:w,height:h,child:ClipRect(child:Stack(fit:StackFit.expand,children:[
       CameraPreview(cam),
       if(s!=null)GuideLayer(source:s,mask:mask,mode:mode,opacity:opacity,dim:dim,blur:blur,
-        x:x,y:y,scale:scale,angle:angle,mirror:mirror,signalColor:coachMode=='off'?null:(fit==null?Colors.grey:HSVColor.fromAHSV(1,fit!.score*1.2,.78,.95).toColor())),
-      if(coachMode=='coach'&&livePoints.isNotEmpty)CustomPaint(painter:LiveSkeletonPainter(livePoints,fit)),
+        x:x,y:y,scale:scale,angle:angle,mirror:mirror,signalColor:coachMode=='off'?null:(qualifiedFit==null?Colors.grey:HSVColor.fromAHSV(1,qualifiedFit.score*1.2,.78,.95).toColor())),
+      if(coachMode=='coach'&&qualifiedFit!=null&&livePoints.isNotEmpty)CustomPaint(painter:LiveSkeletonPainter(livePoints,qualifiedFit)),
       if(coachMode!='off')Positioned(bottom:16,left:12,right:12,child:FitHud(
-        result:fit,silhouette:silhouetteMatch,mode:coachMode,preparing:widget.pose.prep.landmarks.isEmpty)),
+        result:fit,silhouette:silhouetteMatch,mode:coachMode,preparing:widget.pose.prep.landmarks.isEmpty,
+        tracking:tracking)),
       GestureDetector(behavior:HitTestBehavior.opaque,
         onTapUp:(d)async{try{final point=Offset((d.localPosition.dx/w).clamp(0.0,1.0),(d.localPosition.dy/h).clamp(0.0,1.0));
           await cam.setFocusPoint(point);await cam.setExposurePoint(point);HapticFeedback.selectionClick();}catch(e){report(e);}},
@@ -321,6 +334,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
           focal=d.localFocalPoint;scale=(baseScale*d.scale).clamp(.25,3.0);angle=(baseAngle+d.rotation).clamp(-pi,pi);});}),
       if(mask==null&&!guideBypass&&mode!='off')Positioned.fill(child:GuidePrepOverlay(
         stage:widget.pose.prep.stage,waitingSeconds:guideWaitSeconds,busy:maskBusy,
+        terminalState:widget.pose.prep.job?.terminalState,
         onBuild:maskBusy?null:()=>buildMask(),
         onBypass:()=>setState((){guideBypass=true;mode='off';message='Guide bypassed. Clean capture remains available.';}),
         onBack:()=>Navigator.maybePop(context))),
@@ -336,11 +350,13 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
 
 class GuidePrepOverlay extends StatelessWidget{
   const GuidePrepOverlay({super.key,required this.stage,required this.waitingSeconds,required this.busy,
-    required this.onBuild,required this.onBypass,required this.onBack});
+    required this.onBuild,required this.onBypass,required this.onBack,this.terminalState});
   final String stage;final int waitingSeconds;final bool busy;
+  final String? terminalState;
   final VoidCallback? onBuild;final VoidCallback onBypass,onBack;
   @override Widget build(BuildContext context){
     final takingLong=waitingSeconds>=10;
+    final stopped=terminalState!=null&&!busy;
     return ColoredBox(color:Colors.black.withValues(alpha:.74),child:Center(child:ConstrainedBox(
       constraints:const BoxConstraints(maxWidth:360),child:Card(
         color:const Color(0xee1c1920),child:Padding(padding:const EdgeInsets.all(18),child:Column(
@@ -351,12 +367,13 @@ class GuidePrepOverlay extends StatelessWidget{
             const SizedBox(height:6),
             Text(stage.isEmpty?'Starting local person analysis…':stage,textAlign:TextAlign.center),
             const SizedBox(height:12),
-            const LinearProgressIndicator(),
+            if(!stopped)const LinearProgressIndicator(),
             const SizedBox(height:8),
-            Text('Waiting here: ${waitingSeconds}s · ETA: ${takingLong?'taking longer than usual':'measuring…'}',
+            Text(stopped?'Processing stopped. Retry or continue without guide.':
+              'Waiting here: ${waitingSeconds}s · ${takingLong?'taking longer than usual':'No calibrated time estimate'}',
               style:Theme.of(context).textTheme.bodySmall,textAlign:TextAlign.center),
             const SizedBox(height:14),
-            if(onBuild!=null)FilledButton.tonal(onPressed:onBuild,child:Text(busy?'Building guide…':'Prioritize guide now')),
+            if(onBuild!=null)FilledButton.tonal(onPressed:onBuild,child:Text(busy?'Building guide…':stopped?'Retry guide':'Prioritize guide now')),
             Wrap(alignment:WrapAlignment.center,spacing:8,children:[
               TextButton(onPressed:onBypass,child:const Text('Continue without guide')),
               TextButton(onPressed:onBack,child:const Text('Back'))
@@ -380,12 +397,14 @@ class _PrepSkeletonPainter extends CustomPainter{
 }
 
 class FitHud extends StatelessWidget{
-  const FitHud({super.key,required this.result,required this.silhouette,required this.mode,required this.preparing});
+  const FitHud({super.key,required this.result,required this.silhouette,required this.mode,required this.preparing,required this.tracking});
   final FitResult? result;final SilhouetteMatch? silhouette;final String mode;final bool preparing;
+  final EvidenceTracker tracking;
   @override Widget build(BuildContext context){
     final r=result,s=silhouette;
-    final poseReliable=!preparing&&r!=null&&r.visible>=6&&r.perJoint.isNotEmpty;
-    final shapeReliable=s?.reliable==true;
+    final now=DateTime.now().millisecondsSinceEpoch;
+    final poseReliable=tracking.state==TrackingState.body&&tracking.bodyAvailable(now)&&!preparing&&r!=null&&r.visible>=6&&r.perJoint.isNotEmpty;
+    final shapeReliable=tracking.state!=TrackingState.search&&tracking.shapeAvailable(now)&&s?.reliable==true;
     final signal=poseReliable?r.score:(shapeReliable?s!.shapeScore:0);
     final color=!(poseReliable||shapeReliable)?Colors.grey:HSVColor.fromAHSV(1,signal*1.2,.80,.96).toColor();
     final hint=poseReliable?r.hint:shapeReliable?s!.hint:(preparing?'Reference joints unavailable · using silhouette when possible':'Find your body in frame');
@@ -403,7 +422,7 @@ class FitHud extends StatelessWidget{
         Container(width:9,height:9,decoration:BoxDecoration(shape:BoxShape.circle,color:color,
           boxShadow:[BoxShadow(blurRadius:8,color:color.withValues(alpha:.45))])),
         const SizedBox(width:7),
-        Text(poseReliable?'${r.score}':shapeReliable?'SHAPE':'—',style:TextStyle(color:color,fontSize:13,fontWeight:FontWeight.w800)),
+        Text(poseReliable?'BODY ${r.score}':shapeReliable?'SHAPE':'SEARCH',style:TextStyle(color:color,fontSize:13,fontWeight:FontWeight.w800)),
         const SizedBox(width:7),
         Flexible(child:Text(hint,maxLines:1,overflow:TextOverflow.ellipsis,
           style:const TextStyle(fontSize:11,fontWeight:FontWeight.w600))),
