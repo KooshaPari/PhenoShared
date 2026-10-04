@@ -1,7 +1,7 @@
 {
   "level": "L2",
   "environment": "Node VM, mocked canvas/model/storage",
-  "passed": 10,
+  "passed": 11,
   "tests": [
     "mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated",
     "hanging providers terminate through fast and quality budgets",
@@ -12,6 +12,7 @@
     "rejected cache preserves usable guide and terminal warning",
     "failed decoded asset cache can recover without changing the guide revision",
     "manual correction decode deadline preserves previous mask and terminates with warning",
-    "superseded manual correction cannot overwrite automatic retry or publish its failure"
+    "superseded manual correction cannot overwrite automatic retry or publish its failure",
+    "failed corrected-mask cache preserves edit and explicitly warns it is session-only"
   ]
 }

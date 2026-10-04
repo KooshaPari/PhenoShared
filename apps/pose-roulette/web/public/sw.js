@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='0.7.1-rc.8';
+const VERSION='0.7.1-rc.9';
 const PREFIX='pose-roulette:'+self.registration.scope+':',CACHE=PREFIX+VERSION;
 const ASSETS=['./','./model-assets.js','./job-lifecycle.js','./tracking-state.js','./mesh-safety.js','./reference-orientation.js','./vendor/thin-plate-spline-0.1.0.LICENSE','./vendor/thin-plate-spline-0.1.0.js','./releases/CHAT-RELEASE-TEMPLATE.md','./CHANGELOG.engineering.md','./release.json','./VERSIONING.md','./CHANGELOG.md','./changelog.html','./index.html','./upgrade.css','./masks.js','./mask-worker.js','./pose-semantics.js','./registration.js','./tps-adapter.js','./person-engine.js','./person-worker.js','./pose-fit.js','./pose-engine.js','./pose-worker.js','./preprocess.js','./coach.js','./recap-art.js','./recap.js','./camera.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png'];
 const URLS=ASSETS.map(p=>new URL(p,self.registration.scope).href);

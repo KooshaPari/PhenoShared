@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.8 · early-access web app**
+**Current release: v0.7.1-rc.9 · early-access web app**
 
-Template exports cancel cleanly and can retry. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Corrected guides warn when saving fails. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,24 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.9] — 2026-10-04 — Corrected guides warn when saving fails
+
+**Availability:** Web release candidate; deployment evidence recorded separately.
+
+Your hand-corrected guide stays usable when storage fails, with a warning to save or retry before reloading.
+
+### Fixed
+
+- A failed or timed-out corrected-guide cache write now warns that the edit is available only for this session.
+
+### Improved
+
+- Corrected mask remains usable and its lifecycle ends ready-with-warning when saving fails.
+
+### Still open / qualification
+
+- Storage-failure regression uses mocked browser persistence; real device storage and target-phone acceptance remain unqualified.
 
 ## [v0.7.1-rc.8] — 2026-10-04 — Template exports cancel cleanly and can retry
 

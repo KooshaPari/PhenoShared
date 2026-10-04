@@ -8,6 +8,17 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.9 — 2026-10-04
+
+Web release candidate; deployment evidence recorded separately.
+
+- 11 L2 preprocessing scheduler cases pass; all 10 reliability test files pass. No new model or target-device evidence.
+
+### Evidence / provenance
+
+- `tests-reliability/scheduler.test.cjs`
+- `evidence-reliability/manual-cache-release-20261004.json`
+
 ## v0.7.1-rc.8 — 2026-10-04
 
 Web release candidate; deployment evidence recorded separately.

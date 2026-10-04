@@ -353,7 +353,9 @@
     if(!owns(p,revision))return;const {c,base,assets}=assetsResult;p.mask=maskBlob;
     p.prep={...(p.prep||{}),version:VERSION,status:'ready',stage:'Ready',ready:true,quality:'manual',...assets,
       landmarks:p.prep?.landmarks||[],worldLandmarks:p.prep?.worldLandmarks||[],silhouette:silhouetteStats(base,p.prep?.landmarks||[],c.width,c.height),manualMask:true,warning:'Hand-corrected mask. Body landmarks are unchanged; crop/re-upload if the target person changed.',updatedAt:Date.now()};
-    await persist(p,revision);if(!owns(p,revision))return;notify(p);await prime(p);
+    const cached=await persist(p,revision);if(!owns(p,revision))return;
+    if(!cached)p.prep.warning=[p.prep.warning,'Corrected guide is usable for this session; cache write failed. Save or retry before reloading.'].filter(Boolean).join(' · ');
+    notify(p);await prime(p);
     }catch(error){
       if(!owns(p,revision))return;
       // Preserve the previous usable guide when only the replacement failed.

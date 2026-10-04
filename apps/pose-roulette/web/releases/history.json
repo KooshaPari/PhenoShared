@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.8",
+  "current_version": "0.7.1-rc.9",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,22 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-9",
+      "label": "v0.7.1-rc.9",
+      "semver": "0.7.1-rc.9",
+      "title": "Corrected guides warn when saving fails",
+      "date": "2026-10-04",
+      "availability": "Web release candidate; deployment evidence recorded separately",
+      "summary": "Your hand-corrected guide stays usable when storage fails, with a warning to save or retry before reloading.",
+      "changes": {
+        "Fixed": ["A failed or timed-out corrected-guide cache write now warns that the edit is available only for this session."],
+        "Improved": ["Corrected mask remains usable and its lifecycle ends ready-with-warning when saving fails."]
+      },
+      "limits": ["Storage-failure regression uses mocked browser persistence; real device storage and target-phone acceptance remain unqualified."],
+      "engineering": ["11 L2 preprocessing scheduler cases pass; all 10 reliability test files pass. No new model or target-device evidence."],
+      "evidence": ["tests-reliability/scheduler.test.cjs", "evidence-reliability/manual-cache-release-20261004.json"]
+    },
     {
       "id": "v0-7-1-rc-8",
       "label": "v0.7.1-rc.8",
