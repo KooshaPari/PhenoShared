@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import 'native.dart';
 import 'pose_fit.dart';
 import 'silhouette_fit.dart';
 import 'tracking.dart';
+import 'preparation_job.dart';
 
 class CapturePage extends StatefulWidget{
   const CapturePage({super.key,required this.deck,required this.pose,required this.draw,required this.initialMirror});
@@ -29,6 +31,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   bool poseInFlight=false,silhouetteInFlight=false;int lastPoseMs=0,lastSilhouetteMs=0;
   int lastPoseEvidenceMs=0,lastSilhouetteEvidenceMs=0;
   final tracking=EvidenceTracker();
+  Size guideViewport=Size.zero;
   FitResult? fit;SilhouetteStats? referenceSilhouette;SilhouetteMatch? silhouetteMatch;
   Map<String,PosePoint> livePoints={};
   bool guideBypass=false,autoAlign=true,manualAlignment=false;int guideWaitSeconds=0;Timer? guideTicker;
@@ -92,6 +95,10 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     }else if(state==AppLifecycleState.resumed&&controller==null&&!opening&&!shooting&&cameras.isNotEmpty){openCamera();}
   }
   @override void dispose(){
+    final manual=widget.pose.prep.job;
+    if(manual!=null&&manual.active&&manual.jobId.startsWith('manual-')){
+      manual.finish('cancelled',DateTime.now().millisecondsSinceEpoch);
+    }
     generation++;maskGeneration++;WidgetsBinding.instance.removeObserver(this);widget.deck.removeListener(syncPreparedAssets);subscription?.cancel();guideTicker?.cancel();
     Native.cameraActive(false);controller?.dispose();livePose.close();liveSegment.close();source?.dispose();mask?.dispose();super.dispose();
   }
@@ -119,13 +126,15 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     }
   }
   Future<void> syncPreparedAssets()async{
+    if(maskBusy)return;
+    final manualGeneration=maskGeneration;
     final path=widget.pose.maskPath;
     if(path==null||path==loadedMaskPath||!await File(path).exists())return;
     try{
       final fresh=await pictureFile(path,maxSide:1280);
       final rgba=await fresh.toByteData(format:ui.ImageByteFormat.rawRgba);
       final stats=rgba==null?null:SilhouetteStats.fromRgba(rgba.buffer.asUint8List(),fresh.width,fresh.height,stride:2);
-      if(!mounted){fresh.dispose();return;}
+      if(!mounted||maskBusy||manualGeneration!=maskGeneration||widget.pose.maskPath!=path){fresh.dispose();return;}
       final old=mask;setState((){mask=fresh;referenceSilhouette=stats;loadedMaskPath=path;
         tracking.reset();fit=null;livePoints={};silhouetteMatch=null;if(!guideBypass)mode='outline';
         message=widget.pose.prep.quality=='native-quality'?'Detailed local guide ready.':'Fast guide ready; quality refinement continues in the background.';});old?.dispose();
@@ -178,7 +187,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
           angle=angle*.82+match.rotation*.18;
         }
       });
-    }catch(_){if(mounted&&generation==token)setState(()=>silhouetteMatch=null);}
+    }catch(_){if(mounted&&generation==token&&identical(referenceSilhouette,ref))setState((){silhouetteMatch=null;tracking.observeMask(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});}
     finally{silhouetteInFlight=false;}
   }
 
@@ -205,20 +214,51 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         if(c.description.lensDirection==CameraLensDirection.front)nx=1-nx;
         points[landmark.type.name]=PosePoint(nx,ny,landmark.z/max(logicalW,logicalH),landmark.likelihood.clamp(0,1));
       }
-      final target=transformReference(widget.pose.prep.landmarks,x:x,y:y,scale:scale,angle:angle,mirror:mirror);
+      final reference=source;
+      final target=reference==null? <String,PosePoint>{}:transformReference(widget.pose.prep.landmarks,
+        x:x,y:y,scale:scale,angle:angle,mirror:mirror,
+        sourceWidth:reference.width.toDouble(),sourceHeight:reference.height.toDouble(),
+        viewportWidth:guideViewport.width,viewportHeight:guideViewport.height);
       final result=target.isEmpty?null:comparePoses(target,points);
       setState((){livePoints=points;fit=result;lastPoseEvidenceMs=now;
         tracking.observePose(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,
           reliable:result!=null&&result.visible>=6&&result.perJoint.isNotEmpty);
       });
-    }catch(_){if(mounted&&generation==token)setState((){fit=null;livePoints={};});}
+    }catch(_){if(mounted&&generation==token)setState((){fit=null;livePoints={};tracking.observePose(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});}
     finally{poseInFlight=false;}
   }
 
   Future<void> buildMask({Rect? crop})async{
     if(source==null||maskBusy)return;final token=++maskGeneration;
+    final job=manualJob(token);
     setState((){maskBusy=true;message=Platform.isIOS?'Apple Vision is finding the person locally…':'Native subject segmentation is finding the person locally…';});
+    try{
+      await _buildMaskAttempt(crop,token,job).timeout(const Duration(seconds:30));
+    }catch(e){
+      if(mounted&&token==maskGeneration){
+        maskGeneration++;job.finish(mask==null?'failed':'ready-with-warning',DateTime.now().millisecondsSinceEpoch);
+        setState(()=>message=e is TimeoutException?'Taking longer than usual. Retry or continue without guide.':'AI mask failed: $e. Previous guide retained; Edit remains available.');
+      }
+    }finally{if(mounted&&(token==maskGeneration||job.terminalState!=null))setState(()=>maskBusy=false);}
+  }
+  PreparationJob manualJob(int token){
+    // Explicit replacement owns this guide before any asynchronous work.
+    widget.pose.prep.quality='manual';
+    final now=DateTime.now().millisecondsSinceEpoch;
+    final job=PreparationJob(jobId:'manual-${uniqueId()}',generation:token,
+      sourceRevision:widget.pose.path,startedAt:now,deadline:now+30000,
+      attempt:(widget.pose.prep.job?.attempt??0)+1,stage:'manual-segmentation');
+    widget.pose.prep.job=job;return job;
+  }
+  void checkManual(int token,PreparationJob job){
+    if(!mounted||token!=maskGeneration||!widget.deck.poses.contains(widget.pose)||
+        !job.active||job.overBudget(DateTime.now().millisecondsSinceEpoch)){
+      throw TimeoutException('Manual guide attempt ended.');
+    }
+  }
+  Future<void> _buildMaskAttempt(Rect? crop,int token,PreparationJob job)async{
     final scratch=<File>[];
+    ui.Image? owned;
     try{
       var input=widget.pose.path;
       if(crop!=null){
@@ -229,25 +269,55 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         try{await file.writeAsBytes(await pngBytes(im));}finally{im.dispose();}input=file.path;
       }
       final file=File('${widget.deck.root}/mask-work-${uniqueId()}.png');scratch.add(file);
+      checkManual(token,job);
       await Native.matte(input,file.path,quality:'quality');
-      if(!mounted||token!=maskGeneration)return;
-      var result=await pictureFile(file.path,maxSide:1280);
+      checkManual(token,job);
+      var result=await pictureFile(file.path,maxSide:1280);owned=result;
+      checkManual(token,job);
       if(crop!=null){
         final s=source!,factor=min(1.0,1280/max(s.width,s.height)),w=(s.width*factor).round(),h=(s.height*factor).round();
         final recorder=ui.PictureRecorder();Canvas(recorder).drawImageRect(result,
           Rect.fromLTWH(0,0,result.width.toDouble(),result.height.toDouble()),
           Rect.fromLTWH(crop.left*w,crop.top*h,crop.width*w,crop.height*h),Paint());
-        final picture=recorder.endRecording(),full=await picture.toImage(w,h);picture.dispose();result.dispose();result=full;
+        final picture=recorder.endRecording(),full=await picture.toImage(w,h);picture.dispose();result.dispose();result=full;owned=full;
       }
       final bytes=await pngBytes(result);
-      await widget.deck.setMask(widget.pose,bytes);
-      if(!mounted||token!=maskGeneration){result.dispose();return;}
-      final old=mask;setState((){mask=result;mode='outline';message='Local person mask ready. Check hands, clothing and gaps; Edit can correct mistakes.';});old?.dispose();
-    }catch(e){if(mounted&&token==maskGeneration)setState(()=>message='AI mask failed: $e. Edit remains available without AI.');}
-    finally{
-      for(final f in scratch){try{if(await f.exists())await f.delete();}catch(_) {}}
-      if(mounted&&token==maskGeneration)setState(()=>maskBusy=false);
+      checkManual(token,job);
+      await _publishManual(bytes,result,token,job);
+      owned=null;
+      if(mounted)setState(()=>message='Local person mask ready. Check hands, clothing and gaps; Edit can correct mistakes.');
     }
+    finally{
+      owned?.dispose();
+      // This finally belongs to the underlying attempt, not its timeout wrapper:
+      // uncancelled native writes finish before their scratch files are deleted.
+      for(final f in scratch){try{if(await f.exists())await f.delete();}catch(_) {}}
+    }
+  }
+  Future<void> _publishManual(Uint8List bytes,ui.Image image,int token,PreparationJob job)async{
+    checkManual(token,job);job.enter('manual-cache-write',DateTime.now().millisecondsSinceEpoch);
+    final rgba=await image.toByteData(format:ui.ImageByteFormat.rawRgba);
+    checkManual(token,job);
+    final stats=rgba==null?null:SilhouetteStats.fromRgba(rgba.buffer.asUint8List(),image.width,image.height,stride:2);
+    final previousPath=widget.pose.maskPath;
+    final previousReady=widget.pose.prep.ready,previousStage=widget.pose.prep.stage;
+    final file=File('${widget.deck.root}/${widget.pose.id}-manual-${uniqueId()}.png');
+    await file.writeAsBytes(bytes,flush:true);
+    checkManual(token,job);
+    widget.pose.prep.quality='manual';widget.pose.maskPath=file.path;
+    widget.pose.prep.stage='Ready';widget.pose.prep.ready=true;
+    try{
+      await widget.deck.save();checkManual(token,job);
+    }catch(_){
+      if(widget.pose.maskPath==file.path){
+        widget.pose.maskPath=previousPath;
+        if(widget.pose.prep.job==job){widget.pose.prep.ready=previousReady;widget.pose.prep.stage=previousStage;}
+      }
+      rethrow;
+    }
+    widget.pose.prep.stage='Ready';widget.pose.prep.ready=true;
+    job.finish('ready',DateTime.now().millisecondsSinceEpoch,revision:token);
+    final old=mask;setState((){mask=image;referenceSilhouette=stats;loadedMaskPath=file.path;mode='outline';tracking.reset();fit=null;livePoints={};silhouetteMatch=null;});old?.dispose();
   }
   Future<void> edit()async{
     final s=source;if(s==null||maskBusy)return;
@@ -258,8 +328,20 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       // Claim ownership before asynchronous cache writes so background workers
       // cannot replace this correction between setMask and the quality flag.
       widget.pose.prep.quality='manual';
-      await widget.deck.setMask(widget.pose,result.png!);widget.pose.prep.stage='Ready';widget.pose.prep.ready=true;await widget.deck.save();final image=await decodePicture(result.png!,maxSide:1280);
-      if(!mounted){image.dispose();return;}final old=mask;setState((){mask=image;mode='outline';message='Your corrected mask is saved with the reference.';});old?.dispose();
+      final token=++maskGeneration,job=manualJob(token);
+      setState(()=>maskBusy=true);
+      Future<void> attempt()async{
+        final image=await decodePicture(result.png!,maxSide:1280);var published=false;
+        try{checkManual(token,job);await _publishManual(result.png!,image,token,job);published=true;}
+        finally{if(!published)image.dispose();}
+      }
+      try{
+        await attempt().timeout(const Duration(seconds:30));
+        if(mounted&&token==maskGeneration)setState(()=>message='Your corrected mask is saved with the reference.');
+      }catch(e){
+        if(mounted&&token==maskGeneration){maskGeneration++;job.finish(mask==null?'failed':'ready-with-warning',DateTime.now().millisecondsSinceEpoch);
+          setState(()=>message='Correction was not confirmed saved. Previous guide retained. Retry Edit. $e');}
+      }finally{if(mounted&&(token==maskGeneration||job.terminalState!=null))setState(()=>maskBusy=false);}
     }
   }
   Widget range(String title,double value,double low,double high,ValueChanged<double> change)=>Row(children:[
@@ -316,6 +398,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     final portrait=MediaQuery.orientationOf(context)==Orientation.portrait;
     final ratio=portrait?1/cam.value.aspectRatio:cam.value.aspectRatio;
     final w=min(c.maxWidth,c.maxHeight*ratio),h=w/ratio;
+    guideViewport=Size(w,h);
     final qualifiedFit=tracking.state==TrackingState.body&&
       tracking.bodyAvailable(DateTime.now().millisecondsSinceEpoch)?fit:null;
     return Center(child:SizedBox(width:w,height:h,child:ClipRect(child:Stack(fit:StackFit.expand,children:[
