@@ -94,7 +94,9 @@ class Pose {
   bool used;
   String? maskPath;
   PosePreparation prep;
-  Map<String, dynamic> json() => {'id':id,'name':name,'used':used,'masked':maskPath != null,'prep':prep.json()};
+  Map<String, dynamic> json() => {'id':id,'name':name,'used':used,'masked':maskPath != null,
+    // Store a deck-relative filename so sandbox relocation preserves guides.
+    'maskPath':maskPath==null?null:File(maskPath!).uri.pathSegments.last,'prep':prep.json()};
 }
 class Draw {
   Draw({required this.winnerId, required this.wheelPath, required this.start,
@@ -128,8 +130,8 @@ class Deck extends ChangeNotifier {
   List<Pose> get eligible => noRepeats ? poses.where((p) => !p.used).toList() : List.of(poses);
   Pose? get selected => poses.where((p) => p.id == lastId).firstOrNull;
   String get root => directory.path;
-  Future<void> load() async {
-    directory = Directory('${(await getApplicationSupportDirectory()).path}/pose-roulette');
+  Future<void> load({Directory? storageDirectory}) async {
+    directory = storageDirectory??Directory('${(await getApplicationSupportDirectory()).path}/pose-roulette');
     await directory.create(recursive:true);
     final file = File('$root/deck.json');
     if (!await file.exists()) return;
@@ -141,9 +143,9 @@ class Deck extends ChangeNotifier {
       if (!RegExp(r'^[0-9-]+$').hasMatch(id)) continue;
       final path = '$root/$id.png';
       if (!await File(path).exists()) continue;
-      final mask = '$root/$id-mask.png';
+      final mask = await _storedMask(id,p['maskPath'],p['masked']==true);
       poses.add(Pose(id,p['name'] as String? ?? 'Pose',path,used:p['used'] == true,
-        maskPath:p['masked'] == true && await File(mask).exists() ? mask : null,
+        maskPath:mask,
         prep:PosePreparation.fromJson(p['prep'])));
     }
     if (j['lastDraw'] != null) lastDraw = Draw.fromJson(Map<String,dynamic>.from(j['lastDraw']));
@@ -152,6 +154,22 @@ class Deck extends ChangeNotifier {
       if (await File(shot.path).exists()) lastShot = shot;
     }
     notifyListeners();
+  }
+  Future<String?> _storedMask(String id,Object? stored,bool masked)async{
+    if(!masked)return null;
+    // Legacy decks carry only masked=true and the original fixed filename.
+    // An explicit invalid/missing path must not silently resurrect an old mask.
+    final name=stored==null?'$id-mask.png':stored;
+    if(name is! String||!RegExp(r'^[0-9A-Za-z-]+\.png$').hasMatch(name)||
+        !(name=='$id-mask.png'||name.startsWith('$id-mask-')||name.startsWith('$id-manual-')))return null;
+    final file=File('$root/$name');
+    try{
+      if(!await file.exists())return null;
+      final canonicalRoot=await directory.resolveSymbolicLinks();
+      final canonicalFile=await file.resolveSymbolicLinks();
+      if(File(canonicalFile).parent.path!=canonicalRoot)return null;
+      return file.path;
+    }on FileSystemException{return null;}
   }
   Future<void> save() {
     final snapshot = jsonEncode({'version':1,'poses':poses.map((p)=>p.json()).toList(),
