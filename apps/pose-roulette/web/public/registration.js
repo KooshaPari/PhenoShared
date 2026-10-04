@@ -112,10 +112,10 @@
         improvement:Math.round(Math.max(0,improvement)*100),mode:'bounded-principal-axis-warp'},reason:null};
   }
   const core=[11,12,23,24];
-  const pointOK=p=>p&&finite(p.x)&&finite(p.y)&&Math.min(p.visibility??0,p.presence??0)>=.65;
+  const pointOK=p=>p&&finite(p.x)&&finite(p.y)&&finite(p.visibility)&&finite(p.presence)&&p.visibility>=.65&&p.visibility<=1&&p.presence>=.65&&p.presence<=1;
   function jointFit(ref,live,{sourceAspect=1,liveAspect=1,mirrorX=false}={}){
     if(!finite(sourceAspect)||!finite(liveAspect)||sourceAspect<=0||liveAspect<=0)return null;
-    const pairs=core.filter(i=>pointOK(ref?.[i])&&pointOK(live?.[i])).map(i=>{
+    const pairs=core.filter(i=>pointOK(ref?.[i])).map(i=>{
       const r=ref[i],j=mirrorX?(i%2===1?i+1:i-1):i,l=live[j];if(!pointOK(l))return null;
       return {rx:(mirrorX?1-r.x:r.x)*sourceAspect,ry:r.y,lx:l.x*liveAspect,ly:l.y,w:Math.min(r.visibility,r.presence,l.visibility,l.presence)};
     }).filter(Boolean);
