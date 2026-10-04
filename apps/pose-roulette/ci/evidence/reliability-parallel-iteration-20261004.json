@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2026-10-04",
+  "product": "Pose Roulette",
+  "version": "0.5.6",
+  "sourceRevision": "452c37db2eecaedefca60f3db8cf8912c21c0648",
+  "ci": {
+    "provider": "Codemagic",
+    "buildId": "6ac217347394575b200aed57",
+    "url": "https://codemagic.io/app/6abea53218ce0d48448b19ba/build/6ac217347394575b200aed57",
+    "statusAtRecording": "finished",
+    "durationSeconds": 350,
+    "flutterTest": {"level": "L1", "passed": 37, "execution": "actual hosted Flutter runner"},
+    "staticPreflight": {"level": "L0", "passed": 43},
+    "androidCompile": "passed",
+    "artifactIntegrity": "Retrieved ZIP and APK CRC pass; all four enclosed SHA256 checks pass",
+    "apkSha256": "693019f0daa33100b11c8ca2516dacf45d02636102d1d7f9580ceb61458852b8"
+  },
+  "qualifiedChanges": [
+    "Parallel native reliability iteration: preprocessing ownership/recovery and evidence-qualified tracking hardening",
+    "Candidate anatomical anchors fail closed on nonfinite inputs, excessive displacement, torso inversion/area distortion, bone distortion and adaptation energy",
+    "Candidate adaptation remains canonical-score independent and the active native guide renderer remains rigid",
+    "Deterministic semantic profile distinguishes observed, inferred, unknown and confidence; missing or unreliable wrists/knees do not become definite coaching features",
+    "Screen orientation does not imply physical posture or support",
+    "Torso-relative lateral spans preserve semantic family through image rotation",
+    "Canonical reference landmark projection matches the renderer's aspect-preserving contain-fit matrix with translation, scale, rotation and mirror"
+  ],
+  "evidenceLimits": {
+    "nativeTPSRendered": false,
+    "nativeInterpolatedMeshQualified": false,
+    "difficultReferenceCorpusModelBenchmark": "pending",
+    "physicalTargetDeviceAcceptance": "pending",
+    "repeatedUserAcceptance": "pending",
+    "manualJobDurability": "partial; do not claim complete persisted job lifecycle or recovery contract",
+    "etaCalibration": "pending physical-device timing measurements",
+    "iosSigning": "paused at user direction",
+    "interpretation": "L0 source checks, L1 hosted unit tests and Android compilation do not establish L3 model quality, L4 physical phone behavior or L5 repeated user acceptance. Timeouts do not cancel underlying native ML/IO; manual terminal metadata becomes durable on a later save."
+  },
+  "spendingPolicy": "Permanent zero spend: no credit card attachment, paid-plan activation or new paid service authorization."
+}
