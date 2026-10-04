@@ -50,12 +50,16 @@ check("native silhouette matcher exists", "class SilhouetteStats" in silhouette 
 check("native silhouette matcher estimates principal axis", "atan2(2*cxy" in silhouette)
 check("native silhouette tests exist", (root/"test/silhouette_fit_test.dart").exists())
 
+check("quality readiness requires a retained mask", "pose.prep.ready=true;" not in preprocess and "pose.prep.ready=pose.maskPath!=null;" in preprocess)
+check("parallel perception errors have immediate observers", "observePreparationLane" in (root/"lib/preparation_lane.dart").read_text() and "final maskFuture=observePreparationLane(" in preprocess and "final matteFuture=observePreparationLane(" in preprocess)
+check("late preprocessing requires current ownership", "_owns(pose,revision)" in preprocess)
+check("stale camera evidence expires", "now-lastPoseEvidenceMs>1200" in capture and "now-lastSilhouetteEvidenceMs>1200" in capture)
+check("automatic mask publication never overwrites manual cache path", "mask-auto-${uniqueId()}" in preprocess and "File(generated).copy(stable)" not in preprocess)
+check("manual ownership precedes asynchronous correction write", capture.index("widget.pose.prep.quality='manual';") < capture.index("await widget.deck.setMask(widget.pose,result.png!)"))
+check("manual guides are excluded from fast queue", "pose.prep.quality=='manual' || _fastQueued" in preprocess)
+check("preparation lane regression tests exist", (root/"test/preparation_lane_test.dart").exists())
 if fail:
     print("\nFAILED:",", ".join(fail))
     sys.exit(1)
-check("quality readiness requires a retained mask", "pose.prep.ready=true;" not in preprocess and "pose.prep.ready=pose.maskPath!=null;" in preprocess)
-check("parallel perception errors have immediate observers", "class _Lane<T>" in preprocess and "final maskFuture=_observe(" in preprocess and "final matteFuture=_observe(" in preprocess)
-check("late preprocessing requires current ownership", "_owns(pose,revision)" in preprocess)
-check("stale camera evidence expires", "now-lastPoseEvidenceMs>1200" in capture and "now-lastSilhouetteEvidenceMs>1200" in capture)
 print("\nNative static source preflight passed.")
 
