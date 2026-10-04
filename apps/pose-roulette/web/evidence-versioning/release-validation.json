@@ -22,7 +22,7 @@
     "New baseline is latest and initial release survives",
     "Unconfirmed v4.0 and v4.6 are not marked shipped",
     "Known 34/72 stall retained in history",
-    "No native binary falsely declared delivered",
+    "Native compile is separate from physical acceptance",
     "No phantom old v2.x release",
     "Public history is self-contained",
     "All note assets are cached together",

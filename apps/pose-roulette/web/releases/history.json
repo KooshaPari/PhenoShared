@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.7",
+  "current_version": "0.7.1-rc.8",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,34 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-8",
+      "label": "v0.7.1-rc.8",
+      "semver": "0.7.1-rc.8",
+      "title": "Template exports cancel cleanly and can retry",
+      "date": "2026-10-04",
+      "availability": "Web release candidate; deployment evidence recorded separately",
+      "summary": "Cancelling a template pack cannot publish stale clips or disrupt an immediate retry.",
+      "changes": {
+        "Fixed": [
+          "Cancelled final clip cannot publish a completed-looking template pack.",
+          "A prior export cannot change the progress, busy state or result of a newer attempt.",
+          "Changing selected pose during export cannot mix old clips with a new reference."
+        ],
+        "Improved": [
+          "Cancellation releases the export controls immediately so the user can retry."
+        ]
+      },
+      "limits": [
+        "Browser VM cancellation/retry cases are L2 mocks; actual encoder cancellation and physical-device behavior remain unqualified."
+      ],
+      "engineering": [
+        "Three L2 regressions exercise the actual extracted template-pack handler with mocked browser media APIs."
+      ],
+      "evidence": [
+        "tests-reliability/template-recovery.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-7",
       "label": "v0.7.1-rc.7",
@@ -36,9 +64,17 @@
           "Failed, cancelled or timed-out recap image decoding can retry the same photo."
         ]
       },
-      "limits": ["Numerical and mocked tests do not qualify difficult-image model accuracy or physical-phone acceptance."],
-      "engineering": ["Ten L2 scheduler and twenty-two L1 registration cases pass; native lifecycle, tracking and candidate anchors are separately qualified. Native TPS rendering remains open."],
-      "evidence": ["tests-reliability/scheduler.test.cjs", "tests-v48/registration.test.cjs", "tests-reliability/recap-recovery.test.cjs"]
+      "limits": [
+        "Numerical and mocked tests do not qualify difficult-image model accuracy or physical-phone acceptance."
+      ],
+      "engineering": [
+        "Ten L2 scheduler and twenty-two L1 registration cases pass; native lifecycle, tracking and candidate anchors are separately qualified. Native TPS rendering remains open."
+      ],
+      "evidence": [
+        "tests-reliability/scheduler.test.cjs",
+        "tests-v48/registration.test.cjs",
+        "tests-reliability/recap-recovery.test.cjs"
+      ]
     },
     {
       "id": "v0-7-1-rc-6",

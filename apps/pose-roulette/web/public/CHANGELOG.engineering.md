@@ -8,6 +8,16 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.8 — 2026-10-04
+
+Web release candidate; deployment evidence recorded separately.
+
+- Three L2 regressions exercise the actual extracted template-pack handler with mocked browser media APIs.
+
+### Evidence / provenance
+
+- `tests-reliability/template-recovery.test.cjs`
+
 ## v0.7.1-rc.7 — 2026-10-04
 
 Web release candidate; deployment evidence recorded separately.

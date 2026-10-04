@@ -1,7 +1,7 @@
 {
   "level": "L2",
   "environment": "Node VM, mocked canvas/model/storage",
-  "passed": 7,
+  "passed": 10,
   "tests": [
     "mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated",
     "hanging providers terminate through fast and quality budgets",
@@ -9,6 +9,9 @@
     "superseded generation cannot overwrite successful retry with timeout error",
     "removed reference cannot be resurrected by late work",
     "hung cache after inference failure cannot hold preparation queue indefinitely",
-    "rejected cache preserves usable guide and terminal warning"
+    "rejected cache preserves usable guide and terminal warning",
+    "failed decoded asset cache can recover without changing the guide revision",
+    "manual correction decode deadline preserves previous mask and terminates with warning",
+    "superseded manual correction cannot overwrite automatic retry or publish its failure"
   ]
 }

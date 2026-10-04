@@ -1,6 +1,6 @@
 {
   "level": "L1",
-  "passed": 24,
+  "passed": 27,
   "tests": [
     "superseded job cannot transition or overwrite terminal result",
     "actual elapsed stage duration and deadline, no percentage",
@@ -16,6 +16,9 @@
     "mesh inversion rejected against unmirrored rigid baseline",
     "excessive displacement rejected",
     "nonfinite output and missing baseline rejected",
+    "invalid dimensions, anchors and safety bounds fail closed",
+    "malformed solver output cannot bypass mesh rejection",
+    "nonfinite anchor residual rejected even when sampled mesh is valid",
     "quarter-turn 0 inverse coordinates and asymmetric mask",
     "quarter-turn 1 inverse coordinates and asymmetric mask",
     "quarter-turn 2 inverse coordinates and asymmetric mask",

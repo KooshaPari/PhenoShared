@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-10-04",
+  "product": "Pose Roulette web",
+  "release": "0.7.1-rc.8",
+  "sourceChanges": [
+    "Template-pack generation is attempt-owned. Older progress, catch and finally callbacks cannot affect retries.",
+    "Cancellation after the last awaited clip cannot publish stale files.",
+    "Pose and spin snapshots prevent mixing clips across reference changes.",
+    "Cancel releases retry controls immediately."
+  ],
+  "tests": {
+    "templateRecovery": {"level": "L2", "passed": 3, "scope": "Production template-pack handler and listeners in Node VM; mocked media encoder and DOM"},
+    "nodeReliability": {"filesPassed": 10, "harnessTestsPassed": 10, "command": "node --test tests-reliability/*.test.cjs"},
+    "releaseIdentity": {"level": "L0", "checksPassed": 26},
+    "registration": {"level": "L1", "casesPassed": 22}
+  },
+  "limits": {
+    "deployment": "pending live release verification",
+    "actualBrowserEncoderCancellation": false,
+    "l3DifficultReferenceModelInference": false,
+    "l4TargetPhoneBehavior": false,
+    "l5RepeatedUserAcceptance": false,
+    "downloadedOriginalByteIdentity": false
+  }
+}
