@@ -16,6 +16,19 @@ Map<String,PosePoint> basePose(){
 }
 
 void main(){
+  test('inverted anatomical anchors reject adaptation without rewriting score',(){
+    final target=basePose();
+    target['leftShoulder']=const PosePoint(.49,.30,0,1);
+    target['rightShoulder']=const PosePoint(.51,.30,0,1);
+    final live=Map<String,PosePoint>.of(target);
+    live['leftShoulder']=target['rightShoulder']!;
+    live['rightShoulder']=target['leftShoulder']!;
+    final result=comparePoses(target,live);
+    expect(result.warp,isEmpty);
+    expect(result.shape,greaterThan(65));
+    expect(result.score,(result.shape*.78+result.framing*.22).round());
+    expect(result.score,lessThan(100));
+  });
   test('nonfinite torso cannot produce coaching or adaptation',(){
     final live=basePose();live['leftHip']=const PosePoint(double.nan,.56,0,1);
     final result=comparePoses(basePose(),live);
@@ -50,5 +63,6 @@ void main(){
     final result=comparePoses(target,live);
     expect(result.adaptiveX,1);
     expect(result.adaptivePressure,0);
+    expect(result.warp,isEmpty);
   });
 }
