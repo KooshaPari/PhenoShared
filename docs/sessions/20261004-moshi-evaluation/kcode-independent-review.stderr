@@ -1,0 +1,10 @@
+Error: Failed to send OpenAI-compatible chat request
+  endpoint: https://opencode.ai/zen/go/v1/chat/completions
+  model: mimo-v2.6-flash
+  auth: OPENCODE_GO_API_KEY
+Hint: check network connectivity, DNS/TLS, that the base URL includes the API version (usually /v1), and that the model exists on the provider.
+
+Caused by:
+    0: error sending request for url (https://opencode.ai/zen/go/v1/chat/completions)
+    1: client error (Connect)
+    2: operation timed out
