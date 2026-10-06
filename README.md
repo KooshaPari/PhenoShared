@@ -1,3 +1,15 @@
+# Parpoura: bounded Experiment 0 revival
+
+The owner authorized repository revival for the isolated
+[economic organism 000 experiment](experiments/economic-organism-000/README.md).
+It starts with $0 cash and records the proposed, unreceived seed and existing AI
+subscription subsidy separately. Local controls and tests establish implementation
+behavior; no live economic success, receiving account or external-action grant is
+claimed. The historical pause and migration notices below remain provenance for
+the earlier codebase, not the current experiment scope.
+
+---
+
 # zz-pause
 
 Long pause. No active development. Code preserved.
