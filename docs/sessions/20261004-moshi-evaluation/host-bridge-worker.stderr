@@ -1,0 +1,22 @@
+Reading additional input from stdin...
+2026-09-28T07:51:06.966007Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-09-28T07:51:07.437128Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-09-28T07:51:25.419690Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"unauthorized\", error_description=\"Authorization needed\", resource_metadata=\"[REDACTED_ENDPOINT]\"" })
+2026-09-28T07:51:47.130497Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url ([REDACTED_ENDPOINT]")))
+2026-09-28T07:51:49.149568Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"unauthorized\", error_description=\"Authorization needed\", resource_metadata=\"[REDACTED_ENDPOINT]\"" })
+2026-09-28T09:14:16.077303Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: failed to lookup address information: nodename nor servname provided, or not known, url: [REDACTED_ENDPOINT]
+2026-09-28T09:53:17.246369Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-09-28T10:14:02.383834Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: failed to lookup address information: nodename nor servname provided, or not known, url: [REDACTED_ENDPOINT]
+2026-09-28T10:24:22.316946Z ERROR codex_memories_write::phase2::agent: failed confirming global memory consolidation ownership before resetting workspace baseline: error returned from database: (code: 13) database or disk is full
+2026-09-28T10:24:30.666160Z ERROR codex_models_manager::manager: failed to write models cache: No space left on device (os error 28)
+2026-09-28T11:19:38.654685Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.6 seconds
+Output:
+Failed to write file [REDACTED_LOCAL_PATH]
+
+2026-09-28T11:19:38.658841Z ERROR codex_rollout::recorder: rollout writer failed for [REDACTED_LOCAL_PATH]; buffered rollout items will be retried: No space left on device (os error 28); error_kind=StorageFull; raw_os_error=Some(28)
+
+thread 'codex-main' (3775796) panicked at [REDACTED_LOCAL_PATH]
+failed printing to stdout: No space left on device (os error 28)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-09-28T11:19:38.691059Z ERROR codex_core::session: failed to record rollout items: thread-store internal error: No space left on device (os error 28)
