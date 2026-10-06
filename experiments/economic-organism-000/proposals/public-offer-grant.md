@@ -56,8 +56,9 @@ Availability, paid terms and fulfillment would require separate approval.
 - Payload: exact marked template above. Only `{START_UTC}` and `{END_UTC}` may
   vary under a future explicit template grant; no other edits allowed. Use UTC
   YYYY-MM-DDTHH:MM:SSZ. Record template and rendered SHA256; no grant exists now.
-- Actions proposed for a future grant: one reviewable publication PR, its merge,
-  and one removal PR/merge after the observation window. These commercial-test
+- Actions proposed for a future grant: one reviewable publication PR and a reviewed history-preserving normal
+  non-force fast-forward to main IF the server accepts and all applicable gates
+  pass; one cleanup PR uses the same policy after the observation window. These commercial-test
   publication/removal actions are not yet authorized by routine Git authorization.
 - Approval freshness: publish within one hour of recorded approval or let that
   approval expire; the future grant must specify actual UTC deadline.
@@ -68,7 +69,8 @@ Availability, paid terms and fulfillment would require separate approval.
 - Timestamp-bound template approval must authorize those substitutions explicitly.
   Record actual publication timestamp and literal END. No timer/daemon required:
   the posted text itself withdraws the invitation after END.
-- Cleanup is a durable pending normal removal PR/merge, not guaranteed automatic
+- Cleanup is a durable pending normal removal PR with reviewed non-force
+  fast-forward integration only if permitted; not guaranteed automatic
   exact48hour physical removal. Preserve marker/hash verification and merge gates.
 - Budget: $0, no paid reach/credits/hosting, no capture/checkout or binding obligation.
 - Acquisition: passive opt-in only; no unsolicited comments, tags, emails, DMs,
@@ -83,3 +85,8 @@ Availability, paid terms and fulfillment would require separate approval.
 
 No publication has occurred. The owner is deciding a concrete action scope, not
 selecting a business. Declining this grant leaves H0HOLD and source research available.
+
+Route receipt: [history-preserving-integration.md](../reports/history-preserving-integration.md).
+Main must remain an ancestor of the reviewed feature head, with no merge commits.
+If main advances outside that ancestry or the server rejects, HOLD: no admin bypass,
+settings changes, force push, squash, rebase or presumed PR-policy exemption.
