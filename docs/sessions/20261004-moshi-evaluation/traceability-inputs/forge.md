@@ -23,7 +23,7 @@
 ## Evidence limits and unknowns
 
 - Current exact-head CI qualification is **UNKNOWN / not demonstrated**: observed runs 37052438732 and 37052434237 are skipped. Prior passing runs must remain tied to their exact older SHAs.
-- Full Windows suite status at current head is **UNKNOWN**. Checkpoint lines 128-141 report an earlier broader Windows failure in TypeScript language-server executable lookup; latest head fixes the npm launcher, but no exact-head successful Windows run was found in the checks reviewed.
+- Full Windows suite status at current head is **UNKNOWN**. [Checkpoint line 141](../IMPLEMENTATION-STATUS.md#L141) reports the broader Windows TypeScript language-server executable lookup failure; latest head fixes the npm launcher, but no exact-head successful Windows run was found in the checks reviewed.
 - Full Linux workspace qualification at current head is **UNKNOWN**. The checkpoint explicitly says full Linux was not claimed.
 - Same-live-TUI end-to-end flow, installation/release, and device qualification are **UNKNOWN / not established** by the cited artifact runs.
 - No screenshots or recordings were used or are part of this evidence.

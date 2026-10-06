@@ -21,7 +21,7 @@ Research finished, then user said `do it al`, authorizing implementation of the 
 
 ## Durable files and repos
 
-Research folder `docs/sessions/20261004-moshi-evaluation/` contains README.md plus six detailed reports: alternatives.md, moshi-jcode-integration.md, forgecode-integration.md, herdr-foundation.md, apple-native-recreation.md, moshroom-baseline.md. IMPLEMENTATION-STATUS.md has earlier chronological checkpoints but older ownership/SHAs; this file supersedes it.
+This checkpoint is a historical snapshot updated through 2026-09-29; use `IMPLEMENTATION-STATUS.md` as the current program authority, with newer per-lane inventories in `traceability-inputs/`. The evaluation folder contains `README.md`, six reports (`alternatives.md`, `moshi-jcode-integration.md`, `forgecode-integration.md`, `herdr-foundation.md`, `apple-native-recreation.md`, `moshroom-baseline.md`), `IMPLEMENTATION-STATUS.md`, this `RESUME-CHECKPOINT.md`, `alternatives-refresh-2026-10-01.md`, three traceability inventories (`traceability-inputs/forge.md`, `traceability-inputs/harnessdesk.md`, `traceability-inputs/kcode.md`), two review artifacts (`kcode-independent-review.json` and `.stderr`), and two worker diagnostics (`host-bridge-worker.jsonl` and `.stderr`).
 
 New PRIVATE repo `KooshaPari/HarnessDesk`, local `/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk`. Chosen deliberately to avoid existing HeliosLab active owner/dirty/unadjudicated scope. No portfolio owner/roster changes. Contract `docs/CLIENT-CONTRACT.md` initially committed ec044c6. Native branch `feat/native-session-browser` had 6e5b904/946f37e then recent a519cdd (push in progress at last report). Root reviewed/accepted contract.
 

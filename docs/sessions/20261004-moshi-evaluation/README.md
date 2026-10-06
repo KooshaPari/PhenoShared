@@ -111,3 +111,5 @@ Before any client claims full support, it must:
 - [Herdr session/pane foundation, local evidence and license caveat](herdr-foundation.md)
 - [Apple-native iPhone/macOS recreation architecture and costs](apple-native-recreation.md)
 - [Moshroom source, platform, dependency and license fit](moshroom-baseline.md)
+
+Log redaction: The retained worker JSONL preserves timestamps and event order; captured process output, internal endpoints, local absolute paths, and machine-specific host details are redacted. The paired stderr retains timestamped diagnostic outcomes with endpoints and absolute paths redacted.
