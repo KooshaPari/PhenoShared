@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "status": "DRAFT_UNAUTHORIZED",
+  "observed_on": "2026-10-05",
+  "cash_limit_cents": 0,
+  "owner_hourly_rate_cents": null,
+  "live_grant": null,
+  "settlement_verifier": null,
+  "resource_budget_is_proposed_not_allocated": true,
+  "cli_reading": "JSON proposal envelope; hypothesis_cli_argv maps to existing CLI. CLI has no proposal-file loader. Do not execute without allocator registration decision.",
+  "id": "H3-onboarding-learning-unit",
+  "hypothesis": "Teams that explicitly permit AI-assisted writing will buy a source-traceable onboarding unit that improves new-hire comprehension, then buy updates as procedures change.",
+  "audience": "Teams already seeking AI-assisted internal training; not buyers prohibiting generated work.",
+  "source_url": "https://www.upwork.com/freelance-jobs/apply/Driven-Documentation-Writer_~022101454176700078698/",
+  "observation": "Public listing asks for AI-assisted courses, quizzes and scripts from internal materials, 30+hours/week,6+months; displayed50+ proposals and1hire. This supports ongoing problem existence, not willingness to buy our small pilot or claimed low owner load.",
+  "accepted_outcome": "One approved non-sensitive source packet <=10pages -> one800-1200word onboarding unit and5questions with answers mapped to sources; customer confirms every factual claim and has one actual learner complete5questions, reaching >=4 correct with no factual correction beyond one revision.",
+  "channel": "One separately owner-approved response to a current request explicitly allowing disclosed AI use; no account signup or confidential meeting ingest.",
+  "preparation_budget": {
+    "agent_minutes": 40,
+    "input_tokens": 20000,
+    "output_tokens": 6000,
+    "owner_minutes": 0,
+    "local_cpu_minutes": 0,
+    "scratch_mb": 10
+  },
+  "pilot_budget": {
+    "agent_minutes": 100,
+    "input_tokens": 55000,
+    "output_tokens": 10000,
+    "owner_minutes_max": 20,
+    "marginal_compute_cents": null
+  },
+  "price_scenarios_cents": {
+    "low": 2500,
+    "base": 6000,
+    "high": 10000
+  },
+  "recurrence": "Actual paid revision for changed source procedures, distinct from an assumed subscription.",
+  "downside": "Privacy/IP access, factual invention, employee time, insufficient domain knowledge,50+ competing proposals, fulltime need not fragmentable. A five-question sample is weak learning evidence, not causal training ROI.",
+  "next_safe_action": "Draft acceptance rubric/source-map format on self-authored materials. No company data collection, course publishing or client claims.",
+  "next_external_action_draft": "Your listing explicitly welcomes AI-assisted onboarding documentation. Would a bounded paid pilot be useful: one approved non-sensitive source packet up to ten pages, one onboarding unit and five source-linked quiz questions? I would disclose AI assistance, flag unsupported facts, and include one correction round. Acceptance would require your factual review and one learner completing the agreed questions. This does not promise fulltime availability, videos, or access to internal accounts; scope, permissions and payment terms would need separate agreement.",
+  "falsification": "Reject if AI use is prohibited, source licensing/privacy unresolved, or buyer needs fulltime coverage rather than pilot. Stop channel if no zero-cost eligibility in40 agent minutes. At most2 approved qualified responses/7days; no narrowed budget/scope -> stop. If factual review or measured learner acceptance fails after one revision, no acceptance claim and no repeat offer.",
+  "evidence_window": "Pilot feasibility40 agent minutes; scope response7days after grant; draft48hours after authorized packet, learner review timing unknown; payment timing unknown.",
+  "reversibility": "Internal draft before rights approval; one revision cap, no invented facts, no external publishing. Honor agreed deletion/retention and obligations if terminated.",
+  "dependencies": [
+    "Independent review and resource allocator decision",
+    "Owner grant naming legal sender, exact channel/recipient/payload hash, expiry and <=2 messages; $0 cash limit; no binding promises",
+    "Existing eligible channel with zero actual submission cash cost and verified platform permission; unknown Connects means hold",
+    "Buyer approves scope, AI/data permissions, acceptance and bounded paid contract separately",
+    "Approved receiving rail/KYC if needed; owner minutes logged; no account created",
+    "Independent trusted settlement verifier before ledger records real cash; current runtime denies receipts"
+  ],
+  "opportunity_cost": "Included subscription capacity competes with owner learning/fun/project work. Token budgets are planning ceilings, not measured quota or cash equivalence; rates unknown. Stop at caps, no recharge.",
+  "economics": "Prices are untested scenarios, not offers sent. Low case0 sales is possible. Net = actual gross - actual platform fees - refunds - attributable incremental costs; compare economic net after measured owner labor. Stack deducted once at30day close, not every task. Fees and rates unknown.",
+  "hypothesis_cli_argv": [
+    "hypothesis",
+    "--id",
+    "H3-onboarding-learning-unit",
+    "--text",
+    "Teams that explicitly permit AI-assisted writing will buy a source-traceable onboarding unit that improves new-hire comprehension, then buy updates as procedures change.",
+    "--downside",
+    "Privacy/IP access, factual invention, employee time, insufficient domain knowledge,50+ competing proposals, fulltime need not fragmentable. A five-question sample is weak learning evidence, not causal training ROI.",
+    "--owner-minutes",
+    "20"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "status": "DRAFT_UNAUTHORIZED",
+  "observed_on": "2026-10-05",
+  "cash_limit_cents": 0,
+  "owner_hourly_rate_cents": null,
+  "live_grant": null,
+  "settlement_verifier": null,
+  "resource_budget_is_proposed_not_allocated": true,
+  "cli_reading": "JSON proposal envelope; hypothesis_cli_argv maps to existing CLI. CLI has no proposal-file loader. Do not execute without allocator registration decision.",
+  "id": "H1-csv-quality",
+  "hypothesis": "Small operations teams will pay for a reversible, rule-bound CSV cleanup that reduces review work without guessing missing business facts.",
+  "audience": "Operations teams with recurring exports; not scraped personal leads.",
+  "source_url": "https://www.upwork.com/freelance-jobs/apply/Data-Entry-Specialist-Excel-Google-Sheets-Data-Cleaning_~022099944252243017495/",
+  "observation": "Public listing requests spreadsheet cleaning and validation; displayed $10 fixed price, two hires, 20-50 proposals, client last viewed two weeks ago. Listing is broad/expert scope, not our offered CSV pilot.",
+  "accepted_outcome": "One non-sensitive CSV <=500 rows/15 columns, agreed formatting and exact duplicate-key rules; untouched source plus cleaned copy and row-level change log. Buyer verifies row conservation, no guessed values, all agreed exceptions flagged and accepts in writing.",
+  "channel": "Only owner-authorized response to an open matching request on an existing eligible account; no paid Connects, no unsolicited scraping, no bypass to off-platform contact.",
+  "preparation_budget": {
+    "agent_minutes": 30,
+    "input_tokens": 16000,
+    "output_tokens": 4000,
+    "owner_minutes": 0,
+    "local_cpu_minutes": 5,
+    "scratch_mb": 20
+  },
+  "pilot_budget": {
+    "agent_minutes": 75,
+    "input_tokens": 40000,
+    "output_tokens": 8000,
+    "owner_minutes_max": 15,
+    "marginal_compute_cents": null
+  },
+  "price_scenarios_cents": {
+    "low": 1000,
+    "base": 2500,
+    "high": 5000
+  },
+  "recurrence": "A later independently purchased cleanup of a new export; no automatic recurring liability.",
+  "downside": "Incorrect normalization, sensitive data, thin $10 market economics, free acquisition unavailable, expert proof required.",
+  "next_safe_action": "Draft rule contract and sample using self-authored synthetic CSV only; not customer proof.",
+  "next_external_action_draft": "I can propose a bounded CSV-only pilot: up to 500 rows and 15 columns, using your agreed formatting and duplicate-key rules. I would preserve the original, return a cleaned copy and change log, and flag missing or ambiguous values rather than guess. No personal or regulated data, macros, or account access. Would that narrower scope solve your current problem, and what acceptance checks and budget would you require? This is a scope discussion, not an accepted contract; AI assistance would be disclosed and used only with permission.",
+  "falsification": "Stop this channel if no zero-cost eligible proposal path within 30 agent minutes. After at most two separately authorized qualified responses and seven elapsed days, no substantive scope/budget discussion -> stop acquisition spend; do not conclude the whole market lacks demand. Reject a pilot if quote minus fees and incremental cost cannot compensate observed labor or if scope exceeds caps.",
+  "evidence_window": "Source freshness now; channel feasibility within30 agent minutes; buyer response within7days after grant; accepted delivery target48hours after authorized scope/data; payment timing unknown.",
+  "reversibility": "Local drafts disposable; preserve originals. Stop before data ingest if consent/scope absent; accepted duties require completion or bounded wind-down.",
+  "dependencies": [
+    "Independent review and resource allocator decision",
+    "Owner grant naming legal sender, exact channel/recipient/payload hash, expiry and <=2 messages; $0 cash limit; no binding promises",
+    "Existing eligible channel with zero actual submission cash cost and verified platform permission; unknown Connects means hold",
+    "Buyer approves scope, AI/data permissions, acceptance and bounded paid contract separately",
+    "Approved receiving rail/KYC if needed; owner minutes logged; no account created",
+    "Independent trusted settlement verifier before ledger records real cash; current runtime denies receipts"
+  ],
+  "opportunity_cost": "Included subscription capacity competes with owner learning/fun/project work. Token budgets are planning ceilings, not measured quota or cash equivalence; rates unknown. Stop at caps, no recharge.",
+  "economics": "Prices are untested scenarios, not offers sent. Low case0 sales is possible. Net = actual gross - actual platform fees - refunds - attributable incremental costs; compare economic net after measured owner labor. Stack deducted once at30day close, not every task. Fees and rates unknown.",
+  "hypothesis_cli_argv": [
+    "hypothesis",
+    "--id",
+    "H1-csv-quality",
+    "--text",
+    "Small operations teams will pay for a reversible, rule-bound CSV cleanup that reduces review work without guessing missing business facts.",
+    "--downside",
+    "Incorrect normalization, sensitive data, thin $10 market economics, free acquisition unavailable, expert proof required.",
+    "--owner-minutes",
+    "15"
+  ]
+}

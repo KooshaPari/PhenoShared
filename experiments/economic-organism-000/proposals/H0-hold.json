@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "status": "DRAFT_UNAUTHORIZED",
+  "observed_on": "2026-10-05",
+  "cash_limit_cents": 0,
+  "owner_hourly_rate_cents": null,
+  "live_grant": null,
+  "settlement_verifier": null,
+  "resource_budget_is_proposed_not_allocated": true,
+  "cli_reading": "JSON proposal envelope; hypothesis_cli_argv maps to existing CLI. CLI has no proposal-file loader. Do not execute without allocator registration decision.",
+  "id": "H0-hold",
+  "hypothesis": "Preserving owner resources until grant/channel feasibility changes beats speculative building.",
+  "agent_minutes_limit": 10,
+  "owner_minutes_limit": 0,
+  "token_limit": 3000,
+  "accepted_outcome": "No new external commitments, obligations or spend; checkpoint next authority prerequisite. Not revenue.",
+  "next_safe_action": "Batch exact grant prerequisites and stop model calls after one delta. Revisit only on new permission, eligible channel, fresh qualified request or trusted receipt path.",
+  "falsification": "An approved eligible bounded test with useful expected information fits resources; then reallocate, not indefinite setup.",
+  "next_external_action_draft": null,
+  "opportunity_cost": "May miss time-sensitive buyers; avoids subsidized activity without reachable outcomes."
+}

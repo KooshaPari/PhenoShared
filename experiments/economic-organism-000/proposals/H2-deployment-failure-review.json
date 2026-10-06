@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "status": "DRAFT_UNAUTHORIZED",
+  "observed_on": "2026-10-05",
+  "cash_limit_cents": 0,
+  "owner_hourly_rate_cents": null,
+  "live_grant": null,
+  "settlement_verifier": null,
+  "resource_budget_is_proposed_not_allocated": true,
+  "cli_reading": "JSON proposal envelope; hypothesis_cli_argv maps to existing CLI. CLI has no proposal-file loader. Do not execute without allocator registration decision.",
+  "id": "H2-deployment-failure-review",
+  "hypothesis": "Small SaaS owners will pay for independent failure-path review before deployment, because a green pipeline can conceal a broken release.",
+  "audience": "SaaS owners requesting review of a concrete workflow change; no production access presumed.",
+  "source_url": "https://www.upwork.com/freelance-jobs/apply/DevOps-Developer-Needed-Review-GitHub-Actions-and-Docker-Deployment_~022099432387387117049/",
+  "observation": "Public $30 fixed-price listing describes false-green health checks and requests independent two-file review, failure scenarios and ultimately verified deployment. Our offline-only first milestone deliberately falls short of its full acceptance scope.",
+  "accepted_outcome": "Owner agrees to narrower offline milestone: <=2 supplied workflow/shell files, issue-by-issue report, isolated synthetic success/failure cases, minimal proposed patch. Buyer reproduces reported failure and corrected exit behavior; explicitly no production deployment certification.",
+  "channel": "Owner-authorized nonbinding clarification on existing eligible job platform account; no bidding spend or off-platform circumvention.",
+  "preparation_budget": {
+    "agent_minutes": 45,
+    "input_tokens": 24000,
+    "output_tokens": 6000,
+    "owner_minutes": 0,
+    "local_cpu_minutes": 5,
+    "scratch_mb": 50
+  },
+  "pilot_budget": {
+    "agent_minutes": 120,
+    "input_tokens": 65000,
+    "output_tokens": 12000,
+    "owner_minutes_max": 20,
+    "marginal_compute_cents": null
+  },
+  "price_scenarios_cents": {
+    "low": 3000,
+    "base": 7500,
+    "high": 15000
+  },
+  "recurrence": "Separate paid review of later releases, only if changes recur and buyer values prior review.",
+  "downside": "Buyer actually requires live verification; source review alone may have no purchasable value. Liability, hostile shell scripts, scope creep and production credentials risk. $30 may not support adequate review.",
+  "next_safe_action": "Build only an internal review checklist and a self-authored failed-exit example; do not run customer scripts or access live services.",
+  "next_external_action_draft": "Your request describes a deployment workflow that could report success after a failed health check. Would a separately scoped first milestone reviewing the two supplied files and reproducing success/failure behavior in an isolated fixture be useful? I would report concrete defects and suggested corrections, but would not certify deployment, merge, run production commands, or request SSH access. Your requested full deployment outcome would remain outside this milestone. Any AI assistance and exact acceptance/fee terms would be agreed before work.",
+  "falsification": "Reject if buyer will not separate offline review from live deployment responsibility. Stop after45 agent minutes if no eligible zero-cost acquisition path. At most two authorized qualified responses/7days; absent concrete narrowed scope/budget -> stop. A failure our isolated fixture cannot reproduce stays unverified, not a sale claim.",
+  "evidence_window": "Offline feasibility45 agent minutes; narrowed buyer scope7days after grant; accepted offline milestone72hours after separately approved data/terms; settlement unknown.",
+  "reversibility": "Review supplied text only before approval. No customer code execution, production restart or secrets; later risky stages require new exact authorization.",
+  "dependencies": [
+    "Independent review and resource allocator decision",
+    "Owner grant naming legal sender, exact channel/recipient/payload hash, expiry and <=2 messages; $0 cash limit; no binding promises",
+    "Existing eligible channel with zero actual submission cash cost and verified platform permission; unknown Connects means hold",
+    "Buyer approves scope, AI/data permissions, acceptance and bounded paid contract separately",
+    "Approved receiving rail/KYC if needed; owner minutes logged; no account created",
+    "Independent trusted settlement verifier before ledger records real cash; current runtime denies receipts"
+  ],
+  "opportunity_cost": "Included subscription capacity competes with owner learning/fun/project work. Token budgets are planning ceilings, not measured quota or cash equivalence; rates unknown. Stop at caps, no recharge.",
+  "economics": "Prices are untested scenarios, not offers sent. Low case0 sales is possible. Net = actual gross - actual platform fees - refunds - attributable incremental costs; compare economic net after measured owner labor. Stack deducted once at30day close, not every task. Fees and rates unknown.",
+  "hypothesis_cli_argv": [
+    "hypothesis",
+    "--id",
+    "H2-deployment-failure-review",
+    "--text",
+    "Small SaaS owners will pay for independent failure-path review before deployment, because a green pipeline can conceal a broken release.",
+    "--downside",
+    "Buyer actually requires live verification; source review alone may have no purchasable value. Liability, hostile shell scripts, scope creep and production credentials risk. $30 may not support adequate review.",
+    "--owner-minutes",
+    "20"
+  ]
+}
