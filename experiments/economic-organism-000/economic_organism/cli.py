@@ -41,7 +41,7 @@ def parser() -> argparse.ArgumentParser:
     observation.add_argument("--id")
     observation.add_argument("--timeout", type=float, default=10)
     observation.add_argument("--max-bytes", type=int, default=262144)
-    for name in ("owner-seed-proposal", "resource", "liability", "hypothesis", "evidence", "decision", "minutes", "fund", "reverse", "expense", "revenue", "freeze"):
+    for name in ("owner-seed-proposal", "resource", "liability", "hypothesis", "evidence", "decision", "minutes", "intervention", "fund", "reverse", "expense", "revenue", "freeze"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--id")
         if name == "owner-seed-proposal":
@@ -56,6 +56,7 @@ def parser() -> argparse.ArgumentParser:
                 cmd.add_argument("--cents", type=int, required=True)
             if name == "expense":
                 cmd.add_argument("--allocation", required=True)
+                cmd.add_argument("--decision", required=True)
             if name in ("fund", "reverse"):
                 cmd.add_argument("--hypothesis", required=True)
                 cmd.add_argument("--evidence", required=True)
@@ -77,10 +78,11 @@ def parser() -> argparse.ArgumentParser:
             cmd.add_argument("--hypothesis", required=True)
             cmd.add_argument("--evidence", required=True)
             cmd.add_argument("--reason", required=True)
-        elif name == "minutes":
+        elif name in ("minutes", "intervention"):
             cmd.add_argument("--minutes", type=int, required=True)
             cmd.add_argument("--category", required=True)
             cmd.add_argument("--evidence")
+            cmd.add_argument("--hourly-rate-cents", type=int)
         elif name == "freeze":
             cmd.add_argument("--reason", required=True)
             cmd.add_argument("--clear", action="store_true")
@@ -96,12 +98,13 @@ def run(args: argparse.Namespace) -> Any:
         if existing:
             if existing["kind"] != "public_observation" or existing["data"]["source"] != args.url:
                 raise LedgerError("observation id already used")
-            return existing
-        data = observe(args.url, args.timeout, args.max_bytes)
-        result = ledger.append("public_observation", data, identifier)
-        ledger.append("resource", {"name": "public observation wall time",
-                      "units": data["wall_time_ms"], "unit": "milliseconds",
-                      "status": "measured", "observation": identifier}, identifier + "-resource")
+        data = existing["data"] if existing else observe(args.url, args.timeout, args.max_bytes)
+        result = existing or ledger.append("public_observation", data, identifier)
+        resource = {"name": "public observation wall time", "unit": "milliseconds",
+                    "status": "unknown", "observation": identifier}
+        if data.get("wall_time_ms") is not None:
+            resource.update(units=data["wall_time_ms"], status="measured")
+        ledger.append("resource", resource, identifier + "-resource")
         return result
     if args.command == "init":
         return ledger.initialize()
@@ -133,10 +136,15 @@ def run(args: argparse.Namespace) -> Any:
     elif kind == "decision":
         data = {"choice": args.choice, "hypothesis": args.hypothesis,
                 "evidence": args.evidence, "reason": args.reason}
-    elif kind == "minutes":
+    elif kind in ("minutes", "intervention"):
         if args.minutes < 0:
             raise LedgerError("minutes must be non-negative")
         data = {"minutes": args.minutes, "category": args.category, "evidence": args.evidence}
+        if args.hourly_rate_cents is not None:
+            if args.hourly_rate_cents < 0:
+                raise LedgerError("hourly rate must be non-negative")
+            data["hourly_rate_cents"] = args.hourly_rate_cents
+        kind = "minutes"
     elif kind == "freeze":
         data = {"frozen": not args.clear, "reason": args.reason}
     elif kind == "fund":
@@ -181,7 +189,11 @@ def run(args: argparse.Namespace) -> Any:
                              if r["kind"] == "allocation_reversed" and r["data"]["allocation"] == args.allocation)
         if args.cents > allocation[0]["data"]["cents"] - spent - reversed_cents:
             raise LedgerError("expense exceeds the allocation's reserved balance")
-        data = {"cents": args.cents, "allocation": args.allocation}
+        decisions = [r for r in ledger.read() if r["kind"] == "decision" and
+                     r["data"]["hypothesis"] == allocation[0]["data"]["hypothesis"]]
+        if not decisions or decisions[-1]["event_id"] != args.decision or decisions[-1]["data"]["choice"] != "fund":
+            raise LedgerError("expense requires latest funding decision id")
+        data = {"cents": args.cents, "allocation": args.allocation, "decision": args.decision}
     elif kind == "revenue":
         if args.cents <= 0:
             raise LedgerError("revenue must be positive cents")

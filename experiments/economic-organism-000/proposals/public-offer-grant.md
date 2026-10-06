@@ -19,24 +19,33 @@ Pages nor checkout, customer uploads, advertisements in other repositories or DM
 Existing Parpoura push/PR284 demonstrates the project channel technically exists,
 not authorization for an offer or evidence of target audience demand.
 
-## Exact proposed README section
+## Exact proposed README template
 
-> **Experiment0: CSV cleanup interest test (not an active service)**
->
-> Parpoura Experiment0 is testing whether a small, AI-assisted CSV cleanup would be
-> useful enough for someone to consider buying. Proposed scope: up to500rows and
->15columns, agreed formatting and exact duplicate-key rules, original preserved,
->cleaned copy plus change log, missing/ambiguous facts flagged rather than guessed.
->
-> If you independently find this experiment and have that need, you may voluntarily
-> open one issue describing the non-sensitive problem, desired acceptance checks and
-> whether you would consider paying for an agreed result. **Do not upload a dataset,
->personal details, credentials or confidential information.** Only public or properly
->anonymized data that you own or are authorized to use could be considered later.
->
-> This is a nonbinding interest request. No money is accepted, work promised or
->contract created. AI assistance would be disclosed and separately consented to.
->Availability, paid terms and fulfillment would require separate approval.
+```text
+<!-- PARPOURA-E0-INTEREST-START -->
+**Experiment0: CSV cleanup interest test (not an active service)**
+
+Parpoura Experiment0 is testing whether a small, AI-assisted CSV cleanup would be
+useful enough for someone to consider buying. Proposed scope: up to500rows and
+15columns, agreed formatting and exact duplicate-key rules, original preserved,
+cleaned copy plus change log, missing/ambiguous facts flagged rather than guessed.
+
+Interest window prepared at {START_UTC}; ends at **{END_UTC} UTC**.
+After that literal end timestamp, this request is archived and no longer invites
+responses, even if this section remains visible or its agent stops running.
+
+During the window, if you independently find this experiment and have that need,
+you may voluntarily open one issue describing the non-sensitive problem, desired
+acceptance checks and whether you would consider paying for an agreed result.
+**Do not upload a dataset, personal details, credentials or confidential information.**
+Only public or properly anonymized data that you own or are authorized to use could
+be considered later under separate approval.
+
+This is a nonbinding interest request. No money is accepted, work promised or
+contract created. AI assistance would be disclosed and separately consented to.
+Availability, paid terms and fulfillment would require separate approval.
+<!-- PARPOURA-E0-INTEREST-END -->
+```
 
 ## Proposed grant
 
@@ -44,17 +53,23 @@ not authorization for an offer or evidence of target audience demand.
 - Identity/channel: project voice, existing owner-controlled
   `KooshaPari/zz-pause-inc-Parpoura`, one related default-branch README section only.
   No full legal-name claim or verified seller identity is asserted.
-- Payload: exact section above; hash this exact approved text before execution.
+- Payload: exact marked template above. Only `{START_UTC}` and `{END_UTC}` may
+  vary under a future explicit template grant; no other edits allowed. Use UTC
+  YYYY-MM-DDTHH:MM:SSZ. Record template and rendered SHA256; no grant exists now.
 - Actions proposed for a future grant: one reviewable publication PR, its merge,
   and one removal PR/merge after the observation window. These commercial-test
   publication/removal actions are not yet authorized by routine Git authorization.
 - Approval freshness: publish within one hour of recorded approval or let that
   approval expire; the future grant must specify actual UTC deadline.
-- Window:48hours begins only after actual default-branch publication succeeds;
-  record actual UTC publication and planned removal times.
-- Publication prerequisite: demonstrate a supported scheduled removal mechanism
-  or named authorized removal executor with execution proof before publishing.
-  No automatic expiry/removal mechanism is currently demonstrated; do not imply it.
+- Window: capped at48hours. Render START at execution time, END=START+48hours,
+  both within approval constraints; actual begin is confirmed default-branch merge.
+  Publication latency shortens the window, never extends END. If merge misses
+  approval+1hour or reaches END, do not publish under the expired grant.
+- Timestamp-bound template approval must authorize those substitutions explicitly.
+  Record actual publication timestamp and literal END. No timer/daemon required:
+  the posted text itself withdraws the invitation after END.
+- Cleanup is a durable pending normal removal PR/merge, not guaranteed automatic
+  exact48hour physical removal. Preserve marker/hash verification and merge gates.
 - Budget: $0, no paid reach/credits/hosting, no capture/checkout or binding obligation.
 - Acquisition: passive opt-in only; no unsolicited comments, tags, emails, DMs,
   scraping, bulk distribution, fabricated engagement or audience incentive.

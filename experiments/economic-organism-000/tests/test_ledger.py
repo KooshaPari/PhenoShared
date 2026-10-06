@@ -85,3 +85,41 @@ class LedgerRegressionTests(unittest.TestCase):
                 self.assertEqual(ledger.path.read_bytes(), before)
             self.assertTrue(ledger.project()['frozen'])
             self.assertEqual(ledger.project()['cash_cents'], 0)
+
+
+class DurableWriteTests(unittest.TestCase):
+    def test_short_writes_complete_and_failed_prefix_is_recovered(self):
+        import os
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as root:
+            ledger = Ledger(root)
+            ledger.initialize()
+            original_write = os.write
+            def short(fd, data):
+                return original_write(fd, data[:7])
+            with patch('economic_organism.ledger.os.write', side_effect=short):
+                ledger.append('owner_seed_proposal', {'proposed_cents': 5000, 'received': False}, 'short')
+            self.assertEqual(ledger.read()[-1]['event_id'], 'short')
+            before = ledger.path.read_bytes()
+            calls = 0
+            def fail(fd, data):
+                nonlocal calls
+                calls += 1
+                if calls == 1:
+                    return original_write(fd, data[:7])
+                raise OSError('simulated ENOSPC')
+            with patch('economic_organism.ledger.os.write', side_effect=fail):
+                with self.assertRaises(OSError):
+                    ledger.append('owner_seed_proposal', {'proposed_cents': 5000, 'received': False}, 'failed')
+            self.assertEqual(ledger.path.read_bytes(), before)
+            self.assertEqual(ledger.read()[-1]['event_id'], 'short')
+
+    def test_event_before_initialization_is_denied_then_init_is_recorded(self):
+        with tempfile.TemporaryDirectory() as root:
+            ledger = Ledger(root)
+            with self.assertRaises(LedgerError):
+                ledger.append('minutes', {'minutes': 1, 'category': 'setup'}, 'early')
+            self.assertFalse(ledger.path.exists())
+            ledger.initialize()
+            self.assertEqual(ledger.read()[0]['kind'], 'initialized')
+            self.assertEqual(ledger.project()['context']['resources']['subscription_baseline']['stated_cents_per_30d'], 38000)

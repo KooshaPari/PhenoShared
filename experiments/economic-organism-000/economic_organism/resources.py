@@ -27,7 +27,7 @@ def project_resources(events: Iterable[dict[str, Any]]) -> dict[str, Any]:
                 "units": data.get("units"), "unit": data.get("unit"),
                 "marginal_cost_cents": data.get("marginal_cost_cents"),
             })
-        elif kind in ("minutes", "owner_minutes", "intervention"):
+        elif kind in ("minutes", "owner_minutes"):
             duration = data["minutes"]
             category = data.get("category", "unspecified")
             rate = data.get("hourly_rate_cents")

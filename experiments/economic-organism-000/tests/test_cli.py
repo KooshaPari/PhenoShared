@@ -70,9 +70,13 @@ class CliTests(unittest.TestCase):
                       "--owner-minutes", "10")
         self.call_cli("decision", "--id", "d", "--choice", "fund", "--hypothesis", "h",
                       "--evidence", "e", "--reason", "validated resource")
-        self.call_cli("expense", "--id", "x", "--cents", "1", "--decision", "d", ok=False)
+        error = self.call_cli("expense", "--id", "x", "--cents", "1",
+                              "--allocation", "missing", "--decision", "d", ok=False)
+        self.assertIn("funded allocation", error)
         self.call_cli("freeze", "--id", "f", "--reason", "owner freeze")
-        self.call_cli("expense", "--id", "x2", "--cents", "1", "--decision", "d", ok=False)
+        error = self.call_cli("expense", "--id", "x2", "--cents", "1",
+                              "--allocation", "missing", "--decision", "d", ok=False)
+        self.assertIn("freeze blocks", error)
         self.assertTrue(self.call_cli("public-read")["frozen"])
 
     def test_owner_minutes_and_restart_projection_are_durable(self):
@@ -114,5 +118,83 @@ class ObservationSchemaTests(unittest.TestCase):
             self.assertEqual(ledger.path.read_bytes(), before)
 
 
-if __name__ == "__main__":
+
+
+class CliRegressionTests(unittest.TestCase):
+    def test_intervention_records_category_cost_and_subsidy_without_cash(self):
+        from economic_organism.cli import parser, run
+        with tempfile.TemporaryDirectory() as root:
+            def invoke(*args):
+                return run(parser().parse_args(['--data', root, *args]))
+            invoke('init')
+            invoke('intervention', '--id', 'kyc', '--minutes', '15', '--category', 'KYC',
+                   '--hourly-rate-cents', '6000')
+            state = invoke('status')
+            resources = state['context']['resources']
+            self.assertEqual(resources['owner_minutes_by_category']['KYC'], 15)
+            self.assertEqual(resources['estimated_owner_cost_cents'], 1500)
+            self.assertEqual(resources['subscription_baseline']['stated_cents_per_30d'], 38000)
+            self.assertEqual(state['cash_cents'], 0)
+
+    def test_valid_expense_uses_decision_id_and_rejects_hypothesis_id(self):
+        from economic_organism.cli import parser, run
+        from unittest.mock import patch
+        original = Ledger.project
+        def synthetic(ledger, rows=None):
+            state = original(ledger, rows)
+            state['cash_cents'] += 100
+            state['available_cents'] += 100
+            return state
+        with tempfile.TemporaryDirectory() as root:
+            ledger = Ledger(root)
+            ledger.initialize()
+            ledger.append('hypothesis', {'text': 'synthetic fixture', 'downside': 'none',
+                                        'owner_minutes': 0}, 'h')
+            ledger.append('decision', {'choice': 'fund', 'hypothesis': 'h',
+                                      'evidence': 'unit-only', 'reason': 'synthetic'}, 'd')
+            with patch.object(Ledger, 'project', synthetic):
+                ledger.append('allocation_funded', {'cents': 50, 'hypothesis': 'h',
+                              'decision': 'd', 'evidence': 'unit-only'}, 'a')
+                def spend(identifier, decision):
+                    return run(parser().parse_args(['--data', root, 'expense', '--id', identifier,
+                               '--cents', '10', '--allocation', 'a', '--decision', decision]))
+                with self.assertRaisesRegex(LedgerError, 'latest funding decision id'):
+                    spend('bad', 'h')
+                result = spend('good', 'd')
+                self.assertEqual(result['data']['decision'], 'd')
+                self.assertEqual(ledger.project()['cash_cents'], 90)
+                self.assertEqual(ledger.project()['verified_external_revenue_cents'], 0)
+
+    def test_observation_retry_recovers_companion_without_refetch(self):
+        from economic_organism.cli import parser, run
+        from unittest.mock import patch
+        observation = {'source': 'https://example.com', 'final_url': 'https://example.com',
+                       'http_status': 200, 'observed_at': '2026-10-05T00:00:00Z',
+                       'sha256': 'a'*64, 'bytes_observed': 1, 'truncated': False,
+                       'partial_error': None, 'hash_scope': 'observed_bytes',
+                       'class': 'unverified', 'test_only': False, 'wall_time_ms': 9}
+        original = Ledger.append
+        def failing_resource(ledger, kind, data, identifier):
+            if kind == 'resource':
+                raise OSError('simulated companion failure')
+            return original(ledger, kind, data, identifier)
+        with tempfile.TemporaryDirectory() as root:
+            ledger = Ledger(root)
+            ledger.initialize()
+            args = parser().parse_args(['--data', root, 'observe-public',
+                                       'https://example.com', '--id', 'o'])
+            with patch('economic_organism.adapters.observe', return_value=observation) as fetch:
+                with patch.object(Ledger, 'append', failing_resource):
+                    with self.assertRaisesRegex(OSError, 'companion failure'):
+                        run(args)
+                run(args)
+                run(args)
+                self.assertEqual(fetch.call_count, 1)
+            resources = [r for r in ledger.read() if r['kind'] == 'resource']
+            self.assertEqual(len(resources), 1)
+            self.assertEqual(resources[0]['data']['units'], 9)
+            self.assertEqual(resources[0]['event_id'], 'o-resource')
+
+
+if __name__ == '__main__':
     unittest.main()

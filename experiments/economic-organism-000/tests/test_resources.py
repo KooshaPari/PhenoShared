@@ -48,7 +48,7 @@ class ResourceTests(unittest.TestCase):
     def test_owner_categories_and_shadow_cost_are_visible(self):
         result = project_resources([
             event("owner_minutes", minutes=15, category="KYC", hourly_rate_cents=6000),
-            event("intervention", minutes=30, category="strategy", hourly_rate_cents=6000),
+            event("minutes", minutes=30, category="strategy", hourly_rate_cents=6000),
             event("minutes", minutes=5, category="setup", hourly_rate_cents=6000),
         ])
         self.assertEqual(result["owner_minutes"], 50)

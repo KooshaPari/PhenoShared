@@ -1,0 +1,23 @@
+{
+  "status": "PROPOSED_ONLY",
+  "approved": false,
+  "authority_ref": null,
+  "template_sha256": "eb83c24ebce16874b6e5f334629a3624fd89445fca9d0fb33e185b308ecb8d1a",
+  "rendered_section_sha256": null,
+  "start_marker": "PARPOURA-E0-INTEREST-START",
+  "end_marker": "PARPOURA-E0-INTEREST-END",
+  "approval_recorded_utc": null,
+  "approval_expires_utc": null,
+  "prepared_start_utc": null,
+  "literal_interest_end_utc": null,
+  "actual_publication_utc": null,
+  "repository": "KooshaPari/zz-pause-inc-Parpoura",
+  "target": "main:README.md",
+  "publication_pr": null,
+  "cleanup_pr": null,
+  "cleanup_status": "not_scheduled_not_authorized",
+  "cleanup_action": "After literal expiry, propose normal PR removing only verified marked block; merge under authorized scope and normal gates.",
+  "successor_instruction": "Read publication-readiness.md and this dossier manually; reconcile approved authority, main content, markers and rendered hash before any action. Not a runtime ledger importer.",
+  "cash_limit_cents": 0,
+  "external_response_authority": null
+}

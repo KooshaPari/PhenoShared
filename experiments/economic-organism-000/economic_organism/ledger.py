@@ -69,6 +69,8 @@ class Ledger:
                     if row["kind"] == kind and row["data"] == data:
                         return row
                     raise LedgerError("event id already used with different content")
+            if kind != "initialized" and not any(r["kind"] == "initialized" for r in rows):
+                raise LedgerError("initialize ledger before recording events")
             self.validate(kind, data, rows)
             previous = rows[-1]["hash"] if rows else GENESIS
             body = {"event_id": event_id, "kind": kind, "data": data, "time_ns": time.time_ns()}
@@ -77,8 +79,20 @@ class Ledger:
             self.project(rows + [row])
             fd = os.open(self.path, os.O_CREAT | os.O_WRONLY | os.O_APPEND, 0o600)
             try:
-                os.write(fd, canonical(row) + b"\n")
-                os.fsync(fd)
+                payload = canonical(row) + b"\n"
+                original_size = os.fstat(fd).st_size
+                offset = 0
+                try:
+                    while offset < len(payload):
+                        written = os.write(fd, payload[offset:])
+                        if written <= 0:
+                            raise OSError("ledger append made no progress")
+                        offset += written
+                    os.fsync(fd)
+                except OSError:
+                    os.ftruncate(fd, original_size)
+                    os.fsync(fd)
+                    raise
             finally:
                 os.close(fd)
             self.project(rows + [row])
@@ -123,6 +137,7 @@ class Ledger:
             "resource": {"stated_cents", "period_days", "units", "unit", "marginal_cost_cents",
                          "observation", "owner_minutes", "cost_status"},
             "evidence": {"claimed_class"},
+            "expense": {"decision"},
             "public_observation": {"partial_error", "test_only"},
             "minutes": {"evidence", "hourly_rate_cents", "started_at", "ended_at"},
             "owner_minutes": {"evidence", "hourly_rate_cents", "started_at", "ended_at"},
@@ -182,6 +197,9 @@ class Ledger:
             expected = "fund" if kind == "expense" else "reverse"
             if not decisions or decisions[-1]["data"].get("choice") != expected:
                 raise LedgerError(f"latest decision must authorize {expected}")
+            if kind == "expense" and "decision" in data:
+                if type(data["decision"]) is not str or data["decision"] != decisions[-1]["event_id"]:
+                    raise LedgerError("expense must reference latest funding decision")
             if kind == "expense" and data["cents"] > state["cash_cents"]:
                 raise LedgerError("expense exceeds recorded cash")
         if kind == "liability_settled" and data["cents"] > state["liabilities_cents"]:
@@ -254,7 +272,7 @@ class Ledger:
         return value
 
     def initialize(self) -> dict[str, Any]:
-        if not self.read():
+        if not any(row["kind"] == "initialized" for row in self.read()):
             self.append("initialized", {"currency": "USD", "initial_cash_cents": 0,
                          "proposed_owner_seed_cents": 5000, "seed_received": False,
                          "owner_stated_ai_subsidy_cents_per_30d": 38000,

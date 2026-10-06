@@ -61,3 +61,15 @@ only; a captured verification charge requires separate authority. Receiving
 and spending eligibility must be verified in the chosen provider's actual flow.
 Record onboarding labor. No wallet creation, funding, trading or unrestricted
 signing is authorized by this proposed sheet.
+
+## Final peer-review repair validation
+
+After canonical intervention cleanup and corrected resource fixture:
+`python3 -m unittest discover -s tests -v` completed24tests in2.706seconds,OK.
+This single integrated pass covers zero-cash initialization, receipt fail-closed,
+observation/retry resource accounting, allocation/decision validation, concurrent
+reservations, freeze/unknown schemas, short-write recovery, fresh-session replay,
+public-network adapter boundaries and canonical subsidy/intervention projection.
+All are local/offline controls. Actual organism ledger was not mutated by fixtures.
+Trusted live receipt ingestion, owner grant, commercial publication/customer demand,
+payment, recurrence and economic coverage remain unproven/unavailable.
