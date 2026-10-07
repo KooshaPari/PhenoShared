@@ -4,7 +4,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn){for(let i=0;i<500;i++){if(fn())return;await wait(1);}throw Error('condition timed out');}
 let tests=[];const pass=name=>{tests.push(name);console.log('PASS L2',name);};
 function harness(){
- let storeMode='success',mode='success',detailFails=false,enhancedFails=false,candidateChecks=null,decodeMode='success',pendingDecode=[],persisted=[],elements=new Map(),timers=new Set(),inference=[];
+ let storeMode='success',mode='success',detailMode=null,detailFails=false,enhancedFails=false,candidateChecks=null,decodeMode='success',pendingDecode=[],persisted=[],elements=new Map(),timers=new Set(),inference=[],maskCancels=0,poseDestroys=0;
  const element=()=>{const listeners={};return {hidden:false,textContent:'',style:{},setAttribute(){},addEventListener(type,fn){listeners[type]=fn;},click(){listeners.click?.();},before(){},classList:{add(){},remove(){}},getContext:()=>context};};
  const context={drawImage(){},fillRect(){},getImageData:()=>({data:new Uint8ClampedArray(4*4*4).fill(100)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(){}};
  const canvas=(w=4,h=4)=>({...element(),width:w,height:h});const photos=[];
@@ -12,12 +12,12 @@ function harness(){
  const sandbox={console,Blob,Map,Date,Math,Number,Promise,Float32Array,Uint8ClampedArray,URL:{createObjectURL:()=>'',revokeObjectURL(){}},CustomEvent:class{constructor(type,data){this.type=type;Object.assign(this,data);}},Image:class{constructor(){this.naturalWidth=4;this.naturalHeight=4;}decode(){return decodeMode==='hang'?new Promise(r=>pendingDecode.push(r)):Promise.resolve();}},
   document:{hidden:false,getElementById:id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);},createElement:element,addEventListener(){}},
   setTimeout(fn,ms,...args){const id=setTimeout(()=>{timers.delete(id);fn(...args);},({5000:6,9000:12,4500:8,10000:20,15000:30,18000:35,24000:25,52000:65,500:1,180:1,250:2})[ms]??ms);timers.add(id);return id;},clearTimeout(id){timers.delete(id);clearTimeout(id);},setInterval(){return 0;},clearInterval(){},
-  PoseMasks:{canvas,guides:()=>({mask:canvas(),cutout:canvas(),outline:canvas(),coverage:.3}),serialize:async()=>new Blob(['mask']),pruneNoise(){},maskStats:m=>candidateChecks?.[m.variant||'normal']||{score:.8,coverage:.3},refine:c=>c,cancel(){for(const x of inference.splice(0))x.reject(Error('cancelled'));},infer(c,roi,kind,progress,options={}){if(kind==='detail'&&detailFails)return Promise.reject(Error('controlled detail failure'));if(options.variant==='enhanced'&&enhancedFails)return Promise.reject(Error('controlled enhanced failure'));if(mode==='success')return Promise.resolve(Object.assign(canvas(),{variant:options.variant||'normal'}));if(mode==='fail')return Promise.reject(Error('controlled failure'));return new Promise((resolve,reject)=>inference.push({resolve,reject}));}},
-  PoseReferenceEngine:{detect:async()=>({landmarks:[],worldLandmarks:[]}),destroy(){}},PoseEngine:{warm:async()=>{}},PoseFit:{visible:()=>false,framing:()=>null},
+  PoseMasks:{canvas,guides:()=>({mask:canvas(),cutout:canvas(),outline:canvas(),coverage:.3}),serialize:async()=>new Blob(['mask']),pruneNoise(){},maskStats:m=>candidateChecks?.[m.variant||'normal']||{score:.8,coverage:.3},refine:c=>c,cancel(){maskCancels++;for(const x of inference.splice(0))x.reject(Error('cancelled'));},infer(c,roi,kind,progress,options={}){if(kind==='detail'&&detailFails)return Promise.reject(Error('controlled detail failure'));if(options.variant==='enhanced'&&enhancedFails)return Promise.reject(Error('controlled enhanced failure'));const activeMode=kind==='detail'&&detailMode?detailMode:mode;if(activeMode==='success')return Promise.resolve(Object.assign(canvas(),{variant:options.variant||'normal'}));if(activeMode==='fail')return Promise.reject(Error('controlled failure'));return new Promise((resolve,reject)=>inference.push({resolve,reject}));}},
+  PoseReferenceEngine:{detect:async()=>({landmarks:[],worldLandmarks:[]}),destroy(){poseDestroys++;}},PoseEngine:{warm:async()=>{}},PoseFit:{visible:()=>false,framing:()=>null},
   PoseDeck:{photos:()=>photos,refresh(){},persist:async p=>{if(storeMode==='hang')return new Promise(()=>{});if(storeMode==='fail')throw Error('Storage unavailable');persisted.push({...p,prep:{...p.prep}});return true;},setPreparedOnly(){},hydrated:()=>Promise.resolve()},addEventListener(){},dispatchEvent(){}};
  sandbox.window=sandbox;vm.createContext(sandbox);
  for(const name of ['job-lifecycle.js','preprocess.js'])vm.runInContext(fs.readFileSync('public/'+name,'utf8'),sandbox,{filename:name});
- return {sandbox,photos,persisted,blob,el(id){return elements.get(id);},add(id){const p={id,name:id,blob};photos.push(p);sandbox.PosePreparation.enqueue(p);return p;},mode(v){mode=v;},detailFail(v){detailFails=v;},enhancedFail(v){enhancedFails=v;},candidateChecks(v){candidateChecks=v;},storage(v){storeMode=v;},decode(v){decodeMode=v;},resolveDecode(){pendingDecode.splice(0).forEach(r=>r());},cleanup(){for(const id of timers)clearTimeout(id);}};
+ return {sandbox,photos,persisted,blob,el(id){return elements.get(id);},add(id){const p={id,name:id,blob};photos.push(p);sandbox.PosePreparation.enqueue(p);return p;},mode(v){mode=v;},detailMode(v){detailMode=v;},detailFail(v){detailFails=v;},enhancedFail(v){enhancedFails=v;},candidateChecks(v){candidateChecks=v;},storage(v){storeMode=v;},decode(v){decodeMode=v;},inference:()=>inference.slice(),cancels:()=>({mask:maskCancels,pose:poseDestroys}),resolveDecode(){pendingDecode.splice(0).forEach(r=>r());},cleanup(){for(const id of timers)clearTimeout(id);}};
 }
 (async()=>{
  let h=harness();await wait(2);try{let p=h.add('ok');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);assert(p.prep.ready);const j=h.sandbox.PosePreparation.statusOf(p).job;assert(['ready','ready-with-warning'].includes(j.terminalState));assert.equal(h.sandbox.PosePreparation.statusOf(p).etaRange,null);pass('mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated');}finally{h.cleanup();}
@@ -25,6 +25,34 @@ function harness(){
  h=harness();await wait(2);try{h.decode('hang');const p=h.add('cancel');await wait(2);h.sandbox.PosePreparation.cancel(p.id);h.decode('success');h.resolveDecode();await until(()=>!h.sandbox.PosePreparation.working);assert.equal(p.prep.status,'cancelled');assert.equal(h.sandbox.PosePreparation.statusOf(p).job.terminalState,'cancelled');assert(!p.prep.ready);pass('cancelled decode cannot publish a late guide');}finally{h.cleanup();}
  h=harness();await wait(2);try{h.decode('hang');const p=h.add('retry');await wait(2);h.sandbox.PosePreparation.retry(p.id);h.decode('success');h.resolveDecode();await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);assert(p.prep.ready);assert(h.sandbox.PosePreparation.diagnostics().history.some(j=>j.terminalState==='superseded'));assert(!h.persisted.some(p=>p.prep.status==='error'));pass('superseded generation cannot overwrite successful retry with timeout error');}finally{h.cleanup();}
  h=harness();await wait(2);try{h.decode('hang');const p=h.add('removed');await wait(2);h.sandbox.PosePreparation.remove(p.id);h.photos.splice(0);h.resolveDecode();await until(()=>!h.sandbox.PosePreparation.working);assert.equal(h.persisted.length,0);pass('removed reference cannot be resurrected by late work');}finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   h.mode('hang');const p=h.add('removed-fast');await until(()=>h.inference().length&&h.sandbox.PosePreparation.statusOf(p).active);
+   const late=h.inference()[0],before=h.cancels();h.photos.splice(0);h.sandbox.PosePreparation.remove(p.id);
+   assert.equal(h.cancels().mask,before.mask+1);assert.equal(h.cancels().pose,before.pose+1);
+   assert(!h.el('prepDetail').textContent.includes('removed-fast'));
+   late.resolve({width:4,height:4});await until(()=>!h.sandbox.PosePreparation.working);
+   assert.equal(h.persisted.length,0);assert.equal(h.sandbox.PosePreparation.statusOf(p).job.terminalState,'cancelled');
+   pass('removing active fast reference terminates owned workers and stale result cannot persist');
+ }finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   h.detailMode('hang');const p=h.add('removed-detail');
+   await until(()=>p.prep?.ready&&h.inference().length&&h.sandbox.PosePreparation.statusOf(p).active);
+   const before=h.cancels(),persisted=h.persisted.length;h.photos.splice(0);h.sandbox.PosePreparation.remove(p.id);
+   assert.equal(h.cancels().mask,before.mask+1);assert.equal(h.cancels().pose,before.pose);
+   assert(!h.el('prepDetail').textContent.includes('removed-detail'));
+   await until(()=>!h.sandbox.PosePreparation.working);
+   assert.equal(h.persisted.length,persisted);assert.equal(h.sandbox.PosePreparation.statusOf(p).job.terminalState,'cancelled');
+   pass('removing active detail reference terminates only its mask work');
+ }finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   h.mode('hang');const active=h.add('active'),queued=h.add('queued');
+   await until(()=>h.inference().length&&h.sandbox.PosePreparation.statusOf(active).active);
+   const before=h.cancels();h.photos.splice(h.photos.indexOf(queued),1);h.sandbox.PosePreparation.remove(queued.id);
+   assert.deepEqual(h.cancels(),before);assert.equal(h.inference().length,1);
+   assert.equal(h.sandbox.PosePreparation.statusOf(active).active,true);
+   h.photos.splice(0);h.sandbox.PosePreparation.remove(active.id);await until(()=>!h.sandbox.PosePreparation.working);
+   pass('removing queued unrelated reference does not cancel active workers');
+ }finally{h.cleanup();}
  h=harness();await wait(2);try{h.storage('hang');h.mode('fail');const p=h.add('hung-cache');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.status==='error');assert.equal(h.sandbox.PosePreparation.statusOf(p).job.terminalState,'failed');pass('hung cache after inference failure cannot hold preparation queue indefinitely');}finally{h.cleanup();}
  h=harness();await wait(2);try{h.storage('fail');const p=h.add('rejected-cache');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);assert.match(p.prep.warning,/cache write failed/i);assert.equal(h.sandbox.PosePreparation.statusOf(p).job.terminalState,'ready-with-warning');pass('rejected cache preserves usable guide and terminal warning');}finally{h.cleanup();}
  h=harness();await wait(2);try{const p=h.add('decode-retry');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);h.sandbox.PosePreparation.remove(p.id);h.decode('hang');await assert.rejects(h.sandbox.PosePreparation.prime(p),/could not be decoded/);h.decode('success');assert(await h.sandbox.PosePreparation.prime(p));pass('failed decoded asset cache can recover without changing the guide revision');}finally{h.cleanup();}

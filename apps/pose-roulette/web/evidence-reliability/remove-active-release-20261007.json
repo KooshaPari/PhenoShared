@@ -1,0 +1,17 @@
+{
+  "version": "0.7.1-rc.18",
+  "source_baseline": "19601b8872d93c219bedae5e4277ee3b003e2fc3",
+  "defect": "PosePreparation.remove invalidated revision and queues but did not stop the removed reference's active PoseReferenceEngine or PoseMasks work, and left the active reference in the progress status until asynchronous unwind.",
+  "change": "Cancel only model work owned by the removed reference, clear its active status and release source/attempt caches; preserve unrelated active work.",
+  "l2_scheduler": {
+    "named_cases": 20,
+    "new_cases": [
+      "remove during active fast pass terminates both owned workers, clears label and rejects a late result",
+      "remove during active detailed pass terminates only owned mask work",
+      "remove unrelated queued reference leaves active workers running"
+    ],
+    "environment": "Node VM with mocked workers, canvas, deck and storage"
+  },
+  "observed_browser_event": "During RC17 private-photo work, a browser automation renderer timed out and a removed photo label remained visible during quick preparation; closing and reopening the tab recovered the deck. The removal defect is established from source independently. The timeout's cause is not established.",
+  "qualification": "No fresh actual-model, browser removal-flow or physical-device acceptance is claimed. Deployment status is separate."
+}

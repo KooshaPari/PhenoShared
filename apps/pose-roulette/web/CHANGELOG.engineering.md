@@ -8,6 +8,18 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.18 — 2026-10-07
+
+Web release candidate.
+
+- PosePreparation.remove now invalidates the revision, drops decoded/source/attempt state and queues, then cancels only matching active fast or detail work. Fast removal destroys its reference pose worker and cancels the mask worker; detail removal cancels only its mask worker. Twenty scheduler cases include owned fast, owned detail, unrelated queued removal and stale-result isolation.
+
+### Evidence / provenance
+
+- `tests-reliability/scheduler.test.cjs`
+- `evidence-reliability/scheduler.json`
+- `evidence-reliability/remove-active-release-20261007.json`
+
 ## v0.7.1-rc.17 — 2026-10-07
 
 Web release candidate; deployed to existing Vercel site.

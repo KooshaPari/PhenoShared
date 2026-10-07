@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.17",
+  "current_version": "0.7.1-rc.18",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,36 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-18",
+      "label": "v0.7.1-rc.18",
+      "semver": "0.7.1-rc.18",
+      "title": "Removing a reference stops its active preparation",
+      "date": "2026-10-07",
+      "availability": "Web release candidate",
+      "summary": "Deleting a reference now stops its own active body and mask work and clears its preparation status.",
+      "changes": {
+        "Fixed": [
+          "Removing an active reference cancels its owned fast or detailed mask work.",
+          "A removed reference cannot leave its name in the preparation status or publish a late result."
+        ],
+        "Preserved": [
+          "Removing another queued reference does not interrupt the active one."
+        ]
+      },
+      "limits": [
+        "The observed browser timeout is not attributed to this defect; the removal race was identified in source and exercised in a mocked scheduler.",
+        "No new actual-model, browser removal-flow, or target-phone acceptance is claimed. Deployment status is recorded separately."
+      ],
+      "engineering": [
+        "PosePreparation.remove now invalidates the revision, drops decoded/source/attempt state and queues, then cancels only matching active fast or detail work. Fast removal destroys its reference pose worker and cancels the mask worker; detail removal cancels only its mask worker. Twenty scheduler cases include owned fast, owned detail, unrelated queued removal and stale-result isolation."
+      ],
+      "evidence": [
+        "tests-reliability/scheduler.test.cjs",
+        "evidence-reliability/scheduler.json",
+        "evidence-reliability/remove-active-release-20261007.json"
+      ]
+    },
     {
       "id": "v0-7-1-rc-17",
       "label": "v0.7.1-rc.17",

@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.17 · early-access web app**
+**Current release: v0.7.1-rc.18 · early-access web app**
 
-See why a mask pass was selected. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Removing a reference stops its active preparation. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,26 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.18] — 2026-10-07 — Removing a reference stops its active preparation
+
+**Availability:** Web release candidate.
+
+Deleting a reference now stops its own active body and mask work and clears its preparation status.
+
+### Fixed
+
+- Removing an active reference cancels its owned fast or detailed mask work.
+- A removed reference cannot leave its name in the preparation status or publish a late result.
+
+### Preserved
+
+- Removing another queued reference does not interrupt the active one.
+
+### Still open / qualification
+
+- The observed browser timeout is not attributed to this defect; the removal race was identified in source and exercised in a mocked scheduler.
+- No new actual-model, browser removal-flow, or target-phone acceptance is claimed. Deployment status is recorded separately.
 
 ## [v0.7.1-rc.17] — 2026-10-07 — See why a mask pass was selected
 

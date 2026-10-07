@@ -417,7 +417,15 @@
     ready(p){return valid(p)&&p.prep.ready;},
     cancel(id){const p=window.PoseDeck.photos().find(p=>p.id===id);if(!p)return;const job=jobs.current.get(id);jobs.finish(job,'cancelled');versions.set(id,(versions.get(id)||0)+1);for(const q of [fastQueue,qualityQueue]){let i;while((i=q.indexOf(id))>=0)q.splice(i,1);}if(currentFast?.id===id){PoseReferenceEngine.destroy('Preparation cancelled');PoseMasks.cancel();}else if(currentQuality?.id===id)PoseMasks.cancel();p.prep={...(p.prep||{}),status:p.prep?.ready?'ready-fast':'cancelled',stage:'Cancelled',note:'Continue without guide or retry.'};window.PoseDeck.persist(p).catch(()=>{});notify(p);},
     diagnostics:()=>({jobs:[...jobs.current.keys()].map(id=>jobs.snapshot(id)),history:jobs.history}),
-    remove(id){jobs.finish(jobs.current.get(id),'cancelled');versions.set(id,(versions.get(id)||0)+1);decoded.delete(id);for(const q of [fastQueue,qualityQueue]){let i;while((i=q.indexOf(id))>=0)q.splice(i,1);}renderStatus();},
+    remove(id){
+      jobs.finish(jobs.current.get(id),'cancelled');versions.set(id,(versions.get(id)||0)+1);
+      decoded.delete(id);sources.delete(id);attempts.delete(id);fastStarted.delete(id);
+      for(const q of [fastQueue,qualityQueue]){let i;while((i=q.indexOf(id))>=0)q.splice(i,1);}
+      if(currentFast?.id===id){
+        PoseReferenceEngine.destroy('Reference removed');PoseMasks.cancel();currentFast=null;
+      }else if(currentQuality?.id===id){PoseMasks.cancel();currentQuality=null;}
+      renderStatus();
+    },
     statusOf:snapshot,status:renderStatus
   };
   mount();
