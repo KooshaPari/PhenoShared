@@ -16,6 +16,7 @@ import 'silhouette_fit.dart';
 import 'tracking.dart';
 import 'preparation_job.dart';
 import 'manual_mask_commit.dart';
+import 'camera_lifecycle.dart';
 
 class CapturePage extends StatefulWidget{
   const CapturePage({super.key,required this.deck,required this.pose,required this.draw,required this.initialMirror});
@@ -23,7 +24,9 @@ class CapturePage extends StatefulWidget{
   @override State<CapturePage> createState()=>_CapturePageState();
 }
 class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
-  CameraController? controller;List<CameraDescription> cameras=[];int cameraIndex=0,generation=0,maskGeneration=0;
+  CameraController? controller;List<CameraDescription> cameras=[];int cameraIndex=0,maskGeneration=0;
+  final cameraLifecycle=CameraLifecycle();
+  int get generation=>cameraLifecycle.generation;
   ui.Image? source,mask;bool opening=false,shooting=false,maskBusy=false,mirror=false;
   final mlpose.PoseDetector livePose=mlpose.PoseDetector(options:mlpose.PoseDetectorOptions(
     mode:mlpose.PoseDetectionMode.stream,model:mlpose.PoseDetectionModel.base));
@@ -60,40 +63,50 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   }
   Future<void> initialize()async{
     try{
-      source=await pictureFile(widget.pose.path);
+      final decoded=await pictureFile(widget.pose.path);
+      if(!mounted){decoded.dispose();return;}
+      source=decoded;
       await syncPreparedAssets();
+      if(!mounted)return;
       cameras=await availableCameras();
+      if(!mounted)return;
       if(cameras.isEmpty)throw StateError('No camera was reported by the device.');
       final back=cameras.indexWhere((c)=>c.lensDirection==CameraLensDirection.back);cameraIndex=max(0,back);
       if(mounted)await openCamera();
     }catch(e){if(mounted)setState(()=>message='Camera unavailable: $e. Go back to attach a stock-camera original.');}
   }
   Future<void> openCamera()async{
-    if(cameras.isEmpty||!mounted)return;final token=++generation;
+    if(cameras.isEmpty||!mounted||!cameraLifecycle.foreground)return;final token=cameraLifecycle.begin();
     setState((){opening=true;fit=null;livePoints={};silhouetteMatch=null;tracking.reset();});
     final old=controller;controller=null;await old?.dispose();
+    if(!mounted||!cameraLifecycle.owns(token))return;
     final next=CameraController(cameras[cameraIndex],ResolutionPreset.max,enableAudio:false,
       imageFormatGroup:Platform.isAndroid?ImageFormatGroup.nv21:ImageFormatGroup.bgra8888);
     try{
       await next.initialize();
-      if(!mounted||generation!=token){await next.dispose();return;}
+      if(!mounted||!cameraLifecycle.owns(token)){await next.dispose();return;}
       await next.setFlashMode(FlashMode.off);
       final limits=await Future.wait([next.getMinZoomLevel(),next.getMaxZoomLevel(),next.getMinExposureOffset(),next.getMaxExposureOffset()]);
-      if(!mounted||generation!=token){await next.dispose();return;}
+      if(!mounted||!cameraLifecycle.owns(token)){await next.dispose();return;}
       setState((){
         controller=next;minZoom=limits[0];maxZoom=min(limits[1],12);zoom=1.0.clamp(minZoom,maxZoom);
         minExposure=limits[2];maxExposure=limits[3];exposure=0;flash=FlashMode.off;
         message='Native still capture · maximum requested resolution. This is not a video-frame screenshot.';
       });
       await next.setZoomLevel(zoom);
+      if(!mounted||!cameraLifecycle.owns(token)){await next.dispose();return;}
       await next.startImageStream((image)=>onPoseFrame(next,image,token));
     }catch(e){await next.dispose();if(mounted&&generation==token)setState(()=>message='Could not start this camera: $e');}
     finally{if(mounted&&generation==token)setState(()=>opening=false);}
   }
   @override void didChangeAppLifecycleState(AppLifecycleState state){
+    if(state==AppLifecycleState.resumed){cameraLifecycle.resume();}
+    else{cameraLifecycle.suspend();}
     final c=controller;
-    if(state==AppLifecycleState.inactive&&c!=null&&c.value.isInitialized&&!shooting){
-      generation++;controller=null;c.dispose();if(mounted)setState((){fit=null;livePoints={};silhouetteMatch=null;tracking.reset();message='Camera paused.';});
+    if(!cameraLifecycle.foreground){
+      // Invalidate initialization even before a controller has been published.
+      // Its completion disposes its own controller instead of starting a stream.
+      controller=null;c?.dispose();if(mounted)setState((){opening=false;fit=null;livePoints={};silhouetteMatch=null;tracking.reset();message='Camera paused.';});
     }else if(state==AppLifecycleState.resumed&&controller==null&&!opening&&!shooting&&cameras.isNotEmpty){openCamera();}
   }
   @override void dispose(){
@@ -103,7 +116,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       manual.finish('cancelled',DateTime.now().millisecondsSinceEpoch);
       persistManualTerminal(manual);
     }
-    generation++;maskGeneration++;WidgetsBinding.instance.removeObserver(this);widget.deck.removeListener(syncPreparedAssets);subscription?.cancel();guideTicker?.cancel();
+    cameraLifecycle.dispose();maskGeneration++;WidgetsBinding.instance.removeObserver(this);widget.deck.removeListener(syncPreparedAssets);subscription?.cancel();guideTicker?.cancel();
     Native.cameraActive(false);controller?.dispose();livePose.close();liveSegment.close();source?.dispose();mask?.dispose();super.dispose();
   }
   void report(Object e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}
@@ -116,6 +129,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       }
       if(!mounted||generation!=token)return;setState(()=>countdown=0);HapticFeedback.mediumImpact();
       if(c.value.isStreamingImages)await c.stopImageStream();
+      if(!mounted||!cameraLifecycle.owns(token))return;
       final file=await c.takePicture();
       final shot=await widget.deck.keepShot(file.path,widget.pose,widget.draw);
       saved=true;
@@ -126,7 +140,10 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         try { await c.startImageStream((image)=>onPoseFrame(c,image,token)); }
         catch(e){report(e);}
       }
-      if(mounted)setState((){shooting=false;countdown=0;});
+      if(mounted){
+        setState((){shooting=false;countdown=0;});
+        if(!saved&&cameraLifecycle.foreground&&controller==null&&!opening&&cameras.isNotEmpty)await openCamera();
+      }
     }
   }
   Future<void> syncPreparedAssets()async{
@@ -553,3 +570,4 @@ class LiveSkeletonPainter extends CustomPainter{
   }
   @override bool shouldRepaint(covariant LiveSkeletonPainter old)=>true;
 }
+
