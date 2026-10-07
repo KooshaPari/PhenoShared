@@ -4,7 +4,7 @@
   const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
   const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
   const BODY=[11,12,13,14,15,16,23,24,25,26,27,28],CORE=[11,12,23,24];
-  let worker=null,job=0,pending=null;
+  let worker=null,job=0,pending=null,warmPromise=null,warmOwner=null,modelReady=false;
   const visible=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1&&Number.isFinite(p.visibility)&&Number.isFinite(p.presence)&&p.visibility>=.35&&p.visibility<=1&&p.presence>=.35&&p.presence<=1;
   function precondition(source,roi,w,h,variant='normal'){
     const input=canvas(w,h),ctx=input.getContext('2d',{willReadFrequently:true});
@@ -98,8 +98,41 @@
     ctx.putImageData(im,0,0);return mask;
   }
 
-  function cancel(){if(worker)worker.terminate();worker=null;if(pending){clearTimeout(pending.timer);pending.reject(new Error('Mask generation cancelled.'));pending=null;}}
+  function cancel(owner='reference',reason='cancelled'){
+    if(!pending||pending.owner!==owner)return false;
+    if(worker)worker.terminate();worker=null;modelReady=false;
+    const p=pending;clearTimeout(p.timer);pending=null;
+    const e=new Error(reason==='timeout'?p.stage==='load'?'Portrait model loading timed out.':'Mask inference timed out.':'Mask generation cancelled.');
+    e.stage=reason==='timeout'?p.stage+'-timeout':'cancelled';p.reject(e);
+    return true;
+  }
+  function ensureWorker(){
+    if(worker)return;
+    worker=new Worker(WORKER_URL);
+    worker.onmessage=({data})=>{
+      if(!pending||pending.id!==data.id)return;
+      if(data.type==='progress'){pending.progress(data.message,data.progress,data.stage);return;}
+      const p=pending;pending=null;clearTimeout(p.timer);
+      if(data.type==='error'){const e=new Error(data.message);e.stage=data.stage||p.stage;p.reject(e);}else p.resolve(data);
+    };
+    worker.onerror=e=>{const p=pending;pending=null;modelReady=false;if(p){clearTimeout(p.timer);const error=new Error(e.message||'The local model worker could not start.');error.stage=p.stage;p.reject(error);}if(worker)worker.terminate();worker=null;};
+  }
+  function warm(progress=()=>{},owner='reference'){
+    if(modelReady)return Promise.resolve(true);
+    if(warmPromise)return warmOwner===owner?warmPromise:Promise.reject(new Error('Mask model is busy with another guide.'));
+    if(pending)return Promise.reject(new Error('A mask is already being generated.'));
+    try{ensureWorker();}catch(e){return Promise.reject(e);}
+    warmOwner=owner;
+    warmPromise=new Promise((resolve,reject)=>{
+      const id=++job;
+      pending={id,resolve,reject,progress,owner,stage:'load',timer:setTimeout(()=>cancel(owner,'timeout'),210000)};
+      try{worker.postMessage({id,kind:'warm'});}catch(e){cancel(owner);reject(e);}
+    }).then(()=>{modelReady=true;return true;}).finally(()=>{warmPromise=null;warmOwner=null;});
+    return warmPromise;
+  }
   async function infer(source,roi,quality='detail',progress=()=>{},options={}){
+    const owner=options.owner||'reference';
+    await warm(progress,owner);
     if(pending)throw new Error('A mask is already being generated.');
     roi=roi||{x:0,y:0,w:source.width,h:source.height};
     const max=quality==='detail'?768:384,k=max/Math.max(roi.w,roi.h);
@@ -109,13 +142,7 @@
     const rgba=ctx.getImageData(0,0,w,h).data,n=w*h,tensor=new Float32Array(n*3);
     for(let i=0;i<n;i++){tensor[i]=rgba[i*4]/127.5-1;tensor[n+i]=rgba[i*4+1]/127.5-1;tensor[n*2+i]=rgba[i*4+2]/127.5-1;}
     input.width=1;input.height=1;
-    if(!worker){worker=new Worker(WORKER_URL);worker.onmessage=({data})=>{
-      if(!pending||pending.id!==data.id)return;
-      if(data.type==='progress'){pending.progress(data.message,data.progress);return;}
-      const p=pending;pending=null;clearTimeout(p.timer);
-      if(data.type==='error')p.reject(new Error(data.message));else p.resolve(data);
-    };worker.onerror=e=>{const p=pending;pending=null;if(p){clearTimeout(p.timer);p.reject(new Error(e.message||'The local model worker could not start.'));}if(worker)worker.terminate();worker=null;};}
-    const result=await new Promise((resolve,reject)=>{const id=++job;pending={id,resolve,reject,progress,timer:setTimeout(()=>cancel(),quality==='detail'?60000:20000)};worker.postMessage({id,width:w,height:h,pixels:tensor.buffer},[tensor.buffer]);});
+    const result=await new Promise((resolve,reject)=>{const id=++job;pending={id,resolve,reject,progress,owner,stage:'infer',timer:setTimeout(()=>cancel(owner,'timeout'),quality==='detail'?60000:20000)};worker.postMessage({id,width:w,height:h,pixels:tensor.buffer},[tensor.buffer]);});
     progress('Refining the outline against the reference image…',92);
     const a=new Float32Array(result.alpha),small=canvas(result.width,result.height),sctx=small.getContext('2d'),image=sctx.createImageData(result.width,result.height);
     for(let i=0;i<a.length;i++){image.data[i*4]=image.data[i*4+1]=image.data[i*4+2]=255;image.data[i*4+3]=Math.round(clamp(a[i])*255);}
@@ -188,6 +215,6 @@
     for(let i=0;i<w*h;i++)if(!seen[i])im.data[i*4+3]=0;ctx.putImageData(im,0,0);return true;
   }
   function serialize(c){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('Cannot encode the guide.')),'image/png'));}
-  window.PoseMasks={infer,cancel,guides,refine,keepComponent,serialize,canvas,maskStats,scoreMaskRaster,pruneNoise,precondition};
+  window.PoseMasks={infer,warm,cancel,guides,refine,keepComponent,serialize,canvas,maskStats,scoreMaskRaster,pruneNoise,precondition};
 })();
 

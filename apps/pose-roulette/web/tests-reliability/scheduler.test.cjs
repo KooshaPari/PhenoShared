@@ -4,7 +4,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn){for(let i=0;i<500;i++){if(fn())return;await wait(1);}throw Error('condition timed out');}
 let tests=[];const pass=name=>{tests.push(name);console.log('PASS L2',name);};
 function harness(){
- let storeMode='success',mode='success',detailMode=null,detailFails=false,enhancedFails=false,candidateChecks=null,decodeMode='success',pendingDecode=[],persisted=[],elements=new Map(),timers=new Set(),inference=[],maskCancels=0,poseDestroys=0;
+ let storeMode='success',mode='success',warmMode='success',detailMode=null,detailFails=false,enhancedFails=false,candidateChecks=null,decodeMode='success',pendingDecode=[],pendingWarm=[],warmCalls=0,persisted=[],elements=new Map(),timers=new Set(),inference=[],maskCancels=0,poseDestroys=0;
  const element=()=>{const listeners={};return {hidden:false,textContent:'',style:{},setAttribute(){},addEventListener(type,fn){listeners[type]=fn;},click(){listeners.click?.();},before(){},classList:{add(){},remove(){}},getContext:()=>context};};
  const context={drawImage(){},fillRect(){},getImageData:()=>({data:new Uint8ClampedArray(4*4*4).fill(100)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(){}};
  const canvas=(w=4,h=4)=>({...element(),width:w,height:h});const photos=[];
@@ -12,12 +12,12 @@ function harness(){
  const sandbox={console,Blob,Map,Date,Math,Number,Promise,Float32Array,Uint8ClampedArray,URL:{createObjectURL:()=>'',revokeObjectURL(){}},CustomEvent:class{constructor(type,data){this.type=type;Object.assign(this,data);}},Image:class{constructor(){this.naturalWidth=4;this.naturalHeight=4;}decode(){return decodeMode==='hang'?new Promise(r=>pendingDecode.push(r)):Promise.resolve();}},
   document:{hidden:false,getElementById:id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);},createElement:element,addEventListener(){}},
   setTimeout(fn,ms,...args){const id=setTimeout(()=>{timers.delete(id);fn(...args);},({5000:6,9000:12,4500:8,10000:20,15000:30,18000:35,24000:25,52000:65,500:1,180:1,250:2})[ms]??ms);timers.add(id);return id;},clearTimeout(id){timers.delete(id);clearTimeout(id);},setInterval(){return 0;},clearInterval(){},
-  PoseMasks:{canvas,guides:()=>({mask:canvas(),cutout:canvas(),outline:canvas(),coverage:.3}),serialize:async()=>new Blob(['mask']),pruneNoise(){},maskStats:m=>candidateChecks?.[m.variant||'normal']||{score:.8,coverage:.3},refine:c=>c,cancel(){maskCancels++;for(const x of inference.splice(0))x.reject(Error('cancelled'));},infer(c,roi,kind,progress,options={}){if(kind==='detail'&&detailFails)return Promise.reject(Error('controlled detail failure'));if(options.variant==='enhanced'&&enhancedFails)return Promise.reject(Error('controlled enhanced failure'));const activeMode=kind==='detail'&&detailMode?detailMode:mode;if(activeMode==='success')return Promise.resolve(Object.assign(canvas(),{variant:options.variant||'normal'}));if(activeMode==='fail')return Promise.reject(Error('controlled failure'));return new Promise((resolve,reject)=>inference.push({resolve,reject}));}},
+  PoseMasks:{canvas,warm(){warmCalls++;return warmMode==='hang'?new Promise(resolve=>pendingWarm.push(resolve)):Promise.resolve(true);},guides:()=>({mask:canvas(),cutout:canvas(),outline:canvas(),coverage:.3}),serialize:async()=>new Blob(['mask']),pruneNoise(){},maskStats:m=>candidateChecks?.[m.variant||'normal']||{score:.8,coverage:.3},refine:c=>c,cancel(){maskCancels++;for(const x of inference.splice(0))x.reject(Error('cancelled'));},infer(c,roi,kind,progress,options={}){if(kind==='detail'&&detailFails)return Promise.reject(Error('controlled detail failure'));if(options.variant==='enhanced'&&enhancedFails)return Promise.reject(Error('controlled enhanced failure'));const activeMode=kind==='detail'&&detailMode?detailMode:mode;if(activeMode==='success')return Promise.resolve(Object.assign(canvas(),{variant:options.variant||'normal'}));if(activeMode==='fail')return Promise.reject(Error('controlled failure'));return new Promise((resolve,reject)=>inference.push({resolve,reject}));}},
   PoseReferenceEngine:{detect:async()=>({landmarks:[],worldLandmarks:[]}),destroy(){poseDestroys++;}},PoseEngine:{warm:async()=>{}},PoseFit:{visible:()=>false,framing:()=>null},
   PoseDeck:{photos:()=>photos,refresh(){},persist:async p=>{if(storeMode==='hang')return new Promise(()=>{});if(storeMode==='fail')throw Error('Storage unavailable');persisted.push({...p,prep:{...p.prep}});return true;},setPreparedOnly(){},hydrated:()=>Promise.resolve()},addEventListener(){},dispatchEvent(){}};
  sandbox.window=sandbox;vm.createContext(sandbox);
  for(const name of ['job-lifecycle.js','preprocess.js'])vm.runInContext(fs.readFileSync('public/'+name,'utf8'),sandbox,{filename:name});
- return {sandbox,photos,persisted,blob,el(id){return elements.get(id);},add(id){const p={id,name:id,blob};photos.push(p);sandbox.PosePreparation.enqueue(p);return p;},mode(v){mode=v;},detailMode(v){detailMode=v;},detailFail(v){detailFails=v;},enhancedFail(v){enhancedFails=v;},candidateChecks(v){candidateChecks=v;},storage(v){storeMode=v;},decode(v){decodeMode=v;},inference:()=>inference.slice(),cancels:()=>({mask:maskCancels,pose:poseDestroys}),resolveDecode(){pendingDecode.splice(0).forEach(r=>r());},cleanup(){for(const id of timers)clearTimeout(id);}};
+ return {sandbox,photos,persisted,blob,el(id){return elements.get(id);},add(id){const p={id,name:id,blob};photos.push(p);sandbox.PosePreparation.enqueue(p);return p;},mode(v){mode=v;},warm(v){warmMode=v;},warmCalls:()=>warmCalls,resolveWarm(){pendingWarm.splice(0).forEach(r=>r(true));},detailMode(v){detailMode=v;},detailFail(v){detailFails=v;},enhancedFail(v){enhancedFails=v;},candidateChecks(v){candidateChecks=v;},storage(v){storeMode=v;},decode(v){decodeMode=v;},inference:()=>inference.slice(),cancels:()=>({mask:maskCancels,pose:poseDestroys}),resolveDecode(){pendingDecode.splice(0).forEach(r=>r());},cleanup(){for(const id of timers)clearTimeout(id);}};
 }
 (async()=>{
  let h=harness();await wait(2);try{let p=h.add('ok');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);assert(p.prep.ready);const j=h.sandbox.PosePreparation.statusOf(p).job;assert(['ready','ready-with-warning'].includes(j.terminalState));assert.equal(h.sandbox.PosePreparation.statusOf(p).etaRange,null);pass('mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated');}finally{h.cleanup();}
@@ -151,6 +151,19 @@ function harness(){
    const s=p.prep.maskSelection;assert.equal(s.selected,'normal');assert.equal(s.enhanced.status,'error');
    assert.match(s.enhanced.error,/controlled enhanced failure/);assert.equal(s.reason,'normal-enhanced-error');
    pass('enhanced retry failure is recorded while normal detail remains ready');
+ }finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   h.warm('hang');const p=h.add('slow-cold-load');await until(()=>p.prep?.stage==='Loading person model');
+   await wait(40);assert.equal(p.prep.stage,'Loading person model');assert.equal(h.cancels().mask,0);
+   h.warm('success');h.resolveWarm();await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);
+   pass('cold model load outlives old 9s/24s inference gates without cancellation, then guide becomes ready');
+ }finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   h.warm('hang');const p={id:'imported-correction',name:'imported-correction',blob:h.blob,mask:new Blob(['manual mask'])};
+   h.photos.push(p);h.sandbox.PosePreparation.enqueue(p);
+   await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);
+   assert.equal(h.warmCalls(),0);assert.equal(p.prep.quality,'manual');
+   pass('imported corrected mask becomes ready without forcing model loading');
  }finally{h.cleanup();}
  fs.writeFileSync('evidence-reliability/scheduler.json',JSON.stringify({level:'L2',environment:'Node VM, mocked canvas/model/storage',passed:tests.length,tests},null,2));
 })().catch(e=>{console.error(e);process.exitCode=1;});

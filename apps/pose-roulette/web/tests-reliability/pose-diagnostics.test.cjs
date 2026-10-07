@@ -55,15 +55,17 @@ function errorAt(messages,stage){
   const prepSource=fs.readFileSync('public/preprocess.js','utf8');
   const assignment=prepSource.match(/p\.prep=\{version:VERSION,status:'ready',stage:'Ready',progress:100[\s\S]*?manualMask:false,updatedAt:Date\.now\(\)\};/);
   assert(assignment,'final detail record assignment');
-  const prepared={p:{},VERSION:'test',usedVariant:'normal',assets:{},points:[],worldPoints:[],check:{},selection:{},referenceFailure:{stage:'detect',stack:'run@73:14'},window:{},silhouetteStats:()=>null,detail:{},c:{width:100,height:200},bbox:null,PoseFit:{framing:()=>null},warnings:[],Date};
+  const prepared={p:{},VERSION:'test',usedVariant:'normal',assets:{},points:[],worldPoints:[],check:{},selection:{},referenceFailure:{stage:'detect',stack:'run@73:14'},modelFailure:{stage:'load-timeout',message:'Portrait model loading timed out.'},window:{},silhouetteStats:()=>null,detail:{},c:{width:100,height:200},bbox:null,PoseFit:{framing:()=>null},warnings:[],Date};
   vm.createContext(prepared);vm.runInContext(assignment[0],prepared);
   assert.equal(prepared.p.prep.referenceFailure.stage,'detect');
+  assert.equal(prepared.p.prep.modelFailure.stage,'load-timeout');
 
   const html=fs.readFileSync('pose-roulette.html','utf8');
   const match=html.match(/async function exportPreparation\(prep\) \{[\s\S]*?\n  \}/);assert(match);
   const prepCtx={Blob,toDataURL:async()=>'',Promise};vm.createContext(prepCtx);
   const exportPreparation=vm.runInContext('('+match[0]+')',prepCtx);
-  const exported=await exportPreparation({ready:true,referenceFailure:{stage:'detect',stack:'run@73:14'}});
+  const exported=await exportPreparation({ready:true,referenceFailure:{stage:'detect',stack:'run@73:14'},modelFailure:{stage:'load-timeout',message:'Portrait model loading timed out.'}});
   assert.equal(exported.referenceFailure.stage,'detect');assert.equal(exported.referenceFailure.stack,'run@73:14');
+  assert.equal(exported.modelFailure.stage,'load-timeout');
   console.log('PASS L2 pose diagnostic create, detect, maskRead, close, pending control, detail retention, export schema');
 })().catch(e=>{console.error(e);process.exitCode=1;});

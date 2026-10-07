@@ -176,12 +176,12 @@
     p.prep={version:VERSION,status:'ready-fast',stage:'Usable now',ready:true,quality:preserveMask?'manual':'fast',...assets,landmarks:points,worldLandmarks:worldPoints||[],
       silhouette:silhouetteStats(base,points,c.width,c.height),poseSemantics:window.PoseSemantics?.describe(points)||null,
       normalized:{bounds:bbox,center:PoseFit.framing(points),coordinateSpace:'normalized image; aspect corrected when comparing'},
-      warning:warning.join(' · '),note:preserveMask?'Using saved corrected mask':'Fast local guide ready; detail refinement continues in background.',manualMask:preserveMask,referenceFailure,updatedAt:Date.now()};
+      warning:warning.join(' · '),note:preserveMask?'Using saved corrected mask':'Fast local guide ready; detail refinement continues in background.',manualMask:preserveMask,referenceFailure,modelFailure:p.prep?.modelFailure||null,updatedAt:Date.now()};
     const cached=await persist(p,revision);if(!owns(p,revision))return false;
     if(!cached)p.prep.warning=[p.prep.warning,'Guide usable for this session; cache write failed.'].filter(Boolean).join(' · ');
     notify(p);prime(p).catch(()=>{});return true;
   }
-  async function fastOne(p,revision){
+  async function fastOne(p,revision,warmFailure=null){
     record(p,'working','decode','Fast mask and body landmarks start in parallel.');
     const c=await source(p.blob);await yieldUI();if(versions.get(p.id)!==revision)return;
     let detection=null,warning=[],base=null;
@@ -195,7 +195,7 @@
     const posePromise=PoseReferenceEngine.detect(p.blob,(t)=>{
       if(versions.get(p.id)===revision)record(p,'working','Body model',t);
     }).then(v=>({ok:true,v})).catch(e=>({ok:false,e}));
-    const quickMaskPromise=preserveMask?Promise.resolve({ok:true,v:base}):PoseMasks.infer(
+    const quickMaskPromise=preserveMask?Promise.resolve({ok:true,v:base}):warmFailure?Promise.resolve({ok:false,e:warmFailure}):PoseMasks.infer(
       c,null,'fast',(t,q)=>{if(versions.get(p.id)===revision)record(p,'working','Quick person matte',t);},
       {variant:'normal',points:[]}
     ).then(v=>({ok:true,v})).catch(e=>({ok:false,e}));
@@ -205,6 +205,7 @@
       .catch(e=>({ok:false,e}));
     if(versions.get(p.id)!==revision)return;
     if(quick.ok&&quick.v)base=quick.v;else if(!preserveMask)warning.push('Quick matte: '+(quick.e?.message||quick.e||'unavailable'));
+    if(!quick.ok&&quick.e?.stage)p.prep.modelFailure={stage:String(quick.e.stage).slice(0,40),message:String(quick.e.message||quick.e).slice(0,240)};
 
     // Give body landmarks a short grace period. They enrich coaching/validation but
     // no longer block mask readiness.
@@ -233,7 +234,7 @@
 
     // No mask yet. Do not park forever at a fake percentage: move to an explicit
     // quality fallback state that has its own deadline and retry path.
-    p.prep={version:VERSION,status:'working',stage:'Quality fallback',ready:false,quality:'none',progress:null,landmarks:points,worldLandmarks:worldPoints,referenceFailure,
+    p.prep={version:VERSION,status:'working',stage:'Quality fallback',ready:false,quality:'none',progress:null,landmarks:points,worldLandmarks:worldPoints,referenceFailure,modelFailure:p.prep?.modelFailure||null,
       normalized:{bounds:bbox,center:PoseFit.framing(points),coordinateSpace:'normalized image; aspect corrected when comparing'},
       warning:warning.join(' · '),note:'Fast guide unavailable. Enhanced subject matting is now running with a hard deadline.',updatedAt:Date.now()};
     await persist(p,revision);if(!owns(p,revision))return;notify(p);enqueueUnique(qualityQueue,p.id,true);
@@ -243,12 +244,21 @@
     try{
       while(fastQueue.length&&!stopped&&!document.hidden){
         const id=fastQueue.shift(),p=window.PoseDeck.photos().find(p=>p.id===id);if(!p)continue;
-        const revision=versions.get(id),job=jobs.start(id,{generation:revision,sourceRevision:sources.get(id)?.revision??p.sourceRevision??1,stage:'decode',budgetMs:18000,attempt:(attempts.get(id)||0)+1});
+        const revision=versions.get(id),job=jobs.start(id,{generation:revision,sourceRevision:sources.get(id)?.revision??p.sourceRevision??1,stage:'decode',budgetMs:230000,attempt:(attempts.get(id)||0)+1});
         attempts.set(id,job.attempt);p.prep.attempt=job.attempt;let expired=false;currentFast=p;fastStarted.set(id,Date.now());
-        try{await within(fastOne(p,revision),18000,'Fast preparation exceeded 18 seconds.',()=>{
+        try{
+          let warmFailure=null;
+          const preserveMask=p.mask instanceof Blob&&(p.prep?.manualMask||p.maskSource==='imported');
+          if(!preserveMask){
+            record(p,'working','Loading person model','Preparing the local portrait model before guide processing.');
+            try{await within(PoseMasks.warm(message=>{if(owns(p,revision))record(p,'working','Loading person model',message);}),210000,'Portrait model loading exceeded 210 seconds.',()=>{if(owns(p,revision))PoseMasks.cancel();});}
+            catch(e){warmFailure=e;p.prep.modelFailure={stage:String(e.stage||'load').slice(0,40),message:String(e.message||e).slice(0,240)};}
+          }
+          if(!owns(p,revision))continue;
+          await within(fastOne(p,revision,warmFailure),18000,'Fast preparation exceeded 18 seconds.',()=>{
           if(versions.get(id)===revision){expired=true;versions.set(id,revision+1);PoseReferenceEngine.destroy('Fast reference deadline exceeded.');PoseMasks.cancel();}
         });
-}
+        }
         catch(e){
           if(owns(p,revision)||(expired&&versions.get(id)===revision+1&&jobs.current.get(id)===job&&!p.prep?.manualMask)){
             if(String(e?.message||'').includes('exceeded 18 seconds')){
@@ -267,7 +277,7 @@
     if(p.prep?.manualMask)return;
     if(p.prep?.detailRetryable)p.prep.detailRetryable=false;
     currentQuality=p;renderStatus();
-    const wasReady=!!p.prep?.ready,previousWarning=p.prep?.warning||'',points=p.prep?.landmarks||[],worldPoints=p.prep?.worldLandmarks||[],bbox=p.prep?.normalized?.bounds||bounds(points),referenceFailure=p.prep?.referenceFailure||null;
+    const wasReady=!!p.prep?.ready,previousWarning=p.prep?.warning||'',points=p.prep?.landmarks||[],worldPoints=p.prep?.worldLandmarks||[],bbox=p.prep?.normalized?.bounds||bounds(points),referenceFailure=p.prep?.referenceFailure||null,modelFailure=p.prep?.modelFailure||null;
     const candidateMetrics=check=>({score:check.score,rawScore:Number.isFinite(check.rawScore)?check.rawScore:null,
       coverage:check.coverage,bbox:check.bbox||null,hasJointEvidence:!!check.hasJointEvidence,
       jointSupport:check.jointSupport??null,coreSupport:check.coreSupport??null,
@@ -327,7 +337,7 @@
       jobs.stage(jobs.current.get(p.id),'cache-write');
       const encodedMask=await PoseMasks.serialize(detail);if(versions.get(p.id)!==revision)return;p.mask=encodedMask;
       p.prep={version:VERSION,status:'ready',stage:'Ready',progress:100,ready:true,quality:usedVariant==='enhanced'?'detail-enhanced':'detail',...assets,landmarks:points,worldLandmarks:worldPoints,
-        maskValidation:check,maskSelection:selection,preconditioning:usedVariant,referenceFailure,poseSemantics:window.PoseSemantics?.describe(points)||null,
+        maskValidation:check,maskSelection:selection,preconditioning:usedVariant,referenceFailure,modelFailure,poseSemantics:window.PoseSemantics?.describe(points)||null,
         silhouette:silhouetteStats(detail,points,c.width,c.height),
         normalized:{bounds:bbox,center:PoseFit.framing(points),coordinateSpace:'normalized image; aspect corrected when comparing'},
         warning:warnings.join(' · '),note:warnings.length?'Check guide':`${usedVariant==='enhanced'?'Enhanced ':''}local matte cached.`,manualMask:false,updatedAt:Date.now()};
@@ -340,9 +350,9 @@
       selection.selected=wasReady||p.prep?.ready?'previous':null;selection.reason='detail-attempt-failed';
       if(wasReady||p.prep?.ready){
         p.prep={...(p.prep||{}),version:VERSION,status:'ready-fast',stage:'Usable now',progress:100,ready:true,quality:p.prep?.quality||'fast',
-          maskSelection:selection,detailRetryable:true,warning:[previousWarning,'Detail refinement unavailable: '+e.message].filter(Boolean).join(' · '),note:'Fast guide remains active. Retry detail when convenient.',updatedAt:Date.now()};
+          maskSelection:selection,modelFailure:e.stage?{stage:String(e.stage).slice(0,40),message:String(e.message||e).slice(0,240)}:modelFailure,detailRetryable:true,warning:[previousWarning,'Detail refinement unavailable: '+e.message].filter(Boolean).join(' · '),note:'Fast guide remains active. Retry detail when convenient.',updatedAt:Date.now()};
       }else{
-        p.prep={...(p.prep||{}),version:VERSION,status:'error',stage:'Guide unavailable',progress:100,ready:false,quality:'none',maskSelection:selection,warning:e.message,
+        p.prep={...(p.prep||{}),version:VERSION,status:'error',stage:'Guide unavailable',progress:100,ready:false,quality:'none',maskSelection:selection,modelFailure:e.stage?{stage:String(e.stage).slice(0,40),message:String(e.message||e).slice(0,240)}:modelFailure,warning:e.message,
           note:'Processing stopped rather than hanging. Retry, crop/trace manually, or continue without a guide.',updatedAt:Date.now()};
       }
       await persist(p,revision);if(!owns(p,revision))return;notify(p);
@@ -354,12 +364,16 @@
       while(qualityQueue.length&&!stopped&&!document.hidden&&!fastQueue.length){
         await idle();if(fastQueue.length)break;
         const id=qualityQueue.shift(),p=window.PoseDeck.photos().find(p=>p.id===id);if(!p||p.prep?.manualMask)continue;
-        const revision=versions.get(id),job=jobs.start(id,{generation:revision,sourceRevision:sources.get(id)?.revision??p.sourceRevision??1,stage:p.prep?.ready?'quality-refinement':'enhanced-retry',budgetMs:52000,attempt:attempts.get(id)||1});let expired=false;
-        try{await within(qualityOne(p,revision),52000,'Quality preparation deadline exceeded.',()=>{
+        const revision=versions.get(id),job=jobs.start(id,{generation:revision,sourceRevision:sources.get(id)?.revision??p.sourceRevision??1,stage:p.prep?.ready?'quality-refinement':'enhanced-retry',budgetMs:270000,attempt:attempts.get(id)||1});let expired=false;currentQuality=p;
+        try{
+          p.prep={...(p.prep||{}),stage:'Loading detail model',note:'Preparing the local portrait model before detail processing.',progress:null,updatedAt:Date.now()};notify(p);
+          await within(PoseMasks.warm(message=>{if(owns(p,revision)){p.prep={...(p.prep||{}),stage:'Loading detail model',note:message,progress:null,updatedAt:Date.now()};notify(p);}}),210000,'Portrait model loading exceeded 210 seconds.',()=>{if(owns(p,revision))PoseMasks.cancel();});
+          if(!owns(p,revision))continue;
+          await within(qualityOne(p,revision),52000,'Quality preparation deadline exceeded.',()=>{
           if(versions.get(id)===revision){expired=true;versions.set(id,revision+1);PoseMasks.cancel();}
         });}catch(e){
           if(p.prep?.manualMask||!(owns(p,revision)||(expired&&versions.get(id)===revision+1&&jobs.current.get(id)===job)))continue;
-          p.prep={...(p.prep||{}),status:p.prep?.ready?'ready-fast':'error',stage:p.prep?.ready?'Usable now':'Guide unavailable',note:e.message,warning:e.message,progress:p.prep?.ready?100:null,detailRetryable:!!p.prep?.ready};
+          p.prep={...(p.prep||{}),status:p.prep?.ready?'ready-fast':'error',stage:p.prep?.ready?'Usable now':'Guide unavailable',note:e.message,warning:e.message,progress:p.prep?.ready?100:null,detailRetryable:!!p.prep?.ready,modelFailure:{stage:String(e.stage||'quality').slice(0,40),message:String(e.message||e).slice(0,240)}};
           currentQuality=null;notify(p);window.PoseDeck.persist(p).catch(()=>{});
         }finally{jobs.finish(job,p.prep?.ready?(p.prep.warning?'ready-with-warning':'ready'):'failed',p.prep?.ready?revision:null);if(currentQuality===p)currentQuality=null;}
         await yieldUI();

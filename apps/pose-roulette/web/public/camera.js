@@ -1,4 +1,4 @@
-/* Pose Roulette 0.7.1-rc.19 — camera, progress gating and reference-only compositing.
+/* Pose Roulette 0.7.1-rc.20 — camera, progress gating and reference-only compositing.
  * Original still/system-camera blobs are NEVER re-encoded or drawn into a canvas.
  * Only the explicitly accepted video-frame fallback is encoded as JPEG.
  */
@@ -46,6 +46,14 @@
   const timeout=(p,ms,label)=>{let t;return Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>reject(new Error(label)),ms);})]).finally(()=>clearTimeout(t));};
   const message=(text,resume=false)=>{$('cameraMessage').textContent=text;$('cameraCover').hidden=false;$('resumeCamera').hidden=!resume;};
   const status=text=>$('guideStatus').textContent=text;
+  function updateGuideControls(){
+    const waiting=!S.source;
+    $('buildGuide').disabled=waiting||S.maskBusy;
+    $('editMask').disabled=waiting;
+    $('editorAI').disabled=waiting||S.maskBusy;
+    const hint=waiting?'The reference image is still loading. Wait for the guide or use Continue without guide.':'';
+    $('buildGuide').title=hint;$('editMask').title=hint;
+  }
   const makeCanvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
   const blobFromCanvas=c=>new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('Unable to encode this frame.')),'image/jpeg',.98));
   function cleanShot(){cleanRecap();if(S.shotURL)URL.revokeObjectURL(S.shotURL);S.shotURL=null;S.shot=null;S.shotOffered=false;$('shotPreview').removeAttribute('src');$('downloadShot').removeAttribute('href');}
@@ -187,19 +195,24 @@
     S.guide=S.source;status('No cutout yet. Build the local AI guide, or Edit mask to trace by hand. Showing the whole reference for now.');drawGuide();
   }
   async function buildMask(inEditor=false){
-    if(!S.source||S.maskBusy)return;
+    if(!S.source){
+      const text='Reference image still loading. Guide generation and mask editing will be available after it loads.';
+      status(text);if(inEditor)$('editorStatus').textContent=text;
+      updateGuideControls();return;
+    }
+    if(S.maskBusy){status('AI guide generation is already running. Wait or cancel it before trying again.');return;}
     const sv=S.sourceVersion,version=++S.maskVersion;S.maskBusy=true;
-    $('buildGuide').disabled=true;$('editorAI').disabled=true;$('cancelMaskBuild').hidden=false;
+    updateGuideControls();$('cancelMaskBuild').hidden=false;
     const report=t=>{status(t);if(inEditor)$('editorStatus').textContent=t;};
     try{
-      const mask=await PoseMasks.infer(S.source,inEditor?E.crop:null,$('maskQuality').value,report);
+      const mask=await PoseMasks.infer(S.source,inEditor?E.crop:null,$('maskQuality').value,report,{owner:'camera'});
       if(version!==S.maskVersion||sv!==S.sourceVersion||!S.active)return;
       if(inEditor){pushUndo();E.mask=mask;renderEditor();$('editorStatus').textContent='AI draft ready. Brush in missing hands, erase background, then Use this guide.';}
       else{S.baseMask=mask;const result=processMask();changeGuide();await persistMask();if(result.coverage<.005||result.coverage>.96)status('The model could not isolate a clear person. Open Edit mask and crop around the subject, or trace it.');}
     }catch(e){if(version===S.maskVersion){report('AI guide not ready: '+e.message+' Edit mask lets you crop, brush or trace without AI.');}}
-    finally{if(version===S.maskVersion){S.maskBusy=false;$('buildGuide').disabled=false;$('editorAI').disabled=false;$('cancelMaskBuild').hidden=true;}}
+    finally{if(version===S.maskVersion){S.maskBusy=false;updateGuideControls();$('cancelMaskBuild').hidden=true;}}
   }
-  function cancelMask(){S.maskVersion++;S.maskBusy=false;PoseMasks.cancel();$('buildGuide').disabled=false;$('editorAI').disabled=false;$('cancelMaskBuild').hidden=true;}
+  function cancelMask(){const owned=S.maskBusy;S.maskVersion++;S.maskBusy=false;if(owned)PoseMasks.cancel('camera');updateGuideControls();$('cancelMaskBuild').hidden=true;}
   const E={mask:null,undo:[],points:[],crop:null,drag:null,previous:null};
   function pushUndo(){if(!E.mask)return;E.undo.push(E.mask.getContext('2d').getImageData(0,0,E.mask.width,E.mask.height));if(E.undo.length>6)E.undo.shift();$('editorUndo').disabled=!E.undo.length;}
   function editPoint(e){const r=$('maskEditorCanvas').getBoundingClientRect();return{x:clamp((e.clientX-r.left)/r.width,0,1)*E.mask.width,y:clamp((e.clientY-r.top)/r.height,0,1)*E.mask.height};}
@@ -220,7 +233,7 @@
     editorLayout();
   }
   function openEditor(){
-    if(!S.source)return;cancelMask();
+    if(!S.source){status('Reference image still loading. Edit / trace mask will be available after it loads.');updateGuideControls();return;}cancelMask();
     E.mask=makeCanvas(S.source.width,S.source.height);if(S.baseMask)E.mask.getContext('2d').drawImage(S.baseMask,0,0);
     E.undo=[];E.points=[];E.crop=null;E.drag=null;E.previous=null;
     $('editorUndo').disabled=true;$('editorTool').value=S.baseMask?'add':'polygon';$('maskEditor').hidden=false;
@@ -354,6 +367,7 @@
       if(version!==S.sourceVersion||!S.active)return;
       if(prepared){
         Object.assign(S,prepared);S.guideLoadError=null;S.baseMask=prepared.baseMask||prepared.mask;
+        updateGuideControls();
         S.maskRevision++;S.outsideKey=null;resetGuide();
         S.mirror=$('mirrorBtn').getAttribute('aria-pressed')==='true';$('mirrorGuide').setAttribute('aria-pressed',String(S.mirror));
         changeGuide();guideGate.hidden=true;if(canonical.prep.warning)status(canonical.prep.warning);
@@ -364,6 +378,7 @@
     // If preprocessing is unfinished the live camera may start behind a blocking,
     // explicit progress surface; the guide appears only when a real mask is ready.
     cancelMask();++S.sourceVersion;S.guideVersion++;S.source=null;S.guide=null;S.edges=null;S.cutout=null;S.outline=null;S.baseMask=null;S.mask=null;S.outsideKey=null;
+    updateGuideControls();
     overlay.getContext('2d').clearRect(0,0,overlay.width,overlay.height);$('outsideGuide').hidden=true;
     setGuideGate(canonical?.prep||S.pose?.prep||{});
     status('Preparing the selected pose guide locally. Camera capture is available only if you explicitly bypass the guide.');
@@ -419,6 +434,7 @@
   }
   async function openCamera({live=true}={}){
     if(S.active)return;S.active=true;S.guideBypassed=false;S.guideLoadError=null;S.source=S.guide=S.baseMask=S.mask=null;S.registration=null;S.tps=null;S.tpsVersion++;S.shotOffered=false;S.spin=PoseRecap.match(S.pose?.id);
+    updateGuideControls();status('Loading the selected reference. Guide generation and mask editing will be available once it loads.');
     dialog.showModal();document.body.classList.add('modal-open');$('shotReview').hidden=true;
     frameLayout();setGuideGate(window.PoseDeck?.get(S.pose?.id)?.prep||S.pose?.prep||{});loadPose().catch(e=>{S.guideLoadError=e.message;status('Reference could not load: '+e.message);setGuideGate({status:'error',stage:'Guide load failed',warning:e.message});});if(live)startCamera();else message('Attach your original photo below. The camera has not been opened.',true);
   }
@@ -519,7 +535,7 @@
   $('cameraDiagnostics').addEventListener('click',async()=>{
     const photos=window.PoseDeck?.photos?.()||[],prep={total:photos.length,ready:0,warnings:0,stages:{}};
     for(const p of photos){const st=p.prep?.stage||'unknown';prep.stages[st]=(prep.stages[st]||0)+1;if(p.prep?.ready)prep.ready++;if(p.prep?.warning)prep.warnings++;}
-    const info={version:'0.7.1-rc.19',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
+    const info={version:'0.7.1-rc.20',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
       preprocessing:{version:window.PosePreparation?.VERSION||null,...prep,lifecycle:window.PosePreparation?.diagnostics?.()||null},tps:{available:window.PoseTPS?.available?.()||false,error:window.PoseTPS?.error?.()||null,module:window.PoseTPS?.module||null,mesh:window.PoseTPS?.validation?.()||null},
       userAgent:navigator.userAgent,secureContext:window.isSecureContext,visibility:document.visibilityState,online:navigator.onLine,
       preview:{width:video.videoWidth,height:video.videoHeight},stillCapture:!!S.ic,settings:S.track?.getSettings(),photoCapabilities:S.photoCaps};

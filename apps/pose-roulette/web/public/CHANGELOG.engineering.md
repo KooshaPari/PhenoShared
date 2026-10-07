@@ -8,6 +8,18 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.20 — 2026-10-07
+
+Web release candidate.
+
+- MODNet warmup has a separate 210-second bound. Model options and mask-selection policy remain unchanged. Shared worker cancellation is owner-qualified; valid imported/manual masks skip model warmup.
+
+### Evidence / provenance
+
+- `tests-reliability/coldstart.test.cjs`
+- `tests-reliability/camera-generation.test.cjs`
+- `tests-reliability/scheduler.test.cjs`
+
 ## v0.7.1-rc.19 — 2026-10-07
 
 Web release candidate.

@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.19 · early-access web app**
+**Current release: v0.7.1-rc.20 · early-access web app**
 
-See which prepared guides need review. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Give guide models time to initialize. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,24 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.20] — 2026-10-07 — Give guide models time to initialize
+
+**Availability:** Web release candidate.
+
+Model loading is separated from photo processing, and camera actions cancel only work they own.
+
+### Fixed
+
+- Prepared cutout-model files are reused by the matte worker after integrity verification.
+- A bounded model-loading stage completes before shorter photo-inference deadlines start.
+- Camera and preparation cancellation cannot stop another owner’s mask job.
+- Guide generation and editing controls explain when the reference image is still loading.
+
+### Still open / qualification
+
+- The reported guide-generation failure is not accepted as fixed until a fresh actual-model journey completes.
+- Live camera capture and physical Samsung/iPhone acceptance remain untested.
 
 ## [v0.7.1-rc.19] — 2026-10-07 — See which prepared guides need review
 

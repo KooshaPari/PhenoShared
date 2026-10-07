@@ -1,7 +1,7 @@
 {
   "level": "L2",
   "environment": "Node VM, mocked canvas/model/storage",
-  "passed": 22,
+  "passed": 24,
   "tests": [
     "mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated",
     "completed mask with no joints shows processed and review needed instead of finished success",
@@ -24,6 +24,8 @@
     "older cached detail failure can retry without a stored retry flag",
     "winning enhanced candidate retains both scores, uncapped score and selection reason in serializable preparation",
     "capped-score tie keeps normal and records both uncapped scores and edge runs",
-    "enhanced retry failure is recorded while normal detail remains ready"
+    "enhanced retry failure is recorded while normal detail remains ready",
+    "cold model load outlives old 9s/24s inference gates without cancellation, then guide becomes ready",
+    "imported corrected mask becomes ready without forcing model loading"
   ]
 }

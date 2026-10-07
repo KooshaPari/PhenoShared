@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.19",
+  "current_version": "0.7.1-rc.20",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,35 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-20",
+      "label": "v0.7.1-rc.20",
+      "semver": "0.7.1-rc.20",
+      "title": "Give guide models time to initialize",
+      "date": "2026-10-07",
+      "availability": "Web release candidate",
+      "summary": "Model loading is separated from photo processing, and camera actions cancel only work they own.",
+      "changes": {
+        "Fixed": [
+          "Prepared cutout-model files are reused by the matte worker after integrity verification.",
+          "A bounded model-loading stage completes before shorter photo-inference deadlines start.",
+          "Camera and preparation cancellation cannot stop another owner\u2019s mask job.",
+          "Guide generation and editing controls explain when the reference image is still loading."
+        ]
+      },
+      "limits": [
+        "The reported guide-generation failure is not accepted as fixed until a fresh actual-model journey completes.",
+        "Live camera capture and physical Samsung/iPhone acceptance remain untested."
+      ],
+      "engineering": [
+        "MODNet warmup has a separate 210-second bound. Model options and mask-selection policy remain unchanged. Shared worker cancellation is owner-qualified; valid imported/manual masks skip model warmup."
+      ],
+      "evidence": [
+        "tests-reliability/coldstart.test.cjs",
+        "tests-reliability/camera-generation.test.cjs",
+        "tests-reliability/scheduler.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-19",
       "label": "v0.7.1-rc.19",

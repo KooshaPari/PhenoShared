@@ -1,4 +1,4 @@
-# Pose Roulette v0.7.1-rc.19
+# Pose Roulette v0.7.1-rc.20
 
 **Early-access web package. No APK or IPA in this release.**
 
@@ -18,7 +18,7 @@ Pose Roulette does not copy template audio or bundle music it does not own. Choo
 
 The existing Vercel project deploys `KooshaPari/PhenoApps`, branch `pose-roulette/web`, root `apps/pose-roulette/web`, output `public/`. Push reviewed candidate changes to that branch to update the same site. The project retains its legacy v4.8 name; use page metadata and `release.json` for the app version.
 
-Keep the same Vercel URL and browser to retain the same storage origin. Export your deck first as a backup; do not clear site data merely to update. The app/help metadata should say **v0.7.1-rc.19**.
+Keep the same Vercel URL and browser to retain the same storage origin. Export your deck first as a backup; do not clear site data merely to update. The app/help metadata should say **v0.7.1-rc.20**.
 
 The deck schema and prepared-reference cache identity are unchanged, so this social-export feature does not intentionally force reference reprocessing.
 
