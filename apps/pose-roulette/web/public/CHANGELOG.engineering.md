@@ -10,7 +10,7 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 
 ## v0.7.1-rc.14 — 2026-10-07
 
-Web release candidate; deployment pending.
+Web release candidate; deployed to existing Vercel site.
 
 - The bounded mask grid measures the longest foreground run on each image boundary. Coverage >18%, bounding box area >50% and edge run >55% cap shape consistency at 0.58; the existing <0.62 branch attempts enhanced inference. A persistent signal adds a review warning. Two synthetic adversarial cases and both saved actual model output masks were checked; this does not establish an accuracy metric.
 

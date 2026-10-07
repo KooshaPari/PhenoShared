@@ -22,7 +22,7 @@
       "semver": "0.7.1-rc.14",
       "title": "Broad image-edge masks request a closer look",
       "date": "2026-10-07",
-      "availability": "Web release candidate; deployment pending",
+      "availability": "Web release candidate; deployed to existing Vercel site",
       "summary": "When a large cutout runs across an image edge, preparation tries an enhanced pass and flags the guide for review.",
       "changes": {
         "Improved": [

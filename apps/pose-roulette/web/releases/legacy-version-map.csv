@@ -1,5 +1,5 @@
 historical_label,new_label_or_lookup,status,note
-,0.7.1-rc.14,Web release candidate; deployment pending,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.14,Web release candidate; deployed to existing Vercel site,New migration package; v5.0 contents remain archived under old filename.
 ,0.7.1-rc.13,Web release candidate; deployed to existing Vercel site,New migration package; v5.0 contents remain archived under old filename.
 ,0.7.1-rc.12,Web release candidate; deployment evidence recorded separately,New migration package; v5.0 contents remain archived under old filename.
 ,0.7.1-rc.11,Web release candidate; deployment evidence recorded separately,New migration package; v5.0 contents remain archived under old filename.

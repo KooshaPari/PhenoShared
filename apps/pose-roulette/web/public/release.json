@@ -7,7 +7,7 @@
   "web_package_build": 17,
   "release_kind": "Review broad mask contact with image edge",
   "platforms": {
-    "web": "release candidate; deployment pending",
+    "web": "release candidate; deployed to existing Vercel site",
     "android": "0.5.8+10 arm64 development APK compiled; physical phone acceptance pending",
     "ios": "unsigned compile succeeded; signing paused by owner"
   },

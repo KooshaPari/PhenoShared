@@ -19,7 +19,7 @@ No date or feature-completion promise is implied by this section.
 
 ## [v0.7.1-rc.14] — 2026-10-07 — Broad image-edge masks request a closer look
 
-**Availability:** Web release candidate; deployment pending.
+**Availability:** Web release candidate; deployed to existing Vercel site.
 
 When a large cutout runs across an image edge, preparation tries an enhanced pass and flags the guide for review.
 
