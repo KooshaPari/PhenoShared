@@ -2,6 +2,7 @@
  * Worker generations prevent late events resolving a later job with the same ID.
  */
 (()=>{'use strict';
+  const WORKER_URL=typeof document!=='undefined'&&document.currentScript?.src?new URL('./person-worker.js',document.currentScript.src).href:'./person-worker.js';
   function create({coldTimeout=45000,frameTimeout=3500}={}){
     let worker=null,job=null,sequence=0,epoch=0,ready=false;
     const diagnostics={stage:'Not started',requests:0,timeouts:0,lastMs:null,error:null};
@@ -12,7 +13,7 @@
     }
     function ensure(){
       if(worker)return;
-      const generation=++epoch;worker=new Worker('./person-worker.js');
+      const generation=++epoch;worker=new Worker(WORKER_URL);
       worker.onmessage=({data})=>{
         if(generation!==epoch||!job||data.id!==job.id)return;
         if(data.type==='progress'){diagnostics.stage=data.stage;job.progress(data);return;}

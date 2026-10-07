@@ -8,6 +8,18 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.15 — 2026-10-07
+
+Web release candidate; deployment pending.
+
+- The existing coverage >18% and bounding box area >50% gates now accept either a sampled edge run >55%, or bottom-row foreground occupancy >40% with last-5%-of-rows occupancy >50%, each measured at alpha >=90. Score cap 0.58 enters the existing <0.62 enhanced retry. Offline scoring of the fresh RC14 saved mask: sampled bottom run 0.445, bottom row occupancy 0.4662, bottom band 0.5671, RC15 score 0.58 and risk true. This is a review heuristic, not an accuracy score.
+
+### Evidence / provenance
+
+- `tests-reliability/core.test.cjs`
+- `evidence-reliability/core.json`
+- `evidence-reliability/fragmented-border-release-20261007.json`
+
 ## v0.7.1-rc.14 — 2026-10-07
 
 Web release candidate; deployed to existing Vercel site.

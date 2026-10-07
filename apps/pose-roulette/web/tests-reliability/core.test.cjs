@@ -41,6 +41,21 @@ test('narrow frame-edge contact does not trigger broad foreground warning',()=>{
  const r=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,[]);
  assert.equal(r.components.borderSpillRisk,false,JSON.stringify(r));assert(r.score>.8);
 });
+test('fragmented broad bottom contact triggers review when no one run is broad',()=>{
+ const {w,h,a,rect}=personRaster();rect(24,147,76,198);rect(8,190,93,199);
+ for(let x=8;x<93;x++)if(x%4!==1)a[(h-1)*w+x]=255;
+ const r=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,[]);
+ assert(r.coverage>.18&&r.bbox.w*r.bbox.h>.50,JSON.stringify(r));
+ assert(r.components.borderRuns.bottom<.55,JSON.stringify(r));
+ assert(r.components.bottomEdgeOccupancy>.40&&r.components.bottomBandOccupancy>.50,JSON.stringify(r));
+ assert.equal(r.components.borderSpillRisk,true);assert(r.score<.62);
+});
+test('wide one-row edge contact without broad band does not trigger review',()=>{
+ const {w,h,a}=personRaster();for(let x=8;x<93;x++)if(x%4!==1)a[(h-1)*w+x]=255;
+ const r=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,[]);
+ assert(r.components.bottomEdgeOccupancy>.40);assert(r.components.bottomBandOccupancy<.50);
+ assert.equal(r.components.borderSpillRisk,false,JSON.stringify(r));
+});
 test('unmeasured or invalid landmarks cannot penalize a usable mask-only silhouette',()=>{
   const {w,h,a}=personRaster(),baseline=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,[]);
   for(const point of [{x:.05,y:.05},{x:.05,y:.05,visibility:Infinity,presence:.9},{x:.05,y:.05,visibility:1.1,presence:.9},{x:.05,y:.05,visibility:.9,presence:NaN},{x:-.2,y:.5,visibility:.9,presence:.9},{x:.5,y:1.2,visibility:.9,presence:.9}]){

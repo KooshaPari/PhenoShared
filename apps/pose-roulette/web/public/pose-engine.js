@@ -4,6 +4,7 @@
  * background preparation. Each engine admits only one in-flight request.
  */
 (()=>{'use strict';
+  const WORKER_URL=typeof document!=='undefined'&&document.currentScript?.src?new URL('./pose-worker.js',document.currentScript.src).href:'./pose-worker.js';
   function makeEngine(label){
     let worker=null,sequence=0,pending=null,ready=false;
     function destroy(reason=`${label} pose worker stopped.`){
@@ -12,7 +13,7 @@
     }
     function ensure(){
       if(worker)return;
-      worker=new Worker('./pose-worker.js');
+      worker=new Worker(WORKER_URL);
       worker.onmessage=({data})=>{
         if(!pending||data.id!==pending.id)return;
         if(data.type==='progress'){pending.progress(data.message);return;}

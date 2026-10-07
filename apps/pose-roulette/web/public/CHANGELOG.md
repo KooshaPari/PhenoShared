@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.14 · early-access web app**
+**Current release: v0.7.1-rc.15 · early-access web app**
 
-Broad image-edge masks request a closer look. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Fragmented image-edge masks also request review. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,26 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.15] — 2026-10-07 — Fragmented image-edge masks also request review
+
+**Availability:** Web release candidate; deployment pending.
+
+Preparation can catch a broad, broken-up mask along the image bottom and request a closer look.
+
+### Improved
+
+- A fragmented but broad bottom-edge mask can trigger an enhanced crop attempt and a review warning.
+
+### Preserved
+
+- The signal never deletes masked pixels; you can inspect and correct the guide manually.
+
+### Still open / qualification
+
+- An offline check of one fresh RC14 model output mask triggers the signal; RC15 inference and enhanced retry on the actual photo are unverified.
+- A deliberately cropped person or valid foreground along the bottom may trigger review. Attached background away from an edge can evade this check.
+- Previously saved guides need manual reprocessing; no annotated ground truth or target-phone acceptance is available.
 
 ## [v0.7.1-rc.14] — 2026-10-07 — Broad image-edge masks request a closer look
 

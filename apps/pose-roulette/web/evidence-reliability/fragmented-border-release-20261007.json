@@ -1,0 +1,29 @@
+{
+  "version": "0.7.1-rc.15",
+  "change": "Advisory fragmented broad bottom-edge mask signal",
+  "observed_source": "A private actual-model output from a fresh RC14 browser session. The first RC14 session had mixed cached assets and is excluded.",
+  "offline_rc15_scoring": {
+    "bottom_sampled_longest_run": 0.445,
+    "bottom_edge_occupancy": 0.46616541353383456,
+    "bottom_five_percent_band_occupancy": 0.5670908039329092,
+    "score": 0.58,
+    "border_spill_risk": true,
+    "note": "Scored the saved RC14 output alpha raster at threshold 90; no RC15 browser inference or enhanced retry observed."
+  },
+  "qualification": {
+    "core_named_cases": 33,
+    "adversarial_cases": [
+      "fragmented broad bottom contact triggers despite longest run below 55%",
+      "broad one-row contact without sustained last-5%-band contact stays unflagged",
+      "narrow valid bottom contact stays unflagged"
+    ],
+    "limitations": [
+      "A cropped valid person can trigger a review",
+      "Other edges still use continuous run only",
+      "The signal does not prove or fix actual segmentation quality",
+      "No annotated ground truth or IoU",
+      "No target-phone acceptance; existing cached guides require reprocessing"
+    ]
+  },
+  "privacy": "No source images, masks, deck exports or image-derived fingerprints are included in repository evidence."
+}
