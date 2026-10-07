@@ -1,0 +1,10 @@
+{
+  "release": "0.7.1-rc.17",
+  "source_commit": "6e863ea1719d5489b696ab90a54dd599e189bc39",
+  "deployment_id": "dpl_2kmfs6kZT1ZiWPBywf4iTLcb1BDT",
+  "state": "READY",
+  "route": "Git webhook to existing Vercel project",
+  "live_observation": "Existing production URL showed RC17 metadata and fetched 16 versioned scripts",
+  "manual_api_attempt": "A separate manual deployment API call was rejected after the free daily deployment quota was reached. It did not block the Git webhook deployment already in READY state.",
+  "qualification": "Metadata and script loading observed; actual private-photo model rerun and physical phone acceptance recorded separately"
+}

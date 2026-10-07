@@ -16,5 +16,5 @@
     "new_export_handler_cases": 1,
     "new_build_integrity_cases": 1
   },
-  "availability": "Source candidate only; Vercel free daily deployment quota exhausted; no RC17 live model or phone QA claim"
+  "availability": "Deployed to existing Vercel site by Git webhook: dpl_2kmfs6kZT1ZiWPBywf4iTLcb1BDT READY, source 6e863ea1719d5489b696ab90a54dd599e189bc39; actual-model rerun and phone QA are separate gates"
 }

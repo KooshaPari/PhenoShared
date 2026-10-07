@@ -10,9 +10,10 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 
 ## v0.7.1-rc.17 — 2026-10-07
 
-Web release candidate; not deployed (Vercel free daily quota exhausted).
+Web release candidate; deployed to existing Vercel site.
 
 - Selection metadata stores normal/enhanced scores, uncapped scores, support, islands, bottom-edge and bottom-band occupancy, border runs, errors, winner, and final mask checks. It remains in ready preparation and its private deck export; no new public image data or selection rule is introduced. A real RC16 source blob at web HEAD 7c5c00be6b1183d0ed020b4319c1db3ad54b434d contained a literal truncation marker and failed JavaScript syntax, while the immutable RC16 masks asset matched canonical local source. Build preflight now rejects invalid canonical JavaScript before generating release assets. Core numerical suite has 33 cases: RC14 had 31 and RC15 added fragmented-bottom-contact and one-row-negative controls.
+- Deployment dpl_2kmfs6kZT1ZiWPBywf4iTLcb1BDT reached READY from source 6e863ea1719d5489b696ab90a54dd599e189bc39. The existing live URL reported RC17 metadata and 16 versioned scripts. A separate manual deployment API request was rejected by the free daily quota; it did not prevent the Git webhook deployment.
 
 ### Evidence / provenance
 
@@ -21,6 +22,7 @@ Web release candidate; not deployed (Vercel free daily quota exhausted).
 - `tests-reliability/build-integrity.test.cjs`
 - `evidence-reliability/candidate-selection-release-20261007.json`
 - `evidence-reliability/source-integrity-20261007.json`
+- `evidence-reliability/rc17-deployment-20261007.json`
 
 ## v0.7.1-rc.16 — 2026-10-07
 

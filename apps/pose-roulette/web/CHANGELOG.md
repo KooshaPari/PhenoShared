@@ -19,7 +19,7 @@ No date or feature-completion promise is implied by this section.
 
 ## [v0.7.1-rc.17] — 2026-10-07 — See why a mask pass was selected
 
-**Availability:** Web release candidate; not deployed (Vercel free daily quota exhausted).
+**Availability:** Web release candidate; deployed to existing Vercel site.
 
 Private deck exports retain the normal and enhanced mask checks, any retry error, and the reason one pass was kept.
 
@@ -34,7 +34,7 @@ Private deck exports retain the normal and enhanced mask checks, any retry error
 ### Still open / qualification
 
 - The rule for choosing a mask is unchanged. Equal capped scores can retain the normal pass even when uncapped scores differ.
-- RC17 has not run actual model inference or phone acceptance. Vercel free daily deployment quota is exhausted, so this candidate is not live.
+- RC17 has not yet completed actual model rerun or phone acceptance. A manual Vercel deployment request hit the free daily quota, but the Git webhook deployed this source successfully.
 - Deck exports contain private photos and mask data; share them intentionally.
 
 ## [v0.7.1-rc.16] — 2026-10-07 — Retry incomplete work without restarting ready guides
