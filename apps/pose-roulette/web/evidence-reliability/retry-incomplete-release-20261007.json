@@ -1,0 +1,36 @@
+{
+  "release": "0.7.1-rc.16",
+  "level": "L2",
+  "source": "Live RC15 observation and Node VM replay",
+  "live_rc15": {
+    "deployment": "dpl_J2seoeMKvhszQZJioPqtdZAq94Aj",
+    "source_commit": "0e7266e232b4a36e91ed61baf41ee504e01d8b70",
+    "ready": true,
+    "versioned_scripts_first_navigation": 16,
+    "three_ready_guides_restarted_by_old_bulk_retry": 3,
+    "hard_photo": {
+      "score": 0.58,
+      "border_spill_risk": true,
+      "enhanced_matte_attempted": true,
+      "normal_matte_selected": true,
+      "pavement_attached": true,
+      "confident_joints": 0
+    }
+  },
+  "rc16_regression": {
+    "scheduler_cases": 14,
+    "environment": "Node VM; mocked canvas, model, storage",
+    "cases": [
+      "completed warning remains finished",
+      "manual corrected mask remains owned",
+      "failed or cancelled guide retries",
+      "detail-only retry retains usable fast mask",
+      "legacy cached detail failure eligible"
+    ]
+  },
+  "not_certified": [
+    "RC16 live deployment",
+    "model accuracy",
+    "target-phone acceptance"
+  ]
+}

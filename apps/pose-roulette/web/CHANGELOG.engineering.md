@@ -8,11 +8,24 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
-## v0.7.1-rc.15 — 2026-10-07
+## v0.7.1-rc.16 — 2026-10-07
 
 Web release candidate; deployment pending.
 
+- Retry eligibility is error/cancelled without a ready guide or ready-fast detail failure. The latter queues detail directly without invalidating the fast mask. A prior cached detail-failure warning remains recognizable.
+
+### Evidence / provenance
+
+- `tests-reliability/scheduler.test.cjs`
+- `evidence-reliability/scheduler.json`
+- `evidence-reliability/retry-incomplete-release-20261007.json`
+
+## v0.7.1-rc.15 — 2026-10-07
+
+Web release candidate; deployed to existing Vercel site.
+
 - The existing coverage >18% and bounding box area >50% gates now accept either a sampled edge run >55%, or bottom-row foreground occupancy >40% with last-5%-of-rows occupancy >50%, each measured at alpha >=90. Score cap 0.58 enters the existing <0.62 enhanced retry. Offline scoring of the fresh RC14 saved mask: sampled bottom run 0.445, bottom row occupancy 0.4662, bottom band 0.5671, RC15 score 0.58 and risk true. This is a review heuristic, not an accuracy score.
+- Live RC15 deployment dpl_J2seoeMKvhszQZJioPqtdZAq94Aj was READY from source 0e7266e232b4a36e91ed61baf41ee504e01d8b70. Initial navigation fetched 16 versioned scripts. Hard photo output remained the same mask bytes as RC12, zero confident joints. On a three-guide deck, the Retry incomplete action restarted all three ready guides because it used warning presence.
 
 ### Evidence / provenance
 

@@ -117,11 +117,17 @@
     $('prepProgress').setAttribute('aria-valuetext',`${done}/${photos.length} finished; ${ready} ready; ${failed} failed`);
     $('prepPct').textContent=`${pct}% finished`;
     $('prepEta').textContent=v.etaRange?`ETA ${fmtEta(v.etaRange.low)}–${fmtEta(v.etaRange.high)}`:remaining?'Timing not yet calibrated':done?'Finished':'';
-    $('prepRetry').hidden=!failed&&!photos.some(p=>p.prep?.warning);
+    $('prepRetry').hidden=!photos.some(needsRetry);
     $('prepPause').textContent=stopped?'Resume preparation':'Pause queue';
   }
   function enqueueUnique(list,id,front=false){
     const old=list.indexOf(id);if(old>=0)list.splice(old,1);front?list.unshift(id):list.push(id);
+  }
+  function needsRetry(p){
+    return !p.prep?.ready&&['error','cancelled'].includes(p.prep?.status)||
+      !!(p.prep?.ready&&!p.prep.manualMask&&p.prep.status==='ready-fast'&&
+        (p.prep.detailRetryable||String(p.prep.warning||'').includes('Detail refinement unavailable:'))&&
+        currentQuality?.id!==p.id&&!qualityQueue.includes(p.id));
   }
   function enqueue(p,{force=false,front=false}={}){
     if(!p)return;
@@ -257,6 +263,7 @@
   }
   async function qualityOne(p,revision){
     if(p.prep?.manualMask)return;
+    if(p.prep?.detailRetryable)p.prep.detailRetryable=false;
     currentQuality=p;renderStatus();
     const wasReady=!!p.prep?.ready,previousWarning=p.prep?.warning||'',points=p.prep?.landmarks||[],worldPoints=p.prep?.worldLandmarks||[],bbox=p.prep?.normalized?.bounds||bounds(points);
     try{
@@ -306,7 +313,7 @@
       PoseMasks.cancel();
       if(wasReady||p.prep?.ready){
         p.prep={...(p.prep||{}),version:VERSION,status:'ready-fast',stage:'Usable now',progress:100,ready:true,quality:p.prep?.quality||'fast',
-          warning:[previousWarning,'Detail refinement unavailable: '+e.message].filter(Boolean).join(' · '),note:'Fast guide remains active. Retry detail when convenient.',updatedAt:Date.now()};
+          detailRetryable:true,warning:[previousWarning,'Detail refinement unavailable: '+e.message].filter(Boolean).join(' · '),note:'Fast guide remains active. Retry detail when convenient.',updatedAt:Date.now()};
       }else{
         p.prep={...(p.prep||{}),version:VERSION,status:'error',stage:'Guide unavailable',progress:100,ready:false,quality:'none',warning:e.message,
           note:'Processing stopped rather than hanging. Retry, crop/trace manually, or continue without a guide.',updatedAt:Date.now()};
@@ -325,7 +332,7 @@
           if(versions.get(id)===revision){expired=true;versions.set(id,revision+1);PoseMasks.cancel();}
         });}catch(e){
           if(p.prep?.manualMask||!(owns(p,revision)||(expired&&versions.get(id)===revision+1&&jobs.current.get(id)===job)))continue;
-          p.prep={...(p.prep||{}),status:p.prep?.ready?'ready-fast':'error',stage:p.prep?.ready?'Usable now':'Guide unavailable',note:e.message,warning:e.message,progress:p.prep?.ready?100:null};
+          p.prep={...(p.prep||{}),status:p.prep?.ready?'ready-fast':'error',stage:p.prep?.ready?'Usable now':'Guide unavailable',note:e.message,warning:e.message,progress:p.prep?.ready?100:null,detailRetryable:!!p.prep?.ready};
           currentQuality=null;notify(p);window.PoseDeck.persist(p).catch(()=>{});
         }finally{jobs.finish(job,p.prep?.ready?(p.prep.warning?'ready-with-warning':'ready'):'failed',p.prep?.ready?revision:null);if(currentQuality===p)currentQuality=null;}
         await yieldUI();
@@ -372,7 +379,12 @@
     $('photoGrid').before(el);window.PoseDeck.setPreparedOnly(false);
     $('readyOnly').addEventListener('change',()=>window.PoseDeck.setPreparedOnly($('readyOnly').checked));
     $('prepPause').addEventListener('click',()=>{stopped=!stopped;renderStatus();if(!stopped){pumpFast();pumpQuality();}});
-    $('prepRetry').addEventListener('click',()=>{for(const p of window.PoseDeck.photos())if(!p.prep?.ready||p.prep?.warning)enqueue(p,{force:true});});
+    // A warning can describe a completed guide. Retry failed guides from the
+    // original, or rerun only detail when the existing fast guide is usable.
+    $('prepRetry').addEventListener('click',()=>{for(const p of window.PoseDeck.photos())if(needsRetry(p)){
+      if(p.prep.ready){p.prep.detailRetryable=false;enqueueUnique(qualityQueue,p.id);pumpQuality();}
+      else enqueue(p,{force:true});
+    }});
   }
   window.PosePreparation={VERSION,enqueue,prime,source,clone,repair,prioritize,get working(){return fastRunning||qualityRunning;},
     pause(v){stopped=!!v;renderStatus();if(!stopped){pumpFast();pumpQuality();}},

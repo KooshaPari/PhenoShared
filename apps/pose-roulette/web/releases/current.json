@@ -1,11 +1,11 @@
 {
   "product": "Pose Roulette",
-  "version": "0.7.1-rc.15",
+  "version": "0.7.1-rc.16",
   "legacy_baseline": "v0.7.0",
   "release_date": "2026-10-07",
   "channel": "release-candidate",
-  "web_package_build": 18,
-  "release_kind": "Review fragmented broad bottom-edge masks",
+  "web_package_build": 19,
+  "release_kind": "Retry only incomplete guide work",
   "platforms": {
     "web": "release candidate; deployment pending",
     "android": "0.5.8+10 arm64 development APK compiled; physical phone acceptance pending",
@@ -24,7 +24,7 @@
   "native_source_observed": "15c26635745bcd4cc0607c7ff5ec5c4d4253164a",
   "qualification": {
     "physical_devices": "not newly tested",
-    "models": "RC14 fresh actual-model mask triggered RC15 offline scorer; RC15 enhanced retry and target-phone quality unverified",
+    "models": "RC15 actual inference still attached pavement to a hard-photo mask despite enhanced retry; RC16 retry scheduling has L2 mocked-provider coverage, actual model and target-phone acceptance pending",
     "native_binaries": "Android arm64 development-signed debug APK compiled; no phone installation; unsigned iOS app is not installable"
   }
 }

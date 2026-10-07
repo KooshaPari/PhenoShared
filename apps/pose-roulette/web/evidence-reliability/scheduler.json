@@ -1,7 +1,7 @@
 {
   "level": "L2",
   "environment": "Node VM, mocked canvas/model/storage",
-  "passed": 11,
+  "passed": 14,
   "tests": [
     "mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated",
     "hanging providers terminate through fast and quality budgets",
@@ -13,6 +13,9 @@
     "failed decoded asset cache can recover without changing the guide revision",
     "manual correction decode deadline preserves previous mask and terminates with warning",
     "superseded manual correction cannot overwrite automatic retry or publish its failure",
-    "failed corrected-mask cache preserves edit and explicitly warns it is session-only"
+    "failed corrected-mask cache preserves edit and explicitly warns it is session-only",
+    "bulk retry targets failed guides and preserves completed warnings and corrected masks",
+    "failed detail retries separately without making fast-ready guide unavailable",
+    "older cached detail failure can retry without a stored retry flag"
   ]
 }

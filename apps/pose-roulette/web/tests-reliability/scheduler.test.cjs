@@ -4,20 +4,20 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn){for(let i=0;i<500;i++){if(fn())return;await wait(1);}throw Error('condition timed out');}
 let tests=[];const pass=name=>{tests.push(name);console.log('PASS L2',name);};
 function harness(){
- let storeMode='success',mode='success',decodeMode='success',pendingDecode=[],persisted=[],elements=new Map(),timers=new Set(),inference=[];
- const element=()=>({hidden:false,textContent:'',style:{},setAttribute(){},addEventListener(){},before(){},classList:{add(){},remove(){}},getContext:()=>context});
+ let storeMode='success',mode='success',detailFails=false,decodeMode='success',pendingDecode=[],persisted=[],elements=new Map(),timers=new Set(),inference=[];
+ const element=()=>{const listeners={};return {hidden:false,textContent:'',style:{},setAttribute(){},addEventListener(type,fn){listeners[type]=fn;},click(){listeners.click?.();},before(){},classList:{add(){},remove(){}},getContext:()=>context};};
  const context={drawImage(){},fillRect(){},getImageData:()=>({data:new Uint8ClampedArray(4*4*4).fill(100)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(){}};
  const canvas=(w=4,h=4)=>({...element(),width:w,height:h});const photos=[];
  const blob=new Blob(['original']);
  const sandbox={console,Blob,Map,Date,Math,Number,Promise,Float32Array,Uint8ClampedArray,URL:{createObjectURL:()=>'',revokeObjectURL(){}},CustomEvent:class{constructor(type,data){this.type=type;Object.assign(this,data);}},Image:class{constructor(){this.naturalWidth=4;this.naturalHeight=4;}decode(){return decodeMode==='hang'?new Promise(r=>pendingDecode.push(r)):Promise.resolve();}},
   document:{hidden:false,getElementById:id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);},createElement:element,addEventListener(){}},
   setTimeout(fn,ms,...args){const id=setTimeout(()=>{timers.delete(id);fn(...args);},({5000:6,9000:12,4500:8,10000:20,15000:30,18000:35,24000:25,52000:65,500:1,180:1,250:2})[ms]??ms);timers.add(id);return id;},clearTimeout(id){timers.delete(id);clearTimeout(id);},setInterval(){return 0;},clearInterval(){},
-  PoseMasks:{canvas,guides:()=>({mask:canvas(),cutout:canvas(),outline:canvas(),coverage:.3}),serialize:async()=>new Blob(['mask']),pruneNoise(){},maskStats:()=>({score:.8,coverage:.3}),refine:c=>c,cancel(){for(const x of inference.splice(0))x.reject(Error('cancelled'));},infer(){if(mode==='success')return Promise.resolve(canvas());if(mode==='fail')return Promise.reject(Error('controlled failure'));return new Promise((resolve,reject)=>inference.push({resolve,reject}));}},
+  PoseMasks:{canvas,guides:()=>({mask:canvas(),cutout:canvas(),outline:canvas(),coverage:.3}),serialize:async()=>new Blob(['mask']),pruneNoise(){},maskStats:()=>({score:.8,coverage:.3}),refine:c=>c,cancel(){for(const x of inference.splice(0))x.reject(Error('cancelled'));},infer(c,roi,kind){if(kind==='detail'&&detailFails)return Promise.reject(Error('controlled detail failure'));if(mode==='success')return Promise.resolve(canvas());if(mode==='fail')return Promise.reject(Error('controlled failure'));return new Promise((resolve,reject)=>inference.push({resolve,reject}));}},
   PoseReferenceEngine:{detect:async()=>({landmarks:[],worldLandmarks:[]}),destroy(){}},PoseEngine:{warm:async()=>{}},PoseFit:{visible:()=>false,framing:()=>null},
   PoseDeck:{photos:()=>photos,refresh(){},persist:async p=>{if(storeMode==='hang')return new Promise(()=>{});if(storeMode==='fail')throw Error('Storage unavailable');persisted.push({...p,prep:{...p.prep}});return true;},setPreparedOnly(){},hydrated:()=>Promise.resolve()},addEventListener(){},dispatchEvent(){}};
  sandbox.window=sandbox;vm.createContext(sandbox);
  for(const name of ['job-lifecycle.js','preprocess.js'])vm.runInContext(fs.readFileSync('public/'+name,'utf8'),sandbox,{filename:name});
- return {sandbox,photos,persisted,blob,add(id){const p={id,name:id,blob};photos.push(p);sandbox.PosePreparation.enqueue(p);return p;},mode(v){mode=v;},storage(v){storeMode=v;},decode(v){decodeMode=v;},resolveDecode(){pendingDecode.splice(0).forEach(r=>r());},cleanup(){for(const id of timers)clearTimeout(id);}};
+ return {sandbox,photos,persisted,blob,el(id){return elements.get(id);},add(id){const p={id,name:id,blob};photos.push(p);sandbox.PosePreparation.enqueue(p);return p;},mode(v){mode=v;},detailFail(v){detailFails=v;},storage(v){storeMode=v;},decode(v){decodeMode=v;},resolveDecode(){pendingDecode.splice(0).forEach(r=>r());},cleanup(){for(const id of timers)clearTimeout(id);}};
 }
 (async()=>{
  let h=harness();await wait(2);try{let p=h.add('ok');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);assert(p.prep.ready);const j=h.sandbox.PosePreparation.statusOf(p).job;assert(['ready','ready-with-warning'].includes(j.terminalState));assert.equal(h.sandbox.PosePreparation.statusOf(p).etaRange,null);pass('mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated');}finally{h.cleanup();}
@@ -31,5 +31,43 @@ function harness(){
  h=harness();await wait(2);try{const p=h.add('manual-deadline');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);const oldMask=p.mask;h.decode('hang');await assert.rejects(h.sandbox.PosePreparation.repair(p,new Blob(['replacement'])),/timed out/);assert.equal(p.mask,oldMask);assert(p.prep.ready);assert.equal(h.sandbox.PosePreparation.statusOf(p).job.terminalState,'ready-with-warning');pass('manual correction decode deadline preserves previous mask and terminates with warning');}finally{h.cleanup();}
  h=harness();await wait(2);try{const p=h.add('manual-superseded');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);h.decode('hang');const correction=h.sandbox.PosePreparation.repair(p,new Blob(['old edit']));h.sandbox.PosePreparation.retry(p.id);h.decode('success');h.resolveDecode();await correction;await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);assert.notEqual(p.prep.quality,'manual');assert(!String(p.prep.warning).includes('Corrected guide'));pass('superseded manual correction cannot overwrite automatic retry or publish its failure');}finally{h.cleanup();}
  h=harness();await wait(2);try{const p=h.add('manual-cache-failure');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);h.storage('fail');const corrected=new Blob(['corrected-mask']);await h.sandbox.PosePreparation.repair(p,corrected);assert.equal(p.mask,corrected);assert(p.prep.ready);assert(p.prep.manualMask);assert.match(p.prep.warning,/Corrected guide.*cache write failed/);assert.match(p.prep.persistenceWarning,/cache write failed/);assert.equal(h.sandbox.PosePreparation.statusOf(p).job.terminalState,'ready-with-warning');h.storage('success');await h.sandbox.PosePreparation.repair(p,corrected);assert.equal(p.prep.persistenceWarning,null);pass('failed corrected-mask cache preserves edit and explicitly warns it is session-only');}finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   const manual=h.add('manual-ready'),warned=h.add('warnings-ready');
+   await until(()=>!h.sandbox.PosePreparation.working&&manual.prep?.quality==='detail'&&warned.prep?.quality==='detail');
+   await h.sandbox.PosePreparation.repair(manual,new Blob(['corrected-mask']));
+   const manualMask=manual.mask,manualStamp=manual.prep.updatedAt,warnedStamp=warned.prep.updatedAt;
+   assert(manual.prep.warning);assert(warned.prep.warning);
+   assert.equal(h.el('prepRetry').hidden,true,'warnings on usable guides do not show bulk retry');
+   h.mode('fail');const failed=h.add('failed');await until(()=>!h.sandbox.PosePreparation.working&&failed.prep?.status==='error');
+   assert.equal(h.el('prepRetry').hidden,false);
+   h.mode('success');h.el('prepRetry').click();
+   await until(()=>!h.sandbox.PosePreparation.working&&failed.prep?.ready);
+   assert.equal(manual.mask,manualMask);assert.equal(manual.prep.updatedAt,manualStamp);assert.equal(manual.prep.quality,'manual');
+   assert.equal(warned.prep.updatedAt,warnedStamp);assert.equal(warned.prep.quality,'detail');
+   pass('bulk retry targets failed guides and preserves completed warnings and corrected masks');
+ }finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   h.detailFail(true);const p=h.add('detail-failed');
+   await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.detailRetryable);
+   const mask=p.mask,stamp=p.prep.updatedAt;assert(p.prep.ready);assert.equal(p.prep.quality,'fast');
+   assert.equal(h.el('prepRetry').hidden,false);
+   h.detailFail(false);h.el('prepRetry').click();
+   assert.equal(p.prep.ready,true,'usable fast guide stays selected during detail retry');
+   assert.equal(p.mask,mask,'detail retry does not replace the fast mask before success');
+   await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.quality==='detail');
+   assert(p.prep.updatedAt>=stamp);assert.equal(p.prep.detailRetryable,undefined);
+   assert.equal(h.el('prepRetry').hidden,true,'generic completed warning does not trigger another retry');
+   pass('failed detail retries separately without making fast-ready guide unavailable');
+ }finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   const p=h.add('legacy-detail-failed');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.quality==='detail');
+   Object.assign(p.prep,{status:'ready-fast',quality:'fast',warning:'Detail refinement unavailable: old failure'});
+   delete p.prep.detailRetryable;h.sandbox.PosePreparation.status();
+   assert.equal(h.el('prepRetry').hidden,false);
+   h.el('prepRetry').click();assert.equal(p.prep.ready,true);
+   await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.quality==='detail'&&!p.prep.warning.includes('Detail refinement unavailable'));
+   assert.equal(h.el('prepRetry').hidden,true);
+   pass('older cached detail failure can retry without a stored retry flag');
+ }finally{h.cleanup();}
  fs.writeFileSync('evidence-reliability/scheduler.json',JSON.stringify({level:'L2',environment:'Node VM, mocked canvas/model/storage',passed:tests.length,tests},null,2));
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.15 · early-access web app**
+**Current release: v0.7.1-rc.16 · early-access web app**
 
-Fragmented image-edge masks also request review. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Retry incomplete work without restarting ready guides. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -17,9 +17,30 @@ Not released yet — tracked separately, no delivery date promised.
 
 No date or feature-completion promise is implied by this section.
 
-## [v0.7.1-rc.15] — 2026-10-07 — Fragmented image-edge masks also request review
+## [v0.7.1-rc.16] — 2026-10-07 — Retry incomplete work without restarting ready guides
 
 **Availability:** Web release candidate; deployment pending.
+
+Retry incomplete now targets failed or cancelled references and detail failures that have a usable fast guide.
+
+### Fixed
+
+- A warning on a completed guide no longer makes it eligible for the bulk retry action.
+- A failed detail pass can retry while the usable fast guide stays selected.
+
+### Preserved
+
+- Corrected masks stay in place when retrying other references.
+
+### Still open / qualification
+
+- The 14 scheduler cases use a Node VM and mocked canvas, models and storage; the new behavior still needs live browser and target-phone acceptance.
+- The actual RC15 hard-photo cutout retained attached pavement after an enhanced attempt; this queue fix does not improve segmentation.
+- Older saved ready-fast guides with a recognizable detail failure message are eligible for detail retry. Other finished warnings stay finished.
+
+## [v0.7.1-rc.15] — 2026-10-07 — Fragmented image-edge masks also request review
+
+**Availability:** Web release candidate; deployed to existing Vercel site.
 
 Preparation can catch a broad, broken-up mask along the image bottom and request a closer look.
 
@@ -33,7 +54,7 @@ Preparation can catch a broad, broken-up mask along the image bottom and request
 
 ### Still open / qualification
 
-- An offline check of one fresh RC14 model output mask triggers the signal; RC15 inference and enhanced retry on the actual photo are unverified.
+- RC15 actual-model hard-photo inference detected edge risk (score 0.58) and ran an enhanced matte, yet selected the normal result with attached pavement; segmentation remains open.
 - A deliberately cropped person or valid foreground along the bottom may trigger review. Attached background away from an edge can evade this check.
 - Previously saved guides need manual reprocessing; no annotated ground truth or target-phone acceptance is available.
 

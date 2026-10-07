@@ -33,6 +33,8 @@ if 'id="releaseNotesLink"' not in s:
    '</p>\n    <p class="menu-small"><a id="releaseNotesLink" href="./changelog.html" target="_blank" rel="noopener" style="display:inline-block;min-height:44px;padding:10px 0">What’s new · release history ↗</a></p>\n  </div>\n</dialog>\n<dialog id="cameraDialog"')
  if 'id="releaseNotesLink"' not in s:raise ValueError('Help link insertion point changed')
 p.write_text(s)
+# Stamp camera diagnostics before copying the immutable release scripts.
+# Otherwise the new URL serves an old diagnostic version despite current HTML.
 p=pub/'camera.js';s=p.read_text()
 s=replace_one(s,r'(/\* Pose Roulette )\S+(?= — camera)',rf'\g<1>{VERSION}')
 s=replace_one(s,r"(const info=\{version:)'[^']+'",rf"\g<1>'{VERSION}'")

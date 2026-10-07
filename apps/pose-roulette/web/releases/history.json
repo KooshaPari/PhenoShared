@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.15",
+  "current_version": "0.7.1-rc.16",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
   "semver_scope": "New released packages from 0.5.0 onward. Historical labels are retained; lookup aliases are not retroactive tags or compatibility promises.",
   "history_order_note": "Newest recent releases first. The overlapping camera-era bundles retain their original labels; an exact relative publication order is not asserted.",
   "unreleased": {
-    "title": "Not released yet \u2014 tracked separately, no delivery date promised",
+    "title": "Not released yet — tracked separately, no delivery date promised",
     "items": [
       "Android physical-device installation and acceptance; signed iPhone IPA after owner resumes signing.",
       "Real-phone validation of matching, cutout quality, processing time and camera quality; remaining reliability work.",
@@ -17,12 +17,43 @@
   },
   "releases": [
     {
+      "id": "v0-7-1-rc-16",
+      "label": "v0.7.1-rc.16",
+      "semver": "0.7.1-rc.16",
+      "title": "Retry incomplete work without restarting ready guides",
+      "date": "2026-10-07",
+      "availability": "Web release candidate; deployment pending",
+      "summary": "Retry incomplete now targets failed or cancelled references and detail failures that have a usable fast guide.",
+      "changes": {
+        "Fixed": [
+          "A warning on a completed guide no longer makes it eligible for the bulk retry action.",
+          "A failed detail pass can retry while the usable fast guide stays selected."
+        ],
+        "Preserved": [
+          "Corrected masks stay in place when retrying other references."
+        ]
+      },
+      "limits": [
+        "The 14 scheduler cases use a Node VM and mocked canvas, models and storage; the new behavior still needs live browser and target-phone acceptance.",
+        "The actual RC15 hard-photo cutout retained attached pavement after an enhanced attempt; this queue fix does not improve segmentation.",
+        "Older saved ready-fast guides with a recognizable detail failure message are eligible for detail retry. Other finished warnings stay finished."
+      ],
+      "engineering": [
+        "Retry eligibility is error/cancelled without a ready guide or ready-fast detail failure. The latter queues detail directly without invalidating the fast mask. A prior cached detail-failure warning remains recognizable."
+      ],
+      "evidence": [
+        "tests-reliability/scheduler.test.cjs",
+        "evidence-reliability/scheduler.json",
+        "evidence-reliability/retry-incomplete-release-20261007.json"
+      ]
+    },
+    {
       "id": "v0-7-1-rc-15",
       "label": "v0.7.1-rc.15",
       "semver": "0.7.1-rc.15",
       "title": "Fragmented image-edge masks also request review",
       "date": "2026-10-07",
-      "availability": "Web release candidate; deployment pending",
+      "availability": "Web release candidate; deployed to existing Vercel site",
       "summary": "Preparation can catch a broad, broken-up mask along the image bottom and request a closer look.",
       "changes": {
         "Improved": [
@@ -33,12 +64,13 @@
         ]
       },
       "limits": [
-        "An offline check of one fresh RC14 model output mask triggers the signal; RC15 inference and enhanced retry on the actual photo are unverified.",
+        "RC15 actual-model hard-photo inference detected edge risk (score 0.58) and ran an enhanced matte, yet selected the normal result with attached pavement; segmentation remains open.",
         "A deliberately cropped person or valid foreground along the bottom may trigger review. Attached background away from an edge can evade this check.",
         "Previously saved guides need manual reprocessing; no annotated ground truth or target-phone acceptance is available."
       ],
       "engineering": [
-        "The existing coverage >18% and bounding box area >50% gates now accept either a sampled edge run >55%, or bottom-row foreground occupancy >40% with last-5%-of-rows occupancy >50%, each measured at alpha >=90. Score cap 0.58 enters the existing <0.62 enhanced retry. Offline scoring of the fresh RC14 saved mask: sampled bottom run 0.445, bottom row occupancy 0.4662, bottom band 0.5671, RC15 score 0.58 and risk true. This is a review heuristic, not an accuracy score."
+        "The existing coverage >18% and bounding box area >50% gates now accept either a sampled edge run >55%, or bottom-row foreground occupancy >40% with last-5%-of-rows occupancy >50%, each measured at alpha >=90. Score cap 0.58 enters the existing <0.62 enhanced retry. Offline scoring of the fresh RC14 saved mask: sampled bottom run 0.445, bottom row occupancy 0.4662, bottom band 0.5671, RC15 score 0.58 and risk true. This is a review heuristic, not an accuracy score.",
+        "Live RC15 deployment dpl_J2seoeMKvhszQZJioPqtdZAq94Aj was READY from source 0e7266e232b4a36e91ed61baf41ee504e01d8b70. Initial navigation fetched 16 versioned scripts. Hard photo output remained the same mask bytes as RC12, zero confident joints. On a three-guide deck, the Retry incomplete action restarted all three ready guides because it used warning presence."
       ],
       "evidence": [
         "tests-reliability/core.test.cjs",
@@ -479,7 +511,7 @@
       ],
       "engineering": [
         "PoseRecap.create supports bounded timeline segments while preserving the full-recap path.",
-        "Template pack renders 0\u20133150 ms, 3150\u20134450 ms and 4450\u20138200 ms windows with audio disabled.",
+        "Template pack renders 0–3150 ms, 3150–4450 ms and 4450–8200 ms windows with audio disabled.",
         "Web Share Level 2 is runtime capability-checked and falls back to individual downloads."
       ],
       "legacy": [],
@@ -552,7 +584,7 @@
       "title": "Better diagnostics when something gets stuck",
       "date": "2026-09-29",
       "availability": "Web package",
-      "summary": "This patch makes troubleshooting bad camera/preparation sessions easier and removes the guide warp\u2019s camera-time CDN dependency without changing pose-scoring logic.",
+      "summary": "This patch makes troubleshooting bad camera/preparation sessions easier and removes the guide warp’s camera-time CDN dependency without changing pose-scoring logic.",
       "changes": {
         "Improved": [
           "Camera diagnostics now download as a JSON file as well as copying when clipboard access is available.",
@@ -592,7 +624,7 @@
       "summary": "The current v5.0 app now has its first SemVer-labelled package. This pass makes the version and its changes easy to find; it does not claim a new camera or matching improvement.",
       "changes": {
         "Added now": [
-          "A product-facing What\u2019s new page with the history back to the original wheel app.",
+          "A product-facing What’s new page with the history back to the original wheel app.",
           "One consistent v0.5.0 label in the app, help, diagnostic export and update cache.",
           "A separate engineering record, old-to-new version lookup, and a clear distinction between available features and unfinished work."
         ],
@@ -815,7 +847,7 @@
       "title": "Less scoreboard, more room for the photo",
       "date": "2026-09-29",
       "availability": "Web package",
-      "summary": "The camera\u2019s large grading panel was reduced so the guide and subject could take priority.",
+      "summary": "The camera’s large grading panel was reduced so the guide and subject could take priority.",
       "changes": {
         "Improved": [
           "Primary feedback moved toward outline color and a smaller bottom indicator.",
@@ -979,7 +1011,7 @@
       "label": "v3.0.1",
       "title": "Focus on the subject; optionally keep the story of the shot",
       "date": "2026-09-29",
-      "availability": "Web package \u00b7 camera-era branch",
+      "availability": "Web package · camera-era branch",
       "summary": "An alternate camera-era bundle added the subject-focus treatment and an optional spin-to-finished-photo recap.",
       "changes": {
         "Added": [
@@ -1014,7 +1046,7 @@
       "label": "camera v1.3",
       "title": "A more editable guide and a separate recap",
       "date": "2026-09-29",
-      "availability": "Web package \u00b7 camera-era branch",
+      "availability": "Web package · camera-era branch",
       "summary": "The camera release added a softer cutout workflow, stronger manual corrections and a separate spin-to-photo video.",
       "changes": {
         "Improved": [
@@ -1051,7 +1083,7 @@
       "label": "camera v1.2",
       "title": "Take the photo with a guide in view",
       "date": "2026-09-29",
-      "availability": "Source checkpoint \u00b7 camera prototype",
+      "availability": "Source checkpoint · camera prototype",
       "summary": "The original reference-only flow expanded into an embedded camera with pose overlays.",
       "changes": {
         "Added": [
@@ -1061,7 +1093,7 @@
       },
       "limits": [
         "A v1.2 source/README survives, but a separate v1.2-named delivery ZIP is not confirmed in this reconstruction.",
-        "Matching the stock camera\u2019s processing or resolution was not demonstrated."
+        "Matching the stock camera’s processing or resolution was not demonstrated."
       ],
       "evidence": [
         "pose-camera-v1.2/README.md",
