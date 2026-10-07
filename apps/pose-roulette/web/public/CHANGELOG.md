@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.18 · early-access web app**
+**Current release: v0.7.1-rc.19 · early-access web app**
 
-Removing a reference stops its active preparation. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+See which prepared guides need review. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,26 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.19] — 2026-10-07 — See which prepared guides need review
+
+**Availability:** Web release candidate.
+
+Prepared guides now show their limitations on the photo tile and in the preparation summary.
+
+### Changed
+
+- Guide labels identify missing reference joints and cutout edge risk without relying on hover text.
+- Preparation totals distinguish processing completion from guides needing review.
+
+### Added
+
+- Private preparation exports retain bounded, sanitized body-model failure stages and stack locations for diagnosis.
+
+### Still open / qualification
+
+- These changes do not improve the demonstrated pavement cutout or zero-joint model results.
+- Targeted UI and injected worker tests passed; actual-model and target-phone validation remain open. Deployment observations are recorded separately.
 
 ## [v0.7.1-rc.18] — 2026-10-07 — Removing a reference stops its active preparation
 

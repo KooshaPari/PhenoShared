@@ -21,6 +21,32 @@ function harness(){
 }
 (async()=>{
  let h=harness();await wait(2);try{let p=h.add('ok');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);assert(p.prep.ready);const j=h.sandbox.PosePreparation.statusOf(p).job;assert(['ready','ready-with-warning'].includes(j.terminalState));assert.equal(h.sandbox.PosePreparation.statusOf(p).etaRange,null);pass('mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated');}finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   const p=h.add('no-joints');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.quality==='detail');
+   assert.match(p.prep.warning,/No confident reference joints/);
+   assert.match(h.el('prepTitle').textContent,/1\/1 guides prepared · 1 to review/);
+   assert.equal(h.el('prepPct').textContent,'100% processed');
+   assert.equal(h.el('prepEta').textContent,'1 to review');
+   assert.match(h.el('prepDetail').textContent,/1 guide needs review/);
+   pass('completed mask with no joints shows processed and review needed instead of finished success');
+ }finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   const first=h.add('review-needed');await until(()=>!h.sandbox.PosePreparation.working&&first.prep?.quality==='detail');
+   const second=h.add('checked');await until(()=>!h.sandbox.PosePreparation.working&&second.prep?.quality==='detail');
+   second.prep.warning='';h.sandbox.PosePreparation.status();
+   assert.match(h.el('prepTitle').textContent,/2\/2 guides prepared · 1 to review/);
+   assert.equal(h.el('prepEta').textContent,'1 to review');
+   assert(!/Finished|100% finished/.test(h.el('prepTitle').textContent+' '+h.el('prepPct').textContent+' '+h.el('prepEta').textContent));
+   h.mode('hang');const third=h.add('active-third');await until(()=>h.inference().length&&h.sandbox.PosePreparation.statusOf(third).active);
+   assert.match(h.el('prepTitle').textContent,/Preparing · 2\/3 guides usable/);
+   assert.match(h.el('prepDetail').textContent,/active-third/);
+   assert.equal(h.el('prepPct').textContent,'67% processed');
+   h.photos.splice(h.photos.indexOf(third),1);h.sandbox.PosePreparation.remove(third.id);
+   assert(!h.el('prepDetail').textContent.includes('active-third'));
+   assert.match(h.el('prepTitle').textContent,/2\/2 guides prepared · 1 to review/);
+   await until(()=>!h.sandbox.PosePreparation.working);
+   pass('mixed guide review, active preparation and removed label remain distinct in panel');
+ }finally{h.cleanup();}
  h=harness();await wait(2);try{h.mode('hang');const p=h.add('hung');await until(()=>p.prep?.status==='error'&&!h.sandbox.PosePreparation.working);assert.equal(h.sandbox.PosePreparation.statusOf(p).job.terminalState,'failed');pass('hanging providers terminate through fast and quality budgets');}finally{h.cleanup();}
  h=harness();await wait(2);try{h.decode('hang');const p=h.add('cancel');await wait(2);h.sandbox.PosePreparation.cancel(p.id);h.decode('success');h.resolveDecode();await until(()=>!h.sandbox.PosePreparation.working);assert.equal(p.prep.status,'cancelled');assert.equal(h.sandbox.PosePreparation.statusOf(p).job.terminalState,'cancelled');assert(!p.prep.ready);pass('cancelled decode cannot publish a late guide');}finally{h.cleanup();}
  h=harness();await wait(2);try{h.decode('hang');const p=h.add('retry');await wait(2);h.sandbox.PosePreparation.retry(p.id);h.decode('success');h.resolveDecode();await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);assert(p.prep.ready);assert(h.sandbox.PosePreparation.diagnostics().history.some(j=>j.terminalState==='superseded'));assert(!h.persisted.some(p=>p.prep.status==='error'));pass('superseded generation cannot overwrite successful retry with timeout error');}finally{h.cleanup();}

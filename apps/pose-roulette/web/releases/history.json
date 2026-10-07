@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.18",
+  "current_version": "0.7.1-rc.19",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
   "semver_scope": "New released packages from 0.5.0 onward. Historical labels are retained; lookup aliases are not retroactive tags or compatibility promises.",
   "history_order_note": "Newest recent releases first. The overlapping camera-era bundles retain their original labels; an exact relative publication order is not asserted.",
   "unreleased": {
-    "title": "Not released yet — tracked separately, no delivery date promised",
+    "title": "Not released yet \u2014 tracked separately, no delivery date promised",
     "items": [
       "Android physical-device installation and acceptance; signed iPhone IPA after owner resumes signing.",
       "Real-phone validation of matching, cutout quality, processing time and camera quality; remaining reliability work.",
@@ -16,6 +16,36 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-19",
+      "label": "v0.7.1-rc.19",
+      "semver": "0.7.1-rc.19",
+      "title": "See which prepared guides need review",
+      "date": "2026-10-07",
+      "availability": "Web release candidate",
+      "summary": "Prepared guides now show their limitations on the photo tile and in the preparation summary.",
+      "changes": {
+        "Changed": [
+          "Guide labels identify missing reference joints and cutout edge risk without relying on hover text.",
+          "Preparation totals distinguish processing completion from guides needing review."
+        ],
+        "Added": [
+          "Private preparation exports retain bounded, sanitized body-model failure stages and stack locations for diagnosis."
+        ]
+      },
+      "limits": [
+        "These changes do not improve the demonstrated pavement cutout or zero-joint model results.",
+        "Targeted UI and injected worker tests passed; actual-model and target-phone validation remain open. Deployment observations are recorded separately."
+      ],
+      "engineering": [
+        "Worker import/fileset/create/setOptions/detect/maskRead/close failures retain sanitized diagnostics. Reference errors persist through detail preparation and export. Cleanup diagnostics do not settle pending requests. Model options and mask selection are unchanged."
+      ],
+      "evidence": [
+        "tests-reliability/pose-diagnostics.test.cjs",
+        "tests-reliability/guide-status.test.cjs",
+        "tests-reliability/scheduler.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-18",
       "label": "v0.7.1-rc.18",
@@ -575,7 +605,7 @@
       ],
       "engineering": [
         "PoseRecap.create supports bounded timeline segments while preserving the full-recap path.",
-        "Template pack renders 0–3150 ms, 3150–4450 ms and 4450–8200 ms windows with audio disabled.",
+        "Template pack renders 0\u20133150 ms, 3150\u20134450 ms and 4450\u20138200 ms windows with audio disabled.",
         "Web Share Level 2 is runtime capability-checked and falls back to individual downloads."
       ],
       "legacy": [],
@@ -648,7 +678,7 @@
       "title": "Better diagnostics when something gets stuck",
       "date": "2026-09-29",
       "availability": "Web package",
-      "summary": "This patch makes troubleshooting bad camera/preparation sessions easier and removes the guide warp’s camera-time CDN dependency without changing pose-scoring logic.",
+      "summary": "This patch makes troubleshooting bad camera/preparation sessions easier and removes the guide warp\u2019s camera-time CDN dependency without changing pose-scoring logic.",
       "changes": {
         "Improved": [
           "Camera diagnostics now download as a JSON file as well as copying when clipboard access is available.",
@@ -688,7 +718,7 @@
       "summary": "The current v5.0 app now has its first SemVer-labelled package. This pass makes the version and its changes easy to find; it does not claim a new camera or matching improvement.",
       "changes": {
         "Added now": [
-          "A product-facing What’s new page with the history back to the original wheel app.",
+          "A product-facing What\u2019s new page with the history back to the original wheel app.",
           "One consistent v0.5.0 label in the app, help, diagnostic export and update cache.",
           "A separate engineering record, old-to-new version lookup, and a clear distinction between available features and unfinished work."
         ],
@@ -911,7 +941,7 @@
       "title": "Less scoreboard, more room for the photo",
       "date": "2026-09-29",
       "availability": "Web package",
-      "summary": "The camera’s large grading panel was reduced so the guide and subject could take priority.",
+      "summary": "The camera\u2019s large grading panel was reduced so the guide and subject could take priority.",
       "changes": {
         "Improved": [
           "Primary feedback moved toward outline color and a smaller bottom indicator.",
@@ -1075,7 +1105,7 @@
       "label": "v3.0.1",
       "title": "Focus on the subject; optionally keep the story of the shot",
       "date": "2026-09-29",
-      "availability": "Web package · camera-era branch",
+      "availability": "Web package \u00b7 camera-era branch",
       "summary": "An alternate camera-era bundle added the subject-focus treatment and an optional spin-to-finished-photo recap.",
       "changes": {
         "Added": [
@@ -1110,7 +1140,7 @@
       "label": "camera v1.3",
       "title": "A more editable guide and a separate recap",
       "date": "2026-09-29",
-      "availability": "Web package · camera-era branch",
+      "availability": "Web package \u00b7 camera-era branch",
       "summary": "The camera release added a softer cutout workflow, stronger manual corrections and a separate spin-to-photo video.",
       "changes": {
         "Improved": [
@@ -1147,7 +1177,7 @@
       "label": "camera v1.2",
       "title": "Take the photo with a guide in view",
       "date": "2026-09-29",
-      "availability": "Source checkpoint · camera prototype",
+      "availability": "Source checkpoint \u00b7 camera prototype",
       "summary": "The original reference-only flow expanded into an embedded camera with pose overlays.",
       "changes": {
         "Added": [
@@ -1157,7 +1187,7 @@
       },
       "limits": [
         "A v1.2 source/README survives, but a separate v1.2-named delivery ZIP is not confirmed in this reconstruction.",
-        "Matching the stock camera’s processing or resolution was not demonstrated."
+        "Matching the stock camera\u2019s processing or resolution was not demonstrated."
       ],
       "evidence": [
         "pose-camera-v1.2/README.md",

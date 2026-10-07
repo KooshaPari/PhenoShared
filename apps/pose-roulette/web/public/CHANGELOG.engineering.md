@@ -8,6 +8,18 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.19 — 2026-10-07
+
+Web release candidate.
+
+- Worker import/fileset/create/setOptions/detect/maskRead/close failures retain sanitized diagnostics. Reference errors persist through detail preparation and export. Cleanup diagnostics do not settle pending requests. Model options and mask selection are unchanged.
+
+### Evidence / provenance
+
+- `tests-reliability/pose-diagnostics.test.cjs`
+- `tests-reliability/guide-status.test.cjs`
+- `tests-reliability/scheduler.test.cjs`
+
 ## v0.7.1-rc.18 — 2026-10-07
 
 Web release candidate.

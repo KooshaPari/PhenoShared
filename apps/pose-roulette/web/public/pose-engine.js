@@ -5,8 +5,9 @@
  */
 (()=>{'use strict';
   const WORKER_URL=typeof document!=='undefined'&&document.currentScript?.src?new URL('./pose-worker.js',document.currentScript.src).href:'./pose-worker.js';
+  const safeDiagnostic=s=>String(s||'').replace(/(?:data|blob|file|https?):\S+/gi,'[resource]').replace(/[\r\n\t\x00-\x1f]/g,' ');
   function makeEngine(label){
-    let worker=null,sequence=0,pending=null,ready=false;
+    let worker=null,sequence=0,lastCompletedId=0,pending=null,ready=false;
     function destroy(reason=`${label} pose worker stopped.`){
       worker?.terminate();worker=null;ready=false;
       if(pending){clearTimeout(pending.timer);pending.reject(new Error(reason));pending=null;}
@@ -15,10 +16,18 @@
       if(worker)return;
       worker=new Worker(WORKER_URL);
       worker.onmessage=({data})=>{
+        if(data.type==='diagnostic'){
+          if(data.id===lastCompletedId&&data.id===sequence&&data.diagnostic?.stage==='close')console.warn(`${label} pose cleanup: ${safeDiagnostic(data.diagnostic.stack).slice(0,320)}`);
+          return;
+        }
         if(!pending||data.id!==pending.id)return;
         if(data.type==='progress'){pending.progress(data.message);return;}
-        const job=pending;pending=null;clearTimeout(job.timer);
-        if(data.type==='error')job.reject(new Error(data.message));
+        const job=pending;pending=null;lastCompletedId=data.id;clearTimeout(job.timer);
+        if(data.type==='error'){
+          const error=new Error(data.message);
+          if(data.diagnostic&&typeof data.diagnostic.stage==='string')error.diagnostic={stage:safeDiagnostic(data.diagnostic.stage).slice(0,40),stack:safeDiagnostic(data.diagnostic.stack).slice(0,320)};
+          job.reject(error);
+        }
         else{ready=true;job.resolve(data);}
       };
       worker.onerror=e=>destroy(e.message||`${label} pose worker could not start.`);

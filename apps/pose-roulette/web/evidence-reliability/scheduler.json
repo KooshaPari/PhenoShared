@@ -1,9 +1,11 @@
 {
   "level": "L2",
   "environment": "Node VM, mocked canvas/model/storage",
-  "passed": 20,
+  "passed": 22,
   "tests": [
     "mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated",
+    "completed mask with no joints shows processed and review needed instead of finished success",
+    "mixed guide review, active preparation and removed label remain distinct in panel",
     "hanging providers terminate through fast and quality budgets",
     "cancelled decode cannot publish a late guide",
     "superseded generation cannot overwrite successful retry with timeout error",

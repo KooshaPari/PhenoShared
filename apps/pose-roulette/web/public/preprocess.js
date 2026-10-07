@@ -108,15 +108,16 @@
     const photos=window.PoseDeck?.photos()||[],el=$('prepPanel');if(!el)return;
     el.hidden=!photos.length;
     const ready=photos.filter(p=>p.prep?.ready).length,failed=photos.filter(p=>!p.prep?.ready&&['error','cancelled'].includes(p.prep?.status)).length;
+    const review=photos.filter(p=>p.prep?.ready&&p.prep?.warning).length;
     const done=ready+failed,remaining=photos.length-done,pct=photos.length?Math.round(100*done/photos.length):0;
-    $('prepTitle').textContent=stopped?'Queue paused · current step may finish':remaining?`Preparing · ${ready}/${photos.length} guides ready`:`${ready}/${photos.length} guides ready${failed?' · '+failed+' need attention':''}`;
+    $('prepTitle').textContent=stopped?'Queue paused · current step may finish':remaining?`Preparing · ${ready}/${photos.length} guides usable`:`${ready}/${photos.length} guides prepared${review?' · '+review+' to review':''}${failed?' · '+failed+' need attention':''}`;
     const p=currentFast||currentQuality,v=snapshot(p);
     $('prepDetail').textContent=p?`${p.name} · ${p.prep?.stage||'Processing'}${v.elapsedMs!=null?' · '+Math.round(v.elapsedMs/1000)+'s elapsed':''}${p.prep?.ready?' · guide usable now':''}`:
-      failed?'Retry failed guides, edit a mask, or continue without one.':remaining?'References queued. You can keep using the wheel.':'No blocking work.';
+      failed?'Retry failed guides, edit a mask, or continue without one.':remaining?'References queued. You can keep using the wheel.':review?`${review} guide${review===1?' needs':'s need'} review. Check the labels below; edit a cutout if needed.`:'No blocking preparation work.';
     $('prepProgress').max=100;$('prepProgress').value=pct;
-    $('prepProgress').setAttribute('aria-valuetext',`${done}/${photos.length} finished; ${ready} ready; ${failed} failed`);
-    $('prepPct').textContent=`${pct}% finished`;
-    $('prepEta').textContent=v.etaRange?`ETA ${fmtEta(v.etaRange.low)}–${fmtEta(v.etaRange.high)}`:remaining?'Timing not yet calibrated':done?'Finished':'';
+    $('prepProgress').setAttribute('aria-valuetext',`${done}/${photos.length} processed; ${ready} guides usable; ${review} to review; ${failed} failed`);
+    $('prepPct').textContent=`${pct}% processed`;
+    $('prepEta').textContent=v.etaRange?`ETA ${fmtEta(v.etaRange.low)}–${fmtEta(v.etaRange.high)}`:remaining?'Timing not yet calibrated':review?`${review} to review`:done?'Processing ended':'';
     $('prepRetry').hidden=!photos.some(needsRetry);
     $('prepPause').textContent=stopped?'Resume preparation':'Pause queue';
   }
@@ -165,7 +166,7 @@
     if(x2-x<.08||y2-y<.08)return null;
     return {x:Math.round(x*c.width),y:Math.round(y*c.height),w:Math.max(1,Math.round((x2-x)*c.width)),h:Math.max(1,Math.round((y2-y)*c.height))};
   }
-  async function persistFastReady(p,c,base,points,worldPoints,bbox,warning,revision,preserveMask){
+  async function persistFastReady(p,c,base,points,worldPoints,bbox,warning,revision,preserveMask,referenceFailure){
     record(p,'working','mask-validation');
     const assets=await derived(p,c,base);if(versions.get(p.id)!==revision)return false;
     if(assets.coverage<.005||assets.coverage>.96)warning.push('Fast mask coverage looks suspicious; background refinement or Edit can improve it.');
@@ -175,7 +176,7 @@
     p.prep={version:VERSION,status:'ready-fast',stage:'Usable now',ready:true,quality:preserveMask?'manual':'fast',...assets,landmarks:points,worldLandmarks:worldPoints||[],
       silhouette:silhouetteStats(base,points,c.width,c.height),poseSemantics:window.PoseSemantics?.describe(points)||null,
       normalized:{bounds:bbox,center:PoseFit.framing(points),coordinateSpace:'normalized image; aspect corrected when comparing'},
-      warning:warning.join(' · '),note:preserveMask?'Using saved corrected mask':'Fast local guide ready; detail refinement continues in background.',manualMask:preserveMask,updatedAt:Date.now()};
+      warning:warning.join(' · '),note:preserveMask?'Using saved corrected mask':'Fast local guide ready; detail refinement continues in background.',manualMask:preserveMask,referenceFailure,updatedAt:Date.now()};
     const cached=await persist(p,revision);if(!owns(p,revision))return false;
     if(!cached)p.prep.warning=[p.prep.warning,'Guide usable for this session; cache write failed.'].filter(Boolean).join(' · ');
     notify(p);prime(p).catch(()=>{});return true;
@@ -210,6 +211,7 @@
     let poseResult=await within(posePromise,4500,'Body model still warming; continuing without landmarks.',
       ()=>{if(owns(p,revision))PoseReferenceEngine.destroy('Reference skeleton timed out; mask remains independent.');}).catch(e=>({ok:false,e}));
     if(poseResult.ok)detection=poseResult.v;else warning.push('Body pass: '+(poseResult.e?.message||poseResult.e));
+    const referenceFailure=poseResult.ok?null:poseResult.e?.diagnostic||null;
     if(versions.get(p.id)!==revision)return;
     const candidates=detection?.landmarks||[];let chosen=0;
     candidates.forEach((points,i)=>{const a=bounds(points),b=bounds(candidates[chosen]);if(a&&(!b||a.w*a.h>b.w*b.h))chosen=i;});
@@ -224,14 +226,14 @@
         warning.push(`Fast mask confidence is low (${Math.round(check.score*100)}%). Retrying an enhanced subject crop in background.`);
       }
       if(check.components?.borderSpillRisk)warning.push('The mask covers a broad image edge; check for attached background in Edit mask.');
-      const ready=await persistFastReady(p,c,base,points,worldPoints,bbox,warning,revision,preserveMask);
+      const ready=await persistFastReady(p,c,base,points,worldPoints,bbox,warning,revision,preserveMask,referenceFailure);
       if(ready&&!preserveMask)enqueueUnique(qualityQueue,p.id,false);
       return;
     }
 
     // No mask yet. Do not park forever at a fake percentage: move to an explicit
     // quality fallback state that has its own deadline and retry path.
-    p.prep={version:VERSION,status:'working',stage:'Quality fallback',ready:false,quality:'none',progress:null,landmarks:points,worldLandmarks:worldPoints,
+    p.prep={version:VERSION,status:'working',stage:'Quality fallback',ready:false,quality:'none',progress:null,landmarks:points,worldLandmarks:worldPoints,referenceFailure,
       normalized:{bounds:bbox,center:PoseFit.framing(points),coordinateSpace:'normalized image; aspect corrected when comparing'},
       warning:warning.join(' · '),note:'Fast guide unavailable. Enhanced subject matting is now running with a hard deadline.',updatedAt:Date.now()};
     await persist(p,revision);if(!owns(p,revision))return;notify(p);enqueueUnique(qualityQueue,p.id,true);
@@ -265,7 +267,7 @@
     if(p.prep?.manualMask)return;
     if(p.prep?.detailRetryable)p.prep.detailRetryable=false;
     currentQuality=p;renderStatus();
-    const wasReady=!!p.prep?.ready,previousWarning=p.prep?.warning||'',points=p.prep?.landmarks||[],worldPoints=p.prep?.worldLandmarks||[],bbox=p.prep?.normalized?.bounds||bounds(points);
+    const wasReady=!!p.prep?.ready,previousWarning=p.prep?.warning||'',points=p.prep?.landmarks||[],worldPoints=p.prep?.worldLandmarks||[],bbox=p.prep?.normalized?.bounds||bounds(points),referenceFailure=p.prep?.referenceFailure||null;
     const candidateMetrics=check=>({score:check.score,rawScore:Number.isFinite(check.rawScore)?check.rawScore:null,
       coverage:check.coverage,bbox:check.bbox||null,hasJointEvidence:!!check.hasJointEvidence,
       jointSupport:check.jointSupport??null,coreSupport:check.coreSupport??null,
@@ -325,7 +327,7 @@
       jobs.stage(jobs.current.get(p.id),'cache-write');
       const encodedMask=await PoseMasks.serialize(detail);if(versions.get(p.id)!==revision)return;p.mask=encodedMask;
       p.prep={version:VERSION,status:'ready',stage:'Ready',progress:100,ready:true,quality:usedVariant==='enhanced'?'detail-enhanced':'detail',...assets,landmarks:points,worldLandmarks:worldPoints,
-        maskValidation:check,maskSelection:selection,preconditioning:usedVariant,poseSemantics:window.PoseSemantics?.describe(points)||null,
+        maskValidation:check,maskSelection:selection,preconditioning:usedVariant,referenceFailure,poseSemantics:window.PoseSemantics?.describe(points)||null,
         silhouette:silhouetteStats(detail,points,c.width,c.height),
         normalized:{bounds:bbox,center:PoseFit.framing(points),coordinateSpace:'normalized image; aspect corrected when comparing'},
         warning:warnings.join(' · '),note:warnings.length?'Check guide':`${usedVariant==='enhanced'?'Enhanced ':''}local matte cached.`,manualMask:false,updatedAt:Date.now()};
