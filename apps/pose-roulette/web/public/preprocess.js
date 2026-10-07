@@ -266,6 +266,16 @@
     if(p.prep?.detailRetryable)p.prep.detailRetryable=false;
     currentQuality=p;renderStatus();
     const wasReady=!!p.prep?.ready,previousWarning=p.prep?.warning||'',points=p.prep?.landmarks||[],worldPoints=p.prep?.worldLandmarks||[],bbox=p.prep?.normalized?.bounds||bounds(points);
+    const candidateMetrics=check=>({score:check.score,rawScore:Number.isFinite(check.rawScore)?check.rawScore:null,
+      coverage:check.coverage,bbox:check.bbox||null,hasJointEvidence:!!check.hasJointEvidence,
+      jointSupport:check.jointSupport??null,coreSupport:check.coreSupport??null,
+      connectivity:check.components?.connectivity??null,foregroundFill:check.components?.foregroundFill??null,
+      geometry:check.components?.geometry??null,largestComponentRatio:check.components?.largestComponentRatio??null,
+      islandCount:check.components?.islandCount??null,isolatedRatio:check.components?.isolatedRatio??null,
+      borderSpillRisk:!!check.components?.borderSpillRisk,borderRuns:check.components?.borderRuns||null,
+      bottomEdgeOccupancy:check.components?.bottomEdgeOccupancy??null,
+      bottomBandOccupancy:check.components?.bottomBandOccupancy??null});
+    const selection={schema:1,normal:{status:'pending'},enhanced:{status:'not-attempted'},retryReasons:[],selected:'normal',reason:'normal-passed-gate',requiredScoreGain:.025};
     try{
       const c=await source(p.blob);if(!owns(p,revision))return;
       const roi=roiFromBounds(bbox,c,.28);
@@ -276,10 +286,16 @@
       if(versions.get(p.id)!==revision)return;
       if(!detail)throw new Error('Detailed matte returned no mask.');
       let check=PoseMasks.maskStats(detail,points),usedVariant='normal';
+      selection.normal={status:'ok',metrics:candidateMetrics(check)};
       // Only spend a second inference on suspicious masks. This is the adaptive
       // superscale/contrast/sharpen branch requested for small, low-contrast or
       // noisy people; easy references remain single-pass.
-      if(check.score<.62||check.coverage<.01||check.coverage>.78){
+      if(check.score<.62)selection.retryReasons.push('low-shape-consistency');
+      if(check.coverage<.01)selection.retryReasons.push('low-coverage');
+      if(check.coverage>.78)selection.retryReasons.push('high-coverage');
+      if(check.components?.borderSpillRisk)selection.retryReasons.push('broad-edge-contact');
+      if(selection.retryReasons.length){
+        selection.enhanced={status:'pending'};
         p.prep={...(p.prep||{}),version:VERSION,status:wasReady?'ready-fast':'working',stage:'Human-shape retry',progress:null,
           note:`Mask consistency ${Math.round(check.score*100)}%; trying enhanced subject crop…`,updatedAt:Date.now()};notify(p);
         try{
@@ -287,13 +303,19 @@
             if(versions.get(p.id)!==revision)return;
             p.prep={...(p.prep||{}),version:VERSION,status:wasReady?'ready-fast':'working',stage:'Enhanced matte',progress:null,note:t,updatedAt:Date.now()};notify(p);
           },{variant:'enhanced',points}),18000,'Enhanced matte exceeded 18 seconds.',()=>{if(owns(p,revision))PoseMasks.cancel();});
+          if(versions.get(p.id)!==revision)return;
           const enhancedCheck=PoseMasks.maskStats(enhanced,points);
-          if(enhancedCheck.score>check.score+.025){detail=enhanced;check=enhancedCheck;usedVariant='enhanced';}
-        }catch(e){ /* keep the first-pass detail mask */ }
+          selection.enhanced={status:'ok',metrics:candidateMetrics(enhancedCheck)};
+          if(enhancedCheck.score>check.score+selection.requiredScoreGain){
+            detail=enhanced;check=enhancedCheck;usedVariant='enhanced';selection.selected='enhanced';selection.reason='enhanced-score-gain';
+          }else selection.reason='normal-insufficient-enhanced-gain';
+        }catch(e){selection.enhanced={status:'error',error:String(e?.message||e).slice(0,240)};selection.reason='normal-enhanced-error';}
       }
       if(versions.get(p.id)!==revision)return;
       PoseMasks.pruneNoise(detail,points);
       check=PoseMasks.maskStats(detail,points);
+      selection.final=candidateMetrics(check);
+      selection.status='complete';
       const assets=await derived(p,c,detail);if(versions.get(p.id)!==revision)return;
       const warnings=[];
       if(assets.coverage<.005||assets.coverage>.96)warnings.push('Detailed mask coverage looks suspicious; use Edit if needed.');
@@ -303,7 +325,7 @@
       jobs.stage(jobs.current.get(p.id),'cache-write');
       const encodedMask=await PoseMasks.serialize(detail);if(versions.get(p.id)!==revision)return;p.mask=encodedMask;
       p.prep={version:VERSION,status:'ready',stage:'Ready',progress:100,ready:true,quality:usedVariant==='enhanced'?'detail-enhanced':'detail',...assets,landmarks:points,worldLandmarks:worldPoints,
-        maskValidation:check,preconditioning:usedVariant,poseSemantics:window.PoseSemantics?.describe(points)||null,
+        maskValidation:check,maskSelection:selection,preconditioning:usedVariant,poseSemantics:window.PoseSemantics?.describe(points)||null,
         silhouette:silhouetteStats(detail,points,c.width,c.height),
         normalized:{bounds:bbox,center:PoseFit.framing(points),coordinateSpace:'normalized image; aspect corrected when comparing'},
         warning:warnings.join(' · '),note:warnings.length?'Check guide':`${usedVariant==='enhanced'?'Enhanced ':''}local matte cached.`,manualMask:false,updatedAt:Date.now()};
@@ -311,11 +333,14 @@
     }catch(e){
       if(versions.get(p.id)!==revision)return;
       PoseMasks.cancel();
+      selection.status='failed';selection.attemptError=String(e?.message||e).slice(0,240);
+      if(selection.normal.status==='pending')selection.normal={status:'error',error:selection.attemptError};
+      selection.selected=wasReady||p.prep?.ready?'previous':null;selection.reason='detail-attempt-failed';
       if(wasReady||p.prep?.ready){
         p.prep={...(p.prep||{}),version:VERSION,status:'ready-fast',stage:'Usable now',progress:100,ready:true,quality:p.prep?.quality||'fast',
-          detailRetryable:true,warning:[previousWarning,'Detail refinement unavailable: '+e.message].filter(Boolean).join(' · '),note:'Fast guide remains active. Retry detail when convenient.',updatedAt:Date.now()};
+          maskSelection:selection,detailRetryable:true,warning:[previousWarning,'Detail refinement unavailable: '+e.message].filter(Boolean).join(' · '),note:'Fast guide remains active. Retry detail when convenient.',updatedAt:Date.now()};
       }else{
-        p.prep={...(p.prep||{}),version:VERSION,status:'error',stage:'Guide unavailable',progress:100,ready:false,quality:'none',warning:e.message,
+        p.prep={...(p.prep||{}),version:VERSION,status:'error',stage:'Guide unavailable',progress:100,ready:false,quality:'none',maskSelection:selection,warning:e.message,
           note:'Processing stopped rather than hanging. Retry, crop/trace manually, or continue without a guide.',updatedAt:Date.now()};
       }
       await persist(p,revision);if(!owns(p,revision))return;notify(p);

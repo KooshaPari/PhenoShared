@@ -64,7 +64,7 @@ def render():
  (ROOT/'CHANGELOG.engineering.md').write_text('\n'.join(eng))
  # Lookup is only a migration aid. No retroactive tags or mathematical float versions.
  with (ROOT/'releases/legacy-version-map.csv').open('w',newline='') as f:
-  w=csv.writer(f);w.writerow(['historical_label','new_label_or_lookup','status','note'])
+  w=csv.writer(f,lineterminator='\n');w.writerow(['historical_label','new_label_or_lookup','status','note'])
   for r in releases:
    w.writerow([', '.join(r.get('legacy',[])),r.get('semver') or r.get('lookup_alias') or 'retain original legacy label',r['availability'],
      'New migration package; v5.0 contents remain archived under old filename.' if r['semver'] else 'Lookup alias only; not an originally published SemVer tag.' if r.get('lookup_alias') else 'Ambiguous/early numbering preserved, not compressed into a fabricated SemVer.'])

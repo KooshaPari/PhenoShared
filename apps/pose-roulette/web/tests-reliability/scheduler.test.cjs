@@ -4,7 +4,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn){for(let i=0;i<500;i++){if(fn())return;await wait(1);}throw Error('condition timed out');}
 let tests=[];const pass=name=>{tests.push(name);console.log('PASS L2',name);};
 function harness(){
- let storeMode='success',mode='success',detailFails=false,decodeMode='success',pendingDecode=[],persisted=[],elements=new Map(),timers=new Set(),inference=[];
+ let storeMode='success',mode='success',detailFails=false,enhancedFails=false,candidateChecks=null,decodeMode='success',pendingDecode=[],persisted=[],elements=new Map(),timers=new Set(),inference=[];
  const element=()=>{const listeners={};return {hidden:false,textContent:'',style:{},setAttribute(){},addEventListener(type,fn){listeners[type]=fn;},click(){listeners.click?.();},before(){},classList:{add(){},remove(){}},getContext:()=>context};};
  const context={drawImage(){},fillRect(){},getImageData:()=>({data:new Uint8ClampedArray(4*4*4).fill(100)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(){}};
  const canvas=(w=4,h=4)=>({...element(),width:w,height:h});const photos=[];
@@ -12,12 +12,12 @@ function harness(){
  const sandbox={console,Blob,Map,Date,Math,Number,Promise,Float32Array,Uint8ClampedArray,URL:{createObjectURL:()=>'',revokeObjectURL(){}},CustomEvent:class{constructor(type,data){this.type=type;Object.assign(this,data);}},Image:class{constructor(){this.naturalWidth=4;this.naturalHeight=4;}decode(){return decodeMode==='hang'?new Promise(r=>pendingDecode.push(r)):Promise.resolve();}},
   document:{hidden:false,getElementById:id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);},createElement:element,addEventListener(){}},
   setTimeout(fn,ms,...args){const id=setTimeout(()=>{timers.delete(id);fn(...args);},({5000:6,9000:12,4500:8,10000:20,15000:30,18000:35,24000:25,52000:65,500:1,180:1,250:2})[ms]??ms);timers.add(id);return id;},clearTimeout(id){timers.delete(id);clearTimeout(id);},setInterval(){return 0;},clearInterval(){},
-  PoseMasks:{canvas,guides:()=>({mask:canvas(),cutout:canvas(),outline:canvas(),coverage:.3}),serialize:async()=>new Blob(['mask']),pruneNoise(){},maskStats:()=>({score:.8,coverage:.3}),refine:c=>c,cancel(){for(const x of inference.splice(0))x.reject(Error('cancelled'));},infer(c,roi,kind){if(kind==='detail'&&detailFails)return Promise.reject(Error('controlled detail failure'));if(mode==='success')return Promise.resolve(canvas());if(mode==='fail')return Promise.reject(Error('controlled failure'));return new Promise((resolve,reject)=>inference.push({resolve,reject}));}},
+  PoseMasks:{canvas,guides:()=>({mask:canvas(),cutout:canvas(),outline:canvas(),coverage:.3}),serialize:async()=>new Blob(['mask']),pruneNoise(){},maskStats:m=>candidateChecks?.[m.variant||'normal']||{score:.8,coverage:.3},refine:c=>c,cancel(){for(const x of inference.splice(0))x.reject(Error('cancelled'));},infer(c,roi,kind,progress,options={}){if(kind==='detail'&&detailFails)return Promise.reject(Error('controlled detail failure'));if(options.variant==='enhanced'&&enhancedFails)return Promise.reject(Error('controlled enhanced failure'));if(mode==='success')return Promise.resolve(Object.assign(canvas(),{variant:options.variant||'normal'}));if(mode==='fail')return Promise.reject(Error('controlled failure'));return new Promise((resolve,reject)=>inference.push({resolve,reject}));}},
   PoseReferenceEngine:{detect:async()=>({landmarks:[],worldLandmarks:[]}),destroy(){}},PoseEngine:{warm:async()=>{}},PoseFit:{visible:()=>false,framing:()=>null},
   PoseDeck:{photos:()=>photos,refresh(){},persist:async p=>{if(storeMode==='hang')return new Promise(()=>{});if(storeMode==='fail')throw Error('Storage unavailable');persisted.push({...p,prep:{...p.prep}});return true;},setPreparedOnly(){},hydrated:()=>Promise.resolve()},addEventListener(){},dispatchEvent(){}};
  sandbox.window=sandbox;vm.createContext(sandbox);
  for(const name of ['job-lifecycle.js','preprocess.js'])vm.runInContext(fs.readFileSync('public/'+name,'utf8'),sandbox,{filename:name});
- return {sandbox,photos,persisted,blob,el(id){return elements.get(id);},add(id){const p={id,name:id,blob};photos.push(p);sandbox.PosePreparation.enqueue(p);return p;},mode(v){mode=v;},detailFail(v){detailFails=v;},storage(v){storeMode=v;},decode(v){decodeMode=v;},resolveDecode(){pendingDecode.splice(0).forEach(r=>r());},cleanup(){for(const id of timers)clearTimeout(id);}};
+ return {sandbox,photos,persisted,blob,el(id){return elements.get(id);},add(id){const p={id,name:id,blob};photos.push(p);sandbox.PosePreparation.enqueue(p);return p;},mode(v){mode=v;},detailFail(v){detailFails=v;},enhancedFail(v){enhancedFails=v;},candidateChecks(v){candidateChecks=v;},storage(v){storeMode=v;},decode(v){decodeMode=v;},resolveDecode(){pendingDecode.splice(0).forEach(r=>r());},cleanup(){for(const id of timers)clearTimeout(id);}};
 }
 (async()=>{
  let h=harness();await wait(2);try{let p=h.add('ok');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.ready);assert(p.prep.ready);const j=h.sandbox.PosePreparation.statusOf(p).job;assert(['ready','ready-with-warning'].includes(j.terminalState));assert.equal(h.sandbox.PosePreparation.statusOf(p).etaRange,null);pass('mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated');}finally{h.cleanup();}
@@ -50,6 +50,8 @@ function harness(){
    h.detailFail(true);const p=h.add('detail-failed');
    await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.detailRetryable);
    const mask=p.mask,stamp=p.prep.updatedAt;assert(p.prep.ready);assert.equal(p.prep.quality,'fast');
+   assert.equal(p.prep.maskSelection.status,'failed');assert.equal(p.prep.maskSelection.normal.status,'error');
+   assert.match(p.prep.maskSelection.normal.error,/controlled detail failure/);
    assert.equal(h.el('prepRetry').hidden,false);
    h.detailFail(false);h.el('prepRetry').click();
    assert.equal(p.prep.ready,true,'usable fast guide stays selected during detail retry');
@@ -68,6 +70,33 @@ function harness(){
    await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.quality==='detail'&&!p.prep.warning.includes('Detail refinement unavailable'));
    assert.equal(h.el('prepRetry').hidden,true);
    pass('older cached detail failure can retry without a stored retry flag');
+ }finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   h.candidateChecks({normal:{score:.58,rawScore:.98,coverage:.47,components:{borderSpillRisk:true,borderRuns:{bottom:.63},bottomEdgeOccupancy:.4662,bottomBandOccupancy:.5671,islandCount:14,isolatedRatio:.01}},
+     enhanced:{score:.86,rawScore:.86,coverage:.39,components:{borderSpillRisk:false,borderRuns:{bottom:0}}}});
+   const p=h.add('enhanced-wins');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.quality==='detail-enhanced');
+   const s=p.prep.maskSelection;assert.equal(s.status,'complete');assert.equal(s.selected,'enhanced');assert.equal(s.reason,'enhanced-score-gain');
+   assert.equal(s.normal.metrics.score,.58);assert.equal(s.normal.metrics.rawScore,.98);assert.equal(s.enhanced.metrics.score,.86);
+   assert.equal(s.normal.metrics.bottomEdgeOccupancy,.4662);assert.equal(s.normal.metrics.bottomBandOccupancy,.5671);
+   assert.equal(s.normal.metrics.islandCount,14);
+   assert(s.retryReasons.includes('broad-edge-contact'));assert.equal(s.final.score,.86);
+   assert.equal(JSON.parse(JSON.stringify(p.prep)).maskSelection.enhanced.metrics.score,.86);
+   pass('winning enhanced candidate retains both scores, uncapped score and selection reason in serializable preparation');
+ }finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   h.candidateChecks({normal:{score:.58,rawScore:.99,coverage:.47,components:{borderSpillRisk:true,borderRuns:{bottom:.63}}},
+     enhanced:{score:.58,rawScore:.87,coverage:.42,components:{borderSpillRisk:true,borderRuns:{bottom:.57}}}});
+   const p=h.add('capped-tie');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.quality==='detail');
+   const s=p.prep.maskSelection;assert.equal(s.selected,'normal');assert.equal(s.reason,'normal-insufficient-enhanced-gain');
+   assert.equal(s.enhanced.metrics.rawScore,.87);assert.equal(s.enhanced.metrics.borderRuns.bottom,.57);
+   pass('capped-score tie keeps normal and records both uncapped scores and edge runs');
+ }finally{h.cleanup();}
+ h=harness();await wait(2);try{
+   h.candidateChecks({normal:{score:.58,rawScore:.99,coverage:.47,components:{borderSpillRisk:true,borderRuns:{bottom:.63}}}});
+   h.enhancedFail(true);const p=h.add('enhanced-error');await until(()=>!h.sandbox.PosePreparation.working&&p.prep?.quality==='detail');
+   const s=p.prep.maskSelection;assert.equal(s.selected,'normal');assert.equal(s.enhanced.status,'error');
+   assert.match(s.enhanced.error,/controlled enhanced failure/);assert.equal(s.reason,'normal-enhanced-error');
+   pass('enhanced retry failure is recorded while normal detail remains ready');
  }finally{h.cleanup();}
  fs.writeFileSync('evidence-reliability/scheduler.json',JSON.stringify({level:'L2',environment:'Node VM, mocked canvas/model/storage',passed:tests.length,tests},null,2));
 })().catch(e=>{console.error(e);process.exitCode=1;});

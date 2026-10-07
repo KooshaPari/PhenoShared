@@ -1,4 +1,4 @@
-/* Pose Roulette 0.7.1-rc.16 — camera, progress gating and reference-only compositing.
+/* Pose Roulette 0.7.1-rc.17 — camera, progress gating and reference-only compositing.
  * Original still/system-camera blobs are NEVER re-encoded or drawn into a canvas.
  * Only the explicitly accepted video-frame fallback is encoded as JPEG.
  */
@@ -519,7 +519,7 @@
   $('cameraDiagnostics').addEventListener('click',async()=>{
     const photos=window.PoseDeck?.photos?.()||[],prep={total:photos.length,ready:0,warnings:0,stages:{}};
     for(const p of photos){const st=p.prep?.stage||'unknown';prep.stages[st]=(prep.stages[st]||0)+1;if(p.prep?.ready)prep.ready++;if(p.prep?.warning)prep.warnings++;}
-    const info={version:'0.7.1-rc.16',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
+    const info={version:'0.7.1-rc.17',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
       preprocessing:{version:window.PosePreparation?.VERSION||null,...prep,lifecycle:window.PosePreparation?.diagnostics?.()||null},tps:{available:window.PoseTPS?.available?.()||false,error:window.PoseTPS?.error?.()||null,module:window.PoseTPS?.module||null,mesh:window.PoseTPS?.validation?.()||null},
       userAgent:navigator.userAgent,secureContext:window.isSecureContext,visibility:document.visibilityState,online:navigator.onLine,
       preview:{width:video.videoWidth,height:video.videoHeight},stillCapture:!!S.ic,settings:S.track?.getSettings(),photoCapabilities:S.photoCaps};

@@ -72,7 +72,7 @@
       ?((coreVals.length?.30*core:0)+(jointVals.length?.20*support:0)+.20*connectivityScore+.13*coverageScore+.12*geometryScore+.05*fillScore)/(.50+(coreVals.length?.30:0)+(jointVals.length?.20:0))
       :.34*connectivityScore+.30*coverageScore+.22*geometryScore+.14*fillScore;
     const score=borderSpillRisk?Math.min(rawScore,.58):rawScore;
-    return {coverage,bbox,jointSupport:support,coreSupport:core,hasJointEvidence,score,
+    return {coverage,bbox,jointSupport:support,coreSupport:core,hasJointEvidence,rawScore,score,
       components:{connectivity:connectivityScore,largestComponentRatio,islandCount:Math.max(0,sizes.length-1),isolatedRatio,coverage:coverageScore,geometry:geometryScore,foregroundFill:fillScore,borderRuns,bottomEdgeOccupancy,bottomBandOccupancy,borderSpillRisk}};
   }
   function maskStats(mask,points=[]){
@@ -94,88 +94,100 @@
       if(comp===components[0]||comp.area>=Math.max(48,total*.012)){keep.add(comp);continue;}
       if(jointPixels.some(j=>comp.ids.some(q=>Math.abs((q%w)-(j%w))<=5&&Math.abs(((q/w)|0)-((j/w)|0))<=5)))keep.add(comp);
     }
-    for(const comp of components)if(!keep.has(comp))for(…4489 tokens truncated… const logRatio=finite(ratio)&&ratio>0?Math.log(ratio):0;
-    const bounded=clamp(logRatio*.50,-Math.log(1.10),Math.log(1.10));
-    const majorScale=Math.exp(bounded/2),minorScale=1/majorScale;
-    const ca=Math.cos(ref.axis),sa=Math.sin(ref.axis),sm=majorScale,sn=minorScale;
-    const A00=ca*ca*sm+sa*sa*sn,A01=ca*sa*(sm-sn),A10=A01,A11=sa*sa*sm+ca*ca*sn;
-    const aspect=ref.aspect,txPhys=ref.cx-(A00*ref.cx+A01*ref.cy),ty=ref.cy-(A10*ref.cx+A11*ref.cy);
-    const adapt=[A00,A10*aspect,A01/aspect,A11,txPhys/aspect,ty];
-    const adaptedCandidate=compose(best.matrix,adapt),adaptedIou=overlap(ref,live,adaptedCandidate),improvement=adaptedIou-best.iou;
-    const pressure=clamp(Math.abs(bounded)/Math.log(1.10),0,1),useAdapt=improvement>=.008&&pressure>.07;
-    let matrix=useAdapt?adaptedCandidate:best.matrix;
-    let rigidMatrix=best.matrix;
-    if(ref.mirrorX){matrix=compose(matrix,mirror);rigidMatrix=compose(rigidMatrix,mirror);}
-    return {valid:true,kind:'silhouette',matrix,rigidMatrix,angle:best.angle,scale:best.scale,
-      similarity:Math.round(best.iou*100),residualSimilarity:Math.round((useAdapt?adaptedIou:best.iou)*100),canonicalScore:null,coverage:live.coverage,
-      adaptation:{enabled:useAdapt,majorScale:useAdapt?majorScale:1,minorScale:useAdapt?minorScale:1,pressure:Math.round(pressure*100),
-        improvement:Math.round(Math.max(0,improvement)*100),mode:'bounded-principal-axis-warp'},reason:null};
-  }
-  const core=[11,12,23,24];
-  const pointOK=p=>p&&finite(p.x)&&finite(p.y)&&finite(p.visibility)&&finite(p.presence)&&p.visibility>=.65&&p.visibility<=1&&p.presence>=.65&&p.presence<=1;
-  function jointFit(ref,live,{sourceAspect=1,liveAspect=1,mirrorX=false}={}){
-    if(!finite(sourceAspect)||!finite(liveAspect)||sourceAspect<=0||liveAspect<=0)return null;
-    const pairs=core.filter(i=>pointOK(ref?.[i])).map(i=>{
-      const r=ref[i],j=mirrorX?(i%2===1?i+1:i-1):i,l=live[j];if(!pointOK(l))return null;
-      return {rx:(mirrorX?1-r.x:r.x)*sourceAspect,ry:r.y,lx:l.x*liveAspect,ly:l.y,w:Math.min(r.visibility,r.presence,l.visibility,l.presence)};
-    }).filter(Boolean);
-    if(pairs.length<3)return null;
-    const sum=pairs.reduce((s,p)=>s+p.w,0),avg=k=>pairs.reduce((s,p)=>s+p[k]*p.w,0)/sum;
-    const rx=avg('rx'),ry=avg('ry'),lx=avg('lx'),ly=avg('ly');
-    let dot=0,cross=0,den=0;
-    for(const p of pairs){const ax=p.rx-rx,ay=p.ry-ry,bx=p.lx-lx,by=p.ly-ly;dot+=(ax*bx+ay*by)*p.w;cross+=(ax*by-ay*bx)*p.w;den+=(ax*ax+ay*ay)*p.w;}
-    if(den<1e-5)return null;
-    const a=dot/den,b=cross/den,scale=Math.hypot(a,b),angle=Math.atan2(b,a);
-    if(scale<.1||scale>8)return null;
-    let m=normalized(scale,angle,lx-a*rx+b*ry,ly-b*rx-a*ry,sourceAspect,liveAspect);
-    if(mirrorX)m=compose(m,mirror);
-    return {valid:true,kind:'body',matrix:m,scale,angle,canonicalScore:null};
+    for(const comp of components)if(!keep.has(comp))for(const q of comp.ids)d[q*4+3]=0;
+    ctx.putImageData(im,0,0);return mask;
   }
 
-  const warpIndices=[0,11,12,13,14,15,16,23,24,25,26,27,28];
-  const pairIndex=i=>i%2===1?i+1:i-1;
-  function boundedWarpAnchors(refPoints,livePoints,registration,{mirrorX=false,strength=.58,maxShift=.065}={}){
-    if(!registration?.valid||!registration.matrix||!Array.isArray(refPoints)||!Array.isArray(livePoints))return {valid:false,reason:'body-lock-unavailable'};
-    const src=[],dst=[],raw=[];
-    for(const i of warpIndices){
-      const r=refPoints[i],j=mirrorX&&i!==0?pairIndex(i):i,l=livePoints[j];
-      if(!pointOK(r)||!pointOK(l))continue;
-      const canonical=apply(registration.matrix,{x:r.x,y:r.y}),dx=l.x-canonical.x,dy=l.y-canonical.y,mag=Math.hypot(dx,dy);
-      raw.push(mag);
-      const gain=mag>maxShift?maxShift/Math.max(mag,1e-9):1;
-      src.push([r.x,r.y]);dst.push([canonical.x+dx*gain*strength,canonical.y+dy*gain*strength]);
-    }
-    if(src.length<6)return {valid:false,reason:'insufficient-warp-anchors'};
-    const avg=raw.reduce((a,b)=>a+b,0)/raw.length,max=Math.max(...raw),capped=raw.filter(v=>v>maxShift).length/raw.length;
-    if(avg>.11||max>.22||capped>.60)return {valid:false,reason:'pose-outside-adaptation-family',avg,max,capped};
-    // Guard the body-handle hull so TPS remains local instead of extrapolating
-    // through the whole image. Guards follow the rigid solution exactly.
-    const xs=src.map(p=>p[0]),ys=src.map(p=>p[1]),pad=.08,x0=clamp(Math.min(...xs)-pad,0,1),x1=clamp(Math.max(...xs)+pad,0,1),y0=clamp(Math.min(...ys)-pad,0,1),y1=clamp(Math.max(...ys)+pad,0,1);
-    for(const g of [[x0,y0],[x1,y0],[x1,y1],[x0,y1]]){const d=apply(registration.matrix,{x:g[0],y:g[1]});src.push(g);dst.push([d.x,d.y]);}
-    return {valid:true,src,dst,rigidMatrix:registration.matrix.slice(),pressure:Math.round(clamp(avg/maxShift,0,1)*100),rawAverage:avg,rawMax:max,mode:'bounded-tps-handles'};
+  function cancel(){if(worker)worker.terminate();worker=null;if(pending){clearTimeout(pending.timer);pending.reject(new Error('Mask generation cancelled.'));pending=null;}}
+  async function infer(source,roi,quality='detail',progress=()=>{},options={}){
+    if(pending)throw new Error('A mask is already being generated.');
+    roi=roi||{x:0,y:0,w:source.width,h:source.height};
+    const max=quality==='detail'?768:384,k=max/Math.max(roi.w,roi.h);
+    const w=Math.max(32,Math.round(roi.w*k/32)*32),h=Math.max(32,Math.round(roi.h*k/32)*32);
+    const input=precondition(source,roi,w,h,options.variant||'normal'),ctx=input.getContext('2d',{willReadFrequently:true});
+    progress(options.variant==='enhanced'?'Enhanced subject crop prepared…':'Subject crop prepared…',8);
+    const rgba=ctx.getImageData(0,0,w,h).data,n=w*h,tensor=new Float32Array(n*3);
+    for(let i=0;i<n;i++){tensor[i]=rgba[i*4]/127.5-1;tensor[n+i]=rgba[i*4+1]/127.5-1;tensor[n*2+i]=rgba[i*4+2]/127.5-1;}
+    input.width=1;input.height=1;
+    if(!worker){worker=new Worker(WORKER_URL);worker.onmessage=({data})=>{
+      if(!pending||pending.id!==data.id)return;
+      if(data.type==='progress'){pending.progress(data.message,data.progress);return;}
+      const p=pending;pending=null;clearTimeout(p.timer);
+      if(data.type==='error')p.reject(new Error(data.message));else p.resolve(data);
+    };worker.onerror=e=>{const p=pending;pending=null;if(p){clearTimeout(p.timer);p.reject(new Error(e.message||'The local model worker could not start.'));}if(worker)worker.terminate();worker=null;};}
+    const result=await new Promise((resolve,reject)=>{const id=++job;pending={id,resolve,reject,progress,timer:setTimeout(()=>cancel(),quality==='detail'?60000:20000)};worker.postMessage({id,width:w,height:h,pixels:tensor.buffer},[tensor.buffer]);});
+    progress('Refining the outline against the reference image…',92);
+    const a=new Float32Array(result.alpha),small=canvas(result.width,result.height),sctx=small.getContext('2d'),image=sctx.createImageData(result.width,result.height);
+    for(let i=0;i<a.length;i++){image.data[i*4]=image.data[i*4+1]=image.data[i*4+2]=255;image.data[i*4+3]=Math.round(clamp(a[i])*255);}
+    sctx.putImageData(image,0,0);
+    const full=canvas(source.width,source.height);full.getContext('2d').drawImage(small,0,0,small.width,small.height,roi.x,roi.y,roi.w,roi.h);
+    const refined=refine(source,full);pruneNoise(refined,options.points||[]);progress('Checking human-shape consistency…',97);return refined;
   }
-  // Stable transforms: interpolate physical similarity parameters, not arbitrary
-  // affine entries (which can shrink through zero when rotating by 180 degrees).
-  class Lock {
-    constructor(){this.reset();}
-    reset(){this.result=null;this.pending=null;this.count=0;this.at=0;this.firstAt=0;this.observedAt=-Infinity;}
-    update(result,now){
-      if(!Number.isFinite(now)||now<=this.observedAt)return this.result;
-      // Negative detector results obey the same observation ordering as hits.
-      // A late miss must not destroy a newer lock; a fresh miss must also prevent
-      // older positive frames from starting acquisition again.
-      if(!result?.valid){this.reset();this.observedAt=now;return null;}
-      if(now-this.observedAt>650)this.reset();
-      const candidate=this.pending;
-      const stable=candidate&&Math.hypot(candidate.matrix[4]-result.matrix[4],candidate.matrix[5]-result.matrix[5])<.18&&Math.abs(wrap(candidate.angle-result.angle))<.40;
-      this.count=stable?this.count+1:1;if(!stable)this.firstAt=now;this.observedAt=now;this.pending=result;
-      if(this.count<3||now-this.firstAt<180)return null;
-      // Use a bounded exponential average of matrix for small-angle updates only.
-      const old=this.result,alpha=clamp((now-this.at)/450,.12,.65);this.at=now;
-      this.result=old&&Math.abs(wrap(old.angle-result.angle))<.4?{...result,matrix:result.matrix.map((v,i)=>old.matrix[i]+alpha*(v-old.matrix[i]))}:result;
-      return this.result;
+  // O(n) separable box means; bounded arrays, independent of the radius.
+  function mean(a,w,h,r){
+    const tmp=new Float32Array(a.length),out=new Float32Array(a.length);
+    for(let y=0;y<h;y++){
+      let sum=0,left=0,right=-1;
+      for(let x=0;x<w;x++){
+        const end=Math.min(w-1,x+r),start=Math.max(0,x-r);
+        while(right<end)sum+=a[y*w+(++right)];while(left<start)sum-=a[y*w+(left++)];
+        tmp[y*w+x]=sum/(right-left+1);
+      }
     }
+    for(let x=0;x<w;x++){
+      let sum=0,top=0,bottom=-1;
+      for(let y=0;y<h;y++){
+        const end=Math.min(h-1,y+r),start=Math.max(0,y-r);
+        while(bottom<end)sum+=tmp[(++bottom)*w+x];while(top<start)sum-=tmp[(top++)*w+x];
+        out[y*w+x]=sum/(bottom-top+1);
+      }
+    }return out;
   }
-  const api={IDENTITY,apply,compose,inverse,normalized,mirror,describe,maskFit,jointFit,boundedWarpAnchors,Lock};
-  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PoseRegistration=api;
-})(typeof self!=='undefined'?self:globalThis);
+  function refine(source,mask){
+    const w=source.width,h=source.height,n=w*h,s=source.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+    const m=mask.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h),I=new Float32Array(n),p=new Float32Array(n),ip=new Float32Array(n),ii=new Float32Array(n);
+    for(let i=0;i<n;i++){I[i]=(.2126*s[i*4]+.7152*s[i*4+1]+.0722*s[i*4+2])/255;p[i]=m.data[i*4+3]/255;ip[i]=I[i]*p[i];ii[i]=I[i]*I[i];}
+    const r=Math.max(2,Math.round(Math.max(w,h)/260)),mi=mean(I,w,h,r),mp=mean(p,w,h,r),mip=mean(ip,w,h,r),mii=mean(ii,w,h,r);
+    for(let i=0;i<n;i++){ip[i]=(mip[i]-mi[i]*mp[i])/(Math.max(0,mii[i]-mi[i]*mi[i])+.002);ii[i]=mp[i]-ip[i]*mi[i];}
+    const ma=mean(ip,w,h,r),mb=mean(ii,w,h,r);
+    for(let i=0;i<n;i++){let q=clamp(ma[i]*I[i]+mb[i]);if(p[i]<.005)q=0;if(p[i]>.995)q=1;m.data[i*4+3]=Math.round(q*255);}
+    mask.getContext('2d').putImageData(m,0,0);return mask;
+  }
+  function guides(source,base,{threshold=.45,softness=.08,internal=false,lineWidth=3}={}){
+    const w=source.width,h=source.height,mask=canvas(w,h),mc=mask.getContext('2d',{willReadFrequently:true});mc.drawImage(base,0,0,w,h);
+    const m=mc.getImageData(0,0,w,h),a=new Float32Array(w*h),low=threshold-softness,high=threshold+softness;
+    let count=0;
+    for(let i=0;i<a.length;i++){const raw=m.data[i*4+3]/255,t=clamp((raw-low)/Math.max(.01,high-low));a[i]=t*t*(3-2*t);m.data[i*4]=m.data[i*4+1]=m.data[i*4+2]=255;m.data[i*4+3]=Math.round(a[i]*255);if(a[i]>.5)count++;}
+    mc.putImageData(m,0,0);
+    const outline=canvas(w,h),oc=outline.getContext('2d');oc.lineWidth=lineWidth;oc.strokeStyle='#e9c0ff';oc.lineJoin=oc.lineCap='round';oc.beginPath();
+    // Marching squares at 0.5: sub-pixel contours retain arm/torso holes.
+    const table={1:[[3,0]],2:[[0,1]],3:[[3,1]],4:[[1,2]],5:[[3,0],[1,2]],6:[[0,2]],7:[[3,2]],8:[[2,3]],9:[[2,0]],10:[[0,1],[2,3]],11:[[2,1]],12:[[1,3]],13:[[1,0]],14:[[0,3]]};
+    const lerp=(v0,v1)=>clamp((.5-v0)/(v1-v0||1));
+    for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){
+      const i=y*w+x,v=[a[i],a[i+1],a[i+w+1],a[i+w]],c=(v[0]>.5?1:0)|(v[1]>.5?2:0)|(v[2]>.5?4:0)|(v[3]>.5?8:0);
+      if(!table[c])continue;
+      const pts=[[x+lerp(v[0],v[1]),y],[x+1,y+lerp(v[1],v[2])],[x+lerp(v[3],v[2]),y+1],[x,y+lerp(v[0],v[3])]];
+      for(const [u,vv] of table[c]){oc.moveTo(...pts[u]);oc.lineTo(...pts[vv]);}
+    }oc.stroke();
+    if(internal){
+      const rgb=source.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data,gray=new Float32Array(a.length),im=oc.createImageData(w,h);
+      for(let i=0;i<a.length;i++)gray[i]=.2126*rgb[i*4]+.7152*rgb[i*4+1]+.0722*rgb[i*4+2];
+      for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){const i=y*w+x;if(a[i]<.95||a[i-2]<.95||a[i+2]<.95||a[i-2*w]<.95||a[i+2*w]<.95)continue;
+        const gx=-gray[i-w-1]+gray[i-w+1]-2*gray[i-1]+2*gray[i+1]-gray[i+w-1]+gray[i+w+1],gy=-gray[i-w-1]-2*gray[i-w]-gray[i-w+1]+gray[i+w-1]+2*gray[i+w]+gray[i+w+1];
+        const alpha=clamp((Math.hypot(gx,gy)-110)/240)*.45;im.data[i*4]=233;im.data[i*4+1]=192;im.data[i*4+2]=255;im.data[i*4+3]=Math.round(alpha*255);
+      }const hints=canvas(w,h);hints.getContext('2d').putImageData(im,0,0);oc.drawImage(hints,0,0);
+    }
+    const cutout=canvas(w,h),cx=cutout.getContext('2d');cx.drawImage(source,0,0);cx.globalCompositeOperation='destination-in';cx.drawImage(mask,0,0);
+    return {mask,outline,cutout,coverage:count/(w*h)};
+  }
+  function keepComponent(mask,x,y){
+    const w=mask.width,h=mask.height,ctx=mask.getContext('2d',{willReadFrequently:true}),im=ctx.getImageData(0,0,w,h),start=Math.floor(y)*w+Math.floor(x);
+    if(start<0||start>=w*h||im.data[start*4+3]<100)return false;
+    const seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=1;queue[0]=start;seen[start]=1;
+    while(head<tail){const i=queue[head++],xx=i%w;for(const j of [xx?i-1:-1,xx<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<w*h&&!seen[j]&&im.data[j*4+3]>=100){seen[j]=1;queue[tail++]=j;}}
+    for(let i=0;i<w*h;i++)if(!seen[i])im.data[i*4+3]=0;ctx.putImageData(im,0,0);return true;
+  }
+  function serialize(c){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('Cannot encode the guide.')),'image/png'));}
+  window.PoseMasks={infer,cancel,guides,refine,keepComponent,serialize,canvas,maskStats,scoreMaskRaster,pruneNoise,precondition};
+})();
+

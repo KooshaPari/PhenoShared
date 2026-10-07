@@ -1,16 +1,28 @@
 #!/usr/bin/env python3
 """Release-note/metadata build over the existing public app. No old-source replay."""
 from pathlib import Path
-import ast,hashlib,importlib.util,json,re,shutil
+import ast,hashlib,importlib.util,json,re,shutil,subprocess
 ROOT=Path(__file__).resolve().parent
 VERSION=(ROOT/'VERSION').read_text().strip()
 if not re.fullmatch(r'(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?',VERSION):
  raise ValueError('VERSION must be MAJOR.MINOR.PATCH, optionally with valid prerelease/build labels')
 current=json.loads((ROOT/'releases/current.json').read_text())
 if current['version']!=VERSION:raise ValueError('Review current.json and VERSION together')
+pub=ROOT/'public'
+# Run before any generated notes, bundle directory or checksums are changed.
+# A previous source blob contained a literal truncation marker and invalid JS
+# while its old immutable bundle continued to load. Never copy that source into
+# a new release URL.
+node=shutil.which('node')
+if not node:raise RuntimeError('Node.js is required to validate web source before packaging')
+for source in sorted(pub.glob('*.js')):
+ contents=source.read_text()
+ if re.search(r'…\s*\d+\s+tokens\s+truncated\s*…',contents):
+  raise ValueError(f'Truncated source marker in {source.relative_to(ROOT)}')
+ check=subprocess.run([node,'--check',str(source)],capture_output=True,text=True)
+ if check.returncode:raise ValueError(f'Invalid JavaScript in {source.relative_to(ROOT)}: {check.stderr.strip()}')
 spec=importlib.util.spec_from_file_location('notes',ROOT/'tools/render_release_notes.py')
 notes=importlib.util.module_from_spec(spec);spec.loader.exec_module(notes);notes.render()
-pub=ROOT/'public'
 def replace_one(text,pattern,replacement):
  result,count=re.subn(pattern,replacement,text)
  if count!=1:raise ValueError(f'Expected exactly one stamp site: {pattern!r}; found {count}')

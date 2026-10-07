@@ -1,0 +1,20 @@
+{
+  "version": "0.7.1-rc.17",
+  "source_baseline": "7c5c00be6b1183d0ed020b4319c1db3ad54b434d",
+  "scope": "Preserve detailed normal/enhanced mask candidate diagnostics; selection threshold and masking pixels are unchanged",
+  "saved_fields": [
+    "normal and enhanced status, score, raw uncapped score and mask geometry/support metrics",
+    "bottom edge and bottom band occupancy, border runs, islands and isolated ratio",
+    "retry reasons, bounded error text, winning pass, selection reason and final mask metrics"
+  ],
+  "private_export": "Ready preparation is copied into the existing private deck export; a dynamic test runs the actual exportPreparation handler. Failed preparation with no usable guide remains outside the existing export contract.",
+  "selection_counterexample": "The current border risk caps both scores at 0.58; a normal raw score of 0.99 and enhanced raw score of 0.87 can tie after capping. The existing rule keeps normal. This release records both values rather than claiming that a lower edge measurement proves a better cutout.",
+  "verification": {
+    "core_named_cases": 33,
+    "core_count_reconciliation": "RC14 had 31; RC15 added fragmented broad bottom contact and wide one-row edge negative control; neither case was removed.",
+    "scheduler_named_cases": 17,
+    "new_export_handler_cases": 1,
+    "new_build_integrity_cases": 1
+  },
+  "availability": "Source candidate only; Vercel free daily deployment quota exhausted; no RC17 live model or phone QA claim"
+}

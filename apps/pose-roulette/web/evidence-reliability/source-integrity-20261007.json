@@ -1,0 +1,16 @@
+{
+  "observed_at": "2026-10-07",
+  "repository": "KooshaPari/PhenoApps",
+  "commit": "7c5c00be6b1183d0ed020b4319c1db3ad54b434d",
+  "repository_path": "apps/pose-roulette/web/public/masks.js",
+  "remote_git_blob_sha": "f9d2b643b120e919372a504f1e91037d2e120ed1",
+  "observation": "The blob fetched by SHA and base64-decoded contains a literal truncation marker on line 97 and unrelated registration source afterward. Node --check fails with SyntaxError: Invalid or unexpected token at that line.",
+  "marker": "…4489 tokens truncated…",
+  "canonical_restoration": {
+    "source": "The RC16 immutable versioned script in the same web commit, apps/pose-roulette/web/public/releases/0.7.1-rc.16/masks.js",
+    "git_blob_sha": "e66f3a09f8aeef4f25fa35c484756b07bcbd894b",
+    "qualification": "Local canonical RC16 masks.js matched this immutable asset by git blob SHA and passed Node syntax and core numerical tests. RC17 adds only the rawScore diagnostic field to this restored source."
+  },
+  "risk_and_boundary": "The RC16 HTML references the immutable versioned script, not the corrupted unversioned source. This source finding does not establish that every RC16 browser session was unaffected. Build preflight must pass before creating a new immutable release.",
+  "preflight_regression": "tests-reliability/build-integrity.test.cjs injects a truncation marker into a temporary source copy and verifies packaging fails before generated files change"
+}

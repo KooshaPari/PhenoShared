@@ -8,6 +8,20 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.17 — 2026-10-07
+
+Web release candidate; not deployed (Vercel free daily quota exhausted).
+
+- Selection metadata stores normal/enhanced scores, uncapped scores, support, islands, bottom-edge and bottom-band occupancy, border runs, errors, winner, and final mask checks. It remains in ready preparation and its private deck export; no new public image data or selection rule is introduced. A real RC16 source blob at web HEAD 7c5c00be6b1183d0ed020b4319c1db3ad54b434d contained a literal truncation marker and failed JavaScript syntax, while the immutable RC16 masks asset matched canonical local source. Build preflight now rejects invalid canonical JavaScript before generating release assets. Core numerical suite has 33 cases: RC14 had 31 and RC15 added fragmented-bottom-contact and one-row-negative controls.
+
+### Evidence / provenance
+
+- `tests-reliability/scheduler.test.cjs`
+- `tests-reliability/export-selection.test.cjs`
+- `tests-reliability/build-integrity.test.cjs`
+- `evidence-reliability/candidate-selection-release-20261007.json`
+- `evidence-reliability/source-integrity-20261007.json`
+
 ## v0.7.1-rc.16 — 2026-10-07
 
 Web release candidate; deployed to existing Vercel site.

@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.16 · early-access web app**
+**Current release: v0.7.1-rc.17 · early-access web app**
 
-Retry incomplete work without restarting ready guides. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+See why a mask pass was selected. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,26 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.17] — 2026-10-07 — See why a mask pass was selected
+
+**Availability:** Web release candidate; not deployed (Vercel free daily quota exhausted).
+
+Private deck exports retain the normal and enhanced mask checks, any retry error, and the reason one pass was kept.
+
+### Added
+
+- The selected guide records the normal and enhanced pass results, edge measurements, retry errors and selection reason for later diagnosis.
+
+### Fixed
+
+- Release packaging rejects damaged JavaScript source before writing output files. A corrupted unversioned mask source is restored from the verified RC16 immutable script.
+
+### Still open / qualification
+
+- The rule for choosing a mask is unchanged. Equal capped scores can retain the normal pass even when uncapped scores differ.
+- RC17 has not run actual model inference or phone acceptance. Vercel free daily deployment quota is exhausted, so this candidate is not live.
+- Deck exports contain private photos and mask data; share them intentionally.
 
 ## [v0.7.1-rc.16] — 2026-10-07 — Retry incomplete work without restarting ready guides
 

@@ -1,7 +1,7 @@
 {
   "level": "L2",
   "environment": "Node VM, mocked canvas/model/storage",
-  "passed": 14,
+  "passed": 17,
   "tests": [
     "mask without landmarks remains usable; lifecycle terminates; ETA stays uncalibrated",
     "hanging providers terminate through fast and quality budgets",
@@ -16,6 +16,9 @@
     "failed corrected-mask cache preserves edit and explicitly warns it is session-only",
     "bulk retry targets failed guides and preserves completed warnings and corrected masks",
     "failed detail retries separately without making fast-ready guide unavailable",
-    "older cached detail failure can retry without a stored retry flag"
+    "older cached detail failure can retry without a stored retry flag",
+    "winning enhanced candidate retains both scores, uncapped score and selection reason in serializable preparation",
+    "capped-score tie keeps normal and records both uncapped scores and edge runs",
+    "enhanced retry failure is recorded while normal detail remains ready"
   ]
 }

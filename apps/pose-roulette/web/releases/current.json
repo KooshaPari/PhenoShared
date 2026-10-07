@@ -1,13 +1,13 @@
 {
   "product": "Pose Roulette",
-  "version": "0.7.1-rc.16",
+  "version": "0.7.1-rc.17",
   "legacy_baseline": "v0.7.0",
   "release_date": "2026-10-07",
   "channel": "release-candidate",
-  "web_package_build": 19,
-  "release_kind": "Retry only incomplete guide work",
+  "web_package_build": 20,
+  "release_kind": "Mask candidate diagnostics and canonical source repair",
   "platforms": {
-    "web": "release candidate; deployed to existing Vercel site",
+    "web": "release candidate; not deployed (Vercel free daily quota exhausted)",
     "android": "0.5.8+10 arm64 development APK compiled; physical phone acceptance pending",
     "ios": "unsigned compile succeeded; signing paused by owner"
   },
@@ -24,7 +24,7 @@
   "native_source_observed": "15c26635745bcd4cc0607c7ff5ec5c4d4253164a",
   "qualification": {
     "physical_devices": "not newly tested",
-    "models": "RC15 actual inference still attached pavement to a hard-photo mask despite enhanced retry; RC16 retry scheduling has L2 mocked-provider coverage, actual model and target-phone acceptance pending",
+    "models": "RC15 actual enhanced inference retained attached pavement; RC17 candidate diagnostics have mocked-provider coverage only and need live model reprocessing",
     "native_binaries": "Android arm64 development-signed debug APK compiled; no phone installation; unsigned iOS app is not installable"
   }
 }
