@@ -1,0 +1,281 @@
+{
+  "distribution": "SH-KIT-2026.10.05.2",
+  "created_at": "2026-10-06T04:56:55.651854+00:00",
+  "inherited_spec": "SH-SPEC-1.3.0",
+  "inherited_drop": "DROP-1.3.0",
+  "behavior": "BC-1.0.0",
+  "addendum": "AH-1.0.0",
+  "harness": "AG-1.0.0",
+  "candidate_service_contract": "FA-0.1.0-candidate",
+  "additive_lock_sha256": "5dd9519c794511731fc84bd03447771b639f153e72a18c7f35a7f7eecd52188d",
+  "inherited_lock_sha256": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5",
+  "requirements": 228,
+  "verification_plans": 61,
+  "original_prd_requirements": 39,
+  "catalog_entries": 687,
+  "catalog_readiness": {
+    "executable": 197,
+    "delegated_to_self_test": 4,
+    "plan_only": 61,
+    "driver_required": 55,
+    "verifier_executable": 56,
+    "sensitivity_executable": 4,
+    "reference_executable": 310
+  },
+  "requirements_with_partial_preview_case_links": 50,
+  "requirements_with_ready_service_case_links": 53,
+  "ready_service_scenarios": 55,
+  "v1_service_scenarios": 54,
+  "v2_migration_scenarios": 1,
+  "service_assertions": 110,
+  "live_backend_driver": null,
+  "independent_review": false,
+  "release_status": "BLOCKED",
+  "runs": {
+    "fast": {
+      "path": "evidence/agent-handoff/fast/result.json",
+      "sha256": "4a55e39f538a86311ede7d7b3160f73fc7b59de10fbc4c15120c49810c18f760",
+      "result": "PASS_LOCAL_FEEDBACK",
+      "run_id": "20261006T045348Z-24118e96",
+      "started_at": "2026-10-06T04:53:48.892888+00:00",
+      "ended_at": "2026-10-06T04:53:56.177879+00:00",
+      "seconds": 7.284991
+    },
+    "target": {
+      "path": "evidence/agent-handoff/target/result.json",
+      "sha256": "67dff46570ee398d44c124231c0e6a39009cf6adc695c2c7536973e4fd3fbfd1",
+      "result": "PASS_LOCAL_FEEDBACK",
+      "run_id": "20261006T045356Z-7b71a9fd",
+      "started_at": "2026-10-06T04:53:56.895415+00:00",
+      "ended_at": "2026-10-06T04:54:02.473636+00:00",
+      "seconds": 5.578221
+    },
+    "full": {
+      "path": "evidence/agent-handoff/full/result.json",
+      "sha256": "2a399c16ba42d5276cedcbeb1dc10d59ae2c78fc1d09739b13ec4fccd8b5b640",
+      "result": "PASS_LOCAL_FEEDBACK",
+      "run_id": "20261006T045404Z-007734fa",
+      "started_at": "2026-10-06T04:54:04.181890+00:00",
+      "ended_at": "2026-10-06T04:54:27.577029+00:00",
+      "seconds": 23.395139
+    },
+    "origin": {
+      "path": "evidence/agent-handoff/origin/result.json",
+      "sha256": "bf5937f0e7adb59d084127a2f06dbd53f9d682361dcd90ba146ba960b0f4fbec",
+      "result": "BLOCKED",
+      "run_id": "20261006T045428Z-bc4e0add",
+      "started_at": "2026-10-06T04:54:28.384636+00:00",
+      "ended_at": "2026-10-06T04:54:54.164722+00:00",
+      "seconds": 25.780086
+    },
+    "mutation": {
+      "path": "evidence/agent-handoff/mutation/result.json",
+      "sha256": "3b4a00344a9160c4790051b26e56b91c67d08fafbcbe95e0022b431efc36a40d",
+      "result": "PASS_SENSITIVITY",
+      "run_id": "mutation-20261006T045454Z-ade04a8c",
+      "started_at": null,
+      "ended_at": null
+    },
+    "alpha54": {
+      "path": "evidence/agent-handoff/alpha54/result.json",
+      "sha256": "f402a978138ed405f5091556bb872f061218c4b04350be98b735e88bb96c5bf3",
+      "result": "BLOCKED",
+      "run_id": "alpha-20261006T045502Z-83ee4d16",
+      "started_at": "2026-10-06T04:55:02.485488+00:00",
+      "ended_at": "2026-10-06T04:55:02.485783+00:00",
+      "seconds": 0.000295
+    },
+    "alpha55": {
+      "path": "evidence/agent-handoff/alpha55/result.json",
+      "sha256": "0642c5b71a080832bb72888a5ddcfa785f3bf0103a3fca92cc33349a997ac186",
+      "result": "BLOCKED",
+      "run_id": "alpha-20261006T045503Z-831d8d8d",
+      "started_at": "2026-10-06T04:55:03.123494+00:00",
+      "ended_at": "2026-10-06T04:55:03.124114+00:00",
+      "seconds": 0.00062
+    }
+  },
+  "full_suite_results": [
+    {
+      "id": "compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.919,
+      "scope": "new temporary build, not the shipped Drop"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 3.708,
+      "id": "handoff-self",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "tests_handoff/run.py"
+      ],
+      "working_directory": ".",
+      "case_count": 56,
+      "passed": 56,
+      "deferred": 0,
+      "receipt_sha256": "86e37ca9ecc33f3ac057538d7972aab0fdb3414c52382a10f4fd116b4352c720"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.114,
+      "id": "domain",
+      "command": [
+        "node",
+        "tests/domain.test.cjs"
+      ],
+      "working_directory": "prototype",
+      "case_count": 72,
+      "passed": 72,
+      "deferred": 0,
+      "receipt_sha256": "61371d51e0e1a536c88584d9eebc41631653125159b52edd250b8240f30357b1"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.618,
+      "id": "parity",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "tests/parity.py"
+      ],
+      "working_directory": "prototype",
+      "case_count": 28,
+      "passed": 28,
+      "deferred": 0,
+      "receipt_sha256": "00cd556d4608c60ff39aeadadab1660608bdb7db89238ee9be68bbd0afe9f7f1"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.214,
+      "id": "replay",
+      "command": [
+        "node",
+        "tests/replay.test.cjs"
+      ],
+      "working_directory": "prototype",
+      "case_count": 4,
+      "passed": 4,
+      "deferred": 0,
+      "receipt_sha256": "9e7049f8c3757abe70da2901ad1dfe25872d5ed23955d7d3e0a5696c129739a7"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.114,
+      "id": "acceptance",
+      "command": [
+        "node",
+        "grader/acceptance.cjs"
+      ],
+      "working_directory": ".",
+      "case_count": 35,
+      "passed": 31,
+      "deferred": 4,
+      "receipt_sha256": "4f9788dd9e87de4b8af7031c32e3c1b6c6a6dccf36b09d3a907577182ed5d1e8"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.618,
+      "id": "grader-self",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "grader/self_test.py"
+      ],
+      "working_directory": ".",
+      "case_count": 19,
+      "passed": 19,
+      "deferred": 0,
+      "receipt_sha256": "4aaae96233b53a18c835146cf4adc98b2ea429c1e812369d7e62998d5d48ab07"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.619,
+      "id": "package",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "grader/package_boundaries.py"
+      ],
+      "working_directory": ".",
+      "case_count": 12,
+      "passed": 12,
+      "deferred": 0,
+      "receipt_sha256": "0b9648abef218ff2ba94d66ec8cf07015fd1cadca108b9cea39c6cb0758e8a2b"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.719,
+      "id": "http",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "grader/http_defaults.py"
+      ],
+      "working_directory": ".",
+      "case_count": 8,
+      "passed": 8,
+      "deferred": 0,
+      "receipt_sha256": "d491686c1b27ec61f08d25f1292347fea241de7dda0ef5ee12f084f617f3a8a2"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 10.275,
+      "id": "browser-dom",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "tests/browser.py"
+      ],
+      "working_directory": "prototype",
+      "case_count": 23,
+      "passed": 23,
+      "deferred": 0,
+      "receipt_sha256": "8cfadaa6f8b99ffeddad33e7d15833c3433a9b5e084942c8c45f742fa8bfb3b0"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 4.629,
+      "id": "specification",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=/mnt/data/sh_next/.agent-runs/20261006T045404Z-007734fa/specification.junit.xml"
+      ],
+      "working_directory": "specification",
+      "case_count": 310
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.77,
+      "id": "type-interfaces",
+      "command": [
+        "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--lib",
+        "ES2022,DOM",
+        "contracts/adapter.interface.ts",
+        "contracts/v1/adapter.interface.ts"
+      ],
+      "working_directory": "specification"
+    }
+  ],
+  "parent_files_changed": [
+    "START_HERE.html",
+    "START_HERE.md"
+  ],
+  "parent_normative_files_and_drop": "UNCHANGED",
+  "claims": "Local execution/trace integrity and selected mutation sensitivity only. No exhaustive correctness, full requirement satisfaction, actual-origin Safari, hosted deployment, real DB, live source, email or production qualification."
+}

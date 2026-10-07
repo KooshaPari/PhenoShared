@@ -1,0 +1,91 @@
+{
+  "layer": "Chromium DOM acceptance with mocked browser storage and external image requests stubbed; no live retailer HTTP or Vercel deployment implied",
+  "runAt": "2026-10-05T21:11:07.449655+00:00",
+  "sourceHash": "6b4cf0ccdce6f7b60af88c91f695c695a53097ff1abe945543b356838e6e3b3b",
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "results": [
+    {
+      "id": "B01",
+      "name": "Consumer shell exposes shopping navigation only",
+      "passed": true
+    },
+    {
+      "id": "B02",
+      "name": "Consumer seeds contain three real product/offer contexts and no fictional catalog cards",
+      "passed": true
+    },
+    {
+      "id": "B03",
+      "name": "Home plus five shopper utility surfaces render",
+      "passed": true
+    },
+    {
+      "id": "B03A",
+      "name": "Home behaves as a shopping destination without project controls",
+      "passed": true
+    },
+    {
+      "id": "B04",
+      "name": "Unsupported live resolution preserves real URL intent without invented price",
+      "passed": true
+    },
+    {
+      "id": "B05",
+      "name": "Product detail shows shopping provenance rather than engineering traceability",
+      "passed": true
+    },
+    {
+      "id": "B06",
+      "name": "Stores surface contains seven founding retailers plus two seed sources and three official promotion seeds",
+      "passed": true
+    },
+    {
+      "id": "B07",
+      "name": "Wallet uses founder records but never exposes the private coupon code",
+      "passed": true
+    },
+    {
+      "id": "B08",
+      "name": "Official promotion seeds create one deduplicated update each",
+      "passed": true
+    },
+    {
+      "id": "B09",
+      "name": "Settings explicitly keeps project controls outside consumer UX",
+      "passed": true
+    },
+    {
+      "id": "P01",
+      "name": "Project page owns the 39-requirement intent-to-code trace",
+      "passed": true
+    },
+    {
+      "id": "P02",
+      "name": "Project trace can filter requirement/evidence state without leaking into shopper UI",
+      "passed": true
+    },
+    {
+      "id": "B-LAYOUT-1440",
+      "name": "Consumer views fit 1440px",
+      "passed": true
+    },
+    {
+      "id": "B-LAYOUT-390",
+      "name": "Consumer views fit 390px",
+      "passed": true
+    },
+    {
+      "id": "P-LAYOUT",
+      "name": "Project control page renders independently",
+      "passed": true
+    },
+    {
+      "id": "B-ERRORS",
+      "name": "No unhandled browser page errors",
+      "passed": true,
+      "errors": []
+    }
+  ]
+}

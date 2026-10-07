@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Shopping Home Capture \u2014 Qualification",
+  "version": "0.1.0",
+  "description": "Review a chosen product link and send it to your own Shopping Home. No background browsing collection.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Save to Shopping Home"
+  },
+  "icons": {
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}

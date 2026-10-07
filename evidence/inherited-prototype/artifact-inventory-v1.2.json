@@ -1,0 +1,76 @@
+{
+  "buildId": "basket-source-6b4cf0ccdce6",
+  "sourceHash": "6b4cf0ccdce6f7b60af88c91f695c695a53097ff1abe945543b356838e6e3b3b",
+  "files": [
+    {
+      "path": "Basket_Prototype.html",
+      "bytes": 169263,
+      "sha256": "6e38718a4ff82647d3860d2f2a1becdcd318cb1e69ab396af95c91627974b8c8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8492,
+      "sha256": "9901454919cc0722243b5ddae97ef0b9ba38624a62ff50f7c88afd28fcab8236"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 787,
+      "sha256": "f10e5c583632a149212887e0512dd021cf275467a19634a0b4a310800964ed97"
+    },
+    {
+      "path": "dist/basket.js",
+      "bytes": 141772,
+      "sha256": "e776fb2cf8becc9755f36b23fdc7b336d996075d76123da6597098e88567849f"
+    },
+    {
+      "path": "dist/project.html",
+      "bytes": 503,
+      "sha256": "391a39dce22c106ea91899dba549fa0631dd513a11f8b9eaf4d67657a0b88260"
+    },
+    {
+      "path": "dist/project.js",
+      "bytes": 141776,
+      "sha256": "06d7cf8c442db4784be47118dea27ad71d020a59ab78469139fdebc4521eded0"
+    },
+    {
+      "path": "dist/styles.css",
+      "bytes": 26752,
+      "sha256": "d715b94be220f2c546198348dd14cc262fa7f4a8a7e6460ab6bf16c6ea593265"
+    },
+    {
+      "path": "dist/vercel.json",
+      "bytes": 812,
+      "sha256": "dc3856a44e20ee04faacbce2c88c76bc7a062ecaa9a2efdb2c6a08da66f71975"
+    },
+    {
+      "path": "dist/build.json",
+      "bytes": 745,
+      "sha256": "da2b9953398dc281c8794382c0527cd746ca2f55062b71b4c4c9d2a1582a6681"
+    },
+    {
+      "path": "dist/api/_lib.cjs",
+      "bytes": 7608,
+      "sha256": "9eccb6ab1e21bd80ba42f21ecc50ca0f95f4c160299829d5270d2f88197eabcb"
+    },
+    {
+      "path": "dist/api/source.js",
+      "bytes": 1157,
+      "sha256": "8309135a359b93305e63987fb63ccd1f95be4ded30222aaa356dd0d3d708c24c"
+    },
+    {
+      "path": "dist/api/resolve.js",
+      "bytes": 1385,
+      "sha256": "d0423ceb22069528684c99bd8b47774b19cf4b569286360d3ea898c193f01cd2"
+    },
+    {
+      "path": "evidence/verification-summary.json",
+      "bytes": 1432,
+      "sha256": "277729791143acbe53d4e24e7586ec46589e23de8a6dd41c0ebebf2b9c5509da"
+    },
+    {
+      "path": "evidence/final-smoke.json",
+      "bytes": 2100,
+      "sha256": "a665ca06e203af85265c590cf49b35769ab303f83a2e32f816951a6a2909df04"
+    }
+  ]
+}

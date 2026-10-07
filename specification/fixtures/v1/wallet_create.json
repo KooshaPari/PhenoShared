@@ -1,0 +1,33 @@
+{
+  "retailer_id": "retailer_fixture_br",
+  "kind": "percentage_coupon",
+  "primary_value": "percent",
+  "amount": null,
+  "percent_bps": 2500,
+  "code": "SYNTHETIC-NOT-REDEEMABLE",
+  "expiry": {
+    "precision": "date",
+    "instant": null,
+    "date": "2026-10-31",
+    "timezone": "America/Los_Angeles",
+    "timezone_assumed": true
+  },
+  "terms": {
+    "original_text": "Synthetic test terms only. Eligibility not verified.",
+    "minimum_spend": null,
+    "exclusions": [],
+    "stackability": "unknown",
+    "channel": "unknown",
+    "redemption_notes": ""
+  },
+  "status": "active",
+  "source": "user_entered",
+  "value_origin": "existing_promotional_value",
+  "reminder_days": [
+    14,
+    7,
+    3,
+    1
+  ],
+  "muted": false
+}

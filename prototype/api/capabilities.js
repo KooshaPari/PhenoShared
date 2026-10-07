@@ -1,0 +1,2 @@
+const {json}=require('./_lib.cjs');
+module.exports=(req,res)=>json(res,200,{release:'DROP-1.3.0',profile:'owner-preview',liveSourceCalls:process.env.BASKET_SOURCE_FETCH_ENABLED==='true',liveSourceQualification:false,backgroundMonitoring:false,emailDelivery:false,accounts:false,privateWalletSecretStorage:false,globalSearch:false,checkout:false,projectUI:false,sourceMode:'dated snapshots plus separately enabled, unqualified read-only source calls'});

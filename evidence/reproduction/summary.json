@@ -1,0 +1,219 @@
+{
+  "result": "BLOCKED",
+  "profile": "offline",
+  "runAt": "2026-10-05T22:41:56.845911+00:00",
+  "commands": [
+    {
+      "id": "compile",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "node",
+        "scripts/build.mjs"
+      ],
+      "cwd": "prototype"
+    },
+    {
+      "id": "domain",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "node",
+        "tests/domain.test.cjs"
+      ],
+      "cwd": "prototype"
+    },
+    {
+      "id": "parity",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/parity.py"
+      ],
+      "cwd": "prototype"
+    },
+    {
+      "id": "replay",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "node",
+        "tests/replay.test.cjs"
+      ],
+      "cwd": "prototype"
+    },
+    {
+      "id": "acceptance",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "node",
+        "grader/acceptance.cjs"
+      ],
+      "cwd": "."
+    },
+    {
+      "id": "grader-self",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "grader/self_test.py"
+      ],
+      "cwd": "."
+    },
+    {
+      "id": "package-boundaries",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "grader/package_boundaries.py"
+      ],
+      "cwd": "."
+    },
+    {
+      "id": "http-defaults",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "grader/http_defaults.py"
+      ],
+      "cwd": "."
+    },
+    {
+      "id": "browser-dom",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/browser.py"
+      ],
+      "cwd": "prototype"
+    },
+    {
+      "id": "specification",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "cwd": "specification"
+    },
+    {
+      "id": "type-interfaces",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--lib",
+        "ES2022,DOM",
+        "contracts/adapter.interface.ts",
+        "contracts/v1/adapter.interface.ts"
+      ],
+      "cwd": "specification"
+    },
+    {
+      "id": "browser-origin",
+      "status": "BLOCKED",
+      "exit": 2,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/browser_origin.py"
+      ],
+      "cwd": "prototype"
+    }
+  ],
+  "grade": {
+    "profile": "offline",
+    "result": "BLOCKED",
+    "sourceHash": "33e0331040314fb315e050944d84c7ac975604f8a971c575e4dbdeba4cf534e8",
+    "runAt": "2026-10-05T22:41:56.845229+00:00",
+    "artifactManifestHash": "fe2c992833eda51d2a361e45786c088871bdc51499df2ce8d460eabe4b84796f",
+    "scope": "Reference PASS is contract/DOM test-double conformance only. Offline PASS additionally requires real-origin browser evidence. Neither authorizes live operation. All live, device, legal and operating claims require separate evidence. Finite tests do not establish exhaustive correctness.",
+    "gates": [
+      {
+        "id": "oracle-local-integrity",
+        "status": "PASS",
+        "detail": "Matches candidate lock; not a signature or independent approval."
+      },
+      {
+        "id": "source-revision",
+        "status": "PASS",
+        "detail": "Computed from source, not merely read from the claimed build ID."
+      },
+      {
+        "id": "domain",
+        "status": "PASS",
+        "detail": "prototype/evidence/unit-tests.json"
+      },
+      {
+        "id": "parity",
+        "status": "PASS",
+        "detail": "prototype/evidence/parity-tests.json"
+      },
+      {
+        "id": "replay",
+        "status": "PASS",
+        "detail": "prototype/evidence/replay-tests.json"
+      },
+      {
+        "id": "acceptance",
+        "status": "PASS",
+        "detail": "evidence/acceptance.json"
+      },
+      {
+        "id": "browser-dom",
+        "status": "PASS",
+        "detail": "evidence/browser-dom.json"
+      },
+      {
+        "id": "http-defaults",
+        "status": "PASS",
+        "detail": "evidence/http-defaults.json"
+      },
+      {
+        "id": "browser-origin",
+        "status": "NOT_RUN",
+        "detail": "evidence/browser-origin.json"
+      },
+      {
+        "id": "grader-self-tests",
+        "status": "PASS",
+        "detail": "Negative controls bound to grader revision; no live-service authority."
+      },
+      {
+        "id": "package-boundaries",
+        "status": "PASS",
+        "detail": "No project scripts, secrets or stale private profile in public Drop."
+      },
+      {
+        "id": "artifact-evidence-binding",
+        "status": "PASS",
+        "detail": "Exact deployed bytes must match the package boundary receipt, not merely the source hash."
+      },
+      {
+        "id": "acceptance-oracle-binding",
+        "status": "PASS",
+        "detail": "Acceptance run must use this frozen vector set."
+      },
+      {
+        "id": "local-evidence-authority",
+        "status": "PASS",
+        "detail": "Local reproducible receipts only; a malicious workspace can forge reports. Independent CI must rerun before release."
+      }
+    ],
+    "passed": 13,
+    "total": 14
+  },
+  "scope": "Local trusted-by-you execution only. Compiler/tests can execute code; review the workspace before running. No external vendor setup or production approval."
+}

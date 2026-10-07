@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Independent scope attestation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "key_id",
+    "record",
+    "signature_b64"
+  ],
+  "properties": {
+    "key_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "signature_b64": {
+      "type": "string",
+      "minLength": 80,
+      "maxLength": 128
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "artifact_sha256",
+        "oracle_lock_sha256",
+        "evidence_hashes",
+        "status",
+        "independent_of_implementation",
+        "reviewed_at",
+        "expires_at"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "oracle_lock_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_hashes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "status": {
+          "const": "PASS"
+        },
+        "independent_of_implementation": {
+          "const": true
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

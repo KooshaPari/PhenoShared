@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/RetailerOfferPage",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RetailerOffer"
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    }
+  },
+  "required": [
+    "items",
+    "next_cursor"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "RetailerOffer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "retailer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "terms": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "start_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "end_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "last_verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "upcoming",
+            "active",
+            "expired",
+            "uncertain"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "attribution_effect": {
+          "type": "string",
+          "enum": [
+            "none_known",
+            "link_based",
+            "voucher_attributable",
+            "unknown"
+          ]
+        },
+        "destination_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        }
+      },
+      "required": [
+        "id",
+        "retailer_id",
+        "title",
+        "terms",
+        "start_at",
+        "end_at",
+        "last_verified_at",
+        "state",
+        "source_ref",
+        "attribution_effect",
+        "destination_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

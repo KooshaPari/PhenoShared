@@ -1,0 +1,35 @@
+{
+  "status": "audit candidate changes; not independent approved production oracle",
+  "changes": [
+    {
+      "class": "presentation-interface",
+      "scope": "T-PACK-04",
+      "reason": "Allow the three declared locally generated PWA/Apple icon resources. No data or execution permission changed.",
+      "invariant_preserved": "Only named consumer files and bounded API resources allowed; project code still prohibited."
+    },
+    {
+      "class": "test-harness-defect",
+      "scope": "DOM watch edit",
+      "reason": "Look up selected record ID rather than assuming displayed sort equals storage order.",
+      "invariant_preserved": "The chosen record must actually persist the requested edit."
+    },
+    {
+      "class": "test-harness-defect",
+      "scope": "DOM delete",
+      "reason": "Exercise the required in-app confirmation instead of assuming a native confirm() dialog.",
+      "invariant_preserved": "Deletion is explicit and only occurs after confirmation."
+    },
+    {
+      "class": "static-detector-defect",
+      "scope": "PUB03",
+      "reason": "Evaluate initial state instead of searching for one source spelling of an empty Wallet.",
+      "invariant_preserved": "No personal Wallet entries in a new viewer state."
+    },
+    {
+      "class": "document-distribution-contract",
+      "scope": "knowledge mirror test",
+      "reason": "Add unique actual Drop and independent-attestation contracts that are not mirrors of the two planned API namespaces.",
+      "invariant_preserved": "No duplicate native block or repeated standalone schema mirror is shipped as another project upload."
+    }
+  ]
+}

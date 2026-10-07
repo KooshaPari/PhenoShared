@@ -1,0 +1,14 @@
+source_id,pages,source_subject,target_sections,reconciliation
+I03,1–2,Venture and first intent/value loop,"1–3,22.1",RC01
+I03,3–4,"Founding persona, goals and beta thresholds","1.1,19.3",RC20
+I03,5,V1 inclusions and exclusions,"3.2,22.8; release/v1.manifest.json",RC01
+I03,6–7,"V2 common pricing, Best Price and Genie","9–10,13,22.7",RC06
+I03,8–10,"Capture, source link and local wishlist","4.0,22.2–22.4",RC05
+I03,11,"Manual Wallet, privacy and reminders",22.5; contracts/v1,RC15
+I03,12–13,"Local identity, provenance and price checking","5.0,7,22.3",RC11
+I03,14–15,"Alerts, major sales, outcomes and operator recovery","22.4,22.6,22.7,22.8",RC26
+I03,16–18,"Architecture, API and non-functional controls","13–16,22.8",RC22
+I03,19,Analytics and experiments,"19.3,22.9",RC20
+I03,20–21,"F7, FS2, wallet-only and historical scenarios",22.1; qualification/cohorts.json,RC03
+I03,22–24,"Risks, open decisions, build stages and done criteria","20,22.9–22.10; B01–B16",RC23
+I03,25,Public references and external dependency limits,Appendix C; data/sources.json,RC21

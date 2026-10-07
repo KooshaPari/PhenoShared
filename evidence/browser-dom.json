@@ -1,0 +1,103 @@
+{
+  "layer": "Isolated Chromium DOM and responsive tests; Storage port and remote-media delivery explicitly mocked; NOT actual-origin persistence, CSP runtime, Vercel, Safari/Firefox or native-app qualification",
+  "sourceHash": "33e0331040314fb315e050944d84c7ac975604f8a971c575e4dbdeba4cf534e8",
+  "runAt": "2026-10-05T22:41:50.859832+00:00",
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "results": [
+    {
+      "id": "DOM-01-consumer-boundary",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-02-no-profile-inheritance",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-03-historical-reference-not-current",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-04-no-manufactured-alerts",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-05-wall-clock",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-06-six-views",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-07-save-fallback",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-08-watch-edit",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-09-wallet-partial-use",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-10-follow-independent",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-11-dialog-focus",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-12-legacy-not-imported",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-13-import-review",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-14-reject-unsafe-import",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-15-project-separate",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-17-persistent-sort",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-18-delete-watch",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-19-wallet-control-edit",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-20-delete-wallet",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-layout-1440",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-layout-390",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-layout-320",
+      "status": "PASS"
+    },
+    {
+      "id": "DOM-16-no-unhandled-errors",
+      "status": "PASS",
+      "errors": []
+    }
+  ]
+}

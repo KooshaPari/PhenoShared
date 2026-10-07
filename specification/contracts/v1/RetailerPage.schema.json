@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/RetailerPage",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Retailer"
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    }
+  },
+  "required": [
+    "items",
+    "next_cursor"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Retailer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "cohorts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "minItems": 0,
+          "maxItems": 10
+        },
+        "price_stock_status": {
+          "type": "string",
+          "enum": [
+            "unassessed",
+            "supported",
+            "degraded",
+            "manual_only",
+            "blocked"
+          ]
+        },
+        "sale_status": {
+          "type": "string",
+          "enum": [
+            "unassessed",
+            "supported",
+            "degraded",
+            "blocked"
+          ]
+        },
+        "following": {
+          "type": "boolean"
+        },
+        "membership_declared": {
+          "type": "boolean"
+        },
+        "card_type_declared": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "cohorts",
+        "price_stock_status",
+        "sale_status",
+        "following",
+        "membership_declared",
+        "card_type_declared"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

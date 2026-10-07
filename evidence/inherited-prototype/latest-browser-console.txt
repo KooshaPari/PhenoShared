@@ -1,0 +1,36 @@
+PASS B01 All seven application views render through navigation
+PASS B02 Wishlist starts with six illustrated fixture items and one computed drop
+PASS B03 Paste saves manual intent, target and provenance without fabricating a price
+PASS B04 Duplicate capture preserves the form and does not create a second watch
+PASS B05 Local-address capture is rejected before any network action
+PASS B06 Untrusted item titles render as text, not executable markup
+PASS B07 Variant edits preserve old receipts and require new confirmation
+PASS B08 Observation history opens a concrete evidence receipt
+PASS B09 Pausing retains history and blocks subsequent fixture acquisition
+PASS B10 UI scenario produces exactly two logical new-low events
+PASS B11 UI bounce scenario does not re-alert at the previous floor
+PASS B12 UI restock scenario produces one exact-variant event
+PASS B13 Anomaly scenario creates a quarantine without a false price alert
+PASS B14 Two failed checks show Stale and retain the accepted price
+PASS B15 Retailer stop blocks observation processing and records suppression
+PASS B16 Manual Wallet creation stores value and date without live eligibility
+PASS B17 Partial redemption creates a remainder and adjustment receipt
+PASS B18 Repeated reminder runs do not duplicate the same window
+PASS B19 Title-only Wallet editing does not resend expiry reminders
+PASS B20 Changing expiry revises the reminder schedule
+PASS B21 Only the fixed nonredeemable sample code can be revealed
+PASS B22 Sale previews deduplicate and retailer follows do not delete items
+PASS B23 Useful feedback does not establish a purchase or dollar savings
+PASS B24 Purchase outcome records a separately self-reported amount
+PASS B25 Trace inspector links source, interpretation, functions and actual passing checks
+PASS B26 Native dialog Escape dismissal restores trigger focus
+PASS B27 Wishlist filter and sort drive the rendered state
+PASS B28 Deleting local data leaves usable empty application states
+PASS B29 Unavailable Storage falls back to a usable memory session
+PASS B30 Corrupt Storage is not silently overwritten
+PASS B-LAYOUT-1440 All views fit viewport width 1440; selected screenshots recorded
+PASS B-LAYOUT-768 All views fit viewport width 768; selected screenshots recorded
+PASS B-LAYOUT-390 All views fit viewport width 390; selected screenshots recorded
+PASS B-ERRORS No unhandled browser page errors across acceptance cases
+PASS B-NETWORK No network acquisition attempted by the app in isolated-document tests
+35/35 browser checks passed

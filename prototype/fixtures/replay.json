@@ -1,0 +1,50 @@
+{
+  "profile": "synthetic-replay",
+  "commands": [
+    {
+      "id": "shirt-drop-1",
+      "command": {
+        "type": "observe",
+        "id": "w-skims-cotton-jersey-ls-soot-s",
+        "input": {
+          "price": 5500,
+          "stock": "in_stock"
+        }
+      }
+    },
+    {
+      "id": "shirt-same-2",
+      "command": {
+        "type": "observe",
+        "id": "w-skims-cotton-jersey-ls-soot-s",
+        "input": {
+          "price": 5500,
+          "stock": "in_stock"
+        }
+      }
+    },
+    {
+      "id": "shoe-restock-3",
+      "command": {
+        "type": "observe",
+        "id": "w-schutz-scarlett-black-8",
+        "input": {
+          "price": 15800,
+          "stock": "in_stock"
+        }
+      }
+    },
+    {
+      "id": "reminders-4",
+      "command": {
+        "type": "reminders"
+      }
+    },
+    {
+      "id": "digest-5",
+      "command": {
+        "type": "digest"
+      }
+    }
+  ]
+}

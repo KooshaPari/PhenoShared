@@ -1,0 +1,275 @@
+[
+    {
+        "id": "SF-01",
+        "requirement": "Universal save through Chrome, supported OS share or paste; focus-retailer final preview p95 at most5s; copy/paste remains available.",
+        "release": "V1",
+        "source": "Basket V1.2 p.9, SF-01",
+        "page": 9
+    },
+    {
+        "id": "SF-02",
+        "requirement": "Resolve ShopMy/LTK to the retailer product; retain original source separately from canonical watch URL.",
+        "release": "V1",
+        "source": "Basket V1.2 p.9, SF-02",
+        "page": 9
+    },
+    {
+        "id": "SF-03",
+        "requirement": "Resolve HTTP, wrapper, meta and JavaScript redirects in a controlled resolver with hop/time caps and explicit failure.",
+        "release": "V1",
+        "source": "Basket V1.2 p.9, SF-03",
+        "page": 9
+    },
+    {
+        "id": "SF-04",
+        "requirement": "Strip non-identity tracking parameters, preserve variant parameters and prevent silent same-retailer duplicate saves.",
+        "release": "V1",
+        "source": "Basket V1.2 p.9, SF-04",
+        "page": 9
+    },
+    {
+        "id": "SF-05",
+        "requirement": "Confirm consequential color/size; ambiguous variants remain Needs confirmation and cannot issue stock alerts.",
+        "release": "V1",
+        "source": "Basket V1.2 p.9, SF-05",
+        "page": 9
+    },
+    {
+        "id": "SF-06",
+        "requirement": "Save unsupported pages manually with title/target; label Tracking not yet verified and queue adapter review.",
+        "release": "V1",
+        "source": "Basket V1.2 p.9, SF-06",
+        "page": 9
+    },
+    {
+        "id": "SF-07",
+        "requirement": "Do not replace creator attribution during save/check; Basket attribution requires a disclosed user-initiated deal action with current benefit.",
+        "release": "V1",
+        "source": "Basket V1.2 p.9, SF-07",
+        "page": 9
+    },
+    {
+        "id": "WL-01",
+        "requirement": "One personal Wishlist shows exact variant, retailer, latest verified price/change, stock, freshness and alert rule without opening details.",
+        "release": "V1",
+        "source": "Basket V1.2 p.10, WL-01",
+        "page": 10
+    },
+    {
+        "id": "WL-02",
+        "requirement": "Persist sort by recent save, largest verified drop, target distance, retailer or stale status.",
+        "release": "V1",
+        "source": "Basket V1.2 p.10, WL-02",
+        "page": 10
+    },
+    {
+        "id": "WL-03",
+        "requirement": "Edit target, sensitivity, variant, notification mode, notes and status before next evaluation.",
+        "release": "V1",
+        "source": "Basket V1.2 p.10, WL-03",
+        "page": 10
+    },
+    {
+        "id": "WL-04",
+        "requirement": "Show a non-predictive timeline with observation price, stock, time, method and confidence on every point.",
+        "release": "V1",
+        "source": "Basket V1.2 p.10, WL-04",
+        "page": 10
+    },
+    {
+        "id": "WL-05",
+        "requirement": "Support pause, archive, delete, bought and not-interested; deletion schedules personal-data removal.",
+        "release": "V1",
+        "source": "Basket V1.2 p.10, WL-05",
+        "page": 10
+    },
+    {
+        "id": "WL-06",
+        "requirement": "Follow retailers independently of saved products, with sale and digest preferences.",
+        "release": "V1",
+        "source": "Basket V1.2 p.10, WL-06",
+        "page": 10
+    },
+    {
+        "id": "WA-01",
+        "requirement": "Manually add/edit retailer, value type, amount/percent/code, expiry and terms; support credit, coupons, gift cards, portal credit and loyalty reward.",
+        "release": "V1",
+        "source": "Basket V1.2 p.11, WA-01",
+        "page": 11
+    },
+    {
+        "id": "WA-02",
+        "requirement": "Schedule timezone-aware expiry reminders14,7,3,1days before expiry; user can change or mute.",
+        "release": "V1",
+        "source": "Basket V1.2 p.11, WA-02",
+        "page": 11
+    },
+    {
+        "id": "WA-03",
+        "requirement": "Track active, used, expired and archived wallet status; used/expired stop reminders while permitted history remains.",
+        "release": "V1",
+        "source": "Basket V1.2 p.11, WA-03",
+        "page": 11
+    },
+    {
+        "id": "WA-04",
+        "requirement": "Preserve minimum spend, exclusions, stackability, channel and redemption notes; unknown terms do not imply applicability.",
+        "release": "V1",
+        "source": "Basket V1.2 p.11, WA-04",
+        "page": 11
+    },
+    {
+        "id": "WA-05",
+        "requirement": "Mask full wallet codes by default; require explicit reveal/copy and encrypt sensitive stored values.",
+        "release": "V1",
+        "source": "Basket V1.2 p.11, WA-05",
+        "page": 11
+    },
+    {
+        "id": "PE-01",
+        "requirement": "Attempt backend checks at least daily;95% of active watches receive a scheduled attempt within26hours.",
+        "release": "V1",
+        "source": "Basket V1.2 p.13, PE-01",
+        "page": 13
+    },
+    {
+        "id": "PE-02",
+        "requirement": "Extract exact-variant price, currency, list price and stock; reject missing currency or implausible/non-numeric prices.",
+        "release": "V1",
+        "source": "Basket V1.2 p.13, PE-02",
+        "page": 13
+    },
+    {
+        "id": "PE-03",
+        "requirement": "Assign method and computed confidence to observations; only qualified High/Medium can trigger alerts.",
+        "release": "V1",
+        "source": "Basket V1.2 p.13, PE-03",
+        "page": 13
+    },
+    {
+        "id": "PE-04",
+        "requirement": "Quarantine/recheck changes over70%, currency changes or conflicting sources before accepting history.",
+        "release": "V1",
+        "source": "Basket V1.2 p.13, PE-04",
+        "page": 13
+    },
+    {
+        "id": "PE-05",
+        "requirement": "Respect source rate limits, terms and robots; enforce per-domain concurrency and kill switch.",
+        "release": "V1",
+        "source": "Basket V1.2 p.13, PE-05",
+        "page": 13
+    },
+    {
+        "id": "PE-06",
+        "requirement": "Report attempted, successful, blocked, ambiguous and stale checks by retailer and method.",
+        "release": "V1",
+        "source": "Basket V1.2 p.13, PE-06",
+        "page": 13
+    },
+    {
+        "id": "RS-01",
+        "requirement": "Ingest active/upcoming/expiring retailer promotions with IDs, terms, dates, region, code and destination.",
+        "release": "V1",
+        "source": "Basket V1.2 p.14, RS-01",
+        "page": 14
+    },
+    {
+        "id": "RS-02",
+        "requirement": "Notify followed-retailer users of verified major named events even without a watched item.",
+        "release": "V1",
+        "source": "Basket V1.2 p.14, RS-02",
+        "page": 14
+    },
+    {
+        "id": "RS-03",
+        "requirement": "Use Basket public/feed promo intelligence; require no shopper inbox connection.",
+        "release": "V1",
+        "source": "Basket V1.2 p.14, RS-03",
+        "page": 14
+    },
+    {
+        "id": "RS-04",
+        "requirement": "Deduplicate sale events and show exclusions; ambiguous terms remain Check exclusions.",
+        "release": "V1",
+        "source": "Basket V1.2 p.14, RS-04",
+        "page": 14
+    },
+    {
+        "id": "OP-01",
+        "requirement": "Provide retailer-level kill switch to pause checks and alerts on wrong extraction or blocked access.",
+        "release": "V1",
+        "source": "Basket V1.2 p.15, OP-01",
+        "page": 15
+    },
+    {
+        "id": "OP-02",
+        "requirement": "Allow audited manual observation correction without rewriting earlier history.",
+        "release": "V1",
+        "source": "Basket V1.2 p.15, OP-02",
+        "page": 15
+    },
+    {
+        "id": "OP-03",
+        "requirement": "Maintain sanitized regression fixtures for known retailer layouts and run before deploy.",
+        "release": "V1",
+        "source": "Basket V1.2 p.15, OP-03",
+        "page": 15
+    },
+    {
+        "id": "OP-04",
+        "requirement": "Prevent alert replay through idempotency keys across retries.",
+        "release": "V1",
+        "source": "Basket V1.2 p.15, OP-04",
+        "page": 15
+    },
+    {
+        "id": "OP-05",
+        "requirement": "Expire promotions at end time and recheck ongoing offers weekly.",
+        "release": "V1",
+        "source": "Basket V1.2 p.15, OP-05",
+        "page": 15
+    },
+    {
+        "id": "BP-01",
+        "requirement": "Expand a saved exact variant to verified cross-retailer offers and matched-offer alerts.",
+        "release": "V2",
+        "source": "Basket V1.2 p.7, BP-01",
+        "page": 7
+    },
+    {
+        "id": "BP-02",
+        "requirement": "Rank verified routes by price, shipping, promotions, wallet, loyalty, portals, cashback and declared card rewards with timing and confidence.",
+        "release": "V2",
+        "source": "Basket V1.2 p.7, BP-02",
+        "page": 7
+    },
+    {
+        "id": "BP-03",
+        "requirement": "Show dismissible non-blocking checkout advice only for a meaningfully better verified route; suppress equal or uncertain recommendations.",
+        "release": "V2",
+        "source": "Basket V1.2 p.7, BP-03",
+        "page": 7
+    },
+    {
+        "id": "BP-04",
+        "requirement": "Explain seller, variant, availability, price difference and required route plus next-best alternative.",
+        "release": "V2",
+        "source": "Basket V1.2 p.7, BP-04",
+        "page": 7
+    },
+    {
+        "id": "GE-01",
+        "requirement": "Accept product name, description or URL; confirm variant, quantity and delivery assumptions before ranking.",
+        "release": "V2",
+        "source": "Basket V1.2 p.7, GE-01",
+        "page": 7
+    },
+    {
+        "id": "GE-02",
+        "requirement": "Return actionable verified route, breakdown, alternatives, freshness and save/shop actions preserving matched identity and watch rule.",
+        "release": "V2",
+        "source": "Basket V1.2 p.7, GE-02",
+        "page": 7
+    }
+]

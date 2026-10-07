@@ -1,0 +1,115 @@
+{
+  "status": "READY_FOR_LOCAL_CHECKS",
+  "versions": {
+    "kit_id": "SH-KIT-2026.10.05.2",
+    "system_spec": "SH-SPEC-1.3.0",
+    "source_prd": "PRD-1.2",
+    "product_phase": "V1",
+    "drop": "DROP-1.3.0",
+    "behavior_contract": "BC-1.0.0",
+    "behavior_status": "frozen candidate; independent review required before consumer-beta",
+    "extension_package": "EXT-0.1.0",
+    "production_app": null,
+    "execution_addendum": "AH-1.0.0",
+    "iteration_harness": "AG-1.0.0",
+    "alpha_acceptance": "FA-0.1.0-candidate",
+    "parent_kit": "SH-KIT-2026.10.05.1",
+    "change_class": "Additive execution/verification tooling; inherited behavior and Drop artifacts unchanged",
+    "authority": "This file identifies the current distribution. release/versions.json is the preserved BC-locked component baseline, not a contradictory new kit version.",
+    "baseline_lock_sha256": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5"
+  },
+  "tools": {
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "tsc": "/opt/nvm/versions/node/v22.16.0/bin/tsc"
+  },
+  "missing_full_check_dependencies": [],
+  "protected_drift": [],
+  "trace": {
+    "status": "PASS",
+    "requirements": 228,
+    "verification_plans": 61,
+    "source_requirements": 39,
+    "test_catalog_entries": 687,
+    "execution_packets": 13,
+    "errors": [],
+    "scope": "Trace integrity, not behavioral or production proof"
+  },
+  "network_or_live_permission": "NONE",
+  "independent_release_approval": false,
+  "contract_decisions": {
+    "scope": "Actual additive audit findings. Protected original OpenAPI remains unchanged. These are not silently accepted behavior.",
+    "decisions": [
+      {
+        "id": "CD-001",
+        "status": "UNRESOLVED",
+        "requirement_ids": [
+          "WL-03",
+          "BK-API-001",
+          "SH-DAT-006"
+        ],
+        "packet": "P02/P05",
+        "finding": "WatchCreate and WatchPatch accept notes up to 5000 characters; Watch response declares at most 2048. Round-trip behavior above 2048 lacks a defined non-lossy contract.",
+        "options": [
+          "Align request and persisted/response limits at a reviewed value.",
+          "Define an explicit long-note source plus shortened display field without losing the original."
+        ],
+        "default_while_unresolved": "Do not silently truncate. Keep ordinary <=2048-character cases usable. Hold affected long-note compatibility/release claim.",
+        "required_evidence": [
+          "approved interface/behavior decision",
+          "boundary tests at limit-1, limit, limit+1",
+          "round-trip and migration tests",
+          "versioned contract and oracle update through independent review"
+        ]
+      },
+      {
+        "id": "CD-002",
+        "status": "UNRESOLVED",
+        "requirement_ids": [
+          "SF-06",
+          "WL-01",
+          "BK-API-001"
+        ],
+        "packet": "P02/P05",
+        "finding": "WatchCreate.manual_title permits 2048 characters while Watch.title permits 256. No explicit source/display split or lossless round-trip is specified.",
+        "options": [
+          "Review and align limits.",
+          "Keep full source title with a separate explicitly bounded display title."
+        ],
+        "default_while_unresolved": "Do not silently discard source content or accept a response that violates its schema. Hold only the affected boundary decision.",
+        "required_evidence": [
+          "approved source/display semantics",
+          "long Unicode title cases",
+          "API response validation and source preservation"
+        ]
+      }
+    ],
+    "observed_schema_mismatches": [
+      {
+        "id": "CD-001",
+        "input": "WatchCreate.notes",
+        "input_max_length": 5000,
+        "output": "Watch.notes",
+        "output_max_length": 2048,
+        "status": "BLOCKED_CONTRACT_DECISION"
+      },
+      {
+        "id": "CD-001",
+        "input": "WatchPatch.notes",
+        "input_max_length": 5000,
+        "output": "Watch.notes",
+        "output_max_length": 2048,
+        "status": "BLOCKED_CONTRACT_DECISION"
+      },
+      {
+        "id": "CD-002",
+        "input": "WatchCreate.manual_title",
+        "input_max_length": 2048,
+        "output": "Watch.title",
+        "output_max_length": 256,
+        "status": "BLOCKED_CONTRACT_DECISION"
+      }
+    ],
+    "not_done": "No arbitrary choice of new numeric limit; no change to protected source specifications."
+  },
+  "next": "python3 tools/agent_check.py run --tier fast"
+}

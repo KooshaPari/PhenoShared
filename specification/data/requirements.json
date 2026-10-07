@@ -1,0 +1,4167 @@
+[
+  {
+    "id": "SH-BIZ-001",
+    "section": "1–3",
+    "requirement": "The venture shall maintain a service catalog with a responsible role and counterparty responsibility for every enabled service.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V01"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §1–3"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BIZ-002",
+    "section": "1–3",
+    "requirement": "The full capability scope shall remain distinct from prototype, pilot, public operation and purchasing configurations.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V01"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §1–3"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BIZ-003",
+    "section": "1–3",
+    "requirement": "The product shall keep non-affiliate offers eligible for organic results when information use is permitted.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V10",
+      "V25"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §1–3"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BIZ-004",
+    "section": "1–3",
+    "requirement": "The commercial ledger shall distinguish referral, reported conversion, pending/approved commission, settlement and reversal.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V24"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §1–3"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BIZ-005",
+    "section": "1–3",
+    "requirement": "The company shall separately budget shared data operations and personally authorized AI usage.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V20",
+      "V29"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §1–3"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BIZ-006",
+    "section": "1–3",
+    "requirement": "The founder shall approve paid procurement and production spending limits before paid services are enabled.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V29"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §1–3"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-INT-001",
+    "section": "4, 7",
+    "requirement": "The service shall preserve a valid product or store reference as a saved object when extraction or resolution is unavailable.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V03"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-INT-002",
+    "section": "4, 7",
+    "requirement": "The intake response shall identify the durable operation and actual acquisition stage rather than imply indexing completion.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V03"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-INT-003",
+    "section": "4, 7",
+    "requirement": "The user shall be able to add both product URLs and store URLs through a shared intake interface.",
+    "configuration": "V1 retailer follow/intake; V2 bounded catalog discovery",
+    "verification": [
+      "V03"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 retailer follow/intake; V2 bounded catalog discovery"
+  },
+  {
+    "id": "SH-INT-004",
+    "section": "4, 7",
+    "requirement": "The service shall preserve variant-significant URL parameters and reject unsafe or unsupported targets.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V03",
+      "V04"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-INT-005",
+    "section": "4, 7",
+    "requirement": "Store following shall not implicitly authorize an unlimited domain crawl.",
+    "configuration": "V1 retailer follow/intake; V2 bounded catalog discovery",
+    "verification": [
+      "V03"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 retailer follow/intake; V2 bounded catalog discovery"
+  },
+  {
+    "id": "SH-INT-006",
+    "section": "4, 7",
+    "requirement": "Guest or offline capture shall show persistence/sync status and avoid duplicate saves on reconnect.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V03"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SRC-001",
+    "section": "6–7",
+    "requirement": "Source permission shall be evaluated by acquisition method, field, purpose, audience and validity interval.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V02"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §6–7"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SRC-002",
+    "section": "6–7",
+    "requirement": "Acquisition, display, history retention, model training and external-agent export shall be independently controllable uses.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V02"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §6–7"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SRC-003",
+    "section": "6–7",
+    "requirement": "Policy withdrawal shall stop affected acquisition and invalidate prohibited derived publication or reuse.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V02"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §6–7"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SRC-004",
+    "section": "6–7",
+    "requirement": "Private session observations shall retain their authorized audience through all downstream processing.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V02"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §6–7"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SRC-005",
+    "section": "6–7",
+    "requirement": "The source registry shall report capabilities per operation, category and market with last qualification evidence.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V02"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §6–7"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SRC-006",
+    "section": "6–7",
+    "requirement": "The platform shall enforce source-specific retention and deletion across evidence and derived records.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V02"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §6–7"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-ACQ-001",
+    "section": "7",
+    "requirement": "All fetches shall pass controlled egress validation of schemes, resolved destinations and every redirect.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V04"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-ACQ-002",
+    "section": "7",
+    "requirement": "Extraction shall retain exact selected-variant, seller, currency, stock and price context or mark the field unknown.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V05"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-ACQ-003",
+    "section": "7",
+    "requirement": "Conflicting structured/page evidence shall produce a recorded conflict rather than silently selecting the cheapest value.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V05"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-ACQ-004",
+    "section": "7",
+    "requirement": "Every observation shall identify source, receipt/observation time, extractor version and permitted evidence reference.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V05"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-ACQ-005",
+    "section": "7",
+    "requirement": "The scheduler shall coalesce compatible public work without merging private audiences or incompatible regional contexts.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V06"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-ACQ-006",
+    "section": "7",
+    "requirement": "Job dispatch shall enforce per-domain, browser, attempt, time and spending budgets before execution.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V06"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-ACQ-007",
+    "section": "7",
+    "requirement": "Adapter repair shall require independent fixtures, canaries, scoped promotion and rollback with a bounded repair budget.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V07"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-ACQ-008",
+    "section": "7",
+    "requirement": "A failed or blocked source shall degrade only its affected capabilities and preserve the user's saved intent.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V29"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §7"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-CAT-001",
+    "section": "5, 8",
+    "requirement": "The catalog shall distinguish product model, sellable variant, bundle, unique item instance, listing and seller offer.",
+    "configuration": "V1 local identity invariant; V2 cross-retailer realization",
+    "verification": [
+      "V08"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §5, 8"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 local identity invariant; V2 cross-retailer realization"
+  },
+  {
+    "id": "SH-CAT-002",
+    "section": "5, 8",
+    "requirement": "Product-tree views shall expose only valid configurations and shall not create nonexistent Cartesian variants.",
+    "configuration": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment",
+    "verification": [
+      "V08"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §5, 8"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment"
+  },
+  {
+    "id": "SH-CAT-003",
+    "section": "5, 8",
+    "requirement": "Deterministic identifiers shall be scoped and corroborated against hard variant, region, quantity and bundle contradictions.",
+    "configuration": "V1 local identity invariant; V2 cross-retailer realization",
+    "verification": [
+      "V08"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §5, 8"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 local identity invariant; V2 cross-retailer realization"
+  },
+  {
+    "id": "SH-CAT-004",
+    "section": "5, 8",
+    "requirement": "Hard contradictions shall veto automatic same-variant assignment regardless of title or image similarity.",
+    "configuration": "V1 local identity invariant; V2 cross-retailer realization",
+    "verification": [
+      "V08"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §5, 8"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 local identity invariant; V2 cross-retailer realization"
+  },
+  {
+    "id": "SH-CAT-005",
+    "section": "5, 8",
+    "requirement": "Similarity links shall not imply transitive same-product equivalence without cluster consistency checks.",
+    "configuration": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment",
+    "verification": [
+      "V08"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §5, 8"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment"
+  },
+  {
+    "id": "SH-CAT-006",
+    "section": "5, 8",
+    "requirement": "Uncertain matches shall remain separate or provisional with a reviewable evidence record.",
+    "configuration": "V1 local identity invariant; V2 cross-retailer realization",
+    "verification": [
+      "V08"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §5, 8"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 local identity invariant; V2 cross-retailer realization"
+  },
+  {
+    "id": "SH-CAT-007",
+    "section": "5, 8",
+    "requirement": "Identity corrections shall create versioned decisions, preserve prior evidence and invalidate affected quotes, watches, search and forecasts.",
+    "configuration": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment",
+    "verification": [
+      "V09"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §5, 8"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment"
+  },
+  {
+    "id": "SH-CAT-008",
+    "section": "5, 8",
+    "requirement": "A saved user reference shall survive canonical merge/split and retain its original intent.",
+    "configuration": "V1 local identity invariant; V2 cross-retailer realization",
+    "verification": [
+      "V09"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §5, 8"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 local identity invariant; V2 cross-retailer realization"
+  },
+  {
+    "id": "SH-SEA-001",
+    "section": "9",
+    "requirement": "The service shall support owned-index retrieval and independently bounded outside-index discovery.",
+    "configuration": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment",
+    "verification": [
+      "V10"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §9"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment"
+  },
+  {
+    "id": "SH-SEA-002",
+    "section": "9",
+    "requirement": "Hard query constraints shall not be silently relaxed; proposed relaxations shall be explicit to the user.",
+    "configuration": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment",
+    "verification": [
+      "V10"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §9"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment"
+  },
+  {
+    "id": "SH-SEA-003",
+    "section": "9",
+    "requirement": "Canonical-product ranking shall be separate from offer ranking and shall deduplicate merchant representations.",
+    "configuration": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment",
+    "verification": [
+      "V10"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §9"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment"
+  },
+  {
+    "id": "SH-SEA-004",
+    "section": "9",
+    "requirement": "Organic ranking inputs shall exclude affiliate commission and sponsorship economics.",
+    "configuration": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment",
+    "verification": [
+      "V10"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §9"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment"
+  },
+  {
+    "id": "SH-SEA-005",
+    "section": "9",
+    "requirement": "Incomplete-total offers shall be identifiable and not presented as exact lowest-delivered-cost results.",
+    "configuration": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment",
+    "verification": [
+      "V10"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §9"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment"
+  },
+  {
+    "id": "SH-SEA-006",
+    "section": "9",
+    "requirement": "Discovery snippets shall not be treated as verified price, stock or seller evidence without acquisition checks.",
+    "configuration": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment",
+    "verification": [
+      "V10"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §9"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment"
+  },
+  {
+    "id": "SH-SEA-007",
+    "section": "9",
+    "requirement": "Search results shall include price basis, freshness, coverage limits and a ranking explanation trace.",
+    "configuration": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment",
+    "verification": [
+      "V10"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §9"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V2; offline Q-IDENTITY before release; no V1 cross-retailer assignment"
+  },
+  {
+    "id": "SH-PRI-001",
+    "section": "10",
+    "requirement": "Monetary calculations shall use integer minor units or controlled decimal arithmetic with currency and rounding semantics.",
+    "configuration": "V1 onward",
+    "verification": [
+      "V11"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §10"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 onward"
+  },
+  {
+    "id": "SH-PRI-002",
+    "section": "10",
+    "requirement": "Cash due, contingent rewards and user-valued economic cost shall be presented separately.",
+    "configuration": "V2; V1 storage retains typed values but does not evaluate item applicability",
+    "verification": [
+      "V11"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §10"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V2; V1 storage retains typed values but does not evaluate item applicability"
+  },
+  {
+    "id": "SH-PRI-003",
+    "section": "10",
+    "requirement": "Unknown shipping, fees or tax shall not be substituted with zero for a claimed complete total.",
+    "configuration": "V2; V1 storage retains typed values but does not evaluate item applicability",
+    "verification": [
+      "V11"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §10"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V2; V1 storage retains typed values but does not evaluate item applicability"
+  },
+  {
+    "id": "SH-PRI-004",
+    "section": "10",
+    "requirement": "Gift-card or points consumption shall be treated as tender/opportunity cost rather than automatically as a new discount.",
+    "configuration": "V2; V1 storage retains typed values but does not evaluate item applicability",
+    "verification": [
+      "V11"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §10"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V2; V1 storage retains typed values but does not evaluate item applicability"
+  },
+  {
+    "id": "SH-PRI-005",
+    "section": "10",
+    "requirement": "Quotes shall bind exact offer context, component evidence, calculation version and expiry.",
+    "configuration": "V2; V1 storage retains typed values but does not evaluate item applicability",
+    "verification": [
+      "V11"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §10"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V2; V1 storage retains typed values but does not evaluate item applicability"
+  },
+  {
+    "id": "SH-PRI-006",
+    "section": "10",
+    "requirement": "Only eligible, context-verified promotions shall affect the applied quote; unknown eligibility or stackability remains conditional.",
+    "configuration": "V2; V1 storage retains typed values but does not evaluate item applicability",
+    "verification": [
+      "V12"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §10"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V2; V1 storage retains typed values but does not evaluate item applicability"
+  },
+  {
+    "id": "SH-PRI-007",
+    "section": "10",
+    "requirement": "Private or one-use promotions shall not be published beyond their authorized audience.",
+    "configuration": "V2; V1 storage retains typed values but does not evaluate item applicability",
+    "verification": [
+      "V12"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §10"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V2; V1 storage retains typed values but does not evaluate item applicability"
+  },
+  {
+    "id": "SH-PRI-008",
+    "section": "10",
+    "requirement": "Membership purchase or renewal shall require separate cost disclosure and user authority.",
+    "configuration": "V2; V1 storage retains typed values but does not evaluate item applicability",
+    "verification": [
+      "V12"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §10"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V2; V1 storage retains typed values but does not evaluate item applicability"
+  },
+  {
+    "id": "SH-PRI-009",
+    "section": "10",
+    "requirement": "Basket plans shall preserve compatibility, quantities, delivery, seller and budget constraints and disclose search/optimality bounds.",
+    "configuration": "V2; V1 storage retains typed values but does not evaluate item applicability",
+    "verification": [
+      "V13"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §10"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V2; V1 storage retains typed values but does not evaluate item applicability"
+  },
+  {
+    "id": "SH-USR-001",
+    "section": "4, 11",
+    "requirement": "Users shall be able to switch between exploratory, focused-project, watch-desk and compact-list views over the same state.",
+    "configuration": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows",
+    "verification": [
+      "V14"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 11"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows"
+  },
+  {
+    "id": "SH-USR-002",
+    "section": "4, 11",
+    "requirement": "Explicit and inferred preferences shall be separate, explainable, editable and resettable.",
+    "configuration": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows",
+    "verification": [
+      "V14"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 11"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows"
+  },
+  {
+    "id": "SH-USR-003",
+    "section": "4, 11",
+    "requirement": "Temporary gift/project intent shall not silently overwrite the user's personal size or taste preferences.",
+    "configuration": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows",
+    "verification": [
+      "V14"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 11"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows"
+  },
+  {
+    "id": "SH-USR-004",
+    "section": "4, 11",
+    "requirement": "Projects shall retain objectives, budgets, deadlines, alternatives, dependencies and decisions.",
+    "configuration": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows",
+    "verification": [
+      "V14"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 11"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows"
+  },
+  {
+    "id": "SH-USR-005",
+    "section": "4, 11",
+    "requirement": "Sharing shall default to private and enforce owner/editor/viewer rights without leaking private benefits or payment context.",
+    "configuration": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows",
+    "verification": [
+      "V14"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 11"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows"
+  },
+  {
+    "id": "SH-USR-006",
+    "section": "4, 11",
+    "requirement": "Gift reservations shall preserve the configured recipient visibility boundary.",
+    "configuration": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows",
+    "verification": [
+      "V14"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 11"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "EXT-WORKSPACE; V1 only personal Wishlist and retailer follows"
+  },
+  {
+    "id": "SH-USR-007",
+    "section": "4, 11",
+    "requirement": "Users shall be able to export saved intent and request deletion without requiring an external AI provider.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V14"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 11"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-WAT-001",
+    "section": "11",
+    "requirement": "Watch rules shall bind exact or explicitly acceptable variants, region, condition, cost basis, currency and predicate version.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V15"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §11"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-WAT-002",
+    "section": "11",
+    "requirement": "The watch grammar shall be typed and bounded, with no arbitrary executable expressions.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V15"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §11"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-WAT-003",
+    "section": "11",
+    "requirement": "A watch shall trigger only on sufficient evidence for its selected price/availability basis.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V15"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §11"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-WAT-004",
+    "section": "11",
+    "requirement": "The system shall distinguish active, degraded, verifying, triggered, notified, paused, expired and closed states.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V15"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §11"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-WAT-005",
+    "section": "11",
+    "requirement": "An unchanged qualifying price shall not repeatedly generate the same notification episode.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V15"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §11"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-WAT-006",
+    "section": "11",
+    "requirement": "Rearm, quiet hours, expiry and rule-version changes shall be honored during episode evaluation.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V15"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §11"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-WAT-007",
+    "section": "11",
+    "requirement": "Notification delivery shall persist intent, use bounded retries and reconcile uncertain provider outcomes where supported.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V16"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §11"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-INTEL-001",
+    "section": "12",
+    "requirement": "History shall label source coverage, currency, price basis, gaps and material identity/coverage changes.",
+    "configuration": "V1 retailer-local history; V2 canonical aggregate",
+    "verification": [
+      "V17"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §12"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 retailer-local history; V2 canonical aggregate"
+  },
+  {
+    "id": "SH-INTEL-002",
+    "section": "12",
+    "requirement": "Missing prices and out-of-stock observations shall not create zero-price history.",
+    "configuration": "V1 retailer-local history; V2 canonical aggregate",
+    "verification": [
+      "V17"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §12"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 retailer-local history; V2 canonical aggregate"
+  },
+  {
+    "id": "SH-INTEL-003",
+    "section": "12",
+    "requirement": "Deal scores shall disclose the historical window and abstain when evidence is insufficient.",
+    "configuration": "EXT-INTELLIGENCE; not V1 and not automatically V2/V3",
+    "verification": [
+      "V17"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §12"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "EXT-INTELLIGENCE; not V1 and not automatically V2/V3"
+  },
+  {
+    "id": "SH-INTEL-004",
+    "section": "12",
+    "requirement": "Forecasts shall record target, origin, horizon, cutoff, model version, training permission and uncertainty.",
+    "configuration": "EXT-INTELLIGENCE; not V1 and not automatically V2/V3",
+    "verification": [
+      "V18"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §12"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "EXT-INTELLIGENCE; not V1 and not automatically V2/V3"
+  },
+  {
+    "id": "SH-INTEL-005",
+    "section": "12",
+    "requirement": "Forecast evaluation shall use time-appropriate holdouts and declared baselines, with no future data leakage.",
+    "configuration": "EXT-INTELLIGENCE; not V1 and not automatically V2/V3",
+    "verification": [
+      "V18"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §12"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "EXT-INTELLIGENCE; not V1 and not automatically V2/V3"
+  },
+  {
+    "id": "SH-INTEL-006",
+    "section": "12",
+    "requirement": "The intelligence service shall abstain or withdraw results outside its qualified data and identity envelope.",
+    "configuration": "EXT-INTELLIGENCE; not V1 and not automatically V2/V3",
+    "verification": [
+      "V18"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §12"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "EXT-INTELLIGENCE; not V1 and not automatically V2/V3"
+  },
+  {
+    "id": "SH-INTEL-007",
+    "section": "12",
+    "requirement": "A buy/wait recommendation shall preserve user constraints and shall not itself authorize purchase.",
+    "configuration": "EXT-INTELLIGENCE; not V1 and not automatically V2/V3",
+    "verification": [
+      "V18"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §12"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "EXT-INTELLIGENCE; not V1 and not automatically V2/V3"
+  },
+  {
+    "id": "SH-AI-001",
+    "section": "13",
+    "requirement": "The core search, save, compare and watch workflows shall operate without an LLM connection.",
+    "configuration": "V2 extension to source PRD; no V1 assistant dependency",
+    "verification": [
+      "V20"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §13"
+    },
+    "legacy_configuration": "C2–C6",
+    "release_applicability": "V2 extension to source PRD; no V1 assistant dependency"
+  },
+  {
+    "id": "SH-AI-002",
+    "section": "13",
+    "requirement": "Inference modes shall distinguish an external assistant client, user API account, local endpoint and platform-funded processing.",
+    "configuration": "V2 extension to source PRD; no V1 assistant dependency",
+    "verification": [
+      "V20"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §13"
+    },
+    "legacy_configuration": "C2–C6",
+    "release_applicability": "V2 extension to source PRD; no V1 assistant dependency"
+  },
+  {
+    "id": "SH-AI-003",
+    "section": "13",
+    "requirement": "A user credential shall not fund shared-catalog maintenance without separate explicit authorization.",
+    "configuration": "V2 extension to source PRD; no V1 assistant dependency",
+    "verification": [
+      "V20"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §13"
+    },
+    "legacy_configuration": "C2–C6",
+    "release_applicability": "V2 extension to source PRD; no V1 assistant dependency"
+  },
+  {
+    "id": "SH-AI-004",
+    "section": "13",
+    "requirement": "Provider compatibility claims shall identify the tested product, plan, protocol, authentication and evidence.",
+    "configuration": "V2 extension to source PRD; no V1 assistant dependency",
+    "verification": [
+      "V20"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §13"
+    },
+    "legacy_configuration": "C2–C6",
+    "release_applicability": "V2 extension to source PRD; no V1 assistant dependency"
+  },
+  {
+    "id": "SH-AI-005",
+    "section": "13",
+    "requirement": "External tools shall enforce token audience, scopes, resource ownership and revocation independently of model output.",
+    "configuration": "V2 extension to source PRD; no V1 assistant dependency",
+    "verification": [
+      "V20"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §13"
+    },
+    "legacy_configuration": "C2–C6",
+    "release_applicability": "V2 extension to source PRD; no V1 assistant dependency"
+  },
+  {
+    "id": "SH-AI-006",
+    "section": "13",
+    "requirement": "Untrusted retrieved content shall not change policy, expose secrets or supply authoritative approval.",
+    "configuration": "V2 extension to source PRD; no V1 assistant dependency",
+    "verification": [
+      "V21"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §13"
+    },
+    "legacy_configuration": "C2–C6",
+    "release_applicability": "V2 extension to source PRD; no V1 assistant dependency"
+  },
+  {
+    "id": "SH-AI-007",
+    "section": "13",
+    "requirement": "Consequential assistant actions shall bind trusted approval or an existing bounded mandate.",
+    "configuration": "V2 extension to source PRD; no V1 assistant dependency",
+    "verification": [
+      "V26"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §13"
+    },
+    "legacy_configuration": "C2–C6",
+    "release_applicability": "V2 extension to source PRD; no V1 assistant dependency"
+  },
+  {
+    "id": "SH-UI-001",
+    "section": "4, 13",
+    "requirement": "Web, extension and mobile clients shall use shared authoritative domain contracts and saved state.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V19"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 13"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-UI-002",
+    "section": "4, 13",
+    "requirement": "The extension shall request the minimum permissions for explicit capture and comparison behavior.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V19"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 13"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-UI-003",
+    "section": "4, 13",
+    "requirement": "Affiliate attribution in the extension shall require an eligible disclosed user action and shall not silently replace unrelated attribution.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V25"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 13"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-UI-004",
+    "section": "4, 13",
+    "requirement": "Executable extension changes shall follow the supported reviewed release path rather than agent-downloaded remote code.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V25"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 13"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-UI-005",
+    "section": "4, 13",
+    "requirement": "All supported journeys shall provide keyboard-accessible controls, understandable status and recoverable error states.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V19"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 13"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-UI-006",
+    "section": "4, 13",
+    "requirement": "Offline clients shall label stale data and shall not present an expired quote as execution-ready.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V19"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §4, 13"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-DAT-001",
+    "section": "14–15",
+    "requirement": "Authoritative domain writes shall pass module-owned commands rather than arbitrary cross-module table mutation.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V22"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §14–15"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-DAT-002",
+    "section": "14–15",
+    "requirement": "Observations and decision history shall be append-only with explicit correction/invalidation events.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V22"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §14–15"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-DAT-003",
+    "section": "14–15",
+    "requirement": "Commands shall bind scoped idempotency, request hash, expected state version and deadline.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V22"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §14–15"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-DAT-004",
+    "section": "14–15",
+    "requirement": "Events shall identify aggregate version, occurrence/receipt time, audience, causation and schema version.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V22"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §14–15"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-DAT-005",
+    "section": "14–15",
+    "requirement": "Outbox dispatch and job leasing shall survive duplicate, delayed and crashed workers without unauthorized duplicate effects.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V22"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §14–15"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-DAT-006",
+    "section": "14–15",
+    "requirement": "The service shall reject non-finite values, invalid units, incompatible schemas and stale mutation versions.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V22"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §14–15"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-DAT-007",
+    "section": "14–15",
+    "requirement": "Search and derived projections shall be reconstructible from authorized source records and invalidation history.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V22"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §14–15"
+    },
+    "legacy_configuration": "C0–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SEC-001",
+    "section": "16",
+    "requirement": "Private access shall be enforced for every resource/action and not inferred from possession of an object ID.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V23"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §16"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SEC-002",
+    "section": "16",
+    "requirement": "Credentials, payment details and unnecessary private content shall be excluded from ordinary logs and model context.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V23"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §16"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SEC-003",
+    "section": "16",
+    "requirement": "Consent withdrawal shall revoke affected tokens and stop further collection/background authority.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V23"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §16"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SEC-004",
+    "section": "16",
+    "requirement": "Deletion shall propagate through primary stores, caches, evidence and restored backups using durable tombstones.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V23"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §16"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SEC-005",
+    "section": "16",
+    "requirement": "Privileged production access shall be least-privilege, time-bounded where appropriate and auditable.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V23"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §16"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SEC-006",
+    "section": "16",
+    "requirement": "Security incidents shall have a named owner, containment procedure and legally reviewed notification decision.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V29"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §16"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-SEC-007",
+    "section": "16",
+    "requirement": "Disclosures and savings claims shall use documented comparison and material-connection evidence.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V25"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §16"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BUY-001",
+    "section": "17",
+    "requirement": "Purchasing levels shall be independently enabled per merchant, market, user and payment arrangement.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V26"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §17"
+    },
+    "legacy_configuration": "C5–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BUY-002",
+    "section": "17",
+    "requirement": "Approval shall bind exact quote, items, seller, quantity, delivery, payment/address references, amount ceiling and expiry.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V26"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §17"
+    },
+    "legacy_configuration": "C5–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BUY-003",
+    "section": "17",
+    "requirement": "Material changes outside approval bounds shall require re-quotation and new authority.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V26"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §17"
+    },
+    "legacy_configuration": "C5–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BUY-004",
+    "section": "17",
+    "requirement": "Spend reservations shall enforce aggregate limits atomically across concurrent intents and agents.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V26"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §17"
+    },
+    "legacy_configuration": "C5–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BUY-005",
+    "section": "17",
+    "requirement": "Unknown submission outcomes shall block blind retry until merchant/payment state is reconciled.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V27"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §17"
+    },
+    "legacy_configuration": "C5–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BUY-006",
+    "section": "17",
+    "requirement": "Referrals and checkout navigation shall not be represented as confirmed orders.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V27"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §17"
+    },
+    "legacy_configuration": "C5–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BUY-007",
+    "section": "17",
+    "requirement": "Return, cancellation, refund and affiliate-reversal states shall remain distinct and evidence-linked.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V27"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §17"
+    },
+    "legacy_configuration": "C5–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BUY-008",
+    "section": "17",
+    "requirement": "Proxy routes shall require documented user gain, contractual role, benefit treatment and operational responsibilities.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V28"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §17"
+    },
+    "legacy_configuration": "C5–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-BUY-009",
+    "section": "17",
+    "requirement": "Proxy operation shall not assume transferable membership, warranty, return or payment protections.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V28"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §17"
+    },
+    "legacy_configuration": "C5–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-OPS-001",
+    "section": "18–20",
+    "requirement": "The service shall meter acquisition, storage, discovery, inference, delivery and human exception work separately.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V29"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §18–20"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-OPS-002",
+    "section": "18–20",
+    "requirement": "Source/identity failures shall have scoped containment, recovery and affected-user impact records.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V29"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §18–20"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-OPS-003",
+    "section": "18–20",
+    "requirement": "Production configurations shall have tested backup/restore, budgets, support ownership and release manifests.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V29"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §18–20"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-OPS-004",
+    "section": "18–20",
+    "requirement": "The 5 curated plus 10 random seller pilot shall preserve a frozen sampling frame, seed, selections and first-pass outcomes.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V30"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §18–20"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-OPS-005",
+    "section": "18–20",
+    "requirement": "Evaluation reports shall retain failed/unavailable cases and distinguish per-supported-case quality from overall coverage.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V30"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §18–20"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-OPS-006",
+    "section": "18–20",
+    "requirement": "User research shall record actual task behavior and separate paid study participation from voluntary product retention.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V31"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §18–20"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-OPS-007",
+    "section": "18–20",
+    "requirement": "Work packages shall bind requirements, paths, authority, outputs, tests and escalation limits.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V32"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §18–20"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SH-OPS-008",
+    "section": "18–20",
+    "requirement": "Progress shall separately report specified, implemented, verified, integrated and released scope with known denominators.",
+    "configuration": "V1 invariant where capability exists; full behavior separately qualified",
+    "verification": [
+      "V32"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I04",
+      "kind": "prior_system_requirement",
+      "locator": "SH-SPEC-001 Rev1.0 §18–20"
+    },
+    "legacy_configuration": "C1–C6",
+    "release_applicability": "V1 invariant where capability exists; full behavior separately qualified"
+  },
+  {
+    "id": "SF-01",
+    "section": "22",
+    "requirement": "Universal save through Chrome, supported OS share or paste; focus-retailer final preview p95 at most5s; copy/paste remains available.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-01",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-02",
+    "section": "22",
+    "requirement": "Resolve ShopMy/LTK to the retailer product; retain original source separately from canonical watch URL.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-02",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-03",
+    "section": "22",
+    "requirement": "Resolve HTTP, wrapper, meta and JavaScript redirects in a controlled resolver with hop/time caps and explicit failure.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-03",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-04",
+    "section": "22",
+    "requirement": "Strip non-identity tracking parameters, preserve variant parameters and prevent silent same-retailer duplicate saves.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-04",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-05",
+    "section": "22",
+    "requirement": "Confirm consequential color/size; ambiguous variants remain Needs confirmation and cannot issue stock alerts.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-05",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-06",
+    "section": "22",
+    "requirement": "Save unsupported pages manually with title/target; label Tracking not yet verified and queue adapter review.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-06",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-07",
+    "section": "22",
+    "requirement": "Do not replace creator attribution during save/check; Basket attribution requires a disclosed user-initiated deal action with current benefit.",
+    "configuration": "V1",
+    "verification": [
+      "V39"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-07",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-01",
+    "section": "22",
+    "requirement": "One personal Wishlist shows exact variant, retailer, latest verified price/change, stock, freshness and alert rule without opening details.",
+    "configuration": "V1",
+    "verification": [
+      "V40"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-01",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-02",
+    "section": "22",
+    "requirement": "Persist sort by recent save, largest verified drop, target distance, retailer or stale status.",
+    "configuration": "V1",
+    "verification": [
+      "V40"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-02",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-03",
+    "section": "22",
+    "requirement": "Edit target, sensitivity, variant, notification mode, notes and status before next evaluation.",
+    "configuration": "V1",
+    "verification": [
+      "V36"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-03",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-04",
+    "section": "22",
+    "requirement": "Show a non-predictive timeline with observation price, stock, time, method and confidence on every point.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-04",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-05",
+    "section": "22",
+    "requirement": "Support pause, archive, delete, bought and not-interested; deletion schedules personal-data removal.",
+    "configuration": "V1",
+    "verification": [
+      "V40"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-05",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-06",
+    "section": "22",
+    "requirement": "Follow retailers independently of saved products, with sale and digest preferences.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-06",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WA-01",
+    "section": "22",
+    "requirement": "Manually add/edit retailer, value type, amount/percent/code, expiry and terms; support credit, coupons, gift cards, portal credit and loyalty reward.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.11, WA-01",
+      "page": 11
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WA-02",
+    "section": "22",
+    "requirement": "Schedule timezone-aware expiry reminders14,7,3,1days before expiry; user can change or mute.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.11, WA-02",
+      "page": 11
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WA-03",
+    "section": "22",
+    "requirement": "Track active, used, expired and archived wallet status; used/expired stop reminders while permitted history remains.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.11, WA-03",
+      "page": 11
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WA-04",
+    "section": "22",
+    "requirement": "Preserve minimum spend, exclusions, stackability, channel and redemption notes; unknown terms do not imply applicability.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.11, WA-04",
+      "page": 11
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WA-05",
+    "section": "22",
+    "requirement": "Mask full wallet codes by default; require explicit reveal/copy and encrypt sensitive stored values.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.11, WA-05",
+      "page": 11
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-01",
+    "section": "22",
+    "requirement": "Attempt backend checks at least daily;95% of active watches receive a scheduled attempt within26hours.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-01",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-02",
+    "section": "22",
+    "requirement": "Extract exact-variant price, currency, list price and stock; reject missing currency or implausible/non-numeric prices.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-02",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-03",
+    "section": "22",
+    "requirement": "Assign method and computed confidence to observations; only qualified High/Medium can trigger alerts.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-03",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-04",
+    "section": "22",
+    "requirement": "Quarantine/recheck changes over70%, currency changes or conflicting sources before accepting history.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-04",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-05",
+    "section": "22",
+    "requirement": "Respect source rate limits, terms and robots; enforce per-domain concurrency and kill switch.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-05",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-06",
+    "section": "22",
+    "requirement": "Report attempted, successful, blocked, ambiguous and stale checks by retailer and method.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-06",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "RS-01",
+    "section": "22",
+    "requirement": "Ingest active/upcoming/expiring retailer promotions with IDs, terms, dates, region, code and destination.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.14, RS-01",
+      "page": 14
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "RS-02",
+    "section": "22",
+    "requirement": "Notify followed-retailer users of verified major named events even without a watched item.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.14, RS-02",
+      "page": 14
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "RS-03",
+    "section": "22",
+    "requirement": "Use Basket public/feed promo intelligence; require no shopper inbox connection.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.14, RS-03",
+      "page": 14
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "RS-04",
+    "section": "22",
+    "requirement": "Deduplicate sale events and show exclusions; ambiguous terms remain Check exclusions.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.14, RS-04",
+      "page": 14
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "OP-01",
+    "section": "22",
+    "requirement": "Provide retailer-level kill switch to pause checks and alerts on wrong extraction or blocked access.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.15, OP-01",
+      "page": 15
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "OP-02",
+    "section": "22",
+    "requirement": "Allow audited manual observation correction without rewriting earlier history.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.15, OP-02",
+      "page": 15
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "OP-03",
+    "section": "22",
+    "requirement": "Maintain sanitized regression fixtures for known retailer layouts and run before deploy.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.15, OP-03",
+      "page": 15
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "OP-04",
+    "section": "22",
+    "requirement": "Prevent alert replay through idempotency keys across retries.",
+    "configuration": "V1",
+    "verification": [
+      "V36"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.15, OP-04",
+      "page": 15
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "OP-05",
+    "section": "22",
+    "requirement": "Expire promotions at end time and recheck ongoing offers weekly.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.15, OP-05",
+      "page": 15
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BP-01",
+    "section": "10, 13",
+    "requirement": "Expand a saved exact variant to verified cross-retailer offers and matched-offer alerts.",
+    "configuration": "V2",
+    "verification": [
+      "V43"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, BP-01",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "BP-02",
+    "section": "10, 13",
+    "requirement": "Rank verified routes by price, shipping, promotions, wallet, loyalty, portals, cashback and declared card rewards with timing and confidence.",
+    "configuration": "V2",
+    "verification": [
+      "V39"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, BP-02",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "BP-03",
+    "section": "10, 13",
+    "requirement": "Show dismissible non-blocking checkout advice only for a meaningfully better verified route; suppress equal or uncertain recommendations.",
+    "configuration": "V2",
+    "verification": [
+      "V44"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, BP-03",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "BP-04",
+    "section": "10, 13",
+    "requirement": "Explain seller, variant, availability, price difference and required route plus next-best alternative.",
+    "configuration": "V2",
+    "verification": [
+      "V39"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, BP-04",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "GE-01",
+    "section": "10, 13",
+    "requirement": "Accept product name, description or URL; confirm variant, quantity and delivery assumptions before ranking.",
+    "configuration": "V2",
+    "verification": [
+      "V44"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, GE-01",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "GE-02",
+    "section": "10, 13",
+    "requirement": "Return actionable verified route, breakdown, alternatives, freshness and save/shop actions preserving matched identity and watch rule.",
+    "configuration": "V2",
+    "verification": [
+      "V44"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, GE-02",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "BK-REL-001",
+    "section": "3, 22",
+    "requirement": "Release capability manifests shall deny V2/V3/extension operations on the server, not only hide their UI.",
+    "configuration": "V1",
+    "verification": [
+      "V33"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BK-ID-001",
+    "section": "5, 22",
+    "requirement": "V1 shall preserve separate retailer-local products even with matching GTIN; V2 canonical assignments shall be additive, versioned and reversible.",
+    "configuration": "V1 / V2 bridge",
+    "verification": [
+      "V34",
+      "V43"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1 / V2 bridge"
+  },
+  {
+    "id": "BK-COH-001",
+    "section": "19, 22",
+    "requirement": "F7, seed addendum, curated Q5 and held-out Q10 shall have independent manifests, qualification evidence and denominator reporting.",
+    "configuration": "V1 + Q",
+    "verification": [
+      "V41"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1 + Q"
+  },
+  {
+    "id": "BK-OBS-001",
+    "section": "7, 22",
+    "requirement": "Stale shall mean observation older than72hours or two consecutive failed due checks; a valid current observation clears failure count.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BK-OBS-002",
+    "section": "7, 22",
+    "requirement": "Structured source method alone shall not establish High confidence; exact variant, context and conflict validation are required.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BK-ALT-001",
+    "section": "11, 22",
+    "requirement": "Any-drop shall have no minimum discount threshold and use a monotonically decreasing qualified alert floor within a watch rule version.",
+    "configuration": "V1",
+    "verification": [
+      "V36"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BK-ALT-002",
+    "section": "11, 22",
+    "requirement": "Out-of-order observations, paused/deleted watches and stale candidate events shall not create new notifications.",
+    "configuration": "V1",
+    "verification": [
+      "V36"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BK-ALT-003",
+    "section": "11, 22",
+    "requirement": "Delivery attempts shall retain UNKNOWN outcome where provider acceptance cannot be reconciled; do not blindly resend.",
+    "configuration": "V1",
+    "verification": [
+      "V36"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BK-WAL-001",
+    "section": "22",
+    "requirement": "Date-only expiry shall retain date, timezone and precision; absent timezone uses labeled user-zone assumption, not a fabricated merchant deadline.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BK-WAL-002",
+    "section": "22",
+    "requirement": "Reminder deduplication shall bind wallet item, revision, window and channel; edits supersede queued old-version reminders.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BK-WAL-003",
+    "section": "16, 22",
+    "requirement": "Shareable specifications, fixtures, analytics, emails and routine operator views shall not expose full private wallet codes.",
+    "configuration": "All",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "All"
+  },
+  {
+    "id": "BK-VAL-001",
+    "section": "10, 22",
+    "requirement": "Wallet shall distinguish purchased stored value, existing promotional value and future earned value; value origins prevent earning and redemption double counting.",
+    "configuration": "V1 storage / V2 calculation",
+    "verification": [
+      "V39"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1 storage / V2 calculation"
+  },
+  {
+    "id": "BK-VAL-002",
+    "section": "10, 22",
+    "requirement": "Competing portal/link/coupon attribution paths shall be alternatives unless explicitly compatible; non-monetized best routes remain eligible.",
+    "configuration": "V2",
+    "verification": [
+      "V39"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "BK-API-001",
+    "section": "15, 22",
+    "requirement": "Personal CRUD shall resolve owner from authentication, enforce expected versions and scoped idempotency and return typed operation/error states.",
+    "configuration": "V1",
+    "verification": [
+      "V40"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BK-MET-001",
+    "section": "19, 22",
+    "requirement": "Source four gates shall use frozen denominators and counts; security, privacy and critical correctness defects independently block beta release.",
+    "configuration": "V1 beta",
+    "verification": [
+      "V42"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1 beta"
+  },
+  {
+    "id": "BK-MIG-001",
+    "section": "5, 22",
+    "requirement": "Activating matched watches shall not create retrospective V1 cross-store alerts or overwrite local historical series.",
+    "configuration": "V2",
+    "verification": [
+      "V43"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "BK-AI-001",
+    "section": "13",
+    "requirement": "External assistant, approved plan usage, BYOK and local inference shall have distinct eligibility/billing profiles; no client availability assumed.",
+    "configuration": "V2 extension",
+    "verification": [
+      "V44"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2 extension"
+  },
+  {
+    "id": "BK-UI-001",
+    "section": "13, 22",
+    "requirement": "Background checkout advisory shall require separately granted site access; activeTab alone supports only user-invoked checks.",
+    "configuration": "V2",
+    "verification": [
+      "V44"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "BK-PERF-001",
+    "section": "7, 22",
+    "requirement": "Final-preview5s SLO and resolver8s cap shall be measured separately; pending acknowledgment cannot count as successful final preview.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BK-SUP-001",
+    "section": "18, 22",
+    "requirement": "Concierge and manual observations shall remain labeled; seed anecdotes shall not be presented as live automated results.",
+    "configuration": "V1",
+    "verification": [
+      "V41"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "design_addition",
+      "locator": "Reconciliation decisions RC01–RC24; this revision"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BK-DOC-001",
+    "section": "23",
+    "requirement": "The generated project-knowledge edition shall contain no more than three stable Markdown documents while preserving the complete venture, release and qualification definitions.",
+    "configuration": "V1 project baseline",
+    "verification": [
+      "V45"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I06",
+      "kind": "design_addition",
+      "locator": "Owner project-file warning"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1 baseline and subsequent revisions"
+  },
+  {
+    "id": "BK-DOC-002",
+    "section": "23",
+    "requirement": "Consolidation shall retain every controlled requirement, work package, verification plan and source disposition and embed self-contained contracts without duplicate standalone schema mirrors.",
+    "configuration": "V1 project baseline",
+    "verification": [
+      "V45"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I06",
+      "kind": "design_addition",
+      "locator": "Owner project-file warning"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1 baseline and subsequent revisions"
+  },
+  {
+    "id": "BK-DOC-003",
+    "section": "23",
+    "requirement": "Replacement shall preserve originals and unique edits, require exact target identification, and never claim live file removal without a successful authorized mutation.",
+    "configuration": "V1 project baseline",
+    "verification": [
+      "V45"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I06",
+      "kind": "design_addition",
+      "locator": "Owner project-file warning"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1 baseline and subsequent revisions"
+  },
+  {
+    "id": "BK-DOC-004",
+    "section": "23",
+    "requirement": "All published editions shall identify a common baseline, generation inputs and actual verification scope; packaging success shall not be reported as product qualification.",
+    "configuration": "V1 project baseline",
+    "verification": [
+      "V45"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I06",
+      "kind": "design_addition",
+      "locator": "Owner project-file warning"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1 baseline and subsequent revisions"
+  },
+  {
+    "id": "BK-API-002",
+    "section": "22.8",
+    "requirement": "V1 operator health, source control, observation correction, review and alert-suppression operations shall require separate role authorization and append-only audit.",
+    "configuration": "V1 operator service",
+    "verification": [
+      "V40",
+      "V45"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "design_addition",
+      "locator": "OP-01–OP-05; added explicit interface"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1 baseline and subsequent revisions"
+  },
+  {
+    "id": "SH-DEC-001",
+    "section": "1,4,9",
+    "requirement": "The full product shall treat broad market coverage as internal work and shall default to a compressed decision set rather than exposing duplicate merchant listings as separate product decisions.",
+    "configuration": "V2 / full target",
+    "verification": [
+      "V46"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2 / full target"
+  },
+  {
+    "id": "SH-DEC-002",
+    "section": "4,9",
+    "requirement": "A shopping-mission result shall identify the recommended route, materially different alternatives, checked coverage, relevant unknowns and a user-controlled Show all path.",
+    "configuration": "V2 / full target",
+    "verification": [
+      "V46"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2 / full target"
+  },
+  {
+    "id": "SH-DEC-003",
+    "section": "4,9,19",
+    "requirement": "The product shall measure decision effort and external re-search without optimizing for engagement time or result count.",
+    "configuration": "V2 / venture measurement",
+    "verification": [
+      "V46",
+      "V49"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2 / venture measurement"
+  },
+  {
+    "id": "SH-DEC-004",
+    "section": "4,9",
+    "requirement": "Canonicalization and route clustering shall prevent one exact product sold by many merchants from appearing as many independent product decisions by default.",
+    "configuration": "V2 / full target",
+    "verification": [
+      "V46"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2 / full target"
+  },
+  {
+    "id": "SH-DEC-005",
+    "section": "19",
+    "requirement": "User evaluation shall compare Basket against the shopper’s incumbent/default-vendor workflow and record whether a Basket recommendation eliminates additional manual vendor searches.",
+    "configuration": "V1 research + V2 mission research",
+    "verification": [
+      "V49"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1 research + V2 mission research"
+  },
+  {
+    "id": "SH-ROUTE-001",
+    "section": "10,17",
+    "requirement": "Route evaluation shall preserve delivery, return, warranty/service, seller, membership and uncertainty attributes in addition to price components.",
+    "configuration": "V2 / EXT-EXECUTION",
+    "verification": [
+      "V47"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2 / EXT-EXECUTION"
+  },
+  {
+    "id": "SH-ROUTE-002",
+    "section": "17",
+    "requirement": "A platform- or merchant-funded rebate may create a distinct route only when funding, user value, attribution effect and economics are explicit; it shall not alter the organic evidence ranking invisibly.",
+    "configuration": "EXT-EXECUTION",
+    "verification": [
+      "V47"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "EXT-EXECUTION"
+  },
+  {
+    "id": "SH-ROUTE-003",
+    "section": "17",
+    "requirement": "Route Protection shall identify the obligor, covered event, limit, exclusions, claim/reimbursement process, duration and jurisdictional approval before enablement.",
+    "configuration": "EXT-EXECUTION",
+    "verification": [
+      "V48"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "EXT-EXECUTION"
+  },
+  {
+    "id": "SH-ROUTE-004",
+    "section": "17",
+    "requirement": "The product shall not label Route Protection insurance, warranty or service contract until the actual contract and jurisdictional review support that label.",
+    "configuration": "EXT-EXECUTION",
+    "verification": [
+      "V48"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "EXT-EXECUTION"
+  },
+  {
+    "id": "SH-ROUTE-005",
+    "section": "17",
+    "requirement": "Amenity parity shall be permitted without proxying the sale when merchant checkout plus a qualified subsidy or protection yields the intended user outcome.",
+    "configuration": "EXT-EXECUTION",
+    "verification": [
+      "V47",
+      "V48"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "EXT-EXECUTION"
+  },
+  {
+    "id": "SH-ROUTE-006",
+    "section": "17",
+    "requirement": "A proxy/resale route shall be enabled only when user value is demonstrated and funds flow, merchant role, refunds, chargebacks, taxes, benefit preservation and staffed support are qualified.",
+    "configuration": "EXT-EXECUTION",
+    "verification": [
+      "V47",
+      "V48"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "EXT-EXECUTION"
+  },
+  {
+    "id": "SH-UI-007",
+    "section": "4,22",
+    "requirement": "Project traceability, requirement-verifier state and engineering progress shall remain outside ordinary shopper navigation; consumer provenance shall be limited to shopping-relevant source, freshness, price and eligibility evidence.",
+    "configuration": "V1–full target",
+    "verification": [
+      "V19"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I05",
+      "kind": "owner_direction",
+      "locator": "Owner conversation 2026-10-05"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1–full target"
+  },
+  {
+    "id": "SH-VER-001",
+    "section": "24",
+    "requirement": "The release manifest shall version source PRD, system specification, product phase, executable Drop, behavior contract, data schema and extension packages independently and preserve predecessor hashes.",
+    "configuration": "All",
+    "verification": [
+      "V50"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "All"
+  },
+  {
+    "id": "SH-HAND-001",
+    "section": "27",
+    "requirement": "The kit shall provide an owner-first entry point identifying safe actions, the deployable child ZIP, unsupported capabilities, escalation owners and hard stop conditions without requiring previous chat history.",
+    "configuration": "All",
+    "verification": [
+      "V58"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "All"
+  },
+  {
+    "id": "SH-HAND-002",
+    "section": "27",
+    "requirement": "Missing operator, reviewer, deployment account, credential or approved budget shall block the dependent live capability rather than be inferred from an example.",
+    "configuration": "Live profiles",
+    "verification": [
+      "V58",
+      "V51"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Live profiles"
+  },
+  {
+    "id": "SH-HAND-003",
+    "section": "27",
+    "requirement": "The operating handoff shall assign ongoing maintenance, source review, security update, backup/restore, billing and incident responsibilities and include a safe shutdown path.",
+    "configuration": "Operated service",
+    "verification": [
+      "V58"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Operated service"
+  },
+  {
+    "id": "SH-HAND-004",
+    "section": "24,27",
+    "requirement": "The request coverage register shall retain all owner scope and source requirements with explicit implemented, planned, blocked or superseded dispositions and source locators.",
+    "configuration": "All",
+    "verification": [
+      "V61"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "All"
+  },
+  {
+    "id": "SH-GRAD-001",
+    "section": "26",
+    "requirement": "A release shall fail closed when any required critical gate is missing, failing, stale or unsupported, independent of the aggregate number of passing tests.",
+    "configuration": "All",
+    "verification": [
+      "V51"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "All"
+  },
+  {
+    "id": "SH-GRAD-002",
+    "section": "26",
+    "requirement": "Protected acceptance vectors and verifier policy shall be anchored outside the implementation agent writable workspace; a local mutable hash file shall not be treated as independent authority.",
+    "configuration": "Consequential agent work",
+    "verification": [
+      "V51"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Consequential agent work"
+  },
+  {
+    "id": "SH-GRAD-003",
+    "section": "26",
+    "requirement": "Changes to behavior, interface-only mapping, oracle defects, source fixtures and implementation refactors shall use distinct change records with before/after semantics and the required approval.",
+    "configuration": "All",
+    "verification": [
+      "V51"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "All"
+  },
+  {
+    "id": "SH-GRAD-004",
+    "section": "26",
+    "requirement": "Qualified evidence shall bind exact source, behavior version, environment, artifact manifest, scope and expiry; expert attestations shall verify signature and allowed reviewer scope.",
+    "configuration": "Live profiles",
+    "verification": [
+      "V51"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Live profiles"
+  },
+  {
+    "id": "SH-GRAD-005",
+    "section": "26",
+    "requirement": "Project metrics shall separate reference checks, full behavioral coverage, integration, real-device/live qualification and production release; partial rule tests shall not label a whole requirement complete.",
+    "configuration": "All",
+    "verification": [
+      "V51",
+      "V52"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "All"
+  },
+  {
+    "id": "SH-GRAD-006",
+    "section": "26",
+    "requirement": "The grading system shall retain failed and blocked runs and test its own missing-evidence, altered-oracle, stale-build, invalid-signature and wrong-scope paths.",
+    "configuration": "All",
+    "verification": [
+      "V51"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "All"
+  },
+  {
+    "id": "SH-GRAD-007",
+    "section": "26",
+    "requirement": "The controlled suite shall include negative, state, property, metamorphic, fault and cross-implementation cases; frozen finite tests shall not be described as proof of all possible user intent.",
+    "configuration": "All",
+    "verification": [
+      "V51",
+      "V57"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "All"
+  },
+  {
+    "id": "SH-PLAT-001",
+    "section": "25",
+    "requirement": "Safari on macOS/iOS and Chromium on macOS shall be primary qualification targets; Firefox desktop and Windows shall be secondary explicit targets rather than absent or inferred passes.",
+    "configuration": "Apple-first service",
+    "verification": [
+      "V54",
+      "V55",
+      "V56"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Apple-first service"
+  },
+  {
+    "id": "SH-PLAT-002",
+    "section": "25",
+    "requirement": "Browser/OS/cohort priorities shall be recorded as product decisions, not inferred from stereotypes or aggregate web-traffic shares; ordinary compatible web access shall not be needlessly blocked.",
+    "configuration": "All",
+    "verification": [
+      "V61"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "All"
+  },
+  {
+    "id": "SH-PLAT-003",
+    "section": "25",
+    "requirement": "Each client shall declare supported versions, permission and lifecycle behavior, with actual-device evidence separate from emulator or another engine.",
+    "configuration": "Enabled clients",
+    "verification": [
+      "V54",
+      "V55",
+      "V56",
+      "V59"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Enabled clients"
+  },
+  {
+    "id": "SH-PLAT-004",
+    "section": "25",
+    "requirement": "The PWA service worker shall not cache private APIs or imply persistent scheduled crawling; offline state, installation, updates, push and eviction shall have explicit tested semantics.",
+    "configuration": "PWA",
+    "verification": [
+      "V54"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "PWA"
+  },
+  {
+    "id": "SH-PLAT-005",
+    "section": "25",
+    "requirement": "Native iOS sharing, app groups, background suspension, secure storage, push and distribution shall be independently qualified and shall not be inferred from Expo Go or Safari extension packaging.",
+    "configuration": "Native iOS",
+    "verification": [
+      "V59"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Native iOS"
+  },
+  {
+    "id": "SH-EXT-001",
+    "section": "25",
+    "requirement": "The capture extension shall use explicit user gesture, least permissions and a minimal reviewed payload; it shall not read unrelated browsing, cookies, account pages, private codes or purchase authority.",
+    "configuration": "EXT trio",
+    "verification": [
+      "V55",
+      "V56"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "EXT trio"
+  },
+  {
+    "id": "SH-EXT-002",
+    "section": "25",
+    "requirement": "Safari, Chromium and Firefox packages shall have separate manifests, distribution identities and qualification receipts; one target passing shall not qualify another.",
+    "configuration": "EXT trio",
+    "verification": [
+      "V55",
+      "V56"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "EXT trio"
+  },
+  {
+    "id": "SH-EXT-003",
+    "section": "25",
+    "requirement": "The receiving application shall validate and bound handoff data, remove transient payload from the displayed URL, and require user review before committing a save.",
+    "configuration": "EXT/web",
+    "verification": [
+      "V52",
+      "V55",
+      "V56"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "EXT/web"
+  },
+  {
+    "id": "SH-EXT-004",
+    "section": "25",
+    "requirement": "Firefox distribution shall accurately declare browsing-activity and website-content transmission and meet applicable signing/consent requirements; iOS Firefox extension support shall not be claimed.",
+    "configuration": "EXT Firefox",
+    "verification": [
+      "V56"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "EXT Firefox"
+  },
+  {
+    "id": "SH-EXT-005",
+    "section": "25",
+    "requirement": "Safari distribution shall use an actual reviewed Apple packaging/signing path, whether browser packager or native Xcode project, and shall retain denial/revocation/manual fallback behavior.",
+    "configuration": "EXT Safari",
+    "verification": [
+      "V55"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "EXT Safari"
+  },
+  {
+    "id": "SH-STACK-001",
+    "section": "24",
+    "requirement": "Shared behavior, contracts, identity, money, state machines and test vectors shall remain portable across web, extension, mobile and backend implementations without assuming shared rendering or identical lifecycle.",
+    "configuration": "Full lifecycle",
+    "verification": [
+      "V57"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Full lifecycle"
+  },
+  {
+    "id": "SH-STACK-002",
+    "section": "24",
+    "requirement": "Any runtime or language substitution shall pass the same behavioral contract and a workload-equivalent benchmark before claimed performance or cost gains justify rollout.",
+    "configuration": "Migrations",
+    "verification": [
+      "V57"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Migrations"
+  },
+  {
+    "id": "SH-STACK-003",
+    "section": "24",
+    "requirement": "Benchmark reports shall preserve hardware, runtime, inputs, warmup, repetitions, allocations/resources, errors and limitations, and shall mark unavailable runtimes not run rather than estimate their result.",
+    "configuration": "Performance work",
+    "verification": [
+      "V57"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Performance work"
+  },
+  {
+    "id": "SH-STACK-004",
+    "section": "24",
+    "requirement": "Prototype-to-production migrations shall identify directly reusable, adapted and disposable components, preserve user data/contracts, and requalify UI/performance/native assumptions not transferable from the prototype.",
+    "configuration": "Lifecycle",
+    "verification": [
+      "V57"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Lifecycle"
+  },
+  {
+    "id": "SH-OPS-IMPORT-001",
+    "section": "27",
+    "requirement": "Imported state shall validate URLs and data, require ownership confirmation before replacement, and demote inherited unqualified source observations and prior alerts rather than treating them as current truth.",
+    "configuration": "DROP/V1",
+    "verification": [
+      "V52"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "DROP/V1"
+  },
+  {
+    "id": "SH-OPS-MIG-001",
+    "section": "27",
+    "requirement": "Older local workspace bytes shall remain separate and exportable for review; a new viewer shall not silently inherit founder Wallet, loyalty, card or membership facts.",
+    "configuration": "DROP/V1",
+    "verification": [
+      "V52"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "DROP/V1"
+  },
+  {
+    "id": "SH-PUB-001",
+    "section": "26,27",
+    "requirement": "Public deployment files shall exclude private project controls, verifier/source requirement modules, credentials, real redeemable codes and historical prototype-only personal fixtures.",
+    "configuration": "All public artifacts",
+    "verification": [
+      "V52"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "All public artifacts"
+  },
+  {
+    "id": "SH-PUB-002",
+    "section": "27",
+    "requirement": "Current freshness, expiry and notification visibility shall use the actual clock in consumer builds; test clocks shall be isolated from shopper state and historical snapshots shall remain dated.",
+    "configuration": "DROP/V1",
+    "verification": [
+      "V52"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "DROP/V1"
+  },
+  {
+    "id": "SH-NET-001",
+    "section": "27",
+    "requirement": "Source fetching shall bind a validated public DNS result to the actual TLS connection and revalidate every redirect, with total elapsed/body/redirect limits and explicit access policy.",
+    "configuration": "Acquisition",
+    "verification": [
+      "V53"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Acquisition"
+  },
+  {
+    "id": "SH-NET-002",
+    "section": "27",
+    "requirement": "Generic, aggregate or conflicting offers and unrelated sold-out text shall not establish an exact variant observation; null/empty/missing prices shall never coerce to a free offer.",
+    "configuration": "Acquisition",
+    "verification": [
+      "V53"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Acquisition"
+  },
+  {
+    "id": "SH-NET-003",
+    "section": "27",
+    "requirement": "Live source endpoints shall be disabled by default until policy, deployment, authentication/abuse controls, budget and source qualification are enabled through their approved gates.",
+    "configuration": "Owner preview to live",
+    "verification": [
+      "V53",
+      "V58"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "Owner preview to live"
+  },
+  {
+    "id": "SH-ROUTE-007",
+    "section": "29",
+    "requirement": "Route augmentation shall separately represent cash discount, later rebate, actual delivery, return obligation, warranty scope, obligor and residual risk; compensation shall not be described as recreating the missing service.",
+    "configuration": "E0A+",
+    "verification": [
+      "V60"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "E0A+"
+  },
+  {
+    "id": "SH-ROUTE-008",
+    "section": "29",
+    "requirement": "Protection/service/insurance classification and platform transaction role shall follow actual contracts, jurisdiction, funds flow and specialist review; product labels and virtual cards shall not bypass obligations.",
+    "configuration": "E0A/E2–E4",
+    "verification": [
+      "V60"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "E0A/E2–E4"
+  },
+  {
+    "id": "SH-ROUTE-009",
+    "section": "29",
+    "requirement": "Augmented and proxy routes shall budget expected loss, servicing cost, reversals, correlated events and payout liquidity separately and shall block underfunded or unapproved guarantees.",
+    "configuration": "E0A/E4",
+    "verification": [
+      "V60"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "E0A/E4"
+  },
+  {
+    "id": "SH-DEC-006",
+    "section": "28",
+    "requirement": "Search-fatigue evaluation shall allow the default merchant to win when appropriate, preserve hard constraints and Show all, and distinguish observed effort reduction from universal completeness or causal financial savings.",
+    "configuration": "V2/study",
+    "verification": [
+      "V49",
+      "V61"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I07",
+      "kind": "owner_direction_and_researched_design",
+      "locator": "Owner consolidation2026-10-05; current design clauses and cited sources"
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2/study"
+  }
+]

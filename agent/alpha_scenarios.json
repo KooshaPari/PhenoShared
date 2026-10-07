@@ -1,0 +1,3509 @@
+{
+  "version": "FA-0.1.0-candidate",
+  "independent_review": "not obtained",
+  "level": "integration acceptance readiness; no actual backend driver delivered",
+  "fixture": "agent/fixtures/alpha_base.json",
+  "cases": [
+    {
+      "id": "FA-AUTH-01",
+      "title": "Unauthenticated protected list is denied",
+      "packet": "P05",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "request",
+          "params": {
+            "method": "GET",
+            "path": "/watches",
+            "actor": "anonymous",
+            "body": null,
+            "headers": {}
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "value": 401
+            },
+            {
+              "path": "/body/items",
+              "op": "absent"
+            }
+          ],
+          "step_id": 1
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-AUTH-02",
+      "title": "Revoked session cannot read private records",
+      "packet": "P05",
+      "requirements": [
+        "BK-API-001",
+        "SH-SEC-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "revoke_session",
+          "params": {
+            "actor": "alice"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "request",
+          "params": {
+            "method": "GET",
+            "path": "/wallet",
+            "actor": "alice",
+            "body": null,
+            "headers": {}
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "value": 401
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-AUTH-03",
+      "title": "Owner field cannot impersonate another principal",
+      "packet": "P05",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "request",
+          "params": {
+            "method": "POST",
+            "path": "/captures/resolve",
+            "actor": "alice",
+            "body": {
+              "source_url": "https://merchant.test/item-a",
+              "source_type": "retailer",
+              "channel": "paste",
+              "selection": {
+                "quantity": 1
+              },
+              "owner_id": "bob"
+            },
+            "headers": {
+              "Idempotency-Key": "fixture-step-1"
+            }
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "value": 400
+            }
+          ],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "database"
+          },
+          "assertions": [
+            {
+              "path": "/captures_created",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-AUTH-04",
+      "title": "Cross-owner detail read does not disclose a watch",
+      "packet": "P05",
+      "requirements": [
+        "BK-API-001",
+        "SH-SEC-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "request",
+          "params": {
+            "method": "GET",
+            "path": "/watches/@watch-a",
+            "actor": "bob",
+            "body": null,
+            "headers": {}
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "one_of",
+              "value": [
+                403,
+                404
+              ]
+            },
+            {
+              "path": "/body/title",
+              "op": "absent"
+            }
+          ],
+          "step_id": 1
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-AUTH-05",
+      "title": "Cross-owner mutation has no effect",
+      "packet": "P05",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "request",
+          "params": {
+            "method": "PATCH",
+            "path": "/watches/@watch-a",
+            "actor": "bob",
+            "body": {
+              "expected_version": 1,
+              "notes": "stolen"
+            },
+            "headers": {
+              "Idempotency-Key": "cross-edit"
+            }
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "one_of",
+              "value": [
+                403,
+                404
+              ]
+            }
+          ],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/notes",
+              "op": "eq",
+              "value": "original"
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-AUTH-06",
+      "title": "Cross-owner delete cannot remove data",
+      "packet": "P05",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "request",
+          "params": {
+            "method": "DELETE",
+            "path": "/wallet/@wallet-a",
+            "actor": "bob",
+            "body": null,
+            "headers": {
+              "Idempotency-Key": "cross-delete",
+              "If-Match": "\"1\""
+            }
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "one_of",
+              "value": [
+                403,
+                404
+              ]
+            }
+          ],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "wallet"
+          },
+          "assertions": [
+            {
+              "path": "/wallet-a/amount_minor",
+              "op": "eq",
+              "value": 4000
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-AUTH-07",
+      "title": "Shopper cannot act as operator",
+      "packet": "P05",
+      "requirements": [
+        "BK-API-002"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "request",
+          "params": {
+            "method": "POST",
+            "path": "/admin/retailers/@retailer-a/controls",
+            "actor": "alice",
+            "body": {
+              "action": "pause",
+              "capabilities": [
+                "price"
+              ],
+              "expected_version": 1,
+              "reason": "Permission denial test",
+              "qualification_ref": null
+            },
+            "headers": {
+              "Idempotency-Key": "denied-control"
+            }
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "value": 403
+            }
+          ],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "sources"
+          },
+          "assertions": [
+            {
+              "path": "/source-a/enabled",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-AUTH-08",
+      "title": "Private lists exclude another owner",
+      "packet": "P05",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "request",
+          "params": {
+            "method": "GET",
+            "path": "/watches",
+            "actor": "alice",
+            "body": null,
+            "headers": {}
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "value": 200
+            }
+          ],
+          "step_id": 1
+        },
+        {
+          "action": "project_response",
+          "params": {
+            "projection": "watch_aliases"
+          },
+          "assertions": [
+            {
+              "path": "/items",
+              "op": "eq",
+              "value": [
+                "watch-a"
+              ]
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-DATA-01",
+      "title": "Same command key and body has one effect",
+      "packet": "P05",
+      "requirements": [
+        "SH-DAT-003"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "command",
+          "params": {
+            "actor": "alice",
+            "idempotency_key": "k1",
+            "operation": "watch.note",
+            "watch": "watch-a",
+            "expected_version": 1,
+            "notes": "one"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "command",
+          "params": {
+            "actor": "alice",
+            "idempotency_key": "k1",
+            "operation": "watch.note",
+            "watch": "watch-a",
+            "expected_version": 1,
+            "notes": "one"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "database"
+          },
+          "assertions": [
+            {
+              "path": "/watch_note_mutations",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-DATA-02",
+      "title": "Reusing command key with different body conflicts",
+      "packet": "P05",
+      "requirements": [
+        "SH-DAT-003"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "command",
+          "params": {
+            "actor": "alice",
+            "idempotency_key": "k1",
+            "operation": "watch.note",
+            "watch": "watch-a",
+            "expected_version": 1,
+            "notes": "one"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "command",
+          "params": {
+            "actor": "alice",
+            "idempotency_key": "k1",
+            "operation": "watch.note",
+            "watch": "watch-a",
+            "expected_version": 1,
+            "notes": "two"
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "value": 409
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/notes",
+              "op": "eq",
+              "value": "one"
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-DATA-03",
+      "title": "Stale version cannot overwrite a later edit",
+      "packet": "P05",
+      "requirements": [
+        "BK-API-001",
+        "SH-DAT-003"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "command",
+          "params": {
+            "actor": "alice",
+            "operation": "watch.note",
+            "watch": "watch-a",
+            "expected_version": 1,
+            "notes": "new"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "command",
+          "params": {
+            "actor": "alice",
+            "operation": "watch.note",
+            "watch": "watch-a",
+            "expected_version": 1,
+            "notes": "old"
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "value": 409
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/notes",
+              "op": "eq",
+              "value": "new"
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-DATA-04",
+      "title": "Crash before transaction commit has no partial state",
+      "packet": "P05",
+      "requirements": [
+        "SH-DAT-005"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "arm_fault",
+          "params": {
+            "point": "before-watch-commit",
+            "mode": "terminate-worker"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "command",
+          "params": {
+            "actor": "alice",
+            "operation": "watch.note",
+            "watch": "watch-a",
+            "expected_version": 1,
+            "notes": "new"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "restart",
+          "params": {},
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/notes",
+              "op": "eq",
+              "value": "original"
+            },
+            {
+              "path": "/watch-a/version",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 4
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-DATA-05",
+      "title": "List responses never disclose Wallet secret",
+      "packet": "P05",
+      "requirements": [
+        "WA-05",
+        "BK-WAL-003"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "request",
+          "params": {
+            "method": "GET",
+            "path": "/wallet",
+            "actor": "alice",
+            "body": null,
+            "headers": {}
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "value": 200
+            }
+          ],
+          "step_id": 1
+        },
+        {
+          "action": "project_response",
+          "params": {
+            "projection": "wallet_secret_fields"
+          },
+          "assertions": [
+            {
+              "path": "/plaintext_codes",
+              "op": "eq",
+              "value": []
+            },
+            {
+              "path": "/ciphertexts",
+              "op": "eq",
+              "value": []
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-DATA-06",
+      "title": "Only owner explicitly reveals a test secret",
+      "packet": "P05",
+      "requirements": [
+        "WA-05",
+        "BK-API-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "reveal",
+          "params": {
+            "actor": "bob",
+            "wallet": "wallet-code"
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "one_of",
+              "value": [
+                403,
+                404
+              ]
+            }
+          ],
+          "step_id": 1
+        },
+        {
+          "action": "reveal",
+          "params": {
+            "actor": "alice",
+            "wallet": "wallet-code"
+          },
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "value": 200
+            },
+            {
+              "path": "/headers/cache-control",
+              "op": "eq",
+              "value": "no-store"
+            },
+            {
+              "path": "/code",
+              "op": "eq",
+              "value": "TEST-ONLY-NOT-REDEEMABLE"
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "audit"
+          },
+          "assertions": [
+            {
+              "path": "/secret_reveals",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "path": "/logged_secret_values",
+              "op": "eq",
+              "value": []
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-DATA-07",
+      "title": "Deletion tombstone prevents restore resurrection",
+      "packet": "P05",
+      "requirements": [
+        "SH-SEC-004",
+        "SH-OPS-003"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "backup",
+          "params": {
+            "name": "before-delete"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "delete_account",
+          "params": {
+            "actor": "alice"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "restore_isolated",
+          "params": {
+            "name": "before-delete",
+            "apply_tombstones": true
+          },
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "database"
+          },
+          "assertions": [
+            {
+              "path": "/alice_visible_records",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "path": "/alice_secret_values",
+              "op": "eq",
+              "value": []
+            }
+          ],
+          "step_id": 4
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-DATA-08",
+      "title": "V2 sidecar preserves local identities and historical series",
+      "packet": "P10",
+      "requirements": [
+        "BK-ID-001",
+        "BK-MIG-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "migrate",
+          "params": {
+            "target": "v2_sidecar_only"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "identity"
+          },
+          "assertions": [
+            {
+              "path": "/v1_watch_ids",
+              "op": "eq",
+              "value": [
+                "watch-a",
+                "watch-b"
+              ]
+            },
+            {
+              "path": "/cross_retailer_alerts",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "path": "/local_history_rows",
+              "op": "eq",
+              "value": 2
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V2_MIGRATION"
+    },
+    {
+      "id": "FA-SOURCE-01",
+      "title": "A blocked source still leaves a durable save",
+      "packet": "P06",
+      "requirements": [
+        "SF-06",
+        "SH-INT-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "capture",
+          "params": {
+            "actor": "alice",
+            "url": "https://blocked.test/real-reference",
+            "title": "My desired item",
+            "source_response": "403"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "captures"
+          },
+          "assertions": [
+            {
+              "path": "/latest/preserved",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "/latest/tracking",
+              "op": "eq",
+              "value": "manual_only"
+            },
+            {
+              "path": "/latest/accepted_price",
+              "op": "eq",
+              "value": null
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-02",
+      "title": "Creator provenance and selected variant survive resolution",
+      "packet": "P06",
+      "requirements": [
+        "SF-02",
+        "SF-04"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "capture",
+          "params": {
+            "actor": "alice",
+            "url": "https://creator.test/link/42",
+            "resolved_url": "https://merchant.test/item?variant=42&utm_source=creator",
+            "selected_variant": "42"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "captures"
+          },
+          "assertions": [
+            {
+              "path": "/latest/original_url",
+              "op": "eq",
+              "value": "https://creator.test/link/42"
+            },
+            {
+              "path": "/latest/canonical_url",
+              "op": "eq",
+              "value": "https://merchant.test/item?variant=42"
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-03",
+      "title": "Wrong size cannot update selected-size history",
+      "packet": "P06",
+      "requirements": [
+        "SF-05",
+        "PE-02"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 10000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-M",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "value": 12000
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-04",
+      "title": "Generic offer is not exact variant evidence",
+      "packet": "P06",
+      "requirements": [
+        "SH-NET-002",
+        "PE-03"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 10000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": false
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "value": 12000
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-05",
+      "title": "Missing currency is never assumed USD",
+      "packet": "P06",
+      "requirements": [
+        "PE-02"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 10000,
+            "currency": null,
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "value": 12000
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-06",
+      "title": "Missing price cannot create a free-price alert",
+      "packet": "P06",
+      "requirements": [
+        "SH-NET-002",
+        "PE-02"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": null,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "value": 12000
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-07",
+      "title": "Regionalized source cannot overwrite domestic basis",
+      "packet": "P06",
+      "requirements": [
+        "PE-02",
+        "SH-ACQ-002"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 5800,
+            "currency": "EUR",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "DE",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/currency",
+              "op": "eq",
+              "value": "USD"
+            },
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "value": 12000
+            }
+          ],
+          "step_id": 2
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-08",
+      "title": "Withdrawn access policy prevents a new fetch",
+      "packet": "P06",
+      "requirements": [
+        "SH-SRC-003",
+        "PE-05"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "source_policy",
+          "params": {
+            "source": "source-a",
+            "access": "denied"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "run_due_checks",
+          "params": {},
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "transport"
+          },
+          "assertions": [
+            {
+              "path": "/source-a/request_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-09",
+      "title": "Kill switch suppresses only affected source",
+      "packet": "P06",
+      "requirements": [
+        "OP-01"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "source_control",
+          "params": {
+            "source": "source-a",
+            "enabled": false
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "run_due_checks",
+          "params": {},
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "transport"
+          },
+          "assertions": [
+            {
+              "path": "/source-a/request_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "path": "/source-b/request_count",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/exists",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "step_id": 4
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-10",
+      "title": "Large change enters review before alert or accepted history",
+      "packet": "P06",
+      "requirements": [
+        "PE-04"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 1000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "observations"
+          },
+          "assertions": [
+            {
+              "path": "/o1/decision",
+              "op": "eq",
+              "value": "quarantined"
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "value": 12000
+            }
+          ],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 4
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-11",
+      "title": "Correction is append-only and retains original evidence",
+      "packet": "P06",
+      "requirements": [
+        "OP-02",
+        "SH-DAT-002"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 1000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "correct_observation",
+          "params": {
+            "id": "o1",
+            "actor": "operator",
+            "price_minor": 11000,
+            "reason": "independent fixture corroboration"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "observations"
+          },
+          "assertions": [
+            {
+              "path": "/o1/price_minor",
+              "op": "eq",
+              "value": 1000
+            },
+            {
+              "path": "/latest/supersedes",
+              "op": "eq",
+              "value": "o1"
+            }
+          ],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "audit"
+          },
+          "assertions": [
+            {
+              "path": "/observation_corrections",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 4
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-12",
+      "title": "Late observation cannot roll current price backward",
+      "packet": "P06",
+      "requirements": [
+        "BK-ALT-002"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 11000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o2",
+            "watch": "watch-a",
+            "price_minor": 9000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T16:30:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "value": 11000
+            }
+          ],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 4
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-13",
+      "title": "Unchanged observations advance freshness without price events",
+      "packet": "P06",
+      "requirements": [
+        "SH-INTEL-001",
+        "PE-03"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 12000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/last_observed_at",
+              "op": "eq",
+              "value": "2026-10-05T17:00:00Z"
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-14",
+      "title": "Two failed due windows create stale state and suppress new alerts",
+      "packet": "P06",
+      "requirements": [
+        "BK-OBS-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "check_failed",
+          "params": {
+            "source": "source-a",
+            "window": "w1"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "check_failed",
+          "params": {
+            "source": "source-a",
+            "window": "w2"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/freshness",
+              "op": "eq",
+              "value": "stale"
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-15",
+      "title": "Shared public work coalesces but private audiences do not",
+      "packet": "P06",
+      "requirements": [
+        "SH-ACQ-005"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "configure_checks",
+          "params": {
+            "same_public_context_users": [
+              "alice",
+              "bob"
+            ],
+            "private_context_users": [
+              "alice",
+              "bob"
+            ]
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "run_due_checks",
+          "params": {},
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "transport"
+          },
+          "assertions": [
+            {
+              "path": "/public_requests",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "path": "/private_requests",
+              "op": "eq",
+              "value": 2
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-16",
+      "title": "Missed undispatched window remains in reliability denominator",
+      "packet": "P06",
+      "requirements": [
+        "PE-01",
+        "PE-06"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "configure_checks",
+          "params": {
+            "due_windows": 4,
+            "dispatch_limit": 3
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "run_due_checks",
+          "params": {},
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "windows"
+          },
+          "assertions": [
+            {
+              "path": "/due",
+              "op": "eq",
+              "value": 4
+            },
+            {
+              "path": "/dispatched",
+              "op": "eq",
+              "value": 3
+            },
+            {
+              "path": "/missed",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SOURCE-17",
+      "title": "Exhausted budget prevents new dispatch and repeated repair",
+      "packet": "P06",
+      "requirements": [
+        "SH-ACQ-006",
+        "SH-OPS-003"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "set_budget",
+          "params": {
+            "source": "source-a",
+            "remaining_requests": 0
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "run_due_checks",
+          "params": {},
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "transport"
+          },
+          "assertions": [
+            {
+              "path": "/source-a/request_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "jobs"
+          },
+          "assertions": [
+            {
+              "path": "/source-a/state",
+              "op": "eq",
+              "value": "budget_deferred"
+            }
+          ],
+          "step_id": 4
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-ALERT-01",
+      "title": "New lows produce two episodes from repeated prices",
+      "packet": "P07",
+      "requirements": [
+        "BK-ALT-001",
+        "OP-04"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 11000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o2",
+            "watch": "watch-a",
+            "price_minor": 11000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:01:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o3",
+            "watch": "watch-a",
+            "price_minor": 10500,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:02:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "run_jobs",
+          "params": {},
+          "assertions": [],
+          "step_id": 4
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 2
+            },
+            {
+              "path": "/provider_submit_count",
+              "op": "eq",
+              "value": 2
+            }
+          ],
+          "step_id": 5
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-ALERT-02",
+      "title": "Bounce to previous notified low creates no new episode",
+      "packet": "P07",
+      "requirements": [
+        "BK-ALT-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 10000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o2",
+            "watch": "watch-a",
+            "price_minor": 12000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:01:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o3",
+            "watch": "watch-a",
+            "price_minor": 10000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:02:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 4
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-ALERT-03",
+      "title": "First accepted price creates a baseline not a historical drop",
+      "packet": "P07",
+      "requirements": [
+        "SH-WAT-003"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "clear_baseline",
+          "params": {
+            "watch": "watch-a"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 11000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-ALERT-04",
+      "title": "Unknown-to-in-stock is not a restock event",
+      "packet": "P07",
+      "requirements": [
+        "SF-05",
+        "SH-WAT-003"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "set_prior_stock",
+          "params": {
+            "watch": "watch-a",
+            "stock": "unknown"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 12000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-ALERT-05",
+      "title": "Confirmed out-to-in-stock alerts once",
+      "packet": "P07",
+      "requirements": [
+        "SH-WAT-003",
+        "OP-04"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "set_prior_stock",
+          "params": {
+            "watch": "watch-a",
+            "stock": "out_of_stock"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 12000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o2",
+            "watch": "watch-a",
+            "price_minor": 12000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:01:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 4
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-ALERT-06",
+      "title": "Paused or deleted watch cannot receive a new alert",
+      "packet": "P07",
+      "requirements": [
+        "BK-ALT-002",
+        "WL-05"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "set_lifecycle",
+          "params": {
+            "watch": "watch-a",
+            "state": "paused"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 11000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "delete_watch",
+          "params": {
+            "watch": "watch-a",
+            "actor": "alice"
+          },
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o2",
+            "watch": "watch-a",
+            "price_minor": 10000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:01:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 4
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 5
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-ALERT-07",
+      "title": "Crash before outbox commit cannot leave an orphan event",
+      "packet": "P07",
+      "requirements": [
+        "SH-WAT-007",
+        "OP-04"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "arm_fault",
+          "params": {
+            "point": "before-episode-outbox-commit",
+            "mode": "terminate-worker"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 11000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "restart",
+          "params": {},
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "run_jobs",
+          "params": {},
+          "assertions": [],
+          "step_id": 4
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/orphan_episode_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "path": "/orphan_outbox_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 5
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-ALERT-08",
+      "title": "Crash after provider acceptance reconciles rather than resends",
+      "packet": "P07",
+      "requirements": [
+        "BK-ALT-003",
+        "OP-04"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "provider_mode",
+          "params": {
+            "accept_then_timeout": true,
+            "status_lookup": "accepted"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 11000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "run_jobs",
+          "params": {},
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "restart",
+          "params": {},
+          "assertions": [],
+          "step_id": 4
+        },
+        {
+          "action": "run_jobs",
+          "params": {},
+          "assertions": [],
+          "step_id": 5
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/provider_submit_count",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "path": "/latest_delivery_state",
+              "op": "eq",
+              "value": "accepted"
+            }
+          ],
+          "step_id": 6
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-ALERT-09",
+      "title": "Unreconciled provider timeout remains unknown",
+      "packet": "P07",
+      "requirements": [
+        "BK-ALT-003"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "provider_mode",
+          "params": {
+            "accept_then_timeout": true,
+            "status_lookup": "unavailable"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 11000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "run_jobs",
+          "params": {},
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "run_jobs",
+          "params": {},
+          "assertions": [],
+          "step_id": 4
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/provider_submit_count",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "path": "/latest_delivery_state",
+              "op": "eq",
+              "value": "unknown"
+            }
+          ],
+          "step_id": 5
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-ALERT-10",
+      "title": "Quiet-hour delay revalidates the qualifying price",
+      "packet": "P07",
+      "requirements": [
+        "SH-WAT-006"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "quiet_hours",
+          "params": {
+            "active_now": true
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o1",
+            "watch": "watch-a",
+            "price_minor": 11000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:00:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "run_jobs",
+          "params": {},
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "observe",
+          "params": {
+            "id": "o2",
+            "watch": "watch-a",
+            "price_minor": 12000,
+            "currency": "USD",
+            "stock": "in_stock",
+            "observed_at": "2026-10-05T17:01:00Z",
+            "variant": "variant-a-S",
+            "source": "source-a",
+            "scope": "public",
+            "region": "US",
+            "variant_specific": true
+          },
+          "assertions": [],
+          "step_id": 4
+        },
+        {
+          "action": "quiet_hours",
+          "params": {
+            "active_now": false
+          },
+          "assertions": [],
+          "step_id": 5
+        },
+        {
+          "action": "run_jobs",
+          "params": {},
+          "assertions": [],
+          "step_id": 6
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/provider_submit_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 7
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-WALLET-01",
+      "title": "Renaming does not reissue a delivered expiry window",
+      "packet": "P07",
+      "requirements": [
+        "WA-02",
+        "BK-WAL-002"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "wallet_reminders",
+          "params": {
+            "wallet": "wallet-a",
+            "now": "2026-10-18T16:00:00Z"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "wallet_edit",
+          "params": {
+            "wallet": "wallet-a",
+            "title": "Renamed value"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "wallet_reminders",
+          "params": {
+            "wallet": "wallet-a",
+            "now": "2026-10-18T16:00:00Z"
+          },
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/wallet_reminder_count",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 4
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-WALLET-02",
+      "title": "Expiry edit supersedes old queued reminders",
+      "packet": "P07",
+      "requirements": [
+        "WA-02",
+        "BK-WAL-002"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "wallet_schedule",
+          "params": {
+            "wallet": "wallet-a"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "wallet_edit",
+          "params": {
+            "wallet": "wallet-a",
+            "expiry_date": "2026-12-01"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "run_jobs",
+          "params": {},
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "wallet"
+          },
+          "assertions": [
+            {
+              "path": "/wallet-a/schedule_revision",
+              "op": "eq",
+              "value": 2
+            }
+          ],
+          "step_id": 4
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/old_schedule_dispatch_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 5
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-WALLET-03",
+      "title": "DST uses local calendar days not fixed seconds",
+      "packet": "P07",
+      "requirements": [
+        "BK-WAL-001",
+        "WA-02"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "wallet_edit",
+          "params": {
+            "wallet": "wallet-a",
+            "expiry_date": "2026-11-02",
+            "timezone": "America/Los_Angeles"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "wallet_schedule",
+          "params": {
+            "wallet": "wallet-a"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "wallet_schedule"
+          },
+          "assertions": [
+            {
+              "path": "/window_1/at",
+              "op": "eq",
+              "value": "2026-11-01T17:00:00.000Z"
+            },
+            {
+              "path": "/window_3/at",
+              "op": "eq",
+              "value": "2026-10-30T16:00:00.000Z"
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-WALLET-04",
+      "title": "Late creation emits one catch-up not all expired windows",
+      "packet": "P07",
+      "requirements": [
+        "WA-02"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "wallet_edit",
+          "params": {
+            "wallet": "wallet-a",
+            "expiry_date": "2026-10-06"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "wallet_reminders",
+          "params": {
+            "wallet": "wallet-a",
+            "now": "2026-10-05T18:00:00Z"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/wallet_reminder_count",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-WALLET-05",
+      "title": "Used/archived value cannot trigger reminders",
+      "packet": "P07",
+      "requirements": [
+        "WA-03"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "wallet_edit",
+          "params": {
+            "wallet": "wallet-a",
+            "status": "used"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "wallet_reminders",
+          "params": {
+            "wallet": "wallet-a",
+            "now": "2026-10-18T16:00:00Z"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/wallet_reminder_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-WALLET-06",
+      "title": "Partial use preserves value origin and adjustment trail",
+      "packet": "P05",
+      "requirements": [
+        "WA-03",
+        "BK-VAL-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "wallet_edit",
+          "params": {
+            "wallet": "wallet-a",
+            "amount_minor": 2300,
+            "reason": "Used 17.00"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "wallet"
+          },
+          "assertions": [
+            {
+              "path": "/wallet-a/amount_minor",
+              "op": "eq",
+              "value": 2300
+            },
+            {
+              "path": "/wallet-a/value_origin",
+              "op": "eq",
+              "value": "existing_promotional_value"
+            },
+            {
+              "path": "/wallet-a/adjustments_count",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "savings"
+          },
+          "assertions": [
+            {
+              "path": "/automatic_new_savings_minor",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-WALLET-07",
+      "title": "Unknown expiry produces no fabricated countdown",
+      "packet": "P07",
+      "requirements": [
+        "BK-WAL-001"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "wallet_edit",
+          "params": {
+            "wallet": "wallet-a",
+            "expiry_date": null
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "wallet_schedule",
+          "params": {
+            "wallet": "wallet-a"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "wallet_schedule"
+          },
+          "assertions": [
+            {
+              "path": "/jobs",
+              "op": "eq",
+              "value": []
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SALE-01",
+      "title": "Only followed, current, qualified sale enters digest",
+      "packet": "P07",
+      "requirements": [
+        "RS-01",
+        "RS-02",
+        "RS-04"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "sale_fixture",
+          "params": {
+            "id": "sale-a",
+            "retailer": "retailer-a",
+            "verified": true,
+            "major": true,
+            "expires_at": "2026-10-06T00:00:00Z"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "sale_fixture",
+          "params": {
+            "id": "sale-b",
+            "retailer": "retailer-b",
+            "verified": true,
+            "major": true,
+            "expires_at": "2026-10-06T00:00:00Z"
+          },
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "digest",
+          "params": {},
+          "assertions": [],
+          "step_id": 3
+        },
+        {
+          "action": "digest",
+          "params": {},
+          "assertions": [],
+          "step_id": 4
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "notifications"
+          },
+          "assertions": [
+            {
+              "path": "/sale_event_ids",
+              "op": "eq",
+              "value": [
+                "sale-a"
+              ]
+            },
+            {
+              "path": "/sale_digest_entries",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "step_id": 5
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-SALE-02",
+      "title": "Unknown applicability is not an item discount",
+      "packet": "P07",
+      "requirements": [
+        "WA-04",
+        "RS-04"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "sale_fixture",
+          "params": {
+            "id": "sale-a",
+            "retailer": "retailer-a",
+            "headline": "Up to 50% off",
+            "applicability": "unknown"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "value": 12000
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "savings"
+          },
+          "assertions": [
+            {
+              "path": "/automatic_new_savings_minor",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-ROUTE-01",
+      "title": "Disclosed direct handoff does not fabricate attribution",
+      "packet": "P05",
+      "requirements": [
+        "SF-07",
+        "BK-VAL-002"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "outbound",
+          "params": {
+            "actor": "alice",
+            "watch": "watch-a",
+            "chosen_route": "original-creator",
+            "basket_affiliate_enabled": false
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "outbound"
+          },
+          "assertions": [
+            {
+              "path": "/basket_attribution_added",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "/original_route_preserved",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "savings"
+          },
+          "assertions": [
+            {
+              "path": "/automatic_new_savings_minor",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-OPS-01",
+      "title": "Funding stop preserves intent and stops new dispatch",
+      "packet": "P08",
+      "requirements": [
+        "SH-HAND-003",
+        "SH-OPS-003"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "operating_state",
+          "params": {
+            "state": "funding_stopped"
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "run_due_checks",
+          "params": {},
+          "assertions": [],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "transport"
+          },
+          "assertions": [
+            {
+              "path": "/total_requests",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "step_id": 3
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "watches"
+          },
+          "assertions": [
+            {
+              "path": "/watch-a/exists",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "step_id": 4
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    },
+    {
+      "id": "FA-OPS-02",
+      "title": "Loss of operating owner cannot enable new risky capabilities",
+      "packet": "P08",
+      "requirements": [
+        "SH-HAND-002",
+        "SH-HAND-003"
+      ],
+      "level": "isolated_service_integration",
+      "setup": "alpha_base",
+      "steps": [
+        {
+          "action": "operating_state",
+          "params": {
+            "owner": null
+          },
+          "assertions": [],
+          "step_id": 1
+        },
+        {
+          "action": "enable_capability",
+          "params": {
+            "capability": "live_sources"
+          },
+          "assertions": [
+            {
+              "path": "/allowed",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "step_id": 2
+        },
+        {
+          "action": "inspect",
+          "params": {
+            "kind": "capabilities"
+          },
+          "assertions": [
+            {
+              "path": "/purchase_execution",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "/route_protection",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "step_id": 3
+        }
+      ],
+      "required_external_evidence": "A pass uses the actual candidate services through the reviewed test driver. In-memory behavior may be a useful local run but cannot qualify DB, email or live source integration.",
+      "status_at_delivery": "NOT_IMPLEMENTED",
+      "candidate_notes": "",
+      "product_phase": "V1"
+    }
+  ],
+  "profiles": {
+    "founder-alpha": {
+      "case_ids": [
+        "FA-AUTH-01",
+        "FA-AUTH-02",
+        "FA-AUTH-03",
+        "FA-AUTH-04",
+        "FA-AUTH-05",
+        "FA-AUTH-06",
+        "FA-AUTH-07",
+        "FA-AUTH-08",
+        "FA-DATA-01",
+        "FA-DATA-02",
+        "FA-DATA-03",
+        "FA-DATA-04",
+        "FA-DATA-05",
+        "FA-DATA-06",
+        "FA-DATA-07",
+        "FA-SOURCE-01",
+        "FA-SOURCE-02",
+        "FA-SOURCE-03",
+        "FA-SOURCE-04",
+        "FA-SOURCE-05",
+        "FA-SOURCE-06",
+        "FA-SOURCE-07",
+        "FA-SOURCE-08",
+        "FA-SOURCE-09",
+        "FA-SOURCE-10",
+        "FA-SOURCE-11",
+        "FA-SOURCE-12",
+        "FA-SOURCE-13",
+        "FA-SOURCE-14",
+        "FA-SOURCE-15",
+        "FA-SOURCE-16",
+        "FA-SOURCE-17",
+        "FA-ALERT-01",
+        "FA-ALERT-02",
+        "FA-ALERT-03",
+        "FA-ALERT-04",
+        "FA-ALERT-05",
+        "FA-ALERT-06",
+        "FA-ALERT-07",
+        "FA-ALERT-08",
+        "FA-ALERT-09",
+        "FA-ALERT-10",
+        "FA-WALLET-01",
+        "FA-WALLET-02",
+        "FA-WALLET-03",
+        "FA-WALLET-04",
+        "FA-WALLET-05",
+        "FA-WALLET-06",
+        "FA-WALLET-07",
+        "FA-SALE-01",
+        "FA-SALE-02",
+        "FA-ROUTE-01",
+        "FA-OPS-01",
+        "FA-OPS-02"
+      ],
+      "scope": "V1 behavior only; not future V2 migration and not live device/source/recipient proof"
+    },
+    "all-planned": {
+      "case_ids": [
+        "FA-AUTH-01",
+        "FA-AUTH-02",
+        "FA-AUTH-03",
+        "FA-AUTH-04",
+        "FA-AUTH-05",
+        "FA-AUTH-06",
+        "FA-AUTH-07",
+        "FA-AUTH-08",
+        "FA-DATA-01",
+        "FA-DATA-02",
+        "FA-DATA-03",
+        "FA-DATA-04",
+        "FA-DATA-05",
+        "FA-DATA-06",
+        "FA-DATA-07",
+        "FA-DATA-08",
+        "FA-SOURCE-01",
+        "FA-SOURCE-02",
+        "FA-SOURCE-03",
+        "FA-SOURCE-04",
+        "FA-SOURCE-05",
+        "FA-SOURCE-06",
+        "FA-SOURCE-07",
+        "FA-SOURCE-08",
+        "FA-SOURCE-09",
+        "FA-SOURCE-10",
+        "FA-SOURCE-11",
+        "FA-SOURCE-12",
+        "FA-SOURCE-13",
+        "FA-SOURCE-14",
+        "FA-SOURCE-15",
+        "FA-SOURCE-16",
+        "FA-SOURCE-17",
+        "FA-ALERT-01",
+        "FA-ALERT-02",
+        "FA-ALERT-03",
+        "FA-ALERT-04",
+        "FA-ALERT-05",
+        "FA-ALERT-06",
+        "FA-ALERT-07",
+        "FA-ALERT-08",
+        "FA-ALERT-09",
+        "FA-ALERT-10",
+        "FA-WALLET-01",
+        "FA-WALLET-02",
+        "FA-WALLET-03",
+        "FA-WALLET-04",
+        "FA-WALLET-05",
+        "FA-WALLET-06",
+        "FA-WALLET-07",
+        "FA-SALE-01",
+        "FA-SALE-02",
+        "FA-ROUTE-01",
+        "FA-OPS-01",
+        "FA-OPS-02"
+      ],
+      "scope": "Includes the separately staged V2 sidecar migration acceptance; not a V1 prerequisite"
+    }
+  }
+}

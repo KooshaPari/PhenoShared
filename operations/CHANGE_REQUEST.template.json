@@ -1,0 +1,18 @@
+{
+  "status": "DRAFT_NOT_APPROVED",
+  "class": "behavior|interface-only|oracle-defect|source-fixture|refactor|editorial",
+  "source_intent": [],
+  "current_behavior_contract": "BC-1.0.0",
+  "problem_and_minimal_counterexample": "",
+  "proposed_before_after": {},
+  "alternatives_considered": [],
+  "affected_requirements": [],
+  "affected_clients_data_apis_sources": [],
+  "migration_and_rollback": "",
+  "new_negative_cases": [],
+  "source_evidence": [],
+  "product_approval": null,
+  "independent_review": null,
+  "effective_version": null,
+  "forbidden_reason": "make current implementation pass without justifying semantics"
+}

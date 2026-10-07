@@ -1,0 +1,743 @@
+[
+  {
+    "id": "SF-01",
+    "section": "22",
+    "requirement": "Universal save through Chrome, supported OS share or paste; focus-retailer final preview p95 at most5s; copy/paste remains available.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-01",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-02",
+    "section": "22",
+    "requirement": "Resolve ShopMy/LTK to the retailer product; retain original source separately from canonical watch URL.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-02",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-03",
+    "section": "22",
+    "requirement": "Resolve HTTP, wrapper, meta and JavaScript redirects in a controlled resolver with hop/time caps and explicit failure.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-03",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-04",
+    "section": "22",
+    "requirement": "Strip non-identity tracking parameters, preserve variant parameters and prevent silent same-retailer duplicate saves.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-04",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-05",
+    "section": "22",
+    "requirement": "Confirm consequential color/size; ambiguous variants remain Needs confirmation and cannot issue stock alerts.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-05",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-06",
+    "section": "22",
+    "requirement": "Save unsupported pages manually with title/target; label Tracking not yet verified and queue adapter review.",
+    "configuration": "V1",
+    "verification": [
+      "V34"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-06",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "SF-07",
+    "section": "22",
+    "requirement": "Do not replace creator attribution during save/check; Basket attribution requires a disclosed user-initiated deal action with current benefit.",
+    "configuration": "V1",
+    "verification": [
+      "V39"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.9, SF-07",
+      "page": 9
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-01",
+    "section": "22",
+    "requirement": "One personal Wishlist shows exact variant, retailer, latest verified price/change, stock, freshness and alert rule without opening details.",
+    "configuration": "V1",
+    "verification": [
+      "V40"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-01",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-02",
+    "section": "22",
+    "requirement": "Persist sort by recent save, largest verified drop, target distance, retailer or stale status.",
+    "configuration": "V1",
+    "verification": [
+      "V40"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-02",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-03",
+    "section": "22",
+    "requirement": "Edit target, sensitivity, variant, notification mode, notes and status before next evaluation.",
+    "configuration": "V1",
+    "verification": [
+      "V36"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-03",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-04",
+    "section": "22",
+    "requirement": "Show a non-predictive timeline with observation price, stock, time, method and confidence on every point.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-04",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-05",
+    "section": "22",
+    "requirement": "Support pause, archive, delete, bought and not-interested; deletion schedules personal-data removal.",
+    "configuration": "V1",
+    "verification": [
+      "V40"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-05",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WL-06",
+    "section": "22",
+    "requirement": "Follow retailers independently of saved products, with sale and digest preferences.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.10, WL-06",
+      "page": 10
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WA-01",
+    "section": "22",
+    "requirement": "Manually add/edit retailer, value type, amount/percent/code, expiry and terms; support credit, coupons, gift cards, portal credit and loyalty reward.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.11, WA-01",
+      "page": 11
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WA-02",
+    "section": "22",
+    "requirement": "Schedule timezone-aware expiry reminders14,7,3,1days before expiry; user can change or mute.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.11, WA-02",
+      "page": 11
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WA-03",
+    "section": "22",
+    "requirement": "Track active, used, expired and archived wallet status; used/expired stop reminders while permitted history remains.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.11, WA-03",
+      "page": 11
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WA-04",
+    "section": "22",
+    "requirement": "Preserve minimum spend, exclusions, stackability, channel and redemption notes; unknown terms do not imply applicability.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.11, WA-04",
+      "page": 11
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "WA-05",
+    "section": "22",
+    "requirement": "Mask full wallet codes by default; require explicit reveal/copy and encrypt sensitive stored values.",
+    "configuration": "V1",
+    "verification": [
+      "V37"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.11, WA-05",
+      "page": 11
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-01",
+    "section": "22",
+    "requirement": "Attempt backend checks at least daily;95% of active watches receive a scheduled attempt within26hours.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-01",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-02",
+    "section": "22",
+    "requirement": "Extract exact-variant price, currency, list price and stock; reject missing currency or implausible/non-numeric prices.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-02",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-03",
+    "section": "22",
+    "requirement": "Assign method and computed confidence to observations; only qualified High/Medium can trigger alerts.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-03",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-04",
+    "section": "22",
+    "requirement": "Quarantine/recheck changes over70%, currency changes or conflicting sources before accepting history.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-04",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-05",
+    "section": "22",
+    "requirement": "Respect source rate limits, terms and robots; enforce per-domain concurrency and kill switch.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-05",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "PE-06",
+    "section": "22",
+    "requirement": "Report attempted, successful, blocked, ambiguous and stale checks by retailer and method.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.13, PE-06",
+      "page": 13
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "RS-01",
+    "section": "22",
+    "requirement": "Ingest active/upcoming/expiring retailer promotions with IDs, terms, dates, region, code and destination.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.14, RS-01",
+      "page": 14
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "RS-02",
+    "section": "22",
+    "requirement": "Notify followed-retailer users of verified major named events even without a watched item.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.14, RS-02",
+      "page": 14
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "RS-03",
+    "section": "22",
+    "requirement": "Use Basket public/feed promo intelligence; require no shopper inbox connection.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.14, RS-03",
+      "page": 14
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "RS-04",
+    "section": "22",
+    "requirement": "Deduplicate sale events and show exclusions; ambiguous terms remain Check exclusions.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.14, RS-04",
+      "page": 14
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "OP-01",
+    "section": "22",
+    "requirement": "Provide retailer-level kill switch to pause checks and alerts on wrong extraction or blocked access.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.15, OP-01",
+      "page": 15
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "OP-02",
+    "section": "22",
+    "requirement": "Allow audited manual observation correction without rewriting earlier history.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.15, OP-02",
+      "page": 15
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "OP-03",
+    "section": "22",
+    "requirement": "Maintain sanitized regression fixtures for known retailer layouts and run before deploy.",
+    "configuration": "V1",
+    "verification": [
+      "V35"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.15, OP-03",
+      "page": 15
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "OP-04",
+    "section": "22",
+    "requirement": "Prevent alert replay through idempotency keys across retries.",
+    "configuration": "V1",
+    "verification": [
+      "V36"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.15, OP-04",
+      "page": 15
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "OP-05",
+    "section": "22",
+    "requirement": "Expire promotions at end time and recheck ongoing offers weekly.",
+    "configuration": "V1",
+    "verification": [
+      "V38"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.15, OP-05",
+      "page": 15
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V1"
+  },
+  {
+    "id": "BP-01",
+    "section": "10, 13",
+    "requirement": "Expand a saved exact variant to verified cross-retailer offers and matched-offer alerts.",
+    "configuration": "V2",
+    "verification": [
+      "V43"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, BP-01",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "BP-02",
+    "section": "10, 13",
+    "requirement": "Rank verified routes by price, shipping, promotions, wallet, loyalty, portals, cashback and declared card rewards with timing and confidence.",
+    "configuration": "V2",
+    "verification": [
+      "V39"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, BP-02",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "BP-03",
+    "section": "10, 13",
+    "requirement": "Show dismissible non-blocking checkout advice only for a meaningfully better verified route; suppress equal or uncertain recommendations.",
+    "configuration": "V2",
+    "verification": [
+      "V44"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, BP-03",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "BP-04",
+    "section": "10, 13",
+    "requirement": "Explain seller, variant, availability, price difference and required route plus next-best alternative.",
+    "configuration": "V2",
+    "verification": [
+      "V39"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, BP-04",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "GE-01",
+    "section": "10, 13",
+    "requirement": "Accept product name, description or URL; confirm variant, quantity and delivery assumptions before ranking.",
+    "configuration": "V2",
+    "verification": [
+      "V44"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, GE-01",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  },
+  {
+    "id": "GE-02",
+    "section": "10, 13",
+    "requirement": "Return actionable verified route, breakdown, alternatives, freshness and save/shop actions preserving matched identity and watch rule.",
+    "configuration": "V2",
+    "verification": [
+      "V44"
+    ],
+    "status": "specified",
+    "implementation_evidence": null,
+    "source": {
+      "id": "I03",
+      "kind": "source_contract",
+      "locator": "Basket V1.2 p.7, GE-02",
+      "page": 7
+    },
+    "legacy_configuration": null,
+    "release_applicability": "V2"
+  }
+]

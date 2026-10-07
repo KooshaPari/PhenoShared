@@ -1,0 +1,97 @@
+{
+  "profile": "extension-firefox",
+  "result": "BLOCKED",
+  "sourceHash": "33e0331040314fb315e050944d84c7ac975604f8a971c575e4dbdeba4cf534e8",
+  "runAt": "2026-10-05T22:43:06.919297+00:00",
+  "artifactManifestHash": "b887f2b89a015405818c1cfef3aed4a762a043d531c5571c5470ff2d207f19cc",
+  "scope": "Reference PASS is contract/DOM test-double conformance only. Offline PASS additionally requires real-origin browser evidence. Neither authorizes live operation. All live, device, legal and operating claims require separate evidence. Finite tests do not establish exhaustive correctness.",
+  "gates": [
+    {
+      "id": "oracle-local-integrity",
+      "status": "PASS",
+      "detail": "Matches candidate lock; not a signature or independent approval."
+    },
+    {
+      "id": "source-revision",
+      "status": "PASS",
+      "detail": "Computed from source, not merely read from the claimed build ID."
+    },
+    {
+      "id": "domain",
+      "status": "PASS",
+      "detail": "prototype/evidence/unit-tests.json"
+    },
+    {
+      "id": "parity",
+      "status": "PASS",
+      "detail": "prototype/evidence/parity-tests.json"
+    },
+    {
+      "id": "replay",
+      "status": "PASS",
+      "detail": "prototype/evidence/replay-tests.json"
+    },
+    {
+      "id": "acceptance",
+      "status": "PASS",
+      "detail": "evidence/acceptance.json"
+    },
+    {
+      "id": "browser-dom",
+      "status": "PASS",
+      "detail": "evidence/browser-dom.json"
+    },
+    {
+      "id": "http-defaults",
+      "status": "PASS",
+      "detail": "evidence/http-defaults.json"
+    },
+    {
+      "id": "browser-origin",
+      "status": "NOT_RUN",
+      "detail": "evidence/browser-origin.json"
+    },
+    {
+      "id": "grader-self-tests",
+      "status": "PASS",
+      "detail": "Negative controls bound to grader revision; no live-service authority."
+    },
+    {
+      "id": "package-boundaries",
+      "status": "PASS",
+      "detail": "No project scripts, secrets or stale private profile in public Drop."
+    },
+    {
+      "id": "artifact-evidence-binding",
+      "status": "PASS",
+      "detail": "Exact deployed bytes must match the package boundary receipt, not merely the source hash."
+    },
+    {
+      "id": "acceptance-oracle-binding",
+      "status": "PASS",
+      "detail": "Acceptance run must use this frozen vector set."
+    },
+    {
+      "id": "external-trust-root",
+      "status": "NOT_RUN",
+      "detail": "Supply a separately controlled trust root. An adjacent mutable lock is not release authority."
+    },
+    {
+      "id": "firefox-macos-capture",
+      "status": "NOT_RUN",
+      "detail": "Independent signed receipt bound to this consumer artifact; no receipt was fabricated in this delivery."
+    },
+    {
+      "id": "firefox-signing-consent",
+      "status": "NOT_RUN",
+      "detail": "Independent signed receipt bound to this consumer artifact; no receipt was fabricated in this delivery."
+    },
+    {
+      "id": "extension-privacy-review",
+      "status": "NOT_RUN",
+      "detail": "Independent signed receipt bound to this consumer artifact; no receipt was fabricated in this delivery."
+    }
+  ],
+  "passed": 12,
+  "total": 17
+}

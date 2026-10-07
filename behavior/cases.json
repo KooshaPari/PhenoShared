@@ -1,0 +1,314 @@
+{
+  "id": "BC-1.0.0",
+  "status": "frozen-candidate",
+  "authority": "Owner statements and source PRD; independent approval not yet obtained. Finite tests approximate, not exhaust, behavior.",
+  "cases": [
+    {
+      "id": "BC-PRICE-01",
+      "requirement": "PE-02",
+      "behavior": "A missing price remains unknown, never zero.",
+      "kind": "parser",
+      "input": {
+        "price": null
+      },
+      "expected": null
+    },
+    {
+      "id": "BC-PRICE-02",
+      "requirement": "PE-02",
+      "behavior": "Empty or whitespace prices remain unknown.",
+      "kind": "parser",
+      "input": {
+        "price": ""
+      },
+      "expected": null
+    },
+    {
+      "id": "BC-PRICE-03",
+      "requirement": "PE-02",
+      "behavior": "Currency-prefixed or comma-ambiguous price text is not coerced.",
+      "kind": "parser",
+      "input": {
+        "price": "$1,299"
+      },
+      "expected": null
+    },
+    {
+      "id": "BC-PRICE-04",
+      "requirement": "PE-02",
+      "behavior": "Boolean prices are invalid.",
+      "kind": "parser",
+      "input": {
+        "price": true
+      },
+      "expected": null
+    },
+    {
+      "id": "BC-PRICE-05",
+      "requirement": "PE-02",
+      "behavior": "A decimal source value is preserved.",
+      "kind": "parser",
+      "input": {
+        "price": "58.00"
+      },
+      "expected": 58
+    },
+    {
+      "id": "BC-PRICE-06",
+      "requirement": "PE-02",
+      "behavior": "AggregateOffer lowPrice is not an exact-variant price.",
+      "kind": "aggregate",
+      "input": {},
+      "expected": null
+    },
+    {
+      "id": "BC-PRICE-07",
+      "requirement": "SF-05",
+      "behavior": "Several offers do not imply the first is the selected offer.",
+      "kind": "multi_offer",
+      "input": {},
+      "expected": null
+    },
+    {
+      "id": "BC-PRICE-08",
+      "requirement": "SF-05",
+      "behavior": "A page-global sold-out phrase cannot certify product or selected-size inventory.",
+      "kind": "global_soldout",
+      "input": {},
+      "expected": "unknown"
+    },
+    {
+      "id": "BC-PRICE-09",
+      "requirement": "PE-03",
+      "behavior": "Generic structured extraction does not claim exact-variant confirmation.",
+      "kind": "generic_variant",
+      "input": {},
+      "expected": false
+    },
+    {
+      "id": "BC-NET-01",
+      "requirement": "SF-03",
+      "behavior": "Reject credentials embedded in URL.",
+      "kind": "url",
+      "input": {
+        "url": "https://user:pass@skims.com/x"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "BC-NET-02",
+      "requirement": "SF-03",
+      "behavior": "Reject arbitrary HTTPS ports.",
+      "kind": "url",
+      "input": {
+        "url": "https://skims.com:444/x"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "BC-NET-03",
+      "requirement": "SF-03",
+      "behavior": "Reject insecure schemes on every redirect hop.",
+      "kind": "url",
+      "input": {
+        "url": "http://skims.com/x"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "BC-NET-04",
+      "requirement": "SF-03",
+      "behavior": "All resolved addresses must be public; mapped IPv6 is checked.",
+      "kind": "ip",
+      "input": {
+        "ip": "::ffff:127.0.0.1"
+      },
+      "expected": true
+    },
+    {
+      "id": "BC-NET-05",
+      "requirement": "SF-03",
+      "behavior": "DNS validation must bind to the actual socket address.",
+      "kind": "pinned_socket",
+      "input": {},
+      "expected": "pinned"
+    },
+    {
+      "id": "BC-NET-06",
+      "requirement": "SF-03",
+      "behavior": "One elapsed deadline bounds DNS, all redirects, headers and body.",
+      "kind": "deadline",
+      "input": {},
+      "expected": "bounded"
+    },
+    {
+      "id": "BC-NET-07",
+      "requirement": "PE-05",
+      "behavior": "Public deployment has no live source spending by default.",
+      "kind": "default_gate",
+      "input": {},
+      "expected": "not_enabled"
+    },
+    {
+      "id": "BC-NET-08",
+      "requirement": "SF-03",
+      "behavior": "Read-only source worker has no credentials or purchase action.",
+      "kind": "surface",
+      "input": {},
+      "expected": "read_only"
+    },
+    {
+      "id": "BC-PRIV-01",
+      "requirement": "SH-HAND-001",
+      "behavior": "Consumer deployment contains no project oracle, trace matrix, code listing or project route.",
+      "kind": "packaging",
+      "input": {},
+      "expected": "separate"
+    },
+    {
+      "id": "BC-PRIV-02",
+      "requirement": "WA-05",
+      "behavior": "Public seed does not claim the viewer owns founder credits or memberships.",
+      "kind": "seed",
+      "input": {},
+      "expected": "no_private_profile"
+    },
+    {
+      "id": "BC-TIME-01",
+      "requirement": "PE-06",
+      "behavior": "Consumer clock follows real wall time, not a fixed demo timestamp.",
+      "kind": "wall_clock",
+      "input": {},
+      "expected": "current"
+    },
+    {
+      "id": "BC-TIME-02",
+      "requirement": "OP-05",
+      "behavior": "Expired retailer promotions cannot appear as active benefits.",
+      "kind": "expiry",
+      "input": {},
+      "expected": "suppressed"
+    },
+    {
+      "id": "BC-EXT-01",
+      "requirement": "SF-01",
+      "behavior": "Capture requires an explicit user gesture; browsing history access is absent.",
+      "kind": "permissions",
+      "input": {},
+      "expected": "minimal"
+    },
+    {
+      "id": "BC-EXT-02",
+      "requirement": "SF-05",
+      "behavior": "Capture sends suggestions for user review, not confirmed price or inventory.",
+      "kind": "payload",
+      "input": {},
+      "expected": "review_only"
+    },
+    {
+      "id": "BC-EXT-03",
+      "requirement": "SH-EXT-001",
+      "behavior": "Safari, Chromium and Firefox have independent distributable manifests.",
+      "kind": "targets",
+      "input": {},
+      "expected": [
+        "safari",
+        "chromium",
+        "firefox"
+      ]
+    },
+    {
+      "id": "BC-EXT-04",
+      "requirement": "SH-EXT-002",
+      "behavior": "The receiver is an explicitly configured HTTPS origin, not an assumed company domain.",
+      "kind": "destination",
+      "input": {},
+      "expected": "explicit_https"
+    },
+    {
+      "id": "BC-EXT-05",
+      "requirement": "SF-03",
+      "behavior": "Handoff rejects unsafe URL and oversize or unknown fields before rendering.",
+      "kind": "handoff",
+      "input": {},
+      "expected": "validated"
+    },
+    {
+      "id": "BC-GRADE-01",
+      "requirement": "SH-GRAD-001",
+      "behavior": "Missing evidence is NOT_RUN, never PASS; critical gates dominate counters.",
+      "kind": "grading",
+      "input": {},
+      "expected": "fail_closed"
+    },
+    {
+      "id": "BC-GRADE-02",
+      "requirement": "SH-GRAD-002",
+      "behavior": "A tampered behavior file is rejected against a separately pinned digest.",
+      "kind": "oracle",
+      "input": {},
+      "expected": "reject"
+    },
+    {
+      "id": "BC-GRADE-03",
+      "requirement": "SH-GRAD-003",
+      "behavior": "Behavior requires a separately approved change, not an agent edit to pass.",
+      "kind": "change_control",
+      "input": {},
+      "expected": "protected"
+    },
+    {
+      "id": "BC-GRADE-04",
+      "requirement": "SH-GRAD-004",
+      "behavior": "Offline passing cannot authorize deployed, Apple-device or production claims.",
+      "kind": "profiles",
+      "input": {},
+      "expected": "scoped"
+    },
+    {
+      "id": "BC-IMPORT-01",
+      "requirement": "SH-OPS-IMPORT-001",
+      "kind": "import_url",
+      "input": {
+        "scheme": "javascript"
+      },
+      "expected": "reject",
+      "rationale": "Imported links cannot become active-content anchors or image URLs."
+    },
+    {
+      "id": "BC-MIGRATE-01",
+      "requirement": "SH-OPS-MIG-001",
+      "kind": "legacy_boundary",
+      "input": {
+        "legacy_key": "basket.demonstrator.v1"
+      },
+      "expected": "explicit_review",
+      "rationale": "Do not silently inherit another person\u2019s seeded benefits or simulation status."
+    },
+    {
+      "id": "BC-UI-01",
+      "requirement": "WL-02",
+      "kind": "sorting",
+      "expected": "stable_missing_last_currency_grouped",
+      "behavior": "Changing sort changes actual product order; unknown current prices cannot win a verified-drop comparison."
+    },
+    {
+      "id": "BC-TRACE-01",
+      "requirement": "SH-GRAD-005",
+      "kind": "trace_partial",
+      "expected": "partial_reference_not_requirement_pass",
+      "behavior": "Project proof cannot pass a missing linked verifier or turn reference evidence into full requirement qualification."
+    },
+    {
+      "id": "BC-CAPTURE-01",
+      "requirement": "SF-02",
+      "kind": "capture_provenance",
+      "input": {
+        "original": "https://shopmy.us/shop/product-link",
+        "canonical": "https://skims.com/products/known?variant=42"
+      },
+      "expected": "Keep final retailer URL and original creator URL separately; never imply exact-price qualification."
+    }
+  ],
+  "formation": "Audit candidate: source behavior predates code; additional regression vectors were encoded during audit before or alongside repairs. No independent test-first or completeness certification."
+}

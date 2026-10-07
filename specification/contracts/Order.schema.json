@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/Order",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "merchant_order_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "seller_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "intent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "fulfilling",
+        "shipped",
+        "delivered",
+        "canceled",
+        "return_requested",
+        "returned",
+        "refund_pending",
+        "refunded",
+        "unknown"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "charged": {
+      "$ref": "#/$defs/Money"
+    }
+  },
+  "required": [
+    "order_id",
+    "merchant_order_id",
+    "seller_id",
+    "intent_id",
+    "status",
+    "evidence_refs",
+    "charged"
+  ],
+  "$defs": {
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "amount_minor",
+        "currency"
+      ]
+    }
+  }
+}

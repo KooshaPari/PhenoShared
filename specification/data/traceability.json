@@ -1,0 +1,2691 @@
+[
+  {
+    "requirement_id": "SH-BIZ-001",
+    "verification_plans": [
+      "V01"
+    ],
+    "work_packages": [
+      "W01",
+      "W24",
+      "W36"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BIZ-002",
+    "verification_plans": [
+      "V01"
+    ],
+    "work_packages": [
+      "W01",
+      "W24",
+      "W36"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BIZ-003",
+    "verification_plans": [
+      "V10",
+      "V25"
+    ],
+    "work_packages": [
+      "W12",
+      "W18",
+      "W20",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BIZ-004",
+    "verification_plans": [
+      "V24"
+    ],
+    "work_packages": [
+      "W20",
+      "W31",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BIZ-005",
+    "verification_plans": [
+      "V20",
+      "V29"
+    ],
+    "work_packages": [
+      "W06",
+      "W10",
+      "W19",
+      "W21",
+      "W23",
+      "W24",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BIZ-006",
+    "verification_plans": [
+      "V29"
+    ],
+    "work_packages": [
+      "W10",
+      "W21",
+      "W23",
+      "W24",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INT-001",
+    "verification_plans": [
+      "V03"
+    ],
+    "work_packages": [
+      "W07",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INT-002",
+    "verification_plans": [
+      "V03"
+    ],
+    "work_packages": [
+      "W07",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INT-003",
+    "verification_plans": [
+      "V03"
+    ],
+    "work_packages": [
+      "W07",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INT-004",
+    "verification_plans": [
+      "V03",
+      "V04"
+    ],
+    "work_packages": [
+      "W07",
+      "W08",
+      "W23",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INT-005",
+    "verification_plans": [
+      "V03"
+    ],
+    "work_packages": [
+      "W07",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INT-006",
+    "verification_plans": [
+      "V03"
+    ],
+    "work_packages": [
+      "W07",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SRC-001",
+    "verification_plans": [
+      "V02"
+    ],
+    "work_packages": [
+      "W02",
+      "W08",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SRC-002",
+    "verification_plans": [
+      "V02"
+    ],
+    "work_packages": [
+      "W02",
+      "W08",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SRC-003",
+    "verification_plans": [
+      "V02"
+    ],
+    "work_packages": [
+      "W02",
+      "W08",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SRC-004",
+    "verification_plans": [
+      "V02"
+    ],
+    "work_packages": [
+      "W02",
+      "W08",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SRC-005",
+    "verification_plans": [
+      "V02"
+    ],
+    "work_packages": [
+      "W02",
+      "W08",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SRC-006",
+    "verification_plans": [
+      "V02"
+    ],
+    "work_packages": [
+      "W02",
+      "W08",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ACQ-001",
+    "verification_plans": [
+      "V04"
+    ],
+    "work_packages": [
+      "W08",
+      "W23"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ACQ-002",
+    "verification_plans": [
+      "V05"
+    ],
+    "work_packages": [
+      "W08",
+      "W09",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ACQ-003",
+    "verification_plans": [
+      "V05"
+    ],
+    "work_packages": [
+      "W08",
+      "W09",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ACQ-004",
+    "verification_plans": [
+      "V05"
+    ],
+    "work_packages": [
+      "W08",
+      "W09",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ACQ-005",
+    "verification_plans": [
+      "V06"
+    ],
+    "work_packages": [
+      "W10"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ACQ-006",
+    "verification_plans": [
+      "V06"
+    ],
+    "work_packages": [
+      "W10"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ACQ-007",
+    "verification_plans": [
+      "V07"
+    ],
+    "work_packages": [
+      "W09",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ACQ-008",
+    "verification_plans": [
+      "V29"
+    ],
+    "work_packages": [
+      "W10",
+      "W21",
+      "W23",
+      "W24",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-CAT-001",
+    "verification_plans": [
+      "V08"
+    ],
+    "work_packages": [
+      "W05",
+      "W11",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-CAT-002",
+    "verification_plans": [
+      "V08"
+    ],
+    "work_packages": [
+      "W05",
+      "W11",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-CAT-003",
+    "verification_plans": [
+      "V08"
+    ],
+    "work_packages": [
+      "W05",
+      "W11",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-CAT-004",
+    "verification_plans": [
+      "V08"
+    ],
+    "work_packages": [
+      "W05",
+      "W11",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-CAT-005",
+    "verification_plans": [
+      "V08"
+    ],
+    "work_packages": [
+      "W05",
+      "W11",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-CAT-006",
+    "verification_plans": [
+      "V08"
+    ],
+    "work_packages": [
+      "W05",
+      "W11",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-CAT-007",
+    "verification_plans": [
+      "V09"
+    ],
+    "work_packages": [
+      "W11"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-CAT-008",
+    "verification_plans": [
+      "V09"
+    ],
+    "work_packages": [
+      "W11"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEA-001",
+    "verification_plans": [
+      "V10"
+    ],
+    "work_packages": [
+      "W12",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEA-002",
+    "verification_plans": [
+      "V10"
+    ],
+    "work_packages": [
+      "W12",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEA-003",
+    "verification_plans": [
+      "V10"
+    ],
+    "work_packages": [
+      "W12",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEA-004",
+    "verification_plans": [
+      "V10"
+    ],
+    "work_packages": [
+      "W12",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEA-005",
+    "verification_plans": [
+      "V10"
+    ],
+    "work_packages": [
+      "W12",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEA-006",
+    "verification_plans": [
+      "V10"
+    ],
+    "work_packages": [
+      "W12",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEA-007",
+    "verification_plans": [
+      "V10"
+    ],
+    "work_packages": [
+      "W12",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PRI-001",
+    "verification_plans": [
+      "V11"
+    ],
+    "work_packages": [
+      "W05",
+      "W13",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PRI-002",
+    "verification_plans": [
+      "V11"
+    ],
+    "work_packages": [
+      "W05",
+      "W13",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PRI-003",
+    "verification_plans": [
+      "V11"
+    ],
+    "work_packages": [
+      "W05",
+      "W13",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PRI-004",
+    "verification_plans": [
+      "V11"
+    ],
+    "work_packages": [
+      "W05",
+      "W13",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PRI-005",
+    "verification_plans": [
+      "V11"
+    ],
+    "work_packages": [
+      "W05",
+      "W13",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PRI-006",
+    "verification_plans": [
+      "V12"
+    ],
+    "work_packages": [
+      "W13",
+      "W14",
+      "W29"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PRI-007",
+    "verification_plans": [
+      "V12"
+    ],
+    "work_packages": [
+      "W13",
+      "W14",
+      "W29"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PRI-008",
+    "verification_plans": [
+      "V12"
+    ],
+    "work_packages": [
+      "W13",
+      "W14",
+      "W29"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PRI-009",
+    "verification_plans": [
+      "V13"
+    ],
+    "work_packages": [
+      "W27"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-USR-001",
+    "verification_plans": [
+      "V14"
+    ],
+    "work_packages": [
+      "W14",
+      "W15",
+      "W27"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-USR-002",
+    "verification_plans": [
+      "V14"
+    ],
+    "work_packages": [
+      "W14",
+      "W15",
+      "W27"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-USR-003",
+    "verification_plans": [
+      "V14"
+    ],
+    "work_packages": [
+      "W14",
+      "W15",
+      "W27"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-USR-004",
+    "verification_plans": [
+      "V14"
+    ],
+    "work_packages": [
+      "W14",
+      "W15",
+      "W27"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-USR-005",
+    "verification_plans": [
+      "V14"
+    ],
+    "work_packages": [
+      "W14",
+      "W15",
+      "W27"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-USR-006",
+    "verification_plans": [
+      "V14"
+    ],
+    "work_packages": [
+      "W14",
+      "W15",
+      "W27"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-USR-007",
+    "verification_plans": [
+      "V14"
+    ],
+    "work_packages": [
+      "W14",
+      "W15",
+      "W27"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-WAT-001",
+    "verification_plans": [
+      "V15"
+    ],
+    "work_packages": [
+      "W16",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-WAT-002",
+    "verification_plans": [
+      "V15"
+    ],
+    "work_packages": [
+      "W16",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-WAT-003",
+    "verification_plans": [
+      "V15"
+    ],
+    "work_packages": [
+      "W16",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-WAT-004",
+    "verification_plans": [
+      "V15"
+    ],
+    "work_packages": [
+      "W16",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-WAT-005",
+    "verification_plans": [
+      "V15"
+    ],
+    "work_packages": [
+      "W16",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-WAT-006",
+    "verification_plans": [
+      "V15"
+    ],
+    "work_packages": [
+      "W16",
+      "W21"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-WAT-007",
+    "verification_plans": [
+      "V16"
+    ],
+    "work_packages": [
+      "W16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INTEL-001",
+    "verification_plans": [
+      "V17"
+    ],
+    "work_packages": [
+      "W17",
+      "W21",
+      "W25"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INTEL-002",
+    "verification_plans": [
+      "V17"
+    ],
+    "work_packages": [
+      "W17",
+      "W21",
+      "W25"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INTEL-003",
+    "verification_plans": [
+      "V17"
+    ],
+    "work_packages": [
+      "W17",
+      "W21",
+      "W25"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INTEL-004",
+    "verification_plans": [
+      "V18"
+    ],
+    "work_packages": [
+      "W26"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INTEL-005",
+    "verification_plans": [
+      "V18"
+    ],
+    "work_packages": [
+      "W26"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INTEL-006",
+    "verification_plans": [
+      "V18"
+    ],
+    "work_packages": [
+      "W26"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-INTEL-007",
+    "verification_plans": [
+      "V18"
+    ],
+    "work_packages": [
+      "W26"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-AI-001",
+    "verification_plans": [
+      "V20"
+    ],
+    "work_packages": [
+      "W06",
+      "W19"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-AI-002",
+    "verification_plans": [
+      "V20"
+    ],
+    "work_packages": [
+      "W06",
+      "W19"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-AI-003",
+    "verification_plans": [
+      "V20"
+    ],
+    "work_packages": [
+      "W06",
+      "W19"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-AI-004",
+    "verification_plans": [
+      "V20"
+    ],
+    "work_packages": [
+      "W06",
+      "W19"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-AI-005",
+    "verification_plans": [
+      "V20"
+    ],
+    "work_packages": [
+      "W06",
+      "W19"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-AI-006",
+    "verification_plans": [
+      "V21"
+    ],
+    "work_packages": [
+      "W19",
+      "W23"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-AI-007",
+    "verification_plans": [
+      "V26"
+    ],
+    "work_packages": [
+      "W29",
+      "W30",
+      "W32",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-UI-001",
+    "verification_plans": [
+      "V19"
+    ],
+    "work_packages": [
+      "W03",
+      "W07",
+      "W15",
+      "W17",
+      "W18",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-UI-002",
+    "verification_plans": [
+      "V19"
+    ],
+    "work_packages": [
+      "W03",
+      "W07",
+      "W15",
+      "W17",
+      "W18",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-UI-003",
+    "verification_plans": [
+      "V25"
+    ],
+    "work_packages": [
+      "W18",
+      "W20"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-UI-004",
+    "verification_plans": [
+      "V25"
+    ],
+    "work_packages": [
+      "W18",
+      "W20"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-UI-005",
+    "verification_plans": [
+      "V19"
+    ],
+    "work_packages": [
+      "W03",
+      "W07",
+      "W15",
+      "W17",
+      "W18",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-UI-006",
+    "verification_plans": [
+      "V19"
+    ],
+    "work_packages": [
+      "W03",
+      "W07",
+      "W15",
+      "W17",
+      "W18",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DAT-001",
+    "verification_plans": [
+      "V22"
+    ],
+    "work_packages": [
+      "W04",
+      "W05",
+      "W07",
+      "W10",
+      "W12"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DAT-002",
+    "verification_plans": [
+      "V22"
+    ],
+    "work_packages": [
+      "W04",
+      "W05",
+      "W07",
+      "W10",
+      "W12"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DAT-003",
+    "verification_plans": [
+      "V22"
+    ],
+    "work_packages": [
+      "W04",
+      "W05",
+      "W07",
+      "W10",
+      "W12"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DAT-004",
+    "verification_plans": [
+      "V22"
+    ],
+    "work_packages": [
+      "W04",
+      "W05",
+      "W07",
+      "W10",
+      "W12"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DAT-005",
+    "verification_plans": [
+      "V22"
+    ],
+    "work_packages": [
+      "W04",
+      "W05",
+      "W07",
+      "W10",
+      "W12"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DAT-006",
+    "verification_plans": [
+      "V22"
+    ],
+    "work_packages": [
+      "W04",
+      "W05",
+      "W07",
+      "W10",
+      "W12"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DAT-007",
+    "verification_plans": [
+      "V22"
+    ],
+    "work_packages": [
+      "W04",
+      "W05",
+      "W07",
+      "W10",
+      "W12"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEC-001",
+    "verification_plans": [
+      "V23"
+    ],
+    "work_packages": [
+      "W06",
+      "W14",
+      "W23",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEC-002",
+    "verification_plans": [
+      "V23"
+    ],
+    "work_packages": [
+      "W06",
+      "W14",
+      "W23",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEC-003",
+    "verification_plans": [
+      "V23"
+    ],
+    "work_packages": [
+      "W06",
+      "W14",
+      "W23",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEC-004",
+    "verification_plans": [
+      "V23"
+    ],
+    "work_packages": [
+      "W06",
+      "W14",
+      "W23",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEC-005",
+    "verification_plans": [
+      "V23"
+    ],
+    "work_packages": [
+      "W06",
+      "W14",
+      "W23",
+      "W28"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEC-006",
+    "verification_plans": [
+      "V29"
+    ],
+    "work_packages": [
+      "W10",
+      "W21",
+      "W23",
+      "W24",
+      "W35"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-SEC-007",
+    "verification_plans": [
+      "V25"
+    ],
+    "work_packages": [
+      "W18",
+      "W20"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BUY-001",
+    "verification_plans": [
+      "V26"
+    ],
+    "work_packages": [
+      "W29",
+      "W30",
+      "W32",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BUY-002",
+    "verification_plans": [
+      "V26"
+    ],
+    "work_packages": [
+      "W29",
+      "W30",
+      "W32",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BUY-003",
+    "verification_plans": [
+      "V26"
+    ],
+    "work_packages": [
+      "W29",
+      "W30",
+      "W32",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BUY-004",
+    "verification_plans": [
+      "V26"
+    ],
+    "work_packages": [
+      "W29",
+      "W30",
+      "W32",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BUY-005",
+    "verification_plans": [
+      "V27"
+    ],
+    "work_packages": [
+      "W29",
+      "W30",
+      "W31",
+      "W32",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BUY-006",
+    "verification_plans": [
+      "V27"
+    ],
+    "work_packages": [
+      "W29",
+      "W30",
+      "W31",
+      "W32",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BUY-007",
+    "verification_plans": [
+      "V27"
+    ],
+    "work_packages": [
+      "W29",
+      "W30",
+      "W31",
+      "W32",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BUY-008",
+    "verification_plans": [
+      "V28"
+    ],
+    "work_packages": [
+      "W33",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-BUY-009",
+    "verification_plans": [
+      "V28"
+    ],
+    "work_packages": [
+      "W33",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-OPS-001",
+    "verification_plans": [
+      "V29"
+    ],
+    "work_packages": [
+      "W10",
+      "W21",
+      "W23",
+      "W24",
+      "W35",
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-OPS-002",
+    "verification_plans": [
+      "V29"
+    ],
+    "work_packages": [
+      "W10",
+      "W21",
+      "W23",
+      "W24",
+      "W35",
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-OPS-003",
+    "verification_plans": [
+      "V29"
+    ],
+    "work_packages": [
+      "W10",
+      "W21",
+      "W23",
+      "W24",
+      "W35",
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-OPS-004",
+    "verification_plans": [
+      "V30"
+    ],
+    "work_packages": [
+      "W02",
+      "W22",
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-OPS-005",
+    "verification_plans": [
+      "V30"
+    ],
+    "work_packages": [
+      "W02",
+      "W22",
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-OPS-006",
+    "verification_plans": [
+      "V31"
+    ],
+    "work_packages": [
+      "W03",
+      "W17",
+      "W22",
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-OPS-007",
+    "verification_plans": [
+      "V32"
+    ],
+    "work_packages": [
+      "W01",
+      "W04",
+      "W24",
+      "W36",
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-OPS-008",
+    "verification_plans": [
+      "V32"
+    ],
+    "work_packages": [
+      "W01",
+      "W04",
+      "W24",
+      "W36",
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SF-01",
+    "verification_plans": [
+      "V34"
+    ],
+    "work_packages": [
+      "B02",
+      "B03",
+      "B06",
+      "B10"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SF-02",
+    "verification_plans": [
+      "V34"
+    ],
+    "work_packages": [
+      "B02",
+      "B03",
+      "B06",
+      "B10"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SF-03",
+    "verification_plans": [
+      "V34"
+    ],
+    "work_packages": [
+      "B02",
+      "B03",
+      "B06",
+      "B10"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SF-04",
+    "verification_plans": [
+      "V34"
+    ],
+    "work_packages": [
+      "B02",
+      "B03",
+      "B06",
+      "B10"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SF-05",
+    "verification_plans": [
+      "V34"
+    ],
+    "work_packages": [
+      "B02",
+      "B03",
+      "B06",
+      "B10"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SF-06",
+    "verification_plans": [
+      "V34"
+    ],
+    "work_packages": [
+      "B02",
+      "B03",
+      "B06",
+      "B10"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SF-07",
+    "verification_plans": [
+      "V39"
+    ],
+    "work_packages": [
+      "B11",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "WL-01",
+    "verification_plans": [
+      "V40"
+    ],
+    "work_packages": [
+      "B02",
+      "B06",
+      "B08",
+      "B10",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "WL-02",
+    "verification_plans": [
+      "V40"
+    ],
+    "work_packages": [
+      "B02",
+      "B06",
+      "B08",
+      "B10",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "WL-03",
+    "verification_plans": [
+      "V36"
+    ],
+    "work_packages": [
+      "B07",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "WL-04",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "WL-05",
+    "verification_plans": [
+      "V40"
+    ],
+    "work_packages": [
+      "B02",
+      "B06",
+      "B08",
+      "B10",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "WL-06",
+    "verification_plans": [
+      "V38"
+    ],
+    "work_packages": [
+      "B09"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "WA-01",
+    "verification_plans": [
+      "V37"
+    ],
+    "work_packages": [
+      "B08",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "WA-02",
+    "verification_plans": [
+      "V37"
+    ],
+    "work_packages": [
+      "B08",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "WA-03",
+    "verification_plans": [
+      "V37"
+    ],
+    "work_packages": [
+      "B08",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "WA-04",
+    "verification_plans": [
+      "V37"
+    ],
+    "work_packages": [
+      "B08",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "WA-05",
+    "verification_plans": [
+      "V37"
+    ],
+    "work_packages": [
+      "B08",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "PE-01",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "PE-02",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "PE-03",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "PE-04",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "PE-05",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "PE-06",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "RS-01",
+    "verification_plans": [
+      "V38"
+    ],
+    "work_packages": [
+      "B09"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "RS-02",
+    "verification_plans": [
+      "V38"
+    ],
+    "work_packages": [
+      "B09"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "RS-03",
+    "verification_plans": [
+      "V38"
+    ],
+    "work_packages": [
+      "B09"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "RS-04",
+    "verification_plans": [
+      "V38"
+    ],
+    "work_packages": [
+      "B09"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "OP-01",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "OP-02",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "OP-03",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "OP-04",
+    "verification_plans": [
+      "V36"
+    ],
+    "work_packages": [
+      "B07",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "OP-05",
+    "verification_plans": [
+      "V38"
+    ],
+    "work_packages": [
+      "B09"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BP-01",
+    "verification_plans": [
+      "V43"
+    ],
+    "work_packages": [
+      "B15",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BP-02",
+    "verification_plans": [
+      "V39"
+    ],
+    "work_packages": [
+      "B11",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BP-03",
+    "verification_plans": [
+      "V44"
+    ],
+    "work_packages": [
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BP-04",
+    "verification_plans": [
+      "V39"
+    ],
+    "work_packages": [
+      "B11",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "GE-01",
+    "verification_plans": [
+      "V44"
+    ],
+    "work_packages": [
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "GE-02",
+    "verification_plans": [
+      "V44"
+    ],
+    "work_packages": [
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-REL-001",
+    "verification_plans": [
+      "V33"
+    ],
+    "work_packages": [
+      "B01",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-ID-001",
+    "verification_plans": [
+      "V34",
+      "V43"
+    ],
+    "work_packages": [
+      "B02",
+      "B03",
+      "B06",
+      "B10",
+      "B15",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-COH-001",
+    "verification_plans": [
+      "V41"
+    ],
+    "work_packages": [
+      "B01",
+      "B04",
+      "B13",
+      "B15"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-OBS-001",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-OBS-002",
+    "verification_plans": [
+      "V35"
+    ],
+    "work_packages": [
+      "B04",
+      "B05",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-ALT-001",
+    "verification_plans": [
+      "V36"
+    ],
+    "work_packages": [
+      "B07",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-ALT-002",
+    "verification_plans": [
+      "V36"
+    ],
+    "work_packages": [
+      "B07",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-ALT-003",
+    "verification_plans": [
+      "V36"
+    ],
+    "work_packages": [
+      "B07",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-WAL-001",
+    "verification_plans": [
+      "V37"
+    ],
+    "work_packages": [
+      "B08",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-WAL-002",
+    "verification_plans": [
+      "V37"
+    ],
+    "work_packages": [
+      "B08",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-WAL-003",
+    "verification_plans": [
+      "V37"
+    ],
+    "work_packages": [
+      "B08",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-VAL-001",
+    "verification_plans": [
+      "V39"
+    ],
+    "work_packages": [
+      "B11",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-VAL-002",
+    "verification_plans": [
+      "V39"
+    ],
+    "work_packages": [
+      "B11",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-API-001",
+    "verification_plans": [
+      "V40"
+    ],
+    "work_packages": [
+      "B02",
+      "B06",
+      "B08",
+      "B10",
+      "B12",
+      "B13"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-MET-001",
+    "verification_plans": [
+      "V42"
+    ],
+    "work_packages": [
+      "B14"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-MIG-001",
+    "verification_plans": [
+      "V43"
+    ],
+    "work_packages": [
+      "B15",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-AI-001",
+    "verification_plans": [
+      "V44"
+    ],
+    "work_packages": [
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-UI-001",
+    "verification_plans": [
+      "V44"
+    ],
+    "work_packages": [
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-PERF-001",
+    "verification_plans": [
+      "V34"
+    ],
+    "work_packages": [
+      "B02",
+      "B03",
+      "B06",
+      "B10"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-SUP-001",
+    "verification_plans": [
+      "V41"
+    ],
+    "work_packages": [
+      "B01",
+      "B04",
+      "B13",
+      "B15"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-DOC-001",
+    "verification_plans": [
+      "V45"
+    ],
+    "work_packages": [
+      "W36",
+      "B01"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-DOC-002",
+    "verification_plans": [
+      "V45"
+    ],
+    "work_packages": [
+      "W36",
+      "B01"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-DOC-003",
+    "verification_plans": [
+      "V45"
+    ],
+    "work_packages": [
+      "W36",
+      "B01"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-DOC-004",
+    "verification_plans": [
+      "V45"
+    ],
+    "work_packages": [
+      "W36",
+      "B01"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "BK-API-002",
+    "verification_plans": [
+      "V40",
+      "V45"
+    ],
+    "work_packages": [
+      "W19",
+      "B12"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DEC-001",
+    "verification_plans": [
+      "V46"
+    ],
+    "work_packages": [
+      "W12",
+      "W27",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DEC-002",
+    "verification_plans": [
+      "V46"
+    ],
+    "work_packages": [
+      "W12",
+      "W27",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DEC-003",
+    "verification_plans": [
+      "V46",
+      "V49"
+    ],
+    "work_packages": [
+      "W12",
+      "W24",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DEC-004",
+    "verification_plans": [
+      "V46"
+    ],
+    "work_packages": [
+      "W12",
+      "W27",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DEC-005",
+    "verification_plans": [
+      "V49"
+    ],
+    "work_packages": [
+      "W24",
+      "B14"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ROUTE-001",
+    "verification_plans": [
+      "V47"
+    ],
+    "work_packages": [
+      "W13",
+      "W27",
+      "W33",
+      "B16"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ROUTE-002",
+    "verification_plans": [
+      "V47"
+    ],
+    "work_packages": [
+      "W13",
+      "W33",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ROUTE-003",
+    "verification_plans": [
+      "V48"
+    ],
+    "work_packages": [
+      "W33",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ROUTE-004",
+    "verification_plans": [
+      "V48"
+    ],
+    "work_packages": [
+      "W33",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ROUTE-005",
+    "verification_plans": [
+      "V47",
+      "V48"
+    ],
+    "work_packages": [
+      "W33",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ROUTE-006",
+    "verification_plans": [
+      "V47",
+      "V48"
+    ],
+    "work_packages": [
+      "W33",
+      "W34"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-UI-007",
+    "verification_plans": [
+      "V19"
+    ],
+    "work_packages": [
+      "W24"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-VER-001",
+    "verification_plans": [
+      "V50"
+    ],
+    "work_packages": [
+      "X01"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-HAND-001",
+    "verification_plans": [
+      "V58"
+    ],
+    "work_packages": [
+      "X01"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-HAND-002",
+    "verification_plans": [
+      "V58",
+      "V51"
+    ],
+    "work_packages": [
+      "X01"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-HAND-003",
+    "verification_plans": [
+      "V58"
+    ],
+    "work_packages": [
+      "X01"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-HAND-004",
+    "verification_plans": [
+      "V61"
+    ],
+    "work_packages": [
+      "X01"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-GRAD-001",
+    "verification_plans": [
+      "V51"
+    ],
+    "work_packages": [
+      "X02"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-GRAD-002",
+    "verification_plans": [
+      "V51"
+    ],
+    "work_packages": [
+      "X02"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-GRAD-003",
+    "verification_plans": [
+      "V51"
+    ],
+    "work_packages": [
+      "X02"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-GRAD-004",
+    "verification_plans": [
+      "V51"
+    ],
+    "work_packages": [
+      "X02"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-GRAD-005",
+    "verification_plans": [
+      "V51",
+      "V52"
+    ],
+    "work_packages": [
+      "X02"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-GRAD-006",
+    "verification_plans": [
+      "V51"
+    ],
+    "work_packages": [
+      "X02"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-GRAD-007",
+    "verification_plans": [
+      "V51",
+      "V57"
+    ],
+    "work_packages": [
+      "X02"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PLAT-001",
+    "verification_plans": [
+      "V54",
+      "V55",
+      "V56"
+    ],
+    "work_packages": [
+      "X04"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PLAT-002",
+    "verification_plans": [
+      "V61"
+    ],
+    "work_packages": [
+      "X04"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PLAT-003",
+    "verification_plans": [
+      "V54",
+      "V55",
+      "V56",
+      "V59"
+    ],
+    "work_packages": [
+      "X04"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PLAT-004",
+    "verification_plans": [
+      "V54"
+    ],
+    "work_packages": [
+      "X04"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PLAT-005",
+    "verification_plans": [
+      "V59"
+    ],
+    "work_packages": [
+      "X06"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-EXT-001",
+    "verification_plans": [
+      "V55",
+      "V56"
+    ],
+    "work_packages": [
+      "X04"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-EXT-002",
+    "verification_plans": [
+      "V55",
+      "V56"
+    ],
+    "work_packages": [
+      "X04"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-EXT-003",
+    "verification_plans": [
+      "V52",
+      "V55",
+      "V56"
+    ],
+    "work_packages": [
+      "X04"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-EXT-004",
+    "verification_plans": [
+      "V56"
+    ],
+    "work_packages": [
+      "X04"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-EXT-005",
+    "verification_plans": [
+      "V55"
+    ],
+    "work_packages": [
+      "X04"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-STACK-001",
+    "verification_plans": [
+      "V57"
+    ],
+    "work_packages": [
+      "X05"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-STACK-002",
+    "verification_plans": [
+      "V57"
+    ],
+    "work_packages": [
+      "X05"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-STACK-003",
+    "verification_plans": [
+      "V57"
+    ],
+    "work_packages": [
+      "X05"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-STACK-004",
+    "verification_plans": [
+      "V57"
+    ],
+    "work_packages": [
+      "X05"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-OPS-IMPORT-001",
+    "verification_plans": [
+      "V52"
+    ],
+    "work_packages": [
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-OPS-MIG-001",
+    "verification_plans": [
+      "V52"
+    ],
+    "work_packages": [
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PUB-001",
+    "verification_plans": [
+      "V52"
+    ],
+    "work_packages": [
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-PUB-002",
+    "verification_plans": [
+      "V52"
+    ],
+    "work_packages": [
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-NET-001",
+    "verification_plans": [
+      "V53"
+    ],
+    "work_packages": [
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-NET-002",
+    "verification_plans": [
+      "V53"
+    ],
+    "work_packages": [
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-NET-003",
+    "verification_plans": [
+      "V53",
+      "V58"
+    ],
+    "work_packages": [
+      "X03"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ROUTE-007",
+    "verification_plans": [
+      "V60"
+    ],
+    "work_packages": [
+      "X07"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ROUTE-008",
+    "verification_plans": [
+      "V60"
+    ],
+    "work_packages": [
+      "X07"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-ROUTE-009",
+    "verification_plans": [
+      "V60"
+    ],
+    "work_packages": [
+      "X07"
+    ],
+    "status": "specified"
+  },
+  {
+    "requirement_id": "SH-DEC-006",
+    "verification_plans": [
+      "V49",
+      "V61"
+    ],
+    "work_packages": [
+      "X08"
+    ],
+    "status": "specified"
+  }
+]

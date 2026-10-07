@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/Error",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "INVALID_INPUT",
+        "UNAUTHORIZED",
+        "FORBIDDEN",
+        "NOT_FOUND",
+        "CONFLICT",
+        "UNSUPPORTED_CAPABILITY",
+        "SOURCE_POLICY_DENIED",
+        "QUOTE_EXPIRED",
+        "BUDGET_EXHAUSTED",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "operation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retry_safe": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "code",
+    "message",
+    "operation_id",
+    "retry_safe"
+  ],
+  "$defs": {}
+}

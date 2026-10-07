@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2022","module":"CommonJS","lib":["ES2022","DOM","DOM.Iterable"],"strict":true,"noUnusedLocals":true,"noUnusedParameters":true,"noImplicitReturns":true,"noFallthroughCasesInSwitch":true,"outDir":".compiled","rootDir":"src","esModuleInterop":true,"resolveJsonModule":true,"skipLibCheck":true},"include":["src/**/*.ts","src/**/*.json"]}

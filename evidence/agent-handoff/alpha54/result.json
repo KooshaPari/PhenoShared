@@ -1,0 +1,550 @@
+{
+  "schema_version": "SH-RUN-1",
+  "suite": "alpha",
+  "profile": "founder-alpha",
+  "acceptance_inputs": {
+    "agent/alpha_scenarios.json": "e809fb60d27b0908e1cbacd2267010294d8efe220a0abe2ce3baed0b6b07b984",
+    "agent/baseline.lock.json": "5dd9519c794511731fc84bd03447771b639f153e72a18c7f35a7f7eecd52188d",
+    "behavior/oracle.lock.json": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5",
+    "tools/alpha_acceptance.py": "7b1c0c08e6a3db6704ad9df0a771f82b4eeb972bda262b614794e73ac5f7b5cf",
+    "tools/agentlib/core.py": "20bfded6c15d0a6f0d19ce4e015763af309241ab759bb0825fb15668554e689f",
+    "tools/agentlib/protocol.py": "96fdbf3f5bcfe3c3168a9d862173fbaf4e972ce1989abc896953528cf510cf69",
+    "agent/fixtures/alpha_base.json": "4fadac52d897a48d684af5b0e11eb3f7ca3eafe3cf5b68edd908bfd44522624d"
+  },
+  "implementation_files": {},
+  "started_at": "2026-10-06T04:55:02.485488+00:00",
+  "ended_at": "2026-10-06T04:55:02.485783+00:00",
+  "result": "BLOCKED",
+  "mode": null,
+  "driver_config_sha256": null,
+  "scenario_sha256": "e809fb60d27b0908e1cbacd2267010294d8efe220a0abe2ce3baed0b6b07b984",
+  "fixture_sha256": "4fadac52d897a48d684af5b0e11eb3f7ca3eafe3cf5b68edd908bfd44522624d",
+  "passed": 0,
+  "failed": 0,
+  "blocked": 54,
+  "total": 54,
+  "results": [
+    {
+      "id": "FA-AUTH-01",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-AUTH-02",
+      "requirements": [
+        "BK-API-001",
+        "SH-SEC-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-AUTH-03",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-AUTH-04",
+      "requirements": [
+        "BK-API-001",
+        "SH-SEC-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-AUTH-05",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-AUTH-06",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-AUTH-07",
+      "requirements": [
+        "BK-API-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-AUTH-08",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-DATA-01",
+      "requirements": [
+        "SH-DAT-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-DATA-02",
+      "requirements": [
+        "SH-DAT-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-DATA-03",
+      "requirements": [
+        "BK-API-001",
+        "SH-DAT-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-DATA-04",
+      "requirements": [
+        "SH-DAT-005"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-DATA-05",
+      "requirements": [
+        "WA-05",
+        "BK-WAL-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-DATA-06",
+      "requirements": [
+        "WA-05",
+        "BK-API-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-DATA-07",
+      "requirements": [
+        "SH-SEC-004",
+        "SH-OPS-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-01",
+      "requirements": [
+        "SF-06",
+        "SH-INT-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-02",
+      "requirements": [
+        "SF-02",
+        "SF-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-03",
+      "requirements": [
+        "SF-05",
+        "PE-02"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-04",
+      "requirements": [
+        "SH-NET-002",
+        "PE-03"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-05",
+      "requirements": [
+        "PE-02"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-06",
+      "requirements": [
+        "SH-NET-002",
+        "PE-02"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-07",
+      "requirements": [
+        "PE-02",
+        "SH-ACQ-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-08",
+      "requirements": [
+        "SH-SRC-003",
+        "PE-05"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-09",
+      "requirements": [
+        "OP-01"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-10",
+      "requirements": [
+        "PE-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-11",
+      "requirements": [
+        "OP-02",
+        "SH-DAT-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-12",
+      "requirements": [
+        "BK-ALT-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-13",
+      "requirements": [
+        "SH-INTEL-001",
+        "PE-03"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-14",
+      "requirements": [
+        "BK-OBS-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-15",
+      "requirements": [
+        "SH-ACQ-005"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-16",
+      "requirements": [
+        "PE-01",
+        "PE-06"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SOURCE-17",
+      "requirements": [
+        "SH-ACQ-006",
+        "SH-OPS-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-ALERT-01",
+      "requirements": [
+        "BK-ALT-001",
+        "OP-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-ALERT-02",
+      "requirements": [
+        "BK-ALT-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-ALERT-03",
+      "requirements": [
+        "SH-WAT-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-ALERT-04",
+      "requirements": [
+        "SF-05",
+        "SH-WAT-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-ALERT-05",
+      "requirements": [
+        "SH-WAT-003",
+        "OP-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-ALERT-06",
+      "requirements": [
+        "BK-ALT-002",
+        "WL-05"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-ALERT-07",
+      "requirements": [
+        "SH-WAT-007",
+        "OP-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-ALERT-08",
+      "requirements": [
+        "BK-ALT-003",
+        "OP-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-ALERT-09",
+      "requirements": [
+        "BK-ALT-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-ALERT-10",
+      "requirements": [
+        "SH-WAT-006"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-WALLET-01",
+      "requirements": [
+        "WA-02",
+        "BK-WAL-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-WALLET-02",
+      "requirements": [
+        "WA-02",
+        "BK-WAL-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-WALLET-03",
+      "requirements": [
+        "BK-WAL-001",
+        "WA-02"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-WALLET-04",
+      "requirements": [
+        "WA-02"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-WALLET-05",
+      "requirements": [
+        "WA-03"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-WALLET-06",
+      "requirements": [
+        "WA-03",
+        "BK-VAL-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-WALLET-07",
+      "requirements": [
+        "BK-WAL-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SALE-01",
+      "requirements": [
+        "RS-01",
+        "RS-02",
+        "RS-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-SALE-02",
+      "requirements": [
+        "WA-04",
+        "RS-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-ROUTE-01",
+      "requirements": [
+        "SF-07",
+        "BK-VAL-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-OPS-01",
+      "requirements": [
+        "SH-HAND-003",
+        "SH-OPS-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    },
+    {
+      "id": "FA-OPS-02",
+      "requirements": [
+        "SH-HAND-002",
+        "SH-HAND-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "MISSING_IMPLEMENTATION_DRIVER",
+      "steps": []
+    }
+  ],
+  "release_status": "BLOCKED",
+  "qualification_limit": "Self-declared driver mode is not proof. Real-service receipts require independent database/provider, actual-host, rights and device evidence. This is not release approval.",
+  "privacy": "No complete driver responses are echoed; synthetic result hashes and assertion locations retained. Review stderr before sharing."
+}

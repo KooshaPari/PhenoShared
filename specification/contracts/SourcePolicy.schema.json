@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/SourcePolicy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "audience": {
+      "type": "string",
+      "enum": [
+        "public",
+        "user",
+        "workspace"
+      ]
+    },
+    "allowed_methods": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "feed",
+          "api",
+          "http",
+          "browser",
+          "user_capture"
+        ]
+      }
+    },
+    "allowed_uses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "acquire",
+          "display",
+          "history",
+          "export",
+          "train"
+        ]
+      }
+    },
+    "field_allowlist": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "retention_days": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "approval_reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "expired",
+        "withdrawn",
+        "unresolved"
+      ]
+    }
+  },
+  "required": [
+    "policy_id",
+    "version",
+    "source_id",
+    "starts_at",
+    "valid_until",
+    "audience",
+    "allowed_methods",
+    "allowed_uses",
+    "field_allowlist",
+    "retention_days",
+    "approval_reference",
+    "status"
+  ],
+  "$defs": {}
+}

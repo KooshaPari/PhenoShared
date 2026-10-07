@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/History",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "basis": {
+      "type": "string",
+      "enum": [
+        "item",
+        "cash_due"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "coverage_note": {
+      "type": "string"
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "amount_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "source_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "at",
+          "amount_minor",
+          "source_count"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "product_id",
+    "basis",
+    "currency",
+    "coverage_note",
+    "points"
+  ],
+  "$defs": {}
+}

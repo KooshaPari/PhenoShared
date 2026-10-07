@@ -1,0 +1,28 @@
+{
+  "status": "TEMPLATE_NOT_APPLIED",
+  "trigger": "pull_request",
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency_cancel_stale": true,
+  "trusted_verifier_checkout": "immutable base revision, separately configured",
+  "candidate_checkout": "untrusted input, no secrets",
+  "required_steps": [
+    "verify external pinned oracle",
+    "dependency lock/license/security review",
+    "typecheck",
+    "reference tests",
+    "stateful integration",
+    "required browser/device profiles",
+    "package boundary and artifact hash",
+    "independent release approval"
+  ],
+  "forbidden": [
+    "candidate edits to trusted oracle or verifier",
+    "secrets in untrusted test runner",
+    "automatic score-based production enable",
+    "continue-on-error for critical gates",
+    "unsigned approvals treated as release permission"
+  ],
+  "third_party_actions": "review and pin actual commit digests before enabling; no invented SHA"
+}

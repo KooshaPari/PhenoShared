@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/BasketPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "feasible",
+        "infeasible",
+        "partial",
+        "budget_exhausted"
+      ]
+    },
+    "quote_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "optimality": {
+      "type": "string",
+      "enum": [
+        "not_claimed",
+        "best_within_budget",
+        "proven_over_candidate_set"
+      ]
+    },
+    "candidate_set_hash": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "unresolved_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "plan_id",
+    "status",
+    "quote_ids",
+    "optimality",
+    "candidate_set_hash",
+    "unresolved_constraints"
+  ],
+  "$defs": {}
+}

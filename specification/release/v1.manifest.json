@@ -1,0 +1,111 @@
+{
+  "release": "V1",
+  "source_prd": "Basket1.2",
+  "spec_revision": "1.2",
+  "deployed": false,
+  "allowed_operations": [
+    "resolveCapture",
+    "getCapture",
+    "createWatch",
+    "listWatches",
+    "getWatch",
+    "updateWatch",
+    "deleteWatch",
+    "getWatchHistory",
+    "recordOutcome",
+    "listWallet",
+    "createWalletItem",
+    "updateWalletItem",
+    "deleteWalletItem",
+    "revealWalletCode",
+    "listRetailers",
+    "setRetailerFollow",
+    "getRetailerOffers",
+    "listAlerts",
+    "createOutboundRoute",
+    "getPreferences",
+    "updatePreferences",
+    "requestExport",
+    "getExportStatus",
+    "deleteAccount",
+    "getOperation",
+    "getOperatorSourceHealth",
+    "setSourceControl",
+    "correctObservation",
+    "listOperatorReviewCases",
+    "suppressSourceAlerts"
+  ],
+  "allowed_capabilities": [
+    "home",
+    "capture",
+    "retailer_local_identity",
+    "wishlist",
+    "local_history",
+    "local_watch",
+    "manual_wallet",
+    "wallet_reminders",
+    "retailer_follow",
+    "brand_watch",
+    "email",
+    "savings_outcome",
+    "disclosed_referral",
+    "privacy",
+    "founder_admin"
+  ],
+  "denied_capabilities": [
+    "cross_retailer_match",
+    "all_retailer_search",
+    "effective_price",
+    "genie",
+    "external_ai",
+    "account_connections",
+    "card_transactions",
+    "coupon_auto_apply",
+    "checkout_execute",
+    "package_tracking",
+    "social_sharing",
+    "forecast",
+    "project_collaboration",
+    "project_traceability_in_shopper_ui"
+  ],
+  "allowed_jobs": [
+    "resolve_link",
+    "check_variant",
+    "ingest_retailer_offers",
+    "evaluate_local_alerts",
+    "deliver_email",
+    "send_digest",
+    "schedule_wallet_reminders",
+    "recheck_anomaly",
+    "privacy_delete",
+    "privacy_export",
+    "retention_sweep"
+  ],
+  "cohorts": [
+    "F7",
+    "FS2_separately_qualified"
+  ],
+  "default_check_interval_hours": 24,
+  "attempt_coverage_window_hours": 26,
+  "stale_after_hours": 72,
+  "stale_after_consecutive_failures": 2,
+  "source_policy_required": true,
+  "operation_roles": {
+    "getOperatorSourceHealth": [
+      "operator"
+    ],
+    "setSourceControl": [
+      "operator"
+    ],
+    "correctObservation": [
+      "operator"
+    ],
+    "listOperatorReviewCases": [
+      "operator"
+    ],
+    "suppressSourceAlerts": [
+      "operator"
+    ]
+  },
+  "knowledge_file_budget": 3
+}

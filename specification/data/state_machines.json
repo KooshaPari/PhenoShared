@@ -1,0 +1,85 @@
+{
+  "acquisition": {
+    "stages": [
+      {
+        "from": "RECEIVED",
+        "entry": "Durable intake and original reference",
+        "to": "VALIDATED",
+        "exit_receipt": "URL and selected context validated",
+        "failure_destination": "NEEDS_INPUT",
+        "verification": "V03"
+      },
+      {
+        "from": "VALIDATED",
+        "entry": "Safe destination and declared target",
+        "to": "POLICY_APPROVED",
+        "exit_receipt": "Source policy, method and use permitted",
+        "failure_destination": "POLICY_BLOCKED",
+        "verification": "V02"
+      },
+      {
+        "from": "POLICY_APPROVED",
+        "entry": "Valid policy version and source capability",
+        "to": "PLANNED",
+        "exit_receipt": "Budget, context work key and resource plan recorded",
+        "failure_destination": "BUDGET_BLOCKED",
+        "verification": "V06"
+      },
+      {
+        "from": "PLANNED",
+        "entry": "Current lease and resource/spend reservation",
+        "to": "ACQUIRED",
+        "exit_receipt": "Fetch receipt and permitted artifact or typed source failure",
+        "failure_destination": "SOURCE_BLOCKED",
+        "verification": "V05"
+      },
+      {
+        "from": "ACQUIRED",
+        "entry": "Receipt plus available permitted content",
+        "to": "EXTRACTED",
+        "exit_receipt": "Versioned fields, context and conflicts",
+        "failure_destination": "EXTRACTION_FAILED",
+        "verification": "V05"
+      },
+      {
+        "from": "EXTRACTED",
+        "entry": "Field evidence and category context",
+        "to": "NORMALIZED",
+        "exit_receipt": "Typed money, units, identifiers and preserved unknowns",
+        "failure_destination": "NEEDS_REVIEW",
+        "verification": "V05"
+      },
+      {
+        "from": "NORMALIZED",
+        "entry": "Normalized listing/offer and candidate evidence",
+        "to": "RESOLVED",
+        "exit_receipt": "Same/different/provisional/unresolved decision recorded",
+        "failure_destination": "NEEDS_REVIEW",
+        "verification": "V08"
+      },
+      {
+        "from": "RESOLVED",
+        "entry": "Current assignment and publication rights",
+        "to": "PUBLISHED",
+        "exit_receipt": "Authorized read projections and dependent event committed",
+        "failure_destination": "POLICY_BLOCKED",
+        "verification": "V09"
+      }
+    ],
+    "global_rules": [
+      "A durable save survives every source-stage failure.",
+      "Blocked states need a new valid prerequisite before resuming.",
+      "Publication of an unresolved reference is allowed only without a false exact-product claim.",
+      "Operation business state is separate from this stage cursor."
+    ],
+    "status": "specified_not_an_executing_workflow_engine"
+  },
+  "purchase": {
+    "source": "reference.rules.PURCHASE_TRANSITIONS",
+    "rules": [
+      "OUTCOME_UNKNOWN cannot transition to SUBMITTING.",
+      "Reconciliation must precede a known terminal outcome.",
+      "Atomic spending and external execution are not implemented by the reference function."
+    ]
+  }
+}

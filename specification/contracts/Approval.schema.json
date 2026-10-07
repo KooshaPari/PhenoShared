@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "approval_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "intent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "quote_hash": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "max_cash_due": {
+      "$ref": "#/$defs/Money"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope_hash": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "intent_version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "approval_id",
+    "intent_id",
+    "quote_hash",
+    "max_cash_due",
+    "expires_at",
+    "approved_at",
+    "scope_hash",
+    "intent_version"
+  ],
+  "description": "Server-authoritative digest of the exact approved intent, quote, seller/line set, payment/address references, bounds and expiry. Recompute/check scope before any execution.",
+  "$defs": {
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "amount_minor",
+        "currency"
+      ]
+    }
+  }
+}

@@ -1,0 +1,4311 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Basket — Full-target interface inventory (NOT V1 runtime)",
+    "version": "1.1-design",
+    "description": "Target reference only. V1 runtime is contracts/v1/openapi.json. /v1 here is legacy API versioning, not the Basket product release."
+  },
+  "servers": [
+    {
+      "url": "https://api.shopping-home.invalid"
+    }
+  ],
+  "security": [
+    {
+      "oauth": []
+    }
+  ],
+  "paths": {
+    "/v1/intakes": {
+      "post": {
+        "operationId": "createIntake",
+        "summary": "createIntake",
+        "security": [
+          {
+            "oauth": [
+              "workspace:write"
+            ]
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntakeRequest"
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/operations/{id}": {
+      "get": {
+        "operationId": "getOperation",
+        "summary": "getOperation",
+        "security": [
+          {
+            "oauth": [
+              "workspace:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        ],
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/search": {
+      "post": {
+        "operationId": "search",
+        "summary": "search",
+        "security": [
+          {},
+          {
+            "oauth": [
+              "commerce:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Anonymous access is limited to public permitted data. Personal benefits, private quotes and protected resources still require matching authorization.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchIntent"
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/products/{id}": {
+      "get": {
+        "operationId": "getProduct",
+        "summary": "getProduct",
+        "security": [
+          {},
+          {
+            "oauth": [
+              "commerce:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Anonymous access is limited to public permitted data. Personal benefits, private quotes and protected resources still require matching authorization.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        ],
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/products/{id}/offers": {
+      "get": {
+        "operationId": "getProductOffers",
+        "summary": "getProductOffers",
+        "security": [
+          {},
+          {
+            "oauth": [
+              "commerce:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferSummary"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Anonymous access is limited to public permitted data. Personal benefits, private quotes and protected resources still require matching authorization.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        ],
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/quotes": {
+      "post": {
+        "operationId": "createQuote",
+        "summary": "createQuote",
+        "security": [
+          {},
+          {
+            "oauth": [
+              "commerce:read"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quote"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Anonymous access is limited to public permitted data. Personal benefits, private quotes and protected resources still require matching authorization.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteRequest"
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/quotes/{id}": {
+      "get": {
+        "operationId": "getQuote",
+        "summary": "getQuote",
+        "security": [
+          {},
+          {
+            "oauth": [
+              "commerce:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quote"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Anonymous access is limited to public permitted data. Personal benefits, private quotes and protected resources still require matching authorization.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        ],
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/baskets/plan": {
+      "post": {
+        "operationId": "planBasket",
+        "summary": "planBasket",
+        "security": [
+          {
+            "oauth": [
+              "workspace:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BasketPlan"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BasketPlanRequest"
+              }
+            }
+          }
+        },
+        "x-capability-gated": true,
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/saves": {
+      "post": {
+        "operationId": "createSave",
+        "summary": "createSave",
+        "security": [
+          {
+            "oauth": [
+              "workspace:write"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedItem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRequest"
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/projects": {
+      "post": {
+        "operationId": "createProject",
+        "summary": "createProject",
+        "security": [
+          {
+            "oauth": [
+              "workspace:write"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectRequest"
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/projects/{id}": {
+      "patch": {
+        "operationId": "updateProject",
+        "summary": "updateProject",
+        "security": [
+          {
+            "oauth": [
+              "workspace:write"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectUpdate"
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/watches": {
+      "post": {
+        "operationId": "createWatch",
+        "summary": "createWatch",
+        "security": [
+          {
+            "oauth": [
+              "workspace:write"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WatchRule"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WatchCreate"
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/watches/{id}": {
+      "patch": {
+        "operationId": "updateWatch",
+        "summary": "updateWatch",
+        "security": [
+          {
+            "oauth": [
+              "workspace:write"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WatchRule"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WatchUpdate"
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/changes": {
+      "get": {
+        "operationId": "getChanges",
+        "summary": "getChanges",
+        "security": [
+          {
+            "oauth": [
+              "workspace:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeFeed"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/products/{id}/history": {
+      "get": {
+        "operationId": "getHistory",
+        "summary": "getHistory",
+        "security": [
+          {},
+          {
+            "oauth": [
+              "commerce:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Anonymous access is limited to public permitted data. Personal benefits, private quotes and protected resources still require matching authorization.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        ],
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/forecasts": {
+      "post": {
+        "operationId": "createForecast",
+        "summary": "createForecast",
+        "security": [
+          {},
+          {
+            "oauth": [
+              "commerce:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forecast"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Anonymous access is limited to public permitted data. Personal benefits, private quotes and protected resources still require matching authorization.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForecastRequest"
+              }
+            }
+          }
+        },
+        "x-capability-gated": true,
+        "x-product-release": "EXT-INTELLIGENCE",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/referrals": {
+      "post": {
+        "operationId": "createReferral",
+        "summary": "createReferral",
+        "security": [
+          {},
+          {
+            "oauth": [
+              "commerce:read"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Referral"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Anonymous access is limited to public permitted data. Personal benefits, private quotes and protected resources still require matching authorization.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReferralRequest"
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/orders/{id}": {
+      "get": {
+        "operationId": "getOrder",
+        "summary": "getOrder",
+        "security": [
+          {
+            "oauth": [
+              "workspace:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        ],
+        "x-product-release": "EXT-EXECUTION",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/purchase-intents": {
+      "post": {
+        "operationId": "createPurchaseIntent",
+        "summary": "createPurchaseIntent",
+        "security": [
+          {
+            "oauth": [
+              "purchase:prepare"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseIntent"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PurchaseIntentRequest"
+              }
+            }
+          }
+        },
+        "x-capability-gated": true,
+        "x-product-release": "EXT-EXECUTION",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/approvals": {
+      "post": {
+        "operationId": "createApproval",
+        "summary": "createApproval",
+        "security": [
+          {
+            "oauth": [
+              "purchase:execute"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Approval"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApprovalRequest"
+              }
+            }
+          }
+        },
+        "x-capability-gated": true,
+        "x-product-release": "EXT-EXECUTION",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/purchase-intents/{id}/execute": {
+      "post": {
+        "operationId": "executePurchase",
+        "summary": "executePurchase",
+        "security": [
+          {
+            "oauth": [
+              "purchase:execute"
+            ]
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecuteRequest"
+              }
+            }
+          }
+        },
+        "x-capability-gated": true,
+        "x-product-release": "EXT-EXECUTION",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "summary": "getCapabilities",
+        "security": [
+          {},
+          {
+            "oauth": [
+              "commerce:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Capabilities"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Anonymous access is limited to public permitted data. Personal benefits, private quotes and protected resources still require matching authorization.",
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/privacy-requests": {
+      "post": {
+        "operationId": "createPrivacyRequest",
+        "summary": "createPrivacyRequest",
+        "security": [
+          {
+            "oauth": [
+              "privacy:manage"
+            ]
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "description": "Scoped to authenticated principal and operation; changed payload with same key conflicts."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrivacyRequest"
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/source-health": {
+      "get": {
+        "operationId": "getSourceHealth",
+        "summary": "getSourceHealth",
+        "security": [
+          {
+            "oauth": [
+              "operations:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Typed result; inspect business state and coverage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SourceHealth"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed failure; no success implied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-product-release": "V2 or separately qualified extension",
+        "x-v1-runtime-enabled": false
+      }
+    },
+    "/v1/routes/evaluate": {
+      "post": {
+        "operationId": "evaluateRoutes",
+        "summary": "Evaluate normalized purchase routes and return a compressed decision set",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteEvaluationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Normalized route evaluation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteEvaluation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or unsupported route request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Money": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        },
+        "required": [
+          "amount_minor",
+          "currency"
+        ]
+      },
+      "SourcePolicy": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "policy_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "valid_until": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "public",
+              "user",
+              "workspace"
+            ]
+          },
+          "allowed_methods": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "feed",
+                "api",
+                "http",
+                "browser",
+                "user_capture"
+              ]
+            }
+          },
+          "allowed_uses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "acquire",
+                "display",
+                "history",
+                "export",
+                "train"
+              ]
+            }
+          },
+          "field_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "retention_days": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "approval_reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "expired",
+              "withdrawn",
+              "unresolved"
+            ]
+          }
+        },
+        "required": [
+          "policy_id",
+          "version",
+          "source_id",
+          "starts_at",
+          "valid_until",
+          "audience",
+          "allowed_methods",
+          "allowed_uses",
+          "field_allowlist",
+          "retention_days",
+          "approval_reference",
+          "status"
+        ]
+      },
+      "Observation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "offer_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "policy_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "policy_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_event_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "extractor_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "public",
+              "user",
+              "workspace"
+            ]
+          },
+          "owner_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "variant_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "seller_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "unit_price_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "in_stock",
+              "out_of_stock",
+              "preorder",
+              "backorder",
+              "unknown"
+            ]
+          },
+          "quantity_basis": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "observation_id",
+          "offer_id",
+          "source_id",
+          "policy_id",
+          "policy_version",
+          "source_event_key",
+          "observed_at",
+          "received_at",
+          "extractor_version",
+          "audience",
+          "owner_id",
+          "variant_id",
+          "seller_id",
+          "currency",
+          "unit_price_minor",
+          "availability",
+          "quantity_basis",
+          "evidence_refs",
+          "conflicts",
+          "workspace_id"
+        ],
+        "description": "An immutable observation. Null is unknown, never zero. Audience-specific ownership is enforced by service logic.",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "audience": {
+                  "const": "user"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "owner_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "audience": {
+                  "const": "workspace"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "workspace_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "QuoteComponent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "item",
+              "discount",
+              "shipping",
+              "fee",
+              "tax",
+              "cashback",
+              "tender",
+              "points"
+            ]
+          },
+          "amount_minor": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "estimated",
+              "conditional",
+              "unknown"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "kind",
+          "amount_minor",
+          "currency",
+          "certainty",
+          "evidence_refs",
+          "description"
+        ]
+      },
+      "Quote": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "quote_hash": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "offer_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "minItems": 1
+          },
+          "variant_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "minItems": 1
+          },
+          "seller_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "minItems": 1
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "cash_due_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "conditional_return_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completeness": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "estimated",
+              "incomplete"
+            ]
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuoteComponent"
+            },
+            "minItems": 1
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "calculation_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "public",
+              "user",
+              "workspace"
+            ]
+          },
+          "owner_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unknown_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/QuoteLine"
+            }
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "quote_id",
+          "quote_hash",
+          "offer_ids",
+          "variant_ids",
+          "seller_ids",
+          "currency",
+          "cash_due_minor",
+          "conditional_return_minor",
+          "completeness",
+          "components",
+          "created_at",
+          "expires_at",
+          "calculation_version",
+          "audience",
+          "owner_id",
+          "unknown_fields",
+          "conditions",
+          "lines",
+          "workspace_id"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "audience": {
+                  "const": "user"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "owner_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "audience": {
+                  "const": "workspace"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "workspace_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "WatchRule": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "watch_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "owner_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "variant",
+              "variant_set",
+              "offer",
+              "search",
+              "basket",
+              "store",
+              "promotion"
+            ]
+          },
+          "target_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "minItems": 1
+          },
+          "price_basis": {
+            "type": "string",
+            "enum": [
+              "item",
+              "cash_due",
+              "economic_conditional"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "region": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "NEEDS_INPUT",
+              "ACTIVE",
+              "DEGRADED",
+              "VERIFYING",
+              "TRIGGERED",
+              "NOTIFIED",
+              "DELIVERY_FAILED",
+              "PAUSED",
+              "EXPIRED",
+              "CLOSED"
+            ]
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rearm_after_nonqualifying": {
+            "type": "boolean"
+          },
+          "channel_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "quiet_hours_timezone": {
+            "type": "string",
+            "minLength": 1
+          },
+          "predicate": {
+            "$ref": "#/components/schemas/Predicate"
+          }
+        },
+        "required": [
+          "watch_id",
+          "version",
+          "owner_id",
+          "target_type",
+          "target_ids",
+          "price_basis",
+          "currency",
+          "region",
+          "state",
+          "expires_at",
+          "rearm_after_nonqualifying",
+          "channel_ids",
+          "quiet_hours_timezone",
+          "predicate"
+        ]
+      },
+      "IdentityDecision": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "decision_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "listing_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "candidate_variant_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "same_variant",
+              "same_model",
+              "different",
+              "substitute",
+              "unresolved",
+              "rejected"
+            ]
+          },
+          "hard_conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "rule_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "reviewer_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "supersedes_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decided_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "decision_id",
+          "listing_id",
+          "candidate_variant_id",
+          "relation",
+          "hard_conflicts",
+          "evidence_refs",
+          "rule_version",
+          "reviewer_id",
+          "supersedes_id",
+          "decided_at"
+        ]
+      },
+      "Operation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "RUNNING",
+              "SUCCEEDED",
+              "PARTIAL",
+              "BLOCKED",
+              "FAILED",
+              "CANCELED",
+              "OUTCOME_UNKNOWN"
+            ]
+          },
+          "stage": {
+            "type": "string"
+          },
+          "resource_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "failure_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retry_safe": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "operation_id",
+          "state",
+          "stage",
+          "resource_ids",
+          "evidence_refs",
+          "failure_code",
+          "retry_safe",
+          "version",
+          "updated_at"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_INPUT",
+              "UNAUTHORIZED",
+              "FORBIDDEN",
+              "NOT_FOUND",
+              "CONFLICT",
+              "UNSUPPORTED_CAPABILITY",
+              "SOURCE_POLICY_DENIED",
+              "QUOTE_EXPIRED",
+              "BUDGET_EXHAUSTED",
+              "DEPENDENCY_UNAVAILABLE"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retry_safe": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "operation_id",
+          "retry_safe"
+        ]
+      },
+      "IntakeRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 8192
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "listing",
+              "store",
+              "unknown"
+            ]
+          },
+          "save": {
+            "type": "boolean"
+          },
+          "collection_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "url",
+          "kind",
+          "save",
+          "region"
+        ]
+      },
+      "SearchIntent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "required_attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          },
+          "preferred_attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          },
+          "price_basis": {
+            "type": "string",
+            "enum": [
+              "item",
+              "cash_due",
+              "economic_conditional"
+            ]
+          },
+          "budget": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "region": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "new",
+              "used",
+              "refurbished",
+              "any"
+            ]
+          },
+          "excluded_sellers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "delivery_before": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "allow_discovery": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "text",
+          "required_attributes",
+          "price_basis",
+          "region",
+          "condition",
+          "allow_discovery"
+        ]
+      },
+      "Product": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "model_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "model",
+              "variant",
+              "bundle",
+              "unique_item"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "variant_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        },
+        "required": [
+          "product_id",
+          "model_id",
+          "title",
+          "kind",
+          "attributes",
+          "variant_ids",
+          "version",
+          "evidence_refs"
+        ]
+      },
+      "OfferSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "offer_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "variant_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "seller_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "in_stock",
+              "out_of_stock",
+              "preorder",
+              "backorder",
+              "unknown"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "exact_match": {
+            "type": "boolean"
+          },
+          "unknown_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "offer_id",
+          "variant_id",
+          "seller_id",
+          "source_id",
+          "url",
+          "availability",
+          "observed_at",
+          "exact_match",
+          "unknown_fields"
+        ]
+      },
+      "SearchResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            }
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferSummary"
+            }
+          },
+          "coverage_note": {
+            "type": "string"
+          },
+          "ranking_policy_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "discovery_operation_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "products",
+          "offers",
+          "coverage_note",
+          "ranking_policy_version",
+          "discovery_operation_id",
+          "cursor"
+        ]
+      },
+      "QuoteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "region": {
+            "type": "string"
+          },
+          "entitlement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "price_basis": {
+            "type": "string",
+            "enum": [
+              "cash_due",
+              "economic_conditional"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "offer_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "offer_id",
+                "quantity"
+              ]
+            }
+          }
+        },
+        "required": [
+          "lines",
+          "region",
+          "entitlement_ids",
+          "price_basis"
+        ]
+      },
+      "SavedItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "saved_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "owner_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "original_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "resolved_product_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "saved_item_id",
+          "owner_id",
+          "original_url",
+          "resolved_product_id",
+          "note",
+          "version"
+        ]
+      },
+      "SaveRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "product_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "collection_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "url",
+          "note"
+        ]
+      },
+      "ProjectRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "objective": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "budget": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "private",
+              "shared"
+            ]
+          },
+          "saved_item_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        },
+        "required": [
+          "name",
+          "objective",
+          "visibility",
+          "saved_item_ids"
+        ]
+      },
+      "Project": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "owner_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "name": {
+            "type": "string"
+          },
+          "objective": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "saved_item_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        },
+        "required": [
+          "project_id",
+          "owner_id",
+          "name",
+          "objective",
+          "version",
+          "saved_item_ids"
+        ]
+      },
+      "ProjectUpdate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "objective": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "saved_item_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        },
+        "required": [
+          "expected_version"
+        ]
+      },
+      "WatchCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "variant",
+              "variant_set",
+              "offer",
+              "search",
+              "basket",
+              "store",
+              "promotion"
+            ]
+          },
+          "target_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "minItems": 1
+          },
+          "price_basis": {
+            "type": "string",
+            "enum": [
+              "item",
+              "cash_due",
+              "economic_conditional"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "region": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "channel_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "rearm_after_nonqualifying": {
+            "type": "boolean"
+          },
+          "predicate": {
+            "$ref": "#/components/schemas/Predicate"
+          }
+        },
+        "required": [
+          "target_type",
+          "target_ids",
+          "price_basis",
+          "currency",
+          "region",
+          "expires_at",
+          "channel_ids",
+          "rearm_after_nonqualifying",
+          "predicate"
+        ]
+      },
+      "WatchUpdate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "PAUSED",
+              "CLOSED"
+            ]
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "predicate": {
+            "$ref": "#/components/schemas/Predicate"
+          }
+        },
+        "required": [
+          "expected_version"
+        ]
+      },
+      "ChangeFeed": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "episodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "episode_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "watch_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "quote_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "occurred_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "episode_id",
+                "watch_id",
+                "occurred_at"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "episodes",
+          "cursor"
+        ]
+      },
+      "History": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "item",
+              "cash_due"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "coverage_note": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "amount_minor": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "source_count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "at",
+                "amount_minor",
+                "source_count"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "product_id",
+          "basis",
+          "currency",
+          "coverage_note",
+          "points"
+        ]
+      },
+      "ForecastRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "price",
+              "threshold",
+              "restock",
+              "stockout"
+            ]
+          },
+          "horizon_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "threshold": {
+            "$ref": "#/components/schemas/Money"
+          }
+        },
+        "required": [
+          "target_id",
+          "target_type",
+          "horizon_days"
+        ]
+      },
+      "Forecast": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "forecast_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "abstained",
+              "withdrawn"
+            ]
+          },
+          "target_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "origin": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "horizon_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "model_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "coverage_note": {
+            "type": "string"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quantiles_minor": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        },
+        "required": [
+          "forecast_id",
+          "status",
+          "target_id",
+          "origin",
+          "horizon_days",
+          "model_version",
+          "coverage_note",
+          "reason",
+          "quantiles_minor",
+          "currency"
+        ]
+      },
+      "BasketPlanRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "price_basis": {
+            "type": "string",
+            "enum": [
+              "cash_due",
+              "economic_conditional"
+            ]
+          },
+          "max_sellers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "region": {
+            "type": "string"
+          },
+          "budget": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "allow_substitution": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project_id",
+          "price_basis",
+          "max_sellers",
+          "region",
+          "budget",
+          "allow_substitution"
+        ]
+      },
+      "BasketPlan": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "feasible",
+              "infeasible",
+              "partial",
+              "budget_exhausted"
+            ]
+          },
+          "quote_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "optimality": {
+            "type": "string",
+            "enum": [
+              "not_claimed",
+              "best_within_budget",
+              "proven_over_candidate_set"
+            ]
+          },
+          "candidate_set_hash": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "unresolved_constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "plan_id",
+          "status",
+          "quote_ids",
+          "optimality",
+          "candidate_set_hash",
+          "unresolved_constraints"
+        ]
+      },
+      "ReferralRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "offer_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "quote_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "surface": {
+            "type": "string",
+            "enum": [
+              "web",
+              "extension",
+              "mobile",
+              "agent"
+            ]
+          },
+          "disclosure_acknowledged": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "offer_id",
+          "surface",
+          "disclosure_acknowledged"
+        ]
+      },
+      "Referral": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "referral_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "destination_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "affiliate_applied": {
+            "type": "boolean"
+          },
+          "disclosure": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "referral_id",
+          "destination_url",
+          "affiliate_applied",
+          "disclosure",
+          "created_at"
+        ]
+      },
+      "PurchaseIntentRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "execution_level": {
+            "type": "string",
+            "enum": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "max_cash_due": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "address_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "payment_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "quote_id",
+          "execution_level",
+          "max_cash_due",
+          "address_ref",
+          "payment_ref",
+          "deadline"
+        ]
+      },
+      "PurchaseIntent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intent_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "owner_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "quote_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "PREPARING",
+              "QUOTED",
+              "AWAITING_APPROVAL",
+              "APPROVED",
+              "RESERVED",
+              "SUBMITTING",
+              "CONFIRMED",
+              "REQUOTE_REQUIRED",
+              "DENIED",
+              "CANCELED",
+              "FAILED",
+              "OUTCOME_UNKNOWN"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "intent_id",
+          "owner_id",
+          "quote_id",
+          "state",
+          "version"
+        ]
+      },
+      "ApprovalRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intent_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "quote_hash": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "max_cash_due": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "trusted_confirmation_token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "intent_id",
+          "quote_hash",
+          "max_cash_due",
+          "expires_at",
+          "trusted_confirmation_token"
+        ]
+      },
+      "Approval": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "approval_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "intent_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "quote_hash": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "max_cash_due": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "approved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scope_hash": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "intent_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "approval_id",
+          "intent_id",
+          "quote_hash",
+          "max_cash_due",
+          "expires_at",
+          "approved_at",
+          "scope_hash",
+          "intent_version"
+        ],
+        "description": "Server-authoritative digest of the exact approved intent, quote, seller/line set, payment/address references, bounds and expiry. Recompute/check scope before any execution."
+      },
+      "ExecuteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "approval_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "policy_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "approval_id",
+          "expected_version",
+          "policy_version"
+        ]
+      },
+      "Order": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "merchant_order_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "seller_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "intent_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "fulfilling",
+              "shipped",
+              "delivered",
+              "canceled",
+              "return_requested",
+              "returned",
+              "refund_pending",
+              "refunded",
+              "unknown"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "charged": {
+            "$ref": "#/components/schemas/Money"
+          }
+        },
+        "required": [
+          "order_id",
+          "merchant_order_id",
+          "seller_id",
+          "intent_id",
+          "status",
+          "evidence_refs",
+          "charged"
+        ]
+      },
+      "Capabilities": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "configuration": {
+            "type": "string"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "evidence_ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "maturity": {
+                  "type": "string",
+                  "enum": [
+                    "specified",
+                    "implemented",
+                    "qualified"
+                  ]
+                },
+                "availability": {
+                  "type": "string",
+                  "enum": [
+                    "unassessed",
+                    "supported",
+                    "degraded",
+                    "user_assisted",
+                    "blocked",
+                    "prohibited",
+                    "retired"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "scope",
+                "maturity",
+                "availability"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "configuration",
+          "capabilities"
+        ]
+      },
+      "PrivacyRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "export",
+              "delete",
+              "correct",
+              "revoke"
+            ]
+          },
+          "resource_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "confirmation_token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "kind",
+          "resource_ids",
+          "confirmation_token"
+        ]
+      },
+      "SourceHealth": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "active",
+              "partial",
+              "degraded",
+              "blocked",
+              "unqualified"
+            ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "capability_notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_review_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "source_id",
+          "state",
+          "as_of",
+          "capability_notes",
+          "next_review_at"
+        ]
+      },
+      "QuoteLine": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "line_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "offer_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "variant_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "seller_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unit_price": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "observation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "context_hash": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "line_id",
+          "offer_id",
+          "variant_id",
+          "seller_id",
+          "quantity",
+          "unit_price",
+          "observation_id",
+          "context_hash"
+        ]
+      },
+      "Predicate": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "metric": {
+                "type": "string",
+                "enum": [
+                  "price.item",
+                  "price.cash_due",
+                  "price.economic_conditional",
+                  "availability",
+                  "promotion.eligible",
+                  "store.new_product",
+                  "store.new_deal",
+                  "basket.feasible"
+                ]
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "lt",
+                  "lte",
+                  "eq",
+                  "changed"
+                ]
+              },
+              "value": {
+                "type": [
+                  "integer",
+                  "string",
+                  "boolean"
+                ]
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              }
+            },
+            "required": [
+              "metric",
+              "op"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "lt",
+                        "lte",
+                        "eq"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "metric": {
+                      "enum": [
+                        "price.item",
+                        "price.cash_due",
+                        "price.economic_conditional"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "currency"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "all": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "items": {
+                  "$ref": "#/components/schemas/Predicate"
+                }
+              }
+            },
+            "required": [
+              "all"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "any": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "items": {
+                  "$ref": "#/components/schemas/Predicate"
+                }
+              }
+            },
+            "required": [
+              "any"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "not": {
+                "$ref": "#/components/schemas/Predicate"
+              }
+            },
+            "required": [
+              "not"
+            ]
+          }
+        ],
+        "description": "Canonical bounded watch grammar. Service limits: maximum depth 8, maximum 256 total nodes, strict metric/operator type checking. Missing evidence evaluates UNKNOWN; NOT UNKNOWN is UNKNOWN and cannot trigger."
+      },
+      "ServiceProfile": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "delivery_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          },
+          "delivery_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "return_window_days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "return_shipping_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "warranty_or_service_summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 800
+          },
+          "seller_confidence": {
+            "type": "string",
+            "enum": [
+              "qualified",
+              "limited",
+              "unknown"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        },
+        "required": [
+          "delivery_label",
+          "delivery_by",
+          "return_window_days",
+          "return_shipping_minor",
+          "warranty_or_service_summary",
+          "seller_confidence",
+          "evidence_refs"
+        ]
+      },
+      "RouteAugmentation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "augmentation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "rebate",
+              "cashback",
+              "return_shipping",
+              "price_protection",
+              "service_contract",
+              "warranty",
+              "insurance",
+              "other"
+            ]
+          },
+          "consumer_label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "obligor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "user_value_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "platform_cost_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "covered_events": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          },
+          "exclusions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "claim_process": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1200
+          },
+          "terms_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "qualification_state": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "legal_review",
+              "partner_review",
+              "qualified",
+              "suspended",
+              "retired"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        },
+        "required": [
+          "augmentation_id",
+          "kind",
+          "consumer_label",
+          "obligor",
+          "user_value_minor",
+          "platform_cost_minor",
+          "currency",
+          "covered_events",
+          "exclusions",
+          "claim_process",
+          "terms_url",
+          "expires_at",
+          "qualification_state",
+          "evidence_refs"
+        ]
+      },
+      "PurchaseRoute": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "route_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "quote_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "offer_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "seller_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "variant_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "seller_of_record": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "cash_due_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "conditional_future_value_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "service_profile": {
+            "$ref": "#/components/schemas/ServiceProfile"
+          },
+          "augmentations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteAugmentation"
+            }
+          },
+          "coverage_status": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "estimated",
+              "incomplete"
+            ]
+          },
+          "recommendation_role": {
+            "type": "string",
+            "enum": [
+              "recommended",
+              "cheapest_verified",
+              "amenity_alternative",
+              "other_alternative",
+              "show_all_only"
+            ]
+          },
+          "explanation": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        },
+        "required": [
+          "route_id",
+          "quote_id",
+          "offer_id",
+          "seller_id",
+          "variant_id",
+          "seller_of_record",
+          "cash_due_minor",
+          "conditional_future_value_minor",
+          "currency",
+          "service_profile",
+          "augmentations",
+          "coverage_status",
+          "recommendation_role",
+          "explanation",
+          "unknowns"
+        ]
+      },
+      "RouteEvaluationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "shopping_mission_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 160
+          },
+          "variant_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "offer_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "objective": {
+            "type": "string",
+            "enum": [
+              "balanced",
+              "cash_due",
+              "delivery",
+              "preferred_seller"
+            ]
+          },
+          "show_all": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "shopping_mission_id",
+          "variant_id",
+          "offer_ids",
+          "objective",
+          "show_all"
+        ]
+      },
+      "RouteEvaluation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "evaluation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "coverage_summary": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "recommended_route_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 160
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PurchaseRoute"
+            }
+          },
+          "candidate_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "qualifying_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "shown_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        },
+        "required": [
+          "evaluation_id",
+          "coverage_summary",
+          "recommended_route_id",
+          "routes",
+          "candidate_count",
+          "qualifying_count",
+          "shown_count",
+          "unknowns"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "oauth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.shopping-home.invalid/authorize",
+            "tokenUrl": "https://auth.shopping-home.invalid/token",
+            "scopes": {
+              "commerce:read": "Read permitted public commerce data",
+              "workspace:read": "Read authorized private workspace",
+              "workspace:write": "Modify authorized workspace",
+              "purchase:prepare": "Prepare a purchase intent",
+              "purchase:execute": "Execute an approved purchase",
+              "privacy:manage": "Request account data operations",
+              "operations:read": "Read privileged source health"
+            }
+          }
+        }
+      }
+    }
+  }
+}

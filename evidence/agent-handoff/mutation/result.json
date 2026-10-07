@@ -1,0 +1,72 @@
+{
+  "version": "MP-1.0.0",
+  "run_at": "2026-10-06T04:55:01.825699+00:00",
+  "result": "PASS_SENSITIVITY",
+  "input_digest": "a83978c809b1dc23c0bdfc2ada82c754c46fbd0ee3b533be2bd6a62e37dc4f62",
+  "scope": "Four targeted mutants of actual candidate code. Not a full mutation score or adversarial correctness proof.",
+  "results": [
+    {
+      "id": "MP-NULL",
+      "path": "prototype/api/_lib.cjs",
+      "requirements": [
+        "PE-02",
+        "SH-NET-001"
+      ],
+      "status": "KILLED_BY_BEHAVIOR_TEST",
+      "baseline_source_sha256": "a4ac6fb0311322a8c17bceb1632ae7045bef06e73d47e3ff9e46cbf3ae236886",
+      "mutant_source_sha256": "f721b135fb54c9a4c432e4f31f4935de519963317073d834d9bd3763f0cfe704",
+      "failing_cases": [
+        "BC-PRICE-01"
+      ]
+    },
+    {
+      "id": "MP-STALE",
+      "path": "prototype/src/domain.ts",
+      "requirements": [
+        "PE-03",
+        "BK-OBS-001"
+      ],
+      "status": "KILLED_BY_BEHAVIOR_TEST",
+      "baseline_source_sha256": "8d1dfc472fd4e6c3c3638b7d524fc8aa08d0f982ded3acd10d1415ad376df5d0",
+      "mutant_source_sha256": "3d1e5d0cdccc7055cbd42e404322894bfa318a9d2fe2c423d9c50b413ff180e5",
+      "failing_cases": [
+        "T-FRESH-03"
+      ]
+    },
+    {
+      "id": "MP-REPEAT",
+      "path": "prototype/src/domain.ts",
+      "requirements": [
+        "BK-ALT-001",
+        "OP-04"
+      ],
+      "status": "KILLED_BY_BEHAVIOR_TEST",
+      "baseline_source_sha256": "8d1dfc472fd4e6c3c3638b7d524fc8aa08d0f982ded3acd10d1415ad376df5d0",
+      "mutant_source_sha256": "76e92f720b78d2c1a23a6ad2e4081099967a749fa0a9da7f815911d66de3a15a",
+      "failing_cases": [
+        "PARITY-DROP-01",
+        "PARITY-DROP-02",
+        "PARITY-DROP-05"
+      ]
+    },
+    {
+      "id": "MP-RENAME",
+      "path": "prototype/src/domain.ts",
+      "requirements": [
+        "WA-02",
+        "WA-03"
+      ],
+      "status": "KILLED_BY_BEHAVIOR_TEST",
+      "baseline_source_sha256": "8d1dfc472fd4e6c3c3638b7d524fc8aa08d0f982ded3acd10d1415ad376df5d0",
+      "mutant_source_sha256": "3c444b83cdb6a521e26f7f8ed7843e09f56932a4a612b1e427f5ff79b5ab76ef",
+      "failing_cases": [
+        "T-WALLET-01",
+        "T-WALLET-11"
+      ]
+    }
+  ],
+  "killed": 4,
+  "total": 4,
+  "release_status": "BLOCKED",
+  "independent_review": false
+}

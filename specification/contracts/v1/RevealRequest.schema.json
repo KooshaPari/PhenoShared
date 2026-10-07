@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/RevealRequest",
+  "type": "object",
+  "properties": {
+    "expected_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "reveal",
+        "copy"
+      ]
+    }
+  },
+  "required": [
+    "expected_version",
+    "action"
+  ],
+  "additionalProperties": false,
+  "$defs": {}
+}

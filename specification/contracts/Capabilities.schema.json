@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/Capabilities",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "configuration": {
+      "type": "string"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "maturity": {
+            "type": "string",
+            "enum": [
+              "specified",
+              "implemented",
+              "qualified"
+            ]
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "unassessed",
+              "supported",
+              "degraded",
+              "user_assisted",
+              "blocked",
+              "prohibited",
+              "retired"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "scope",
+          "maturity",
+          "availability"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "configuration",
+    "capabilities"
+  ],
+  "$defs": {}
+}

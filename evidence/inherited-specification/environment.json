@@ -1,0 +1,13 @@
+{
+  "python": "3.13.5",
+  "packages": {
+    "pytest": "9.0.2",
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.3",
+    "reportlab": "4.4.9",
+    "PyMuPDF": "1.26.7"
+  },
+  "typescript": "Version 5.8.3",
+  "database_execution": "not performed",
+  "live_merchant_execution": "not performed"
+}

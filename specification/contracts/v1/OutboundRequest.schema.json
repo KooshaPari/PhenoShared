@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/OutboundRequest",
+  "type": "object",
+  "properties": {
+    "watch_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    },
+    "offer_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    },
+    "alert_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "disclosure_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96
+    },
+    "user_gesture_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96
+    },
+    "chosen_route": {
+      "type": "string",
+      "enum": [
+        "retailer",
+        "source_creator",
+        "basket_affiliate"
+      ]
+    },
+    "current_benefit_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    }
+  },
+  "required": [
+    "watch_id",
+    "offer_id",
+    "alert_id",
+    "expected_version",
+    "disclosure_version",
+    "user_gesture_id",
+    "chosen_route",
+    "current_benefit_ref"
+  ],
+  "additionalProperties": false,
+  "$defs": {}
+}

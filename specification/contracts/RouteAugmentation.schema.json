@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/RouteAugmentation",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "augmentation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "rebate",
+        "cashback",
+        "return_shipping",
+        "price_protection",
+        "service_contract",
+        "warranty",
+        "insurance",
+        "other"
+      ]
+    },
+    "consumer_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "obligor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "user_value_minor": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "platform_cost_minor": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "covered_events": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "claim_process": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1200
+    },
+    "terms_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "qualification_state": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "legal_review",
+        "partner_review",
+        "qualified",
+        "suspended",
+        "retired"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    }
+  },
+  "required": [
+    "augmentation_id",
+    "kind",
+    "consumer_label",
+    "obligor",
+    "user_value_minor",
+    "platform_cost_minor",
+    "currency",
+    "covered_events",
+    "exclusions",
+    "claim_process",
+    "terms_url",
+    "expires_at",
+    "qualification_state",
+    "evidence_refs"
+  ],
+  "$defs": {}
+}

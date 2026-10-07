@@ -1,0 +1,8 @@
+{
+  "scope": "Attempt to load unpacked extension in container Chromium; not signing, distribution, macOS or Safari qualification",
+  "status": "NOT_RUN",
+  "passed": 0,
+  "failed": 0,
+  "reason": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at chrome://extensions\nCall log:\n  - navigating to \"chrome://extensions\", waiting until \"domcontentloaded\"\n",
+  "runAt": "2026-10-05T22:03:16.842668+00:00"
+}

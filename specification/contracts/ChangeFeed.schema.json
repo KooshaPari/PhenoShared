@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/ChangeFeed",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "episode_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "watch_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "quote_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "episode_id",
+          "watch_id",
+          "occurred_at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "episodes",
+    "cursor"
+  ],
+  "$defs": {}
+}

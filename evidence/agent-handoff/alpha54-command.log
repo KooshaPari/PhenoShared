@@ -1,0 +1,8 @@
+{
+  "result": "BLOCKED",
+  "passed": 0,
+  "failed": 0,
+  "blocked": 54,
+  "out": "/mnt/data/sh_next/.agent-runs/alpha-20261006T045502Z-83ee4d16/result.json",
+  "release": "BLOCKED"
+}

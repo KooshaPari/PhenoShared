@@ -1,0 +1,21 @@
+{
+  "requirements": 228,
+  "verification_plans": 61,
+  "work_packages": 60,
+  "target_work_packages": 36,
+  "release_slices": 16,
+  "source_contract_requirements": 39,
+  "derived_requirements": 25,
+  "external_sources": 66,
+  "internal_references": 8,
+  "effort_hours_low": 1732,
+  "effort_hours_high": 3512,
+  "initial_C0_C3_hours_low": 964,
+  "initial_C0_C3_hours_high": 1908,
+  "v1_B01_B14_hours_low": 444,
+  "v1_B01_B14_hours_high": 892,
+  "note": "W target, B release slices and X refinements overlap. Estimates must not be added across views. Status is specified/reference/qualified separately, not inferred from count.",
+  "knowledge_files": 3,
+  "reconciliation_decisions": 44,
+  "refinement_slices": 8
+}

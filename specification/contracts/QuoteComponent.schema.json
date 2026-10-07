@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/QuoteComponent",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "item",
+        "discount",
+        "shipping",
+        "fee",
+        "tax",
+        "cashback",
+        "tender",
+        "points"
+      ]
+    },
+    "amount_minor": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "certainty": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "estimated",
+        "conditional",
+        "unknown"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "kind",
+    "amount_minor",
+    "currency",
+    "certainty",
+    "evidence_refs",
+    "description"
+  ],
+  "$defs": {}
+}

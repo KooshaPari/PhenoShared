@@ -1,0 +1,44 @@
+{
+  "buildId": "basket-source-6b4cf0ccdce6",
+  "sourceHash": "6b4cf0ccdce6f7b60af88c91f695c695a53097ff1abe945543b356838e6e3b3b",
+  "assembledAt": "2026-10-05T21:13:44.897489+00:00",
+  "suites": {
+    "unit": {
+      "passed": 72,
+      "total": 72,
+      "failed": 0,
+      "evidence": "evidence/unit-tests.json"
+    },
+    "parity": {
+      "passed": 28,
+      "total": 28,
+      "failed": 0,
+      "evidence": "evidence/parity-tests.json"
+    },
+    "browser": {
+      "passed": 16,
+      "total": 16,
+      "failed": 0,
+      "evidence": "evidence/browser-tests.json"
+    },
+    "replay": {
+      "passed": 4,
+      "total": 4,
+      "failed": 0,
+      "evidence": "evidence/replay-tests.json"
+    }
+  },
+  "strictTypeScript": "passed tsc --noEmit",
+  "javascriptSyntax": "passed node --check for consumer and project bundles",
+  "finalByteSmoke": "passed",
+  "claimScope": "Shopping Home / Basket V1.2 source-backed browser prototype; consumer Home + V1 utility loops; project traceability separate.",
+  "limitations": [
+    "No Vercel deployment/integration test.",
+    "No production PostgreSQL/auth/email or closed-browser scheduler.",
+    "No live exact-variant qualification across the seven founding retailers.",
+    "No V2 broad search/canonical matching/Best Price/Genie.",
+    "No E0A route augmentation, protection, payment or proxy sale execution."
+  ],
+  "sourceRequirements": 39,
+  "liveQualifiedCapabilities": 0
+}

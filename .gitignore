@@ -1,0 +1,12 @@
+.agent-runs/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.venv/
+.env
+.env.*
+!.env.example
+.secrets/
+*.private.pem
+agent-progress/local/

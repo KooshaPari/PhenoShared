@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/OfferSummary",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "offer_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "variant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "seller_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "price": {
+      "$ref": "#/$defs/Money"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "in_stock",
+        "out_of_stock",
+        "preorder",
+        "backorder",
+        "unknown"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "exact_match": {
+      "type": "boolean"
+    },
+    "unknown_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "offer_id",
+    "variant_id",
+    "seller_id",
+    "source_id",
+    "url",
+    "availability",
+    "observed_at",
+    "exact_match",
+    "unknown_fields"
+  ],
+  "$defs": {
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "amount_minor",
+        "currency"
+      ]
+    }
+  }
+}

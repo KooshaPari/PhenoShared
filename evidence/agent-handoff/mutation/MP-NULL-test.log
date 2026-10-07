@@ -1,0 +1,9 @@
+{"passed":30,"failed":1,"deferred":4}
+{
+  id: 'BC-PRICE-01',
+  requirement: 'PE-02',
+  status: 'FAIL',
+  detail: 'AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n' +
+    '\n' +
+    '0 !== null\n'
+}

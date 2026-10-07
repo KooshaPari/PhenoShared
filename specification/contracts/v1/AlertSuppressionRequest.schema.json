@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/AlertSuppressionRequest",
+  "type": "object",
+  "properties": {
+    "retailer_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96
+    },
+    "event_types": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "price_drop",
+          "target",
+          "restock",
+          "retailer_sale"
+        ]
+      }
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 1000
+    },
+    "expected_policy_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "until": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "retailer_id",
+    "event_types",
+    "reason",
+    "expected_policy_version",
+    "until"
+  ],
+  "additionalProperties": false,
+  "$defs": {}
+}

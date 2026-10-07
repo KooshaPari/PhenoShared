@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/FollowRequest",
+  "type": "object",
+  "properties": {
+    "following": {
+      "type": "boolean"
+    },
+    "sale_delivery": {
+      "type": "string",
+      "enum": [
+        "digest",
+        "immediate",
+        "muted"
+      ]
+    },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "following",
+    "sale_delivery",
+    "expected_version"
+  ],
+  "additionalProperties": false,
+  "$defs": {}
+}

@@ -1,0 +1,54 @@
+{
+  "version": "MP-1.0.0",
+  "scope": "Four targeted mutants of actual candidate code. Not a full mutation score or adversarial correctness proof.",
+  "cases": [
+    {
+      "id": "MP-NULL",
+      "path": "prototype/api/_lib.cjs",
+      "before": "if(typeof v==='boolean'||v===null||v===undefined)return null;",
+      "after": "if(v===null)return 0;if(typeof v==='boolean'||v===undefined)return null;",
+      "suite": "acceptance",
+      "required_failure": "BC-PRICE-01",
+      "requirements": [
+        "PE-02",
+        "SH-NET-001"
+      ]
+    },
+    {
+      "id": "MP-STALE",
+      "path": "prototype/src/domain.ts",
+      "before": "if(failures>=2||age>72*HOURS)",
+      "after": "if(failures>=999||age>72*HOURS)",
+      "suite": "domain",
+      "required_failure": "T-FRESH-03",
+      "requirements": [
+        "PE-03",
+        "BK-OBS-001"
+      ]
+    },
+    {
+      "id": "MP-REPEAT",
+      "path": "prototype/src/domain.ts",
+      "before": "w.anyDrop&&price<w.floor",
+      "after": "w.anyDrop&&price<=w.floor",
+      "suite": "parity",
+      "required_failure": null,
+      "requirements": [
+        "BK-ALT-001",
+        "OP-04"
+      ]
+    },
+    {
+      "id": "MP-RENAME",
+      "path": "prototype/src/domain.ts",
+      "before": "after.scheduleRevision=item.scheduleRevision+(changed?1:0);",
+      "after": "after.scheduleRevision=item.scheduleRevision+(changed?1:1);",
+      "suite": "domain",
+      "required_failure": "T-WALLET-01",
+      "requirements": [
+        "WA-02",
+        "WA-03"
+      ]
+    }
+  ]
+}

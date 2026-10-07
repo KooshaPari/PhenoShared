@@ -1,0 +1,200 @@
+{
+  "layer": "Chromium DOM acceptance; isolated document; explicit Storage test double except B29/B30. Not hosted navigation, actual HTTP-origin persistence, real email, or live acquisition.",
+  "runAt": "2026-10-05T03:23:37.581073+00:00",
+  "sourceHash": "fff7eab1f3c4c548650da9d77096e9b6b37ef11482f81df5104d70bd3250aaf0",
+  "total": 35,
+  "passed": 31,
+  "failed": 4,
+  "results": [
+    {
+      "id": "B01",
+      "name": "All seven application views render through navigation",
+      "passed": false,
+      "error": "brands",
+      "trace": "Traceback (most recent call last):\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 35, in check\n    p=new();fn(p);results.append({'id':id,'name':name,'passed':True})\n            ~~^^^\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 45, in navigation\n    nav(p,key);assert_true(title in p.locator('h1').inner_text(),key)\n               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 40, in assert_true\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: brands\n"
+    },
+    {
+      "id": "B02",
+      "name": "Wishlist starts with six illustrated fixture items and one computed drop",
+      "passed": true
+    },
+    {
+      "id": "B03",
+      "name": "Paste saves manual intent, target and provenance without fabricating a price",
+      "passed": true
+    },
+    {
+      "id": "B04",
+      "name": "Duplicate capture preserves the form and does not create a second watch",
+      "passed": true
+    },
+    {
+      "id": "B05",
+      "name": "Local-address capture is rejected before any network action",
+      "passed": true
+    },
+    {
+      "id": "B06",
+      "name": "Untrusted item titles render as text, not executable markup",
+      "passed": true
+    },
+    {
+      "id": "B07",
+      "name": "Variant edits preserve old receipts and require new confirmation",
+      "passed": true
+    },
+    {
+      "id": "B08",
+      "name": "Observation history opens a concrete evidence receipt",
+      "passed": true
+    },
+    {
+      "id": "B09",
+      "name": "Pausing retains history and blocks subsequent fixture acquisition",
+      "passed": true
+    },
+    {
+      "id": "B10",
+      "name": "UI scenario produces exactly two logical new-low events",
+      "passed": false,
+      "error": "Assertion failed",
+      "trace": "Traceback (most recent call last):\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 35, in check\n    p=new();fn(p);results.append({'id':id,'name':name,'passed':True})\n            ~~^^^\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 70, in drops\n    nav(p,'operations');click(p,'scenario','drops');s=state(p);w=s['watches'][0];a=[a for a in s['alerts'] if a['subjectId']==w['id']];assert_true(sorted(x['price'] for x in a)==[10500,11000]);nav(p,'activity');assert_true(p.locator('.event-card').count()==3)\n                                                                                                                                                                                                                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 40, in assert_true\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Assertion failed\n"
+    },
+    {
+      "id": "B11",
+      "name": "UI bounce scenario does not re-alert at the previous floor",
+      "passed": true
+    },
+    {
+      "id": "B12",
+      "name": "UI restock scenario produces one exact-variant event",
+      "passed": true
+    },
+    {
+      "id": "B13",
+      "name": "Anomaly scenario creates a quarantine without a false price alert",
+      "passed": true
+    },
+    {
+      "id": "B14",
+      "name": "Two failed checks show Stale and retain the accepted price",
+      "passed": true
+    },
+    {
+      "id": "B15",
+      "name": "Retailer stop blocks observation processing and records suppression",
+      "passed": true
+    },
+    {
+      "id": "B16",
+      "name": "Manual Wallet creation stores value and date without live eligibility",
+      "passed": true
+    },
+    {
+      "id": "B17",
+      "name": "Partial redemption creates a remainder and adjustment receipt",
+      "passed": true
+    },
+    {
+      "id": "B18",
+      "name": "Repeated reminder runs do not duplicate the same window",
+      "passed": true
+    },
+    {
+      "id": "B19",
+      "name": "Title-only Wallet editing does not resend expiry reminders",
+      "passed": true
+    },
+    {
+      "id": "B20",
+      "name": "Changing expiry revises the reminder schedule",
+      "passed": true
+    },
+    {
+      "id": "B21",
+      "name": "Only the fixed nonredeemable sample code can be revealed",
+      "passed": true
+    },
+    {
+      "id": "B22",
+      "name": "Sale previews deduplicate and retailer follows do not delete items",
+      "passed": true
+    },
+    {
+      "id": "B23",
+      "name": "Useful feedback does not establish a purchase or dollar savings",
+      "passed": true
+    },
+    {
+      "id": "B24",
+      "name": "Purchase outcome records a separately self-reported amount",
+      "passed": true
+    },
+    {
+      "id": "B25",
+      "name": "Trace inspector links source, interpretation, functions and actual passing checks",
+      "passed": false,
+      "error": "Assertion failed",
+      "trace": "Traceback (most recent call last):\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 35, in check\n    p=new();fn(p);results.append({'id':id,'name':name,'passed':True})\n            ~~^^^\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 115, in trace\n    nav(p,'trace');assert_true(p.locator('.trace-row').count()==39);click(p,'run-tests');assert_true(p.locator('.test-list details').count()==56);assert_true(p.locator('.test-list .badge.red').count()==0);click(p,'trace-detail','WA-02');t=p.locator('dialog').inner_text();assert_true('reminderSchedule' in t and 'T-WALLET' in t and 'not' in t.lower())\n                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 40, in assert_true\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Assertion failed\n"
+    },
+    {
+      "id": "B26",
+      "name": "Native dialog Escape dismissal restores trigger focus",
+      "passed": true
+    },
+    {
+      "id": "B27",
+      "name": "Wishlist filter and sort drive the rendered state",
+      "passed": true
+    },
+    {
+      "id": "B28",
+      "name": "Deleting local data leaves usable empty application states",
+      "passed": false,
+      "error": "Assertion failed",
+      "trace": "Traceback (most recent call last):\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 35, in check\n    p=new();fn(p);results.append({'id':id,'name':name,'passed':True})\n            ~~^^^\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 124, in delete_all\n    nav(p,'settings');click(p,'clear');click(p,'confirm-clear');assert_true(state(p)['watches']==[] and state(p)['wallet']==[]);nav(p,'operations');assert_true('Control the experiment' in p.locator('h1').inner_text())\n                                                                                                                                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/basket-prototype/tests/browser.py\", line 40, in assert_true\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Assertion failed\n"
+    },
+    {
+      "id": "B29",
+      "name": "Unavailable Storage falls back to a usable memory session",
+      "passed": true
+    },
+    {
+      "id": "B30",
+      "name": "Corrupt Storage is not silently overwritten",
+      "passed": true
+    },
+    {
+      "id": "B-LAYOUT-1440",
+      "name": "All views fit viewport width 1440; selected screenshots recorded",
+      "passed": true
+    },
+    {
+      "id": "B-LAYOUT-768",
+      "name": "All views fit viewport width 768; selected screenshots recorded",
+      "passed": true
+    },
+    {
+      "id": "B-LAYOUT-390",
+      "name": "All views fit viewport width 390; selected screenshots recorded",
+      "passed": true
+    },
+    {
+      "id": "B-ERRORS",
+      "name": "No unhandled browser page errors across acceptance cases",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "B-NETWORK",
+      "name": "No network acquisition attempted by the app in isolated-document tests",
+      "passed": true,
+      "requests": []
+    }
+  ],
+  "limitations": [
+    "Chromium blocked localhost navigation with ERR_BLOCKED_BY_ADMINISTRATOR. No network-policy bypass attempted.",
+    "The generated standalone HTML was rendered with page.set_content; browser Storage was explicitly mocked for persistence-interface checks.",
+    "Native WebKit/iOS/Safari and actual Vercel deployment not tested."
+  ]
+}

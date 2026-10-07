@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/ApprovalRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "intent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "quote_hash": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "max_cash_due": {
+      "$ref": "#/$defs/Money"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "trusted_confirmation_token": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    }
+  },
+  "required": [
+    "intent_id",
+    "quote_hash",
+    "max_cash_due",
+    "expires_at",
+    "trusted_confirmation_token"
+  ],
+  "$defs": {
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "amount_minor",
+        "currency"
+      ]
+    }
+  }
+}

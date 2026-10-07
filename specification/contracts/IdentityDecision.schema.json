@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/IdentityDecision",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decision_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "listing_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "candidate_variant_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "relation": {
+      "type": "string",
+      "enum": [
+        "same_variant",
+        "same_model",
+        "different",
+        "substitute",
+        "unresolved",
+        "rejected"
+      ]
+    },
+    "hard_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "rule_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "reviewer_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supersedes_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "decision_id",
+    "listing_id",
+    "candidate_variant_id",
+    "relation",
+    "hard_conflicts",
+    "evidence_refs",
+    "rule_version",
+    "reviewer_id",
+    "supersedes_id",
+    "decided_at"
+  ],
+  "$defs": {}
+}

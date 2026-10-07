@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "tests": 310,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 310,
+  "runAt": "2026-10-05T22:33:28.149903+00:00",
+  "scope": "Document/schema/reference/mirror tests, not execution of all qualification plans or live services."
+}

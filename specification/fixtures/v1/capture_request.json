@@ -1,0 +1,11 @@
+{
+  "source_url": "https://merchant.example/item?size=S&utm_source=creator",
+  "source_type": "retailer",
+  "channel": "paste",
+  "selection": {
+    "quantity": 1,
+    "size": "S",
+    "size_system": "US"
+  },
+  "manual_title": null
+}

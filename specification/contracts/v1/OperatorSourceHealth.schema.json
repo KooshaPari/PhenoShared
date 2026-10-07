@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/OperatorSourceHealth",
+  "type": "object",
+  "properties": {
+    "retailer_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96
+    },
+    "capability": {
+      "type": "string",
+      "enum": [
+        "price",
+        "stock",
+        "sales",
+        "alerts"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unassessed",
+        "supported",
+        "degraded",
+        "paused",
+        "blocked"
+      ]
+    },
+    "due_windows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "attempted_windows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "accepted_windows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "blocked_windows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "quarantined_windows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stale_contexts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_accepted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "retailer_id",
+    "capability",
+    "status",
+    "due_windows",
+    "attempted_windows",
+    "accepted_windows",
+    "blocked_windows",
+    "quarantined_windows",
+    "stale_contexts",
+    "last_accepted_at",
+    "as_of",
+    "revision"
+  ],
+  "additionalProperties": false,
+  "$defs": {}
+}

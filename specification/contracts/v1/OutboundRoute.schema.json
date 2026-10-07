@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/OutboundRoute",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 4096
+    },
+    "affiliate_applied": {
+      "type": "boolean"
+    },
+    "disclosure": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "requires_user_navigation": {
+      "const": true
+    }
+  },
+  "required": [
+    "id",
+    "url",
+    "affiliate_applied",
+    "disclosure",
+    "expires_at",
+    "requires_user_navigation"
+  ],
+  "additionalProperties": false,
+  "$defs": {}
+}

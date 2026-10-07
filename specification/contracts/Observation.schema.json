@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/Observation",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "observation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "offer_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_event_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "extractor_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "audience": {
+      "type": "string",
+      "enum": [
+        "public",
+        "user",
+        "workspace"
+      ]
+    },
+    "owner_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "variant_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seller_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "unit_price_minor": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "in_stock",
+        "out_of_stock",
+        "preorder",
+        "backorder",
+        "unknown"
+      ]
+    },
+    "quantity_basis": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "workspace_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "observation_id",
+    "offer_id",
+    "source_id",
+    "policy_id",
+    "policy_version",
+    "source_event_key",
+    "observed_at",
+    "received_at",
+    "extractor_version",
+    "audience",
+    "owner_id",
+    "variant_id",
+    "seller_id",
+    "currency",
+    "unit_price_minor",
+    "availability",
+    "quantity_basis",
+    "evidence_refs",
+    "conflicts",
+    "workspace_id"
+  ],
+  "description": "An immutable observation. Null is unknown, never zero. Audience-specific ownership is enforced by service logic.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "audience": {
+            "const": "user"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "owner_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "audience": {
+            "const": "workspace"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {}
+}

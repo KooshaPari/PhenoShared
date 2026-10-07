@@ -1,0 +1,7 @@
+{
+  "status": "TEMPLATE_NOT_AN_ATTESTATION",
+  "instructions": "Reviewer creates the strict record in attestation.schema.json, binds exact artifact/oracle/evidence digests, and signs canonical sorted compact ASCII JSON using an independently held Ed25519 key. Never fill PASS automatically from local counts.",
+  "key_id": null,
+  "record": null,
+  "signature_b64": null
+}

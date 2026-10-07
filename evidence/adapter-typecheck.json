@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "compiler": "Version 5.8.3",
+  "flags": "--noEmit --strict --target ES2022 --lib ES2022,DOM",
+  "files": {
+    "contracts/adapter.interface.ts": "cf5377f96d3f34843ea939b2bb6d00f28114517e0680f1f0624378347c2995e6",
+    "contracts/v1/adapter.interface.ts": "cb2846cc365581e3ffa6de4619490153d5e1ac641d58a7a0a4b8adc11cddda97"
+  },
+  "scope": "Interface type checking only. No driver runtime or source compatibility qualification."
+}

@@ -1,0 +1,10 @@
+{
+  "events": [
+    "any_drop",
+    "restock"
+  ],
+  "currency": "USD",
+  "target_minor": null,
+  "delivery": "immediate",
+  "restock_enabled": true
+}

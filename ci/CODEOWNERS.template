@@ -1,0 +1,12 @@
+# Replace @BEHAVIOR_REVIEWER and @TECHNICAL_OWNER with actual verified people/teams before enabling.
+# This template is intentionally not installed as live CODEOWNERS.
+/behavior/ @BEHAVIOR_REVIEWER
+/grader/ @BEHAVIOR_REVIEWER
+/prototype/src/verification.ts @BEHAVIOR_REVIEWER
+/specification/docs/specification.md @BEHAVIOR_REVIEWER
+/specification/data/requirements* @BEHAVIOR_REVIEWER
+/ci/ @TECHNICAL_OWNER
+/.github/ @TECHNICAL_OWNER
+/release/ @TECHNICAL_OWNER
+/prototype/api/ @TECHNICAL_OWNER
+/extensions/ @TECHNICAL_OWNER

@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "P01",
+    "title": "Controlled handoff and existing-code audit",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Verify archive and inherited oracle; inventory any existing sibling repository before selecting integration rather than a competing rewrite; record owners, budget and source authority.",
+    "dependencies": [],
+    "verification_plans": [
+      "V45",
+      "V50",
+      "V58",
+      "V61"
+    ],
+    "requirement_ids": [
+      "BK-DOC-001",
+      "BK-DOC-002",
+      "BK-DOC-003",
+      "BK-DOC-004",
+      "BK-API-002",
+      "SH-VER-001",
+      "SH-HAND-001",
+      "SH-HAND-002",
+      "SH-HAND-003",
+      "SH-HAND-004",
+      "SH-PLAT-002",
+      "SH-NET-003",
+      "SH-DEC-006"
+    ],
+    "allowed_path_roots": [
+      "agent/",
+      "docs/",
+      "operations/",
+      "tools/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Before changing an existing repository, inventory branches, manifests, migrations, active deployments and failing runs with read-only access.",
+      "Map retained/replaced/adapted artifacts and preserve unique human edits; never mass-copy this kit over an application.",
+      "Place independent oracle digest and reviewer keys outside implementation-agent writes through an administrator; no key is fabricated here."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "Existing repository access is not supplied.",
+      "Owner and qualified technical/release reviewer must be named before live operations."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "P02",
+    "title": "Protected behavior and trusted CI",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Adopt the candidate behavior baseline through separate review; enforce protected paths, full case manifests, untrusted build isolation and fresh artifact-bound receipts.",
+    "dependencies": [
+      "P01"
+    ],
+    "verification_plans": [
+      "V32",
+      "V33",
+      "V50",
+      "V51"
+    ],
+    "requirement_ids": [
+      "SH-OPS-007",
+      "SH-OPS-008",
+      "BK-REL-001",
+      "SH-VER-001",
+      "SH-HAND-002",
+      "SH-GRAD-001",
+      "SH-GRAD-002",
+      "SH-GRAD-003",
+      "SH-GRAD-004",
+      "SH-GRAD-005",
+      "SH-GRAD-006",
+      "SH-GRAD-007"
+    ],
+    "allowed_path_roots": [
+      "ci/",
+      "agent/",
+      "tools/",
+      "tests_handoff/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Review source interpretations and mismatched schema behavior before approving a contract.",
+      "Use a trusted checkout/verifier outside the candidate workspace; require full merge suite in addition to fast feedback.",
+      "Exercise missing/duplicate/skipped cases, forged pass counters, changed lock, modified verifier and stale evidence."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "Actual protected-branch/ruleset enforcement requires repository administrator action.",
+      "Independent acceptance approval cannot be self-issued by the coding agent."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "P03",
+    "title": "Real-origin hosted owner preview",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Deploy exact reviewed Drop bytes to an owner-controlled isolated preview; test persistence, CSP, root/assets/default API denial and absence of project artifacts on actual Apple browsers.",
+    "dependencies": [
+      "P01"
+    ],
+    "verification_plans": [
+      "V19",
+      "V50",
+      "V52",
+      "V54"
+    ],
+    "requirement_ids": [
+      "SH-UI-001",
+      "SH-UI-002",
+      "SH-UI-005",
+      "SH-UI-006",
+      "SH-UI-007",
+      "SH-VER-001",
+      "SH-GRAD-005",
+      "SH-PLAT-001",
+      "SH-PLAT-003",
+      "SH-PLAT-004",
+      "SH-EXT-003",
+      "SH-OPS-IMPORT-001",
+      "SH-OPS-MIG-001",
+      "SH-PUB-001",
+      "SH-PUB-002"
+    ],
+    "allowed_path_roots": [
+      "prototype/",
+      "operations/",
+      "docs/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Run local real-origin checks only where allowed; retain policy blocks without bypassing them.",
+      "Authorize correct hosting account/plan, privacy and budgets; do not upgrade or purchase on this document alone.",
+      "Test macOS Safari, iOS Safari and macOS Chromium; export/reset, incognito, denied storage and reload semantics."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "Hosting account/team, deployment and actual Apple device receipts are not supplied."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "P04",
+    "title": "Safari and Chromium capture; Firefox secondary",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Qualify explicit read-review-consent-handoff-save across Safari macOS/iOS and Chromium macOS; independently qualify Firefox signing/consent.",
+    "dependencies": [
+      "P02",
+      "P03"
+    ],
+    "verification_plans": [
+      "V25",
+      "V34",
+      "V39",
+      "V55",
+      "V56"
+    ],
+    "requirement_ids": [
+      "SH-BIZ-003",
+      "SH-UI-003",
+      "SH-UI-004",
+      "SH-SEC-007",
+      "SF-01",
+      "SF-02",
+      "SF-03",
+      "SF-04",
+      "SF-05",
+      "SF-06",
+      "SF-07",
+      "BP-02",
+      "BP-04",
+      "BK-ID-001",
+      "BK-VAL-001",
+      "BK-VAL-002",
+      "BK-PERF-001",
+      "SH-PLAT-001",
+      "SH-PLAT-003",
+      "SH-EXT-001",
+      "SH-EXT-002",
+      "SH-EXT-003",
+      "SH-EXT-004",
+      "SH-EXT-005"
+    ],
+    "allowed_path_roots": [
+      "extensions/",
+      "prototype/src/handoff.ts",
+      "prototype/src/app.ts",
+      "docs/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Test denied/revoked permission, hostile page data, wrong variant, creator provenance, duplicate capture and app switching.",
+      "Keep extension minimal; no cookies, unrelated tabs, whole DOM or affiliate rewrites.",
+      "Keep platform receipts separate. Chromium desktop does not qualify Safari/iOS; secondary Firefox remains visible."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "Unsigned packages exist; installed runtime, signing and distribution remain external gates."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "P05",
+    "title": "Authenticated core and safe migration",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Build the chosen React/Node/PostgreSQL core from the existing code when suitable; reuse contracts and domain behavior, not browser-local authority.",
+    "dependencies": [
+      "P02"
+    ],
+    "verification_plans": [
+      "V03",
+      "V14",
+      "V22",
+      "V23",
+      "V33",
+      "V40",
+      "V43",
+      "V57"
+    ],
+    "requirement_ids": [
+      "SH-INT-001",
+      "SH-INT-002",
+      "SH-INT-003",
+      "SH-INT-004",
+      "SH-INT-005",
+      "SH-INT-006",
+      "SH-USR-001",
+      "SH-USR-002",
+      "SH-USR-003",
+      "SH-USR-004",
+      "SH-USR-005",
+      "SH-USR-006",
+      "SH-USR-007",
+      "SH-DAT-001",
+      "SH-DAT-002",
+      "SH-DAT-003",
+      "SH-DAT-004",
+      "SH-DAT-005",
+      "SH-DAT-006",
+      "SH-DAT-007",
+      "SH-SEC-001",
+      "SH-SEC-002",
+      "SH-SEC-003",
+      "SH-SEC-004",
+      "SH-SEC-005",
+      "WL-01",
+      "WL-02",
+      "WL-05",
+      "BP-01",
+      "BK-REL-001",
+      "BK-ID-001",
+      "BK-API-001",
+      "BK-MIG-001",
+      "BK-API-002",
+      "SH-GRAD-007",
+      "SH-STACK-001",
+      "SH-STACK-002",
+      "SH-STACK-003",
+      "SH-STACK-004"
+    ],
+    "allowed_path_roots": [
+      "apps/",
+      "services/",
+      "packages/",
+      "db/",
+      "prototype/",
+      "docs/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Implement named accounts/sessions and tenant-scoped writes; never accept owner_id as authorization.",
+      "Execute actual-role SQL grants/RLS, optimistic concurrency, scoped idempotency and migration/rollback tests.",
+      "Encrypt secrets through the approved store; prove export/delete/restore tombstone behavior before real codes."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "No production database/auth provider or credentials supplied.",
+      "Independent sensitive-data review required for live use."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "P06",
+    "title": "Two exact-variant source paths before founding expansion",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Qualify two named, contrasting authorized retailer paths from real exact-variant ground truth, then expand F7/FS2 while keeping Q5+Q10 independent.",
+    "dependencies": [
+      "P05"
+    ],
+    "verification_plans": [
+      "V02",
+      "V04",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V17",
+      "V30",
+      "V34",
+      "V35",
+      "V41",
+      "V53"
+    ],
+    "requirement_ids": [
+      "SH-INT-004",
+      "SH-SRC-001",
+      "SH-SRC-002",
+      "SH-SRC-003",
+      "SH-SRC-004",
+      "SH-SRC-005",
+      "SH-SRC-006",
+      "SH-ACQ-001",
+      "SH-ACQ-002",
+      "SH-ACQ-003",
+      "SH-ACQ-004",
+      "SH-ACQ-005",
+      "SH-ACQ-006",
+      "SH-ACQ-007",
+      "SH-CAT-001",
+      "SH-CAT-002",
+      "SH-CAT-003",
+      "SH-CAT-004",
+      "SH-CAT-005",
+      "SH-CAT-006",
+      "SH-CAT-007",
+      "SH-CAT-008",
+      "SH-INTEL-001",
+      "SH-INTEL-002",
+      "SH-INTEL-003",
+      "SH-OPS-004",
+      "SH-OPS-005",
+      "SF-01",
+      "SF-02",
+      "SF-03",
+      "SF-04",
+      "SF-05",
+      "SF-06",
+      "WL-04",
+      "PE-01",
+      "PE-02",
+      "PE-03",
+      "PE-04",
+      "PE-05",
+      "PE-06",
+      "OP-01",
+      "OP-02",
+      "OP-03",
+      "BK-ID-001",
+      "BK-COH-001",
+      "BK-OBS-001",
+      "BK-OBS-002",
+      "BK-PERF-001",
+      "BK-SUP-001",
+      "SH-NET-001",
+      "SH-NET-002",
+      "SH-NET-003"
+    ],
+    "allowed_path_roots": [
+      "services/worker/",
+      "packages/adapters/",
+      "prototype/api/",
+      "specification/qualification/",
+      "docs/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Record methods, region, source rights, expiry, retention and rate ceilings before a live call.",
+      "Keep scheduler check windows, attempts, accepted observations, anomalies and failures separate; measure even undispatched windows.",
+      "Keep unknown size/currency/stock unknown; source redesign suspends only affected capability.",
+      "Freeze blind Q10 sampling before exposure; record failed sources rather than replace them retrospectively."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "No source permissions or live exact-variant qualifications supplied."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "P07",
+    "title": "Closed-browser attention delivery",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Prove durable watch/reminder episodes, transactional outbox and authorized real recipient delivery without an open browser.",
+    "dependencies": [
+      "P05",
+      "P06"
+    ],
+    "verification_plans": [
+      "V15",
+      "V16",
+      "V29",
+      "V36",
+      "V37",
+      "V38"
+    ],
+    "requirement_ids": [
+      "SH-BIZ-005",
+      "SH-BIZ-006",
+      "SH-ACQ-008",
+      "SH-WAT-001",
+      "SH-WAT-002",
+      "SH-WAT-003",
+      "SH-WAT-004",
+      "SH-WAT-005",
+      "SH-WAT-006",
+      "SH-WAT-007",
+      "SH-SEC-006",
+      "SH-OPS-001",
+      "SH-OPS-002",
+      "SH-OPS-003",
+      "WL-03",
+      "WL-06",
+      "WA-01",
+      "WA-02",
+      "WA-03",
+      "WA-04",
+      "WA-05",
+      "RS-01",
+      "RS-02",
+      "RS-03",
+      "RS-04",
+      "OP-04",
+      "OP-05",
+      "BK-ALT-001",
+      "BK-ALT-002",
+      "BK-ALT-003",
+      "BK-WAL-001",
+      "BK-WAL-002",
+      "BK-WAL-003"
+    ],
+    "allowed_path_roots": [
+      "services/worker/",
+      "packages/monitoring/",
+      "packages/wallet/",
+      "packages/notifications/",
+      "docs/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Idempotent episodes plus provider reconciliation; timeout is unknown, not safe to resend blindly.",
+      "Timezone/calendar-day expiry, revision-specific reminders and quiet-hour evidence revalidation use protected cases.",
+      "Use a separate labeled test tenant for synthetic price changes; unchanged live prices are valid evidence.",
+      "Observe the proposed seven-day supervised envelope with all due windows and interventions reported; never call it general reliability."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "Provider/sender verification, opt-in recipient, DB and scheduler are unqualified."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "P08",
+    "title": "Supervised founder alpha then controlled beta",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Turn one reliable shopping loop into a supervised founder alpha; expand cohort only after independent security, device and operational evidence.",
+    "dependencies": [
+      "P04",
+      "P05",
+      "P06",
+      "P07"
+    ],
+    "verification_plans": [
+      "V01",
+      "V19",
+      "V23",
+      "V29",
+      "V31",
+      "V32",
+      "V42",
+      "V54",
+      "V58"
+    ],
+    "requirement_ids": [
+      "SH-BIZ-001",
+      "SH-BIZ-002",
+      "SH-BIZ-005",
+      "SH-BIZ-006",
+      "SH-ACQ-008",
+      "SH-UI-001",
+      "SH-UI-002",
+      "SH-UI-005",
+      "SH-UI-006",
+      "SH-SEC-001",
+      "SH-SEC-002",
+      "SH-SEC-003",
+      "SH-SEC-004",
+      "SH-SEC-005",
+      "SH-SEC-006",
+      "SH-OPS-001",
+      "SH-OPS-002",
+      "SH-OPS-003",
+      "SH-OPS-006",
+      "SH-OPS-007",
+      "SH-OPS-008",
+      "BK-MET-001",
+      "SH-UI-007",
+      "SH-HAND-001",
+      "SH-HAND-002",
+      "SH-HAND-003",
+      "SH-PLAT-001",
+      "SH-PLAT-003",
+      "SH-PLAT-004",
+      "SH-NET-003"
+    ],
+    "allowed_path_roots": [
+      "operations/",
+      "research/",
+      "docs/",
+      "release/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Rehearse source breakage, unknown email outcome and operator/funding loss.",
+      "Show the sibling owner-grade statuses; technical diagnosis goes to a named owner.",
+      "Collect informed user feedback and retain baseline counts; no metric combination overrides critical gates."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "Consumer beta release remains blocked until all critical receipts are independent and current."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "P09",
+    "title": "Native iOS client",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Build Expo/React Native iOS over stable behavior/API contracts with separately qualified share target, secure storage, links, offline and push.",
+    "dependencies": [
+      "P02",
+      "P05"
+    ],
+    "verification_plans": [
+      "V19",
+      "V54",
+      "V59"
+    ],
+    "requirement_ids": [
+      "SH-UI-001",
+      "SH-UI-002",
+      "SH-UI-005",
+      "SH-UI-006",
+      "SH-UI-007",
+      "SH-PLAT-001",
+      "SH-PLAT-003",
+      "SH-PLAT-004",
+      "SH-PLAT-005"
+    ],
+    "allowed_path_roots": [
+      "apps/mobile/",
+      "packages/",
+      "docs/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Qualify on signed actual iOS hardware; Expo Go, desktop WebKit or a PWA is not the native result.",
+      "Retain useful Android web compatibility; native Android priority follows observed target demand."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "Native binary, Apple signing and actual-device testing not supplied."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "P10",
+    "title": "V2 broad decision layer",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Implement reviewed V2 product identity, broad retrieval, route evaluation, recommendation/alternative/Show all and external-assistant access without breaking V1.",
+    "dependencies": [
+      "P05",
+      "P06"
+    ],
+    "verification_plans": [
+      "V08",
+      "V09",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V18",
+      "V20",
+      "V21",
+      "V39",
+      "V43",
+      "V44",
+      "V46",
+      "V49"
+    ],
+    "requirement_ids": [
+      "SH-BIZ-003",
+      "SH-BIZ-005",
+      "SH-CAT-001",
+      "SH-CAT-002",
+      "SH-CAT-003",
+      "SH-CAT-004",
+      "SH-CAT-005",
+      "SH-CAT-006",
+      "SH-CAT-007",
+      "SH-CAT-008",
+      "SH-SEA-001",
+      "SH-SEA-002",
+      "SH-SEA-003",
+      "SH-SEA-004",
+      "SH-SEA-005",
+      "SH-SEA-006",
+      "SH-SEA-007",
+      "SH-PRI-001",
+      "SH-PRI-002",
+      "SH-PRI-003",
+      "SH-PRI-004",
+      "SH-PRI-005",
+      "SH-PRI-006",
+      "SH-PRI-007",
+      "SH-PRI-008",
+      "SH-PRI-009",
+      "SH-INTEL-004",
+      "SH-INTEL-005",
+      "SH-INTEL-006",
+      "SH-INTEL-007",
+      "SH-AI-001",
+      "SH-AI-002",
+      "SH-AI-003",
+      "SH-AI-004",
+      "SH-AI-005",
+      "SH-AI-006",
+      "SF-07",
+      "BP-01",
+      "BP-02",
+      "BP-03",
+      "BP-04",
+      "GE-01",
+      "GE-02",
+      "BK-ID-001",
+      "BK-VAL-001",
+      "BK-VAL-002",
+      "BK-MIG-001",
+      "BK-AI-001",
+      "BK-UI-001",
+      "SH-DEC-001",
+      "SH-DEC-002",
+      "SH-DEC-003",
+      "SH-DEC-004",
+      "SH-DEC-005",
+      "SH-DEC-006"
+    ],
+    "allowed_path_roots": [
+      "services/",
+      "packages/catalog/",
+      "packages/pricing/",
+      "packages/search/",
+      "apps/",
+      "docs/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Do not merge V1 retailer histories or invent market coverage.",
+      "Keep cash due, tender spent and conditional future rewards separate.",
+      "Let a default merchant win; never rank organic routes by affiliate commission.",
+      "Inference credentials do not fund shared maintenance; validate provider-specific access."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "V2 activation requires separate release decision and source/data qualification."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "P11",
+    "title": "Amenity augmentation",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Define and qualify an actual rebate/protection contract and its costs before making customer promises; merchant checkout may remain direct.",
+    "dependencies": [
+      "P10"
+    ],
+    "verification_plans": [
+      "V11",
+      "V12",
+      "V24",
+      "V47",
+      "V48",
+      "V60"
+    ],
+    "requirement_ids": [
+      "SH-BIZ-004",
+      "SH-PRI-001",
+      "SH-PRI-002",
+      "SH-PRI-003",
+      "SH-PRI-004",
+      "SH-PRI-005",
+      "SH-PRI-006",
+      "SH-PRI-007",
+      "SH-PRI-008",
+      "SH-ROUTE-001",
+      "SH-ROUTE-002",
+      "SH-ROUTE-003",
+      "SH-ROUTE-004",
+      "SH-ROUTE-005",
+      "SH-ROUTE-006",
+      "SH-ROUTE-007",
+      "SH-ROUTE-008",
+      "SH-ROUTE-009"
+    ],
+    "allowed_path_roots": [
+      "packages/commerce/",
+      "operations/",
+      "docs/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Rebate timing and funding are explicit. Compensation is not actual delivery, warranty or authorized-reseller parity.",
+      "Independent counsel/partner determines real regulated role; plan liquidity, correlated losses, appeals and claims operations."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "No protection/legal/partner approval or funded reserve. Disabled."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "P12",
+    "title": "Selective execution and proxy",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Enable each specific assisted/delegated/proxy route only with explicit funds flow, authority, benefit preservation, refunds and customer-service ownership.",
+    "dependencies": [
+      "P10"
+    ],
+    "verification_plans": [
+      "V26",
+      "V27",
+      "V28",
+      "V48",
+      "V60"
+    ],
+    "requirement_ids": [
+      "SH-AI-007",
+      "SH-BUY-001",
+      "SH-BUY-002",
+      "SH-BUY-003",
+      "SH-BUY-004",
+      "SH-BUY-005",
+      "SH-BUY-006",
+      "SH-BUY-007",
+      "SH-BUY-008",
+      "SH-BUY-009",
+      "SH-ROUTE-003",
+      "SH-ROUTE-004",
+      "SH-ROUTE-005",
+      "SH-ROUTE-006",
+      "SH-ROUTE-007",
+      "SH-ROUTE-008",
+      "SH-ROUTE-009"
+    ],
+    "allowed_path_roots": [
+      "packages/commerce/",
+      "services/execution/",
+      "operations/",
+      "docs/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Atomic aggregate spend reservation; exact quote/variant/seller/expiry approval.",
+      "Unknown merchant/payment outcome freezes retry until reconciled; cancel/return/claim are distinct actions.",
+      "P11 is additionally required where augmentation is sold or promised."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "No payment authority, approved counterparties, operational support or actual route qualification. Disabled."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  },
+  {
+    "id": "D01",
+    "title": "Bounded real-offer search-fatigue experiment",
+    "source": "Shopping_Home_SPEC-1.3.0.pdf §30; D01 is §28 and the owner-approved next-step discussion",
+    "objective": "Test the reason Shopping Home exists using real dated named offers and human-assisted collection; not a claim that V2 is already automated.",
+    "dependencies": [
+      "P01"
+    ],
+    "verification_plans": [
+      "V31",
+      "V46",
+      "V49"
+    ],
+    "requirement_ids": [
+      "SH-OPS-006",
+      "SH-DEC-001",
+      "SH-DEC-002",
+      "SH-DEC-003",
+      "SH-DEC-004",
+      "SH-DEC-005",
+      "SH-DEC-006"
+    ],
+    "allowed_path_roots": [
+      "research/",
+      "operations/",
+      "docs/"
+    ],
+    "protected_policy": "AGENTS.md and agent/baseline.lock.json; allowed roots never override protected paths",
+    "tasks": [
+      "Record default vendor and why it wins today before showing our result.",
+      "Compare same constraints through one recommendation, materially different alternative and Show all, with unknowns exposed.",
+      "Record human collection effort, participant active effort, additional checks, comprehension and decision reopening.",
+      "Default vendor winning can be success; less searching caused by wrong confidence is failure; synthetic scenarios stay separate."
+    ],
+    "current_state": "PREPARATION_READY",
+    "live_blockers": [
+      "Real participant consent/tasks/offers and independent verification are not supplied."
+    ],
+    "required_result": "Fresh scoped behavioral evidence; clear gaps; no inferred live approval",
+    "completion_fields": [
+      "changed_files",
+      "requirements",
+      "case_ids",
+      "commands",
+      "actual_results",
+      "environment",
+      "blocked_dependencies",
+      "semantic_changes",
+      "rollback",
+      "remaining_work"
+    ],
+    "risk_budget": {
+      "paid_spend": 0,
+      "live_calls": "not authorized by this packet alone",
+      "production_writes": false
+    },
+    "planning_note": "Existing W/B/P/X views overlap. No additive estimate or new work-count target."
+  }
+]

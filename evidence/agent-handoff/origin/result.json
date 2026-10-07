@@ -1,0 +1,234 @@
+{
+  "schema_version": "SH-RUN-1",
+  "harness": "AG-1.0.0",
+  "kit": "SH-KIT-2026.10.05.2",
+  "run_id": "20261006T045428Z-bc4e0add",
+  "started_at": "2026-10-06T04:54:28.384636+00:00",
+  "ended_at": "2026-10-06T04:54:54.164722+00:00",
+  "result": "BLOCKED",
+  "tier": "origin",
+  "selection": "origin",
+  "requirements_selected": [],
+  "input_digest": "a83978c809b1dc23c0bdfc2ada82c754c46fbd0ee3b533be2bd6a62e37dc4f62",
+  "locks": {
+    "behavior/oracle.lock.json": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5",
+    "agent/baseline.lock.json": "5dd9519c794511731fc84bd03447771b639f153e72a18c7f35a7f7eecd52188d"
+  },
+  "environment": {
+    "os": "Linux-6.18.44-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "tsc": "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+    "runtime_versions": {
+      "node": "v22.16.0",
+      "tsc": "Version 5.8.3"
+    }
+  },
+  "trace": {
+    "status": "PASS",
+    "requirements": 228,
+    "verification_plans": 61,
+    "source_requirements": 39,
+    "test_catalog_entries": 687,
+    "execution_packets": 13,
+    "errors": [],
+    "scope": "Trace integrity, not behavioral or production proof"
+  },
+  "plan_only_requirements_in_selection": 178,
+  "unbound_new_client_roots": [],
+  "suite_results": [
+    {
+      "id": "compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.076,
+      "scope": "new temporary build, not the shipped Drop"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 3.897,
+      "id": "handoff-self",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "tests_handoff/run.py"
+      ],
+      "working_directory": ".",
+      "case_count": 56,
+      "passed": 56,
+      "deferred": 0,
+      "receipt_sha256": "57ceb7b303a256de40722e203ba04986d67bd39d60efe15de99683c19ef79cc1"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.114,
+      "id": "domain",
+      "command": [
+        "node",
+        "tests/domain.test.cjs"
+      ],
+      "working_directory": "prototype",
+      "case_count": 72,
+      "passed": 72,
+      "deferred": 0,
+      "receipt_sha256": "16192d62573852176b550bc18bd2bc76e95143635c6813e13c0c7ade7da844e3"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.768,
+      "id": "parity",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "tests/parity.py"
+      ],
+      "working_directory": "prototype",
+      "case_count": 28,
+      "passed": 28,
+      "deferred": 0,
+      "receipt_sha256": "8c4a22046ccecd82251d7c5505ff924e9fd051c787f3406e664c1ff565aa1790"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.215,
+      "id": "replay",
+      "command": [
+        "node",
+        "tests/replay.test.cjs"
+      ],
+      "working_directory": "prototype",
+      "case_count": 4,
+      "passed": 4,
+      "deferred": 0,
+      "receipt_sha256": "501c6f1680ed778a3f1b21ff32a3eccacdaee84a38c5dcf1c4ec8843aa560bba"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.114,
+      "id": "acceptance",
+      "command": [
+        "node",
+        "grader/acceptance.cjs"
+      ],
+      "working_directory": ".",
+      "case_count": 35,
+      "passed": 31,
+      "deferred": 4,
+      "receipt_sha256": "8fc24091f3a3bae5248a34d0334c852f35288f0c32c8c1429762ebf72a4f6b53"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.668,
+      "id": "grader-self",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "grader/self_test.py"
+      ],
+      "working_directory": ".",
+      "case_count": 19,
+      "passed": 19,
+      "deferred": 0,
+      "receipt_sha256": "ec33ff753fcc68ce5645cd0d21b6620f6e5ad87a94820960ee093d25fbd0e27d"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.669,
+      "id": "package",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "grader/package_boundaries.py"
+      ],
+      "working_directory": ".",
+      "case_count": 12,
+      "passed": 12,
+      "deferred": 0,
+      "receipt_sha256": "7c43802405a075f486c0c1ec3f21b7b87868a333d9f71deefdbee989eb2eb96e"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.82,
+      "id": "http",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "grader/http_defaults.py"
+      ],
+      "working_directory": ".",
+      "case_count": 8,
+      "passed": 8,
+      "deferred": 0,
+      "receipt_sha256": "eab7d09944b2094bf86d71e9c9519dbb603f4ed79644bb42a26399a6536d4807"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 10.672,
+      "id": "browser-dom",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "tests/browser.py"
+      ],
+      "working_directory": "prototype",
+      "case_count": 23,
+      "passed": 23,
+      "deferred": 0,
+      "receipt_sha256": "4d6f48d3850e8662e47dbe28988dce431040b628a57ff5c24c6f8e5c7513fa1b"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 4.427,
+      "id": "specification",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=/mnt/data/sh_next/.agent-runs/20261006T045428Z-bc4e0add/specification.junit.xml"
+      ],
+      "working_directory": "specification",
+      "case_count": 310
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.824,
+      "id": "type-interfaces",
+      "command": [
+        "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--lib",
+        "ES2022,DOM",
+        "contracts/adapter.interface.ts",
+        "contracts/v1/adapter.interface.ts"
+      ],
+      "working_directory": "specification"
+    },
+    {
+      "status": "BLOCKED",
+      "exit_code": 2,
+      "seconds": 1.43,
+      "id": "browser-origin",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "tests/browser_origin.py"
+      ],
+      "working_directory": "prototype",
+      "reason": "ACTUAL_ORIGIN_UNQUALIFIED",
+      "receipt_sha256": "fe1075ec5ca45c6c2ed35e4370347cf7992342e2b5e3f9322ed3c7754c77357a"
+    }
+  ],
+  "behavioral_status": "PARTIAL_LOCAL_EVIDENCE_ONLY",
+  "merge_status": "INDEPENDENT_REVIEW_AND_APPLICABLE_EXTERNAL_GATES_REQUIRED",
+  "release_status": "BLOCKED",
+  "release_reason": "This command never grants consumer-beta, hosting, signing, payment, rights or independent approval. See inherited grader profiles.",
+  "trust_boundary": "Executed code is trusted by the local operator only. No cryptographic independent attestation is created."
+}

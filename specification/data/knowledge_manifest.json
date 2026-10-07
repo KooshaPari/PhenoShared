@@ -1,0 +1,192 @@
+{
+  "baseline_id": "SH-SPEC-001-R1.3.0-e0ea995088748f35",
+  "spec_revision": "1.2",
+  "source_prd": "Basket V1.2",
+  "knowledge_file_budget": 3,
+  "files": [
+    {
+      "name": "01_Basket_Master_Specification.md",
+      "bytes": 277542,
+      "sha256": "0b73a1833bd4093e269c39d23dca468253bf75100bb385949944fbd05e4b8041"
+    },
+    {
+      "name": "02_Basket_Contracts_and_Reference.md",
+      "bytes": 276620,
+      "sha256": "664e8e4252c55b02810a8d27ee1f7f1362a963c69b0c2cca3ca37db5ab2b8e33"
+    },
+    {
+      "name": "03_Basket_Work_and_Verification.md",
+      "bytes": 259006,
+      "sha256": "a91314df1976ceee77e6073272a9ea3606524290e1481daf8cb5fc86da5f89d8"
+    }
+  ],
+  "semantic_inputs": [
+    {
+      "path": "contracts/adapter.interface.ts",
+      "sha256": "cf5377f96d3f34843ea939b2bb6d00f28114517e0680f1f0624378347c2995e6"
+    },
+    {
+      "path": "contracts/openapi.json",
+      "sha256": "5bb486ae5ed6d016331e8302bf02fd1a65de7f0fa280a15c717cbdd552c742ea"
+    },
+    {
+      "path": "contracts/v1/adapter.interface.ts",
+      "sha256": "cb2846cc365581e3ffa6de4619490153d5e1ac641d58a7a0a4b8adc11cddda97"
+    },
+    {
+      "path": "contracts/v1/openapi.json",
+      "sha256": "4c23f00ac3e3c42fc84943014102e8cf9b3ec56f91296e6b434c93edfcd9231f"
+    },
+    {
+      "path": "data/api_summary.json",
+      "sha256": "107b84b172bc6a57cc3ec1d1317c4f172887ccf07bfa1710e847d17d5e2eb491"
+    },
+    {
+      "path": "data/input_provenance.json",
+      "sha256": "6304b5415c22d0716b7b0e4ef12ca5d6b7efa9951a97d8a98dd19b830bc9d78b"
+    },
+    {
+      "path": "data/reconciliation.json",
+      "sha256": "7ce3bdfb9a334f51a705cbf580ddfc0000e65fca93a4406e048a42bea8d61148"
+    },
+    {
+      "path": "data/requirements.json",
+      "sha256": "e8527c23ffcef217f780063e9ac5680cbd995e0d85debdea407fdfa466f8144f"
+    },
+    {
+      "path": "data/source_requirements.json",
+      "sha256": "99c7e63e100e405d7dda31b700d2b10cd495089715f84a30fe80887aa3c44a3d"
+    },
+    {
+      "path": "data/source_section_coverage.json",
+      "sha256": "358a0d57d1679704434f5858fca82400303e24285c1ec0f5c9ea7cc9c7d1dbba"
+    },
+    {
+      "path": "data/sources.json",
+      "sha256": "228404fe895a8469eb67af15cd840f29d584e1fa59f2f66a3b0e6d37cbfbde50"
+    },
+    {
+      "path": "data/state_machines.json",
+      "sha256": "88d5459877d1c0cf1ba384089c7d4acd0be681e73f7769f2b1657dd4da80b3e0"
+    },
+    {
+      "path": "data/summary.json",
+      "sha256": "cc4cff5ec92ea233fb8b9a82aa356611e2c3bc0d0c001730ea4b5700f207ea8d"
+    },
+    {
+      "path": "data/traceability.json",
+      "sha256": "1ba198db0dcdda1bdf2689675921eef3d8e7205a4f3d8b93bbdb15fe2fdba1ad"
+    },
+    {
+      "path": "data/v1_api_summary.json",
+      "sha256": "ef9cc146b9a46e6744dd577cf64a1ea40b26c8b4ad3e69eee93e0f6954b3c1de"
+    },
+    {
+      "path": "data/verification.json",
+      "sha256": "cb9bff381230e33860573c94facc54cc4f916d742740f4be5fbf5e13b7eaaeca"
+    },
+    {
+      "path": "data/wbs.json",
+      "sha256": "69d19afc9d1916d24f8d21271d9f62eabc545f3cf8cfc3de18bb41fe2f2db7eb"
+    },
+    {
+      "path": "db/001_core.reference.sql",
+      "sha256": "61ed121db78ed58446126e63c04887eb76b455d2ad88289691fd99f463900b30"
+    },
+    {
+      "path": "db/v1/001_foundation.reference.sql",
+      "sha256": "05303ecbde72b7be0fca015aae649c989eb49e862da32f3dcaf4d7eaed22aad2"
+    },
+    {
+      "path": "db/v2/002_identity_bridge.reference.sql",
+      "sha256": "5e3894d0ae6ba7a8c9f9c635deac09a71919da66c08977c397b272228410c9c7"
+    },
+    {
+      "path": "docs/agent-work-packet.md",
+      "sha256": "6002489bb2b25b0018a3b9c4da27153dfa65154469f711adc3a3cc87753a00b0"
+    },
+    {
+      "path": "docs/specification.md",
+      "sha256": "23a59e2f9999103b0b60e3cdd0ec5425d0a06b6eb1aed1150fbe3fd604ce23fb"
+    },
+    {
+      "path": "pilot/PROTOCOL.md",
+      "sha256": "12ba8027b85d3947737deec570ac1d0c89649f51d03e83533b7f33ae0b7f8798"
+    },
+    {
+      "path": "pilot/frame.template.csv",
+      "sha256": "e6282439aab2439d1669d02ef3a1cb5531df75c740f92b8cdceb9951ae8c9230"
+    },
+    {
+      "path": "pilot/sample_merchants.py",
+      "sha256": "b274bb1daaea5ca5d7777630950c16b8434e823bbdedd1a4ef52140501b46340"
+    },
+    {
+      "path": "qualification/cohorts.json",
+      "sha256": "92f91fb559ccac833d752ba785f559518b485a3fc794ba5f000daf2f36bb3a72"
+    },
+    {
+      "path": "qualification/source_scenarios.json",
+      "sha256": "07140eda82a48b78a3ad5d7bfa451bf8e870b38e8791a129f761d5f4a3dede74"
+    },
+    {
+      "path": "reference/__init__.py",
+      "sha256": "59bd6fb3ca163a17dd45be4673105eca5c5ede8597af2cf9f40b2094d4bcb799"
+    },
+    {
+      "path": "reference/basket_v1.py",
+      "sha256": "3147fc1fa8844bd52040e32d39b277250683a0018215f4cbd2f77691a1f6f24b"
+    },
+    {
+      "path": "reference/rules.py",
+      "sha256": "57d54a3da84f5436546961969f6c93bd3e855641b8075eced4528e219f485727"
+    },
+    {
+      "path": "release/attestation.schema.json",
+      "sha256": "e2a100202feb49284cd6a8fd47b6d3a7d2eba83ddf2d19429d528fed86d51f6a"
+    },
+    {
+      "path": "release/v1.manifest.json",
+      "sha256": "f3668fa1e510db409f52e1b0a42b417f4b2e03a6f8fb14cc9f21834b497aa603"
+    },
+    {
+      "path": "tests/test_basket_v1.py",
+      "sha256": "946459813e00eca25ac0ee84503a2095430dbeb1538844b09ac2d7f021e5f484"
+    },
+    {
+      "path": "tests/test_knowledge.py",
+      "sha256": "d1ad828e609a8455ddc809e9170692a610a37ae06ef74eb75e206dfed61af69a"
+    },
+    {
+      "path": "tests/test_package.py",
+      "sha256": "8d5f8f0045073d8dad2722e4fcb09540be51318765be390d9b647d42028eafa9"
+    },
+    {
+      "path": "tests/test_pilot.py",
+      "sha256": "53301c5d53467e8f025134deb4bda56d8a1e3da51ee0a258c7d2bbf01a7bcc2b"
+    },
+    {
+      "path": "tests/test_reference.py",
+      "sha256": "841bca1cb3b5e810339c4f490bfe734f63f09c3819cb5be7d9b41543306b3337"
+    }
+  ],
+  "original_files_mutated": false,
+  "live_project_mutations": false,
+  "embedded_native_paths": [
+    "contracts/drop/preview.openapi.json",
+    "contracts/drop/capture-handoff.schema.json",
+    "release/attestation.schema.json",
+    "release/v1.manifest.json",
+    "contracts/v1/openapi.yaml",
+    "contracts/v1/adapter.interface.ts",
+    "db/v1/001_foundation.reference.sql",
+    "db/v2/002_identity_bridge.reference.sql",
+    "contracts/openapi.yaml",
+    "contracts/adapter.interface.ts",
+    "db/001_core.reference.sql",
+    "data/state_machines.json",
+    "reference/basket_v1.py",
+    "reference/rules.py",
+    "requirements-dev.txt"
+  ]
+}

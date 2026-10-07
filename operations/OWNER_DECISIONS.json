@@ -1,0 +1,22 @@
+{
+  "status": "UNASSIGNED_BLOCKS_AFFECTED_RELEASE",
+  "product_owner": null,
+  "technical_owner": null,
+  "independent_behavior_reviewer": null,
+  "security_reviewer": null,
+  "privacy_legal_contact": null,
+  "commercial_protection_counsel": null,
+  "apple_account_owner": null,
+  "domain_owner_verified": false,
+  "hosting_project": null,
+  "approved_monthly_spend_usd": 0,
+  "approved_one_time_spend_usd": 0,
+  "live_sources_enabled": false,
+  "email_enabled": false,
+  "real_codes_allowed": false,
+  "consumer_beta_allowed": false,
+  "e0a_rewards_protection_allowed": false,
+  "purchasing_allowed": false,
+  "review_cadence_days": 7,
+  "rule": "Names/permissions and payment authorization must be filled by the actual owner; a generated value is not consent."
+}

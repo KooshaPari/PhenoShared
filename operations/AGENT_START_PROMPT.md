@@ -1,0 +1,9 @@
+# Paste into the implementation agent
+
+Continue this Shopping Home project from the attached/extracted current complete kit. Read root AGENTS.md, release/current.json and docs/AGENT_EXECUTION_ADDENDUM.md. Inspect any existing product repository before integrating the kit; preserve valid code, source records and human edits. Do not create a second competing application or overwrite the repository.
+
+Run `python3 tools/agent_check.py doctor`, then `python3 tools/agent_check.py run --tier fast`. Read the complete traceability matrix and the dependency-ready P packets. Begin P01/P02 offline work, then advance the real founder-alpha path through P03/P05/P06/P07 as authority and dependencies permit. Run Safari/Chromium qualification work in parallel when devices/accounts are available. Keep D01's real-offer search-fatigue experiment separate from the V1 feature build and from Q5+Q10 source generalization.
+
+Treat the protected specifications, oracle, acceptance vectors and graders as reviewer-owned. Do not change them to satisfy implementation. File a source-linked change request with a counterexample when they are wrong. Preserve V1/V2/V3, independent artifact versions and all 39 source-PRD requirement IDs. The full system contains 228 requirements with 61 verification plans; plan-only coverage is not behavioral completion.
+
+Implement a real isolated-service driver for the ready alpha scenarios; do not simulate a successful backend. Run targeted feedback while coding and the full unfiltered suite before merge. Keep missing device, database, live-source, email, privacy, legal, commercial and release evidence explicitly BLOCKED. Do not deploy, spend, send, connect or buy without explicit authority. Return source changes, requirement/case links, actual fresh run evidence, user-visible closure, unresolved gates and next work. No production claims from local test counts.

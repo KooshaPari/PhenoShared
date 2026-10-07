@@ -1,0 +1,26 @@
+[
+  {
+    "source_id": "I03",
+    "filename": "shopping-companion-prd(7).pdf",
+    "sha256": "b34abd327a33fdb7bbbfc7bad12ea09fb0737817578d0cf6709e6cbb5e921ac0",
+    "bytes": 638689,
+    "original_modified": false,
+    "included_original_bytes": false
+  },
+  {
+    "source_id": "I04",
+    "filename": "Shopping_Home_Venture_Product_System_Specification.pdf",
+    "sha256": "82d56b5661a8d93d7dac0e09bb158cc5be20a3f0702416c783913f4fb0c9ac89",
+    "bytes": 379487,
+    "original_modified": false,
+    "included_original_bytes": false
+  },
+  {
+    "source_id": "I04-pack",
+    "filename": "Shopping_Home_Design_and_Implementation_Pack_v1.zip",
+    "sha256": "cc12e344e5c89a09ae6dd26b3e6a9ba9956757ba525d0bc1d02b6003d29b31f4",
+    "bytes": 413712,
+    "original_modified": false,
+    "included_original_bytes": false
+  }
+]

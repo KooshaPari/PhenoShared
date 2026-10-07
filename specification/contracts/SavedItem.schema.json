@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/SavedItem",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "saved_item_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "owner_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "original_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "resolved_product_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "note": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "saved_item_id",
+    "owner_id",
+    "original_url",
+    "resolved_product_id",
+    "note",
+    "version"
+  ],
+  "$defs": {}
+}

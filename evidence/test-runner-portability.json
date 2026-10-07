@@ -1,0 +1,6 @@
+{
+  "change": "Replace Linux-only default in local UI tests with explicitly selected or discovered Chromium/Chrome; otherwise use separately installed Playwright Chromium.",
+  "reason": "Apple-first technical handoff must run on the reviewer Mac without editing behavior expectations.",
+  "unchanged": "All case IDs, expected behavior, navigation restrictions, source fixtures and profile requirements. This is environment portability, not permission to bypass administrator policy.",
+  "independent_review": "Not claimed; protected candidate updated before first publication."
+}

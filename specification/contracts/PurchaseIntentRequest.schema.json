@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/PurchaseIntentRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "quote_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "execution_level": {
+      "type": "string",
+      "enum": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    "max_cash_due": {
+      "$ref": "#/$defs/Money"
+    },
+    "address_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "payment_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "quote_id",
+    "execution_level",
+    "max_cash_due",
+    "address_ref",
+    "payment_ref",
+    "deadline"
+  ],
+  "$defs": {
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "amount_minor",
+        "currency"
+      ]
+    }
+  }
+}

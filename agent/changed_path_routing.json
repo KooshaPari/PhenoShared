@@ -1,0 +1,60 @@
+{
+  "always": [
+    "integrity",
+    "trace",
+    "handoff-self"
+  ],
+  "fallback": "full fast suite when an unknown path or protected path is selected",
+  "routes": [
+    {
+      "prefix": "prototype/src/",
+      "suites": [
+        "domain",
+        "parity",
+        "replay",
+        "acceptance",
+        "package"
+      ],
+      "note": "shared domain/UI -> conservative entire local core"
+    },
+    {
+      "prefix": "prototype/api/",
+      "suites": [
+        "domain",
+        "acceptance",
+        "package",
+        "http"
+      ]
+    },
+    {
+      "prefix": "prototype/public/",
+      "suites": [
+        "domain",
+        "acceptance",
+        "package",
+        "browser-dom"
+      ]
+    },
+    {
+      "prefix": "extensions/",
+      "suites": [
+        "acceptance",
+        "package"
+      ]
+    },
+    {
+      "prefix": "specification/",
+      "suites": [
+        "specification",
+        "type-interfaces"
+      ]
+    },
+    {
+      "prefix": "services/",
+      "suites": [
+        "alpha"
+      ],
+      "note": "Future service behavior; missing adapter is blocked, never pass"
+    }
+  ]
+}

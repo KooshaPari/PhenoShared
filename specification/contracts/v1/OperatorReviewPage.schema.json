@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/OperatorReviewPage",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/OperatorReviewCase"
+      }
+    },
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    }
+  },
+  "required": [
+    "items",
+    "next_cursor"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "OperatorReviewCase": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "retailer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "extraction",
+            "variant",
+            "promotion",
+            "delivery",
+            "privacy",
+            "source_access"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "investigating",
+            "blocked",
+            "resolved"
+          ]
+        },
+        "summary_redacted": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "opened_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "retailer_id",
+        "kind",
+        "status",
+        "summary_redacted",
+        "opened_at",
+        "updated_at"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"result": "BLOCKED", "reason": "Selected scope has plans/integration-driver cases but no current local implementation test. BLOCKED, not a zero-test PASS.", "release": "BLOCKED"}

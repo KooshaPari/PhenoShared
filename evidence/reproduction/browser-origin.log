@@ -1,0 +1,2 @@
+{'id': 'BO-environment', 'status': 'BLOCKED_ENVIRONMENT', 'error': 'Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4186/\nCall log:\n  - navigating to "http://127.0.0.1:4186/", waiting until "domcontentloaded"\n'}
+

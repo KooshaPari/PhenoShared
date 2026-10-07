@@ -1,0 +1,8 @@
+# Reproduction of this audited development environment; not a production security support policy.
+pytest==9.0.2
+jsonschema==4.26.0
+PyYAML==6.0.3
+reportlab==4.4.9
+PyMuPDF==1.26.7
+playwright==1.57.0
+cryptography==46.0.4

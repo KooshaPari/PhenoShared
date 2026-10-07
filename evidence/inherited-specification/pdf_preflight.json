@@ -1,0 +1,18 @@
+{
+  "pages": 95,
+  "bytes": 513724,
+  "bad_glyph_pages": [],
+  "bounds_errors": [],
+  "blank_body_pages": [],
+  "invalid_internal_links": [],
+  "missing_requirement_ids": [],
+  "missing_verification_ids": [],
+  "missing_work_ids": [],
+  "missing_decision_ids": [],
+  "offline_count_present": true,
+  "common_baseline_present": true,
+  "source_original_hashes_match": true,
+  "renderer": "PDF skill renderer at 100 dpi; all 95 pages rendered",
+  "visual_review": "All eight contact sheets inspected; cover, table of contents, diagrams, registers and final status reviewed. No clipping or blank spill page observed.",
+  "protected_source_material": "Source token scan passed; private coupon not reproduced in text deliverables or PDF."
+}

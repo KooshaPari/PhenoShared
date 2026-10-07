@@ -1,0 +1,85 @@
+{
+  "id": "alpha_base",
+  "version": "FA-0.1.0",
+  "data_class": "synthetic_test_only",
+  "clock": "2026-10-05T16:00:00Z",
+  "actors": [
+    "alice",
+    "bob",
+    "operator",
+    "anonymous"
+  ],
+  "sources": [
+    {
+      "id": "source-a",
+      "retailer": "retailer-a",
+      "enabled": true,
+      "access": "allowed_test_only"
+    },
+    {
+      "id": "source-b",
+      "retailer": "retailer-b",
+      "enabled": true,
+      "access": "allowed_test_only"
+    }
+  ],
+  "watches": [
+    {
+      "alias": "watch-a",
+      "owner": "alice",
+      "variant": "variant-a-S",
+      "price_minor": 12000,
+      "currency": "USD",
+      "stock": "in_stock",
+      "accepted_at": "2026-10-05T16:00:00Z",
+      "tracking": "confirmed",
+      "notes": "original",
+      "version": 1,
+      "any_drop": true,
+      "restock": true
+    },
+    {
+      "alias": "watch-b",
+      "owner": "bob",
+      "variant": "variant-b-S",
+      "price_minor": 12000,
+      "currency": "USD",
+      "stock": "in_stock",
+      "accepted_at": "2026-10-05T16:00:00Z",
+      "tracking": "confirmed",
+      "version": 1
+    }
+  ],
+  "wallet": [
+    {
+      "alias": "wallet-a",
+      "owner": "alice",
+      "amount_minor": 4000,
+      "currency": "USD",
+      "expiry_date": "2026-11-01",
+      "timezone": "America/Los_Angeles",
+      "status": "active",
+      "value_origin": "existing_promotional_value",
+      "windows": [
+        14,
+        7,
+        3,
+        1
+      ],
+      "schedule_revision": 1
+    },
+    {
+      "alias": "wallet-code",
+      "owner": "alice",
+      "code": "TEST-ONLY-NOT-REDEEMABLE"
+    }
+  ],
+  "followed": {
+    "alice": [
+      "retailer-a"
+    ],
+    "bob": []
+  },
+  "inspection_rules": "Return only normalized factual state. Do not compute acceptance outcomes. Counters are deltas after reset, initial histories include exactly the two accepted seed observations.",
+  "policy": "Never import into consumer state. reset must target a freshly created isolated test database/tenant, never production. No real email/merchant request from this corpus."
+}

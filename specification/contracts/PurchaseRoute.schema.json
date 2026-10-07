@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/PurchaseRoute",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "route_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "quote_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "offer_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "seller_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "variant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "seller_of_record": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "cash_due_minor": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "conditional_future_value_minor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "service_profile": {
+      "$ref": "#/$defs/ServiceProfile"
+    },
+    "augmentations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RouteAugmentation"
+      }
+    },
+    "coverage_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "estimated",
+        "incomplete"
+      ]
+    },
+    "recommendation_role": {
+      "type": "string",
+      "enum": [
+        "recommended",
+        "cheapest_verified",
+        "amenity_alternative",
+        "other_alternative",
+        "show_all_only"
+      ]
+    },
+    "explanation": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    }
+  },
+  "required": [
+    "route_id",
+    "quote_id",
+    "offer_id",
+    "seller_id",
+    "variant_id",
+    "seller_of_record",
+    "cash_due_minor",
+    "conditional_future_value_minor",
+    "currency",
+    "service_profile",
+    "augmentations",
+    "coverage_status",
+    "recommendation_role",
+    "explanation",
+    "unknowns"
+  ],
+  "$defs": {
+    "RouteAugmentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "augmentation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "rebate",
+            "cashback",
+            "return_shipping",
+            "price_protection",
+            "service_contract",
+            "warranty",
+            "insurance",
+            "other"
+          ]
+        },
+        "consumer_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "obligor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "user_value_minor": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "platform_cost_minor": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "covered_events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "claim_process": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1200
+        },
+        "terms_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "qualification_state": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "legal_review",
+            "partner_review",
+            "qualified",
+            "suspended",
+            "retired"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        }
+      },
+      "required": [
+        "augmentation_id",
+        "kind",
+        "consumer_label",
+        "obligor",
+        "user_value_minor",
+        "platform_cost_minor",
+        "currency",
+        "covered_events",
+        "exclusions",
+        "claim_process",
+        "terms_url",
+        "expires_at",
+        "qualification_state",
+        "evidence_refs"
+      ]
+    },
+    "ServiceProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "delivery_label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 300
+        },
+        "delivery_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "return_window_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "return_shipping_minor": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "warranty_or_service_summary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 800
+        },
+        "seller_confidence": {
+          "type": "string",
+          "enum": [
+            "qualified",
+            "limited",
+            "unknown"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        }
+      },
+      "required": [
+        "delivery_label",
+        "delivery_by",
+        "return_window_days",
+        "return_shipping_minor",
+        "warranty_or_service_summary",
+        "seller_confidence",
+        "evidence_refs"
+      ]
+    }
+  }
+}

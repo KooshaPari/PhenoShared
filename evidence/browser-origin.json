@@ -1,0 +1,17 @@
+{
+  "layer": "Actual Chromium over localhost HTTP with response CSP and actual localStorage; no mocked storage; remote media may be unavailable; not hosted Vercel, Apple, Firefox or native-app qualification",
+  "runAt": "2026-10-05T22:41:56.687353+00:00",
+  "sourceHash": "33e0331040314fb315e050944d84c7ac975604f8a971c575e4dbdeba4cf534e8",
+  "status": "BLOCKED_ENVIRONMENT",
+  "notRun": 21,
+  "total": 21,
+  "passed": 0,
+  "failed": 0,
+  "results": [
+    {
+      "id": "BO-environment",
+      "status": "BLOCKED_ENVIRONMENT",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4186/\nCall log:\n  - navigating to \"http://127.0.0.1:4186/\", waiting until \"domcontentloaded\"\n"
+    }
+  ]
+}

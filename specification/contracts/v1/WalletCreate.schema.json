@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/WalletCreate",
+  "type": "object",
+  "properties": {
+    "retailer_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "promotional_credit",
+        "gift_card",
+        "percentage_coupon",
+        "dollar_coupon",
+        "portal_credit",
+        "loyalty_reward"
+      ]
+    },
+    "primary_value": {
+      "type": "string",
+      "enum": [
+        "amount",
+        "percent",
+        "code"
+      ]
+    },
+    "amount": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Money"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "percent_bps": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 512,
+      "writeOnly": true
+    },
+    "expiry": {
+      "$ref": "#/$defs/WalletExpiry"
+    },
+    "terms": {
+      "$ref": "#/$defs/WalletTerms"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "used",
+        "expired",
+        "archived"
+      ]
+    },
+    "source": {
+      "const": "user_entered"
+    },
+    "value_origin": {
+      "type": "string",
+      "enum": [
+        "purchased_value",
+        "existing_promotional_value",
+        "future_earned_value",
+        "unknown"
+      ]
+    },
+    "reminder_days": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 365
+      },
+      "minItems": 0,
+      "maxItems": 10,
+      "uniqueItems": true
+    },
+    "muted": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "retailer_id",
+    "kind",
+    "primary_value",
+    "amount",
+    "percent_bps",
+    "code",
+    "expiry",
+    "terms",
+    "status",
+    "source",
+    "value_origin",
+    "reminder_days",
+    "muted"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "primary_value": {
+            "const": "amount"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "amount": {
+            "$ref": "#/$defs/Money"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "primary_value": {
+            "const": "percent"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "percent_bps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "primary_value": {
+            "const": "code"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "Money": {
+      "type": "object",
+      "properties": {
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "amount_minor",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "WalletExpiry": {
+      "type": "object",
+      "properties": {
+        "precision": {
+          "type": "string",
+          "enum": [
+            "instant",
+            "date",
+            "unknown"
+          ]
+        },
+        "instant": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048
+        },
+        "timezone_assumed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "precision",
+        "instant",
+        "date",
+        "timezone",
+        "timezone_assumed"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "instant"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "instant": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "date": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "date"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "timezone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "instant": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "date": {
+                "type": "null"
+              },
+              "instant": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "WalletTerms": {
+      "type": "object",
+      "properties": {
+        "original_text": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "minimum_spend": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "stackability": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "allowed",
+            "disallowed",
+            "conditional"
+          ]
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "online",
+            "store",
+            "both"
+          ]
+        },
+        "redemption_notes": {
+          "type": "string",
+          "maxLength": 5000
+        }
+      },
+      "required": [
+        "original_text",
+        "minimum_spend",
+        "exclusions",
+        "stackability",
+        "channel",
+        "redemption_notes"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

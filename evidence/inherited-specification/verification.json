@@ -1,0 +1,10 @@
+{
+  "tests": 310,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 310,
+  "scope": "Offline selected reference rules, schemas, source traces and artifact consistency; not product or live-service qualification.",
+  "database": "not executed",
+  "typescript": "See evidence/typescript.txt; record only after successful strict noEmit command."
+}

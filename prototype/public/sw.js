@@ -1,0 +1,5 @@
+// Shell-only cache. This is not a scheduler. Private data, API responses, and third-party pages are never cached here.
+const CACHE='shopping-home-shell-drop-1.3.0';const SHELL=['./','./index.html','./basket.js','./styles.css','./icon.svg'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('shopping-home-shell-')&&k!==CACHE).map(k=>caches.delete(k))))));
+self.addEventListener('fetch',event=>{const u=new URL(event.request.url);if(event.request.method!=='GET'||u.origin!==self.location.origin||u.search||u.pathname.startsWith('/api/')||!['/','/index.html','/basket.js','/styles.css','/icon.svg'].includes(u.pathname))return;event.respondWith(fetch(event.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(event.request,copy));}return r;}).catch(()=>caches.match(event.request).then(r=>r||Response.error())));});

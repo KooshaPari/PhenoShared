@@ -1,0 +1,117 @@
+{
+  "kind": "synthetic stateless watch-eligibility kernel; 400000 operations/batch; 3 warm-ups, 9 timed batches",
+  "scope": "Single Linux host; sequential runs, unpinned shared CPU; batch samples are NOT HTTP request percentiles. Parsing occurs before timed batch; RSS includes runtime and fixture memory. No retailer, database, networking, authenticated API, queue, full alert state machine or native UI benchmark.",
+  "fixture_sha256": "1626fe4df4ae5c3c1d06706ab1002a03ac03e21c6241119d035c6a20f519e29e",
+  "expected": {
+    "count": 108660,
+    "sum": 651521420
+  },
+  "host": {
+    "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "cpu_count": 5
+  },
+  "results": {
+    "node": {
+      "runtime": "v22.16.0",
+      "answer": {
+        "count": 108660,
+        "sum": 651521420
+      },
+      "batch_ms": [
+        24.961184000000003,
+        22.372710000000012,
+        22.97598099999999,
+        24.837425999999994,
+        23.049178000000012,
+        22.636680000000013,
+        22.983431999999993,
+        22.46664899999996,
+        24.12048900000002
+      ],
+      "operations_per_batch": 400000,
+      "max_rss_kib": 41824,
+      "rss_method": "Linux /proc/self/status VmHWM",
+      "command": [
+        "node",
+        "/mnt/data/Shopping_Home_Kit_2026-10-05.1/benchmarks/watch-eval.js",
+        "/mnt/data/Shopping_Home_Kit_2026-10-05.1/benchmarks/fixture.tsv"
+      ],
+      "status": "PASS",
+      "elapsed_process_ms": 332.89835200002926,
+      "median_batch_ms": 22.983431999999993,
+      "min_batch_ms": 22.372710000000012,
+      "max_batch_ms": 24.961184000000003
+    },
+    "python": {
+      "runtime": "3.13.5",
+      "answer": {
+        "count": 108660,
+        "sum": 651521420
+      },
+      "batch_ms": [
+        27.882428,
+        28.573307,
+        28.622458,
+        27.319236,
+        27.988795,
+        28.845488,
+        27.473735,
+        27.496017,
+        29.336793
+      ],
+      "operations_per_batch": 400000,
+      "rss_method": "Linux /proc/self/status VmHWM",
+      "max_rss_kib": 12328,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "/mnt/data/Shopping_Home_Kit_2026-10-05.1/benchmarks/watch-eval.py",
+        "/mnt/data/Shopping_Home_Kit_2026-10-05.1/benchmarks/fixture.tsv"
+      ],
+      "status": "PASS",
+      "elapsed_process_ms": 369.0303829999948,
+      "median_batch_ms": 27.988795,
+      "min_batch_ms": 27.319236,
+      "max_batch_ms": 29.336793
+    },
+    "go": {
+      "answer": {
+        "count": 108660,
+        "sum": 651521420
+      },
+      "batch_ms": [
+        0.710668,
+        0.577311,
+        0.581087,
+        0.577922,
+        0.577622,
+        0.577913,
+        0.564352,
+        0.639032,
+        0.564503
+      ],
+      "max_rss_kib": 6768,
+      "operations_per_batch": 400000,
+      "runtime": "go1.23.2",
+      "command": [
+        "/mnt/data/Shopping_Home_Kit_2026-10-05.1/benchmarks/.go-kernel",
+        "/mnt/data/Shopping_Home_Kit_2026-10-05.1/benchmarks/fixture.tsv"
+      ],
+      "status": "PASS",
+      "elapsed_process_ms": 12.947358000019449,
+      "median_batch_ms": 0.577913,
+      "min_batch_ms": 0.564352,
+      "max_batch_ms": 0.710668
+    },
+    "rust": {
+      "status": "NOT_RUN",
+      "reason": "runtime/compiler unavailable; no proxy speed estimate"
+    },
+    "bun": {
+      "status": "NOT_RUN",
+      "reason": "runtime/compiler unavailable; no proxy speed estimate"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "python": "3.13.5",
+  "node": "v22.16.0",
+  "typescript": "Version 5.8.3",
+  "python_packages": {
+    "pytest": "9.0.2",
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.3",
+    "reportlab": "4.4.9",
+    "PyMuPDF": "1.26.7",
+    "playwright": "1.57.0",
+    "cryptography": "46.0.4"
+  },
+  "captured_at": "2026-10-05T22:43:09.288918+00:00",
+  "scope": "Observed development environment. Revalidate supported/current patched versions for production; no automatic installation authorization."
+}

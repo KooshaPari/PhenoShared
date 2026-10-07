@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/PreferencesPatch",
+  "type": "object",
+  "properties": {
+    "expected_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "wishlist_sort": {
+      "type": "string",
+      "enum": [
+        "recent",
+        "verified_drop",
+        "target_distance",
+        "retailer",
+        "stale"
+      ]
+    },
+    "email_enabled": {
+      "type": "boolean"
+    },
+    "digest_local_hour": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 23
+    },
+    "quiet_hours_start": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 23
+    },
+    "quiet_hours_end": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 23
+    }
+  },
+  "required": [
+    "expected_version"
+  ],
+  "additionalProperties": false,
+  "minProperties": 2,
+  "$defs": {}
+}

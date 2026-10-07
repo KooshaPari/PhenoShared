@@ -1,0 +1,47 @@
+handoff-self: PASS
+domain: PASS
+parity: PASS
+replay: PASS
+acceptance: PASS
+grader-self: PASS
+package: PASS
+{
+  "result": "PASS_LOCAL_FEEDBACK",
+  "tier": "fast",
+  "suites": [
+    [
+      "compile",
+      "PASS"
+    ],
+    [
+      "handoff-self",
+      "PASS"
+    ],
+    [
+      "domain",
+      "PASS"
+    ],
+    [
+      "parity",
+      "PASS"
+    ],
+    [
+      "replay",
+      "PASS"
+    ],
+    [
+      "acceptance",
+      "PASS"
+    ],
+    [
+      "grader-self",
+      "PASS"
+    ],
+    [
+      "package",
+      "PASS"
+    ]
+  ],
+  "out": "/mnt/data/sh_next/.agent-runs/20261006T045348Z-24118e96/result.json",
+  "release": "BLOCKED"
+}

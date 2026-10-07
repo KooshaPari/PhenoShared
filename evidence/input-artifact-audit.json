@@ -1,0 +1,463 @@
+{
+  "as_of": "2026-10-05",
+  "scope": "Mounted conversation deliverables plus bounded Library title search; not a complete inventory of all cloud projects. Multiple overwritten uploads cannot be byte-compared without their separate snapshots.",
+  "artifacts": [
+    {
+      "name": "Basket_Engineering_Pack_Rev1_1.zip",
+      "sha256": "dee9d128c0fbbfeb0c33e67a89f522611e29ee9ee699163c5834407764aa7a0a",
+      "bytes": 472947,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 154,
+      "embedded_versions": [
+        {
+          "path": "Basket_Engineering_Rev1_1/data/api_summary.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "Basket_Engineering_Rev1_1/data/summary.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "Basket_Engineering_Rev1_1/data/v1_api_summary.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "Basket_Engineering_Rev1_1/release/v1.manifest.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        }
+      ]
+    },
+    {
+      "name": "Basket_Project_Knowledge_3_Files_Rev1_1.zip",
+      "sha256": "73cb5024289f3231fc846e3d9677811fbf3b25a44761471d26c5e946b6841baf",
+      "bytes": 143790,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 3,
+      "embedded_versions": []
+    },
+    {
+      "name": "Basket_Project_Traceability_Preview.png",
+      "sha256": "484ba96efc9b709b97a19b6c51b27b7a7a177ebee5a0be8ed7b6b5c7dcbc86df",
+      "bytes": 222979,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_Shopping_Home_Engineering_Pack_Rev1_2.zip",
+      "sha256": "89822e65d7e51547b8e9ca7fd810382e7cf7af49f35eea2ef4b7532d5db7c392",
+      "bytes": 510705,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 178,
+      "embedded_versions": [
+        {
+          "path": "release/v1.manifest.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "data/summary.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "data/v1_api_summary.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "data/api_summary.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        }
+      ]
+    },
+    {
+      "name": "Basket_Shopping_Home_Project_Knowledge_3_Files_Rev1_2.zip",
+      "sha256": "16fab9622945e23d442e308a55c2aa51ec67861e4698006c1728546564a4576a",
+      "bytes": 154049,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 3,
+      "embedded_versions": []
+    },
+    {
+      "name": "Basket_Shopping_Home_Project_Traceability_Preview.png",
+      "sha256": "3e3ec991d8a6284aaefb7eaa23274ffa1c88a12e59ad916397ac1c0928300e10",
+      "bytes": 222837,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_Shopping_Home_V1_2_Drop.zip",
+      "sha256": "60f685fc91c8e6cee7b6bf3b362759a69b0775a63553a7243e81fe387a408bbf",
+      "bytes": 92038,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 11,
+      "embedded_versions": [
+        {
+          "path": "build.json",
+          "version": null,
+          "name": null,
+          "id": "basket-source-6b4cf0ccdce6",
+          "sourceHash": "6b4cf0ccdce6f7b60af88c91f695c695a53097ff1abe945543b356838e6e3b3b",
+          "profile": "Shopping Home / Basket V1.2; real retailer/product/promotion seeds; consumer Home + V1 utility loops; same-origin live official-source refresh on supported allowlisted sources; browser-local shopper persistence; no email/payment execution",
+          "document": null,
+          "revision": null
+        }
+      ]
+    },
+    {
+      "name": "Basket_Shopping_Home_V1_2_Mobile_Preview.png",
+      "sha256": "7e54510bb12746a7793a00411083544d4f831adc2c85f6cec070d454852dd718",
+      "bytes": 257770,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_Shopping_Home_V1_2_Preview.png",
+      "sha256": "413705d97fdb158f7647f65d5f14bacf1368d1400691e95e5be6b09cfea434f9",
+      "bytes": 357322,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_Shopping_Home_V1_2_Prototype.html",
+      "sha256": "6e38718a4ff82647d3860d2f2a1becdcd318cb1e69ab396af95c91627974b8c8",
+      "bytes": 169263,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_Shopping_Home_V1_2_Source.zip",
+      "sha256": "52aac46a62b8ad77cd7a2befc8f5344941118c230f9881678fcb23f62b44a8b6",
+      "bytes": 6289425,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 99,
+      "embedded_versions": [
+        {
+          "path": "package.json",
+          "version": "1.2.0",
+          "name": "basket-shopping-home-v1-2-prototype",
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "evidence/build.json",
+          "version": null,
+          "name": null,
+          "id": "basket-source-6b4cf0ccdce6",
+          "sourceHash": "6b4cf0ccdce6f7b60af88c91f695c695a53097ff1abe945543b356838e6e3b3b",
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "evidence/verification-summary.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": "6b4cf0ccdce6f7b60af88c91f695c695a53097ff1abe945543b356838e6e3b3b",
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "dist/build.json",
+          "version": null,
+          "name": null,
+          "id": "basket-source-6b4cf0ccdce6",
+          "sourceHash": "6b4cf0ccdce6f7b60af88c91f695c695a53097ff1abe945543b356838e6e3b3b",
+          "profile": "Shopping Home / Basket V1.2; real retailer/product/promotion seeds; consumer Home + V1 utility loops; same-origin live official-source refresh on supported allowlisted sources; browser-local shopper persistence; no email/payment execution",
+          "document": null,
+          "revision": null
+        }
+      ]
+    },
+    {
+      "name": "Basket_Shopping_Home_Venture_Product_System_Specification_Rev1_2.pdf",
+      "sha256": "66b0ef879a39cbe4be85a98ac3a5d6cf9e4b65aa36d9665ea79860a3136cedc4",
+      "bytes": 576701,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_V1_Build_Handoff.md",
+      "sha256": "8af18a4d7c2af4b500e411e157b8e4cab8d72c215c9f64dc6549cab745fadac4",
+      "bytes": 10151,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_V1_Drop_Prototype.zip",
+      "sha256": "7596dc8fd959084864e8d4ad23abaac54d2da2a214cd624b2b6fa2d92f1bcbb4",
+      "bytes": 52303,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 5,
+      "embedded_versions": [
+        {
+          "path": "build.json",
+          "version": null,
+          "name": null,
+          "id": "basket-demo-21d4533c1915",
+          "sourceHash": "21d4533c19157ed48dda089295569a931bcae9569d4b28f252a54f97854bdcb5",
+          "profile": "synthetic / browser-local / no live monitoring / no email",
+          "document": null,
+          "revision": null
+        }
+      ]
+    },
+    {
+      "name": "Basket_V1_Preview.png",
+      "sha256": "d7cbce27bb75abc9492bbc8c9e942c8cfab9b1f779a895628d7c343afd907f55",
+      "bytes": 194746,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_V1_Prototype.html",
+      "sha256": "56deaeef439fc1378436cee82639040b5e4dd56f12f11ea65713a24d7d69daf3",
+      "bytes": 189793,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_V1_Prototype_Source.zip",
+      "sha256": "06e31fe118f3c1e88c710fecf815ec903e5ae4ea3e463fe8a79698281c05d867",
+      "bytes": 4781593,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 69,
+      "embedded_versions": [
+        {
+          "path": "basket-prototype/dist/build.json",
+          "version": null,
+          "name": null,
+          "id": "basket-demo-21d4533c1915",
+          "sourceHash": "21d4533c19157ed48dda089295569a931bcae9569d4b28f252a54f97854bdcb5",
+          "profile": "synthetic / browser-local / no live monitoring / no email",
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "basket-prototype/evidence/build.json",
+          "version": null,
+          "name": null,
+          "id": "basket-demo-21d4533c1915",
+          "sourceHash": "21d4533c19157ed48dda089295569a931bcae9569d4b28f252a54f97854bdcb5",
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "basket-prototype/evidence/verification-summary.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": "21d4533c19157ed48dda089295569a931bcae9569d4b28f252a54f97854bdcb5",
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "basket-prototype/package.json",
+          "version": "0.1.0",
+          "name": "basket-v1-demonstrator",
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        }
+      ]
+    },
+    {
+      "name": "Basket_V1_Source_Backed_Drop.zip",
+      "sha256": "bfbc891462ebb2724092d7d11dd2b3f9d8cf3de36fef033b97609e7dc362cc5c",
+      "bytes": 89180,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 11,
+      "embedded_versions": [
+        {
+          "path": "build.json",
+          "version": null,
+          "name": null,
+          "id": "basket-source-c4de570d2497",
+          "sourceHash": "c4de570d2497783d5fc92c4f75b965896f23b4ab8fda1f360c70259103bd46b5",
+          "profile": "source-backed Basket V1; real retailer/product/promotion seeds; same-origin live official-source refresh on supported allowlisted sources; browser-local shopper persistence; no email/payment execution",
+          "document": null,
+          "revision": null
+        }
+      ]
+    },
+    {
+      "name": "Basket_V1_Source_Backed_Handoff.md",
+      "sha256": "8d20416556fb39e565c8e680f7cd0a7fe4a2b1d8bf051a5f9c21217b0f7c126b",
+      "bytes": 4842,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_V1_Source_Backed_Preview.png",
+      "sha256": "1fb723b24d97297c9b32bbe25ebace26cdd45795bfe52b71dc2f5a016b808e21",
+      "bytes": 235508,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_V1_Source_Backed_Prototype.html",
+      "sha256": "258cadd2553fbbd277fa515414ab41f13cc5f8d7bd0c3f94ec730ba95d7f3afc",
+      "bytes": 160632,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Basket_V1_Source_Backed_Source.zip",
+      "sha256": "deb9938c2b2867b3da9261940e8f264dd251a847681dec965d2faae4f9823a9a",
+      "bytes": 251331,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 75,
+      "embedded_versions": [
+        {
+          "path": "package.json",
+          "version": "0.1.0",
+          "name": "basket-v1-demonstrator",
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "evidence/build.json",
+          "version": null,
+          "name": null,
+          "id": "basket-source-c4de570d2497",
+          "sourceHash": "c4de570d2497783d5fc92c4f75b965896f23b4ab8fda1f360c70259103bd46b5",
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "evidence/verification-summary.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": "21d4533c19157ed48dda089295569a931bcae9569d4b28f252a54f97854bdcb5",
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "dist/build.json",
+          "version": null,
+          "name": null,
+          "id": "basket-source-c4de570d2497",
+          "sourceHash": "c4de570d2497783d5fc92c4f75b965896f23b4ab8fda1f360c70259103bd46b5",
+          "profile": "source-backed Basket V1; real retailer/product/promotion seeds; same-origin live official-source refresh on supported allowlisted sources; browser-local shopper persistence; no email/payment execution",
+          "document": null,
+          "revision": null
+        }
+      ]
+    },
+    {
+      "name": "Basket_Venture_Product_System_Specification_Rev1_1.pdf",
+      "sha256": "fac1ce3529194b4f3d8ce9951617a86f29fff337c2b1903a5a2b02fcad0e38dd",
+      "bytes": 513724,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Shopping_Home_Business_and_Execution_Dossier.pdf",
+      "sha256": "e1ee4e7dd3efd9b4124735f4c3596a12f21ddd27d07cad898cd1f943cc3b7ebe",
+      "bytes": 285177,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Shopping_Home_Design_and_Implementation_Pack_v1.zip",
+      "sha256": "cc12e344e5c89a09ae6dd26b3e6a9ba9956757ba525d0bc1d02b6003d29b31f4",
+      "bytes": 413712,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 79,
+      "embedded_versions": [
+        {
+          "path": "Shopping_Home_Design_Pack_v1/data/api_summary.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        },
+        {
+          "path": "Shopping_Home_Design_Pack_v1/data/summary.json",
+          "version": null,
+          "name": null,
+          "id": null,
+          "sourceHash": null,
+          "profile": null,
+          "document": null,
+          "revision": null
+        }
+      ]
+    },
+    {
+      "name": "Shopping_Home_Implementation_Pack.zip",
+      "sha256": "882a6cd7f163a66d1ead332d689560ec86ca11aff61515ced3bf037228346f87",
+      "bytes": 111120,
+      "observed_scope": "mounted conversation artifact",
+      "entry_count": 31,
+      "embedded_versions": []
+    },
+    {
+      "name": "Shopping_Home_Rev1_2_Handoff_and_Validation_Plan.md",
+      "sha256": "3503f8f196068dd436f206934ce34e02fee821c2be20ce39de17779632a3517e",
+      "bytes": 12373,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "Shopping_Home_Venture_Product_System_Specification.pdf",
+      "sha256": "82d56b5661a8d93d7dac0e09bb158cc5be20a3f0702416c783913f4fb0c9ac89",
+      "bytes": 379487,
+      "observed_scope": "mounted conversation artifact"
+    },
+    {
+      "name": "shopping-companion-prd(7).pdf",
+      "sha256": "b34abd327a33fdb7bbbfc7bad12ea09fb0737817578d0cf6709e6cbb5e921ac0",
+      "bytes": 638689,
+      "observed_scope": "mounted conversation artifact"
+    }
+  ]
+}

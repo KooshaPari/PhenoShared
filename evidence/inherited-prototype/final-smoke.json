@@ -1,0 +1,32 @@
+{
+  "sourceHash": "6b4cf0ccdce6f7b60af88c91f695c695a53097ff1abe945543b356838e6e3b3b",
+  "runAt": "2026-10-05T21:11:25.057087+00:00",
+  "passed": true,
+  "layer": "Final generated consumer/project bytes rendered in isolated Chromium with mocked local storage and remote images stubbed. Live serverless retailer calls and Vercel hosting are separate.",
+  "checks": [
+    "Consumer has exactly three real source-backed product/offer seed contexts",
+    "Home plus five shopper utility surfaces render",
+    "Engineering traceability is absent from consumer pages",
+    "Project control page contains 39 source requirements",
+    "390px consumer viewport has no horizontal overflow",
+    "No unhandled page errors"
+  ],
+  "externalPresentationRequests": [
+    "https://schutz-shoes.com/cdn/shop/files/S2211800020005_01_4c9b3722-fb7a-4371-95dc-6037dc4c4112.jpg?v=1729790449",
+    "https://skims.imgix.net/s/files/1/0259/5448/4284/files/AP-TSH-0647-SOT-LB-SKIMS-LOUNGEWEAR_0125-FR.webp?auto=format%2Ccompress&h=1200&q=75&v=1783027687&w=900"
+  ],
+  "artifacts": {
+    "Basket_Prototype.html": "6e38718a4ff82647d3860d2f2a1becdcd318cb1e69ab396af95c91627974b8c8",
+    "dist/basket.js": "e776fb2cf8becc9755f36b23fdc7b336d996075d76123da6597098e88567849f",
+    "dist/project.js": "06d7cf8c442db4784be47118dea27ad71d020a59ab78469139fdebc4521eded0",
+    "dist/styles.css": "d715b94be220f2c546198348dd14cc262fa7f4a8a7e6460ab6bf16c6ea593265",
+    "dist/index.html": "f10e5c583632a149212887e0512dd021cf275467a19634a0b4a310800964ed97",
+    "dist/project.html": "391a39dce22c106ea91899dba549fa0631dd513a11f8b9eaf4d67657a0b88260",
+    "dist/build.json": "da2b9953398dc281c8794382c0527cd746ca2f55062b71b4c4c9d2a1582a6681",
+    "dist/vercel.json": "dc3856a44e20ee04faacbce2c88c76bc7a062ecaa9a2efdb2c6a08da66f71975",
+    "dist/api/_lib.cjs": "9eccb6ab1e21bd80ba42f21ecc50ca0f95f4c160299829d5270d2f88197eabcb",
+    "dist/api/source.js": "8309135a359b93305e63987fb63ccd1f95be4ded30222aaa356dd0d3d708c24c",
+    "dist/api/resolve.js": "d0423ceb22069528684c99bd8b47774b19cf4b569286360d3ea898c193f01cd2"
+  },
+  "pageErrors": []
+}

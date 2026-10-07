@@ -1,0 +1,742 @@
+[
+  {
+    "id": "S01",
+    "organization": "Capital One",
+    "title": "Capital One Shopping: How It Works",
+    "url": "https://www.capitalone.com/learn-grow/money-management/capital-one-shopping/",
+    "publication_or_version": "2026-03-12",
+    "design_use": "Provider description of comparison, coupons, alerts and rewards; not a hands-on coverage audit.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S02",
+    "organization": "PayPal Honey",
+    "title": "Droplist",
+    "url": "https://www.joinhoney.com/features/droplist",
+    "publication_or_version": "Undated page",
+    "design_use": "Saved-item price alerts, with participating-store/market limits.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S03",
+    "organization": "Karma",
+    "title": "Karma product overview",
+    "url": "https://www.karmanow.com/",
+    "publication_or_version": "Undated page",
+    "design_use": "Provider-described saved items, price/restock alerts and savings features; marketing totals not adopted.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S04",
+    "organization": "Google",
+    "title": "Introducing the Universal Cart and more ways to help you shop",
+    "url": "https://blog.google/products-and-platforms/products/shopping/google-shopping-cart/",
+    "publication_or_version": "2026-05-19",
+    "design_use": "Announcement of cross-merchant cart, tracking, benefits and checkout patterns; rollout is not verified availability.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S05",
+    "organization": "OpenAI",
+    "title": "Powering Product Discovery in ChatGPT",
+    "url": "https://openai.com/index/powering-product-discovery-in-chatgpt/",
+    "publication_or_version": "2026-03-24",
+    "design_use": "Official discovery and merchant-checkout direction; not this venture's integration approval.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S06",
+    "organization": "Meta",
+    "title": "Introducing Muse: personal AI agent",
+    "url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+    "publication_or_version": "2026-09-08",
+    "design_use": "Published personal-agent approval/payment pattern; no claim of available third-party integration.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S07",
+    "organization": "Amazon",
+    "title": "Associates Program Policies",
+    "url": "https://affiliate-program.amazon.com/help/operating/policies",
+    "publication_or_version": "Policy reviewed 2026-10-04",
+    "design_use": "Program-specific use, attribution and settlement constraints; exact proposed use needs contractual review.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S08",
+    "organization": "Awin",
+    "title": "Product feeds",
+    "url": "https://help.awin.com/developers/docs/product-feed-intro",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "Publisher feed mechanism; access and downstream rights remain advertiser/program-specific.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S09",
+    "organization": "eBay Developers",
+    "title": "Browse API",
+    "url": "https://developer.ebay.com/api-docs/buy/static/api-browse.html",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "Structured product/listing discovery and detail operations; production eligibility separately qualified.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S10",
+    "organization": "Google Search Central",
+    "title": "Product variant structured data",
+    "url": "https://developers.google.com/search/docs/appearance/structured-data/product-variants",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "ProductGroup/Product variant vocabulary, not a global identity authority.",
+    "consulted": "2026-10-04",
+    "review_status": "Rechecked current primary documentation for this revision"
+  },
+  {
+    "id": "S11",
+    "organization": "Google Chrome",
+    "title": "Affiliate Ads program policy",
+    "url": "https://developer.chrome.com/docs/webstore/program-policies/affiliate-ads",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "Disclosure, user action and tangible benefit constraints for extension affiliate behavior.",
+    "consulted": "2026-10-04",
+    "review_status": "Primary documentation reopened during reconciliation and file-budget adjustment"
+  },
+  {
+    "id": "S12",
+    "organization": "US Federal Trade Commission",
+    "title": "Endorsement Guides: What People Are Asking",
+    "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "Material-connection disclosure and claim guidance; not a blanket legal safe harbor.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S13",
+    "organization": "OpenAI Help Center",
+    "title": "Managing billing for ChatGPT and the API platform",
+    "url": "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "ChatGPT and API billing are separate.",
+    "consulted": "2026-10-04",
+    "review_status": "Primary documentation reopened during reconciliation and file-budget adjustment"
+  },
+  {
+    "id": "S14",
+    "organization": "OpenAI Developers",
+    "title": "Plugins: authentication",
+    "url": "https://developers.openai.com/plugins/build/auth",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "Authenticated plugin/MCP integration mechanism; client/plan availability must be qualified.",
+    "consulted": "2026-10-04",
+    "review_status": "Rechecked current primary documentation for this revision"
+  },
+  {
+    "id": "S15",
+    "organization": "Model Context Protocol",
+    "title": "Security Best Practices",
+    "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+    "publication_or_version": "2026-07-28 version",
+    "design_use": "Delegated access, token audience and client/resource security requirements.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S16",
+    "organization": "OWASP",
+    "title": "Server Side Request Forgery Prevention Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "URL destination, network and redirect controls used as a security design checklist.",
+    "consulted": "2026-10-04",
+    "review_status": "Rechecked current primary documentation for this revision"
+  },
+  {
+    "id": "S17",
+    "organization": "OWASP",
+    "title": "LLM Prompt Injection Prevention Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "Untrusted content separation, tool authority and output/approval controls.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S18",
+    "organization": "RFC Editor / IETF",
+    "title": "RFC 9309: Robots Exclusion Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc9309.html",
+    "publication_or_version": "2022-09",
+    "design_use": "Crawler instructions; not access authorization or permission for every downstream use.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S19",
+    "organization": "Google Chrome",
+    "title": "Remote hosted code violations",
+    "url": "https://developer.chrome.com/docs/extensions/develop/migrate/remote-hosted-code",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "Manifest V3 remote executable code constraints relevant to extension repair/release.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S20",
+    "organization": "Baymard Institute",
+    "title": "Cart abandonment research",
+    "url": "https://baymard.com/lists/cart-abandonment-rate",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "Checkout friction evidence informing cost, delivery and trust design; not startup demand validation.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S21",
+    "organization": "Hyndman and Athanasopoulos",
+    "title": "Forecasting: Principles and Practice — Time series cross-validation",
+    "url": "https://otexts.com/fpp3/tscv.html",
+    "publication_or_version": "Third edition online text",
+    "design_use": "Rolling-origin evaluation and horizon-appropriate forecast validation.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "S22",
+    "organization": "California Department of Justice",
+    "title": "California Consumer Privacy Act",
+    "url": "https://oag.ca.gov/privacy/ccpa",
+    "publication_or_version": "Page reviewed 2026-10-04",
+    "design_use": "Privacy rights and applicability guidance; exact business obligations require review.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "I01",
+    "organization": "Prior user project",
+    "title": "DockFabric DF22 Product Specification, Rev 0.9",
+    "url": "",
+    "publication_or_version": "Revision 0.9; internal project reference",
+    "design_use": "Internal reference: scope, interfaces, state tables, FMEA, verification and work control. File: DockFabric_DF22_Product_Specification.pdf.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "I02",
+    "organization": "Prior user project",
+    "title": "Physical Test Fabric Technical Specification, Rev 0.2",
+    "url": "",
+    "publication_or_version": "2026-09-04",
+    "design_use": "Internal reference: stage contracts, control authority, failure recovery, artifacts and qualification. File: Physical_Test_Fabric_Technical_Specification_Rev0.2.pdf.",
+    "consulted": "2026-10-04",
+    "review_status": "Carried-forward design reference; not comprehensively revalidated in this revision"
+  },
+  {
+    "id": "I03",
+    "organization": "Founder-supplied PRD",
+    "title": "Basket V1.2 — shopping-companion-prd(7).pdf",
+    "url": "",
+    "publication_or_version": "2026-10-04,25pages",
+    "design_use": "Source for exact release requirements, founder set and examples. Page-specific citations in text. Private coupon is not republished.",
+    "consulted": "2026-10-04",
+    "review_status": "Source supplied"
+  },
+  {
+    "id": "I04",
+    "organization": "Prior project specification",
+    "title": "Shopping Home Venture, Product and System Specification Rev1.0",
+    "url": "",
+    "publication_or_version": "2026-10-04,67pages",
+    "design_use": "Full venture, target architecture,115requirements,32verification plans and36work packages; re-staged rather than discarded.",
+    "consulted": "2026-10-04",
+    "review_status": "Source supplied"
+  },
+  {
+    "id": "I05",
+    "organization": "Owner conversation and this design revision",
+    "title": "Scope decisions and explicit reconciliation",
+    "url": "",
+    "publication_or_version": "Conversation through 2026-10-05",
+    "design_use": "Owner scope decisions: Shopping Home framing, search-fatigue/default-vendor problem, decision compression, external AI, 5+10 qualification, amenity parity, selective proxying and source reconciliation.",
+    "consulted": "2026-10-05",
+    "review_status": "Source supplied"
+  },
+  {
+    "id": "S23",
+    "organization": "Chrome for Developers",
+    "title": "The activeTab permission",
+    "url": "https://developer.chrome.com/docs/extensions/develop/concepts/activeTab",
+    "publication_or_version": "Current official documentation, reviewed2026-10-04",
+    "design_use": "Temporary user-gesture site access; V1 capture does not grant silent all-site checkout monitoring.",
+    "consulted": "2026-10-04",
+    "review_status": "Primary documentation reopened during reconciliation and file-budget adjustment"
+  },
+  {
+    "id": "S24",
+    "organization": "Awin",
+    "title": "Retrieve Offers",
+    "url": "https://help.awin.com/apidocs/promotions",
+    "publication_or_version": "Updated2026-08-10; reviewed2026-10-04",
+    "design_use": "Publisher offer API, relationship filtering, UTC validity and attributable voucher semantics; production access still unqualified.",
+    "consulted": "2026-10-04",
+    "review_status": "Primary documentation reopened during reconciliation and file-budget adjustment"
+  },
+  {
+    "id": "S25",
+    "organization": "impact.com",
+    "title": "Partner Promotions API",
+    "url": "https://integrations.impact.com/partner-api-reference/partner-v15/reference/promotions/promotions",
+    "publication_or_version": "Partner APIv15, reviewed2026-10-04",
+    "design_use": "Available-account promotions, IDs, interval and code; account availability is not universal retailer access.",
+    "consulted": "2026-10-04",
+    "review_status": "Primary documentation reopened during reconciliation and file-budget adjustment"
+  },
+  {
+    "id": "S26",
+    "organization": "OpenAI Developers",
+    "title": "ChatGPT plan usage — Overview",
+    "url": "https://developers.openai.com/siwc/token-sharing-open-source",
+    "publication_or_version": "Current preview documentation, reviewed2026-10-04",
+    "design_use": "Optional plan-funded inference for eligible open-source/local apps; paid/remote apps directed to separate interest process. No blanket commercial approval.",
+    "consulted": "2026-10-04",
+    "review_status": "Primary documentation reopened during reconciliation and file-budget adjustment"
+  },
+  {
+    "id": "S27",
+    "organization": "OpenAI Developers",
+    "title": "ChatGPT plan usage — Preview limitations",
+    "url": "https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations",
+    "publication_or_version": "Current preview, reviewed2026-10-04",
+    "design_use": "Protocol/transport/tool limitations differ from general API; exact provider profile and capability tests required.",
+    "consulted": "2026-10-04",
+    "review_status": "Primary documentation reopened during reconciliation and file-budget adjustment"
+  },
+  {
+    "id": "S28",
+    "organization": "OpenAI Developers",
+    "title": "ChatGPT plan usage — Models and inference",
+    "url": "https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference",
+    "publication_or_version": "Current preview, reviewed2026-10-04",
+    "design_use": "Account-specific model catalog, public endpoint, streaming and terminal completion; no backend-cookie integration.",
+    "consulted": "2026-10-04",
+    "review_status": "Primary documentation reopened during reconciliation and file-budget adjustment"
+  },
+  {
+    "id": "S29",
+    "organization": "CJ Developer Portal",
+    "title": "Link Search",
+    "url": "https://developers.cj.com/docs/rest-apis/link-search",
+    "publication_or_version": "Named in source PRD; public page text unavailable in this revision",
+    "design_use": "Retained as a candidate integration only. Field-level contract and production access not newly verified.",
+    "consulted": "2026-10-04",
+    "review_status": "Access limitation recorded"
+  },
+  {
+    "id": "I06",
+    "organization": "Owner-provided project traceability examples",
+    "title": "Requirement / grounding / verifier / implementation traceability belongs to project control, not shopper UX",
+    "url": "",
+    "publication_or_version": "User images and clarification supplied 2026-10-05",
+    "design_use": "Defines the project-side traceability chain and explicitly prevents engineering progress/verifier controls from appearing as ordinary consumer shopping UI.",
+    "consulted": "2026-10-05",
+    "review_status": "User clarification supersedes the earlier erroneous file-limit interpretation."
+  },
+  {
+    "id": "S30",
+    "organization": "Shopify",
+    "title": "Shop app customer experience",
+    "url": "https://help.shopify.com/en/manual/online-sales-channels/shop/customer-experience",
+    "publication_or_version": "Current page reviewed 2026-10-05",
+    "design_use": "Official description of Shop as a destination supporting discovery, purchases, order tracking and Shop Cash; baseline destination behavior, not evidence of Basket differentiation.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation reviewed for Rev 1.2."
+  },
+  {
+    "id": "S31",
+    "organization": "Shop Help Center",
+    "title": "Discover stores and products in Shop",
+    "url": "https://help.shop.app/en/shop/shopping/discover",
+    "publication_or_version": "Current page reviewed 2026-10-05",
+    "design_use": "Official description of keyword/conversational search, personalized home feed, followed stores and saved products; informs Shopping Home IA and progressive discovery.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation reviewed for Rev 1.2."
+  },
+  {
+    "id": "S32",
+    "organization": "PayPal",
+    "title": "The Complete Guide to Using PayPal Honey",
+    "url": "https://www.paypal.com/us/money-hub/article/guide-to-using-paypal-honey",
+    "publication_or_version": "Current page reviewed 2026-10-05",
+    "design_use": "Official description of Droplist price tracking and seller comparison; establishes baseline shopping-assistance expectations, not universal coverage.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation reviewed for Rev 1.2."
+  },
+  {
+    "id": "S33",
+    "organization": "Federal Trade Commission",
+    "title": "Businessperson’s Guide to Federal Warranty Law",
+    "url": "https://www.ftc.gov/business-guidance/resources/businesspersons-guide-federal-warranty-law",
+    "publication_or_version": "Current guidance reviewed 2026-10-05",
+    "design_use": "Distinguishes written warranties from separately purchased service contracts and disclosure obligations; informs Route Protection legal/labeling gate.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary federal guidance reviewed for Rev 1.2; not legal advice for a specific product."
+  },
+  {
+    "id": "S34",
+    "organization": "California Department of Insurance",
+    "title": "Home Protection Contracts",
+    "url": "https://www.insurance.ca.gov/01-consumers/105-type/Home-Protection-Contracts.cfm",
+    "publication_or_version": "Current guidance reviewed 2026-10-05",
+    "design_use": "Illustrates that a protection contract can be distinct from insurance yet still be licensed/regulated in a category; supports jurisdiction-specific obligor and labeling review rather than a universal “insurance” assumption.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary state guidance reviewed for Rev 1.2; home-protection category is illustrative, not a classification of Basket."
+  },
+  {
+    "id": "S35",
+    "organization": "Apple",
+    "title": "Package and distribute Safari Web Extensions through App Store Connect",
+    "url": "https://developer.apple.com/documentation/safariservices/packaging-and-distributing-safari-web-extensions-with-app-store-connect",
+    "publication_or_version": "Current official documentation",
+    "design_use": "Browser-based ZIP packaging route; still requires developer account, app identity, signing/distribution and Safari device qualification.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S36",
+    "organization": "React Native",
+    "title": "Set up your environment / framework guidance",
+    "url": "https://reactnative.dev/docs/environment-setup",
+    "publication_or_version": "Current documentation",
+    "design_use": "Framework/native development guidance; supports selecting Expo for mobile, not a guarantee that web UI or extensions share the native runtime.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S37",
+    "organization": "Apple",
+    "title": "Messaging between the app and JavaScript in a Safari Web Extension",
+    "url": "https://developer.apple.com/documentation/safariservices/messaging-between-the-app-and-javascript-in-a-safari-web-extension",
+    "publication_or_version": "Current documentation",
+    "design_use": "Native messaging and app-extension boundary; native integration is separately built and qualified.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S38",
+    "organization": "Expo",
+    "title": "iOS app extensions",
+    "url": "https://docs.expo.dev/build-reference/app-extensions/",
+    "publication_or_version": "Current documentation; CNG extension support described as experimental",
+    "design_use": "App extensions require target/native configuration and signing; Expo Go is not an installed Safari/share extension.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S39",
+    "organization": "WebKit",
+    "title": "Web Push for Web Apps on iOS and iPadOS",
+    "url": "https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/",
+    "publication_or_version": "2023 platform announcement; feature-specific context",
+    "design_use": "Home Screen web app push requirements; push support is not permission for persistent background crawling.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S40",
+    "organization": "Flutter",
+    "title": "Web FAQ",
+    "url": "https://docs.flutter.dev/platform-integration/web/faq",
+    "publication_or_version": "Current documentation",
+    "design_use": "Distinguishes app-centric Flutter web from document-centric web uses; informs public commerce and extension stack tradeoffs.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S41",
+    "organization": "Next.js",
+    "title": "Progressive Web Applications",
+    "url": "https://nextjs.org/docs/app/guides/progressive-web-apps",
+    "publication_or_version": "Current official guide",
+    "design_use": "PWA manifest, service worker and push implementation guidance; device tests remain required.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S42",
+    "organization": "Vercel",
+    "title": "Bun runtime",
+    "url": "https://vercel.com/docs/functions/runtimes/bun",
+    "publication_or_version": "Current documentation; beta designation",
+    "design_use": "Host runtime capability and maturity are independent from TypeScript language choice; Node remains proposed compatibility baseline.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S43",
+    "organization": "Node.js",
+    "title": "Previous releases",
+    "url": "https://nodejs.org/en/about/previous-releases",
+    "publication_or_version": "Current release/support table",
+    "design_use": "Select a currently supported patched LTS at implementation; local Node22.16 benchmark is an environment record, not a recommended patch.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S44",
+    "organization": "Python",
+    "title": "Python support for free threading",
+    "url": "https://docs.python.org/3/howto/free-threading-python.html",
+    "publication_or_version": "Current documentation",
+    "design_use": "Extension compatibility, memory and execution tradeoffs; no assumption every dependency supports free-threading.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S45",
+    "organization": "JetBrains Kotlin",
+    "title": "Supported platforms",
+    "url": "https://kotlinlang.org/docs/multiplatform/supported-platforms.html",
+    "publication_or_version": "Current platform stability documentation",
+    "design_use": "Distinguish Kotlin platform support from Compose UI web/Wasm stability; a stable mobile target does not qualify the extension/web stack.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S46",
+    "organization": "StatCounter Global Stats",
+    "title": "US mobile operating-system web-traffic share",
+    "url": "https://gs.statcounter.com/os-market-share/mobile/united-states-of-america",
+    "publication_or_version": "September 2026: iOS53.59%, Android46.39% in reported traffic",
+    "design_use": "Counters the unsupported generalization that nontechnical consumers do not choose Android. Traffic is not user count or evidence of this sibling cohort.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S47",
+    "organization": "MDN",
+    "title": "WebExtension background manifest",
+    "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background",
+    "publication_or_version": "Current browser reference",
+    "design_use": "Manifest/runtime lifecycle differences; no background script assumption across the trio. Current capture avoids an unnecessary background component.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S48",
+    "organization": "Mozilla Support",
+    "title": "Add-ons in Firefox for iOS",
+    "url": "https://support.mozilla.org/en-US/kb/add-ons-firefox-ios",
+    "publication_or_version": "Current support page",
+    "design_use": "Firefox iOS is not the desktop/Android WebExtension target; retain paste/native-share paths instead of claiming an add-on.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S49",
+    "organization": "Mozilla",
+    "title": "Signing and distribution overview",
+    "url": "https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/",
+    "publication_or_version": "Current distribution guidance",
+    "design_use": "Temporary developer install is not a signed public release; listed/self-distributed signing must be separately qualified.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S50",
+    "organization": "Mozilla",
+    "title": "Firefox built-in consent for data collection and transmission",
+    "url": "https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/",
+    "publication_or_version": "Updated March12 2026; new-extension requirement from November3 2025",
+    "design_use": "Declare URL/page-content transmission; desktop140 and Android142 support the chosen mechanism; no false no-data declaration.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S51",
+    "organization": "W3C WAI",
+    "title": "Understanding WCAG2.2 target size minimum",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+    "publication_or_version": "WCAG2.2 AA criterion2.5.8",
+    "design_use": "24CSSpx minimum with specified exceptions; 44px controls are this product design target, not a misquoted universal AA rule.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S52",
+    "organization": "Apple",
+    "title": "App Review Guidelines",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "publication_or_version": "Current official guidelines",
+    "design_use": "Review physical-goods payments, digital features, minimum functionality, privacy and app-extension distribution by actual business model.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S53",
+    "organization": "GitHub",
+    "title": "About protected branches",
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+    "publication_or_version": "Current documentation",
+    "design_use": "Required reviews/checks and bypass restrictions; a CODEOWNERS file alone is not an applied access boundary.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S54",
+    "organization": "NIST",
+    "title": "SP800-218 Secure Software Development Framework1.1",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+    "publication_or_version": "Version1.1 final,2022; later draft not treated as final",
+    "design_use": "Secure development, software integrity and vulnerability practices as controls; kit is not a certification.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S55",
+    "organization": "SLSA",
+    "title": "Verifying artifacts",
+    "url": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+    "publication_or_version": "Specification1.2",
+    "design_use": "Trusted verifier/builder policy and artifact binding; locally printed hash is not independent signed provenance.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S56",
+    "organization": "Vercel",
+    "title": "Deploying with Vercel Drop",
+    "url": "https://vercel.com/docs/drop",
+    "publication_or_version": "Current product guide updatedJune16 2026",
+    "design_use": "ZIP/folder deploy; update unconnected project by dropping on the project. Current guide selected over older June11 articles saying every drop creates a new project.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S57",
+    "organization": "California BHGS",
+    "title": "Protection plans",
+    "url": "https://www.bhgs.dca.ca.gov/consumers/protection_plans.html",
+    "publication_or_version": "Current consumer guidance",
+    "design_use": "Category-specific protection contracts can carry regulated obligations; do not infer universal classification for Shopping Home.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S58",
+    "organization": "California BHGS",
+    "title": "Service contracts",
+    "url": "https://www.bhgs.dca.ca.gov/licensee/service_contracts.html",
+    "publication_or_version": "Current licensee guidance",
+    "design_use": "Obligor/provider and category review for service-contract offerings; no actual Shopping Home approval or registration.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S59",
+    "organization": "US Federal Trade Commission",
+    "title": "Business Guide to Mail, Internet, or Telephone Order Merchandise Rule",
+    "url": "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule",
+    "publication_or_version": "Current business guidance",
+    "design_use": "Shipping promises, delay and refund handling; actual company role/funds flow requires counsel review.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S60",
+    "organization": "Capacitor",
+    "title": "Capacitor native runtime",
+    "url": "https://capacitorjs.com/",
+    "publication_or_version": "Current primary project documentation",
+    "design_use": "WebView/native plugin route; reuse web rendering but do not assume full native lifecycle parity.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S61",
+    "organization": "Tauri",
+    "title": "Develop mobile plugins",
+    "url": "https://v2.tauri.app/develop/plugins/develop-mobile/",
+    "publication_or_version": "Tauri2 documentation",
+    "design_use": "Native escape hatches for a webview shell; does not replace browser-extension distribution.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S62",
+    "organization": "WXT",
+    "title": "WXT documentation",
+    "url": "https://wxt.dev/",
+    "publication_or_version": "Current primary project documentation",
+    "design_use": "Candidate multi-browser extension tooling; current delivered dependency-free resources are not falsely labeled as a WXT build.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S63",
+    "organization": "OWASP",
+    "title": "Application Security Verification Standard",
+    "url": "https://owasp.org/www-project-application-security-verification-standard/",
+    "publication_or_version": "ASVS5.0 reference",
+    "design_use": "Use scoped verification requirements for authentication, data, input and other controls; no claimed completed security audit.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S64",
+    "organization": "Chrome for Developers",
+    "title": "chrome.scripting API",
+    "url": "https://developer.chrome.com/docs/extensions/reference/api/scripting",
+    "publication_or_version": "Current documentation",
+    "design_use": "Explicit activeTab/script execution path; least permission for capture rather than background browsing.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S65",
+    "organization": "MDN",
+    "title": "scripting.executeScript",
+    "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/scripting/executeScript",
+    "publication_or_version": "Current browser reference",
+    "design_use": "Permission and execution behavior should be tested per supported target; runtime compatibility not proved by compiling.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "S66",
+    "organization": "OpenAI",
+    "title": "Plugins quickstart",
+    "url": "https://developers.openai.com/plugins/quickstart",
+    "publication_or_version": "Current official documentation",
+    "design_use": "Official tool integration candidate; qualification is product/account/scope-specific and does not imply reusable subscription credentials.",
+    "consulted": "2026-10-05",
+    "review_status": "Primary documentation researched for SPEC-1.3.0. Provider description/official policy, not an executed integration."
+  },
+  {
+    "id": "I07",
+    "organization": "Owner conversation",
+    "title": "Consolidated scope, nontechnical sibling, behavior-first grading and Apple-first release",
+    "url": "",
+    "publication_or_version": "Owner messages through2026-10-05",
+    "design_use": "Controlling additions: complete autonomous handoff, independent version streams, immutable oracle governance, lifecycle research, Safari/Chromium primary and Firefox secondary. Cohort preference is not population evidence.",
+    "consulted": "2026-10-05",
+    "review_status": "User-supplied intent; design decisions explicitly separated from specialist approval."
+  },
+  {
+    "id": "I08",
+    "organization": "This implementation audit",
+    "title": "Current source, test and environment receipts",
+    "url": "",
+    "publication_or_version": "SH-KIT-2026.10.05.1",
+    "design_use": "Actual corrections and scoped reference/DOM/HTTP/benchmark receipts. Browser-origin and extension runtime blocked by administrator; no bypass or fabricated pass.",
+    "consulted": "2026-10-05",
+    "review_status": "First-party execution evidence; same author as implementation, not independent qualification."
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/AlertPage",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Alert"
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    }
+  },
+  "required": [
+    "items",
+    "next_cursor"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Alert": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "price",
+            "target",
+            "restock",
+            "retailer_sale",
+            "wallet_expiry"
+          ]
+        },
+        "watch_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048
+        },
+        "retailer_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048
+        },
+        "wallet_item_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "minItems": 0,
+          "maxItems": 10
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "delivery_state": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "accepted",
+            "delivered",
+            "failed",
+            "unknown",
+            "superseded"
+          ]
+        },
+        "disclosure_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "watch_id",
+        "retailer_id",
+        "wallet_item_id",
+        "reasons",
+        "evidence_ids",
+        "created_at",
+        "delivery_state",
+        "disclosure_required"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

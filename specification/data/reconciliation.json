@@ -1,0 +1,354 @@
+[
+  {
+    "id": "RC01",
+    "topic": "Venture vs V1",
+    "source_locator": "I03 pp2,5; I04 §1–4",
+    "disposition": "V1 scope controls its consumer release. Full target remains specified; no claim user canceled it.",
+    "decision_class": "Working reconciliation",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC02",
+    "topic": "Seven vs fifteen",
+    "source_locator": "I03 p20; owner 5+10",
+    "disposition": "F7 founder reliability cohort and Q5+Q10 generalization program are independent; neither is renamed MVP.",
+    "decision_class": "Preserved both",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC03",
+    "topic": "Seeds outside focus set",
+    "source_locator": "I03 pp20–21",
+    "disposition": "SKIMS and Schutz use FS2 seed addendum; no silent expansion of F7. Their per-URL automation needs its own permission and qualification.",
+    "decision_class": "Gap localized",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC04",
+    "topic": "Wallet-only Macy’s",
+    "source_locator": "I03 p11",
+    "disposition": "Macy’s retailer reference is valid for manual credit without claiming a product adapter or eighth focus store.",
+    "decision_class": "Clarification",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC05",
+    "topic": "Local vs canonical identity",
+    "source_locator": "I03 p12; I04 §5",
+    "disposition": "V1 local products/variants only. No cross-store linking in production. Add V2 sidecar assignments and migrate without rewriting local history.",
+    "decision_class": "Release conflict resolved",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC06",
+    "topic": "Search and Genie",
+    "source_locator": "I03 pp5–7; owner search/AI",
+    "disposition": "V2 product surfaces, not V1 hidden dependency. Overall owned search and external discovery remain full target.",
+    "decision_class": "Staged",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC07",
+    "topic": "External assistant economics",
+    "source_locator": "I03 p7; I04 §13",
+    "disposition": "External clients are a V2 design extension, not attributed to source PRD. Approved plan-backed clients may be considered where provider terms permit.",
+    "decision_class": "Design addition",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC08",
+    "topic": "Membership/card data",
+    "source_locator": "I03 pp3,5,18",
+    "disposition": "V1 flags/card type metadata only. V2 declared reward rules; V3 consented transaction-aware connections. No credentials or card numbers in V1.",
+    "decision_class": "Preserved",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC09",
+    "topic": "Execution roadmap",
+    "source_locator": "I03 pp5,7; owner checkout",
+    "disposition": "V2 advice is not checkout execution; V3 cards not universal checkout. EXT-EXECUTION keeps independent legal/payment/user-authority gates.",
+    "decision_class": "Preserved both",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC10",
+    "topic": "Predictions, projects and social",
+    "source_locator": "I03 pp5,10; I04 §11–12",
+    "disposition": "Forecasts, multi-view projects, ownership and collaboration remain named extensions, not V1 obligations or implicit V2/V3 promises.",
+    "decision_class": "Staged",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC11",
+    "topic": "Freshness discrepancy",
+    "source_locator": "I03 pp8,13",
+    "disposition": "Apply stricter explicit rule: older72h OR two consecutive failed due checks. Recent can display historical event but not stale buy advice.",
+    "decision_class": "Design clarification",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC12",
+    "topic": "Confidence discrepancy",
+    "source_locator": "I03 pp13,17",
+    "disposition": "Method is evidence, not confidence itself. Validate selected variant/currency/stock/context/conflicts before High or Medium.",
+    "decision_class": "Design clarification",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC13",
+    "topic": "Any-drop and dedup",
+    "source_locator": "I03 pp8,14,19",
+    "disposition": "No percentage floor. Use saved/last-alert qualified low-water mark; separately model target crossing and verified restock.",
+    "decision_class": "Design clarification",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC14",
+    "topic": "5s preview vs8s resolver",
+    "source_locator": "I03 pp9,18",
+    "disposition": "Pending is honest but is a final-preview SLO miss;8s cap is a separate ceiling, not a redefinition of p95.",
+    "decision_class": "Conflict quantified",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC15",
+    "topic": "Expiry time precision",
+    "source_locator": "I03 p11",
+    "disposition": "Preserve date-only input and timezone assumption; explicit instant wins. One current reminder after late creation, not four retroactive sends.",
+    "decision_class": "Design addition",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC16",
+    "topic": "Economic price formula",
+    "source_locator": "I03 pp6,21; I04 §10",
+    "disposition": "Retain source effective-price concept but expose checkout subtotal, tender consumed and conditional future value.109.99 is only Crispi face-value scenario.",
+    "decision_class": "Accounting clarification",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC17",
+    "topic": "Affiliate vs portal route",
+    "source_locator": "I03 pp6,9",
+    "disposition": "Best route may earn Basket nothing. Never assume Basket tag can coexist with an exclusive portal or attributable voucher.",
+    "decision_class": "Design addition",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC18",
+    "topic": "Private coupon handling",
+    "source_locator": "I03 p11",
+    "disposition": "Do not republish private code in revised spec or tests; use synthetic example. Original file remains unchanged.",
+    "decision_class": "Protective redaction",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC19",
+    "topic": "Founding stories as proof",
+    "source_locator": "I03 p21",
+    "disposition": "Source-reported Oct4 examples become traceable test scenarios, not live price, market-demand or Basket performance evidence.",
+    "decision_class": "Evidence classification",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC20",
+    "topic": "Beta counts and middle band",
+    "source_locator": "I03 pp4,23",
+    "disposition": "Start ten matching users; show counts.70–90% check success means iterate/hold reliability gate;3of4 cannot waive security or correctness.",
+    "decision_class": "Design clarification",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC21",
+    "topic": "No affiliate approval blocker",
+    "source_locator": "I03 p17",
+    "disposition": "A missing network approval does not block permitted page-based tracking; it never authorizes prohibited scraping or monetization.",
+    "decision_class": "Clarification",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC22",
+    "topic": "Chrome activeTab",
+    "source_locator": "I03 pp7,18; S23",
+    "disposition": "V1 user-gesture capture only; V2 proactive advisories need separate optional site permission or remain click-to-check.",
+    "decision_class": "External constraint",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC23",
+    "topic": "Build ownership",
+    "source_locator": "I03 pp23–24; I04 §20",
+    "disposition": "Use B01–B16 V1 work slices within W01–W36 target scope. Do not add overlapping effort estimates or await all target work for V1.",
+    "decision_class": "Work restructured",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC24",
+    "topic": "Authority and external actions",
+    "source_locator": "User do it; I03 p23",
+    "disposition": "Publish reconciled working specification only. No domain purchase, emails, monitoring, merchant signup or code deployment implied. Original inputs untouched.",
+    "decision_class": "Authorization boundary",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC25",
+    "topic": "Project knowledge packaging",
+    "source_locator": "Owner workflow preference; I06 correction",
+    "disposition": "Keep the three-document project edition as a compact authority/retrieval design, not because a screenshot proved a 100-file limit. No live file deletion or project mutation is implied.",
+    "decision_class": "Packaging adjustment",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC26",
+    "topic": "Operator API gap",
+    "source_locator": "I03 pp15,17; OP-01–OP-05",
+    "disposition": "Add explicit operator-only health, source-control, review, correction and suppression endpoints; shopper credentials have no operator authority.",
+    "decision_class": "Design completion",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC27",
+    "topic": "Metadata-only wallet edits",
+    "source_locator": "I03 WA-02,WA-03; design review",
+    "disposition": "Separate reminder-schedule revision from data revision; title/code edits cannot reissue already delivered windows for unchanged expiry.",
+    "decision_class": "Design clarification",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC28",
+    "topic": "Basket name vs product model",
+    "source_locator": "Owner 2026-10-05; I03",
+    "disposition": "Basket remains working brand. Product model is Shopping Home: a destination that contains saved intent, stores, value, search and later purchase state; UI must not read as a cart/basket utility.",
+    "decision_class": "Owner-directed design reconciliation",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC29",
+    "topic": "Search fatigue as core problem",
+    "source_locator": "Owner 2026-10-05",
+    "disposition": "Define single-vendor reliance as a rational response to search/decision cost. Optimize the venture for broad internal search and low external decision effort, then test this against alternative explanations.",
+    "decision_class": "Owner-directed design reconciliation",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC30",
+    "topic": "Decision compression",
+    "source_locator": "Owner 2026-10-05; S30–S32",
+    "disposition": "Default result is one recommendation plus only materially different alternatives, with coverage/unknowns and Show all. More result cards are not inherently better.",
+    "decision_class": "Owner-directed design reconciliation",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC31",
+    "topic": "Amenity parity without proxy sale",
+    "source_locator": "Owner 2026-10-05",
+    "disposition": "Permit disclosed rebates/protection to make a higher-amenity merchant economically competitive while the merchant remains seller of record; treat it as a distinct route, not ranking manipulation.",
+    "decision_class": "Owner-directed design reconciliation",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC32",
+    "topic": "Selective proxy and protection boundary",
+    "source_locator": "Owner 2026-10-05; S33–S34",
+    "disposition": "Proxy remains later and selective. Protection terminology and obligations follow actual contract/jurisdiction; do not self-designate insurance or warranty status.",
+    "decision_class": "Owner-directed design reconciliation",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC33",
+    "topic": "Traceability surface",
+    "source_locator": "Owner 2026-10-05",
+    "disposition": "Requirement-to-verifier/project traceability is project-side/operator-side. Shopper UI exposes shopping evidence only: source, freshness, variant, price, terms and recommendation rationale.",
+    "decision_class": "Owner-directed design reconciliation",
+    "approval": "working_design_not_signed_owner_approval"
+  },
+  {
+    "id": "RC34",
+    "topic": "Version namespaces",
+    "source_locator": "I07/I08; owner messages and audited package2026-10-05",
+    "disposition": "Source PRD remains1.2; last actual Drop package1.2.0 advances1.3.0. SPEC1.3.0 is independent. Proposed DROP0.3.0 never adopted as successor.",
+    "decision_class": "Owner-directed design addition or verified audit correction",
+    "approval": "working_controlled_candidate; independent release evidence still required"
+  },
+  {
+    "id": "RC35",
+    "topic": "Apple-first trio",
+    "source_locator": "I07/I08; owner messages and audited package2026-10-05",
+    "disposition": "Owner expands capture to Safari/macOS+iOS and Chromium primary, Firefox secondary. Original Chrome-only PRD minimum preserved as source text.",
+    "decision_class": "Owner-directed design addition or verified audit correction",
+    "approval": "working_controlled_candidate; independent release evidence still required"
+  },
+  {
+    "id": "RC36",
+    "topic": "Consumer platform assumption",
+    "source_locator": "I07/I08; owner messages and audited package2026-10-05",
+    "disposition": "Apple-first target accepted; broad claim that ordinary consumers do not choose Android/Windows is not evidence. Platform mix must be observed in actual cohort.",
+    "decision_class": "Owner-directed design addition or verified audit correction",
+    "approval": "working_controlled_candidate; independent release evidence still required"
+  },
+  {
+    "id": "RC37",
+    "topic": "Nontechnical recipient safety",
+    "source_locator": "I07/I08; owner messages and audited package2026-10-05",
+    "disposition": "All operations require self-contained steps, safe defaults, role assignment, grader state and escalation; ongoing maintenance cannot be silently transferred to an unqualified sibling.",
+    "decision_class": "Owner-directed design addition or verified audit correction",
+    "approval": "working_controlled_candidate; independent release evidence still required"
+  },
+  {
+    "id": "RC38",
+    "topic": "Immutable maze and oracle defects",
+    "source_locator": "I07/I08; owner messages and audited package2026-10-05",
+    "disposition": "Freeze reviewed behavior before implementation. Interface edits/oracle defects use separate governed change path; finite tests and same-author review are not complete proof.",
+    "decision_class": "Owner-directed design addition or verified audit correction",
+    "approval": "working_controlled_candidate; independent release evidence still required"
+  },
+  {
+    "id": "RC39",
+    "topic": "Lifecycle stack",
+    "source_locator": "I07/I08; owner messages and audited package2026-10-05",
+    "disposition": "ReactDOM/Next, WebExtensions/WXT, Expo/RN proposed family; qualified native seams and migration contract replace one-runtime and100%-UI-reuse claims.",
+    "decision_class": "Owner-directed design addition or verified audit correction",
+    "approval": "working_controlled_candidate; independent release evidence still required"
+  },
+  {
+    "id": "RC40",
+    "topic": "Real data versus private defaults",
+    "source_locator": "I07/I08; owner messages and audited package2026-10-05",
+    "disposition": "Real public references retained but historical/unqualified. Founder Wallet/membership/card facts are not every new user defaults; private code absent.",
+    "decision_class": "Owner-directed design addition or verified audit correction",
+    "approval": "working_controlled_candidate; independent release evidence still required"
+  },
+  {
+    "id": "RC41",
+    "topic": "Project bundle exposure",
+    "source_locator": "I07/I08; owner messages and audited package2026-10-05",
+    "disposition": "Separate static artifact instead of hiding project navigation; no public project-source dependency closure.",
+    "decision_class": "Owner-directed design addition or verified audit correction",
+    "approval": "working_controlled_candidate; independent release evidence still required"
+  },
+  {
+    "id": "RC42",
+    "topic": "Source/network implementation",
+    "source_locator": "I07/I08; owner messages and audited package2026-10-05",
+    "disposition": "Pinned DNS, bounded total time and ambiguity guards added; default disabled until actual policy/deployment/rate/budget qualification.",
+    "decision_class": "Owner-directed design addition or verified audit correction",
+    "approval": "working_controlled_candidate; independent release evidence still required"
+  },
+  {
+    "id": "RC43",
+    "topic": "Runtime evidence",
+    "source_locator": "I07/I08; owner messages and audited package2026-10-05",
+    "disposition": "Local Node/Python/Go kernel actual measurements only. Rust/Bun unavailable. Browser localhost/extension policy block retained as NOT_RUN, not bypassed.",
+    "decision_class": "Owner-directed design addition or verified audit correction",
+    "approval": "working_controlled_candidate; independent release evidence still required"
+  },
+  {
+    "id": "RC44",
+    "topic": "Behavior test adjustments during audit",
+    "source_locator": "I07/I08; owner messages and audited package2026-10-05",
+    "disposition": "UI harness now identifies selected record instead of assuming storage order, and clicks required confirmation. Expected user behavior unchanged; pre-fix failed layout record retained.",
+    "decision_class": "Owner-directed design addition or verified audit correction",
+    "approval": "working_controlled_candidate; independent release evidence still required"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "status": "PREPUBLICATION_AUTHOR_REVIEW_NOT_INDEPENDENT_APPROVAL",
+  "current_candidate": "AG-1.0.0",
+  "prior_local_candidate_lock_sha256": "850524da731d794d931d971599c9ba48b6a94dc45fb7ec5728ea0d82a6e06bfa",
+  "change": "Full check must not let a new apps/web, apps/mobile or apps/extension tree inherit the old preview behavior evidence; add verifier guard and corresponding self-test. Root db work likewise needs isolated service acceptance.",
+  "source_requirement": "SH-GRAD-005",
+  "behavior_impact": "No inherited source requirement, acceptance vector, public Drop or BC-1.0.0 lock changed. Added qualification scope guard for future replacements.",
+  "independent_reviewer": null
+}

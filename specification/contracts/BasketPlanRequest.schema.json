@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/BasketPlanRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "price_basis": {
+      "type": "string",
+      "enum": [
+        "cash_due",
+        "economic_conditional"
+      ]
+    },
+    "max_sellers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "region": {
+      "type": "string"
+    },
+    "budget": {
+      "$ref": "#/$defs/Money"
+    },
+    "allow_substitution": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "project_id",
+    "price_basis",
+    "max_sellers",
+    "region",
+    "budget",
+    "allow_substitution"
+  ],
+  "$defs": {
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "amount_minor",
+        "currency"
+      ]
+    }
+  }
+}

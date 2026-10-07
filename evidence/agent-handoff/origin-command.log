@@ -1,0 +1,72 @@
+handoff-self: PASS
+domain: PASS
+parity: PASS
+replay: PASS
+acceptance: PASS
+grader-self: PASS
+package: PASS
+http: PASS
+browser-dom: PASS
+specification: PASS
+type-interfaces: PASS
+browser-origin: BLOCKED
+{
+  "result": "BLOCKED",
+  "tier": "origin",
+  "suites": [
+    [
+      "compile",
+      "PASS"
+    ],
+    [
+      "handoff-self",
+      "PASS"
+    ],
+    [
+      "domain",
+      "PASS"
+    ],
+    [
+      "parity",
+      "PASS"
+    ],
+    [
+      "replay",
+      "PASS"
+    ],
+    [
+      "acceptance",
+      "PASS"
+    ],
+    [
+      "grader-self",
+      "PASS"
+    ],
+    [
+      "package",
+      "PASS"
+    ],
+    [
+      "http",
+      "PASS"
+    ],
+    [
+      "browser-dom",
+      "PASS"
+    ],
+    [
+      "specification",
+      "PASS"
+    ],
+    [
+      "type-interfaces",
+      "PASS"
+    ],
+    [
+      "browser-origin",
+      "BLOCKED"
+    ]
+  ],
+  "out": "/mnt/data/sh_next/.agent-runs/20261006T045428Z-bc4e0add/result.json",
+  "release": "BLOCKED"
+}

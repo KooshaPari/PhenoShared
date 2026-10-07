@@ -1,0 +1,18 @@
+{
+  "kit_id": "SH-KIT-2026.10.05.1",
+  "system_spec": "SH-SPEC-1.3.0",
+  "drop": "DROP-1.3.0",
+  "source_prd": "PRD-1.2",
+  "product_phase": "V1",
+  "behavior_contract": "BC-1.0.0",
+  "behavior_status": "frozen candidate; independent review required before consumer-beta",
+  "production_app": null,
+  "extension_package": "EXT-0.1.0",
+  "app_data_schema": 1,
+  "predecessor": {
+    "system_spec": "SH-SPEC-1.2",
+    "drop_package_json": "1.2.0",
+    "legacy_drop_filename": "Basket_Shopping_Home_V1_2_Drop.zip"
+  },
+  "rule": "Namespaced versions are independent. Same numbers do not imply the same object. Existing DROP 1.2.0 history is preserved; the previously suggested DROP-0.3.0 was a proposal, not a delivered release, and is not adopted."
+}

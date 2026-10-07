@@ -1,0 +1,61 @@
+{
+  "evidence_class": "source_reported_not_live_verified",
+  "source": "I03 pp11,20–21",
+  "observed_source_date": "2026-10-04",
+  "scenarios": [
+    {
+      "id": "SEED-SKIMS",
+      "item": "Stretch Cotton Jersey Long Sleeve T-Shirt",
+      "variant": "Soot / S",
+      "source_price_minor": 5800,
+      "currency": "USD",
+      "source_stock": "in_stock",
+      "cohort": "FS2",
+      "current_state": "not_rechecked"
+    },
+    {
+      "id": "SEED-SCHUTZ",
+      "item": "Scarlett Mid Slingback Sandal",
+      "variant": "Black /8",
+      "source_price_minor": 15800,
+      "currency": "USD",
+      "source_direct_stock": "out_of_stock",
+      "source_nordstrom_stock": "in_stock",
+      "cohort": "FS2 + F7",
+      "v1_test": "Two independently saved retailer entries; no automated comparison",
+      "v2_test": "Exact same-variant availability comparison"
+    },
+    {
+      "id": "WALLET-MACYS",
+      "amount_minor": 4000,
+      "currency": "USD",
+      "expiry_date": "2026-11-01",
+      "expiry_timezone": "unknown",
+      "verification": "manual_source_only"
+    },
+    {
+      "id": "WALLET-BR",
+      "percent_bps": 2500,
+      "expiry_date": "2026-10-31",
+      "private_code": "OMITTED_FROM_DERIVATIVE",
+      "verification": "manual_source_only"
+    },
+    {
+      "id": "CRISPI",
+      "source_item_minor": 24999,
+      "future_portal_minor": 10000,
+      "future_retailer_minor": 4000,
+      "face_value_scenario_minor": 10999,
+      "tax_shipping": "not_supplied",
+      "claim": "Conditional scenario, not cash paid or freshly verified route"
+    },
+    {
+      "id": "CONTACTS",
+      "source_boxes": 4,
+      "units_per_box": 90,
+      "source_reported_total_minor": 38936,
+      "medical_substitution_supported": false,
+      "live_purchase_scope": false
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+handoff-self: PASS
+domain: PASS
+parity: PASS
+replay: PASS
+acceptance: PASS
+grader-self: PASS
+package: PASS
+http: PASS
+browser-dom: PASS
+specification: PASS
+type-interfaces: PASS
+{
+  "result": "PASS_LOCAL_FEEDBACK",
+  "tier": "full",
+  "suites": [
+    [
+      "compile",
+      "PASS"
+    ],
+    [
+      "handoff-self",
+      "PASS"
+    ],
+    [
+      "domain",
+      "PASS"
+    ],
+    [
+      "parity",
+      "PASS"
+    ],
+    [
+      "replay",
+      "PASS"
+    ],
+    [
+      "acceptance",
+      "PASS"
+    ],
+    [
+      "grader-self",
+      "PASS"
+    ],
+    [
+      "package",
+      "PASS"
+    ],
+    [
+      "http",
+      "PASS"
+    ],
+    [
+      "browser-dom",
+      "PASS"
+    ],
+    [
+      "specification",
+      "PASS"
+    ],
+    [
+      "type-interfaces",
+      "PASS"
+    ]
+  ],
+  "out": "/mnt/data/sh_next/.agent-runs/20261006T045404Z-007734fa/result.json",
+  "release": "BLOCKED"
+}

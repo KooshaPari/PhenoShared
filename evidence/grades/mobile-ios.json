@@ -1,0 +1,6 @@
+{
+  "profile": "mobile-ios",
+  "result": "BLOCKED",
+  "error": "No native iOS binary is delivered. Supply a reviewed native artifact manifest before this profile can pass.",
+  "gates": []
+}

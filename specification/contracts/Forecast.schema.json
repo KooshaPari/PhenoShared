@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/Forecast",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "forecast_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "abstained",
+        "withdrawn"
+      ]
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "origin": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "horizon_days": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "model_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "coverage_note": {
+      "type": "string"
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quantiles_minor": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    }
+  },
+  "required": [
+    "forecast_id",
+    "status",
+    "target_id",
+    "origin",
+    "horizon_days",
+    "model_version",
+    "coverage_note",
+    "reason",
+    "quantiles_minor",
+    "currency"
+  ],
+  "$defs": {}
+}

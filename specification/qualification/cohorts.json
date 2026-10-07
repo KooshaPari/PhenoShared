@@ -1,0 +1,103 @@
+{
+  "as_of": "2026-10-04",
+  "source": "I03 pp20–21",
+  "F7": [
+    {
+      "name": "MESHKI",
+      "candidate_domain": "meshki.us",
+      "domain_status": "candidate_to_verify",
+      "membership": "source_reported_manual_flag",
+      "card_type": null,
+      "price_stock_qualification": "not_run",
+      "sale_qualification": "not_run"
+    },
+    {
+      "name": "Alo Yoga",
+      "candidate_domain": "aloyoga.com",
+      "domain_status": "candidate_to_verify",
+      "membership": "source_reported_manual_flag",
+      "card_type": null,
+      "price_stock_qualification": "not_run",
+      "sale_qualification": "not_run"
+    },
+    {
+      "name": "Vuori",
+      "candidate_domain": "vuoriclothing.com",
+      "domain_status": "candidate_to_verify",
+      "membership": "source_reported_manual_flag",
+      "card_type": null,
+      "price_stock_qualification": "not_run",
+      "sale_qualification": "not_run"
+    },
+    {
+      "name": "Sephora",
+      "candidate_domain": "sephora.com",
+      "domain_status": "candidate_to_verify",
+      "membership": "source_reported_manual_flag",
+      "card_type": null,
+      "price_stock_qualification": "not_run",
+      "sale_qualification": "not_run"
+    },
+    {
+      "name": "Banana Republic",
+      "candidate_domain": "bananarepublic.gap.com",
+      "domain_status": "candidate_to_verify",
+      "membership": "source_reported_manual_flag",
+      "card_type": null,
+      "price_stock_qualification": "not_run",
+      "sale_qualification": "not_run"
+    },
+    {
+      "name": "Bloomingdale’s",
+      "candidate_domain": "bloomingdales.com",
+      "domain_status": "candidate_to_verify",
+      "membership": "source_reported_manual_flag",
+      "card_type": "store_card_metadata_only",
+      "price_stock_qualification": "not_run",
+      "sale_qualification": "not_run"
+    },
+    {
+      "name": "Nordstrom",
+      "candidate_domain": "nordstrom.com",
+      "domain_status": "candidate_to_verify",
+      "membership": "source_reported_manual_flag",
+      "card_type": null,
+      "price_stock_qualification": "not_run",
+      "sale_qualification": "not_run"
+    }
+  ],
+  "FS2": [
+    {
+      "name": "SKIMS",
+      "domain": "skims.com",
+      "role": "seed_product_outside_F7",
+      "qualification": "not_run"
+    },
+    {
+      "name": "Schutz",
+      "domain": "schutz-shoes.com",
+      "role": "seed_product_outside_F7",
+      "qualification": "not_run"
+    }
+  ],
+  "wallet_only": [
+    {
+      "name": "Macy’s",
+      "role": "manual_value_issuer_not_price_adapter_claim"
+    }
+  ],
+  "historical_story_only": [
+    "Costco Optical",
+    "Capital One Shopping"
+  ],
+  "Q5": {
+    "status": "selection_pending",
+    "count": 5
+  },
+  "Q10": {
+    "status": "frame_and_sampling_pending",
+    "count": 10,
+    "exclude_development_tested_domains": true
+  },
+  "no_live_checks_performed": true
+}

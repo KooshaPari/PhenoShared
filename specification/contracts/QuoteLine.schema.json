@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/QuoteLine",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "line_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "offer_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "variant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "seller_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "unit_price": {
+      "$ref": "#/$defs/Money"
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "context_hash": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    }
+  },
+  "required": [
+    "line_id",
+    "offer_id",
+    "variant_id",
+    "seller_id",
+    "quantity",
+    "unit_price",
+    "observation_id",
+    "context_hash"
+  ],
+  "$defs": {
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "amount_minor",
+        "currency"
+      ]
+    }
+  }
+}

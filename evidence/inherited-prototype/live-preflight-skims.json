@@ -1,0 +1,15 @@
+{
+  "source": "skims",
+  "target": "https://skims.com/products/cotton-jersey-long-sleeve-t-shirt-soot",
+  "recorded_at": "2026-10-05T03:26:23.387062+00:00",
+  "operation": "robots_only_preflight",
+  "product_acquisition_performed": false,
+  "source_rights": "unreviewed",
+  "exact_variant_qualified": false,
+  "alert_delivery": "not_configured",
+  "maximum_requests": 3,
+  "automatic_retries": 0,
+  "state": "blocked_preflight",
+  "reason": "gaierror",
+  "detail": "[Errno -3] Temporary failure in name resolution"
+}

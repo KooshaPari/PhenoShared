@@ -1,0 +1,98 @@
+{
+  "layer": "Local public artifact boundaries; no external deployment or independent penetration test",
+  "runAt": "2026-10-05T22:21:33.477233+00:00",
+  "sourceHash": "7ff59ef5b8613fe95b529b6497c4d7078e8a62797be361f5548f39bd374adc9b",
+  "passed": 11,
+  "failed": 1,
+  "total": 12,
+  "results": [
+    {
+      "id": "PUB01-no-project-files",
+      "status": "PASS",
+      "detail": "Private project artifacts cannot be served from dist."
+    },
+    {
+      "id": "PUB02-no-verifier-module",
+      "status": "PASS",
+      "detail": "Consumer dependency closure excludes project/verifier code."
+    },
+    {
+      "id": "PUB03-no-local-profile-default",
+      "status": "FAIL",
+      "detail": "Personal Wallet starts empty; real user assertions are entered/reviewed, not copied from the founder."
+    },
+    {
+      "id": "PUB04-no-code-input",
+      "status": "PASS",
+      "detail": "No redeemable-code/API credential form in preview."
+    },
+    {
+      "id": "PUB05-source-api-real-and-gated",
+      "status": "PASS",
+      "detail": "Actual bounded source implementation exists; default closed, not a mock API."
+    },
+    {
+      "id": "PUB06-no-dependencies-or-fonts",
+      "status": "PASS",
+      "detail": "No local font binaries, dependencies, source documents or secrets shipped as public static files."
+    },
+    {
+      "id": "PUB07-real-clock",
+      "status": "PASS",
+      "detail": "Consumer clock is actual; historical observation times are not replaced."
+    },
+    {
+      "id": "PUB08-private-artifact-separate",
+      "status": "PASS",
+      "detail": "Separate private project app, not just hidden public navigation."
+    },
+    {
+      "id": "PUB09-disclosed-private-preview",
+      "status": "PASS",
+      "detail": "Noindex is not access control; dedicated preview host still requires owner deployment review."
+    },
+    {
+      "id": "PUB10-restricted-csp",
+      "status": "PASS",
+      "detail": "Header declaration checked; runtime enforcement awaits actual-origin test."
+    },
+    {
+      "id": "PUB11-legacy-key-isolation",
+      "status": "PASS",
+      "detail": "Legacy bytes preserved separately and review gate present."
+    },
+    {
+      "id": "PUB12-trio-manifests",
+      "status": "PASS",
+      "detail": "Three unsigned targets retained, not signing/runtime evidence."
+    }
+  ],
+  "files": [
+    "api/_lib.cjs",
+    "api/capabilities.js",
+    "api/resolve.js",
+    "api/source.js",
+    "basket.js",
+    "build.json",
+    "icon.svg",
+    "index.html",
+    "manifest.webmanifest",
+    "styles.css",
+    "sw.js",
+    "vercel.json"
+  ],
+  "fileHashes": {
+    "api/_lib.cjs": "a4ac6fb0311322a8c17bceb1632ae7045bef06e73d47e3ff9e46cbf3ae236886",
+    "api/capabilities.js": "bd2e877381f1a46e41314a15deb33cccf6f776a8134c7ae515ce5c5725046339",
+    "api/resolve.js": "6f03e92b055748b7bd716f6c89e9aabd8ea7130dbd37c0d2b1b4ecda280050a6",
+    "api/source.js": "b449c627fa35109ee37b00a9d6ed13551f8b4e11642c25ca9d6ec2f1229f0fa1",
+    "basket.js": "dc1b67b26fe529b8c34a524256e575625714c44e8e56e75dfbad5bdf1ecee010",
+    "build.json": "7da1222c458c47ae72aec17c1a11099a3941cf39c84545bb4d9bbcc19a10e451",
+    "icon.svg": "4f2bfc4379209c92b11124b664dc13a9a1df58f1d4044738335afa000febf974",
+    "index.html": "9966a6e2751790534fb5d0628b2c7e873c3ba667cc65dc5c48c163c4d541d2a9",
+    "manifest.webmanifest": "a54a4a533a08ec06fa6407b987c20e713fc0f8fde25e02e43a0a2ff0f0912a57",
+    "styles.css": "d72e9f2d22f1864fa7ae71bf583db0ef6d9ca8043b510342322e47690720e6aa",
+    "sw.js": "274cd104851d5ab766341c60ab02b880e776be3dc6fd14d971c72ebe32db94b2",
+    "vercel.json": "dc3856a44e20ee04faacbce2c88c76bc7a062ecaa9a2efdb2c6a08da66f71975"
+  }
+}

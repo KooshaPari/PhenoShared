@@ -1,0 +1,6 @@
+{
+  "status": "UNCONFIGURED_EXAMPLE_NOT_AUTHORITY",
+  "oracle_lock_sha256": null,
+  "reviewer_keys": {},
+  "instructions": "Keep the configured root outside the implementation workspace; add independently owned Ed25519 public keys with roles and permitted review scopes. No private keys belong in the kit."
+}

@@ -1,0 +1,46 @@
+{
+  "kit": "SH-KIT-2026.10.05.1",
+  "product_phase": "V1",
+  "source_prd": "PRD-1.2",
+  "spec": "SPEC-1.3.0",
+  "drop": "DROP-1.3.0",
+  "behavior": "BC-1.0.0-frozen-candidate",
+  "production_release": null,
+  "implemented_reference": [
+    "owner-preview home/saved/stores/wallet/updates/settings",
+    "isolated project UI",
+    "bounded gated Node source/resolve/capabilities",
+    "shared unsigned tri-browser capture",
+    "fail-closed grader",
+    "named-case receipt validation",
+    "version/owner/operation control artifacts"
+  ],
+  "not_qualified": [
+    "real-origin browser persistence/CSP/PWA",
+    "Safari/macOS/iOS",
+    "Firefox runtime",
+    "Chrome extension runtime/signing",
+    "hosted Vercel deployment",
+    "source permissions and exact-variant live extraction",
+    "real auth/database/secret vault",
+    "closed-browser scheduler/email",
+    "native iOS binary",
+    "affiliate settlement",
+    "consumer beta",
+    "rebates/protection/claims",
+    "payments/proxy"
+  ],
+  "environment_blocks": [
+    "Chromium localhost navigation blocked by administrator",
+    "extension manager blocked by administrator"
+  ],
+  "safety_defaults": {
+    "live_source_fetch": false,
+    "mail": false,
+    "accounts": false,
+    "real_secrets": false,
+    "purchase": false,
+    "private_project_public": false
+  },
+  "rule": "Reference pass is not an authorization to operate. Current JSON grade reports take precedence over narrative counts for the exact artifact."
+}

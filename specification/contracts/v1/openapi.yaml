@@ -1,0 +1,4091 @@
+openapi: 3.1.0
+info:
+  title: Basket V1 release API — design contract
+  version: 1.1-design
+  description: Source Basket PRD V1.2. Not deployed. API release V1 forbids matching/search/Genie/card
+    connections/checkout. The server derives ownership from authenticated identity.
+    Cookie mutations require CSRF/origin checks; bearer clients require audience validation.
+    Wallet patches validate the fully merged record before commit.
+servers:
+- url: https://basket-api.invalid/api
+security:
+- sessionCookie: []
+- accessToken: []
+paths:
+  /captures/resolve:
+    post:
+      operationId: resolveCapture
+      summary: Resolve capture
+      x-product-release: V1
+      x-source-requirements:
+      - SF-01
+      - SF-02
+      - SF-03
+      - SF-04
+      - SF-06
+      x-design-addition: false
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '202':
+          description: Accepted asynchronous operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Capture'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptureRequest'
+  /captures/{id}:
+    get:
+      operationId: getCapture
+      summary: Get capture
+      x-product-release: V1
+      x-source-requirements:
+      - BK-PERF-001
+      x-design-addition: true
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Capture'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /watches:
+    post:
+      operationId: createWatch
+      summary: Create watch
+      x-product-release: V1
+      x-source-requirements:
+      - SF-05
+      - WL-01
+      x-design-addition: false
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '201':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Watch'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WatchCreate'
+    get:
+      operationId: listWatches
+      summary: List watches
+      x-product-release: V1
+      x-source-requirements:
+      - WL-01
+      - WL-02
+      x-design-addition: false
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchPage'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /watches/{id}:
+    get:
+      operationId: getWatch
+      summary: Get watch
+      x-product-release: V1
+      x-source-requirements:
+      - WL-01
+      - BK-API-001
+      x-design-addition: true
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Watch'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    patch:
+      operationId: updateWatch
+      summary: Update watch
+      x-product-release: V1
+      x-source-requirements:
+      - WL-03
+      - WL-05
+      x-design-addition: false
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Watch'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WatchPatch'
+    delete:
+      operationId: deleteWatch
+      summary: Delete watch
+      x-product-release: V1
+      x-source-requirements:
+      - WL-05
+      x-design-addition: true
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+      responses:
+        '202':
+          description: Accepted asynchronous operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /watches/{id}/history:
+    get:
+      operationId: getWatchHistory
+      summary: Get watch history
+      x-product-release: V1
+      x-source-requirements:
+      - WL-04
+      x-design-addition: true
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObservationPage'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /watches/{id}/outcomes:
+    post:
+      operationId: recordOutcome
+      summary: Record outcome
+      x-product-release: V1
+      x-source-requirements:
+      - BK-VAL-001
+      x-design-addition: false
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '201':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Outcome'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OutcomeRequest'
+  /wallet:
+    get:
+      operationId: listWallet
+      summary: List wallet
+      x-product-release: V1
+      x-source-requirements:
+      - WA-01
+      - WA-05
+      x-design-addition: false
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletPage'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createWalletItem
+      summary: Create wallet item
+      x-product-release: V1
+      x-source-requirements:
+      - WA-01
+      - WA-02
+      - WA-04
+      - WA-05
+      x-design-addition: false
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '201':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Wallet'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WalletCreate'
+  /wallet/{id}:
+    patch:
+      operationId: updateWalletItem
+      summary: Update wallet item
+      x-product-release: V1
+      x-source-requirements:
+      - WA-01
+      - WA-03
+      x-design-addition: false
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Wallet'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WalletPatch'
+    delete:
+      operationId: deleteWalletItem
+      summary: Delete wallet item
+      x-product-release: V1
+      x-source-requirements:
+      - BK-WAL-003
+      x-design-addition: true
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+      responses:
+        '202':
+          description: Accepted asynchronous operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /wallet/{id}/reveal:
+    post:
+      operationId: revealWalletCode
+      summary: Reveal wallet code
+      x-product-release: V1
+      x-source-requirements:
+      - WA-05
+      x-design-addition: true
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevealedSecret'
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+              description: Never shared-cache private value or export capability
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevealRequest'
+  /retailers:
+    get:
+      operationId: listRetailers
+      summary: List retailers
+      x-product-release: V1
+      x-source-requirements:
+      - WL-06
+      x-design-addition: false
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetailerPage'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /retailers/{id}/follow:
+    put:
+      operationId: setRetailerFollow
+      summary: Set retailer follow
+      x-product-release: V1
+      x-source-requirements:
+      - WL-06
+      - RS-02
+      x-design-addition: false
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Retailer'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FollowRequest'
+  /retailers/{id}/offers:
+    get:
+      operationId: getRetailerOffers
+      summary: Get retailer offers
+      x-product-release: V1
+      x-source-requirements:
+      - RS-01
+      - RS-04
+      x-design-addition: true
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetailerOfferPage'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /alerts:
+    get:
+      operationId: listAlerts
+      summary: List alerts
+      x-product-release: V1
+      x-source-requirements:
+      - OP-04
+      x-design-addition: false
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertPage'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /outbound-links:
+    post:
+      operationId: createOutboundRoute
+      summary: Create outbound route
+      x-product-release: V1
+      x-source-requirements:
+      - SF-07
+      x-design-addition: false
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '201':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OutboundRoute'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OutboundRequest'
+  /me/preferences:
+    get:
+      operationId: getPreferences
+      summary: Get preferences
+      x-product-release: V1
+      x-source-requirements:
+      - WL-02
+      x-design-addition: true
+      parameters: []
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preferences'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    patch:
+      operationId: updatePreferences
+      summary: Update preferences
+      x-product-release: V1
+      x-source-requirements:
+      - WL-02
+      - WA-02
+      x-design-addition: true
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preferences'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreferencesPatch'
+  /me/export:
+    post:
+      operationId: requestExport
+      summary: Request export
+      x-product-release: V1
+      x-source-requirements:
+      - BK-API-001
+      x-design-addition: true
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '202':
+          description: Accepted asynchronous operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      operationId: getExportStatus
+      summary: Get export status
+      x-product-release: V1
+      x-source-requirements:
+      - BK-API-001
+      x-design-addition: false
+      parameters: []
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportStatus'
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+              description: Never shared-cache private value or export capability
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /me:
+    delete:
+      operationId: deleteAccount
+      summary: Delete account
+      x-product-release: V1
+      x-source-requirements:
+      - BK-API-001
+      x-design-addition: false
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+      responses:
+        '202':
+          description: Accepted asynchronous operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /operations/{id}:
+    get:
+      operationId: getOperation
+      summary: Get operation
+      x-product-release: V1
+      x-source-requirements:
+      - BK-API-001
+      x-design-addition: true
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '200':
+          description: Authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /admin/source-health:
+    get:
+      operationId: getOperatorSourceHealth
+      summary: getOperatorSourceHealth
+      description: Role and scope are checked independently from object identity.
+        Redacted data only; no private wallet secret or raw creator identifiers. Every
+        mutation writes an audit record before dispatch.
+      x-product-release: V1
+      x-source-requirements:
+      - PE-06
+      - OP-01
+      x-design-addition: true
+      x-required-role: operator
+      security:
+      - operatorToken: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 256
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '200':
+          description: Role-authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperatorSourceHealthPage'
+  /admin/retailers/{id}/controls:
+    post:
+      operationId: setSourceControl
+      summary: setSourceControl
+      description: Role and scope are checked independently from object identity.
+        Redacted data only; no private wallet secret or raw creator identifiers. Every
+        mutation writes an audit record before dispatch.
+      x-product-release: V1
+      x-source-requirements:
+      - OP-01
+      x-design-addition: true
+      x-required-role: operator
+      security:
+      - operatorToken: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '202':
+          description: Durable command accepted; not a completed correction or source
+            qualification.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceControlRequest'
+  /admin/observations/{id}/corrections:
+    post:
+      operationId: correctObservation
+      summary: correctObservation
+      description: Role and scope are checked independently from object identity.
+        Redacted data only; no private wallet secret or raw creator identifiers. Every
+        mutation writes an audit record before dispatch.
+      x-product-release: V1
+      x-source-requirements:
+      - OP-02
+      x-design-addition: true
+      x-required-role: operator
+      security:
+      - operatorToken: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '202':
+          description: Durable command accepted; not a completed correction or source
+            qualification.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ObservationCorrectionRequest'
+  /admin/review-cases:
+    get:
+      operationId: listOperatorReviewCases
+      summary: listOperatorReviewCases
+      description: Role and scope are checked independently from object identity.
+        Redacted data only; no private wallet secret or raw creator identifiers. Every
+        mutation writes an audit record before dispatch.
+      x-product-release: V1
+      x-source-requirements:
+      - OP-03
+      - OP-05
+      x-design-addition: true
+      x-required-role: operator
+      security:
+      - operatorToken: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 256
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '200':
+          description: Role-authorized result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperatorReviewPage'
+  /admin/alerts/suppressions:
+    post:
+      operationId: suppressSourceAlerts
+      summary: suppressSourceAlerts
+      description: Role and scope are checked independently from object identity.
+        Redacted data only; no private wallet secret or raw creator identifiers. Every
+        mutation writes an audit record before dispatch.
+      x-product-release: V1
+      x-source-requirements:
+      - OP-01
+      - OP-04
+      x-design-addition: true
+      x-required-role: operator
+      security:
+      - operatorToken: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 96
+      responses:
+        '400':
+          description: Typed failure 400; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Typed failure 401; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Typed failure 403; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Typed failure 404; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Typed failure 409; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Typed failure 429; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Typed failure 503; no unauthorized effect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '202':
+          description: Durable command accepted; not a completed correction or source
+            qualification.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertSuppressionRequest'
+components:
+  schemas:
+    Money:
+      type: object
+      properties:
+        amount_minor:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+      required:
+      - amount_minor
+      - currency
+      additionalProperties: false
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          enum:
+          - invalid_request
+          - unauthenticated
+          - forbidden
+          - not_found
+          - conflict
+          - release_disabled
+          - source_blocked
+          - budget_exceeded
+          - rate_limited
+          - internal_error
+        message:
+          type: string
+          minLength: 1
+          maxLength: 256
+        request_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        retryable:
+          type: boolean
+        details:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 256
+      required:
+      - code
+      - message
+      - request_id
+      - retryable
+      - details
+      additionalProperties: false
+    VariantSelection:
+      type: object
+      properties:
+        retailer_variant_key:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        color:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        size:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        size_system:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 10000
+      required:
+      - quantity
+      additionalProperties: false
+    CaptureRequest:
+      type: object
+      properties:
+        source_url:
+          type: string
+          format: uri
+          maxLength: 4096
+        source_type:
+          type: string
+          enum:
+          - retailer
+          - shopmy
+          - ltk
+          - unknown_wrapper
+        channel:
+          type: string
+          enum:
+          - paste
+          - extension
+          - os_share
+        selection:
+          $ref: '#/components/schemas/VariantSelection'
+        manual_title:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - source_url
+      - source_type
+      - channel
+      - selection
+      additionalProperties: false
+    Capture:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        version:
+          type: integer
+          minimum: 1
+        status:
+          type: string
+          enum:
+          - received
+          - resolving
+          - needs_confirmation
+          - preview_ready
+          - manual_only
+          - rejected
+          - failed
+        retailer_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        local_product_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        local_variant_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        title:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        canonical_url:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        selection:
+          $ref: '#/components/schemas/VariantSelection'
+        tracking_verified:
+          type: boolean
+        reason:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - version
+      - status
+      - retailer_id
+      - local_product_id
+      - local_variant_id
+      - title
+      - canonical_url
+      - selection
+      - tracking_verified
+      - reason
+      - created_at
+      additionalProperties: false
+    WatchRule:
+      type: object
+      properties:
+        events:
+          type: array
+          items:
+            type: string
+            enum:
+            - any_drop
+            - target
+            - restock
+          minItems: 1
+          maxItems: 3
+          uniqueItems: true
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+        target_minor:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          maximum: 9007199254740991
+        delivery:
+          type: string
+          enum:
+          - immediate
+          - digest
+        restock_enabled:
+          type: boolean
+      required:
+      - events
+      - currency
+      - target_minor
+      - delivery
+      - restock_enabled
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            events:
+              contains:
+                const: target
+        then:
+          properties:
+            target_minor:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+    WatchCreate:
+      type: object
+      properties:
+        capture_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        local_variant_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        manual_title:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        rule:
+          $ref: '#/components/schemas/WatchRule'
+        notes:
+          type: string
+          maxLength: 5000
+      required:
+      - capture_id
+      - local_variant_id
+      - manual_title
+      - rule
+      additionalProperties: false
+    WatchPatch:
+      type: object
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1
+        rule:
+          $ref: '#/components/schemas/WatchRule'
+        notes:
+          type: string
+          maxLength: 5000
+        lifecycle:
+          type: string
+          enum:
+          - active
+          - paused
+          - archived
+          - bought
+          - not_interested
+        confirmed_variant:
+          $ref: '#/components/schemas/VariantSelection'
+      required:
+      - expected_version
+      additionalProperties: false
+      minProperties: 2
+    Watch:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        version:
+          type: integer
+          minimum: 1
+        capture_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        retailer_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        local_variant_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        title:
+          type: string
+          minLength: 1
+          maxLength: 256
+        selection:
+          $ref: '#/components/schemas/VariantSelection'
+        rule:
+          $ref: '#/components/schemas/WatchRule'
+        lifecycle:
+          type: string
+          enum:
+          - active
+          - paused
+          - archived
+          - bought
+          - not_interested
+        tracking:
+          type: string
+          enum:
+          - confirmed
+          - needs_confirmation
+          - manual_only
+          - removed
+        freshness:
+          type: string
+          enum:
+          - fresh
+          - recent
+          - stale
+          - unknown
+        last_price:
+          anyOf:
+          - $ref: '#/components/schemas/Money'
+          - type: 'null'
+        last_observed_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        next_check_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        notes:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - id
+      - version
+      - capture_id
+      - retailer_id
+      - local_variant_id
+      - title
+      - selection
+      - rule
+      - lifecycle
+      - tracking
+      - freshness
+      - last_price
+      - last_observed_at
+      - next_check_at
+      - notes
+      additionalProperties: false
+    Observation:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        local_variant_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        check_window_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        observed_at:
+          type: string
+          format: date-time
+        received_at:
+          type: string
+          format: date-time
+        price:
+          $ref: '#/components/schemas/Money'
+        stock:
+          type: string
+          enum:
+          - in_stock
+          - out_of_stock
+          - preorder
+          - backorder
+          - unknown
+        method:
+          type: string
+          enum:
+          - feed
+          - structured_page
+          - adapter
+          - browser
+          - manual
+        confidence:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+        decision:
+          type: string
+          enum:
+          - accepted
+          - quarantined
+          - rejected
+        variant_confirmed:
+          type: boolean
+        context_fingerprint:
+          type: string
+          minLength: 1
+          maxLength: 96
+        evidence_ref:
+          type: string
+          minLength: 1
+          maxLength: 96
+        supersedes:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - id
+      - local_variant_id
+      - check_window_id
+      - observed_at
+      - received_at
+      - price
+      - stock
+      - method
+      - confidence
+      - decision
+      - variant_confirmed
+      - context_fingerprint
+      - evidence_ref
+      - supersedes
+      additionalProperties: false
+    WalletExpiry:
+      type: object
+      properties:
+        precision:
+          type: string
+          enum:
+          - instant
+          - date
+          - unknown
+        instant:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        date:
+          type:
+          - string
+          - 'null'
+          format: date
+        timezone:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        timezone_assumed:
+          type: boolean
+      required:
+      - precision
+      - instant
+      - date
+      - timezone
+      - timezone_assumed
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            precision:
+              const: instant
+        then:
+          properties:
+            instant:
+              type: string
+              format: date-time
+            date:
+              type: 'null'
+      - if:
+          properties:
+            precision:
+              const: date
+        then:
+          properties:
+            date:
+              type: string
+              format: date
+            timezone:
+              type: string
+              minLength: 1
+              maxLength: 256
+            instant:
+              type: 'null'
+      - if:
+          properties:
+            precision:
+              const: unknown
+        then:
+          properties:
+            date:
+              type: 'null'
+            instant:
+              type: 'null'
+    WalletTerms:
+      type: object
+      properties:
+        original_text:
+          type: string
+          maxLength: 12000
+        minimum_spend:
+          anyOf:
+          - $ref: '#/components/schemas/Money'
+          - type: 'null'
+        exclusions:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 256
+          minItems: 0
+          maxItems: 50
+        stackability:
+          type: string
+          enum:
+          - unknown
+          - allowed
+          - disallowed
+          - conditional
+        channel:
+          type: string
+          enum:
+          - unknown
+          - online
+          - store
+          - both
+        redemption_notes:
+          type: string
+          maxLength: 5000
+      required:
+      - original_text
+      - minimum_spend
+      - exclusions
+      - stackability
+      - channel
+      - redemption_notes
+      additionalProperties: false
+    WalletCreate:
+      type: object
+      properties:
+        retailer_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        kind:
+          type: string
+          enum:
+          - promotional_credit
+          - gift_card
+          - percentage_coupon
+          - dollar_coupon
+          - portal_credit
+          - loyalty_reward
+        primary_value:
+          type: string
+          enum:
+          - amount
+          - percent
+          - code
+        amount:
+          anyOf:
+          - $ref: '#/components/schemas/Money'
+          - type: 'null'
+        percent_bps:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+          maximum: 10000
+        code:
+          type:
+          - string
+          - 'null'
+          minLength: 1
+          maxLength: 512
+          writeOnly: true
+        expiry:
+          $ref: '#/components/schemas/WalletExpiry'
+        terms:
+          $ref: '#/components/schemas/WalletTerms'
+        status:
+          type: string
+          enum:
+          - active
+          - used
+          - expired
+          - archived
+        source:
+          const: user_entered
+        value_origin:
+          type: string
+          enum:
+          - purchased_value
+          - existing_promotional_value
+          - future_earned_value
+          - unknown
+        reminder_days:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+            maximum: 365
+          minItems: 0
+          maxItems: 10
+          uniqueItems: true
+        muted:
+          type: boolean
+      required:
+      - retailer_id
+      - kind
+      - primary_value
+      - amount
+      - percent_bps
+      - code
+      - expiry
+      - terms
+      - status
+      - source
+      - value_origin
+      - reminder_days
+      - muted
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            primary_value:
+              const: amount
+        then:
+          properties:
+            amount:
+              $ref: '#/components/schemas/Money'
+      - if:
+          properties:
+            primary_value:
+              const: percent
+        then:
+          properties:
+            percent_bps:
+              type: integer
+              minimum: 1
+              maximum: 10000
+      - if:
+          properties:
+            primary_value:
+              const: code
+        then:
+          properties:
+            code:
+              type: string
+              minLength: 1
+              maxLength: 512
+    WalletPatch:
+      type: object
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1
+        retailer_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        kind:
+          type: string
+          enum:
+          - promotional_credit
+          - gift_card
+          - percentage_coupon
+          - dollar_coupon
+          - portal_credit
+          - loyalty_reward
+        primary_value:
+          type: string
+          enum:
+          - amount
+          - percent
+          - code
+        amount:
+          anyOf:
+          - $ref: '#/components/schemas/Money'
+          - type: 'null'
+        percent_bps:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+          maximum: 10000
+        code:
+          type:
+          - string
+          - 'null'
+          minLength: 1
+          maxLength: 512
+          writeOnly: true
+        expiry:
+          $ref: '#/components/schemas/WalletExpiry'
+        terms:
+          $ref: '#/components/schemas/WalletTerms'
+        status:
+          type: string
+          enum:
+          - active
+          - used
+          - expired
+          - archived
+        value_origin:
+          type: string
+          enum:
+          - purchased_value
+          - existing_promotional_value
+          - future_earned_value
+          - unknown
+        reminder_days:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+            maximum: 365
+          minItems: 0
+          maxItems: 10
+          uniqueItems: true
+        muted:
+          type: boolean
+      required:
+      - expected_version
+      additionalProperties: false
+      minProperties: 2
+    Wallet:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        version:
+          type: integer
+          minimum: 1
+        retailer_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        kind:
+          type: string
+          enum:
+          - promotional_credit
+          - gift_card
+          - percentage_coupon
+          - dollar_coupon
+          - portal_credit
+          - loyalty_reward
+        primary_value:
+          type: string
+          enum:
+          - amount
+          - percent
+          - code
+        amount:
+          anyOf:
+          - $ref: '#/components/schemas/Money'
+          - type: 'null'
+        percent_bps:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+          maximum: 10000
+        expiry:
+          $ref: '#/components/schemas/WalletExpiry'
+        terms:
+          $ref: '#/components/schemas/WalletTerms'
+        status:
+          type: string
+          enum:
+          - active
+          - used
+          - expired
+          - archived
+        source:
+          const: user_entered
+        value_origin:
+          type: string
+          enum:
+          - purchased_value
+          - existing_promotional_value
+          - future_earned_value
+          - unknown
+        reminder_days:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+            maximum: 365
+          minItems: 0
+          maxItems: 10
+          uniqueItems: true
+        muted:
+          type: boolean
+        has_code:
+          type: boolean
+        masked_code:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        balance_verified:
+          const: false
+        reminder_schedule_revision:
+          type: integer
+          minimum: 1
+          description: Changes only when scheduling semantics change; metadata edits
+            retain delivered windows.
+      required:
+      - id
+      - version
+      - retailer_id
+      - kind
+      - primary_value
+      - amount
+      - percent_bps
+      - expiry
+      - terms
+      - status
+      - source
+      - value_origin
+      - reminder_days
+      - muted
+      - has_code
+      - masked_code
+      - balance_verified
+      - reminder_schedule_revision
+      additionalProperties: false
+    RevealRequest:
+      type: object
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1
+        action:
+          type: string
+          enum:
+          - reveal
+          - copy
+      required:
+      - expected_version
+      - action
+      additionalProperties: false
+    RevealedSecret:
+      type: object
+      properties:
+        wallet_item_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        code:
+          type: string
+          minLength: 1
+          maxLength: 512
+        expires_at:
+          type: string
+          format: date-time
+        audit_event_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+      required:
+      - wallet_item_id
+      - code
+      - expires_at
+      - audit_event_id
+      additionalProperties: false
+    OutcomeRequest:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum:
+          - bought
+          - skipped
+          - useful
+          - not_useful
+        alert_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        confirmed_price:
+          anyOf:
+          - $ref: '#/components/schemas/Money'
+          - type: 'null'
+        note:
+          type: string
+          maxLength: 2000
+      required:
+      - kind
+      - alert_id
+      - confirmed_price
+      additionalProperties: false
+    Outcome:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        watch_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        kind:
+          type: string
+          enum:
+          - bought
+          - skipped
+          - useful
+          - not_useful
+        savings_state:
+          type: string
+          enum:
+          - potential
+          - user_confirmed
+          - dismissed
+          - not_applicable
+        confirmed_price:
+          anyOf:
+          - $ref: '#/components/schemas/Money'
+          - type: 'null'
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - watch_id
+      - kind
+      - savings_state
+      - confirmed_price
+      - created_at
+      additionalProperties: false
+    Retailer:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        name:
+          type: string
+          minLength: 1
+          maxLength: 256
+        cohorts:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 256
+          minItems: 0
+          maxItems: 10
+        price_stock_status:
+          type: string
+          enum:
+          - unassessed
+          - supported
+          - degraded
+          - manual_only
+          - blocked
+        sale_status:
+          type: string
+          enum:
+          - unassessed
+          - supported
+          - degraded
+          - blocked
+        following:
+          type: boolean
+        membership_declared:
+          type: boolean
+        card_type_declared:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - id
+      - name
+      - cohorts
+      - price_stock_status
+      - sale_status
+      - following
+      - membership_declared
+      - card_type_declared
+      additionalProperties: false
+    FollowRequest:
+      type: object
+      properties:
+        following:
+          type: boolean
+        sale_delivery:
+          type: string
+          enum:
+          - digest
+          - immediate
+          - muted
+        expected_version:
+          type: integer
+          minimum: 0
+      required:
+      - following
+      - sale_delivery
+      - expected_version
+      additionalProperties: false
+    RetailerOffer:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        retailer_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        title:
+          type: string
+          minLength: 1
+          maxLength: 256
+        terms:
+          type: string
+          minLength: 1
+          maxLength: 256
+        start_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        end_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        last_verified_at:
+          type: string
+          format: date-time
+        state:
+          type: string
+          enum:
+          - upcoming
+          - active
+          - expired
+          - uncertain
+        source_ref:
+          type: string
+          minLength: 1
+          maxLength: 96
+        attribution_effect:
+          type: string
+          enum:
+          - none_known
+          - link_based
+          - voucher_attributable
+          - unknown
+        destination_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+      required:
+      - id
+      - retailer_id
+      - title
+      - terms
+      - start_at
+      - end_at
+      - last_verified_at
+      - state
+      - source_ref
+      - attribution_effect
+      - destination_id
+      additionalProperties: false
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        type:
+          type: string
+          enum:
+          - price
+          - target
+          - restock
+          - retailer_sale
+          - wallet_expiry
+        watch_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        retailer_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        wallet_item_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        reasons:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 256
+          minItems: 1
+          maxItems: 10
+        evidence_ids:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 96
+          minItems: 0
+          maxItems: 10
+        created_at:
+          type: string
+          format: date-time
+        delivery_state:
+          type: string
+          enum:
+          - pending
+          - accepted
+          - delivered
+          - failed
+          - unknown
+          - superseded
+        disclosure_required:
+          type: boolean
+      required:
+      - id
+      - type
+      - watch_id
+      - retailer_id
+      - wallet_item_id
+      - reasons
+      - evidence_ids
+      - created_at
+      - delivery_state
+      - disclosure_required
+      additionalProperties: false
+    OutboundRequest:
+      type: object
+      properties:
+        watch_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        offer_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        alert_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        expected_version:
+          type: integer
+          minimum: 1
+        disclosure_version:
+          type: string
+          minLength: 1
+          maxLength: 96
+        user_gesture_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        chosen_route:
+          type: string
+          enum:
+          - retailer
+          - source_creator
+          - basket_affiliate
+        current_benefit_ref:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - watch_id
+      - offer_id
+      - alert_id
+      - expected_version
+      - disclosure_version
+      - user_gesture_id
+      - chosen_route
+      - current_benefit_ref
+      additionalProperties: false
+    OutboundRoute:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        url:
+          type: string
+          format: uri
+          maxLength: 4096
+        affiliate_applied:
+          type: boolean
+        disclosure:
+          type: string
+          minLength: 1
+          maxLength: 256
+        expires_at:
+          type: string
+          format: date-time
+        requires_user_navigation:
+          const: true
+      required:
+      - id
+      - url
+      - affiliate_applied
+      - disclosure
+      - expires_at
+      - requires_user_navigation
+      additionalProperties: false
+    Preferences:
+      type: object
+      properties:
+        version:
+          type: integer
+          minimum: 1
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 256
+        locale:
+          type: string
+          minLength: 1
+          maxLength: 256
+        wishlist_sort:
+          type: string
+          enum:
+          - recent
+          - verified_drop
+          - target_distance
+          - retailer
+          - stale
+        email_enabled:
+          type: boolean
+        digest_local_hour:
+          type: integer
+          minimum: 0
+          maximum: 23
+        quiet_hours_start:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          maximum: 23
+        quiet_hours_end:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          maximum: 23
+      required:
+      - version
+      - timezone
+      - locale
+      - wishlist_sort
+      - email_enabled
+      - digest_local_hour
+      - quiet_hours_start
+      - quiet_hours_end
+      additionalProperties: false
+    PreferencesPatch:
+      type: object
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 256
+        locale:
+          type: string
+          minLength: 1
+          maxLength: 256
+        wishlist_sort:
+          type: string
+          enum:
+          - recent
+          - verified_drop
+          - target_distance
+          - retailer
+          - stale
+        email_enabled:
+          type: boolean
+        digest_local_hour:
+          type: integer
+          minimum: 0
+          maximum: 23
+        quiet_hours_start:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          maximum: 23
+        quiet_hours_end:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          maximum: 23
+      required:
+      - expected_version
+      additionalProperties: false
+      minProperties: 2
+    Operation:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        status:
+          type: string
+          enum:
+          - accepted
+          - running
+          - succeeded
+          - partial
+          - blocked
+          - failed
+          - canceled
+          - outcome_unknown
+        reason:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - status
+      - reason
+      - created_at
+      additionalProperties: false
+    DeleteRequest:
+      type: object
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1
+      required:
+      - expected_version
+      additionalProperties: false
+    ExportStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - not_requested
+          - pending
+          - ready
+          - expired
+          - failed
+        operation_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        download_url:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        expires_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+      required:
+      - status
+      - operation_id
+      - download_url
+      - expires_at
+      additionalProperties: false
+    WatchPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Watch'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    WalletPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Wallet'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    AlertPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alert'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    RetailerPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Retailer'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    RetailerOfferPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RetailerOffer'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    ObservationPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Observation'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    OperatorSourceHealth:
+      type: object
+      properties:
+        retailer_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        capability:
+          type: string
+          enum:
+          - price
+          - stock
+          - sales
+          - alerts
+        status:
+          type: string
+          enum:
+          - unassessed
+          - supported
+          - degraded
+          - paused
+          - blocked
+        due_windows:
+          type: integer
+          minimum: 0
+        attempted_windows:
+          type: integer
+          minimum: 0
+        accepted_windows:
+          type: integer
+          minimum: 0
+        blocked_windows:
+          type: integer
+          minimum: 0
+        quarantined_windows:
+          type: integer
+          minimum: 0
+        stale_contexts:
+          type: integer
+          minimum: 0
+        last_accepted_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        as_of:
+          type: string
+          format: date-time
+        revision:
+          type: integer
+          minimum: 1
+      required:
+      - retailer_id
+      - capability
+      - status
+      - due_windows
+      - attempted_windows
+      - accepted_windows
+      - blocked_windows
+      - quarantined_windows
+      - stale_contexts
+      - last_accepted_at
+      - as_of
+      - revision
+      additionalProperties: false
+    OperatorSourceHealthPage:
+      type: object
+      properties:
+        items:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/OperatorSourceHealth'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    SourceControlRequest:
+      type: object
+      properties:
+        action:
+          type: string
+          enum:
+          - pause
+          - resume
+        capabilities:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+            enum:
+            - price
+            - stock
+            - sales
+            - alerts
+        expected_version:
+          type: integer
+          minimum: 1
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+        qualification_ref:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - action
+      - capabilities
+      - expected_version
+      - reason
+      - qualification_ref
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            action:
+              const: resume
+        then:
+          properties:
+            qualification_ref:
+              type: string
+              minLength: 1
+              maxLength: 96
+    ObservationCorrectionRequest:
+      type: object
+      properties:
+        action:
+          type: string
+          enum:
+          - invalidate
+          - replace
+        expected_context_version:
+          type: integer
+          minimum: 1
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+        evidence_ref:
+          type: string
+          minLength: 1
+          maxLength: 96
+        replacement:
+          oneOf:
+          - type: 'null'
+          - type: object
+            properties:
+              price:
+                $ref: '#/components/schemas/Money'
+              stock:
+                type: string
+                enum:
+                - in_stock
+                - out_of_stock
+                - preorder
+                - backorder
+                - unknown
+              observed_at:
+                type: string
+                format: date-time
+              local_variant_id:
+                type: string
+                minLength: 1
+                maxLength: 96
+            required:
+            - price
+            - stock
+            - observed_at
+            - local_variant_id
+            additionalProperties: false
+      required:
+      - action
+      - expected_context_version
+      - reason
+      - evidence_ref
+      - replacement
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            action:
+              const: replace
+        then:
+          properties:
+            replacement:
+              type: object
+        else:
+          properties:
+            replacement:
+              type: 'null'
+    OperatorReviewCase:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        retailer_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        kind:
+          type: string
+          enum:
+          - extraction
+          - variant
+          - promotion
+          - delivery
+          - privacy
+          - source_access
+        status:
+          type: string
+          enum:
+          - open
+          - investigating
+          - blocked
+          - resolved
+        summary_redacted:
+          type: string
+          maxLength: 1000
+        opened_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - retailer_id
+      - kind
+      - status
+      - summary_redacted
+      - opened_at
+      - updated_at
+      additionalProperties: false
+    OperatorReviewPage:
+      type: object
+      properties:
+        items:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/OperatorReviewCase'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    AlertSuppressionRequest:
+      type: object
+      properties:
+        retailer_id:
+          type: string
+          minLength: 1
+          maxLength: 96
+        event_types:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+            enum:
+            - price_drop
+            - target
+            - restock
+            - retailer_sale
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+        expected_policy_version:
+          type: integer
+          minimum: 1
+        until:
+          type: string
+          format: date-time
+      required:
+      - retailer_id
+      - event_types
+      - reason
+      - expected_policy_version
+      - until
+      additionalProperties: false
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: basket_session
+    accessToken:
+      type: http
+      scheme: bearer
+    operatorToken:
+      type: http
+      scheme: bearer
+      description: Operator session issued after separate role authorization; enforce
+        role and scope server-side. A shopper accessToken is insufficient.

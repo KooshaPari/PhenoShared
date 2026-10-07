@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "source": "Original source PRD p11; exact private-code values withheld",
+  "private_source_values_found_in_payload": 0,
+  "font_binaries_in_payload": 0,
+  "credential_env_or_key_files": 0,
+  "scope": "Exact known private-value and file-class scan, not proof that every conceivable private fact is absent."
+}

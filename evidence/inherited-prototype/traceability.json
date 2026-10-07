@@ -1,0 +1,851 @@
+{
+  "sourceHash": "21d4533c19157ed48dda089295569a931bcae9569d4b28f252a54f97854bdcb5",
+  "intent": {
+    "id": "INT-TRACE-01",
+    "source": "Owner-supplied traceability screenshot in this conversation",
+    "statement": "Human intent → formal specifications / requirements ↔ external research → tests / verifiers → logic / code.",
+    "interpretation": "Keep original intent, interpretation, requirements, executable checks, implementation and build evidence separately inspectable. Passing an offline check does not prove a live user journey.",
+    "correction": "Rev1.1 source I06 incorrectly described a project-file-limit screenshot. That attribution is withdrawn. The three-document distribution format remains optional, not an owner-supplied file-limit requirement."
+  },
+  "claims": "Requirement mappings and partial prototype implementations only; no live qualification.",
+  "requirements": [
+    {
+      "id": "SF-01",
+      "requirement": "Universal save through Chrome, supported OS share or paste; focus-retailer final preview p95 at most5s; copy/paste remains available.",
+      "release": "V1",
+      "source": "Basket V1.2 p.9, SF-01",
+      "page": 9,
+      "interpretation": "Paste capture commits local intent first. No unknown source is promoted to a verified price.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "command"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "captureDialog"
+        }
+      ],
+      "boundary": "Paste path only. No browser extension, OS share registration, network preview or five-second retailer SLO qualified.",
+      "verificationIds": [
+        "T-CAPTURE-01"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "SF-02",
+      "requirement": "Resolve ShopMy/LTK to the retailer product; retain original source separately from canonical watch URL.",
+      "release": "V1",
+      "source": "Basket V1.2 p.9, SF-02",
+      "page": 9,
+      "interpretation": "Detect a creator hostname and preserve the source URL; hold for a direct retailer URL.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "normalizeURL"
+        }
+      ],
+      "boundary": "Network redirect resolution is not implemented in the browser demonstrator.",
+      "verificationIds": [
+        "T-URL-03"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "SF-03",
+      "requirement": "Resolve HTTP, wrapper, meta and JavaScript redirects in a controlled resolver with hop/time caps and explicit failure.",
+      "release": "V1",
+      "source": "Basket V1.2 p.9, SF-03",
+      "page": 9,
+      "interpretation": "Reject non-web/local/address inputs. The static app performs no acquisition requests.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "normalizeURL"
+        }
+      ],
+      "boundary": "Client guard only, not a deployed SSRF-resistant resolver. See separate worker spike.",
+      "verificationIds": [
+        "T-URL-02"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "SF-04",
+      "requirement": "Strip non-identity tracking parameters, preserve variant parameters and prevent silent same-retailer duplicate saves.",
+      "release": "V1",
+      "source": "Basket V1.2 p.9, SF-04",
+      "page": 9,
+      "interpretation": "Deduplicate exact retailer URL + variant. Remove known campaign fields; preserve unknown selection parameters.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "normalizeURL"
+        },
+        {
+          "path": "src/state.ts",
+          "symbol": "command"
+        }
+      ],
+      "boundary": "Retailer-specific variant-parameter qualification remains live work.",
+      "verificationIds": [
+        "T-URL-01",
+        "T-ID-01",
+        "T-CAPTURE-02"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "SF-05",
+      "requirement": "Confirm consequential color/size; ambiguous variants remain Needs confirmation and cannot issue stock alerts.",
+      "release": "V1",
+      "source": "Basket V1.2 p.9, SF-05",
+      "page": 9,
+      "interpretation": "Unconfirmed or changed variants cannot alert; existing history is not reassigned.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "evaluate"
+        },
+        {
+          "path": "src/state.ts",
+          "symbol": "command"
+        }
+      ],
+      "boundary": "Confirmation in fixtures is synthetic evidence, not merchant truth.",
+      "verificationIds": [
+        "T-DROP-05",
+        "T-STOCK-01",
+        "T-STOCK-02",
+        "T-WATCH-01"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "SF-06",
+      "requirement": "Save unsupported pages manually with title/target; label Tracking not yet verified and queue adapter review.",
+      "release": "V1",
+      "source": "Basket V1.2 p.9, SF-06",
+      "page": 9,
+      "interpretation": "Unknown links survive as manual-only with no invented extracted price.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "command"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "captureDialog"
+        }
+      ],
+      "boundary": "Local browser persistence only; no backend intake queue.",
+      "verificationIds": [
+        "T-CAPTURE-01",
+        "T-DROP-07",
+        "T-XSS-01"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "SF-07",
+      "requirement": "Do not replace creator attribution during save/check; Basket attribution requires a disclosed user-initiated deal action with current benefit.",
+      "release": "V1",
+      "source": "Basket V1.2 p.9, SF-07",
+      "page": 9,
+      "interpretation": "Saving preserves original provenance. Handoff is explicit and no Basket attribution is added.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/app.ts",
+          "symbol": "shopDialog"
+        }
+      ],
+      "boundary": "Affiliate program integration intentionally disabled.",
+      "verificationIds": [],
+      "demoImplemented": true
+    },
+    {
+      "id": "WL-01",
+      "requirement": "One personal Wishlist shows exact variant, retailer, latest verified price/change, stock, freshness and alert rule without opening details.",
+      "release": "V1",
+      "source": "Basket V1.2 p.10, WL-01",
+      "page": 10,
+      "interpretation": "Exact variant, item-price basis, history quality and current status are presented together.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/app.ts",
+          "symbol": "watchCard"
+        }
+      ],
+      "boundary": "All displayed automatic checks are fixtures.",
+      "verificationIds": [],
+      "demoImplemented": true
+    },
+    {
+      "id": "WL-02",
+      "requirement": "Persist sort by recent save, largest verified drop, target distance, retailer or stale status.",
+      "release": "V1",
+      "source": "Basket V1.2 p.10, WL-02",
+      "page": 10,
+      "interpretation": "Local sorting, filters and density preferences survive refresh.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/app.ts",
+          "symbol": "wishlist"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "persist"
+        }
+      ],
+      "boundary": "No account or cross-device synchronization.",
+      "verificationIds": [],
+      "demoImplemented": true
+    },
+    {
+      "id": "WL-03",
+      "requirement": "Edit target, sensitivity, variant, notification mode, notes and status before next evaluation.",
+      "release": "V1",
+      "source": "Basket V1.2 p.10, WL-03",
+      "page": 10,
+      "interpretation": "Target/variant edits version the rule; historical alerts are not reissued.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "command"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "editWatchDialog"
+        }
+      ],
+      "boundary": "No live scheduler; the operations panel drives source scenarios.",
+      "verificationIds": [
+        "T-WATCH-01"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "WL-04",
+      "requirement": "Show a non-predictive timeline with observation price, stock, time, method and confidence on every point.",
+      "release": "V1",
+      "source": "Basket V1.2 p.10, WL-04",
+      "page": 10,
+      "interpretation": "A selectable timeline preserves accepted, quarantined and corrected receipts.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "latest"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "detailDialog"
+        }
+      ],
+      "boundary": "This is not a live price-history service or forecast.",
+      "verificationIds": [
+        "T-OBS-05",
+        "T-OBS-06"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "WL-05",
+      "requirement": "Support pause, archive, delete, bought and not-interested; deletion schedules personal-data removal.",
+      "release": "V1",
+      "source": "Basket V1.2 p.10, WL-05",
+      "page": 10,
+      "interpretation": "Lifecycle actions, export and local deletion execute in this browser.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "command"
+        },
+        {
+          "path": "src/state.ts",
+          "symbol": "importEnvelope"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "settings"
+        }
+      ],
+      "boundary": "No remote account, backup, provider or retained business record to delete.",
+      "verificationIds": [
+        "T-OUTCOME-03",
+        "T-DROP-06",
+        "T-WATCH-02",
+        "T-OUTCOME-01",
+        "T-OUTCOME-02",
+        "T-STORE-01",
+        "T-STORE-02"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "WL-06",
+      "requirement": "Follow retailers independently of saved products, with sale and digest preferences.",
+      "release": "V1",
+      "source": "Basket V1.2 p.10, WL-06",
+      "page": 10,
+      "interpretation": "Retailer follows and optional declared memberships are independent of watches.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "command"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "brands"
+        }
+      ],
+      "boundary": "No merchant-account connection or loyalty verification.",
+      "verificationIds": [
+        "T-SALE-03"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "WA-01",
+      "requirement": "Manually add/edit retailer, value type, amount/percent/code, expiry and terms; support credit, coupons, gift cards, portal credit and loyalty reward.",
+      "release": "V1",
+      "source": "Basket V1.2 p.11, WA-01",
+      "page": 11,
+      "interpretation": "Manual amount/percentage records retain original terms; new code input is disabled.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "updateWallet"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "walletDialog"
+        }
+      ],
+      "boundary": "Synthetic sample codes only. Never enter redeemable secrets into a prototype.",
+      "verificationIds": [
+        "T-WALLET-14",
+        "T-MONEY-01",
+        "T-MONEY-02",
+        "T-WALLET-01",
+        "T-WALLET-07",
+        "T-WALLET-09",
+        "T-WALLET-11"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "WA-02",
+      "requirement": "Schedule timezone-aware expiry reminders14,7,3,1days before expiry; user can change or mute.",
+      "release": "V1",
+      "source": "Basket V1.2 p.11, WA-02",
+      "page": 11,
+      "interpretation": "Calendar-day windows use named timezones. Schedule revision is separate from metadata revision.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "reminderSchedule"
+        },
+        {
+          "path": "src/state.ts",
+          "symbol": "runReminders"
+        }
+      ],
+      "boundary": "In-app/email-preview sink only; no real email and no closed-browser scheduler.",
+      "verificationIds": [
+        "T-WALLET-13",
+        "T-WALLET-01",
+        "T-WALLET-02",
+        "T-WALLET-03",
+        "T-WALLET-05",
+        "T-WALLET-06",
+        "T-WALLET-10",
+        "T-WALLET-11",
+        "T-WALLET-12",
+        "T-DELIVERY-01"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "WA-03",
+      "requirement": "Track active, used, expired and archived wallet status; used/expired stop reminders while permitted history remains.",
+      "release": "V1",
+      "source": "Basket V1.2 p.11, WA-03",
+      "page": 11,
+      "interpretation": "Partial use records a balance adjustment; used/expired/muted items cannot generate new reminder previews.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "command"
+        },
+        {
+          "path": "src/domain.ts",
+          "symbol": "reminderSchedule"
+        }
+      ],
+      "boundary": "Balance remains a user assertion.",
+      "verificationIds": [
+        "T-WALLET-14",
+        "T-WALLET-04",
+        "T-WALLET-08"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "WA-04",
+      "requirement": "Preserve minimum spend, exclusions, stackability, channel and redemption notes; unknown terms do not imply applicability.",
+      "release": "V1",
+      "source": "Basket V1.2 p.11, WA-04",
+      "page": 11,
+      "interpretation": "Unknown eligibility remains unknown; coupons are not pooled with owned dollar balances.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "walletTotals"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "wallet"
+        }
+      ],
+      "boundary": "V2 applicability and stacking are disabled.",
+      "verificationIds": [
+        "T-WALLET-03",
+        "T-WALLET-09"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "WA-05",
+      "requirement": "Mask full wallet codes by default; require explicit reveal/copy and encrypt sensitive stored values.",
+      "release": "V1",
+      "source": "Basket V1.2 p.11, WA-05",
+      "page": 11,
+      "interpretation": "Only a fixed nonredeemable demo code can be revealed or copied. No arbitrary secret can be entered.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/app.ts",
+          "symbol": "walletCard"
+        }
+      ],
+      "boundary": "Encryption/KMS/authentication are NOT implemented. This is partial UX demonstration, not WA-05 production compliance.",
+      "verificationIds": [],
+      "demoImplemented": true
+    },
+    {
+      "id": "PE-01",
+      "requirement": "Attempt backend checks at least daily;95% of active watches receive a scheduled attempt within26hours.",
+      "release": "V1",
+      "source": "Basket V1.2 p.13, PE-01",
+      "page": 13,
+      "interpretation": "Carried from the source; no implementation claim in this prototype.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [],
+      "boundary": "Not implemented in this demonstrator. Release scope is retained, not silently dropped.",
+      "verificationIds": [],
+      "demoImplemented": false
+    },
+    {
+      "id": "PE-02",
+      "requirement": "Extract exact-variant price, currency, list price and stock; reject missing currency or implausible/non-numeric prices.",
+      "release": "V1",
+      "source": "Basket V1.2 p.13, PE-02",
+      "page": 13,
+      "interpretation": "Type, currency, exact variant and source contradictions gate accepted observations.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "qualifies"
+        },
+        {
+          "path": "src/state.ts",
+          "symbol": "observe"
+        }
+      ],
+      "boundary": "Fixture inputs only; no live extractor is qualified.",
+      "verificationIds": [
+        "T-OPS-03",
+        "T-MONEY-01",
+        "T-MONEY-03",
+        "T-OBS-03",
+        "T-OBS-04"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "PE-03",
+      "requirement": "Assign method and computed confidence to observations; only qualified High/Medium can trigger alerts.",
+      "release": "V1",
+      "source": "Basket V1.2 p.13, PE-03",
+      "page": 13,
+      "interpretation": "Evidence class and freshness gate episodes; unknown is not a fabricated zero.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "freshness"
+        },
+        {
+          "path": "src/domain.ts",
+          "symbol": "evaluate"
+        }
+      ],
+      "boundary": "Fixture confidence labels are not measured merchant reliability.",
+      "verificationIds": [
+        "T-FRESH-01",
+        "T-FRESH-04",
+        "T-DROP-01",
+        "T-DROP-03",
+        "T-DROP-04",
+        "T-OBS-05"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "PE-04",
+      "requirement": "Quarantine/recheck changes over70%, currency changes or conflicting sources before accepting history.",
+      "release": "V1",
+      "source": "Basket V1.2 p.13, PE-04",
+      "page": 13,
+      "interpretation": "Changes greater than 70% are quarantined; explicit review appends a correction.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "qualifies"
+        },
+        {
+          "path": "src/state.ts",
+          "symbol": "observe"
+        }
+      ],
+      "boundary": "Manual review is a local scenario action, not a production operator role.",
+      "verificationIds": [
+        "T-OBS-01",
+        "T-OBS-02",
+        "T-OBS-03",
+        "T-OBS-06"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "PE-05",
+      "requirement": "Respect source rate limits, terms and robots; enforce per-domain concurrency and kill switch.",
+      "release": "V1",
+      "source": "Basket V1.2 p.13, PE-05",
+      "page": 13,
+      "interpretation": "Carried from the source; no implementation claim in this prototype.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [],
+      "boundary": "Not implemented in this demonstrator. Release scope is retained, not silently dropped.",
+      "verificationIds": [],
+      "demoImplemented": false
+    },
+    {
+      "id": "PE-06",
+      "requirement": "Report attempted, successful, blocked, ambiguous and stale checks by retailer and method.",
+      "release": "V1",
+      "source": "Basket V1.2 p.13, PE-06",
+      "page": 13,
+      "interpretation": "Failed attempts, quarantines and current state are inspectable separately.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "checkFailed"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "operations"
+        }
+      ],
+      "boundary": "No real daily check service or 26-hour coverage measurement.",
+      "verificationIds": [
+        "T-FRESH-02",
+        "T-FRESH-03"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "RS-01",
+      "requirement": "Ingest active/upcoming/expiring retailer promotions with IDs, terms, dates, region, code and destination.",
+      "release": "V1",
+      "source": "Basket V1.2 p.14, RS-01",
+      "page": 14,
+      "interpretation": "Carried from the source; no implementation claim in this prototype.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [],
+      "boundary": "Not implemented in this demonstrator. Release scope is retained, not silently dropped.",
+      "verificationIds": [],
+      "demoImplemented": false
+    },
+    {
+      "id": "RS-02",
+      "requirement": "Notify followed-retailer users of verified major named events even without a watched item.",
+      "release": "V1",
+      "source": "Basket V1.2 p.14, RS-02",
+      "page": 14,
+      "interpretation": "Only followed, verified, active major-sale fixtures enter the preview digest.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "digest"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "brands"
+        }
+      ],
+      "boundary": "Taxonomy and source validation are fixture inputs, not a trained event classifier.",
+      "verificationIds": [
+        "T-SALE-01"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "RS-03",
+      "requirement": "Use Basket public/feed promo intelligence; require no shopper inbox connection.",
+      "release": "V1",
+      "source": "Basket V1.2 p.14, RS-03",
+      "page": 14,
+      "interpretation": "Brand Watch requires no inbox connection.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "digest"
+        }
+      ],
+      "boundary": "Live feed ingestion is not present.",
+      "verificationIds": [],
+      "demoImplemented": true
+    },
+    {
+      "id": "RS-04",
+      "requirement": "Deduplicate sale events and show exclusions; ambiguous terms remain Check exclusions.",
+      "release": "V1",
+      "source": "Basket V1.2 p.14, RS-04",
+      "page": 14,
+      "interpretation": "Sale identity prevents repeated digest events; exclusions remain visible.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "digest"
+        }
+      ],
+      "boundary": "Cross-feed identity matching is not qualified.",
+      "verificationIds": [
+        "T-SALE-01",
+        "T-SALE-02"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "OP-01",
+      "requirement": "Provide retailer-level kill switch to pause checks and alerts on wrong extraction or blocked access.",
+      "release": "V1",
+      "source": "Basket V1.2 p.15, OP-01",
+      "page": 15,
+      "interpretation": "A per-retailer stop blocks fixture acquisition and its alerts without deleting intent.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "command"
+        },
+        {
+          "path": "src/state.ts",
+          "symbol": "observe"
+        }
+      ],
+      "boundary": "No authenticated operator access or production workers.",
+      "verificationIds": [
+        "T-OPS-01"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "OP-02",
+      "requirement": "Allow audited manual observation correction without rewriting earlier history.",
+      "release": "V1",
+      "source": "Basket V1.2 p.15, OP-02",
+      "page": 15,
+      "interpretation": "Correction creates a new receipt linked to the old one with a review reason.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/state.ts",
+          "symbol": "command"
+        },
+        {
+          "path": "src/app.ts",
+          "symbol": "reviewDialog"
+        }
+      ],
+      "boundary": "Synthetic manual corroboration only. Not sufficient to approve a real anomaly.",
+      "verificationIds": [
+        "T-OPS-03",
+        "T-OPS-02"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "OP-03",
+      "requirement": "Maintain sanitized regression fixtures for known retailer layouts and run before deploy.",
+      "release": "V1",
+      "source": "Basket V1.2 p.15, OP-03",
+      "page": 15,
+      "interpretation": "Carried from the source; no implementation claim in this prototype.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [],
+      "boundary": "Not implemented in this demonstrator. Release scope is retained, not silently dropped.",
+      "verificationIds": [],
+      "demoImplemented": false
+    },
+    {
+      "id": "OP-04",
+      "requirement": "Prevent alert replay through idempotency keys across retries.",
+      "release": "V1",
+      "source": "Basket V1.2 p.15, OP-04",
+      "page": 15,
+      "interpretation": "Logical events and reminder windows deduplicate; quiet-hour release rechecks the trigger.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [
+        {
+          "path": "src/domain.ts",
+          "symbol": "evaluate"
+        },
+        {
+          "path": "src/state.ts",
+          "symbol": "runReminders"
+        },
+        {
+          "path": "src/state.ts",
+          "symbol": "dispatchHeld"
+        }
+      ],
+      "boundary": "Local atomic state replacement is not an external exactly-once email guarantee.",
+      "verificationIds": [
+        "T-DROP-01",
+        "T-DROP-02",
+        "T-DROP-08",
+        "T-OBS-07",
+        "T-WALLET-10",
+        "T-DELIVERY-02",
+        "T-SALE-02"
+      ],
+      "demoImplemented": true
+    },
+    {
+      "id": "OP-05",
+      "requirement": "Expire promotions at end time and recheck ongoing offers weekly.",
+      "release": "V1",
+      "source": "Basket V1.2 p.15, OP-05",
+      "page": 15,
+      "interpretation": "Carried from the source; no implementation claim in this prototype.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [],
+      "boundary": "Not implemented in this demonstrator. Release scope is retained, not silently dropped.",
+      "verificationIds": [],
+      "demoImplemented": false
+    },
+    {
+      "id": "BP-01",
+      "requirement": "Expand a saved exact variant to verified cross-retailer offers and matched-offer alerts.",
+      "release": "V2",
+      "source": "Basket V1.2 p.7, BP-01",
+      "page": 7,
+      "interpretation": "Carried from the source; no implementation claim in this prototype.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [],
+      "boundary": "Not implemented in this demonstrator. Release scope is retained, not silently dropped.",
+      "verificationIds": [],
+      "demoImplemented": false
+    },
+    {
+      "id": "BP-02",
+      "requirement": "Rank verified routes by price, shipping, promotions, wallet, loyalty, portals, cashback and declared card rewards with timing and confidence.",
+      "release": "V2",
+      "source": "Basket V1.2 p.7, BP-02",
+      "page": 7,
+      "interpretation": "Carried from the source; no implementation claim in this prototype.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [],
+      "boundary": "Not implemented in this demonstrator. Release scope is retained, not silently dropped.",
+      "verificationIds": [],
+      "demoImplemented": false
+    },
+    {
+      "id": "BP-03",
+      "requirement": "Show dismissible non-blocking checkout advice only for a meaningfully better verified route; suppress equal or uncertain recommendations.",
+      "release": "V2",
+      "source": "Basket V1.2 p.7, BP-03",
+      "page": 7,
+      "interpretation": "Carried from the source; no implementation claim in this prototype.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [],
+      "boundary": "Not implemented in this demonstrator. Release scope is retained, not silently dropped.",
+      "verificationIds": [],
+      "demoImplemented": false
+    },
+    {
+      "id": "BP-04",
+      "requirement": "Explain seller, variant, availability, price difference and required route plus next-best alternative.",
+      "release": "V2",
+      "source": "Basket V1.2 p.7, BP-04",
+      "page": 7,
+      "interpretation": "Carried from the source; no implementation claim in this prototype.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [],
+      "boundary": "Not implemented in this demonstrator. Release scope is retained, not silently dropped.",
+      "verificationIds": [],
+      "demoImplemented": false
+    },
+    {
+      "id": "GE-01",
+      "requirement": "Accept product name, description or URL; confirm variant, quantity and delivery assumptions before ranking.",
+      "release": "V2",
+      "source": "Basket V1.2 p.7, GE-01",
+      "page": 7,
+      "interpretation": "Carried from the source; no implementation claim in this prototype.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [],
+      "boundary": "Not implemented in this demonstrator. Release scope is retained, not silently dropped.",
+      "verificationIds": [],
+      "demoImplemented": false
+    },
+    {
+      "id": "GE-02",
+      "requirement": "Return actionable verified route, breakdown, alternatives, freshness and save/shop actions preserving matched identity and watch rule.",
+      "release": "V2",
+      "source": "Basket V1.2 p.7, GE-02",
+      "page": 7,
+      "interpretation": "Carried from the source; no implementation claim in this prototype.",
+      "decisionStatus": "Working implementation interpretation; not a substituted source quotation.",
+      "implementation": [],
+      "boundary": "Not implemented in this demonstrator. Release scope is retained, not silently dropped.",
+      "verificationIds": [],
+      "demoImplemented": false
+    }
+  ]
+}

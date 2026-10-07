@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/PurchaseIntent",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "intent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "owner_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "quote_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "PREPARING",
+        "QUOTED",
+        "AWAITING_APPROVAL",
+        "APPROVED",
+        "RESERVED",
+        "SUBMITTING",
+        "CONFIRMED",
+        "REQUOTE_REQUIRED",
+        "DENIED",
+        "CANCELED",
+        "FAILED",
+        "OUTCOME_UNKNOWN"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "intent_id",
+    "owner_id",
+    "quote_id",
+    "state",
+    "version"
+  ],
+  "$defs": {}
+}

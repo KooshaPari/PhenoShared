@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/target/Referral",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "referral_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "destination_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "affiliate_applied": {
+      "type": "boolean"
+    },
+    "disclosure": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "referral_id",
+    "destination_url",
+    "affiliate_applied",
+    "disclosure",
+    "created_at"
+  ],
+  "$defs": {}
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basket.invalid/schemas/v1/CaptureRequest",
+  "type": "object",
+  "properties": {
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 4096
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "retailer",
+        "shopmy",
+        "ltk",
+        "unknown_wrapper"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "paste",
+        "extension",
+        "os_share"
+      ]
+    },
+    "selection": {
+      "$ref": "#/$defs/VariantSelection"
+    },
+    "manual_title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    }
+  },
+  "required": [
+    "source_url",
+    "source_type",
+    "channel",
+    "selection"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "VariantSelection": {
+      "type": "object",
+      "properties": {
+        "retailer_variant_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048
+        },
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048
+        },
+        "size": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048
+        },
+        "size_system": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "quantity"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

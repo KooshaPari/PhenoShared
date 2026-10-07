@@ -1,0 +1,231 @@
+[
+  {
+    "id": "PARITY-DROP-01",
+    "type": "watch",
+    "prices": [
+      11000,
+      11000,
+      10500
+    ]
+  },
+  {
+    "id": "PARITY-DROP-02",
+    "type": "watch",
+    "prices": [
+      10000,
+      11000,
+      10000
+    ]
+  },
+  {
+    "id": "PARITY-DROP-03",
+    "type": "watch",
+    "prices": [
+      11999
+    ]
+  },
+  {
+    "id": "PARITY-DROP-04",
+    "type": "watch",
+    "prices": [
+      11000,
+      9900
+    ],
+    "target": 10000
+  },
+  {
+    "id": "PARITY-DROP-05",
+    "type": "watch",
+    "prices": [
+      12000,
+      12000
+    ],
+    "initialStock": "out_of_stock"
+  },
+  {
+    "id": "PARITY-DROP-06",
+    "type": "watch",
+    "prices": [
+      11000
+    ],
+    "accepted": false
+  },
+  {
+    "id": "PARITY-DROP-07",
+    "type": "watch",
+    "prices": [
+      11000
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "PARITY-DROP-08",
+    "type": "watch",
+    "prices": [
+      11000
+    ],
+    "active": false
+  },
+  {
+    "id": "PARITY-DROP-09",
+    "type": "watch",
+    "prices": [
+      11000
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "PARITY-DROP-10",
+    "type": "watch",
+    "prices": [
+      11000
+    ],
+    "currency": "EUR"
+  },
+  {
+    "id": "PARITY-DROP-11",
+    "type": "watch",
+    "prices": [
+      12000,
+      11000
+    ],
+    "initialPrice": null,
+    "initialStock": "unknown"
+  },
+  {
+    "id": "PARITY-DROP-12",
+    "type": "watch",
+    "prices": [
+      10000,
+      9000
+    ],
+    "anyDrop": false,
+    "target": 10000
+  },
+  {
+    "id": "PARITY-FRESH-01",
+    "type": "freshness",
+    "last": "2026-10-04T19:00:00Z",
+    "failures": 0
+  },
+  {
+    "id": "PARITY-FRESH-02",
+    "type": "freshness",
+    "last": "2026-10-04T18:59:00Z",
+    "failures": 0
+  },
+  {
+    "id": "PARITY-FRESH-03",
+    "type": "freshness",
+    "last": "2026-10-02T18:59:00Z",
+    "failures": 0
+  },
+  {
+    "id": "PARITY-FRESH-04",
+    "type": "freshness",
+    "last": "2026-10-05T18:00:00Z",
+    "failures": 2
+  },
+  {
+    "id": "PARITY-FRESH-05",
+    "type": "freshness",
+    "last": null,
+    "failures": 0
+  },
+  {
+    "id": "PARITY-FRESH-06",
+    "type": "freshness",
+    "last": "2026-10-05T19:00:00Z",
+    "failures": 0
+  },
+  {
+    "id": "PARITY-WALLET-01",
+    "type": "wallet",
+    "expiry": "2026-10-31",
+    "zone": "America/Los_Angeles",
+    "now": "2026-10-04T19:00:00Z",
+    "muted": false,
+    "used": false
+  },
+  {
+    "id": "PARITY-WALLET-02",
+    "type": "wallet",
+    "expiry": "2026-10-07",
+    "zone": "America/Los_Angeles",
+    "now": "2026-10-04T19:00:00Z",
+    "muted": false,
+    "used": false
+  },
+  {
+    "id": "PARITY-WALLET-03",
+    "type": "wallet",
+    "expiry": "2026-11-15",
+    "zone": "America/Los_Angeles",
+    "now": "2026-10-25T19:00:00Z",
+    "muted": false,
+    "used": false
+  },
+  {
+    "id": "PARITY-WALLET-04",
+    "type": "wallet",
+    "expiry": "2026-10-07",
+    "zone": "Asia/Tokyo",
+    "now": "2026-10-04T19:00:00Z",
+    "muted": false,
+    "used": false
+  },
+  {
+    "id": "PARITY-WALLET-05",
+    "type": "wallet",
+    "expiry": "2026-10-07",
+    "zone": "UTC",
+    "now": "2026-10-04T19:00:00Z",
+    "muted": true,
+    "used": false
+  },
+  {
+    "id": "PARITY-WALLET-06",
+    "type": "wallet",
+    "expiry": "2026-10-07",
+    "zone": "UTC",
+    "now": "2026-10-04T19:00:00Z",
+    "muted": false,
+    "used": true
+  },
+  {
+    "id": "PARITY-WALLET-07",
+    "type": "wallet",
+    "expiry": null,
+    "zone": "UTC",
+    "now": "2026-10-04T19:00:00Z",
+    "muted": false,
+    "used": false
+  },
+  {
+    "id": "PARITY-WALLET-08",
+    "type": "wallet",
+    "expiry": "2026-10-03",
+    "zone": "America/Los_Angeles",
+    "now": "2026-10-04T19:00:00Z",
+    "muted": false,
+    "used": false
+  },
+  {
+    "id": "PARITY-WALLET-09",
+    "type": "wallet",
+    "expiry": "2026-10-04",
+    "zone": "America/Los_Angeles",
+    "now": "2026-10-05T06:59:00Z",
+    "muted": false,
+    "used": false
+  },
+  {
+    "id": "PARITY-WALLET-10",
+    "type": "wallet",
+    "expiry": "2026-10-04",
+    "zone": "America/Los_Angeles",
+    "now": "2026-10-05T07:00:00Z",
+    "muted": false,
+    "used": false
+  }
+]
