@@ -28,7 +28,7 @@ Upload your own references, spin, select a pose, and use the embedded camera or 
 
 ## Still open
 
-Real iPhone/Pixel model quality, processing time, camera parity and deformation quality remain acceptance work. Actual APK/IPA delivery is still blocked by hosted native-build execution. Direct Instagram API publishing, Snapchat integration, remote/SAM refinement and on-device semantic-model assistance remain separate optional tracks.
+Real iPhone/Pixel model quality, processing time, camera parity and deformation quality remain acceptance work. An Android 0.5.8+10 development-signed debug APK has been built, but phone installation and acceptance remain open. iOS has an earlier unsigned compile; a signed installable IPA remains paused. Direct Instagram API publishing, Snapchat integration, remote/SAM refinement and on-device semantic-model assistance remain separate optional tracks.
 
 ## Source and records
 
