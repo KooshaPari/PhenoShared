@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.12 · early-access web app**
+**Current release: v0.7.1-rc.13 · early-access web app**
 
-Uncertain joints leave useful silhouettes usable. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Partial joints preserve useful silhouette evidence. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,24 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.13] — 2026-10-07 — Partial joints preserve useful silhouette evidence
+
+**Availability:** Web release candidate; deployment pending.
+
+A visible limb no longer causes unavailable torso landmarks to lower cutout quality.
+
+### Fixed
+
+- Mask scoring weights torso support only when torso landmarks were actually measured.
+
+### Improved
+
+- Measured unsupported joints still reduce quality; low-confidence and off-image joints remain neutral.
+
+### Still open / qualification
+
+- Numerical regression coverage; actual segmentation models and target-phone acceptance remain unqualified.
 
 ## [v0.7.1-rc.12] — 2026-10-04 — Uncertain joints leave useful silhouettes usable
 

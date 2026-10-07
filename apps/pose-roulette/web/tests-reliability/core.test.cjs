@@ -36,4 +36,22 @@ test('unmeasured or invalid landmarks cannot penalize a usable mask-only silhoue
     const result=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,points);assert.equal(result.hasJointEvidence,false);assert.equal(result.score,baseline.score);assert.equal(result.components.connectivity,baseline.components.connectivity);
   }
 });
+test('partial limb evidence weights measured support without inventing torso evidence',()=>{
+ const {w,h,a}=personRaster(),baseline=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,[]),points=[];
+ points[15]={x:.20,y:.27,visibility:.95,presence:.95};
+ const supported=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,points);
+ assert(supported.hasJointEvidence);assert.equal(supported.coreSupport,0);assert(supported.score>.85,JSON.stringify(supported));
+ points[15]={x:.02,y:.02,visibility:.95,presence:.95};
+ const unsupported=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,points);
+ assert(unsupported.score<supported.score-.20,JSON.stringify(unsupported));assert(unsupported.score<baseline.score);
+ for(const point of [{x:.20,y:.27,visibility:.34,presence:.95},{x:.20,y:.27,visibility:.95,presence:.34},{x:-.1,y:.27,visibility:.95,presence:.95}]){
+  points[15]=point;const neutral=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,points);
+  assert.equal(neutral.hasJointEvidence,false);assert.equal(neutral.score,baseline.score);assert.equal(neutral.coreSupport,0);
+ }
+ points[15]={x:.20,y:.27,visibility:.95,presence:.95};
+ for(const i of [11,12,23,24])points[i]={x:.02,y:.02,visibility:.95,presence:.95};
+ const rejected=maskCtx.window.PoseMasks.scoreMaskRaster(a,w,h,points);
+ assert.equal(rejected.coreSupport,0);assert(rejected.score<.6,JSON.stringify(rejected));
+});
 fs.writeFileSync('evidence-reliability/core.json',JSON.stringify({level:'L1',passed:tests.length,tests},null,2));
+

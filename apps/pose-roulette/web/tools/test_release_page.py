@@ -12,7 +12,10 @@ class Quiet(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public')))
 Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}'
 checks=[]
-EXPECTED=len(json.loads((ROOT/'releases/history.json').read_text())['releases'])
+HISTORY=json.loads((ROOT/'releases/history.json').read_text())
+EXPECTED=len(HISTORY['releases'])
+VERSION=(ROOT/'VERSION').read_text().strip()
+LATEST_ID=HISTORY['releases'][0]['id']
 def passed(name):checks.append(name);print('PASS',name,flush=True)
 try:
  with sync_playwright() as p:
@@ -26,7 +29,7 @@ try:
   page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(url+'/changelog.html');expect(page.locator('.release')).to_have_count(EXPECTED)
   expect(page.locator('#count')).to_have_text(f'{EXPECTED} of {EXPECTED} history entries shown');passed(f'History loads all {EXPECTED} entries locally')
-  expect(page.locator('.release').first).to_contain_text('v0.5.1');passed('Current SemVer migration is the first entry')
+  expect(page.locator('.release').first).to_contain_text('v'+VERSION);expect(page.locator('.release').first).to_have_attribute('id',LATEST_ID);passed('Current release is the first entry')
   page.locator('#search').fill('34%');expect(page.locator('.release:visible')).to_have_count(1)
   expect(page.locator('.release:visible')).to_have_attribute('id','legacy-4-5');passed('Search exposes the historical 34/72 stall rather than hiding it')
   page.locator('#reset').click();expect(page.locator('.release:visible')).to_have_count(EXPECTED)
@@ -47,11 +50,11 @@ try:
   assert not external,external;assert not errors,errors;passed('History makes no external requests and throws no JavaScript errors')
   # Actual app origin: no mocked camera or AI, no uploads required by this check.
   page.goto(url+'/');expect(page.locator('#addBtn')).to_be_enabled(timeout=10000)
-  page.locator('#menuBtn').click();expect(page.locator('#appVersion')).to_contain_text('v0.5.1')
-  passed('App starts and help displays v0.5.1')
+  page.locator('#menuBtn').click();expect(page.locator('#appVersion')).to_contain_text('v'+VERSION)
+  passed('App starts and help displays current version')
   with ctx.expect_page() as pop: page.locator('#releaseNotesLink').click()
   new=pop.value;new.wait_for_load_state('domcontentloaded')
-  expect(new.locator('#v0-5-1')).to_be_visible();assert page.url.rstrip('/')==url
+  expect(new.locator('#'+LATEST_ID)).to_be_visible();assert page.url.rstrip('/')==url
   passed('What’s new opens the local history without navigating the app away')
   new.close();ctx.close()
   nojs=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844})

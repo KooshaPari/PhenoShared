@@ -48,8 +48,10 @@
     // Missing pose is explicitly neutral: it removes anatomy terms instead of
     // requiring joints for a usable silhouette. Mask-only evidence still checks
     // coverage, connectivity, bounds and foreground fill.
+    // Weight anatomical terms only when that term has measured samples.
+    // A visible wrist cannot establish missing torso support.
     const score=hasJointEvidence
-      ?.30*core+.20*support+.20*connectivityScore+.13*coverageScore+.12*geometryScore+.05*fillScore
+      ?((coreVals.length?.30*core:0)+(jointVals.length?.20*support:0)+.20*connectivityScore+.13*coverageScore+.12*geometryScore+.05*fillScore)/(.50+(coreVals.length?.30:0)+(jointVals.length?.20:0))
       :.34*connectivityScore+.30*coverageScore+.22*geometryScore+.14*fillScore;
     return {coverage,bbox,jointSupport:support,coreSupport:core,hasJointEvidence,score,
       components:{connectivity:connectivityScore,largestComponentRatio,islandCount:Math.max(0,sizes.length-1),isolatedRatio,coverage:coverageScore,geometry:geometryScore,foregroundFill:fillScore}};
@@ -169,3 +171,4 @@
   function serialize(c){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('Cannot encode the guide.')),'image/png'));}
   window.PoseMasks={infer,cancel,guides,refine,keepComponent,serialize,canvas,maskStats,scoreMaskRaster,pruneNoise,precondition};
 })();
+

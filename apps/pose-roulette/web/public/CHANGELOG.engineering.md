@@ -8,6 +8,18 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.13 — 2026-10-07
+
+Web release candidate; deployment pending.
+
+- Normalize anatomical weights using independently available core and body samples. Regression covers wrist-only support, unsupported wrist, low visibility/presence, off-image joints and contradictory measured torso. Android metadata reconciled to 0.5.8+10 source 15c26635745bcd4cc0607c7ff5ec5c4d4253164a; no fresh phone acceptance claimed.
+
+### Evidence / provenance
+
+- `tests-reliability/core.test.cjs`
+- `evidence-reliability/core.json`
+- `evidence-reliability/partial-anatomy-release-20261007.json`
+
 ## v0.7.1-rc.12 — 2026-10-04
 
 Web release candidate; deployment evidence recorded separately.

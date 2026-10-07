@@ -1,4 +1,4 @@
-# Pose Roulette v0.7.1-rc.12
+# Pose Roulette v0.7.1-rc.13
 
 **Early-access web package. No APK or IPA in this release.**
 
@@ -18,7 +18,7 @@ Pose Roulette does not copy template audio or bundle music it does not own. Choo
 
 The existing Vercel project deploys `KooshaPari/PhenoApps`, branch `pose-roulette/web`, root `apps/pose-roulette/web`, output `public/`. Push reviewed candidate changes to that branch to update the same site. The project retains its legacy v4.8 name; use page metadata and `release.json` for the app version.
 
-Keep the same Vercel URL and browser to retain the same storage origin. Export your deck first as a backup; do not clear site data merely to update. The app/help metadata should say **v0.7.1-rc.12**.
+Keep the same Vercel URL and browser to retain the same storage origin. Export your deck first as a backup; do not clear site data merely to update. The app/help metadata should say **v0.7.1-rc.13**.
 
 The deck schema and prepared-reference cache identity are unchanged, so this social-export feature does not intentionally force reference reprocessing.
 
@@ -28,7 +28,7 @@ Upload your own references, spin, select a pose, and use the embedded camera or 
 
 ## Still open
 
-Real iPhone/Pixel model quality, processing time, camera parity and deformation quality remain acceptance work. Actual APK/IPA delivery is still blocked by hosted native-build execution. Direct Instagram API publishing, Snapchat integration, remote/SAM refinement and on-device semantic-model assistance remain separate optional tracks.
+Real iPhone/Pixel model quality, processing time, camera parity and deformation quality remain acceptance work. An Android 0.5.8+10 development-signed debug APK has been built, but phone installation and acceptance remain open. iOS has an earlier unsigned compile; a signed installable IPA remains paused. Direct Instagram API publishing, Snapchat integration, remote/SAM refinement and on-device semantic-model assistance remain separate optional tracks.
 
 ## Source and records
 
@@ -38,3 +38,4 @@ Real iPhone/Pixel model quality, processing time, camera parity and deformation 
 - `CHANGELOG.engineering.md`: technical evidence and caveats.
 - `VERSIONING.md`: SemVer/release rules.
 - Existing test/evidence/research folders: earlier development evidence with their original limitations.
+

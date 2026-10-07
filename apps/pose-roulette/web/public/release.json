@@ -1,14 +1,14 @@
 {
   "product": "Pose Roulette",
-  "version": "0.7.1-rc.12",
+  "version": "0.7.1-rc.13",
   "legacy_baseline": "v0.7.0",
-  "release_date": "2026-10-04",
+  "release_date": "2026-10-07",
   "channel": "release-candidate",
-  "web_package_build": 15,
-  "release_kind": "Qualified landmark evidence for mask scoring",
+  "web_package_build": 16,
+  "release_kind": "Independent anatomical evidence weights for mask scoring",
   "platforms": {
-    "web": "release candidate; deployment evidence recorded separately",
-    "android": "0.5.6 arm64 development APK compiled; physical phone acceptance pending",
+    "web": "release candidate; deployment pending",
+    "android": "0.5.8+10 arm64 development APK compiled; physical phone acceptance pending",
     "ios": "unsigned compile succeeded; signing paused by owner"
   },
   "data_contract": {
@@ -21,7 +21,7 @@
     "pose-roulette-v5.0-vercel.zip": "db4759f3770a59a363cc879f03f87edad6263b93d1c3cfae68527494aa86736b",
     "pose-roulette-v5.0-source.zip": "90262fdf6d379c199e7349b5b3cf03dc39d1717c50f19a6ba5382f24e4ca997f"
   },
-  "native_source_observed": "452c37db2eecaedefca60f3db8cf8912c21c0648",
+  "native_source_observed": "15c26635745bcd4cc0607c7ff5ec5c4d4253164a",
   "qualification": {
     "physical_devices": "not newly tested",
     "models": "not newly benchmarked",

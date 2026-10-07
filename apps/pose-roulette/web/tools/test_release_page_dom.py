@@ -5,7 +5,10 @@ import json,re
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1];PUB=ROOT/'public';out=ROOT/'evidence-versioning'
 checks=[]
-EXPECTED=len(json.loads((ROOT/'releases/history.json').read_text())['releases'])
+HISTORY=json.loads((ROOT/'releases/history.json').read_text())
+EXPECTED=len(HISTORY['releases'])
+VERSION=(ROOT/'VERSION').read_text().strip()
+LATEST_ID=HISTORY['releases'][0]['id']
 def passed(name):checks.append(name);print('PASS',name,flush=True)
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
@@ -14,7 +17,7 @@ with sync_playwright() as p:
  page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.set_content((PUB/'changelog.html').read_text());expect(page.locator('.release')).to_have_count(EXPECTED)
  expect(page.locator('#count')).to_have_text(f'{EXPECTED} of {EXPECTED} history entries shown');passed(f'{EXPECTED} history entries render in offline DOM')
- expect(page.locator('.release').first).to_contain_text('v0.5.1');passed('Latest entry clearly identifies the SemVer migration')
+ expect(page.locator('.release').first).to_contain_text('v'+VERSION);expect(page.locator('.release').first).to_have_attribute('id',LATEST_ID);passed('Latest entry identifies the current release')
  page.locator('#search').fill('34%');expect(page.locator('.release:visible')).to_have_count(1)
  expect(page.locator('.release:visible')).to_have_attribute('id','legacy-4-5');passed('Historical stuck-progress report is searchable')
  page.locator('#reset').click();expect(page.locator('.release:visible')).to_have_count(EXPECTED)
@@ -38,7 +41,7 @@ with sync_playwright() as p:
   return '<script>'+f.read_text()+'</script>'
  doc=re.sub(r'<script src="\./([^"]+\.js)"></script>',inline,doc)
  page.set_content(doc);expect(page.locator('#addBtn')).to_be_enabled(timeout=10000)
- page.locator('#menuBtn').click();expect(page.locator('#appVersion')).to_contain_text('v0.5.1')
+ page.locator('#menuBtn').click();expect(page.locator('#appVersion')).to_contain_text('v'+VERSION)
  passed('App DOM starts and deck options show current version')
  expect(page.locator('#releaseNotesLink')).to_have_attribute('href','./changelog.html')
  expect(page.locator('#releaseNotesLink')).to_have_attribute('target','_blank')
