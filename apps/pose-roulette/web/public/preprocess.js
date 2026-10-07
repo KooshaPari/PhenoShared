@@ -217,6 +217,7 @@
       if(check.score<.46||check.coverage<.008||check.coverage>.82){
         warning.push(`Fast mask confidence is low (${Math.round(check.score*100)}%). Retrying an enhanced subject crop in background.`);
       }
+      if(check.components?.borderSpillRisk)warning.push('The mask covers a broad image edge; check for attached background in Edit mask.');
       const ready=await persistFastReady(p,c,base,points,worldPoints,bbox,warning,revision,preserveMask);
       if(ready&&!preserveMask)enqueueUnique(qualityQueue,p.id,false);
       return;
@@ -273,7 +274,7 @@
       // noisy people; easy references remain single-pass.
       if(check.score<.62||check.coverage<.01||check.coverage>.78){
         p.prep={...(p.prep||{}),version:VERSION,status:wasReady?'ready-fast':'working',stage:'Human-shape retry',progress:null,
-          note:`Mask confidence ${Math.round(check.score*100)}%; trying enhanced subject crop…`,updatedAt:Date.now()};notify(p);
+          note:`Mask consistency ${Math.round(check.score*100)}%; trying enhanced subject crop…`,updatedAt:Date.now()};notify(p);
         try{
           const enhanced=await within(PoseMasks.infer(c,roi,'detail',(t)=>{
             if(versions.get(p.id)!==revision)return;
@@ -285,10 +286,12 @@
       }
       if(versions.get(p.id)!==revision)return;
       PoseMasks.pruneNoise(detail,points);
+      check=PoseMasks.maskStats(detail,points);
       const assets=await derived(p,c,detail);if(versions.get(p.id)!==revision)return;
       const warnings=[];
       if(assets.coverage<.005||assets.coverage>.96)warnings.push('Detailed mask coverage looks suspicious; use Edit if needed.');
       if(check.score<.48)warnings.push(`Human-shape consistency is low (${Math.round(check.score*100)}%). Check or correct this guide.`);
+      if(check.components?.borderSpillRisk)warnings.push('The mask covers a broad image edge; check for attached background in Edit mask.');
       if(!points.length)warnings.push('No confident reference joints; approximate live silhouette alignment remains available.');
       jobs.stage(jobs.current.get(p.id),'cache-write');
       const encodedMask=await PoseMasks.serialize(detail);if(versions.get(p.id)!==revision)return;p.mask=encodedMask;

@@ -8,9 +8,21 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
-## v0.7.1-rc.13 — 2026-10-07
+## v0.7.1-rc.14 — 2026-10-07
 
 Web release candidate; deployment pending.
+
+- The bounded mask grid measures the longest foreground run on each image boundary. Coverage >18%, bounding box area >50% and edge run >55% cap shape consistency at 0.58; the existing <0.62 branch attempts enhanced inference. A persistent signal adds a review warning. Two synthetic adversarial cases and both saved actual model output masks were checked; this does not establish an accuracy metric.
+
+### Evidence / provenance
+
+- `tests-reliability/core.test.cjs`
+- `evidence-reliability/core.json`
+- `evidence-reliability/border-spill-release-20261007.json`
+
+## v0.7.1-rc.13 — 2026-10-07
+
+Web release candidate; deployed to existing Vercel site.
 
 - Normalize anatomical weights using independently available core and body samples. Regression covers wrist-only support, unsupported wrist, low visibility/presence, off-image joints and contradictory measured torso. Android metadata reconciled to 0.5.8+10 source 15c26635745bcd4cc0607c7ff5ec5c4d4253164a; no fresh phone acceptance claimed.
 

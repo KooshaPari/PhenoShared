@@ -1,6 +1,6 @@
 {
   "level": "L1",
-  "passed": 29,
+  "passed": 31,
   "tests": [
     "superseded job cannot transition or overwrite terminal result",
     "actual elapsed stage duration and deadline, no percentage",
@@ -29,6 +29,8 @@
     "landmark evidence is sampled safely and improves torso-supported mask score",
     "mask scorer penalizes disconnected foreground islands",
     "mask scorer rejects frame-filling scenic blob without landmarks",
+    "connected foreground spanning bottom edge triggers review and enhanced retry score",
+    "narrow frame-edge contact does not trigger broad foreground warning",
     "unmeasured or invalid landmarks cannot penalize a usable mask-only silhouette",
     "partial limb evidence weights measured support without inventing torso evidence"
   ]

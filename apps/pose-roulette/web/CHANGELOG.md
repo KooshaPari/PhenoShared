@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.13 · early-access web app**
+**Current release: v0.7.1-rc.14 · early-access web app**
 
-Partial joints preserve useful silhouette evidence. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Broad image-edge masks request a closer look. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -17,9 +17,30 @@ Not released yet — tracked separately, no delivery date promised.
 
 No date or feature-completion promise is implied by this section.
 
-## [v0.7.1-rc.13] — 2026-10-07 — Partial joints preserve useful silhouette evidence
+## [v0.7.1-rc.14] — 2026-10-07 — Broad image-edge masks request a closer look
 
 **Availability:** Web release candidate; deployment pending.
+
+When a large cutout runs across an image edge, preparation tries an enhanced pass and flags the guide for review.
+
+### Improved
+
+- A broad edge-contact signal can trigger one enhanced subject crop during preparation.
+- If the chosen guide still meets the signal, the app asks you to inspect the mask for attached background.
+
+### Preserved
+
+- The app never removes masked pixels based on this signal alone; manual editing remains available.
+
+### Still open / qualification
+
+- A real RC12 mask with pavement attached to the person triggers the new signal in an offline check. RC14 enhanced inference and phone acceptance are not yet verified.
+- A deliberately cropped subject may receive the same review warning. Background merged away from image edges remains undetected.
+- Previously cached guides retain their saved preparation state until manually reprocessed; the preparation cache schema is unchanged.
+
+## [v0.7.1-rc.13] — 2026-10-07 — Partial joints preserve useful silhouette evidence
+
+**Availability:** Web release candidate; deployed to existing Vercel site.
 
 A visible limb no longer causes unavailable torso landmarks to lower cutout quality.
 

@@ -41,6 +41,13 @@
     const geometryScore=!bbox?.w||!bbox?.h?0:(bbox.w<.025||bbox.h<.025||boxArea<.006||boxArea>.94)?.15:1;
     const fillScore=fillRatio<.10?.25:fillRatio<.16?.65:fillRatio>.96?.35:1;
     const connectivityScore=rawConnectivityScore*(coverage>=.90?.25:boxArea>.92?.45:1);
+    // A connected pavement/room blob can pass connectivity and fill checks.
+    // Broad contact with an image boundary is a review signal, never permission
+    // to erase pixels: a deliberately cropped portrait can look the same.
+    const longestRun=(length,at)=>{let run=0,best=0;for(let i=0;i<length;i++){run=at(i)?run+1:0;best=Math.max(best,run);}return best/length;};
+    const borderRuns={top:longestRun(gw,x=>grid[x]),bottom:longestRun(gw,x=>grid[(gh-1)*gw+x]),
+      left:longestRun(gh,y=>grid[y*gw]),right:longestRun(gh,y=>grid[y*gw+gw-1])};
+    const borderSpillRisk=coverage>.18&&boxArea>.50&&Math.max(...Object.values(borderRuns))>.55;
     const jointVals=[];for(const i of BODY){const p=points?.[i];if(!visible(p))continue;const x=Math.max(0,Math.min(w-1,Math.round(p.x*(w-1)))),y=Math.max(0,Math.min(h-1,Math.round(p.y*(h-1))));jointVals.push(alpha[y*w+x]/255);}
     const coreVals=[];for(const i of CORE){const p=points?.[i];if(!visible(p))continue;const x=Math.max(0,Math.min(w-1,Math.round(p.x*(w-1)))),y=Math.max(0,Math.min(h-1,Math.round(p.y*(h-1))));coreVals.push(alpha[y*w+x]/255);}
     const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
@@ -50,11 +57,12 @@
     // coverage, connectivity, bounds and foreground fill.
     // Weight anatomical terms only when that term has measured samples.
     // A visible wrist cannot establish missing torso support.
-    const score=hasJointEvidence
+    const rawScore=hasJointEvidence
       ?((coreVals.length?.30*core:0)+(jointVals.length?.20*support:0)+.20*connectivityScore+.13*coverageScore+.12*geometryScore+.05*fillScore)/(.50+(coreVals.length?.30:0)+(jointVals.length?.20:0))
       :.34*connectivityScore+.30*coverageScore+.22*geometryScore+.14*fillScore;
+    const score=borderSpillRisk?Math.min(rawScore,.58):rawScore;
     return {coverage,bbox,jointSupport:support,coreSupport:core,hasJointEvidence,score,
-      components:{connectivity:connectivityScore,largestComponentRatio,islandCount:Math.max(0,sizes.length-1),isolatedRatio,coverage:coverageScore,geometry:geometryScore,foregroundFill:fillScore}};
+      components:{connectivity:connectivityScore,largestComponentRatio,islandCount:Math.max(0,sizes.length-1),isolatedRatio,coverage:coverageScore,geometry:geometryScore,foregroundFill:fillScore,borderRuns,borderSpillRisk}};
   }
   function maskStats(mask,points=[]){
     const w=mask.width,h=mask.height,ctx=mask.getContext('2d',{willReadFrequently:true}),im=ctx.getImageData(0,0,w,h).data,alpha=new Uint8Array(w*h);

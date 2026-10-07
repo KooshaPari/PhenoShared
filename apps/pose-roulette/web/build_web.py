@@ -47,4 +47,4 @@ text=re.sub(r'(The app/help metadata should say \*\*)v[^*]+',rf'\g<1>v{VERSION}'
 readme.write_text(text)
 shutil.copy2(ROOT/'README.md',pub/'README.md')
 shutil.copy2(pub/'index.html',ROOT/'pose-roulette.html')
-print(f'Built notes + synchronized version {VERSION}; no perception/capture algorithms modified.')
+print(f'Built notes + synchronized version {VERSION}.')

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.13",
+  "current_version": "0.7.1-rc.14",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
   "semver_scope": "New released packages from 0.5.0 onward. Historical labels are retained; lookup aliases are not retroactive tags or compatibility promises.",
   "history_order_note": "Newest recent releases first. The overlapping camera-era bundles retain their original labels; an exact relative publication order is not asserted.",
   "unreleased": {
-    "title": "Not released yet \u2014 tracked separately, no delivery date promised",
+    "title": "Not released yet — tracked separately, no delivery date promised",
     "items": [
       "Android physical-device installation and acceptance; signed iPhone IPA after owner resumes signing.",
       "Real-phone validation of matching, cutout quality, processing time and camera quality; remaining reliability work.",
@@ -17,12 +17,43 @@
   },
   "releases": [
     {
+      "id": "v0-7-1-rc-14",
+      "label": "v0.7.1-rc.14",
+      "semver": "0.7.1-rc.14",
+      "title": "Broad image-edge masks request a closer look",
+      "date": "2026-10-07",
+      "availability": "Web release candidate; deployment pending",
+      "summary": "When a large cutout runs across an image edge, preparation tries an enhanced pass and flags the guide for review.",
+      "changes": {
+        "Improved": [
+          "A broad edge-contact signal can trigger one enhanced subject crop during preparation.",
+          "If the chosen guide still meets the signal, the app asks you to inspect the mask for attached background."
+        ],
+        "Preserved": [
+          "The app never removes masked pixels based on this signal alone; manual editing remains available."
+        ]
+      },
+      "limits": [
+        "A real RC12 mask with pavement attached to the person triggers the new signal in an offline check. RC14 enhanced inference and phone acceptance are not yet verified.",
+        "A deliberately cropped subject may receive the same review warning. Background merged away from image edges remains undetected.",
+        "Previously cached guides retain their saved preparation state until manually reprocessed; the preparation cache schema is unchanged."
+      ],
+      "engineering": [
+        "The bounded mask grid measures the longest foreground run on each image boundary. Coverage >18%, bounding box area >50% and edge run >55% cap shape consistency at 0.58; the existing <0.62 branch attempts enhanced inference. A persistent signal adds a review warning. Two synthetic adversarial cases and both saved actual model output masks were checked; this does not establish an accuracy metric."
+      ],
+      "evidence": [
+        "tests-reliability/core.test.cjs",
+        "evidence-reliability/core.json",
+        "evidence-reliability/border-spill-release-20261007.json"
+      ]
+    },
+    {
       "id": "v0-7-1-rc-13",
       "label": "v0.7.1-rc.13",
       "semver": "0.7.1-rc.13",
       "title": "Partial joints preserve useful silhouette evidence",
       "date": "2026-10-07",
-      "availability": "Web release candidate; deployment pending",
+      "availability": "Web release candidate; deployed to existing Vercel site",
       "summary": "A visible limb no longer causes unavailable torso landmarks to lower cutout quality.",
       "changes": {
         "Fixed": [
@@ -418,7 +449,7 @@
       ],
       "engineering": [
         "PoseRecap.create supports bounded timeline segments while preserving the full-recap path.",
-        "Template pack renders 0\u20133150 ms, 3150\u20134450 ms and 4450\u20138200 ms windows with audio disabled.",
+        "Template pack renders 0–3150 ms, 3150–4450 ms and 4450–8200 ms windows with audio disabled.",
         "Web Share Level 2 is runtime capability-checked and falls back to individual downloads."
       ],
       "legacy": [],
@@ -491,7 +522,7 @@
       "title": "Better diagnostics when something gets stuck",
       "date": "2026-09-29",
       "availability": "Web package",
-      "summary": "This patch makes troubleshooting bad camera/preparation sessions easier and removes the guide warp\u2019s camera-time CDN dependency without changing pose-scoring logic.",
+      "summary": "This patch makes troubleshooting bad camera/preparation sessions easier and removes the guide warp’s camera-time CDN dependency without changing pose-scoring logic.",
       "changes": {
         "Improved": [
           "Camera diagnostics now download as a JSON file as well as copying when clipboard access is available.",
@@ -531,7 +562,7 @@
       "summary": "The current v5.0 app now has its first SemVer-labelled package. This pass makes the version and its changes easy to find; it does not claim a new camera or matching improvement.",
       "changes": {
         "Added now": [
-          "A product-facing What\u2019s new page with the history back to the original wheel app.",
+          "A product-facing What’s new page with the history back to the original wheel app.",
           "One consistent v0.5.0 label in the app, help, diagnostic export and update cache.",
           "A separate engineering record, old-to-new version lookup, and a clear distinction between available features and unfinished work."
         ],
@@ -754,7 +785,7 @@
       "title": "Less scoreboard, more room for the photo",
       "date": "2026-09-29",
       "availability": "Web package",
-      "summary": "The camera\u2019s large grading panel was reduced so the guide and subject could take priority.",
+      "summary": "The camera’s large grading panel was reduced so the guide and subject could take priority.",
       "changes": {
         "Improved": [
           "Primary feedback moved toward outline color and a smaller bottom indicator.",
@@ -918,7 +949,7 @@
       "label": "v3.0.1",
       "title": "Focus on the subject; optionally keep the story of the shot",
       "date": "2026-09-29",
-      "availability": "Web package \u00b7 camera-era branch",
+      "availability": "Web package · camera-era branch",
       "summary": "An alternate camera-era bundle added the subject-focus treatment and an optional spin-to-finished-photo recap.",
       "changes": {
         "Added": [
@@ -953,7 +984,7 @@
       "label": "camera v1.3",
       "title": "A more editable guide and a separate recap",
       "date": "2026-09-29",
-      "availability": "Web package \u00b7 camera-era branch",
+      "availability": "Web package · camera-era branch",
       "summary": "The camera release added a softer cutout workflow, stronger manual corrections and a separate spin-to-photo video.",
       "changes": {
         "Improved": [
@@ -990,7 +1021,7 @@
       "label": "camera v1.2",
       "title": "Take the photo with a guide in view",
       "date": "2026-09-29",
-      "availability": "Source checkpoint \u00b7 camera prototype",
+      "availability": "Source checkpoint · camera prototype",
       "summary": "The original reference-only flow expanded into an embedded camera with pose overlays.",
       "changes": {
         "Added": [
@@ -1000,7 +1031,7 @@
       },
       "limits": [
         "A v1.2 source/README survives, but a separate v1.2-named delivery ZIP is not confirmed in this reconstruction.",
-        "Matching the stock camera\u2019s processing or resolution was not demonstrated."
+        "Matching the stock camera’s processing or resolution was not demonstrated."
       ],
       "evidence": [
         "pose-camera-v1.2/README.md",
