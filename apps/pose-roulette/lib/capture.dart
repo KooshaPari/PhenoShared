@@ -75,28 +75,38 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       if(mounted)await openCamera();
     }catch(e){if(mounted)setState(()=>message='Camera unavailable: $e. Go back to attach a stock-camera original.');}
   }
+  Future<void> disposeCameraQuietly(CameraController camera)async{
+    try{await camera.dispose();}catch(_){/* The owner is already invalidated. */}
+  }
   Future<void> openCamera()async{
     if(cameras.isEmpty||!mounted||!cameraLifecycle.foreground)return;final token=cameraLifecycle.begin();
     setState((){opening=true;fit=null;livePoints={};silhouetteMatch=null;tracking.reset();});
-    final old=controller;controller=null;await old?.dispose();
+    final old=controller;controller=null;
+    try{await old?.dispose();}
+    catch(e){
+      if(mounted&&cameraLifecycle.owns(token))setState((){opening=false;message='Could not release the previous camera: $e';});
+      return;
+    }
     if(!mounted||!cameraLifecycle.owns(token))return;
     final next=CameraController(cameras[cameraIndex],ResolutionPreset.max,enableAudio:false,
       imageFormatGroup:Platform.isAndroid?ImageFormatGroup.nv21:ImageFormatGroup.bgra8888);
     try{
       await next.initialize();
-      if(!mounted||!cameraLifecycle.owns(token)){await next.dispose();return;}
+      if(!mounted||!cameraLifecycle.owns(token)){await disposeCameraQuietly(next);return;}
       await next.setFlashMode(FlashMode.off);
       final limits=await Future.wait([next.getMinZoomLevel(),next.getMaxZoomLevel(),next.getMinExposureOffset(),next.getMaxExposureOffset()]);
-      if(!mounted||!cameraLifecycle.owns(token)){await next.dispose();return;}
+      if(!mounted||!cameraLifecycle.owns(token)){await disposeCameraQuietly(next);return;}
       setState((){
         controller=next;minZoom=limits[0];maxZoom=min(limits[1],12);zoom=1.0.clamp(minZoom,maxZoom);
         minExposure=limits[2];maxExposure=limits[3];exposure=0;flash=FlashMode.off;
         message='Native still capture · maximum requested resolution. This is not a video-frame screenshot.';
       });
       await next.setZoomLevel(zoom);
-      if(!mounted||!cameraLifecycle.owns(token)){await next.dispose();return;}
+      if(!mounted||!cameraLifecycle.owns(token)){await disposeCameraQuietly(next);return;}
       await next.startImageStream((image)=>onPoseFrame(next,image,token));
-    }catch(e){await next.dispose();if(mounted&&generation==token)setState(()=>message='Could not start this camera: $e');}
+      // Suspension or camera switching can happen while the plugin starts its stream.
+      if(!mounted||!cameraLifecycle.owns(token))await disposeCameraQuietly(next);
+    }catch(e){await disposeCameraQuietly(next);if(mounted&&generation==token)setState(()=>message='Could not start this camera: $e');}
     finally{if(mounted&&generation==token)setState(()=>opening=false);}
   }
   @override void didChangeAppLifecycleState(AppLifecycleState state){
@@ -106,7 +116,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     if(!cameraLifecycle.foreground){
       // Invalidate initialization even before a controller has been published.
       // Its completion disposes its own controller instead of starting a stream.
-      controller=null;c?.dispose();if(mounted)setState((){opening=false;fit=null;livePoints={};silhouetteMatch=null;tracking.reset();message='Camera paused.';});
+      controller=null;if(c!=null)unawaited(disposeCameraQuietly(c));if(mounted)setState((){opening=false;fit=null;livePoints={};silhouetteMatch=null;tracking.reset();message='Camera paused.';});
     }else if(state==AppLifecycleState.resumed&&controller==null&&!opening&&!shooting&&cameras.isNotEmpty){openCamera();}
   }
   @override void dispose(){
@@ -117,7 +127,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       persistManualTerminal(manual);
     }
     cameraLifecycle.dispose();maskGeneration++;WidgetsBinding.instance.removeObserver(this);widget.deck.removeListener(syncPreparedAssets);subscription?.cancel();guideTicker?.cancel();
-    Native.cameraActive(false);controller?.dispose();livePose.close();liveSegment.close();source?.dispose();mask?.dispose();super.dispose();
+    final c=controller;
+    Native.cameraActive(false);if(c!=null)unawaited(disposeCameraQuietly(c));livePose.close();liveSegment.close();source?.dispose();mask?.dispose();super.dispose();
   }
   void report(Object e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}
   Future<void> capture()async{
