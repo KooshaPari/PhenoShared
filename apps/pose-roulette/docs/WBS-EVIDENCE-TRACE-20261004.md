@@ -1,3 +1,18 @@
+# Current checkpoint addendum — 2026-10-07
+
+This addendum supersedes the older version/count claims below; the original WBS mapping remains historical until a fresh requirement audit. It records evidence levels separately from acceptance.
+
+| Surface | Current source and evidence | Boundary |
+|---|---|---|
+| Android | 0.5.8+10, source `15c26635745bcd4cc0607c7ff5ec5c4d4253164a`; Codemagic run `6ac2b9e57394575b200b1547` finished in 6m04s. 57 hosted Flutter tests, 50 source checks, 5 packaging tests reported in draft PR #175. Development-signed arm64 debug APK and delivery ZIP linked there. | Build and hosted regression evidence only; no target-phone installation or acceptance. Recheck artifact hash against the build manifest before delivery. |
+| Web | 0.7.1-rc.12, source `616ba3758c0a09e8ea92b49e4f6ef1ad3c090203`; 28 core synthetic raster cases, 11 reliability test files, 26 identity checks, 38 asset hashes recorded. The existing production URL's live `app-version` meta tag read `0.7.1-rc.12` on 2026-10-07. | Live identity observed; exact deployed source/content hash has not been independently proven here. No new actual-model corpus or target-phone result. |
+| iOS | Earlier 0.5.8+8 unsigned Xcode compile succeeded. | No signed/installable IPA; signing paused by owner. |
+| Cost | Last recorded Codemagic observation in PR #175: 92/500 included minutes used, subscription disabled and no transactions. | Permanent zero spend; live billing state should be checked before any further hosted run. |
+
+The older 0.5.8+8 and rc.9 rows below are dated snapshots, not the current release. W03.6 hosted execution advanced through +10. W04.5–W04.8 and W05.7–W05.10 still need actual-model L3 and physical-device L4 qualification; L5 repeated user acceptance remains open. The next gate is to reconcile the latest APK manifest and live web source, then run difficult-reference inference and a complete physical-phone journey. No current completion percentage is assigned.
+
+---
+
 # Pose Roulette — WBS progress and evidence trace
 
 Snapshot: 2026-10-04. This table records implemented scope and remaining acceptance separately. No new weighted coverage calculation was performed. The older 50.5% full coverage, 52.9% core coverage and 48.3% readiness indices remain historical audit values, not current percentages.
