@@ -33,3 +33,15 @@ Remaining prerequisites: specific owner template publication/removal grant, actu
 normal merge eligibility, literal timestamps within that grant and rendered hash.
 Paid receiving/fulfillment/responding remain separately unauthorized. Cash0, no
 money accepted, datasets solicited, identity claims, contacts or other repos involved.
+
+## Critical visibility correction2026-10-06
+
+Primary GitHub repository API returned `private:true`, `visibility:"private"`.
+Therefore this repository's README is not a public acquisition surface. Existing
+push permission and GitHub's allowance for related README text do not establish
+public visibility or external audience reach. The proposed passive PUBLIC interest
+test is invalid in this channel as drafted; do not request approval as public-ready.
+No visibility change, collaborator invitation, new repository/account or publication
+is authorized or performed. Retain external HOLD until an actually public, permitted
+owner channel is independently established. This correction supersedes any earlier
+implication that merely merging the README would expose the offer publicly.

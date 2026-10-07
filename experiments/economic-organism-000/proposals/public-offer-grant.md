@@ -1,3 +1,5 @@
+> SUPERSEDED: this repository is private, so its README cannot serve the proposed public interest test. Historical draft retained below. The unapproved replacement destination is KooshaPari/parpoura-experiment-0; see public-front-grant.md. No publication or visibility change is authorized.
+
 # Proposed owner-repository interest test
 
 Status: UNSENT / NOT AUTHORIZED. Cash0. No economic result or audience reach claimed.
