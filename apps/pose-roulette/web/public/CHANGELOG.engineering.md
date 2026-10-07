@@ -10,7 +10,7 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 
 ## v0.7.1-rc.16 — 2026-10-07
 
-Web release candidate; deployment pending.
+Web release candidate; deployed to existing Vercel site.
 
 - Retry eligibility is error/cancelled without a ready guide or ready-fast detail failure. The latter queues detail directly without invalidating the fast mask. A prior cached detail-failure warning remains recognizable.
 

@@ -22,7 +22,7 @@
       "semver": "0.7.1-rc.16",
       "title": "Retry incomplete work without restarting ready guides",
       "date": "2026-10-07",
-      "availability": "Web release candidate; deployment pending",
+      "availability": "Web release candidate; deployed to existing Vercel site",
       "summary": "Retry incomplete now targets failed or cancelled references and detail failures that have a usable fast guide.",
       "changes": {
         "Fixed": [

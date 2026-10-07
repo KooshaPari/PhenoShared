@@ -19,7 +19,7 @@ No date or feature-completion promise is implied by this section.
 
 ## [v0.7.1-rc.16] — 2026-10-07 — Retry incomplete work without restarting ready guides
 
-**Availability:** Web release candidate; deployment pending.
+**Availability:** Web release candidate; deployed to existing Vercel site.
 
 Retry incomplete now targets failed or cancelled references and detail failures that have a usable fast guide.
 
