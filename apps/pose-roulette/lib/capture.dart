@@ -409,7 +409,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   Widget range(String title,double value,double low,double high,ValueChanged<double> change)=>Row(children:[
     SizedBox(width:82,child:Text(title)),Expanded(child:Slider(value:value.clamp(low,high),min:low,max:high,
       label:value.toStringAsFixed(1),onChanged:change))]);
-  Widget controls()=>SingleChildScrollView(padding:const EdgeInsets.fromLTRB(14,4,14,12),child:Column(children:[
+  Widget controls()=>SingleChildScrollView(key:const ValueKey('capture-controls-scroll'),padding:const EdgeInsets.fromLTRB(14,4,14,12),child:Column(children:[
     Text(message,textAlign:TextAlign.center,style:Theme.of(context).textTheme.bodySmall),
     const SizedBox(height:8),
     SegmentedButton<String>(segments:const [
@@ -422,7 +422,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     Row(children:[Expanded(child:FilledButton.tonal(onPressed:maskBusy||source==null?null:()=>buildMask(),
       child:Text(maskBusy?'Building guide…':'Build AI guide'))),const SizedBox(width:8),
       OutlinedButton(onPressed:maskBusy||source==null?null:edit,child:const Text('Edit / crop'))]),
-    Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
+    Wrap(alignment:WrapAlignment.spaceEvenly,crossAxisAlignment:WrapCrossAlignment.center,spacing:8,runSpacing:4,children:[
       IconButton(tooltip:'Change camera',onPressed:shooting||opening||cameras.length<2?null:(){cameraIndex=(cameraIndex+1)%cameras.length;openCamera();},icon:const Icon(Icons.cameraswitch)),
       DropdownButton<int>(value:timer,items:[0,3,10].map((n)=>DropdownMenuItem(value:n,child:Text(n==0?'No timer':'${n}s timer'))).toList(),onChanged:shooting?null:(v)=>setState(()=>timer=v!)),
       FilledButton(onPressed:shooting||opening||controller==null?null:capture,
@@ -449,7 +449,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       SwitchListTile.adaptive(contentPadding:EdgeInsets.zero,title:const Text('Auto-align guide'),
         subtitle:const Text('Uses the live silhouette when body joints are uncertain.'),
         value:autoAlign,onChanged:(v)=>setState((){autoAlign=v;if(v)manualAlignment=false;})),
-      Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
+      Wrap(alignment:WrapAlignment.center,crossAxisAlignment:WrapCrossAlignment.center,spacing:8,runSpacing:4,children:[
         TextButton.icon(onPressed:toggleGuideMirror,icon:const Icon(Icons.flip),label:const Text('Mirror guide')),
         TextButton(onPressed:resetGuideAlignment,child:const Text('Reset alignment'))]),
       const Padding(padding:EdgeInsets.all(8),child:Text('Drag, pinch and rotate the reference. Tap the live image to focus. Android volume keys act as a shutter only on this screen. Guides never enter the original photo.',textAlign:TextAlign.center))
@@ -649,6 +649,7 @@ class LiveSkeletonPainter extends CustomPainter{
   }
   @override bool shouldRepaint(covariant LiveSkeletonPainter old)=>true;
 }
+
 
 
 
