@@ -18,7 +18,10 @@ void main(){
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .setMockMethodCallHandler(const MethodChannel('space.phenotype.pose/native'),(call)async{
         calls.add(call.method);
-        if(call.method=='recap')return (call.arguments as Map)['output'];
+        if(call.method=='recap'){
+          final output=(call.arguments as Map)['output'] as String;
+          File(output).writeAsBytesSync([1,2,3]);return output;
+        }
         return null;
       });
     addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -51,16 +54,21 @@ void main(){
     expect(checks,1);expect(calls, isNot(contains('recap')));
     await tapControl('Cancel video export');
     expect(calls,contains('cancelRecap'));
-    // Start a successor before the cancelled IO completes. The old generation
-    // must neither dispatch nor reset the successor's encoding flag.
+    // Cancellation must retain the in-flight lock until the old operation
+    // settles, so a successor cannot collide with native cancellation.
+    expect(find.text('Make recap video'),findsNothing);
+    expect(find.text('Cancelling export…'),findsOneWidget);
+    first.complete(true);await tester.pump();await tester.pump();
+    expect(calls.where((c)=>c=='recap'),isEmpty);
     await tapControl('Make recap video');
     expect(checks,2);
-    first.complete(true);await tester.pump();
-    expect(calls.where((c)=>c=='recap'),isEmpty);
     expect(find.text('Cancel video export'),findsOneWidget);
-    second.complete(true);await tester.pump();await tester.pump();
+    second.complete(true);await tester.pump();
+    await tester.runAsync(()=>Future<void>.delayed(const Duration(milliseconds:30)));
+    await tester.pump();await tester.pump();
     expect(calls.where((c)=>c=='recap').length,1);
     expect(find.text('MP4 ready. Save or share it as a second file.'),findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }
+
