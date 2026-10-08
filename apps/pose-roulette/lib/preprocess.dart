@@ -11,6 +11,7 @@ import 'native.dart';
 import 'pose_semantics.dart';
 import 'preparation_lane.dart';
 import 'preparation_job.dart';
+import 'reference_pose_support.dart';
 
 class PosePreprocessor {
   PosePreprocessor(this.deck)
@@ -45,7 +46,8 @@ class PosePreprocessor {
         pose.prep.error='Previous processing was interrupted. Retrying locally.';
       }
       if (!pose.prep.ready || pose.prep.landmarks.isEmpty || pose.maskPath == null) enqueue(pose);
-      else if (pose.prep.quality != 'native-quality' && pose.prep.quality != 'manual') _enqueueQuality(pose);
+      else if (pose.prep.quality != 'manual' &&
+          (pose.prep.quality != 'native-quality' || needsReferencePoseRecovery(pose.prep))) _enqueueQuality(pose);
     }
   }
 
@@ -169,27 +171,24 @@ class PosePreprocessor {
   Future<Map<String,PosePoint>> _landmarks(mlpose.PoseDetector detector, String path, int width, int height) async {
     final poses=await detector.processImage(mlpose.InputImage.fromFilePath(path));
     if (poses.isEmpty) return {};
-    mlpose.Pose best=poses.first;
-    var bestVisible=-1;
-    for (final pose in poses) {
-      final visible=pose.landmarks.values.where((p)=>p.likelihood>.55).length;
-      if (visible>bestVisible) { best=pose; bestVisible=visible; }
+    final candidates=<Map<String,PosePoint>>[];
+    for(final pose in poses){
+      final points=<String,PosePoint>{};
+      for(final landmark in pose.landmarks.values){
+        if(!landmark.x.isFinite||!landmark.y.isFinite||!landmark.z.isFinite||!landmark.likelihood.isFinite)continue;
+        points[landmark.type.name]=PosePoint(
+          (landmark.x/width).clamp(-.5,1.5),
+          (landmark.y/height).clamp(-.5,1.5),
+          landmark.z/max(width,height),
+          landmark.likelihood.clamp(0,1));
+      }
+      candidates.add(points);
     }
-    final points=<String,PosePoint>{};
-    for (final landmark in best.landmarks.values) {
-      if(!landmark.x.isFinite||!landmark.y.isFinite||!landmark.z.isFinite||!landmark.likelihood.isFinite)continue;
-      points[landmark.type.name]=PosePoint(
-        (landmark.x/width).clamp(-.5,1.5),
-        (landmark.y/height).clamp(-.5,1.5),
-        landmark.z/max(width,height),
-        landmark.likelihood.clamp(0,1));
-    }
-    return points;
+    return bestReferencePose(candidates);
   }
 
 
-  int _poseSupport(Map<String,PosePoint> points) =>
-      points.values.where((p)=>p.confidence>.55).length;
+  int _poseSupport(Map<String,PosePoint> points) => referencePoseSupport(points);
 
   Map<String,PosePoint> _unrotate(Map<String,PosePoint> points,int quarter) {
     final q=((quarter%4)+4)%4;
@@ -386,18 +385,21 @@ class PosePreprocessor {
     // Accurate landmarks and quality segmentation are independent upgrades;
     // run them concurrently so one cannot serially double preparation time.
     _stage(pose,'quality-refinement');
-    final accurateFuture=observePreparationLane(_measuredLane(pose,'quality-pose',()=>pose.prep.landmarks.length>=10
+    final reusePose=reusableReferencePose(pose.prep.landmarks);
+    final accurateFuture=observePreparationLane(_measuredLane(pose,'quality-pose',()=>reusePose
       ?Future.value(pose.prep.landmarks)
       :_rotationRescue(pose.path,(path,width,height)=>Platform.isIOS
           ?_nativeReferencePose(path)
-          :_landmarks(_qualityPose,path,width,height)).timeout(qualityBudget),reused:pose.prep.landmarks.length>=10));
+          :_landmarks(_qualityPose,path,width,height)).timeout(qualityBudget),reused:reusePose));
     final matteFuture=observePreparationLane(_measuredLane(pose,'quality-matte',()=>Native.matte(pose.path,output,quality:'quality').timeout(qualityBudget)));
     try {
       final result=await accurateFuture;
       if(result.error!=null)throw result.error!;
       final accurate=result.value!;
       if(!_owns(pose,revision))return;
-      if(accurate.isNotEmpty){pose.prep.landmarks=accurate;pose.prep.semantics=describePose(accurate).json();}
+      if(isReferencePoseUpgrade(pose.prep.landmarks,accurate)){
+        pose.prep.landmarks=accurate;pose.prep.semantics=describePose(accurate).json();
+      }
     } catch(e) {
       warning=[warning,'Accurate pose: $e'].whereType<String>().join(' · ');
     }
@@ -431,3 +433,4 @@ class PosePreprocessor {
     await _fastPose.close();await _qualityPose.close();await _fastMask.close();
   }
 }
+
