@@ -218,8 +218,23 @@ final class RecapRenderer {
     let wheel=try image(wheelPath),reference=try image(referencePath),photo=try image(photoPath)
 
     let url=URL(fileURLWithPath:output);try? FileManager.default.removeItem(at:url)
-    let width=720,height=1280,fps:Int32=24,frames=Int(6.4*Double(fps))
+    let segment=args["segment"] as? String ?? "full"
+    let range:Range<Int>
+    switch segment {
+    case "full": range=0..<154
+    case "spin": range=0..<61
+    case "reference": range=61..<92
+    case "final": range=92..<154
+    default: throw NSError(domain:"PoseRoulette",code:20,userInfo:[NSLocalizedDescriptionKey:"Unknown recap segment"])
+    }
+    let width=720,height=1280,fps:Int32=24,frames=range.count
     let writer=try AVAssetWriter(outputURL:url,fileType:.mp4)
+    defer {
+      if writer.status != .completed {
+        writer.cancelWriting()
+        try? FileManager.default.removeItem(at:url)
+      }
+    }
     let settings:[String:Any]=[
       AVVideoCodecKey:AVVideoCodecType.h264,
       AVVideoWidthKey:width,AVVideoHeightKey:height,
@@ -243,7 +258,8 @@ final class RecapRenderer {
     guard writer.startWriting() else { throw writer.error ?? NSError(domain:"PoseRoulette",code:13,userInfo:[NSLocalizedDescriptionKey:"Could not start video writer"]) }
     writer.startSession(atSourceTime:.zero)
 
-    for frame in 0..<frames {
+    for localFrame in 0..<frames {
+      let frame=range.lowerBound+localFrame
       if isCancelled() { throw CancellationError() }
       while !input.isReadyForMoreMediaData {
         if isCancelled() { throw CancellationError() }
@@ -263,12 +279,12 @@ final class RecapRenderer {
       }
       drawFrame(ctx,wheel:wheel,reference:reference,photo:photo,frame:frame,fps:Int(fps),start:start,travel:travel,style:style,width:CGFloat(width),height:CGFloat(height))
       CVPixelBufferUnlockBaseAddress(buffer,[])
-      let time=CMTime(value:Int64(frame),timescale:fps)
+      let time=CMTime(value:Int64(localFrame),timescale:fps)
       if !adaptor.append(buffer,withPresentationTime:time) {
         throw writer.error ?? NSError(domain:"PoseRoulette",code:18,userInfo:[NSLocalizedDescriptionKey:"Could not append video frame"])
       }
-      if frame % 12 == 0 {
-        let progress=Double(frame)/Double(frames)
+      if localFrame % 12 == 0 {
+        let progress=Double(localFrame)/Double(frames)
         DispatchQueue.main.async { self.channel.invokeMethod("recapProgress",arguments:progress) }
       }
     }
@@ -284,3 +300,4 @@ final class RecapRenderer {
     return output
   }
 }
+
