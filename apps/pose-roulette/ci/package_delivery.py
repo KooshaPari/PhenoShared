@@ -17,18 +17,22 @@ def build_provenance(environ=None):
 def package(project, destination, platform, variant, source_revision):
     project, destination = Path(project).resolve(), Path(destination).resolve()
     version = re.search(r'^version:\s*(\S+)', (project/'pubspec.yaml').read_text(), re.M).group(1)
-    product_version = version.split('+')[0]
+    version_parts = re.fullmatch(r'(\d+\.\d+\.\d+)\+([1-9]\d*)', version)
+    if not version_parts:
+        raise ValueError('A product version and positive numeric native build counter are required')
+    product_version, build_number = version_parts.groups()
+    artifact_version = f'{product_version}-build{build_number}'
     if not re.fullmatch(r'[0-9a-f]{40}', source_revision):
         raise ValueError('An exact 40-character source commit is required')
     if platform == 'android':
         if variant not in ('debug', 'release'):
             raise ValueError('Android variant must be debug or release')
         source = project/f'build/app/outputs/flutter-apk/app-{variant}.apk'
-        name = f'PoseRoulette-{product_version}-android-arm64-{variant}.apk'
+        name = f'PoseRoulette-{artifact_version}-android-arm64-{variant}.apk'
         installable, signing = True, 'development key; not store distribution'
     elif platform == 'ios' and variant == 'unsigned':
         source = project/'build/ios/iphoneos/Runner.app'
-        name = f'PoseRoulette-{product_version}-ios-UNSIGNED-NOT-INSTALLABLE.app.zip'
+        name = f'PoseRoulette-{artifact_version}-ios-UNSIGNED-NOT-INSTALLABLE.app.zip'
         installable, signing = False, 'unsigned'
     else:
         raise ValueError('This packager only handles Android or unsigned iOS')
@@ -76,7 +80,7 @@ def package(project, destination, platform, variant, source_revision):
     (destination/'SHA256SUMS.txt').write_text(''.join(f'{digest(destination/n)}  {n}\n' for n in names))
     if platform == 'android':
         # One portable delivery contains the APK and its provenance together.
-        bundle = destination/f'PoseRoulette-{product_version}-android-arm64-{variant}-delivery.zip'
+        bundle = destination/f'PoseRoulette-{artifact_version}-android-arm64-{variant}-delivery.zip'
         with zipfile.ZipFile(bundle, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
             for n in names + ['SHA256SUMS.txt']:
                 archive.write(destination/n, n)
