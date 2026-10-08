@@ -22,6 +22,19 @@ class RecapRenderer(private val channel: MethodChannel) {
     private fun owns(token:Long)=generation.get()==token
     fun cancel() { synchronized(publicationLock){generation.incrementAndGet()} }
 
+    private fun validateAngles(start:Double,travel:Double) {
+        require(start.isFinite()&&travel.isFinite()&&(start+travel).isFinite()){
+            "Recap angles and their endpoint must be finite"
+        }
+    }
+
+    private fun rotationDegrees(start:Double,travel:Double,progress:Float):Float {
+        // Reduce radians before converting to Float degrees: a finite Double
+        // angle can otherwise overflow the Canvas rotation representation.
+        val radians=start+travel*progress.toDouble()
+        return ((radians%(2.0*Math.PI))*180.0/Math.PI).toFloat()
+    }
+
     private fun destinationFor(output:String,inputs:List<String>):File {
         val destination=File(output).canonicalFile
         require(inputs.none{File(it).canonicalFile==destination}){
@@ -51,16 +64,20 @@ class RecapRenderer(private val channel: MethodChannel) {
                 val photo = required(args, "photo")
                 val output = required(args, "output")
                 val destination=destinationFor(output,listOf(wheel,reference,photo))
-                val stage=File.createTempFile(".pose-recap-$token-",".mp4",destination.parentFile)
-                ownedStage=stage
                 val start = (args["start"] as? Number)?.toDouble() ?: 0.0
                 val travel = (args["travel"] as? Number)?.toDouble() ?: (Math.PI * 10)
+                validateAngles(start,travel)
+                val stage=File.createTempFile(".pose-recap-$token-",".mp4",destination.parentFile)
+                ownedStage=stage
                 val style = args["style"] as? String ?: "snap"
                 val segment = args["segment"] as? String ?: "full"
                 encode(wheel, reference, photo, stage.path, start, travel, style, segment, token)
                 main {
                     try{
-                        if(publishStage(stage,destination,token))reply.success(output)
+                        if(publishStage(stage,destination,token)){
+                            channel.invokeMethod("recapProgress",1.0)
+                            reply.success(output)
+                        }
                         else reply.error("RECAP_CANCELLED", "Video export superseded. The photo was not changed.", null)
                     }catch(error:Exception){
                         reply.error("RECAP",error.message?:"Video publication failed",null)
@@ -188,15 +205,15 @@ class RecapRenderer(private val channel: MethodChannel) {
             val cx=w/2;val cy=h*.48f;val size=560f
             for(g in 3 downTo 1){
                 val gp=max(0f,p-g*.012f)
-                val a=(start+travel*easeOut(gp))*180.0/Math.PI
-                canvas.save();canvas.translate(cx,cy);canvas.rotate(a.toFloat())
+                val a=rotationDegrees(start,travel,easeOut(gp))
+                canvas.save();canvas.translate(cx,cy);canvas.rotate(a)
                 imagePaint.alpha=25
                 drawContain(canvas,wheel,RectF(-size/2,-size/2,size/2,size/2),imagePaint)
                 canvas.restore()
             }
-            val a=(start+travel*easeOut(p))*180.0/Math.PI
+            val a=rotationDegrees(start,travel,easeOut(p))
             val pulse=1f+.035f*sin(p*18f)
-            canvas.save();canvas.translate(cx,cy);canvas.rotate(a.toFloat());canvas.scale(pulse,pulse)
+            canvas.save();canvas.translate(cx,cy);canvas.rotate(a);canvas.scale(pulse,pulse)
             imagePaint.alpha=255;drawContain(canvas,wheel,RectF(-size/2,-size/2,size/2,size/2),imagePaint);canvas.restore()
             val pointer=Path().apply{moveTo(cx,cy-size/2-8);lineTo(cx-24,cy-size/2-48);lineTo(cx+24,cy-size/2-48);close()}
             canvas.drawPath(pointer,Paint(Paint.ANTI_ALIAS_FLAG).apply{color=colors[3]})
@@ -327,7 +344,6 @@ class RecapRenderer(private val channel: MethodChannel) {
             if(!started||samples!=frames)throw IllegalStateException("Encoder did not preserve all template frames")
             checkExport()
             muxer.stop();muxerStopped=true;completed=true
-            main{if(owns(token))channel.invokeMethod("recapProgress",1.0)}
         }finally{
             try{ownedInput?.close()}catch(_:Exception){}
             try{ownedCodec?.stop()}catch(_:Exception){}
