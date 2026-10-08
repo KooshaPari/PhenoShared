@@ -192,3 +192,41 @@ workflows:
         # Upload and internal testing only; no external beta/App Store review.
         submit_to_testflight: false
         submit_to_app_store: false
+
+  pose-roulette-renderer-device-qa:
+    name: Pose Roulette renderer QA APK pair (compile only)
+    max_build_duration: 20
+    instance_type: mac_mini_m2
+    environment:
+      flutter: 3.35.7
+      java: 17
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - $HOME/.gradle/caches
+    scripts:
+      - name: Verify product source is unchanged from build 17
+        script: |
+          set -euo pipefail
+          PRODUCT_REVISION=$(git rev-parse '0824900^{commit}')
+          git diff --exit-code "$PRODUCT_REVISION" -- apps/pose-roulette/lib apps/pose-roulette/platform apps/pose-roulette/pubspec.yaml apps/pose-roulette/ci/prepare.py
+          python3 apps/pose-roulette/ci/source_preflight.py
+      - name: Generate isolated renderer QA package and test runner
+        script: python3 apps/pose-roulette/ci/prepare_renderer_runtime.py "$CM_BUILD_DIR/.cm/renderer-qa"
+      - name: Compile paired target and instrumentation APKs
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/.cm/renderer-qa"
+          flutter pub get
+          flutter build apk --debug --target-platform android-arm64
+          cd android
+          ./gradlew -Ptarget-platform=android-arm64 :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Verify signatures and package unexecuted device QA kit
+        script: |
+          set -euo pipefail
+          PRODUCT_REVISION=$(git rev-parse '0824900^{commit}')
+          python3 apps/pose-roulette/ci/package_renderer_runtime.py --project "$CM_BUILD_DIR/.cm/renderer-qa" --destination "$CM_BUILD_DIR/pose-delivery/renderer-qa/files" --product-revision "$PRODUCT_REVISION" --qa-revision "$CM_COMMIT"
+    artifacts:
+      - pose-delivery/renderer-qa/**
+      - .cm/renderer-qa/build/app/outputs/androidTest-results/**
+      - .cm/renderer-qa/build/app/reports/androidTests/**
