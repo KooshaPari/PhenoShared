@@ -1,4 +1,4 @@
-/* Pose Roulette 0.7.1-rc.23 — camera, progress gating and reference-only compositing.
+/* Pose Roulette 0.7.1-rc.24 — camera, progress gating and reference-only compositing.
  * Original still/system-camera blobs are NEVER re-encoded or drawn into a canvas.
  * Only the explicitly accepted video-frame fallback is encoded as JPEG.
  */
@@ -180,18 +180,22 @@
     Object.assign(S,result);S.maskRevision++;S.outsideKey=null;
     return result;
   }
-  async function persistMask(){
-    if(!S.pose||!S.baseMask)return false;
-    const pose=S.pose,mask=S.baseMask,id=pose.id,generation=S.generation,
+  async function persistMask(mask=S.baseMask){
+    if(!S.pose||!mask)return false;
+    const pose=S.pose,baseMask=S.baseMask,id=pose.id,generation=S.generation,
       sourceVersion=S.sourceVersion,maskVersion=S.maskVersion;
+    const current=()=>S.active&&S.pose===pose&&S.baseMask===baseMask&&S.generation===generation&&
+      S.sourceVersion===sourceVersion&&S.maskVersion===maskVersion;
     const blob=await PoseMasks.serialize(mask);
-    // Encoding can outlive a closed camera, a new reference, or a newer edit.
-    // Never commit that old mask to the currently selected pose.
-    if(!S.active||S.pose!==pose||S.baseMask!==mask||S.generation!==generation||
-      S.sourceVersion!==sourceVersion||S.maskVersion!==maskVersion)return false;
-    // The selected pose may be the canonical deck object. Only validated
-    // preprocessing may replace its saved mask and derived assets.
-    window.dispatchEvent(new CustomEvent('pose-mask-updated',{detail:{id,blob}}));
+    if(!current())return false;
+    // The listener owns validation and canonical persistence. Its acknowledgement
+    // distinguishes a usable replacement from a dispatched, unvalidated candidate.
+    const detail={id,blob,completion:null};
+    window.dispatchEvent(new CustomEvent('pose-mask-updated',{detail}));
+    if(!detail.completion)throw Error('Guide validation is unavailable. Keep this edit and retry.');
+    const result=await detail.completion;
+    if(!current()||!result?.applied)return false;
+    S.maskPersistenceWarning=result.warning||null;
     return true;
   }
   function changeGuide(){
@@ -204,6 +208,7 @@
     S.guide=S.source;status('No cutout yet. Build the local AI guide, or Edit mask to trace by hand. Showing the whole reference for now.');drawGuide();
   }
   async function buildMask(inEditor=false){
+    if(inEditor&&E.saving)return;
     if(!S.source){
       const text='Reference image still loading. Guide generation and mask editing will be available after it loads.';
       status(text);if(inEditor)$('editorStatus').textContent=text;
@@ -222,7 +227,7 @@
     finally{if(version===S.maskVersion){S.maskBusy=false;updateGuideControls();$('cancelMaskBuild').hidden=true;}}
   }
   function cancelMask(){const owned=S.maskBusy;S.maskVersion++;S.maskBusy=false;if(owned)PoseMasks.cancel('camera');updateGuideControls();$('cancelMaskBuild').hidden=true;}
-  const E={mask:null,undo:[],points:[],crop:null,drag:null,previous:null};
+  const E={mask:null,undo:[],points:[],crop:null,drag:null,previous:null,saving:false};
   function pushUndo(){if(!E.mask)return;E.undo.push(E.mask.getContext('2d').getImageData(0,0,E.mask.width,E.mask.height));if(E.undo.length>6)E.undo.shift();$('editorUndo').disabled=!E.undo.length;}
   function editPoint(e){const r=$('maskEditorCanvas').getBoundingClientRect();return{x:clamp((e.clientX-r.left)/r.width,0,1)*E.mask.width,y:clamp((e.clientY-r.top)/r.height,0,1)*E.mask.height};}
   function editorLayout(){
@@ -244,16 +249,30 @@
   function openEditor(){
     if(!S.source){status('Reference image still loading. Edit / trace mask will be available after it loads.');updateGuideControls();return;}cancelMask();
     E.mask=makeCanvas(S.source.width,S.source.height);if(S.baseMask)E.mask.getContext('2d').drawImage(S.baseMask,0,0);
-    E.undo=[];E.points=[];E.crop=null;E.drag=null;E.previous=null;
+    E.undo=[];E.points=[];E.crop=null;E.drag=null;E.previous=null;E.saving=false;$('applyMask').disabled=false;
     $('editorUndo').disabled=true;$('editorTool').value=S.baseMask?'add':'polygon';$('maskEditor').hidden=false;
     $('editorStatus').textContent=S.baseMask?'Purple is included. Brush missing fingers or clothing in; erase the rest.':'Build AI after cropping around the person, or tap around a silhouette and Close trace. No download is needed for manual tracing.';
     renderEditor();$('closeMaskEditor').focus();
   }
   function closeEditor(){cancelMask();$('maskEditor').hidden=true;E.mask=null;E.undo=[];E.points=[];$('editMask').focus();}
   async function applyEditor(){
-    if(!E.mask)return;cancelMask();
-    S.baseMask=E.mask;processMask();if(['ghost','edges','off'].includes($('guideMode').value))$('guideMode').value='outline';
-    if(!await persistMask())return;closeEditor();changeGuide();
+    if(!E.mask||E.saving)return;cancelMask();
+    const draft=E.mask,version=S.maskVersion;E.saving=true;$('applyMask').disabled=true;
+    $('editorStatus').textContent='Validating corrected guide and saving it…';
+    try{
+      if(!await persistMask(draft)){
+        if(E.mask===draft&&S.maskVersion===version)$('editorStatus').textContent='This edit was superseded. Your draft is still here; retry to use it.';
+        return;
+      }
+      if(E.mask!==draft||S.maskVersion!==version)return;
+      S.baseMask=draft;processMask();if(['ghost','edges','off'].includes($('guideMode').value))$('guideMode').value='outline';
+      const warning=S.maskPersistenceWarning;closeEditor();changeGuide();
+      if(warning)status(warning);
+    }catch(error){
+      if(E.mask===draft&&S.maskVersion===version)$('editorStatus').textContent='Guide was not saved: '+error.message+' Your draft is still here. Correct it or retry.';
+    }finally{
+      if(E.mask===draft){E.saving=false;$('applyMask').disabled=false;}
+    }
   }
   function paintBrush(p){
     const ctx=E.mask.getContext('2d'),tool=$('editorTool').value,r=Number($('editorBrush').value)/100*Math.max(E.mask.width,E.mask.height)/2;
@@ -262,24 +281,25 @@
     ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over';E.previous=p;renderEditor();
   }
   $('maskEditorCanvas').addEventListener('pointerdown',e=>{
-    if(!E.mask||S.maskBusy)return;e.preventDefault();const c=$('maskEditorCanvas'),p=editPoint(e),tool=$('editorTool').value;c.setPointerCapture(e.pointerId);E.drag=p;
+    if(!E.mask||E.saving||S.maskBusy)return;e.preventDefault();const c=$('maskEditorCanvas'),p=editPoint(e),tool=$('editorTool').value;c.setPointerCapture(e.pointerId);E.drag=p;
     if(tool==='polygon'){E.points.push(p);$('editorUndo').disabled=false;renderEditor();return;}
     if(tool==='keep'){pushUndo();if(!PoseMasks.keepComponent(E.mask,p.x,p.y))$('editorStatus').textContent='Tap inside an included silhouette.';else $('editorStatus').textContent='Kept the connected silhouette you tapped. Detached pieces can be restored with the brush or Undo.';renderEditor();return;}
     if(tool==='crop'){E.crop={x:p.x,y:p.y,w:1,h:1};renderEditor();return;}
     pushUndo();E.previous=null;paintBrush(p);
   });
   $('maskEditorCanvas').addEventListener('pointermove',e=>{
-    if(!E.drag||S.maskBusy)return;const p=editPoint(e),tool=$('editorTool').value;
+    if(!E.drag||E.saving||S.maskBusy)return;const p=editPoint(e),tool=$('editorTool').value;
     if(tool==='crop'){E.crop={x:Math.min(E.drag.x,p.x),y:Math.min(E.drag.y,p.y),w:Math.abs(p.x-E.drag.x),h:Math.abs(p.y-E.drag.y)};renderEditor();}
     else if(tool==='add'||tool==='erase')paintBrush(p);
   });
   ['pointerup','pointercancel','lostpointercapture'].forEach(type=>$('maskEditorCanvas').addEventListener(type,()=>{E.drag=null;E.previous=null;if(E.crop&&(E.crop.w<20||E.crop.h<20))E.crop=null;}));
   $('editorFinishTrace').addEventListener('click',()=>{
+    if(E.saving)return;
     if(!E.mask||E.points.length<3){$('editorStatus').textContent='Tap at least 3 points around the silhouette first.';return;}
     pushUndo();const c=E.mask.getContext('2d');c.fillStyle='#fff';c.beginPath();E.points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.fill();E.points=[];renderEditor();$('editorStatus').textContent='Trace added. Erase holes between arms and body, then Use this guide.';
   });
-  $('editorUndo').addEventListener('click',()=>{if(E.points.length){E.points.pop();renderEditor();return;}if(E.mask&&E.undo.length){E.mask.getContext('2d').putImageData(E.undo.pop(),0,0);$('editorUndo').disabled=!E.undo.length;renderEditor();}});
-  $('editorClear').addEventListener('click',()=>{if(!E.mask)return;pushUndo();E.mask.getContext('2d').clearRect(0,0,E.mask.width,E.mask.height);E.points=[];renderEditor();});
+  $('editorUndo').addEventListener('click',()=>{if(E.saving)return;if(E.points.length){E.points.pop();renderEditor();return;}if(E.mask&&E.undo.length){E.mask.getContext('2d').putImageData(E.undo.pop(),0,0);$('editorUndo').disabled=!E.undo.length;renderEditor();}});
+  $('editorClear').addEventListener('click',()=>{if(!E.mask||E.saving)return;pushUndo();E.mask.getContext('2d').clearRect(0,0,E.mask.width,E.mask.height);E.points=[];renderEditor();});
   $('editorTool').addEventListener('change',()=>{E.drag=null;E.previous=null;$('editorStatus').textContent={add:'Paint missing hands, hair or clothing into the silhouette.',erase:'Erase background and gaps between limbs.',polygon:'Tap around the outline; Close trace fills it. Brush afterward for detail.',crop:'Drag a box around the person, then run AI again. This crops the model input, not your saved photo.',keep:'Tap an included connected silhouette. Other disconnected regions will be removed; Undo restores them.'}[$('editorTool').value];});
   $('editMask').addEventListener('click',openEditor);$('closeMaskEditor').addEventListener('click',closeEditor);$('applyMask').addEventListener('click',applyEditor);
   $('editorAI').addEventListener('click',()=>buildMask(true));$('buildGuide').addEventListener('click',()=>buildMask(false));$('cancelMaskBuild').addEventListener('click',()=>{cancelMask();status('AI cancelled. Your existing guide is unchanged.');});
@@ -326,6 +346,25 @@
   function extFor(blob,fallback='jpg'){
     const t=(blob?.type||'').toLowerCase();return t.includes('png')?'png':t.includes('webp')?'webp':t.includes('heic')||t.includes('heif')?'heic':t.includes('mp4')?'mp4':t.includes('webm')?'webm':fallback;
   }
+  async function templateManifest(files,meta,owns=()=>true){
+    const entries=[];
+    for(const item of files){
+      if(!owns())return null;
+      let sha256=null;
+      if(globalThis.crypto?.subtle){
+        const bytes=await timeout(item.blob.arrayBuffer(),10000,'Reading exported file timed out. Your original is safe; retry the pack.');
+        if(!owns())return null;
+        const digest=await timeout(globalThis.crypto.subtle.digest('SHA-256',bytes),10000,'Checking exported file timed out. Your original is safe; retry the pack.');
+        if(!owns())return null;
+        sha256=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+      }
+      entries.push({name:item.name,type:item.type||item.blob.type||'application/octet-stream',bytes:item.blob.size,sha256,
+        ...(item.clip?{clip:item.clip}:{}),...(item.original?{original:true}:{})});
+    }
+    return {format:'pose-roulette-template-pack',version:1,...meta,order:entries.map(x=>x.name),files:entries,
+      integrity:entries.every(x=>x.sha256)?'sha256':'unavailable',
+      notes:'Silent clips. Choose licensed music/template inside Instagram or Edits. Original image bytes are unchanged. Checksums describe each media file; the manifest does not hash itself.'};
+  }
   async function makeTemplatePack(){
     if(!S.shot||!S.pose||!S.spin||S.templateBusy||S.recapBusy)return;
     const version=S.templateVersion=(S.templateVersion||0)+1,shot=S.shot,pose=S.pose,spin=S.spin,style=document.querySelector('.recap-style[aria-pressed="true"]')?.dataset.style||'snap';
@@ -343,18 +382,20 @@
         if(!owns())return;
         const result=await PoseRecap.create({...common,options:{...opts,segment:seg},progress:t=>{if(owns())$('templatePackStatus').textContent=t;}});
         if(!owns())return;
-        clips.push({blob:result.blob,name:result.name,type:result.blob.type});
+        clips.push({blob:result.blob,name:result.name,type:result.blob.type,clip:{startMs:seg.start,endMs:seg.end,durationSeconds:result.duration,width:result.width,height:result.height,silent:!result.sound,renderedFrames:result.renderedFrames,warning:result.warning||null}});
       }
       if(!owns())return;
       const ref=pose.blob,refName='04-reference.'+extFor(ref),photoName='05-clean-original.'+extFor(shot);
-      const manifest={format:'pose-roulette-template-pack',version:1,appVersion:document.querySelector('meta[name="app-version"]')?.content||'unknown',createdAt:new Date().toISOString(),poseName:S.pose.name||'Pose',style,
-        order:['01-spin','02-selected-pose','03-final-photo-hold','04-reference','05-clean-original'],notes:'Silent clips. Choose licensed music/template inside Instagram or Edits. Clean original is unchanged.'};
-      const files=[...clips,{blob:ref,name:refName,type:ref.type||'image/jpeg'},{blob:shot,name:photoName,type:shot.type||'image/jpeg'},
-        {blob:new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}),name:'pose-template-pack.json',type:'application/json'}];
-      const prep=window.PoseDeck?.get(S.pose.id)?.prep;if(prep?.cutout instanceof Blob)files.push({blob:prep.cutout,name:'06-subject-cutout.png',type:'image/png'});
+      const files=[...clips,{blob:ref,name:refName,type:ref.type||'application/octet-stream',original:true},{blob:shot,name:photoName,type:shot.type||'application/octet-stream',original:true}];
+      const prep=common.referencePrepared;
+      if(prep?.cutout instanceof Blob)files.push({blob:prep.cutout,name:'06-subject-cutout.'+extFor(prep.cutout,'png'),type:prep.cutout.type||'image/png'});
+      $('templatePackStatus').textContent='Checking exported files…';
+      const manifest=await templateManifest(files,{appVersion:document.querySelector('meta[name="app-version"]')?.content||'unknown',createdAt:new Date().toISOString(),poseName:pose.name||'Pose',style},owns);
+      if(!manifest||!owns())return;
+      files.push({blob:new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}),name:'pose-template-pack.json',type:'application/json'});
       S.templatePack=files;
       for(const item of files){const url=URL.createObjectURL(item.blob);S.templateURLs.push(url);const a=document.createElement('a');a.className='camera-download';a.href=url;a.download=item.name;a.textContent='Save '+item.name;$('templatePackDownloads').appendChild(a);}
-      $('templatePackActions').hidden=false;$('templatePackStatus').textContent=`Ready · ${files.length} files · 3 silent clips + reference + clean original${prep?.cutout instanceof Blob?' + cutout':''}. Choose music/template inside Instagram / Edits.`;
+      $('templatePackActions').hidden=false;$('templatePackStatus').textContent=`Ready · ${files.length} files · 3 silent clips + reference + clean original${prep?.cutout instanceof Blob?' + cutout':''}. ${clips.some(x=>x.clip.warning)?'Some clips rendered slowly; see the manifest and check playback. ':''}Choose music/template inside Instagram / Edits.`;
     }catch(e){if(S.templateVersion===version)$('templatePackStatus').textContent=e.message||String(e);}
     finally{if(S.templateVersion===version){S.templateBusy=false;$('makeTemplatePack').disabled=!S.spin||!PoseRecap.supported();$('cancelTemplatePack').hidden=true;}}
   }
@@ -544,7 +585,7 @@
   $('cameraDiagnostics').addEventListener('click',async()=>{
     const photos=window.PoseDeck?.photos?.()||[],prep={total:photos.length,ready:0,warnings:0,stages:{}};
     for(const p of photos){const st=p.prep?.stage||'unknown';prep.stages[st]=(prep.stages[st]||0)+1;if(p.prep?.ready)prep.ready++;if(p.prep?.warning)prep.warnings++;}
-    const info={version:'0.7.1-rc.23',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
+    const info={version:'0.7.1-rc.24',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
       preprocessing:{version:window.PosePreparation?.VERSION||null,...prep,lifecycle:window.PosePreparation?.diagnostics?.()||null},tps:{available:window.PoseTPS?.available?.()||false,error:window.PoseTPS?.error?.()||null,module:window.PoseTPS?.module||null,mesh:window.PoseTPS?.validation?.()||null},
       userAgent:navigator.userAgent,secureContext:window.isSecureContext,visibility:document.visibilityState,online:navigator.onLine,
       preview:{width:video.videoWidth,height:video.videoHeight},stillCapture:!!S.ic,settings:S.track?.getSettings(),photoCapabilities:S.photoCaps};

@@ -8,6 +8,19 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.24 — 2026-10-08
+
+Private QA candidate.
+
+- Model selection, segmentation thresholds and inference deadlines are unchanged.
+
+### Evidence / provenance
+
+- `tests-reliability/anatomy-readiness.test.cjs`
+- `tests-reliability/camera-mask-persistence.test.cjs`
+- `tests-reliability/manual-mask-atomic-event.test.cjs`
+- `tests-reliability/template-manifest.test.cjs`
+
 ## v0.7.1-rc.23 — 2026-10-07
 
 Private QA candidate.

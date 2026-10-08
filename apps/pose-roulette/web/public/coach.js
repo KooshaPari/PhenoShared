@@ -6,7 +6,7 @@
   const $=id=>document.getElementById(id),stabilizer=new PoseFit.Stabilizer(),lock=new PoseRegistration.Lock(),evidence=new PoseTracking.EvidenceState();
   const hud=document.createElement('section');hud.id='fitHud';hud.className='fit-hud';hud.hidden=true;
   hud.setAttribute('aria-label','Live alignment status');
-  hud.innerHTML='<div class="fit-compact"><span class="fit-dot" aria-hidden="true"></span><strong id="fitScore">—</strong><span id="fitGrade">SEARCH</span><p id="fitHint" role="status">Find the person in frame…</p></div><small id="fitDetail"></small><div id="fitBreakdown" hidden><span id="shapeScore"></span><span id="spreadScore"></span><span id="framingScore"></span><span id="visibleScore"></span></div>';
+  hud.innerHTML='<div class="fit-compact"><span class="fit-dot" aria-hidden="true"></span><strong id="fitScore">—</strong><span id="fitGrade">SEARCH</span><p id="fitHint" role="status">Find the person in frame…</p></div><small id="fitDetail"></small><div id="fitBreakdown" hidden><span id="shapeScore"></span><span id="spreadScore"></span><span id="framingScore"></span><span id="visibleScore"></span></div><div id="fitAnatomy" hidden><small>Observed 2D limb angles · image estimates</small><p id="referenceAnatomy"></p><p id="liveAnatomy"></p></div>';
   $('cameraWell').append(hud);
   const skeleton=document.createElement('canvas');skeleton.id='fitSkeleton';skeleton.setAttribute('aria-hidden','true');$('cameraFrame').append(skeleton);
   const settings=document.createElement('div');settings.className='coach-settings';
@@ -21,7 +21,7 @@
   function enabled(){const s=view();return !!(s?.active&&s.stream&&!document.hidden&&mode.value!=='off'&&$('shotReview').hidden&&$('maskEditor').hidden);}
   function signal(color,state){hud.style.setProperty('--fit-color',color);hud.dataset.state=state;$('cameraFrame').style.setProperty('--pose-fit-color',color);$('cameraFrame').dataset.fitState=state;window.PoseCameraCoachColor?.(color,state);}
   function clearSkeleton(){skeleton.getContext('2d').clearRect(0,0,skeleton.width,skeleton.height);}
-  function chrome(){hud.dataset.mode=mode.value;hud.hidden=!enabled();skeleton.hidden=mode.value!=='coach'||hud.hidden;$('fitBreakdown').hidden=mode.value!=='coach';if(hud.hidden)clearSkeleton();}
+  function chrome(){hud.dataset.mode=mode.value;hud.hidden=!enabled();skeleton.hidden=mode.value!=='coach'||hud.hidden;$('fitBreakdown').hidden=mode.value!=='coach';$('fitAnatomy').hidden=mode.value!=='coach'||hud.hidden;if(hud.hidden)clearSkeleton();}
   function invalid(reason,code='wait'){
     stabilizer.reset();clearSkeleton();hud.classList.add('uncertain');signal('#918c9c',code);
     $('fitScore').textContent='—';$('fitGrade').textContent=code==='no-person'?'SEARCH':'WAIT';$('fitHint').textContent=reason;
@@ -48,7 +48,7 @@
     // this only improves visual registration before coaching the residual.
     window.PoseCameraAdaptiveGuide?.(r.adaptation?.enabled?r.adaptation:null);paint(r);
   }
-  function displayShape(r,locked){
+  function displayShape(r,locked,jointStatus=''){
     stabilizer.reset();clearSkeleton();hud.classList.remove('uncertain');signal('#86d4ed',locked?'silhouette':'acquiring');
     $('fitScore').textContent='—';$('fitGrade').textContent=locked?'SHAPE':'ALIGN';
     $('fitHint').textContent=locked?'Silhouette aligned · approximate pose':'Shape found · hold briefly';
@@ -56,11 +56,26 @@
     $('fitDetail').textContent=adapted
       ?`${r.similarity}% canonical rigid overlap · ${r.residualSimilarity}% after bounded guide deformation — not an anatomical score.`
       :`${r.similarity}% mask overlap after rigid registration — not a body-pose score. Joint guidance unavailable.`;
+    if(jointStatus)$('fitDetail').textContent+=' '+jointStatus;
     $('shapeScore').textContent='Canonical mask '+r.similarity;
     $('spreadScore').textContent=adapted?`Guide deformation ${r.adaptation.pressure}%`:'Anatomy not scored';
     $('framingScore').textContent=adapted?'Rigid lock + bounded shape':'Uniform scale + rotation';$('visibleScore').textContent='';
     // maskFit already baked its bounded deformation into the displayed matrix.
     window.PoseCameraAdaptiveGuide?.(null);
+  }
+  function anatomyLine(points,label,aspect=1){
+    const anatomy=window.PoseSemantics?.readiness(points||[]),semantics=window.PoseSemantics?.describe(points||[],{aspect});
+    if(!anatomy||!semantics)return `${label}: anatomy not measured.`;
+    if(!anatomy.count)return `${label}: no observed body joints. ${anatomy.recovery}`;
+    const value=name=>anatomy.measurableAngles.includes(name)&&Number.isFinite(semantics.metrics[name])?`${Math.round(semantics.metrics[name])}°`:'unknown';
+    const regions=Object.entries(anatomy.regions).filter(([,region])=>!region.complete).map(([name])=>({torso:'torso',leftArm:'left arm',rightArm:'right arm',leftLeg:'left leg',rightLeg:'right leg'})[name]);
+    return `${label}: elbow L ${value('leftElbow')} / R ${value('rightElbow')}; knee L ${value('leftKnee')} / R ${value('rightKnee')}. ${anatomy.count}/12 joints observed.`
+      +(regions.length?` Incomplete regions: ${regions.join(', ')}.`:'');
+  }
+  function updateAnatomy(reference,live,{referenceAspect=1,liveAspect=1,error=''}={}){
+    if(mode.value!=='coach')return;
+    $('referenceAnatomy').textContent=anatomyLine(reference,'Reference',referenceAspect);
+    $('liveAnatomy').textContent=error?'Live: joint tracking unavailable. Retry tracking.':anatomyLine(live,'Live',liveAspect);
   }
   function mappedReference(points,m,referenceMirror,previewMirror){
     const out=[];
@@ -77,6 +92,7 @@
     if(s.busy||s.counting){invalid('Photo capture takes priority');return;}
     const live=poseResult&&poseResult.poseId===p?.id&&poseResult.sourceRevision===prep?.updatedAt&&now-poseResult.capturedAt<TTL?poseResult.data:null;
     const mask=maskResult&&maskResult.poseId===p?.id&&maskResult.sourceRevision===prep?.updatedAt&&now-maskResult.capturedAt<TTL?maskResult.data.registration:null;
+    updateAnatomy(prep?.landmarks,live?.landmarks?.[0],{referenceAspect:(prep?.width||s.source?.width)/(prep?.height||s.source?.height),liveAspect:frame.clientWidth/frame.clientHeight,error:poseError});
     let anatomical=null,registration=null;
     if(prep?.landmarks?.length&&live?.landmarks?.length===1){
       const pts=live.landmarks[0],ratio=(prep.width||s.source?.width)/(prep.height||s.source?.height);
@@ -110,12 +126,17 @@
       const r=qualified.qualified?entry.locked:null;
       if(r&&s.autoAlign)window.PoseCameraSetRegistration?.({...r,matrix:previewMirror?PoseRegistration.compose(PoseRegistration.mirror,r.matrix):r.matrix});
       window.PoseCameraSetTPSAnchors?.(null);
-      displayShape(mask,!!r);lastUpdate=now;return;
+      const referenceAnatomy=window.PoseSemantics?.readiness(prep?.landmarks||[]);
+      const liveAnatomy=window.PoseSemantics?.readiness(live?.landmarks?.[0]||[]);
+      const jointStatus=poseError?'Joint tracking unavailable · Retry tracking.':anatomical?.reason
+        ||(referenceAnatomy?.state==='none'?'Reference has no observed body joints · use a clearer reference and retry preparation.':referenceAnatomy?.state==='partial'?`Reference: ${referenceAnatomy.summary}. ${referenceAnatomy.recovery}`:liveAnatomy?.count?`Live: ${liveAnatomy.summary}. ${liveAnatomy.recovery}`:'Joint tracking is looking for a visible torso.');
+      displayShape(mask,!!r,jointStatus);lastUpdate=now;return;
     }
     const lost=evidence.update({observedAt:now,id:`loss-${Math.max(poseResult?.at||0,maskResult?.at||0)}`},now);hud.dataset.capability=lost.state;
     lock.reset();window.PoseCameraSetRegistration?.(null);window.PoseCameraSetTPSAnchors?.(null);
     const reasons={'different-silhouette':'Shape differs · align the person with the guide','multiple-regions':'Several regions in view · isolate one subject','orientation-ambiguous':'Shape found · rotate the guide to choose orientation','foreground-fills-frame':'Move back until the subject boundary is visible'};
     if(mask&&!mask.valid){invalid(reasons[mask.reason]||'Find the person in frame','no-person');return;}
+    if(poseError&&!mask){invalid('Joint tracking unavailable · Retry tracking');return;}
     if(maskError&&!live){invalid('Shape tracking unavailable · Retry tracking');return;}
     if(maskStage&&!maskResult){invalid(maskStage);$('fitDetail').textContent='Camera works while tracking starts. No reference landmarks are required.';return;}
     if(anatomical){invalid(anatomical.reason,anatomical.reasonCode);return;}

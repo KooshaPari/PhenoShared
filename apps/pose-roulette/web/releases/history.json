@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.23",
+  "current_version": "0.7.1-rc.24",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,40 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-24",
+      "label": "v0.7.1-rc.24",
+      "semver": "0.7.1-rc.24",
+      "title": "See observed anatomy and complete corrected guides",
+      "date": "2026-10-08",
+      "availability": "Private QA candidate",
+      "summary": "Partial joints and observed image angles are explained; corrected guides wait for validation and exported packs describe their exact files.",
+      "changes": {
+        "Added": [
+          "Coach detail shows observed reference/live elbow and knee angles with missing regions.",
+          "Template manifest records ordered media filenames, sizes, checksums and clip metadata."
+        ],
+        "Fixed": [
+          "Wide camera frames retain valid joints when measuring pose geometry.",
+          "Guide readiness distinguishes partial and missing joint evidence.",
+          "Mask editor waits for validated replacement and exposes session-only storage failures."
+        ]
+      },
+      "limits": [
+        "Synthetic/injected feature regressions do not certify successful model inference or physical-camera acceptance.",
+        "New native renderer/export source requires compile and device checks.",
+        "Production remains RC19."
+      ],
+      "engineering": [
+        "Model selection, segmentation thresholds and inference deadlines are unchanged."
+      ],
+      "evidence": [
+        "tests-reliability/anatomy-readiness.test.cjs",
+        "tests-reliability/camera-mask-persistence.test.cjs",
+        "tests-reliability/manual-mask-atomic-event.test.cjs",
+        "tests-reliability/template-manifest.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-23",
       "label": "v0.7.1-rc.23",

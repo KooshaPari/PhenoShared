@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.23 · early-access web app**
+**Current release: v0.7.1-rc.24 · early-access web app**
 
-Keep corrected masks with their original pose. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+See observed anatomy and complete corrected guides. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,29 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.24] — 2026-10-08 — See observed anatomy and complete corrected guides
+
+**Availability:** Private QA candidate.
+
+Partial joints and observed image angles are explained; corrected guides wait for validation and exported packs describe their exact files.
+
+### Added
+
+- Coach detail shows observed reference/live elbow and knee angles with missing regions.
+- Template manifest records ordered media filenames, sizes, checksums and clip metadata.
+
+### Fixed
+
+- Wide camera frames retain valid joints when measuring pose geometry.
+- Guide readiness distinguishes partial and missing joint evidence.
+- Mask editor waits for validated replacement and exposes session-only storage failures.
+
+### Still open / qualification
+
+- Synthetic/injected feature regressions do not certify successful model inference or physical-camera acceptance.
+- New native renderer/export source requires compile and device checks.
+- Production remains RC19.
 
 ## [v0.7.1-rc.23] — 2026-10-07 — Keep corrected masks with their original pose
 

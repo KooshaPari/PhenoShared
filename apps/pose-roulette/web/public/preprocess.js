@@ -393,7 +393,7 @@
     decoded.set(p.id,{stamp:prep.updatedAt,value});while(decoded.size>3)decoded.delete(decoded.keys().next().value);return value;
   }
   async function repair(p,maskBlob){
-    if(!p)return;jobs.finish(jobs.current.get(p.id),'superseded');
+    if(!p)return {applied:false};jobs.finish(jobs.current.get(p.id),'superseded');
     versions.set(p.id,(versions.get(p.id)||0)+1);decoded.delete(p.id);const revision=versions.get(p.id);
     for(const queue of [fastQueue,qualityQueue]){let i;while((i=queue.indexOf(p.id))>=0)queue.splice(i,1);}
     if(currentFast?.id===p.id){PoseReferenceEngine.destroy('Manual mask superseded automatic preparation');PoseMasks.cancel();}
@@ -401,14 +401,26 @@
     const job=jobs.start(p.id,{generation:revision,sourceRevision:sources.get(p.id)?.revision??1,stage:'manual-mask-validation',budgetMs:30000,attempt:1});
     try{
     const assetsResult=await within((async()=>{const c=await source(p.blob),base=await source(maskBlob);return {c,base,assets:await derived(p,c,base)};})(),15000,'Corrected guide preparation timed out. Retry the edit.');
-    if(!owns(p,revision))return;const {c,base,assets}=assetsResult;p.mask=maskBlob;
+    if(!owns(p,revision))return {applied:false};const {c,base,assets}=assetsResult;
+    if(!Number.isFinite(assets.coverage)||assets.coverage<.005||assets.coverage>.96)throw Error('Corrected mask must include a clear subject and leave some background.');
+    p.mask=maskBlob;
     p.prep={...(p.prep||{}),version:VERSION,status:'ready',stage:'Ready',ready:true,quality:'manual',...assets,
       landmarks:p.prep?.landmarks||[],worldLandmarks:p.prep?.worldLandmarks||[],silhouette:silhouetteStats(base,p.prep?.landmarks||[],c.width,c.height),manualMask:true,persistenceWarning:null,warning:'Hand-corrected mask. Body landmarks are unchanged; crop/re-upload if the target person changed.',updatedAt:Date.now()};
-    const cached=await persist(p,revision);if(!owns(p,revision))return;
+    const cached=await persist(p,revision);if(!owns(p,revision))return {applied:false};
     if(!cached){p.prep.persistenceWarning='Corrected guide is usable for this session; cache write failed. Save or retry before reloading.';p.prep.warning=[p.prep.warning,p.prep.persistenceWarning].filter(Boolean).join(' · ');}
-    notify(p);await prime(p);
+    notify(p);
+    // Cache priming follows the accepted commit. A later decode failure must not
+    // report that an already-saved replacement was rejected.
+    let decodeWarning=null;
+    try{await prime(p);}catch(error){
+      if(!owns(p,revision))return {applied:false};
+      decodeWarning='Corrected guide accepted, but its saved preview could not be loaded. The current guide is usable; retry loading it before reloading.';
+      p.prep.warning=[p.prep.warning,decodeWarning].filter(Boolean).join(' · ');notify(p);
+    }
+    if(!owns(p,revision))return {applied:false};
+    return {applied:true,durable:cached,warning:[p.prep.persistenceWarning,decodeWarning].filter(Boolean).join(' · ')||null};
     }catch(error){
-      if(!owns(p,revision))return;
+      if(!owns(p,revision))return {applied:false};
       // Preserve the previous usable guide when only the replacement failed.
       p.prep={...(p.prep||{}),status:p.prep?.ready?'ready-fast':'error',stage:p.prep?.ready?'Usable now':'Could not prepare corrected guide',warning:error.message,note:'Retry the edit or reload its cached guide. Existing usable assets remain available.',updatedAt:Date.now()};notify(p);
       throw error;
@@ -452,7 +464,7 @@
   window.addEventListener('pagehide',()=>clearInterval(ticker));
   window.addEventListener('pose-deck-add',e=>{for(const p of e.detail)enqueue(p);});
   window.addEventListener('pose-selected',e=>{const p=window.PoseDeck.photos().find(p=>p.id===e.detail.id);if(!p)return;prioritize(p.id);if(p.prep?.ready)prime(p).catch(()=>{});});
-  window.addEventListener('pose-mask-updated',e=>{const p=window.PoseDeck.photos().find(p=>p.id===e.detail.id);repair(p,e.detail.blob).catch(()=>{});});
+  window.addEventListener('pose-mask-updated',e=>{const p=window.PoseDeck.photos().find(p=>p.id===e.detail.id);const completion=repair(p,e.detail.blob);e.detail.completion=completion;completion.catch(()=>{});});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!stopped){pumpFast();pumpQuality();}renderStatus();});
   window.PoseDeck.hydrated().then(()=>{
     for(const p of window.PoseDeck.photos()){

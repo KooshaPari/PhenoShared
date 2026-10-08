@@ -1,6 +1,6 @@
 {
-  "version": "0.7.1-rc.23",
-  "entries": 44,
+  "version": "0.7.1-rc.24",
+  "entries": 45,
   "history": "history.json",
   "user_changelog": "../CHANGELOG.md",
   "engineering_changelog": "../CHANGELOG.engineering.md"

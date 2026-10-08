@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const html=fs.readFileSync('public/index.html','utf8');
 const source=html.match(/  function readyGuideLabel\(prep\) \{[\s\S]*?\n  \}/)?.[0];
 assert(source,'readyGuideLabel source missing');
-const context={};vm.createContext(context);vm.runInContext(source+'\nthis.readyGuideLabel=readyGuideLabel;',context);
+const context={window:{}};vm.createContext(context);vm.runInContext(source+'\nthis.readyGuideLabel=readyGuideLabel;',context);
 const label=context.readyGuideLabel;
 const scenic={ready:true,landmarks:[],warning:'No confident reference joints · Mask covers a broad image edge',
  maskValidation:{components:{borderSpillRisk:true}}};

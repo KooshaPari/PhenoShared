@@ -13,7 +13,7 @@
   const ANGLES=[[11,13,15],[12,14,16],[13,11,23],[14,12,24],[11,23,25],[12,24,26],[23,25,27],[24,26,28]];
   const SWAP={1:4,4:1,2:5,5:2,3:6,6:3,7:8,8:7,9:10,10:9};
   for(let i=11;i<=31;i+=2){SWAP[i]=i+1;SWAP[i+1]=i;}
-  const confidence=p=>Math.min(p?.visibility??1,p?.presence??1);
+  const confidence=p=>[p?.visibility,p?.presence].every(v=>Number.isFinite(v)&&v>=0&&v<=1)?Math.min(p.visibility,p.presence):0;
   const visible=p=>!!p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&confidence(p)>=.55&&p.x>=-.05&&p.x<=1.05&&p.y>=-.05&&p.y<=1.05;
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   const mean=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
@@ -45,17 +45,22 @@
     });return out;
   }
   function poseMetrics(points,aspect=1){
-    const p=(points||[]).map(q=>q&&({...q,x:q.x*aspect})),f=framing(p);
-    if(!f)return null;
-    const value=(a,b)=>visible(p[a])&&visible(p[b])?dist(p[a],p[b])/f.scale:null;
-    const body=bounds(p);
+    if(!Number.isFinite(aspect)||aspect<=0)return null;
+    if(!framing(points||[]))return null;
+    const ids=BODY.filter(i=>visible(points[i]));
+    const p=(points||[]).map(q=>q&&({...q,x:q.x*aspect})),f=framing(p,false);
+    const value=(a,b)=>visible(points[a])&&visible(points[b])?dist(p[a],p[b])/f.scale:null;
+    // Visibility is assessed in normalized image coordinates, before metric
+    // aspect scaling. A wide preview must not discard its right-side joints.
+    const ps=ids.map(i=>p[i]);
+    const body=ps.length?{w:Math.max(...ps.map(q=>q.x))-Math.min(...ps.map(q=>q.x)),h:Math.max(...ps.map(q=>q.y))-Math.min(...ps.map(q=>q.y))}:null;
     return {
       armSpan:value(15,16),elbowSpan:value(13,14),stance:value(27,28),kneeSpan:value(25,26),
       shoulderWidth:value(11,12),hipWidth:value(23,24),
-      leftHandOut:visible(p[15])?Math.abs(p[15].x-f.center.x)/f.scale:null,
-      rightHandOut:visible(p[16])?Math.abs(p[16].x-f.center.x)/f.scale:null,
-      leftFootOut:visible(p[27])?Math.abs(p[27].x-f.center.x)/f.scale:null,
-      rightFootOut:visible(p[28])?Math.abs(p[28].x-f.center.x)/f.scale:null,
+      leftHandOut:visible(points[15])?Math.abs(p[15].x-f.center.x)/f.scale:null,
+      rightHandOut:visible(points[16])?Math.abs(p[16].x-f.center.x)/f.scale:null,
+      leftFootOut:visible(points[27])?Math.abs(p[27].x-f.center.x)/f.scale:null,
+      rightFootOut:visible(points[28])?Math.abs(p[28].x-f.center.x)/f.scale:null,
       bodyAspect:body&&body.h>.02?body.w/body.h:null,bodyBounds:body,torsoScale:f.scale
     };
   }
@@ -81,7 +86,7 @@
     return {valid:true,refCount,liveCount,coreConfidence,bodyConfidence};
   }
   function compare(target,live,{aspect=1,previewMirror=false,quality=null,referenceSilhouette=null}={}){
-    const t=target||[],l=(live||[]).map(p=>({...p,x:previewMirror?1-p.x:p.x}));
+    const t=target||[],l=(live||[]).map(p=>p&&({...p,x:previewMirror?1-p.x:p.x}));
     const gate=presenceGate(t,l,quality);if(!gate.valid)return gate;
     const ids=BODY.filter(i=>visible(t[i])&&visible(l[i]));
     const refCount=gate.refCount,missing=refCount-ids.length;
