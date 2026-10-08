@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -93,4 +94,65 @@ void main(){
     final file=await asset('same.txt',[1]);final zip=File('${root.path}/bad.zip');
     await expectLater(writeStoredZip(zip,[file,file]),throwsStateError);expect(await zip.exists(),false);
   });
+  test('clip hash failure rolls back asset and manifest without losing source pack',()async{
+    final source=await shot(),parentZone=Zone.current;
+    final result=await IOOverrides.runZoned(()=>createTemplatePack(source,Directory('${root.path}/export'),render:(input)async{
+      await File(input['output'] as String).writeAsBytes([9]);return input['output'] as String;
+    }),createFile:(path){
+      final file=parentZone.run(()=>File(path));
+      return path.endsWith('02-reference.mp4')?ReadOverrideFile(file,()=>Stream<List<int>>.error(const FileSystemException('Injected hash read failure'))):file;
+    });
+    expect(result.warnings,hasLength(1));
+    expect(result.assets.every((asset)=>asset.uri.pathSegments.last!='02-reference.mp4'),true);
+    final files=unzipStored(await result.archive.readAsBytes());
+    expect(files.containsKey('02-reference.mp4'),false);expect(files['photo-original.jpg'],[5,6,7]);
+    final manifest=jsonDecode(utf8.decode(files['manifest.json']!)) as Map;
+    expect((manifest['assets'] as List).any((entry)=>entry['file']=='02-reference.mp4'),false);
+    expect(files.containsKey('03-final.mp4'),true);
+  });
+  test('ZIP cancellation during streamed payload deletes incomplete archive',()async{
+    final file=await asset('stream.bin',[1,2,3,4]);var cancelled=false,readChunks=0;
+    Stream<List<int>> chunks()async*{
+      readChunks++;yield [1,2];
+      cancelled=true;readChunks++;yield [3,4];
+    }
+    final output=File('${root.path}/cancelled.zip');
+    await expectLater(writeStoredZip(output,[ReadOverrideFile(file,chunks)],cancelled:()=>cancelled),throwsStateError);
+    expect(readChunks,2);expect(await output.exists(),false);expect(await file.readAsBytes(),[1,2,3,4]);
+  });
+  test('cancellation during clip hash deletes work pack but preserves originals',()async{
+    final source=await shot(),parentZone=Zone.current;var cancelled=false;
+    Stream<List<int>> chunks()async*{cancelled=true;yield [9];}
+    await expectLater(IOOverrides.runZoned(()=>createTemplatePack(source,Directory('${root.path}/export'),
+      cancelled:()=>cancelled,render:(input)async{
+        await File(input['output'] as String).writeAsBytes([9]);return input['output'] as String;
+      }),createFile:(path){
+        final file=parentZone.run(()=>File(path));
+        return path.endsWith('01-spin.mp4')?ReadOverrideFile(file,chunks):file;
+      }),throwsStateError);
+    expect(await Directory('${root.path}/export').exists(),false);expect(await File(source.path).readAsBytes(),[5,6,7]);
+  });
+  test('ZIP rejects separator and drive-style basenames',()async{
+    for(final name in [r'unsafe\name.bin','C:payload.bin']){
+      final file=await asset(name,[1]),output=File('${root.path}/unsafe.zip');
+      await expectLater(writeStoredZip(output,[file]),throwsStateError);expect(await output.exists(),false);
+    }
+  });
+
+}
+
+
+/// Filesystem fault injection stays at actual file-read boundaries.
+class ReadOverrideFile implements File {
+  ReadOverrideFile(this.delegate,this.read);
+  final File delegate;
+  final Stream<List<int>> Function() read;
+  @override String get path=>delegate.path;
+  @override Uri get uri=>delegate.uri;
+  @override Future<bool> exists()=>delegate.exists();
+  @override Future<int> length()=>delegate.length();
+  @override Stream<List<int>> openRead([int? start,int? end])=>read();
+  @override Future<File> writeAsBytes(List<int> bytes,{FileMode mode=FileMode.write,bool flush=false})=>delegate.writeAsBytes(bytes,mode:mode,flush:flush);
+  @override Future<File> delete({bool recursive=false})=>delegate.delete(recursive:recursive);
+  @override dynamic noSuchMethod(Invocation invocation)=>throw UnsupportedError('Unexpected file operation: ${invocation.memberName}');
 }
