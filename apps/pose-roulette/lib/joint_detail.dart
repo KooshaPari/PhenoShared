@@ -14,22 +14,32 @@ double? observedAngle(Map<String,PosePoint> points,String a,String b,String c,{d
   final first=x!,center=y!,last=z!;
   final ux=(first.x-center.x)*aspect,uy=first.y-center.y,
     vx=(last.x-center.x)*aspect,vy=last.y-center.y;
-  final d=sqrt(ux*ux+uy*uy)*sqrt(vx*vx+vy*vy);
-  return d>1e-12?acos(((ux*vx+uy*vy)/d).clamp(-1,1))*180/pi:null;
+  // Normalize each vector before squaring or taking its dot product. Finite
+  // image dimensions can otherwise overflow the intermediate squared lengths.
+  if(!ux.isFinite||!uy.isFinite||!vx.isFinite||!vy.isFinite)return null;
+  final us=max(ux.abs(),uy.abs()),vs=max(vx.abs(),vy.abs());
+  if(us==0||vs==0)return null;
+  final un=sqrt(pow(ux/us,2)+pow(uy/us,2)),vn=sqrt(pow(vx/vs,2)+pow(vy/vs,2));
+  if(us*vs*un*vn<=1e-12)return null;
+  final cosine=(ux/us/un)*(vx/vs/vn)+(uy/us/un)*(vy/vs/vn);
+  if(!cosine.isFinite)return null;
+  final degrees=acos(cosine.clamp(-1.0,1.0))*180/pi;
+  return degrees.isFinite?degrees:null;
 }
 
 // Raw partial observations are separate from temporally qualified BODY scores.
 // These are projected 2D angles, never a claim about physical support or posture.
 String jointDetail(Map<String,PosePoint> reference,Map<String,PosePoint> live,{double referenceAspect=1,double liveAspect=1}){
   int count(Map<String,PosePoint> p)=>anatomyJoints.where((k)=>observedJoint(p[k])).length;
-  String value(double? v)=>v==null?'—':'${v.round()}°';
+  String value(double? v)=>v==null||!v.isFinite?'—':'${v.round()}°';
   final rows=<String>[];
   for(final side in ['left','right']){
     final elbow=[ '${side}Shoulder','${side}Elbow','${side}Wrist'];
     final knee=['${side}Hip','${side}Knee','${side}Ankle'];
-    double? angle(Map<String,PosePoint> p,List<String> keys)=>observedAngle(p,keys[0],keys[1],keys[2],aspect:identical(p,reference)?referenceAspect:liveAspect);
-    rows.add('${side=='left'?'L':'R'} elbow ${value(angle(reference,elbow))}/${value(angle(live,elbow))} · knee ${value(angle(reference,knee))}/${value(angle(live,knee))}');
+    double? angle(Map<String,PosePoint> p,List<String> keys,double aspect)=>observedAngle(p,keys[0],keys[1],keys[2],aspect:aspect);
+    rows.add('${side=='left'?'L':'R'} elbow ${value(angle(reference,elbow,referenceAspect))}/${value(angle(live,elbow,liveAspect))} · knee ${value(angle(reference,knee,referenceAspect))}/${value(angle(live,knee,liveAspect))}');
   }
   return 'Observed joints · reference ${count(reference)}/12 · live ${count(live)}/12\n'
     '2D angles reference/live · — unobserved\n${rows.join('\n')}';
 }
+
