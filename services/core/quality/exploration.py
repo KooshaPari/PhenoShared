@@ -37,14 +37,35 @@ try:
         al=Alumni(page)
         try:
             al.do('Open the form to save a product. Enter https://merchant.test/synthetic as the link, QA synthetic item as the title, Black size S as the variant, and 99.99 as the target. Submit the form.')
+            # AI actions can return before the async resolver and storage write settle.
+            # Wait for the actual save, then test a fresh page load independently.
+            report['stage']='awaiting_storage_write'
+            try:
+                page.wait_for_function(
+                    """() => {
+                      const raw=localStorage.getItem('shopping-home.drop.workspace.v2');
+                      if (!raw) return false;
+                      return JSON.parse(raw).watches.some(w => w.title === 'QA synthetic item');
+                    }""",timeout=10000)
+            except Exception:
+                report['form_error']=page.locator('#capture-form .form-error').all_text_contents()
+                report['stage']='save_not_observed'
+                raise
             page.reload(wait_until='domcontentloaded')
+            report['stage']='checking_reload'
             al.check('The saved item QA synthetic item can still be found after reloading.')
             # Independently assert actual storage rather than trusting AI prose.
             state=page.evaluate("JSON.parse(localStorage.getItem('shopping-home.drop.workspace.v2'))")
             matches=[w for w in state['watches'] if w['title']=='QA synthetic item']
-            assert len(matches)==1 and matches[0]['target']==9999 and matches[0]['tracking']=='manual_only' and matches[0]['history']==[]
-            report['status']='PASS';report['assertions']=['one saved item after reload','target 9999','manual only','no manufactured history']
-        finally:al.quit()
+            report['observed']=[{'url':w['url'],'variant':w['variant'],'target':w['target'],'tracking':w['tracking'],'history_count':len(w['history'])} for w in matches]
+            assert len(matches)==1, 'Expected one saved synthetic item after reload'
+            assert matches[0]['target']==9999, 'Saved target differed from 9999 cents'
+            assert matches[0]['tracking']=='manual_only', 'Synthetic item must not claim verified tracking'
+            assert matches[0]['history']==[], 'Synthetic item must not claim price history'
+            report['status']='PASS';report['stage']='complete';report['assertions']=['one saved item after reload','target 9999','manual only','no manufactured history']
+        finally:
+            try:al.quit()
+            except Exception as cleanup_error:report['cleanup_error_type']=type(cleanup_error).__name__
 except Exception as error:
     report['status']='FAIL';report['failure_type']=type(error).__name__
 finally:
