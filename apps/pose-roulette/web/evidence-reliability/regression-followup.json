@@ -17,7 +17,7 @@
     "suite": "coldstart.test.cjs",
     "exit": 0,
     "summary": [
-      "PASS L2 warm phase, owner isolation, valid shared cache, corrupt model eviction"
+      "PASS L2 warm phase, owner isolation, shared cache fallback, corrupt model eviction"
     ]
   },
   {
@@ -52,7 +52,7 @@
     "suite": "persistence-warning-ui.test.cjs",
     "exit": 0,
     "summary": [
-      "\u2139 duration_ms 14.018621"
+      "\u2139 duration_ms 10.156038"
     ]
   },
   {
@@ -63,10 +63,17 @@
     ]
   },
   {
+    "suite": "prune-noise-bounds.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 pruning matches oracle on 80 masks and bounds 819,200 fragmented islands at 1280px"
+    ]
+  },
+  {
     "suite": "recap-recovery.test.cjs",
     "exit": 0,
     "summary": [
-      "\u2139 duration_ms 46.397126"
+      "\u2139 duration_ms 43.787475"
     ]
   },
   {
@@ -108,7 +115,7 @@
     "suite": "template-recovery.test.cjs",
     "exit": 0,
     "summary": [
-      "\u2139 duration_ms 16.217727"
+      "\u2139 duration_ms 15.567132"
     ]
   },
   {
@@ -123,6 +130,13 @@
     "exit": 0,
     "summary": [
       "PASS L0 merged controls, replay helpers, dependency order, release metadata, consent and JavaScript syntax"
+    ]
+  },
+  {
+    "suite": "worker-lifecycle.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 worker send/message/result failures clear pending job and allow immediate retry"
     ]
   },
   {

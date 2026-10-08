@@ -82,19 +82,28 @@
   }
   function pruneNoise(mask,points=[]){
     const w=mask.width,h=mask.height,ctx=mask.getContext('2d',{willReadFrequently:true}),im=ctx.getImageData(0,0,w,h),d=im.data,n=w*h;
-    const seen=new Uint8Array(n),queue=new Int32Array(n),components=[];
-    for(let i=0;i<n;i++){
-      if(seen[i]||d[i*4+3]<105)continue;let head=0,tail=1,area=0;const ids=[];queue[0]=i;seen[i]=1;
-      while(head<tail){const q=queue[head++],x=q%w;ids.push(q);area++;const ys=[x?q-1:-1,x<w-1?q+1:-1,q-w,q+w];for(const j of ys)if(j>=0&&j<n&&!seen[j]&&d[j*4+3]>=105){seen[j]=1;queue[tail++]=j;}}
-      components.push({ids,area});
-    }
-    if(!components.length)return mask;components.sort((a,b)=>b.area-a.area);const total=components.reduce((a,c)=>a+c.area,0),keep=new Set();
+    // A fragmented matte can contain hundreds of thousands of islands. Keep
+    // component membership in typed rasters instead of one JS array per island.
+    const labels=new Int32Array(n),queue=new Int32Array(n),areas=new Int32Array(n+1),nearJoint=new Uint8Array(n+1);
     const jointPixels=[];for(const i of BODY){const p=points?.[i];if(visible(p))jointPixels.push(Math.max(0,Math.min(h-1,Math.round(p.y*(h-1))))*w+Math.max(0,Math.min(w-1,Math.round(p.x*(w-1)))));}
-    for(const comp of components){
-      if(comp===components[0]||comp.area>=Math.max(48,total*.012)){keep.add(comp);continue;}
-      if(jointPixels.some(j=>comp.ids.some(q=>Math.abs((q%w)-(j%w))<=5&&Math.abs(((q/w)|0)-((j/w)|0))<=5)))keep.add(comp);
+    const jointNeighborhood=jointPixels.length?new Uint8Array(n):null;
+    if(jointNeighborhood)for(const j of jointPixels){const x=j%w,y=(j/w)|0;
+      for(let yy=Math.max(0,y-5);yy<=Math.min(h-1,y+5);yy++)for(let xx=Math.max(0,x-5);xx<=Math.min(w-1,x+5);xx++)jointNeighborhood[yy*w+xx]=1;
     }
-    for(const comp of components)if(!keep.has(comp))for(const q of comp.ids)d[q*4+3]=0;
+    let count=0,total=0,largestId=0,largestArea=0;
+    for(let i=0;i<n;i++){
+      if(labels[i]||d[i*4+3]<105)continue;const id=++count;let head=0,tail=1,area=0;queue[0]=i;labels[i]=id;
+      while(head<tail){const q=queue[head++],x=q%w;area++;if(jointNeighborhood?.[q])nearJoint[id]=1;
+        let j=q-1;if(x&& !labels[j]&&d[j*4+3]>=105){labels[j]=id;queue[tail++]=j;}
+        j=q+1;if(x<w-1&&!labels[j]&&d[j*4+3]>=105){labels[j]=id;queue[tail++]=j;}
+        j=q-w;if(j>=0&&!labels[j]&&d[j*4+3]>=105){labels[j]=id;queue[tail++]=j;}
+        j=q+w;if(j<n&&!labels[j]&&d[j*4+3]>=105){labels[j]=id;queue[tail++]=j;}
+      }
+      areas[id]=area;total+=area;if(area>largestArea){largestArea=area;largestId=id;}
+    }
+    if(!count)return mask;
+    const minArea=Math.max(48,total*.012);
+    for(let i=0;i<n;i++){const id=labels[i];if(id&&id!==largestId&&areas[id]<minArea&&!nearJoint[id])d[i*4+3]=0;}
     ctx.putImageData(im,0,0);return mask;
   }
 
@@ -106,16 +115,40 @@
     e.stage=reason==='timeout'?p.stage+'-timeout':'cancelled';p.reject(e);
     return true;
   }
+  function failWorker(error,stage){
+    const p=pending;pending=null;
+    if(p)clearTimeout(p.timer);
+    if(worker)worker.terminate();worker=null;modelReady=false;
+    if(p){
+      const e=new Error(error?.message||String(error||'The local model worker failed.'));
+      e.stage=stage||p.stage;p.reject(e);
+    }
+  }
   function ensureWorker(){
     if(worker)return;
     worker=new Worker(WORKER_URL);
+    const current=worker;
     worker.onmessage=({data})=>{
+      if(worker!==current)return;
       if(!pending||pending.id!==data.id)return;
       if(data.type==='progress'){pending.progress(data.message,data.progress,data.stage);return;}
+      if(data.type!=='error'&&data.type!=='result'){
+        failWorker(new Error('Unexpected local model worker message.'),pending.stage+'-message');return;
+      }
+      if(data.type==='result'&&pending.stage==='load'&&data.ready!==true){
+        failWorker(new Error('The local model did not become ready.'),'load-result');return;
+      }
+      if(data.type==='result'&&pending.stage==='infer'){
+        const valid=Number.isInteger(data.width)&&Number.isInteger(data.height)&&data.width>=1&&data.height>=1&&
+          data.width<=1024&&data.height<=1024&&Object.prototype.toString.call(data.alpha)==='[object ArrayBuffer]'&&
+          data.alpha.byteLength===data.width*data.height*Float32Array.BYTES_PER_ELEMENT;
+        if(!valid){failWorker(new Error('The local model returned an invalid matte.'),'infer-result');return;}
+      }
       const p=pending;pending=null;clearTimeout(p.timer);
       if(data.type==='error'){const e=new Error(data.message);e.stage=data.stage||p.stage;p.reject(e);}else p.resolve(data);
     };
-    worker.onerror=e=>{const p=pending;pending=null;modelReady=false;if(p){clearTimeout(p.timer);const error=new Error(e.message||'The local model worker could not start.');error.stage=p.stage;p.reject(error);}if(worker)worker.terminate();worker=null;};
+    worker.onerror=e=>{if(worker===current)failWorker(new Error(e.message||'The local model worker could not start.'));};
+    worker.onmessageerror=()=>{if(worker===current)failWorker(new Error('The local model response could not be read.'),'worker-message');};
   }
   function warm(progress=()=>{},owner='reference'){
     if(modelReady)return Promise.resolve(true);
@@ -126,7 +159,7 @@
     warmPromise=new Promise((resolve,reject)=>{
       const id=++job;
       pending={id,resolve,reject,progress,owner,stage:'load',timer:setTimeout(()=>cancel(owner,'timeout'),210000)};
-      try{worker.postMessage({id,kind:'warm'});}catch(e){cancel(owner);reject(e);}
+      try{worker.postMessage({id,kind:'warm'});}catch(e){failWorker(e,'load-send');}
     }).then(()=>{modelReady=true;return true;}).finally(()=>{warmPromise=null;warmOwner=null;});
     return warmPromise;
   }
@@ -144,7 +177,7 @@
     for(let i=0;i<n;i++){tensor[i]=rgba[i*4]/127.5-1;tensor[n+i]=rgba[i*4+1]/127.5-1;tensor[n*2+i]=rgba[i*4+2]/127.5-1;}
     progress('Subject crop converted for local inference…',null,'tensor-ready');
     input.width=1;input.height=1;
-    const result=await new Promise((resolve,reject)=>{const id=++job;pending={id,resolve,reject,progress,owner,stage:'infer',timer:setTimeout(()=>cancel(owner,'timeout'),quality==='detail'?60000:20000)};worker.postMessage({id,width:w,height:h,pixels:tensor.buffer},[tensor.buffer]);progress('Subject crop sent to the local model…',null,'worker-sent');});
+    const result=await new Promise((resolve,reject)=>{const id=++job;pending={id,resolve,reject,progress,owner,stage:'infer',timer:setTimeout(()=>cancel(owner,'timeout'),quality==='detail'?60000:20000)};try{worker.postMessage({id,width:w,height:h,pixels:tensor.buffer},[tensor.buffer]);}catch(e){failWorker(e,'infer-send');return;}progress('Subject crop sent to the local model…',null,'worker-sent');});
     progress('Building the cutout from the local matte…',92,'postprocess');
     const a=new Float32Array(result.alpha),small=canvas(result.width,result.height),sctx=small.getContext('2d'),image=sctx.createImageData(result.width,result.height);
     for(let i=0;i<a.length;i++){image.data[i*4]=image.data[i*4+1]=image.data[i*4+2]=255;image.data[i*4+3]=Math.round(clamp(a[i])*255);}

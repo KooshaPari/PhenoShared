@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.20",
+  "current_version": "0.7.1-rc.21",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,39 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-21",
+      "label": "v0.7.1-rc.21",
+      "semver": "0.7.1-rc.21",
+      "title": "Recover guide retries and preserve recaps",
+      "date": "2026-10-07",
+      "availability": "Private QA candidate",
+      "summary": "Guide worker failures release retry state; fragmented masks use bounded cleanup buffers; deck imports preserve the last spin.",
+      "changes": {
+        "Fixed": [
+          "Worker transport failures clear pending jobs and permit immediate retry.",
+          "Unreadable dedicated model cache falls back to prepared model files.",
+          "Mask island cleanup uses typed buffers while preserving its keep rules.",
+          "Export and empty-profile import preserve recap selection."
+        ],
+        "Diagnostics": [
+          "Guide processing reports model, crop, inference and refinement phases."
+        ]
+      },
+      "limits": [
+        "Fresh actual-model generation and real-phone camera acceptance remain open.",
+        "The original production deployment remains RC19."
+      ],
+      "engineering": [
+        "No model flags, inference deadlines or mask-selection thresholds changed in this candidate."
+      ],
+      "evidence": [
+        "tests-reliability/worker-lifecycle.test.cjs",
+        "tests-reliability/prune-noise-bounds.test.cjs",
+        "tests-reliability/deck-spin-roundtrip.test.cjs",
+        "tests-reliability/runtime-phases.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-20",
       "label": "v0.7.1-rc.20",

@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.20 · early-access web app**
+**Current release: v0.7.1-rc.21 · early-access web app**
 
-Give guide models time to initialize. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Recover guide retries and preserve recaps. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,28 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.21] — 2026-10-07 — Recover guide retries and preserve recaps
+
+**Availability:** Private QA candidate.
+
+Guide worker failures release retry state; fragmented masks use bounded cleanup buffers; deck imports preserve the last spin.
+
+### Fixed
+
+- Worker transport failures clear pending jobs and permit immediate retry.
+- Unreadable dedicated model cache falls back to prepared model files.
+- Mask island cleanup uses typed buffers while preserving its keep rules.
+- Export and empty-profile import preserve recap selection.
+
+### Diagnostics
+
+- Guide processing reports model, crop, inference and refinement phases.
+
+### Still open / qualification
+
+- Fresh actual-model generation and real-phone camera acceptance remain open.
+- The original production deployment remains RC19.
 
 ## [v0.7.1-rc.20] — 2026-10-07 — Give guide models time to initialize
 

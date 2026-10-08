@@ -11,7 +11,8 @@ async function getModel(id){
   let cache,preparedCache;
   report(id,'Checking the local portrait model cache…',null,'cache-check');
   try{cache=await caches.open('pose-roulette-ai-modnet-1');}catch(_){}
-  let response=cache&&await cache.match(MODEL);
+  let response;
+  if(cache)try{response=await cache.match(MODEL);}catch(_){}
   if(!response)try{preparedCache=await caches.open('pose-roulette-ai-assets-4.8');response=await preparedCache.match(MODEL);}catch(_){}
   if(!response){
     report(id,'Downloading the 25.9 MB portrait model. Your photo stays on this device.',12,'download');
