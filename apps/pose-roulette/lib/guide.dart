@@ -3,10 +3,11 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'domain.dart';
+import 'articulated_mesh.dart';
+part 'articulated_render.dart';
 
-// R53 remains experimental: do not run the incomplete mesh deformation path.
-// All active layers use the same source-image transform. A low-resolution,
-// square model mask is resampled into source coordinates, not fitted separately.
+// Rigid and qualified articulated layers share source-image coordinates.
+// Failed qualification keeps the existing rigid rendering path.
 Matrix4 guideTransform(Size size, ui.Image image, double x, double y,
     double scale, double angle, bool mirror) {
   final fit = min(size.width / image.width, size.height / image.height) * scale;
@@ -21,17 +22,20 @@ class GuideLayer extends StatelessWidget {
   const GuideLayer({super.key, required this.source, required this.mask,
     required this.mode, required this.opacity, required this.dim,
     required this.blur, required this.x, required this.y, required this.scale,
-    required this.angle, required this.mirror, this.signalColor});
+    required this.angle, required this.mirror, this.signalColor, this.mesh});
   final ui.Image source;
   final ui.Image? mask;
   final String mode;
   final double opacity, dim, blur, x, y, scale, angle;
   final bool mirror;
   final Color? signalColor;
+  final ArticulatedMesh? mesh;
 
   @override Widget build(BuildContext context) => IgnorePointer(
     child: LayoutBuilder(builder: (context, constraints) {
       final size = Size(constraints.maxWidth, constraints.maxHeight);
+      if (![size.width,size.height,x,y,scale,angle].every((v)=>v.isFinite) ||
+          size.width<=0 || size.height<=0 || scale<=0) return const SizedBox.expand();
       final matte = mask;
       final focus = mode == 'outline' || mode == 'cutout';
       // Never pretend a translucent reference is a completed cutout.
@@ -39,6 +43,14 @@ class GuideLayer extends StatelessWidget {
         return const SizedBox.expand();
       }
       final transform = guideTransform(size, source, x, y, scale, angle, mirror);
+      final articulated = mesh;
+      if (articulated != null && qualifyMesh(articulated.source,
+          articulated.destination, articulated.triangles) &&
+          List.generate(articulated.source.length,(i)=>articulated.source[i]
+            .distanceTo(articulated.destination[i])).every((distance)=>distance<=.065)) {
+        return _ArticulatedGuide(source:source,mask:matte,mode:mode,opacity:opacity,
+          dim:dim,blur:blur,transform:transform,signalColor:signalColor,mesh:articulated,size:size);
+      }
       return Stack(fit: StackFit.expand, children: [
         if (matte != null && focus) ClipRect(child: ShaderMask(
           blendMode: BlendMode.dstOut,
@@ -239,3 +251,4 @@ class _EditorPainter extends CustomPainter {
   }
   @override bool shouldRepaint(covariant _EditorPainter old) => true;
 }
+
