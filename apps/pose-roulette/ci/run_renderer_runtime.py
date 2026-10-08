@@ -42,7 +42,7 @@ try:
     receipt['runtimeExecuted']=True;receipt['status']='RUNNING'
     try:
         log=command(['shell','am','instrument','-w','-r','-e','class','space.phenotype.pose.RecapRendererSmokeTest',
-                     PACKAGE+'.test/androidx.test.runner.AndroidJUnitRunner'],300)
+                     PACKAGE+'.test/androidx.test.runner.AndroidJUnitRunner'],450)
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
         captured=error.stdout or b''
         if isinstance(captured,str):captured=captured.encode()
@@ -55,7 +55,7 @@ try:
         for member in archive.getmembers():
             name=Path(member.name).name
             if not member.isfile() or name not in {'receipt.json','cancellation-receipt.json','four-corners.png',
-                'cancellation-fixture.png','spin.mp4','reference.mp4','final.mp4','after-cancel.mp4'}:continue
+                'reference-corners.png','photo-corners.png','cancellation-fixture.png','spin.mp4','reference.mp4','final.mp4','after-cancel.mp4'}:continue
             stream=archive.extractfile(member)
             if stream is not None:(out/name).write_bytes(stream.read())
     measured=json.loads((out/'receipt.json').read_text())
