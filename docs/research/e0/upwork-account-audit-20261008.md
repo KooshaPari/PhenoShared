@@ -59,8 +59,36 @@ DSE https://www.upwork.com/jobs/~022108248574117710075:
 - Client historical spend $5,878.24, 8 contracts; freelancers gave 5/5 from 4 reviews.
 - Hold: expensive application relative to vague scope and advanced hiring funnel. Not preferred over B05 solely because fresher.
 
-## Execution status
+## Execution status — updated after owner approval
 
-Read-only audit and local/repository drafting only. No cash spent, Connects used, proposal submitted, contract accepted or profile change confirmed.
-Attempt to prepare update_title preview was rejected by automatic approval review: it treated the call as initiating a public profile change without approval of the exact title. No alternate write route or overview write attempted. Exact title approval is the next required owner action.
-Tool help exposes title/overview/skills actions that the initial advertised schema omits, and calls confirmation confirm_preview while available tool is confirm_draft. Resolve against live help if/when approved; do not assume unsupported enum values will execute.
+Owner's "Proc" approved the exact title presented. The title preview showed the previous title was blank. Confirmation returned success; a fresh get_profile read returned the exact approved title. Title is now published.
+
+No cash spent, Connects used, proposal submitted or contract accepted. Overview, skills, language, education and availability updates are still unpublished.
+
+Live get_tool_help for confirm_preview confirms the published confirm_draft wrapper is a supported legacy name and accepts draft_id. This resolved the metadata mismatch for the title operation; profile read-back is the outcome evidence.
+
+Invitation list and submitted, Pending and Declined proposal lists returned empty with no remaining pages. These checks found no invitation or existing proposal for either lead. Recheck if time elapses before creating a proposal.
+
+## Second authenticated lead: art-image / Shopify sample
+
+URL: https://www.upwork.com/jobs/~022107254531318798085
+- ACTIVE; can_apply true, applied false. 18 Connects; balance still 110.
+- 0 hires, 1 interview, 0 offers for one position.
+- Client: Australia; $115,458.52 historical spend, 22 contracts, 72% reported hire rate. Freelancer feedback for client 4.99/5 from 17 reviews.
+- Preferred qualifications: all freelancers, any English, no portfolio requirement, no minimum earnings/hours/JSS, no Rising Talent requirement.
+- Buyer explicitly states $50 verification milestone for 50 high-resolution images and matching metadata rows before bulk delivery of 3,000–4,000 images and CSV variants.
+- A scoped sample is a clearer paid demand test than an invented milestone. Still conditional: institution-by-institution rights, dimensions, exact Shopify schema, file hosting and acceptance criteria need resolution.
+- Do not promise every museum is CC0, images universally print-ready, or sample includes all bulk work. No paid services or speculative commercial licenses.
+- No application prepared on platform or submitted.
+
+### Unsent draft for a separately agreed $50 verification sample
+
+Hi Greg — your 50-image verification milestone is a sensible place to validate the image-to-CSV mapping before the bulk run.
+
+I'd propose starting with one agreed museum source and a small, rights-checked collection. The sample would pair 50 image files with official artwork titles and artist names, source identifiers, a rights record, and the agreed Shopify CSV structure. Records with unclear licensing or insufficient resolution would be flagged rather than silently included.
+
+Could you share your existing product CSV template, the four size-variant values, and minimum image dimensions? Should the sample use one theme and source, or span all six folders? We'd also need to agree how images will be hosted for Shopify imports.
+
+I use AI-assisted development and would agree on permitted data handling first. The $50 would cover only the separately agreed verification sample; the bulk collection and any further changes would need their own funded scope.
+
+This is a scope/price draft, not an accepted promise. Name Greg is grounded in returned client feedback. No Upwork employment history or customer outcomes invented. Before submission, owner must approve exact text, bid, 18-Connect cost, and attachment choice. Current profile has no attachable portfolio/certificate highlights.
