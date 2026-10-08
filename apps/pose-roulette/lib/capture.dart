@@ -35,7 +35,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   final mlseg.SelfieSegmenter liveSegment=mlseg.SelfieSegmenter(
     mode:mlseg.SegmenterMode.stream,enableRawSizeMask:true);
   bool poseInFlight=false,silhouetteInFlight=false;int lastPoseMs=0,lastSilhouetteMs=0;
-  int lastPoseEvidenceMs=0,lastSilhouetteEvidenceMs=0;
+  int lastPoseEvidenceMs=0,lastSilhouetteEvidenceMs=0,guideEvidenceRevision=0;
   final tracking=EvidenceTracker();
   ManualMaskCommit? manualCommit;
   Size guideViewport=Size.zero;
@@ -132,6 +132,11 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     final c=controller;
     Native.cameraActive(false);if(c!=null)unawaited(disposeCameraQuietly(c));livePose.close();liveSegment.close();source?.dispose();mask?.dispose();super.dispose();
   }
+  void toggleGuideMirror()=>setState((){
+    mirror=!mirror;guideEvidenceRevision++;
+    fit=null;livePoints={};silhouetteMatch=null;tracking.reset();
+    lastPoseEvidenceMs=0;lastSilhouetteEvidenceMs=0;
+  });
   void report(Object e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}
   Future<void> capture()async{
     final c=controller;if(c==null||!c.value.isInitialized||shooting||opening)return;
@@ -199,11 +204,12 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   Future<void> _onSilhouetteFrame(mlseg.InputImage input,int token)async{
     if(silhouetteInFlight||shooting||coachMode=='off'||generation!=token||!mounted)return;
     final ref=referenceSilhouette;if(ref==null)return;
+    final evidenceRevision=guideEvidenceRevision;
     final now=DateTime.now().millisecondsSinceEpoch;if(now-lastSilhouetteMs<220)return;
     silhouetteInFlight=true;lastSilhouetteMs=now;
     try{
       final result=await liveSegment.processImage(input);
-      if(!mounted||generation!=token||!identical(referenceSilhouette,ref))return;
+      if(!mounted||generation!=token||guideEvidenceRevision!=evidenceRevision||!identical(referenceSilhouette,ref))return;
       if(DateTime.now().millisecondsSinceEpoch-now>1200){setState(()=>silhouetteMatch=null);return;}
       if(result==null){setState((){silhouetteMatch=null;tracking.observeMask(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});return;}
       final stats=SilhouetteStats.fromConfidence(result.confidences,result.width,result.height,stride:2);
@@ -221,7 +227,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
           angle=angle*.82+match.rotation*.18;
         }
       });
-    }catch(_){if(mounted&&generation==token&&identical(referenceSilhouette,ref))setState((){silhouetteMatch=null;tracking.observeMask(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});}
+    }catch(_){if(mounted&&generation==token&&guideEvidenceRevision==evidenceRevision&&identical(referenceSilhouette,ref))setState((){silhouetteMatch=null;tracking.observeMask(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});}
     finally{silhouetteInFlight=false;}
   }
 
@@ -230,11 +236,12 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     final input=inputFromCamera(c,image);if(input==null)return;
     unawaited(_onSilhouetteFrame(input,token));
     if(poseInFlight)return;
+    final evidenceRevision=guideEvidenceRevision;
     final now=DateTime.now().millisecondsSinceEpoch;if(now-lastPoseMs<115)return;
     poseInFlight=true;lastPoseMs=now;
     try{
       final results=await livePose.processImage(input);
-      if(!mounted||generation!=token)return;
+      if(!mounted||generation!=token||guideEvidenceRevision!=evidenceRevision)return;
       if(DateTime.now().millisecondsSinceEpoch-now>1200){setState((){fit=null;livePoints={};});return;}
       if(results.isEmpty){setState((){fit=null;livePoints={};tracking.observePose(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});return;}
       final pose=results.first;
@@ -259,7 +266,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         tracking.observePose(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,
           reliable:result!=null&&result.visible>=6&&result.perJoint.isNotEmpty);
       });
-    }catch(_){if(mounted&&generation==token)setState((){fit=null;livePoints={};tracking.observePose(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});}
+    }catch(_){if(mounted&&generation==token&&guideEvidenceRevision==evidenceRevision)setState((){fit=null;livePoints={};tracking.observePose(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});}
     finally{poseInFlight=false;}
   }
 
@@ -431,7 +438,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         subtitle:const Text('Uses the live silhouette when body joints are uncertain.'),
         value:autoAlign,onChanged:(v)=>setState((){autoAlign=v;if(v)manualAlignment=false;})),
       Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
-        TextButton.icon(onPressed:()=>setState(()=>mirror=!mirror),icon:const Icon(Icons.flip),label:const Text('Mirror guide')),
+        TextButton.icon(onPressed:toggleGuideMirror,icon:const Icon(Icons.flip),label:const Text('Mirror guide')),
         TextButton(onPressed:()=>setState((){x=0;y=0;scale=1;angle=0;manualAlignment=false;}),child:const Text('Reset alignment'))]),
       const Padding(padding:EdgeInsets.all(8),child:Text('Drag, pinch and rotate the reference. Tap the live image to focus. Android volume keys act as a shutter only on this screen. Guides never enter the original photo.',textAlign:TextAlign.center))
     ])
