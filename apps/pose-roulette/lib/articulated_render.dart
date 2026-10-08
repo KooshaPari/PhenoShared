@@ -61,13 +61,14 @@ class _ArticulatedPainter extends CustomPainter{
   final ui.Image source;final ui.Image? mask;final String mode;final double opacity;
   final Color? signalColor;final List<Offset> texture,positions;final List<List<int>> triangles;
   void draw(Canvas canvas,ui.Image image,Paint paint){
-    paint.shader=ui.ImageShader(image,TileMode.decal,TileMode.decal,Matrix4.identity().storage);
+    final shader=ui.ImageShader(image,TileMode.decal,TileMode.decal,Matrix4.identity().storage);
+    paint.shader=shader;
     final coordinates=texture.map((p)=>Offset(p.dx*image.width/source.width,
       p.dy*image.height/source.height)).toList();
     final vertices=ui.Vertices(ui.VertexMode.triangles,positions,
       textureCoordinates:coordinates,indices:triangles.expand((t)=>t).toList());
-    canvas.drawVertices(vertices,BlendMode.srcOver,paint);
-    vertices.dispose();
+    try {canvas.drawVertices(vertices,BlendMode.srcOver,paint);}
+    finally {vertices.dispose();paint.shader=null;shader.dispose();}
   }
   @override void paint(Canvas canvas,Size size){
     final rect=Offset.zero&size,m=mask;
@@ -80,11 +81,14 @@ class _ArticulatedPainter extends CustomPainter{
         draw(canvas,m,Paint()..blendMode=BlendMode.dstIn);canvas.restore();
       }
       canvas.saveLayer(rect,Paint());
-      draw(canvas,m,Paint()..colorFilter=ColorFilter.mode(signalColor??const Color(0xffeed4ff),BlendMode.srcIn)
-        ..imageFilter=ui.ImageFilter.dilate(radiusX:4,radiusY:4));
+      // Filter the completed matte layer, not individual mesh geometry draws.
+      canvas.saveLayer(rect,Paint()..imageFilter=ui.ImageFilter.dilate(radiusX:4,radiusY:4));
+      draw(canvas,m,Paint()..colorFilter=ColorFilter.mode(signalColor??const Color(0xffeed4ff),BlendMode.srcIn));
+      canvas.restore();
       draw(canvas,m,Paint()..blendMode=BlendMode.dstOut);canvas.restore();
     }
     canvas.restore();
   }
   @override bool shouldRepaint(covariant _ArticulatedPainter old)=>true;
 }
+
