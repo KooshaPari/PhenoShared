@@ -11,7 +11,7 @@ void main(){
         final result=transformReference(source,x:0,y:0,scale:1,angle:0,
           mirror:mirror,previewMirror:preview);
         final key=mirror!=preview?'rightWrist':'leftWrist';
-        expect(result[key]!.x,closeTo(mirror?.8:.2,1e-9));
+        expect(result[key]!.x,closeTo(mirror ? .8 : .2,1e-9));
         expect(result[key]!.y,.3);
         expect(result[key]!.confidence,.9);
         expect(result[key]!.z,.1);
