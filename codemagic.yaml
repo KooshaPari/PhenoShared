@@ -200,10 +200,7 @@ workflows:
     environment:
       flutter: 3.35.7
       java: 17
-    cache:
-      cache_paths:
-        - $HOME/.pub-cache
-        - $HOME/.gradle/caches
+    # No dependency caching: first-run archive creation exceeded ten minutes.
     scripts:
       - name: Verify product source is unchanged from build 17
         script: |
