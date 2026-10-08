@@ -19,6 +19,8 @@ import 'tracking.dart';
 import 'preparation_job.dart';
 import 'manual_mask_commit.dart';
 import 'camera_lifecycle.dart';
+import 'camera_frame_geometry.dart';
+import 'camera_capture_completion.dart';
 
 class CapturePage extends StatefulWidget{
   const CapturePage({super.key,required this.deck,required this.pose,required this.draw,required this.initialMirror});
@@ -161,9 +163,11 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       if(c.value.isStreamingImages)await c.stopImageStream();
       if(!mounted||!cameraLifecycle.owns(token))return;
       final file=await c.takePicture();
-      final shot=await widget.deck.keepShot(file.path,widget.pose,widget.draw);
+      await completeCapturedPhoto(
+        preserve:()=>widget.deck.keepShot(file.path,widget.pose,widget.draw),
+        owns:()=>mounted&&cameraLifecycle.owns(token),
+        publish:(shot)=>Navigator.pop(context,shot));
       saved=true;
-      if(mounted)Navigator.pop(context,shot);
     }catch(e){report(e);}
     finally{
       if(!saved&&mounted&&generation==token&&controller==c&&c.value.isInitialized&&!c.value.isStreamingImages){
@@ -172,7 +176,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       }
       if(mounted){
         setState((){shooting=false;countdown=0;});
-        if(!saved&&cameraLifecycle.foreground&&controller==null&&!opening&&cameras.isNotEmpty)await openCamera();
+        if((!saved||!cameraLifecycle.owns(token))&&cameraLifecycle.foreground&&controller==null&&!opening&&cameras.isNotEmpty)await openCamera();
       }
     }
   }
@@ -257,8 +261,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       if(DateTime.now().millisecondsSinceEpoch-now>1200){setState((){fit=null;livePoints={};});return;}
       if(results.isEmpty){setState((){fit=null;livePoints={};tracking.observePose(frameAt:now,now:DateTime.now().millisecondsSinceEpoch,reliable:false);});return;}
       final pose=results.first;
-      final rotated=c.description.sensorOrientation==90||c.description.sensorOrientation==270;
-      final logicalW=(rotated?image.height:image.width).toDouble(),logicalH=(rotated?image.width:image.height).toDouble();
+      final frame=poseFrameSize(image.width,image.height,input.metadata!.rotation.rawValue);
+      final logicalW=frame.width,logicalH=frame.height;
       final points=<String,PosePoint>{};
       for(final landmark in pose.landmarks.values){
         if(!landmark.x.isFinite||!landmark.y.isFinite||!landmark.z.isFinite||
@@ -658,9 +662,3 @@ class LiveSkeletonPainter extends CustomPainter{
   }
   @override bool shouldRepaint(covariant LiveSkeletonPainter old)=>true;
 }
-
-
-
-
-
-
