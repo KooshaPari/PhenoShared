@@ -132,10 +132,22 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     final c=controller;
     Native.cameraActive(false);if(c!=null)unawaited(disposeCameraQuietly(c));livePose.close();liveSegment.close();source?.dispose();mask?.dispose();super.dispose();
   }
-  void toggleGuideMirror()=>setState((){
-    mirror=!mirror;guideEvidenceRevision++;
+  void invalidateGuideEvidence(){
+    guideEvidenceRevision++;
     fit=null;livePoints={};silhouetteMatch=null;tracking.reset();
     lastPoseEvidenceMs=0;lastSilhouetteEvidenceMs=0;
+  }
+  void toggleGuideMirror()=>setState((){mirror=!mirror;invalidateGuideEvidence();});
+  void setGuideScale(double value)=>setState((){
+    if(scale==value)return;
+    scale=value;manualAlignment=true;invalidateGuideEvidence();
+  });
+  void setGuideAngle(double value)=>setState((){
+    if(angle==value)return;
+    angle=value;manualAlignment=true;invalidateGuideEvidence();
+  });
+  void resetGuideAlignment()=>setState((){
+    x=0;y=0;scale=1;angle=0;manualAlignment=false;invalidateGuideEvidence();
   });
   void report(Object e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}
   Future<void> capture()async{
@@ -427,8 +439,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       range('Trace',opacity,0,1,(v)=>setState(()=>opacity=v)),
       range('Outside dim',dim,0,.8,(v)=>setState(()=>dim=v)),
       range('Outside blur',blur,0,12,(v)=>setState(()=>blur=v)),
-      range('Guide size',scale,.25,3,(v)=>setState(()=>scale=v)),
-      range('Rotation',angle,-pi,pi,(v)=>setState(()=>angle=v)),
+      range('Guide size',scale,.25,3,setGuideScale),
+      range('Rotation',angle,-pi,pi,setGuideAngle),
       if(maxZoom>minZoom)range('Lens zoom',zoom,minZoom,maxZoom,(v)async{setState(()=>zoom=v);try{await controller?.setZoomLevel(v);}catch(e){report(e);}}),
       if(maxExposure>minExposure)range('Exposure',exposure,minExposure,maxExposure,(v)async{setState(()=>exposure=v);try{await controller?.setExposureOffset(v);}catch(e){report(e);}}),
       SwitchListTile.adaptive(contentPadding:EdgeInsets.zero,title:const Text('Adaptive guide'),
@@ -439,7 +451,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         value:autoAlign,onChanged:(v)=>setState((){autoAlign=v;if(v)manualAlignment=false;})),
       Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:[
         TextButton.icon(onPressed:toggleGuideMirror,icon:const Icon(Icons.flip),label:const Text('Mirror guide')),
-        TextButton(onPressed:()=>setState((){x=0;y=0;scale=1;angle=0;manualAlignment=false;}),child:const Text('Reset alignment'))]),
+        TextButton(onPressed:resetGuideAlignment,child:const Text('Reset alignment'))]),
       const Padding(padding:EdgeInsets.all(8),child:Text('Drag, pinch and rotate the reference. Tap the live image to focus. Android volume keys act as a shutter only on this screen. Guides never enter the original photo.',textAlign:TextAlign.center))
     ])
   ]));
@@ -495,7 +507,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
           await cam.setFocusPoint(point);await cam.setExposurePoint(point);HapticFeedback.selectionClick();}catch(e){report(e);}},
         onScaleStart:(d){manualAlignment=true;focal=d.localFocalPoint;baseScale=scale;baseAngle=angle;},
         onScaleUpdate:(d){setState((){x+=(d.localFocalPoint.dx-focal.dx)/w;y+=(d.localFocalPoint.dy-focal.dy)/h;
-          focal=d.localFocalPoint;scale=(baseScale*d.scale).clamp(.25,3.0);angle=(baseAngle+d.rotation).clamp(-pi,pi);});}),
+          focal=d.localFocalPoint;scale=(baseScale*d.scale).clamp(.25,3.0);angle=(baseAngle+d.rotation).clamp(-pi,pi);
+          invalidateGuideEvidence();});}),
       if(mask==null&&!guideBypass&&mode!='off')Positioned.fill(child:GuidePrepOverlay(
         stage:widget.pose.prep.stage,waitingSeconds:guideWaitSeconds,busy:maskBusy,
         terminalState:widget.pose.prep.job?.terminalState,
