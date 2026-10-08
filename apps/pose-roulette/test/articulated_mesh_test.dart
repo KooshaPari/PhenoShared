@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import '../lib/articulated_mesh.dart';
+import '../lib/anchor_safety.dart';
 
 Map<String,Point<double>> joints()=>{
   'leftShoulder':const Point(.35,.25),'rightShoulder':const Point(.65,.25),
@@ -11,6 +12,19 @@ Map<String,Point<double>> joints()=>{
   'leftAnkle':const Point(.38,.90),'rightAnkle':const Point(.62,.90),
 };
 void main(){
+  test('portrait aspect rejects physical limb distortion hidden by normalized axes',(){
+    final a=joints()..['leftElbow']=const Point(.20,.27)
+      ..['leftWrist']=const Point(.10,.29);
+    final b={...a,'leftElbow':const Point(.20,.31)};
+    expect(qualifyAnchors(a,b).accepted,isTrue);
+    expect(buildArticulatedMesh(a,b,observedLive:b,viewportAspect:.25),isNull);
+  });
+  test('invalid viewport aspect cannot build a mesh',(){
+    final a=joints(),b={for(final e in a.entries)e.key:Point(e.value.x+.008,e.value.y)};
+    for(final aspect in [double.nan,0.0,-1.0]){
+      expect(buildArticulatedMesh(a,b,observedLive:b,viewportAspect:aspect),isNull);
+    }
+  });
   test('nearby observed pose creates bounded mesh and distinct residual',(){
     final a=joints(),live={for(final e in joints().entries)e.key:Point(e.value.x+.015,e.value.y)};
     final b={for(final e in a.entries)e.key:Point(e.value.x+.008,e.value.y)};
@@ -54,3 +68,4 @@ void main(){
     }
   });
 }
+
