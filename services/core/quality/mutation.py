@@ -12,7 +12,7 @@ def execute(replacements):
         (root/'services/core/node_modules').symlink_to(CORE/'node_modules',target_is_directory=True)
         for path,old,new in replacements:
             p=root/path;s=p.read_text();assert s.count(old)==1,(path,old);p.write_text(s.replace(old,new))
-        r=subprocess.run(['node','--test','services/core/tests/behavior.test.mjs','services/core/tests/capture-wallet.test.mjs','services/core/tests/deletion.test.mjs','services/core/tests/operations.test.mjs'],cwd=root,text=True,capture_output=True,timeout=60)
+        r=subprocess.run(['node','--test','services/core/tests/behavior.test.mjs','services/core/tests/capture-wallet.test.mjs','services/core/tests/deletion.test.mjs','services/core/tests/operations.test.mjs','services/core/tests/preferences.test.mjs'],cwd=root,text=True,capture_output=True,timeout=60)
         return r.returncode,r.stdout+r.stderr
 baseline, output=execute([])
 results={'baseline':'PASS' if baseline==0 else 'FAIL','mutants':[]}
@@ -23,7 +23,8 @@ mutants=[
  ('receipt-replay-bypass','services/core/src/application.mjs','if (prior) return','if (false && prior) return','when a client retries after losing its reply'),
  ('wallet-metadata-reschedules','services/core/src/adapters/postgres-repository.mjs','scheduleChanged?1:0,id,expectedVersion','1,id,expectedVersion','Wallet metadata writes validate the merged record'),
  ('deletion-owner-context-bypass','db/migrations/004_deletion_requests.sql',"IF p_owner IS DISTINCT FROM nullif(current_setting('app.user_id',true),'')::uuid THEN",'IF false THEN','function cannot spoof another owner'),
- ('operation-invents-pending-deletion','services/core/src/domain/operation.mjs',"['delete_watch','delete_wallet'].includes(row.type) && row.state==='blocked'",'true','no unverified resource-containment or purge assertion')]
+ ('operation-invents-pending-deletion','services/core/src/domain/operation.mjs',"['delete_watch','delete_wallet'].includes(row.type) && row.state==='blocked'",'true','no unverified resource-containment or purge assertion'),
+ ('preferences-version-bypass','services/core/src/adapters/postgres-repository.mjs','WHERE owner_id=$2 AND version=$3 RETURNING *','WHERE owner_id=$2 AND ($3::bigint IS NOT NULL) RETURNING *','timezone and sorting edits persist')]
 for name,path,old,new,case in mutants:
     code,output=execute([(path,old,new)])
     killed=code!=0 and case in output and ('AssertionError' in output or 'ERR_ASSERTION' in output) and not any(x in output for x in ['SyntaxError','ERR_MODULE_NOT_FOUND'])

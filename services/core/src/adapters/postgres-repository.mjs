@@ -4,6 +4,11 @@ const watchSelect = `SELECT w.*,c.manual_title,c.selected_variant FROM basket_v1
  JOIN basket_v1.capture c ON c.id=w.capture_id AND c.owner_id=w.owner_id`;
 export function postgresRepository(db) {
   return {
+    async preferences(owner) { return (await db.query('SELECT * FROM basket_v1.user_preferences WHERE owner_id=$1',[owner])).rows[0]; },
+    async updatePreferences(owner,settings,expectedVersion) {
+      return (await db.query(`UPDATE basket_v1.user_preferences SET settings=$1,version=version+1
+        WHERE owner_id=$2 AND version=$3 RETURNING *`,[settings,owner,expectedVersion])).rows[0];
+    },
     async operation(id) { return (await db.query('SELECT * FROM basket_v1.operation WHERE id=$1',[id])).rows[0]; },
     async requestDeletion({owner,kind,id,version,operation,key,hash,subject,privacy,tombstone,job}) {
       return (await db.query('SELECT * FROM basket_v1.request_resource_deletion($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)',

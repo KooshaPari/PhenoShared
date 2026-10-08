@@ -1,0 +1,556 @@
+{
+  "layer": "Cross-language parity on fixed fixtures, not independent source truth",
+  "sourceHash": "33e0331040314fb315e050944d84c7ac975604f8a971c575e4dbdeba4cf534e8",
+  "runAt": "2026-10-08T02:23:20.320874+00:00",
+  "passed": 28,
+  "failed": 0,
+  "total": 28,
+  "results": [
+    {
+      "id": "PARITY-DROP-01",
+      "passed": true,
+      "python": {
+        "events": [
+          {
+            "price": 11000,
+            "baseline": 12000,
+            "reasons": [
+              "any_drop"
+            ]
+          },
+          {
+            "price": 10500,
+            "baseline": 11000,
+            "reasons": [
+              "any_drop"
+            ]
+          }
+        ],
+        "floor": 10500,
+        "lastPrice": 10500
+      },
+      "typescript": {
+        "events": [
+          {
+            "price": 11000,
+            "baseline": 12000,
+            "reasons": [
+              "any_drop"
+            ]
+          },
+          {
+            "price": 10500,
+            "baseline": 11000,
+            "reasons": [
+              "any_drop"
+            ]
+          }
+        ],
+        "floor": 10500,
+        "lastPrice": 10500
+      }
+    },
+    {
+      "id": "PARITY-DROP-02",
+      "passed": true,
+      "python": {
+        "events": [
+          {
+            "price": 10000,
+            "baseline": 12000,
+            "reasons": [
+              "any_drop"
+            ]
+          }
+        ],
+        "floor": 10000,
+        "lastPrice": 10000
+      },
+      "typescript": {
+        "events": [
+          {
+            "price": 10000,
+            "baseline": 12000,
+            "reasons": [
+              "any_drop"
+            ]
+          }
+        ],
+        "floor": 10000,
+        "lastPrice": 10000
+      }
+    },
+    {
+      "id": "PARITY-DROP-03",
+      "passed": true,
+      "python": {
+        "events": [
+          {
+            "price": 11999,
+            "baseline": 12000,
+            "reasons": [
+              "any_drop"
+            ]
+          }
+        ],
+        "floor": 11999,
+        "lastPrice": 11999
+      },
+      "typescript": {
+        "events": [
+          {
+            "price": 11999,
+            "baseline": 12000,
+            "reasons": [
+              "any_drop"
+            ]
+          }
+        ],
+        "floor": 11999,
+        "lastPrice": 11999
+      }
+    },
+    {
+      "id": "PARITY-DROP-04",
+      "passed": true,
+      "python": {
+        "events": [
+          {
+            "price": 11000,
+            "baseline": 12000,
+            "reasons": [
+              "any_drop"
+            ]
+          },
+          {
+            "price": 9900,
+            "baseline": 11000,
+            "reasons": [
+              "any_drop",
+              "target"
+            ]
+          }
+        ],
+        "floor": 9900,
+        "lastPrice": 9900
+      },
+      "typescript": {
+        "events": [
+          {
+            "price": 11000,
+            "baseline": 12000,
+            "reasons": [
+              "any_drop"
+            ]
+          },
+          {
+            "price": 9900,
+            "baseline": 11000,
+            "reasons": [
+              "any_drop",
+              "target"
+            ]
+          }
+        ],
+        "floor": 9900,
+        "lastPrice": 9900
+      }
+    },
+    {
+      "id": "PARITY-DROP-05",
+      "passed": true,
+      "python": {
+        "events": [
+          {
+            "price": 12000,
+            "baseline": 12000,
+            "reasons": [
+              "restock"
+            ]
+          }
+        ],
+        "floor": 12000,
+        "lastPrice": 12000
+      },
+      "typescript": {
+        "events": [
+          {
+            "price": 12000,
+            "baseline": 12000,
+            "reasons": [
+              "restock"
+            ]
+          }
+        ],
+        "floor": 12000,
+        "lastPrice": 12000
+      }
+    },
+    {
+      "id": "PARITY-DROP-06",
+      "passed": true,
+      "python": {
+        "events": [],
+        "floor": 12000,
+        "lastPrice": 12000
+      },
+      "typescript": {
+        "events": [],
+        "floor": 12000,
+        "lastPrice": 12000
+      }
+    },
+    {
+      "id": "PARITY-DROP-07",
+      "passed": true,
+      "python": {
+        "events": [],
+        "floor": 12000,
+        "lastPrice": 12000
+      },
+      "typescript": {
+        "events": [],
+        "floor": 12000,
+        "lastPrice": 12000
+      }
+    },
+    {
+      "id": "PARITY-DROP-08",
+      "passed": true,
+      "python": {
+        "events": [],
+        "floor": 12000,
+        "lastPrice": 12000
+      },
+      "typescript": {
+        "events": [],
+        "floor": 12000,
+        "lastPrice": 12000
+      }
+    },
+    {
+      "id": "PARITY-DROP-09",
+      "passed": true,
+      "python": {
+        "events": [],
+        "floor": 12000,
+        "lastPrice": 12000
+      },
+      "typescript": {
+        "events": [],
+        "floor": 12000,
+        "lastPrice": 12000
+      }
+    },
+    {
+      "id": "PARITY-DROP-10",
+      "passed": true,
+      "python": {
+        "events": [],
+        "floor": 12000,
+        "lastPrice": 12000
+      },
+      "typescript": {
+        "events": [],
+        "floor": 12000,
+        "lastPrice": 12000
+      }
+    },
+    {
+      "id": "PARITY-DROP-11",
+      "passed": true,
+      "python": {
+        "events": [
+          {
+            "price": 11000,
+            "baseline": 12000,
+            "reasons": [
+              "any_drop"
+            ]
+          }
+        ],
+        "floor": 11000,
+        "lastPrice": 11000
+      },
+      "typescript": {
+        "events": [
+          {
+            "price": 11000,
+            "baseline": 12000,
+            "reasons": [
+              "any_drop"
+            ]
+          }
+        ],
+        "floor": 11000,
+        "lastPrice": 11000
+      }
+    },
+    {
+      "id": "PARITY-DROP-12",
+      "passed": true,
+      "python": {
+        "events": [
+          {
+            "price": 10000,
+            "baseline": 12000,
+            "reasons": [
+              "target"
+            ]
+          }
+        ],
+        "floor": 10000,
+        "lastPrice": 9000
+      },
+      "typescript": {
+        "events": [
+          {
+            "price": 10000,
+            "baseline": 12000,
+            "reasons": [
+              "target"
+            ]
+          }
+        ],
+        "floor": 10000,
+        "lastPrice": 9000
+      }
+    },
+    {
+      "id": "PARITY-FRESH-01",
+      "passed": true,
+      "python": "fresh",
+      "typescript": "fresh"
+    },
+    {
+      "id": "PARITY-FRESH-02",
+      "passed": true,
+      "python": "recent",
+      "typescript": "recent"
+    },
+    {
+      "id": "PARITY-FRESH-03",
+      "passed": true,
+      "python": "stale",
+      "typescript": "stale"
+    },
+    {
+      "id": "PARITY-FRESH-04",
+      "passed": true,
+      "python": "stale",
+      "typescript": "stale"
+    },
+    {
+      "id": "PARITY-FRESH-05",
+      "passed": true,
+      "python": "unknown",
+      "typescript": "unknown"
+    },
+    {
+      "id": "PARITY-FRESH-06",
+      "passed": true,
+      "python": "fresh",
+      "typescript": "fresh"
+    },
+    {
+      "id": "PARITY-WALLET-01",
+      "passed": true,
+      "python": [
+        {
+          "window": 14,
+          "at": "2026-10-17T16:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 7,
+          "at": "2026-10-24T16:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 3,
+          "at": "2026-10-28T16:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 1,
+          "at": "2026-10-30T16:00:00.000Z",
+          "catchUp": false
+        }
+      ],
+      "typescript": [
+        {
+          "window": 14,
+          "at": "2026-10-17T16:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 7,
+          "at": "2026-10-24T16:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 3,
+          "at": "2026-10-28T16:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 1,
+          "at": "2026-10-30T16:00:00.000Z",
+          "catchUp": false
+        }
+      ]
+    },
+    {
+      "id": "PARITY-WALLET-02",
+      "passed": true,
+      "python": [
+        {
+          "window": 3,
+          "at": "2026-10-04T19:00:00.000Z",
+          "catchUp": true
+        },
+        {
+          "window": 1,
+          "at": "2026-10-06T16:00:00.000Z",
+          "catchUp": false
+        }
+      ],
+      "typescript": [
+        {
+          "window": 3,
+          "at": "2026-10-04T19:00:00.000Z",
+          "catchUp": true
+        },
+        {
+          "window": 1,
+          "at": "2026-10-06T16:00:00.000Z",
+          "catchUp": false
+        }
+      ]
+    },
+    {
+      "id": "PARITY-WALLET-03",
+      "passed": true,
+      "python": [
+        {
+          "window": 14,
+          "at": "2026-11-01T17:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 7,
+          "at": "2026-11-08T17:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 3,
+          "at": "2026-11-12T17:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 1,
+          "at": "2026-11-14T17:00:00.000Z",
+          "catchUp": false
+        }
+      ],
+      "typescript": [
+        {
+          "window": 14,
+          "at": "2026-11-01T17:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 7,
+          "at": "2026-11-08T17:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 3,
+          "at": "2026-11-12T17:00:00.000Z",
+          "catchUp": false
+        },
+        {
+          "window": 1,
+          "at": "2026-11-14T17:00:00.000Z",
+          "catchUp": false
+        }
+      ]
+    },
+    {
+      "id": "PARITY-WALLET-04",
+      "passed": true,
+      "python": [
+        {
+          "window": 3,
+          "at": "2026-10-04T19:00:00.000Z",
+          "catchUp": true
+        },
+        {
+          "window": 1,
+          "at": "2026-10-06T00:00:00.000Z",
+          "catchUp": false
+        }
+      ],
+      "typescript": [
+        {
+          "window": 3,
+          "at": "2026-10-04T19:00:00.000Z",
+          "catchUp": true
+        },
+        {
+          "window": 1,
+          "at": "2026-10-06T00:00:00.000Z",
+          "catchUp": false
+        }
+      ]
+    },
+    {
+      "id": "PARITY-WALLET-05",
+      "passed": true,
+      "python": [],
+      "typescript": []
+    },
+    {
+      "id": "PARITY-WALLET-06",
+      "passed": true,
+      "python": [],
+      "typescript": []
+    },
+    {
+      "id": "PARITY-WALLET-07",
+      "passed": true,
+      "python": [],
+      "typescript": []
+    },
+    {
+      "id": "PARITY-WALLET-08",
+      "passed": true,
+      "python": [],
+      "typescript": []
+    },
+    {
+      "id": "PARITY-WALLET-09",
+      "passed": true,
+      "python": [
+        {
+          "window": 1,
+          "at": "2026-10-05T06:59:00.000Z",
+          "catchUp": true
+        }
+      ],
+      "typescript": [
+        {
+          "window": 1,
+          "at": "2026-10-05T06:59:00.000Z",
+          "catchUp": true
+        }
+      ]
+    },
+    {
+      "id": "PARITY-WALLET-10",
+      "passed": true,
+      "python": [],
+      "typescript": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "requirements": 228,
+  "verification_plans": 61,
+  "source_requirements": 39,
+  "test_catalog_entries": 687,
+  "execution_packets": 13,
+  "errors": [],
+  "scope": "Trace integrity, not behavioral or production proof"
+}

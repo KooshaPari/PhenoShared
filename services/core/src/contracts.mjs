@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 const ajv = new Ajv({strict:false, allErrors:true});
 addFormats(ajv);
 export const validators = {};
-for (const name of ['WatchCreate','WatchPatch','Watch','WatchPage','Error','CaptureRequest','Capture','Wallet','WalletPage','WalletCreate','WalletPatch','Operation']) {
+for (const name of ['WatchCreate','WatchPatch','Watch','WatchPage','Error','CaptureRequest','Capture','Wallet','WalletPage','WalletCreate','WalletPatch','Operation','Preferences','PreferencesPatch']) {
   const schema = JSON.parse(await readFile(new URL(`../../../specification/contracts/v1/${name}.schema.json`, import.meta.url)));
   validators[name] = ajv.compile(schema);
 }

@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { validators } from './contracts.mjs';
+import { preferencesProjection, validPreferenceLocale } from './domain/preferences.mjs';
 import { operationProjection } from './domain/operation.mjs';
 import { walletProjection } from './domain/wallet.mjs';
 import { canonical, projection } from './domain/watch.mjs';
@@ -31,6 +32,26 @@ export async function executeCommand(repository, request, owner, hash, ports={})
   if (request.method==='DELETE' && path==='/session') {
     await repository.revoke(hash,owner);
     return {status:204,body:null};
+  }
+  if(path==='/me/preferences' && ['GET','PATCH'].includes(request.method)) {
+    if(url.search) return fail(400,'invalid_request','Unsupported query parameter.');
+    if(request.method==='GET') {
+      const row=await repository.preferences(owner);
+      return row?{status:200,body:validResponse('Preferences',preferencesProjection(row))}:fail(404,'not_found','Preferences unavailable.');
+    }
+    const body=await request.readBody();
+    if(!validators.PreferencesPatch(body)||!Number.isSafeInteger(body.expected_version))return fail(400,'invalid_request','Invalid preferences update.');
+    return receipt(repository,owner,'PATCH /me/preferences',request.idempotencyKey,body,async()=>{
+      const current=await repository.preferences(owner);
+      if(!current)return fail(404,'not_found','Preferences unavailable.');
+      const merged={...preferencesProjection(current),...body};delete merged.expected_version;
+      if(!validators.Preferences(merged)||!validPreferenceLocale(merged))return fail(400,'invalid_request','Invalid preferences values.');
+      const settings={...merged};delete settings.version;
+      const updated=await repository.updatePreferences(owner,settings,body.expected_version);
+      if(!updated)return fail(409,'conflict','Preferences changed. Reload before editing.');
+      await repository.audit({id:randomUUID(),owner,action:'preferences.update',resource:owner});
+      return {status:200,body:validResponse('Preferences',preferencesProjection(updated))};
+    });
   }
   const deletion=path.match(/^\/(watches|wallet)\/([^/]+)$/);
   if(deletion && request.method==='DELETE') {
