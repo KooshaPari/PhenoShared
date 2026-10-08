@@ -6,6 +6,7 @@ import { testEnvironment } from './support.mjs';
 import { assertWorkerRole } from '../../worker/database.mjs';
 import { ingestObservation } from '../../worker/source.mjs';
 import { evaluateObservation } from '../../worker/alerts.mjs';
+import { bootstrap } from '../src/database.mjs';
 const fixture=JSON.parse(await readFile(new URL('../../../agent/fixtures/alpha_base.json',import.meta.url)));
 const setup=()=>testEnvironment(fixture,null,{workers:true,walletVault:true});
 function input(env,receipt,extra={}){return {receipt_key:receipt,local_variant_id:env.id('variant-a-S'),policy_id:env.id('source-a'),variant:'variant-a-S',variant_specific:true,region:'US',currency:'USD',price_minor:11000,stock:'in_stock',observed_at:'2026-10-05T17:00:00Z',context_fingerprint:'synthetic-context',evidence_ref:'synthetic-controlled-input',...extra};}
@@ -92,4 +93,34 @@ test('private observation stays owner scoped across source reads, alert reads an
   assert.deepEqual(episodes,[{owner_id:env.id('alice'),watch_id:env.id('watch-a')}]);
   const bob=await env.request('bob','GET','/watches');assert.equal(bob.status,200);
   assert.ok(!JSON.stringify(bob.body).includes(result.id));
+});
+test('fresh schema bootstrap reuses only a safely restricted existing cluster API role',async t=>{
+  const env=await setup();t.after(()=>env.close());
+  const originalReceipt=(await env.admin.query('SELECT reference_sha256,access_sha256 FROM basket_v1.core_migration_receipt')).rows[0];
+  await t.test('retaining the safe role across schema recreation installs the current migration',async()=>{
+    await env.admin.query('DROP SCHEMA basket_v1 CASCADE');
+    assert.equal((await env.admin.query("SELECT count(*) AS n FROM pg_roles WHERE rolname='basket_api'")).rows[0].n,1);
+    await bootstrap(env.admin);
+    assert.equal((await env.admin.query('SELECT version FROM basket_v1.core_migration_receipt')).rows[0].version,'core-access-0.6');
+    assert.deepEqual((await env.admin.query('SELECT reference_sha256,access_sha256 FROM basket_v1.core_migration_receipt')).rows[0],originalReceipt);
+    assert.equal((await env.adapter.transaction(tx=>tx.query('SELECT count(*) AS n FROM basket_v1.watch'))).rows[0].n,0);
+    await assert.rejects(env.adapter.transaction(tx=>tx.query('SELECT * FROM basket_v1.wallet_secret')),{code:'42501'});
+  });
+  await t.test('unsafe existing LOGIN, BYPASSRLS or REPLICATION is rejected before creating any schema',async()=>{
+    await env.admin.query('DROP SCHEMA basket_v1 CASCADE');
+    for(const [enable,disable] of [['LOGIN','NOLOGIN'],['BYPASSRLS','NOBYPASSRLS'],['REPLICATION','NOREPLICATION']]){
+      await env.admin.query('ALTER ROLE basket_api '+enable);
+      await assert.rejects(bootstrap(env.admin),/Existing API role has unsafe/);
+      assert.equal((await env.admin.query("SELECT to_regnamespace('basket_v1') AS namespace")).rows[0].namespace,null);
+      await env.admin.query('ALTER ROLE basket_api '+disable);
+    }
+  });
+  await t.test('NOINHERIT membership in a worker role is rejected rather than silently accepted',async()=>{
+    await env.admin.query('GRANT basket_worker TO basket_api');
+    assert.equal((await env.admin.query("SELECT pg_has_role('basket_api','basket_worker','MEMBER') AS member")).rows[0].member,true);
+    await assert.rejects(bootstrap(env.admin),/Existing API role has unsafe/);
+    assert.equal((await env.admin.query("SELECT to_regnamespace('basket_v1') AS namespace")).rows[0].namespace,null);
+    await env.admin.query('REVOKE basket_worker FROM basket_api');
+    await bootstrap(env.admin);
+  });
 });

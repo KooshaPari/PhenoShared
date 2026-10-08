@@ -25,3 +25,7 @@ The control lane is bounded to 90 seconds; AI inference remains bounded to 480 s
 - No corrected AI-run pass has been obtained yet. Run the prepared workflow on the batched candidate commit and inspect the per-stage evidence.
 - The old run's independent assertion failure remains historical FAIL.
 - This is only the browser-local Drop preview. Authenticated service/UI integration, Safari and Apple device qualification, independent review and the blocked alpha cases remain separate obligations.
+
+## First expanded-control cloud run
+
+Run `37852171642`, job `113567510652`, built fresh preview `drop-1.3.0-33e033104031`. `CONTROL-01-save` and `CONTROL-02-reload` passed actual Chromium origin/storage assertions. `CONTROL-03-duplicate` failed in the new harness because its `wait_for_function` argument was an expression string; Playwright evaluated that string with `eval`, correctly denied by the preview CSP (`script-src 'self'`, no `unsafe-eval`). This is a harness invocation defect, not evidence that duplicate rejection failed. The predicate is now an explicit `() => ...` function, consistent with the already successful save predicate. CSP and protected product bytes are unchanged. Subsequent controls and AI inference were not executed on that run. Artifact `11582171856` preserves eleven diagnostic files (SHA256 `51772068ca939e51b5a33de9eeebfb34c9cedd414f4ceab4f6f87bef15a10555`). The historical run remains FAIL; the corrected candidate needs another actual run.

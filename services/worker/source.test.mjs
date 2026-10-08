@@ -56,3 +56,25 @@ test('SQL control and budget stop source requests and operating loss prevents al
  assert.notEqual(contextFingerprint({audience:'private',owner_id:'a',context_fingerprint:'same'}),contextFingerprint({audience:'private',owner_id:'b',context_fingerprint:'same'}));
  const privateKey=contextFingerprint({audience:'private',owner_id:'a',context_fingerprint:'same'});assert.equal(contextFingerprint({audience:'private',owner_id:'a',context_fingerprint:privateKey}),privateKey);
 });
+test('SQL receipt identity rejects changed evidence and correction authority without repeating effects',async()=>{
+ const e=await setup();try{
+ const input={...e.base,id:'semantic-receipt'},seed=await ingestObservation(e.db,input);
+ for(const patch of [{stock:'out_of_stock'},{method:'manual'},{supersedes:seed.id},{evidence_ref:'changed evidence'},{extractor_version:'changed extractor'},{variant:'M'},{variant_specific:false},{region:'CA'},{conflict:true},{expected_currency:'EUR'},{expected_region:'CA'},{quality_class:'low'},{confidence:'low'},{policy_id:randomUUID()},{scope:'private',owner_id:e.owner},{window_id:randomUUID()},{attempt_id:randomUUID()}]){
+ await assert.rejects(ingestObservation(e.db,{...input,...patch}),/receipt conflict/);
+ }
+ await e.pg.query(`INSERT INTO basket_v1.observation(id,local_variant_id,observed_at,received_at,price_minor,currency,stock,method,quality_class,decision,variant_confirmed,context_fingerprint,extractor_version,policy_id,audience,evidence_ref,receipt_key) SELECT $2,local_variant_id,observed_at,received_at,price_minor,currency,stock,method,quality_class,decision,variant_confirmed,context_fingerprint,extractor_version,policy_id,audience,evidence_ref,'legacy-no-fingerprint' FROM basket_v1.observation WHERE id=$1`,[seed.id,randomUUID()]);
+ await assert.rejects(ingestObservation(e.db,{...input,id:'legacy-no-fingerprint'}),/receipt conflict/);
+ const replay=await ingestObservation(e.db,input,{now:'2026-10-05T17:00Z'});assert.equal(replay.id,seed.id);assert.equal(replay.replayed,true);
+ const anomaly=await ingestObservation(e.db,{...e.base,id:'review-me',price_minor:1000,observed_at:'2026-10-05T17:00Z'});
+ const correctionInput={observationId:anomaly.id,actorId:e.owner,price_minor:11000,reason:'independent synthetic corroboration',receipt_key:'correction-receipt'};
+ const correction=await correctObservation(e.db,correctionInput,{now:'2026-10-05T17:00Z'});
+ const second=await correctObservation(e.db,correctionInput,{now:'2026-10-05T18:00Z'});assert.equal(second.id,correction.id);assert.equal(second.replayed,true);
+ await assert.rejects(correctObservation(e.db,{...correctionInput,reason:'different purported corroboration'},{now:'2026-10-05T18:00Z'}),/receipt conflict/);
+ await assert.rejects(correctObservation(e.db,{...correctionInput,observationId:seed.id},{now:'2026-10-05T18:00Z'}),/Only qualified/);
+ const otherOperator=randomUUID();await e.pg.query("INSERT INTO basket_v1.account VALUES($1,'synthetic','UTC','en-US',1,'active',$2)",[otherOperator,e.base.observed_at]);await e.pg.query("INSERT INTO basket_v1.operator_grant VALUES($1,'operator',NULL,$1)",[otherOperator]);
+ await assert.rejects(correctObservation(e.db,{...correctionInput,actorId:otherOperator},{now:'2026-10-05T18:00Z'}),/receipt conflict/);
+ await e.pg.query('DELETE FROM basket_v1.operator_grant WHERE actor_id=$1',[e.owner]);await assert.rejects(correctObservation(e.db,correctionInput,{now:'2026-10-05T18:00Z'}),/Operator authority/);
+ assert.equal((await e.pg.query("SELECT count(*)::int n FROM basket_v1.audit_event WHERE action='observation.corrected'")).rows[0].n,1);
+ assert.equal((await e.pg.query("SELECT count(*)::int n FROM basket_v1.observation WHERE supersedes=$1",[anomaly.id])).rows[0].n,1);
+ }finally{await e.pg.close()}
+});

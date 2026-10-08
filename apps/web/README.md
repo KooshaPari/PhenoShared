@@ -26,7 +26,7 @@ Shared behavior comes from existing core commands and protected request/response
 
 ## Actual evidence and limits
 
-`npm run build` passed locally. `npm test` passed 9 candidate cases: CLIENT-01 through CLIENT-08 and CLIENT-HTTP-01. The HTTP case calls actual core through the private gateway and checks isolated PGlite SQL persistence, explicit save boundary, replay, stale edit denial, owner isolation and session revocation. PGlite is not native PostgreSQL.
+`npm run build` passed locally. `npm test` now passes 11 candidate cases: CLIENT-01 through CLIENT-10 and CLIENT-HTTP-01. The session-race follow-up reproduced two failures using streamed response bodies, then passed after generation was checked again after body decode; stale session errors cannot disconnect the current account. See `evidence/session-race-2026-10-08.json`. The HTTP case calls actual core through the private gateway and checks isolated PGlite SQL persistence, explicit save boundary, replay, stale edit denial, owner isolation and session revocation. PGlite is not native PostgreSQL.
 
 `npm run test:browser` is a runnable Chromium action suite with 8 candidate bindings; its local result is BLOCKED because Chromium installation failed (truncated download / alternate gateway error). It writes `test-results/browser.json`. Run `npx playwright install --with-deps chromium` on an isolated CI runner, then `npm run build && npm run test:browser`. No cloud secrets are needed. No inherited preview result qualifies this new client. CR004 proposes independent binding review; the existing protected harness must continue reporting new-client qualification BLOCKED until reviewed.
 

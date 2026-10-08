@@ -17,6 +17,8 @@ INSERT INTO basket_v1.worker_operating_state(singleton) VALUES(true);
 ALTER TABLE basket_v1.check_window ADD COLUMN audience text NOT NULL DEFAULT 'public' CHECK(audience IN ('public','private'));
 ALTER TABLE basket_v1.check_window ADD COLUMN owner_id uuid REFERENCES basket_v1.account;
 ALTER TABLE basket_v1.check_window ADD CONSTRAINT private_window_owner CHECK(audience<>'private' OR owner_id IS NOT NULL);
+-- NULL identifies legacy fixture evidence; replay against it fails closed. No reinterpretation/backfill.
+ALTER TABLE basket_v1.observation ADD COLUMN request_fingerprint char(64) CHECK(request_fingerprint IS NULL OR request_fingerprint ~ '^[a-f0-9]{64}$');
 ALTER TABLE basket_v1.observation ENABLE ROW LEVEL SECURITY;
 ALTER TABLE basket_v1.observation FORCE ROW LEVEL SECURITY;
 CREATE POLICY source_observation_scope ON basket_v1.observation TO basket_source_worker

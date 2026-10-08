@@ -1,0 +1,27 @@
+{
+  "status": "PASS_CANDIDATE_REGRESSION",
+  "timestamp": "2026-10-08T22:15:58.150859+00:00",
+  "counterexample": "Reconnect while the prior session response body is streaming bypassed headers-only generation check: old successful body returned prior-owner data; old401 forgot new session.",
+  "before": {
+    "CLIENT-09": "FAIL: missing expected rejection",
+    "CLIENT-10": "FAIL: old401 code unauthenticated, not cancelled session_changed"
+  },
+  "after": {
+    "CLIENT-09": "PASS",
+    "CLIENT-10": "PASS",
+    "all_candidate_node_cases": "11/11 PASS",
+    "build": "PASS"
+  },
+  "transport": "Real Response and deferred ReadableStream; deterministic isolated closure, no credentials or real owner data",
+  "fix": "Check session generation after response.json before private data returns and before401 forget; stale request errors have cancelled=true, App does not disconnect a new session for cancelled errors.",
+  "limits": [
+    "Implementation-owned candidate regressions, independent review remains pending",
+    "Browser CI at prior commit cannot qualify this source change",
+    "PGlite HTTP companion result is not native PostgreSQL evidence"
+  ],
+  "source_sha256": {
+    "apps/web/src/client.mjs": "4348a9c495d1d4c18e30b7f4cdab967afac0166ff220a833a85a09a25916494c",
+    "apps/web/src/app.jsx": "e70eaa03f15fc94fee9fc3241ccccbf3daa275a4af779a5191c5cbb4fb8d29c5",
+    "apps/web/tests/client.test.mjs": "7f17bed6b0b4c8ee77c851228ee026ec48ac43f110ac7b264406d01249517b96"
+  }
+}

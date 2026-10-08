@@ -1,6 +1,6 @@
 // Session and uncertain mutation receipts live only in this closure, never browser storage.
 export class ServiceError extends Error {
-  constructor(status, code) { super(messageFor(status,code)); this.status=status; this.code=code; }
+  constructor(status, code) { super(messageFor(status,code)); this.status=status; this.code=code; this.cancelled=code==='session_changed'; }
 }
 export function messageFor(status,code) {
   if(status===401)return 'Your session ended. Connect again to continue.';
@@ -23,10 +23,13 @@ export function createClient(fetcher=globalThis.fetch,makeKey=()=>globalThis.cry
       const headers={Authorization:'Bearer '+token};
       if(serialized!==undefined){headers['Content-Type']='application/json';if(!intents.has(signature))intents.set(signature,makeKey());headers['Idempotency-Key']=intents.get(signature);}
       let response;
-      try{response=await fetcher('/api'+path,{method,headers,body:serialized,cache:'no-store',credentials:'omit'});}catch{throw new ServiceError(0,'transport_unknown');}
+      try{response=await fetcher('/api'+path,{method,headers,body:serialized,cache:'no-store',credentials:'omit'});}catch{if(epoch!==generation)throw new ServiceError(401,'session_changed');throw new ServiceError(0,'transport_unknown');}
       if(epoch!==generation)throw new ServiceError(401,'session_changed');
       let data=null;
-      try{if(response.status!==204)data=await response.json();}catch{throw new ServiceError(0,'invalid_response');}
+      try{if(response.status!==204)data=await response.json();}catch{if(epoch!==generation)throw new ServiceError(401,'session_changed');throw new ServiceError(0,'invalid_response');}
+      // A body can stream long after headers arrive. Recheck before returning
+      // private data OR letting an old 401 mutate the current session.
+      if(epoch!==generation)throw new ServiceError(401,'session_changed');
       if(response.status===401)forget();
       if(!response.ok)throw new ServiceError(response.status,data?.code);
       // Keep successful receipts too: repeated clicks on an identical intent replay.

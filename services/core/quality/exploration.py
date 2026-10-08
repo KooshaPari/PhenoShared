@@ -112,7 +112,7 @@ def controls(browser, origin, directory, report):
         for name, value in FORM_VALUES.items():
             form.locator(f'[name={name}]').fill(value)
         form.get_by_role('button', name='Resolve & save', exact=True).click()
-        page.wait_for_function('document.querySelector("#capture-form .form-error")?.textContent.length > 0')
+        page.wait_for_function('() => document.querySelector("#capture-form .form-error")?.textContent.length > 0')
         require(len(storage(page)['watches']) == count, 'duplicate must not create a second watch')
         assert_saved(page)
         page.keyboard.press('Escape')

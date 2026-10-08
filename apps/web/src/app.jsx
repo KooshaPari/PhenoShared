@@ -10,7 +10,7 @@ function App(){
   const [error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
   function resetPrivate(){setItems([]);setCursor(null);setDetail(null);setDraft('');setLifecycle('active');setUrl('');setTitle('');setSize('');setColor('');setCapture(null);setCaptureInput(null);setSession('');}
   function disconnected(){client.forget();setConnected(false);resetPrivate();}
-  async function act(fn){if(busy)return;setBusy(true);setError('');setNotice('');try{await fn();}catch(e){if(e.status===401)disconnected();setError(e.message);}finally{setBusy(false);}}
+  async function act(fn){if(busy)return;setBusy(true);setError('');setNotice('');try{await fn();}catch(e){if(e.cancelled)return;if(e.status===401)disconnected();setError(e.message);}finally{setBusy(false);}}
   async function load(append=false){const page=await client.request('GET','/watches'+(append&&cursor?'?cursor='+encodeURIComponent(cursor):''));setItems(old=>append?[...old,...page.items]:page.items);setCursor(page.next_cursor);}
   async function open(id){const watch=await client.request('GET','/watches/'+id);setDetail(watch);setDraft(watch.notes||'');setLifecycle(watch.lifecycle);}
   const fieldChanged=()=>{setCapture(null);setCaptureInput(null);};

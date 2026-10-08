@@ -1,0 +1,77 @@
+{
+  "status": "PARTIAL_QUALIFICATION",
+  "base_candidate": "2f446a8bdc7323608de50f34fe4763a541cbf9e1",
+  "recorded_at": "2026-10-08T22:18:52.687038+00:00",
+  "fixes": [
+    "source receipt semantic identity and correction authority",
+    "streamed response session-generation race",
+    "existing API role memberships and replication rejection",
+    "stable additive migration receipt hashes",
+    "CSP-compliant duplicate control predicate",
+    "precise client browser conflict diagnostics"
+  ],
+  "actual_local_results": {
+    "core": {
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0
+    },
+    "workers": {
+      "source": 4,
+      "alerts": 15,
+      "wallet": 7,
+      "failed": 0
+    },
+    "client": {
+      "passed": 11,
+      "failed": 0,
+      "build": "PASS"
+    },
+    "protected_alpha": {
+      "passed": 44,
+      "failed": 0,
+      "blocked": 10
+    }
+  },
+  "prior_candidate_cloud_results": {
+    "native": {
+      "run_id": 37852171672,
+      "job_id": 113567511667,
+      "status": "PASS",
+      "postgresql": 16,
+      "coverage": [
+        "native HTTP connections and concurrency",
+        "SIGKILL, WAL and backup restore",
+        "restricted source/alerts/Wallet concurrency"
+      ]
+    },
+    "protected_preview": {
+      "run_id": 37852171735,
+      "job_id": 113567511570,
+      "status": "BLOCKED",
+      "preview_dom": "23/23 PASS",
+      "preview_origin": "21/21 PASS",
+      "specification": "310 PASS",
+      "alpha": "44 PASS, 10 BLOCKED",
+      "client_binding": "BLOCKED_CR004"
+    },
+    "alumnium": {
+      "run_id": 37852171642,
+      "status": "FAIL",
+      "stage": "CONTROL-03-duplicate",
+      "controls_passed": 2,
+      "ai": "SKIPPED because control failed",
+      "fix": "explicit function CSP predicate; corrected run pending"
+    },
+    "authenticated_browser": {
+      "run_id": 37852171932,
+      "status": "FAIL",
+      "stage": "stale conflict",
+      "cases_passed": 4,
+      "fix": "diagnostics only; corrected run pending"
+    }
+  },
+  "protected_drift": [],
+  "release_status": "BLOCKED",
+  "qualification": "Native pass belongs to base candidate, not unexecuted follow-up. Fresh CI required. No real provider, merchant, device or release qualification."
+}
