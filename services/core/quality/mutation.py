@@ -1,0 +1,29 @@
+"""Targeted mutations of real candidate code; syntax/runtime errors aren't kills."""
+from pathlib import Path
+import json, shutil, subprocess, tempfile
+ROOT = Path(__file__).resolve().parents[3]
+CORE = ROOT / 'services/core'
+def execute(replacements):
+    with tempfile.TemporaryDirectory(prefix='shopping-home-mutant-') as tmp:
+        root=Path(tmp)
+        for name in ['services/core/src','services/core/tests','db/migrations','specification/contracts/v1','specification/db/v1','agent/fixtures']:
+            shutil.copytree(ROOT/name,root/name)
+        shutil.copy(CORE/'package.json',root/'services/core/package.json')
+        (root/'services/core/node_modules').symlink_to(CORE/'node_modules',target_is_directory=True)
+        for path,old,new in replacements:
+            p=root/path;s=p.read_text();assert s.count(old)==1,(path,old);p.write_text(s.replace(old,new))
+        r=subprocess.run(['node','--test','services/core/tests/behavior.test.mjs'],cwd=root,text=True,capture_output=True,timeout=60)
+        return r.returncode,r.stdout+r.stderr
+baseline, output=execute([])
+results={'baseline':'PASS' if baseline==0 else 'FAIL','mutants':[]}
+if baseline:
+    print(json.dumps(results));raise SystemExit(1)
+mutants=[
+ ('optimistic-version-bypass','services/core/src/adapters/postgres-repository.mjs','AND version=$6 RETURNING id','AND ($6::bigint IS NOT NULL) RETURNING id','when an old view submits'),
+ ('receipt-replay-bypass','services/core/src/application.mjs','if (prior) return','if (false && prior) return','when a client retries after losing its reply')]
+for name,path,old,new,case in mutants:
+    code,output=execute([(path,old,new)])
+    killed=code!=0 and case in output and ('AssertionError' in output or 'ERR_ASSERTION' in output) and not any(x in output for x in ['SyntaxError','ERR_MODULE_NOT_FOUND'])
+    results['mutants'].append({'name':name,'status':'KILLED' if killed else 'SURVIVED_OR_INVALID','target_case':case})
+print(json.dumps(results,indent=2))
+raise SystemExit(0 if all(m['status']=='KILLED' for m in results['mutants']) else 1)

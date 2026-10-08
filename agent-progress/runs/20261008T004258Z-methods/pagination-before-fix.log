@@ -1,0 +1,36 @@
+▶ BDD: ownership, retry and stale editing journeys
+  ✖ Given malformed pagination, when empty cursor or limit is submitted, then validation rejects it without a database error (61.515395ms)
+  ✔ Given Alice saved an item, when Bob opens its identifier, then neither data nor a write is available (59.679673ms)
+  ✔ Given a committed note, when a client retries after losing its reply, then the same response and one audit event remain (31.043799ms)
+  ✔ Given another edit already committed, when an old view submits, then it receives a conflict and preserves the committed note (27.704346ms)
+✖ BDD: ownership, retry and stale editing journeys (3689.659718ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4043.436265
+
+✖ failing tests:
+
+test at shopping-home/services/core/tests/behavior.test.mjs:11:11
+✖ Given malformed pagination, when empty cursor or limit is submitted, then validation rejects it without a database error (61.515395ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  503 !== 400
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/2c775482359f/shopping-home/services/core/tests/behavior.test.mjs:14:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async TestContext.<anonymous> (file:///workspace/scratch/2c775482359f/shopping-home/services/core/tests/behavior.test.mjs:11:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 503,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
