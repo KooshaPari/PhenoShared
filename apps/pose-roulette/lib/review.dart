@@ -19,9 +19,12 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
   TemplatePack? template;bool packCancelled=false;int exportGeneration=0;
   bool ownsExport(int token)=>mounted&&exportGeneration==token&&!packCancelled;
   void cancelExport(){
+    if(!encoding||packCancelled)return;
     packCancelled=true;exportGeneration++;
-    unawaited(Native.cancelRecap());
-    if(mounted)setState(()=>encoding=false);
+    unawaited(Native.cancelRecap().catchError((Object error){
+      debugPrint('Recap cancellation could not be confirmed: $error');
+    }));
+    if(mounted)setState(()=>progress=0);
   }
   Future<void> removePartial(File file)async{try{if(await file.exists())await file.delete();}catch(_){} }
   StreamSubscription<MethodCall>? subscription;
@@ -30,12 +33,18 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
       if(event.method=='recapProgress'&&mounted&&encoding)setState(()=>progress=(event.arguments as num).toDouble());
     });inspect();}
   Future<void> inspect()async{
-    final size=await File(widget.shot.path).length();
-    if(mounted)setState(()=>details='Original · ${(size/1048576).toStringAsFixed(1)} MB · kept in this app');
+    try{
+      final size=await File(widget.shot.path).length();
+      if(mounted)setState(()=>details='Original · ${(size/1048576).toStringAsFixed(1)} MB · kept in this app');
+    }on FileSystemException{
+      if(mounted)setState(()=>details='Original file is unavailable. Restore it before saving or exporting.');
+    }
   }
   void notice(Object text){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$text')));}
   @override void dispose(){subscription?.cancel();WidgetsBinding.instance.removeObserver(this);
-    exportGeneration++;packCancelled=true;if(encoding)unawaited(Native.cancelRecap());super.dispose();}
+    exportGeneration++;packCancelled=true;if(encoding)unawaited(Native.cancelRecap().catchError((Object error){
+      debugPrint('Recap cancellation could not be confirmed: $error');
+    }));super.dispose();}
   @override void didChangeAppLifecycleState(AppLifecycleState state){
     if(state==AppLifecycleState.paused&&encoding){cancelExport();notice('Video export cancelled when the app went into the background. The original is safe.');}
   }
@@ -61,9 +70,11 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
         'style':recapStyle,'output':output.path});
       if(!ownsExport(token)){await removePartial(output);return;}
       if(path!=output.path)throw StateError('The encoder returned an unexpected output path.');
+      if(!await output.exists()||await output.length()==0)throw StateError('The encoder did not produce a complete video.');
+      if(!ownsExport(token)){await removePartial(output);return;}
       setState(()=>video=path);
     }catch(e){await removePartial(output);if(ownsExport(token))notice(e);}
-    finally{if(ownsExport(token))setState(()=>encoding=false);}
+    finally{if(mounted)setState(()=>encoding=false);}
   }
   Future<void> makeTemplatePack()async{
     if(encoding)return;
@@ -79,7 +90,7 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
       }
       setState(()=>template=result);
       if(result.warnings.isNotEmpty)notice('Source photos are ready. ${result.warnings.join(' ')}');
-    }catch(e){if(ownsExport(token))notice(e);}finally{if(ownsExport(token))setState(()=>encoding=false);}
+    }catch(e){if(ownsExport(token))notice(e);}finally{if(mounted)setState(()=>encoding=false);}
   }
   Future<void> shareTemplateAssets()async{
     final current=template;if(current==null||encoding)return;
@@ -105,7 +116,8 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
   @override Widget build(BuildContext context)=>PopScope(canPop:!encoding,child:Scaffold(
     appBar:AppBar(title:const Text('Your photo')),
     body:SafeArea(child:Column(children:[
-      Expanded(child:InteractiveViewer(child:Image.file(File(widget.shot.path),fit:BoxFit.contain,cacheWidth:1600))),
+      Expanded(child:InteractiveViewer(child:Image.file(File(widget.shot.path),fit:BoxFit.contain,cacheWidth:1600,
+        errorBuilder:(context,error,stackTrace)=>const Center(child:Text('Original file is unavailable.'))))),
       ConstrainedBox(constraints:BoxConstraints(maxHeight:MediaQuery.sizeOf(context).height*.47),child:SingleChildScrollView(
         padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           Text(widget.shot.poseName,style:Theme.of(context).textTheme.titleMedium),Text(details),
@@ -123,7 +135,7 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
             const SizedBox(height:10),
             if(widget.shot.draw==null)const Text('This reference was not selected by a recorded spin. No replacement spin will be invented.'),
             if(encoding)...[LinearProgressIndicator(value:progress),Text('${(progress*100).round()}%'),
-              TextButton(onPressed:cancelExport,child:const Text('Cancel video export'))]
+              TextButton(onPressed:packCancelled?null:cancelExport,child:Text(packCancelled?'Cancelling export…':'Cancel video export'))]
             else FilledButton.tonal(onPressed:widget.shot.draw==null?null:createRecap,child:Text(video==null?'Make recap video':'Make another recap')),
             if(video!=null)...[const SizedBox(height:8),const Text('MP4 ready. Save or share it as a second file.'),
               Wrap(spacing:8,children:[OutlinedButton(onPressed:busy?null:()=>save(video!,isVideo:true),child:const Text('Save video')),
@@ -134,7 +146,7 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
             const SizedBox(height:10),
             if(encoding)...[LinearProgressIndicator(value:progress),
               Text('Exporting · ${(progress*100).round()}% of current clip'),
-              TextButton(onPressed:cancelExport,child:const Text('Cancel export'))],
+              TextButton(onPressed:packCancelled?null:cancelExport,child:Text(packCancelled?'Cancelling export…':'Cancel export'))],
             FilledButton.tonal(onPressed:encoding?null:makeTemplatePack,child:const Text('Build template pack')),
             if(template!=null)...[
               Text(encoding?'Previous pack: sharing paused during export.':template!.warnings.isEmpty?'Template pack ready.':'Source pack ready; some clips are unavailable.'),
@@ -148,5 +160,6 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
         ])))
     ]))));
 }
+
 
 
