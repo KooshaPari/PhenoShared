@@ -17,10 +17,17 @@ void main(){
     await tester.pumpWidget(MaterialApp(home:CapturePage(deck:Deck(),
       pose:Pose('test','test','/missing-mirror-test.jpg'),draw:null,initialMirror:false)));
     final dynamic state=tester.state(find.byType(CapturePage));
-    await tester.ensureVisible(find.text('Guide and camera controls'));
+    final controlsScrollable=find.descendant(
+      of:find.byKey(const ValueKey('capture-controls-scroll')),matching:find.byType(Scrollable));
+    expect(controlsScrollable,findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Guide and camera controls'),150,
+      scrollable:controlsScrollable);
     await tester.tap(find.text('Guide and camera controls'));
     await tester.pump(const Duration(milliseconds:300));
-    await tester.ensureVisible(find.text('Mirror guide'));
+    await tester.scrollUntilVisible(find.text('Mirror guide'),150,
+      scrollable:controlsScrollable);
+    await tester.pump();
+    expect(tester.takeException(),isNull);
     final now=DateTime.now().millisecondsSinceEpoch;
     for(var i=0;i<3;i++){
       state.tracking.observePose(frameAt:now-2+i,now:now,reliable:true);
@@ -60,3 +67,4 @@ void main(){
     await tester.pumpWidget(const SizedBox());
   });
 }
+
