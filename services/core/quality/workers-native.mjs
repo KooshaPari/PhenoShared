@@ -4,7 +4,7 @@ import pg from 'pg';
 import assert from 'node:assert/strict';
 import {randomUUID,randomBytes} from 'node:crypto';
 import {bootstrap} from '../src/database.mjs';
-import {ingestObservation} from '../../worker/source.mjs';
+import {ingestObservation,bindWatchContext,contextFingerprint} from '../../worker/source.mjs';
 import {evaluateObservation,dispatchAlerts,enqueueEpisode} from '../../worker/alerts.mjs';
 import {scheduleWallet,runWalletReminders,revalidateWalletReminder} from '../../worker/wallet.mjs';
 const report={lane:'native PostgreSQL restricted worker integration',status:'BLOCKED',qualification:'synthetic native worker evidence; no live source, external provider, device, crash recovery or release approval'};
@@ -53,7 +53,13 @@ try {
  VALUES($1,$2,$3,$4,'{"events":["any_drop"],"currency":"USD","delivery":"immediate","restock_enabled":false}',1,'active','confirmed',12000,12000,'USD',1,$5)`,[watch,owner,capture,variant,now]);
  await admin.query(`INSERT INTO basket_v1.wallet_item(id,owner_id,retailer_id,kind,primary_value,amount_minor,currency,has_code,expiry_precision,expiry_date,expiry_timezone,timezone_assumed,terms,status,source,value_origin,reminder_days,muted,version,created_at)
  VALUES($1,$2,$3,'promotional_credit','amount',4000,'USD',false,'date','2026-11-02','America/Los_Angeles',false,'{}','active','user_entered','existing_promotional_value','[14,7,3,1]',false,1,$4)`,[wallet,owner,retailer,now]);
+ await admin.query("INSERT INTO basket_v1.source_runtime(retailer_id,enabled,access,remaining_requests,region,state) VALUES($1,true,'allowed_test_only',100,'US','active')",[retailer]);
  const base={local_variant_id:variant,policy_id:policy,variant:'S',variant_specific:true,region:'US',price_minor:12000,currency:'USD',stock:'in_stock',observed_at:now,evidence_ref:'synthetic-native-transport'};
+ await db.transaction(async tx=>{
+  await tx.query('SET LOCAL ROLE basket_source_worker');await tx.query("SELECT set_config('app.user_id',$1,true)",[owner]);
+  await bindWatchContext(tx,{watchId:watch,ownerId:owner,local_variant_id:variant,
+   context_fingerprint:contextFingerprint(base),audience:'public',region:'US',currency:'USD'});
+ });
  await ingestObservation(db,{...base,receipt_key:'synthetic-seed'},{onAccepted:evaluateObservation});
  stage='parallel_ingestion';
  const duplicate={...base,price_minor:10000,observed_at:'2026-10-05T17:00:00Z',receipt_key:'native-concurrent-observation'};

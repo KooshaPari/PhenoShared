@@ -23,34 +23,43 @@ async function enqueueEpisodeImpl(tx,{ownerId,watchId=null,ruleVersion=null,type
  return {episodeId,outboxId};
 }
 
-async function evaluateObservationImpl(tx,obs,previous,{now=obs.received_at||obs.observed_at}={}) {
+async function evaluateObservationImpl(tx,obs,previous,{now=obs.received_at||obs.observed_at,reviewedCorrection=false}={}) {
  if(obs.decision!=='accepted'||obs.price_minor==null||!obs.variant_confirmed||obs.quality_class==='low'
  ||new Date(now)-new Date(obs.observed_at)>86400000||new Date(obs.observed_at)>new Date(now)) return [];
  const watches=(await tx.query(`SELECT w.* FROM basket_v1.watch w JOIN basket_v1.account a ON a.id=w.owner_id
+ JOIN basket_v1.watch_source_context c ON c.watch_id=w.id AND c.owner_id=w.owner_id
  WHERE w.local_variant_id=$1 AND w.currency=$2 AND a.state='active'
+ AND c.local_variant_id=$1 AND c.currency=$2 AND c.context_fingerprint=$5 AND c.audience=$3 AND c.region=$6
  AND ($3='public' OR w.owner_id=$4) ORDER BY w.id FOR UPDATE OF w`,
- [obs.local_variant_id,obs.currency,obs.audience,obs.owner_id])).rows;
+ [obs.local_variant_id,obs.currency,obs.audience,obs.owner_id,obs.context_fingerprint,obs.region])).rows;
  const created=[];
  for(const w of watches) {
-  const state=(await tx.query('SELECT * FROM basket_v1.alert_evaluation_state WHERE watch_id=$1',[w.id])).rows[0];
-  if(state && new Date(state.observed_at)>=new Date(obs.observed_at)) continue;
-  const priorStock=state?.context_fingerprint===obs.context_fingerprint ? state.stock : previous?.stock;
-  await tx.query(`INSERT INTO basket_v1.alert_evaluation_state(watch_id,context_fingerprint,observation_id,stock,observed_at)
-  VALUES($1,$2,$3,$4,$5) ON CONFLICT(watch_id) DO UPDATE SET context_fingerprint=excluded.context_fingerprint,
-  observation_id=excluded.observation_id,stock=excluded.stock,observed_at=excluded.observed_at`,[w.id,obs.context_fingerprint,obs.id,obs.stock,obs.observed_at]);
+  const state=(await tx.query('SELECT * FROM basket_v1.alert_evaluation_state WHERE watch_id=$1 AND context_fingerprint=$2',[w.id,obs.context_fingerprint])).rows[0];
+  if(state && (new Date(state.observed_at)>new Date(obs.observed_at)
+   ||new Date(state.observed_at).getTime()===new Date(obs.observed_at).getTime()&&!(reviewedCorrection&&obs.supersedes))) continue;
+  const previousMatches=previous?.context_fingerprint===obs.context_fingerprint&&previous?.currency===obs.currency
+   &&previous?.audience===obs.audience&&previous?.owner_id===obs.owner_id&&previous?.decision==='accepted';
+  const prior=previousMatches?previous:null;
+  const priorStock=state?.stock??prior?.stock;
+  const hadBaseline=state?state.baseline_minor!=null:Boolean(prior);
+  const baseline=state?(state.baseline_minor??obs.price_minor):(prior?.price_minor??obs.price_minor);
+  const priorPrice=state?.last_price_minor??prior?.price_minor;
+  const floor=Number(state?.floor_minor??baseline);
+  await tx.query(`INSERT INTO basket_v1.alert_evaluation_state(watch_id,context_fingerprint,observation_id,stock,observed_at,baseline_minor,floor_minor,last_price_minor)
+  VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(watch_id,context_fingerprint) DO UPDATE SET
+  observation_id=excluded.observation_id,stock=excluded.stock,observed_at=excluded.observed_at,last_price_minor=excluded.last_price_minor,
+  baseline_minor=coalesce(alert_evaluation_state.baseline_minor,excluded.baseline_minor),floor_minor=coalesce(alert_evaluation_state.floor_minor,excluded.floor_minor)`,
+  [w.id,obs.context_fingerprint,obs.id,obs.stock,obs.observed_at,baseline,floor,obs.price_minor]);
   if(w.lifecycle!=='active'||w.tracking!=='confirmed') continue;
-  if(w.baseline_minor==null) {
-   await tx.query('UPDATE basket_v1.watch SET baseline_minor=$2 WHERE id=$1',[w.id,obs.price_minor]);
-   continue;
-  }
-  const floor=Number(w.alert_floor_minor??w.baseline_minor);
+  if(w.baseline_minor==null)await tx.query('UPDATE basket_v1.watch SET baseline_minor=$2 WHERE id=$1',[w.id,baseline]);
+  if(!hadBaseline) continue;
   const events=w.rule.events||[];
   const low=events.includes('any_drop')&&Number(obs.price_minor)<floor;
-  const target=events.includes('target')&&w.rule.target_minor!=null&&previous?.price_minor!=null
-   &&Number(previous.price_minor)>Number(w.rule.target_minor)&&Number(obs.price_minor)<=Number(w.rule.target_minor);
+  const target=events.includes('target')&&w.rule.target_minor!=null&&priorPrice!=null
+   &&Number(priorPrice)>Number(w.rule.target_minor)&&Number(obs.price_minor)<=Number(w.rule.target_minor);
   const restock=events.includes('restock')&&w.rule.restock_enabled!==false&&priorStock==='out_of_stock' && obs.stock==='in_stock';
   if(!low&&!restock&&!target) continue;
-  await tx.query('UPDATE basket_v1.watch SET alert_floor_minor=$2 WHERE id=$1',[w.id,Math.min(floor,Number(obs.price_minor))]);
+  await tx.query('UPDATE basket_v1.alert_evaluation_state SET floor_minor=$3 WHERE watch_id=$1 AND context_fingerprint=$2',[w.id,obs.context_fingerprint,Math.min(floor,Number(obs.price_minor))]);
   const reasons=[low?'any_drop':null,restock?'restock':null,target?'target':null].filter(Boolean).sort();
   const type=reasons.length===1?(low?'new_low':reasons[0]):'watch';
   const eventKey=`watch:${w.id}:${w.rule_version}:${obs.id}:${reasons.join(',')}:${obs.context_fingerprint}`;
@@ -64,16 +73,18 @@ async function evaluateObservationImpl(tx,obs,previous,{now=obs.received_at||obs
 
 async function stillQualifies(tx,row,{revalidate,now}) {
  if(!row.watch_id) return revalidate ? Boolean(await revalidate(tx,row)) : false;
- const w=(await tx.query(`SELECT w.*,a.state AS account_state FROM basket_v1.watch w
- JOIN basket_v1.account a ON a.id=w.owner_id WHERE w.id=$1 FOR SHARE OF w`,[row.watch_id])).rows[0];
+ const w=(await tx.query(`SELECT w.*,a.state AS account_state,c.region AS bound_region,c.audience AS bound_audience FROM basket_v1.watch w
+ JOIN basket_v1.account a ON a.id=w.owner_id
+ JOIN basket_v1.watch_source_context c ON c.watch_id=w.id AND c.owner_id=w.owner_id
+ WHERE w.id=$1 AND c.context_fingerprint=$2 AND c.currency=w.currency AND c.local_variant_id=w.local_variant_id FOR SHARE OF w`,[row.watch_id,row.redacted_payload.context])).rows[0];
  if(!w ||w.account_state!=='active'||w.lifecycle!=='active'||w.tracking!=='confirmed'||Number(w.rule_version)!==Number(row.rule_version)) return false;
  if(!(await tx.query('SELECT basket_v1.alert_account_active($1) AS active',[w.owner_id])).rows[0].active) return false;
  await tx.query("SELECT set_config('app.user_id',$1,true)",[w.owner_id]);
  const o=(await tx.query(`SELECT o.* FROM basket_v1.alert_evaluation_state s JOIN basket_v1.observation o ON o.id=s.observation_id
  WHERE s.watch_id=$1 AND s.context_fingerprint=$2`,[row.watch_id,row.redacted_payload.context])).rows[0];
  const health=(await tx.query('SELECT consecutive_failures FROM basket_v1.source_health WHERE local_variant_id=$1',[w.local_variant_id])).rows[0];
- if(health?.consecutive_failures>=2||new Date(now)-new Date(o?.observed_at)>86400000) return false;
- if(!o||o.decision!=='accepted'||o.currency!==row.redacted_payload.currency||o.price_minor==null) return false;
+ if(w.bound_audience==='public'&&health?.consecutive_failures>=2||new Date(now)-new Date(o?.observed_at)>86400000) return false;
+ if(!o||o.region!==w.bound_region||o.audience!==w.bound_audience||!o.variant_confirmed||!['high','medium'].includes(o.quality_class)||new Date(o.observed_at)>new Date(now)||o.decision!=='accepted'||o.currency!==row.redacted_payload.currency||o.price_minor==null) return false;
  const reasons=row.redacted_payload.reasons||[row.type];
  return (reasons.includes('restock')&&o.stock==='in_stock')
  ||(reasons.includes('any_drop')&&Number(o.price_minor)<=row.redacted_payload.price_minor)

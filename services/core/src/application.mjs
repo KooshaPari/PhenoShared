@@ -4,6 +4,7 @@ import { retailerProjection } from './domain/retailer.mjs';
 import { preferencesProjection, validPreferenceLocale } from './domain/preferences.mjs';
 import { operationProjection } from './domain/operation.mjs';
 import { walletProjection } from './domain/wallet.mjs';
+import { resolveCapture } from './domain/capture-resolution.mjs';
 import { canonical, projection } from './domain/watch.mjs';
 import { tokenHash, fail } from './result.mjs';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -225,10 +226,15 @@ export async function executeCommand(repository, request, owner, hash, ports={})
     if(!ports.encryption)return fail(503,'release_disabled','Encrypted capture storage is not configured.');
     return receipt(repository,owner,'POST /captures/resolve',request.idempotencyKey,body,async()=>{
       const id=randomUUID(),ciphertext=ports.encryption.seal(body.source_url,'capture:'+owner+':'+id);
-      const row=await repository.createCapture({id,owner,body,ciphertext});
-      return {status:202,body:validResponse('Capture',{id,version:1,status:'manual_only',retailer_id:null,local_product_id:null,
-        local_variant_id:null,title:row.manual_title,canonical_url:null,selection:row.selected_variant,tracking_verified:false,
-        reason:'Saved manually; source resolution is not enabled.',created_at:new Date(row.created_at).toISOString()})};
+      // No default network acquisition: only an explicitly injected controlled
+      // port can resolve provenance. It never proves price/stock or a variant.
+      let resolution;
+      try { resolution=await resolveCapture(body,ports.captureResolution); }
+      catch { return fail(400,'invalid_request','Invalid public capture URL.'); }
+      const row=await repository.createCapture({id,owner,body,ciphertext,resolution});
+      return {status:202,body:validResponse('Capture',{id,version:1,status:resolution.status,retailer_id:resolution.retailer_id,local_product_id:resolution.local_product_id,
+        local_variant_id:resolution.local_variant_id,title:row.manual_title,canonical_url:row.resolved_canonical_url,selection:row.selected_variant,tracking_verified:false,
+        reason:resolution.reason,created_at:new Date(row.created_at).toISOString()})};
     });
   }
   // No fabricated wallet, source, signup, or scheduler responses.

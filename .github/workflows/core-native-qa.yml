@@ -15,7 +15,7 @@ concurrency:
 jobs:
   native:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -67,6 +67,19 @@ jobs:
         run: |
           set -euo pipefail
           node quality/workers-native.mjs | tee workers-native-qa-result.json
+      - name: Exercise protected native fault and restart scenarios
+        env:
+          CORE_QA_ADMIN_DATABASE_URL: postgres://postgres@127.0.0.1:55432/shopping_home_qa_ci
+        run: |
+          set -euo pipefail
+          python3 tools/alpha_acceptance.py --driver services/core/quality/driver-native.json --case FA-DATA-04 --case FA-ALERT-07 --case FA-ALERT-08 --timeout 120 --out agent-progress/native-context-alpha-ci
+      - name: Retain native scenario evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-context-alpha
+          path: agent-progress/native-context-alpha-ci/
+          retention-days: 7
       - name: Stop disposable PostgreSQL
         if: always()
         run: |

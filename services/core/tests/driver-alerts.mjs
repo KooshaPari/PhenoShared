@@ -30,6 +30,7 @@ export async function alertAction(env,state,action,p) {
   // Explicit protected protocol setup, not an application command or public route.
   const id=env.id(p.watch);
   await env.pg.query('UPDATE basket_v1.watch SET baseline_minor=NULL,alert_floor_minor=NULL WHERE id=$1',[id]);
+  await env.pg.query('UPDATE basket_v1.alert_evaluation_state SET baseline_minor=NULL,floor_minor=NULL WHERE watch_id=$1',[id]);
   return {updated:true};
  }
  if(action==='set_prior_stock') {
@@ -40,7 +41,7 @@ export async function alertAction(env,state,action,p) {
    WHERE w.id=$1 AND o.decision='accepted' ORDER BY o.observed_at DESC LIMIT 1`,[id])).rows[0];
   if(!row)throw new Error('Prior accepted evidence unavailable');
   await env.pg.query(`INSERT INTO basket_v1.alert_evaluation_state(watch_id,context_fingerprint,observation_id,stock,observed_at)
-   VALUES($1,$2,$3,$4,$5) ON CONFLICT(watch_id) DO UPDATE SET stock=excluded.stock`,
+   VALUES($1,$2,$3,$4,$5) ON CONFLICT(watch_id,context_fingerprint) DO UPDATE SET stock=excluded.stock`,
    [id,row.context_fingerprint,row.observation_id,p.stock,row.observed_at]);
   return {updated:true};
  }

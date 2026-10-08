@@ -4,15 +4,17 @@ import { testEnvironment } from './support.mjs';
 import {sourceAction} from './driver-source.mjs';
 import {alertAction,createProvider} from './driver-alerts.mjs';
 import {walletAction} from './driver-wallet.mjs';
+import {captureAction} from './driver-capture.mjs';
+export function createDispatcher({environmentFactory=testEnvironment,extraHelpers=[],options={captureResolution:true},resetResult={}}={}) {
 let env,last,state;
 async function dispatch(action,p) {
   if(action==='reset') {
     if(p.fixture?.data_class!=='synthetic_test_only')throw new Error('Only the synthetic fixture is permitted');
     const previous=env;
     if(previous)await previous.close(true);
-    env=await testEnvironment(p.fixture,previous,{workers:true,walletVault:true});
+    env=await environmentFactory(p.fixture,previous,{workers:true,walletVault:true,...options});
     state={fixture:p.fixture,now:p.fixture.clock,provider:createProvider(),quietHoursActive:false};
-    return {isolated_test_environment:true,external_payments_enabled:false,database_kind:'PGlite embedded PostgreSQL; native role connections unqualified'};
+    return {isolated_test_environment:true,external_payments_enabled:false,database_kind:'PGlite embedded PostgreSQL; native role connections unqualified',...resetResult};
   }
   if(!env)return null;
   if(action==='reveal'){
@@ -31,7 +33,8 @@ async function dispatch(action,p) {
     const codes=state.fixture.wallet.filter(w=>w.code).map(w=>w.code);
     return {...corrections,secret_reveals:rows.length,logged_secret_values:codes.filter(code=>JSON.stringify(rows).includes(code))};
   }
-  for(const helper of [sourceAction,alertAction,walletAction]){
+  if(action==='clear_baseline')return alertAction(env,state,action,p);
+  for(const helper of [...extraHelpers,captureAction,sourceAction,alertAction,walletAction]){
     const result=await helper(env,state,action,p);
     if(result!==null){if(state.last)last=state.last;return result;}
   }
@@ -75,6 +78,9 @@ async function dispatch(action,p) {
   }
   return null;
 }
+return {dispatch,async close(){if(env)await env.close();}};
+}
+export async function runDriver(driver) {
 const input=createInterface({input:process.stdin,crlfDelay:Infinity});
 try {
   for await(const line of input) {
@@ -82,9 +88,11 @@ try {
     try {
       const r=JSON.parse(line);seq=r.seq;
       if(r.protocol!=='SH-DRIVER-1'||!Number.isInteger(seq))throw new Error('Invalid protocol');
-      const result=await dispatch(r.action,r.params);
+      const result=await driver.dispatch(r.action,r.params);
       console.log(JSON.stringify(result===null?{seq,status:'NOT_IMPLEMENTED'}:{seq,status:'OK',result}));
     } catch(e) {console.error(e.message);console.log(JSON.stringify({seq,status:'ERROR',error:'Driver execution failed'}));}
   }
-} finally {if(env)await env.close();}
+} finally {await driver.close();}
+}
+if(process.argv[1] && new URL(import.meta.url).pathname===process.argv[1])await runDriver(createDispatcher());
 

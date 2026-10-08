@@ -8,9 +8,11 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { bootstrap, assertRuntimeRole } from '../src/database.mjs';
 import { bootstrapWorkers, assertWorkerRole } from '../../worker/database.mjs';
 import { createCoreServer, tokenHash } from '../src/service.mjs';
+import { createControlledCaptureAcquisition } from './driver-capture.mjs';
 export async function testEnvironment(fixture,reuse,options={}) {
-  const directory=reuse?.directory||await mkdtemp(join(tmpdir(),'shopping-home-synthetic-'));
-  const pg=reuse?.pg||new PGlite(directory);
+  const external=Boolean(options.database);
+  const directory=external?null:(reuse?.directory||await mkdtemp(join(tmpdir(),'shopping-home-synthetic-')));
+  const pg=options.database||reuse?.pg||new PGlite(directory);
   await pg.waitReady;
   // The driver owns this fresh temporary database. Reusing the WASM engine
   // avoids a cold start per scenario; all persisted synthetic state is removed.
@@ -52,13 +54,14 @@ export async function testEnvironment(fixture,reuse,options={}) {
     const rule={events:[...(w.any_drop?['any_drop']:['target']),...(w.restock?['restock']:[])],currency:w.currency,target_minor:w.any_drop?null:10000,delivery:'immediate',restock_enabled:w.restock||false};
     await pg.query(`INSERT INTO basket_v1.watch(id,owner_id,capture_id,local_variant_id,rule,rule_version,lifecycle,tracking,currency,notes,version,created_at)
       VALUES($1,$2,$3,$4,$5,1,'active',$6,$7,$8,$9,$10)`,[id(w.alias),id(w.owner),capture,variant,rule,w.tracking,w.currency,w.notes||null,w.version,fixture.clock]);
-    await pg.query(`INSERT INTO basket_v1.observation(id,local_variant_id,observed_at,received_at,price_minor,currency,stock,method,quality_class,decision,variant_confirmed,context_fingerprint,extractor_version,policy_id,audience,evidence_ref,receipt_key)
-      VALUES($1,$2,$3,$3,$4,$5,$6,'test_fixture','high','accepted',true,'synthetic-context','fixture-FA-0.1.0',$7,'public','synthetic-fixture',$8)`,[id('seed-'+w.alias),variant,w.accepted_at,w.price_minor,w.currency,w.stock,id(source.id),w.alias+'-seed']);
+    await pg.query(`INSERT INTO basket_v1.observation(id,local_variant_id,observed_at,received_at,price_minor,currency,stock,method,quality_class,decision,variant_confirmed,context_fingerprint,extractor_version,policy_id,audience,evidence_ref,receipt_key,region)
+      VALUES($1,$2,$3,$3,$4,$5,$6,'test_fixture','high','accepted',true,'synthetic-context','fixture-FA-0.1.0',$7,'public','synthetic-fixture',$8,'US')`,[id('seed-'+w.alias),variant,w.accepted_at,w.price_minor,w.currency,w.stock,id(source.id),w.alias+'-seed']);
   }
   if(options.workers)for(const w of fixture.watches){
+    await pg.query(`INSERT INTO basket_v1.watch_source_context(watch_id,owner_id,local_variant_id,context_fingerprint,audience,region,currency) VALUES($1,$2,$3,'synthetic-context','public','US',$4)`,[id(w.alias),id(w.owner),id(w.variant),w.currency]);
     await pg.query('UPDATE basket_v1.watch SET baseline_minor=$2,alert_floor_minor=$2 WHERE id=$1',[id(w.alias),w.price_minor]);
     await pg.query('INSERT INTO basket_v1.source_health(local_variant_id,last_accepted_observation,last_success_at,version) VALUES($1,$2,$3,1)',[id(w.variant),id('seed-'+w.alias),w.accepted_at]);
-    await pg.query("INSERT INTO basket_v1.alert_evaluation_state(watch_id,context_fingerprint,observation_id,stock,observed_at) VALUES($1,'synthetic-context',$2,$3,$4)",[id(w.alias),id('seed-'+w.alias),w.stock,w.accepted_at]);
+    await pg.query("INSERT INTO basket_v1.alert_evaluation_state(watch_id,context_fingerprint,observation_id,stock,observed_at,baseline_minor,floor_minor) VALUES($1,'synthetic-context',$2,$3,$4,$5,$5)",[id(w.alias),id('seed-'+w.alias),w.stock,w.accepted_at,w.price_minor]);
   }
   for (const item of fixture.wallet||[]) {
     const terms={original_text:'',minimum_spend:null,exclusions:[],stackability:'unknown',channel:'unknown',redemption_notes:''};
@@ -70,22 +73,23 @@ export async function testEnvironment(fixture,reuse,options={}) {
       [id(item.alias),id(item.owner),id(fixture.sources[0].retailer),item.code?'dollar_coupon':'promotional_credit',
        item.code?'code':'amount',item.amount_minor??null,item.currency??null,Boolean(item.code),
        item.expiry_date?'date':'unknown',item.expiry_date??null,item.timezone??null,terms,item.status||'active',
-       item.value_origin||'unknown',item.windows||[],item.schedule_revision||1,fixture.clock]);
+       item.value_origin||'unknown',JSON.stringify(item.windows||[]),item.schedule_revision||1,fixture.clock]);
     if(item.code)await pg.query(`INSERT INTO basket_v1.wallet_secret
       (wallet_item_id,owner_id,ciphertext,kms_key_version,masked_suffix,version) VALUES($1,$2,$3,'synthetic-fixture-key',NULL,1)`,
       [id(item.alias),id(item.owner),encryption.seal(item.code,'wallet:'+id(item.owner)+':'+id(item.alias))]);
   }
-  const adapter={transaction:fn=>pg.transaction(async tx=>{
+  const adapter=options.apiAdapter||{transaction:fn=>pg.transaction(async tx=>{
     await tx.query('SET LOCAL ROLE basket_api');
     await assertRuntimeRole(tx);
     return fn(tx);
   })};
-  const workerAdapter=options.workers?{transaction:fn=>pg.transaction(async tx=>{
+  const workerAdapter=options.workers?(options.workerAdapter||{transaction:fn=>pg.transaction(async tx=>{
     await tx.query('SET LOCAL ROLE basket_worker');
     await assertWorkerRole(tx);
     return fn(tx);
-  })}:null;
-  const server=createCoreServer(adapter,{encryption,walletVault:Boolean(options.walletVault)});
+  })}):null;
+  const captureAcquisition=options.captureResolution?createControlledCaptureAcquisition():null;
+  const server=createCoreServer(adapter,{encryption,walletVault:Boolean(options.walletVault),...(captureAcquisition?{captureResolution:captureAcquisition.port}:{}),...(options.ports||{})});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const origin='http://127.0.0.1:'+server.address().port;
   async function request(actor,method,path,body=null,headers={},options={}) {
@@ -96,8 +100,8 @@ export async function testEnvironment(fixture,reuse,options={}) {
     // Opt-in transport metadata is distinct from the replayable service result.
     return {status:r.status,...(options.responseHeaders?{headers:Object.fromEntries(r.headers)}:{}),body:r.status===204?null:await r.json()};
   }
-  return {pg,admin,adapter,workerAdapter,encryption,server,origin,ids,tokens,id,request,directory,
-    async close(preserveDatabase=false){await new Promise(r=>server.close(r));if(!preserveDatabase){await pg.close();await rm(directory,{recursive:true,force:true});}}
+  return {pg,admin,adapter,workerAdapter,captureAcquisition,encryption,server,origin,ids,tokens,id,request,directory,
+    async close(preserveDatabase=false){await new Promise(r=>server.close(r));if(!preserveDatabase && !external){await pg.close();await rm(directory,{recursive:true,force:true});}}
   };
 }
 

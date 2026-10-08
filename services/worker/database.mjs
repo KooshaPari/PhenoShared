@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 export async function bootstrapWorkers(admin) {
-  const sql=(await Promise.all(['007_source_worker.sql','008_alert_worker.sql','009_wallet_worker.sql'].map(name=>
+  const sql=(await Promise.all(['007_source_worker.sql','008_alert_worker.sql','009_wallet_worker.sql','012_alert_context_state.sql'].map(name=>
     readFile(new URL('../../db/migrations/'+name,import.meta.url),'utf8')))).join('\n');
   await admin.query('BEGIN');
   try {
@@ -12,10 +12,11 @@ export async function bootstrapWorkers(admin) {
       CREATE ROLE basket_worker NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
     END IF; END $$;
     GRANT basket_source_worker,basket_alert_worker,basket_wallet_worker TO basket_worker;
+    GRANT SELECT,INSERT,UPDATE ON basket_v1.watch_source_context TO basket_source_worker;
     CREATE TABLE basket_v1.worker_migration_receipt(version text PRIMARY KEY,sha256 text NOT NULL);
     REVOKE ALL ON basket_v1.worker_migration_receipt FROM PUBLIC`);
     await admin.query('INSERT INTO basket_v1.worker_migration_receipt VALUES($1,$2)',
-      ['worker-access-0.1',createHash('sha256').update(sql).digest('hex')]);
+      ['worker-access-0.2',createHash('sha256').update(sql).digest('hex')]);
     await admin.query('COMMIT');
   } catch(e) {await admin.query('ROLLBACK');throw e;}
 }

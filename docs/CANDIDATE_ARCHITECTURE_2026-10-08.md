@@ -51,7 +51,9 @@ Implemented seams include repository/encryption ports, injected client fetch, co
 
 ## Remaining integration and release gates
 
-HTTP Watch projection still returns unknown freshness and null price/time/schedule even when worker SQL has observations. The UI truthfully shows those unknowns; worker assertions do not establish the missing HTTP/UI integration.
+The context integration batch adds owner-scoped HTTP Watch price, freshness, observed time and due-check projection for an explicitly trusted variant/context/audience/region/currency binding. Unbound, manual, rejected, quarantined, future and legacy unknown-region evidence remains unknown. Native and browser receipts identify the actual candidate checked; API integration alone does not qualify retailer operation. Controlled capture acquisition preserves encrypted original provenance and selected variants through bounded redirects; default production acquisition stays disabled.
+
+Alert state now partitions baselines and floors by exact context and requires the current trusted binding. A private native acceptance driver uses separate restricted connections, real subprocess SIGKILL and a durable isolated provider sink. Account purge and restore exclusion remain unbuilt; those scenarios remain blocked.
 
 The 10 alpha blocks are FA-DATA-04/07, FA-SOURCE-01/02, FA-ALERT-07/08, FA-WALLET-01, FA-SALE-01/02 and FA-ROUTE-01. They require crash-driver and provider-reconciliation protocol evidence, deletion/restore acceptance, capture resolution/provenance, a reviewed Wallet rename interface, sales digest/applicability and direct outbound attribution. Standalone tests do not silently clear them.
 

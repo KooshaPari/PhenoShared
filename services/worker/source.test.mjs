@@ -3,11 +3,14 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {PGlite} from '../core/node_modules/@electric-sql/pglite/dist/index.js';
-import {ingestObservation,correctObservation,planChecks,runDueChecks,updateSourceState,setOperatingState,contextFingerprint} from './source.mjs';
+import {ingestObservation,correctObservation,planChecks,runDueChecks,updateSourceState,setOperatingState,contextFingerprint,observationFreshness,isQualifiedObservation,selectQualifiedObservation,bindWatchContext} from './source.mjs';
 async function setup(){
  const pg=new PGlite();await pg.waitReady;
  const foundation=await readFile(new URL('../../specification/db/v1/001_foundation.reference.sql',import.meta.url),'utf8');await pg.exec(foundation);
  const migration=await readFile(new URL('../../db/migrations/007_source_worker.sql',import.meta.url),'utf8');await pg.exec(migration);
+ await pg.exec('CREATE ROLE basket_api NOLOGIN NOSUPERUSER NOBYPASSRLS');
+ await pg.exec(await readFile(new URL('../../db/migrations/011_watch_source_projection.sql',import.meta.url),'utf8'));
+ await pg.exec('GRANT SELECT,INSERT,UPDATE ON basket_v1.watch_source_context TO basket_source_worker');
  const owner=randomUUID(),retailer=randomUUID(),variant=randomUUID(),policy=randomUUID(),product=randomUUID();
  await pg.query("INSERT INTO basket_v1.account VALUES($1,'synthetic','UTC','en-US',1,'active',$2)",[owner,'2026-10-05T16:00Z']);
  await pg.query("INSERT INTO basket_v1.retailer VALUES($1,'Synthetic','[]','supported','unassessed',NULL,NULL,1)",[retailer]);
@@ -76,5 +79,58 @@ test('SQL receipt identity rejects changed evidence and correction authority wit
  await e.pg.query('DELETE FROM basket_v1.operator_grant WHERE actor_id=$1',[e.owner]);await assert.rejects(correctObservation(e.db,correctionInput,{now:'2026-10-05T18:00Z'}),/Operator authority/);
  assert.equal((await e.pg.query("SELECT count(*)::int n FROM basket_v1.audit_event WHERE action='observation.corrected'")).rows[0].n,1);
  assert.equal((await e.pg.query("SELECT count(*)::int n FROM basket_v1.observation WHERE supersedes=$1",[anomaly.id])).rows[0].n,1);
+ }finally{await e.pg.close()}
+});
+test('Qualified projection excludes other contexts, audiences, regions, currencies and future evidence',async()=>{
+ const e=await setup();try{
+ const first=await ingestObservation(e.db,{...e.base,id:'qualified-main'}),scope={local_variant_id:e.variant,context_fingerprint:first.context_fingerprint,audience:'public',owner_id:null,currency:'USD',region:'US',now:'2026-10-05T20:00Z'};
+ await ingestObservation(e.db,{...e.base,id:'different-context',context_fingerprint:'another-context',price_minor:9999,observed_at:'2026-10-05T18:00Z'});
+ await ingestObservation(e.db,{...e.base,id:'private-context',scope:'private',owner_id:e.owner,price_minor:9998,observed_at:'2026-10-05T19:00Z'});
+ // The caller cannot redefine an already-known context's currency or runtime region.
+ assert.equal((await ingestObservation(e.db,{...e.base,id:'region-override',region:'DE',expected_region:'DE',context_fingerprint:first.context_fingerprint,observed_at:'2026-10-05T18:00Z'})).decision,'rejected');
+ assert.equal((await ingestObservation(e.db,{...e.base,id:'currency-override',currency:'EUR',expected_currency:'EUR',context_fingerprint:first.context_fingerprint,observed_at:'2026-10-05T18:00Z'})).decision,'rejected');
+ const read=scope=>e.db.transaction(async tx=>{await tx.query('SET LOCAL ROLE basket_source_worker');await tx.query("SELECT set_config('app.user_id',$1,true)",[e.owner]);return selectQualifiedObservation(tx,scope)});
+ assert.equal((await read(scope)).id,first.id);
+ for(const patch of [{currency:'EUR'},{region:'DE'},{context_fingerprint:'not-selected'},{audience:'private',owner_id:randomUUID()}])assert.equal(await read({...scope,...patch}),null);
+ for(const patch of [{currency:null},{region:null},{context_fingerprint:''},{audience:'private',owner_id:null},{audience:'public',owner_id:e.owner}])await assert.rejects(read({...scope,...patch}),TypeError);
+ for(const patch of [{decision:'quarantined'},{variant_confirmed:false},{quality_class:'low'},{region:null},{currency:'EUR'},{price_minor:null},{price_minor:''},{price_minor:true},{observed_at:'invalid'}])assert.equal(isQualifiedObservation({...first,...patch},scope),false);
+ const future=await ingestObservation(e.db,{...e.base,id:'future-current',observed_at:'2026-10-05T20:01Z'},{now:'2026-10-05T20:00Z'});assert.equal(future.decision,'accepted');assert.equal((await read(scope)).id,first.id);
+ }finally{await e.pg.close()}
+});
+test('Freshness preserves protected 24/72-hour boundaries, missing and future uncertainty',()=>{
+ const last='2026-10-05T16:00Z';
+ for(const [hours,expected] of [[0,'fresh'],[24,'fresh'],[24.001,'recent'],[72,'recent'],[72.001,'stale']])assert.equal(observationFreshness(last,new Date(Date.parse(last)+hours*3600000).toISOString()),expected);
+ assert.equal(observationFreshness(last,last,2),'stale');assert.equal(observationFreshness(null,last,2),'unknown');assert.equal(observationFreshness('invalid',last),'unknown');assert.equal(observationFreshness('2026-10-05T17:00Z',last),'unknown');
+ assert.throws(()=>observationFreshness(last,'invalid'),TypeError);assert.throws(()=>observationFreshness(last,last,-1),TypeError);
+});
+test('Binding requires current owner, exact variant/currency and independently configured region',async()=>{
+ const e=await setup();try{
+ const capture=randomUUID(),watch=randomUUID();
+ await e.pg.query(`INSERT INTO basket_v1.capture(id,owner_id,original_url_ciphertext,source_type,status,selected_variant,local_variant_id,version,created_at) VALUES($1,$2,'synthetic','retailer','resolved','{}',$3,1,$4)`,[capture,e.owner,e.variant,e.base.observed_at]);
+ await e.pg.query(`INSERT INTO basket_v1.watch(id,owner_id,capture_id,local_variant_id,rule,rule_version,lifecycle,tracking,currency,version,created_at) VALUES($1,$2,$3,$4,'{}',1,'active','confirmed','USD',1,$5)`,[watch,e.owner,capture,e.variant,e.base.observed_at]);
+ const input={watchId:watch,ownerId:e.owner,local_variant_id:e.variant,context_fingerprint:'synthetic-bound',audience:'public',region:'US',currency:'USD'};
+ const bind=(patch={},principal=e.owner)=>e.db.transaction(async tx=>{await tx.query('SET LOCAL ROLE basket_source_worker');await tx.query("SELECT set_config('app.user_id',$1,true)",[principal]);return bindWatchContext(tx,{...input,...patch})});
+ assert.equal((await bind()).watch_id,watch);
+ await assert.rejects(bind({},randomUUID()),/Authenticated/);
+ await assert.rejects(bind({local_variant_id:randomUUID()}),/identity mismatch/);await assert.rejects(bind({currency:'EUR'}),/identity mismatch/);await assert.rejects(bind({region:'DE'}),/region binding mismatch/);
+ await assert.rejects(bind({audience:'private'}),/Private fingerprint/);
+ const privateKey=contextFingerprint({context_fingerprint:'synthetic-bound',audience:'private',owner_id:e.owner});assert.equal((await bind({audience:'private',context_fingerprint:privateKey})).audience,'private');
+ assert.equal((await e.pg.query('SELECT count(*)::int n FROM basket_v1.watch_source_context')).rows[0].n,1);
+ }finally{await e.pg.close()}
+});
+test('Conflicting same-time receipts cannot change projected price without accepted effects',async()=>{
+ const e=await setup();try{
+ let acceptedEffects=0,lastEvaluatedPrice=null;
+ const onAccepted=async(tx,row)=>{acceptedEffects++;lastEvaluatedPrice=Number(row.price_minor)};
+ const first=await ingestObservation(e.db,{...e.base,id:'first-same-time'},{onAccepted});
+ const scope={local_variant_id:e.variant,context_fingerprint:first.context_fingerprint,audience:'public',owner_id:null,currency:'USD',region:'US',now:'2026-10-05T17:00Z'};
+ const read=()=>e.db.transaction(async tx=>{await tx.query('SET LOCAL ROLE basket_source_worker');return selectQualifiedObservation(tx,scope)});
+ for(const patch of [{price_minor:11000},{stock:'out_of_stock'}]){
+ const conflict=await ingestObservation(e.db,{...e.base,...patch,id:randomUUID()},{now:'2026-10-05T16:30Z',onAccepted});assert.equal(conflict.decision,'quarantined');assert.equal(conflict.reason,'ambiguous_observation_order');assert.equal(conflict.advances,false);
+ assert.equal((await read()).id,first.id);assert.equal(acceptedEffects,1);assert.equal(lastEvaluatedPrice,12000);
+ }
+ const anomaly=await ingestObservation(e.db,{...e.base,id:'review-order',price_minor:11000},{now:'2026-10-05T16:30Z',onAccepted});
+ const correction=await correctObservation(e.db,{observationId:anomaly.id,actorId:e.owner,price_minor:11000,reason:'explicit synthetic same-time corroboration',receipt_key:'reviewed-order'},{now:'2026-10-05T17:00Z',onAccepted:async(tx,row,previous,options)=>{assert.equal(options.reviewedCorrection,true);await onAccepted(tx,row)}});
+ assert.equal(correction.decision,'accepted');assert.equal(correction.advances,true);assert.equal((await read()).id,correction.id);assert.equal(acceptedEffects,2);assert.equal(lastEvaluatedPrice,11000);
  }finally{await e.pg.close()}
 });

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { testEnvironment } from './support.mjs';
 import { assertWorkerRole } from '../../worker/database.mjs';
-import { ingestObservation } from '../../worker/source.mjs';
+import { ingestObservation,bindWatchContext,contextFingerprint } from '../../worker/source.mjs';
 import { evaluateObservation } from '../../worker/alerts.mjs';
 import { bootstrap } from '../src/database.mjs';
 const fixture=JSON.parse(await readFile(new URL('../../../agent/fixtures/alpha_base.json',import.meta.url)));
@@ -75,6 +75,18 @@ test('private observation stays owner scoped across source reads, alert reads an
   // Test-only fixture seeds Bob's owned capture/watch for the same product variant.
   await env.admin.query('UPDATE basket_v1.capture SET local_variant_id=$1 WHERE id=$2',[env.id('variant-a-S'),env.id('capture-watch-b')]);
   await env.admin.query('UPDATE basket_v1.watch SET local_variant_id=$1,rule=$2 WHERE id=$3',[env.id('variant-a-S'),{events:['any_drop'],currency:'USD',target_minor:null,delivery:'immediate',restock_enabled:false},env.id('watch-b')]);
+  // Explicitly select each owned context; private baseline is separately ingested.
+  const privateContext=contextFingerprint({context_fingerprint:'synthetic-context',region:'US',audience:'private',owner_id:env.id('alice')});
+  for(const [actor,watchAlias,audience,context] of [['alice','watch-a','private',privateContext],['bob','watch-b','public','synthetic-context']]) {
+    await env.workerAdapter.transaction(async tx=>{
+      await tx.query('SET LOCAL ROLE basket_source_worker');
+      await tx.query("SELECT set_config('app.user_id',$1,true)",[env.id(actor)]);
+      await bindWatchContext(tx,{watchId:env.id(watchAlias),ownerId:env.id(actor),local_variant_id:env.id('variant-a-S'),
+       context_fingerprint:context,audience,region:'US',currency:'USD'});
+    });
+  }
+  await ingestObservation(env.workerAdapter,input(env,'private-alice-baseline',{audience:'private',owner_id:env.id('alice'),
+    price_minor:12000,observed_at:'2026-10-05T16:00:00Z'}),{onAccepted:evaluateObservation});
   const healthBefore=(await env.admin.query('SELECT * FROM basket_v1.source_health WHERE local_variant_id=$1',[env.id('variant-a-S')])).rows[0];
   const result=await ingestObservation(env.workerAdapter,input(env,'private-alice',{audience:'private',owner_id:env.id('alice')}),{onAccepted:evaluateObservation});
   assert.equal(result.decision,'accepted');assert.equal(result.owner_id,env.id('alice'));
@@ -101,7 +113,7 @@ test('fresh schema bootstrap reuses only a safely restricted existing cluster AP
     await env.admin.query('DROP SCHEMA basket_v1 CASCADE');
     assert.equal((await env.admin.query("SELECT count(*) AS n FROM pg_roles WHERE rolname='basket_api'")).rows[0].n,1);
     await bootstrap(env.admin);
-    assert.equal((await env.admin.query('SELECT version FROM basket_v1.core_migration_receipt')).rows[0].version,'core-access-0.6');
+    assert.equal((await env.admin.query('SELECT version FROM basket_v1.core_migration_receipt')).rows[0].version,'core-access-0.7');
     assert.deepEqual((await env.admin.query('SELECT reference_sha256,access_sha256 FROM basket_v1.core_migration_receipt')).rows[0],originalReceipt);
     assert.equal((await env.adapter.transaction(tx=>tx.query('SELECT count(*) AS n FROM basket_v1.watch'))).rows[0].n,0);
     await assert.rejects(env.adapter.transaction(tx=>tx.query('SELECT * FROM basket_v1.wallet_secret')),{code:'42501'});

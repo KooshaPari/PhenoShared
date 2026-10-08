@@ -1,7 +1,8 @@
 // Outbound persistence port. Must be constructed with the authenticated,
 // tenant-bound transaction; it never owns a pool or opens another connection.
-const watchSelect = `SELECT w.*,c.manual_title,c.selected_variant FROM basket_v1.watch w
- JOIN basket_v1.capture c ON c.id=w.capture_id AND c.owner_id=w.owner_id`;
+const watchSelect = `SELECT w.*,c.manual_title,c.selected_variant,s.* FROM basket_v1.watch w
+ JOIN basket_v1.capture c ON c.id=w.capture_id AND c.owner_id=w.owner_id
+ LEFT JOIN LATERAL basket_v1.read_owned_watch_source(w.id) s ON true`;
 export function postgresRepository(db) {
   return {
     async listRetailers(owner,cursor,limit) {
@@ -31,7 +32,7 @@ export function postgresRepository(db) {
         VALUES($1,$2,$3,$4,$5,$6,$7,$8,false,$9,$10,$11,$12,$13,$14,$15,'user_entered',$16,$17,$18,1,1,statement_timestamp()) RETURNING *`,
         [id,owner,body.retailer_id,body.kind,body.primary_value,body.amount?.amount_minor??null,body.amount?.currency??null,
          body.percent_bps,body.expiry.precision,body.expiry.instant,body.expiry.date,body.expiry.timezone,body.expiry.timezone_assumed,
-         body.terms,body.status,body.value_origin,body.reminder_days,body.muted])).rows[0];
+         body.terms,body.status,body.value_origin,JSON.stringify(body.reminder_days),body.muted])).rows[0];
     },
     async updateWallet({id,body,expectedVersion,scheduleChanged}) {
       return (await db.query(`UPDATE basket_v1.wallet_item SET retailer_id=$1,kind=$2,primary_value=$3,amount_minor=$4,currency=$5,
@@ -40,16 +41,16 @@ export function postgresRepository(db) {
         reminder_schedule_revision=reminder_schedule_revision+$17 WHERE id=$18 AND version=$19 AND deletion_requested_at IS NULL RETURNING *`,
         [body.retailer_id,body.kind,body.primary_value,body.amount?.amount_minor??null,body.amount?.currency??null,body.percent_bps,
          body.expiry.precision,body.expiry.instant,body.expiry.date,body.expiry.timezone,body.expiry.timezone_assumed,body.terms,
-         body.status,body.value_origin,body.reminder_days,body.muted,scheduleChanged?1:0,id,expectedVersion])).rows[0];
+         body.status,body.value_origin,JSON.stringify(body.reminder_days),body.muted,scheduleChanged?1:0,id,expectedVersion])).rows[0];
     },
     async walletRevision({id,owner,snapshot}) { await db.query(`INSERT INTO basket_v1.wallet_revision
       (id,wallet_item_id,owner_id,version,redacted_snapshot,changed_at) VALUES($1,$2,$3,$4,$5,statement_timestamp())`,
       [id,snapshot.id,owner,snapshot.version,snapshot]); },
-    async createCapture({id,owner,body,ciphertext}) {
+    async createCapture({id,owner,body,ciphertext,resolution}) {
       return (await db.query(`INSERT INTO basket_v1.capture
-        (id,owner_id,original_url_ciphertext,source_type,status,selected_variant,manual_title,version,created_at,capture_channel)
-        VALUES($1,$2,$3,$4,'manual_only',$5,$6,1,statement_timestamp(),$7) RETURNING *`,
-        [id,owner,ciphertext,body.source_type,body.selection,body.manual_title??null,body.channel])).rows[0];
+        (id,owner_id,original_url_ciphertext,source_type,status,selected_variant,manual_title,version,created_at,capture_channel,sanitized_hops,failure_code,resolved_canonical_url)
+        VALUES($1,$2,$3,$4,'manual_only',$5,$6,1,statement_timestamp(),$7,$8,$9,$10) RETURNING *`,
+        [id,owner,ciphertext,body.source_type,body.selection,body.manual_title??null,body.channel,JSON.stringify(resolution.sanitized_hops),resolution.failure_code,resolution.canonical_url])).rows[0];
     },
     async watch(id) { return (await db.query(watchSelect+" WHERE w.id=$1 AND w.lifecycle<>'deleted'",[id])).rows[0]; },
     async list(cursor,limit) { return (await db.query(watchSelect+" WHERE w.lifecycle<>'deleted' AND ($1::uuid IS NULL OR w.id>$1::uuid) ORDER BY w.id LIMIT $2",[cursor,limit])).rows; },

@@ -1,0 +1,19 @@
+# Controlled capture resolution candidate
+
+`domain/capture-resolution.mjs` adds an injected acquisition boundary to the existing capture service. The production default has no acquisition port and performs no fetch. The API continues to encrypt the original URL under owner/resource-bound associated data; selected variant fields remain the shopper's declared selection.
+
+`resolveCapture(body,{acquire,policy,now})` accepts an already validated CaptureRequest and returns resolution metadata for the actual API's capture save. The port receives `{url,selection,context,redirect:'manual',signal}` and supplies typed HTTP status/location/canonical metadata. This resolver never creates accepted prices, currency, stock, product identity, a confirmed variant or a source qualification.
+
+The policy has explicit exact `allowedHosts`, `permittedUse:'capture_resolution'`, optional expiry, bounded `maxHops` and a total timeout. Every redirect and canonical hint is checked before use. Local/numeric hosts, credentials, unauthorized hosts, HTTP acquisition and nonstandard ports are rejected without a downstream call. The resolver follows redirects itself, detects loops, aborts on a bounded deadline and retains sanitized dated hops.
+
+Tracking parameters are stripped from canonical URLs. Unknown query keys and fragments are preserved because they can encode variant identity. Known variant keys cannot disappear or change in a canonical hint; a selected `retailer_variant_key` cannot silently become another URL variant. URLs containing explicit credential query keys fall back without persisting those query values in hop metadata. Raw URLs are never placed in diagnostic exceptions or public logs.
+
+This is an orchestration guard, not a DNS or network sandbox. A future authorized live transport must pin validated public DNS addresses, recheck each connection/redirect, enforce source rights and budgets, and avoid sending browser cookies or private context. A domain allowlist alone does not prevent DNS rebinding. No live transport is provided or implicitly enabled here.
+
+A successful controlled redirect can retain a canonical merchant URL while remaining `manual_only` with `tracking_verified:false`. That records provenance without claiming a qualified selected-size source. A blocked or failed acquisition keeps the original encrypted save and selection with no accepted price. Exact variant observation qualification remains the separate worker's responsibility.
+
+`tests/driver-capture.mjs` supplies a private synthetic transport limited to `creator.test`, `merchant.test` and `blocked.test`; it never fetches those domains. Explicit fixture inputs configure typed HTTP responses and redirect routes, then the driver calls the real `/captures/resolve` API. Inspections read actual SQL rows and decrypt only the synthetic original using the real encryption adapter. The synthetic driver is excluded from production entry points.
+
+Ten standalone tests passed (nine domain guards and one actual HTTP/SQL persistence check) for creator provenance, blocked acquisition, disabled default, canonical variant preservation, URL/redirect policy, bounded loops/timeouts, policy expiry and sanitized errors. The unmodified protected FA-SOURCE-01/02 scenarios passed through the shared actual HTTP/SQL driver: `PASS_SCOPED_DRIVER`, 2 passed, 0 failed, 0 blocked, with release still BLOCKED. The scoped receipt is `/tmp/sh-capture-acceptance-wallet-agent/result.json`. This local run uses isolated PGlite; native capture execution remains a separate obligation. This evidence does not qualify live merchant data, devices, independently reviewed release semantics or external source rights.
+
+Rollback removes the opt-in resolution port and private synthetic driver wiring while retaining capture history. Do not rewrite original encrypted URLs or alter protected schemas/oracles to expand the result.

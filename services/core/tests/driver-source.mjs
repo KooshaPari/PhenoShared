@@ -1,6 +1,6 @@
 // Private SH-DRIVER transport/normalization only. No production route imports this file.
 import {randomUUID} from 'node:crypto';
-import {ingestObservation,correctObservation,planChecks,runDueChecks,recordCheckFailure,updateSourceState,setOperatingState,capabilities} from '../../worker/source.mjs';
+import {ingestObservation,correctObservation,planChecks,runDueChecks,recordCheckFailure,updateSourceState,setOperatingState,capabilities,observationFreshness,isQualifiedObservation,contextFingerprint} from '../../worker/source.mjs';
 import {evaluateObservation} from '../../worker/alerts.mjs';
 const instant=value=>new Date(value).toISOString().replace('.000Z','Z');
 const aliases=env=>new Map([...env.ids].map(([a,id])=>[id,a]));
@@ -39,7 +39,7 @@ export async function sourceAction(env,state,action,p){
  await defaultWindows(env,state);
  return runDueChecks(env.workerAdapter,{now:state.now,dispatchLimit:state.sourceDispatchLimit??100,onAccepted:evaluateObservation,fetch:async window=>{
  // An actual controlled source transport invocation. Its attempt receipt is persisted by the worker.
- const row=(await query(env,`SELECT * FROM basket_v1.observation WHERE local_variant_id=$1 AND decision='accepted' AND audience='public' ORDER BY observed_at DESC,received_at DESC LIMIT 1`,[window.local_variant_id])).rows[0];
+ const row=state.fixture.watches.find(w=>env.id(w.variant)===window.local_variant_id);
  const v=(await query(env,'SELECT normalized_variant_key FROM basket_v1.retailer_variant WHERE id=$1',[window.local_variant_id])).rows[0];
  return {id:randomUUID(),price_minor:row?.price_minor==null?null:Number(row.price_minor),currency:row?.currency??null,stock:row?.stock||'unknown',variant:v.normalized_variant_key,variant_specific:true,region:'US',observed_at:state.now,evidence_ref:'synthetic-controlled-source'};
  }});
@@ -57,8 +57,21 @@ export async function sourceAction(env,state,action,p){
  }
  if(action==='inspect'&&p.kind==='watches'){
  const rows=(await query(env,'SELECT w.*,h.consecutive_failures FROM basket_v1.watch w LEFT JOIN basket_v1.source_health h ON h.local_variant_id=w.local_variant_id')).rows,out={},names=aliases(env);
- for(const w of rows){const history=(await query(env,`SELECT * FROM basket_v1.observation WHERE local_variant_id=$1 AND decision='accepted' AND (audience='public' OR owner_id=$2) ORDER BY observed_at DESC,received_at DESC,id DESC`,[w.local_variant_id,w.owner_id])).rows;const latest=history[0];
- out[names.get(w.id)||w.id]={exists:w.lifecycle!=='deleted',notes:w.notes,version:Number(w.version),currency:w.currency,last_price_minor:latest?.price_minor==null?null:Number(latest.price_minor),last_observed_at:latest?instant(latest.observed_at):null,history_count:history.length,accepted_observations_added:history.filter(o=>o.evidence_ref!=='synthetic-fixture'&&o.evidence_ref!=='synthetic-prior-stock-setup').length,freshness:!latest||Number(w.consecutive_failures)>=2||Date.parse(state.now)-Date.parse(latest.observed_at)>86400000?'stale':'fresh'};}
+ for(const w of rows){
+ const binding=(await query(env,'SELECT * FROM basket_v1.watch_source_context WHERE watch_id=$1 AND owner_id=$2 AND local_variant_id=$3 AND currency=$4',[w.id,w.owner_id,w.local_variant_id,w.currency])).rows[0];
+ let history=[];
+ if(binding&&w.tracking==='confirmed'){
+ const capture=(await query(env,'SELECT status,local_variant_id FROM basket_v1.capture WHERE id=$1 AND owner_id=$2',[w.capture_id,w.owner_id])).rows[0];
+ if(capture?.status==='resolved'&&capture.local_variant_id===w.local_variant_id){
+ const scope={...binding,owner_id:binding.audience==='private'?w.owner_id:null};
+ history=(await query(env,`SELECT * FROM basket_v1.observation WHERE local_variant_id=$1
+ AND context_fingerprint=$2 AND audience=$3 AND owner_id IS NOT DISTINCT FROM $4::uuid
+ AND currency=$5 AND region=$6 AND decision='accepted' AND variant_confirmed
+ AND quality_class IN ('high','medium') AND price_minor IS NOT NULL AND observed_at<=$7
+ ORDER BY observed_at DESC,received_at DESC,id DESC`,[w.local_variant_id,binding.context_fingerprint,binding.audience,scope.owner_id,binding.currency,binding.region,state.now])).rows.filter(o=>isQualifiedObservation(o,scope));
+ }}
+ const latest=history[0],failures=binding?.audience==='public'?Number(w.consecutive_failures||0):0;
+ out[names.get(w.id)||w.id]={exists:w.lifecycle!=='deleted',notes:w.notes,version:Number(w.version),currency:w.currency,last_price_minor:latest?.price_minor==null?null:Number(latest.price_minor),last_observed_at:latest?instant(latest.observed_at):null,history_count:history.length,accepted_observations_added:history.filter(o=>o.evidence_ref!=='synthetic-fixture'&&o.evidence_ref!=='synthetic-prior-stock-setup').length,freshness:observationFreshness(latest?.observed_at??null,state.now,failures)};}
  return out;
  }
  if(action==='inspect'&&p.kind==='observations'){
