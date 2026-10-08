@@ -30,7 +30,9 @@ jobs:
           set -euo pipefail
           npm --prefix services/core test
           node --test --test-concurrency=1 services/worker/*.test.mjs
+          node --test services/core/quality/native-resilience.test.mjs
       - name: Provision disposable loopback PostgreSQL
+        id: provision
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -68,11 +70,18 @@ jobs:
           set -euo pipefail
           node quality/workers-native.mjs | tee workers-native-qa-result.json
       - name: Exercise protected native fault and restart scenarios
+        if: ${{ !cancelled() && steps.provision.outcome == 'success' }}
         env:
           CORE_QA_ADMIN_DATABASE_URL: postgres://postgres@127.0.0.1:55432/shopping_home_qa_ci
         run: |
           set -euo pipefail
+          set +e
           python3 tools/alpha_acceptance.py --driver services/core/quality/driver-native.json --case FA-DATA-04 --case FA-ALERT-07 --case FA-ALERT-08 --timeout 120 --out agent-progress/native-context-alpha-ci
+          native_result=$?
+          set -e
+          cat agent-progress/native-context-alpha-ci/result.json
+          cat agent-progress/native-context-alpha-ci/driver.stderr.log
+          exit "$native_result"
       - name: Retain native scenario evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

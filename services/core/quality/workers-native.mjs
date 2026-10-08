@@ -74,10 +74,17 @@ try {
  assert.equal([...submissions.values()].reduce((a,b)=>a+b,0),1);
  assert.equal((await admin.query('SELECT state FROM basket_v1.notification_outbox')).rows[0].state,'delivered');
  stage='transaction_rollback';
+ const selectedContext=contextFingerprint(base);
+ const beforeState=(await admin.query('SELECT * FROM basket_v1.alert_evaluation_state WHERE watch_id=$1 AND context_fingerprint=$2',[watch,selectedContext])).rows[0];
+ assert.ok(beforeState,'exact bound alert context must have persisted state');
+ assert.equal(Number(beforeState.floor_minor),10000);
+ const beforeOutbox=(await admin.query('SELECT count(*) n FROM basket_v1.notification_outbox')).rows[0].n;
  await assert.rejects(ingestObservation(db,{...base,price_minor:9000,observed_at:'2026-10-05T18:00:00Z',receipt_key:'native-rollback'},{onAccepted:async(tx,row,previous,opts)=>{await evaluateObservation(tx,row,previous,opts);throw Error('synthetic-before-commit')}}));
  assert.equal(Number((await admin.query("SELECT count(*) n FROM basket_v1.observation WHERE receipt_key='native-rollback'")).rows[0].n),0);
  assert.equal(Number((await admin.query('SELECT count(*) n FROM basket_v1.alert_episode')).rows[0].n),1);
- assert.equal(Number((await admin.query('SELECT alert_floor_minor n FROM basket_v1.watch WHERE id=$1',[watch])).rows[0].n),10000);
+ const afterState=(await admin.query('SELECT * FROM basket_v1.alert_evaluation_state WHERE watch_id=$1 AND context_fingerprint=$2',[watch,selectedContext])).rows[0];
+ assert.deepEqual(afterState,beforeState,'rollback preserves observation pointer, prior stock, time, baseline and notified floor');
+ assert.equal((await admin.query('SELECT count(*) n FROM basket_v1.notification_outbox')).rows[0].n,beforeOutbox,'rollback leaves no additional delivery row');
  stage='calendar_and_wallet_concurrency';
  const walletDb={transaction:fn=>db.transaction(async tx=>{await tx.query('SET LOCAL ROLE basket_wallet_worker');return fn(tx)})};
  const args={ownerId:owner,walletId:wallet,now};
