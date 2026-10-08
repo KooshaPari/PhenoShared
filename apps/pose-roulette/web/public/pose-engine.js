@@ -7,15 +7,16 @@
   const WORKER_URL=typeof document!=='undefined'&&document.currentScript?.src?new URL('./pose-worker.js',document.currentScript.src).href:'./pose-worker.js';
   const safeDiagnostic=s=>String(s||'').replace(/(?:data|blob|file|https?):\S+/gi,'[resource]').replace(/[\r\n\t\x00-\x1f]/g,' ');
   function makeEngine(label){
-    let worker=null,sequence=0,lastCompletedId=0,pending=null,ready=false;
+    let worker=null,sequence=0,lastCompletedId=0,pending=null,ready=false,epoch=0;
     function destroy(reason=`${label} pose worker stopped.`){
-      worker?.terminate();worker=null;ready=false;
+      epoch++;worker?.terminate();worker=null;ready=false;
       if(pending){clearTimeout(pending.timer);pending.reject(new Error(reason));pending=null;}
     }
     function ensure(){
       if(worker)return;
-      worker=new Worker(WORKER_URL);
+      const generation=++epoch;worker=new Worker(WORKER_URL);
       worker.onmessage=({data})=>{
+        if(generation!==epoch)return;
         if(data.type==='diagnostic'){
           if(data.id===lastCompletedId&&data.id===sequence&&data.diagnostic?.stage==='close')console.warn(`${label} pose cleanup: ${safeDiagnostic(data.diagnostic.stack).slice(0,320)}`);
           return;
@@ -30,11 +31,11 @@
         }
         else{ready=true;job.resolve(data);}
       };
-      worker.onerror=e=>destroy(e.message||`${label} pose worker could not start.`);
+      worker.onerror=e=>{if(generation===epoch)destroy(e.message||`${label} pose worker could not start.`);};
     }
     function request(kind,payload={},progress=()=>{}){
       if(pending){payload.bitmap?.close();return Promise.reject(new Error(`${label} pose analysis busy.`));}
-      ensure();
+      try{ensure();}catch(e){payload.bitmap?.close();return Promise.reject(e);}
       return new Promise((resolve,reject)=>{
         const id=++sequence;
         pending={id,resolve,reject,progress,timer:setTimeout(()=>destroy(`${label} local pose analysis timed out.`),ready?30000:120000)};
@@ -52,3 +53,4 @@
   window.PoseEngine=makeEngine('Live');
   window.PoseReferenceEngine=makeEngine('Reference');
 })();
+

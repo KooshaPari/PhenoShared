@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.24",
+  "current_version": "0.7.1-rc.25",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,34 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-25",
+      "label": "v0.7.1-rc.25",
+      "semver": "0.7.1-rc.25",
+      "title": "Keep tracking retries and paused preparation under the current session",
+      "date": "2026-10-08",
+      "availability": "Private QA candidate",
+      "summary": "Tracking retries ignore retired-worker errors; blocked worker startup releases its frame; paused or hidden preparation stays paused before starting the next model step.",
+      "changes": {
+        "Fixed": [
+          "Retired body and silhouette worker errors cannot cancel a newer tracking request.",
+          "Blocked body-worker creation rejects asynchronously and closes its unused camera frame so retry remains available.",
+          "Detail preparation rechecks pause and page visibility after its idle wait."
+        ]
+      },
+      "limits": [
+        "Controlled Worker and queue tests do not certify successful model inference, cutout accuracy or physical-camera acceptance.",
+        "Actual WebGL body inference, difficult-reference joint coverage and attached-background cutout quality remain open.",
+        "Production remains RC19; signed iOS installation is paused."
+      ],
+      "engineering": [
+        "Model selection, segmentation thresholds, inference deadlines and cache identities are unchanged."
+      ],
+      "evidence": [
+        "tests-reliability/worker-generation-recovery.test.cjs",
+        "tests-reliability/preparation-pause-idle.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-24",
       "label": "v0.7.1-rc.24",

@@ -8,6 +8,17 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.25 — 2026-10-08
+
+Private QA candidate.
+
+- Model selection, segmentation thresholds, inference deadlines and cache identities are unchanged.
+
+### Evidence / provenance
+
+- `tests-reliability/worker-generation-recovery.test.cjs`
+- `tests-reliability/preparation-pause-idle.test.cjs`
+
 ## v0.7.1-rc.24 — 2026-10-08
 
 Private QA candidate.

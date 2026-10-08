@@ -21,7 +21,7 @@
         if(data.type==='error'){diagnostics.error=data.message;old.reject(new Error(data.message));}
         else {ready=data.modelReady!==false;diagnostics.error=null;diagnostics.stage='Live';old.resolve(data);}
       };
-      worker.onerror=e=>{diagnostics.error=e.message;destroy(e.message||'Person worker failed.');};
+      worker.onerror=e=>{if(generation!==epoch)return;diagnostics.error=e.message;destroy(e.message||'Person worker failed.');};
     }
     function frame(bitmap,payload,progress=()=>{}){
       if(job){bitmap?.close();return Promise.reject(new Error('Person analysis busy.'));}
@@ -39,3 +39,4 @@
   // Factory supports a real-worker lifecycle test with short deadlines.
   window.PosePersonEngineFactory=create;
 })();
+

@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.24 · early-access web app**
+**Current release: v0.7.1-rc.25 · early-access web app**
 
-See observed anatomy and complete corrected guides. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Keep tracking retries and paused preparation under the current session. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,24 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.25] — 2026-10-08 — Keep tracking retries and paused preparation under the current session
+
+**Availability:** Private QA candidate.
+
+Tracking retries ignore retired-worker errors; blocked worker startup releases its frame; paused or hidden preparation stays paused before starting the next model step.
+
+### Fixed
+
+- Retired body and silhouette worker errors cannot cancel a newer tracking request.
+- Blocked body-worker creation rejects asynchronously and closes its unused camera frame so retry remains available.
+- Detail preparation rechecks pause and page visibility after its idle wait.
+
+### Still open / qualification
+
+- Controlled Worker and queue tests do not certify successful model inference, cutout accuracy or physical-camera acceptance.
+- Actual WebGL body inference, difficult-reference joint coverage and attached-background cutout quality remain open.
+- Production remains RC19; signed iOS installation is paused.
 
 ## [v0.7.1-rc.24] — 2026-10-08 — See observed anatomy and complete corrected guides
 

@@ -362,7 +362,7 @@
     if(qualityRunning||stopped||document.hidden||fastRunning||fastQueue.length)return;qualityRunning=true;
     try{
       while(qualityQueue.length&&!stopped&&!document.hidden&&!fastQueue.length){
-        await idle();if(fastQueue.length)break;
+        await idle();if(stopped||document.hidden||fastQueue.length)break;
         const id=qualityQueue.shift(),p=window.PoseDeck.photos().find(p=>p.id===id);if(!p||p.prep?.manualMask)continue;
         const revision=versions.get(id),job=jobs.start(id,{generation:revision,sourceRevision:sources.get(id)?.revision??p.sourceRevision??1,stage:p.prep?.ready?'quality-refinement':'enhanced-retry',budgetMs:270000,attempt:attempts.get(id)||1});let expired=false;currentQuality=p;
         try{
@@ -477,3 +477,4 @@
     pumpFast();pumpQuality();
   });
 })();
+
