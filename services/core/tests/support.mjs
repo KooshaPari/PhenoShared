@@ -88,12 +88,13 @@ export async function testEnvironment(fixture,reuse,options={}) {
   const server=createCoreServer(adapter,{encryption,walletVault:Boolean(options.walletVault)});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const origin='http://127.0.0.1:'+server.address().port;
-  async function request(actor,method,path,body=null,headers={}) {
+  async function request(actor,method,path,body=null,headers={},options={}) {
     path=path.replace(/@([a-z0-9-]+)/g,(_,alias)=>id(alias));
     const h={...headers}; if(actor!=='anonymous')h.Authorization='Bearer '+tokens.get(actor);
     if(body!==null)h['Content-Type']='application/json';
     const r=await fetch(origin+path,{method,headers:h,body:body===null?undefined:JSON.stringify(body)});
-    return {status:r.status,headers:Object.fromEntries(r.headers),body:r.status===204?null:await r.json()};
+    // Opt-in transport metadata is distinct from the replayable service result.
+    return {status:r.status,...(options.responseHeaders?{headers:Object.fromEntries(r.headers)}:{}),body:r.status===204?null:await r.json()};
   }
   return {pg,admin,adapter,workerAdapter,encryption,server,origin,ids,tokens,id,request,directory,
     async close(preserveDatabase=false){await new Promise(r=>server.close(r));if(!preserveDatabase){await pg.close();await rm(directory,{recursive:true,force:true});}}

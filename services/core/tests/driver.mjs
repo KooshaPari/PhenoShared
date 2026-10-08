@@ -17,7 +17,7 @@ async function dispatch(action,p) {
   if(!env)return null;
   if(action==='reveal'){
     const row=(await env.pg.query('SELECT version FROM basket_v1.wallet_item WHERE id=$1',[env.id(p.wallet)])).rows[0];
-    const result=last=await env.request(p.actor,'POST','/wallet/@'+p.wallet+'/reveal',{expected_version:Number(row?.version||1),action:p.action||'reveal'},{'Idempotency-Key':randomUUID()});
+    const result=last=await env.request(p.actor,'POST','/wallet/@'+p.wallet+'/reveal',{expected_version:Number(row?.version||1),action:p.action||'reveal'},{'Idempotency-Key':randomUUID()},{responseHeaders:true});
     return {...result,code:result.body?.code??null};
   }
   if(action==='set_lifecycle'||action==='delete_watch'){

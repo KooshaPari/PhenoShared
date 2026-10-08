@@ -1,0 +1,33 @@
+{
+  "status": "PARTIAL_QUALIFICATION",
+  "recorded_at": "2026-10-08T22:32:06.926252+00:00",
+  "prior_ci_failure": {
+    "head": "3344fd7a9cf05463b51e242ffce8f12cc29764a0",
+    "run": 37853599186,
+    "job": 113572363048,
+    "failed_step": "isolated core SQL tests",
+    "failure": "Full HTTP Date headers introduced by the test adapter made receipt comparisons fail across seconds. Both returned200 and identical Wallet bodies; Date22:27:52 vs22:27:53 differed."
+  },
+  "correction": "Restore original status/body test adapter result; make actual response headers opt-in for explicit reveal inspection. No service or existing assertion changes.",
+  "local_core": {
+    "passed": 66,
+    "failed": 0,
+    "skipped": 0,
+    "regression": "Actual HTTP Date changes across1.1seconds while command result remains identical and one persisted revision exists."
+  },
+  "alpha": {
+    "passed": 44,
+    "failed": 0,
+    "blocked": 10,
+    "total": 54
+  },
+  "browser": {
+    "authenticated_cases": 8,
+    "client_tests": 11,
+    "status": "PASS on655b775 and identical client code3344fd7"
+  },
+  "native": "Historical655b775 nativePASS preserved. Fresh transport adapter candidate CI pending.",
+  "ai": "Cache-fix3344fd7 bounded model job37853599187 still running at receipt creation. No AI pass claimed.",
+  "release_status": "BLOCKED",
+  "protected_expectations": "UNCHANGED"
+}

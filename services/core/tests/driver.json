@@ -45,6 +45,7 @@
     "services/core/tests/retailers.test.mjs",
     "services/core/tests/schema-server.mjs",
     "services/core/tests/support.mjs",
+    "services/core/tests/transport-receipts.test.mjs",
     "services/core/tests/wallet-vault.test.mjs",
     "services/core/tests/worker-boundary.test.mjs",
     "services/worker/alerts.mjs",

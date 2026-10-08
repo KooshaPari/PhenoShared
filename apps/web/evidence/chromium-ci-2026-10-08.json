@@ -1,0 +1,107 @@
+{
+  "status": "PASS_CANDIDATE_CI",
+  "run_id": 37853099647,
+  "job_id": 113570730313,
+  "head_sha": "655b775bae72f661f24e2bbf0e7b9a81fd7347a7",
+  "run_url": "https://github.com/KooshaPari/shopping-home/actions/runs/37853099647",
+  "conclusion": "success",
+  "observed_at": "2026-10-08T22:24:34.296Z",
+  "browser": {
+    "lane": "candidate authenticated React DOM client",
+    "database": "PGlite isolated SQL",
+    "status": "PASS",
+    "cases": [
+      "CLIENT-DOM-01 memory session connects owned empty Home",
+      "CLIENT-DOM-02 capture review has no watch commit and discloses unknown source",
+      "CLIENT-DOM-03 explicit save reaches actual SQL once",
+      "CLIENT-DOM-04 detail edit persists via core",
+      "CLIENT-DOM-05 stale conflict preserves draft and refuses silent overwrite",
+      "CLIENT-DOM-06 refresh clears token and all rendered private workspace",
+      "CLIENT-DOM-07 other owner remains empty and sign-out revokes SQL session",
+      "CLIENT-DOM-08 React runtime has no uncaught page errors"
+    ],
+    "limits": [
+      "CR004 independent binding review pending",
+      "Safari/iOS not run",
+      "auth provider not built",
+      "native PostgreSQL not exercised by this lane"
+    ],
+    "prior_failure": {
+      "run": "37852171932",
+      "job": "113567511549",
+      "result": "FAIL",
+      "passed_case_count": 4,
+      "stage": "stale conflict",
+      "failure_type": "TimeoutError",
+      "diagnostic_limit": "Original report grouped several operations; no exact failed action was recorded."
+    },
+    "http_receipts": [
+      {
+        "method": "GET",
+        "path": "/api/watches",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/captures/resolve",
+        "status": 202
+      },
+      {
+        "method": "POST",
+        "path": "/api/watches",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/watches",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/watches/d82a20ff-9ee3-4eb4-8561-f431cfa06d91",
+        "status": 200
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/watches/d82a20ff-9ee3-4eb4-8561-f431cfa06d91",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/watches",
+        "status": 200
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/watches/d82a20ff-9ee3-4eb4-8561-f431cfa06d91",
+        "status": 409
+      },
+      {
+        "method": "GET",
+        "path": "/api/watches/d82a20ff-9ee3-4eb4-8561-f431cfa06d91",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/watches",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/session",
+        "status": 204
+      }
+    ]
+  },
+  "node_cases": {
+    "result": "PASS",
+    "count": 11
+  },
+  "build": "PASS",
+  "artifact": {
+    "id": 11582717511,
+    "size": 9806,
+    "sha256": "6a4318970c134c37b54901c946c9ba9b6ca2f868920ad105954751a9d9032db7"
+  },
+  "qualification": "Candidate implementation evidence only; CR004 independent protected binding review pending; no native PostgreSQL/Safari/iOS/production-auth qualification."
+}
