@@ -32,19 +32,28 @@ void main(){
       await tester.scrollUntilVisible(target,100,scrollable:scrollable);
       await tester.pump();
     }
+    Future<void> tapControl(String label)async{
+      final button=find.ancestor(of:find.text(label),
+        matching:find.byWidgetPredicate((widget)=>widget is ButtonStyleButton)).first;
+      await reveal(button);
+      expect(button.hitTestable(),findsOneWidget,reason:'$label must be reachable before tapping');
+      expect(tester.getRect(scrollable).contains(tester.getCenter(button)),true,
+        reason:'$label center must be inside the controls viewport');
+      await tester.tap(button);await tester.pump();
+    }
     final tile=find.text('Optional: spin → pose → photo video');
     await reveal(tile);await tester.tap(tile);
-    await tester.pump(const Duration(milliseconds:300));
-    await reveal(find.text('Make recap video'));
-    await tester.tap(find.text('Make recap video'));await tester.pump();
+    // Start the expansion animation clock before advancing its duration.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds:400));
+    await tester.pump();
+    await tapControl('Make recap video');
     expect(checks,1);expect(calls, isNot(contains('recap')));
-    await reveal(find.text('Cancel video export'));
-    await tester.tap(find.text('Cancel video export'));await tester.pump();
+    await tapControl('Cancel video export');
     expect(calls,contains('cancelRecap'));
     // Start a successor before the cancelled IO completes. The old generation
     // must neither dispatch nor reset the successor's encoding flag.
-    await reveal(find.text('Make recap video'));
-    await tester.tap(find.text('Make recap video'));await tester.pump();
+    await tapControl('Make recap video');
     expect(checks,2);
     first.complete(true);await tester.pump();
     expect(calls.where((c)=>c=='recap'),isEmpty);
