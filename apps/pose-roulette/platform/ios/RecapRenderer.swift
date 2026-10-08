@@ -3,6 +3,8 @@ import Flutter
 import UIKit
 import AVFoundation
 import CoreVideo
+import ImageIO
+import ImageIO
 
 final class RecapRenderer {
   private let channel: FlutterMethodChannel
@@ -29,12 +31,19 @@ final class RecapRenderer {
     let token=beginRender()
     DispatchQueue.global(qos: .userInitiated).async {
       do {
-        let output = try self.encode(args, token:token)
+        let artifact = try self.encode(args, token:token)
         DispatchQueue.main.async {
-          if self.isCancelled(token) {
-            try? FileManager.default.removeItem(at:URL(fileURLWithPath:output))
+          do {
+            try self.publish(artifact,token:token)
+            self.channel.invokeMethod("recapProgress",arguments:1.0)
+            reply(artifact.output.path)
+          } catch is CancellationError {
+            try? FileManager.default.removeItem(at:artifact.staged)
             reply(FlutterError(code:"RECAP_CANCELLED", message:"Video export superseded. The original photo was not changed.", details:nil))
-          } else { reply(output) }
+          } catch {
+            try? FileManager.default.removeItem(at:artifact.staged)
+            reply(FlutterError(code:"RECAP",message:error.localizedDescription,details:nil))
+          }
         }
       } catch is CancellationError {
         DispatchQueue.main.async {
@@ -48,6 +57,23 @@ final class RecapRenderer {
     }
   }
 
+  private struct Artifact {
+    let staged:URL
+    let output:URL
+  }
+
+  private func publish(_ artifact:Artifact, token:UInt64) throws {
+    // Cancellation and publication share one ownership lock. A stale writer
+    // only ever removes its private staging file, never another writer's output.
+    lock.lock(); defer { lock.unlock() }
+    guard generation == token else { throw CancellationError() }
+    if FileManager.default.fileExists(atPath:artifact.output.path) {
+      _ = try FileManager.default.replaceItemAt(artifact.output,withItemAt:artifact.staged)
+    } else {
+      try FileManager.default.moveItem(at:artifact.staged,to:artifact.output)
+    }
+  }
+
   private func required(_ args:[String:Any], _ key:String) throws -> String {
     guard let value=args[key] as? String else {
       throw NSError(domain:"PoseRoulette",code:10,userInfo:[NSLocalizedDescriptionKey:"Missing \(key)"])
@@ -56,10 +82,19 @@ final class RecapRenderer {
   }
 
   private func image(_ path:String) throws -> UIImage {
-    guard let image=UIImage(contentsOfFile:path) else {
+    // Decode only the resolution needed by the 720x1280 canvas. ImageIO applies
+    // EXIF rotation/mirroring so drawing geometry uses the upright dimensions.
+    let options:[CFString:Any]=[
+      kCGImageSourceCreateThumbnailFromImageAlways:true,
+      kCGImageSourceCreateThumbnailWithTransform:true,
+      kCGImageSourceThumbnailMaxPixelSize:1600,
+      kCGImageSourceShouldCacheImmediately:true
+    ]
+    guard let source=CGImageSourceCreateWithURL(URL(fileURLWithPath:path) as CFURL,nil),
+          let image=CGImageSourceCreateThumbnailAtIndex(source,0,options as CFDictionary) else {
       throw NSError(domain:"PoseRoulette",code:11,userInfo:[NSLocalizedDescriptionKey:"Could not decode \(URL(fileURLWithPath:path).lastPathComponent)"])
     }
-    return image
+    return UIImage(cgImage:image)
   }
 
   private func palette(_ style:String) -> [UIColor] {
@@ -220,15 +255,25 @@ final class RecapRenderer {
     }
   }
 
-  private func encode(_ args:[String:Any], token:UInt64) throws -> String {
+  private func encode(_ args:[String:Any], token:UInt64) throws -> Artifact {
     if isCancelled(token) { throw CancellationError() }
     let wheelPath=try required(args,"wheel"),referencePath=try required(args,"reference"),photoPath=try required(args,"photo"),output=try required(args,"output")
     let start=(args["start"] as? NSNumber)?.doubleValue ?? 0
     let travel=(args["travel"] as? NSNumber)?.doubleValue ?? Double.pi*10
+    guard start.isFinite && travel.isFinite && (start+travel).isFinite else {
+      throw NSError(domain:"PoseRoulette",code:25,userInfo:[NSLocalizedDescriptionKey:"Recap angles must be finite"])
+    }
     let style=args["style"] as? String ?? "snap"
     let wheel=try image(wheelPath),reference=try image(referencePath),photo=try image(photoPath)
 
-    let url=URL(fileURLWithPath:output);try? FileManager.default.removeItem(at:url)
+    let destination=URL(fileURLWithPath:output).standardizedFileURL.resolvingSymlinksInPath()
+    let sources=[wheelPath,referencePath,photoPath].map {
+      URL(fileURLWithPath:$0).standardizedFileURL.resolvingSymlinksInPath()
+    }
+    guard !sources.contains(destination) else {
+      throw NSError(domain:"PoseRoulette",code:26,userInfo:[NSLocalizedDescriptionKey:"Video output cannot replace an original image"])
+    }
+    let url=destination.deletingLastPathComponent().appendingPathComponent(".recap-\(UUID().uuidString).mp4")
     let segment=args["segment"] as? String ?? "full"
     let range:Range<Int>
     switch segment {
@@ -290,23 +335,27 @@ final class RecapRenderer {
         }
         Thread.sleep(forTimeInterval:0.002)
       }
-      guard let pool=adaptor.pixelBufferPool else { throw NSError(domain:"PoseRoulette",code:14,userInfo:[NSLocalizedDescriptionKey:"Video pixel-buffer pool unavailable"]) }
-      var maybe:CVPixelBuffer?
-      guard CVPixelBufferPoolCreatePixelBuffer(nil,pool,&maybe)==kCVReturnSuccess,let buffer=maybe else {
-        throw NSError(domain:"PoseRoulette",code:15,userInfo:[NSLocalizedDescriptionKey:"Could not allocate video frame"])
-      }
-      CVPixelBufferLockBaseAddress(buffer,[])
-      guard let base=CVPixelBufferGetBaseAddress(buffer) else { CVPixelBufferUnlockBaseAddress(buffer,[]);throw NSError(domain:"PoseRoulette",code:16,userInfo:[NSLocalizedDescriptionKey:"Could not access video frame"]) }
-      let bytes=CVPixelBufferGetBytesPerRow(buffer)
-      guard let ctx=CGContext(data:base,width:width,height:height,bitsPerComponent:8,bytesPerRow:bytes,space:CGColorSpaceCreateDeviceRGB(),
-                              bitmapInfo:CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) else {
-        CVPixelBufferUnlockBaseAddress(buffer,[]);throw NSError(domain:"PoseRoulette",code:17,userInfo:[NSLocalizedDescriptionKey:"Could not create video canvas"])
-      }
-      drawFrame(ctx,wheel:wheel,reference:reference,photo:photo,frame:frame,fps:Int(fps),start:start,travel:travel,style:style,width:CGFloat(width),height:CGFloat(height))
-      CVPixelBufferUnlockBaseAddress(buffer,[])
-      let time=CMTime(value:Int64(localFrame),timescale:fps)
-      if !adaptor.append(buffer,withPresentationTime:time) {
-        throw writer.error ?? NSError(domain:"PoseRoulette",code:18,userInfo:[NSLocalizedDescriptionKey:"Could not append video frame"])
+      try autoreleasepool {
+        guard let pool=adaptor.pixelBufferPool else { throw NSError(domain:"PoseRoulette",code:14,userInfo:[NSLocalizedDescriptionKey:"Video pixel-buffer pool unavailable"]) }
+        var maybe:CVPixelBuffer?
+        guard CVPixelBufferPoolCreatePixelBuffer(nil,pool,&maybe)==kCVReturnSuccess,let buffer=maybe else {
+          throw NSError(domain:"PoseRoulette",code:15,userInfo:[NSLocalizedDescriptionKey:"Could not allocate video frame"])
+        }
+        guard CVPixelBufferLockBaseAddress(buffer,[]) == kCVReturnSuccess else {
+          throw NSError(domain:"PoseRoulette",code:27,userInfo:[NSLocalizedDescriptionKey:"Could not lock video frame"])
+        }
+        guard let base=CVPixelBufferGetBaseAddress(buffer) else { CVPixelBufferUnlockBaseAddress(buffer,[]);throw NSError(domain:"PoseRoulette",code:16,userInfo:[NSLocalizedDescriptionKey:"Could not access video frame"]) }
+        let bytes=CVPixelBufferGetBytesPerRow(buffer)
+        guard let ctx=CGContext(data:base,width:width,height:height,bitsPerComponent:8,bytesPerRow:bytes,space:CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo:CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) else {
+          CVPixelBufferUnlockBaseAddress(buffer,[]);throw NSError(domain:"PoseRoulette",code:17,userInfo:[NSLocalizedDescriptionKey:"Could not create video canvas"])
+        }
+        drawFrame(ctx,wheel:wheel,reference:reference,photo:photo,frame:frame,fps:Int(fps),start:start,travel:travel,style:style,width:CGFloat(width),height:CGFloat(height))
+        CVPixelBufferUnlockBaseAddress(buffer,[])
+        let time=CMTime(value:Int64(localFrame),timescale:fps)
+        if !adaptor.append(buffer,withPresentationTime:time) {
+          throw writer.error ?? NSError(domain:"PoseRoulette",code:18,userInfo:[NSLocalizedDescriptionKey:"Could not append video frame"])
+        }
       }
       if localFrame % 12 == 0 {
         let progress=Double(localFrame)/Double(frames)
@@ -330,10 +379,6 @@ final class RecapRenderer {
     guard writer.status == .completed else {
       throw writer.error ?? NSError(domain:"PoseRoulette",code:19,userInfo:[NSLocalizedDescriptionKey:"Video writer did not finish"])
     }
-    DispatchQueue.main.async {
-      if !self.isCancelled(token) { self.channel.invokeMethod("recapProgress",arguments:1.0) }
-    }
-    return output
+    return Artifact(staged:url,output:destination)
   }
 }
-
