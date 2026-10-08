@@ -1,0 +1,50 @@
+import { createInterface } from 'node:readline';
+import { randomUUID } from 'node:crypto';
+import { testEnvironment } from './support.mjs';
+let env,last;
+async function dispatch(action,p) {
+  if(action==='reset') {
+    if(p.fixture?.data_class!=='synthetic_test_only')throw new Error('Only the synthetic fixture is permitted');
+    const previous=env;
+    if(previous)await previous.close(true);
+    env=await testEnvironment(p.fixture,previous);
+    return {isolated_test_environment:true,external_payments_enabled:false,database_kind:'PGlite embedded PostgreSQL; native role connections unqualified'};
+  }
+  if(!env)return null;
+  if(action==='request')return last=await env.request(p.actor,p.method,p.path,p.body,p.headers);
+  if(action==='revoke_session')return last=await env.request(p.actor,'DELETE','/session');
+  if(action==='command' && p.operation==='watch.note')return last=await env.request(p.actor,'PATCH','/watches/@'+p.watch,
+    {expected_version:p.expected_version,notes:p.notes},{'Idempotency-Key':p.idempotency_key||randomUUID()});
+  if(action==='project_response' && p.projection==='watch_aliases') {
+    const aliasById=new Map([...env.ids].map(([a,id])=>[id,a]));
+    return {items:last.body.items.map(w=>aliasById.get(w.id))};
+  }
+  if(action==='inspect' && p.kind==='database') {
+    const counts=(await env.pg.query(`SELECT (SELECT count(*) FROM basket_v1.capture) AS captures,
+      (SELECT count(*) FROM basket_v1.audit_event WHERE action='watch.note') AS notes`)).rows[0];
+    return {captures_created:Number(counts.captures)-2,watch_note_mutations:Number(counts.notes)};
+  }
+  if(action==='inspect' && p.kind==='watches') {
+    const rows=(await env.pg.query('SELECT id,notes,version FROM basket_v1.watch')).rows;
+    const out={};for(const [a,id]of env.ids) {const r=rows.find(r=>r.id===id);if(r)out[a]={notes:r.notes,version:Number(r.version)};}
+    return out;
+  }
+  if(action==='inspect' && p.kind==='sources') {
+    const rows=(await env.pg.query('SELECT p.id,r.price_stock_status FROM basket_v1.source_policy p JOIN basket_v1.retailer r ON p.retailer_id=r.id')).rows;
+    const out={};for(const [a,id]of env.ids){const r=rows.find(r=>r.id===id);if(r)out[a]={enabled:r.price_stock_status==='supported'};}
+    return out;
+  }
+  return null;
+}
+const input=createInterface({input:process.stdin,crlfDelay:Infinity});
+try {
+  for await(const line of input) {
+    let seq;
+    try {
+      const r=JSON.parse(line);seq=r.seq;
+      if(r.protocol!=='SH-DRIVER-1'||!Number.isInteger(seq))throw new Error('Invalid protocol');
+      const result=await dispatch(r.action,r.params);
+      console.log(JSON.stringify(result===null?{seq,status:'NOT_IMPLEMENTED'}:{seq,status:'OK',result}));
+    } catch(e) {console.error(e.message);console.log(JSON.stringify({seq,status:'ERROR',error:'Driver execution failed'}));}
+  }
+} finally {if(env)await env.close();}

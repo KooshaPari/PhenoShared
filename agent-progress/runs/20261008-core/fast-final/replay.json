@@ -1,0 +1,50 @@
+{
+  "layer": "File-backed replay across actual Node process restarts; no network/email/PostgreSQL",
+  "sourceHash": "33e0331040314fb315e050944d84c7ac975604f8a971c575e4dbdeba4cf534e8",
+  "runAt": "2026-10-08T00:18:21.909Z",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "first": {
+    "profile": "synthetic-replay",
+    "applied": 5,
+    "duplicates": 0,
+    "committedCommands": 5,
+    "logicalPreviews": 0,
+    "emailSent": 0,
+    "liveRequests": 0,
+    "revision": 5
+  },
+  "second": {
+    "profile": "synthetic-replay",
+    "applied": 0,
+    "duplicates": 5,
+    "committedCommands": 5,
+    "logicalPreviews": 0,
+    "emailSent": 0,
+    "liveRequests": 0,
+    "revision": 5
+  },
+  "results": [
+    {
+      "id": "R01",
+      "name": "Fresh worker process commits five synthetic commands",
+      "passed": true
+    },
+    {
+      "id": "R02",
+      "name": "Second worker process deduplicates committed commands without new events",
+      "passed": true
+    },
+    {
+      "id": "R03",
+      "name": "Changed payload under an old command ID fails with conflict",
+      "passed": true
+    },
+    {
+      "id": "R04",
+      "name": "Lock prevents a concurrent writer",
+      "passed": true
+    }
+  ]
+}

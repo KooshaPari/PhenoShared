@@ -1,0 +1,66 @@
+// Private test harness. Never imported by src/main.mjs or deployed with Drop.
+import { PGlite } from '@electric-sql/pglite';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { bootstrap, assertRuntimeRole } from '../src/database.mjs';
+import { createCoreServer, tokenHash } from '../src/service.mjs';
+export async function testEnvironment(fixture,reuse) {
+  const directory=reuse?.directory||await mkdtemp(join(tmpdir(),'shopping-home-synthetic-'));
+  const pg=reuse?.pg||new PGlite(directory);
+  await pg.waitReady;
+  // The driver owns this fresh temporary database. Reusing the WASM engine
+  // avoids a cold start per scenario; all persisted synthetic state is removed.
+  if(reuse)await pg.exec('DROP SCHEMA basket_v1 CASCADE; DROP ROLE basket_api;');
+  const admin={query:async(sql,args)=>args?.length ? pg.query(sql,args) : (await pg.exec(sql)).at(-1)};
+  await bootstrap(admin);
+  const ids=new Map(), tokens=new Map();
+  const id=alias=>{if(!ids.has(alias))ids.set(alias,randomUUID());return ids.get(alias)};
+  for (const actor of fixture.actors.filter(x=>x!=='anonymous')) {
+    const token=randomBytes(32).toString('base64url'); tokens.set(actor,token);
+    await pg.query(`INSERT INTO basket_v1.account(id,email_ciphertext,timezone,state,created_at)
+      VALUES($1,$2,'America/Los_Angeles','active',$3)`,[id(actor),Buffer.from('SYNTHETIC-NO-EMAIL'),fixture.clock]);
+    await pg.query(`INSERT INTO basket_v1.app_session(token_hash,owner_id,audience,expires_at)
+      VALUES($1,$2,'shopping-home-core',statement_timestamp()+interval '1 day')`,[tokenHash(token),id(actor)]);
+  }
+  for (const source of fixture.sources) {
+    await pg.query(`INSERT INTO basket_v1.retailer(id,name,candidate_domains,price_stock_status,sale_status,version)
+      VALUES($1,$2,'[]','supported','unassessed',1)`,[id(source.retailer),source.retailer]);
+    await pg.query(`INSERT INTO basket_v1.source_policy(id,retailer_id,version,methods,permitted_uses,retention_days,authority_ref)
+      VALUES($1,$2,1,'["test_fixture"]','["isolated_test"]',1,'FA-0.1.0 synthetic fixture')`,[id(source.id),id(source.retailer)]);
+  }
+  for (const [i,w] of fixture.watches.entries()) {
+    const source=fixture.sources[i], retailer=id(source.retailer), product=id('product-'+w.alias),variant=id(w.variant),capture=id('capture-'+w.alias);
+    const selection={quantity:1,retailer_variant_key:w.variant};
+    await pg.query(`INSERT INTO basket_v1.retailer_product(id,retailer_id,retailer_product_key,canonical_url,title,version)
+      VALUES($1,$2,$3,'https://merchant.test/synthetic',$3,1)`,[product,retailer,'product-'+w.alias]);
+    await pg.query(`INSERT INTO basket_v1.retailer_variant(id,retailer_id,product_id,normalized_variant_key,raw_selection,normalized_selection,version)
+      VALUES($1,$2,$3,$4,$5,$5,1)`,[variant,retailer,product,w.variant,selection]);
+    await pg.query(`INSERT INTO basket_v1.capture(id,owner_id,original_url_ciphertext,source_type,status,selected_variant,local_variant_id,manual_title,version,created_at)
+      VALUES($1,$2,$3,'retailer','resolved',$4,$5,$6,1,$7)`,[capture,id(w.owner),Buffer.from('SYNTHETIC-PLACEHOLDER-NOT-ENCRYPTION'),selection,variant,w.alias,fixture.clock]);
+    const rule={events:w.any_drop?['any_drop']:['target'],currency:w.currency,target_minor:w.any_drop?null:10000,delivery:'immediate',restock_enabled:w.restock||false};
+    await pg.query(`INSERT INTO basket_v1.watch(id,owner_id,capture_id,local_variant_id,rule,rule_version,lifecycle,tracking,currency,notes,version,created_at)
+      VALUES($1,$2,$3,$4,$5,1,'active',$6,$7,$8,$9,$10)`,[id(w.alias),id(w.owner),capture,variant,rule,w.tracking,w.currency,w.notes||null,w.version,fixture.clock]);
+    await pg.query(`INSERT INTO basket_v1.observation(id,local_variant_id,observed_at,received_at,price_minor,currency,stock,method,quality_class,decision,variant_confirmed,context_fingerprint,extractor_version,policy_id,audience,evidence_ref,receipt_key)
+      VALUES($1,$2,$3,$3,$4,$5,$6,'test_fixture','high','accepted',true,'synthetic-context','fixture-FA-0.1.0',$7,'public','synthetic-fixture',$8)`,[randomUUID(),variant,w.accepted_at,w.price_minor,w.currency,w.stock,id(source.id),w.alias+'-seed']);
+  }
+  const adapter={transaction:fn=>pg.transaction(async tx=>{
+    await tx.query('SET LOCAL ROLE basket_api');
+    await assertRuntimeRole(tx);
+    return fn(tx);
+  })};
+  const server=createCoreServer(adapter);
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const origin='http://127.0.0.1:'+server.address().port;
+  async function request(actor,method,path,body=null,headers={}) {
+    path=path.replace(/@([a-z0-9-]+)/g,(_,alias)=>id(alias));
+    const h={...headers}; if(actor!=='anonymous')h.Authorization='Bearer '+tokens.get(actor);
+    if(body!==null)h['Content-Type']='application/json';
+    const r=await fetch(origin+path,{method,headers:h,body:body===null?undefined:JSON.stringify(body)});
+    return {status:r.status,body:r.status===204?null:await r.json()};
+  }
+  return {pg,admin,adapter,server,origin,ids,tokens,id,request,directory,
+    async close(preserveDatabase=false){await new Promise(r=>server.close(r));if(!preserveDatabase){await pg.close();await rm(directory,{recursive:true,force:true});}}
+  };
+}
