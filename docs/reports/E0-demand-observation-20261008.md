@@ -12,7 +12,7 @@ Laptop filesystem and unpushed work are not visible or claimed inspected.
 - Public all-state issues API returned an empty array (per_page=100), not merely open issues.
 - Public test permits voluntary non-sensitive interest only. No service, payment acceptance or delivery promise is enabled.
 - Private restart.json records 20 events, zero cash/revenue/reservations, no external grants, and five low-confidence estimated owner minutes. Those historical projections are not current independent financial reconciliation.
-- Private pending-publication-actions.json still says PROPOSED_ONLY, approved:false, private repository target, and null publication timestamps. It is stale relative to observed public publication. Do not reuse it as live authority or silently mark it approved.
+- Private pending-publication-actions.json still says PROPOSED_ONLY, approved:false, private repository target, and null publication timestamps. Main is stale relative to observed public publication. Open PR #285, head 3d6ff8c765d6399ecdca228c5384ae30350ce85a, already carries the scoped approval, publication receipt and 22-event/6-estimated-minute projection; do not duplicate or overwrite that work. Do not reuse main's dossier as live authority or silently mark it approved.
 
 ## Verdict and competing explanations
 
@@ -37,7 +37,7 @@ There is no background runner. A later activation must perform an actual fresh r
 | Closure | O4: observe again at/after literal expiry | O1, expiry | Frozen observation report; no automatic economic verdict |
 | Allocation | O5: compare next-channel hypotheses | O4, known exposure limits | A bounded test separating reach from interest, or explicit HOLD |
 
-O1/O2 can proceed separately from laptop delivery work. O3 and any README cleanup stay with the publication/state owner until exact authority is recovered. Read-only classification never authorizes a reply.
+O1/O2 can proceed separately from laptop delivery work. O3 is already prepared in PR #285 and should converge through that lane. Marked cleanup is authorized there, pending expiry; its exact scope and live marker/hash must be verified before execution. No cleanup or runtime scheduling is performed here. Read-only classification never authorizes a reply.
 
 ## Capture contract
 
@@ -50,3 +50,9 @@ Never interpret malformed, partial, future-dated or failed capture as zero respo
 ## Cross-Project Reuse Opportunities
 
 The offline classifier may later be reusable as a small evidence adapter if multiple experiments need it. No extraction, shared module, third repository, scheduler or platform work is justified by this single observation.
+
+## Latest pushed laptop lane and checks
+
+PR #285: docs(experiment): record approved public test and execution receipt. Head 3d6ff8c765d6399ecdca228c5384ae30350ce85a; open, not merged. Existing work already reconciles publication and records cleanup scope. Publication actual instant remains unknown, bounded by successful push observed at 00:51:48Z and verification at 00:52:03Z; the declared start is not independently demonstrated exposure start.
+
+Observed PR #285 workflows: CI, Quality Gate, Doc Links, Trufflehog Secrets Scan and FR Coverage succeeded; Security Guard, security-guard-hook-audit, Trunk Check and Quality failed; Infisical Sync queued. This is not merge-ready evidence. This branch neither modifies shared CI nor assumes an exemption; owning session must converge the failures. Root agileplus-specs/ lookup returned 404. No spec was silently assumed present.
