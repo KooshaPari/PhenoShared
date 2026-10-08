@@ -65,16 +65,41 @@ class RecapRenderer(private val channel: MethodChannel) {
         }
         val bitmap = BitmapFactory.decodeFile(path, opts)
             ?: throw IllegalArgumentException("Could not decode ${File(path).name}")
-        if (max(bitmap.width, bitmap.height) <= maxSide) return bitmap
+        if (max(bitmap.width, bitmap.height) <= maxSide) return orient(bitmap,path)
         val k = maxSide.toFloat() / max(bitmap.width, bitmap.height)
         try {
             val scaled = Bitmap.createScaledBitmap(bitmap, max(1, (bitmap.width*k).roundToInt()), max(1, (bitmap.height*k).roundToInt()), true)
             if (scaled !== bitmap) bitmap.recycle()
-            return scaled
+            return orient(scaled,path)
         } catch (e: Throwable) {
             bitmap.recycle()
             throw e
         }
+    }
+
+    // BitmapFactory returns stored pixels; camera/gallery JPEGs may describe
+    // their displayed orientation only in EXIF. Transform decoded pixels, never
+    // the unchanged original, before drawing any segment.
+    private fun orient(bitmap:Bitmap,path:String):Bitmap {
+        val orientation=try {
+            ExifInterface(path).getAttributeInt(ExifInterface.TAG_ORIENTATION,ExifInterface.ORIENTATION_NORMAL)
+        }catch(_:java.io.IOException){ExifInterface.ORIENTATION_NORMAL}
+        val matrix=Matrix()
+        when(orientation){
+            ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> matrix.setScale(-1f,1f)
+            ExifInterface.ORIENTATION_ROTATE_180 -> matrix.setRotate(180f)
+            ExifInterface.ORIENTATION_FLIP_VERTICAL -> matrix.setScale(1f,-1f)
+            ExifInterface.ORIENTATION_TRANSPOSE -> {matrix.setRotate(90f);matrix.postScale(-1f,1f)}
+            ExifInterface.ORIENTATION_ROTATE_90 -> matrix.setRotate(90f)
+            ExifInterface.ORIENTATION_TRANSVERSE -> {matrix.setRotate(90f);matrix.postScale(1f,-1f)}
+            ExifInterface.ORIENTATION_ROTATE_270 -> matrix.setRotate(270f)
+            else -> return bitmap
+        }
+        try {
+            val corrected=Bitmap.createBitmap(bitmap,0,0,bitmap.width,bitmap.height,matrix,true)
+            if(corrected!==bitmap)bitmap.recycle()
+            return corrected
+        }catch(error:Throwable){bitmap.recycle();throw error}
     }
 
     private fun palette(style: String): IntArray = when(style) {
