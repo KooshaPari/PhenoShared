@@ -153,6 +153,6 @@ class ReadOverrideFile implements File {
   @override Future<int> length()=>delegate.length();
   @override Stream<List<int>> openRead([int? start,int? end])=>read();
   @override Future<File> writeAsBytes(List<int> bytes,{FileMode mode=FileMode.write,bool flush=false})=>delegate.writeAsBytes(bytes,mode:mode,flush:flush);
-  @override Future<File> delete({bool recursive=false})=>delegate.delete(recursive:recursive);
+  @override Future<FileSystemEntity> delete({bool recursive=false})=>delegate.delete(recursive:recursive);
   @override dynamic noSuchMethod(Invocation invocation)=>throw UnsupportedError('Unexpected file operation: ${invocation.memberName}');
 }
