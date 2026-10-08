@@ -32,7 +32,7 @@ const _important=<String>[
 String _friendly(String key)=>key.replaceAllMapped(RegExp(r'([A-Z])'),(m)=>' ${m.group(1)!.toLowerCase()}');
 
 Map<String,PosePoint> transformReference(Map<String,PosePoint> source,{
-  required double x,required double y,required double scale,required double angle,required bool mirror,
+  required double x,required double y,required double scale,required double angle,required bool mirror,bool previewMirror=false,
   double? sourceWidth,double? sourceHeight,double? viewportWidth,double? viewportHeight,
 }) {
   final out=<String,PosePoint>{},cs=cos(angle),sn=sin(angle);
@@ -48,7 +48,13 @@ Map<String,PosePoint> transformReference(Map<String,PosePoint> source,{
     if(mirror)px=-px;
     px*=scale;py*=scale;
     final rx=px*cs-py*sn,ry=px*sn+py*cs;
-    out[e.key]=PosePoint(.5+x+rx/(hasGeometry?viewportWidth!:1),
+    // A requested reflection changes anatomical side. A front preview
+    // reflection changes display coordinates only; live identities stay physical.
+    final key=mirror!=previewMirror
+      ? e.key.startsWith('left')?'right${e.key.substring(4)}'
+        :e.key.startsWith('right')?'left${e.key.substring(5)}':e.key
+      :e.key;
+    out[key]=PosePoint(.5+x+rx/(hasGeometry?viewportWidth!:1),
       .5+y+ry/(hasGeometry?viewportHeight!:1),e.value.z,e.value.confidence);
   }
   return out;
@@ -174,4 +180,5 @@ FitResult comparePoses(Map<String,PosePoint> target,Map<String,PosePoint> live){
   return FitResult(score:score,shape:shape,framing:framing,hint:hint,perJoint:per,visible:visible,total:_important.length,
     adaptiveX:adaptiveX,adaptivePressure:adaptivePressure,canonicalSpread:canonicalSpread,warp:warp);
 }
+
 
