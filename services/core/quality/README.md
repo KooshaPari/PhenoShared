@@ -6,13 +6,13 @@ These are implementation practices, not a declaration that every possible method
 |---|---|---|
 | BDD / acceptance-driven | Executable Given/When/Then HTTP journeys plus unchanged FA assertions | Only implemented watch/access slice |
 | Specification-driven (SDD) | Protected PRD/spec/schema/trace authority, preserve IDs and exact bytes | Contract decisions require independent review |
-| Contract-driven (CDD) | AJV request/response validation and Schemathesis positive/negative generated HTTP cases | Four watch operations; documented 503 is not capability success |
+| Contract-driven (CDD) | AJV request/response validation and Schemathesis positive/negative generated HTTP cases | Watch operations, manual captures and Wallet reads; documented 503 is not capability success |
 | Component-driven (CDD) | Transport/application/domain/PostgreSQL boundaries and dependency checks | React service-backed client is unbuilt |
 | Test-driven (TDD) | Run discovered empty-cursor regression red, fix it, rerun green | Not retroactively claimed for every inherited line |
 | Domain-driven (DDD) | Named contexts, explicit unknown/provenance/ownership semantics, pure watch projection | Strategic boundaries are candidates; full domain model unbuilt |
 | Security/privacy-driven | Least privilege, forced RLS, owner/session isolation, redacted errors, no public hooks | Native role-login, secret lifecycle and Wallet still need work |
 | Property-based | Seeded generated requests from unchanged OpenAPI | Bounded examples, not exhaustive proof |
-| Mutation testing | Valid optimistic-version and receipt-replay mutants against real behavior tests | Two targeted mutations, not complete mutation coverage |
+| Mutation testing | Valid optimistic-version, receipt-replay and metadata-rescheduling mutants against real behavior tests | Three targeted mutations, not complete mutation coverage |
 | Architecture-driven | ADR, inward dependencies, no cycles/core SQL/test imports | Fitness checks do not replace review |
 | Reliability-driven | Atomic receipt/write and rollback; next outbox/reconciliation boundary specified | Process crash, restore and durable workers unbuilt |
 | Observability-driven | Source-bound evidence receipts, statuses and explicit coverage denominators | Production metrics and tracing unbuilt |
@@ -32,7 +32,7 @@ python3 -m venv /tmp/shopping-home-qa
 /tmp/shopping-home-qa/bin/python quality/run.py
 ```
 
-`quality/run.py` runs deterministic service/architecture/BDD tests, schema generation, targeted mutations, and Alumnium exploration. It emits a timestamped input-hashed receipt under private `agent-progress/runs/`. Missing exploration prerequisites produce BLOCKED and a nonzero final status, never a skipped-success. Generated requests remain in an exclusively synthetic loopback database. No merchant calls, email sends or cloud resources are provisioned.
+`quality/run.py` runs deterministic service/architecture/BDD tests, schema generation, targeted mutations, native PostgreSQL smoke and Alumnium exploration. It emits a timestamped input-hashed receipt under private `agent-progress/runs/`. Missing native DB or exploration prerequisites produce BLOCKED and a nonzero final status, never a skipped-success. Generated requests remain in an exclusively synthetic loopback database. No merchant calls, email sends or cloud resources are provisioned.
 
 The schema lane validates documented statuses, content types, response schemas and absence of server errors. It retains generated paths/headers/query/body. Most random IDs will produce a legitimate 404; BDD and protected scenarios exercise known owned resources. Generated negative acceptance is not universally rejected by these checks: semantic negative invariants remain in BDD/FA. Known unbuilt capabilities are evaluated by the full protected corpus.
 

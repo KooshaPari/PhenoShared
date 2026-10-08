@@ -1,0 +1,139 @@
+{
+  "schema": "specification/contracts/v1/openapi.json",
+  "scope": "watch operations, encrypted manual capture and Wallet reads; not whole-API qualification",
+  "seed": 20261008,
+  "operations": [
+    {
+      "path": "/watches",
+      "method": "GET",
+      "generation": "positive",
+      "status": "PASS",
+      "responses": {
+        "200": 12,
+        "400": 13
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches",
+      "method": "GET",
+      "generation": "negative",
+      "status": "PASS",
+      "responses": {
+        "400": 21,
+        "200": 4
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches",
+      "method": "POST",
+      "generation": "positive",
+      "status": "PASS",
+      "responses": {
+        "404": 25
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches",
+      "method": "POST",
+      "generation": "negative",
+      "status": "PASS",
+      "responses": {
+        "404": 13,
+        "400": 12
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches/{id}",
+      "method": "GET",
+      "generation": "positive",
+      "status": "PASS",
+      "responses": {
+        "404": 25
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches/{id}",
+      "method": "GET",
+      "generation": "negative",
+      "status": "PASS",
+      "responses": {
+        "404": 25
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches/{id}",
+      "method": "PATCH",
+      "generation": "positive",
+      "status": "PASS",
+      "responses": {
+        "404": 25
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches/{id}",
+      "method": "PATCH",
+      "generation": "negative",
+      "status": "PASS",
+      "responses": {
+        "404": 25
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/captures/resolve",
+      "method": "POST",
+      "generation": "positive",
+      "status": "FAIL",
+      "responses": {
+        "200": 1
+      },
+      "failure_types": [
+        "FailureGroup"
+      ]
+    },
+    {
+      "path": "/captures/resolve",
+      "method": "POST",
+      "generation": "negative",
+      "status": "FAIL",
+      "responses": {
+        "400": 4,
+        "200": 1
+      },
+      "failure_types": [
+        "FailureGroup"
+      ]
+    },
+    {
+      "path": "/wallet",
+      "method": "GET",
+      "generation": "positive",
+      "status": "PASS",
+      "responses": {
+        "200": 12,
+        "400": 13
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/wallet",
+      "method": "GET",
+      "generation": "negative",
+      "status": "PASS",
+      "responses": {
+        "400": 21,
+        "200": 4
+      },
+      "failure_types": []
+    }
+  ],
+  "status": "BLOCKED",
+  "reason": "LookupError"
+}

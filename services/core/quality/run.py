@@ -8,7 +8,7 @@ OUT.mkdir(parents=True,exist_ok=False)
 paths=sorted([p for p in (ROOT/'services/core').rglob('*') if p.is_file() and 'node_modules' not in p.parts and '__pycache__' not in p.parts]+list((ROOT/'db/migrations').glob('*.sql'))+list((ROOT/'specification/contracts/v1').glob('*'))+[ROOT/'specification/db/v1/001_foundation.reference.sql',ROOT/'agent/fixtures/alpha_base.json'])
 def hashes():return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 before=hashes();rows=[]
-lanes=[('service-bdd-architecture',['node','--test',*map(str,sorted((ROOT/'services/core/tests').glob('*.test.mjs')))]),('schema',[sys.executable,'services/core/quality/schema.py']),('mutation',[sys.executable,'services/core/quality/mutation.py']),('alumnium',[sys.executable,'services/core/quality/exploration.py'])]
+lanes=[('service-bdd-architecture',['node','--test',*map(str,sorted((ROOT/'services/core/tests').glob('*.test.mjs')))]),('schema',[sys.executable,'services/core/quality/schema.py']),('mutation',[sys.executable,'services/core/quality/mutation.py']),('native-postgres',['node','services/core/quality/native.mjs']),('alumnium',[sys.executable,'services/core/quality/exploration.py'])]
 for name,argv in lanes:
     try:
         result=subprocess.run(argv,cwd=ROOT,text=True,capture_output=True,timeout=120)

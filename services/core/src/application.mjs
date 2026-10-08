@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { validators } from './contracts.mjs';
+import { walletProjection } from './domain/wallet.mjs';
 import { canonical, projection } from './domain/watch.mjs';
 import { tokenHash, fail } from './result.mjs';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -22,13 +23,68 @@ async function receipt(repository, owner, operation, key, body, mutate) {
   return result;
 }
 
-export async function executeCommand(repository, request, owner, hash) {
+export async function executeCommand(repository, request, owner, hash, ports={}) {
   const url=new URL(request.target,'http://localhost');
   const path=url.pathname;
   if (path.startsWith('/admin/')) return fail(403,'forbidden','Operator access is unavailable to this client.');
   if (request.method==='DELETE' && path==='/session') {
     await repository.revoke(hash,owner);
     return {status:204,body:null};
+  }
+  if (request.method==='GET' && path==='/wallet') {
+    for (const k of url.searchParams.keys()) if (!['cursor','limit'].includes(k)) return fail(400,'invalid_request','Unsupported query parameter.');
+    const text=url.searchParams.get('limit')??'50',cursor=url.searchParams.get('cursor');
+    if(!/^[0-9]+$/.test(text)||Number(text)<1||Number(text)>100||(cursor!==null&&!uuid.test(cursor)))return fail(400,'invalid_request','Invalid page request.');
+    const limit=Number(text),rows=await repository.listWallet(cursor,limit+1),items=rows.slice(0,limit).map(walletProjection);
+    return {status:200,body:validResponse('WalletPage',{items,next_cursor:rows.length>limit?items.at(-1).id:null})};
+  }
+  if(request.method==='POST' && path==='/wallet') {
+    const body=await request.readBody();
+    if(!validators.WalletCreate(body))return fail(400,'invalid_request','Invalid Wallet request.');
+    if(body.expiry.precision==='date'){
+      try{new Intl.DateTimeFormat('en-US',{timeZone:body.expiry.timezone});}catch{return fail(400,'invalid_request','Invalid expiry timezone.');}
+    }
+    if(body.code!==null)return fail(503,'release_disabled','Wallet secret storage requires a qualified vault service.');
+    if(!uuid.test(body.retailer_id))return fail(404,'not_found','Retailer unavailable.');
+    return receipt(repository,owner,'POST /wallet',request.idempotencyKey,body,async()=>{
+      if(!await repository.retailerExists(body.retailer_id))return fail(404,'not_found','Retailer unavailable.');
+      const row=await repository.createWallet({id:randomUUID(),owner,body});
+      const snapshot=validResponse('Wallet',walletProjection(row));
+      await repository.walletRevision({id:randomUUID(),owner,snapshot});
+      await repository.audit({id:randomUUID(),owner,action:'wallet.create',resource:row.id});
+      return {status:201,body:snapshot};
+    });
+  }
+  const walletMatch=path.match(/^\/wallet\/([^/]+)$/);
+  if(walletMatch && ['DELETE','PATCH'].includes(request.method)) {
+    if(!uuid.test(walletMatch[1]))return fail(404,'not_found','Wallet item unavailable.');
+    const row=await repository.wallet(walletMatch[1]);
+    if(!row)return fail(404,'not_found','Wallet item unavailable.');
+    if(request.method==='DELETE')return fail(503,'release_disabled','Wallet deletion lifecycle is not enabled.');
+    const body=await request.readBody();
+    if(!validators.WalletPatch(body))return fail(400,'invalid_request','Invalid Wallet update.');
+    if(Object.hasOwn(body,'code'))return fail(503,'release_disabled','Wallet secret changes require a qualified vault service.');
+    return receipt(repository,owner,'PATCH '+path,request.idempotencyKey,body,async()=>{
+      const current=await repository.wallet(walletMatch[1]);
+      if(!current)return fail(404,'not_found','Wallet item unavailable.');
+      const merged={...walletProjection(current),...body};delete merged.expected_version;
+      if(!validators.Wallet(merged)||
+        (merged.primary_value==='amount' && !merged.amount)||
+        (merged.primary_value==='percent' && merged.percent_bps===null)||
+        (merged.primary_value==='code' && !merged.has_code))return fail(400,'invalid_request','Invalid merged Wallet record.');
+      if(merged.expiry.precision==='date'){
+        try{new Intl.DateTimeFormat('en-US',{timeZone:merged.expiry.timezone});}catch{return fail(400,'invalid_request','Invalid expiry timezone.');}
+      }
+      if(!uuid.test(merged.retailer_id)||!await repository.retailerExists(merged.retailer_id))return fail(404,'not_found','Retailer unavailable.');
+      const prior=walletProjection(current);
+      const scheduleChanged=canonical([merged.expiry,[...merged.reminder_days].sort((a,b)=>a-b)])!==canonical([prior.expiry,[...prior.reminder_days].sort((a,b)=>a-b)]);
+      const updated=await repository.updateWallet({id:walletMatch[1],body:merged,expectedVersion:body.expected_version,scheduleChanged});
+      if(!updated)return fail(409,'conflict','This Wallet item changed. Reload before editing.');
+      const snapshot=validResponse('Wallet',walletProjection(updated));
+      await repository.walletRevision({id:randomUUID(),owner,snapshot});
+      await repository.audit({id:randomUUID(),owner,action:'wallet.update',resource:updated.id});
+      return {status:200,body:snapshot};
+    });
   }
   if (request.method==='GET' && path==='/watches') {
     for (const k of url.searchParams.keys()) if (!['cursor','limit'].includes(k)) return fail(400,'invalid_request','Unsupported query parameter.');
@@ -87,7 +143,17 @@ export async function executeCommand(repository, request, owner, hash) {
   if (path==='/captures/resolve' && request.method==='POST') {
     const body=await request.readBody();
     if (!validators.CaptureRequest(body)) return fail(400,'invalid_request','Invalid capture request.');
-    return fail(503,'release_disabled','Capture storage and source resolution are not enabled.');
+    let source;
+    try { source=new URL(body.source_url); } catch { return fail(400,'invalid_request','Invalid capture URL.'); }
+    if(!['https:','http:'].includes(source.protocol)||source.username||source.password)return fail(400,'invalid_request','Use a public HTTP or HTTPS link without credentials.');
+    if(!ports.encryption)return fail(503,'release_disabled','Encrypted capture storage is not configured.');
+    return receipt(repository,owner,'POST /captures/resolve',request.idempotencyKey,body,async()=>{
+      const id=randomUUID(),ciphertext=ports.encryption.seal(body.source_url,'capture:'+owner+':'+id);
+      const row=await repository.createCapture({id,owner,body,ciphertext});
+      return {status:202,body:validResponse('Capture',{id,version:1,status:'manual_only',retailer_id:null,local_product_id:null,
+        local_variant_id:null,title:row.manual_title,canonical_url:null,selection:row.selected_variant,tracking_verified:false,
+        reason:'Saved manually; source resolution is not enabled.',created_at:new Date(row.created_at).toISOString()})};
+    });
   }
   // No fabricated wallet, source, signup, or scheduler responses.
   return fail(503,'release_disabled','This service capability is not enabled.');

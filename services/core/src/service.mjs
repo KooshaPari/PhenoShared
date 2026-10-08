@@ -14,7 +14,7 @@ async function bodyOf(req) {
   if (!/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')) throw new Error('json_required');
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
-export function createCoreServer(database) {
+export function createCoreServer(database, ports={}) {
   return createServer(async (req,res) => {
     let result;
     try {
@@ -28,7 +28,7 @@ export function createCoreServer(database) {
           if (!owner) return fail(401,'unauthenticated','This session is unavailable.');
           await db.query("SELECT set_config('app.user_id',$1,true)",[owner]);
           return executeCommand(postgresRepository(db), {method:req.method,target:req.url,
-            idempotencyKey:req.headers['idempotency-key'],readBody:()=>bodyOf(req)}, owner, hash);
+            idempotencyKey:req.headers['idempotency-key'],readBody:()=>bodyOf(req)}, owner, hash, ports);
         });
       }
     } catch (e) {

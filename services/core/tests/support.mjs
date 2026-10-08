@@ -3,6 +3,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { encryptionAdapter } from '../src/adapters/encryption.mjs';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { bootstrap, assertRuntimeRole } from '../src/database.mjs';
 import { createCoreServer, tokenHash } from '../src/service.mjs';
@@ -16,6 +17,7 @@ export async function testEnvironment(fixture,reuse) {
   const admin={query:async(sql,args)=>args?.length ? pg.query(sql,args) : (await pg.exec(sql)).at(-1)};
   await bootstrap(admin);
   const ids=new Map(), tokens=new Map();
+  const encryption=encryptionAdapter(randomBytes(32),'synthetic-fixture-key');
   const id=alias=>{if(!ids.has(alias))ids.set(alias,randomUUID());return ids.get(alias)};
   for (const actor of fixture.actors.filter(x=>x!=='anonymous')) {
     const token=randomBytes(32).toString('base64url'); tokens.set(actor,token);
@@ -45,12 +47,27 @@ export async function testEnvironment(fixture,reuse) {
     await pg.query(`INSERT INTO basket_v1.observation(id,local_variant_id,observed_at,received_at,price_minor,currency,stock,method,quality_class,decision,variant_confirmed,context_fingerprint,extractor_version,policy_id,audience,evidence_ref,receipt_key)
       VALUES($1,$2,$3,$3,$4,$5,$6,'test_fixture','high','accepted',true,'synthetic-context','fixture-FA-0.1.0',$7,'public','synthetic-fixture',$8)`,[randomUUID(),variant,w.accepted_at,w.price_minor,w.currency,w.stock,id(source.id),w.alias+'-seed']);
   }
+  for (const item of fixture.wallet||[]) {
+    const terms={original_text:'',minimum_spend:null,exclusions:[],stackability:'unknown',channel:'unknown',redemption_notes:''};
+    await pg.query(`INSERT INTO basket_v1.wallet_item
+      (id,owner_id,retailer_id,kind,primary_value,amount_minor,currency,percent_bps,has_code,
+       expiry_precision,expiry_instant,expiry_date,expiry_timezone,timezone_assumed,terms,status,source,value_origin,
+       reminder_days,muted,version,reminder_schedule_revision,created_at)
+      VALUES($1,$2,$3,$4,$5,$6,$7,NULL,$8,$9,NULL,$10,$11,false,$12,$13,'user_entered',$14,$15,false,1,$16,$17)`,
+      [id(item.alias),id(item.owner),id(fixture.sources[0].retailer),item.code?'dollar_coupon':'promotional_credit',
+       item.code?'code':'amount',item.amount_minor??null,item.currency??null,Boolean(item.code),
+       item.expiry_date?'date':'unknown',item.expiry_date??null,item.timezone??null,terms,item.status||'active',
+       item.value_origin||'unknown',item.windows||[],item.schedule_revision||1,fixture.clock]);
+    if(item.code)await pg.query(`INSERT INTO basket_v1.wallet_secret
+      (wallet_item_id,owner_id,ciphertext,kms_key_version,masked_suffix,version) VALUES($1,$2,$3,'synthetic-fixture-key',NULL,1)`,
+      [id(item.alias),id(item.owner),encryption.seal(item.code,'wallet:'+id(item.owner)+':'+id(item.alias))]);
+  }
   const adapter={transaction:fn=>pg.transaction(async tx=>{
     await tx.query('SET LOCAL ROLE basket_api');
     await assertRuntimeRole(tx);
     return fn(tx);
   })};
-  const server=createCoreServer(adapter);
+  const server=createCoreServer(adapter,{encryption});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const origin='http://127.0.0.1:'+server.address().port;
   async function request(actor,method,path,body=null,headers={}) {
@@ -60,7 +77,7 @@ export async function testEnvironment(fixture,reuse) {
     const r=await fetch(origin+path,{method,headers:h,body:body===null?undefined:JSON.stringify(body)});
     return {status:r.status,body:r.status===204?null:await r.json()};
   }
-  return {pg,admin,adapter,server,origin,ids,tokens,id,request,directory,
+  return {pg,admin,adapter,encryption,server,origin,ids,tokens,id,request,directory,
     async close(preserveDatabase=false){await new Promise(r=>server.close(r));if(!preserveDatabase){await pg.close();await rm(directory,{recursive:true,force:true});}}
   };
 }

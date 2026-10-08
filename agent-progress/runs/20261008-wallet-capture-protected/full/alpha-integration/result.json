@@ -1,0 +1,1190 @@
+{
+  "schema_version": "SH-RUN-1",
+  "suite": "alpha",
+  "profile": "founder-alpha",
+  "acceptance_inputs": {
+    "agent/alpha_scenarios.json": "e809fb60d27b0908e1cbacd2267010294d8efe220a0abe2ce3baed0b6b07b984",
+    "agent/baseline.lock.json": "5dd9519c794511731fc84bd03447771b639f153e72a18c7f35a7f7eecd52188d",
+    "behavior/oracle.lock.json": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5",
+    "tools/alpha_acceptance.py": "7b1c0c08e6a3db6704ad9df0a771f82b4eeb972bda262b614794e73ac5f7b5cf",
+    "tools/agentlib/core.py": "20bfded6c15d0a6f0d19ce4e015763af309241ab759bb0825fb15668554e689f",
+    "tools/agentlib/protocol.py": "96fdbf3f5bcfe3c3168a9d862173fbaf4e972ce1989abc896953528cf510cf69",
+    "agent/fixtures/alpha_base.json": "4fadac52d897a48d684af5b0e11eb3f7ca3eafe3cf5b68edd908bfd44522624d"
+  },
+  "implementation_files": {
+    "db/migrations/002_core_access.sql": "78a383c0650f4e02cb888c7576d571f75bbb406f026e0695b70162fb93a8263e",
+    "db/migrations/003_wallet_capture_access.sql": "6635e78ba17ab1158db4277fa9e9a3c57775049c34434fe3faadf1e0de224b7f",
+    "services/core/package-lock.json": "cd2c5e362ef4ef6481793bd42b7126a96cd0efd994428718bc134d02bcf36296",
+    "services/core/package.json": "b947c75ffce3a9e14a26e4275bfd1e6ab961547d937d1f34c36ace47b8185d0b",
+    "services/core/src/adapters/encryption.mjs": "32ad1ed7e7c1ed60bcfc5bbcffd0d8fa3db5974b9625eb4692a2338f4752f511",
+    "services/core/src/adapters/postgres-repository.mjs": "523f201a8ee74659f5fae3d67a61c8e359e1491d99674a986e0d5f047fd717bc",
+    "services/core/src/application.mjs": "483037f40cb76a906cfb6f09e4241dab55c7862a328799aaaaf8aae1a31087a5",
+    "services/core/src/contracts.mjs": "3e311f4d7b39eb4246fc1c78f62b91671214b20ff6f3bb8b91d50fe4fac7cbc5",
+    "services/core/src/database.mjs": "2d5b9d5191f362fb880a7ab57787350d0fe75ba59cafc2ad32f872311f464641",
+    "services/core/src/domain/wallet.mjs": "d4527418c27cec97feb57fd31709aa350f26d3b9418dd5f5de82b473b0d7879f",
+    "services/core/src/domain/watch.mjs": "908bc83db9a15dfb57a47d22f44617be8230fc664102d3e8d91ca5cb7104cecd",
+    "services/core/src/main.mjs": "a89a077bcf5abb1283d3642a72469ff5c0a027b3c783e7d7ff08b4ca34fdd4cb",
+    "services/core/src/result.mjs": "64c0d832b06bdf41aab1ce202e526e086137dfab41f8a5ccab00ae0e442c68f0",
+    "services/core/src/service.mjs": "779ed122c7da20fa78ac47883b5a9cfed14456b89d11c5bee951a907cd329c55",
+    "services/core/tests/architecture.test.mjs": "e4bc78dad177e695a41d071adfdf6f8d49d5587834dddd460161fe6a7d7991a1",
+    "services/core/tests/behavior.test.mjs": "754065cb7a28c7f0b674b446ea55ec9968ad7d7d39e00c509250c1e1f9a0eb58",
+    "services/core/tests/capture-wallet.test.mjs": "fd797b4086e3e56d4cb8ec317954ace76066c4a6e01eaf20731b8b0977f68421",
+    "services/core/tests/core.test.mjs": "a0eb2e7949d557c41f0864635f579be7bbbaa6e86badb0e4f3e3c7dc1356fa64",
+    "services/core/tests/driver.mjs": "0e56b57a32eba399cbb79da1e5f7cf8c26b456caa2406de5dfe1e501039b643c",
+    "services/core/tests/schema-server.mjs": "f90f829e3276e10f5b17adf583b747d0f55dfe0e2885b4463d3fe34e98d153ad",
+    "services/core/tests/support.mjs": "e4e7c25fb4af879644ba436be8f0bf7143173621607ed74f7ba51c36e537ffd1",
+    "specification/contracts/v1/Alert.schema.json": "85be95f66a3f4409487af80ae576b0fd7fbca015af7173ec6915b859cc87a4d2",
+    "specification/contracts/v1/AlertPage.schema.json": "bbdd66daa29acac65707f752f6b5c87bbf3608c7f38b28793e3cd8d77196c0bd",
+    "specification/contracts/v1/AlertSuppressionRequest.schema.json": "e1b3b1208701b69bcc50eadfbd302afa8fee79858de6d47fec11567b9c1a6149",
+    "specification/contracts/v1/Capture.schema.json": "8fe8c3ed8326bca1093abca706bbaa302dd1b2573b582bb16055b2e39a3d6136",
+    "specification/contracts/v1/CaptureRequest.schema.json": "123ca72e6c679191ccdeb3232d4577eac1a0a13bdfe44060d6bb3e09b74cd26c",
+    "specification/contracts/v1/DeleteRequest.schema.json": "2326cf926b1a18696110268074d429a2bbc5e35d4573bc2506bd191d623dcb9e",
+    "specification/contracts/v1/Error.schema.json": "bb61c3b93805ae6555704acc7d5c023fcd89e375f042b054efb77cbb5b16b79b",
+    "specification/contracts/v1/ExportStatus.schema.json": "72dc14798daed8e5df371c9e1ccf1cc1ab683cf97cae4b3b9eb6a3221ab34d0e",
+    "specification/contracts/v1/FollowRequest.schema.json": "db914625b44bbfc5a1527f8e72b79421cecb43f1c570f7abf6810d08b7a0b6af",
+    "specification/contracts/v1/Money.schema.json": "35578ea27016208b683b69fabfb7b8f61c9565408d6e9d78fde1f6b293fd3e19",
+    "specification/contracts/v1/Observation.schema.json": "173f7f0da11b97961b242a9569212c93a58868ad465603ef902e4bccd2056b70",
+    "specification/contracts/v1/ObservationCorrectionRequest.schema.json": "680c3fb1a6dfa08c96cde5bebff92dfd48debf43ddac68e872e835e85ac9d6bd",
+    "specification/contracts/v1/ObservationPage.schema.json": "f881578fc4c8b1d9da20eaf91628852baea3d9306e62916778441ab19508a6b6",
+    "specification/contracts/v1/Operation.schema.json": "122425586718c86153c0c7957e224cd5addc5f087203acdcb0402ae6a6525515",
+    "specification/contracts/v1/OperatorReviewCase.schema.json": "f609e4161ff64f59cac3ed2da6eec3dc76a7a233869c5b7eedabd9fd28e0925d",
+    "specification/contracts/v1/OperatorReviewPage.schema.json": "08f43e2ad6a0a863a00fc476801d845ebb7a6ec9506f2e31eeaf310371aefe63",
+    "specification/contracts/v1/OperatorSourceHealth.schema.json": "8682df038dbd748a841a8d9bc0fc50ef3073a167295e98d02a40df7eb5d13d1f",
+    "specification/contracts/v1/OperatorSourceHealthPage.schema.json": "3c53b2feadeb9e6bb69b03a4f39ba8cc697134371b1a153cc159806f40b540bf",
+    "specification/contracts/v1/OutboundRequest.schema.json": "25a17ca536115d98a598c2638a3e78e00bd240477a1028aab854b01c67a5904b",
+    "specification/contracts/v1/OutboundRoute.schema.json": "d7229d53ed59e90ebdb9e128b7366cb9da8f2d8121ba2a6692e2dc3f9d4d20cc",
+    "specification/contracts/v1/Outcome.schema.json": "7e9a43526bce371856e87ef26bc3c7a230da8cb4e8156905ee7cb61dc9ef0084",
+    "specification/contracts/v1/OutcomeRequest.schema.json": "5d89936fda6af05c0cf8451ca00f48f06cdd622ae3e69a1d0b4f737416830cd5",
+    "specification/contracts/v1/Preferences.schema.json": "e5154aba610f6a5c29c0cc38469222ea923ffdba61d6c86e1197ffac8b0b5995",
+    "specification/contracts/v1/PreferencesPatch.schema.json": "391ef3591d3365caccfc24694d83683c3370c3cf2ee2ca5934c0ff59ca5064a3",
+    "specification/contracts/v1/Retailer.schema.json": "91fe611168ebaf2ccd0cbea339f4bfc1e29ec4d2ed7386abaeb2926613c8072e",
+    "specification/contracts/v1/RetailerOffer.schema.json": "015ab209dca9f6670d1b9673e12f33e9c84a17e151e8fa50ddf33c833c971455",
+    "specification/contracts/v1/RetailerOfferPage.schema.json": "e4b8b9f8251e0fb0a5d9e5c0bc6664894f2ea4681f18b3560b2122ee10f1d5fd",
+    "specification/contracts/v1/RetailerPage.schema.json": "764fae5b71b0b23ee0bc694e422fa30725e9fdf3b828201fccf8b7493b4fda00",
+    "specification/contracts/v1/RevealRequest.schema.json": "aa3d4e0f3a3d9e6edb6b113b73752863cc2563ad98a3d6ebd3068f16fd3cea48",
+    "specification/contracts/v1/RevealedSecret.schema.json": "5becb299c4b5a7261f132db2ec8c51df085164dacbf0522942835034cbb50350",
+    "specification/contracts/v1/SourceControlRequest.schema.json": "953b63ffe1fd49634928b03c28ac32dea6d447ad2d8536a6724379514d7a00d6",
+    "specification/contracts/v1/VariantSelection.schema.json": "ff94a43e540e6a4b4c26808f44ed1de9e852c194dc5924abcc7fa4ebeb5dc280",
+    "specification/contracts/v1/Wallet.schema.json": "30dac06c0fb5e0510b0eef84d3340648f6b498a9a62d0eacfcacae3e16de12a8",
+    "specification/contracts/v1/WalletCreate.schema.json": "3fc893932951def141d2815b4abd5d660f5f542f5c3ed21694d840eb809ac55a",
+    "specification/contracts/v1/WalletExpiry.schema.json": "887a7700a7e1aac6b4a556eb3d43a741e030fcb75bcafc20acf140c912dd4da5",
+    "specification/contracts/v1/WalletPage.schema.json": "879df28cfdbed474e3a43f4464e9cafbf09a0c53feb0ad70f07f8fee58c5e3a4",
+    "specification/contracts/v1/WalletPatch.schema.json": "848290731b596c61cb7fdf1d0d83350c24bd906a9715c565ab685b06bee46424",
+    "specification/contracts/v1/WalletTerms.schema.json": "be7b0943118137cfc986d332fa30f26dd27f87b0b05a23bf2ba83877b575c3e4",
+    "specification/contracts/v1/Watch.schema.json": "fbba28459f030a79c6668a51528c1696a8eb956d16bfdeb13ecefbef5a831086",
+    "specification/contracts/v1/WatchCreate.schema.json": "722eadb0b8000d393dcc01f08c76d874e6b7cd892a5402db6a35515f25f88c93",
+    "specification/contracts/v1/WatchPage.schema.json": "9476070e4b5fe5c49e779f91fe6a5c8534dd1d68c85aeb05ad7ab50378341aed",
+    "specification/contracts/v1/WatchPatch.schema.json": "5393f6375c7a15b00afa9ee0bd749bf51b569bf24c37b94480845289151f6052",
+    "specification/contracts/v1/WatchRule.schema.json": "011cbf913592a463c85e09779226d09551294acae60e792bcc06024213b8adfe",
+    "specification/db/v1/001_foundation.reference.sql": "05303ecbde72b7be0fca015aae649c989eb49e862da32f3dcaf4d7eaed22aad2"
+  },
+  "started_at": "2026-10-08T01:04:48.844616+00:00",
+  "ended_at": "2026-10-08T01:05:23.313024+00:00",
+  "result": "BLOCKED",
+  "mode": "real_services",
+  "driver_config_sha256": "d42461a470de41309349a197387b986f31d5d43ab63a9e9a9f9cec765c139156",
+  "scenario_sha256": "e809fb60d27b0908e1cbacd2267010294d8efe220a0abe2ce3baed0b6b07b984",
+  "fixture_sha256": "4fadac52d897a48d684af5b0e11eb3f7ca3eafe3cf5b68edd908bfd44522624d",
+  "passed": 12,
+  "failed": 0,
+  "blocked": 42,
+  "total": 54,
+  "results": [
+    {
+      "id": "FA-AUTH-01",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/body/items",
+              "op": "absent",
+              "passed": true
+            }
+          ],
+          "result_sha256": "3fc93c7bb0ce28caaab4f7e57ca26b51ab5f22bcb509d955c5d6fa7070356154"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-02",
+      "requirements": [
+        "BK-API-001",
+        "SH-SEC-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "revoke_session",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "36388e949d5beb6d31b4de08c7a2383fe3621a8abfd83a8bdd33c17c7b874ea2"
+        },
+        {
+          "step": 2,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "3dc312d8b6624f8c3add9a1bb88e47c8e5e4758f2d07be8400b8e1f492e6d8e1"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-03",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5af9598d534b7012415e07727a775af7f3b220e29983adeddc1149cc757e01a4"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/captures_created",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "7087057cc85c18f1519a8abb9d846f3cda11b443390bc996a35336bca3890353"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-04",
+      "requirements": [
+        "BK-API-001",
+        "SH-SEC-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "one_of",
+              "passed": true
+            },
+            {
+              "path": "/body/title",
+              "op": "absent",
+              "passed": true
+            }
+          ],
+          "result_sha256": "f2f2b65551de321027e8a31a461a52c80d894670cdb20866b69043f25322ae34"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-05",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "one_of",
+              "passed": true
+            }
+          ],
+          "result_sha256": "61d3b62f9cfaca146f4038a78ee53c35a68d1518ead915f3d0f9f7bae70c4435"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/notes",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "7685d26480e79d1faebde277bd4291abe75eb3aa5a05089b75ae717059c128c6"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-06",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "one_of",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5885d0f30d1a9d021a8208bf59e3c3cb9f91a420793309d7339be19256f1ffa1"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/wallet-a/amount_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "a3e43b143d07d8bd6ee8eb59a460cfd73e125907af834463dde414ad654c10e9"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-07",
+      "requirements": [
+        "BK-API-002"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "8a1301fd6941036801726e4c0f262bbc97d43db90601c2cd93333714f47a87da"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/source-a/enabled",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "b1a1e3b7d69661dd77f9a572945553825dbf236ba2e0369bde6871f7bd864e98"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-08",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "1be20a37700da03beb830a36f48979e87a98126e6e4a0fd2b6f4b49de5f06dfd"
+        },
+        {
+          "step": 2,
+          "action": "project_response",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/items",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "9da458ad4ced759f34dd7a30e872d0cc7fa841ea41d5a006169951135afa3462"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-01",
+      "requirements": [
+        "SH-DAT-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "28c6a6c6cb7347de3cb5085722176f5a88596e9a31b529f1a12711e7c924605c"
+        },
+        {
+          "step": 2,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "28c6a6c6cb7347de3cb5085722176f5a88596e9a31b529f1a12711e7c924605c"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch_note_mutations",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "cf2f35866d2ddbaf3df17bc0f676e497060730d7b8d87c84d8ff4157ca3e369d"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-02",
+      "requirements": [
+        "SH-DAT-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "2724e34018c2807f6f77983ae2ec866e4051ba2852e7cea778d742bda1f788f9"
+        },
+        {
+          "step": 2,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "a561b1ee9fd9b3cf7b3e1864129b5147001448e7407c148e65402657e77a1468"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/notes",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "fab4a85265900c97ffe47dabb457c5f6ee0c0ec443ec25dd4f744ebde1eec160"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-03",
+      "requirements": [
+        "BK-API-001",
+        "SH-DAT-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "10cccbf24dbaf69e8ad4dfbe8fd2f0c6c90b13a20c044ed9356c17b8c843c175"
+        },
+        {
+          "step": 2,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "348e10d2379bc6fe7cbc55d8c2f923abf290b60dc157c029b92dcc6e8b9c2371"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/notes",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "983f4bcdaa366afa962a013d076ec1136abd1e066ce757a305fef9deb782418a"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-04",
+      "requirements": [
+        "SH-DAT-005"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "arm_fault",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-05",
+      "requirements": [
+        "WA-05",
+        "BK-WAL-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "ad6fa8d06b22a7b99a45db8878d7f10f9c98a5337b0fdd2627ee00d48a8357cf"
+        },
+        {
+          "step": 2,
+          "action": "project_response",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/plaintext_codes",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/ciphertexts",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "83fdc2e582ce0b76ce15d65a1d1bec9a18f4b7fc207381f647cf459580869884"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-06",
+      "requirements": [
+        "WA-05",
+        "BK-API-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "reveal",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-07",
+      "requirements": [
+        "SH-SEC-004",
+        "SH-OPS-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "backup",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-01",
+      "requirements": [
+        "SF-06",
+        "SH-INT-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "capture",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-02",
+      "requirements": [
+        "SF-02",
+        "SF-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "capture",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-03",
+      "requirements": [
+        "SF-05",
+        "PE-02"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-04",
+      "requirements": [
+        "SH-NET-002",
+        "PE-03"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-05",
+      "requirements": [
+        "PE-02"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-06",
+      "requirements": [
+        "SH-NET-002",
+        "PE-02"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-07",
+      "requirements": [
+        "PE-02",
+        "SH-ACQ-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-08",
+      "requirements": [
+        "SH-SRC-003",
+        "PE-05"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "source_policy",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-09",
+      "requirements": [
+        "OP-01"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "source_control",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-10",
+      "requirements": [
+        "PE-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-11",
+      "requirements": [
+        "OP-02",
+        "SH-DAT-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-12",
+      "requirements": [
+        "BK-ALT-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-13",
+      "requirements": [
+        "SH-INTEL-001",
+        "PE-03"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-14",
+      "requirements": [
+        "BK-OBS-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "check_failed",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-15",
+      "requirements": [
+        "SH-ACQ-005"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "configure_checks",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-16",
+      "requirements": [
+        "PE-01",
+        "PE-06"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "configure_checks",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-17",
+      "requirements": [
+        "SH-ACQ-006",
+        "SH-OPS-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "set_budget",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-01",
+      "requirements": [
+        "BK-ALT-001",
+        "OP-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-02",
+      "requirements": [
+        "BK-ALT-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-03",
+      "requirements": [
+        "SH-WAT-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "clear_baseline",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-04",
+      "requirements": [
+        "SF-05",
+        "SH-WAT-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "set_prior_stock",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-05",
+      "requirements": [
+        "SH-WAT-003",
+        "OP-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "set_prior_stock",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-06",
+      "requirements": [
+        "BK-ALT-002",
+        "WL-05"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "set_lifecycle",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-07",
+      "requirements": [
+        "SH-WAT-007",
+        "OP-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "arm_fault",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-08",
+      "requirements": [
+        "BK-ALT-003",
+        "OP-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "provider_mode",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-09",
+      "requirements": [
+        "BK-ALT-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "provider_mode",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-10",
+      "requirements": [
+        "SH-WAT-006"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "quiet_hours",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-01",
+      "requirements": [
+        "WA-02",
+        "BK-WAL-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_reminders",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-02",
+      "requirements": [
+        "WA-02",
+        "BK-WAL-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_schedule",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-03",
+      "requirements": [
+        "BK-WAL-001",
+        "WA-02"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_edit",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-04",
+      "requirements": [
+        "WA-02"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_edit",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-05",
+      "requirements": [
+        "WA-03"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_edit",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-06",
+      "requirements": [
+        "WA-03",
+        "BK-VAL-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_edit",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-07",
+      "requirements": [
+        "BK-WAL-001"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_edit",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SALE-01",
+      "requirements": [
+        "RS-01",
+        "RS-02",
+        "RS-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "sale_fixture",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SALE-02",
+      "requirements": [
+        "WA-04",
+        "RS-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "sale_fixture",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ROUTE-01",
+      "requirements": [
+        "SF-07",
+        "BK-VAL-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "outbound",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-OPS-01",
+      "requirements": [
+        "SH-HAND-003",
+        "SH-OPS-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "operating_state",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-OPS-02",
+      "requirements": [
+        "SH-HAND-002",
+        "SH-HAND-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "operating_state",
+          "status": "BLOCKED"
+        }
+      ]
+    }
+  ],
+  "release_status": "BLOCKED",
+  "qualification_limit": "Self-declared driver mode is not proof. Real-service receipts require independent database/provider, actual-host, rights and device evidence. This is not release approval.",
+  "privacy": "No complete driver responses are echoed; synthetic result hashes and assertion locations retained. Review stderr before sharing."
+}

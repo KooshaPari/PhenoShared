@@ -19,6 +19,21 @@ async function dispatch(action,p) {
     const aliasById=new Map([...env.ids].map(([a,id])=>[id,a]));
     return {items:last.body.items.map(w=>aliasById.get(w.id))};
   }
+  if(action==='project_response' && p.projection==='wallet_secret_fields') {
+    const plaintext_codes=[],ciphertexts=[];
+    // Derive projection from actual last HTTP response, not vault storage.
+    function scan(value,key='') {
+      if(['code','plaintext_code','plaintext_codes'].includes(key) && value!==null)plaintext_codes.push(value);
+      if(/ciphertext/i.test(key) && value!==null)ciphertexts.push(value);
+      if(value && typeof value==='object')for(const [k,v] of Object.entries(value))scan(v,k);
+    }
+    scan(last?.body);return {plaintext_codes,ciphertexts};
+  }
+  if(action==='inspect' && p.kind==='wallet') {
+    const rows=(await env.pg.query('SELECT id,amount_minor,status,version,reminder_schedule_revision FROM basket_v1.wallet_item')).rows;
+    const out={};for(const [alias,id]of env.ids){const row=rows.find(r=>r.id===id);if(row)out[alias]={amount_minor:row.amount_minor===null?null:Number(row.amount_minor),status:row.status,version:Number(row.version),schedule_revision:Number(row.reminder_schedule_revision)};}
+    return out;
+  }
   if(action==='inspect' && p.kind==='database') {
     const counts=(await env.pg.query(`SELECT (SELECT count(*) FROM basket_v1.capture) AS captures,
       (SELECT count(*) FROM basket_v1.audit_event WHERE action='watch.note') AS notes`)).rows[0];

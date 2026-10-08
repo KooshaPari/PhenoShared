@@ -1,0 +1,229 @@
+{
+  "schema_version": "SH-RUN-1",
+  "harness": "AG-1.0.0",
+  "kit": "SH-KIT-2026.10.05.2",
+  "run_id": "20261008T010431Z-62191c46",
+  "started_at": "2026-10-08T01:04:31.951156+00:00",
+  "ended_at": "2026-10-08T01:05:23.670347+00:00",
+  "result": "FAIL",
+  "tier": "full",
+  "selection": "full",
+  "requirements_selected": [],
+  "input_digest": "cb0547de482664ed387e4d14cf5631d3e07ae093184a443afa4ae20f94916e5d",
+  "locks": {
+    "behavior/oracle.lock.json": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5",
+    "agent/baseline.lock.json": "5dd9519c794511731fc84bd03447771b639f153e72a18c7f35a7f7eecd52188d"
+  },
+  "environment": {
+    "os": "Linux-6.18.44-x86_64-with-glibc2.39",
+    "python": "3.12.14",
+    "node": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "tsc": "/workspace/scratch/2c775482359f/toolchain/node_modules/.bin/tsc",
+    "runtime_versions": {
+      "node": "v24.19.0",
+      "tsc": "Version 5.8.3"
+    }
+  },
+  "trace": {
+    "status": "PASS",
+    "requirements": 228,
+    "verification_plans": 61,
+    "source_requirements": 39,
+    "test_catalog_entries": 687,
+    "execution_packets": 13,
+    "errors": [],
+    "scope": "Trace integrity, not behavioral or production proof"
+  },
+  "plan_only_requirements_in_selection": 178,
+  "unbound_new_client_roots": [],
+  "suite_results": [
+    {
+      "id": "compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 6.124,
+      "scope": "new temporary build, not the shipped Drop"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.575,
+      "id": "handoff-self",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/venv/bin/python",
+        "tests_handoff/run.py"
+      ],
+      "working_directory": ".",
+      "case_count": 56,
+      "passed": 56,
+      "deferred": 0,
+      "receipt_sha256": "b6d50196ea35d5a6c1bf3266caa1002d6d593e4809c543bbb01d486e43b9261f"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.474,
+      "id": "domain",
+      "command": [
+        "node",
+        "tests/domain.test.cjs"
+      ],
+      "working_directory": "prototype",
+      "case_count": 72,
+      "passed": 72,
+      "deferred": 0,
+      "receipt_sha256": "d08b7c7dac9060099f44bddf44a1e4ca41cd41a6f2fe225db604392f7b049c34"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.278,
+      "id": "parity",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/venv/bin/python",
+        "tests/parity.py"
+      ],
+      "working_directory": "prototype",
+      "case_count": 28,
+      "passed": 28,
+      "deferred": 0,
+      "receipt_sha256": "b5c2cdb720014bdfd88c0d6aeac21801288760640f29892d4eef66b875172a0e"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.569,
+      "id": "replay",
+      "command": [
+        "node",
+        "tests/replay.test.cjs"
+      ],
+      "working_directory": "prototype",
+      "case_count": 4,
+      "passed": 4,
+      "deferred": 0,
+      "receipt_sha256": "cac6f1aba890439a77cf85b7d5cbb9eb76871d4f9df20844bf7c24b349362993"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.219,
+      "id": "acceptance",
+      "command": [
+        "node",
+        "grader/acceptance.cjs"
+      ],
+      "working_directory": ".",
+      "case_count": 35,
+      "passed": 31,
+      "deferred": 4,
+      "receipt_sha256": "a42e725ad263e8c152e4201bdc3274d10792ff6c7a762945a7683d3b13019a85"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.167,
+      "id": "grader-self",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/venv/bin/python",
+        "grader/self_test.py"
+      ],
+      "working_directory": ".",
+      "case_count": 19,
+      "passed": 19,
+      "deferred": 0,
+      "receipt_sha256": "979fdb9fc248972d9d700d347a48198ddfc64334fb02c497eba4a2164150c4a8"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.166,
+      "id": "package",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/venv/bin/python",
+        "grader/package_boundaries.py"
+      ],
+      "working_directory": ".",
+      "case_count": 12,
+      "passed": 12,
+      "deferred": 0,
+      "receipt_sha256": "42a22bbf1190728eb3a4f95e5a44802deeb9476f2ab8bc9c54227412181da579"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.268,
+      "id": "http",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/venv/bin/python",
+        "grader/http_defaults.py"
+      ],
+      "working_directory": ".",
+      "case_count": 8,
+      "passed": 8,
+      "deferred": 0,
+      "receipt_sha256": "5e0285e5b651560e38903fc64a81ff5dd54bd2079caee10a6afe12b2516fa26c"
+    },
+    {
+      "status": "FAIL",
+      "exit_code": 1,
+      "seconds": 0.824,
+      "id": "browser-dom",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/venv/bin/python",
+        "tests/browser.py"
+      ],
+      "working_directory": "prototype",
+      "reason": "NO_FRESH_RECEIPT"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 4.088,
+      "id": "specification",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=/workspace/scratch/2c775482359f/shopping-home/.agent-runs/20261008T010431Z-62191c46/specification.junit.xml"
+      ],
+      "working_directory": "specification",
+      "case_count": 310
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.798,
+      "id": "type-interfaces",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/node_modules/.bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--lib",
+        "ES2022,DOM",
+        "contracts/adapter.interface.ts",
+        "contracts/v1/adapter.interface.ts"
+      ],
+      "working_directory": "specification"
+    },
+    {
+      "status": "BLOCKED",
+      "exit_code": 2,
+      "seconds": 34.693,
+      "id": "alpha",
+      "passed": 12,
+      "case_count": 54,
+      "mode": "real_services",
+      "receipt_sha256": "2c07b649ce9ce97cb8e07c3963de55fe81f07b7667cb11e4cdf5326a1a4861fe",
+      "reason": "REAL_SERVICE_INTEGRATION_NOT_ESTABLISHED"
+    }
+  ],
+  "behavioral_status": "PARTIAL_LOCAL_EVIDENCE_ONLY",
+  "merge_status": "INDEPENDENT_REVIEW_AND_APPLICABLE_EXTERNAL_GATES_REQUIRED",
+  "release_status": "BLOCKED",
+  "release_reason": "This command never grants consumer-beta, hosting, signing, payment, rights or independent approval. See inherited grader profiles.",
+  "trust_boundary": "Executed code is trusted by the local operator only. No cryptographic independent attestation is created."
+}
