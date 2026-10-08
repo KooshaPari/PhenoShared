@@ -91,26 +91,46 @@ class RecapRendererSmokeTest {
         val fixture=File(directory,"cancellation-fixture.png");writeFixture(fixture)
         val cancellationTriggered=AtomicBoolean(false)
         val submittedProgress=AtomicReference<Double?>(null)
+        val activeEncoderWitness=AtomicReference<JSONObject?>(null)
         lateinit var renderer:RecapRenderer
         lateinit var launchReplacement:()->Unit
         val messenger=NoopMessenger { method,value ->
             val progress=(value as? Number)?.toDouble()
-            if(method=="recapProgress" && progress!=null && progress.isFinite() && progress>=0.0 && progress<1.0 && cancellationTriggered.compareAndSet(false,true)) {
-                submittedProgress.set(progress)
-                renderer.cancel()
-                launchReplacement()
+            if(method=="recapProgress" && progress!=null && progress.isFinite() && progress>=0.0 && progress<1.0 && !cancellationTriggered.get()) {
+                // A queued progress message alone can arrive after all encoding.
+                // Require a simultaneous worker-stack witness of frame drawing or
+                // EGL submission before triggering cancellation. No witness means
+                // try a later progress event; completion without one must fail.
+                val witness=Thread.getAllStackTraces().entries.firstOrNull { entry ->
+                    entry.value.any { it.className=="space.phenotype.pose.RecapRenderer" && it.methodName=="encode" } &&
+                        entry.value.any {
+                            (it.className=="space.phenotype.pose.RecapRenderer" && it.methodName=="drawFrame") ||
+                                (it.className=="space.phenotype.pose.EncoderBitmapInput" && it.methodName=="submit")
+                        }
+                }
+                if(witness!=null && cancellationTriggered.compareAndSet(false,true)) {
+                    val stack=JSONArray()
+                    witness.value.forEach{stack.put(it.toString())}
+                    activeEncoderWitness.set(JSONObject().put("thread",witness.key.name)
+                        .put("progress",progress).put("stack",stack)
+                        .put("observedAtNanos",System.nanoTime()))
+                    submittedProgress.set(progress)
+                    renderer.cancel()
+                    launchReplacement()
+                }
             }
         }
         renderer=RecapRenderer(MethodChannel(messenger,"renderer-cancel-smoke"))
         val oldOutput=File(directory,"cancelled-old.mp4");val newOutput=File(directory,"after-cancel.mp4")
         val oldOutcome=AtomicReference<String?>(null);val newOutcome=AtomicReference<String?>(null)
         val latch=CountDownLatch(2)
+        val oldSettled=CountDownLatch(1)
         fun arguments(output:File)=mapOf("wheel" to fixture.path,"reference" to fixture.path,"photo" to fixture.path,
             "output" to output.path,"start" to 0.0,"travel" to 0.0,"target" to 0.0,"style" to "snap","segment" to "spin")
         fun reply(outcome:AtomicReference<String?>,output:File)=object:MethodChannel.Result {
-            override fun success(result:Any?){outcome.set(if(result==output.path)"OK" else "Wrong path");latch.countDown()}
-            override fun error(code:String,message:String?,details:Any?){outcome.set(code);latch.countDown()}
-            override fun notImplemented(){outcome.set("notImplemented");latch.countDown()}
+            override fun success(result:Any?){outcome.set(if(result==output.path)"OK" else "Wrong path");if(outcome===oldOutcome)oldSettled.countDown();latch.countDown()}
+            override fun error(code:String,message:String?,details:Any?){outcome.set(code);if(outcome===oldOutcome)oldSettled.countDown();latch.countDown()}
+            override fun notImplemented(){outcome.set("notImplemented");if(outcome===oldOutcome)oldSettled.countDown();latch.countDown()}
         }
         launchReplacement={renderer.render(arguments(newOutput),reply(newOutcome,newOutput))}
         val receipt=JSONObject().put("status","RUNNING")
@@ -123,13 +143,17 @@ class RecapRendererSmokeTest {
             // Progress is posted only after production EGL submission and drain.
             // Start the replacement in that same main-thread observer immediately
             // after cancellation, while the old encoder may still be cleaning up.
-            assertTrue("Both render callers must settle",latch.await(120,TimeUnit.SECONDS))
-            assertTrue("Cancellation must follow a submitted encoder frame",cancellationTriggered.get())
+            assertTrue("Old render callback deadline",oldSettled.await(60,TimeUnit.SECONDS))
+            assertTrue("Cancellation requires an observed active encode/draw-or-submit worker stack; queued progress alone is insufficient",cancellationTriggered.get())
+            assertNotNull("Active encoder stack evidence missing",activeEncoderWitness.get())
+            assertTrue("Both render callers must settle",latch.await(60,TimeUnit.SECONDS))
             assertEquals("Old render must stay cancelled","RECAP_CANCELLED",oldOutcome.get())
             assertEquals("New render must complete","OK",newOutcome.get())
             assertFalse("Cancelled output must be removed",oldOutput.exists())
             receipt.put("cancellationTrigger","production recapProgress after EGL submission")
                 .put("submittedProgress",submittedProgress.get())
+                .put("activeEncoderWitness",activeEncoderWitness.get())
+                .put("witnessLimitation","Worker can advance between stack observation and cancel; does not prove blocked-driver cancellation")
                 .put("replacementTrigger","same progress callback immediately after cancel; no old-completion wait")
             receipt.put("newVideo",measure(newOutput,61))
             receipt.put("newCorners",checkCorners(newOutput,"spin",20))
