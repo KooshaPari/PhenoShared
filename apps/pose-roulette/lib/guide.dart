@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'domain.dart';
 import 'articulated_mesh.dart';
+import 'manual_mask_validation.dart';
 part 'articulated_render.dart';
 
 // Rigid and qualified articulated layers share source-image coordinates.
@@ -151,12 +152,19 @@ void paintMatte(Canvas canvas, Size size, ui.Image? base, List<_Stroke> strokes)
   canvas.restore();
 }
 class MaskEditor extends StatefulWidget {
-  const MaskEditor({super.key, required this.source, required this.mask});
+  const MaskEditor({super.key, required this.source, required this.mask}):ownsImages=false;
+  MaskEditor.snapshot({super.key,required ui.Image source,required ui.Image? mask})
+    :source=source.clone(),mask=mask?.clone(),ownsImages=true;
   final ui.Image source;
   final ui.Image? mask;
+  final bool ownsImages;
   @override State<MaskEditor> createState() => _MaskEditorState();
 }
 class _MaskEditorState extends State<MaskEditor> {
+  @override void dispose(){
+    if(widget.ownsImages){widget.source.dispose();widget.mask?.dispose();}
+    super.dispose();
+  }
   final strokes = <_Stroke>[];
   String tool = 'keep';
   double brush = .025;
@@ -183,11 +191,15 @@ class _MaskEditorState extends State<MaskEditor> {
       final recorder = ui.PictureRecorder();
       paintMatte(Canvas(recorder), Size(w.toDouble(), h.toDouble()), cleared ? null : widget.mask, strokes);
       final picture = recorder.endRecording();
-      final im = await picture.toImage(w, h);
-      picture.dispose();
-      final bytes = await pngBytes(im);
-      im.dispose();
-      if (mounted) Navigator.pop(context, MaskEditResult(png: bytes));
+      ui.Image? im;
+      try{
+        im=await picture.toImage(w,h);
+        final rgba=await im.toByteData(format:ui.ImageByteFormat.rawRgba);
+        if(rgba==null)throw const FormatException('The corrected guide could not be read. Retry Edit.');
+        validateManualMask(rgba.buffer.asUint8List(rgba.offsetInBytes,rgba.lengthInBytes),w,h);
+        final bytes=await pngBytes(im);
+        if(mounted)Navigator.pop(context,MaskEditResult(png:bytes));
+      }finally{im?.dispose();picture.dispose();}
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
     } finally { if (mounted) setState(() => saving = false); }
@@ -251,4 +263,5 @@ class _EditorPainter extends CustomPainter {
   }
   @override bool shouldRepaint(covariant _EditorPainter old) => true;
 }
+
 
