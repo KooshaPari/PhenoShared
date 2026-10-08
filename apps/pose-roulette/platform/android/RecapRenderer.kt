@@ -7,14 +7,16 @@ import android.os.Looper
 import android.view.Surface
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.*
 
 class RecapRenderer(private val channel: MethodChannel) {
-    @Volatile private var cancelled = false
-    fun cancel() { cancelled = true }
+    private val generation = AtomicLong(0)
+    private fun owns(token:Long)=generation.get()==token
+    fun cancel() { generation.incrementAndGet() }
 
     fun render(args: Map<String, Any?>, reply: MethodChannel.Result) {
-        cancelled = false
+        val token=generation.incrementAndGet()
         Thread {
             try {
                 val wheel = required(args, "wheel")
@@ -25,8 +27,14 @@ class RecapRenderer(private val channel: MethodChannel) {
                 val travel = (args["travel"] as? Number)?.toDouble() ?: (Math.PI * 10)
                 val style = args["style"] as? String ?: "snap"
                 val segment = args["segment"] as? String ?: "full"
-                encode(wheel, reference, photo, output, start, travel, style, segment)
-                main { reply.success(output) }
+                encode(wheel, reference, photo, output, start, travel, style, segment, token)
+                main {
+                    if(owns(token))reply.success(output)
+                    else {
+                        File(output).delete()
+                        reply.error("RECAP_CANCELLED", "Video export superseded. The photo was not changed.", null)
+                    }
+                }
             } catch (e: java.util.concurrent.CancellationException) {
                 main { reply.error("RECAP_CANCELLED", "Video export cancelled. The photo was not changed.", null) }
             } catch (e: Exception) {
@@ -165,7 +173,8 @@ class RecapRenderer(private val channel: MethodChannel) {
         }
     }
 
-    private fun encode(wheelPath:String, referencePath:String, photoPath:String, output:String, start:Double, travel:Double, style:String, segment:String){
+    private fun encode(wheelPath:String, referencePath:String, photoPath:String, output:String, start:Double, travel:Double, style:String, segment:String, token:Long){
+        if(!owns(token))throw java.util.concurrent.CancellationException()
         val range = when(segment) {
             "full" -> 0 until 154
             "spin" -> 0 until 61
@@ -192,7 +201,7 @@ class RecapRenderer(private val channel: MethodChannel) {
         val encodeDeadlineNs=System.nanoTime()+120_000_000_000L
         var endDeadlineNs=Long.MAX_VALUE
         fun checkExport(){
-            if(cancelled)throw java.util.concurrent.CancellationException()
+            if(!owns(token))throw java.util.concurrent.CancellationException()
             val now=System.nanoTime()
             if(now>=encodeDeadlineNs||now>=endDeadlineNs)throw IllegalStateException("Video encoder timed out")
         }
@@ -237,7 +246,7 @@ class RecapRenderer(private val channel: MethodChannel) {
                 try{drawFrame(canvas,wheel,ref,photo,frame,fps,start,travel,style)}
                 finally{surface.unlockCanvasAndPost(canvas)}
                 drain(false)
-                if(localFrame%12==0)main{channel.invokeMethod("recapProgress",localFrame.toDouble()/frames)}
+                if(localFrame%12==0)main{if(owns(token))channel.invokeMethod("recapProgress",localFrame.toDouble()/frames)}
                 val wanted=startNs+((localFrame+1)*1_000_000_000L/fps)
                 val remain=wanted-System.nanoTime()
                 if(remain>0)Thread.sleep(remain/1_000_000L,(remain%1_000_000L).toInt())
@@ -249,7 +258,7 @@ class RecapRenderer(private val channel: MethodChannel) {
             if(!started||samples!=frames)throw IllegalStateException("Encoder did not preserve all template frames")
             checkExport()
             muxer.stop();muxerStopped=true;completed=true
-            main{channel.invokeMethod("recapProgress",1.0)}
+            main{if(owns(token))channel.invokeMethod("recapProgress",1.0)}
         }finally{
             try{codec.stop()}catch(_:Exception){}
             try{codec.release()}catch(_:Exception){}
@@ -257,7 +266,7 @@ class RecapRenderer(private val channel: MethodChannel) {
             try{if(started&&!muxerStopped)muxer.stop()}catch(_:Exception){}
             try{muxer.release()}catch(_:Exception){}
             wheel.recycle();ref.recycle();photo.recycle()
-            if(!completed)File(output).delete()
+            if(!completed||!owns(token))File(output).delete()
         }
     }
 }
