@@ -257,12 +257,26 @@ final class RecapRenderer {
     writer.add(input)
     guard writer.startWriting() else { throw writer.error ?? NSError(domain:"PoseRoulette",code:13,userInfo:[NSLocalizedDescriptionKey:"Could not start video writer"]) }
     writer.startSession(atSourceTime:.zero)
+    let encodeDeadline=ProcessInfo.processInfo.systemUptime+120
+    func checkWriter() throws {
+      if isCancelled() { throw CancellationError() }
+      if writer.status == .failed || writer.status == .cancelled {
+        throw writer.error ?? NSError(domain:"PoseRoulette",code:21,userInfo:[NSLocalizedDescriptionKey:"Video writer stopped"])
+      }
+      if ProcessInfo.processInfo.systemUptime >= encodeDeadline {
+        throw NSError(domain:"PoseRoulette",code:22,userInfo:[NSLocalizedDescriptionKey:"Video encoding timed out"])
+      }
+    }
 
     for localFrame in 0..<frames {
       let frame=range.lowerBound+localFrame
-      if isCancelled() { throw CancellationError() }
+      try checkWriter()
+      let readinessDeadline=ProcessInfo.processInfo.systemUptime+30
       while !input.isReadyForMoreMediaData {
-        if isCancelled() { throw CancellationError() }
+        try checkWriter()
+        if ProcessInfo.processInfo.systemUptime >= readinessDeadline {
+          throw NSError(domain:"PoseRoulette",code:23,userInfo:[NSLocalizedDescriptionKey:"Video writer readiness timed out"])
+        }
         Thread.sleep(forTimeInterval:0.002)
       }
       guard let pool=adaptor.pixelBufferPool else { throw NSError(domain:"PoseRoulette",code:14,userInfo:[NSLocalizedDescriptionKey:"Video pixel-buffer pool unavailable"]) }
@@ -288,10 +302,17 @@ final class RecapRenderer {
         DispatchQueue.main.async { self.channel.invokeMethod("recapProgress",arguments:progress) }
       }
     }
+    try checkWriter()
     input.markAsFinished()
     let semaphore=DispatchSemaphore(value:0)
     writer.finishWriting { semaphore.signal() }
-    semaphore.wait()
+    let finishDeadline=ProcessInfo.processInfo.systemUptime+30
+    while semaphore.wait(timeout:.now()+0.05) == .timedOut {
+      try checkWriter()
+      if ProcessInfo.processInfo.systemUptime >= finishDeadline {
+        throw NSError(domain:"PoseRoulette",code:24,userInfo:[NSLocalizedDescriptionKey:"Video finalization timed out"])
+      }
+    }
     if isCancelled() { try? FileManager.default.removeItem(at:url);throw CancellationError() }
     guard writer.status == .completed else {
       throw writer.error ?? NSError(domain:"PoseRoulette",code:19,userInfo:[NSLocalizedDescriptionKey:"Video writer did not finish"])
