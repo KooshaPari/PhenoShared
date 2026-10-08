@@ -12,6 +12,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugin.common.StandardMethodCodec
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.*
@@ -22,6 +23,7 @@ import java.nio.ByteBuffer
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.abs
 
 /** Actual production RecapRenderer, encoder, muxer, extractor and frame decoder.
@@ -36,8 +38,13 @@ class RecapRendererSmokeTest {
         val directory=File(context.filesDir,"renderer-runtime").apply{mkdirs()}
         val fixture=File(directory,"four-corners.png")
         writeFixture(fixture)
+        val referenceFixture=File(directory,"reference-corners.png")
+        val photoFixture=File(directory,"photo-corners.png")
+        writeFixture(referenceFixture,sourcePalette("reference"))
+        writeFixture(photoFixture,sourcePalette("final"))
         val receipt=JSONObject().put("status","RUNNING")
-            .put("fixture","generated 720x1280 four-quadrant PNG; no user photos")
+            .put("fixture","three generated 720x1280 four-quadrant PNGs with distinct source-role palettes; no user photos")
+            .put("sourceRoles",JSONObject().put("spin","wheel").put("reference","reference").put("final","photo"))
             .put("sdk",Build.VERSION.SDK_INT).put("device",Build.MODEL).put("hardware",Build.HARDWARE)
         val segments=JSONArray();receipt.put("segments",segments)
         val receiptFile=File(directory,"receipt.json")
@@ -50,7 +57,7 @@ class RecapRendererSmokeTest {
                 val latch=CountDownLatch(1)
                 val outcome=AtomicReference<String?>(null)
                 instrumentation.runOnMainSync {
-                    renderer.render(mapOf("wheel" to fixture.path,"reference" to fixture.path,"photo" to fixture.path,
+                    renderer.render(mapOf("wheel" to fixture.path,"reference" to referenceFixture.path,"photo" to photoFixture.path,
                         "output" to output.path,"start" to 0.0,"travel" to 0.0,"target" to 0.0,
                         "style" to "snap","segment" to name),object:MethodChannel.Result {
                         override fun success(result:Any?){outcome.set(if(result==output.path)"OK" else "Unexpected output: $result");latch.countDown()}
@@ -77,12 +84,24 @@ class RecapRendererSmokeTest {
         }
     }
 
-    @Test(timeout=120_000L)
+    @Test(timeout=150_000L)
     fun cancelledJobCannotReviveOrPublishIntoNewJob(){
         val instrumentation=InstrumentationRegistry.getInstrumentation()
         val directory=File(instrumentation.targetContext.filesDir,"renderer-runtime").apply{mkdirs()}
         val fixture=File(directory,"cancellation-fixture.png");writeFixture(fixture)
-        val renderer=RecapRenderer(MethodChannel(NoopMessenger(),"renderer-cancel-smoke"))
+        val cancellationTriggered=AtomicBoolean(false)
+        val submittedProgress=AtomicReference<Double?>(null)
+        lateinit var renderer:RecapRenderer
+        lateinit var launchReplacement:()->Unit
+        val messenger=NoopMessenger { method,value ->
+            val progress=(value as? Number)?.toDouble()
+            if(method=="recapProgress" && progress!=null && progress.isFinite() && progress>=0.0 && progress<1.0 && cancellationTriggered.compareAndSet(false,true)) {
+                submittedProgress.set(progress)
+                renderer.cancel()
+                launchReplacement()
+            }
+        }
+        renderer=RecapRenderer(MethodChannel(messenger,"renderer-cancel-smoke"))
         val oldOutput=File(directory,"cancelled-old.mp4");val newOutput=File(directory,"after-cancel.mp4")
         val oldOutcome=AtomicReference<String?>(null);val newOutcome=AtomicReference<String?>(null)
         val latch=CountDownLatch(2)
@@ -93,18 +112,25 @@ class RecapRendererSmokeTest {
             override fun error(code:String,message:String?,details:Any?){outcome.set(code);latch.countDown()}
             override fun notImplemented(){outcome.set("notImplemented");latch.countDown()}
         }
+        launchReplacement={renderer.render(arguments(newOutput),reply(newOutcome,newOutput))}
         val receipt=JSONObject().put("status","RUNNING")
         val receiptFile=File(directory,"cancellation-receipt.json")
+        receiptFile.writeText(receipt.toString(2))
         try {
             instrumentation.runOnMainSync{
                 renderer.render(arguments(oldOutput),reply(oldOutcome,oldOutput))
-                renderer.cancel()
-                renderer.render(arguments(newOutput),reply(newOutcome,newOutput))
             }
-            assertTrue("Both render callers must settle",latch.await(90,TimeUnit.SECONDS))
+            // Progress is posted only after production EGL submission and drain.
+            // Start the replacement in that same main-thread observer immediately
+            // after cancellation, while the old encoder may still be cleaning up.
+            assertTrue("Both render callers must settle",latch.await(120,TimeUnit.SECONDS))
+            assertTrue("Cancellation must follow a submitted encoder frame",cancellationTriggered.get())
             assertEquals("Old render must stay cancelled","RECAP_CANCELLED",oldOutcome.get())
             assertEquals("New render must complete","OK",newOutcome.get())
             assertFalse("Cancelled output must be removed",oldOutput.exists())
+            receipt.put("cancellationTrigger","production recapProgress after EGL submission")
+                .put("submittedProgress",submittedProgress.get())
+                .put("replacementTrigger","same progress callback immediately after cancel; no old-completion wait")
             receipt.put("newVideo",measure(newOutput,61))
             receipt.put("newCorners",checkCorners(newOutput,"spin",20))
             receipt.put("oldResult",oldOutcome.get()).put("newResult",newOutcome.get()).put("status","PASS")
@@ -112,14 +138,23 @@ class RecapRendererSmokeTest {
         finally{instrumentation.runOnMainSync{renderer.cancel()};receiptFile.writeText(receipt.toString(2))}
     }
 
-    private fun writeFixture(file:File){
+    // Each role has a different quadrant permutation, so substituting another
+    // source fails decoded-pixel checks as well as an orientation regression.
+    private fun sourcePalette(segment:String):List<Int> = when(segment){
+        "spin"->listOf(Color.RED,Color.GREEN,Color.BLUE,Color.YELLOW)
+        "reference"->listOf(Color.RED,Color.BLUE,Color.YELLOW,Color.GREEN)
+        "final"->listOf(Color.RED,Color.GREEN,Color.YELLOW,Color.BLUE)
+        else->throw IllegalArgumentException("Unknown segment: $segment")
+    }
+
+    private fun writeFixture(file:File,palette:List<Int> = sourcePalette("spin")){
         val bitmap=Bitmap.createBitmap(720,1280,Bitmap.Config.ARGB_8888)
         try {
             val canvas=Canvas(bitmap)
             val paint=Paint()
-            for((rectangle,color) in listOf(
-                Pair(floatArrayOf(0f,0f,360f,640f),Color.RED),Pair(floatArrayOf(360f,0f,720f,640f),Color.GREEN),
-                Pair(floatArrayOf(0f,640f,360f,1280f),Color.BLUE),Pair(floatArrayOf(360f,640f,720f,1280f),Color.YELLOW))){
+            val rectangles=listOf(floatArrayOf(0f,0f,360f,640f),floatArrayOf(360f,0f,720f,640f),
+                floatArrayOf(0f,640f,360f,1280f),floatArrayOf(360f,640f,720f,1280f))
+            for((rectangle,color) in rectangles.zip(palette)){
                 paint.color=color;canvas.drawRect(rectangle[0],rectangle[1],rectangle[2],rectangle[3],paint)
             }
             file.outputStream().use{assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG,100,it))}
@@ -172,24 +207,32 @@ class RecapRendererSmokeTest {
                 for((index,point) in points.withIndex()){
                     val rgb=bitmap.getPixel(point.first,point.second)
                     val red=Color.red(rgb);val green=Color.green(rgb);val blue=Color.blue(rgb)
-                    val valid=when(index){
-                        0->red>60&&red>green*1.8&&red>blue*1.8
-                        1->green>60&&green>red*1.8&&green>blue*1.8
-                        2->blue>60&&blue>red*1.8&&blue>green*1.8
-                        else->red>60&&green>60&&blue<minOf(red,green)*.45
+                    val expectedColor=sourcePalette(segment)[index]
+                    val valid=when(expectedColor){
+                        Color.RED->red>60&&red>green*1.8&&red>blue*1.8
+                        Color.GREEN->green>60&&green>red*1.8&&green>blue*1.8
+                        Color.BLUE->blue>60&&blue>red*1.8&&blue>green*1.8
+                        Color.YELLOW->red>60&&green>60&&blue<minOf(red,green)*.45
+                        else->false
                     }
-                    assertTrue("$segment corner $index orientation/color mismatch RGB=$red,$green,$blue",valid)
+                    assertTrue("$segment corner $index source/orientation mismatch expected=$expectedColor RGB=$red,$green,$blue",valid)
                     result.put(JSONObject().put("x",point.first).put("y",point.second)
-                        .put("red",red).put("green",green).put("blue",blue))
+                        .put("expectedColorArgb",expectedColor).put("red",red).put("green",green).put("blue",blue))
                 }
                 return result
             }finally{bitmap.recycle()}
         }finally{retriever.release()}
     }
 
-    private class NoopMessenger:BinaryMessenger {
-        override fun send(channel:String,message:ByteBuffer?){}
-        override fun send(channel:String,message:ByteBuffer?,callback:BinaryMessenger.BinaryReply?){callback?.reply(null)}
+    private class NoopMessenger(private val onMethod:((String,Any?)->Unit)?=null):BinaryMessenger {
+        override fun send(channel:String,message:ByteBuffer?){
+            if(message!=null && onMethod!=null) {
+                val copy=message.duplicate().apply{flip()}
+                val call=StandardMethodCodec.INSTANCE.decodeMethodCall(copy)
+                onMethod.invoke(call.method,call.arguments)
+            }
+        }
+        override fun send(channel:String,message:ByteBuffer?,callback:BinaryMessenger.BinaryReply?){send(channel,message);callback?.reply(null)}
         override fun setMessageHandler(channel:String,handler:BinaryMessenger.BinaryMessageHandler?){}
     }
 }
