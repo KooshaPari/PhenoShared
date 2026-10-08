@@ -1,21 +1,21 @@
 {
-  "status": "APPROVED_PUBLICATION_PENDING",
+  "status": "PUBLISHED_CLEANUP_PENDING",
   "approved": true,
   "authority_ref": "reports/owner-public-front-approval.md",
   "template_sha256": "664736dc8b601a10cac2a8ac70d77dcf558ea12c10ba43b26b3e153f24382f6f",
-  "rendered_section_sha256": null,
+  "rendered_section_sha256": "1793cd58770957fc8a8d7ae7087e59a442918baf81341b1df209ee5d4e602a21",
   "start_marker": "PARPOURA-E0-INTEREST-START",
   "end_marker": "PARPOURA-E0-INTEREST-END",
   "approval_recorded_utc": "2026-10-08T00:23:43Z",
   "approval_expires_utc": "2026-10-08T01:23:43Z",
-  "prepared_start_utc": null,
-  "literal_interest_end_utc": null,
+  "prepared_start_utc": "2026-10-08T00:46:31Z",
+  "literal_interest_end_utc": "2026-10-10T00:46:31Z",
   "actual_publication_utc": null,
   "repository": "KooshaPari/parpoura-experiment-0",
   "target": "main:README.md",
   "publication_pr": null,
   "cleanup_pr": null,
-  "cleanup_status": "authorized_pending_publication_receipt",
+  "cleanup_status": "authorized_pending_after_expiry_no_scheduler",
   "cleanup_action": "After literal UTC expiry, propose normal cleanup removing only verified interest markers, preserving public summary; no automatic scheduler/removal promise.",
   "successor_instruction": "Read publication-readiness.md and this dossier manually; reconcile approved authority, main content, markers and rendered hash before any action. Not a runtime ledger importer.",
   "cash_limit_cents": 0,
@@ -33,5 +33,11 @@
       "replies"
     ],
     "grant_count": 1
-  }
+  },
+  "approval_used": true,
+  "publication_time_status": "UNKNOWN_BOUNDED_BY_OBSERVATIONS",
+  "push_success_observed_utc": "2026-10-08T00:51:48Z",
+  "publication_verified_utc": "2026-10-08T00:52:03Z",
+  "public_commit_sha": "1f8ebc61b35b9bfbfb743097a1e82f893d63c8d7",
+  "publication_receipt": "reports/publication-execution-receipt.json"
 }
