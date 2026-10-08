@@ -3,6 +3,7 @@ import UIKit
 import Photos
 import Vision
 import CoreImage
+import ImageIO
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
@@ -57,7 +58,7 @@ import CoreImage
     DispatchQueue.global(qos:.userInitiated).async {
       do {
         let request = VNDetectHumanBodyPoseRequest()
-        let handler = VNImageRequestHandler(url: URL(fileURLWithPath: input), options: [:])
+        let handler = try self.orientedVisionHandler(input)
         try handler.perform([request])
         guard let observation = request.results?.first else {
           DispatchQueue.main.async { result([String:Any]()) }
@@ -91,12 +92,17 @@ import CoreImage
   }
 
   private func qualityMatte(input:String, output:String, result:@escaping FlutterResult) {
+    let source=URL(fileURLWithPath:input).standardizedFileURL.resolvingSymlinksInPath()
+    let destination=URL(fileURLWithPath:output).standardizedFileURL.resolvingSymlinksInPath()
+    guard source != destination else {
+      result(FlutterError(code:"MATTE",message:"Mask output cannot replace the original image.",details:nil)); return
+    }
     DispatchQueue.global(qos:.userInitiated).async {
       do {
         let request = VNGeneratePersonSegmentationRequest()
         request.qualityLevel = .accurate
         request.outputPixelFormat = kCVPixelFormatType_OneComponent8
-        let handler = VNImageRequestHandler(url: URL(fileURLWithPath: input), options: [:])
+        let handler = try self.orientedVisionHandler(input)
         try handler.perform([request])
         guard let pixel = request.results?.first?.pixelBuffer else {
           throw NSError(domain:"PoseRoulette",code:1,userInfo:[NSLocalizedDescriptionKey:"Vision found no person mask"])
@@ -119,17 +125,37 @@ import CoreImage
   }
 
   private func saveMedia(path:String, video:Bool, result:@escaping FlutterResult) {
+    let url=URL(fileURLWithPath:path)
+    guard FileManager.default.isReadableFile(atPath:path) else {
+      result(FlutterError(code:"SAVE",message:"The media file is unavailable.",details:nil)); return
+    }
     PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
       guard status == .authorized || status == .limited else {
-        result(FlutterError(code:"PHOTO_PERMISSION",message:"Photo-library add permission was not granted.",details:nil)); return
+        DispatchQueue.main.async {
+          result(FlutterError(code:"PHOTO_PERMISSION",message:"Photo-library add permission was not granted.",details:nil))
+        }
+        return
       }
       PHPhotoLibrary.shared().performChanges({
-        if video { PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: URL(fileURLWithPath:path)) }
-        else { PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: URL(fileURLWithPath:path)) }
+        let request=PHAssetCreationRequest.forAsset()
+        request.addResource(with:video ? .video : .photo,fileURL:url,options:nil)
       }) { ok,error in
-        if ok { result(true) }
-        else { result(FlutterError(code:"SAVE",message:error?.localizedDescription ?? "Save failed",details:nil)) }
+        DispatchQueue.main.async {
+          if ok { result(true) }
+          else { result(FlutterError(code:"SAVE",message:error?.localizedDescription ?? "Save failed",details:nil)) }
+        }
       }
     }
+  }
+
+  private func orientedVisionHandler(_ path:String) throws -> VNImageRequestHandler {
+    guard let source=CGImageSourceCreateWithURL(URL(fileURLWithPath:path) as CFURL,nil),
+          let image=CGImageSourceCreateImageAtIndex(source,0,nil) else {
+      throw NSError(domain:"PoseRoulette",code:3,userInfo:[NSLocalizedDescriptionKey:"Could not decode the source image"])
+    }
+    let properties=CGImageSourceCopyPropertiesAtIndex(source,0,nil) as? [CFString:Any]
+    let raw=(properties?[kCGImagePropertyOrientation] as? NSNumber)?.uint32Value ?? 1
+    let orientation=CGImagePropertyOrientation(rawValue:raw) ?? .up
+    return VNImageRequestHandler(cgImage:image,orientation:orientation,options:[:])
   }
 }
