@@ -148,13 +148,33 @@ class Deck extends ChangeNotifier {
         maskPath:mask,
         prep:PosePreparation.fromJson(p['prep'])));
     }
-    if (j['lastDraw'] != null) lastDraw = Draw.fromJson(Map<String,dynamic>.from(j['lastDraw']));
+    if (j['lastDraw'] != null) lastDraw = _restoreDraw(Map<String,dynamic>.from(j['lastDraw']));
     if (j['lastShot'] != null) {
-      final shot = Shot.fromJson(Map<String,dynamic>.from(j['lastShot']));
+      final stored = Map<String,dynamic>.from(j['lastShot']);
+      final shot = Shot(_assetPath(stored['path'] as String),
+        _assetPath(stored['referencePath'] as String),stored['poseName'] as String,
+        stored['draw']==null?null:_restoreDraw(Map<String,dynamic>.from(stored['draw'])));
       if (await File(shot.path).exists()) lastShot = shot;
     }
     notifyListeners();
   }
+  // Both relative snapshots and legacy absolute sandbox paths resolve into the
+  // current deck. Never follow an old sandbox or a serialized traversal path.
+  String _assetPath(String stored){
+    final name=File(stored).uri.pathSegments.last;
+    if(name.isEmpty||name.contains('..')||!RegExp(r'^[A-Za-z0-9_.-]+$').hasMatch(name)) {
+      throw const FormatException('Invalid stored deck asset path.');
+    }
+    return '$root/$name';
+  }
+  Draw _restoreDraw(Map<String,dynamic> stored)=>Draw.fromJson({...stored,
+    'wheelPath':_assetPath(stored['wheelPath'] as String)});
+  Map<String,dynamic>? _drawSnapshot(Draw? draw)=>draw==null?null:{...draw.json(),
+    'wheelPath':File(draw.wheelPath).uri.pathSegments.last};
+  Map<String,dynamic>? _shotSnapshot(Shot? shot)=>shot==null?null:{...shot.json(),
+    'path':File(shot.path).uri.pathSegments.last,
+    'referencePath':File(shot.referencePath).uri.pathSegments.last,
+    'draw':_drawSnapshot(shot.draw)};
   Future<String?> _storedMask(String id,Object? stored,bool masked)async{
     if(!masked)return null;
     // Legacy decks carry only masked=true and the original fixed filename.
@@ -173,7 +193,7 @@ class Deck extends ChangeNotifier {
   }
   Future<void> save() {
     final snapshot = jsonEncode({'version':1,'poses':poses.map((p)=>p.json()).toList(),
-      'noRepeats':noRepeats,'round':round,'lastId':lastId,'lastDraw':lastDraw?.json(),'lastShot':lastShot?.json()});
+      'noRepeats':noRepeats,'round':round,'lastId':lastId,'lastDraw':_drawSnapshot(lastDraw),'lastShot':_shotSnapshot(lastShot)});
     _saving = _saving.catchError((Object _) {}).then((_) async {
       final temporary = File('$root/deck.json.tmp');
       await temporary.writeAsString(snapshot,flush:true);
@@ -240,6 +260,11 @@ class Deck extends ChangeNotifier {
         if(!['image/png','image/jpeg','image/webp'].contains(uri.mimeType)) continue;
         final pose = await addReference(uri.contentAsBytes(),e['name']);
         if(empty) pose.used = e['used'] == true;
+        // The valid reference is already retained. Optional mask/preparation
+        // failures must not hide it from the imported count or selection.
+        added++;
+        if(empty && j['lastIndex'] == i) lastId = pose.id;
+        try{
         if(e['mask'] is String && (e['mask'] as String).length < 16000000) {
           final mask = UriData.parse(e['mask']);
           if(mask.mimeType == 'image/png') {
@@ -247,6 +272,8 @@ class Deck extends ChangeNotifier {
             try { await setMask(pose,await pngBytes(im)); } finally { im.dispose(); }
           }
         }
+        }catch(_){ /* A malformed optional mask does not reject the photo. */ }
+        try{
         if(e['preparation'] is Map){
           final imported=PosePreparation.fromJson(e['preparation']);
           pose.prep.landmarks=imported.landmarks;
@@ -254,11 +281,11 @@ class Deck extends ChangeNotifier {
           pose.prep.stage=pose.prep.ready?'Imported ready':'Queued';
           pose.prep.quality=pose.prep.ready?imported.quality:'none';
         }
-        if(empty && j['lastIndex'] == i) lastId = pose.id;
-        added++;
+        }catch(_){ /* Invalid optional preparation is safely queued again. */ }
       } catch (_) { /* Invalid entries do not discard valid ones. Count is reported. */ }
     }
     if(empty) { noRepeats = j['noRepeats'] != false; round = (j['round'] is int ? j['round'] as int : 1).clamp(1,99999); }
     await save(); return added;
   }
 }
+
