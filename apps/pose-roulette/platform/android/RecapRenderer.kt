@@ -187,20 +187,39 @@ class RecapRenderer(private val channel: MethodChannel) {
         val surface:Surface=codec.createInputSurface()
         val muxer=MediaMuxer(output,MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
         val info=MediaCodec.BufferInfo();var track=-1;var started=false;var eos=false
-        codec.start()
+        var firstSampleUs:Long?=null;var previousSampleUs=-1L;var samples=0
+        var completed=false;var muxerStopped=false
+        val encodeDeadlineNs=System.nanoTime()+120_000_000_000L
+        var endDeadlineNs=Long.MAX_VALUE
+        fun checkExport(){
+            if(cancelled)throw java.util.concurrent.CancellationException()
+            val now=System.nanoTime()
+            if(now>=encodeDeadlineNs||now>=endDeadlineNs)throw IllegalStateException("Video encoder timed out")
+        }
         fun drain(end:Boolean){
             while(true){
+                checkExport()
                 val index=codec.dequeueOutputBuffer(info,if(end)10000 else 0)
                 if(index==MediaCodec.INFO_TRY_AGAIN_LATER){if(!end)return else if(eos)return}
                 else if(index==MediaCodec.INFO_OUTPUT_FORMAT_CHANGED){
                     if(started)throw IllegalStateException("Encoder format changed twice")
-                    track=muxer.addTrack(codec.outputFormat);muxer.start();started=true
+                    val actual=codec.outputFormat
+                    if(actual.getInteger(MediaFormat.KEY_WIDTH)!=width||actual.getInteger(MediaFormat.KEY_HEIGHT)!=height)
+                        throw IllegalStateException("Encoder output dimensions do not match the template")
+                    track=muxer.addTrack(actual);muxer.start();started=true
                 }else if(index>=0){
                     val data=codec.getOutputBuffer(index)?:throw IllegalStateException("Encoder returned no buffer")
                     if(info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG !=0)info.size=0
                     if(info.size>0){
                         if(!started)throw IllegalStateException("Muxer not started")
+                        if(samples>=frames)throw IllegalStateException("Encoder returned too many video samples")
+                        val origin=firstSampleUs?:info.presentationTimeUs.also{firstSampleUs=it}
+                        val normalized=info.presentationTimeUs-origin
+                        if(normalized<0L||normalized<=previousSampleUs)
+                            throw IllegalStateException("Encoder returned unsafe video timestamps")
+                        info.presentationTimeUs=normalized
                         data.position(info.offset);data.limit(info.offset+info.size);muxer.writeSampleData(track,data,info)
+                        previousSampleUs=normalized;samples++
                     }
                     eos=info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM !=0
                     codec.releaseOutputBuffer(index,false)
@@ -210,9 +229,10 @@ class RecapRenderer(private val channel: MethodChannel) {
         }
         val startNs=System.nanoTime()
         try{
+            checkExport();codec.start()
             for(localFrame in 0 until frames){
                 val frame=range.first+localFrame
-                if(cancelled)throw java.util.concurrent.CancellationException()
+                checkExport()
                 val canvas=surface.lockCanvas(null)
                 try{drawFrame(canvas,wheel,ref,photo,frame,fps,start,travel,style)}
                 finally{surface.unlockCanvasAndPost(canvas)}
@@ -222,14 +242,22 @@ class RecapRenderer(private val channel: MethodChannel) {
                 val remain=wanted-System.nanoTime()
                 if(remain>0)Thread.sleep(remain/1_000_000L,(remain%1_000_000L).toInt())
             }
+            checkExport()
+            endDeadlineNs=System.nanoTime()+30_000_000_000L
             codec.signalEndOfInputStream()
             while(!eos)drain(true)
+            if(!started||samples!=frames)throw IllegalStateException("Encoder did not preserve all template frames")
+            checkExport()
+            muxer.stop();muxerStopped=true;completed=true
             main{channel.invokeMethod("recapProgress",1.0)}
         }finally{
-            try{codec.stop()}catch(_:Exception){};codec.release();surface.release()
-            try{if(started)muxer.stop()}catch(_:Exception){};muxer.release()
+            try{codec.stop()}catch(_:Exception){}
+            try{codec.release()}catch(_:Exception){}
+            try{surface.release()}catch(_:Exception){}
+            try{if(started&&!muxerStopped)muxer.stop()}catch(_:Exception){}
+            try{muxer.release()}catch(_:Exception){}
             wheel.recycle();ref.recycle();photo.recycle()
-            if(cancelled)File(output).delete()
+            if(!completed)File(output).delete()
         }
     }
 }
