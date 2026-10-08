@@ -42,12 +42,35 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(result['provider'],'bitrise');self.assertEqual(result['runId'],'fixture-run')
         for line in (self.root/'out/SHA256SUMS.txt').read_text().splitlines():
             digest,name=line.split('  ');self.assertNotIn('/',name);self.assertEqual(digest,delivery.hashlib.sha256((self.root/'out'/name).read_bytes()).hexdigest())
-        version=__import__('re').search(r'^version:\s*(\S+)', (self.project/'pubspec.yaml').read_text(), __import__('re').M).group(1).split('+')[0]
-        bundle=self.root/'out'/f'PoseRoulette-{version}-android-arm64-debug-delivery.zip'
+        bundle=self.root/'out'/'PoseRoulette-0.5.8-build8-android-arm64-debug-delivery.zip'
         with zipfile.ZipFile(bundle) as archive:
             self.assertIsNone(archive.testzip())
             self.assertEqual(set(archive.namelist()),{result['artifact'],'pubspec.lock','BUILD-MANIFEST.json','KNOWN-ISSUES.md','SHA256SUMS.txt'})
             for line in archive.read('SHA256SUMS.txt').decode().splitlines():
                 digest,name=line.split('  ')
                 self.assertEqual(digest,delivery.hashlib.sha256(archive.read(name)).hexdigest())
+    @patch.object(delivery.subprocess,'check_output',return_value='{"frameworkVersion":"test-double"}')
+    def test_successive_builds_have_distinct_artifact_and_bundle_names(self,_):
+        apk=self.project/'build/app/outputs/flutter-apk/app-debug.apk';apk.parent.mkdir(parents=True)
+        with zipfile.ZipFile(apk,'w') as z:
+            for name in ['AndroidManifest.xml','classes.dex','lib/arm64-v8a/libflutter.so']:z.writestr(name,b'NOT-REAL-TEST-FIXTURE')
+        (self.project/'pubspec.lock').write_text('test fixture')
+        for counter in (10,11):
+            (self.project/'pubspec.yaml').write_text(f'version: 0.5.8+{counter}\n')
+            result=self.package()
+            self.assertEqual(result['version'],f'0.5.8+{counter}')
+            self.assertEqual(result['artifact'],f'PoseRoulette-0.5.8-build{counter}-android-arm64-debug.apk')
+        out=self.root/'out'
+        self.assertEqual(len(list(out.glob('*.apk'))),2)
+        for counter in (10,11):
+            bundle=out/f'PoseRoulette-0.5.8-build{counter}-android-arm64-debug-delivery.zip'
+            with zipfile.ZipFile(bundle) as archive:
+                manifest=json.loads(archive.read('BUILD-MANIFEST.json'))
+                self.assertEqual(manifest['version'],f'0.5.8+{counter}')
+                self.assertIn(manifest['artifact'],archive.namelist())
+    def test_invalid_native_build_identity_fails_before_artifact_access(self):
+        for version in ('0.5.8','0.5.8+0','0.5.8+alpha','0.5.8+11/unsafe'):
+            with self.subTest(version=version):
+                (self.project/'pubspec.yaml').write_text(f'version: {version}\n')
+                with self.assertRaises(ValueError):self.package()
 if __name__=='__main__':unittest.main()
