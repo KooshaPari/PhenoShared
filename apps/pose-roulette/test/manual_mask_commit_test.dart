@@ -52,4 +52,31 @@ void main(){
     expect(commit.stage,throwsStateError);expect(commit.confirm,throwsStateError);
     expect(pose.maskPath,'old');
   });
+  test('failure before candidate creation restores automatic quality ownership',(){
+    final pose=Pose('123','Reference','ref',maskPath:'old',
+      prep:PosePreparation(ready:true,quality:'fast',stage:'Prior ready',error:'Prior warning'));
+    final attempt=job(1);pose.prep.job=attempt;
+    final commit=ManualMaskCommit(pose,attempt);commit.claim();
+    expect(pose.prep.quality,'manual');
+    expect(commit.rollback(),true);
+    attempt.finish('ready-with-warning',100);
+    expect(pose.maskPath,'old');expect(pose.prep.ready,true);
+    expect(pose.prep.quality,'fast');expect(pose.prep.error,'Prior warning');
+    final restored=PosePreparation.fromJson(pose.prep.json());
+    expect(restored.quality,'fast');expect(restored.job!.terminalState,'ready-with-warning');
+  });
+  test('failed durable candidate restores metadata and a valid retry confirms manual',(){
+    final pose=Pose('123','Reference','ref',maskPath:'old',
+      prep:PosePreparation(ready:true,quality:'native-quality',stage:'Prior ready',error:'Prior warning'));
+    final first=job(1);pose.prep.job=first;
+    final failed=ManualMaskCommit(pose,first);failed.claim();failed.stage('failed');
+    expect(pose.prep.error,isNull);expect(failed.rollback(),true);
+    expect(pose.prep.quality,'native-quality');expect(pose.prep.error,'Prior warning');
+    final second=job(2);pose.prep.job=second;
+    final retry=ManualMaskCommit(pose,second);retry.claim();retry.stage('valid');retry.confirm();
+    second.finish('ready',100);
+    expect(failed.rollback(),false);expect(retry.rollback(),false);
+    expect(pose.maskPath,'valid');expect(pose.prep.quality,'manual');expect(pose.prep.error,isNull);
+  });
 }
+
