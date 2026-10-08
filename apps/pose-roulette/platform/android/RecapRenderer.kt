@@ -61,9 +61,14 @@ class RecapRenderer(private val channel: MethodChannel) {
             ?: throw IllegalArgumentException("Could not decode ${File(path).name}")
         if (max(bitmap.width, bitmap.height) <= maxSide) return bitmap
         val k = maxSide.toFloat() / max(bitmap.width, bitmap.height)
-        val scaled = Bitmap.createScaledBitmap(bitmap, max(1, (bitmap.width*k).roundToInt()), max(1, (bitmap.height*k).roundToInt()), true)
-        if (scaled !== bitmap) bitmap.recycle()
-        return scaled
+        try {
+            val scaled = Bitmap.createScaledBitmap(bitmap, max(1, (bitmap.width*k).roundToInt()), max(1, (bitmap.height*k).roundToInt()), true)
+            if (scaled !== bitmap) bitmap.recycle()
+            return scaled
+        } catch (e: Throwable) {
+            bitmap.recycle()
+            throw e
+        }
     }
 
     private fun palette(style: String): IntArray = when(style) {
@@ -182,62 +187,69 @@ class RecapRenderer(private val channel: MethodChannel) {
             "final" -> 92 until 154
             else -> throw IllegalArgumentException("Unknown recap segment")
         }
-        File(output).delete()
-        val wheel=decode(wheelPath,1000);val ref=decode(referencePath);val photo=decode(photoPath)
-        val width=720;val height=1280;val fps=24;val frames=range.count()
-        val format=MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC,width,height).apply{
-            setInteger(MediaFormat.KEY_COLOR_FORMAT,MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
-            setInteger(MediaFormat.KEY_BIT_RATE,4_500_000)
-            setInteger(MediaFormat.KEY_FRAME_RATE,fps)
-            setInteger(MediaFormat.KEY_I_FRAME_INTERVAL,1)
-        }
-        val codec=MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
-        codec.configure(format,null,null,MediaCodec.CONFIGURE_FLAG_ENCODE)
-        val surface:Surface=codec.createInputSurface()
-        val muxer=MediaMuxer(output,MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
-        val info=MediaCodec.BufferInfo();var track=-1;var started=false;var eos=false
-        var firstSampleUs:Long?=null;var previousSampleUs=-1L;var samples=0
-        var completed=false;var muxerStopped=false
-        val encodeDeadlineNs=System.nanoTime()+120_000_000_000L
-        var endDeadlineNs=Long.MAX_VALUE
-        fun checkExport(){
+        var ownedWheel:Bitmap?=null;var ownedReference:Bitmap?=null;var ownedPhoto:Bitmap?=null
+        var ownedCodec:MediaCodec?=null;var ownedSurface:Surface?=null;var ownedMuxer:MediaMuxer?=null
+        var completed=false;var muxerStopped=false;var started=false
+        try {
+            File(output).delete()
+            val wheel=decode(wheelPath,1000).also{ownedWheel=it}
             if(!owns(token))throw java.util.concurrent.CancellationException()
-            val now=System.nanoTime()
-            if(now>=encodeDeadlineNs||now>=endDeadlineNs)throw IllegalStateException("Video encoder timed out")
-        }
-        fun drain(end:Boolean){
-            while(true){
-                checkExport()
-                val index=codec.dequeueOutputBuffer(info,if(end)10000 else 0)
-                if(index==MediaCodec.INFO_TRY_AGAIN_LATER){if(!end)return else if(eos)return}
-                else if(index==MediaCodec.INFO_OUTPUT_FORMAT_CHANGED){
-                    if(started)throw IllegalStateException("Encoder format changed twice")
-                    val actual=codec.outputFormat
-                    if(actual.getInteger(MediaFormat.KEY_WIDTH)!=width||actual.getInteger(MediaFormat.KEY_HEIGHT)!=height)
-                        throw IllegalStateException("Encoder output dimensions do not match the template")
-                    track=muxer.addTrack(actual);muxer.start();started=true
-                }else if(index>=0){
-                    val data=codec.getOutputBuffer(index)?:throw IllegalStateException("Encoder returned no buffer")
-                    if(info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG !=0)info.size=0
-                    if(info.size>0){
-                        if(!started)throw IllegalStateException("Muxer not started")
-                        if(samples>=frames)throw IllegalStateException("Encoder returned too many video samples")
-                        val origin=firstSampleUs?:info.presentationTimeUs.also{firstSampleUs=it}
-                        val normalized=info.presentationTimeUs-origin
-                        if(normalized<0L||normalized<=previousSampleUs)
-                            throw IllegalStateException("Encoder returned unsafe video timestamps")
-                        info.presentationTimeUs=normalized
-                        data.position(info.offset);data.limit(info.offset+info.size);muxer.writeSampleData(track,data,info)
-                        previousSampleUs=normalized;samples++
+            val ref=decode(referencePath).also{ownedReference=it}
+            if(!owns(token))throw java.util.concurrent.CancellationException()
+            val photo=decode(photoPath).also{ownedPhoto=it}
+            if(!owns(token))throw java.util.concurrent.CancellationException()
+            val width=720;val height=1280;val fps=24;val frames=range.count()
+            val format=MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC,width,height).apply{
+                setInteger(MediaFormat.KEY_COLOR_FORMAT,MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
+                setInteger(MediaFormat.KEY_BIT_RATE,4_500_000)
+                setInteger(MediaFormat.KEY_FRAME_RATE,fps)
+                setInteger(MediaFormat.KEY_I_FRAME_INTERVAL,1)
+            }
+            val codec=MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC).also{ownedCodec=it}
+            codec.configure(format,null,null,MediaCodec.CONFIGURE_FLAG_ENCODE)
+            val surface:Surface=codec.createInputSurface().also{ownedSurface=it}
+            val muxer=MediaMuxer(output,MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4).also{ownedMuxer=it}
+            val info=MediaCodec.BufferInfo();var track=-1;var eos=false
+            var firstSampleUs:Long?=null;var previousSampleUs=-1L;var samples=0
+            val encodeDeadlineNs=System.nanoTime()+120_000_000_000L
+            var endDeadlineNs=Long.MAX_VALUE
+            fun checkExport(){
+                if(!owns(token))throw java.util.concurrent.CancellationException()
+                val now=System.nanoTime()
+                if(now>=encodeDeadlineNs||now>=endDeadlineNs)throw IllegalStateException("Video encoder timed out")
+            }
+            fun drain(end:Boolean){
+                while(true){
+                    checkExport()
+                    val index=codec.dequeueOutputBuffer(info,if(end)10000 else 0)
+                    if(index==MediaCodec.INFO_TRY_AGAIN_LATER){if(!end)return else if(eos)return}
+                    else if(index==MediaCodec.INFO_OUTPUT_FORMAT_CHANGED){
+                        if(started)throw IllegalStateException("Encoder format changed twice")
+                        val actual=codec.outputFormat
+                        if(actual.getInteger(MediaFormat.KEY_WIDTH)!=width||actual.getInteger(MediaFormat.KEY_HEIGHT)!=height)
+                            throw IllegalStateException("Encoder output dimensions do not match the template")
+                        track=muxer.addTrack(actual);muxer.start();started=true
+                    }else if(index>=0){
+                        val data=codec.getOutputBuffer(index)?:throw IllegalStateException("Encoder returned no buffer")
+                        if(info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG !=0)info.size=0
+                        if(info.size>0){
+                            if(!started)throw IllegalStateException("Muxer not started")
+                            if(samples>=frames)throw IllegalStateException("Encoder returned too many video samples")
+                            val origin=firstSampleUs?:info.presentationTimeUs.also{firstSampleUs=it}
+                            val normalized=info.presentationTimeUs-origin
+                            if(normalized<0L||normalized<=previousSampleUs)
+                                throw IllegalStateException("Encoder returned unsafe video timestamps")
+                            info.presentationTimeUs=normalized
+                            data.position(info.offset);data.limit(info.offset+info.size);muxer.writeSampleData(track,data,info)
+                            previousSampleUs=normalized;samples++
+                        }
+                        eos=info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM !=0
+                        codec.releaseOutputBuffer(index,false)
+                        if(eos)return
                     }
-                    eos=info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM !=0
-                    codec.releaseOutputBuffer(index,false)
-                    if(eos)return
                 }
             }
-        }
-        val startNs=System.nanoTime()
-        try{
+            val startNs=System.nanoTime()
             checkExport();codec.start()
             for(localFrame in 0 until frames){
                 val frame=range.first+localFrame
@@ -260,12 +272,12 @@ class RecapRenderer(private val channel: MethodChannel) {
             muxer.stop();muxerStopped=true;completed=true
             main{if(owns(token))channel.invokeMethod("recapProgress",1.0)}
         }finally{
-            try{codec.stop()}catch(_:Exception){}
-            try{codec.release()}catch(_:Exception){}
-            try{surface.release()}catch(_:Exception){}
-            try{if(started&&!muxerStopped)muxer.stop()}catch(_:Exception){}
-            try{muxer.release()}catch(_:Exception){}
-            wheel.recycle();ref.recycle();photo.recycle()
+            try{ownedCodec?.stop()}catch(_:Exception){}
+            try{ownedCodec?.release()}catch(_:Exception){}
+            try{ownedSurface?.release()}catch(_:Exception){}
+            try{if(started&&!muxerStopped)ownedMuxer?.stop()}catch(_:Exception){}
+            try{ownedMuxer?.release()}catch(_:Exception){}
+            ownedWheel?.recycle();ownedReference?.recycle();ownedPhoto?.recycle()
             if(!completed||!owns(token))File(output).delete()
         }
     }
