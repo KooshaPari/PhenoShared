@@ -13,6 +13,7 @@ import 'guide.dart';
 import 'articulated_mesh.dart';
 import 'native.dart';
 import 'pose_fit.dart';
+import 'joint_detail.dart';
 import 'silhouette_fit.dart';
 import 'tracking.dart';
 import 'preparation_job.dart';
@@ -250,6 +251,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       final reference=source;
       final target=reference==null? <String,PosePoint>{}:transformReference(widget.pose.prep.landmarks,
         x:x,y:y,scale:scale,angle:angle,mirror:mirror,
+        previewMirror:controller?.description.lensDirection==CameraLensDirection.front,
         sourceWidth:reference.width.toDouble(),sourceHeight:reference.height.toDouble(),
         viewportWidth:guideViewport.width,viewportHeight:guideViewport.height);
       final result=target.isEmpty?null:comparePoses(target,points);
@@ -434,6 +436,10 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       const Padding(padding:EdgeInsets.all(8),child:Text('Drag, pinch and rotate the reference. Tap the live image to focus. Android volume keys act as a shutter only on this screen. Guides never enter the original photo.',textAlign:TextAlign.center))
     ])
   ]));
+  Map<String,PosePoint> nowFreshLivePoints(){
+    final age=DateTime.now().millisecondsSinceEpoch-lastPoseEvidenceMs;
+    return age>=0&&age<=1200?livePoints:{};
+  }
   Widget preview()=>LayoutBuilder(builder:(context,c){
     final cam=controller,s=source;
     if(cam==null||!cam.value.isInitialized)return Center(child:Column(mainAxisSize:MainAxisSize.min,children:[
@@ -449,6 +455,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     if(adaptiveGuide&&coachMode!='off'&&qualifiedFit!=null&&s!=null){
       final target=transformReference(widget.pose.prep.landmarks,
         x:x,y:y,scale:scale,angle:angle,mirror:mirror,
+        previewMirror:controller?.description.lensDirection==CameraLensDirection.front,
         sourceWidth:s.width.toDouble(),sourceHeight:s.height.toDouble(),viewportWidth:w,viewportHeight:h);
       // Recompute only the display proposal for the current guide transform.
       // Capture fit/HUD scores remain canonical and are never fitted to the mesh.
@@ -461,16 +468,21 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         adapted[entry.key]=Point(t.x+entry.value.dx,t.y+entry.value.dy);
         observed[entry.key]=Point(l.x,l.y);
       }
-      mesh=buildArticulatedMesh(anchors,adapted,observedLive:observed);
+      mesh=buildArticulatedMesh(anchors,adapted,observedLive:observed,viewportAspect:w/h);
     }
     return Center(child:SizedBox(width:w,height:h,child:ClipRect(child:Stack(fit:StackFit.expand,children:[
       CameraPreview(cam),
       if(s!=null)GuideLayer(source:s,mask:mask,mode:mode,opacity:opacity,dim:dim,blur:blur,
-        x:x,y:y,scale:scale,angle:angle,mirror:mirror,mesh:mesh,signalColor:coachMode=='off'?null:(qualifiedFit==null?Colors.grey:HSVColor.fromAHSV(1,qualifiedFit.score*1.2,.78,.95).toColor())),
+        x:x,y:y,scale:scale,angle:angle,mirror:mirror,
+        mesh:mesh,signalColor:coachMode=='off'?null:(qualifiedFit==null?Colors.grey:HSVColor.fromAHSV(1,qualifiedFit.score*1.2,.78,.95).toColor())),
       if(coachMode=='coach'&&qualifiedFit!=null&&livePoints.isNotEmpty)CustomPaint(painter:LiveSkeletonPainter(livePoints,qualifiedFit)),
       if(coachMode!='off')Positioned(bottom:16,left:12,right:12,child:FitHud(
         result:fit,silhouette:silhouetteMatch,mesh:mesh,mode:coachMode,preparing:widget.pose.prep.landmarks.isEmpty,
-        tracking:tracking)),
+        tracking:tracking,
+        referencePoints:transformReference(widget.pose.prep.landmarks,
+          x:0,y:0,scale:1,angle:0,mirror:mirror,
+          previewMirror:cam.description.lensDirection==CameraLensDirection.front),
+        livePoints:nowFreshLivePoints(),referenceAspect:s==null?1:s.width/s.height,liveAspect:w/h)),
       GestureDetector(behavior:HitTestBehavior.opaque,
         onTapUp:(d)async{try{final point=Offset((d.localPosition.dx/w).clamp(0.0,1.0),(d.localPosition.dy/h).clamp(0.0,1.0));
           await cam.setFocusPoint(point);await cam.setExposurePoint(point);HapticFeedback.selectionClick();}catch(e){report(e);}},
@@ -542,9 +554,12 @@ class _PrepSkeletonPainter extends CustomPainter{
 }
 
 class FitHud extends StatelessWidget{
-  const FitHud({super.key,required this.result,required this.silhouette,required this.mode,required this.preparing,required this.tracking,this.mesh});
+  const FitHud({super.key,required this.result,required this.silhouette,required this.mode,required this.preparing,required this.tracking,this.mesh,
+    this.referencePoints=const {},this.livePoints=const {},this.referenceAspect=1,this.liveAspect=1});
   final FitResult? result;final SilhouetteMatch? silhouette;final String mode;final bool preparing;
   final EvidenceTracker tracking;final ArticulatedMesh? mesh;
+  final Map<String,PosePoint> referencePoints,livePoints;
+  final double referenceAspect,liveAspect;
   @override Widget build(BuildContext context){
     final r=result,s=silhouette;
     final now=DateTime.now().millisecondsSinceEpoch;
@@ -580,6 +595,10 @@ class FitHud extends StatelessWidget{
           Text('approx ${s!.shapeScore}',style:Theme.of(context).textTheme.labelSmall)
         ]
         ]),
+        if(mode=='coach')
+          Padding(padding:const EdgeInsets.only(top:4),child:Text(
+            jointDetail(referencePoints,livePoints,referenceAspect:referenceAspect,liveAspect:liveAspect),maxLines:4,softWrap:true,
+            overflow:TextOverflow.ellipsis,style:Theme.of(context).textTheme.labelSmall)),
         // Bounded coach detail below the compact status row, not beside it.
         // These geometry distances are not BODY pose-match percentages.
         if(mode=='coach'&&poseReliable&&mesh!=null)
@@ -610,5 +629,6 @@ class LiveSkeletonPainter extends CustomPainter{
   }
   @override bool shouldRepaint(covariant LiveSkeletonPainter old)=>true;
 }
+
 
 
