@@ -16,6 +16,30 @@ import java.io.FileInputStream
 import java.io.FileOutputStream
 import kotlin.math.roundToInt
 
+internal fun nativeMediaMimeType(path:String,video:Boolean):String {
+    if(video)return "video/mp4"
+    return when(File(path).extension.lowercase()){
+        "jpg","jpeg" -> "image/jpeg"
+        "png" -> "image/png"
+        "heic" -> "image/heic"
+        "heif" -> "image/heif"
+        "webp" -> "image/webp"
+        "gif" -> "image/gif"
+        "bmp" -> "image/bmp"
+        else -> throw IllegalArgumentException("Unsupported original photo format")
+    }
+}
+
+// A write or publication failure must not leave an empty/pending gallery item.
+// Preserve the initial error if cleanup also fails.
+internal fun <T> writeAndPublishMedia(item:T,write:(T)->Unit,publish:(T)->Unit,rollback:(T)->Unit){
+    try {write(item);publish(item)}
+    catch(error:Exception){
+        try{rollback(item)}catch(cleanup:Exception){error.addSuppressed(cleanup)}
+        throw error
+    }
+}
+
 class MainActivity: FlutterActivity() {
     private val channelName = "space.phenotype.pose/native"
     private var channel: MethodChannel? = null
@@ -118,9 +142,11 @@ class MainActivity: FlutterActivity() {
 
     private fun save(path: String, video: Boolean) {
         val file = File(path)
+        require(file.isFile&&file.length()>0){"Source media is missing or empty"}
+        val mimeType=nativeMediaMimeType(path,video)
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, file.name)
-            put(MediaStore.MediaColumns.MIME_TYPE, if (video) "video/mp4" else if (file.extension.lowercase()=="png") "image/png" else "image/jpeg")
+            put(MediaStore.MediaColumns.MIME_TYPE,mimeType)
             if (Build.VERSION.SDK_INT >= 29) {
                 put(MediaStore.MediaColumns.RELATIVE_PATH, if (video) "Movies/Pose Roulette" else "Pictures/Pose Roulette")
                 put(MediaStore.MediaColumns.IS_PENDING, 1)
@@ -128,9 +154,14 @@ class MainActivity: FlutterActivity() {
         }
         val collection = if (video) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
         val uri = contentResolver.insert(collection, values) ?: error("Could not create MediaStore item")
-        contentResolver.openOutputStream(uri)?.use { out -> FileInputStream(file).use { it.copyTo(out) } } ?: error("Could not open MediaStore output")
-        if (Build.VERSION.SDK_INT >= 29) {
-            values.clear(); values.put(MediaStore.MediaColumns.IS_PENDING, 0); contentResolver.update(uri, values, null, null)
-        }
+        writeAndPublishMedia(uri,write={item ->
+            contentResolver.openOutputStream(item)?.use { out -> FileInputStream(file).use { it.copyTo(out) } }
+                ?: error("Could not open MediaStore output")
+        },publish={item ->
+            if(Build.VERSION.SDK_INT>=29){
+                values.clear();values.put(MediaStore.MediaColumns.IS_PENDING,0)
+                check(contentResolver.update(item,values,null,null)>0){"Could not publish MediaStore item"}
+            }
+        },rollback={item -> contentResolver.delete(item,null,null)})
     }
 }
