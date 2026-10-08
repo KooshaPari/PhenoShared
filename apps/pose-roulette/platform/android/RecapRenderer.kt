@@ -18,32 +18,61 @@ import kotlin.math.*
 
 class RecapRenderer(private val channel: MethodChannel) {
     private val generation = AtomicLong(0)
+    private val publicationLock=Any()
     private fun owns(token:Long)=generation.get()==token
-    fun cancel() { generation.incrementAndGet() }
+    fun cancel() { synchronized(publicationLock){generation.incrementAndGet()} }
+
+    private fun destinationFor(output:String,inputs:List<String>):File {
+        val destination=File(output).canonicalFile
+        require(inputs.none{File(it).canonicalFile==destination}){
+            "Recap output must not replace an original source image"
+        }
+        return destination
+    }
+
+    // Cancellation and publication share one lock: a cancelled older job can
+    // remove only its unique stage, never a successor's published destination.
+    private fun publishStage(stage:File,destination:File,token:Long):Boolean=synchronized(publicationLock){
+        if(!owns(token)){stage.delete();false}
+        else{
+            check(stage.isFile&&stage.length()>0){"Encoder stage is missing or empty"}
+            check(stage.renameTo(destination)){"Could not publish recap output"}
+            true
+        }
+    }
 
     fun render(args: Map<String, Any?>, reply: MethodChannel.Result) {
-        val token=generation.incrementAndGet()
+        val token=synchronized(publicationLock){generation.incrementAndGet()}
         Thread {
+            var ownedStage:File?=null
             try {
                 val wheel = required(args, "wheel")
                 val reference = required(args, "reference")
                 val photo = required(args, "photo")
                 val output = required(args, "output")
+                val destination=destinationFor(output,listOf(wheel,reference,photo))
+                val stage=File.createTempFile(".pose-recap-$token-",".mp4",destination.parentFile)
+                ownedStage=stage
                 val start = (args["start"] as? Number)?.toDouble() ?: 0.0
                 val travel = (args["travel"] as? Number)?.toDouble() ?: (Math.PI * 10)
                 val style = args["style"] as? String ?: "snap"
                 val segment = args["segment"] as? String ?: "full"
-                encode(wheel, reference, photo, output, start, travel, style, segment, token)
+                encode(wheel, reference, photo, stage.path, start, travel, style, segment, token)
                 main {
-                    if(owns(token))reply.success(output)
-                    else {
-                        File(output).delete()
-                        reply.error("RECAP_CANCELLED", "Video export superseded. The photo was not changed.", null)
+                    try{
+                        if(publishStage(stage,destination,token))reply.success(output)
+                        else reply.error("RECAP_CANCELLED", "Video export superseded. The photo was not changed.", null)
+                    }catch(error:Exception){
+                        reply.error("RECAP",error.message?:"Video publication failed",null)
+                    }finally{
+                        stage.delete()
                     }
                 }
             } catch (e: java.util.concurrent.CancellationException) {
+                ownedStage?.delete()
                 main { reply.error("RECAP_CANCELLED", "Video export cancelled. The photo was not changed.", null) }
             } catch (e: Exception) {
+                ownedStage?.delete()
                 main { reply.error("RECAP", e.message ?: "Video export failed", null) }
             }
         }.start()
