@@ -36,7 +36,7 @@ final class RecapRenderer {
           do {
             try self.publish(artifact,token:token)
             self.channel.invokeMethod("recapProgress",arguments:1.0)
-            reply(artifact.output.path)
+            reply(artifact.requestedOutput)
           } catch is CancellationError {
             try? FileManager.default.removeItem(at:artifact.staged)
             reply(FlutterError(code:"RECAP_CANCELLED", message:"Video export superseded. The original photo was not changed.", details:nil))
@@ -60,6 +60,9 @@ final class RecapRenderer {
   private struct Artifact {
     let staged:URL
     let output:URL
+    // Canonical URLs protect filesystem identity; Flutter validates the exact
+    // requested path string, which may legitimately contain a symlink prefix.
+    let requestedOutput:String
   }
 
   private func publish(_ artifact:Artifact, token:UInt64) throws {
@@ -379,6 +382,6 @@ final class RecapRenderer {
     guard writer.status == .completed else {
       throw writer.error ?? NSError(domain:"PoseRoulette",code:19,userInfo:[NSLocalizedDescriptionKey:"Video writer did not finish"])
     }
-    return Artifact(staged:url,output:destination)
+    return Artifact(staged:url,output:destination,requestedOutput:output)
   }
 }
