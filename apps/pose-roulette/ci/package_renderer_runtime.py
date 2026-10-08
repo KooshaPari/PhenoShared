@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Bundle paired QA APKs and instructions; compilation never implies runtime PASS."""
+import argparse
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+import shutil
+import subprocess
+import zipfile
+
+parser=argparse.ArgumentParser()
+parser.add_argument('--project',required=True);parser.add_argument('--destination',required=True)
+parser.add_argument('--product-revision',required=True);parser.add_argument('--qa-revision',required=True)
+args=parser.parse_args()
+project=Path(args.project);destination=Path(args.destination);destination.mkdir(parents=True,exist_ok=True)
+source=Path(__file__).resolve().parent
+artifacts={
+ 'target-debug.apk':project/'build/app/outputs/apk/debug/app-debug.apk',
+ 'android-test.apk':project/'build/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk',
+}
+checksums={};certificates={}
+apksigner=shutil.which('apksigner')
+if not apksigner:
+    for key in ['ANDROID_SDK_ROOT','ANDROID_HOME']:
+        sdk=os.environ.get(key)
+        candidates=sorted((Path(sdk)/'build-tools').glob('*/apksigner')) if sdk else []
+        if candidates:apksigner=str(candidates[-1]);break
+if not apksigner:raise RuntimeError('Android SDK apksigner required to verify the paired compiled APKs')
+for name,path in artifacts.items():
+    if not path.is_file() or path.stat().st_size==0:raise RuntimeError(f'Missing actual compiled APK: {path}')
+    checked=subprocess.run([apksigner,'verify','--verbose','--print-certs',str(path)],check=True,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    match=re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-fA-F]{64})',checked.stdout)
+    if not match:raise RuntimeError(f'No measured signer certificate digest for {name}')
+    certificates[name]=match.group(1).lower()
+    (destination/(name+'.apksigner.txt')).write_text(checked.stdout)
+    shutil.copy2(path,destination/name)
+    with path.open('rb') as file:checksums[name]=hashlib.file_digest(file,'sha256').hexdigest()
+if len(set(certificates.values()))!=1:raise RuntimeError('Target/test APK signing certificates differ')
+shutil.copy2(source/'run_renderer_runtime.py',destination/'run_renderer_runtime.py')
+manifest={'format':'pose-roulette-renderer-device-qa','version':1,'productSourceRevision':args.product_revision,
+ 'qaBuildRevision':args.qa_revision,'runtimeExecuted':False,'runtimeStatus':'UNEXECUTED',
+ 'package':'space.phenotype.pose.rendererqa','testPackage':'space.phenotype.pose.rendererqa.test',
+ 'scope':'Actual production RecapRenderer; generated fixtures only. Target app is isolated from product installation/data.',
+ 'expectedTests':2,'expectedSegmentSamples':{'spin':61,'reference':31,'final':62},
+ 'expectedVideo':{'width':720,'height':1280,'fps':24,'mime':'video/avc','audioTracks':0},
+ 'pairSameSigningCertificateVerified':True,'signerCertificateSha256':next(iter(certificates.values())),
+ 'apks':{name:{'bytes':(destination/name).stat().st_size,'sha256':digest} for name,digest in checksums.items()},
+ 'limitations':['Build artifact is not a runtime test result','Requires an existing adb Android target, no hosted device service provisioned']}
+(destination/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+(destination/'SHA256SUMS.txt').write_text(''.join(f'{digest}  {name}\n' for name,digest in checksums.items()))
+(destination/'README.txt').write_text('''Pose Roulette actual Android renderer QA
+
+This bundle has NOT executed runtime tests. The manifest says runtimeExecuted:false.
+Generated four-quadrant PNG inputs contain no user images. Tests call the actual
+production RecapRenderer, then measure actual H.264 files and decode sample frames.
+
+Prerequisites: Python 3, Android platform-tools (adb), existing Android 7+ device
+or eligible emulator with USB/debug access. No cloud account or payment required.
+The isolated package space.phenotype.pose.rendererqa leaves product app data intact.
+
+1. Connect the existing Android target. Run: adb devices
+2. Verify files: sha256sum -c SHA256SUMS.txt  (macOS: shasum -a 256 -c SHA256SUMS.txt)
+3. Run: python3 run_renderer_runtime.py --output renderer-runtime-results
+   If multiple devices exist, add: --serial DEVICE_SERIAL
+4. Inspect HOST-RECEIPT.json plus instrumentation.log and both Android JSON receipts.
+   A completed build or successful APK install is never treated as runtime PASS.
+
+Manual equivalent:
+adb install -r target-debug.apk
+adb install -r android-test.apk
+adb shell am instrument -w -r -e class space.phenotype.pose.RecapRendererSmokeTest space.phenotype.pose.rendererqa.test/androidx.test.runner.AndroidJUnitRunner
+adb exec-out run-as space.phenotype.pose.rendererqa tar -C files/renderer-runtime -cf - . > renderer-proof.tar
+
+Assertions: actual video-only 720x1280 AVC tracks; 61/31/62 samples; zero-origin,
+strictly increasing PTS within 2 microseconds of 24fps; decoded quadrant colors
+in correct corners; cancelled old job remains cancelled while new job succeeds.
+The helper has a 300-second instrumentation deadline and force-stops QA app afterward.
+Emulator/codec failures are reported as FAIL or BLOCKED; they are not mock passes.
+
+Cleanup (optional):
+adb uninstall space.phenotype.pose.rendererqa.test
+adb uninstall space.phenotype.pose.rendererqa
+''')
+archive=destination.parent/'PoseRoulette-renderer-device-QA.zip'
+with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED) as output:
+    for path in sorted(destination.iterdir()):
+        if path.is_file():output.write(path,path.name)
+print(archive)
