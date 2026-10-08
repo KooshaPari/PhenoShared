@@ -43,7 +43,8 @@ manifest={'format':'pose-roulette-renderer-device-qa','version':1,'productSource
  'qaBuildRevision':args.qa_revision,'runtimeExecuted':False,'runtimeStatus':'UNEXECUTED',
  'package':'space.phenotype.pose.rendererqa','testPackage':'space.phenotype.pose.rendererqa.test',
  'scope':'Actual production RecapRenderer; generated fixtures only. Target app is isolated from product installation/data.',
- 'expectedTests':2,'expectedSegmentSamples':{'spin':61,'reference':31,'final':62},
+ 'expectedTests':2,'expectedSourcePalettes':{'spin':['red','green','blue','yellow'],'reference':['red','blue','yellow','green'],'final':['red','green','yellow','blue']},
+ 'cancellationRequiresActiveEncoderStack':True,'expectedSegmentSamples':{'spin':61,'reference':31,'final':62},
  'expectedVideo':{'width':720,'height':1280,'fps':24,'mime':'video/avc','audioTracks':0},
  'pairSameSigningCertificateVerified':True,'signerCertificateSha256':next(iter(certificates.values())),
  'apks':{name:{'bytes':(destination/name).stat().st_size,'sha256':digest} for name,digest in checksums.items()},
@@ -76,7 +77,11 @@ adb exec-out run-as space.phenotype.pose.rendererqa tar -C files/renderer-runtim
 Assertions: actual video-only 720x1280 AVC tracks; 61/31/62 samples; zero-origin,
 strictly increasing PTS within 2 microseconds of 24fps; decoded quadrant colors
 in correct corners with distinct source palettes; cancellation after actual encoder
-frame submission settles the old job, removes its output and permits a new job.
+frame submission plus a recorded active encode/draw-or-submit worker stack
+settles the old job, removes its output and permits a concurrent replacement.
+If no active stack is observed, the test fails instead of certifying cancellation.
+The worker can advance between observation and cancel; blocked-driver behavior
+remains unverified. Only generated image fixtures are collected.
 The helper has a 450-second instrumentation deadline and force-stops QA app afterward.
 Emulator/codec failures are reported as FAIL or BLOCKED; they are not mock passes.
 
