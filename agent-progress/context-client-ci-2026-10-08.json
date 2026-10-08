@@ -1,0 +1,133 @@
+{
+  "candidate": "aee26773ea079f832b11a9709fd143747fe6737a",
+  "run": 37857479829,
+  "job": 113585036489,
+  "conclusion": "success",
+  "artifact": {
+    "id": 11584587875,
+    "sha256": "3bd0bac10fb2ffc821f1edc052b6bd05741faeac3655a247bb207f2c9f9e57ac"
+  },
+  "reports": [
+    {
+      "lane": "candidate authenticated React DOM client",
+      "database": "PGlite isolated SQL",
+      "status": "PASS",
+      "cases": [
+        "CLIENT-DOM-01 memory session connects owned empty Home",
+        "CLIENT-DOM-09 changed capture draft rejects late prior response without saving",
+        "CLIENT-DOM-02 capture review has no watch commit and discloses unknown source",
+        "CLIENT-DOM-10 save in flight protects pasted draft from being replaced then cleared",
+        "CLIENT-DOM-03 explicit save reaches actual SQL once",
+        "CLIENT-DOM-04 detail edit persists via core",
+        "CLIENT-DOM-05 stale conflict preserves draft and refuses silent overwrite",
+        "CLIENT-DOM-06 refresh clears token and all rendered private workspace",
+        "CLIENT-DOM-07 other owner remains empty and sign-out revokes SQL session",
+        "CLIENT-DOM-08 React runtime has no uncaught page errors"
+      ],
+      "limits": [
+        "CR004 independent binding review pending",
+        "Safari/iOS not run",
+        "auth provider not built",
+        "native PostgreSQL not exercised by this lane"
+      ],
+      "prior_failure": {
+        "run": "37852171932",
+        "job": "113567511549",
+        "result": "FAIL",
+        "passed_case_count": 4,
+        "stage": "stale conflict",
+        "failure_type": "TimeoutError",
+        "diagnostic_limit": "Original report grouped several operations; no exact failed action was recorded."
+      },
+      "http_receipts": [
+        {
+          "method": "GET",
+          "path": "/api/watches",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/retailers",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/captures/resolve",
+          "status": 202
+        },
+        {
+          "method": "POST",
+          "path": "/api/captures/resolve",
+          "status": 202
+        },
+        {
+          "method": "POST",
+          "path": "/api/watches",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/watches",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/watches/8b0a27ca-d10f-417b-9b39-a11bc779a806",
+          "status": 200
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/watches/8b0a27ca-d10f-417b-9b39-a11bc779a806",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/watches",
+          "status": 200
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/watches/8b0a27ca-d10f-417b-9b39-a11bc779a806",
+          "status": 409
+        },
+        {
+          "method": "GET",
+          "path": "/api/watches/8b0a27ca-d10f-417b-9b39-a11bc779a806",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/watches",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/retailers",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/session",
+          "status": 204
+        }
+      ]
+    },
+    {
+      "lane": "candidate bound-source price in authenticated client",
+      "database": "isolated PGlite",
+      "status": "PASS",
+      "cases": [
+        "CLIENT-SOURCE-DOM-01 renders bound accepted price, freshness, timestamp, retailer and context limits; unrelated private price excluded",
+        "CLIENT-SOURCE-DOM-02 reconnect reads persisted accepted source through authenticated API",
+        "CLIENT-SOURCE-DOM-03 manual item remains unknown despite other source history",
+        "CLIENT-SOURCE-DOM-04 other owner cannot see sourced or manual owned records"
+      ],
+      "limits": [
+        "synthetic source ingestion, not a live retailer",
+        "no native PostgreSQL or Apple device evidence",
+        "CR004 independent binding review pending",
+        "stock, region, shipping, tax and benefit context absent from protected Watch remains unknown"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "candidate": "338a8bc02ff4be050c09ff04858e5a2843a714d6",
+  "run": 37858155337,
+  "job": 113587242776,
+  "workflow": "failure",
+  "result": "BLOCKED",
+  "reports": [
+    {
+      "result": "BLOCKED",
+      "tier": "origin",
+      "suites": [
+        [
+          "compile",
+          "PASS"
+        ],
+        [
+          "handoff-self",
+          "PASS"
+        ],
+        [
+          "domain",
+          "PASS"
+        ],
+        [
+          "parity",
+          "PASS"
+        ],
+        [
+          "replay",
+          "PASS"
+        ],
+        [
+          "acceptance",
+          "PASS"
+        ],
+        [
+          "grader-self",
+          "PASS"
+        ],
+        [
+          "package",
+          "PASS"
+        ],
+        [
+          "http",
+          "PASS"
+        ],
+        [
+          "browser-dom",
+          "PASS"
+        ],
+        [
+          "specification",
+          "PASS"
+        ],
+        [
+          "type-interfaces",
+          "PASS"
+        ],
+        [
+          "browser-origin",
+          "PASS"
+        ],
+        [
+          "alpha",
+          "BLOCKED"
+        ],
+        [
+          "new-client-binding",
+          "BLOCKED"
+        ]
+      ],
+      "out": "/home/runner/work/shopping-home/shopping-home/agent-progress/ci-preview/result.json",
+      "release": "BLOCKED"
+    },
+    {
+      "schema_version": "SH-RUN-1",
+      "harness": "AG-1.0.0",
+      "kit": "SH-KIT-2026.10.05.2",
+      "run_id": "20261008T231325Z-dfaf76ca",
+      "started_at": "2026-10-08T23:13:25.733848+00:00",
+      "ended_at": "2026-10-08T23:14:15.815053+00:00",
+      "result": "BLOCKED",
+      "tier": "origin",
+      "selection": "origin",
+      "requirements_selected": [],
+      "input_digest": "632f8229c632cf43ff4286353ca27aee33295bcd9d61b119530329b543597179",
+      "locks": {
+        "behavior/oracle.lock.json": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5",
+        "agent/baseline.lock.json": "5dd9519c794511731fc84bd03447771b639f153e72a18c7f35a7f7eecd52188d"
+      },
+      "environment": {
+        "os": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+        "python": "3.12.15",
+        "node": "/usr/local/bin/node",
+        "tsc": "/home/runner/work/_temp/shopping-home-tools/node_modules/.bin/tsc",
+        "runtime_versions": {
+          "node": "v22.23.3",
+          "tsc": "Version 5.8.3"
+        }
+      },
+      "trace": {
+        "status": "PASS",
+        "requirements": 228,
+        "verification_plans": 61,
+        "source_requirements": 39,
+        "test_catalog_entries": 687,
+        "execution_packets": 13,
+        "errors": [],
+        "scope": "Trace integrity, not behavioral or production proof"
+      },
+      "plan_only_requirements_in_selection": 178,
+      "unbound_new_client_roots": [
+        "apps/web"
+      ],
+      "suite_results": [
+        {
+          "id": "compile",
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 1.33,
+          "scope": "new temporary build, not the shipped Drop"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.514,
+          "id": "handoff-self",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.15/x64/bin/python",
+            "tests_handoff/run.py"
+          ],
+          "working_directory": ".",
+          "case_count": 56,
+          "passed": 56,
+          "deferred": 0,
+          "receipt_sha256": "ba9459489c8b799c353b820bbb851b7458d2e2bc42d37a6609890c82f2b491a1"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.114,
+          "id": "domain",
+          "command": [
+            "node",
+            "tests/domain.test.cjs"
+          ],
+          "working_directory": "prototype",
+          "case_count": 72,
+          "passed": 72,
+          "deferred": 0,
+          "receipt_sha256": "691621c4621810f9f62b5da6a79c35939bc8478e508b28de539b623290db8541"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.114,
+          "id": "parity",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.15/x64/bin/python",
+            "tests/parity.py"
+          ],
+          "working_directory": "prototype",
+          "case_count": 28,
+          "passed": 28,
+          "deferred": 0,
+          "receipt_sha256": "1729fe146559fa428b0801afa21a6f018e52342efa74449a70ee02a17434bd83"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.214,
+          "id": "replay",
+          "command": [
+            "node",
+            "tests/replay.test.cjs"
+          ],
+          "working_directory": "prototype",
+          "case_count": 4,
+          "passed": 4,
+          "deferred": 0,
+          "receipt_sha256": "d356224121dfb503f9da0b484103f3bb1a54d2ef9afa86d65ebff3f3e6a77104"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.114,
+          "id": "acceptance",
+          "command": [
+            "node",
+            "grader/acceptance.cjs"
+          ],
+          "working_directory": ".",
+          "case_count": 35,
+          "passed": 31,
+          "deferred": 4,
+          "receipt_sha256": "f6d7cf4f4884f8a179768ccfa0e6376786feb371aab1a0a71290f82a67541a7c"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.064,
+          "id": "grader-self",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.15/x64/bin/python",
+            "grader/self_test.py"
+          ],
+          "working_directory": ".",
+          "case_count": 19,
+          "passed": 19,
+          "deferred": 0,
+          "receipt_sha256": "5c4ecbfc5c80eb7687daf58d4feee84b0af3df199d96b6ba702da1724700af8c"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.064,
+          "id": "package",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.15/x64/bin/python",
+            "grader/package_boundaries.py"
+          ],
+          "working_directory": ".",
+          "case_count": 12,
+          "passed": 12,
+          "deferred": 0,
+          "receipt_sha256": "5d56e3ffefd0f4a66c473a727b548864c373675476c57ccf823ac78f380f3ca3"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.216,
+          "id": "http",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.15/x64/bin/python",
+            "grader/http_defaults.py"
+          ],
+          "working_directory": ".",
+          "case_count": 8,
+          "passed": 8,
+          "deferred": 0,
+          "receipt_sha256": "503074e75e96af5600a6b808f2d7137f6551f24a3eb468cb9706061e8eb0c5e8"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 25.498,
+          "id": "browser-dom",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.15/x64/bin/python",
+            "tests/browser.py"
+          ],
+          "working_directory": "prototype",
+          "case_count": 23,
+          "passed": 23,
+          "deferred": 0,
+          "receipt_sha256": "d90da8237ece3c5b3c97eb811c027dcebcbb6f25f399875dc1f369263f92562b"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.965,
+          "id": "specification",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.15/x64/bin/python",
+            "-m",
+            "pytest",
+            "-q",
+            "--junitxml=/home/runner/work/shopping-home/shopping-home/agent-progress/ci-preview/specification.junit.xml"
+          ],
+          "working_directory": "specification",
+          "case_count": 310
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 1.028,
+          "id": "type-interfaces",
+          "command": [
+            "/home/runner/work/_temp/shopping-home-tools/node_modules/.bin/tsc",
+            "--noEmit",
+            "--strict",
+            "--target",
+            "ES2022",
+            "--lib",
+            "ES2022,DOM",
+            "contracts/adapter.interface.ts",
+            "contracts/v1/adapter.interface.ts"
+          ],
+          "working_directory": "specification"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 6.85,
+          "id": "browser-origin",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.15/x64/bin/python",
+            "tests/browser_origin.py"
+          ],
+          "working_directory": "prototype",
+          "case_count": 21,
+          "passed": 21,
+          "deferred": 0,
+          "receipt_sha256": "61bfba19d99c0da43ee30174a89507a653978c10d0bafcbf85c6a892c67a4b92"
+        },
+        {
+          "status": "BLOCKED",
+          "exit_code": 2,
+          "seconds": 12.827,
+          "id": "alpha",
+          "passed": 46,
+          "case_count": 54,
+          "mode": "real_services",
+          "receipt_sha256": "9b16c97bc1c0356945d9010ab1a58a4bdb34471e062e119be0953c48d0a76ff3",
+          "reason": "REAL_SERVICE_INTEGRATION_NOT_ESTABLISHED"
+        },
+        {
+          "id": "new-client-binding",
+          "status": "BLOCKED",
+          "reason": "New web/mobile/extension application tree is not exercised by the inherited preview runner. Supply a reviewed action-level binding to the protected client cases; a passing old preview suite cannot qualify the replacement."
+        }
+      ],
+      "behavioral_status": "PARTIAL_LOCAL_EVIDENCE_ONLY",
+      "merge_status": "INDEPENDENT_REVIEW_AND_APPLICABLE_EXTERNAL_GATES_REQUIRED",
+      "release_status": "BLOCKED",
+      "release_reason": "This command never grants consumer-beta, hosting, signing, payment, rights or independent approval. See inherited grader profiles.",
+      "trust_boundary": "Executed code is trusted by the local operator only. No cryptographic independent attestation is created."
+    }
+  ]
+}
