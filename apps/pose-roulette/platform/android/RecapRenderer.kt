@@ -5,6 +5,12 @@ import android.media.*
 import android.os.Handler
 import android.os.Looper
 import android.view.Surface
+import android.opengl.EGL14
+import android.opengl.EGLExt
+import android.opengl.GLES20
+import android.opengl.GLUtils
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.util.concurrent.atomic.AtomicLong
@@ -189,6 +195,7 @@ class RecapRenderer(private val channel: MethodChannel) {
         }
         var ownedWheel:Bitmap?=null;var ownedReference:Bitmap?=null;var ownedPhoto:Bitmap?=null
         var ownedCodec:MediaCodec?=null;var ownedSurface:Surface?=null;var ownedMuxer:MediaMuxer?=null
+        var ownedInput:EncoderBitmapInput?=null
         var completed=false;var muxerStopped=false;var started=false
         try {
             File(output).delete()
@@ -208,6 +215,7 @@ class RecapRenderer(private val channel: MethodChannel) {
             val codec=MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC).also{ownedCodec=it}
             codec.configure(format,null,null,MediaCodec.CONFIGURE_FLAG_ENCODE)
             val surface:Surface=codec.createInputSurface().also{ownedSurface=it}
+            val input=EncoderBitmapInput(surface,width,height).also{ownedInput=it}
             val muxer=MediaMuxer(output,MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4).also{ownedMuxer=it}
             val info=MediaCodec.BufferInfo();var track=-1;var eos=false
             var firstSampleUs:Long?=null;var previousSampleUs=-1L;var samples=0
@@ -249,19 +257,14 @@ class RecapRenderer(private val channel: MethodChannel) {
                     }
                 }
             }
-            val startNs=System.nanoTime()
             checkExport();codec.start()
             for(localFrame in 0 until frames){
                 val frame=range.first+localFrame
-                checkExport()
-                val canvas=surface.lockCanvas(null)
-                try{drawFrame(canvas,wheel,ref,photo,frame,fps,start,travel,style)}
-                finally{surface.unlockCanvasAndPost(canvas)}
+                checkExport();drain(false)
+                input.submit(localFrame*1_000_000_000L/fps,
+                    {canvas->drawFrame(canvas,wheel,ref,photo,frame,fps,start,travel,style)},::checkExport)
                 drain(false)
                 if(localFrame%12==0)main{if(owns(token))channel.invokeMethod("recapProgress",localFrame.toDouble()/frames)}
-                val wanted=startNs+((localFrame+1)*1_000_000_000L/fps)
-                val remain=wanted-System.nanoTime()
-                if(remain>0)Thread.sleep(remain/1_000_000L,(remain%1_000_000L).toInt())
             }
             checkExport()
             endDeadlineNs=System.nanoTime()+30_000_000_000L
@@ -272,6 +275,7 @@ class RecapRenderer(private val channel: MethodChannel) {
             muxer.stop();muxerStopped=true;completed=true
             main{if(owns(token))channel.invokeMethod("recapProgress",1.0)}
         }finally{
+            try{ownedInput?.close()}catch(_:Exception){}
             try{ownedCodec?.stop()}catch(_:Exception){}
             try{ownedCodec?.release()}catch(_:Exception){}
             try{ownedSurface?.release()}catch(_:Exception){}
@@ -283,3 +287,130 @@ class RecapRenderer(private val channel: MethodChannel) {
     }
 }
 
+
+/** Canvas renders into one CPU bitmap; GLES is the encoder-surface producer. */
+private class EncoderBitmapInput(private val target:Surface,private val width:Int,private val height:Int) {
+    private var display=EGL14.EGL_NO_DISPLAY
+    private var context=EGL14.EGL_NO_CONTEXT
+    private var window=EGL14.EGL_NO_SURFACE
+    private var texture=0;private var program=0;private var closed=false
+    private var position=-1;private var uv=-1;private var sampler=-1
+    private var bitmap:Bitmap?=null
+    private var canvas:Canvas?=null
+    private val vertices=floats(floatArrayOf(-1f,-1f,1f,-1f,-1f,1f,1f,1f))
+    // Bitmap row 0 uploads at texture v=0. Top screen vertices sample v=0;
+    // bottom vertices sample v=1, preserving Canvas's top-down orientation.
+    private val coordinates=floats(floatArrayOf(0f,1f,1f,1f,0f,0f,1f,0f))
+
+    init {
+        try {
+            bitmap=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888)
+            canvas=Canvas(bitmap!!)
+            display=encoderDisplay()
+            require(EGL14.eglBindAPI(EGL14.EGL_OPENGL_ES_API)){"Encoder GLES API binding failed"}
+            val configs=arrayOfNulls<android.opengl.EGLConfig>(1);val count=IntArray(1)
+            val attributes=intArrayOf(EGL14.EGL_RED_SIZE,8,EGL14.EGL_GREEN_SIZE,8,EGL14.EGL_BLUE_SIZE,8,
+                EGL14.EGL_ALPHA_SIZE,8,EGL14.EGL_RENDERABLE_TYPE,EGL14.EGL_OPENGL_ES2_BIT,
+                EGL14.EGL_SURFACE_TYPE,EGL14.EGL_WINDOW_BIT,0x3142,1,EGL14.EGL_NONE) // EGL_RECORDABLE_ANDROID
+            require(EGL14.eglChooseConfig(display,attributes,0,configs,0,1,count,0)&&count[0]>0){"No recordable EGL config"}
+            val config=configs[0]?:throw IllegalStateException("Missing encoder EGL config")
+            context=EGL14.eglCreateContext(display,config,EGL14.EGL_NO_CONTEXT,
+                intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION,2,EGL14.EGL_NONE),0)
+            require(context!=EGL14.EGL_NO_CONTEXT){"Could not create encoder EGL context"}
+            window=EGL14.eglCreateWindowSurface(display,config,target,intArrayOf(EGL14.EGL_NONE),0)
+            require(window!=EGL14.EGL_NO_SURFACE){"Could not create encoder EGL surface"}
+            current()
+            program=makeProgram()
+            position=GLES20.glGetAttribLocation(program,"position")
+            uv=GLES20.glGetAttribLocation(program,"uv")
+            sampler=GLES20.glGetUniformLocation(program,"image")
+            require(position>=0&&uv>=0&&sampler>=0){"Encoder shader inputs unavailable"}
+            val textures=IntArray(1);GLES20.glGenTextures(1,textures,0);texture=textures[0]
+            require(texture!=0){"Encoder texture allocation failed"}
+            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D,texture)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D,GLES20.GL_TEXTURE_MIN_FILTER,GLES20.GL_LINEAR)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D,GLES20.GL_TEXTURE_MAG_FILTER,GLES20.GL_LINEAR)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D,GLES20.GL_TEXTURE_WRAP_S,GLES20.GL_CLAMP_TO_EDGE)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D,GLES20.GL_TEXTURE_WRAP_T,GLES20.GL_CLAMP_TO_EDGE)
+            GLES20.glPixelStorei(GLES20.GL_UNPACK_ALIGNMENT,4)
+            GLUtils.texImage2D(GLES20.GL_TEXTURE_2D,0,bitmap!!,0)
+            glCheck()
+        } catch(e:Throwable) { close();throw e }
+    }
+
+    fun submit(timeNs:Long,draw:(Canvas)->Unit,check:()->Unit){
+        check();require(!closed){"Encoder input already closed"};current();draw(canvas!!);check()
+        GLES20.glViewport(0,0,width,height)
+        GLES20.glUseProgram(program)
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D,texture)
+        GLUtils.texSubImage2D(GLES20.GL_TEXTURE_2D,0,0,0,bitmap!!)
+        GLES20.glUniform1i(sampler,0)
+        vertices.position(0);coordinates.position(0)
+        GLES20.glEnableVertexAttribArray(position);GLES20.glEnableVertexAttribArray(uv)
+        GLES20.glVertexAttribPointer(position,2,GLES20.GL_FLOAT,false,0,vertices)
+        GLES20.glVertexAttribPointer(uv,2,GLES20.GL_FLOAT,false,0,coordinates)
+        GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP,0,4)
+        GLES20.glDisableVertexAttribArray(position);GLES20.glDisableVertexAttribArray(uv)
+        glCheck();check()
+        require(EGLExt.eglPresentationTimeANDROID(display,window,timeNs)){"Encoder presentation timestamp failed"}
+        require(EGL14.eglSwapBuffers(display,window)){"Encoder EGL buffer submission failed"}
+        check()
+    }
+
+    private fun current(){require(EGL14.eglMakeCurrent(display,window,window,context)){"Encoder EGL context unavailable"}}
+    private fun glCheck(){val error=GLES20.glGetError();check(error==GLES20.GL_NO_ERROR){"Encoder GL error $error"}}
+    private fun shader(type:Int,source:String):Int {
+        val id=GLES20.glCreateShader(type);require(id!=0){"Encoder shader allocation failed"}
+        GLES20.glShaderSource(id,source);GLES20.glCompileShader(id)
+        val status=IntArray(1);GLES20.glGetShaderiv(id,GLES20.GL_COMPILE_STATUS,status,0)
+        if(status[0]==0){val detail=GLES20.glGetShaderInfoLog(id);GLES20.glDeleteShader(id);throw IllegalStateException("Encoder shader failed: $detail")}
+        return id
+    }
+    private fun makeProgram():Int {
+        var vertex=0;var fragment=0;var result=0
+        try {
+            vertex=shader(GLES20.GL_VERTEX_SHADER,"attribute vec2 position; attribute vec2 uv; varying vec2 tex; void main(){gl_Position=vec4(position,0.0,1.0);tex=uv;}")
+            fragment=shader(GLES20.GL_FRAGMENT_SHADER,"precision mediump float; varying vec2 tex; uniform sampler2D image; void main(){gl_FragColor=texture2D(image,tex);}")
+            result=GLES20.glCreateProgram();require(result!=0){"Encoder program allocation failed"}
+            GLES20.glAttachShader(result,vertex);GLES20.glAttachShader(result,fragment);GLES20.glLinkProgram(result)
+            val status=IntArray(1);GLES20.glGetProgramiv(result,GLES20.GL_LINK_STATUS,status,0)
+            require(status[0]!=0){"Encoder shader link failed: ${GLES20.glGetProgramInfoLog(result)}"}
+            return result
+        }catch(e:Throwable){if(result!=0)GLES20.glDeleteProgram(result);throw e}
+        finally{if(vertex!=0)GLES20.glDeleteShader(vertex);if(fragment!=0)GLES20.glDeleteShader(fragment)}
+    }
+
+    fun close(){
+        if(closed)return;closed=true
+        if(display!=EGL14.EGL_NO_DISPLAY){
+            if(context!=EGL14.EGL_NO_CONTEXT&&window!=EGL14.EGL_NO_SURFACE&&EGL14.eglMakeCurrent(display,window,window,context)){
+                if(texture!=0)GLES20.glDeleteTextures(1,intArrayOf(texture),0)
+                if(program!=0)GLES20.glDeleteProgram(program)
+            }
+            EGL14.eglMakeCurrent(display,EGL14.EGL_NO_SURFACE,EGL14.EGL_NO_SURFACE,EGL14.EGL_NO_CONTEXT)
+            if(window!=EGL14.EGL_NO_SURFACE)EGL14.eglDestroySurface(display,window)
+            if(context!=EGL14.EGL_NO_CONTEXT)EGL14.eglDestroyContext(display,context)
+            EGL14.eglReleaseThread()
+        }
+        bitmap?.recycle();bitmap=null;canvas=null
+    }
+
+    companion object {
+        private var sharedDisplay=EGL14.EGL_NO_DISPLAY
+        // One process-lived display; terminating it per job could invalidate a
+        // concurrent encoder or Flutter's EGL contexts. Job resources are closed.
+        @Synchronized private fun encoderDisplay():android.opengl.EGLDisplay {
+            if(sharedDisplay==EGL14.EGL_NO_DISPLAY){
+                val display=EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
+                require(display!=EGL14.EGL_NO_DISPLAY){"Encoder EGL display unavailable"}
+                val versions=IntArray(2)
+                require(EGL14.eglInitialize(display,versions,0,versions,1)){"Encoder EGL initialization failed"}
+                sharedDisplay=display
+            }
+            return sharedDisplay
+        }
+        private fun floats(values:FloatArray):java.nio.FloatBuffer =
+            ByteBuffer.allocateDirect(values.size*4).order(ByteOrder.nativeOrder()).asFloatBuffer().apply{put(values);position(0)}
+    }
+}
