@@ -8,14 +8,22 @@ import 'native.dart';
 import 'template_pack.dart';
 
 class ReviewPage extends StatefulWidget{
-  const ReviewPage({super.key,required this.shot,required this.root});
+  const ReviewPage({super.key,required this.shot,required this.root,this.wheelExists});
   final Shot shot;final String root;
+  final Future<bool> Function(String path)? wheelExists;
   @override State<ReviewPage> createState()=>_ReviewPageState();
 }
 class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
   bool busy=false,encoding=false;double progress=0;String? video;String details='Original kept in this app.';
   String recapStyle='snap';
-  TemplatePack? template;bool packCancelled=false;
+  TemplatePack? template;bool packCancelled=false;int exportGeneration=0;
+  bool ownsExport(int token)=>mounted&&exportGeneration==token&&!packCancelled;
+  void cancelExport(){
+    packCancelled=true;exportGeneration++;
+    unawaited(Native.cancelRecap());
+    if(mounted)setState(()=>encoding=false);
+  }
+  Future<void> removePartial(File file)async{try{if(await file.exists())await file.delete();}catch(_){} }
   StreamSubscription<MethodCall>? subscription;
   @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);
     subscription=Native.events.stream.listen((event){
@@ -26,9 +34,10 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
     if(mounted)setState(()=>details='Original · ${(size/1048576).toStringAsFixed(1)} MB · kept in this app');
   }
   void notice(Object text){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$text')));}
-  @override void dispose(){subscription?.cancel();WidgetsBinding.instance.removeObserver(this);if(encoding){packCancelled=true;Native.cancelRecap();}super.dispose();}
+  @override void dispose(){subscription?.cancel();WidgetsBinding.instance.removeObserver(this);
+    exportGeneration++;packCancelled=true;if(encoding)unawaited(Native.cancelRecap());super.dispose();}
   @override void didChangeAppLifecycleState(AppLifecycleState state){
-    if(state==AppLifecycleState.paused&&encoding){packCancelled=true;Native.cancelRecap();notice('Video export cancelled when the app went into the background. The original is safe.');}
+    if(state==AppLifecycleState.paused&&encoding){cancelExport();notice('Video export cancelled when the app went into the background. The original is safe.');}
   }
   Future<void> save(String path,{bool isVideo=false})async{
     setState(()=>busy=true);
@@ -40,25 +49,37 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
   }
   Future<void> createRecap()async{
     final draw=widget.shot.draw;if(draw==null||encoding)return;
-    setState((){encoding=true;progress=0;});
+    final token=++exportGeneration;
+    final output=File('${widget.root}/recap-${uniqueId()}.mp4');
+    setState((){encoding=true;progress=0;packCancelled=false;});
     try{
-      if(!await File(draw.wheelPath).exists())throw StateError('The original wheel snapshot is unavailable; a different spin will not be substituted.');
+      final exists=await (widget.wheelExists?.call(draw.wheelPath)??File(draw.wheelPath).exists());
+      if(!ownsExport(token))return;
+      if(!exists)throw StateError('The original wheel snapshot is unavailable; a different spin will not be substituted.');
       final path=await Native.recap({'wheel':draw.wheelPath,'reference':widget.shot.referencePath,
         'photo':widget.shot.path,'start':draw.start,'travel':draw.travel,'target':draw.target,
-        'style':recapStyle,'output':'${widget.root}/recap-${uniqueId()}.mp4'});
-      if(mounted)setState(()=>video=path);
-    }catch(e){notice(e);}finally{if(mounted)setState(()=>encoding=false);}
+        'style':recapStyle,'output':output.path});
+      if(!ownsExport(token)){await removePartial(output);return;}
+      if(path!=output.path)throw StateError('The encoder returned an unexpected output path.');
+      setState(()=>video=path);
+    }catch(e){await removePartial(output);if(ownsExport(token))notice(e);}
+    finally{if(ownsExport(token))setState(()=>encoding=false);}
   }
   Future<void> makeTemplatePack()async{
     if(encoding)return;
+    final token=++exportGeneration;
+    final directory=Directory('${widget.root}/template-${uniqueId()}');
     setState((){encoding=true;progress=0;packCancelled=false;});
     try{
-      final result=await createTemplatePack(widget.shot,
-        Directory('${widget.root}/template-${uniqueId()}'),render:Native.recap,
-        style:recapStyle,cancelled:()=>packCancelled||!mounted);
-      if(mounted)setState(()=>template=result);
+      final result=await createTemplatePack(widget.shot,directory,render:Native.recap,
+        style:recapStyle,cancelled:()=>!ownsExport(token));
+      if(!ownsExport(token)){
+        try{await directory.delete(recursive:true);}catch(_){}
+        await removePartial(File('${directory.path}.zip'));return;
+      }
+      setState(()=>template=result);
       if(result.warnings.isNotEmpty)notice('Source photos are ready. ${result.warnings.join(' ')}');
-    }catch(e){notice(e);}finally{if(mounted)setState(()=>encoding=false);}
+    }catch(e){if(ownsExport(token))notice(e);}finally{if(ownsExport(token))setState(()=>encoding=false);}
   }
   Future<void> shareTemplateAssets()async{
     final current=template;if(current==null||encoding)return;
@@ -102,7 +123,7 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
             const SizedBox(height:10),
             if(widget.shot.draw==null)const Text('This reference was not selected by a recorded spin. No replacement spin will be invented.'),
             if(encoding)...[LinearProgressIndicator(value:progress),Text('${(progress*100).round()}%'),
-              TextButton(onPressed:(){packCancelled=true;Native.cancelRecap();},child:const Text('Cancel video export'))]
+              TextButton(onPressed:cancelExport,child:const Text('Cancel video export'))]
             else FilledButton.tonal(onPressed:widget.shot.draw==null?null:createRecap,child:Text(video==null?'Make recap video':'Make another recap')),
             if(video!=null)...[const SizedBox(height:8),const Text('MP4 ready. Save or share it as a second file.'),
               Wrap(spacing:8,children:[OutlinedButton(onPressed:busy?null:()=>save(video!,isVideo:true),child:const Text('Save video')),
@@ -113,7 +134,7 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
             const SizedBox(height:10),
             if(encoding)...[LinearProgressIndicator(value:progress),
               Text('Exporting · ${(progress*100).round()}% of current clip'),
-              TextButton(onPressed:(){packCancelled=true;Native.cancelRecap();},child:const Text('Cancel export'))],
+              TextButton(onPressed:cancelExport,child:const Text('Cancel export'))],
             FilledButton.tonal(onPressed:encoding?null:makeTemplatePack,child:const Text('Build template pack')),
             if(template!=null)...[
               Text(encoding?'Previous pack: sharing paused during export.':template!.warnings.isEmpty?'Template pack ready.':'Source pack ready; some clips are unavailable.'),
@@ -127,4 +148,5 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
         ])))
     ]))));
 }
+
 
