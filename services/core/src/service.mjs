@@ -28,7 +28,7 @@ export function createCoreServer(database, ports={}) {
           if (!owner) return fail(401,'unauthenticated','This session is unavailable.');
           await db.query("SELECT set_config('app.user_id',$1,true)",[owner]);
           return executeCommand(postgresRepository(db), {method:req.method,target:req.url,
-            idempotencyKey:req.headers['idempotency-key'],readBody:()=>bodyOf(req)}, owner, hash, ports);
+            idempotencyKey:req.headers['idempotency-key'],ifMatch:req.headers['if-match'],readBody:()=>bodyOf(req)}, owner, hash, ports);
         });
       }
     } catch (e) {

@@ -10,14 +10,14 @@ from schemathesis.core.failures import FailureGroup
 from hypothesis import given, settings, seed, HealthCheck
 ROOT=Path(__file__).resolve().parents[3]
 server=subprocess.Popen(['node','services/core/tests/schema-server.mjs'],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
-report={'schema':'specification/contracts/v1/openapi.json','scope':'watch operations, encrypted manual capture and Wallet reads; not whole-API qualification','seed':20261008,'operations':[]}
+report={'schema':'specification/contracts/v1/openapi.json','scope':'watch operations, manual capture, Wallet reads and deletion operations; not whole-API qualification','seed':20261008,'operations':[]}
 try:
     if not select.select([server.stdout],[],[],30)[0]:raise RuntimeError('fixture startup deadline')
     env=json.loads(server.stdout.readline())
     assert env['origin'].startswith('http://127.0.0.1:')
     schema=schemathesis.openapi.from_path(ROOT/report['schema'])
     checks=[schemathesis.checks.not_a_server_error,schemathesis.checks.status_code_conformance,schemathesis.checks.content_type_conformance,schemathesis.checks.response_schema_conformance]
-    for path,method in [('/watches','GET'),('/watches','POST'),('/watches/{id}','GET'),('/watches/{id}','PATCH'),('/captures/resolve','POST'),('/wallet','GET')]:
+    for path,method in [('/watches','GET'),('/watches','POST'),('/watches/{id}','GET'),('/watches/{id}','PATCH'),('/captures/resolve','POST'),('/wallet','GET'),('/watches/{id}','DELETE'),('/wallet/{id}','DELETE'),('/operations/{id}','GET')]:
         operation=schema[path][method]
         for mode in [GenerationMode.POSITIVE,GenerationMode.NEGATIVE]:
             counts={};failures=[]

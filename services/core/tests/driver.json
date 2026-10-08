@@ -9,6 +9,7 @@
   "source_files": [
     "db/migrations/002_core_access.sql",
     "db/migrations/003_wallet_capture_access.sql",
+    "db/migrations/004_deletion_requests.sql",
     "services/core/package-lock.json",
     "services/core/package.json",
     "services/core/src/adapters/encryption.mjs",
@@ -25,6 +26,7 @@
     "services/core/tests/behavior.test.mjs",
     "services/core/tests/capture-wallet.test.mjs",
     "services/core/tests/core.test.mjs",
+    "services/core/tests/deletion.test.mjs",
     "services/core/tests/driver.mjs",
     "services/core/tests/schema-server.mjs",
     "services/core/tests/support.mjs",

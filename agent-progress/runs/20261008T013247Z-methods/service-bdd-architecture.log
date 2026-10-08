@@ -1,0 +1,46 @@
+✔ architecture fitness: inward dependencies, no core SQL, no production test imports and no cycles (82.796256ms)
+▶ BDD: ownership, retry and stale editing journeys
+  ✔ Given malformed pagination, when empty cursor or limit is submitted, then validation rejects it without a database error (89.702183ms)
+  ✔ Given Alice saved an item, when Bob opens its identifier, then neither data nor a write is available (77.459321ms)
+  ✔ Given a committed note, when a client retries after losing its reply, then the same response and one audit event remain (46.194833ms)
+  ✔ Given another edit already committed, when an old view submits, then it receives a conflict and preserves the committed note (41.82901ms)
+✔ BDD: ownership, retry and stale editing journeys (6539.512833ms)
+▶ capture encryption and private Wallet metadata through actual HTTP
+  ✔ Wallet DTOs validate and never contain plaintext, ciphertext, envelope or another account data (156.854866ms)
+  ✔ runtime cannot read vault, mutate metadata without a tenant or list another tenant (146.736148ms)
+  ✔ Wallet metadata writes validate the merged record, replay atomically, preserve schedule on value edits and reject stale versions (247.094337ms)
+  ✔ Wallet creation persists declared value with unverified balance; code creation stays disabled (57.795692ms)
+  ✔ manual capture encrypts original provenance and atomically replays without fetching or inventing a variant/price (75.848627ms)
+  ✔ encrypted capture can create only an owned manual watch; forged ownership and unsafe URLs are rejected (84.26261ms)
+  ✔ missing key keeps capture disabled rather than storing plaintext (17.985535ms)
+✔ capture encryption and private Wallet metadata through actual HTTP (9401.992903ms)
+✔ AES-GCM rejects altered data, wrong keys and resource substitution; nonce varies (2.330513ms)
+▶ P05 adversarial HTTP and database boundaries
+  ✔ service refuses a privileged database connection (7.857773ms)
+  ✔ runtime role cannot read sessions or operator tables; absent tenant sees no watches (14.978802ms)
+  ✔ RLS rejects forged ownership, raw cross-owner UPDATE and TRUNCATE (15.433897ms)
+  ✔ revoked and expired tokens fail; cookies alone do not authenticate (57.731064ms)
+  ✔ same-key simultaneous requests have one audited write; reordered JSON replays (121.229549ms)
+  ✔ key namespaces cannot replay another owner; stale writes cannot overwrite (47.698863ms)
+  ✔ Unicode long-note boundary is held without truncation or mutation (56.01983ms)
+  ✔ partial transactional write and receipt roll back on SQL error (13.127895ms)
+  ✔ watch creation uses owned captures and never trusts a supplied variant (49.001036ms)
+  ✔ bounded pagination is owner-scoped and refuses malformed cursors (29.434914ms)
+  ✔ oversized and malformed requests fail with no private diagnostics or test routes (25.906597ms)
+✔ P05 adversarial HTTP and database boundaries (7963.176067ms)
+▶ versioned deletion intent, containment and truthful blocked purge
+  ✔ foreign owner, missing version and stale version cannot create a tombstone or job (110.2752ms)
+  ✔ watch delete immediately hides/stops the watch and cancels pending sends without inventing recall of accepted or unknown delivery (128.652001ms)
+  ✔ Wallet delete hides/mutes metadata while retaining encrypted code until the purge worker is qualified (46.177146ms)
+  ✔ the same user key on a different watch has an independent operation namespace (34.85933ms)
+  ✔ function cannot spoof another owner; no direct job/tombstone/deletion grants exist (39.302366ms)
+  ✔ later SQL error rolls back containment, operation, job and tombstone together (14.57291ms)
+✔ versioned deletion intent, containment and truthful blocked purge (10399.970205ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11323.749417

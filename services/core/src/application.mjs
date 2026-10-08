@@ -31,6 +31,31 @@ export async function executeCommand(repository, request, owner, hash, ports={})
     await repository.revoke(hash,owner);
     return {status:204,body:null};
   }
+  const deletion=path.match(/^\/(watches|wallet)\/([^/]+)$/);
+  if(deletion && request.method==='DELETE') {
+    if(!uuid.test(deletion[2]))return fail(404,'not_found','Item unavailable.');
+    if(typeof request.ifMatch!=='string'||!/^"[1-9][0-9]{0,18}"$/.test(request.ifMatch))return fail(400,'invalid_request','A valid If-Match version is required.');
+    const version=request.ifMatch.slice(1,-1);
+    if(BigInt(version)>9223372036854775807n)return fail(400,'invalid_request','Invalid version.');
+    const body={expected_version:version};
+    return receipt(repository,owner,'DELETE '+path,request.idempotencyKey,body,async()=>{
+      const kind=deletion[1]==='watches'?'watch':'wallet';
+      const row=await repository.requestDeletion({owner,kind,id:deletion[2],version,operation:randomUUID(),key:tokenHash(path+':'+request.idempotencyKey),
+        hash:tokenHash(canonical(body)),subject:tokenHash('deletion-subject:'+owner),privacy:randomUUID(),tombstone:randomUUID(),job:randomUUID()});
+      if(row.result_code==='not_found')return fail(404,'not_found','Item unavailable.');
+      if(row.result_code==='conflict')return fail(409,'conflict','This item changed. Reload before deleting.');
+      return {status:202,body:validResponse('Operation',{id:row.operation_id,status:'blocked',
+        reason:'Deletion requested. The item is hidden; permanent removal is pending.',created_at:new Date(row.operation_created_at).toISOString()})};
+    });
+  }
+  const operationMatch=path.match(/^\/operations\/([^/]+)$/);
+  if(operationMatch && request.method==='GET') {
+    if(!uuid.test(operationMatch[1]))return fail(404,'not_found','Operation unavailable.');
+    const row=await repository.operation(operationMatch[1]);
+    if(!row)return fail(404,'not_found','Operation unavailable.');
+    return {status:200,body:validResponse('Operation',{id:row.id,status:row.state,
+      reason:'Deletion requested. The item is hidden; permanent removal is pending.',created_at:new Date(row.created_at).toISOString()})};
+  }
   if (request.method==='GET' && path==='/wallet') {
     for (const k of url.searchParams.keys()) if (!['cursor','limit'].includes(k)) return fail(400,'invalid_request','Unsupported query parameter.');
     const text=url.searchParams.get('limit')??'50',cursor=url.searchParams.get('cursor');
@@ -56,11 +81,10 @@ export async function executeCommand(repository, request, owner, hash, ports={})
     });
   }
   const walletMatch=path.match(/^\/wallet\/([^/]+)$/);
-  if(walletMatch && ['DELETE','PATCH'].includes(request.method)) {
+  if(walletMatch && ['PATCH'].includes(request.method)) {
     if(!uuid.test(walletMatch[1]))return fail(404,'not_found','Wallet item unavailable.');
     const row=await repository.wallet(walletMatch[1]);
     if(!row)return fail(404,'not_found','Wallet item unavailable.');
-    if(request.method==='DELETE')return fail(503,'release_disabled','Wallet deletion lifecycle is not enabled.');
     const body=await request.readBody();
     if(!validators.WalletPatch(body))return fail(400,'invalid_request','Invalid Wallet update.');
     if(Object.hasOwn(body,'code'))return fail(503,'release_disabled','Wallet secret changes require a qualified vault service.');

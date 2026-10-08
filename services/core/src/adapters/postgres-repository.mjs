@@ -4,8 +4,13 @@ const watchSelect = `SELECT w.*,c.manual_title,c.selected_variant FROM basket_v1
  JOIN basket_v1.capture c ON c.id=w.capture_id AND c.owner_id=w.owner_id`;
 export function postgresRepository(db) {
   return {
-    async listWallet(cursor,limit) { return (await db.query("SELECT * FROM basket_v1.wallet_item WHERE ($1::uuid IS NULL OR id>$1::uuid) ORDER BY id LIMIT $2",[cursor,limit])).rows; },
-    async wallet(id) { return (await db.query('SELECT * FROM basket_v1.wallet_item WHERE id=$1',[id])).rows[0]; },
+    async operation(id) { return (await db.query('SELECT * FROM basket_v1.operation WHERE id=$1',[id])).rows[0]; },
+    async requestDeletion({owner,kind,id,version,operation,key,hash,subject,privacy,tombstone,job}) {
+      return (await db.query('SELECT * FROM basket_v1.request_resource_deletion($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)',
+        [owner,kind,id,version,operation,key,hash,subject,privacy,tombstone,job])).rows[0];
+    },
+    async listWallet(cursor,limit) { return (await db.query("SELECT * FROM basket_v1.wallet_item WHERE deletion_requested_at IS NULL AND ($1::uuid IS NULL OR id>$1::uuid) ORDER BY id LIMIT $2",[cursor,limit])).rows; },
+    async wallet(id) { return (await db.query('SELECT * FROM basket_v1.wallet_item WHERE id=$1 AND deletion_requested_at IS NULL',[id])).rows[0]; },
     async retailerExists(id) { return (await db.query('SELECT id FROM basket_v1.retailer WHERE id=$1',[id])).rows.length>0; },
     async createWallet({id,owner,body}) {
       return (await db.query(`INSERT INTO basket_v1.wallet_item
@@ -20,7 +25,7 @@ export function postgresRepository(db) {
       return (await db.query(`UPDATE basket_v1.wallet_item SET retailer_id=$1,kind=$2,primary_value=$3,amount_minor=$4,currency=$5,
         percent_bps=$6,expiry_precision=$7,expiry_instant=$8,expiry_date=$9,expiry_timezone=$10,timezone_assumed=$11,
         terms=$12,status=$13,value_origin=$14,reminder_days=$15,muted=$16,version=version+1,
-        reminder_schedule_revision=reminder_schedule_revision+$17 WHERE id=$18 AND version=$19 RETURNING *`,
+        reminder_schedule_revision=reminder_schedule_revision+$17 WHERE id=$18 AND version=$19 AND deletion_requested_at IS NULL RETURNING *`,
         [body.retailer_id,body.kind,body.primary_value,body.amount?.amount_minor??null,body.amount?.currency??null,body.percent_bps,
          body.expiry.precision,body.expiry.instant,body.expiry.date,body.expiry.timezone,body.expiry.timezone_assumed,body.terms,
          body.status,body.value_origin,body.reminder_days,body.muted,scheduleChanged?1:0,id,expectedVersion])).rows[0];

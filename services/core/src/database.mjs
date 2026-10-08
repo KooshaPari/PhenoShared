@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 
 export async function bootstrap(db) {
   const original = await readFile(new URL('../../../specification/db/v1/001_foundation.reference.sql', import.meta.url), 'utf8');
-  const addon = (await Promise.all(['002_core_access.sql','003_wallet_capture_access.sql'].map(name=>readFile(new URL('../../../db/migrations/'+name,import.meta.url),'utf8')))).join('\n');
+  const addon = (await Promise.all(['002_core_access.sql','003_wallet_capture_access.sql','004_deletion_requests.sql'].map(name=>readFile(new URL('../../../db/migrations/'+name,import.meta.url),'utf8')))).join('\n');
   if ((await db.query("SELECT to_regnamespace('basket_v1') AS existing")).rows[0].existing)
     throw new Error('Bootstrap requires a fresh database; existing schema was preserved.');
   // Original protected reference is consumed unchanged, with its outer transaction
@@ -17,7 +17,7 @@ export async function bootstrap(db) {
     await db.query(`CREATE TABLE basket_v1.core_migration_receipt
       (version text PRIMARY KEY, reference_sha256 text NOT NULL, access_sha256 text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())`);
     await db.query('INSERT INTO basket_v1.core_migration_receipt(version,reference_sha256,access_sha256) VALUES ($1,$2,$3)',
-      ['core-access-0.2', createHash('sha256').update(original).digest('hex'), createHash('sha256').update(addon).digest('hex')]);
+      ['core-access-0.3', createHash('sha256').update(original).digest('hex'), createHash('sha256').update(addon).digest('hex')]);
     await db.query('COMMIT');
   } catch (e) { await db.query('ROLLBACK'); throw e; }
 }
