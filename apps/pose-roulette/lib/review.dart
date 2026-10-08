@@ -61,9 +61,25 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
     }catch(e){notice(e);}finally{if(mounted)setState(()=>encoding=false);}
   }
   Future<void> shareTemplateAssets()async{
-    final current=template;if(current==null)return;
+    final current=template;if(current==null||encoding)return;
     try{await SharePlus.instance.share(ShareParams(files:current.assets.map((f)=>XFile(f.path)).toList(),title:'Pose Roulette ordered template assets'));}
     catch(e){notice(e);}
+  }
+  Widget templateAssetControls(File file){
+    final name=file.uri.pathSegments.last;
+    final extension=name.split('.').last.toLowerCase();
+    final isVideo=extension=='mp4';
+    final isPhoto=(name.startsWith('reference-original.')||name.startsWith('photo-original.'))&&
+      const {'jpg','jpeg','png','heic','heif','webp'}.contains(extension);
+    return Padding(padding:const EdgeInsets.only(top:8),child:Column(
+      crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        Text(name,style:Theme.of(context).textTheme.bodySmall),
+        Wrap(spacing:8,children:[
+          OutlinedButton(onPressed:encoding?null:()=>share(file.path),child:const Text('Share this file')),
+          if(isPhoto||isVideo)OutlinedButton(onPressed:busy||encoding?null:()=>save(file.path,isVideo:isVideo),
+            child:Text(isVideo?'Save video':'Save photo')),
+        ])
+      ]));
   }
   @override Widget build(BuildContext context)=>PopScope(canPop:!encoding,child:Scaffold(
     appBar:AppBar(title:const Text('Your photo')),
@@ -100,11 +116,12 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
               TextButton(onPressed:(){packCancelled=true;Native.cancelRecap();},child:const Text('Cancel export'))],
             FilledButton.tonal(onPressed:encoding?null:makeTemplatePack,child:const Text('Build template pack')),
             if(template!=null)...[
-              Text(template!.warnings.isEmpty?'Template pack ready.':'Source pack ready; some clips are unavailable.'),
+              Text(encoding?'Previous pack: sharing paused during export.':template!.warnings.isEmpty?'Template pack ready.':'Source pack ready; some clips are unavailable.'),
               Wrap(spacing:8,children:[
-                OutlinedButton(onPressed:()=>share(template!.archive.path),child:const Text('Share / save ZIP')),
-                OutlinedButton(onPressed:shareTemplateAssets,child:const Text('Share individual assets')),
-              ])
+                OutlinedButton(onPressed:encoding?null:()=>share(template!.archive.path),child:const Text('Share / save ZIP')),
+                OutlinedButton(onPressed:encoding?null:shareTemplateAssets,child:const Text('Share all assets')),
+              ]),
+              ...template!.assets.map(templateAssetControls),
             ],
           ])
         ])))
