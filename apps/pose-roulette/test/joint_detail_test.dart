@@ -33,4 +33,22 @@ void main(){
     expect(observedAngle(p,'a','b','c',aspect:2),closeTo(26.565051,1e-5));
     expect(observedAngle(p,'b','b','c'),isNull);
   });
+  test('shared observations retain distinct reference and live image aspects',(){
+    const p={'leftShoulder':PosePoint(.2,.1,0,1),
+      'leftElbow':PosePoint(.1,.1,0,1),'leftWrist':PosePoint(.2,.2,0,1)};
+    // Both roles may reuse one immutable landmark map, but their aspect is
+    // owned by their image rather than inferred from object identity.
+    expect(jointDetail(p,p,referenceAspect:2,liveAspect:1),
+      contains('L elbow 27°/45° · knee —/—'));
+    expect(jointDetail(p,p,referenceAspect:1,liveAspect:2),
+      contains('L elbow 45°/27° · knee —/—'));
+  });
+  test('finite extreme aspects cannot create non-finite displayed angles',(){
+    const p={'a':PosePoint(.2,.1,0,1),'b':PosePoint(.1,.1,0,1),'c':PosePoint(.2,.2,0,1)};
+    expect(observedAngle(p,'a','b','c',aspect:1e308),closeTo(0,1e-8));
+    expect(observedAngle(p,'a','b','c',aspect:double.infinity),isNull);
+    const opposite={'a':PosePoint(-.05,.5,0,1),'b':PosePoint(1.05,.5,0,1),'c':PosePoint(.5,.6,0,1)};
+    expect(observedAngle(opposite,'a','b','c',aspect:1.7e308),isNull);
+  });
 }
+
