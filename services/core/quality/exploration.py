@@ -135,6 +135,9 @@ def controls(browser, origin, directory, report):
         finally:
             other_context.close()
     def delete():
+        # Reload restores the product's default Active saves view; the item is
+        # paused by CONTROL-04. Select the existing All items view first.
+        page.get_by_role('button', name='All items', exact=True).click()
         page.get_by_role('button', name=TITLE, exact=True).click()
         page.get_by_role('button', name='Delete local item', exact=True).click()
         page.get_by_role('button', name='Delete local record', exact=True).click()

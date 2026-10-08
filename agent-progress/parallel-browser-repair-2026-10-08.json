@@ -1,0 +1,40 @@
+{
+  "status": "PARTIAL_QUALIFICATION",
+  "tested_candidate": "51bfed46826a9d212d25970c678bbc0db65128ec",
+  "recorded_at": "2026-10-08T22:22:48.573728+00:00",
+  "native": {
+    "run": 37852702629,
+    "job": 113569426990,
+    "status": "PASS",
+    "core_sql_tests": 65,
+    "worker_sql_tests": 26,
+    "http_concurrency": "PASS",
+    "crash_wal_restore": "PASS",
+    "worker_concurrency_isolation": "PASS"
+  },
+  "client_browser": {
+    "run": 37852702567,
+    "job": 113569387725,
+    "status": "FAIL",
+    "cases_passed": 4,
+    "stage": "stale conflict: enter retained draft",
+    "actual_boundary": "Exact Notes label stops resolving after controlled textarea content is saved",
+    "candidate_fix": "Separate associated label and textarea; same exact locator retained",
+    "corrected_run": "PENDING"
+  },
+  "alumnium": {
+    "run": 37852702729,
+    "job": 113569388313,
+    "status": "FAIL",
+    "controls_passed": 5,
+    "stage": "CONTROL-06-delete",
+    "actual_boundary": "Paused item hidden by default Active saves filter",
+    "candidate_fix": "Select actual All items tab before deletion",
+    "ai": "SKIPPED on this run",
+    "corrected_run": "PENDING"
+  },
+  "source_product_read_projection": "HTTP Watch currently retains unknown freshness/price; source SQL pipeline does not yet qualify consumer monitoring",
+  "release_status": "BLOCKED",
+  "protected_expectations": "UNCHANGED",
+  "authority": "No new deployment, merge, real source/provider or paid activity."
+}
