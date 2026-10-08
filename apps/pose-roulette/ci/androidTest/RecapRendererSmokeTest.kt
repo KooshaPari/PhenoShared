@@ -72,6 +72,7 @@ class RecapRendererSmokeTest {
                 measurements.put("segment",name)
                 measurements.put("decodedMarkerFrame",markerFrame)
                 measurements.put("decodedCorners",checkCorners(output,name,markerFrame))
+                measurements.put("decodedTemporalFrames",checkTemporalFrames(output,name))
                 segments.put(measurements);receiptFile.writeText(receipt.toString(2))
             }
             receipt.put("status","PASS")
@@ -157,9 +158,27 @@ class RecapRendererSmokeTest {
                 .put("replacementTrigger","same progress callback immediately after cancel; no old-completion wait")
             receipt.put("newVideo",measure(newOutput,61))
             receipt.put("newCorners",checkCorners(newOutput,"spin",20))
+            receipt.put("newTemporalFrames",checkTemporalFrames(newOutput,"spin"))
+            // Repeat after decoding the successor, so a late old publication or
+            // callback observed during those checks cannot escape the assertions.
+            assertEquals("Old render must remain cancelled after successor validation","RECAP_CANCELLED",oldOutcome.get())
+            assertFalse("Cancelled output must remain absent after successor validation",oldOutput.exists())
             receipt.put("oldResult",oldOutcome.get()).put("newResult",newOutcome.get()).put("status","PASS")
         }catch(error:Throwable){receipt.put("status","FAIL").put("error",error.toString());throw error}
-        finally{instrumentation.runOnMainSync{renderer.cancel()};receiptFile.writeText(receipt.toString(2))}
+        finally{
+            // Preserve the observed witness and callback state even when a
+            // deadline or successor assertion fails; failure evidence matters.
+            receipt.put("cancellationTriggered",cancellationTriggered.get())
+                .put("submittedProgress",submittedProgress.get() ?: JSONObject.NULL)
+                .put("activeEncoderWitness",activeEncoderWitness.get() ?: JSONObject.NULL)
+                .put("oldResult",oldOutcome.get() ?: JSONObject.NULL)
+                .put("newResult",newOutcome.get() ?: JSONObject.NULL)
+                .put("remainingCallbacks",latch.count)
+                .put("oldOutputPresentAtCleanup",oldOutput.exists())
+                .put("witnessLimitation","Worker can advance between stack observation and cancel; does not prove blocked-driver cancellation")
+            instrumentation.runOnMainSync{renderer.cancel()}
+            receiptFile.writeText(receipt.toString(2))
+        }
     }
 
     // Each role has a different quadrant permutation, so substituting another
@@ -222,6 +241,45 @@ class RecapRendererSmokeTest {
             val bitmap=retriever.getFrameAtTime(frameIndex*1_000_000L/24,MediaMetadataRetriever.OPTION_CLOSEST)
                 ?:throw AssertionError("Could not decode $segment marker frame")
             try {
+                return checkBitmapCorners(bitmap,segment)
+            }finally{bitmap.recycle()}
+        }finally{retriever.release()}
+    }
+
+    // Local indices span early, middle and late scene content. Reference local
+    // frame 0 is still the wheel (absolute 61/24 < 2.55), and indices >=25 enter
+    // the ref/photo transition, so neither is mislabeled as a pure reference.
+    private fun temporalFrames(segment:String):List<Int> = when(segment){
+        "spin"->listOf(0,12,20,40,60)
+        "reference"->listOf(1,6,12,18,24)
+        "final"->listOf(0,12,20,40,61)
+        else->throw IllegalArgumentException("Unknown segment: $segment")
+    }
+
+    private fun checkTemporalFrames(file:File,segment:String):JSONArray {
+        val retriever=MediaMetadataRetriever()
+        try {
+            retriever.setDataSource(file.path)
+            val result=JSONArray()
+            for(frameIndex in temporalFrames(segment)){
+                // API 28+ retrieves the requested stream frame by exact index.
+                // Older supported devices use nearest-PTS selection; record that
+                // limitation instead of claiming an exact decoded frame there.
+                val selection=if(Build.VERSION.SDK_INT>=28)"exact-frame-index" else "nearest-requested-pts"
+                val bitmap=if(Build.VERSION.SDK_INT>=28)retriever.getFrameAtIndex(frameIndex)
+                    else retriever.getFrameAtTime(frameIndex*1_000_000L/24,MediaMetadataRetriever.OPTION_CLOSEST)
+                if(bitmap==null)throw AssertionError("Could not decode $segment temporal frame $frameIndex")
+                try {
+                    result.put(JSONObject().put("requestedLocalFrame",frameIndex)
+                        .put("requestedPtsUs",frameIndex*1_000_000L/24)
+                        .put("selection",selection).put("corners",checkBitmapCorners(bitmap,segment)))
+                }finally{bitmap.recycle()}
+            }
+            return result
+        }finally{retriever.release()}
+    }
+
+    private fun checkBitmapCorners(bitmap:Bitmap,segment:String):JSONArray {
                 assertEquals(720,bitmap.width);assertEquals(1280,bitmap.height)
                 // Wheel is contained in its 560px square; other scenes use a
                 // large portrait image. Points avoid captions and overlays.
@@ -244,8 +302,6 @@ class RecapRendererSmokeTest {
                         .put("expectedColorArgb",expectedColor).put("red",red).put("green",green).put("blue",blue))
                 }
                 return result
-            }finally{bitmap.recycle()}
-        }finally{retriever.release()}
     }
 
     private class NoopMessenger(private val onMethod:((String,Any?)->Unit)?=null):BinaryMessenger {
@@ -260,3 +316,4 @@ class RecapRendererSmokeTest {
         override fun setMessageHandler(channel:String,handler:BinaryMessenger.BinaryMessageHandler?){}
     }
 }
+
