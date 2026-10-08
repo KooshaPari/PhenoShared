@@ -19,7 +19,9 @@ void main(){
     points[anatomyJoints.first]=const PosePoint(.5,.5,0,.55);
     expect(referencePoseSupport(points),9);
     expect(reusableReferencePose(points),false);
-    for(final invalid in [const PosePoint(1.5,.5,0,1),
+    for(final invalid in [const PosePoint(-.01,.5,0,1),
+      const PosePoint(1.01,.5,0,1),const PosePoint(.5,-.01,0,1),
+      const PosePoint(.5,1.01,0,1),const PosePoint(1.5,.5,0,1),
       const PosePoint(.5,.5,double.nan,1),const PosePoint(.5,.5,0,double.infinity)]){
       points[anatomyJoints.first]=invalid;
       expect(referencePoseSupport(points),9);

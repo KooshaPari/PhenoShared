@@ -5,7 +5,8 @@ import 'joint_detail.dart';
 // low-confidence or out-of-frame limbs cannot justify skipping refinement.
 int referencePoseSupport(Map<String,PosePoint> points)=>anatomyJoints.where((key){
   final point=points[key];
-  return observedJoint(point)&&point!.confidence>.55;
+  return point!=null&&observedJoint(point)&&
+    point.x>=0&&point.x<=1&&point.y>=0&&point.y<=1&&point.confidence>.55;
 }).length;
 
 bool reusableReferencePose(Map<String,PosePoint> points)=>referencePoseSupport(points)>=10;
