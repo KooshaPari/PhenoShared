@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'domain.dart';
 import 'native.dart';
+import 'template_pack.dart';
 
 class ReviewPage extends StatefulWidget{
   const ReviewPage({super.key,required this.shot,required this.root});
@@ -14,6 +15,7 @@ class ReviewPage extends StatefulWidget{
 class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
   bool busy=false,encoding=false;double progress=0;String? video;String details='Original kept in this app.';
   String recapStyle='snap';
+  TemplatePack? template;bool packCancelled=false;
   StreamSubscription<MethodCall>? subscription;
   @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);
     subscription=Native.events.stream.listen((event){
@@ -24,9 +26,9 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
     if(mounted)setState(()=>details='Original · ${(size/1048576).toStringAsFixed(1)} MB · kept in this app');
   }
   void notice(Object text){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$text')));}
-  @override void dispose(){subscription?.cancel();WidgetsBinding.instance.removeObserver(this);if(encoding)Native.cancelRecap();super.dispose();}
+  @override void dispose(){subscription?.cancel();WidgetsBinding.instance.removeObserver(this);if(encoding){packCancelled=true;Native.cancelRecap();}super.dispose();}
   @override void didChangeAppLifecycleState(AppLifecycleState state){
-    if(state==AppLifecycleState.paused&&encoding){Native.cancelRecap();notice('Video export cancelled when the app went into the background. The original is safe.');}
+    if(state==AppLifecycleState.paused&&encoding){packCancelled=true;Native.cancelRecap();notice('Video export cancelled when the app went into the background. The original is safe.');}
   }
   Future<void> save(String path,{bool isVideo=false})async{
     setState(()=>busy=true);
@@ -46,6 +48,22 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
         'style':recapStyle,'output':'${widget.root}/recap-${uniqueId()}.mp4'});
       if(mounted)setState(()=>video=path);
     }catch(e){notice(e);}finally{if(mounted)setState(()=>encoding=false);}
+  }
+  Future<void> makeTemplatePack()async{
+    if(encoding)return;
+    setState((){encoding=true;progress=0;packCancelled=false;});
+    try{
+      final result=await createTemplatePack(widget.shot,
+        Directory('${widget.root}/template-${uniqueId()}'),render:Native.recap,
+        style:recapStyle,cancelled:()=>packCancelled||!mounted);
+      if(mounted)setState(()=>template=result);
+      if(result.warnings.isNotEmpty)notice('Source photos are ready. ${result.warnings.join(' ')}');
+    }catch(e){notice(e);}finally{if(mounted)setState(()=>encoding=false);}
+  }
+  Future<void> shareTemplateAssets()async{
+    final current=template;if(current==null)return;
+    try{await SharePlus.instance.share(ShareParams(files:current.assets.map((f)=>XFile(f.path)).toList(),title:'Pose Roulette ordered template assets'));}
+    catch(e){notice(e);}
   }
   @override Widget build(BuildContext context)=>PopScope(canPop:!encoding,child:Scaffold(
     appBar:AppBar(title:const Text('Your photo')),
@@ -68,12 +86,28 @@ class _ReviewPageState extends State<ReviewPage> with WidgetsBindingObserver{
             const SizedBox(height:10),
             if(widget.shot.draw==null)const Text('This reference was not selected by a recorded spin. No replacement spin will be invented.'),
             if(encoding)...[LinearProgressIndicator(value:progress),Text('${(progress*100).round()}%'),
-              TextButton(onPressed:Native.cancelRecap,child:const Text('Cancel video export'))]
+              TextButton(onPressed:(){packCancelled=true;Native.cancelRecap();},child:const Text('Cancel video export'))]
             else FilledButton.tonal(onPressed:widget.shot.draw==null?null:createRecap,child:Text(video==null?'Make recap video':'Make another recap')),
             if(video!=null)...[const SizedBox(height:8),const Text('MP4 ready. Save or share it as a second file.'),
               Wrap(spacing:8,children:[OutlinedButton(onPressed:busy?null:()=>save(video!,isVideo:true),child:const Text('Save video')),
                 OutlinedButton.icon(onPressed:()=>share(video!),icon:const Icon(Icons.ios_share),label:const Text('Share video'))])]
+          ]),
+          ExpansionTile(tilePadding:EdgeInsets.zero,title:const Text('Editable template pack'),children:[
+            const Text('A ZIP containing unchanged reference and final photos, the recorded wheel, ordered silent vertical clips, and an asset manifest. Import the numbered clips into your editor. If video export fails, source photos remain available.'),
+            const SizedBox(height:10),
+            if(encoding)...[LinearProgressIndicator(value:progress),
+              Text('Exporting · ${(progress*100).round()}% of current clip'),
+              TextButton(onPressed:(){packCancelled=true;Native.cancelRecap();},child:const Text('Cancel export'))],
+            FilledButton.tonal(onPressed:encoding?null:makeTemplatePack,child:const Text('Build template pack')),
+            if(template!=null)...[
+              Text(template!.warnings.isEmpty?'Template pack ready.':'Source pack ready; some clips are unavailable.'),
+              Wrap(spacing:8,children:[
+                OutlinedButton(onPressed:()=>share(template!.archive.path),child:const Text('Share / save ZIP')),
+                OutlinedButton(onPressed:shareTemplateAssets,child:const Text('Share individual assets')),
+              ])
+            ],
           ])
         ])))
     ]))));
 }
+
