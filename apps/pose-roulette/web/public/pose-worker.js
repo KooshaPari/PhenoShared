@@ -22,6 +22,20 @@ function diagnostic(error,stage){
   return {stage:safeText(error?.poseStage||stage,40),stack:frames.join(' | ').slice(0,320)};
 }
 function mark(error,stage){if(error&&typeof error==='object')try{error.poseStage=stage;}catch(_){}return error;}
+// CPU inference still uses WebGL2 to upload MediaPipe's image input. Check
+// the worker capability before fetching the runtime/model; never expose raw
+// context-creation errors or pretend a missing body result is a valid guide.
+function requireGraphicsContext(){
+  let gl,available=false;
+  try{
+    if(typeof OffscreenCanvas==='function'){
+      gl=new OffscreenCanvas(1,1).getContext('webgl2');
+      available=!!gl&&!gl.isContextLost();
+    }
+  }catch(_){}
+  finally{try{gl?.getExtension('WEBGL_lose_context')?.loseContext();}catch(_){}}
+  if(!available)throw mark(new Error('Body detection needs WebGL2 graphics support. Try a browser or device with WebGL2 enabled.'),'graphics');
+}
 const confidence=p=>Math.min(p?.visibility??1,p?.presence??1);
 function average(values){const v=values.filter(Number.isFinite);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0;}
 function pointBounds(points){
@@ -53,6 +67,7 @@ function maskSummary(mask,points,imageWidth,imageHeight){
 async function load(id){
   if(detector)return detector;
   if(!loading)loading=(async()=>{
+    requireGraphicsContext();
     self.postMessage({id,type:'progress',message:'Loading the local body-landmark model…'});
     let FilesetResolver,PoseLandmarker,files;
     try{({FilesetResolver,PoseLandmarker}=await import(BASE+'/vision_bundle.mjs'));}

@@ -5,7 +5,7 @@ const orientation=fs.readFileSync('public/reference-orientation.js','utf8');
 const person=()=>Array.from({length:33},()=>({x:.2,y:.7,z:0,presence:.9,visibility:.9}));
 function worker(detector,vision){
   const messages=[],state={closed:0};
-  const ctx={console,Float32Array,Math,Number,Promise,performance:{now:()=>1},OffscreenCanvas:class{constructor(w,h){this.width=w;this.height=h;}getContext(){return {drawImage(){},translate(){},rotate(){}};}},postMessage:data=>messages.push(data),vision};
+  const ctx={console,Float32Array,Math,Number,Promise,performance:{now:()=>1},OffscreenCanvas:class{constructor(w,h){this.width=w;this.height=h;}getContext(){return {drawImage(){},translate(){},rotate(){},isContextLost:()=>false,getExtension:()=>null};}},postMessage:data=>messages.push(data),vision};
   ctx.self=ctx;ctx.importScripts=()=>vm.runInContext(orientation,ctx);
   vm.createContext(ctx);
   vm.runInContext(source.replace("await import(BASE+'/vision_bundle.mjs')",'await vision()'),ctx);

@@ -1,11 +1,11 @@
 {
   "product": "Pose Roulette",
-  "version": "0.7.1-rc.21",
+  "version": "0.7.1-rc.22",
   "legacy_baseline": "v0.7.0",
   "release_date": "2026-10-07",
   "channel": "release-candidate",
-  "web_package_build": 24,
-  "release_kind": "Private QA candidate: retry recovery, bounded mask cleanup and recap restoration",
+  "web_package_build": 25,
+  "release_kind": "Private QA candidate: clear graphics capability failure",
   "platforms": {
     "web": "Private QA candidate; original production remains RC19",
     "android": "Build13 camera lifecycle APK compiled; 61 hosted tests and offline APK v2 integrity verified; phone acceptance pending",
@@ -24,7 +24,7 @@
   "native_source_observed": "7709c940f563064804b9127741527c88c27f703a",
   "qualification": {
     "physical_devices": "not newly tested",
-    "models": "Local worker lifecycle and fragmentation checks; actual guide generation remains unaccepted",
+    "models": "Cloud browser WebGL2 unavailable on main and worker; fresh guide and physical-phone inference remain unaccepted",
     "native_binaries": "Android arm64 development-signed debug APK compiled; no phone installation; unsigned iOS app is not installable"
   }
 }

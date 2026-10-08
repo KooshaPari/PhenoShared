@@ -8,6 +8,16 @@ This file supports the product-facing CHANGELOG.md; it is not the default releas
 - Do not backport claims of working web deformation into native delivery status.
 - Keep the full WBS/audit ledger and acceptance requirements; a version/changelog update earns no model-accuracy or product-readiness points.
 
+## v0.7.1-rc.22 — 2026-10-07
+
+Private QA candidate.
+
+- Model flags, mask thresholds and independent mask fallback remain unchanged.
+
+### Evidence / provenance
+
+- `tests-reliability/pose-graphics.test.cjs`
+
 ## v0.7.1-rc.21 — 2026-10-07
 
 Private QA candidate.

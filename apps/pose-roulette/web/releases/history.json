@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.21",
+  "current_version": "0.7.1-rc.22",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,31 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-22",
+      "label": "v0.7.1-rc.22",
+      "semver": "0.7.1-rc.22",
+      "title": "Explain unavailable body-model graphics",
+      "date": "2026-10-07",
+      "availability": "Private QA candidate",
+      "summary": "Body detection exits clearly when required graphics support is unavailable.",
+      "changes": {
+        "Fixed": [
+          "Unavailable worker WebGL2 produces an actionable graphics diagnostic before model loading, releasing the job for retry."
+        ]
+      },
+      "limits": [
+        "Fresh actual-model guide generation is not accepted.",
+        "Cloud browser WebGL2 context creation failed on main and worker.",
+        "Physical-phone validation remains open; production remains RC19."
+      ],
+      "engineering": [
+        "Model flags, mask thresholds and independent mask fallback remain unchanged."
+      ],
+      "evidence": [
+        "tests-reliability/pose-graphics.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-21",
       "label": "v0.7.1-rc.21",

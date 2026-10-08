@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.21 · early-access web app**
+**Current release: v0.7.1-rc.22 · early-access web app**
 
-Recover guide retries and preserve recaps. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Explain unavailable body-model graphics. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,22 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.22] — 2026-10-07 — Explain unavailable body-model graphics
+
+**Availability:** Private QA candidate.
+
+Body detection exits clearly when required graphics support is unavailable.
+
+### Fixed
+
+- Unavailable worker WebGL2 produces an actionable graphics diagnostic before model loading, releasing the job for retry.
+
+### Still open / qualification
+
+- Fresh actual-model guide generation is not accepted.
+- Cloud browser WebGL2 context creation failed on main and worker.
+- Physical-phone validation remains open; production remains RC19.
 
 ## [v0.7.1-rc.21] — 2026-10-07 — Recover guide retries and preserve recaps
 
