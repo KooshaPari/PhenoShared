@@ -442,7 +442,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         try{await controller!.setFlashMode(next);if(mounted)setState(()=>flash=next);}catch(e){report(e);}
       },icon:Icon(flash==FlashMode.off?Icons.flash_off:flash==FlashMode.auto?Icons.flash_auto:Icons.flash_on))]),
     ExpansionTile(title:const Text('Guide and camera controls'),children:[
-      DropdownButton<String>(value:mode,items:const [DropdownMenuItem(value:'outline',child:Text('Focus outline')),
+      DropdownButton<String>(value:mode,isExpanded:true,itemHeight:null,items:const [DropdownMenuItem(value:'outline',child:Text('Focus outline')),
         DropdownMenuItem(value:'cutout',child:Text('Focus cutout')),DropdownMenuItem(value:'ghost',child:Text('Whole reference')),
         DropdownMenuItem(value:'off',child:Text('Guide off'))],onChanged:(v)=>setState(()=>mode=v!)),
       range('Trace',opacity,0,1,(v)=>setState(()=>opacity=v)),
@@ -658,6 +658,7 @@ class LiveSkeletonPainter extends CustomPainter{
   }
   @override bool shouldRepaint(covariant LiveSkeletonPainter old)=>true;
 }
+
 
 
 
