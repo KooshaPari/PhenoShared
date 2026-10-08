@@ -10,6 +10,7 @@ import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart' as
 import 'package:google_mlkit_selfie_segmentation/google_mlkit_selfie_segmentation.dart' as mlseg;
 import 'domain.dart';
 import 'guide.dart';
+import 'articulated_mesh.dart';
 import 'native.dart';
 import 'pose_fit.dart';
 import 'silhouette_fit.dart';
@@ -39,7 +40,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   Size guideViewport=Size.zero;
   FitResult? fit;SilhouetteStats? referenceSilhouette;SilhouetteMatch? silhouetteMatch;
   Map<String,PosePoint> livePoints={};
-  bool guideBypass=false,autoAlign=true,manualAlignment=false;int guideWaitSeconds=0;Timer? guideTicker;
+  bool guideBypass=false,autoAlign=true,adaptiveGuide=true,manualAlignment=false;int guideWaitSeconds=0;Timer? guideTicker;
   String coachMode='standard',loadedMaskPath='';
   double x=0,y=0,scale=1,angle=0,opacity=.28,dim=.35,blur=5;
   double baseScale=1,baseAngle=0,zoom=1,minZoom=1,maxZoom=1,exposure=0,minExposure=0,maxExposure=0;
@@ -421,6 +422,9 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       range('Rotation',angle,-pi,pi,(v)=>setState(()=>angle=v)),
       if(maxZoom>minZoom)range('Lens zoom',zoom,minZoom,maxZoom,(v)async{setState(()=>zoom=v);try{await controller?.setZoomLevel(v);}catch(e){report(e);}}),
       if(maxExposure>minExposure)range('Exposure',exposure,minExposure,maxExposure,(v)async{setState(()=>exposure=v);try{await controller?.setExposureOffset(v);}catch(e){report(e);}}),
+      SwitchListTile.adaptive(contentPadding:EdgeInsets.zero,title:const Text('Adaptive guide'),
+        subtitle:const Text('Small safe adjustments using observed joints. BODY score stays canonical.'),
+        value:adaptiveGuide,onChanged:(value)=>setState(()=>adaptiveGuide=value)),
       SwitchListTile.adaptive(contentPadding:EdgeInsets.zero,title:const Text('Auto-align guide'),
         subtitle:const Text('Uses the live silhouette when body joints are uncertain.'),
         value:autoAlign,onChanged:(v)=>setState((){autoAlign=v;if(v)manualAlignment=false;})),
@@ -441,13 +445,31 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     guideViewport=Size(w,h);
     final qualifiedFit=tracking.state==TrackingState.body&&
       tracking.bodyAvailable(DateTime.now().millisecondsSinceEpoch)?fit:null;
+    ArticulatedMesh? mesh;
+    if(adaptiveGuide&&coachMode!='off'&&qualifiedFit!=null&&s!=null){
+      final target=transformReference(widget.pose.prep.landmarks,
+        x:x,y:y,scale:scale,angle:angle,mirror:mirror,
+        sourceWidth:s.width.toDouble(),sourceHeight:s.height.toDouble(),viewportWidth:w,viewportHeight:h);
+      // Recompute only the display proposal for the current guide transform.
+      // Capture fit/HUD scores remain canonical and are never fitted to the mesh.
+      final proposal=comparePoses(target,livePoints).warp;
+      final anchors=<String,Point<double>>{},adapted=<String,Point<double>>{},observed=<String,Point<double>>{};
+      for(final entry in proposal.entries){
+        final t=target[entry.key],l=livePoints[entry.key];
+        if(t==null||l==null||t.confidence<.48||l.confidence<.48)continue;
+        anchors[entry.key]=Point(t.x,t.y);
+        adapted[entry.key]=Point(t.x+entry.value.dx,t.y+entry.value.dy);
+        observed[entry.key]=Point(l.x,l.y);
+      }
+      mesh=buildArticulatedMesh(anchors,adapted,observedLive:observed);
+    }
     return Center(child:SizedBox(width:w,height:h,child:ClipRect(child:Stack(fit:StackFit.expand,children:[
       CameraPreview(cam),
       if(s!=null)GuideLayer(source:s,mask:mask,mode:mode,opacity:opacity,dim:dim,blur:blur,
-        x:x,y:y,scale:scale,angle:angle,mirror:mirror,signalColor:coachMode=='off'?null:(qualifiedFit==null?Colors.grey:HSVColor.fromAHSV(1,qualifiedFit.score*1.2,.78,.95).toColor())),
+        x:x,y:y,scale:scale,angle:angle,mirror:mirror,mesh:mesh,signalColor:coachMode=='off'?null:(qualifiedFit==null?Colors.grey:HSVColor.fromAHSV(1,qualifiedFit.score*1.2,.78,.95).toColor())),
       if(coachMode=='coach'&&qualifiedFit!=null&&livePoints.isNotEmpty)CustomPaint(painter:LiveSkeletonPainter(livePoints,qualifiedFit)),
       if(coachMode!='off')Positioned(bottom:16,left:12,right:12,child:FitHud(
-        result:fit,silhouette:silhouetteMatch,mode:coachMode,preparing:widget.pose.prep.landmarks.isEmpty,
+        result:fit,silhouette:silhouetteMatch,mesh:mesh,mode:coachMode,preparing:widget.pose.prep.landmarks.isEmpty,
         tracking:tracking)),
       GestureDetector(behavior:HitTestBehavior.opaque,
         onTapUp:(d)async{try{final point=Offset((d.localPosition.dx/w).clamp(0.0,1.0),(d.localPosition.dy/h).clamp(0.0,1.0));
@@ -520,9 +542,9 @@ class _PrepSkeletonPainter extends CustomPainter{
 }
 
 class FitHud extends StatelessWidget{
-  const FitHud({super.key,required this.result,required this.silhouette,required this.mode,required this.preparing,required this.tracking});
+  const FitHud({super.key,required this.result,required this.silhouette,required this.mode,required this.preparing,required this.tracking,this.mesh});
   final FitResult? result;final SilhouetteMatch? silhouette;final String mode;final bool preparing;
-  final EvidenceTracker tracking;
+  final EvidenceTracker tracking;final ArticulatedMesh? mesh;
   @override Widget build(BuildContext context){
     final r=result,s=silhouette;
     final now=DateTime.now().millisecondsSinceEpoch;
@@ -541,7 +563,8 @@ class FitHud extends StatelessWidget{
       padding:const EdgeInsets.symmetric(horizontal:10,vertical:7),
       decoration:BoxDecoration(color:Colors.black.withValues(alpha:.56),borderRadius:BorderRadius.circular(999),
         border:Border.all(color:color.withValues(alpha:.55),width:1)),
-      child:Row(mainAxisSize:MainAxisSize.min,children:[
+      child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        Row(mainAxisSize:MainAxisSize.min,children:[
         Container(width:9,height:9,decoration:BoxDecoration(shape:BoxShape.circle,color:color,
           boxShadow:[BoxShadow(blurRadius:8,color:color.withValues(alpha:.45))])),
         const SizedBox(width:7),
@@ -549,8 +572,6 @@ class FitHud extends StatelessWidget{
         const SizedBox(width:7),
         Flexible(child:Text(hint,maxLines:1,overflow:TextOverflow.ellipsis,
           style:const TextStyle(fontSize:11,fontWeight:FontWeight.w600))),
-        // Articulated adaptation is not currently connected/qualified. Do not
-        // display an ADAPT percentage for an effect the camera did not render.
         if(mode=='coach'&&poseReliable)...[
           const SizedBox(width:7),
           Text('${r.visible}/${r.total}',style:Theme.of(context).textTheme.labelSmall)
@@ -558,6 +579,14 @@ class FitHud extends StatelessWidget{
           const SizedBox(width:7),
           Text('approx ${s!.shapeScore}',style:Theme.of(context).textTheme.labelSmall)
         ]
+        ]),
+        // Bounded coach detail below the compact status row, not beside it.
+        // These geometry distances are not BODY pose-match percentages.
+        if(mode=='coach'&&poseReliable&&mesh!=null)
+          Padding(padding:const EdgeInsets.only(top:4),child:Text(
+            'Guide shift ${(mesh!.maximumShift*100).toStringAsFixed(1)}% · remaining ${(mesh!.residualError*100).toStringAsFixed(1)}% frame',
+            maxLines:2,softWrap:true,overflow:TextOverflow.ellipsis,
+            style:Theme.of(context).textTheme.labelSmall))
       ]))));
   }
 }
@@ -581,4 +610,5 @@ class LiveSkeletonPainter extends CustomPainter{
   }
   @override bool shouldRepaint(covariant LiveSkeletonPainter old)=>true;
 }
+
 
