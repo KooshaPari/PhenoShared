@@ -7,25 +7,35 @@ import CoreVideo
 final class RecapRenderer {
   private let channel: FlutterMethodChannel
   private let lock = NSLock()
-  private var cancelled = false
+  private var generation:UInt64 = 0
 
   init(channel: FlutterMethodChannel) { self.channel = channel }
 
   func cancel() {
-    lock.lock(); cancelled = true; lock.unlock()
+    lock.lock(); generation &+= 1; lock.unlock()
   }
 
-  private func isCancelled() -> Bool {
+  private func beginRender() -> UInt64 {
     lock.lock(); defer { lock.unlock() }
-    return cancelled
+    generation &+= 1; return generation
+  }
+
+  private func isCancelled(_ token:UInt64) -> Bool {
+    lock.lock(); defer { lock.unlock() }
+    return generation != token
   }
 
   func render(_ args: [String:Any], reply: @escaping FlutterResult) {
-    lock.lock(); cancelled = false; lock.unlock()
+    let token=beginRender()
     DispatchQueue.global(qos: .userInitiated).async {
       do {
-        let output = try self.encode(args)
-        DispatchQueue.main.async { reply(output) }
+        let output = try self.encode(args, token:token)
+        DispatchQueue.main.async {
+          if self.isCancelled(token) {
+            try? FileManager.default.removeItem(at:URL(fileURLWithPath:output))
+            reply(FlutterError(code:"RECAP_CANCELLED", message:"Video export superseded. The original photo was not changed.", details:nil))
+          } else { reply(output) }
+        }
       } catch is CancellationError {
         DispatchQueue.main.async {
           reply(FlutterError(code:"RECAP_CANCELLED", message:"Video export cancelled. The original photo was not changed.", details:nil))
@@ -210,7 +220,8 @@ final class RecapRenderer {
     }
   }
 
-  private func encode(_ args:[String:Any]) throws -> String {
+  private func encode(_ args:[String:Any], token:UInt64) throws -> String {
+    if isCancelled(token) { throw CancellationError() }
     let wheelPath=try required(args,"wheel"),referencePath=try required(args,"reference"),photoPath=try required(args,"photo"),output=try required(args,"output")
     let start=(args["start"] as? NSNumber)?.doubleValue ?? 0
     let travel=(args["travel"] as? NSNumber)?.doubleValue ?? Double.pi*10
@@ -230,8 +241,8 @@ final class RecapRenderer {
     let width=720,height=1280,fps:Int32=24,frames=range.count
     let writer=try AVAssetWriter(outputURL:url,fileType:.mp4)
     defer {
-      if writer.status != .completed {
-        writer.cancelWriting()
+      if writer.status != .completed || isCancelled(token) {
+        if writer.status != .completed { writer.cancelWriting() }
         try? FileManager.default.removeItem(at:url)
       }
     }
@@ -259,7 +270,7 @@ final class RecapRenderer {
     writer.startSession(atSourceTime:.zero)
     let encodeDeadline=ProcessInfo.processInfo.systemUptime+120
     func checkWriter() throws {
-      if isCancelled() { throw CancellationError() }
+      if isCancelled(token) { throw CancellationError() }
       if writer.status == .failed || writer.status == .cancelled {
         throw writer.error ?? NSError(domain:"PoseRoulette",code:21,userInfo:[NSLocalizedDescriptionKey:"Video writer stopped"])
       }
@@ -299,7 +310,9 @@ final class RecapRenderer {
       }
       if localFrame % 12 == 0 {
         let progress=Double(localFrame)/Double(frames)
-        DispatchQueue.main.async { self.channel.invokeMethod("recapProgress",arguments:progress) }
+        DispatchQueue.main.async {
+          if !self.isCancelled(token) { self.channel.invokeMethod("recapProgress",arguments:progress) }
+        }
       }
     }
     try checkWriter()
@@ -313,11 +326,13 @@ final class RecapRenderer {
         throw NSError(domain:"PoseRoulette",code:24,userInfo:[NSLocalizedDescriptionKey:"Video finalization timed out"])
       }
     }
-    if isCancelled() { try? FileManager.default.removeItem(at:url);throw CancellationError() }
+    if isCancelled(token) { try? FileManager.default.removeItem(at:url);throw CancellationError() }
     guard writer.status == .completed else {
       throw writer.error ?? NSError(domain:"PoseRoulette",code:19,userInfo:[NSLocalizedDescriptionKey:"Video writer did not finish"])
     }
-    DispatchQueue.main.async { self.channel.invokeMethod("recapProgress",arguments:1.0) }
+    DispatchQueue.main.async {
+      if !self.isCancelled(token) { self.channel.invokeMethod("recapProgress",arguments:1.0) }
+    }
     return output
   }
 }
