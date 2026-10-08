@@ -20,8 +20,8 @@ jobs:
       ALUMNIUM_MODEL: ollama/qwen3.5:0.8b
       LANGCHAIN_CODEX_LITTERBOX_UPLOAD: 'false'
       ALUMNIUM_DEBUG: 'false'
-      ALUMNIUM_MODEL_RETRIES: '0'
-      ALUMNIUM_RETRIES: '0'
+      ALUMNIUM_MODEL_RETRIES: '1'
+      ALUMNIUM_RETRIES: '1'
       ALUMNIUM_MODEL_TIMEOUT: '180'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
