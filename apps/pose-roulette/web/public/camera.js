@@ -1,4 +1,4 @@
-/* Pose Roulette 0.7.1-rc.22 — camera, progress gating and reference-only compositing.
+/* Pose Roulette 0.7.1-rc.23 — camera, progress gating and reference-only compositing.
  * Original still/system-camera blobs are NEVER re-encoded or drawn into a canvas.
  * Only the explicitly accepted video-frame fallback is encoded as JPEG.
  */
@@ -181,9 +181,18 @@
     return result;
   }
   async function persistMask(){
-    if(!S.pose||!S.baseMask)return;
-    const id=S.pose.id,blob=await PoseMasks.serialize(S.baseMask);
-    S.pose.mask=blob;window.dispatchEvent(new CustomEvent('pose-mask-updated',{detail:{id,blob}}));
+    if(!S.pose||!S.baseMask)return false;
+    const pose=S.pose,mask=S.baseMask,id=pose.id,generation=S.generation,
+      sourceVersion=S.sourceVersion,maskVersion=S.maskVersion;
+    const blob=await PoseMasks.serialize(mask);
+    // Encoding can outlive a closed camera, a new reference, or a newer edit.
+    // Never commit that old mask to the currently selected pose.
+    if(!S.active||S.pose!==pose||S.baseMask!==mask||S.generation!==generation||
+      S.sourceVersion!==sourceVersion||S.maskVersion!==maskVersion)return false;
+    // The selected pose may be the canonical deck object. Only validated
+    // preprocessing may replace its saved mask and derived assets.
+    window.dispatchEvent(new CustomEvent('pose-mask-updated',{detail:{id,blob}}));
+    return true;
   }
   function changeGuide(){
     S.guideVersion++;const mode=$('guideMode').value;
@@ -244,7 +253,7 @@
   async function applyEditor(){
     if(!E.mask)return;cancelMask();
     S.baseMask=E.mask;processMask();if(['ghost','edges','off'].includes($('guideMode').value))$('guideMode').value='outline';
-    await persistMask();closeEditor();changeGuide();
+    if(!await persistMask())return;closeEditor();changeGuide();
   }
   function paintBrush(p){
     const ctx=E.mask.getContext('2d'),tool=$('editorTool').value,r=Number($('editorBrush').value)/100*Math.max(E.mask.width,E.mask.height)/2;
@@ -535,7 +544,7 @@
   $('cameraDiagnostics').addEventListener('click',async()=>{
     const photos=window.PoseDeck?.photos?.()||[],prep={total:photos.length,ready:0,warnings:0,stages:{}};
     for(const p of photos){const st=p.prep?.stage||'unknown';prep.stages[st]=(prep.stages[st]||0)+1;if(p.prep?.ready)prep.ready++;if(p.prep?.warning)prep.warnings++;}
-    const info={version:'0.7.1-rc.22',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
+    const info={version:'0.7.1-rc.23',generatedAt:new Date().toISOString(),tracking:window.PoseCoach?.diagnostics(),
       preprocessing:{version:window.PosePreparation?.VERSION||null,...prep,lifecycle:window.PosePreparation?.diagnostics?.()||null},tps:{available:window.PoseTPS?.available?.()||false,error:window.PoseTPS?.error?.()||null,module:window.PoseTPS?.module||null,mesh:window.PoseTPS?.validation?.()||null},
       userAgent:navigator.userAgent,secureContext:window.isSecureContext,visibility:document.visibilityState,online:navigator.onLine,
       preview:{width:video.videoWidth,height:video.videoHeight},stillCapture:!!S.ic,settings:S.track?.getSettings(),photoCapabilities:S.photoCaps};

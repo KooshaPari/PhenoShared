@@ -1,7 +1,7 @@
 /* L2: execute the real deck export/import handlers and recap match across empty profiles. */
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const page=fs.readFileSync('public/index.html','utf8');
-const start=page.indexOf('  function deckSpin('),end=page.indexOf("  window.addEventListener('pose-mask-updated'",start);
+const start=page.indexOf('  function deckSpin('),end=page.indexOf("  $('spinBtn').addEventListener('click', spin);",start);
 assert(start>=0&&end>start,'deck handlers moved');
 const handlers=page.slice(start,end);
 const recap=fs.readFileSync('public/recap.js','utf8');

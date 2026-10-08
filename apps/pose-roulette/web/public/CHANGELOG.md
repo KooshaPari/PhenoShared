@@ -1,8 +1,8 @@
 # Pose Roulette — What’s new
 
-**Current release: v0.7.1-rc.22 · early-access web app**
+**Current release: v0.7.1-rc.23 · early-access web app**
 
-Explain unavailable body-model graphics. Earlier labels remain visible so saved ZIPs and old messages still make sense.
+Keep corrected masks with their original pose. Earlier labels remain visible so saved ZIPs and old messages still make sense.
 
 **How to read this history:** “Web package” means a downloadable web build existed, not that it was deployed, validated on both phones, or delivered as an APK/IPA. “Source checkpoint” is explicitly not a confirmed separate release. Earlier entries were reconstructed from preserved files, conversation records and subsequent audits; the camera-era numbering was inconsistent.
 
@@ -16,6 +16,23 @@ Not released yet — tracked separately, no delivery date promised.
 - Optional direct Instagram professional-account publishing remains permission/account-gated; verified native editor deep-link behavior is still open.
 
 No date or feature-completion promise is implied by this section.
+
+## [v0.7.1-rc.23] — 2026-10-07 — Keep corrected masks with their original pose
+
+**Availability:** Private QA candidate.
+
+Stale manual saves cannot affect another pose, and invalid corrected masks do not replace the previous guide.
+
+### Fixed
+
+- Mask serialization checks pose, mask and session ownership before publishing a correction.
+- Corrected masks are validated before canonical deck persistence.
+
+### Still open / qualification
+
+- Injected regression evidence only; actual-device editor acceptance remains open.
+- Fresh guide inference and physical-phone E2E remain unaccepted.
+- Production remains RC19.
 
 ## [v0.7.1-rc.22] — 2026-10-07 — Explain unavailable body-model graphics
 

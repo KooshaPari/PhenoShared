@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_version": "0.7.1-rc.22",
+  "current_version": "0.7.1-rc.23",
   "adopted_on": "2026-09-29",
   "product": "Pose Roulette",
   "stage": "Early-access web app",
@@ -16,6 +16,33 @@
     ]
   },
   "releases": [
+    {
+      "id": "v0-7-1-rc-23",
+      "label": "v0.7.1-rc.23",
+      "semver": "0.7.1-rc.23",
+      "title": "Keep corrected masks with their original pose",
+      "date": "2026-10-07",
+      "availability": "Private QA candidate",
+      "summary": "Stale manual saves cannot affect another pose, and invalid corrected masks do not replace the previous guide.",
+      "changes": {
+        "Fixed": [
+          "Mask serialization checks pose, mask and session ownership before publishing a correction.",
+          "Corrected masks are validated before canonical deck persistence."
+        ]
+      },
+      "limits": [
+        "Injected regression evidence only; actual-device editor acceptance remains open.",
+        "Fresh guide inference and physical-phone E2E remain unaccepted.",
+        "Production remains RC19."
+      ],
+      "engineering": [
+        "No model, threshold or inference deadline changes."
+      ],
+      "evidence": [
+        "tests-reliability/camera-mask-persistence.test.cjs",
+        "tests-reliability/manual-mask-atomic-event.test.cjs"
+      ]
+    },
     {
       "id": "v0-7-1-rc-22",
       "label": "v0.7.1-rc.22",

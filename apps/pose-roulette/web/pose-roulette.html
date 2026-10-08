@@ -25,7 +25,7 @@
 #cameraDialog [hidden]{display:none!important}
 </style>
   <title>Pose Roulette — let chance pick</title>
-  <meta name="app-version" content="0.7.1-rc.22">
+  <meta name="app-version" content="0.7.1-rc.23">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ec5938'/%3E%3Cpath d='M32 12v40M12 32h40M18 18l28 28M18 46l28-28' stroke='%23fff9ee' stroke-width='6'/%3E%3C/svg%3E">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-180.png">
@@ -88,7 +88,7 @@
 </head>
 <body>
 <div id="startupNotice" role="status" style="margin:16px;padding:16px;border:1px solid #be3b20;border-radius:12px;background:#fff3eb;color:#25251f;font:14px/1.5 system-ui">
-  <strong>Pose Roulette 0.7.1-rc.22 has not started.</strong>
+  <strong>Pose Roulette 0.7.1-rc.23 has not started.</strong>
   <span id="startupDetail">If this stays visible, open the hosted website in Safari or Chrome. A file preview may show this page without running the app.</span>
 </div>
 <script>
@@ -165,7 +165,7 @@
     <h3>Keeping your photos</h3><p id="storageHelp">References and progress are saved in this browser when storage is available. Clearing website data, private browsing, or browser storage cleanup can remove them. Export a backup for anything you want to keep.</p>
     <h3>Camera &amp; photo privacy</h3><p>The live guide is never burned into a photo. Browser still captures and system-camera files are kept unchanged; video-frame fallback is labeled. Captured photos are temporary until you save/share them. AI silhouette/cutout downloads Google MediaPipe model assets on demand from jsDelivr and Google; reference processing happens on this device. Ghost and photo-edge guides need no model download.</p><h3>Reference quality</h3><p>Up to 200 photos. Images are resized on this device to a maximum 2,000-pixel long edge. Your original photos are untouched. JPG, PNG and WebP are the safest choices; other formats depend on your browser.</p>
     <h3>No repeats</h3><p>A spin uses one reference, even when you skip it. After every photo has had a turn, the next spin starts a fresh round. Reset a round at any time to make every photo available again.</p>
-    <button class="danger" id="clearBtn" disabled>Remove all reference photos</button><p class="menu-small" id="appVersion">Pose Roulette · v0.7.1-rc.22 · early-access web</p>
+    <button class="danger" id="clearBtn" disabled>Remove all reference photos</button><p class="menu-small" id="appVersion">Pose Roulette · v0.7.1-rc.23 · early-access web</p>
     <p class="menu-small"><a id="releaseNotesLink" href="./changelog.html" target="_blank" rel="noopener" style="display:inline-block;min-height:44px;padding:10px 0">What’s new · release history ↗</a></p>
   </div>
 </dialog>
@@ -725,7 +725,8 @@
     finally { state.busy = false; $('deckInput').value = ''; render(); window.dispatchEvent(new CustomEvent('pose-deck-add',{detail:state.photos})); }
   }
 
-  window.addEventListener('pose-mask-updated', e => { const p = state.photos.find(p => p.id === e.detail.id); if (p && e.detail.blob instanceof Blob) { p.mask = e.detail.blob; save([p]); } });
+  // PosePreparation validates and commits corrected masks with their derived
+  // guide assets. Saving an event candidate here would persist it before validation.
   $('spinBtn').addEventListener('click', spin); $('hubBtn').addEventListener('click', spin);
   ['addBtn', 'emptyUpload'].forEach(id => $(id).addEventListener('click', () => { if (!blocked()) $('photoInput').click(); }));
   $('photoInput').addEventListener('change', event => addFiles(Array.from(event.target.files || [])));
@@ -813,21 +814,21 @@
   });
 })();
 </script>
-<script src="./releases/0.7.1-rc.22/model-assets.js"></script>
-<script src="./releases/0.7.1-rc.22/masks.js"></script>
-<script src="./releases/0.7.1-rc.22/pose-fit.js"></script>
-<script src="./releases/0.7.1-rc.22/pose-engine.js"></script>
-<script src="./releases/0.7.1-rc.22/pose-semantics.js"></script>
-<script src="./releases/0.7.1-rc.22/job-lifecycle.js"></script>
-<script src="./releases/0.7.1-rc.22/preprocess.js"></script>
-<script src="./releases/0.7.1-rc.22/recap-art.js"></script>
-<script src="./releases/0.7.1-rc.22/recap.js"></script>
-<script src="./releases/0.7.1-rc.22/registration.js"></script>
-<script src="./releases/0.7.1-rc.22/mesh-safety.js"></script>
-<script src="./releases/0.7.1-rc.22/tps-adapter.js"></script>
-<script src="./releases/0.7.1-rc.22/person-engine.js"></script>
-<script src="./releases/0.7.1-rc.22/camera.js"></script>
-<script src="./releases/0.7.1-rc.22/tracking-state.js"></script>
-<script src="./releases/0.7.1-rc.22/coach.js"></script>
+<script src="./releases/0.7.1-rc.23/model-assets.js"></script>
+<script src="./releases/0.7.1-rc.23/masks.js"></script>
+<script src="./releases/0.7.1-rc.23/pose-fit.js"></script>
+<script src="./releases/0.7.1-rc.23/pose-engine.js"></script>
+<script src="./releases/0.7.1-rc.23/pose-semantics.js"></script>
+<script src="./releases/0.7.1-rc.23/job-lifecycle.js"></script>
+<script src="./releases/0.7.1-rc.23/preprocess.js"></script>
+<script src="./releases/0.7.1-rc.23/recap-art.js"></script>
+<script src="./releases/0.7.1-rc.23/recap.js"></script>
+<script src="./releases/0.7.1-rc.23/registration.js"></script>
+<script src="./releases/0.7.1-rc.23/mesh-safety.js"></script>
+<script src="./releases/0.7.1-rc.23/tps-adapter.js"></script>
+<script src="./releases/0.7.1-rc.23/person-engine.js"></script>
+<script src="./releases/0.7.1-rc.23/camera.js"></script>
+<script src="./releases/0.7.1-rc.23/tracking-state.js"></script>
+<script src="./releases/0.7.1-rc.23/coach.js"></script>
 </body>
 </html>
