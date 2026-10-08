@@ -153,8 +153,8 @@ FitResult comparePoses(Map<String,PosePoint> target,Map<String,PosePoint> live){
       source[entry.key]=Point(p.x,p.y);
       adapted[entry.key]=Point(p.x+w.dx,p.y+w.dy);
     }
-    // These are candidate anchors, not a qualified TPS/image mesh. The active
-    // guide renderer remains rigid; any future interpolation needs mesh checks.
+    // These are anatomical proposals only. The active renderer additionally
+    // qualifies every interpolated triangle before displaying a mesh.
     if(!qualifyAnchors(source,adapted).accepted)warp.clear();
   }
 
@@ -174,3 +174,4 @@ FitResult comparePoses(Map<String,PosePoint> target,Map<String,PosePoint> live){
   return FitResult(score:score,shape:shape,framing:framing,hint:hint,perJoint:per,visible:visible,total:_important.length,
     adaptiveX:adaptiveX,adaptivePressure:adaptivePressure,canonicalSpread:canonicalSpread,warp:warp);
 }
+
