@@ -12,13 +12,21 @@ class ArticulatedMesh {
 }
 
 ArticulatedMesh? buildArticulatedMesh(Map<String, Point<double>> anchors,
-    Map<String, Point<double>> adapted, {required Map<String, Point<double>> observedLive, int columns=6, int rows=8}) {
-  if (columns<2 || rows<2 || columns>12 || rows>16 ||
+    Map<String, Point<double>> adapted, {required Map<String, Point<double>> observedLive, double viewportAspect=1, int columns=6, int rows=8}) {
+  if (!viewportAspect.isFinite || viewportAspect<=0 ||
+      columns<2 || rows<2 || columns>12 || rows>16 ||
       !qualifyAnchors(anchors, adapted).accepted) return null;
   // A mesh may only follow anatomy with enough actual limb observations.
   if (anchors.length<8 || !anchors.keys.every(observedLive.containsKey) ||
       observedLive.values.any((p)=>!p.x.isFinite || !p.y.isFinite || p.x<0 || p.x>1 || p.y<0 || p.y>1) || anchors.values.any((p)=>
       p.x<0 || p.x>1 || p.y<0 || p.y>1)) return null;
+  // Normalized x/y coordinates have unequal physical units in a portrait
+  // viewport. Check bone direction and area in diagonal-normalized pixels too.
+  final diagonal=sqrt(viewportAspect*viewportAspect+1);
+  final metricX=viewportAspect/diagonal,metricY=1/diagonal;
+  Map<String,Point<double>> physical(Map<String,Point<double>> points)=>
+      {for(final e in points.entries)e.key:Point(e.value.x*metricX,e.value.y*metricY)};
+  if(!qualifyAnchors(physical(anchors),physical(adapted)).accepted)return null;
   final source=<Point<double>>[], destination=<Point<double>>[];
   for(var y=0;y<=rows;y++) {
     for(var x=0;x<=columns;x++) {
@@ -89,3 +97,4 @@ bool qualifyMesh(List<Point<double>> source,List<Point<double>> destination,
   }
   return true;
 }
+
