@@ -108,6 +108,30 @@ export async function executeCommand(repository, request, owner, hash, ports={})
       return {status:201,body:snapshot};
     });
   }
+  const revealMatch=path.match(/^\/wallet\/([^/]+)\/reveal$/);
+  if(revealMatch && request.method==='POST') {
+    if(!uuid.test(revealMatch[1]))return fail(404,'not_found','Wallet item unavailable.');
+    const body=await request.readBody();
+    if(!validators.RevealRequest(body)||!Number.isSafeInteger(body.expected_version)||url.search)return fail(400,'invalid_request','Invalid reveal request.');
+    const row=await repository.wallet(revealMatch[1]);
+    if(!row)return fail(404,'not_found','Wallet item unavailable.');
+    if(Number(row.version)!==body.expected_version)return fail(409,'conflict','This Wallet item changed. Reload before revealing.');
+    if(!row.has_code)return fail(404,'not_found','Wallet code unavailable.');
+    if(!ports.walletVault||!ports.encryption)return fail(503,'release_disabled','Wallet reveal requires a qualified vault service.');
+    // Retrieve under the authenticated transaction and bind decryption to both
+    // owner and resource. No code is written into a receipt, audit or revision.
+    const encrypted=await repository.walletSecret(row.id,owner,body.expected_version);
+    if(!encrypted)return fail(404,'not_found','Wallet code unavailable.');
+    const code=ports.encryption.open(encrypted,'wallet:'+owner+':'+row.id);
+    const result=await receipt(repository,owner,'POST '+path,request.idempotencyKey,body,async()=>{
+      const audit_event_id=randomUUID();
+      await repository.audit({id:audit_event_id,owner,action:'wallet.secret.'+body.action,resource:row.id});
+      return {status:200,body:{wallet_item_id:row.id,expires_at:new Date(Date.now()+60000).toISOString(),audit_event_id}};
+    });
+    if(result.status!==200)return result;
+    if(Date.parse(result.body.expires_at)<=Date.now())return fail(409,'conflict','Reveal expired. Start a new explicit action.');
+    return {status:200,body:validResponse('RevealedSecret',{...result.body,code})};
+  }
   const walletMatch=path.match(/^\/wallet\/([^/]+)$/);
   if(walletMatch && ['PATCH'].includes(request.method)) {
     if(!uuid.test(walletMatch[1]))return fail(404,'not_found','Wallet item unavailable.');
@@ -210,3 +234,4 @@ export async function executeCommand(repository, request, owner, hash, ports={})
   // No fabricated wallet, source, signup, or scheduler responses.
   return fail(503,'release_disabled','This service capability is not enabled.');
 }
+

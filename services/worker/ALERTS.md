@@ -1,0 +1,15 @@
+# Candidate durable alert worker
+
+`evaluateObservation(tx, observation, previous, {now})` belongs inside the **same** ingestion transaction. Only accepted, confirmed, non-low-quality fresh exact-variant evidence advances watch state. Caller supplies previous evidence for the identical context. Rules honor any_drop, target crossing and restock_enabled; unknown stock is not out-of-stock. A first accepted price establishes baseline. Simultaneous reasons share one episode. PostgreSQL locks the watch before changing its floor, and episode/outbox inserts share that transaction. No public fault/debug route exists.
+
+`enqueueEpisode(tx, {ownerId,watchId,ruleVersion,type,eventKey,evidenceIds,reasons,payload,at})` is also available for Wallet reminders. It returns IDs or null on the persistent unique-key duplicate. No receipt is invented.
+
+`dispatchAlerts(db, provider, {now,quietHoursActive,revalidate,limit})` drains only due rows. Quiet-hour callbacks are owner scoped. Before a submission it checks actual current evidence, lifecycle, rule revision, source failures and freshness. A durable `unknown` claim is committed **before** the provider call. Crashes/timeouts remain unknown; later runs perform `provider.lookup(deliveryKey)`, never another submission. Explicit rejected submissions become failed and require operator resolution. Provider lookup is bounded by the caller's adapter; this module has no external network adapter and sends no actual email.
+
+The provider interface is `submit({deliveryKey,payload})` and optional `lookup(deliveryKey)`. Accepted/delivered result states must come from that adapter's actual response; `messageId` is optional. Unknown or unavailable lookup keeps unknown. Accepted is distinct from delivered. The injected deterministic sink used by tests is synthetic evidence only.
+
+Wallet rows require the caller's `revalidate(tx,row)` callback; default is fail closed. Wallet worker owns revision/status/expiry validation. Separate worker database credentials require explicit membership in the purpose-limited roles; the shopper basket_api role receives none. Each function switches to basket_alert_worker and restores the previous role on success; any failure requires the enclosing transaction to roll back. Migration008 preserves foundation bytes.
+
+Local command: `node --test services/worker/alerts.test.mjs`. These isolated tests use **PGlite WASM PostgreSQL**, not native server/process-crash or authorized email evidence. Native PostgreSQL multi-process crashes, held-out review, approved provider/recipient, live source qualification and calendar-derived quiet preferences remain separate gates. No customer delivery or release is claimed.
+
+Known boundary: external submission cannot be atomic with a later shopper pause/deletion; the pre-effect claim revalidates under DB locks, and a subsequently uncertain effect stays unknown. The adapter must honor a delivery key and provide reconciliation where supported. No safe automatic retry is inferred from silence. Digest aggregation and live scheduler deployment are not implemented here.

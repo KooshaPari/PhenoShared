@@ -1,0 +1,27 @@
+# Alumnium preview QA delta
+
+Candidate harness update, 2026-10-08. This changes no product source, protected test, oracle, money expectation or release gate.
+
+## Actual failure and limits
+
+GitHub run `37761984112`, job `113260365238`, reached a real local Ollama inference session and returned from the compound `Alumni.do()` and natural-language `Alumni.check()`. The independent storage assertion then failed. That combined assertion checked exact synthetic title, one match, target `9999`, `manual_only` tracking and empty history. Prior artifacts retained only a generic `AssertionError`, not form values, saved values or executed actions. Therefore it is not established whether the model omitted a field, submitted the wrong form, lost the save, or falsely accepted its own check. An unsupported root-cause claim would exceed the evidence.
+
+The old instruction bundled opening, four fields and submit into one model task. It also reloaded immediately after the library return, without waiting for the actual asynchronous browser save. The updated harness waits for the real saved state before reload and verifies each field immediately after its model action. This resolves a concrete race in the harness and narrows model failures; it does not presume those changes cure the observed run.
+
+## New proof obligations
+
+The AI lane performs six bounded model action calls: open form, URL, title, variant, target, submit. Each has an independent observed postcondition and before/after form, synthetic storage, accessibility tree and screenshot evidence. No deterministic fill or click repairs the AI lane. Exact URL and variant are additionally checked. The original `9999`, `manual_only` and empty-history assertions remain required before and after reload. A final AI assertion is accepted only together with actual visible title evidence. Every completed case records its ID; a failing stage cannot become a green library-return count.
+
+A separate deterministic Chromium control lane exercises actual origin save, reload, duplicate rejection, paused edit and monetary target preservation, separate browser-context isolation, and deletion after reload. These six controls are not six additional Alumnium successes and do not satisfy protected alpha scenarios. They distinguish browser implementation behavior from the AI task execution path.
+
+Network routes block every non-local HTTP(S) request across the fresh context including popups, source resolution remains disabled, service workers are blocked, and all input is synthetic. Ollama must be loopback HTTP with an explicitly `ollama/` model. No cloud model credential, merchant crawl or paid fallback is configured. The workflow remains on the work branch with read-only GitHub contents permission, pinned actions and a verified Ollama archive. Cache reuse is disabled; local debug logs have optional environment payloads disabled. Evidence retention remains seven days.
+
+The control lane is bounded to 90 seconds; AI inference remains bounded to 480 seconds and the overall job to 15 minutes. A deadline remains BLOCKED. Model/action retries remain one; failures are preserved, not rerun until one passes.
+
+## Validation at preparation time
+
+- Python compilation passed with Python 3.12.
+- Actual local control execution returned BLOCKED, no cases executed: Chromium runtime is absent in this restored workspace.
+- No corrected AI-run pass has been obtained yet. Run the prepared workflow on the batched candidate commit and inspect the per-stage evidence.
+- The old run's independent assertion failure remains historical FAIL.
+- This is only the browser-local Drop preview. Authenticated service/UI integration, Safari and Apple device qualification, independent review and the blocked alpha cases remain separate obligations.

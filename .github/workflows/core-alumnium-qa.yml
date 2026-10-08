@@ -2,7 +2,7 @@ name: Local Alumnium preview exploration
 on:
   push:
     branches: [work/core-account-isolation]
-    paths: ['.github/workflows/core-alumnium-qa.yml', 'services/core/quality/exploration.py']
+    paths: ['.github/workflows/core-alumnium-qa.yml', 'services/core/quality/exploration.py', 'services/core/quality/exploration-*']
 permissions:
   contents: read
 concurrency:
@@ -20,6 +20,10 @@ jobs:
       ALUMNIUM_MODEL: ollama/qwen3.5:0.8b
       LANGCHAIN_CODEX_LITTERBOX_UPLOAD: 'false'
       ALUMNIUM_DEBUG: 'false'
+      ALUMNIUM_CACHE: 'none'
+      ALUMNIUM_LOG_LEVEL: debug
+      ALUMNIUM_LOG_PATH: agent-progress/ci-alumnium/local-ai-debug.log
+      ALUMNIUM_LOG_DEBUG_EXTRA: ''
       ALUMNIUM_MODEL_RETRIES: '1'
       ALUMNIUM_RETRIES: '1'
       ALUMNIUM_MODEL_TIMEOUT: '180'
@@ -39,6 +43,11 @@ jobs:
           export PATH="$RUNNER_TEMP/shopping-home-tools/node_modules/.bin:$PATH"
           cd prototype
           node scripts/build.mjs
+      - name: Verify deterministic preview controls independently of AI
+        run: |
+          set -euo pipefail
+          mkdir -p agent-progress/ci-alumnium
+          timeout 90s python services/core/quality/exploration.py --control 2>&1 | tee agent-progress/ci-alumnium/control.log
       - name: Install verified official Ollama release and local model
         run: |
           set -euo pipefail
@@ -58,7 +67,7 @@ jobs:
         run: |
           set +e
           set -o pipefail
-          timeout 480s python services/core/quality/exploration.py | tee agent-progress/ci-alumnium/exploration.log
+          timeout 480s python -u services/core/quality/exploration.py 2>&1 | tee agent-progress/ci-alumnium/exploration.log
           code=$?
           if [ "$code" = 124 ]; then
             echo '{"lane":"Alumnium preview exploration","status":"BLOCKED","reason":"480 second local inference deadline"}' | tee agent-progress/ci-alumnium/deadline.json
@@ -73,3 +82,4 @@ jobs:
           path: agent-progress/ci-alumnium
           retention-days: 7
           if-no-files-found: error
+

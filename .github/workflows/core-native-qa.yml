@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/core-native-qa.yml'
       - 'services/core/**'
+      - 'services/worker/**'
       - 'db/migrations/**'
 permissions:
   contents: read
@@ -24,6 +25,11 @@ jobs:
         run: |
           node --version
           npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run isolated core and worker SQL suites
+        run: |
+          set -euo pipefail
+          npm --prefix services/core test
+          node --test --test-concurrency=1 services/worker/*.test.mjs
       - name: Provision disposable loopback PostgreSQL
         run: |
           set -euo pipefail
@@ -53,6 +59,14 @@ jobs:
         run: |
           set -euo pipefail
           node quality/recovery.mjs | tee recovery-qa-result.json
+      - name: Exercise native worker concurrency and restricted roles
+        working-directory: services/core
+        env:
+          CORE_QA_ADMIN_DATABASE_URL: postgres://postgres@127.0.0.1:55432/shopping_home_qa_ci
+          CORE_QA_RUNTIME_DATABASE_URL: postgres://basket_qa_runtime_ci@127.0.0.1:55432/shopping_home_qa_ci
+        run: |
+          set -euo pipefail
+          node quality/workers-native.mjs | tee workers-native-qa-result.json
       - name: Stop disposable PostgreSQL
         if: always()
         run: |

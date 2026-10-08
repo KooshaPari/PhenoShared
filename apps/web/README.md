@@ -1,0 +1,35 @@
+# Private authenticated browser candidate
+
+React DOM client over the existing core API. This is an additive implementation candidate, not DROP-1.3.0 and not a public application release. `prototype/**` remains unchanged.
+
+## Run in private development
+
+```
+cd services/core
+npm ci --ignore-scripts
+# Start core with the existing externally provisioned isolated database and encryption configuration.
+cd ../../apps/web
+npm ci --ignore-scripts
+npm run build
+SH_PRIVATE_DEV=1 CORE_LOOPBACK_ORIGIN=http://127.0.0.1:8787 npm start
+```
+
+Only IPv4 loopback is supported. Connect with an **externally provisioned synthetic development session** through the password input. The client does not create accounts, receive tokens from URL parameters, store bearer credentials in cookies/localStorage/sessionStorage, or bundle credentials. Refresh requires reconnecting. Do not use real personal data or production sessions. Auth provider onboarding and secure production sessions remain unbuilt.
+
+The same-origin gateway validates Host, accepts same-origin mutation requests only, bounds bodies, allowlists API routes, disables caching, and forwards to the actual loopback core. It does not log request bodies or headers. It cannot be started without the explicit private development flag. It is not a production proxy or trusted authorization boundary; core authentication/RLS remains authoritative.
+
+## Implemented slice
+
+Home, authenticated owned Wishlist, explicit paste capture review, explicit save, detail, editable notes/status, optimistic version conflict with retained draft, reload without erasing draft, pagination, session revocation and local disconnect on uncertain sign-out. Original URL and parameters are retained in the core capture encryption path. Manual-only capture visibly discloses unknown price/stock, unverified variant, and unavailable monitoring/notifications. Short title/note limits fail without truncation while CD-001/CD-002 remain pending.
+
+Shared behavior comes from existing core commands and protected request/response shapes. There is no second browser-local domain store. React replaces rendering only; esbuild is a private build shell in the prescribed React DOM family, with no framework/deployment migration claims.
+
+## Actual evidence and limits
+
+`npm run build` passed locally. `npm test` passed 9 candidate cases: CLIENT-01 through CLIENT-08 and CLIENT-HTTP-01. The HTTP case calls actual core through the private gateway and checks isolated PGlite SQL persistence, explicit save boundary, replay, stale edit denial, owner isolation and session revocation. PGlite is not native PostgreSQL.
+
+`npm run test:browser` is a runnable Chromium action suite with 8 candidate bindings; its local result is BLOCKED because Chromium installation failed (truncated download / alternate gateway error). It writes `test-results/browser.json`. Run `npx playwright install --with-deps chromium` on an isolated CI runner, then `npm run build && npm run test:browser`. No cloud secrets are needed. No inherited preview result qualifies this new client. CR004 proposes independent binding review; the existing protected harness must continue reporting new-client qualification BLOCKED until reviewed.
+
+Unbuilt/unqualified: production login/signup/refresh, actual Safari/macOS/iOS/Firefox device checks, extension/OS share handoff, guest/offline saves, source resolver, variant confirmation, manual target editing, verified observations and monitor/outbox delivery, Wallet UI, account export/deletion UI, persisted Wishlist sorting, polished owner alpha URL, screen-reader/manual accessibility qualification. These are visible gaps, not hidden passes. Only the short-input online manual slice is implemented.
+
+Rollback: remove `apps/web` and CR004; core and original Drop do not depend on this tree. No existing data migration or cloud setting is changed.

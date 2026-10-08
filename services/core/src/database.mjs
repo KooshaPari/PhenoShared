@@ -4,9 +4,14 @@ import { createHash } from 'node:crypto';
 
 export async function bootstrap(db) {
   const original = await readFile(new URL('../../../specification/db/v1/001_foundation.reference.sql', import.meta.url), 'utf8');
-  const addon = (await Promise.all(['002_core_access.sql','003_wallet_capture_access.sql','004_deletion_requests.sql','005_preferences_access.sql','006_retailer_catalogue.sql'].map(name=>readFile(new URL('../../../db/migrations/'+name,import.meta.url),'utf8')))).join('\n');
+  let addon = (await Promise.all(['002_core_access.sql','003_wallet_capture_access.sql','004_deletion_requests.sql','005_preferences_access.sql','006_retailer_catalogue.sql','010_wallet_vault.sql'].map(name=>readFile(new URL('../../../db/migrations/'+name,import.meta.url),'utf8')))).join('\n');
   if ((await db.query("SELECT to_regnamespace('basket_v1') AS existing")).rows[0].existing)
     throw new Error('Bootstrap requires a fresh database; existing schema was preserved.');
+  const existingRole=(await db.query("SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,rolcanlogin,rolinherit FROM pg_roles WHERE rolname='basket_api'")).rows[0];
+  if(existingRole){
+    if(Object.values(existingRole).some(Boolean))throw new Error('Existing API role has unsafe attributes');
+    addon=addon.replace('CREATE ROLE basket_api NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;', '-- Existing cluster API role validated; privileges remain database scoped.');
+  }
   // Original protected reference is consumed unchanged, with its outer transaction
   // moved around both files so a failed access migration leaves neither half installed.
   if (!original.includes('\nBEGIN;\n') || !original.endsWith('COMMIT;\n')) throw new Error('Unexpected reference transaction format');
@@ -17,7 +22,7 @@ export async function bootstrap(db) {
     await db.query(`CREATE TABLE basket_v1.core_migration_receipt
       (version text PRIMARY KEY, reference_sha256 text NOT NULL, access_sha256 text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())`);
     await db.query('INSERT INTO basket_v1.core_migration_receipt(version,reference_sha256,access_sha256) VALUES ($1,$2,$3)',
-      ['core-access-0.5', createHash('sha256').update(original).digest('hex'), createHash('sha256').update(addon).digest('hex')]);
+      ['core-access-0.6', createHash('sha256').update(original).digest('hex'), createHash('sha256').update(addon).digest('hex')]);
     await db.query('COMMIT');
   } catch (e) { await db.query('ROLLBACK'); throw e; }
 }
@@ -56,3 +61,4 @@ export function nativeDatabase(connectionString) {
     close: () => pool.end()
   };
 }
+

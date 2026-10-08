@@ -22,6 +22,7 @@ export function postgresRepository(db) {
     },
     async listWallet(cursor,limit) { return (await db.query("SELECT * FROM basket_v1.wallet_item WHERE deletion_requested_at IS NULL AND ($1::uuid IS NULL OR id>$1::uuid) ORDER BY id LIMIT $2",[cursor,limit])).rows; },
     async wallet(id) { return (await db.query('SELECT * FROM basket_v1.wallet_item WHERE id=$1 AND deletion_requested_at IS NULL',[id])).rows[0]; },
+    async walletSecret(id,owner,version) { return (await db.query('SELECT basket_v1.read_owned_wallet_secret($1,$2,$3) AS ciphertext',[id,owner,version])).rows[0].ciphertext; },
     async retailerExists(id) { return (await db.query('SELECT id FROM basket_v1.retailer WHERE id=$1',[id])).rows.length>0; },
     async createWallet({id,owner,body}) {
       return (await db.query(`INSERT INTO basket_v1.wallet_item
@@ -74,3 +75,4 @@ export function postgresRepository(db) {
       VALUES($1,$2,$2,$3,$4,'{}',statement_timestamp())`,[id,owner,action,resource]); }
   };
 }
+

@@ -1,0 +1,66 @@
+{
+  "schema_version": "SH-PARALLEL-IMPLEMENTATION-1",
+  "recorded_at": "2026-10-08T22:13:28.120426+00:00",
+  "status": "PARTIAL_QUALIFICATION",
+  "agents": [
+    "source_worker",
+    "alert_worker",
+    "wallet_worker",
+    "core_service",
+    "authenticated_client",
+    "ai_qa"
+  ],
+  "scope": [
+    "qualified synthetic source ingestion and scheduling",
+    "atomic alert episodes/outbox and controlled dispatch",
+    "Wallet expiry/reminders/DST",
+    "owner-bound encrypted vault reveal",
+    "authenticated React DOM client",
+    "bounded Alumnium actions and diagnostics",
+    "restricted native worker concurrency lane"
+  ],
+  "actual_results": {
+    "core_integrated": {
+      "tests": 61,
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0,
+      "bootstrap": "core-access-0.6 plus workers in dedicated worker boundary tests"
+    },
+    "alpha": {
+      "passed": 44,
+      "failed": 0,
+      "blocked": 10,
+      "total": 54,
+      "receipt": "agent-progress/alert-integration-20261008/result.json",
+      "sha256": "4651bfbb52ffaa9fc75b016ac0dd7feea8bf2d3ab83233e31f1196154d581870"
+    },
+    "worker_isolated_reported": {
+      "source": 3,
+      "alerts": 15,
+      "wallet": 7
+    },
+    "authenticated_client_reported": {
+      "build": "PASS",
+      "tests": 9,
+      "browser": "BLOCKED locally; candidate CI pending"
+    },
+    "native_workers": "BLOCKED locally; candidate CI pending",
+    "alumnium": "prior FAIL retained; diagnostic correction pending actual CI"
+  },
+  "protected_drift": [],
+  "release_status": "BLOCKED",
+  "limits": [
+    "controlled source and notification transports only",
+    "CR003/CR004 and CD001/CD002 independent reviews unresolved",
+    "native worker/browser/AI CI must execute before success claimed",
+    "Safari/iOS/device evidence absent",
+    "no merge, deployment, paid spend, real email, merchant crawl or shopping performed"
+  ],
+  "rollback": "Revert additive candidate batch on work/core-account-isolation; main/prototype/protected inputs untouched",
+  "next_dependency_ready_work": [
+    "execute native worker and Chromium candidate CI",
+    "diagnose any CI failure from retained stage evidence",
+    "complete capture/sales/outbound integration and genuine crash protocol coverage"
+  ]
+}

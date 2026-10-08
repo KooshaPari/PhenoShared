@@ -1,0 +1,60 @@
+name: Candidate authenticated client QA
+on:
+  push:
+    branches: [work/core-account-isolation]
+    paths:
+      - 'apps/web/**'
+      - 'services/core/**'
+      - 'db/migrations/**'
+      - '.github/workflows/core-client-qa.yml'
+permissions:
+  contents: read
+concurrency:
+  group: shopping-home-client-qa
+  cancel-in-progress: true
+jobs:
+  client:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare private candidate evidence
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web/test-results apps/web/evidence
+          node --version > apps/web/evidence/node-version.txt
+          npm --version > apps/web/evidence/npm-version.txt
+          git rev-parse HEAD > apps/web/evidence/candidate-commit.txt
+          sha256sum apps/web/package-lock.json services/core/package-lock.json > apps/web/evidence/dependency-locks.txt
+      - name: Install locked candidate dependencies without lifecycle scripts
+        run: |
+          set -euo pipefail
+          npm --prefix services/core ci --ignore-scripts --no-audit --no-fund 2>&1 | tee apps/web/evidence/core-install.log
+          npm --prefix apps/web ci --ignore-scripts --no-audit --no-fund 2>&1 | tee apps/web/evidence/client-install.log
+      - name: Build actual React client and exercise client and HTTP checks
+        run: |
+          set -euo pipefail
+          npm --prefix apps/web run build 2>&1 | tee apps/web/evidence/client-build.log
+          npm --prefix apps/web test 2>&1 | tee apps/web/evidence/client-tests.log
+          sha256sum apps/web/dist/app.js apps/web/dist/index.html > apps/web/evidence/client-build-hashes.txt
+      - name: Install pinned browser in disposable runner
+        working-directory: apps/web
+        run: |
+          set -euo pipefail
+          npx --no-install playwright install --with-deps chromium 2>&1 | tee evidence/browser-install.log
+      - name: Exercise actual browser through gateway and core into isolated SQL
+        run: |
+          set -euo pipefail
+          npm --prefix apps/web run test:browser 2>&1 | tee apps/web/evidence/browser-run.log
+      - name: Preserve private candidate evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authenticated-client-candidate-evidence
+          path: |
+            apps/web/test-results
+            apps/web/evidence
+          retention-days: 7
+          if-no-files-found: error

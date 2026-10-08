@@ -6,6 +6,8 @@ on:
       - '.github/workflows/core-preview-qa.yml'
       - 'prototype/**'
       - 'services/core/**'
+      - 'services/worker/**'
+      - 'db/migrations/**'
       - 'tools/**'
 permissions:
   contents: read
@@ -46,3 +48,4 @@ jobs:
           path: agent-progress/ci-preview
           retention-days: 7
           if-no-files-found: error
+

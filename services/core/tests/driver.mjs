@@ -1,16 +1,40 @@
 import { createInterface } from 'node:readline';
 import { randomUUID } from 'node:crypto';
 import { testEnvironment } from './support.mjs';
-let env,last;
+import {sourceAction} from './driver-source.mjs';
+import {alertAction,createProvider} from './driver-alerts.mjs';
+import {walletAction} from './driver-wallet.mjs';
+let env,last,state;
 async function dispatch(action,p) {
   if(action==='reset') {
     if(p.fixture?.data_class!=='synthetic_test_only')throw new Error('Only the synthetic fixture is permitted');
     const previous=env;
     if(previous)await previous.close(true);
-    env=await testEnvironment(p.fixture,previous);
+    env=await testEnvironment(p.fixture,previous,{workers:true,walletVault:true});
+    state={fixture:p.fixture,now:p.fixture.clock,provider:createProvider(),quietHoursActive:false};
     return {isolated_test_environment:true,external_payments_enabled:false,database_kind:'PGlite embedded PostgreSQL; native role connections unqualified'};
   }
   if(!env)return null;
+  if(action==='reveal'){
+    const row=(await env.pg.query('SELECT version FROM basket_v1.wallet_item WHERE id=$1',[env.id(p.wallet)])).rows[0];
+    const result=last=await env.request(p.actor,'POST','/wallet/@'+p.wallet+'/reveal',{expected_version:Number(row?.version||1),action:p.action||'reveal'},{'Idempotency-Key':randomUUID()});
+    return {...result,code:result.body?.code??null};
+  }
+  if(action==='set_lifecycle'||action==='delete_watch'){
+    const row=(await env.pg.query('SELECT owner_id,version FROM basket_v1.watch WHERE id=$1',[env.id(p.watch)])).rows[0];
+    const actor=p.actor||[...env.ids].find(([,id])=>id===row.owner_id)?.[0];
+    return last=await env.request(actor,action==='delete_watch'?'DELETE':'PATCH','/watches/@'+p.watch,{expected_version:Number(row.version),...(action==='set_lifecycle'?{lifecycle:p.state}:{})},{'Idempotency-Key':randomUUID()});
+  }
+  if(action==='inspect'&&p.kind==='audit'){
+    const corrections=await sourceAction(env,state,action,p);
+    const rows=(await env.pg.query("SELECT * FROM basket_v1.audit_event WHERE action IN ('wallet.secret.reveal','wallet.secret.copy')")).rows;
+    const codes=state.fixture.wallet.filter(w=>w.code).map(w=>w.code);
+    return {...corrections,secret_reveals:rows.length,logged_secret_values:codes.filter(code=>JSON.stringify(rows).includes(code))};
+  }
+  for(const helper of [sourceAction,alertAction,walletAction]){
+    const result=await helper(env,state,action,p);
+    if(result!==null){if(state.last)last=state.last;return result;}
+  }
   if(action==='request')return last=await env.request(p.actor,p.method,p.path,p.body,p.headers);
   if(action==='revoke_session')return last=await env.request(p.actor,'DELETE','/session');
   if(action==='command' && p.operation==='watch.note')return last=await env.request(p.actor,'PATCH','/watches/@'+p.watch,
@@ -63,3 +87,4 @@ try {
     } catch(e) {console.error(e.message);console.log(JSON.stringify({seq,status:'ERROR',error:'Driver execution failed'}));}
   }
 } finally {if(env)await env.close();}
+

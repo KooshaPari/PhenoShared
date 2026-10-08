@@ -1,0 +1,58 @@
+{
+  "status": "PARTIAL_CANDIDATE",
+  "generated_at": "2026-10-08T22:09:17.026457+00:00",
+  "build": "PASS",
+  "candidate_node_cases": {
+    "result": "PASS",
+    "case_ids": [
+      "CLIENT-01",
+      "CLIENT-02",
+      "CLIENT-03",
+      "CLIENT-04",
+      "CLIENT-05",
+      "CLIENT-06",
+      "CLIENT-07",
+      "CLIENT-08",
+      "CLIENT-HTTP-01"
+    ],
+    "database": "isolated PGlite SQL; actual core HTTP and private loopback gateway"
+  },
+  "browser": {
+    "lane": "candidate authenticated React DOM client",
+    "database": "PGlite isolated SQL",
+    "status": "BLOCKED",
+    "cases": [],
+    "limits": [
+      "CR004 independent binding review pending",
+      "Safari/iOS not run",
+      "auth provider not built",
+      "native PostgreSQL not exercised by this lane"
+    ],
+    "reason": "Chromium is unavailable; install the pinned Playwright browser in the disposable runner",
+    "failure_stage": "browser launch",
+    "failure_type": "Error"
+  },
+  "protected_binding": "BLOCKED pending CR004 independent review",
+  "source_sha256": {
+    "apps/web/package.json": "54c61cdec07c1badc264ef86c9a03d6414fe206ca459760030135d593a6cdd26",
+    "apps/web/README.md": "812cac89533125a8f6060dbf6b545c289794c9581afac0bb945c1344536b184f",
+    "apps/web/.gitignore": "84ca697b1b9d3ddbb927200f9749fa668653c3a1eca8df4d1fc42b12fb6b4437",
+    "apps/web/package-lock.json": "8d32b92a6eb7d9ec4973e4fbe111638f66a15017ad0252777dad79df2fad4ffc",
+    "apps/web/src/app.jsx": "ffa66b06c1a8862ace7d2b0ba0ec6cc988f068d42a1f67434c2907eac671edb6",
+    "apps/web/src/app.css": "83a0281b7156854c0f0faad93fed0da9fcfc03b7895585679e30688ddfc7bc98",
+    "apps/web/src/index.html": "7eccc83c9aea5d51b2bfd204416ceaa49485236611e0439b6e7ae8ec5cafbc3b",
+    "apps/web/src/client.mjs": "e09715028477a1661192774aee2b910c1a6531684fce98e887aa3992e9e69bb0",
+    "apps/web/scripts/build.mjs": "28d373833c0aa480be9827a824a0ff81054ce095eee9bfb0d08d9c6c0ddb89f6",
+    "apps/web/scripts/serve.mjs": "8cd93e7cfc47ac6f6b993cb30ae7b7bd93b8c8b7ec96988c1b675aba946324ea",
+    "apps/web/tests/client.test.mjs": "cda6c1f04e6d30a74ecc95746965e943157dc6cb63456e8b66aa2284fa99a052",
+    "apps/web/tests/http.test.mjs": "ac74610f4a7a54cb906f705b18e662c0a5d567c2cc5a223ef254cd98dd27f7e4",
+    "apps/web/tests/browser.mjs": "77d42c1965189b887afcc75efb5b392e95be5a9ff27758c9fb4890c3f0f17bf9"
+  },
+  "limits": [
+    "not production auth",
+    "no Safari/iOS evidence",
+    "no native PostgreSQL in this client lane",
+    "manual-only capture: no verified source, price, stock, automatic monitoring or notification",
+    "original Drop not edited"
+  ]
+}

@@ -1,0 +1,25 @@
+# Candidate source ingestion and scheduling
+
+These private worker modules extend `basket_v1`'s existing observation, check window, attempt, policy, health, review and audit tables. They do not fetch merchants, grant shopper control authority, qualify a retailer or release the product.
+
+`007_source_worker.sql` introduces a purpose-limited `basket_source_worker` role, per-source runtime budget/control and operating state. Its default is stopped/denied/zero budget. Do not grant the role to `basket_api`. An independently restricted worker connection needs membership; private synthetic harnesses may assume the role. All observation writes are append-only through the inherited database trigger. Private observation RLS applies under `app.user_id`; public freshness never points to private evidence.
+
+Exports from `source.mjs`:
+
+- `ingestObservation(db,input,{now,onAccepted})`: requires real variant/policy UUIDs, exact selection evidence, integer minor price/currency, region and timestamp. Returns the persisted decision and whether current state advances. Wrong or generic variants, absent price/currency, changed currency, wrong region, contradictory fields, disallowed acquisition methods and expired/withdrawn policy are rejected. Over 70% changes and future evidence are quarantined and produce review cases. Receipt reuse with changed key facts fails.
+- `latestObservation(tx,{local_variant_id,context_fingerprint,audience,owner_id})`: exact-context accepted history ordered by observation time. Late evidence remains in history without rolling current freshness backward. Unchanged fresh prices advance freshness.
+- `correctObservation(db,{observationId,actorId,price_minor,reason,receipt_key},{now,onAccepted})`: requires current operator grant and an actual quarantined, variant-qualified anomaly. Appends a correction with `supersedes`, preserves the original receipt, records an audit, and runs the same accepted-evidence callback. Identity and currency contradictions cannot be reviewed into acceptance.
+- `planChecks(db,windows)`: persists all expected windows before dispatch. Shared public contexts coalesce by the reference uniqueness constraint. Private owner identity is included in default context hashes. Private fingerprints include the owner even when a caller supplies a shared context, preventing accidental private audience coalescing.
+- `runDueChecks(db,{now,dispatchLimit,fetch,onAccepted})`: bounded deterministic due drain, row locks with `SKIP LOCKED`, durable attempts and atomic budget reservations. `fetch` must be an independently authorized source transport; synthetic tests inject a controlled transport. Denied source/expired policy, source controls, exhausted budget, missing operating owner and funding stops prevent dispatch. Undispatched expired windows become missed and remain in the denominator. Network failure retains last accepted evidence; no uncontrolled retry loop.
+- `recordCheckFailure(db,{windowId,now})`: idempotently records failed windows; two public failed windows make public health stale. Private failure state remains on its window, avoiding contamination of shared public health.
+- `updateSourceState(db,{retailerId,access?,enabled?,remainingRequests?,region?})`, `setOperatingState(db,{state?,owner?})`, `capabilities(db)`: private operator-plane controls. Financial execution and route protection remain false.
+
+The accepted callback receives `(tx,persistedObservation,previousExactContext,{now})` inside the transaction, for current accepted observations only. `alerts.mjs` exports the corresponding evaluator. Any callback failure rolls back observation, health and episode/outbox changes together.
+
+## Actual evidence
+
+`node --test services/worker/source.test.mjs` executed three SQL-backed suites with 3 PASS, 0 FAIL, 0 skipped. Tests use isolated PGlite PostgreSQL-compatible SQL engines, consume the protected reference foundation unchanged, apply migration007, and actually execute qualification/correction triggers, review/audit writes, rollback, replay, ordering, coalescing, attempts, budgets and operating controls. This is local SQL implementation evidence, **not native PostgreSQL, merchant or operating qualification**. Root integration owns native PostgreSQL CI and the protected black-box driver.
+
+Covered slices: FA-SOURCE-03 through07 (qualification),10/11 (anomaly/correction),12/13 (order/freshness),08/09/17 (policy/control/budget),15/16 (coalescing/denominator), FA-OPS-01/02 (operating containment). Relevant requirements: SF-05, PE-01/02/03/04/05/06, OP-01/02, SH-ACQ-005/006, SH-SRC-003, SH-OPS-003, SH-DAT-002, BK-ALT-002. These mappings state intended implementation coverage; only execution of the protected driver establishes those case verdicts.
+
+Remaining boundaries: source rights, named retailer adapters and independent ground truth; retention/deletion authority; leasing crash recovery and retry policy; continuous schedule generation; long term reliability denominator; private-context health projection; privileged operator control authentication wiring and independent release review. No trusted live credentials or merchant endpoints are present.
