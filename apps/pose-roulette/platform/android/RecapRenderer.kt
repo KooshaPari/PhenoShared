@@ -24,7 +24,8 @@ class RecapRenderer(private val channel: MethodChannel) {
                 val start = (args["start"] as? Number)?.toDouble() ?: 0.0
                 val travel = (args["travel"] as? Number)?.toDouble() ?: (Math.PI * 10)
                 val style = args["style"] as? String ?: "snap"
-                encode(wheel, reference, photo, output, start, travel, style)
+                val segment = args["segment"] as? String ?: "full"
+                encode(wheel, reference, photo, output, start, travel, style, segment)
                 main { reply.success(output) }
             } catch (e: java.util.concurrent.CancellationException) {
                 main { reply.error("RECAP_CANCELLED", "Video export cancelled. The photo was not changed.", null) }
@@ -164,10 +165,17 @@ class RecapRenderer(private val channel: MethodChannel) {
         }
     }
 
-    private fun encode(wheelPath:String, referencePath:String, photoPath:String, output:String, start:Double, travel:Double, style:String){
+    private fun encode(wheelPath:String, referencePath:String, photoPath:String, output:String, start:Double, travel:Double, style:String, segment:String){
+        val range = when(segment) {
+            "full" -> 0 until 154
+            "spin" -> 0 until 61
+            "reference" -> 61 until 92
+            "final" -> 92 until 154
+            else -> throw IllegalArgumentException("Unknown recap segment")
+        }
         File(output).delete()
         val wheel=decode(wheelPath,1000);val ref=decode(referencePath);val photo=decode(photoPath)
-        val width=720;val height=1280;val fps=24;val frames=(6.4f*fps).roundToInt()
+        val width=720;val height=1280;val fps=24;val frames=range.count()
         val format=MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC,width,height).apply{
             setInteger(MediaFormat.KEY_COLOR_FORMAT,MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
             setInteger(MediaFormat.KEY_BIT_RATE,4_500_000)
@@ -202,14 +210,15 @@ class RecapRenderer(private val channel: MethodChannel) {
         }
         val startNs=System.nanoTime()
         try{
-            for(frame in 0 until frames){
+            for(localFrame in 0 until frames){
+                val frame=range.first+localFrame
                 if(cancelled)throw java.util.concurrent.CancellationException()
                 val canvas=surface.lockCanvas(null)
                 try{drawFrame(canvas,wheel,ref,photo,frame,fps,start,travel,style)}
                 finally{surface.unlockCanvasAndPost(canvas)}
                 drain(false)
-                if(frame%12==0)main{channel.invokeMethod("recapProgress",frame.toDouble()/frames)}
-                val wanted=startNs+((frame+1)*1_000_000_000L/fps)
+                if(localFrame%12==0)main{channel.invokeMethod("recapProgress",localFrame.toDouble()/frames)}
+                val wanted=startNs+((localFrame+1)*1_000_000_000L/fps)
                 val remain=wanted-System.nanoTime()
                 if(remain>0)Thread.sleep(remain/1_000_000L,(remain%1_000_000L).toInt())
             }
@@ -224,3 +233,4 @@ class RecapRenderer(private val channel: MethodChannel) {
         }
     }
 }
+
