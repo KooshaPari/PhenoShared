@@ -33,7 +33,7 @@ jobs:
           pg_bin="$(dirname "$pg_bin")"
           echo "PG_QA_BIN=$pg_bin" >> "$GITHUB_ENV"
           "$pg_bin/initdb" -D "$RUNNER_TEMP/shopping-home-pg" -A trust -U postgres
-          "$pg_bin/pg_ctl" -D "$RUNNER_TEMP/shopping-home-pg" -l "$RUNNER_TEMP/shopping-home-pg.log" -o "-h 127.0.0.1 -p 55432" start
+          "$pg_bin/pg_ctl" -D "$RUNNER_TEMP/shopping-home-pg" -l "$RUNNER_TEMP/shopping-home-pg.log" -o "-h 127.0.0.1 -p 55432 -k $RUNNER_TEMP" start || { cat "$RUNNER_TEMP/shopping-home-pg.log"; exit 1; }
           "$pg_bin/psql" -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE shopping_home_qa_ci'
           "$pg_bin/psql" -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'CREATE ROLE basket_qa_runtime_ci LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION'
       - name: Exercise native HTTP and database boundaries
