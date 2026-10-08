@@ -18,6 +18,7 @@ import 'silhouette_fit.dart';
 import 'tracking.dart';
 import 'preparation_job.dart';
 import 'manual_mask_commit.dart';
+import 'manual_mask_validation.dart';
 import 'camera_lifecycle.dart';
 import 'camera_frame_geometry.dart';
 import 'camera_capture_completion.dart';
@@ -125,7 +126,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   }
   @override void dispose(){
     final manual=widget.pose.prep.job;
-    if(manual!=null&&manual.active&&manual.jobId.startsWith('manual-')){
+    if(manual!=null&&manual.active&&identical(manualCommit?.job,manual)){
       manualCommit?.rollback();
       manual.finish('cancelled',DateTime.now().millisecondsSinceEpoch);
       persistManualTerminal(manual);
@@ -185,15 +186,17 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     final manualGeneration=maskGeneration;
     final path=widget.pose.maskPath;
     if(path==null||path==loadedMaskPath||!await File(path).exists())return;
+    ui.Image? owned;
     try{
       final fresh=await pictureFile(path,maxSide:1280);
+      owned=fresh;
       final rgba=await fresh.toByteData(format:ui.ImageByteFormat.rawRgba);
       final stats=rgba==null?null:SilhouetteStats.fromRgba(rgba.buffer.asUint8List(),fresh.width,fresh.height,stride:2);
-      if(!mounted||maskBusy||manualGeneration!=maskGeneration||widget.pose.maskPath!=path){fresh.dispose();return;}
+      if(!mounted||maskBusy||manualGeneration!=maskGeneration||widget.pose.maskPath!=path)return;
       final old=mask;setState((){mask=fresh;referenceSilhouette=stats;loadedMaskPath=path;
         tracking.reset();fit=null;livePoints={};silhouetteMatch=null;if(!guideBypass)mode='outline';
-        message=widget.pose.prep.quality=='native-quality'?'Detailed local guide ready.':'Fast guide ready; quality refinement continues in the background.';});old?.dispose();
-    }catch(_){}
+        message=widget.pose.prep.quality=='native-quality'?'Detailed local guide ready.':'Fast guide ready; quality refinement continues in the background.';});owned=null;old?.dispose();
+    }catch(_){}finally{owned?.dispose();}
   }
 
   mlpose.InputImage? inputFromCamera(CameraController c,CameraImage image){
@@ -302,12 +305,11 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   }
   PreparationJob manualJob(int token){
     // Explicit replacement owns this guide before any asynchronous work.
-    widget.pose.prep.quality='manual';
     final now=DateTime.now().millisecondsSinceEpoch;
     final job=PreparationJob(jobId:'manual-${uniqueId()}',generation:token,
       sourceRevision:widget.pose.path,startedAt:now,deadline:now+30000,
       attempt:(widget.pose.prep.job?.attempt??0)+1,stage:'manual-segmentation');
-    manualCommit=null;widget.pose.prep.job=job;return job;
+    widget.pose.prep.job=job;manualCommit=ManualMaskCommit(widget.pose,job);manualCommit!.claim();return job;
   }
   void persistManualTerminal(PreparationJob job){
     if(!identical(widget.pose.prep.job,job)||job.active||!widget.deck.poses.contains(widget.pose))return;
@@ -321,7 +323,7 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   }
   void checkManual(int token,PreparationJob job){
     if(!mounted||token!=maskGeneration||!widget.deck.poses.contains(widget.pose)||
-        !job.active||job.overBudget(DateTime.now().millisecondsSinceEpoch)){
+        !identical(widget.pose.prep.job,job)||!job.active||job.overBudget(DateTime.now().millisecondsSinceEpoch)){
       throw TimeoutException('Manual guide attempt ended.');
     }
   }
@@ -333,7 +335,8 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
       if(crop!=null){
         final s=source!,r=Rect.fromLTWH(crop.left*s.width,crop.top*s.height,crop.width*s.width,crop.height*s.height);
         final recorder=ui.PictureRecorder();Canvas(recorder).drawImageRect(s,r,Rect.fromLTWH(0,0,r.width,r.height),Paint());
-        final picture=recorder.endRecording(),im=await picture.toImage(max(1,r.width.round()),max(1,r.height.round()));picture.dispose();
+        final picture=recorder.endRecording();late final ui.Image im;
+        try{im=await picture.toImage(max(1,r.width.round()),max(1,r.height.round()));}finally{picture.dispose();}
         final file=File('${widget.deck.root}/crop-${uniqueId()}.png');scratch.add(file);
         try{await file.writeAsBytes(await pngBytes(im));}finally{im.dispose();}input=file.path;
       }
@@ -348,7 +351,9 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
         final recorder=ui.PictureRecorder();Canvas(recorder).drawImageRect(result,
           Rect.fromLTWH(0,0,result.width.toDouble(),result.height.toDouble()),
           Rect.fromLTWH(crop.left*w,crop.top*h,crop.width*w,crop.height*h),Paint());
-        final picture=recorder.endRecording(),full=await picture.toImage(w,h);picture.dispose();result.dispose();result=full;owned=full;
+        final picture=recorder.endRecording();late final ui.Image full;
+        try{full=await picture.toImage(w,h);}finally{picture.dispose();}
+        result.dispose();result=full;owned=full;
       }
       final bytes=await pngBytes(result);
       checkManual(token,job);
@@ -367,32 +372,40 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
     checkManual(token,job);job.enter('manual-cache-write',DateTime.now().millisecondsSinceEpoch);
     final rgba=await image.toByteData(format:ui.ImageByteFormat.rawRgba);
     checkManual(token,job);
-    final stats=rgba==null?null:SilhouetteStats.fromRgba(rgba.buffer.asUint8List(),image.width,image.height,stride:2);
+    if(rgba==null)throw const FormatException('The corrected guide could not be read. Retry Edit.');
+    final raw=rgba.buffer.asUint8List(rgba.offsetInBytes,rgba.lengthInBytes);
+    validateManualMask(raw,image.width,image.height);
+    final stats=SilhouetteStats.fromRgba(raw,image.width,image.height,stride:2);
     final file=File('${widget.deck.root}/${widget.pose.id}-manual-${uniqueId()}.png');
-    await file.writeAsBytes(bytes,flush:true);
-    checkManual(token,job);
-    widget.pose.prep.quality='manual';
-    final commit=ManualMaskCommit(widget.pose,job,file.path);manualCommit=commit;commit.stage();
+    final commit=manualCommit!;
     try{
+      await file.writeAsBytes(bytes,flush:true);
+      checkManual(token,job);commit.stage(file.path);
       await widget.deck.save();checkManual(token,job);
+      commit.confirm();
+      job.finish('ready',DateTime.now().millisecondsSinceEpoch,revision:token);
+      persistManualTerminal(job);
+      final old=mask;setState((){mask=image;referenceSilhouette=stats;loadedMaskPath=file.path;mode='outline';tracking.reset();fit=null;livePoints={};silhouetteMatch=null;});old?.dispose();
     }catch(_){
       if(commit.rollback())persistManualTerminal(job);
       rethrow;
+    }finally{
+      if(!commit.confirmed&&widget.pose.maskPath!=file.path){
+        try{if(await file.exists())await file.delete();}catch(_){}
+      }
     }
-    commit.confirm();
-    job.finish('ready',DateTime.now().millisecondsSinceEpoch,revision:token);
-    persistManualTerminal(job);
-    final old=mask;setState((){mask=image;referenceSilhouette=stats;loadedMaskPath=file.path;mode='outline';tracking.reset();fit=null;livePoints={};silhouetteMatch=null;});old?.dispose();
   }
   Future<void> edit()async{
     final s=source;if(s==null||maskBusy)return;
-    final result=await Navigator.push<MaskEditResult>(context,MaterialPageRoute(builder:(_)=>MaskEditor(source:s,mask:mask)));
+    // Refinement may replace/dispose the capture page's mask while this route
+    // is open. The editor retains its own handles through the pop transition.
+    final editor=MaskEditor.snapshot(source:s,mask:mask);
+    final result=await Navigator.push<MaskEditResult>(context,MaterialPageRoute(builder:(_)=>editor));
     if(!mounted||result==null)return;
     if(result.crop!=null){await buildMask(crop:result.crop);return;}
     if(result.png!=null){
       // Claim ownership before asynchronous cache writes so background workers
       // cannot replace this correction between setMask and the quality flag.
-      widget.pose.prep.quality='manual';
       final token=++maskGeneration,job=manualJob(token);
       setState(()=>maskBusy=true);
       Future<void> attempt()async{
@@ -662,3 +675,4 @@ class LiveSkeletonPainter extends CustomPainter{
   }
   @override bool shouldRepaint(covariant LiveSkeletonPainter old)=>true;
 }
+
