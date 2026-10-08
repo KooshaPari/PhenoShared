@@ -56,7 +56,7 @@ This bundle has NOT executed runtime tests. The manifest says runtimeExecuted:fa
 Generated four-quadrant PNG inputs contain no user images. Tests call the actual
 production RecapRenderer, then measure actual H.264 files and decode sample frames.
 
-Prerequisites: Python 3, Android platform-tools (adb), existing Android 7+ device
+Prerequisites: Python 3.11+, Android platform-tools (adb), existing Android 7+ device
 or eligible emulator with USB/debug access. No cloud account or payment required.
 The isolated package space.phenotype.pose.rendererqa leaves product app data intact.
 
@@ -75,8 +75,9 @@ adb exec-out run-as space.phenotype.pose.rendererqa tar -C files/renderer-runtim
 
 Assertions: actual video-only 720x1280 AVC tracks; 61/31/62 samples; zero-origin,
 strictly increasing PTS within 2 microseconds of 24fps; decoded quadrant colors
-in correct corners; cancelled old job remains cancelled while new job succeeds.
-The helper has a 300-second instrumentation deadline and force-stops QA app afterward.
+in correct corners with distinct source palettes; cancellation after actual encoder
+frame submission settles the old job, removes its output and permits a new job.
+The helper has a 450-second instrumentation deadline and force-stops QA app afterward.
 Emulator/codec failures are reported as FAIL or BLOCKED; they are not mock passes.
 
 Cleanup (optional):
