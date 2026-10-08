@@ -1,0 +1,9 @@
+{
+  "lane": "Alumnium preview exploration",
+  "status": "BLOCKED",
+  "scope": "browser-local Drop preview only",
+  "missing": [
+    "local Chromium runtime",
+    "explicit local Ollama model configuration under $0 scope"
+  ]
+}

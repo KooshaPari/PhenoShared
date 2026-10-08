@@ -1,0 +1,846 @@
+{
+  "layer": "unit, contract, source-parser and package checks; no network call implied",
+  "runAt": "2026-10-08T02:17:04.439Z",
+  "sourceHash": "33e0331040314fb315e050944d84c7ac975604f8a971c575e4dbdeba4cf534e8",
+  "passed": 72,
+  "failed": 0,
+  "total": 72,
+  "results": [
+    {
+      "id": "T-WALLET-13",
+      "name": "Invalid reminder windows fail before saving",
+      "requirements": [
+        "WA-02"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-14",
+      "name": "Editing a balance preserves an adjustment receipt",
+      "requirements": [
+        "WA-01",
+        "WA-03"
+      ],
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "id": "T-OPS-03",
+      "name": "Review cannot turn a currency contradiction into accepted current evidence",
+      "requirements": [
+        "PE-02",
+        "OP-02"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-OUTCOME-03",
+      "name": "Multiple alert confirmations do not count the same watch twice",
+      "requirements": [
+        "WL-05"
+      ],
+      "actual": 1000,
+      "expected": 1000,
+      "passed": true
+    },
+    {
+      "id": "T-MONEY-01",
+      "name": "Decimal money is converted to integer cents",
+      "requirements": [
+        "WA-01",
+        "PE-02"
+      ],
+      "actual": 1999,
+      "expected": 1999,
+      "passed": true
+    },
+    {
+      "id": "T-MONEY-02",
+      "name": "Sub-cent money is rejected",
+      "requirements": [
+        "WA-01"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-MONEY-03",
+      "name": "Negative and nonfinite amounts are rejected",
+      "requirements": [
+        "PE-02"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-URL-01",
+      "name": "Tracking is removed but the selected variant survives",
+      "requirements": [
+        "SF-04"
+      ],
+      "actual": "https://example.com/p?size=S&variant=77",
+      "expected": "https://example.com/p?size=S&variant=77",
+      "passed": true
+    },
+    {
+      "id": "T-URL-02",
+      "name": "Private and executable URL input is rejected",
+      "requirements": [
+        "SF-03"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-URL-03",
+      "name": "Creator URL is identified without pretending to resolve it",
+      "requirements": [
+        "SF-02"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-ID-01",
+      "name": "Same identifiers at different retailers stay separate",
+      "requirements": [
+        "SF-04"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-CAPTURE-01",
+      "name": "Unknown URL persists as manual-only without invented price",
+      "requirements": [
+        "SF-01",
+        "SF-06"
+      ],
+      "actual": [
+        "manual_only",
+        0,
+        5000
+      ],
+      "expected": [
+        "manual_only",
+        0,
+        5000
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-CAPTURE-02",
+      "name": "Duplicate URL and variant cannot silently create another watch",
+      "requirements": [
+        "SF-04"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-FRESH-01",
+      "name": "24-hour boundary stays fresh",
+      "requirements": [
+        "PE-03"
+      ],
+      "actual": "fresh",
+      "expected": "fresh",
+      "passed": true
+    },
+    {
+      "id": "T-FRESH-02",
+      "name": "Over 72 hours is stale",
+      "requirements": [
+        "PE-06"
+      ],
+      "actual": "stale",
+      "expected": "stale",
+      "passed": true
+    },
+    {
+      "id": "T-FRESH-03",
+      "name": "Two failed checks make recent data stale",
+      "requirements": [
+        "PE-06"
+      ],
+      "actual": "stale",
+      "expected": "stale",
+      "passed": true
+    },
+    {
+      "id": "T-FRESH-04",
+      "name": "Absent and future-dated observations are unknown",
+      "requirements": [
+        "PE-03"
+      ],
+      "actual": [
+        "unknown",
+        "unknown"
+      ],
+      "expected": [
+        "unknown",
+        "unknown"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-OBS-01",
+      "name": "A 70-percent change is a boundary, not automatically invalid",
+      "requirements": [
+        "PE-04"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-OBS-02",
+      "name": "A greater-than-70-percent change is quarantined",
+      "requirements": [
+        "PE-04"
+      ],
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "T-OBS-03",
+      "name": "Currency conflict cannot enter current state",
+      "requirements": [
+        "PE-02",
+        "PE-04"
+      ],
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "T-OBS-04",
+      "name": "Missing price is not zero",
+      "requirements": [
+        "PE-02"
+      ],
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "T-DROP-01",
+      "name": "120 → 110 → 110 → 105 produces only two episodes",
+      "requirements": [
+        "OP-04",
+        "PE-03"
+      ],
+      "actual": [
+        11000,
+        10500
+      ],
+      "expected": [
+        11000,
+        10500
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-DROP-02",
+      "name": "120 → 100 → 110 → 100 does not alert twice at 100",
+      "requirements": [
+        "OP-04"
+      ],
+      "actual": [
+        10000
+      ],
+      "expected": [
+        10000
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-DROP-03",
+      "name": "Every qualified drop, including one cent, can alert",
+      "requirements": [
+        "PE-03"
+      ],
+      "actual": 11999,
+      "expected": 11999,
+      "passed": true
+    },
+    {
+      "id": "T-DROP-04",
+      "name": "Low-confidence observations never alert",
+      "requirements": [
+        "PE-03"
+      ],
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "id": "T-DROP-05",
+      "name": "Wrong-variant observations never alert",
+      "requirements": [
+        "SF-05"
+      ],
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "id": "T-DROP-06",
+      "name": "Paused watches do not alert",
+      "requirements": [
+        "WL-05"
+      ],
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "id": "T-DROP-07",
+      "name": "Unknown initial price sets a baseline without an alert",
+      "requirements": [
+        "SF-06"
+      ],
+      "actual": [
+        11000,
+        null
+      ],
+      "expected": [
+        11000,
+        null
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-DROP-08",
+      "name": "Target and price drop coalesce into one event",
+      "requirements": [
+        "OP-04"
+      ],
+      "actual": [
+        "any_drop",
+        "target"
+      ],
+      "expected": [
+        "any_drop",
+        "target"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-STOCK-01",
+      "name": "Unknown → in stock is not a restock",
+      "requirements": [
+        "SF-05"
+      ],
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "id": "T-STOCK-02",
+      "name": "Verified out → in creates a stock event",
+      "requirements": [
+        "SF-05"
+      ],
+      "actual": [
+        "restock"
+      ],
+      "expected": [
+        "restock"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-OBS-05",
+      "name": "Late evidence cannot roll the evaluated state backward",
+      "requirements": [
+        "WL-04",
+        "PE-03"
+      ],
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "id": "T-OBS-06",
+      "name": "Quarantine does not erase the last accepted price",
+      "requirements": [
+        "PE-04",
+        "WL-04"
+      ],
+      "actual": [
+        11900
+      ],
+      "expected": [
+        11900
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-OBS-07",
+      "name": "Repeated receipt identity is not ingested twice",
+      "requirements": [
+        "OP-04"
+      ],
+      "actual": [
+        2,
+        1
+      ],
+      "expected": [
+        2,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-WATCH-01",
+      "name": "Variant edits keep history but require new confirmation",
+      "requirements": [
+        "WL-03",
+        "SF-05"
+      ],
+      "actual": [
+        "needs_confirmation",
+        null,
+        2,
+        1
+      ],
+      "expected": [
+        "needs_confirmation",
+        null,
+        2,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-WATCH-02",
+      "name": "Deleting a watch removes its local events",
+      "requirements": [
+        "WL-05"
+      ],
+      "actual": [
+        false,
+        false
+      ],
+      "expected": [
+        false,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-01",
+      "name": "Metadata-only edits preserve the reminder schedule revision",
+      "requirements": [
+        "WA-01",
+        "WA-02"
+      ],
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-02",
+      "name": "Expiry edits create a new schedule revision",
+      "requirements": [
+        "WA-02"
+      ],
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-03",
+      "name": "Unknown expiry does not invent a reminder",
+      "requirements": [
+        "WA-04",
+        "WA-02"
+      ],
+      "actual": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-04",
+      "name": "Used and muted value cannot schedule reminders",
+      "requirements": [
+        "WA-03"
+      ],
+      "actual": [
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-05",
+      "name": "Late entry produces one catch-up, not four retroactive reminders",
+      "requirements": [
+        "WA-02"
+      ],
+      "actual": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-06",
+      "name": "DST changes preserve 09:00 local reminder time",
+      "requirements": [
+        "WA-02"
+      ],
+      "actual": [
+        "2026-10-31T16:00:00.000Z",
+        "2026-11-02T17:00:00.000Z"
+      ],
+      "expected": [
+        "2026-10-31T16:00:00.000Z",
+        "2026-11-02T17:00:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-07",
+      "name": "Invalid calendar dates are rejected",
+      "requirements": [
+        "WA-01"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-08",
+      "name": "Partial redemption records a remainder, not new savings",
+      "requirements": [
+        "WA-03"
+      ],
+      "actual": [
+        1500,
+        "active",
+        1,
+        0
+      ],
+      "expected": [
+        1500,
+        "active",
+        1,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-09",
+      "name": "Percentage coupons are excluded from pooled dollar balances",
+      "requirements": [
+        "WA-01",
+        "WA-04"
+      ],
+      "actual": 4000,
+      "expected": 4000,
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-10",
+      "name": "Running reminders twice produces only one episode per window",
+      "requirements": [
+        "WA-02",
+        "OP-04"
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "expected": [
+        2,
+        2
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-11",
+      "name": "Renaming an entry does not resend a delivered window",
+      "requirements": [
+        "WA-01",
+        "WA-02"
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "expected": [
+        2,
+        2
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-WALLET-12",
+      "name": "Valid-through expiry honors the end of the local date",
+      "requirements": [
+        "WA-02"
+      ],
+      "actual": [
+        0,
+        -1
+      ],
+      "expected": [
+        0,
+        -1
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-DELIVERY-01",
+      "name": "Quiet hours can wrap midnight",
+      "requirements": [
+        "WA-02"
+      ],
+      "actual": [
+        true,
+        false
+      ],
+      "expected": [
+        true,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-DELIVERY-02",
+      "name": "Delayed price alert is suppressed after evidence becomes stale",
+      "requirements": [
+        "OP-04"
+      ],
+      "actual": "dismissed",
+      "expected": "dismissed",
+      "passed": true
+    },
+    {
+      "id": "T-SALE-01",
+      "name": "Only followed, verified major sales enter the digest",
+      "requirements": [
+        "RS-02",
+        "RS-04"
+      ],
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "id": "T-SALE-02",
+      "name": "Repeated sale digests do not repeat the same event",
+      "requirements": [
+        "RS-04",
+        "OP-04"
+      ],
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "id": "T-SALE-03",
+      "name": "Unfollowing does not delete saved products",
+      "requirements": [
+        "WL-06"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-OPS-01",
+      "name": "Source kill switch prevents new observations and alerts",
+      "requirements": [
+        "OP-01"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-OPS-02",
+      "name": "Correction appends a new receipt without editing the rejected one",
+      "requirements": [
+        "OP-02"
+      ],
+      "actual": [
+        false,
+        true,
+        true
+      ],
+      "expected": [
+        false,
+        true,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "id": "T-OUTCOME-01",
+      "name": "Useful feedback is not counted as confirmed dollar savings",
+      "requirements": [
+        "WL-05"
+      ],
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "T-OUTCOME-02",
+      "name": "A self-reported item price establishes separate confirmed savings",
+      "requirements": [
+        "WL-05"
+      ],
+      "actual": 1000,
+      "expected": 1000,
+      "passed": true
+    },
+    {
+      "id": "T-STORE-01",
+      "name": "Export and import preserve the complete local workspace",
+      "requirements": [
+        "WL-05"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-STORE-02",
+      "name": "Unsupported import version is rejected",
+      "requirements": [
+        "WL-05"
+      ],
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "T-XSS-01",
+      "name": "Untrusted text is escaped before HTML presentation",
+      "requirements": [
+        "SF-06"
+      ],
+      "actual": "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;",
+      "expected": "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;",
+      "passed": true
+    },
+    {
+      "id": "T-PACK-01",
+      "name": "Consumer and project bundles are syntactically valid JavaScript",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    },
+    {
+      "id": "T-PACK-02",
+      "name": "All 39 original numbered requirements remain project-side",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    },
+    {
+      "id": "T-PACK-03",
+      "name": "Every mapped implementation symbol exists in its source file",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    },
+    {
+      "id": "T-PACK-04",
+      "name": "Drop includes only consumer and bounded source APIs; project is a separate private artifact",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    },
+    {
+      "id": "T-PACK-05",
+      "name": "Public client does not embed a redeemable private coupon secret or credential inputs",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    },
+    {
+      "id": "T-PACK-06",
+      "name": "CSP permits only same-origin API calls while allowing source images",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    },
+    {
+      "id": "T-API-01",
+      "name": "Source API allowlist contains the real seeded retailers and rejects unknown domains",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    },
+    {
+      "id": "T-API-02",
+      "name": "Generic Product JSON-LD extraction returns source-backed typed facts",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    },
+    {
+      "id": "T-REPO-01",
+      "name": "Memory repository preserves copies rather than caller references",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    },
+    {
+      "id": "T-REPO-02",
+      "name": "Browser repository round-trip with an explicitly mocked Storage port",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    },
+    {
+      "id": "T-IMPORT-01",
+      "name": "Unknown schema versions are rejected",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    },
+    {
+      "id": "T-IMPORT-02",
+      "name": "Invalid money in an imported observation is rejected",
+      "passed": true,
+      "requirements": [],
+      "expected": "assertions pass",
+      "actual": "assertions pass"
+    }
+  ]
+}

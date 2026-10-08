@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { validators } from './contracts.mjs';
+import { operationProjection } from './domain/operation.mjs';
 import { walletProjection } from './domain/wallet.mjs';
 import { canonical, projection } from './domain/watch.mjs';
 import { tokenHash, fail } from './result.mjs';
@@ -44,8 +45,7 @@ export async function executeCommand(repository, request, owner, hash, ports={})
         hash:tokenHash(canonical(body)),subject:tokenHash('deletion-subject:'+owner),privacy:randomUUID(),tombstone:randomUUID(),job:randomUUID()});
       if(row.result_code==='not_found')return fail(404,'not_found','Item unavailable.');
       if(row.result_code==='conflict')return fail(409,'conflict','This item changed. Reload before deleting.');
-      return {status:202,body:validResponse('Operation',{id:row.operation_id,status:'blocked',
-        reason:'Deletion requested. The item is hidden; permanent removal is pending.',created_at:new Date(row.operation_created_at).toISOString()})};
+      return {status:202,body:validResponse('Operation',operationProjection({id:row.operation_id,type:'delete_'+kind,state:'blocked',created_at:row.operation_created_at}))};
     });
   }
   const operationMatch=path.match(/^\/operations\/([^/]+)$/);
@@ -53,8 +53,7 @@ export async function executeCommand(repository, request, owner, hash, ports={})
     if(!uuid.test(operationMatch[1]))return fail(404,'not_found','Operation unavailable.');
     const row=await repository.operation(operationMatch[1]);
     if(!row)return fail(404,'not_found','Operation unavailable.');
-    return {status:200,body:validResponse('Operation',{id:row.id,status:row.state,
-      reason:'Deletion requested. The item is hidden; permanent removal is pending.',created_at:new Date(row.created_at).toISOString()})};
+    return {status:200,body:validResponse('Operation',operationProjection(row))};
   }
   if (request.method==='GET' && path==='/wallet') {
     for (const k of url.searchParams.keys()) if (!['cursor','limit'].includes(k)) return fail(400,'invalid_request','Unsupported query parameter.');

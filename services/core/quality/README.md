@@ -12,7 +12,7 @@ These are implementation practices, not a declaration that every possible method
 | Domain-driven (DDD) | Named contexts, explicit unknown/provenance/ownership semantics, pure watch projection | Strategic boundaries are candidates; full domain model unbuilt |
 | Security/privacy-driven | Least privilege, forced RLS, owner/session isolation, redacted errors, no public hooks | Native role-login, secret lifecycle and Wallet still need work |
 | Property-based | Seeded generated requests from unchanged OpenAPI | Bounded examples, not exhaustive proof |
-| Mutation testing | Valid optimistic-version, receipt-replay and metadata-rescheduling and deletion-owner-context mutants against real behavior tests | Four targeted mutations, not complete mutation coverage |
+| Mutation testing | Valid optimistic-version, receipt-replay and metadata-rescheduling deletion-owner-context and operation-explanation mutants against real behavior tests | Five targeted mutations, not complete mutation coverage |
 | Architecture-driven | ADR, inward dependencies, no cycles/core SQL/test imports | Fitness checks do not replace review |
 | Reliability-driven | Atomic receipt/write and rollback; next outbox/reconciliation boundary specified | Process crash, restore and durable workers unbuilt |
 | Observability-driven | Source-bound evidence receipts, statuses and explicit coverage denominators | Production metrics and tracing unbuilt |

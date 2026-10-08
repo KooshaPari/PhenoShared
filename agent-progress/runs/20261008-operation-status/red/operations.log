@@ -1,0 +1,104 @@
+▶ operation status reports stored state without inventing deletion or leaking internal references
+  ✖ export blocked (58.673424ms)
+  ✖ delete_watch running (16.362076ms)
+  ✖ delete_wallet succeeded (10.975169ms)
+  ✖ export outcome_unknown (12.665523ms)
+✖ operation status reports stored state without inventing deletion or leaking internal references (3448.150744ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3893.475398
+
+✖ failing tests:
+
+test at shopping-home/services/core/tests/operations.test.mjs:10:13
+✖ export blocked (58.673424ms)
+  AssertionError [ERR_ASSERTION]: no unverified resource-containment or purge assertion
+  + actual - expected
+  
+  + 'Deletion requested. The item is hidden; permanent removal is pending.'
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/2c775482359f/shopping-home/services/core/tests/operations.test.mjs:16:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async TestContext.<anonymous> (file:///workspace/scratch/2c775482359f/shopping-home/services/core/tests/operations.test.mjs:10:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Deletion requested. The item is hidden; permanent removal is pending.',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at shopping-home/services/core/tests/operations.test.mjs:10:13
+✖ delete_watch running (16.362076ms)
+  AssertionError [ERR_ASSERTION]: no unverified resource-containment or purge assertion
+  + actual - expected
+  
+  + 'Deletion requested. The item is hidden; permanent removal is pending.'
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/2c775482359f/shopping-home/services/core/tests/operations.test.mjs:16:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async TestContext.<anonymous> (file:///workspace/scratch/2c775482359f/shopping-home/services/core/tests/operations.test.mjs:10:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Deletion requested. The item is hidden; permanent removal is pending.',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at shopping-home/services/core/tests/operations.test.mjs:10:13
+✖ delete_wallet succeeded (10.975169ms)
+  AssertionError [ERR_ASSERTION]: no unverified resource-containment or purge assertion
+  + actual - expected
+  
+  + 'Deletion requested. The item is hidden; permanent removal is pending.'
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/2c775482359f/shopping-home/services/core/tests/operations.test.mjs:16:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async TestContext.<anonymous> (file:///workspace/scratch/2c775482359f/shopping-home/services/core/tests/operations.test.mjs:10:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Deletion requested. The item is hidden; permanent removal is pending.',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at shopping-home/services/core/tests/operations.test.mjs:10:13
+✖ export outcome_unknown (12.665523ms)
+  AssertionError [ERR_ASSERTION]: no unverified resource-containment or purge assertion
+  + actual - expected
+  
+  + 'Deletion requested. The item is hidden; permanent removal is pending.'
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/2c775482359f/shopping-home/services/core/tests/operations.test.mjs:16:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async TestContext.<anonymous> (file:///workspace/scratch/2c775482359f/shopping-home/services/core/tests/operations.test.mjs:10:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Deletion requested. The item is hidden; permanent removal is pending.',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
