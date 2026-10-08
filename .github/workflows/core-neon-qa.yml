@@ -2,7 +2,7 @@ name: Restricted Neon QA
 on:
   push:
     branches: [work/core-account-isolation]
-    paths: ['.github/workflows/core-neon-qa.yml']
+    paths: ['.github/workflows/core-neon-qa.yml', 'services/core/quality/provider.mjs']
 permissions:
   contents: read
 concurrency:

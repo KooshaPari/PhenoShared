@@ -7,8 +7,10 @@ let db,server,stage='configuration';
 try{
   if(!process.env.CORE_QA_PROVIDER_FIXTURE){report.reason='Approved restricted QA fixture secret is unavailable';console.log(JSON.stringify(report,null,2));process.exit(2);}
   const fixture=JSON.parse(process.env.CORE_QA_PROVIDER_FIXTURE),url=new URL(fixture.runtime_url);
-  if(url.hostname!=='ep-twilight-breeze-a4pggxwp.us-east-1.aws.neon.tech'||url.pathname!=='/shopping_home_qa_20261008'||url.username!=='basket_qa_runtime_restricted_20261008')throw new Error('unsafe_qa_configuration');
-  url.searchParams.set('sslmode','verify-full');
+  const qaHost='ep-twilight-breeze-a4pggxwp.us-east-1.aws.neon.tech';
+  if(![qaHost,'ep-twilight-breeze-a4pggxwp-pooler.us-east-1.aws.neon.tech'].includes(url.hostname)||url.pathname!=='/shopping_home_qa_20261008'||url.username!=='basket_qa_runtime_restricted_20261008')throw new Error('unsafe_qa_configuration');
+  // Normalize only the same pinned QA branch to its direct native endpoint.
+  url.hostname=qaHost;url.searchParams.set('sslmode','verify-full');
   stage='role_and_connections';db=nativeDatabase(url.href);
   const pids=await Promise.all([db.transaction(async tx=>{await assertRuntimeRole(tx);return Number((await tx.query('SELECT pg_backend_pid() AS pid')).rows[0].pid);}),db.transaction(async tx=>{await assertRuntimeRole(tx);return Number((await tx.query('SELECT pg_backend_pid() AS pid')).rows[0].pid);})]);
   assert.notEqual(pids[0],pids[1]);
