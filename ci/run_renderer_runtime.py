@@ -10,6 +10,8 @@ import re
 import subprocess
 import tarfile
 import io
+import os
+import tempfile
 
 PACKAGE='space.phenotype.pose.rendererqa'
 parser=argparse.ArgumentParser(description=__doc__)
@@ -18,13 +20,23 @@ parser.add_argument('--output',default='renderer-runtime-results')
 args=parser.parse_args()
 bundle=Path(args.bundle);out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
 adb=['adb']+(['-s',args.serial] if args.serial else [])
-receipt={'runtimeAttempted':False,'runtimeExecuted':False,'status':'BLOCKED','package':PACKAGE}
+receipt={'runtimeAttempted':False,'runtimeExecuted':False,'status':'BLOCKED','phase':'INITIALIZING','package':PACKAGE}
+def persist_receipt():
+    # Replace atomically so observers see a complete receipt for this attempt.
+    # A killed host may leave INITIALIZING/RUNNING, but never the prior PASS.
+    temporary=None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=out,
+                                         prefix='.HOST-RECEIPT-',suffix='.tmp',delete=False) as file:
+            temporary=Path(file.name)
+            file.write(json.dumps(receipt,indent=2)+'\n')
+        os.replace(temporary,out/'HOST-RECEIPT.json')
+    finally:
+        if temporary is not None:temporary.unlink(missing_ok=True)
+persist_receipt()
 allowed={'receipt.json','cancellation-receipt.json','four-corners.png',
     'reference-corners.png','photo-corners.png','cancellation-fixture.png',
     'spin.mp4','reference.mp4','final.mp4','after-cancel.mp4'}
-# Remove prior evidence even if this attempt is blocked before reaching adb.
-for name in allowed | {'instrumentation.log'}:
-    (out/name).unlink(missing_ok=True)
 evidenceCleared=False
 
 def collect():
@@ -51,6 +63,9 @@ def observe(log):
 def command(parts,timeout=60):
     return subprocess.run(adb+parts,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout,check=True).stdout
 try:
+    # Remove prior evidence even if this attempt is blocked before reaching adb.
+    for name in allowed | {'instrumentation.log'}:
+        (out/name).unlink(missing_ok=True)
     manifest=json.loads((bundle/'manifest.json').read_text())
     receipt['productSourceRevision']=manifest['productSourceRevision'];receipt['qaBuildRevision']=manifest['qaBuildRevision']
     for name in ['target-debug.apk','android-test.apk']:
@@ -67,7 +82,8 @@ try:
     # Clear this isolated app's previous evidence before attempting the tests.
     command(['shell','run-as',PACKAGE,'rm','-rf','files/renderer-runtime'],10)
     evidenceCleared=True
-    receipt['runtimeAttempted']=True;receipt['status']='RUNNING'
+    receipt['runtimeAttempted']=True;receipt['status']='RUNNING';receipt['phase']='DISPATCHED'
+    persist_receipt()
     log=b''
     instrumentationError=None
     try:
@@ -96,7 +112,8 @@ finally:
     if receipt['runtimeAttempted']:
         try:command(['shell','am','force-stop',PACKAGE],10)
         except Exception:pass
-    (out/'HOST-RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    receipt['phase']='FINALIZED'
+    persist_receipt()
 print(json.dumps(receipt,indent=2))
 raise SystemExit(0 if receipt['status']=='PASS' else 1)
 
