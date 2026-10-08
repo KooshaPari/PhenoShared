@@ -11,7 +11,13 @@
       "lost response after committed write replays without a second audit",
       "immediate PostgreSQL shutdown and WAL recovery preserve committed receipt",
       "pg_dump/pg_restore retain deletion hiding, blocked operation, revoked session and owner isolation"
-    ]
+    ],
+    "latest_confirmed": {
+      "candidate_commit": "3fa95fd55aba3e7dc89eb75208cc1d7175ca1252",
+      "run_id": 37761333985,
+      "job_id": 113258189375,
+      "status": "PASS"
+    }
   },
   "protected_preview": {
     "candidate_commit": "ea2c15b56b1f09ef5e4e02165ddf294b845d1891",
@@ -264,7 +270,17 @@
       "release_reason": "This command never grants consumer-beta, hosting, signing, payment, rights or independent approval. See inherited grader profiles.",
       "trust_boundary": "Executed code is trusted by the local operator only. No cryptographic independent attestation is created."
     },
-    "artifact_id": 11542061295
+    "artifact_id": 11542061295,
+    "latest_confirmed": {
+      "candidate_commit": "3fa95fd55aba3e7dc89eb75208cc1d7175ca1252",
+      "run_id": 37761333995,
+      "job_id": 113258189455,
+      "status": "BLOCKED",
+      "browser_dom_passed": 23,
+      "browser_origin_passed": 21,
+      "alpha_passed": 12,
+      "alpha_total": 54
+    }
   },
   "neon": {
     "branch": "br-dry-boat-a4disc4j",
@@ -284,14 +300,38 @@
     },
     "native_runtime_http_status": "PENDING_APPROVED_RESTRICTED_FIXTURE_HANDOFF",
     "owner_credential_available_to_ci": false,
-    "compute_suspend_requested": true
+    "compute_suspend_requested": true,
+    "compute_state": "idle",
+    "environment": {
+      "name": "shopping-home-qa",
+      "allowed_branch": "work/core-account-isolation",
+      "secret_present": false
+    },
+    "provider_initial_run": {
+      "run_id": 37761334065,
+      "job_id": 113258189110,
+      "status": "BLOCKED",
+      "reason": "Approved restricted QA fixture secret is unavailable"
+    }
   },
   "alumnium": {
     "first_run": 37760763593,
-    "status": "RETRYING_CONFIGURATION_FIX",
+    "status": "BOUNDED_RETRY_IN_PROGRESS",
     "first_failure": "Invalid ALUMNIUM_OLLAMA_URL; runtime never reached an action",
     "model": "qwen3.5:0.8b",
-    "cloud_credentials": false
+    "cloud_credentials": false,
+    "second_run": {
+      "run_id": 37761218897,
+      "job_id": 113257813328,
+      "status": "FAIL",
+      "reason": "ALUMNIUM_RETRIES=0 skipped actions; independent persistence assertion failed",
+      "artifact_id": 11542571631
+    },
+    "current_attempt": {
+      "run_id": 37761984112,
+      "candidate_commit": "e2ff110220d5a83ce20f74012797c328132f93fc",
+      "configuration": "Both retry counts set to 1 total attempt; 480 second deadline"
+    }
   },
   "limits": [
     "42 of 54 protected service scenarios remain blocked",
@@ -301,4 +341,3 @@
     "No merge, deploy or production release"
   ]
 }
-
