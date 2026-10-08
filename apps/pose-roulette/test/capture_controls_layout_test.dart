@@ -37,12 +37,18 @@ void main(){
       expect(tester.takeException(),isNull);
       await tester.scrollUntilVisible(find.text('Guide and camera controls'),150,scrollable:scrollable);
       await tester.tap(find.text('Guide and camera controls'));
-      await tester.pump(const Duration(milliseconds:300));
+      await tester.pump();
+      await tester.pumpAndSettle(const Duration(milliseconds:50),
+        EnginePhase.sendSemanticsUpdate,const Duration(seconds:2));
       await tester.scrollUntilVisible(find.text('Mirror guide'),150,scrollable:scrollable);
+      await tester.pump();
+      expect(find.text('Mirror guide').hitTestable(),findsOneWidget);
+      expect(tester.getRect(scrollable).contains(tester.getCenter(find.text('Mirror guide'))),isTrue);
       await tester.tap(find.text('Mirror guide'));await tester.pump();
       expect(state.mirror,true);
       expect(tester.takeException(),isNull);
       await tester.scrollUntilVisible(find.text('Reset alignment'),100,scrollable:scrollable);
+      expect(find.text('Reset alignment').hitTestable(),findsOneWidget);
       state.setGuideScale(1.3);state.setGuideAngle(.3);await tester.pump();
       await tester.tap(find.text('Reset alignment'));await tester.pump();
       expect(state.scale,1);expect(state.angle,0);
@@ -51,3 +57,4 @@ void main(){
     });
   }
 }
+
