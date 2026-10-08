@@ -2,7 +2,7 @@
 
 The native manifest delegates ordinary actions to the existing service driver. Reset creates a fresh loopback-only `shopping_home_qa_alpha_*` PostgreSQL database, common synthetic fixtures, and distinct generated API, worker and provider-sink logins. API/worker connections undergo the production restricted-role checks. Provider acceptance resides in a separate table accessed by its own login; no external email or provider call occurs. Credentials remain in memory and private subprocess environment, never protocol output.
 
-Run in an isolated PostgreSQL cluster with a loopback `CORE_QA_ADMIN_DATABASE_URL` whose database name starts `shopping_home_qa_`:
+Run in an isolated PostgreSQL cluster. The manifest explicitly supplies the secretless disposable CI control URL `--qa-control-url=postgres://postgres@127.0.0.1:55432/shopping_home_qa_ci`; the protected transport sanitizes inherited environment variables. The factory consumes this validated explicit option, never an ambient database URL. The CLI requires exactly one bounded argument, an explicit port, loopback host and QA database name, with no password or URL query override:
 
 ```
 node --test services/core/quality/native-resilience.test.mjs
@@ -22,3 +22,5 @@ FA-DATA-07 remains NOT_IMPLEMENTED: account purge and restore-exclusion enforcem
 Local validation: two configuration/synthetic-boundary tests passed and all new modules parsed. Native fault cases require execution in the isolated PostgreSQL CI environment; no native pass is claimed from the local environment without PostgreSQL binaries.
 
 Manifest dry run without PostgreSQL configuration returned FAIL for all three cases at reset (`isolated_native_qa_configuration_required`), not a synthetic pass. Local receipt: `/tmp/native-alpha-configcheck/result.json`. The missing native environment is the underlying blocker; the verifier labels driver reset errors FAIL.
+
+Observed follow-up CI 3198 passed native core/worker/recovery lanes, but all three native fault cases failed reset because the protected runner removed inherited `CORE_QA_ADMIN_DATABASE_URL`. The explicit CLI injection repairs this harness configuration defect without modifying the grader. Native fault behavior still requires fresh execution.

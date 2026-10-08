@@ -13,7 +13,7 @@ export function qaConnection(text) {
 }
 export async function nativeAlphaEnvironment(fixture,previous,options={}) {
  if(fixture?.data_class!=='synthetic_test_only')throw Error('synthetic_fixture_required');
- const controlURL=qaConnection(process.env.CORE_QA_ADMIN_DATABASE_URL);
+ const controlURL=qaConnection(options.adminURL);
  const suffix=randomUUID().replaceAll('-','');
  const databaseName='shopping_home_qa_alpha_'+suffix;
  const apiLogin='basket_qa_runtime_alpha_'+suffix,workerLogin='basket_worker_qa_alpha_'+suffix,sinkLogin='basket_sink_qa_alpha_'+suffix;

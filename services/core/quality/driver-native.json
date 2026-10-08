@@ -1,7 +1,8 @@
 {
   "argv": [
     "node",
-    "services/core/quality/driver-native.mjs"
+    "services/core/quality/driver-native.mjs",
+    "--qa-control-url=postgres://postgres@127.0.0.1:55432/shopping_home_qa_ci"
   ],
   "implementation_root": "../../..",
   "mode": "real_services",
