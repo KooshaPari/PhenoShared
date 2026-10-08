@@ -23,11 +23,15 @@ void main(){
     await tester.scrollUntilVisible(find.text('Guide and camera controls'),150,
       scrollable:controlsScrollable);
     await tester.tap(find.text('Guide and camera controls'));
-    await tester.pump(const Duration(milliseconds:300));
+    await tester.pump();
+    await tester.pumpAndSettle(const Duration(milliseconds:50),
+      EnginePhase.sendSemanticsUpdate,const Duration(seconds:2));
     await tester.scrollUntilVisible(find.text('Mirror guide'),150,
       scrollable:controlsScrollable);
     await tester.pump();
     expect(tester.takeException(),isNull);
+    expect(find.text('Mirror guide').hitTestable(),findsOneWidget);
+    expect(tester.getRect(controlsScrollable).contains(tester.getCenter(find.text('Mirror guide'))),isTrue);
     final now=DateTime.now().millisecondsSinceEpoch;
     for(var i=0;i<3;i++){
       state.tracking.observePose(frameAt:now-2+i,now:now,reliable:true);
@@ -67,4 +71,5 @@ void main(){
     await tester.pumpWidget(const SizedBox());
   });
 }
+
 
