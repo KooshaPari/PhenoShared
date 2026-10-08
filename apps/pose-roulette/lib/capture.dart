@@ -412,12 +412,21 @@ class _CapturePageState extends State<CapturePage> with WidgetsBindingObserver{
   Widget controls()=>SingleChildScrollView(key:const ValueKey('capture-controls-scroll'),padding:const EdgeInsets.fromLTRB(14,4,14,12),child:Column(children:[
     Text(message,textAlign:TextAlign.center,style:Theme.of(context).textTheme.bodySmall),
     const SizedBox(height:8),
-    SegmentedButton<String>(segments:const [
+    LayoutBuilder(builder:(context,constraints){
+      final style=Theme.of(context).textTheme.labelLarge??const TextStyle(fontSize:14);
+      final scaledFont=MediaQuery.textScalerOf(context).scale(style.fontSize??14);
+      // A responsive policy, not an estimate of Flutter's intrinsic button
+      // widths: its default padding scales and segments share equal widths.
+      // Preserve the compact selector at normal 320px portrait width; give
+      // larger labels vertical space in the existing controls scroll area.
+      final useHorizontal=constraints.maxWidth>=280*(scaledFont/14);
+      return SegmentedButton<String>(direction:useHorizontal?Axis.horizontal:Axis.vertical,segments:const [
       ButtonSegment(value:'minimal',label:Text('Minimal')),
       ButtonSegment(value:'standard',label:Text('Standard')),
       ButtonSegment(value:'coach',label:Text('Coach')),
       ButtonSegment(value:'off',label:Text('Off'))],
-      selected:{coachMode},onSelectionChanged:(s)=>setState((){coachMode=s.first;tracking.reset();fit=null;silhouetteMatch=null;livePoints={};})),
+      selected:{coachMode},onSelectionChanged:(s)=>setState((){coachMode=s.first;tracking.reset();fit=null;silhouetteMatch=null;livePoints={};}));
+    }),
     const SizedBox(height:8),
     Row(children:[Expanded(child:FilledButton.tonal(onPressed:maskBusy||source==null?null:()=>buildMask(),
       child:Text(maskBusy?'Building guide…':'Build AI guide'))),const SizedBox(width:8),
@@ -649,6 +658,7 @@ class LiveSkeletonPainter extends CustomPainter{
   }
   @override bool shouldRepaint(covariant LiveSkeletonPainter old)=>true;
 }
+
 
 
 
