@@ -60,9 +60,19 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
     if(mounted)setState(()=>ready=true);
   }
   Future<void> thumbnails() async {
-    for(final p in deck.poses) {
+    // References can be removed while a file decode is pending. A stable
+    // snapshot avoids modifying the iterator across that asynchronous gap.
+    for(final p in List<Pose>.of(deck.poses)) {
+      if(!mounted)return;
       if(images.containsKey(p.id))continue;
-      try { images[p.id]=await pictureFile(p.path,maxSide:180); } catch(_) {}
+      try {
+        final image=await pictureFile(p.path,maxSide:180);
+        if(!mounted||!deck.poses.contains(p)){
+          image.dispose();if(!mounted)return;continue;
+        }
+        // Another thumbnail refresh may have won the same decode race.
+        if(images.containsKey(p.id))image.dispose();else images[p.id]=image;
+      } catch(_) {}
     }
     if(mounted)setState(()=>wheelPoses=deck.eligible.isEmpty?List.of(deck.poses):deck.eligible);
   }
@@ -245,3 +255,4 @@ class _PosePageState extends State<PosePage>{
         const SizedBox(height:6),const Text('Guides never appear in the saved original. A recap video is optional afterward.',textAlign:TextAlign.center)
       ]))])));
 }
+
