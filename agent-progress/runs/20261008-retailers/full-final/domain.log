@@ -1,0 +1,73 @@
+PASS T-WALLET-13 Invalid reminder windows fail before saving
+PASS T-WALLET-14 Editing a balance preserves an adjustment receipt
+PASS T-OPS-03 Review cannot turn a currency contradiction into accepted current evidence
+PASS T-OUTCOME-03 Multiple alert confirmations do not count the same watch twice
+PASS T-MONEY-01 Decimal money is converted to integer cents
+PASS T-MONEY-02 Sub-cent money is rejected
+PASS T-MONEY-03 Negative and nonfinite amounts are rejected
+PASS T-URL-01 Tracking is removed but the selected variant survives
+PASS T-URL-02 Private and executable URL input is rejected
+PASS T-URL-03 Creator URL is identified without pretending to resolve it
+PASS T-ID-01 Same identifiers at different retailers stay separate
+PASS T-CAPTURE-01 Unknown URL persists as manual-only without invented price
+PASS T-CAPTURE-02 Duplicate URL and variant cannot silently create another watch
+PASS T-FRESH-01 24-hour boundary stays fresh
+PASS T-FRESH-02 Over 72 hours is stale
+PASS T-FRESH-03 Two failed checks make recent data stale
+PASS T-FRESH-04 Absent and future-dated observations are unknown
+PASS T-OBS-01 A 70-percent change is a boundary, not automatically invalid
+PASS T-OBS-02 A greater-than-70-percent change is quarantined
+PASS T-OBS-03 Currency conflict cannot enter current state
+PASS T-OBS-04 Missing price is not zero
+PASS T-DROP-01 120 → 110 → 110 → 105 produces only two episodes
+PASS T-DROP-02 120 → 100 → 110 → 100 does not alert twice at 100
+PASS T-DROP-03 Every qualified drop, including one cent, can alert
+PASS T-DROP-04 Low-confidence observations never alert
+PASS T-DROP-05 Wrong-variant observations never alert
+PASS T-DROP-06 Paused watches do not alert
+PASS T-DROP-07 Unknown initial price sets a baseline without an alert
+PASS T-DROP-08 Target and price drop coalesce into one event
+PASS T-STOCK-01 Unknown → in stock is not a restock
+PASS T-STOCK-02 Verified out → in creates a stock event
+PASS T-OBS-05 Late evidence cannot roll the evaluated state backward
+PASS T-OBS-06 Quarantine does not erase the last accepted price
+PASS T-OBS-07 Repeated receipt identity is not ingested twice
+PASS T-WATCH-01 Variant edits keep history but require new confirmation
+PASS T-WATCH-02 Deleting a watch removes its local events
+PASS T-WALLET-01 Metadata-only edits preserve the reminder schedule revision
+PASS T-WALLET-02 Expiry edits create a new schedule revision
+PASS T-WALLET-03 Unknown expiry does not invent a reminder
+PASS T-WALLET-04 Used and muted value cannot schedule reminders
+PASS T-WALLET-05 Late entry produces one catch-up, not four retroactive reminders
+PASS T-WALLET-06 DST changes preserve 09:00 local reminder time
+PASS T-WALLET-07 Invalid calendar dates are rejected
+PASS T-WALLET-08 Partial redemption records a remainder, not new savings
+PASS T-WALLET-09 Percentage coupons are excluded from pooled dollar balances
+PASS T-WALLET-10 Running reminders twice produces only one episode per window
+PASS T-WALLET-11 Renaming an entry does not resend a delivered window
+PASS T-WALLET-12 Valid-through expiry honors the end of the local date
+PASS T-DELIVERY-01 Quiet hours can wrap midnight
+PASS T-DELIVERY-02 Delayed price alert is suppressed after evidence becomes stale
+PASS T-SALE-01 Only followed, verified major sales enter the digest
+PASS T-SALE-02 Repeated sale digests do not repeat the same event
+PASS T-SALE-03 Unfollowing does not delete saved products
+PASS T-OPS-01 Source kill switch prevents new observations and alerts
+PASS T-OPS-02 Correction appends a new receipt without editing the rejected one
+PASS T-OUTCOME-01 Useful feedback is not counted as confirmed dollar savings
+PASS T-OUTCOME-02 A self-reported item price establishes separate confirmed savings
+PASS T-STORE-01 Export and import preserve the complete local workspace
+PASS T-STORE-02 Unsupported import version is rejected
+PASS T-XSS-01 Untrusted text is escaped before HTML presentation
+PASS T-PACK-01 Consumer and project bundles are syntactically valid JavaScript
+PASS T-PACK-02 All 39 original numbered requirements remain project-side
+PASS T-PACK-03 Every mapped implementation symbol exists in its source file
+PASS T-PACK-04 Drop includes only consumer and bounded source APIs; project is a separate private artifact
+PASS T-PACK-05 Public client does not embed a redeemable private coupon secret or credential inputs
+PASS T-PACK-06 CSP permits only same-origin API calls while allowing source images
+PASS T-API-01 Source API allowlist contains the real seeded retailers and rejects unknown domains
+PASS T-API-02 Generic Product JSON-LD extraction returns source-backed typed facts
+PASS T-REPO-01 Memory repository preserves copies rather than caller references
+PASS T-REPO-02 Browser repository round-trip with an explicitly mocked Storage port
+PASS T-IMPORT-01 Unknown schema versions are rejected
+PASS T-IMPORT-02 Invalid money in an imported observation is rejected
+72/72 checks passed.

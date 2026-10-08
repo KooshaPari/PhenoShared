@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { validators } from './contracts.mjs';
+import { retailerProjection } from './domain/retailer.mjs';
 import { preferencesProjection, validPreferenceLocale } from './domain/preferences.mjs';
 import { operationProjection } from './domain/operation.mjs';
 import { walletProjection } from './domain/wallet.mjs';
@@ -32,6 +33,13 @@ export async function executeCommand(repository, request, owner, hash, ports={})
   if (request.method==='DELETE' && path==='/session') {
     await repository.revoke(hash,owner);
     return {status:204,body:null};
+  }
+  if(path==='/retailers' && request.method==='GET') {
+    for(const k of url.searchParams.keys())if(!['cursor','limit'].includes(k))return fail(400,'invalid_request','Unsupported query parameter.');
+    const text=url.searchParams.get('limit')??'50',cursor=url.searchParams.get('cursor');
+    if(!/^[0-9]+$/.test(text)||Number(text)<1||Number(text)>100||(cursor!==null&&!uuid.test(cursor)))return fail(400,'invalid_request','Invalid page request.');
+    const limit=Number(text),rows=await repository.listRetailers(owner,cursor,limit+1),items=rows.slice(0,limit).map(retailerProjection);
+    return {status:200,body:validResponse('RetailerPage',{items,next_cursor:rows.length>limit?items.at(-1).id:null})};
   }
   if(path==='/me/preferences' && ['GET','PATCH'].includes(request.method)) {
     if(url.search) return fail(400,'invalid_request','Unsupported query parameter.');

@@ -4,6 +4,12 @@ const watchSelect = `SELECT w.*,c.manual_title,c.selected_variant FROM basket_v1
  JOIN basket_v1.capture c ON c.id=w.capture_id AND c.owner_id=w.owner_id`;
 export function postgresRepository(db) {
   return {
+    async listRetailers(owner,cursor,limit) {
+      return (await db.query(`SELECT r.id,r.name,r.cohorts,r.price_stock_status,r.sale_status,
+        f.following,f.membership_declared,f.card_type_declared FROM basket_v1.retailer r
+        LEFT JOIN basket_v1.retailer_follow f ON f.retailer_id=r.id AND f.owner_id=$1
+        WHERE ($2::uuid IS NULL OR r.id>$2::uuid) ORDER BY r.id LIMIT $3`,[owner,cursor,limit])).rows;
+    },
     async preferences(owner) { return (await db.query('SELECT * FROM basket_v1.user_preferences WHERE owner_id=$1',[owner])).rows[0]; },
     async updatePreferences(owner,settings,expectedVersion) {
       return (await db.query(`UPDATE basket_v1.user_preferences SET settings=$1,version=version+1

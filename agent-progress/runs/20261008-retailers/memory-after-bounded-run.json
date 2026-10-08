@@ -1,0 +1,4 @@
+{
+  "events": "low 0\nhigh 0\nmax 639688\noom 64\noom_kill 2\noom_group_kill 0\n",
+  "scope": "counter observed after the bounded service lane and full protected run; no additional OOM kill counted at this observation"
+}

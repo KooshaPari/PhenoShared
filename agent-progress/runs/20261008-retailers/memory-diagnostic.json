@@ -1,0 +1,7 @@
+{
+  "source": "Linux cgroup, observed after two test-file exits without assertion details",
+  "events": "low 0\nhigh 0\nmax 639688\noom 64\noom_kill 2\noom_group_kill 0\n",
+  "limit_bytes": "8589934592",
+  "peak_bytes": "8602193920",
+  "interpretation": "Consistent with resource exhaustion; no per-process kill attribution independently established."
+}
