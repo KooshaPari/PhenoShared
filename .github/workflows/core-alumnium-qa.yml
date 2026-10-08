@@ -20,7 +20,7 @@ jobs:
       ALUMNIUM_MODEL: ollama/qwen3.5:0.8b
       LANGCHAIN_CODEX_LITTERBOX_UPLOAD: 'false'
       ALUMNIUM_DEBUG: 'false'
-      ALUMNIUM_CACHE: 'none'
+      ALUMNIUM_CACHE: 'false'
       ALUMNIUM_LOG_LEVEL: debug
       ALUMNIUM_LOG_PATH: agent-progress/ci-alumnium/local-ai-debug.log
       ALUMNIUM_LOG_DEBUG_EXTRA: ''

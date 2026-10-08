@@ -150,6 +150,7 @@ def controls(browser, origin, directory, report):
             case(identifier, function)
         require(not events['page_errors'], 'browser must have no unhandled page errors')
         report['status'] = 'PASS'
+        report['last_completed_stage'] = report.pop('failure_stage', None)
     finally:
         snapshot(page, directory, 'control-final', events)
         context.close()
@@ -161,6 +162,7 @@ def explore(browser, origin, directory, report):
     context, page = context_page(browser, origin, events)
     al = None
     try:
+        report['failure_stage'] = 'AI-server-start'
         al = Alumni(page)
         def action(stage, instruction, postcondition):
             report['failure_stage'] = stage
@@ -196,6 +198,7 @@ def explore(browser, origin, directory, report):
         require(not events['page_errors'], 'browser must have no unhandled page errors')
         report['cases'].append({'id': 'AI-08-visible-check', 'status': 'PASS'})
         report['status'] = 'PASS'
+        report['last_completed_stage'] = report.pop('failure_stage', None)
     finally:
         snapshot(page, directory, 'ai-final', events)
         # Detach Alumnium CDP listeners while the browser/page are still alive.
