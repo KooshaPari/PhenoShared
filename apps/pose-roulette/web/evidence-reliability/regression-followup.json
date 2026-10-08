@@ -1,0 +1,135 @@
+[
+  {
+    "suite": "build-integrity.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 truncated JavaScript fails before release output mutation"
+    ]
+  },
+  {
+    "suite": "camera-generation.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 camera generation waits for source and isolates camera worker ownership"
+    ]
+  },
+  {
+    "suite": "coldstart.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 warm phase, owner isolation, valid shared cache, corrupt model eviction"
+    ]
+  },
+  {
+    "suite": "core.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L1 partial limb evidence weights measured support without inventing torso evidence"
+    ]
+  },
+  {
+    "suite": "deck-spin-roundtrip.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 post-spin deck roundtrip remaps recap; legacy, invalid, and additive imports stay bounded"
+    ]
+  },
+  {
+    "suite": "export-selection.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 private deck preparation export retains candidate scores, failure and selection reason"
+    ]
+  },
+  {
+    "suite": "guide-status.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 tiles distinguish background risk, no-joint outline and corrected mask status"
+    ]
+  },
+  {
+    "suite": "persistence-warning-ui.test.cjs",
+    "exit": 0,
+    "summary": [
+      "\u2139 duration_ms 14.018621"
+    ]
+  },
+  {
+    "suite": "pose-diagnostics.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 pose diagnostic create, detect, maskRead, close, pending control, detail retention, export schema"
+    ]
+  },
+  {
+    "suite": "recap-recovery.test.cjs",
+    "exit": 0,
+    "summary": [
+      "\u2139 duration_ms 46.397126"
+    ]
+  },
+  {
+    "suite": "runtime-phases.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 main-thread crop, tensor, worker send and postprocess phases retain order"
+    ]
+  },
+  {
+    "suite": "scheduler.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 imported corrected mask becomes ready without forcing model loading"
+    ]
+  },
+  {
+    "suite": "semantic-handles.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L1 open elbows remain useful with unknown wrists and physical support"
+    ]
+  },
+  {
+    "suite": "storage-status.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 actual storageStatus handles startup, unavailable, recovered, failed and recovered storage"
+    ]
+  },
+  {
+    "suite": "storage.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 stalled IndexedDB write aborts and later save can complete"
+    ]
+  },
+  {
+    "suite": "template-recovery.test.cjs",
+    "exit": 0,
+    "summary": [
+      "\u2139 duration_ms 16.217727"
+    ]
+  },
+  {
+    "suite": "tps.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L1 unsafe TPS deformation rejected"
+    ]
+  },
+  {
+    "suite": "wiring.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L0 merged controls, replay helpers, dependency order, release metadata, consent and JavaScript syntax"
+    ]
+  },
+  {
+    "suite": "worker.test.cjs",
+    "exit": 0,
+    "summary": [
+      "PASS L2 weak reference rescues and maps landmarks back without inventing world-space rotation"
+    ]
+  }
+]

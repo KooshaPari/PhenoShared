@@ -50,6 +50,8 @@ async function checkPreparedCache(){
   assert.equal(fetches,0);assert.equal(compiled,1);assert(opened.includes('pose-roulette-ai-assets-4.8'));
   assert(messages.some(m=>m.id===1&&m.type==='result'&&m.ready));
   assert(messages.some(m=>m.id===2&&m.type==='result'&&m.ready));
+  const stages=messages.filter(m=>m.id===1&&m.type==='progress').map(m=>m.stage);
+  for(const stage of ['runtime','cache-check','cached-model','model-read','integrity','cache-write','compile','model-ready'])assert(stages.includes(stage),stage);
 }
 async function checkCorruptPreparedCache(){
   const bytes=new Uint8Array(1000001),messages=[],deleted=[];let compiled=0;

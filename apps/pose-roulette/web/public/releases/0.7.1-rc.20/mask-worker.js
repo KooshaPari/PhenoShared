@@ -9,6 +9,7 @@ let stage='init';
 const report=(id,message,progress,nextStage)=>{if(nextStage)stage=nextStage;self.postMessage({id,type:'progress',message,progress,stage});};
 async function getModel(id){
   let cache,preparedCache;
+  report(id,'Checking the local portrait model cache…',null,'cache-check');
   try{cache=await caches.open('pose-roulette-ai-modnet-1');}catch(_){}
   let response=cache&&await cache.match(MODEL);
   if(!response)try{preparedCache=await caches.open('pose-roulette-ai-assets-4.8');response=await preparedCache.match(MODEL);}catch(_){}
@@ -19,16 +20,16 @@ async function getModel(id){
     finally{clearTimeout(timer);}
     if(!response.ok)throw new Error('Model download failed ('+response.status+').');
   }else report(id,'Loading the cached portrait model…',18,'cached-model');
-  stage='model-read';
+  report(id,'Reading the local portrait model…',null,'model-read');
   const bytes=await response.arrayBuffer();
   if(bytes.byteLength<1000000||bytes.byteLength>50000000)throw new Error('Invalid model download size.');
-  stage='integrity';
+  report(id,'Checking the portrait model…',null,'integrity');
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
   if(hash!==SHA256){
     for(const store of [cache,preparedCache])if(store)try{await store.delete(MODEL);}catch(_){}
     throw new Error('Model integrity check failed. Please retry on a trusted connection.');
   }
-  if(cache)try{await cache.put(MODEL,new Response(bytes,{headers:{'Content-Type':'application/octet-stream'}}));}catch(_){}
+  if(cache)try{report(id,'Saving the verified portrait model locally…',null,'cache-write');await cache.put(MODEL,new Response(bytes,{headers:{'Content-Type':'application/octet-stream'}}));}catch(_){}
   return bytes;
 }
 async function load(id){
@@ -40,7 +41,9 @@ async function load(id){
     ort.env.wasm.wasmPaths=RUNTIME;
     const bytes=await getModel(id);
     report(id,'Preparing the local model. This may take a moment on first use.',34,'compile');
-    return await ort.InferenceSession.create(bytes,{executionProviders:['wasm'],graphOptimizationLevel:'all'});
+    const session=await ort.InferenceSession.create(bytes,{executionProviders:['wasm'],graphOptimizationLevel:'all'});
+    report(id,'Local portrait model ready.',null,'model-ready');
+    return session;
   })().catch(e=>{sessionPromise=null;throw e;});
   return sessionPromise;
 }

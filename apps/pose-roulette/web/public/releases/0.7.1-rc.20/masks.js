@@ -138,17 +138,19 @@
     const max=quality==='detail'?768:384,k=max/Math.max(roi.w,roi.h);
     const w=Math.max(32,Math.round(roi.w*k/32)*32),h=Math.max(32,Math.round(roi.h*k/32)*32);
     const input=precondition(source,roi,w,h,options.variant||'normal'),ctx=input.getContext('2d',{willReadFrequently:true});
-    progress(options.variant==='enhanced'?'Enhanced subject crop prepared…':'Subject crop prepared…',8);
+    progress(options.variant==='enhanced'?'Enhanced subject crop prepared…':'Subject crop prepared…',8,'crop-ready');
+    progress('Reading the subject crop locally…',null,'pixel-read');
     const rgba=ctx.getImageData(0,0,w,h).data,n=w*h,tensor=new Float32Array(n*3);
     for(let i=0;i<n;i++){tensor[i]=rgba[i*4]/127.5-1;tensor[n+i]=rgba[i*4+1]/127.5-1;tensor[n*2+i]=rgba[i*4+2]/127.5-1;}
+    progress('Subject crop converted for local inference…',null,'tensor-ready');
     input.width=1;input.height=1;
-    const result=await new Promise((resolve,reject)=>{const id=++job;pending={id,resolve,reject,progress,owner,stage:'infer',timer:setTimeout(()=>cancel(owner,'timeout'),quality==='detail'?60000:20000)};worker.postMessage({id,width:w,height:h,pixels:tensor.buffer},[tensor.buffer]);});
-    progress('Refining the outline against the reference image…',92);
+    const result=await new Promise((resolve,reject)=>{const id=++job;pending={id,resolve,reject,progress,owner,stage:'infer',timer:setTimeout(()=>cancel(owner,'timeout'),quality==='detail'?60000:20000)};worker.postMessage({id,width:w,height:h,pixels:tensor.buffer},[tensor.buffer]);progress('Subject crop sent to the local model…',null,'worker-sent');});
+    progress('Building the cutout from the local matte…',92,'postprocess');
     const a=new Float32Array(result.alpha),small=canvas(result.width,result.height),sctx=small.getContext('2d'),image=sctx.createImageData(result.width,result.height);
     for(let i=0;i<a.length;i++){image.data[i*4]=image.data[i*4+1]=image.data[i*4+2]=255;image.data[i*4+3]=Math.round(clamp(a[i])*255);}
     sctx.putImageData(image,0,0);
     const full=canvas(source.width,source.height);full.getContext('2d').drawImage(small,0,0,small.width,small.height,roi.x,roi.y,roi.w,roi.h);
-    const refined=refine(source,full);pruneNoise(refined,options.points||[]);progress('Checking human-shape consistency…',97);return refined;
+    const refined=refine(source,full);pruneNoise(refined,options.points||[]);progress('Checking human-shape consistency…',97,'complete');return refined;
   }
   // O(n) separable box means; bounded arrays, independent of the radius.
   function mean(a,w,h,r){

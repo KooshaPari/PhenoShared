@@ -648,13 +648,24 @@
     if(!Number.isInteger(out.width)||!Number.isInteger(out.height)||out.width<1||out.height<1||out.width>1280||out.height>1280)return null;
     return out;
   }
+  function deckSpin(spin) {
+    if(!spin||typeof spin.wheel!=='string'||spin.wheel.length>8*1024*1024||
+      !/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(spin.wheel)||
+      !Number.isFinite(spin.start)||spin.start<0||spin.start>TAU||
+      !Number.isFinite(spin.travel)||spin.travel<=0||spin.travel>TAU*10||
+      !Number.isFinite(spin.target)||spin.target<0||spin.target>TAU||
+      !Number.isFinite(spin.duration)||spin.duration<1||spin.duration>30000)return null;
+    return {wheel:spin.wheel,start:spin.start,travel:spin.travel,target:spin.target,duration:spin.duration};
+  }
   async function exportDeck() {
     if (blocked() || !state.photos.length) return;
     state.busy = true; render(false);
     try {
       const photos = [];
       for (const p of state.photos) photos.push({ name: p.name, used: !!p.used, image: await toDataURL(p.blob), mask: p.mask instanceof Blob ? await toDataURL(p.mask) : undefined, preparation: await exportPreparation(p.prep) });
-      const data = { format: 'pose-roulette', version: 1, exportedAt: new Date().toISOString(), noRepeats: state.noRepeats, round: state.round, lastIndex: state.photos.findIndex(p => p.id === state.lastId), photos };
+      const lastIndex=state.photos.findIndex(p=>p.id===state.lastId);
+      const lastSpin=lastIndex>=0&&state.lastSpin?.winnerId===state.lastId?deckSpin(state.lastSpin):null;
+      const data = { format: 'pose-roulette', version: 1, exportedAt: new Date().toISOString(), noRepeats: state.noRepeats, round: state.round, lastIndex, photos, ...(lastSpin?{lastSpin}:{}) };
       const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
       if (blob.size > MAX_DECK_BYTES) throw new Error('Deck export is over 150 MB. Remove some references before exporting.');
       const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -702,6 +713,10 @@
         state.noRepeats = data.noRepeats !== false;
         state.round = Number.isSafeInteger(data.round) && data.round > 0 ? Math.min(data.round, 99999) : 1;
         state.lastId = restoredLast;
+        state.lastSpin = null;
+        const picked=state.photos.find(p=>p.id===restoredLast);
+        const spin=picked?deckSpin(data.lastSpin):null;
+        if(spin){state.lastSpin={...spin,winnerId:picked.id,name:titleOf(picked)};window.dispatchEvent(new CustomEvent('pose-spin',{detail:state.lastSpin}));}
       }
       await save(added);
       toast(`${added.length} reference${added.length === 1 ? '' : 's'} imported.`);
