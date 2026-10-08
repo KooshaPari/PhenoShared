@@ -2,7 +2,7 @@ name: Local Alumnium preview exploration
 on:
   push:
     branches: [work/core-account-isolation]
-    paths: ['.github/workflows/core-alumnium-qa.yml']
+    paths: ['.github/workflows/core-alumnium-qa.yml', 'services/core/quality/exploration.py']
 permissions:
   contents: read
 concurrency:
