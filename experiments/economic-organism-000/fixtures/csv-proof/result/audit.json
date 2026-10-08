@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "original_sha256": "443a82ba89dbbfa5455a36dafd63c75d5933f4334084dc09885216ac5a71c4ff",
+  "header": [
+    "id",
+    "name",
+    "notes"
+  ],
+  "rules": {
+    "columns": {
+      "name": [
+        "strip",
+        "lower"
+      ]
+    },
+    "duplicate_key": [
+      "id"
+    ]
+  },
+  "rows": [
+    {
+      "source_row": 2,
+      "changes": [
+        {
+          "column_index": 1,
+          "before": " Alice ",
+          "after": "alice"
+        }
+      ],
+      "status": "retained",
+      "output_row": 2
+    },
+    {
+      "source_row": 3,
+      "changes": [
+        {
+          "column_index": 1,
+          "before": " Alice ",
+          "after": "alice"
+        }
+      ],
+      "status": "dropped_exact_duplicate",
+      "original": [
+        "001",
+        " Alice ",
+        "NaN"
+      ],
+      "duplicate_of_source_row": 2
+    },
+    {
+      "source_row": 4,
+      "changes": [
+        {
+          "column_index": 1,
+          "before": " BOB ",
+          "after": "bob"
+        }
+      ],
+      "status": "retained",
+      "output_row": 3
+    },
+    {
+      "source_row": 5,
+      "changes": [
+        {
+          "column_index": 1,
+          "before": " Bob ",
+          "after": "bob"
+        }
+      ],
+      "status": "retained",
+      "output_row": 4
+    },
+    {
+      "source_row": 6,
+      "changes": [
+        {
+          "column_index": 1,
+          "before": " Éva ",
+          "after": "éva"
+        }
+      ],
+      "status": "retained",
+      "output_row": 5
+    },
+    {
+      "source_row": 7,
+      "changes": [
+        {
+          "column_index": 1,
+          "before": " Éva ",
+          "after": "éva"
+        }
+      ],
+      "status": "retained",
+      "output_row": 6
+    },
+    {
+      "source_row": 8,
+      "changes": [
+        {
+          "column_index": 1,
+          "before": " Koosha ",
+          "after": "koosha"
+        }
+      ],
+      "status": "retained",
+      "output_row": 7
+    }
+  ],
+  "flags": [
+    {
+      "kind": "blank_duplicate_key",
+      "source_row": 6
+    },
+    {
+      "kind": "blank_duplicate_key",
+      "source_row": 7
+    },
+    {
+      "kind": "conflicting_duplicate_key",
+      "source_rows": [
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "blank_cell_review_required",
+      "source_row": 6,
+      "column_index": 0,
+      "requiredness": "unknown"
+    },
+    {
+      "kind": "blank_cell_review_required",
+      "source_row": 7,
+      "column_index": 0,
+      "requiredness": "unknown"
+    },
+    {
+      "kind": "spreadsheet_formula_risk",
+      "source_row": 8,
+      "column_index": 2,
+      "mitigation": "not_applied"
+    }
+  ],
+  "counts": {
+    "input_rows": 7,
+    "output_rows": 6,
+    "dropped_exact_duplicates": 1,
+    "changed_cells": 7
+  }
+}
