@@ -1,0 +1,276 @@
+{
+  "schema_version": "SH-PARALLEL-BATCH-CLOSURE-1",
+  "tested_executable_candidate": "a6f160f555100d7acb8257d173af87b4613a6520",
+  "status": "PARTIAL_QUALIFICATION",
+  "agents": 6,
+  "integration_owner": "root",
+  "concurrency_slots_used": 7,
+  "actual_results": {
+    "core": {
+      "passed": 66,
+      "failed": 0,
+      "skipped": 0
+    },
+    "worker": {
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0
+    },
+    "client_node": {
+      "passed": 11,
+      "failed": 0
+    },
+    "authenticated_chromium": {
+      "passed": 8,
+      "failed": 0,
+      "run_id": 37854086156,
+      "job_id": 113573956883,
+      "report": {
+        "lane": "candidate authenticated React DOM client",
+        "database": "PGlite isolated SQL",
+        "status": "PASS",
+        "cases": [
+          "CLIENT-DOM-01 memory session connects owned empty Home",
+          "CLIENT-DOM-02 capture review has no watch commit and discloses unknown source",
+          "CLIENT-DOM-03 explicit save reaches actual SQL once",
+          "CLIENT-DOM-04 detail edit persists via core",
+          "CLIENT-DOM-05 stale conflict preserves draft and refuses silent overwrite",
+          "CLIENT-DOM-06 refresh clears token and all rendered private workspace",
+          "CLIENT-DOM-07 other owner remains empty and sign-out revokes SQL session",
+          "CLIENT-DOM-08 React runtime has no uncaught page errors"
+        ],
+        "limits": [
+          "CR004 independent binding review pending",
+          "Safari/iOS not run",
+          "auth provider not built",
+          "native PostgreSQL not exercised by this lane"
+        ],
+        "prior_failure": {
+          "run": "37852171932",
+          "job": "113567511549",
+          "result": "FAIL",
+          "passed_case_count": 4,
+          "stage": "stale conflict",
+          "failure_type": "TimeoutError",
+          "diagnostic_limit": "Original report grouped several operations; no exact failed action was recorded."
+        },
+        "http_receipts": [
+          {
+            "method": "GET",
+            "path": "/api/watches",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/captures/resolve",
+            "status": 202
+          },
+          {
+            "method": "POST",
+            "path": "/api/watches",
+            "status": 201
+          },
+          {
+            "method": "GET",
+            "path": "/api/watches",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/watches/ca741761-fcbe-4d0d-a922-8308e9d48d7f",
+            "status": 200
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/watches/ca741761-fcbe-4d0d-a922-8308e9d48d7f",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/watches",
+            "status": 200
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/watches/ca741761-fcbe-4d0d-a922-8308e9d48d7f",
+            "status": 409
+          },
+          {
+            "method": "GET",
+            "path": "/api/watches/ca741761-fcbe-4d0d-a922-8308e9d48d7f",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/watches",
+            "status": 200
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/session",
+            "status": 204
+          }
+        ]
+      }
+    },
+    "native": {
+      "run_id": 37854086317,
+      "job_id": 113573957345,
+      "reports": [
+        {
+          "lane": "native PostgreSQL connections and concurrency",
+          "status": "PASS",
+          "qualification": "native smoke only; process crash/restore and production qualification are separate",
+          "distinct_native_connections": true,
+          "parallel_statuses": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": [
+            "separate role-login connections",
+            "same-key parallel HTTP one audited commit",
+            "stale-version conflict",
+            "SQL error rollback",
+            "RLS other-owner denial",
+            "revoked token denial"
+          ]
+        },
+        {
+          "lane": "disposable native crash and restore",
+          "status": "PASS",
+          "assertions": [
+            "SIGKILL before commit rolls back write, receipt and audit",
+            "lost response after committed write replays without a second audit",
+            "immediate PostgreSQL shutdown and WAL recovery preserve committed receipt",
+            "pg_dump/pg_restore retain deletion hiding, blocked operation, revoked session and owner isolation"
+          ],
+          "qualification": "synthetic local PostgreSQL only; no provider recovery or production release"
+        },
+        {
+          "lane": "native PostgreSQL restricted worker integration",
+          "status": "PASS",
+          "qualification": "synthetic native worker evidence; no live source, external provider, device, crash recovery or release approval",
+          "separate_native_connections": true,
+          "worker_login_excludes_shopper_role": true,
+          "assertions": [
+            "non-superuser non-bypass distinct worker connections without shopper membership",
+            "eight concurrent observation retries produce one episode and outbox",
+            "eight concurrent dispatchers submit once to controlled provider",
+            "SQL callback failure rolls back observation episode outbox and floor",
+            "native DST calendar scheduling and concurrent window uniqueness",
+            "concurrent Wallet generation and delivery once",
+            "other-owner Wallet denial and vault table denial"
+          ]
+        }
+      ]
+    },
+    "protected": {
+      "run_id": 37854086021,
+      "job_id": 113573956657,
+      "result": "BLOCKED",
+      "alpha": {
+        "passed": 44,
+        "failed": 0,
+        "blocked": 10,
+        "total": 54
+      },
+      "preview_dom": "23/23 PASS",
+      "preview_origin": "21/21 PASS",
+      "specification": "310 PASS",
+      "new_client_binding": "BLOCKED_CR004"
+    },
+    "ai": {
+      "candidate": "3344fd7a9cf05463b51e242ffce8f12cc29764a0",
+      "run_id": 37853599187,
+      "job_id": 113572362869,
+      "controls": {
+        "lane": "deterministic preview controls",
+        "status": "PASS",
+        "scope": "browser-local Drop preview only",
+        "cases": [
+          {
+            "id": "CONTROL-01-save",
+            "status": "PASS"
+          },
+          {
+            "id": "CONTROL-02-reload",
+            "status": "PASS"
+          },
+          {
+            "id": "CONTROL-03-duplicate",
+            "status": "PASS"
+          },
+          {
+            "id": "CONTROL-04-edit",
+            "status": "PASS"
+          },
+          {
+            "id": "CONTROL-05-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "CONTROL-06-delete",
+            "status": "PASS"
+          }
+        ],
+        "missing": [],
+        "last_completed_stage": "CONTROL-06-delete"
+      },
+      "report": {
+        "lane": "Alumnium preview exploration",
+        "status": "FAIL",
+        "scope": "browser-local Drop preview only",
+        "cases": [
+          {
+            "id": "AI-01-open",
+            "status": "PASS",
+            "instruction": "Click the button named Save a product link to open the product form.",
+            "return_type": "DoResult"
+          }
+        ],
+        "missing": [],
+        "failure_stage": "AI-02-fill-url",
+        "failure_type": "ReadTimeout",
+        "failure_detail": "HTTPConnectionPool(host='127.0.0.1', port=39993): Read timed out. (read timeout=120)"
+      },
+      "qualification": "FAIL: one independently verified AI action; URL-fill transport timeout; later actions unexecuted",
+      "artifact_id": 11583615804,
+      "artifact_sha256": "1bc72750bc0c693f38286905f52e0af2d1c0f1bc19f96e61dc6daf37a844f32e"
+    }
+  },
+  "fixes": [
+    "source semantic receipt replay and correction authority",
+    "streamed response session race",
+    "unsafe reused API role memberships/flags",
+    "stable migration hashes",
+    "stable Notes label association",
+    "CSP control predicate and paused-filter navigation",
+    "pinned Alumnium cache compatibility",
+    "HTTP Date versus replayable command result"
+  ],
+  "remaining": [
+    "10 protected alpha scenarios",
+    "source observations not yet projected through Watch HTTP/UI",
+    "production login",
+    "real merchant/provider qualification",
+    "Safari/iOS/macOS evidence",
+    "CR003/CR004 and CD001/CD002 review",
+    "full Alumnium flow"
+  ],
+  "protected_inputs": "unchanged",
+  "main": "unchanged",
+  "release": "BLOCKED",
+  "external_actions": "No merge, deployment, paid model, real email, merchant crawl or purchase",
+  "next_dependency_ready_work": [
+    "review context-safe Watch read projection",
+    "implement capture/sales/outbound and genuine acceptance crash protocol",
+    "evaluate a separately recorded Alumnium performance configuration"
+  ],
+  "documentation_commit": "This closure changes only evidence/documentation; tested executable inputs are unchanged."
+}
