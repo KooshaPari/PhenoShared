@@ -2,11 +2,11 @@
 
 Status: internal preparation only, 2026-10-09 UTC. No external offer, outreach authority, payment ingestion, purchase or commitment is created by this scorecard. Change class: stable_solution (a reusable decision protocol, not a new platform).
 
-The target is eligible contribution of at least $380 each 30 days, aiming at $600, with measured low owner involvement. Cash 0 and reported 110 free Connects are separate resources; verify current inventory before submissions. Existing subscriptions remain disclosed owner subsidy. Six candidates are **coverage**, not six proven markets. At most two external experiments may operate under the current envelope; internal comparison does not authorize six concurrent launches.
+The target is eligible contribution of at least $380 each 30 days, aiming at $600, with measured low owner involvement. Cash 0 and reported 110 free Connects are separate resources; verify current inventory before submissions. Existing subscriptions remain disclosed owner subsidy. Six candidates are **coverage**, not six proven markets. The original proposal ceiling concerns at most two individually reviewed buyer requests; it is not a global two-experiment or two-offering limit. Own-offer publication and other lanes are governed by their separate recorded authorizations. This internal comparison grants no new external authority.
 
 ## Phase1: offer shortlist
 
-Each price is an untested hypothesis. Low/base/high price are alternatives for differently valuable scopes, not claims of market rates. Agent effort is a capped preparation/delivery allowance, not an externally promised duration. One revision is included; extra duties require a new bounded agreement. Initial customer inputs must be non-sensitive and rights-cleared.
+Each price is an untested hypothesis. The separate concrete-service-offer-pack proposes research $75, extraction $50, catalog $75, slides $100, QA $60 and software $100; those are narrower alternative test prices, not validated rates. This scorecard's base cases are sensitivity scenarios and do not override exact approved payloads. Low/base/high price are alternatives for differently valuable scopes, not claims of market rates. Agent effort is a capped preparation/delivery allowance, not an externally promised duration. One revision is included; extra duties require a new bounded agreement. Initial customer inputs must be non-sensitive and rights-cleared.
 
 | ID | Buyer/problem and acquisition orientation | Narrow accepted outcome | Price hypotheses | Agent preparation/delivery cap | Owner pilot cap |
 |---|---|---|---:|---:|---:|
@@ -28,7 +28,7 @@ Counterexamples: O1 buyer can get equivalent trusted research internally; O2 one
 | Q0 Refresh capability/authority | None | Current allowed channel/account, actual funds/credits, receiving rail state, freeze and action limits; unknown stays unknown |
 | Q1 Locate explicit requests across all six outcome classes | Q0 | Per-request URL/time/status/budget/context; no personal-lead scraping, invented buyers or classification from title alone |
 | Q2 Compare buyer-request fit and cheaper substitutes | Q1 | Scope match, rights/data/tool permission, acceptance, recurrence trigger, proposed fee and required unsupported work |
-| Q3 Select <=2 affordable interpretable tests | Q2 | Two differing hypotheses where practical; record why other four/HOLD lost; no single invented return score |
+| Q3 Select affordable interpretable tests | Q2 | For the original buyer-request lane, select at most two individually reviewed requests under that proposed ceiling. Compare differing hypotheses where practical; own-offer lanes follow separate authority, without an invented global offering cap. Record selection/HOLD reasons; no invented return score |
 | Q4 Prepare exact action packet | Q3 | Sender, channel, counterparty, truthful exact payload/hash, count, credits/cash exposure, expiry and stop conditions under applicable grant |
 | Q5 Execute within recorded authority | Q4 and applicable grant | Delivered/not-delivered exposure evidence and immutable action IDs; no active outreach implied by this document |
 
@@ -79,7 +79,7 @@ Use categorical gates (PASS/HOLD/FAIL), not weighted decimals or invented conver
 - **Recurrence gate:** a second paid useful outcome with measured support. Stable monthly coverage requires subsequent independent periods, not overlapping rolling views.
 - **Autonomy gate:** all owner work counted. Positive cash with excessive owner involvement is useful assisted revenue, not autonomous proof.
 
-Stop/iterate thresholds: refresh stale requests before submission; cap preparation at envelope; stop a channel if its current eligible path cannot be established within its cap. Existing proposal envelopes permit at most two separately authorized responses and seven elapsed days: no substantive matching scope/budget discussion stops that attempt, not the whole market. Public passive publication with unknown reach has no qualifying exposure denominator.
+Stop/iterate thresholds: refresh stale requests before submission; cap preparation at envelope; stop a channel if its current eligible path cannot be established within its cap. The original buyer-request envelopes propose at most two individually reviewed buyer requests and seven elapsed days for that acquisition attempt; this is not a global cap on experiments, offerings or separately authorized own offers: no substantive matching scope/budget discussion stops that attempt, not the whole market. Public passive publication with unknown reach has no qualifying exposure denominator.
 
 After two actual deliveries, retire/reprice a mechanism if observed owner effort or incremental costs exceed its envelope, or if actual repeat inputs require bespoke setup each time. Stop recurring framing if buyer has no repeated trigger or cheaper one-time substitute suffices. Do not increase platform/build budget merely because a synthetic sample passed. A low first price can test demand once but cannot be silently extrapolated into sustainable economics.
 
