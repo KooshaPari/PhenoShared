@@ -70,3 +70,9 @@ Supported profile maintenance can proceed only after exact field confirmation: r
 
 ### CI diagnostic snapshot, not current-head certification
 Read-only agent audit of acb6cedce8251fb73c3f3d9425cc413a7fc564cc found docs missing GIF, invalid Trunk action pin, shellcheck mirror fetch authentication failures, unsupported Dependency Review feature, Gitleaks missing pull-request read permission, invalid Mergify configuration and missing shared references for hook audit/CodeQL. Current E0 docs commits supersede that SHA; no claim those old runs certify this head. Audit also flags an environment-printing/.env-debug-artifact path and success masking through continue-on-error/warning-only checks. Do not rerun that sensitive diagnostic path before security review; do not bypass checks or merge. Broader workflow repair remains unfinished and should be treated as a separate bounded implementation concern, not accomplished by this acquisition pass.
+
+## Availability executed and close-window check scheduled
+
+After owner go/yes approval, prepared and confirmed only capacity=notSure. Authenticated readback now shows As needed — open to offers, replacing More than30hrs/week. No English value was selected by that approval; language stays pending owner self-report. No rate or other profile mutation, proposal or spending.
+
+Created one enabled E0 post-window response check for October9evening, nominal7pmAmerica/Los_Angeles, flexible within approximately one hour. Existing automations privately checked; no duplicate E0 check found. Successful GitHub issues read satisfied connector access prerequisite. Task reads publicE0issues/comments and reports buyer response vs unknown reach, without outreach/mutation/spending. Prior zero-issue result remains only recorded-response evidence, not no-demand proof.
