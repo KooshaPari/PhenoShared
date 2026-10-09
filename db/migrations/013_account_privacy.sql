@@ -68,7 +68,8 @@ BEGIN
  DELETE FROM basket_v1.outcome WHERE owner_id=p_owner;
  DELETE FROM basket_v1.wallet_reminder WHERE owner_id=p_owner;
  INSERT INTO basket_v1.privacy_delivery_receipt(id,subject_ref,state,channel,delivery_key,provider_message_id,attempts)
- SELECT id,p_subject,state,channel,delivery_key,provider_message_id,attempts FROM basket_v1.notification_outbox
+ SELECT id,p_subject,state,channel,encode(sha256(convert_to(delivery_key,'UTF8')),'hex'),
+  CASE WHEN provider_message_id IS NULL THEN NULL ELSE encode(sha256(convert_to(provider_message_id,'UTF8')),'hex') END,attempts FROM basket_v1.notification_outbox
  WHERE owner_id=p_owner AND state IN ('accepted','delivered','unknown') ON CONFLICT(id) DO NOTHING;
  DELETE FROM basket_v1.notification_outbox WHERE owner_id=p_owner;
  DELETE FROM basket_v1.alert_episode WHERE owner_id=p_owner;

@@ -99,3 +99,28 @@ test('sales synthetic SQL: unrelated policy use cannot authorize sale ingestion 
  await e.admin.query("UPDATE basket_v1.source_policy SET permitted_uses='[\"price_observation_only\"]' WHERE id=$1",[e.id('source-a')]);
  assert.equal((await digest(e)).queued,0);await assert.rejects(ingestSale(e.workerAdapter,sale(e,{source_revision:'2'}),{now}),/policy unavailable/);
 });
+
+test('sales synthetic SQL: current terms require their own current assertion permission',async t=>{
+ const e=await setup(t);
+ await e.admin.query('UPDATE basket_v1.source_policy SET retailer_id=$1,version=2 WHERE id=$2',[e.id('retailer-a'),e.id('source-b')]);
+ await ingestSale(e.workerAdapter,sale(e,{source_id:'old-source'}),{now});
+ const current=await ingestSale(e.workerAdapter,sale(e,{policy_id:e.id('source-b'),source_id:'current-source',source_revision:'2',original_terms:'Current terms'}),{now});
+ await e.admin.query('UPDATE basket_v1.source_policy SET expires_at=$1 WHERE id=$2',[now,e.id('source-b')]);
+ assert.equal((await digest(e)).queued,0,'historical allowed assertion cannot authorize current withdrawn terms');
+ const response=await e.request('alice','GET','/retailers/'+e.id('retailer-a')+'/offers');
+ assert.equal(response.status,200);
+ assert.equal(response.body.items.find(x=>x.id===current.id).source_ref,'current-source');
+ assert.equal(response.body.items.find(x=>x.id===current.id).state,'uncertain');
+});
+
+test('sales synthetic SQL: delayed digest cannot use older permission after current source withdrawal',async t=>{
+ const e=await setup(t);
+ await e.admin.query('UPDATE basket_v1.source_policy SET retailer_id=$1,version=2 WHERE id=$2',[e.id('retailer-a'),e.id('source-b')]);
+ await ingestSale(e.workerAdapter,sale(e),{now});assert.equal((await digest(e)).queued,1);
+ await ingestSale(e.workerAdapter,sale(e,{policy_id:e.id('source-b'),source_id:'current-source',source_revision:'2',original_terms:'Changed current terms'}),{now});
+ await e.admin.query('UPDATE basket_v1.source_policy SET expires_at=$1 WHERE id=$2',[now,e.id('source-b')]);
+ let submissions=0;
+ await dispatchAlerts(e.workerAdapter,{submit:async()=>{submissions++;return {state:'accepted'};}},{now,revalidate:(tx,row)=>revalidateSaleDigest(tx,row,now)});
+ assert.equal(submissions,0);
+ assert.equal((await e.admin.query('SELECT state FROM basket_v1.notification_outbox')).rows[0].state,'superseded');
+});

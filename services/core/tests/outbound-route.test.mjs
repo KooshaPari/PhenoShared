@@ -110,3 +110,33 @@ test('Actual HTTP outbound remains unavailable when no authorized route policy i
   assert.equal(Number((await env.pg.query('SELECT count(*) n FROM basket_v1.outbound_action')).rows[0].n),0);
  }finally{await env.close()}
 });
+
+test('Actual HTTP replay revalidates policy, current watch version, deletion and handoff expiry',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {testEnvironment}=await import('./support.mjs');
+ const {syntheticOutboundPolicy}=await import('./driver-outbound.mjs');
+ const fixture=JSON.parse(await readFile(new URL('../../../agent/fixtures/alpha_base.json',import.meta.url),'utf8'));
+ let clock=Date.parse(fixture.clock);
+ const policy=syntheticOutboundPolicy();
+ const env=await testEnvironment(fixture,null,{ports:{outboundPolicy:policy,now:()=>clock}});
+ try{
+  const body={watch_id:env.id('watch-a'),offer_id:null,alert_id:null,expected_version:1,disclosure_version:'direct-v1',user_gesture_id:randomUUID(),chosen_route:'source_creator',current_benefit_ref:null};
+  const key=randomUUID(),send=()=>env.request('alice','POST','/outbound-links',body,{'Idempotency-Key':key});
+  assert.equal((await send()).status,201);
+  async function denies(status){const result=await send();assert.equal(result.status,status);assert.equal(Object.hasOwn(result.body,'url'),false);}
+  const hosts=policy.allowedHosts;
+  policy.allowedHosts=[];await denies(503);policy.allowedHosts=hosts;
+  policy.permittedUse='revoked';await denies(503);policy.permittedUse='outbound_handoff';
+  const authority=policy.authorityRef;
+  policy.authorityRef='synthetic-replaced-policy';await denies(503);policy.authorityRef=authority;
+  assert.equal((await send()).status,201);
+  clock+=61000;await denies(409);clock-=61000;
+  assert.equal((await env.request('alice','PATCH','/watches/@watch-a',{expected_version:1,notes:'synthetic changed saved item'},{'Idempotency-Key':randomUUID()})).status,200);
+  await denies(409);
+  assert.equal((await env.request('alice','DELETE','/watches/@watch-a',null,{'Idempotency-Key':randomUUID(),'If-Match':'"2"'})).status,202);
+  await denies(404);
+  assert.equal(Number((await env.pg.query('SELECT count(*) n FROM basket_v1.outbound_action')).rows[0].n),1);
+  const receipt=(await env.pg.query('SELECT response FROM basket_v1.command_receipt WHERE idempotency_key=$1',[key])).rows[0];
+  assert.equal(Object.hasOwn(receipt.response,'url'),false);assert.equal(JSON.stringify(receipt.response).includes('https://merchant.test/synthetic'),false);
+ }finally{await env.close()}
+});

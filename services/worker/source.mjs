@@ -94,6 +94,7 @@ export async function ingestInTransaction(tx,input,{now=input.observed_at,onAcce
  const observed_at=iso(input.observed_at),received_at=iso(now),audience=input.audience||input.scope||'public',owner_id=audience==='private'?input.owner_id:null;
  if(!['public','private'].includes(audience)||audience==='private'&&!owner_id)throw new TypeError('Private audience requires owner');
  await principal(tx,input.watch_owner_id||owner_id);
+ if(audience==='private'&&!(await tx.query('SELECT basket_v1.source_lock_active_owner($1) AS active',[owner_id])).rows[0].active)throw new Error('Active private source owner required');
  const context=contextFingerprint({...input,audience,owner_id});
  const receipt=input.receipt_key||input.id||randomUUID();
  const fingerprint=requestFingerprint(input,{observed_at,audience,owner_id,context,reviewed,correctionIdentity});
@@ -103,6 +104,21 @@ export async function ingestInTransaction(tx,input,{now=input.observed_at,onAcce
  await tx.query('SELECT pg_advisory_xact_lock(hashtext($1))',[input.local_variant_id+':'+context]);
  const replay=(await tx.query('SELECT * FROM basket_v1.observation WHERE receipt_key=$1',[receipt])).rows[0];
  if(replay){if(!replay.request_fingerprint||replay.request_fingerprint!==fingerprint)throw new Error('Observation receipt conflict');return {...replay,replayed:true};}
+ if(input.supersedes){
+ const target=(await tx.query('SELECT * FROM basket_v1.observation WHERE id=$1',[input.supersedes])).rows[0];
+ const method=input.method||'test_fixture';
+ if(!reviewed||!correctionIdentity?.actorId||!target||target.decision!=='quarantined'||!target.variant_confirmed||target.owner_id!==owner_id||target.audience!==audience||target.local_variant_id!==input.local_variant_id||target.context_fingerprint!==context||target.currency!==input.currency||target.region!==input.region||target.policy_id!==input.policy_id||target.method!==method)throw new Error('Qualified same-context correction target required');
+ const authorized=(await tx.query("SELECT 1 FROM basket_v1.operator_grant WHERE actor_id=$1 AND role IN ('operator','source_operator') AND (expires_at IS NULL OR expires_at>$2)",[correctionIdentity.actorId,received_at])).rows.length;
+ if(!authorized)throw new Error('Operator authority required');
+ }
+ if(input.window_id){
+ const window=(await tx.query('SELECT * FROM basket_v1.check_window WHERE id=$1',[input.window_id])).rows[0];
+ if(!window||window.local_variant_id!==input.local_variant_id||window.context_fingerprint!==context||window.policy_id!==input.policy_id||window.audience!==audience||window.owner_id!==owner_id)throw new Error('Source window identity mismatch');
+ }
+ if(input.attempt_id){
+ const attempt=(await tx.query('SELECT * FROM basket_v1.check_attempt WHERE id=$1',[input.attempt_id])).rows[0];
+ if(!input.window_id||!attempt||attempt.window_id!==input.window_id||attempt.method!==(input.method||'test_fixture'))throw new Error('Source attempt identity mismatch');
+ }
  const variant=(await tx.query('SELECT * FROM basket_v1.retailer_variant WHERE id=$1',[input.local_variant_id])).rows[0];
  if(!variant)throw new Error('Unknown variant');
  const policy=(await tx.query('SELECT * FROM basket_v1.source_policy WHERE id=$1 AND retailer_id=$2',[input.policy_id,variant.retailer_id])).rows[0];
@@ -172,7 +188,7 @@ export class SourceLeaseError extends Error {
 }
 async function sourceGate(tx,w,now,{reserve=false}={}) {
  const operating=(await tx.query('SELECT * FROM basket_v1.worker_operating_state WHERE singleton FOR SHARE')).rows[0];
- const active=operating?.owner_id&&(await tx.query('SELECT basket_v1.source_owner_active($1) AS active',[operating.owner_id])).rows[0].active;
+ const active=operating?.owner_id&&(await tx.query('SELECT basket_v1.source_lock_active_owner($1) AS active',[operating.owner_id])).rows[0].active;
  const s=(await tx.query('SELECT * FROM basket_v1.source_runtime WHERE retailer_id=$1 FOR UPDATE',[w.retailer_id])).rows[0];
  const policy=(await tx.query('SELECT * FROM basket_v1.source_policy WHERE id=$1',[w.policy_id])).rows[0];
  const paused=(await tx.query("SELECT 1 FROM basket_v1.source_control WHERE retailer_id=$1 AND capability='price_stock' AND paused",[w.retailer_id])).rows.length;
@@ -226,6 +242,11 @@ export async function startSourceAttempt(db,lease,{now}={}) {
  return worker(db,async tx=>{
  const {w,a}=await lockedLease(tx,lease);
  if(w.status!=='leased'||a.phase!=='reserved'||Date.parse(w.lease_expires_at)<=Date.parse(now))throw new SourceLeaseError();
+ if(Date.parse(w.deadline_at)<Date.parse(now)){
+ await cancelReserved(tx,w,a,now,'deadline_elapsed');
+ await tx.query("UPDATE basket_v1.check_window SET status='missed' WHERE id=$1",[w.id]);
+ return false;
+ }
  const {runtime,policy,reason}=await sourceGate(tx,w,now);
  // Existing reservations remain valid after unrelated quota use. An explicit
  // revision to zero is a revocation, not permission to spend the old reservation.
@@ -247,7 +268,7 @@ export async function completeSourceAttempt(db,lease,input,{now,onAccepted}={}) 
  if(!['accepted','rejected','quarantined'].includes(a.result))throw new SourceLeaseError();
  return ingestInTransaction(tx,attemptInput({...lease,...w,attempt_id:a.id,method:a.method},input),{now,onAccepted});
  }
- if(w.status!=='leased'||a.phase!=='started'||Date.parse(w.lease_expires_at)<=Date.parse(now))throw new SourceLeaseError();
+ if(w.status!=='leased'||a.phase!=='started'||Date.parse(w.lease_expires_at)<=Date.parse(now)||Date.parse(w.deadline_at)<Date.parse(now))throw new SourceLeaseError();
  const {runtime,policy,reason}=await sourceGate(tx,w,now);
  if(reason||!policy.methods.includes(a.method)||Number(runtime.version)!==Number(a.budget_version)&&Number(runtime.remaining_requests)<=0)throw new SourceLeaseError();
  const result=await ingestInTransaction(tx,attemptInput({...lease,...w,attempt_id:a.id,method:a.method},input),{now,onAccepted});

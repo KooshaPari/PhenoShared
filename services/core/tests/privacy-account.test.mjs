@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { randomBytes,randomUUID } from 'node:crypto';
+import { randomBytes,randomUUID,createHash } from 'node:crypto';
 import { PGlite } from '@electric-sql/pglite';
 import { testEnvironment } from './support.mjs';
 import { accountSubjectRef,processAccountDeletion,applyAccountTombstones,requestAccountDeletion } from '../../worker/privacy.mjs';
@@ -32,8 +32,10 @@ test('actual account deletion intent revokes authority before separate-ledger-ga
  const privateObs=await ingestObservation(env.workerAdapter,{id:'privacy-fixture-observation',local_variant_id:env.id('variant-a-S'),policy_id:env.id('source-a'),variant_specific:true,region:'US',currency:'USD',price_minor:11000,stock:'in_stock',observed_at:new Date().toISOString(),audience:'private',owner_id:alice});
  assert.equal(privateObs.decision,'accepted');
  const episode=randomUUID(),outbox=randomUUID();
+ const deliveryKey=alice+':watch:'+env.id('watch-a')+':'+privateObs.id+':'+privateObs.context_fingerprint;
+ const providerMessage='synthetic-provider:'+alice;
  await env.admin.query("INSERT INTO basket_v1.alert_episode(id,owner_id,watch_id,rule_version,type,event_key,evidence_ids,reasons,created_at) VALUES($1::uuid,$2,$3,1,'synthetic',$1::text,'[]','{}',statement_timestamp())",[episode,alice,env.id('watch-a')]);
- await env.admin.query("INSERT INTO basket_v1.notification_outbox(id,owner_id,episode_id,channel,delivery_key,state,attempts,redacted_payload) VALUES($1::uuid,$2,$3,'email',$1::text,'unknown',1,$4)",[outbox,alice,episode,{code:'TEST-ONLY-NOT-REDEEMABLE',price_minor:11000}]);
+ await env.admin.query("INSERT INTO basket_v1.notification_outbox(id,owner_id,episode_id,channel,delivery_key,state,attempts,redacted_payload,provider_message_id) VALUES($1,$2,$3,'email',$4,'unknown',1,$5,$6)",[outbox,alice,episode,deliveryKey,{code:'TEST-ONLY-NOT-REDEEMABLE',price_minor:11000},providerMessage]);
  const deleted=await requestDelete(env);assert.equal(deleted.status,202);assert.equal(deleted.body.status,'accepted');
  assert.equal((await env.request('alice','GET','/watches')).status,401);
  assert.equal((await env.request('bob','GET','/watches')).status,200);
@@ -50,6 +52,9 @@ test('actual account deletion intent revokes authority before separate-ledger-ga
   const account=(await env.admin.query('SELECT state,email_ciphertext FROM basket_v1.account WHERE id=$1',[alice])).rows[0];assert.equal(account.state,'deleted');assert.equal(Buffer.from(account.email_ciphertext).length,0);
   assert.equal((await env.request('bob','GET','/watches')).body.items.length,1);
   const retained=(await env.admin.query('SELECT * FROM basket_v1.privacy_delivery_receipt WHERE id=$1',[outbox])).rows[0];assert.equal(retained.state,'unknown');assert.ok(!JSON.stringify(retained).includes('TEST-ONLY-NOT-REDEEMABLE'));
+  for(const privateValue of [alice,env.id('watch-a'),privateObs.id,privateObs.context_fingerprint,providerMessage])assert.ok(!JSON.stringify(retained).includes(privateValue));
+  assert.equal(retained.delivery_key,createHash('sha256').update(deliveryKey).digest('hex'));
+  assert.equal(retained.provider_message_id,createHash('sha256').update(providerMessage).digest('hex'));
   assert.equal((await env.admin.query('SELECT state FROM basket_v1.operation WHERE id=$1',[deleted.body.id])).rows[0].state,'succeeded');
   assert.equal((await ledger.list()).length,1);assert.equal((await ledger.list())[0].subject_ref,accountSubjectRef(alice));
   assert.deepEqual(await processAccountDeletion(privacyDB,{operationId:deleted.body.id,ledger}),result);

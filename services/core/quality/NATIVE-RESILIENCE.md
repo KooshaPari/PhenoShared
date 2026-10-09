@@ -34,3 +34,9 @@ Add `--case FA-DATA-07` to the native alpha invocation. Actual native execution 
 This case qualifies recovery against the current separate ledger only. HMAC verification proves the integrity of fetched rows; it does not prove that no fence was omitted or that the ledger was not restored to an older valid snapshot. Production ledger disaster recovery/rollback remains BLOCKED until an independently administered monotonic checkpoint or equivalent completeness/anti-rollback mechanism is specified, implemented and tested. Losing the ledger or integrity key must fail closed. A known independent current ledger is an explicit test assumption, not a cryptographic proof of completeness.
 
 `native-source-leases.mjs` adds genuine native worker SIGKILL after reserved and started source leases, competing worker exclusion, expired recovery, budget refund distinction, changed lease-token fencing and rejection of late completion. It uses no live source transport. Run with the same explicit --qa-control-url option.
+
+## Native restore quarantine repair
+
+The restore database now revokes PUBLIC CONNECT immediately after creation, before pg_restore reinstates application role grants. Only the dedicated privacy login receives CONNECT for fencing; admin tooling remains isolated. The native helper attempts an actual API-login connection before and after fence application and requires PostgreSQL SQLSTATE42501 both times. Restored API/worker connectivity remains denied after successful fencing because this harness exposes only an explicit private read-only inspection. No production exposure or native PASS is claimed until that actual test executes.
+
+The source native addon also checks deadline fencing independently of the longer lease expiry: late reserved start must return false and persist missed/deadline_elapsed, while late started completion must reject with SOURCE_LEASE_LOST. No source-attempt observation may be inserted.

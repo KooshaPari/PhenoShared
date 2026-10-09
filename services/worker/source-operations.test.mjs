@@ -12,6 +12,7 @@ async function setup(){
  await pg.exec(await readFile(new URL('../../db/migrations/011_watch_source_projection.sql',import.meta.url),'utf8'));
  await pg.exec('GRANT SELECT,INSERT,UPDATE ON basket_v1.watch_source_context TO basket_source_worker');
  await pg.exec(await readFile(new URL('../../db/migrations/016_source_leases.sql',import.meta.url),'utf8'));
+ await pg.exec(await readFile(new URL('../../db/migrations/018_source_privacy_fence.sql',import.meta.url),'utf8'));
  const owner=randomUUID(),retailer=randomUUID(),variant=randomUUID(),policy=randomUUID(),product=randomUUID();
  await pg.query("INSERT INTO basket_v1.account VALUES($1,'synthetic','UTC','en-US',1,'active',$2)",[owner,'2026-10-05T16:00Z']);
  await pg.query("INSERT INTO basket_v1.retailer VALUES($1,'Synthetic','[]','supported','unassessed',NULL,NULL,1)",[retailer]);
@@ -112,4 +113,12 @@ test('Recovery retains missed denominator and quarantines unqualified legacy lea
  assert.equal((await e.pg.query('SELECT count(*)::int n FROM basket_v1.check_window')).rows[0].n,2);
  assert.equal((await e.pg.query('SELECT count(*)::int n FROM basket_v1.observation')).rows[0].n,0);
  }finally{await e.pg.close()}
+});
+test('Window deadline fences reserved dispatch and started completion before lease expiry',async()=>{
+ for(const phase of ['reserved','started']){const e=await setup();try{
+ await window(e,{deadline_at:at(500)});const [lease]=await claim(e);
+ if(phase==='started'){await startSourceAttempt(e.db,lease,{now:at(1)});await assert.rejects(completeSourceAttempt(e.db,lease,{...e.base,observed_at:at(600)},{now:at(600)}),SourceLeaseError);}
+ else {assert.equal(await startSourceAttempt(e.db,lease,{now:at(600)}),false);assert.equal((await e.pg.query('SELECT status FROM basket_v1.check_window')).rows[0].status,'missed');assert.equal((await e.pg.query('SELECT remaining_requests FROM basket_v1.source_runtime')).rows[0].remaining_requests,100);}
+ assert.equal((await e.pg.query('SELECT count(*)::int n FROM basket_v1.observation')).rows[0].n,0);
+ }finally{await e.pg.close()}}
 });

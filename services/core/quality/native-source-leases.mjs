@@ -34,6 +34,21 @@ export async function runNativeSourceLeaseCases({adminURL}){
    results.push({id:'NATIVE-SOURCE-CRASH-'+phase.toUpperCase(),status:'PASS',pid_boundary:'actual SIGKILL',late_completion_fenced:true});
   }finally{await env.close();}
  }
+ const deadlineEnv=await nativeAlphaEnvironment(fixture,undefined,{adminURL});
+ try{
+  const now=fixture.clock,after='2026-10-05T16:00:02Z';
+  const window={local_variant_id:deadlineEnv.id('variant-a-S'),policy_id:deadlineEnv.id('source-a'),due_at:now,deadline_at:'2026-10-05T16:00:01Z',context_fingerprint:'native-deadline'};
+  await planChecks(deadlineEnv.workerAdapter,[window]);
+  const [lease]=await claimDueChecks(deadlineEnv.workerAdapter,{now,workerId:'native-deadline',leaseMs:300000,dispatchLimit:1});assert.ok(lease);
+  assert.equal(await startSourceAttempt(deadlineEnv.workerAdapter,lease,{now}),true);
+  await assert.rejects(completeSourceAttempt(deadlineEnv.workerAdapter,lease,{price_minor:9000,currency:'USD',stock:'in_stock',variant:'variant-a-S',variant_specific:true,region:'US',observed_at:after},{now:after}),e=>e.code==='SOURCE_LEASE_LOST');
+  await planChecks(deadlineEnv.workerAdapter,[{...window,context_fingerprint:'native-start-deadline'}]);
+  const [reserved]=await claimDueChecks(deadlineEnv.workerAdapter,{now,workerId:'native-start-deadline',leaseMs:300000,dispatchLimit:1});assert.ok(reserved);
+  assert.equal(await startSourceAttempt(deadlineEnv.workerAdapter,reserved,{now:after}),false);
+  const missed=(await deadlineEnv.pg.query('SELECT status,blocked_reason FROM basket_v1.check_window WHERE id=$1',[reserved.id])).rows[0];assert.equal(missed.status,'missed');assert.equal(missed.blocked_reason,'deadline_elapsed');
+  assert.equal(Number((await deadlineEnv.pg.query("SELECT count(*) AS n FROM basket_v1.observation WHERE receipt_key LIKE 'source-attempt:%'")).rows[0].n),0);
+  results.push({id:'NATIVE-SOURCE-DEADLINE-FENCE',status:'PASS',late_start_fenced:true,late_completion_fenced:true});
+ }finally{await deadlineEnv.close();}
  return {lane:'native source lease crash',status:'PASS',cases:results,qualification:'synthetic native PostgreSQL only; no live retailer evidence'};
 }
 if(process.argv[1]&&new URL(import.meta.url).pathname===process.argv[1]){

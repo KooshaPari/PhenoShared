@@ -10,6 +10,8 @@ ALTER TABLE basket_v1.retailer_offer ADD COLUMN owner_id uuid REFERENCES basket_
 ALTER TABLE basket_v1.retailer_offer ADD COLUMN region text NOT NULL DEFAULT 'unknown';
 ALTER TABLE basket_v1.retailer_offer ADD COLUMN context_fingerprint text NOT NULL DEFAULT 'unknown';
 ALTER TABLE basket_v1.retailer_offer ADD COLUMN version bigint NOT NULL DEFAULT 1;
+-- Null legacy provenance remains unqualified; only current receipt hash can qualify current terms.
+ALTER TABLE basket_v1.retailer_offer ADD COLUMN current_assertion_fingerprint text;
 ALTER TABLE basket_v1.retailer_offer ADD CONSTRAINT private_sale_owner CHECK((audience='private' AND owner_id IS NOT NULL) OR (audience='public' AND owner_id IS NULL));
 ALTER TABLE basket_v1.retailer_offer DROP CONSTRAINT retailer_offer_retailer_id_logical_event_key_key;
 CREATE UNIQUE INDEX sale_context_identity ON basket_v1.retailer_offer(retailer_id,logical_event_key,context_fingerprint,audience,owner_id) NULLS NOT DISTINCT;
@@ -36,12 +38,16 @@ CREATE POLICY sales_assertion_scope ON basket_v1.offer_source_assertion TO baske
  WITH CHECK(EXISTS(SELECT 1 FROM basket_v1.retailer_offer o WHERE o.id=retailer_offer_id));
 CREATE FUNCTION basket_v1.read_owned_sales(p_retailer uuid,p_cursor uuid,p_limit integer)
  RETURNS TABLE(id uuid,retailer_id uuid,title text,original_terms text,start_at timestamptz,end_at timestamptz,
- last_verified_at timestamptz,verified boolean,destination_ref text,attribution_effect text,source_ref text)
+ last_verified_at timestamptz,verified boolean,destination_ref text,attribution_effect text,source_ref text,policy_authorized boolean,policy_expires_at timestamptz)
  LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,basket_v1 AS $$
  SELECT o.id,o.retailer_id,o.title,o.original_terms,o.start_at,o.end_at,o.last_verified_at,o.verified,
- o.destination_ref,o.attribution_effect,s.source_id
+ o.destination_ref,o.attribution_effect,s.source_id,
+ (p.retailer_id=o.retailer_id AND p.methods ? (s.payload->>'method')
+ AND (p.permitted_uses ? 'retailer_offers' OR s.payload->>'method'='test_fixture' AND p.permitted_uses ? 'isolated_test')
+ AND NOT EXISTS(SELECT 1 FROM basket_v1.source_control c WHERE c.retailer_id=o.retailer_id AND c.capability='sale' AND c.paused)),p.expires_at
  FROM basket_v1.retailer_offer o
- JOIN LATERAL(SELECT a.source_id FROM basket_v1.offer_source_assertion a WHERE a.retailer_offer_id=o.id ORDER BY a.id LIMIT 1)s ON true
+ JOIN LATERAL(SELECT a.source_id,a.policy_id,a.payload FROM basket_v1.offer_source_assertion a WHERE a.retailer_offer_id=o.id AND a.request_fingerprint=o.current_assertion_fingerprint ORDER BY a.id LIMIT 1)s ON true
+ LEFT JOIN basket_v1.source_policy p ON p.id=s.policy_id
  WHERE nullif(current_setting('app.user_id',true),'')::uuid IS NOT NULL AND o.retailer_id=p_retailer
  AND (p_cursor IS NULL OR o.id>p_cursor) AND (o.audience='public' OR o.owner_id=nullif(current_setting('app.user_id',true),'')::uuid)
  ORDER BY o.id LIMIT least(greatest(p_limit,1),101)

@@ -24,7 +24,10 @@ private observations and sales/assertions, subscriptions, preferences, sessions,
 command receipts and private outbox payloads. It retains a scrubbed account
 placeholder and redacted operation/privacy/audit receipts needed for referential
 integrity. Accepted, delivered and unknown delivery outcomes retain a minimal
-receipt without message payload or code; an unknown send is not called recalled.
+receipt without message payload or code, with one-way digests replacing delivery
+keys and provider identifiers; an unknown send is not called recalled. No provider
+reconciliation adapter reads these retained receipts. A longer reconciliation
+retention purpose remains unqualified until independently reviewed.
 
 HMAC detects modification of a present fence. It cannot detect deletion of the
 entire ledger or rollback to an older correctly signed snapshot. Production

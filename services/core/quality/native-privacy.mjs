@@ -46,11 +46,27 @@ export async function createNativePrivacy(env){
    },
    async restore(name,apply){if(apply!==true||!backups.has(name))throw Error('restore_fence_required');if(restored)throw Error('one_isolated_restore_per_reset');
     const restoreName='shopping_home_qa_restore_'+randomUUID().replaceAll('-','');await control.query('CREATE DATABASE "'+restoreName+'"');databases.push(restoreName);
+    // pg_restore reinstates global API/worker grants, so database CONNECT is
+    // denied before any restored rows exist. Only the dedicated fence login
+    // may connect; the isolated admin remains available for recovery tooling.
+    await control.query('REVOKE CONNECT ON DATABASE "'+restoreName+'" FROM PUBLIC');
+    await control.query('GRANT CONNECT ON DATABASE "'+restoreName+'" TO "'+roles[0]+'"');
     const restoredAdminURL=new URL(adminURL);restoredAdminURL.pathname='/'+restoreName;
     await pgTool('pg_restore',['--exit-on-error','--dbname',restoreName,backups.get(name)],restoredAdminURL.href);
     const privacyURL=new URL(urls[0]);privacyURL.pathname='/'+restoreName;
     const restoredPrivacy=privatePool(privacyURL.href),restoredAdmin=privatePool(restoredAdminURL.href);connections.push(restoredPrivacy,restoredAdmin);
+    const runtimeURL=new URL(env.native.runtimeURL);runtimeURL.pathname='/'+restoreName;
+    async function assertApiQuarantined(stage){
+     const client=new pg.Client({connectionString:runtimeURL.href,connectionTimeoutMillis:4000});
+     let denied=false;
+     try{await client.connect();}catch(error){if(error.code!=='42501')throw Error('restore_quarantine_unexpected_connection_failure');denied=true;}
+     finally{await client.end();}
+     if(!denied)throw Error('restore_api_connection_not_quarantined');
+     console.error(JSON.stringify({lane:'native-account-restore',stage,api_connection_sqlstate:'42501'}));
+    }
+    await assertApiQuarantined('before_fence_api_connect_denied');
     const reconciliation=await applyAccountTombstones(restoredPrivacy,{ledger});
+    await assertApiQuarantined('after_fence_api_connect_denied');
     // The restored database is exposed for inspection only AFTER service fencing.
     restored={admin:restoredAdmin,privacy:restoredPrivacy};console.error(JSON.stringify({lane:'native-account-restore',stage:'actual_restore_fenced',excluded_accounts:reconciliation.excluded_accounts}));return {restored:true,...reconciliation};
    },

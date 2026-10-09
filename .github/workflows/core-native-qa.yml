@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           npm --prefix services/core test
           node --test --test-concurrency=1 services/worker/*.test.mjs
-          node --test services/core/quality/native-resilience.test.mjs services/core/quality/contract-counterexamples.test.mjs
+          node --test --test-concurrency=1 services/core/quality/*.test.mjs
       - name: Provision disposable loopback PostgreSQL
         id: provision
         run: |

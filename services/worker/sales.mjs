@@ -29,13 +29,13 @@ export async function ingestSale(db,input,{now=new Date().toISOString()}={}) {
   if(!policy||policy.expires_at&&new Date(policy.expires_at)<=at||!salePermission(policy,normalized.method))throw new Error('Sale source policy unavailable');
   const stopped=(await tx.query("SELECT paused FROM basket_v1.source_control WHERE retailer_id=$1 AND capability='sale'",[normalized.retailer_id])).rows[0];
   if(stopped?.paused)throw new Error('Sale source stopped');
-  const row=(await tx.query(`INSERT INTO basket_v1.retailer_offer(id,retailer_id,logical_event_key,title,original_terms,start_at,end_at,regions,attribution_effect,destination_ref,last_verified_at,state,verified,major,applicability,audience,owner_id,region,context_fingerprint)
-   VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'uncertain',$12,$13,$14,$15,$16,$17,$18)
+  const row=(await tx.query(`INSERT INTO basket_v1.retailer_offer(id,retailer_id,logical_event_key,title,original_terms,start_at,end_at,regions,attribution_effect,destination_ref,last_verified_at,state,verified,major,applicability,audience,owner_id,region,context_fingerprint,current_assertion_fingerprint)
+   VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'uncertain',$12,$13,$14,$15,$16,$17,$18,$19)
    ON CONFLICT(retailer_id,logical_event_key,context_fingerprint,audience,owner_id) DO UPDATE SET
    title=excluded.title,original_terms=excluded.original_terms,start_at=excluded.start_at,end_at=excluded.end_at,
    attribution_effect=excluded.attribution_effect,destination_ref=excluded.destination_ref,last_verified_at=excluded.last_verified_at,
-   verified=excluded.verified,major=excluded.major,applicability=excluded.applicability,version=retailer_offer.version+1 RETURNING *`,
-   [randomUUID(),normalized.retailer_id,normalized.logical_event_key,normalized.title,normalized.original_terms,normalized.start_at,normalized.end_at,JSON.stringify([normalized.region]),normalized.attribution_effect,normalized.destination_ref,at,normalized.verified,normalized.major,normalized.applicability,scope,owner,normalized.region,normalized.context_fingerprint])).rows[0];
+   verified=excluded.verified,major=excluded.major,applicability=excluded.applicability,current_assertion_fingerprint=excluded.current_assertion_fingerprint,version=retailer_offer.version+1 RETURNING *`,
+   [randomUUID(),normalized.retailer_id,normalized.logical_event_key,normalized.title,normalized.original_terms,normalized.start_at,normalized.end_at,JSON.stringify([normalized.region]),normalized.attribution_effect,normalized.destination_ref,at,normalized.verified,normalized.major,normalized.applicability,scope,owner,normalized.region,normalized.context_fingerprint,fingerprint])).rows[0];
   await tx.query('INSERT INTO basket_v1.offer_source_assertion(id,retailer_offer_id,source_id,source_offer_id,source_revision,policy_id,payload,request_fingerprint) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[randomUUID(),row.id,normalized.source_id,normalized.source_offer_id,normalized.source_revision,normalized.policy_id,JSON.stringify(normalized),fingerprint]);
   return {...row,state:offerState(row,at)};
  });
@@ -52,11 +52,11 @@ export async function runSaleDigest(db,{ownerId,now=new Date().toISOString(),reg
   let queued=0;
   for(const row of rows){if(offerState(row,at)!=='active')continue;
    const permitted=(await tx.query(`SELECT a.id FROM basket_v1.offer_source_assertion a JOIN basket_v1.source_policy p ON p.id=a.policy_id
-    WHERE a.retailer_offer_id=$1 AND p.retailer_id=$2 AND (p.expires_at IS NULL OR p.expires_at>$3)
+    WHERE a.retailer_offer_id=$1 AND a.request_fingerprint=$4 AND p.retailer_id=$2 AND (p.expires_at IS NULL OR p.expires_at>$3)
     AND p.methods ? (a.payload->>'method')
     AND (p.permitted_uses ? 'retailer_offers' OR a.payload->>'method'='test_fixture' AND p.permitted_uses ? 'isolated_test')
     AND NOT EXISTS(SELECT 1 FROM basket_v1.source_control c WHERE c.retailer_id=p.retailer_id AND c.capability='sale' AND c.paused)
-    LIMIT 1`,[row.id,row.retailer_id,at])).rows[0];if(!permitted)continue;
+    LIMIT 1`,[row.id,row.retailer_id,at,row.current_assertion_fingerprint])).rows[0];if(!permitted)continue;
    const episode=await enqueueEpisode(tx,{ownerId,type:'sale_digest',eventKey:'sale:'+row.id,evidenceIds:[permitted.id],
     reasons:{kind:'followed_major_sale'},payload:{saleId:row.id,retailerId:row.retailer_id,context:row.context_fingerprint,region},at});
    if(episode)queued++;
@@ -75,8 +75,8 @@ export async function revalidateSaleDigest(tx,outbox,now=new Date()) {
  let valid=Boolean(row&&row.account_state==='active'&&row.following&&row.sale_delivery==='digest'&&row.major&&row.verified
  &&row.context_fingerprint===outbox.redacted_payload.context&&row.region===outbox.redacted_payload.region&&offerState(row,now)==='active');
  if(valid)valid=(await tx.query(`SELECT 1 FROM basket_v1.offer_source_assertion s JOIN basket_v1.source_policy p ON p.id=s.policy_id
- WHERE s.retailer_offer_id=$1 AND p.retailer_id=$2 AND (p.expires_at IS NULL OR p.expires_at>$3)
+ WHERE s.retailer_offer_id=$1 AND s.request_fingerprint=$4 AND p.retailer_id=$2 AND (p.expires_at IS NULL OR p.expires_at>$3)
  AND p.methods ? (s.payload->>'method') AND (p.permitted_uses ? 'retailer_offers' OR s.payload->>'method'='test_fixture' AND p.permitted_uses ? 'isolated_test')
- AND NOT EXISTS(SELECT 1 FROM basket_v1.source_control c WHERE c.retailer_id=p.retailer_id AND c.capability='sale' AND c.paused) LIMIT 1`,[row.id,row.retailer_id,new Date(now)])).rows.length>0;
+ AND NOT EXISTS(SELECT 1 FROM basket_v1.source_control c WHERE c.retailer_id=p.retailer_id AND c.capability='sale' AND c.paused) LIMIT 1`,[row.id,row.retailer_id,new Date(now),row.current_assertion_fingerprint])).rows.length>0;
  await tx.query("SELECT set_config('role',$1,true)",[role]);return valid;
 }

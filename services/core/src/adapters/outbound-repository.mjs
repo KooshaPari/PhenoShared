@@ -1,7 +1,7 @@
 // Compose into the authenticated repository using its existing transaction.
 export function outboundRepository(tx) {
  return {
-  async outboundResult(id){return (await tx.query('SELECT destination_url_ciphertext,expires_at FROM basket_v1.outbound_action WHERE id=$1',[id])).rows[0]||null;},
+  async outboundResult(id){return (await tx.query('SELECT destination_url_ciphertext,expires_at,policy_fingerprint FROM basket_v1.outbound_action WHERE id=$1',[id])).rows[0]||null;},
   async outboundTarget(watchId) {
    return (await tx.query(`SELECT w.id,w.owner_id,w.version,w.lifecycle,w.capture_id,
     c.original_url_ciphertext,c.selected_variant,c.resolved_canonical_url AS canonical_url

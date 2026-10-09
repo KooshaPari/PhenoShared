@@ -71,6 +71,11 @@ export async function executeCommand(repository, request, owner, hash, ports={})
     if(result.status!==201)return result;
     const persisted=await repository.outboundResult(result.body.id);
     if(!persisted||Date.parse(persisted.expires_at)<=new Date(ports.now?.()??Date.now()).getTime())return fail(409,'conflict','Navigation action expired. Start a new explicit action.');
+    const current=await repository.outboundTarget(body.watch_id),policy=ports.outboundPolicy;
+    const fingerprint=policy?createHash('sha256').update(canonical(policy)).digest('hex'):null;
+    try{prepareOutboundRoute(body,current,{ownerId:owner,encryption:ports.encryption,policy,now:new Date(ports.now?.()??Date.now()).toISOString(),id:result.body.id,policyFingerprint:fingerprint});}
+    catch(e){if(e instanceof OutboundError)return fail(e.status,e.code,e.message);throw e;}
+    if(persisted.policy_fingerprint.trim()!==fingerprint)return fail(503,'route_unavailable','The disclosed route policy changed. Start a new explicit action.');
     const destination=ports.encryption.open(persisted.destination_url_ciphertext,'outbound:'+owner+':'+result.body.id);
     return {status:201,body:validResponse('OutboundRoute',{...result.body,url:destination})};
   }
