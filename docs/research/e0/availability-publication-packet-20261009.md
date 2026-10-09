@@ -1,8 +1,8 @@
 # Broad availability publication packet — October8LA
 
-Ready for review, not published. Target: existing Upwork profile https://www.upwork.com/freelancers/~01102ba4c41688a76f . Action: replace overview only using update_overview, confirm returned profile_update_overview preview after explicit approval. Existing separately approved title retained. No rate, skills, availability-hours, language, education or employment change bundled. No boosts/paidbadge/spend.
+Published and readback-verified through the official connector; rechecked October 9, 2026. Target: existing Upwork profile https://www.upwork.com/freelancers/~01102ba4c41688a76f . Action: replace overview only using update_overview, confirm returned profile_update_overview preview after explicit approval. Existing separately approved title retained. No rate, skills, availability-hours, language, education or employment change bundled. No boosts/paidbadge/spend.
 
-## Exact proposed overview
+## Exact published overview
 
 Available for small, clearly scoped projects in research, document data, product catalog checks, and Python or TypeScript debugging.
 
@@ -23,3 +23,11 @@ Currentconnector supports overview/title/profilechanges but has no discoveredPro
 
 ## Remaining account setup
 Rate and actualhours requireownerbusinesschoice; no inventedhourlytimecommitment. Englishselfreportcanbeproposedseparately,notbundledsilently. Identityverificationcompletedbyownerifrequired. Matureprofiledoesn'tprovecompetenceorclientdemand.
+
+## Current operator-action boundary — October 9 follow-through
+
+Authenticated readback confirms the overview exactly, 110 free Connects (0 paid), no submitted proposals and no pending invitations. Identity is unverified but can_submit_proposals=true. Payment identity is allowed by the owner; payout/tax setup is not verified and no identity documents were requested or handled.
+
+Current profile still displays $0/hour, more than30hours/week and no languages. Do not infer a public English proficiency or available weekly labor from chat behavior. Supported next actions are update_availability and add_language; each needs an exact owner-confirmed value and separately reviewed preview. Candidate conservative availability payload is capacity=notSure rather than retaining an unconfirmed fullTime commitment. English accepts BASIC, CONVERSATIONAL, FLUENT or NATIVE_OR_BILINGUAL; the owner must self-report. The discovered update_profile schema has no hourly-rate update action, so do not promise that rate can be fixed through it.
+
+The jewelry proposal is an internal draft, not an application. The preview create action was repeatedly rejected by automatic approval review even after explicit preview-only approval. No draft ID exists; no Connects were spent. Do not reinterpret another generic go as authority to submit, retry this rejected route or switch to the blocked cloud sign-in flow. Keep the blocked proposal separate from supported profile maintenance. Before any eventual submission ask whether to attach files, refresh the actual fee/Connects preview and require an approved customer-facing sample.
