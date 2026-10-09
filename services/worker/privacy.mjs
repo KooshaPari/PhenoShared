@@ -1,5 +1,6 @@
 // Private account-deletion orchestration. No default ledger, keys or external calls.
 import { createHash,randomUUID } from 'node:crypto';
+import { verifyPrivacyLedgerCheckpoint } from './privacy-ledger.mjs';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function accountSubjectRef(ownerId){if(!uuid.test(ownerId))throw new TypeError('Invalid account identity');return createHash('sha256').update('deletion-subject:'+ownerId.toLowerCase()).digest('hex');}
 export async function requestAccountDeletion(tx,{ownerId,expectedVersion,idempotencyKey,requestHash}){
@@ -30,12 +31,14 @@ export async function processAccountDeletion(db,{operationId,ledger}){
  const result=await worker(db,async tx=>(await tx.query('SELECT basket_v1.complete_account_deletion($1,$2,$3) AS state',[operationId,row.subject_ref,persisted.auth_tag])).rows[0].state);
  return {operation_id:operationId,state:result,external_ledger:'verified'};
 }
-export async function applyAccountTombstones(restoredDb,{ledger}){
+export async function applyAccountTombstones(restoredDb,{ledger,checkpoint,requireCheckpoint=false}){
  if(!ledger?.list)throw new TypeError('Independent privacy ledger required before restore exposure');
+ if(requireCheckpoint&&!checkpoint)throw new TypeError('Independent privacy completeness checkpoint required');
  // Verify the complete fetched fence set BEFORE touching any restored account.
  const fences=await ledger.list();
+ if(checkpoint!==undefined)verifyPrivacyLedgerCheckpoint(fences,checkpoint);
  const map=new Map();
- for(const record of fences){if(record.scope!=='account'||record.version!==1||!/^[a-f0-9]{64}$/.test(record.subject_ref||'')||!/^[a-f0-9]{64}$/.test(record.auth_tag||'')||!uuid.test(record.operation_id)||!Number.isFinite(Date.parse(record.effective_at)))throw new Error('Invalid restore privacy fence');map.set(record.subject_ref,record);}
+ for(const record of fences){if(map.has(record.subject_ref))throw new Error('Duplicate restore privacy fence');if(record.scope!=='account'||record.version!==1||!/^[a-f0-9]{64}$/.test(record.subject_ref||'')||!/^[a-f0-9]{64}$/.test(record.auth_tag||'')||!uuid.test(record.operation_id)||!Number.isFinite(Date.parse(record.effective_at)))throw new Error('Invalid restore privacy fence');map.set(record.subject_ref,record);}
  return worker(restoredDb,async tx=>{
   const accounts=(await tx.query('SELECT * FROM basket_v1.privacy_restore_accounts()')).rows;
   let purged=0;

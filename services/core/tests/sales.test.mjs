@@ -124,3 +124,13 @@ test('sales synthetic SQL: delayed digest cannot use older permission after curr
  assert.equal(submissions,0);
  assert.equal((await e.admin.query('SELECT state FROM basket_v1.notification_outbox')).rows[0].state,'superseded');
 });
+
+test('sales synthetic SQL: region-conflicting revision cannot rewrite another market offer',async t=>{
+ const e=await setup(t);const original=await ingestSale(e.workerAdapter,sale(e),{now});
+ await assert.rejects(ingestSale(e.workerAdapter,sale(e,{region:'CA',source_revision:'2',original_terms:'Canada only terms'}),{now}),/Sale context region conflict/);
+ const stored=(await e.admin.query('SELECT region,original_terms,version FROM basket_v1.retailer_offer WHERE id=$1',[original.id])).rows[0];
+ assert.equal(stored.region,'US');assert.equal(stored.original_terms,'Terms unknown');assert.equal(Number(stored.version),1);
+ assert.equal(await count(e,'offer_source_assertion'),1);
+ assert.equal((await digest(e)).queued,1);
+ assert.equal((await digest(e,{region:'CA'})).queued,0);
+});

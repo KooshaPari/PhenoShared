@@ -36,6 +36,16 @@ monotonic completeness evidence and qualified key custody/backup policy. A
 successful reconciliation against an empty ledger proves only what that ledger
 contains; it does not certify historical completeness.
 
+The candidate now accepts `{checkpoint, requireCheckpoint: true}` on restore.
+`privacyLedgerCheckpoint` computes a canonical fence count and digest from an
+authenticated snapshot; pin that result outside ledger/application backups.
+Restore checks the supplied checkpoint before touching the staging database,
+rejecting absent, truncated, changed or older fence sets. The default remains
+available for isolated tests and is not a production qualification. Generating
+the checkpoint from the same restored snapshot defeats the check. An independent
+operator must still enforce the latest checkpoint, serialize deletion/restore
+cutovers, and qualify checkpoint custody; this module cannot establish those.
+
 Local tests exercise actual SQL, protected HTTP and an independent PGlite ledger;
 they do not establish native login isolation or backup/restore qualification.
 The native QA lane supplies separate PostgreSQL databases and actual

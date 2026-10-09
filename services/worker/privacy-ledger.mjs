@@ -1,5 +1,5 @@
 // This ledger belongs in a separately protected database outside application backups.
-import { createHmac,timingSafeEqual } from 'node:crypto';
+import { createHash,createHmac,timingSafeEqual } from 'node:crypto';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function bootstrapPrivacyLedger(admin){
  await admin.query('BEGIN');try{await admin.query(`CREATE SCHEMA basket_privacy;
@@ -21,6 +21,24 @@ export async function bootstrapPrivacyLedger(admin){
 function normalized(record){
  if(record?.version!==1||record.scope!=='account'||!/^[a-f0-9]{64}$/.test(record.subject_ref||'')||!uuid.test(record.operation_id||'')||!Number.isFinite(Date.parse(record.effective_at)))throw new TypeError('Invalid privacy fence');
  return {version:1,subject_ref:record.subject_ref,scope:'account',effective_at:new Date(record.effective_at).toISOString(),operation_id:record.operation_id};
+}
+// Pin this value outside the ledger backup, after authenticated ledger reads.
+// A caller-generated value from the restored ledger is not a trust checkpoint.
+export function privacyLedgerCheckpoint(records){
+ if(!Array.isArray(records))throw new TypeError('Invalid privacy ledger snapshot');
+ const seen=new Set();
+ const canonical=records.map(input=>{
+  const record=normalized(input);
+  if(!/^[a-f0-9]{64}$/.test(input.auth_tag||'')||seen.has(record.subject_ref))throw new TypeError('Invalid or duplicate privacy ledger fence');
+  seen.add(record.subject_ref);return {...record,auth_tag:input.auth_tag};
+ }).sort((a,b)=>a.subject_ref.localeCompare(b.subject_ref));
+ return {version:1,fence_count:canonical.length,digest:createHash('sha256').update('basket-privacy-ledger-checkpoint-v1\n').update(JSON.stringify(canonical)).digest('hex')};
+}
+export function verifyPrivacyLedgerCheckpoint(records,checkpoint){
+ if(checkpoint?.version!==1||!Number.isSafeInteger(checkpoint.fence_count)||checkpoint.fence_count<0||!/^[a-f0-9]{64}$/.test(checkpoint.digest||''))throw new TypeError('Independent privacy completeness checkpoint required');
+ const actual=privacyLedgerCheckpoint(records);
+ if(actual.fence_count!==checkpoint.fence_count||actual.digest!==checkpoint.digest)throw new Error('Privacy ledger completeness checkpoint mismatch');
+ return actual;
 }
 export function createPostgresPrivacyLedger(database,{integrityKey}){
  if(!Buffer.isBuffer(integrityKey)||integrityKey.length!==32)throw new TypeError('Provisioned privacy ledger integrity key required');

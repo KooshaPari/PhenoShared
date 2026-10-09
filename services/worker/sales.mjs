@@ -34,8 +34,10 @@ export async function ingestSale(db,input,{now=new Date().toISOString()}={}) {
    ON CONFLICT(retailer_id,logical_event_key,context_fingerprint,audience,owner_id) DO UPDATE SET
    title=excluded.title,original_terms=excluded.original_terms,start_at=excluded.start_at,end_at=excluded.end_at,
    attribution_effect=excluded.attribution_effect,destination_ref=excluded.destination_ref,last_verified_at=excluded.last_verified_at,
-   verified=excluded.verified,major=excluded.major,applicability=excluded.applicability,current_assertion_fingerprint=excluded.current_assertion_fingerprint,version=retailer_offer.version+1 RETURNING *`,
+   verified=excluded.verified,major=excluded.major,applicability=excluded.applicability,current_assertion_fingerprint=excluded.current_assertion_fingerprint,version=retailer_offer.version+1
+   WHERE retailer_offer.region=excluded.region RETURNING *`,
    [randomUUID(),normalized.retailer_id,normalized.logical_event_key,normalized.title,normalized.original_terms,normalized.start_at,normalized.end_at,JSON.stringify([normalized.region]),normalized.attribution_effect,normalized.destination_ref,at,normalized.verified,normalized.major,normalized.applicability,scope,owner,normalized.region,normalized.context_fingerprint,fingerprint])).rows[0];
+  if(!row)throw new Error('Sale context region conflict');
   await tx.query('INSERT INTO basket_v1.offer_source_assertion(id,retailer_offer_id,source_id,source_offer_id,source_revision,policy_id,payload,request_fingerprint) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[randomUUID(),row.id,normalized.source_id,normalized.source_offer_id,normalized.source_revision,normalized.policy_id,JSON.stringify(normalized),fingerprint]);
   return {...row,state:offerState(row,at)};
  });

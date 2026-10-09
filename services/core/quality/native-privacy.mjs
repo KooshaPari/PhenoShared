@@ -8,7 +8,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {qaConnection} from './native-alpha-environment.mjs';
 import {processAccountDeletion,applyAccountTombstones} from '../../worker/privacy.mjs';
-import {bootstrapPrivacyLedger,createPostgresPrivacyLedger} from '../../worker/privacy-ledger.mjs';
+import {bootstrapPrivacyLedger,createPostgresPrivacyLedger,privacyLedgerCheckpoint} from '../../worker/privacy-ledger.mjs';
 const execute=promisify(execFile);
 export function privatePool(url){const pool=new pg.Pool({connectionString:qaConnection(url).href,max:4,connectionTimeoutMillis:4000});return {pool,query:(sql,args)=>pool.query(sql,args),transaction:async fn=>{const client=await pool.connect();try{await client.query('BEGIN');const result=await fn(client);await client.query('COMMIT');return result;}catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}},close:()=>pool.end()};}
 async function pgTool(name,args,url){
@@ -20,7 +20,7 @@ export async function createNativePrivacy(env){
  if(!env.native)throw Error('native_privacy_environment_required');
  const adminURL=qaConnection(env.native.adminURL),control=privatePool(adminURL.href),suffix=randomUUID().replaceAll('-','');
  const ledgerName='shopping_home_qa_ledger_'+suffix,roles=['basket_qa_privacy_'+suffix,'basket_qa_ledger_'+suffix];
- const created=[],databases=[],connections=[],backups=new Map();let dir,restored,closed=false;
+ const created=[],databases=[],connections=[],backups=new Map();let dir,restored,closed=false,trustedCheckpoint;
  const urls=roles.map(role=>{const u=new URL(adminURL);u.username=role;u.password=randomBytes(32).toString('base64url');return u;});
  async function cleanup(){if(closed)return;closed=true;for(const db of connections.reverse())await db.close();for(const name of databases.reverse())await control.query('DROP DATABASE "'+name+'"');for(const role of created.reverse())await control.query('DROP ROLE "'+role+'"');await control.close();if(dir)await rm(dir,{recursive:true,force:true});}
  try{
@@ -33,6 +33,9 @@ export async function createNativePrivacy(env){
   urls[1].pathname='/'+ledgerName;
   const ledgerDb=privatePool(urls[1].href),privacyDb=privatePool(urls[0].href);connections.push(ledgerDb,privacyDb);
   const ledger=createPostgresPrivacyLedger(ledgerDb,{integrityKey:randomBytes(32)});
+  // This test-owned checkpoint is outside the application backup. Production
+  // needs independently administered custody/latestness and serialized cutover.
+  trustedCheckpoint=privacyLedgerCheckpoint(await ledger.list());
   dir=await mkdtemp(join(tmpdir(),'shopping-home-qa-privacy-'));
   const originalClose=env.close;env.close=async()=>{try{await cleanup();}finally{await originalClose();}};
   return {ledger,ledgerDb,ledgerAdmin,privacyDb,close:cleanup,
@@ -42,7 +45,8 @@ export async function createNativePrivacy(env){
     const response=await env.request(actor,'DELETE','/me',null,{'Idempotency-Key':randomUUID(),'If-Match':'"'+row.version+'"'});
     if(response.status!==202||!response.body?.id)throw Error('actual_account_delete_request_failed');
     const completed=await processAccountDeletion(privacyDb,{operationId:response.body.id,ledger});
-    if(completed.state!=='purged')throw Error('actual_account_purge_failed');return response;
+    if(completed.state!=='purged')throw Error('actual_account_purge_failed');
+    trustedCheckpoint=privacyLedgerCheckpoint(await ledger.list());return response;
    },
    async restore(name,apply){if(apply!==true||!backups.has(name))throw Error('restore_fence_required');if(restored)throw Error('one_isolated_restore_per_reset');
     const restoreName='shopping_home_qa_restore_'+randomUUID().replaceAll('-','');await control.query('CREATE DATABASE "'+restoreName+'"');databases.push(restoreName);
@@ -65,7 +69,7 @@ export async function createNativePrivacy(env){
      console.error(JSON.stringify({lane:'native-account-restore',stage,api_connection_sqlstate:'42501'}));
     }
     await assertApiQuarantined('before_fence_api_connect_denied');
-    const reconciliation=await applyAccountTombstones(restoredPrivacy,{ledger});
+    const reconciliation=await applyAccountTombstones(restoredPrivacy,{ledger,checkpoint:trustedCheckpoint,requireCheckpoint:true});
     await assertApiQuarantined('after_fence_api_connect_denied');
     // The restored database is exposed for inspection only AFTER service fencing.
     restored={admin:restoredAdmin,privacy:restoredPrivacy};console.error(JSON.stringify({lane:'native-account-restore',stage:'actual_restore_fenced',excluded_accounts:reconciliation.excluded_accounts}));return {restored:true,...reconciliation};
