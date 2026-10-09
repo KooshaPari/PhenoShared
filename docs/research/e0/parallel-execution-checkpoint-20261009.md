@@ -54,3 +54,19 @@ Next concrete action: native exact-overview approval; then prepare supported pre
 Exact overview in availability-publication-packet prepared,confirmed,and readbackverified through officialUpworkconnector. Beforeblank;afterexactapprovedtext. No title/rate/language/availability change. NoConnectsspent. Profile remainsIN_PROCESS with0rate,noEnglishentry,identityunverified. No automatic assumptionthatpublicationmakesprofilecomplete.
 
 No pending invitations or submitted proposals found. Separate100USDjewelryproposal preview attempt was auto-reviewrejected: specificjob/payload/spendnotapproved. Reviewer said100Connects,whichdoesnotmatchcharged_amount100USDorlastobserved14Connectscost. No preview/application/debit. Exactdraft savedexperiments/economic-organism-000/proposals/jewelry-research-review-20261009.md. Refreshcredits/fee/jobstate,obtainexactpayloadapprovalandattachmentchoicebeforefinalsubmission. Currentillustrativesamplestale;mustnotmarketascurrentpriceevidence.
+
+## October 9 follow-through — after repeated preview rejection
+
+### Completed and verified
+- Overview still matches exact approved public text. Reconciled availability-publication-packet from pending to published and documented supported actions, without changing profile values.
+- Authenticated Upwork:110 free Connects,0paid,no submitted proposals,no pending invitations. Jewelry request remains ACTIVE/can_apply=true,100USDfixed/14Connects/0hires/0interviews; no application or debit.
+- Public passive E0 issues recheck returned[]; still no recorded responses, with qualified reach unknown. Window closesOctober9at5:46:31pmAmerica/Los_Angeles; do not infer demand absence.
+- Existing jewelry sample expanded with three independently reopened candidate records across pet/handwriting/name categories, plus an inaccessible fingerprint candidate clearly excluded from verified rows. Parent JSON round-trip/readback passed; all three selected_variant_price fields null. Repeated retrieval changed crawl labels and sale/delivery text, so initial stale observations and later observations remain distinguished. Source-linked exception data is not a current pricing comparison or client work.
+
+### Stop and next-action boundaries
+Native manage_proposals create was rejected even with explicit preview-only approval. No previewID exists. Do not request submission authority to circumvent the rejection or use the blocked cloud sign-in path. Independently, jewelry fulfillment remains unproved because selected variants and normalized U.S. landed costs were not observable. Hold that application for both reasons.
+
+Supported profile maintenance can proceed only after exact field confirmation: replace unconfirmed fullTime with notSure if approved, and add English with owner-selected BASIC/CONVERSATIONAL/FLUENT/NATIVE_OR_BILINGUAL. Rate update is absent from discovered update_profile schema. Payment-identity permission remains valid, but tax/payout setup is unknown; do not gather sensitive documents here.
+
+### CI diagnostic snapshot, not current-head certification
+Read-only agent audit of acb6cedce8251fb73c3f3d9425cc413a7fc564cc found docs missing GIF, invalid Trunk action pin, shellcheck mirror fetch authentication failures, unsupported Dependency Review feature, Gitleaks missing pull-request read permission, invalid Mergify configuration and missing shared references for hook audit/CodeQL. Current E0 docs commits supersede that SHA; no claim those old runs certify this head. Audit also flags an environment-printing/.env-debug-artifact path and success masking through continue-on-error/warning-only checks. Do not rerun that sensitive diagnostic path before security review; do not bypass checks or merge. Broader workflow repair remains unfinished and should be treated as a separate bounded implementation concern, not accomplished by this acquisition pass.
