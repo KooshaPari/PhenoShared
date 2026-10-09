@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "evidence_class": "synthetic_text_workflow_fixture_not_visual_accuracy_or_road_expertise",
+  "buyer_context": {
+    "description": "road-condition labeling request described as 2000 images for $300",
+    "source": "parent-supplied planning context; exact buyer rubric and task access not received",
+    "image_count": 2000,
+    "gross_budget_usd": 300,
+    "gross_per_image_usd": 0.15,
+    "accepted_contract": false
+  },
+  "rubric_intake": [
+    "Exact class names/definitions and positive/negative examples supplied by buyer",
+    "Single-label versus multi-label; precedence for multiple defects",
+    "Whole-image labels versus boxes/polygons; coordinate convention",
+    "Visibility, crop, shadow, repairs and uncertain cases; abstention channel",
+    "Severity definitions and critical-error types",
+    "No-defect eligibility and out-of-scope classes",
+    "Export fields/format and required identifier treatment",
+    "Image rights, permitted tools, privacy and data retention",
+    "Gold-label creation/adjudicator and class-specific acceptance thresholds",
+    "Payment milestones, revision limits, deadline and sample compensation"
+  ],
+  "heldout_plan": {
+    "status": "proposal_not_buyer_approved",
+    "calibration_count_proposed": 20,
+    "heldout_count_proposed": 20,
+    "split": "disjoint IDs selected by buyer, with representative classes, no-defect, low visibility and multi-defect cases where available; group adjacent/duplicate frames to avoid leakage",
+    "blind": "Buyer or independent authorized reviewer holds gold labels. Freeze rubric/version and calibration procedure before annotating heldout; no gold access or feedback during run.",
+    "metrics": [
+      "per-class precision/recall only against adjudicated gold; counts and denominators",
+      "single-label confusion matrix or multi-label exact-set and per-class metrics as appropriate",
+      "abstention fraction and adjudicated disposition; never exclude abstentions silently",
+      "critical errors, missing IDs, duplicate IDs and export validity",
+      "median/p90 end-to-end task seconds, setup/review/rework separately"
+    ],
+    "gates": "Acceptance thresholds set by buyer before scoring, not invented here. Failed heldout triggers stop/recalibration plus a fresh heldout; do not tune on old heldout and reuse its score."
+  },
+  "export_schema": {
+    "record_id": "string retained literally",
+    "source_kind": "client_image only after authorized access; synthetic_text in this packet",
+    "rubric_version": "buyer-approved version; null before receipt",
+    "status": [
+      "labeled",
+      "abstain",
+      "review_required"
+    ],
+    "labels": "array of buyer-rubric labels, empty on unresolved fixture",
+    "candidate_labels": "optional unresolved hypotheses; never training labels",
+    "geometry": "null for image-level task; otherwise buyer-defined coordinates",
+    "observation_refs": "evidence identifiers; textual refs here only, not image evidence",
+    "abstention_reason": "required for abstain/review_required",
+    "adjudication": "null until authorized independent review"
+  },
+  "timing_worksheet": {
+    "currency": "USD",
+    "sample_image_count": null,
+    "setup_seconds": null,
+    "annotation_seconds": null,
+    "review_seconds": null,
+    "rework_seconds": null,
+    "platform_fee_usd": null,
+    "incremental_tools_usd": null,
+    "refund_revision_provision_usd": null,
+    "owner_minutes": null,
+    "net_before_tax_usd": null,
+    "projection_formula": "net =300-fees-tools-provisions; totalHours=(setupSeconds+2000*measuredSecondsPerImage+reviewSeconds+reworkSeconds)/3600; hourly=net/totalHours",
+    "warning": "Measure real authorized pilot timing, not these invented texts; do not include unknown fee as zero. No throughput, wage, accuracy or profitability conclusion."
+  },
+  "fixtures": [
+    {
+      "id": "synthetic-road-text-001",
+      "observations": [
+        {
+          "ref": "T001.1",
+          "text": "Invented note reports a crack-like line and a depression in the same frame."
+        }
+      ],
+      "annotation": {
+        "status": "review_required",
+        "labels": [],
+        "candidate_labels": [
+          "crack",
+          "pothole"
+        ],
+        "abstention_reason": "multiple candidates; buyer multi-label/priority rubric absent",
+        "observation_refs": [
+          "T001.1"
+        ]
+      }
+    },
+    {
+      "id": "synthetic-road-text-002",
+      "observations": [
+        {
+          "ref": "T002.1",
+          "text": "Invented note reports a dark area that could be shadow, repair, or depression."
+        }
+      ],
+      "annotation": {
+        "status": "abstain",
+        "labels": [],
+        "candidate_labels": [],
+        "abstention_reason": "ambiguous appearance; do not turn alternatives into positive labels",
+        "observation_refs": [
+          "T002.1"
+        ]
+      }
+    },
+    {
+      "id": "synthetic-road-text-003",
+      "observations": [
+        {
+          "ref": "T003.1",
+          "text": "Invented note reports motion blur obscuring the road surface."
+        }
+      ],
+      "annotation": {
+        "status": "abstain",
+        "labels": [],
+        "candidate_labels": [],
+        "abstention_reason": "insufficient visibility; not a no-defect finding",
+        "observation_refs": [
+          "T003.1"
+        ]
+      }
+    },
+    {
+      "id": "synthetic-road-text-004",
+      "observations": [
+        {
+          "ref": "T004.1",
+          "text": "Invented note reports no obvious feature in a limited crop, without information about the rest of the image."
+        }
+      ],
+      "annotation": {
+        "status": "abstain",
+        "labels": [],
+        "candidate_labels": [],
+        "abstention_reason": "limited observation cannot establish whole-image no-defect class",
+        "observation_refs": [
+          "T004.1"
+        ]
+      }
+    }
+  ]
+}
