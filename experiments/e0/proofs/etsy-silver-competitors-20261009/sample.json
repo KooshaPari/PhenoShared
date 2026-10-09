@@ -80,5 +80,75 @@
     "conversion rates",
     "buyer acceptance"
   ],
-  "decision": "Do not rank current price or landed cost. Re-capture selected925silver variants with identical chain length/destination before any pricing recommendation."
+  "decision": "Do not rank current price or landed cost. Re-capture selected925silver variants with identical chain length/destination before any pricing recommendation.",
+  "follow_through_20261009": {
+    "evidence_class": "exception_rich_public_source_demo_not_current_variant_comparison",
+    "retrieval_date_utc": "2026-10-09",
+    "original_urls_recovery": "Agent direct retrieval and exact ID search failed for all three original listing IDs; original observations retained as historical.",
+    "candidates": [
+      {
+        "category": "pet portrait/paw",
+        "listing_id": "1518364428",
+        "url": "https://www.etsy.com/listing/1518364428/custom-pet-portrait-necklace-14k-solid",
+        "shop": "DISCfinejewelry",
+        "seller_claim": "14K/18K solid gold; details specify 14K",
+        "observed_headline": "$318.50+",
+        "selected_variant_price": null,
+        "currency_code": null,
+        "crawl_label": "last week",
+        "exceptions": [
+          "karat/color and chain selectors unselected",
+          "past October 1–7 delivery window",
+          "shipping calculation error despite free-shipping display"
+        ],
+        "source": "root turn13view0 lines96–212"
+      },
+      {
+        "category": "handwriting/signature",
+        "listing_id": "902300465",
+        "url": "https://www.etsy.com/listing/902300465/actual-handwriting-name-necklace",
+        "shop": "GlamourJewelryHouse",
+        "seller_claim": "925 silver/vermeil; solid-14K highlight conflicts with all-silver description",
+        "observed_headline": "$20.25+",
+        "selected_variant_price": null,
+        "currency_code": null,
+        "crawl_label": "root repeat today; initial agent snapshot two weeks ago",
+        "exceptions": [
+          "length/color unselected",
+          "material contradiction unresolved",
+          "snapshot drift: initial October 1 sale expiry becomes November 1 on root repeat",
+          "shipping calculation error for displayed US85001"
+        ],
+        "source": "root turn15view0 lines113–223"
+      },
+      {
+        "category": "name/text",
+        "listing_id": "208820103",
+        "url": "https://www.etsy.com/listing/208820103/solid-gold-tiny-name-necklace",
+        "shop": "capucinne",
+        "seller_claim": "14K/18K yellow/white/rose solid gold",
+        "observed_headline": "$679.00+",
+        "selected_variant_price": null,
+        "currency_code": null,
+        "crawl_label": "root repeat today; initial agent snapshot last month",
+        "exceptions": [
+          "material/length unselected",
+          "maximum15letters personalization vs10letters description",
+          "root repeat has headline unavailable in earlier snapshot"
+        ],
+        "source": "root turn14view2 and turn14view3"
+      }
+    ],
+    "fingerprint_candidate": {
+      "listing_id": "973749950",
+      "url": "https://www.etsy.com/listing/973749950/personalized-fingerprint-necklace",
+      "status": "agent search-only; root direct open failed; no verified competitor record or price"
+    },
+    "validation": {
+      "independently_reopened_candidates": 3,
+      "selected_variant_prices_observed": 0,
+      "all_selected_variant_prices_null": true
+    },
+    "decision": "Hold jewelry proposal as a fulfillment-readiness issue independently of the connector approval block. No selected-variant or normalized US landed-cost comparison demonstrated. More search rows do not close this gap."
+  }
 }
