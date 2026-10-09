@@ -3,7 +3,7 @@
   "approved": true,
   "authority_ref": "reports/owner-public-front-approval.md",
   "template_sha256": "664736dc8b601a10cac2a8ac70d77dcf558ea12c10ba43b26b3e153f24382f6f",
-  "rendered_section_sha256": "1793cd58770957fc8a8d7ae7087e59a442918baf81341b1df209ee5d4e602a21",
+  "rendered_section_sha256": "962d98d2e70f8f126c41c1e8041572f9e876e2fa39a008d92ad8f76ec48384f3",
   "start_marker": "PARPOURA-E0-INTEREST-START",
   "end_marker": "PARPOURA-E0-INTEREST-END",
   "approval_recorded_utc": "2026-10-08T00:23:43Z",
@@ -17,7 +17,7 @@
   "cleanup_pr": null,
   "cleanup_status": "authorized_pending_after_expiry_no_scheduler",
   "cleanup_action": "After literal UTC expiry, propose normal cleanup removing only verified interest markers, preserving public summary; no automatic scheduler/removal promise.",
-  "successor_instruction": "Read publication-readiness.md and this dossier manually; reconcile approved authority, main content, markers and rendered hash before any action. Not a runtime ledger importer.",
+  "successor_instruction": "Read publication-reconciliation.md, cleanup digest boundaries and latest behavior receipt; readiness prepublication HOLD statements are historical. Reconcile public README before authorized marked cleanup. Not a runtime importer.",
   "cash_limit_cents": 0,
   "external_response_authority": null,
   "scope": {
@@ -39,5 +39,8 @@
   "push_success_observed_utc": "2026-10-08T00:51:48Z",
   "publication_verified_utc": "2026-10-08T00:52:03Z",
   "public_commit_sha": "1f8ebc61b35b9bfbfb743097a1e82f893d63c8d7",
-  "publication_receipt": "reports/publication-execution-receipt.json"
+  "publication_receipt": "reports/publication-receipt-successor.json",
+  "rendered_readme_sha256": "1793cd58770957fc8a8d7ae7087e59a442918baf81341b1df209ee5d4e602a21",
+  "section_digest_boundaries": "UTF-8 start marker through end marker inclusive, plus one LF after end marker",
+  "last_behavior_observation": "reports/behavior-observation-20261009T063210Z.json"
 }

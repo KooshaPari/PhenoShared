@@ -1,0 +1,16 @@
+{
+  "local_dir": null,
+  "declared_start_utc": "2026-10-08T00:46:31Z",
+  "expiry_utc": "2026-10-10T00:46:31Z",
+  "source_sha256": "664736dc8b601a10cac2a8ac70d77dcf558ea12c10ba43b26b3e153f24382f6f",
+  "rendered_sha256": "1793cd58770957fc8a8d7ae7087e59a442918baf81341b1df209ee5d4e602a21",
+  "cleanup_roundtrip": true,
+  "push_success_observed_utc": "2026-10-08T00:51:48Z",
+  "commit_sha": "1f8ebc61b35b9bfbfb743097a1e82f893d63c8d7",
+  "public_verified": true,
+  "only_readme": true,
+  "verification_utc": "2026-10-08T00:52:03Z",
+  "repo_url": "https://github.com/KooshaPari/parpoura-experiment-0",
+  "cleanup_status": "pending_after_expiry_no_scheduler",
+  "local_dir_note": "Ephemeral original path omitted from successor projection; original hashed receipt preserved in ledger history."
+}

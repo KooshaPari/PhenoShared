@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-10-09T06:32:10Z",
+  "expiry_utc": "2026-10-10T00:46:31Z",
+  "errors": [],
+  "readme_sha256": "1793cd58770957fc8a8d7ae7087e59a442918baf81341b1df209ee5d4e602a21",
+  "readme_hash_matches": true,
+  "expiry_present": true,
+  "raw_issues": [],
+  "pagination_unknown": false,
+  "issues": [],
+  "comments": [],
+  "non_pr_issue_count": 0,
+  "open_issue_count": 0,
+  "closed_issue_count": 0,
+  "comment_count": 0,
+  "external_actor_record_count": 0,
+  "traffic_and_exposure": "UNKNOWN; no visitor denominator or audience exposure proof",
+  "sensitive_inputs_or_warnings": "none observed in inspected issue/comment content"
+}

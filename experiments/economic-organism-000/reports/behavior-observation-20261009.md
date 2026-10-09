@@ -1,0 +1,1 @@
+Observer timestamp: 2026-10-09T06:32:10Z. README hash and expiry match. Inspected complete issue pagination: 0 open/closed nonPR issues, 0 comments, 0 external actors. Traffic and exposure UNKNOWN: no demand falsification or value claim. Cash/revenue0. Cleanup due2026-10-10T00:46:31Z; not scheduled. Receipt durable in behavior-observation-20261009T063210Z.json.

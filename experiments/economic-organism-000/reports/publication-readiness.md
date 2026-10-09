@@ -1,3 +1,7 @@
+# Historical prepublication preparation (superseded current status)
+
+Owner later approved one public summary; publication completed. Current authority and cleanup state are in pending-publication-actions.json and publication-reconciliation.md. Prior HOLD/private-channel statements below describe earlier preparation, not current cleanup authority.
+
 # Publication readiness (no publication performed)
 
 Prior preparation demonstrated temporary-copy marker append/removal with exact
