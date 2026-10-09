@@ -156,7 +156,8 @@ export async function capabilities(db){return worker(db,async tx=>{const s=(awai
 export async function planChecks(db,windows){return worker(db,async tx=>{
  const out=[];
  for(const w of windows){const audience=w.audience||'public',owner=w.owner_id||null;if(audience==='private'&&!owner)throw new TypeError('Private window requires owner');const context=contextFingerprint({...w,audience,owner_id:owner});
- out.push((await tx.query(`INSERT INTO basket_v1.check_window(id,local_variant_id,context_fingerprint,due_at,deadline_at,status,policy_id,audience,owner_id) VALUES($1,$2,$3,$4,$5,'due',$6,$7,$8) ON CONFLICT(local_variant_id,context_fingerprint,due_at) DO UPDATE SET id=basket_v1.check_window.id RETURNING *`,[w.id||randomUUID(),w.local_variant_id,context,iso(w.due_at),iso(w.deadline_at),w.policy_id,audience,owner])).rows[0]);}
+ if(!Number.isInteger(w.max_attempts??3)||(w.max_attempts??3)<1||(w.max_attempts??3)>3)throw new TypeError('Use one to three acquisition attempts');
+ out.push((await tx.query(`INSERT INTO basket_v1.check_window(id,local_variant_id,context_fingerprint,due_at,deadline_at,status,policy_id,audience,owner_id,retry_safe,max_attempts) VALUES($1,$2,$3,$4,$5,'due',$6,$7,$8,$9,$10) ON CONFLICT(local_variant_id,context_fingerprint,due_at) DO UPDATE SET id=basket_v1.check_window.id RETURNING *`,[w.id||randomUUID(),w.local_variant_id,context,iso(w.due_at),iso(w.deadline_at),w.policy_id,audience,owner,w.retry_safe===true,w.max_attempts??3])).rows[0]);}
  return out;
 })}
 export async function recordCheckFailure(db,{windowId,now,error='source_failed'}){return worker(db,async tx=>{
@@ -166,33 +167,135 @@ export async function recordCheckFailure(db,{windowId,now,error='source_failed'}
  await tx.query(`INSERT INTO basket_v1.source_health(local_variant_id,consecutive_failures,version) VALUES($1,1,1) ON CONFLICT(local_variant_id) DO UPDATE SET consecutive_failures=basket_v1.source_health.consecutive_failures+1,version=basket_v1.source_health.version+1`,[window.local_variant_id]);
  return true;
 })}
-export async function runDueChecks(db,{now,dispatchLimit=100,fetch,onAccepted}={}){
- now=iso(now);if(!positive(dispatchLimit)||dispatchLimit>1000)throw new TypeError('Bounded dispatch limit required');
- if(typeof fetch!=='function')throw new TypeError('A controlled, authorized source transport is required');
- const leases=await worker(db,async tx=>{
+export class SourceLeaseError extends Error {
+ constructor(){super('Source acquisition lease is no longer authorized');this.name='SourceLeaseError';this.code='SOURCE_LEASE_LOST'}
+}
+async function sourceGate(tx,w,now,{reserve=false}={}) {
  const operating=(await tx.query('SELECT * FROM basket_v1.worker_operating_state WHERE singleton FOR SHARE')).rows[0];
- const due=(await tx.query(`SELECT w.*,p.retailer_id,p.methods,p.expires_at FROM basket_v1.check_window w JOIN basket_v1.source_policy p ON p.id=w.policy_id WHERE w.due_at<=$1 AND w.status='due' ORDER BY w.due_at,w.id FOR UPDATE OF w SKIP LOCKED`,[now])).rows;
+ const active=operating?.owner_id&&(await tx.query('SELECT basket_v1.source_owner_active($1) AS active',[operating.owner_id])).rows[0].active;
+ const s=(await tx.query('SELECT * FROM basket_v1.source_runtime WHERE retailer_id=$1 FOR UPDATE',[w.retailer_id])).rows[0];
+ const policy=(await tx.query('SELECT * FROM basket_v1.source_policy WHERE id=$1',[w.policy_id])).rows[0];
+ const paused=(await tx.query("SELECT 1 FROM basket_v1.source_control WHERE retailer_id=$1 AND capability='price_stock' AND paused",[w.retailer_id])).rows.length;
+ const reason=!active||operating.state!=='running'?'operating_stopped':!s?.enabled||paused?'source_disabled':!policy||policy.retailer_id!==w.retailer_id||s.access==='denied'||policy.expires_at&&Date.parse(policy.expires_at)<=Date.parse(now)?'policy_denied':!policy.methods?.length?'method_denied':reserve&&Number(s.remaining_requests)<=0?'budget_deferred':null;
+ return {runtime:s,policy,reason};
+}
+async function lockedLease(tx,lease) {
+ if(!lease?.id||!lease.attempt_id||!lease.lease_token)throw new SourceLeaseError();
+ const w=(await tx.query(`SELECT w.*,p.retailer_id FROM basket_v1.check_window w JOIN basket_v1.source_policy p ON p.id=w.policy_id WHERE w.id=$1 FOR UPDATE OF w`,[lease.id])).rows[0];
+ const a=(await tx.query('SELECT * FROM basket_v1.check_attempt WHERE id=$1 AND window_id=$2 FOR UPDATE',[lease.attempt_id,lease.id])).rows[0];
+ if(!w||!a||a.lease_token!==lease.lease_token||w.lease_token!==lease.lease_token||w.lease_owner!==lease.lease_owner)throw new SourceLeaseError();
+ return {w,a};
+}
+async function refundReservation(tx,w,a) {
+ if(a.phase!=='reserved'||a.budget_refunded)return;
+ // A subsequent explicit budget/control revision must never be undone by repair.
+ const refunded=await tx.query(`UPDATE basket_v1.source_runtime SET remaining_requests=remaining_requests+1 WHERE retailer_id=$1 AND version=$2 RETURNING retailer_id`,[w.retailer_id,a.budget_version]);
+ if(refunded.rows.length)await tx.query('UPDATE basket_v1.check_attempt SET budget_refunded=true WHERE id=$1',[a.id]);
+}
+async function cancelReserved(tx,w,a,now,reason) {
+ await refundReservation(tx,w,a);
+ await tx.query("UPDATE basket_v1.check_attempt SET phase='cancelled',result='cancelled',error_code=$2,completed_at=$3 WHERE id=$1",[a.id,reason,now]);
+ await tx.query("UPDATE basket_v1.check_window SET status='blocked',blocked_reason=$2,lease_expires_at=NULL WHERE id=$1",[w.id,reason]);
+ if(reason!=='lease_expired')await tx.query('UPDATE basket_v1.source_runtime SET state=$2 WHERE retailer_id=$1',[w.retailer_id,reason]);
+}
+export async function claimDueChecks(db,{now,dispatchLimit=100,workerId='source-worker',leaseMs=30000}={}) {
+ now=iso(now);if(!positive(dispatchLimit)||dispatchLimit>1000||!Number.isSafeInteger(leaseMs)||leaseMs<100||leaseMs>300000||typeof workerId!=='string'||!workerId.trim()||workerId.length>96)throw new TypeError('Bounded source lease required');
+ return worker(db,async tx=>{
+ const due=(await tx.query(`SELECT w.*,p.retailer_id FROM basket_v1.check_window w JOIN basket_v1.source_policy p ON p.id=w.policy_id
+ WHERE w.due_at<=$1 AND (w.retry_at IS NULL OR w.retry_at<=$1) AND
+ (w.status='due' OR w.status='blocked' AND w.blocked_reason IN ('operating_stopped','source_disabled','policy_denied','budget_deferred'))
+ ORDER BY w.due_at,w.id LIMIT 1000 FOR UPDATE OF w SKIP LOCKED`,[now])).rows;
  const claimed=[];
  for(const w of due){
- const s=(await tx.query('SELECT * FROM basket_v1.source_runtime WHERE retailer_id=$1 FOR UPDATE',[w.retailer_id])).rows[0];
- const paused=(await tx.query("SELECT 1 FROM basket_v1.source_control WHERE retailer_id=$1 AND capability='price_stock' AND paused",[w.retailer_id])).rows.length;
- let state=!operating?.owner_id||operating.state!=='running'?'operating_stopped':!s?.enabled||paused?'source_disabled':s.access==='denied'||w.expires_at&&Date.parse(w.expires_at)<=Date.parse(now)?'policy_denied':Number(s.remaining_requests)<=0?'budget_deferred':null;
- if(state){await tx.query("UPDATE basket_v1.check_window SET status='blocked' WHERE id=$1",[w.id]);if(s)await tx.query('UPDATE basket_v1.source_runtime SET state=$2 WHERE retailer_id=$1',[w.retailer_id,state]);continue}
- if(claimed.length>=dispatchLimit){if(Date.parse(w.deadline_at)<=Date.parse(now))await tx.query("UPDATE basket_v1.check_window SET status='missed' WHERE id=$1",[w.id]);continue}
- const attempt=randomUUID(),number=w.attempt_count+1,method=w.methods[0];
- await tx.query("UPDATE basket_v1.check_window SET status='leased',attempt_count=$2 WHERE id=$1",[w.id,number]);
- await tx.query('UPDATE basket_v1.source_runtime SET remaining_requests=remaining_requests-1,state=\'ready\' WHERE retailer_id=$1',[w.retailer_id]);
- await tx.query(`INSERT INTO basket_v1.check_attempt(id,window_id,attempt_number,started_at,method,result) VALUES($1,$2,$3,$4,$5,'started')`,[attempt,w.id,number,now,method]);claimed.push({...w,attempt_id:attempt,method});
+ if(Date.parse(w.deadline_at)<Date.parse(now)){await tx.query("UPDATE basket_v1.check_window SET status='missed',blocked_reason='deadline_elapsed' WHERE id=$1",[w.id]);continue}
+ const {runtime:s,policy,reason}=await sourceGate(tx,w,now,{reserve:true});
+ if(reason){await tx.query("UPDATE basket_v1.check_window SET status='blocked',blocked_reason=$2 WHERE id=$1",[w.id,reason]);if(s)await tx.query('UPDATE basket_v1.source_runtime SET state=$2 WHERE retailer_id=$1',[w.retailer_id,reason]);continue}
+ if(w.attempt_count>=w.max_attempts){await tx.query("UPDATE basket_v1.check_window SET status='blocked',blocked_reason='retry_exhausted' WHERE id=$1",[w.id]);continue}
+ if(claimed.length>=dispatchLimit){if(Date.parse(w.deadline_at)<=Date.parse(now))await tx.query("UPDATE basket_v1.check_window SET status='missed',blocked_reason='dispatch_limit' WHERE id=$1",[w.id]);continue}
+ const attempt=randomUUID(),token=randomUUID(),number=w.attempt_count+1,expiry=new Date(Date.parse(now)+leaseMs).toISOString(),method=policy.methods[0];
+ await tx.query(`UPDATE basket_v1.check_window SET status='leased',attempt_count=$2,lease_token=$3,lease_owner=$4,lease_expires_at=$5,blocked_reason=NULL,retry_at=NULL WHERE id=$1`,[w.id,number,token,workerId,expiry]);
+ await tx.query("UPDATE basket_v1.source_runtime SET remaining_requests=remaining_requests-1,state='ready' WHERE retailer_id=$1",[w.retailer_id]);
+ await tx.query(`INSERT INTO basket_v1.check_attempt(id,window_id,attempt_number,started_at,method,result,phase,lease_token,budget_version,cost_units) VALUES($1,$2,$3,$4,$5,'reserved','reserved',$6,$7,'{"request_reservations":1,"requests_started":0}')`,[attempt,w.id,number,now,method,token,s.version]);
+ claimed.push({...w,attempt_count:number,attempt_id:attempt,method,lease_token:token,lease_owner:workerId,lease_expires_at:expiry});
  }
  return claimed;
  });
- for(const w of leases){try{
- const input=await fetch(w);
- await worker(db,async tx=>{
- const result=await ingestInTransaction(tx,{...input,local_variant_id:w.local_variant_id,policy_id:w.policy_id,context_fingerprint:w.context_fingerprint,audience:w.audience,owner_id:w.owner_id,window_id:w.id,attempt_id:w.attempt_id,method:w.method},{now,onAccepted});
- await tx.query('UPDATE basket_v1.check_attempt SET completed_at=$2,result=$3 WHERE id=$1',[w.attempt_id,now,result.decision]);
- await tx.query('UPDATE basket_v1.check_window SET status=$2 WHERE id=$1',[w.id,result.decision==='accepted'?'succeeded':'failed']);
+}
+export async function startSourceAttempt(db,lease,{now}={}) {
+ now=iso(now);
+ return worker(db,async tx=>{
+ const {w,a}=await lockedLease(tx,lease);
+ if(w.status!=='leased'||a.phase!=='reserved'||Date.parse(w.lease_expires_at)<=Date.parse(now))throw new SourceLeaseError();
+ const {runtime,policy,reason}=await sourceGate(tx,w,now);
+ // Existing reservations remain valid after unrelated quota use. An explicit
+ // revision to zero is a revocation, not permission to spend the old reservation.
+ const stop=reason||(!policy.methods.includes(a.method)?'policy_denied':null)||(Number(runtime.version)!==Number(a.budget_version)&&Number(runtime.remaining_requests)<=0?'budget_deferred':null);
+ if(stop){await cancelReserved(tx,w,a,now,stop);return false}
+ await tx.query(`UPDATE basket_v1.check_attempt SET phase='started',result='started',dispatched_at=$2,cost_units='{"request_reservations":1,"requests_started":1}' WHERE id=$1`,[a.id,now]);return true;
  });
- }catch{await recordCheckFailure(db,{windowId:w.id,now});await worker(db,tx=>tx.query("UPDATE basket_v1.check_attempt SET completed_at=$2,result='failed',error_code='source_failed' WHERE id=$1",[w.attempt_id,now]));}}
- return {dispatched:leases.length};
+}
+function attemptInput(lease,input) {
+ return {...input,receipt_key:'source-attempt:'+lease.attempt_id,local_variant_id:lease.local_variant_id,policy_id:lease.policy_id,context_fingerprint:lease.context_fingerprint,audience:lease.audience,owner_id:lease.owner_id,window_id:lease.id,attempt_id:lease.attempt_id,method:lease.method};
+}
+export async function completeSourceAttempt(db,lease,input,{now,onAccepted}={}) {
+ now=iso(now);
+ return worker(db,async tx=>{
+ const {w,a}=await lockedLease(tx,lease);
+ // Repeating a completed acknowledgement must still compare complete semantic
+ // identity through ingestion; it cannot write a second observation or outbox.
+ if(a.phase==='completed'){
+ if(!['accepted','rejected','quarantined'].includes(a.result))throw new SourceLeaseError();
+ return ingestInTransaction(tx,attemptInput({...lease,...w,attempt_id:a.id,method:a.method},input),{now,onAccepted});
+ }
+ if(w.status!=='leased'||a.phase!=='started'||Date.parse(w.lease_expires_at)<=Date.parse(now))throw new SourceLeaseError();
+ const {runtime,policy,reason}=await sourceGate(tx,w,now);
+ if(reason||!policy.methods.includes(a.method)||Number(runtime.version)!==Number(a.budget_version)&&Number(runtime.remaining_requests)<=0)throw new SourceLeaseError();
+ const result=await ingestInTransaction(tx,attemptInput({...lease,...w,attempt_id:a.id,method:a.method},input),{now,onAccepted});
+ await tx.query("UPDATE basket_v1.check_attempt SET phase='completed',completed_at=$2,result=$3 WHERE id=$1",[a.id,now,result.decision]);
+ await tx.query('UPDATE basket_v1.check_window SET status=$2,lease_expires_at=NULL,blocked_reason=$3 WHERE id=$1',[w.id,result.decision==='accepted'?'succeeded':'failed',result.decision==='accepted'?null:'qualification_'+result.decision]);
+ return result;
+ });
+}
+async function settleUnknown(tx,w,a,now,{knownFailure=false,errorCode='source_outcome_unknown'}={}) {
+ await tx.query('UPDATE basket_v1.check_attempt SET phase=$2,result=$3,error_code=$4,completed_at=$5 WHERE id=$1',[a.id,knownFailure?'completed':'unknown',knownFailure?'failed':'unknown',errorCode,now]);
+ const retry=w.retry_safe&&w.attempt_count<w.max_attempts&&Date.parse(w.deadline_at)>Date.parse(now);
+ const retryAt=new Date(Date.parse(now)+Math.min(60000,1000*2**(w.attempt_count-1))).toISOString();
+ await tx.query('UPDATE basket_v1.check_window SET status=$2,blocked_reason=$3,retry_at=$4,lease_expires_at=NULL WHERE id=$1',[w.id,retry?'due':knownFailure?'failed':'blocked',retry?null:w.attempt_count>=w.max_attempts?'retry_exhausted':knownFailure?'source_failed':'unknown_outcome',retry?retryAt:null]);
+ if(!retry&&w.audience==='public')await tx.query(`INSERT INTO basket_v1.source_health(local_variant_id,consecutive_failures,version) VALUES($1,1,1) ON CONFLICT(local_variant_id) DO UPDATE SET consecutive_failures=basket_v1.source_health.consecutive_failures+1,version=basket_v1.source_health.version+1`,[w.local_variant_id]);
+}
+export async function failSourceAttempt(db,lease,{now,knownFailure=false,errorCode='source_outcome_unknown'}={}) {
+ now=iso(now);return worker(db,async tx=>{const {w,a}=await lockedLease(tx,lease);if(w.status!=='leased'||a.phase!=='started')throw new SourceLeaseError();await settleUnknown(tx,w,a,now,{knownFailure,errorCode});return {state:knownFailure?'failed':'unknown'}});
+}
+export async function recoverExpiredSourceLeases(db,{now,limit=100}={}) {
+ now=iso(now);if(!positive(limit)||limit>1000)throw new TypeError('Bounded recovery limit required');
+ return worker(db,async tx=>{
+ const rows=(await tx.query(`SELECT w.*,p.retailer_id FROM basket_v1.check_window w JOIN basket_v1.source_policy p ON p.id=w.policy_id WHERE w.status='leased' AND (w.lease_expires_at<=$1 OR w.lease_expires_at IS NULL) ORDER BY w.lease_expires_at,w.id LIMIT $2 FOR UPDATE OF w SKIP LOCKED`,[now,limit])).rows;
+ const result=[];
+ for(const w of rows){
+ const a=(await tx.query('SELECT * FROM basket_v1.check_attempt WHERE window_id=$1 AND lease_token IS NOT DISTINCT FROM $2::uuid FOR UPDATE',[w.id,w.lease_token])).rows[0];
+ if(!a||!['reserved','started'].includes(a.phase)){await tx.query("UPDATE basket_v1.check_window SET status='blocked',blocked_reason='unqualified_legacy_lease',lease_expires_at=NULL WHERE id=$1",[w.id]);result.push({id:w.id,state:'blocked'});continue}
+ if(a.phase==='reserved'){
+ await refundReservation(tx,w,a);await tx.query("UPDATE basket_v1.check_attempt SET phase='cancelled',result='cancelled',error_code='lease_expired_before_dispatch',completed_at=$2 WHERE id=$1",[a.id,now]);
+ const expired=Date.parse(w.deadline_at)<Date.parse(now),exhausted=w.attempt_count>=w.max_attempts;
+ await tx.query('UPDATE basket_v1.check_window SET status=$2,blocked_reason=$3,lease_expires_at=NULL WHERE id=$1',[w.id,expired?'missed':exhausted?'blocked':'due',expired?'deadline_elapsed':exhausted?'retry_exhausted':null]);result.push({id:w.id,state:expired?'missed':exhausted?'blocked':'due'});
+ }else{await settleUnknown(tx,w,a,now);result.push({id:w.id,state:'unknown'})}
+ }
+ return result;
+ });
+}
+export async function runDueChecks(db,{now,dispatchLimit=100,fetch,onAccepted,workerId='source-worker',leaseMs=30000,fetchTimeoutMs=15000,clock}={}){
+ now=iso(now);if(typeof fetch!=='function'||!Number.isSafeInteger(fetchTimeoutMs)||fetchTimeoutMs<1||fetchTimeoutMs>=leaseMs)throw new TypeError('Bounded authorized source transport required');
+ const current=()=>iso(clock?clock():now);
+ await recoverExpiredSourceLeases(db,{now:current()});
+ const leases=await claimDueChecks(db,{now:current(),dispatchLimit,workerId,leaseMs});let dispatched=0;
+ for(const lease of leases){
+ let timer;const abort=new AbortController();
+ try{
+ if(!await startSourceAttempt(db,lease,{now:current()}))continue;dispatched++;
+ const input=await Promise.race([Promise.resolve().then(()=>fetch(lease,{signal:abort.signal})),new Promise((_,reject)=>{timer=setTimeout(()=>{abort.abort();reject(new Error('Source transport deadline elapsed'))},fetchTimeoutMs)})]);
+ await completeSourceAttempt(db,lease,input,{now:current(),onAccepted});
+ }catch(error){try{await failSourceAttempt(db,lease,{now:current(),knownFailure:error?.sourceOutcome==='failed',errorCode:error?.sourceOutcome==='failed'?'source_failed':'source_outcome_unknown'})}catch(secondary){if(!(secondary instanceof SourceLeaseError))throw secondary}}
+ finally{clearTimeout(timer)}
+ }
+ return {dispatched};
 }

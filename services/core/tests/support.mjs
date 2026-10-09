@@ -50,7 +50,7 @@ export async function testEnvironment(fixture,reuse,options={}) {
     await pg.query(`INSERT INTO basket_v1.retailer_variant(id,retailer_id,product_id,normalized_variant_key,raw_selection,normalized_selection,version)
       VALUES($1,$2,$3,$4,$5,$5,1)`,[variant,retailer,product,w.variant,selection]);
     await pg.query(`INSERT INTO basket_v1.capture(id,owner_id,original_url_ciphertext,source_type,status,selected_variant,local_variant_id,manual_title,version,created_at)
-      VALUES($1,$2,$3,'retailer','resolved',$4,$5,$6,1,$7)`,[capture,id(w.owner),Buffer.from('SYNTHETIC-PLACEHOLDER-NOT-ENCRYPTION'),selection,variant,w.alias,fixture.clock]);
+      VALUES($1,$2,$3,'retailer','resolved',$4,$5,$6,1,$7)`,[capture,id(w.owner),encryption.seal('https://merchant.test/synthetic','capture:'+id(w.owner)+':'+capture),selection,variant,w.alias,fixture.clock]);
     const rule={events:[...(w.any_drop?['any_drop']:['target']),...(w.restock?['restock']:[])],currency:w.currency,target_minor:w.any_drop?null:10000,delivery:'immediate',restock_enabled:w.restock||false};
     await pg.query(`INSERT INTO basket_v1.watch(id,owner_id,capture_id,local_variant_id,rule,rule_version,lifecycle,tracking,currency,notes,version,created_at)
       VALUES($1,$2,$3,$4,$5,1,'active',$6,$7,$8,$9,$10)`,[id(w.alias),id(w.owner),capture,variant,rule,w.tracking,w.currency,w.notes||null,w.version,fixture.clock]);

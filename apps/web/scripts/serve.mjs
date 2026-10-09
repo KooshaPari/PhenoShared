@@ -13,7 +13,10 @@ export function createWebServer(coreOrigin) {
     try {
       if(req.url.startsWith('/api/')){
         const path=req.url.slice(4);
-        if(!/^\/(?:session|retailers|captures\/resolve|watches(?:\/[a-f0-9-]{36})?)(?:\?[^#]*)?$/.test(path)||!['GET','POST','PATCH','DELETE'].includes(req.method)){res.writeHead(404);res.end();return;}
+        const pathname=new URL(path,own).pathname;
+        const existing=/^\/(?:session|retailers|captures\/resolve|watches(?:\/[a-f0-9-]{36})?)$/.test(pathname)&&['GET','POST','PATCH','DELETE'].includes(req.method);
+        const metadata=(pathname==='/wallet'&&['GET','POST'].includes(req.method))||(/^\/wallet\/[a-f0-9-]{36}$/.test(pathname)&&req.method==='PATCH')||(pathname==='/alerts'&&req.method==='GET');
+        if(!existing&&!metadata){res.writeHead(404);res.end();return;}
         if(req.method!=='GET'&&req.headers.origin!==own){res.writeHead(403);res.end();return;}
         let bytes=0;const chunks=[];for await(const chunk of req){bytes+=chunk.length;if(bytes>65536){res.writeHead(413);res.end();return;}chunks.push(chunk);}
         const headers={};for(const key of ['authorization','content-type','idempotency-key','if-match'])if(req.headers[key])headers[key]=req.headers[key];

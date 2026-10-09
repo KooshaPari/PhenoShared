@@ -5,6 +5,8 @@ const watchSelect = `SELECT w.*,c.manual_title,c.selected_variant,s.* FROM baske
  LEFT JOIN LATERAL basket_v1.read_owned_watch_source(w.id) s ON true`;
 export function postgresRepository(db) {
   return {
+    async requestAccountDeletion({owner,version,key,hash,subject,operation}){return (await db.query('SELECT * FROM basket_v1.request_account_deletion($1,$2,$3,$4,$5,$6)',[owner,version,key,hash,subject,operation])).rows[0];},
+    async listAlerts(cursor,limit){return (await db.query(`SELECT e.*,o.state AS delivery_state,o.redacted_payload FROM basket_v1.alert_episode e JOIN LATERAL (SELECT state,redacted_payload FROM basket_v1.notification_outbox n WHERE n.episode_id=e.id AND n.owner_id=e.owner_id ORDER BY CASE n.state WHEN 'unknown' THEN 0 WHEN 'pending' THEN 1 WHEN 'failed' THEN 2 WHEN 'accepted' THEN 3 WHEN 'delivered' THEN 4 ELSE 5 END,n.id LIMIT 1) o ON true WHERE ($1::uuid IS NULL OR e.id>$1) ORDER BY e.id LIMIT $2`,[cursor,limit])).rows;},
     async listRetailers(owner,cursor,limit) {
       return (await db.query(`SELECT r.id,r.name,r.cohorts,r.price_stock_status,r.sale_status,
         f.following,f.membership_declared,f.card_type_declared FROM basket_v1.retailer r

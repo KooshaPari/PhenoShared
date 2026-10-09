@@ -113,7 +113,7 @@ test('fresh schema bootstrap reuses only a safely restricted existing cluster AP
     await env.admin.query('DROP SCHEMA basket_v1 CASCADE');
     assert.equal((await env.admin.query("SELECT count(*) AS n FROM pg_roles WHERE rolname='basket_api'")).rows[0].n,1);
     await bootstrap(env.admin);
-    assert.equal((await env.admin.query('SELECT version FROM basket_v1.core_migration_receipt')).rows[0].version,'core-access-0.7');
+    assert.equal((await env.admin.query('SELECT version FROM basket_v1.core_migration_receipt')).rows[0].version,'core-access-0.8');
     assert.deepEqual((await env.admin.query('SELECT reference_sha256,access_sha256 FROM basket_v1.core_migration_receipt')).rows[0],originalReceipt);
     assert.equal((await env.adapter.transaction(tx=>tx.query('SELECT count(*) AS n FROM basket_v1.watch'))).rows[0].n,0);
     await assert.rejects(env.adapter.transaction(tx=>tx.query('SELECT * FROM basket_v1.wallet_secret')),{code:'42501'});

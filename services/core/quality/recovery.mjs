@@ -36,7 +36,7 @@ async function request(origin,token,method,path,body,key,version){
 try{
   if(!safe(adminUrl)||!safe(runtimeUrl)||adminUrl.host!==runtimeUrl.host||adminUrl.pathname!==runtimeUrl.pathname||!/^basket_qa_runtime_[a-z0-9_]+$/.test(runtimeUrl.username)||!process.env.PG_QA_BIN||!process.env.PG_QA_DATA)throw new Error('unsafe_qa_configuration');
   stage='seed';admin=await connect(adminUrl);
-  assert.equal((await admin.query('SELECT version FROM basket_v1.core_migration_receipt')).rows[0].version,'core-access-0.7');
+  assert.equal((await admin.query('SELECT version FROM basket_v1.core_migration_receipt')).rows[0].version,'core-access-0.8');
   const owner=randomUUID(),other=randomUUID(),capture=randomUUID(),watch=randomUUID();
   const token=randomBytes(32).toString('base64url'),liveToken=randomBytes(32).toString('base64url'),otherToken=randomBytes(32).toString('base64url');
   for(const id of [owner,other])await admin.query("INSERT INTO basket_v1.account(id,email_ciphertext,timezone,state,created_at) VALUES($1,$2,'UTC','active',now())",[id,Buffer.from('SYNTHETIC-RECOVERY')]);

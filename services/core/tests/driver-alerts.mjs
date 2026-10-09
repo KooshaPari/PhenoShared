@@ -1,5 +1,6 @@
 // Private controlled provider transport. No real recipient or network submission.
 import {dispatchAlerts} from '../../worker/alerts.mjs';
+import {revalidateSaleDigest} from '../../worker/sales.mjs';
 import {revalidateWalletReminder} from '../../worker/wallet.mjs';
 
 export function createProvider() {
@@ -48,7 +49,7 @@ export async function alertAction(env,state,action,p) {
  if(action==='run_jobs') {
   state.provider??=createProvider();
   const rows=await dispatchAlerts(env.workerAdapter,state.provider,{now:state.now,quietHoursActive:state.quietHoursActive||false,
-   revalidate:async(tx,row)=>{await tx.query("SELECT set_config('app.user_id',$1,true)",[row.owner_id]);return revalidateWalletReminder(tx,row,state.now);}});
+   revalidate:async(tx,row)=>{await tx.query("SELECT set_config('app.user_id',$1,true)",[row.owner_id]);return row.type==='sale_digest'?revalidateSaleDigest(tx,row,state.now):revalidateWalletReminder(tx,row,state.now);}});
   return {drained:rows.length};
  }
  if(action==='inspect'&&p.kind==='notifications') {

@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { randomUUID,createHash } from 'node:crypto';
 import { validators } from './contracts.mjs';
 import { retailerProjection } from './domain/retailer.mjs';
 import { preferencesProjection, validPreferenceLocale } from './domain/preferences.mjs';
@@ -7,6 +7,9 @@ import { walletProjection } from './domain/wallet.mjs';
 import { resolveCapture } from './domain/capture-resolution.mjs';
 import { canonical, projection } from './domain/watch.mjs';
 import { tokenHash, fail } from './result.mjs';
+import { executeSalesCommand } from './sales-application.mjs';
+import { prepareOutboundRoute,OutboundError } from './domain/outbound-route.mjs';
+import { alertProjection } from './domain/alert.mjs';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function validResponse(name, body) {
   if (!validators[name](body)) throw new Error('response_contract_violation');
@@ -30,6 +33,47 @@ async function receipt(repository, owner, operation, key, body, mutate) {
 export async function executeCommand(repository, request, owner, hash, ports={}) {
   const url=new URL(request.target,'http://localhost');
   const path=url.pathname;
+  if(request.method==='PUT'&&/^\/retailers\/[^/]+\/follow$/.test(path))return fail(503,'release_disabled','Follow write round-trip awaits contract review.',{decision:'CR-003'});
+  const sales=await executeSalesCommand(repository,request,owner,{now:ports.now?.()??new Date()});
+  if(sales)return sales;
+  if(path==='/me'&&request.method==='DELETE'){
+    if(url.search||typeof request.ifMatch!=='string'||!/^"[1-9][0-9]{0,18}"$/.test(request.ifMatch))return fail(400,'invalid_request','A valid If-Match version is required.');
+    const version=request.ifMatch.slice(1,-1);
+    if(BigInt(version)>9223372036854775807n)return fail(400,'invalid_request','Invalid version.');
+    const body={expected_version:version};
+    return receipt(repository,owner,'DELETE /me',request.idempotencyKey,body,async()=>{
+      const row=await repository.requestAccountDeletion({owner,version,key:request.idempotencyKey,hash:tokenHash(canonical(body)),subject:tokenHash('deletion-subject:'+owner),operation:randomUUID()});
+      if(row.result_code==='not_found')return fail(404,'not_found','Account unavailable.');
+      if(row.result_code==='conflict')return fail(409,'conflict','Account changed. Reload before deleting.');
+      return {status:202,body:validResponse('Operation',operationProjection({id:row.operation_id,type:'delete_account',state:'accepted',created_at:row.operation_created_at}))};
+    });
+  }
+  if(path==='/alerts'&&request.method==='GET'){
+    for(const k of url.searchParams.keys())if(!['cursor','limit'].includes(k))return fail(400,'invalid_request','Unsupported query parameter.');
+    const text=url.searchParams.get('limit')??'50',cursor=url.searchParams.get('cursor');
+    if(!/^[0-9]+$/.test(text)||Number(text)<1||Number(text)>100||cursor!==null&&!uuid.test(cursor))return fail(400,'invalid_request','Invalid page request.');
+    const limit=Number(text),rows=await repository.listAlerts(cursor,limit+1),items=rows.slice(0,limit).map(alertProjection);
+    return {status:200,body:validResponse('AlertPage',{items,next_cursor:rows.length>limit?items.at(-1).id:null})};
+  }
+  if(path==='/outbound-links'&&request.method==='POST'){
+    const body=await request.readBody();
+    if(url.search||!validators.OutboundRequest(body)||!Number.isSafeInteger(body.expected_version)||!uuid.test(body.watch_id??''))return fail(400,'invalid_request','Invalid navigation request.');
+    const result=await receipt(repository,owner,'POST /outbound-links',request.idempotencyKey,body,async()=>{
+      const target=await repository.outboundTarget(body.watch_id),policy=ports.outboundPolicy;
+      let prepared;
+      try{prepared=prepareOutboundRoute(body,target,{ownerId:owner,encryption:ports.encryption,policy,now:new Date(ports.now?.()??Date.now()).toISOString(),id:randomUUID(),policyFingerprint:policy?createHash('sha256').update(canonical(policy)).digest('hex'):null});}
+      catch(e){if(e instanceof OutboundError)return fail(e.status,e.code,e.message);throw e;}
+      if(!await repository.saveOutbound({record:prepared.record,key:request.idempotencyKey,hash:tokenHash(canonical(body))}))return fail(409,'conflict','Navigation action already used.');
+      await repository.audit({id:randomUUID(),owner,action:'outbound.create',resource:prepared.record.id});
+      const {url:destination,...redacted}=validResponse('OutboundRoute',prepared.response);
+      return {status:201,body:redacted};
+    });
+    if(result.status!==201)return result;
+    const persisted=await repository.outboundResult(result.body.id);
+    if(!persisted||Date.parse(persisted.expires_at)<=new Date(ports.now?.()??Date.now()).getTime())return fail(409,'conflict','Navigation action expired. Start a new explicit action.');
+    const destination=ports.encryption.open(persisted.destination_url_ciphertext,'outbound:'+owner+':'+result.body.id);
+    return {status:201,body:validResponse('OutboundRoute',{...result.body,url:destination})};
+  }
   if (path.startsWith('/admin/')) return fail(403,'forbidden','Operator access is unavailable to this client.');
   if (request.method==='DELETE' && path==='/session') {
     await repository.revoke(hash,owner);

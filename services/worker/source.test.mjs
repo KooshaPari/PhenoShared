@@ -11,6 +11,7 @@ async function setup(){
  await pg.exec('CREATE ROLE basket_api NOLOGIN NOSUPERUSER NOBYPASSRLS');
  await pg.exec(await readFile(new URL('../../db/migrations/011_watch_source_projection.sql',import.meta.url),'utf8'));
  await pg.exec('GRANT SELECT,INSERT,UPDATE ON basket_v1.watch_source_context TO basket_source_worker');
+ await pg.exec(await readFile(new URL('../../db/migrations/016_source_leases.sql',import.meta.url),'utf8'));
  const owner=randomUUID(),retailer=randomUUID(),variant=randomUUID(),policy=randomUUID(),product=randomUUID();
  await pg.query("INSERT INTO basket_v1.account VALUES($1,'synthetic','UTC','en-US',1,'active',$2)",[owner,'2026-10-05T16:00Z']);
  await pg.query("INSERT INTO basket_v1.retailer VALUES($1,'Synthetic','[]','supported','unassessed',NULL,NULL,1)",[retailer]);

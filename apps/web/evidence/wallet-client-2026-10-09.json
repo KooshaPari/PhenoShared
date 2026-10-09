@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-09",
+  "scope": "candidate owned Wallet metadata and Alerts client",
+  "database": "isolated PGlite, not native PostgreSQL",
+  "build": "PASS",
+  "node": {
+    "command": "npm test",
+    "status": "PASS",
+    "cases": 13,
+    "latest_wallet_extension_command": "node --test tests/wallet-http.test.mjs",
+    "latest_wallet_extension_status": "PASS"
+  },
+  "browser": {
+    "command": "node tests/wallet-browser.mjs",
+    "status": "BLOCKED",
+    "failure_stage": "browser launch",
+    "executed_action_cases": 0,
+    "declared_action_cases": 6
+  },
+  "prior_failures": [
+    {
+      "command": "node --test tests/wallet-http.test.mjs",
+      "status": "FAIL",
+      "stage": "GET /alerts",
+      "status_code": 503,
+      "code": "release_disabled",
+      "resolution": "actual owned Alerts API integrated; rerun passed"
+    }
+  ],
+  "limits": [
+    "independent CR004 action binding review remains pending",
+    "fresh Chromium CI actions await execution",
+    "no native PostgreSQL or Apple device qualification",
+    "no production auth provider, secret reveal or verified remaining balance",
+    "synthetic actual worker episode is not provider delivery"
+  ],
+  "sha256": {
+    "apps/web/src/app.jsx": "a37d6191194ea1736e95cba3aa10e21eba4e72345748161a56a003869f9e418e",
+    "apps/web/src/app.css": "50d2f0b211c795419bf95790ad5974271b565096bda8dcd66197cdc33b25e067",
+    "apps/web/src/WalletView.jsx": "18920072c4a98e21a363e992d84ada900a31a0615ab49d1c099d4165e28f2433",
+    "apps/web/src/AlertsView.jsx": "fa753d9e9e080f96d72533681ed36e5cd7628d2366c493b52763075d4a7581d4",
+    "apps/web/src/wallet.mjs": "b3d1f01d891361b5811fbbe8592ffe90be26164c98e145a9fbceaa295cfbca05",
+    "apps/web/scripts/serve.mjs": "55b8db3bd59716ecee3147a989cb630c092a10cb2e27a5e8ebd6c3e2ec3649ec",
+    "apps/web/tests/wallet-fixture.mjs": "3ef327bedc1f99c187735b9b712e8c33227de1098e6435f5fe2d0747d74976df",
+    "apps/web/tests/wallet-http.test.mjs": "25e028c75f8ef2ae1514718ee5d22e33f472908a8fd7a67dc26c884a8a96d588",
+    "apps/web/tests/wallet-browser.mjs": "e7b4917ce37b6ce4216b76ec9e1c9cbaa36d9068ff82eab4ea83ab68f90ce067",
+    "apps/web/package.json": "2b7ab029cb7e5dd2face8524fd77ba46c716130069255dd4f5f78cc53e638f9a"
+  }
+}

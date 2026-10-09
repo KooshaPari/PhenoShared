@@ -4,8 +4,10 @@ import { testEnvironment } from './support.mjs';
 import {sourceAction} from './driver-source.mjs';
 import {alertAction,createProvider} from './driver-alerts.mjs';
 import {walletAction} from './driver-wallet.mjs';
+import {outboundAction,syntheticOutboundPolicy} from './driver-outbound.mjs';
+import {salesAction} from './driver-sales.mjs';
 import {captureAction} from './driver-capture.mjs';
-export function createDispatcher({environmentFactory=testEnvironment,extraHelpers=[],options={captureResolution:true},resetResult={}}={}) {
+export function createDispatcher({environmentFactory=testEnvironment,extraHelpers=[],options={captureResolution:true,ports:{outboundPolicy:syntheticOutboundPolicy()}},resetResult={}}={}) {
 let env,last,state;
 async function dispatch(action,p) {
   if(action==='reset') {
@@ -13,6 +15,7 @@ async function dispatch(action,p) {
     const previous=env;
     if(previous)await previous.close(true);
     env=await environmentFactory(p.fixture,previous,{workers:true,walletVault:true,...options});
+    for(const [actor,retailers]of Object.entries(p.fixture.followed||{}))for(const retailer of retailers)await env.pg.query("INSERT INTO basket_v1.retailer_follow(owner_id,retailer_id,following,sale_delivery,membership_declared,version) VALUES($1,$2,true,'digest',false,1) ON CONFLICT DO NOTHING",[env.id(actor),env.id(retailer)]);
     state={fixture:p.fixture,now:p.fixture.clock,provider:createProvider(),quietHoursActive:false};
     return {isolated_test_environment:true,external_payments_enabled:false,database_kind:'PGlite embedded PostgreSQL; native role connections unqualified',...resetResult};
   }
@@ -34,7 +37,7 @@ async function dispatch(action,p) {
     return {...corrections,secret_reveals:rows.length,logged_secret_values:codes.filter(code=>JSON.stringify(rows).includes(code))};
   }
   if(action==='clear_baseline')return alertAction(env,state,action,p);
-  for(const helper of [...extraHelpers,captureAction,sourceAction,alertAction,walletAction]){
+  for(const helper of [...extraHelpers,captureAction,sourceAction,salesAction,outboundAction,alertAction,walletAction]){
     const result=await helper(env,state,action,p);
     if(result!==null){if(state.last)last=state.last;return result;}
   }

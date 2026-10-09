@@ -1,5 +1,7 @@
 import { createServer } from 'node:http';
 import { postgresRepository } from './adapters/postgres-repository.mjs';
+import { salesRepository } from './adapters/sales-repository.mjs';
+import { outboundRepository } from './adapters/outbound-repository.mjs';
 import { executeCommand } from './application.mjs';
 import { tokenHash, fail } from './result.mjs';
 export { tokenHash } from './result.mjs';
@@ -27,7 +29,7 @@ export function createCoreServer(database, ports={}) {
           const owner=(await db.query("SELECT basket_v1.authenticate_session($1,'shopping-home-core') AS owner",[hash])).rows[0].owner;
           if (!owner) return fail(401,'unauthenticated','This session is unavailable.');
           await db.query("SELECT set_config('app.user_id',$1,true)",[owner]);
-          return executeCommand(postgresRepository(db), {method:req.method,target:req.url,
+          return executeCommand({...postgresRepository(db),...salesRepository(db),...outboundRepository(db)}, {method:req.method,target:req.url,
             idempotencyKey:req.headers['idempotency-key'],ifMatch:req.headers['if-match'],readBody:()=>bodyOf(req)}, owner, hash, ports);
         });
       }

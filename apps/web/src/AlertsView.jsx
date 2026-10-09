@@ -1,0 +1,8 @@
+import React,{useEffect,useState} from 'react';
+const delivery={pending:'Waiting to send',accepted:'Accepted by provider; arrival not confirmed',delivered:'Delivered',failed:'Failed',unknown:'Delivery outcome unknown',superseded:'Superseded'};
+export function AlertsView({client,act,busy,retailers}){
+ const [items,setItems]=useState(null),[cursor,setCursor]=useState(null);
+ async function load(append=false){const page=await client.request('GET','/alerts'+(append&&cursor?'?cursor='+encodeURIComponent(cursor):''));setItems(old=>append?[...(old||[]),...page.items]:page.items);setCursor(page.next_cursor);}
+ useEffect(()=>{act(()=>load());},[]);
+ return <section><h1>Alerts</h1><p>Recorded events and delivery outcomes. An unknown outcome does not confirm arrival.</p><button disabled={busy} onClick={()=>act(()=>load())}>Refresh Alerts</button>{items===null?<p>Alerts have not loaded.</p>:!items.length?<p>No recorded alerts yet.</p>:<ul>{items.map(item=><li key={item.id}><article><h2>{item.type.replaceAll('_',' ')}</h2><p>Retailer: {retailers[item.retailer_id]||'Unknown'}</p><p>Delivery: {delivery[item.delivery_state]||'Delivery outcome unknown'}</p><time dateTime={item.created_at}>{item.created_at}</time><ul>{item.reasons.map((reason,index)=><li key={index}>{reason}</li>)}</ul>{item.disclosure_required&&<p>Disclosure is required for this event. Full offer and referral terms are not available here.</p>}</article></li>)}</ul>}{cursor&&<button disabled={busy} onClick={()=>act(()=>load(true))}>Load more Alerts</button>}<p>Manage reminder preferences in Wallet or pause individual items in Home.</p></section>;
+}
