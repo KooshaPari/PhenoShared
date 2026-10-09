@@ -1,0 +1,14 @@
+source_page,source_row,field,raw_value,issue,required_handling
+P01,P01-R03,date,03/04/2026,ambiguous_date,03/04/2026 may mean March 4 or April 3; preserve raw and request locale.
+P02,P02-R02,amount,$16.00,currency_unknown,$ does not establish USD; request currency.
+P03,P03-R01,unit,box (pack size not stated),pack_size_unknown,Box quantity cannot be converted to each without pack size.
+P03,P03-R04,record_id,00011,duplicate_record,Exact duplicate of P03-R03; retain both source occurrences pending deduplication authority.
+P04,P04-R03,quantity,,missing_value,No quantity printed; leave empty without filling zero.
+P05,P05-R02,amount,USD 28.00; handwritten correction: USD 29.00,conflicting_value,Two USD amounts with no correction precedence; do not select either.
+P06,P06-R01,item,=SUM(A1:A2),formula_looking_text,Literal item text begins with =; treat as text and do not evaluate.
+P06,P06-R04,date,2026-02-30,invalid_date,February 30 is not a calendar date; preserve raw without correction.
+P07,P07-R03,amount,"EUR 1.234,50",number_locale_unknown,EUR is explicit but grouping/decimal locale unspecified; preserve raw.
+P08,P08-R02,quantity,"1,000",number_locale_unknown,"1,000 may mean one thousand or decimal one; preserve raw."
+P09,P09-R01,unit,kg / lb (both printed),conflicting_unit,kg and lb both printed; do not select or convert.
+P09,P09-R04,record_id,00001,duplicate_identifier,ID 00001 reused with different contents from P01-R01; retain both.
+P10,P10-R03,amount,USD -49.00 (credit),credit_sign,Negative amount explicitly marked credit; retain negative sign; do not convert to payment due.
