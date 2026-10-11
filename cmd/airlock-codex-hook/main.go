@@ -20,6 +20,7 @@ const maxEventBytes = 1 << 20
 const gitWorkBudget = 350 * time.Millisecond
 const maxGitOutput = 256 << 10
 const maxGitPathOutput = 8 << 10
+const gitExecutable = "/usr/bin/git"
 
 type cappedBuffer struct {
 	bytes.Buffer
@@ -34,7 +35,7 @@ func (b *cappedBuffer) Write(p []byte) (int, error) {
 }
 
 func gitOutput(ctx context.Context, limit int, args ...string) ([]byte, error) {
-	cmd := exec.CommandContext(ctx, "git", args...)
+	cmd := exec.CommandContext(ctx, gitExecutable, args...)
 	var stdout cappedBuffer
 	stdout.limit = limit
 	cmd.Stdout = &stdout

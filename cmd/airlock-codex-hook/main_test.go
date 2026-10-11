@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"io"
@@ -9,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 )
@@ -293,5 +295,24 @@ func TestSocketPathOverridesAndHomeFallback(t *testing.T) {
 	t.Setenv("HOME", "/tmp/home")
 	if got := socketPath(); got != "/tmp/home/.airlock/codex-hook.sock" {
 		t.Fatalf("socketPath() = %q", got)
+	}
+}
+
+func TestGitOutputIgnoresPath(t *testing.T) {
+	pathDir := t.TempDir()
+	fakeGit := filepath.Join(pathDir, "git")
+	if err := os.WriteFile(fakeGit, []byte("#!/bin/sh\necho PATH-poisoned\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", pathDir)
+
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	output, err := gitOutput(ctx, 128, "--version")
+	if err != nil {
+		t.Fatalf("gitOutput() error = %v", err)
+	}
+	if !strings.Contains(string(output), "git version") {
+		t.Fatalf("gitOutput() = %q, want real Git version", output)
 	}
 }
