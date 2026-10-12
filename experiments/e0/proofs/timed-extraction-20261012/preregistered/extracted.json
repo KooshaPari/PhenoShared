@@ -1,0 +1,113 @@
+[
+  {
+    "field": "product_name",
+    "value": "UNO R4 WiFi",
+    "source_lines": [
+      46
+    ],
+    "exception": null
+  },
+  {
+    "field": "main_processor",
+    "value": "Renesas RA4M1",
+    "source_lines": [
+      73
+    ],
+    "exception": null
+  },
+  {
+    "field": "main_clock_mhz",
+    "value": 48,
+    "source_lines": [
+      73
+    ],
+    "exception": null
+  },
+  {
+    "field": "sram_kb",
+    "value": 32,
+    "source_lines": [
+      73
+    ],
+    "exception": null
+  },
+  {
+    "field": "flash_kb",
+    "value": 256,
+    "source_lines": [
+      73
+    ],
+    "exception": null
+  },
+  {
+    "field": "operating_voltage_v",
+    "value": 5,
+    "source_lines": [
+      95
+    ],
+    "exception": "Applies to RA4M1 and GPIOs, not necessarily every on-board subsystem"
+  },
+  {
+    "field": "input_voltage_range_v",
+    "value": [
+      6,
+      24
+    ],
+    "source_lines": [
+      122
+    ],
+    "exception": "Applies to VIN pin/barrel jack; source wording \"up to 6-24 V\" retained as range interpretation"
+  },
+  {
+    "field": "digital_io_count",
+    "value": null,
+    "source_lines": [],
+    "exception": "Not stated in retrieved page text"
+  },
+  {
+    "field": "analog_input_count",
+    "value": null,
+    "source_lines": [],
+    "exception": "Not stated in retrieved page text"
+  },
+  {
+    "field": "dac_resolution_bits",
+    "value": 12,
+    "source_lines": [
+      111
+    ],
+    "exception": null
+  },
+  {
+    "field": "wifi_processor",
+    "value": "ESP32-S3",
+    "source_lines": [
+      74
+    ],
+    "exception": null
+  },
+  {
+    "field": "wifi_standard",
+    "value": null,
+    "source_lines": [],
+    "exception": "Not stated in retrieved page text"
+  },
+  {
+    "field": "bluetooth_version",
+    "value": null,
+    "source_lines": [],
+    "exception": "Not stated in retrieved page text"
+  },
+  {
+    "field": "length_mm",
+    "value": null,
+    "source_lines": [],
+    "exception": "Not stated in retrieved page text"
+  },
+  {
+    "field": "width_mm",
+    "value": null,
+    "source_lines": [],
+    "exception": "Not stated in retrieved page text"
+  }
+]

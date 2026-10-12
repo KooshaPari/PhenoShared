@@ -1,0 +1,184 @@
+[
+  {
+    "field": "cpu_model",
+    "value": "BCM2712",
+    "source_lines": [
+      79
+    ],
+    "exception": null
+  },
+  {
+    "field": "cpu_frequency_ghz",
+    "value": 2.4,
+    "source_lines": [
+      79
+    ],
+    "exception": null
+  },
+  {
+    "field": "cpu_cores",
+    "value": 4,
+    "source_lines": [
+      79
+    ],
+    "exception": null
+  },
+  {
+    "field": "cpu_bits",
+    "value": 64,
+    "source_lines": [
+      79
+    ],
+    "exception": null
+  },
+  {
+    "field": "cpu_architecture",
+    "value": "Arm Cortex-A76",
+    "source_lines": [
+      79
+    ],
+    "exception": null
+  },
+  {
+    "field": "l2_kb_per_core",
+    "value": 512,
+    "source_lines": [
+      79
+    ],
+    "exception": null
+  },
+  {
+    "field": "shared_l3_mb",
+    "value": 2,
+    "source_lines": [
+      79
+    ],
+    "exception": null
+  },
+  {
+    "field": "gpu_model",
+    "value": "VideoCore VII",
+    "source_lines": [
+      81
+    ],
+    "exception": null
+  },
+  {
+    "field": "opengl_es_version",
+    "value": "3.1",
+    "source_lines": [
+      81
+    ],
+    "exception": null
+  },
+  {
+    "field": "vulkan_version",
+    "value": "1.3",
+    "source_lines": [
+      81
+    ],
+    "exception": null
+  },
+  {
+    "field": "display_count",
+    "value": 2,
+    "source_lines": [
+      83
+    ],
+    "exception": null
+  },
+  {
+    "field": "display_resolution_rate",
+    "value": "4Kp60",
+    "source_lines": [
+      83
+    ],
+    "exception": null
+  },
+  {
+    "field": "display_hdr",
+    "value": true,
+    "source_lines": [
+      83
+    ],
+    "exception": null
+  },
+  {
+    "field": "ram_capacity_options_gb",
+    "value": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "source_lines": [
+      87
+    ],
+    "exception": null
+  },
+  {
+    "field": "usb3_ports",
+    "value": 2,
+    "source_lines": [
+      94
+    ],
+    "exception": null
+  },
+  {
+    "field": "usb3_gbps_simultaneous",
+    "value": 5,
+    "source_lines": [
+      94
+    ],
+    "exception": null
+  },
+  {
+    "field": "usb2_ports",
+    "value": 2,
+    "source_lines": [
+      96
+    ],
+    "exception": null
+  },
+  {
+    "field": "ethernet",
+    "value": "Gigabit; PoE+ supported",
+    "source_lines": [
+      98
+    ],
+    "exception": "PoE+ requires separate PoE+ HAT"
+  },
+  {
+    "field": "pcie_interface",
+    "value": "PCIe 2.0 x1",
+    "source_lines": [
+      102
+    ],
+    "exception": "Requires separate M.2 HAT or other adapter"
+  },
+  {
+    "field": "power_input",
+    "value": "5V/5A DC via USB-C; Power Delivery supported",
+    "source_lines": [
+      104
+    ],
+    "exception": null
+  },
+  {
+    "field": "gpio_pin_count",
+    "value": null,
+    "source_lines": [
+      106
+    ],
+    "exception": "Source states 40 total header pins; GPIO signal-pin count is not specified."
+  },
+  {
+    "field": "rtc_power",
+    "value": "External battery",
+    "source_lines": [
+      108
+    ],
+    "exception": null
+  }
+]

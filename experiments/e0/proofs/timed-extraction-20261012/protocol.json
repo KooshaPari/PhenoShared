@@ -1,0 +1,45 @@
+{
+  "source_url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+  "source_ref": "turn18view0",
+  "source_scope": "Specification lines 79\u2013110; marketing/pricing excluded",
+  "capture_method": "Web tool text excerpt, not raw HTML. Trademark glyphs stripped; numeric and technical text retained.",
+  "snapshot_sha256": "6c26807f6050e148edcf13b89c472aadb58c39e8b7218c327f3a66a7a406a843",
+  "target_schema": {
+    "records": "one object per requested field",
+    "required": [
+      "field",
+      "value",
+      "source_lines",
+      "exception"
+    ],
+    "value_policy": "Typed scalar or array where explicit; unknown stays null; retain conditional accessory requirements."
+  },
+  "requested_fields": [
+    "cpu_model",
+    "cpu_frequency_ghz",
+    "cpu_cores",
+    "cpu_bits",
+    "cpu_architecture",
+    "l2_kb_per_core",
+    "shared_l3_mb",
+    "gpu_model",
+    "opengl_es_version",
+    "vulkan_version",
+    "display_count",
+    "display_resolution_rate",
+    "display_hdr",
+    "ram_capacity_options_gb",
+    "usb3_ports",
+    "usb3_gbps_simultaneous",
+    "usb2_ports",
+    "ethernet",
+    "pcie_interface",
+    "power_input",
+    "gpio_pin_count",
+    "rtc_power"
+  ],
+  "frozen_utc": "2026-10-12T04:31:06.224839+00:00",
+  "start_epoch": 1791779466.224862,
+  "blindness": "NOT a blinded benchmark: source specification was inspected before field selection, then source excerpt and 22-field schema were frozen before extraction. No authored answer key consulted. Verification requires separate reviewer.",
+  "inspection_before_freeze": true
+}

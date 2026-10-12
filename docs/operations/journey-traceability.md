@@ -26,30 +26,32 @@ Every user-facing or operator-facing flow should be traceable across:
 | API and event surface match OpenAPI/events specs | API_EVENTS_SPEC, TECHNICAL_SPEC | control-plane API, event bus, schema validation | schema diff tests, event roundtrip tests, journey manifest | Stubbed |
 | Infrastructure and test specs gate deployment and CI | INFRASTRUCTURE_AND_TEST_SPECS, INFRASTRUCTURE_SPEC | infra-as-code, CI workflow, test orchestration | deploy smoke, security gates, journey eval | Stubbed |
 
-## Rich Media Stubs
+## Planned Rich Media
+
+These captures have not been recorded. The expected paths below are planning metadata, not evidence assets.
 
 <!-- RICH-MEDIA-STUB type="animated-gif" subject="Portfolio review and DAG status" journey="portfolio-review-dag-status" status="TODO" -->
-![Parpoura portfolio review — workstream list, DAG status, budget, and traceability IDs](../assets/rich-media/parpoura/portfolio-review-dag-status.gif)
+**Pending capture:** Parpoura portfolio review — workstream list, DAG status, budget, and traceability IDs. Expected asset: `../assets/rich-media/parpoura/portfolio-review-dag-status.gif`.
 
 *Expected capture: open the portfolio/workstream surface, show workstreams with budget, status, and DAG state, and trace selected items back to FR-VNT-ORCH-001.*
 
 <!-- RICH-MEDIA-STUB type="annotated-screenshot" subject="Workstream DAG execution order" journey="workstream-dag-execution" status="TODO" -->
-![Parpoura DAG execution — task order, dispatch events, failure-to-blocked transitions](../assets/rich-media/parpoura/workstream-dag-execution.png)
+**Pending capture:** Parpoura DAG execution — task order, dispatch events, failure-to-blocked transitions. Expected asset: `../assets/rich-media/parpoura/workstream-dag-execution.png`.
 
 *Expected capture: replay a deterministic DAG fixture, show task ordering, dispatch events, and the blocked state for dependents of a failed task.*
 
 <!-- RICH-MEDIA-STUB type="journey-eval" subject="Artifact determinism verdict" journey="artifact-determinism" status="TODO" -->
-![Parpoura artifact determinism — input spec, compiled artifact, replay diff, and eval verdict](../assets/rich-media/parpoura/artifact-determinism.png)
+**Pending capture:** Parpoura artifact determinism — input spec, compiled artifact, replay diff, and eval verdict. Expected asset: `../assets/rich-media/parpoura/artifact-determinism.png`.
 
 *Expected capture: run the artifact compiler against a fixture spec, replay the compile, compare outputs, and attach a pass/fail determinism verdict.*
 
 <!-- RICH-MEDIA-STUB type="annotated-screenshot" subject="Compliance audit trail" journey="compliance-audit-trail" status="TODO" -->
-![Parpoura compliance audit — evidence, log entries, traceability IDs, and review action](../assets/rich-media/parpoura/compliance-audit-trail.png)
+**Pending capture:** Parpoura compliance audit — evidence, log entries, traceability IDs, and review action. Expected asset: `../assets/rich-media/parpoura/compliance-audit-trail.png`.
 
 *Expected capture: generate a compliance evidence report from fixture activity, show audit log entries, and link back to the originating FR and SPEC.*
 
 <!-- RICH-MEDIA-STUB type="journey-eval" subject="API and event contract verdict" journey="api-event-contract" status="TODO" -->
-![Parpoura API/event contract verdict — request, response, event payload, and eval result](../assets/rich-media/parpoura/api-event-contract.png)
+**Pending capture:** Parpoura API/event contract verdict — request, response, event payload, and eval result. Expected asset: `../assets/rich-media/parpoura/api-event-contract.png`.
 
 *Expected capture: send a deterministic API request, verify the response and emitted event against the spec, and attach a pass/fail verdict for the API/event contract.*
 
@@ -81,7 +83,7 @@ Minimum gates before marking a journey complete:
 ## Status
 
 - [x] Identify initial spec-backed flows
-- [x] Stub rich media embeds for expected screenshots/GIFs/evals
+- [x] Describe planned screenshots/GIFs/evals and their expected paths
 - [ ] Author manifests in `docs/journeys/manifests/`
 - [ ] Record journey captures for each flow
 - [ ] Run `phenotype-journey verify` in CI

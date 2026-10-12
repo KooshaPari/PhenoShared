@@ -1,0 +1,18 @@
+{
+  "completed_utc": "2026-10-12T04:32:59.261694+00:00",
+  "elapsed_seconds": 56.998,
+  "elapsed_scope": "Wall clock including source retrieval, extraction, and intervening work/wait; not pure extraction speed.",
+  "requested_fields": 15,
+  "non_null_fields": 9,
+  "unknown_fields": 6,
+  "status": "Independent blind review completed",
+  "end_to_end_business_effort_seconds": null,
+  "limitations": [
+    "Source page lacks six requested values; no datasheet follow-through included.",
+    "No authored answer key consulted; potential product familiarity remains.",
+    "Schema preregistered before this source was opened; not a randomized benchmark.",
+    "Do not use this case to forecast earnings or general document accuracy."
+  ],
+  "material_discrepancies": 0,
+  "case_agreement": "15/15 fields agreed semantically:9 populated6 correctly unknown; not a general accuracy estimate"
+}

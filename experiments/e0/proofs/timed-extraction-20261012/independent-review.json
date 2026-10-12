@@ -1,0 +1,36 @@
+{
+  "reviewed_utc": "2026-10-12T04:32:21.557968+00:00",
+  "blind_protocol": "Reviewed only protocol.json and source-snapshot.txt before authoring gold.json; read extracted.json only after gold was written.",
+  "coverage": {
+    "requested": 22,
+    "extracted": 22,
+    "unique": 22,
+    "source_references_match": 22
+  },
+  "initial_result": {
+    "source_grounded_without_material_ambiguity": 21,
+    "ambiguity_handling_defects": 1
+  },
+  "discrepancies": [
+    {
+      "field": "gpio_pin_count",
+      "severity": "semantic ambiguity",
+      "actual_value": 40,
+      "actual_exception": null,
+      "source_text": "Raspberry Pi standard 40-pin header",
+      "finding": "40 is total header-pin count; the snapshot does not establish GPIO signal-pin count.",
+      "recommended_correction": "Keep frozen field but set value null and exception: Source states 40 total header pins; GPIO signal-pin count is not specified. Alternatively revise schema to header_pin_count in a future protocol."
+    }
+  ],
+  "accepted_normalizations": [
+    "BCM2712 omits Broadcom vendor but preserves model.",
+    "Ethernet and PCIe conditional accessory requirements retained in exception rather than value.",
+    "Power Delivery supported vs with Power Delivery support is equivalent.",
+    "USB simultaneous speed value 5 is source-grounded; no aggregate throughput inferred."
+  ],
+  "limitations": [
+    "Single source excerpt, not unseen corpus accuracy.",
+    "No raw HTML or live source fidelity check; audit is against frozen text snapshot.",
+    "Semantic equivalence reviewed manually; no literal-string pass-rate claim."
+  ]
+}

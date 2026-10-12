@@ -47,7 +47,7 @@ All contracted identifiers must appear in the coverage table. Every proposed fac
 
 Use [existing synthetic catalog audit](https://github.com/KooshaPari/zz-pause-inc-Parpoura/blob/research/e0-buyer-led-validation-20261008/docs/research/e0/catalog-audit-demonstration-20261009.md). It shows eight source rows, a duplicate masking a missing SKU, wrong units, conflicting water-resistance claims and currency uncertainty. It is smaller than the offered 20-record scope.
 
-Cover brief: original screenshot or typeset crop showing CAT-002's 750 L / 750 mL comparison and the duplicate/missing identifier finding; heading “Product facts checked against supplied sources”; visible label “Synthetic demonstration”. No client logos, testimonials or percent-accuracy claim. Original cover source now prepared at docs/assets/e0/catalog-audit-cover.svg; render a platform-supported raster and inspect it before upload. On-platform project must be labeled as a demonstration when linked in Contra's example-project field.
+Owned cover created: `catalog-audit-listing-cover.png` (1280 × 769). It shows CAT-002's 750 L / 750 mL comparison and the duplicate/missing identifier finding, with a visible synthetic-demonstration label. No client logos, testimonials or percent-accuracy claim. Visually checked. On-platform project must be labeled as a demonstration when linked in Contra's example-project field.
 
 ### Remaining actions
 
@@ -92,7 +92,7 @@ Every in-scope record occurrence has a page/row locator; extracted raw values pr
 
 Internal evidence: [10-page synthetic extraction review](https://github.com/KooshaPari/zz-pause-inc-Parpoura/blob/research/e0-buyer-led-validation-20261008/experiments/e0/proofs/non-swe-document-extraction-20261009/batch-calibration/review.md), with 40 records, six fields and 13 planted exceptions. Its separately parsed comparison checked 240 raw fields, but sources and outputs were authored together. This is internal consistency, not independent extraction accuracy or throughput.
 
-Upload a distinct owned image showing one fictional source row, its structured row and matching exception. Heading: “Document records with source references”; visible label: “Synthetic demonstration”. No external URL belongs in the Offer copy and no buyer must leave PPH to discover its full scope. A compact on-platform sample should show the provenance and exception shape; do not publish the GitHub link as an external-detail redirect. Extraction gallery remains pending; do not reuse catalog cover as extraction evidence.
+Owned image created: `document-extraction-listing-cover.png` (1280 × 769), showing a fictional source locator, raw date and matching ambiguity exception. It is visibly labeled synthetic. No external URL belongs in the Offer copy and no buyer must leave PPH to discover its full scope. A compact on-platform sample should show the provenance and exception shape; do not publish the GitHub link as an external-detail redirect. The cover was visually checked and text fitted to the two columns.
 
 ### Remaining actions
 

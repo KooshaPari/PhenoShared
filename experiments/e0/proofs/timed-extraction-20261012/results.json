@@ -1,0 +1,36 @@
+{
+  "extraction_completed_utc": "2026-10-12T04:31:31.604687+00:00",
+  "extraction_elapsed_seconds": 25.38,
+  "fields_extracted": 22,
+  "elapsed_scope": "Wall clock from schema/source freeze to writing extracted.json; includes model/tool overhead. Source selection and earlier repository inspection excluded.",
+  "extracted_sha256": "f71fe8573296ef7885ec8243632415804e9786a6a3418ce2ef757ff95fd2d3c0",
+  "status": "Independent blind verification found and corrected one ambiguity defect",
+  "limitations": [
+    "Field schema was selected after inspecting the source. This violates strict preregistration and must not be called a blinded benchmark.",
+    "Born-digital clean manufacturer text, not OCR, tables, handwriting, multilingual content or invoices.",
+    "Source selection and seller-spec knowledge are possible bias; no preauthored answer key was consulted.",
+    "Single 22-field case cannot establish production accuracy, throughput, earnings or customer acceptance.",
+    "Currency-independent typed numeric interpretation used for KB/MB/GB; source spells units without base definition.",
+    "Timing excludes buyer acquisition, scoping, source selection, revisions and total workflow overhead."
+  ],
+  "benchmark_class": "Timed real-source extraction rehearsal, NOT blinded calibration",
+  "source_selection_elapsed_seconds": null,
+  "independent_qa_elapsed_seconds": null,
+  "end_to_end_elapsed_seconds": null,
+  "full_workflow_timing_status": "Not measured. No claim of overall throughput or dollars/hour.",
+  "steps": [
+    "Fetched PR287 extraction review and manufacturer specification page.",
+    "Inspected source before selecting 22 fields; retained as a disclosed design limitation.",
+    "Froze source excerpt and schema at 04:31:06.224839 UTC.",
+    "Extracted 22 requested fields into typed JSON; recorded two separate accessory requirements.",
+    "Wrote output at04:31:31.604687UTC, 25.380 seconds after freeze.",
+    "Await separate reviewer expectations and disagreement log."
+  ],
+  "initial_correct_fields": 21,
+  "initial_requested_fields": 22,
+  "initial_case_agreement_fraction": "21/22; single-case reviewer agreement, not population accuracy",
+  "defect": "GPIO signal count incorrectly inferred from total header-pin count",
+  "resolved_sha256": "ad2db227e8272e0e9fd32dfb7b228836c1382f1ed9e88cc3067ef941191921e0",
+  "corrected_artifact": "corrected.json",
+  "original_artifact": "extracted.json"
+}
