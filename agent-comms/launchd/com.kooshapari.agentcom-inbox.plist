@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.kooshapari.agentcom-inbox</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-lc</string>
+        <string>cd /Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/agent-comms/bin && exec ./start-agentcom-inbox.sh start</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/agent-comms/bin</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <!--
+      KeepAlive: SuccessfulExit=false means a clean exit code 0 = park (do not
+      respawn). Any non-zero exit (crash, signal) is treated as failure and
+      respawned. ThrottleInterval prevents respawn storms (launchd default 10s).
+      Same pattern as ai.hermes.gateway.plist (token-collision history #89477).
+    -->
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <key>StandardOutPath</key>
+    <string>/Users/kooshapari/.config/agent-comms/launchd-stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/kooshapari/.config/agent-comms/launchd-stderr.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>/Users/kooshapari</string>
+        <key>USER</key>
+        <string>kooshapari</string>
+        <key>LOGNAME</key>
+        <string>kooshapari</string>
+    </dict>
+</dict>
+</plist>
