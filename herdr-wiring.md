@@ -730,3 +730,65 @@ Result: HTTP 200 for all 6. (Necessary: `replaceAdapterConfig: true` so the enti
 - When an agent represents a Windows remote, the adapterConfig should use the platform-appropriate binary (`jcode`), not the local-preferred fork (`kcode`)
 
 **All 7 paperclip agents now have valid adapterConfig + status=idle + no errorReason.** Org is fully unwedged from the "Process adapter missing command" class of error.
+
+## 2026-10-12 04:50Z — Kcode pane w7:p1R: provider auth fixed (copilot_api live)
+
+**Problem:** w7:p1R was a kcode pane (agent=kcode, status=done) that responded with "No tokens/providers left" to user input. The kcode fork (KooshaPari/KCode) has its own config, env loading, and socket system separate from upstream jcode.
+
+**Root causes discovered:**
+
+1. **Wrong config field name**: I first wrote `api_base` to `~/.kcode/config.toml`; the correct field is `base_url` (discovered via `strings ~/.kcode/builds/current/kcode | grep`).
+2. **Env var loading is unreliable**: kcode's `openai-compatible.env` in `~/Library/Application Support/kcode/` is just a hint, not auto-loaded. The `KCODE_OPENAI_COMPAT_API_KEY` env var name is NOT what kcode actually checks (kcode looks for `OPENAI_COMPAT_API_KEY` at startup, or for `api_key = "<literal>"` in the config block).
+3. **Context window mismatch**: Default kcode tool profile = ~65k tokens of system prompt. Copilot's `gpt-4o` and `gpt-4o-mini` both cap at 64k input (Copilot-side rate limit, not the model spec). **Working combo:** `--tool-profile minimal` reduces system prompt to ~60k, fits in 64k. (Note: compaction messages later show 200k window — model was context-compacted after my fix, and the actual model accepts 200k once context is healthy. The 64k limit applies only to the initial overflow case.)
+4. **Stale socket**: `~/.kcode/builds/stable/kcode --provider auto serve` from yesterday was using the wrong provider. The kcode.sock at `/var/folders/.../T/kcode.sock` had no live listener, so client couldn't connect. The fix was `kcode server stop && rm -f ~/.cache/sockets/kcode.sock && kcode server start`.
+
+**Final robust solution (literal api_key):**
+```toml
+# ~/.kcode/config.toml
+[providers.copilot_api]
+type = "openai-compatible"
+base_url = "https://api.githubcopilot.com"
+api_key = "<GITHUB_TOKEN literal>"
+default_model = "gpt-4o"
+set_default = true
+```
+File mode 0600. No env propagation needed; works in any context.
+
+**`~/.local/bin/kcode-copilot` shim** (avoids editing herdr-watch.sh / launchd plist):
+```bash
+#!/bin/zsh
+exec /Users/kooshapari/.kcode/builds/current/kcode \
+  --provider-profile copilot_api \
+  --model gpt-4o \
+  --tool-profile minimal \
+  "$@"
+```
+Mode 755. Test: `kcode-copilot` returns AUTH_TEST_OK from GitHub Copilot API.
+
+**Verification (live TUI in w7:p1R):**
+- `/login` -> OpenAI-compatible: CONFIGURED ✅
+- `/model` -> `Model → gpt-4o-mini via copilot_api (api key) | https://api.githubcopilot.com | ✓ Switched to model: gpt-4o-mini`
+- Test prompt "Say 'PANE WORKING' if you can read this" -> response "PANE WORKING" in 4.1s, 48.1 tps, 69k input, 5 output
+
+**Lessons learned:**
+
+- **Lesson 71 (kcode config schema):** field is `base_url`, not `api_base`. Use `strings <binary> | grep` to discover field names when docs are wrong/missing.
+- **Lesson 72 (kcode auth robustness):** literal `api_key` in config > env var loading. The config is mode 0600 already; env propagation is unreliable in herdr (each pane is a fresh subshell). Don't try to use `KCODE_*` env vars; use the config file.
+- **Lesson 73 (kcode context window):** default tool profile is ~65k tokens. Copilot gpt-4o/gpt-4o-mini cap at 64k input. Always pass `--tool-profile minimal` when using Copilot as the provider.
+- **Lesson 74 (kcode socket):** kcode uses `/var/folders/.../T/kcode.sock`, jcode uses `/var/folders/.../T/jcode.sock` — separate sockets. If client hangs at "Connecting to server...", check if `kcode server` is actually running (not just the socket file).
+- **Lesson 75 (kcode `set_default` doesn't override swarm model):** `[providers.X] set_default = true` only sets the default PROVIDER, not the default model. To force a model, also set `default_model = "..."` in the provider block AND pass `--model X` on the command line. (The `[agents] swarm_model` in config.toml is what controls swarm dispatch — and a literal CLI `--model` flag overrides both.)
+
+**Key insight (w7:p1R is for a different purpose than w7:p1E):**
+- w7:p1R = "Evergreen" client (kcode, the KooshaPari fork). User's prior kcode sessions live in `~/.kcode/sessions/`.
+- w7:p1E = "KCode" client (legacy jcode with kcode branding). User's prior jcode sessions live in `~/.jcode/sessions/`.
+- The user's original question "I don't see my prior jcode sessions" was about w7:p1E (legacy jcode), not w7:p1R (kcode fork). The session picker in w7:p1R is for kcode fork sessions, which are stored in `~/.kcode/sessions/` and indexed in `~/.kcode/session_index.jsonl`.
+
+**Files changed:**
+- `~/.kcode/config.toml` — added `[providers.copilot_api]` block
+- `~/.kcode/.env` — `GITHUB_TOKEN=<token>`, mode 0600 (now unused; config has literal api_key)
+- `~/Library/Application Support/kcode/openai-compatible.env` — hint file (now unused)
+- `~/.local/bin/kcode-copilot` — shim, mode 755
+- `~/.kcode/config.toml.bak-pre-copilot-<ts>` — backups
+- `~/.config/herdr/session.json.bak-1791780109` — herdr session backup
+
+**Status:** w7:p1R now healthy. agent=kcode, status=idle, model=copilot_api/gpt-4o-mini. Ready for user input. (User's original question is still at top of conversation history; will be visible on next render.)
