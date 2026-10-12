@@ -34,22 +34,22 @@ Every user-facing or operator-facing flow should be traceable across:
 *Expected capture: open the portfolio/workstream surface, show workstreams with budget, status, and DAG state, and trace selected items back to FR-VNT-ORCH-001.*
 
 <!-- RICH-MEDIA-STUB type="annotated-screenshot" subject="Workstream DAG execution order" journey="workstream-dag-execution" status="TODO" -->
-![Parpoura DAG execution — task order, dispatch events, failure-to-blocked transitions](../assets/rich-media/parpoura/workstream-dag-execution.png)
+<!-- The described evidence remains a stub; no image asset is tracked in this repository. -->
 
 *Expected capture: replay a deterministic DAG fixture, show task ordering, dispatch events, and the blocked state for dependents of a failed task.*
 
 <!-- RICH-MEDIA-STUB type="journey-eval" subject="Artifact determinism verdict" journey="artifact-determinism" status="TODO" -->
-![Parpoura artifact determinism — input spec, compiled artifact, replay diff, and eval verdict](../assets/rich-media/parpoura/artifact-determinism.png)
+<!-- The described evidence remains a stub; no image asset is tracked in this repository. -->
 
 *Expected capture: run the artifact compiler against a fixture spec, replay the compile, compare outputs, and attach a pass/fail determinism verdict.*
 
 <!-- RICH-MEDIA-STUB type="annotated-screenshot" subject="Compliance audit trail" journey="compliance-audit-trail" status="TODO" -->
-![Parpoura compliance audit — evidence, log entries, traceability IDs, and review action](../assets/rich-media/parpoura/compliance-audit-trail.png)
+<!-- The described evidence remains a stub; no image asset is tracked in this repository. -->
 
 *Expected capture: generate a compliance evidence report from fixture activity, show audit log entries, and link back to the originating FR and SPEC.*
 
 <!-- RICH-MEDIA-STUB type="journey-eval" subject="API and event contract verdict" journey="api-event-contract" status="TODO" -->
-![Parpoura API/event contract verdict — request, response, event payload, and eval result](../assets/rich-media/parpoura/api-event-contract.png)
+<!-- The described evidence remains a stub; no image asset is tracked in this repository. -->
 
 *Expected capture: send a deterministic API request, verify the response and emitted event against the spec, and attach a pass/fail verdict for the API/event contract.*
 

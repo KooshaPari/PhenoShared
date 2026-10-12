@@ -25,8 +25,8 @@ pull_request_rules:
   - name: Auto-merge dependency updates
     conditions:
       - or:
-          - "author = dependabot[bot]"
-          - "author = renovate[bot]"
+          - author = dependabot[bot]
+          - author = renovate[bot]
       - check-success=ci
       - -conflict
       - -closed
@@ -42,9 +42,9 @@ pull_request_rules:
   - name: Auto-merge bot housekeeping PRs
     conditions:
       - or:
-          - "author = trunk-io[bot]"
-          - "author = mergify[bot]"
-          - "author = github-actions[bot]"
+          - author = trunk-io[bot]
+          - author = mergify[bot]
+          - author = github-actions[bot]
       - check-success=ci
       - check-success=lint
       - -conflict
@@ -60,8 +60,6 @@ pull_request_rules:
       - -draft
     actions:
       request_reviews:
-        teams:
-          - phenotype/core
         users:
           - KooshaPari
 
@@ -103,7 +101,7 @@ pull_request_rules:
     conditions:
       - -closed
       - -draft
-      - "updated-at < 30 days ago"
+      - updated-at < 30 days ago
       - "#review-requested=0"
     actions:
       comment:
