@@ -28,3 +28,15 @@ Anker332 meets the specified port categories at lowest observed item price. Manu
 - Price/stock:retrieval date differs from underlying snapshot freshness;some retailer captures carry expired delivery dates.Final shipping,tax,destination and stock unknown.
 - Parent review caught locale risk in K120 and removed the agent's proposed$1premium comparison.
 This proof demonstrates source-checking and exception handling,not guaranteed turnaround,consumer product quality,accepted customer delivery or net earnings.
+
+## October 12 instrumented refresh
+Two existing search briefs were frozen before opening six primary URLs: keyboards under $20 item price and USB-C hubs under $40. Start 2026-10-12T21:07:10.654Z; source review end 2026-10-12T21:07:48.329Z; combined wall-clock 37.675 seconds. This measures a combined refresh of an existing shortlist, not two new searches, active human hours, billable time or end-to-end fulfillment. Earlier initial search durations remain unmeasured. Time includes model/tool latency and excludes this writeback and later buyer review.
+
+- Essentials keyboard: reopened exact model BE-WKBF2B/SKU6601483 page shows $11.99, Windows10/11 compatibility,full-size numeric keypad. Destination preset is Roseville Minnesota,not an agreed buyer destination; no local stock/shipping claim.
+- K120: $12.99 still observed,but Canadian title versus US URL/footer persists. Currency/locale remains unresolved;not a verified USD offer.
+- MK120: initial opened response had a seven-month crawl;subsequent primary re-open showed $17.99 and $19.99 comparable value. New observation supersedes neither the historical capture nor checkout. Exact retailer page supports full-size wired USB,number pad and Windows7/8/10or later. Preset Roseville availability cannot establish buyer-local stock.
+- Anker332: primary page shows $24.99,two5GbpsUSB-A,USB-Cdata,4K/30HDMI and85Woutput from100WPDinput. Strongest provisional hub candidate;host video support,charger and delivered cost remain unknown.
+- Anker341: exact variant URL failed this refresh. Earlier $39.99 is historical,not a current quote. Exclude from current purchasable comparison until resolved.
+- BelkinAVC006btSGY: primary page shows $34.99;detailed portsHDMI,twoUSB-A,USB-CPD. Intro still mentionsEthernet inconsistently. Stock subscription appears alongside purchase controls;availabilityunknown. Free-shipping text conflicts with explicit$75threshold;do not assume delivered price equals item price.
+
+Screening timing answer: I refreshed two existing labeled demonstration shortlists in this measured combined batch. I cannot honestly supply separate initial-search durations or general throughput. Demonstrations are not prior client engagements. No purchases,accountsign-in,seller contact or buyer outreach.
