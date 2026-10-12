@@ -53,3 +53,7 @@ Publication packet for catalog audit:20 supplied listings,8 fields,authoritative
 | Own offers | F | Two platform-specific listing previews from existing bounded copy | Verified target-account access and timed proof |
 
 Previously rejected jewelry-preview action is not retried. Current jewelry sample still lacks selected-variant prices. No applications,outreach,newaccounts,spending,commercial obligations or trades in this pass. PR287 remains draft;no current-head CI certification claimed.
+
+## End-of-batch reconciliation
+Fresh metadata shows PR285 merged October9at07:06:30Z. Earlier checkpoint's open/unmerged assertion is obsolete. PR286 remains open/draft and reports mergeable=false. PR287 remains open/draft; no merge in this pass.
+Two demonstrations saved in shopping-demonstration-20261012.md. Parent reopened three primary sources and caught a locale ambiguity in Logitech K120; removed the proposed USD price comparison. Remaining observed prices are explicitly non-checkout evidence. Timing remains unmeasured, so buyer screening cannot yet claim established delivery speed. Proposal attachment reference is this demonstration, not prior-client work.
