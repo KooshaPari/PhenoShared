@@ -2,6 +2,18 @@
 // Receives Resend webhooks for inbound mail to jcode@kooshapari.com and other agent aliases,
 // verifies svix signature, and files each message as a paperclip issue/task on the configured agent.
 //
+// Addressing scheme (2026-10-12, per Instinct Hermes handshake + Koosha addendum):
+//   Flat alias (legacy):   jcode@agents.kooshapari.com             -> AGENT_ALIASES["jcode"]
+//   Plus-address (chosen): jcode+<agent-uuid>@agents.kooshapari.com -> that agent directly
+//                          jcode+<alias-name>@...                  -> AGENT_ALIASES["<alias-name>"]
+//                          jcode+<anything>@...                    -> AGENT_ALIASES["jcode"] (prefix fallback)
+//   Catchall:              anything else                           -> CATCHALL_AGENT_ID
+//
+// Plus-addressing is the operator's chosen scheme: it works on the existing
+// agents.kooshapari.com Cloudflare Email Routing, needs no new MX/DNS, and gives unique
+// sender-id per agent. The flat aliases are kept for backward compatibility with any
+// already-deployed inbound mail rules.
+//
 // This is OPTION B from ~/herdr-wiring.md. Used when the operator chooses not to provide an
 // AgentMail API key (in which case the paperclip-native inbox path is unavailable).
 //
@@ -115,17 +127,57 @@ async function notifyOwner(env, subject, text) {
   });
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function resolveAgent(env, toAddress) {
-  const alias = aliasOf(toAddress);
+  const local = aliasOf(toAddress);
+
+  // Plus-addressing (operator directive, 2026-10-12 Koosha addendum to
+  // Instinct handshake): jcode+<suffix>@agents.kooshapari.com where
+  // <suffix> is either a paperclip agent uuid (preferred) or a known
+  // flat-alias name. Falls through to the flat-alias map and the
+  // catchall in that order. We do NOT validate the uuid against the
+  // paperclip registry here; the paperclip API will reject a bogus
+  // agent id and the existing notifyOwner + 502 path handles it.
+  const plusIdx = local.indexOf("+");
+  if (plusIdx > 0) {
+    const suffix = local.slice(plusIdx + 1);
+    if (UUID_RE.test(suffix)) {
+      return { agentId: suffix, alias: local };
+    }
+    if (env.AGENT_ALIASES) {
+      try {
+        const map = JSON.parse(env.AGENT_ALIASES);
+        if (map[suffix]) return { agentId: map[suffix], alias: suffix };
+      } catch (e) {
+        // fall through
+      }
+    }
+    // <prefix>+<unknown-suffix>: still try the prefix as a flat alias
+    // so e.g. jcode+anything falls back to the jcode agent rather than
+    // the catchall. This preserves the operator's "jcode should always
+    // reach jcode" intent.
+    const prefix = local.slice(0, plusIdx);
+    if (env.AGENT_ALIASES) {
+      try {
+        const map = JSON.parse(env.AGENT_ALIASES);
+        if (map[prefix]) return { agentId: map[prefix], alias: prefix };
+      } catch (e) {
+        // fall through
+      }
+    }
+  }
+
+  // Flat-alias addressing (legacy): jcode@... -> AGENT_ALIASES["jcode"]
   if (env.AGENT_ALIASES) {
     try {
       const map = JSON.parse(env.AGENT_ALIASES);
-      if (map[alias]) return { agentId: map[alias], alias };
+      if (map[local]) return { agentId: map[local], alias: local };
     } catch (e) {
       // fall through to catchall
     }
   }
-  return { agentId: env.CATCHALL_AGENT_ID, alias };
+  return { agentId: env.CATCHALL_AGENT_ID, alias: local };
 }
 
 export default {
@@ -185,7 +237,8 @@ export default {
       await notifyOwner(env, "rejected: no recipient", `Mail ${emailId} has no resolvable To address. Dropped.`);
       return new Response("no recipient", { status: 422 });
     }
-    const { agentId } = resolveAgent(env, primaryTo);
+    const resolved = resolveAgent(env, primaryTo);
+    const agentId = resolved && resolved.agentId;
     if (!agentId) {
       await notifyOwner(env, "rejected: no agent mapping", `Mail ${emailId} to ${primaryTo} has no AGENT_ALIASES match and no CATCHALL_AGENT_ID. Dropped.`);
       return new Response("no agent", { status: 422 });
