@@ -1,3 +1,4 @@
+---
 # =============================================================================
 # Trunk Check — Unified linting/formatting in GitHub Actions
 # =============================================================================
@@ -7,7 +8,7 @@
 
 name: Trunk Check
 
-on:
+"on":
   pull_request:
   push:
     branches: [main, develop]
@@ -19,10 +20,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  trunk-cache:
+    name: Populate Trunk Cache
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Checkout
+        # actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Populate Trunk cache
+        # trunk-io/trunk-action v2.0.0
+        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa # yamllint disable-line rule:line-length
+        with:
+          check-mode: populate_cache_only
+
   trunk-check:
     name: Lint & Format
+    needs: trunk-cache
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      checks: write
+      contents: read
 
     steps:
       - name: Checkout
@@ -31,11 +53,11 @@ jobs:
 
       - name: Trunk Check
         # trunk-io/trunk-action v2.0.0
-        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa
+        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa # yamllint disable-line rule:line-length
 
       - name: Trunk Upgrade (on schedule only)
         if: github.event_name == 'schedule'
         # trunk-io/trunk-action v2.0.0
-        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa
+        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa # yamllint disable-line rule:line-length
         with:
           arguments: --upgrade
