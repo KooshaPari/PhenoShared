@@ -1,0 +1,22 @@
+# Secrets (never commit)
+*.env
+resend.env
+*.key
+*.pem
+
+# Runtime scratch inside agent-comms
+agent-comms/logs/*
+agent-comms/state/*
+!agent-comms/logs/.gitkeep
+!agent-comms/state/.gitkeep
+
+# Logs, pids, temps
+*.log
+*.pid
+*.tmp
+
+# Wrangler local build cache
+**/.wrangler/
+
+# macOS
+.DS_Store

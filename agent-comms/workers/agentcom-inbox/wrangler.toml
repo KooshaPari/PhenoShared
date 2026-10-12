@@ -1,0 +1,28 @@
+name = "agentcom-inbox"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Routes are added by the deploy script: inbox.kooshapari.com/*
+# (The kooshapari.com zone id is 6c9edab581e9c7b8fdb6a83adc6878ea.)
+
+# Non-secret runtime vars. These MUST live here (wrangler 4.x has no `wrangler vars set`
+# command — vars are only declared in this file, then deployed with `wrangler deploy`).
+[vars]
+PAPERCLIP_BASE_URL = "http://127.0.0.1:3180"
+PAPERCLIP_COMPANY_ID = "80f9a008-58f8-46e1-ae2e-c06c3cd06c9b"
+# StaffSWE-Jcode — the canonical agent id (verified live; see ~/herdr-wiring.md).
+# NOTE: 127.0.0.1 is only reachable when the worker runs via `wrangler dev` on this host.
+# A public `wrangler deploy` runs on Cloudflare's edge and CANNOT reach a local paperclip;
+# in that case point PAPERCLIP_BASE_URL at a cloudflared/tunnel hostname instead.
+CATCHALL_AGENT_ID = "e3f72882-a333-4e89-acab-0220ef6f37bd"
+AGENT_ALIASES = "{\"jcode\":\"e3f72882-a333-4e89-acab-0220ef6f37bd\",\"hermes\":\"1c25d0df-b74e-484f-b506-a2d1bc0703de\",\"vp\":\"3fcfc012-6f39-4907-bc0e-516ba6bd3779\",\"vp-engineering\":\"3fcfc012-6f39-4907-bc0e-516ba6bd3779\",\"instinct\":\"02cb2f92-98de-42e3-a0fe-fceca155a42a\",\"codex\":\"225cc631-cc50-4c36-b9dc-7d17982dfebe\",\"kcode\":\"9767adde-27c5-410b-9c4c-d14860f105c0\",\"winremote\":\"dd70da9c-3b19-4b32-b2ac-4e2b2286401f\",\"engineer-general\":\"83e1628c-5b94-4c45-bc42-a9ea99ebd41c\",\"engineer-specialist\":\"0788488c-2c8c-45b7-8a3d-58bce98116fa\"}"
+OWNER_NOTIFY_ENABLED = "1"
+
+# Bindings set via `wrangler secret put` (NOT in this file):
+#   RESEND_API_KEY         -- same key from ~/.config/agent-comms/resend.env
+#   RESEND_WEBHOOK_SECRET  -- from `curl -X POST https://api.resend.com/webhooks -H "Authorization: Bearer $RESEND_API_KEY" -H "Content-Type: application/json" -d '{"url":"https://inbox.kooshapari.com/webhook","events":["email.received"]}'`
+#                          -- the response includes a secret; the webhook ID is what Resend expects when you DELETE later
+#   PAPERCLIP_API_KEY      -- (only if non-local_trusted mode; left unset for now)
+
+[observability]
+enabled = true
