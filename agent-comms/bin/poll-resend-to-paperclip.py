@@ -128,14 +128,47 @@ def fetch_received(api_key, email_id):
 
 # --- Agent resolution -------------------------------------------------------
 
+import re as _re_plus
+
+_PLUS_UUID_RE = _re_plus.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", _re_plus.I)
+
+
 def resolve_agent(local_part, aliases_json, catchall_id):
+    """Resolve a recipient local-part to a paperclip agent id.
+
+    Resolution order (preferred to fallback; mirrors the agentcom-inbox
+    Worker resolveAgent in workers/agentcom-inbox/worker.js, which is
+    the canonical source of truth — keep the two in sync):
+
+      1. jcode+<uuid>     -> that uuid (no alias-map lookup; paperclip
+                              API is the source of truth and will reject
+                              bogus uuids)
+      2. jcode+<alias>    -> aliases[<alias>]
+      3. jcode+<anything> -> aliases["jcode"]   (prefix fallback)
+      4. <flat-alias>     -> aliases[local_part] (legacy)
+      5. anything else    -> catchall_id
+    """
+    aliases = None
     if aliases_json:
         try:
             aliases = json.loads(aliases_json) if isinstance(aliases_json, str) else aliases_json
-            if local_part in aliases:
-                return aliases[local_part]
         except (json.JSONDecodeError, TypeError):
-            pass
+            aliases = None
+
+    plus_idx = local_part.find("+")
+    if plus_idx > 0:
+        suffix = local_part[plus_idx + 1:]
+        if _PLUS_UUID_RE.match(suffix):
+            return suffix
+        if aliases and suffix in aliases:
+            return aliases[suffix]
+        if aliases:
+            prefix = local_part[:plus_idx]
+            if prefix in aliases:
+                return aliases[prefix]
+
+    if aliases and local_part in aliases:
+        return aliases[local_part]
     return catchall_id
 
 # --- Paperclip API ----------------------------------------------------------
