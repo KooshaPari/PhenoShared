@@ -179,7 +179,7 @@ public final class SessionBrowserModel {
               let channel = agentChannels[session.harnessId] else { return nil }
         let metadata = agentCapabilities[session.harnessId]?["_meta"]
         let key = ["jcode.interactionController", "io.phenotype/interactionController"].first { metadata?[$0] == .bool(true) }
-        return SessionTranscriptModel(session: session, channel: channel, controllerKey: key, imageAttachments: agentCapabilities[session.harnessId]?["promptCapabilities"]?["image"] == .bool(true), embeddedAttachments: agentCapabilities[session.harnessId]?["promptCapabilities"]?["embeddedContext"] == .bool(true))
+        return SessionTranscriptModel(session: session, channel: channel, hostID: hostID.isEmpty ? nil : hostID, controllerKey: key, imageAttachments: agentCapabilities[session.harnessId]?["promptCapabilities"]?["image"] == .bool(true), embeddedAttachments: agentCapabilities[session.harnessId]?["promptCapabilities"]?["embeddedContext"] == .bool(true))
     }
 
     public var deviceId: String {
