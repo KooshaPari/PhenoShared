@@ -29,7 +29,7 @@ Every user-facing or operator-facing flow should be traceable across:
 ## Rich Media Stubs
 
 <!-- RICH-MEDIA-STUB type="animated-gif" subject="Portfolio review and DAG status" journey="portfolio-review-dag-status" status="TODO" -->
-![Parpoura portfolio review — workstream list, DAG status, budget, and traceability IDs](../assets/rich-media/parpoura/portfolio-review-dag-status.gif)
+<!-- No GIF is tracked in this repository or its history; keep this evidence explicitly stubbed. -->
 
 *Expected capture: open the portfolio/workstream surface, show workstreams with budget, status, and DAG state, and trace selected items back to FR-VNT-ORCH-001.*
 
