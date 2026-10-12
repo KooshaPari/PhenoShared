@@ -792,3 +792,35 @@ Mode 755. Test: `kcode-copilot` returns AUTH_TEST_OK from GitHub Copilot API.
 - `~/.config/herdr/session.json.bak-1791780109` — herdr session backup
 
 **Status:** w7:p1R now healthy. agent=kcode, status=idle, model=copilot_api/gpt-4o-mini. Ready for user input. (User's original question is still at top of conversation history; will be visible on next render.)
+
+## 2026-10-12 05:30Z — Hermes paperclip errorReason fix (lessons 76-78)
+
+**Bug:** paperclip Hermes agent (id 1c25d0df-b74e-484f-b506-a2d1bc0703de) had `errorReason="⚠️ Provider authentication failed: Hermes is not connected to any AI provider yet..."` despite Hermes gateway being live and reachable on port 8642.
+
+**Root cause:** Secret value drift. Paperclip stored `secret_ref` to secret `d6e9a48b-8e7b-4ab8-8fe0-dd0447e512f6` but the value was stale. Hermes gateway's `API_SERVER_KEY` (from `~/.hermes/env`) is `4MkKzLpDar2WdQ6LvlKGQ6xJVXRQNIxz`. When paperclip built a `Authorization: Bearer <stale-value>` to call the gateway, Hermes returned 401 → paperclip set `errorReason`.
+
+**Flow we confirmed (the actual auth path):**
+1. Paperclip Hermes agent `adapterType=hermes_gateway` → builds OpenAI-compat request to `http://127.0.0.1:8642/v1/chat/completions`
+2. Paperclip adds `Authorization: Bearer <value of secret d6e9a48b>` (resolved at request time)
+3. Hermes gateway (`pid 89219`) validates against `API_SERVER_KEY` from `~/.hermes/env` (mode 0600)
+4. On match, gateway routes to model in `~/.hermes/config.yaml` (currently `github-copilot/gpt-4o`)
+5. Gateway uses `GITHUB_TOKEN` from `~/.hermes/auth.json` (fingerprint `sha256:40796a1d339a3eda`) for copilot auth
+6. Response returns; paperclip clears `errorReason` on success
+
+**Fix:** POST `/api/secrets/<id>/rotate` with the correct value. This bumps `latestVersion` and updates `lastRotatedAt`. **Don't use PATCH `/api/secrets/<id>`** — that creates a new version but does NOT update the value (latestVersion stays at 1, value field is silently ignored).
+
+**Verification (end-to-end):**
+- `curl /v1/models` with Bearer=`4MkKzLpDar2WdQ6LvlKGQ6xJVXRQNIxz` → HTTP 200
+- `curl /v1/chat/completions` without messages → HTTP 400 (auth passed, validation failed)
+- `POST /api/agents/<id>/heartbeat/invoke` → queued run → completed → `lastRunStatus=succeeded`, `errorReason=(cleared)`, `lastHeartbeatAt=05:29:16Z`
+- 17,530 input + 26 output tokens processed (real gpt-4o response)
+
+**Lessons:**
+- **Lesson 76 (paperclip secret rotation API):** Use `POST /api/secrets/<id>/rotate` to update a secret's value. `PATCH /api/secrets/<id>` only updates metadata (name, status, description), NOT the value. The PATCH response shows `latestVersion` incrementing but the actual value isn't changed.
+- **Lesson 77 (paperclip errorReason lifecycle):** `errorReason` is set on dispatch failure and cleared on next successful dispatch. To clear a stale `errorReason` without waiting for organic traffic, `POST /api/agents/<id>/heartbeat/invoke` is the right trigger — it queues a real run that exercises the full adapter auth path. (`POST /api/agents/<id>/clear-error` only works when `status=error`, not `status=idle`.)
+- **Lesson 78 (paperclip API discovery):** When endpoints return 404, fetch `/api/openapi.json` (728 paths) and grep for the verb you need. Routes are RESTful and follow `/api/agents/{id}/<verb>` for agent actions, `/api/secrets/{id}/<verb>` for secret lifecycle. Special verbs: `clear-error`, `heartbeat/invoke`, `runtime-state`, `runtime-state/reset-session`, `config-revisions/<id>/rollback`.
+
+**Files changed:**
+- (no file changes — API-only fix)
+
+**Status:** Hermes paperclip agent now `status=idle`, `errorReason=(cleared)`, `lastHeartbeatAt=2026-10-12T05:29:16.604Z`. All 7 paperclip agents healthy.
