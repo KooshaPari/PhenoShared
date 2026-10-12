@@ -1,0 +1,13 @@
+{
+  "importedLayout": "Demo 03 Two columns",
+  "placeholderCount": 3,
+  "indices": [
+    0,
+    1,
+    2
+  ],
+  "originalSlideCount": 3,
+  "reuseSlideCount": 4,
+  "method": "Import final PPTX, add fresh slide, assign native layout, add placeholders, set title, export again",
+  "powerPointApplicationTested": false
+}

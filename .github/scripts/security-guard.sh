@@ -15,7 +15,15 @@ else
 fi
 
 echo "[security-guard] Running ggshield secret scan"
-"${GGSHIELD[@]}" secret scan pre-commit
+if [ "${GITHUB_ACTIONS:-false}" = "true" ]; then
+  if [ -z "${GITGUARDIAN_API_KEY:-}" ]; then
+    echo "ERROR: GITGUARDIAN_API_KEY is required for the CI secret scan" >&2
+    exit 1
+  fi
+  "${GGSHIELD[@]}" secret scan ci --fail-on-server-error
+else
+  "${GGSHIELD[@]}" secret scan pre-commit
+fi
 
 if command -v codespell >/dev/null 2>&1; then
   changed_files=$(git diff --cached --name-only --diff-filter=ACM || true)
