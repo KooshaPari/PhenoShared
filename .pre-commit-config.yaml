@@ -50,7 +50,7 @@ repos:
         types: [bash]
         stages: [pre-commit]
 
-# Local security and fast gate hooks for pre-commit and pre-push stages
+  # Local security and fast gate hooks for pre-commit and pre-push stages
   - repo: local
     hooks:
       - id: security-guard-pre-commit-pre-push

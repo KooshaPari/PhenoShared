@@ -191,11 +191,13 @@ jobs:
           GITLEAKS_ENABLE_COMMENTS: "false"
 
   # Dependency Review requires GitHub Code Security on private repositories.
-  # This free-tier private repository intentionally skips that GitHub-hosted API check;
-  # public repositories run it normally. No GHAS license is assumed or enabled here.
+  # This free-tier private repository intentionally skips that GitHub-hosted API
+  # check; public repositories run it normally. No GHAS license is assumed or enabled.
   dep-review:
     name: Dependency Review
-    if: github.event_name == 'pull_request' && github.event.repository.private == false
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.repository.private == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
