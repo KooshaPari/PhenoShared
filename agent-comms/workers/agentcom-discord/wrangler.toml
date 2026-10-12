@@ -1,0 +1,21 @@
+name = "agentcom-discord"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+
+# Discord bridge Worker — outbound only.
+# Secrets (set via `wrangler secret put`):
+#   DISCORD_BRIDGE_HMAC_SECRET  — HMAC-SHA256 secret for X-Bridge-Signature
+#                                 (vault-only, per operator directive)
+#   DISCORD_WEBHOOK_URL         — Discord webhook URL (vault-only)
+#
+# No [vars] block. The Worker refuses to start serving /discord/send if either
+# secret is missing (returns 503 with a clear error), so a misconfigured deploy
+# fails loudly rather than silently dropping traffic.
+#
+# The actual route on Cloudflare (e.g. bridge.kooshapari.com/discord/send)
+# is registered by deploy.sh. We do NOT set a route here so that the Worker
+# can be deployed once and re-routed later by editing deploy.sh + running
+# `wrangler deploy` again, without touching wrangler.toml.
+
+[observability]
+enabled = true
