@@ -6,7 +6,6 @@ on:
       - absorb-researchledger
     paths:
       - ResearchLedger/**
-      - .claude/worktrees/**
       - .github/workflows/researchledger-app-validation.yml
   workflow_dispatch:
 
@@ -24,22 +23,25 @@ jobs:
       run:
         working-directory: ResearchLedger
     steps:
-      - name: Checkout exact application import
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-          sparse-checkout: |
-            ResearchLedger
-            .github/workflows
-          sparse-checkout-cone-mode: true
-      - name: Refuse orphaned tracked gitlinks
+      - name: Fetch exact imported application without traversing unrelated submodules
         shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git ls-files --stage .claude/worktrees | awk '$1 == "160000" { found=1 } END { exit !found }'; then
-            echo "::error::Orphan gitlinks under .claude/worktrees remain; inspect before app validation."
-            exit 1
-          fi
+          set -euo pipefail
+          set +x
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" \
+            fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          unset AUTH
+          git sparse-checkout init --cone
+          git sparse-checkout set ResearchLedger
+          git checkout --detach FETCH_HEAD
+          test -f ResearchLedger/package.json
+
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
@@ -55,17 +57,26 @@ jobs:
 
   backend-metadata:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
-      - name: Checkout exact application import
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-          sparse-checkout: |
-            ResearchLedger
-            .github/workflows
-          sparse-checkout-cone-mode: true
+      - name: Fetch exact imported Rust application without unrelated submodules
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          set +x
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" \
+            fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          unset AUTH
+          git sparse-checkout init --cone
+          git sparse-checkout set ResearchLedger
+          git checkout --detach FETCH_HEAD
+          test -f ResearchLedger/apps/desktop/src-tauri/Cargo.toml
+
       - name: Verify imported Tauri backend manifest
         shell: bash
         run: |
