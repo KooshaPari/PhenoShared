@@ -18,7 +18,7 @@ Every user-facing or operator-facing flow should be traceable across:
 ## User-Facing and Operator-Facing Flows
 
 | Flow                                                        | Requirement                                               | Implementation surface                                 | Autograder gates                                                | Evidence status |
-| --- | --- | --- | --- | --- |
+| ----------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------- | --------------- |
 | Founder reviews portfolio workstreams and DAG status        | FR-VNT-ORCH-001, SPECS_INDEX                              | `control-plane-api`, `venture-orchestrator`, ledger-DB | API contract tests, latency fixture, BDD journey, eval verdict  | Stubbed         |
 | Orchestrator executes workstream DAG in dependency order    | FR-VNT-ORCH-002, API_EVENTS_SPEC                          | `venture-orchestrator`, task dispatch, event log       | DAG ordering tests, blocking-on-failure tests, journey manifest | Stubbed         |
 | Artifact compiler produces deterministic outputs from specs | ARTIFACT_COMPILER_SPEC, TRACK_A_ARTIFACT_DETERMINISM_SPEC | artifact compiler, determinism harness                 | determinism replay tests, snapshot diffs, BDD journey           | Stubbed         |
