@@ -85,8 +85,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # The imported app is a standalone Cargo crate with its own lockfile.
+          # The monorepo parent workspace currently has unrelated incomplete
+          # members. Copy the app outside that workspace before running metadata.
+          cp -a ResearchLedger "$RUNNER_TEMP/researchledger-standalone"
           cargo metadata --no-deps --format-version 1 \
-            --manifest-path ResearchLedger/apps/desktop/src-tauri/Cargo.toml \
+            --manifest-path "$RUNNER_TEMP/researchledger-standalone/apps/desktop/src-tauri/Cargo.toml" \
             > "$RUNNER_TEMP/researchledger-cargo-metadata.json"
           python3 - <<'PY'
           import json, os
