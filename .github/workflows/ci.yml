@@ -27,8 +27,10 @@ jobs:
       has_security: ${{ steps.detect.outputs.has_security }}
       has_trunk: ${{ steps.detect.outputs.has_trunk }}
     steps:
-      # actions/checkout v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # yamllint enable rule:line-length
         with:
           fetch-depth: 1
 
@@ -90,12 +92,20 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      # actions/checkout v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      # dtolnay/rust-toolchain stable ref at 2026-10-09
-      - uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249
-      # Swatinem/rust-cache v2.9.2
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # yamllint enable rule:line-length
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f  # v1
+      # yamllint enable rule:line-length
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6  # v2.9.2
+        # yamllint enable rule:line-length
+        with:
+          toolchain: stable
       - name: cargo fmt --check
         run: |
           cargo fmt --all -- --check 2>&1 || \
@@ -116,13 +126,21 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      # actions/checkout v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      # dtolnay/rust-toolchain stable ref at 2026-10-09
-      - uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # yamllint enable rule:line-length
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f  # v1
+        # yamllint enable rule:line-length
+        with:
+          toolchain: stable
       - name: cargo-deny check
-        # EmbarkStudios/cargo-deny-action v2.1.1
-        uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # yamllint disable-line rule:line-length
+        # yamllint disable rule:line-length
+        # prettier-ignore
+        uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25  # v2.1.1
+        # yamllint enable rule:line-length
         with:
           arguments: --all-features
 
@@ -133,10 +151,14 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      # actions/checkout v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      # actions/setup-python v7.0.0
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # yamllint enable rule:line-length
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        # yamllint enable rule:line-length
         with:
           python-version: "3.11"
       - name: Install ruff
@@ -144,8 +166,10 @@ jobs:
       - name: ruff check
         run: ruff check . 2>&1 || echo "::warning::ruff issues (advisory)"
       - name: ruff format --check
-        run: ruff format --check . 2>&1 || \
-          echo "::warning::format issues (advisory)"
+        run: |
+          ruff format --check . 2>&1 || {
+            echo "::warning::format issues (advisory)"
+          }
 
   go:
     name: Go
@@ -154,10 +178,14 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      # actions/checkout v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      # actions/setup-go v5.5.0
-      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # yamllint enable rule:line-length
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5  # v5.5.0
+        # yamllint enable rule:line-length
         with:
           go-version: "1.22"
       - name: gofmt check
@@ -174,10 +202,14 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      # actions/checkout v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      # actions/setup-node v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # yamllint enable rule:line-length
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+        # yamllint enable rule:line-length
         with:
           node-version: "20"
           cache: "npm"
@@ -203,13 +235,17 @@ jobs:
       contents: read
       pull-requests: read
     steps:
-      # actions/checkout v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # yamllint enable rule:line-length
         with:
           fetch-depth: 0
       - name: gitleaks
-        # gitleaks/gitleaks-action v3.0.0
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e
+        # yamllint disable rule:line-length
+        # prettier-ignore
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e  # v3.0.0
+        # yamllint enable rule:line-length
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
@@ -225,10 +261,14 @@ jobs:
       github.event.repository.private == false
     runs-on: ubuntu-latest
     steps:
-      # actions/checkout v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      # actions/dependency-review-action v4.8.2
-      - uses: actions/dependency-review-action@3c4e3dcb1aa7874d2c16be7d79418e9b7efd6261 # yamllint disable-line rule:line-length
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # yamllint enable rule:line-length
+      # yamllint disable rule:line-length
+      # prettier-ignore
+      - uses: actions/dependency-review-action@3c4e3dcb1aa7874d2c16be7d79418e9b7efd6261  # v4.8.2
+        # yamllint enable rule:line-length
         with:
           fail-on-severity: low
 

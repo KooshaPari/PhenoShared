@@ -13,7 +13,8 @@ name: Trunk Check
   push:
     branches: [main, develop]
   schedule:
-    - cron: "0 3 * * 1" # Weekly Monday 3am UTC
+    # prettier-ignore
+    - cron: "0 3 * * 1"  # Weekly Monday 3am UTC
 
 concurrency:
   group: trunk-${{ github.ref }}
@@ -28,12 +29,16 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        # actions/checkout v7.0.1
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        # yamllint disable rule:line-length
+        # prettier-ignore
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # yamllint enable rule:line-length
 
       - name: Populate Trunk cache
-        # trunk-io/trunk-action v2.0.0
-        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa # yamllint disable-line rule:line-length
+        # yamllint disable rule:line-length
+        # prettier-ignore
+        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa  # v2.0.0
+        # yamllint enable rule:line-length
         with:
           check-mode: populate_cache_only
 
@@ -48,16 +53,22 @@ jobs:
 
     steps:
       - name: Checkout
-        # actions/checkout v7.0.1
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        # yamllint disable rule:line-length
+        # prettier-ignore
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # yamllint enable rule:line-length
 
       - name: Trunk Check
-        # trunk-io/trunk-action v2.0.0
-        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa # yamllint disable-line rule:line-length
+        # yamllint disable rule:line-length
+        # prettier-ignore
+        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa  # v2.0.0
+        # yamllint enable rule:line-length
 
       - name: Trunk Upgrade (on schedule only)
         if: github.event_name == 'schedule'
-        # trunk-io/trunk-action v2.0.0
-        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa # yamllint disable-line rule:line-length
+        # yamllint disable rule:line-length
+        # prettier-ignore
+        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa  # v2.0.0
+        # yamllint enable rule:line-length
         with:
           arguments: --upgrade
