@@ -28,6 +28,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout: |
+            ResearchLedger
+            .github/workflows
+          sparse-checkout-cone-mode: true
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
@@ -50,6 +54,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout: |
+            ResearchLedger
+            .github/workflows
+          sparse-checkout-cone-mode: true
       - name: Verify imported Tauri backend manifest
         shell: bash
         run: |
