@@ -6,6 +6,7 @@ on:
       - absorb-researchledger
     paths:
       - ResearchLedger/**
+      - .claude/worktrees/**
       - .github/workflows/researchledger-app-validation.yml
   workflow_dispatch:
 
@@ -32,6 +33,13 @@ jobs:
             ResearchLedger
             .github/workflows
           sparse-checkout-cone-mode: true
+      - name: Refuse orphaned tracked gitlinks
+        shell: bash
+        run: |
+          if git ls-files --stage .claude/worktrees | awk '$1 == "160000" { found=1 } END { exit !found }'; then
+            echo "::error::Orphan gitlinks under .claude/worktrees remain; inspect before app validation."
+            exit 1
+          fi
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
