@@ -100,3 +100,46 @@ jobs:
           assert "researchledger" in crates, crates
           print("Imported Rust backend metadata validated")
           PY
+
+  backend-unit-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      RESEARCHLEDGER_SKIP_BUNDLE_RESOURCE_VALIDATION: "1"
+    steps:
+      - name: Fetch exact imported Rust application without unrelated submodules
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          set +x
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $AUTH"
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          git sparse-checkout init --cone
+          git sparse-checkout set ResearchLedger
+          git checkout --detach FETCH_HEAD
+          unset AUTH GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          test -f ResearchLedger/apps/desktop/src-tauri/Cargo.toml
+
+      - name: Install Tauri 2 Linux test dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libwebkit2gtk-4.1-dev libxdo-dev \
+            libssl-dev librsvg2-dev libayatana-appindicator3-dev
+
+      - name: Run isolated Rust library tests using committed Cargo lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a ResearchLedger "$RUNNER_TEMP/researchledger-standalone"
+          cargo test --locked --lib \
+            --manifest-path "$RUNNER_TEMP/researchledger-standalone/apps/desktop/src-tauri/Cargo.toml"
