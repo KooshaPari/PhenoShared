@@ -1,12 +1,7 @@
 name: ResearchLedger Lockfile Candidate
 
+# Manual-only; lockfile changes require explicit developer review.
 on:
-  push:
-    branches: [absorb-researchledger]
-    paths:
-      - ResearchLedger/package.json
-      - ResearchLedger/bun.lock
-      - .github/workflows/researchledger-lockfile-candidate.yml
   workflow_dispatch:
 
 permissions:
