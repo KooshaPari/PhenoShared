@@ -20,8 +20,11 @@ jobs:
   analysis:
     name: Scorecard analysis
     runs-on: ubuntu-latest
-    security:
-      permissions: read-all
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      security-events: write
 
     steps:
       - name: Checkout
