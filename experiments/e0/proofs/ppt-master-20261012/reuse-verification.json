@@ -1,13 +1,76 @@
 {
-  "importedLayout": "Demo 03 Two columns",
-  "placeholderCount": 3,
-  "indices": [
-    0,
-    1,
-    2
+  "font": "Nimbus Sans",
+  "allSixLayouts": [
+    {
+      "layout": "01 Editorial cover",
+      "count": 3,
+      "indices": [
+        1,
+        0,
+        2
+      ],
+      "nativeReuse": true
+    },
+    {
+      "layout": "02 Section opener",
+      "count": 3,
+      "indices": [
+        1,
+        0,
+        2
+      ],
+      "nativeReuse": true
+    },
+    {
+      "layout": "03 Executive summary",
+      "count": 5,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "nativeReuse": true
+    },
+    {
+      "layout": "04 Evidence chart",
+      "count": 4,
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "nativeReuse": true
+    },
+    {
+      "layout": "05 Comparison table",
+      "count": 4,
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "nativeReuse": true
+    },
+    {
+      "layout": "06 Recommendation",
+      "count": 6,
+      "indices": [
+        0,
+        1,
+        4,
+        5,
+        2,
+        3
+      ],
+      "nativeReuse": true
+    }
   ],
-  "originalSlideCount": 3,
-  "reuseSlideCount": 4,
-  "method": "Import final PPTX, add fresh slide, assign native layout, add placeholders, set title, export again",
-  "powerPointApplicationTested": false
+  "originalSlides": 6,
+  "newSlides": 6,
+  "method": "Reimport final PPTX, insert blank slides, assign each layout, instantiate native placeholders and fill title, export again",
+  "desktopPowerPointTested": false
 }

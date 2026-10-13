@@ -1,20 +1,26 @@
-# Native PowerPoint layout demonstration
+# Catalog operations native-layout demonstration
 
-This is a fictional work sample, not previous client work. It demonstrates a small reusable native PowerPoint layout system. It is not a complete response to the buyer's specification, which still requires confirmation.
+This six-slide fictional quarterly review demonstrates a reusable PowerPoint layout system. It is not client work and makes no actual performance claim.
 
-## Contents
+## Reusable layouts
 
-- `native-master-demonstration.pptx`: three example slides using a custom master and three named layouts.
-- `reuse-verification.json`: independent layout reuse check after exporting and importing the PPTX.
+1. Editorial cover: dark navy background and large title.
+2. Section opener: section label, heading and context.
+3. Executive summary: primary metric and explanatory narrative.
+4. Evidence chart: native editable stacked chart plus interpretation.
+5. Comparison table: native editable evidence table plus conclusion.
+6. Recommendation: decision context and two editable content columns.
 
-The custom layouts are **Demo 01 Title**, **Demo 02 Title and body**, and **Demo 03 Two columns**. The file also retains Artifact Tool's six standard layouts and default master. There are two masters and nine layouts in total. All example text remains editable. The custom master supplies the white background. The layouts supply native title, subtitle and body placeholders with navy text, consistent typography and placement.
+The custom layouts link to a custom native slide master. The deck uses theme colors and Nimbus Sans, a modern sans-serif verified in the supplied runtime. All slides include a fictional disclosure and editable page numbers. Text, native chart series and table cells remain editable.
 
-## Evidence and limitations
+## Demonstration arithmetic
 
-The package contains native `p:sldMaster`, `p:sldLayout`, and `p:ph` records. Example slides link to the named custom layouts, which link to the custom master. The custom layouts contain 2, 2 and 3 native placeholders respectively. A new slide created after importing the final PPTX reused the two-column layout and all three placeholder slots without copying an example slide. Exporting that reuse check succeeded.
+Four batches contain 200 reviewed records each. Missing-source, specification-mismatch and duplicate exceptions sum to 36, 30, 24 and 18, totaling 108. Passing records equal 200 minus those totals: 164, 170, 176 and 182. Across all batches, 692 of 800 records pass (86.5%). The exception count drops 50% from the first batch to the fourth. All numbers are deliberately invented demonstration data.
 
-The finalizer passed package integrity, heading-fit, font-policy and Artifact Tool import checks. All three final slides were rendered after reimport and visually inspected for clipping, overlap and readability.
+## Verification and limitations
 
-The font is Bitstream Charter, selected from the bundled runtime's actual inventory. A client deployment may require another installed font or a font substitution check. PowerPoint's desktop application was not available for a New Slide / Reset user-interface test. The evidence establishes native file structure and Artifact Tool round-trip reuse, not a claim of tested behavior in every Office version.
+The finalizer checks six slides, native chart ownership on slide 4, native table ownership on slide 5, theme/font policy, package integrity and reimport. After reimporting the final PPTX, a fresh slide reused each of the six custom layouts, instantiated its native placeholders and accepted a new title. The six-slide reuse copy exported successfully. `reuse-verification.json` records the checks.
 
-This is a PPTX with reusable layouts, not a `.potx` template file. No customer job, payment or accuracy claim accompanies this sample.
+Each final slide was rendered after reimport and visually inspected. `preview.webp` shows the entire deck. Individual `slide-*.png` files support full-size inspection.
+
+Desktop PowerPoint was unavailable. The New Slide / Reset interface and edits in actual Office remain untested. This is a PPTX with reusable native layouts, not a POTX. Artifact Tool's default master and standard layouts remain in addition to the six custom layouts. The chart uses an embedded literal-data workbook, preserving invented demonstration values rather than external source formulas. Font availability on a buyer's machine still needs confirmation.
