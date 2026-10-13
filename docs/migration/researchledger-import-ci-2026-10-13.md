@@ -29,3 +29,7 @@ Old [TruffleHog run 35059880205](https://github.com/KooshaPari/PhenoApps/actions
 `.github/workflows/researchledger-app-validation.yml` runs a pinned Bun frozen install, TypeScript check, Vitest tests, Vite build and a Rust/Cargo manifest smoke. This does not substitute for full Tauri platform integration, a Rust test suite, or a launchable release. Retain all failures as evidence; do not turn import CI green by skipping real checks.
 
 The research corpus is being preserved separately in [PhenoShared #429](https://github.com/KooshaPari/PhenoShared/pull/429). Missing later ResearchLedger revision `8822aa14baef2a964288076645edcc493c338688` is still a recovery gate.
+
+## Additional orphan gitlink evidence
+
+A second checkout failure identified root path `AtomsBot` as a Gitlink (mode `160000`), commit pointer `de10237a85a9faaffe89d0eea495825b61badafa`. The root has no `.gitmodules` file. **This pointer is preserved**, not deleted or interpreted as proof of the AtomsBot worktree's content. The ResearchLedger-only authenticated sparse Git fetch now bypasses all unrelated root gitlink traversal and was verified by the app smoke. A separate fleet cleanup should reconcile all root worktree/submodule pointers against their true owners; this import PR does not delete them.
