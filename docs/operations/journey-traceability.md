@@ -17,6 +17,8 @@ Every user-facing or operator-facing flow should be traceable across:
 
 ## User-Facing and Operator-Facing Flows
 
+<!-- markdownlint-disable MD013 -->
+
 | Flow                                                        | Requirement                                               | Implementation surface                                 | Autograder gates                                                | Evidence status |
 | ----------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------- | --------------- |
 | Founder reviews portfolio workstreams and DAG status        | FR-VNT-ORCH-001, SPECS_INDEX                              | `control-plane-api`, `venture-orchestrator`, ledger-DB | API contract tests, latency fixture, BDD journey, eval verdict  | Stubbed         |
@@ -25,6 +27,8 @@ Every user-facing or operator-facing flow should be traceable across:
 | Treasury/compliance spec proves audit trail                 | TRACK_B_TREASURY_COMPLIANCE_SPEC, OPS_COMPLIANCE_SPEC     | treasury/compliance surface, audit log adapter         | compliance contract tests, audit fixture, eval verdict          | Stubbed         |
 | API and event surface match OpenAPI/events specs            | API_EVENTS_SPEC, TECHNICAL_SPEC                           | control-plane API, event bus, schema validation        | schema diff tests, event roundtrip tests, journey manifest      | Stubbed         |
 | Infrastructure and test specs gate deployment and CI        | INFRASTRUCTURE_AND_TEST_SPECS, INFRASTRUCTURE_SPEC        | infra-as-code, CI workflow, test orchestration         | deploy smoke, security gates, journey eval                      | Stubbed         |
+
+<!-- markdownlint-enable MD013 -->
 
 ## Rich Media Stubs
 
