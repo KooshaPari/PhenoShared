@@ -1,14 +1,20 @@
-# Exact PowerPoint proposal preview payload
-Job2108912329672126296 is HOURLY. Native proposed rate:$30/hour,not$150/hour. No boost. Submission cost last observed7Connects;balance110. Preparing a preview does not authorize submission,contractacceptance,timebilling orspend.
+# PowerPoint proposal — revised copy
+
+Hourly bid: $30. No boost. Last checked submission cost: 7 Connects; balance: 110. Revised wording requested by owner. Submission not authorized.
+
 ## Cover letter
-I prepared a labeled demonstration of three native PowerPoint layouts with editable placeholders. The file includes three fictional example slides. I checked the exported master/layout relationships and successfully created a fresh slide from a layout after reimporting the PPTX. I have not tested it in the desktop PowerPoint interface, and this is demonstration work rather than a prior paid client engagement.
+I can turn your existing deck into a reusable PowerPoint template, with consistent layouts and editable placeholders.
 
-For your existing presentation, I would first inventory the slide patterns, agree the required layouts and brand assets, then convert and check the reusable master system. The handoff would include the editable PPTX and concise reuse instructions. I use AI-assisted tools and would confirm permitted handling before processing your deck.
+The sample has three custom layouts and three fictional example slides. I checked the native master/layout structure and created a new slide from a layout after reimporting the file. I haven't tested it in desktop PowerPoint. This is a demonstration, not previous client work.
 
-My proposed hourly rate is $30. Before any work, we need to agree the scope, maximum hours, permitted AI use and actual billable-time method. I will not bill unattended tool runtime as human tracked hours. If preferred, we can discuss a funded fixed-price outcome after reviewing your deck and layout count; the earlier $150 figure is conditional, not an accepted price or this native hourly bid.
+I'd start by reviewing your deck and agreeing on the layouts you need. Then I'd build the master, apply it to representative slides, check the output, and include short reuse instructions.
 
-Could you share the existing deck, brand guide, target PowerPoint version and required layout types so I can quote the complete scope and delivery date?
+My rate is $30/hour. Before starting, let's agree on scope, an hours cap and billing. I use AI-assisted tools and will confirm you're comfortable with that before processing the deck. I won't bill unattended AI runtime as human work.
+
+Send the deck, brand assets and PowerPoint version, and I can confirm the full scope and turnaround.
+
 ## Screening answer
-I cannot cite verified paid master-template client engagements. The attached demonstration has three native custom layouts and editable placeholders, with file-level reuse checks. Desktop PowerPoint New Slide/Reset behavior remains untested.
-## Attachment choice
-Recommend labeled native-master-demonstration.pptx sample. File upload requires approved native attachment path; do not silently submit without asking attachment choice. No portfolio/certificates are claimed. Before create,check existing invitations and proposals per connector instructions.
+I built the attached demonstration with three native PowerPoint layouts and editable placeholders. File-level checks and new-slide reuse passed. I haven't tested desktop PowerPoint's New Slide or Reset behavior, and I don't have paid master-template client work to cite.
+
+## Attachment
+Owner approved attaching native-master-demonstration.pptx. Official proposal upload session started October12 at approximately5:14pmLosAngeles,expires5:44pm. User-file-selection flow only; no confirmed file identifier yet. No attachment or submission claimed. File lives at experiments/e0/proofs/ppt-master-20261012/native-master-demonstration.pptx. Do not submit before uploaded attachment retained, revised native preview reviewed and explicit final confirmation.
