@@ -23,6 +23,15 @@ pub struct Tls {
 
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct CloudflareAccess {
+    pub listen: String,
+    pub team_domain: String,
+    #[serde(default)]
+    pub audience: String,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct TerminalBinding {
     pub terminal_id: String,
     pub harness_id: String,
@@ -43,6 +52,8 @@ pub struct Config {
     #[serde(default)]
     pub tls: Option<Tls>,
     #[serde(default)]
+    pub access: Option<CloudflareAccess>,
+    #[serde(default)]
     pub apns: Option<crate::apns::Config>,
     #[serde(default)]
     pub herdr: Option<PathBuf>,
@@ -55,8 +66,15 @@ pub struct Config {
 impl Config {
     pub fn load(path: &Path) -> io::Result<Self> {
         let data = fs::read(path)?;
-        let config: Self = serde_json::from_slice(&data)
+        let mut config: Self = serde_json::from_slice(&data)
             .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
+        if let Some(access) = &mut config.access {
+            if let Some(value) = std::env::var_os("HDESK_ACCESS_AUD") {
+                access.audience = value.into_string().map_err(|_| {
+                    io::Error::new(io::ErrorKind::InvalidInput, "invalid HDESK_ACCESS_AUD")
+                })?;
+            }
+        }
         if config.host_id.is_empty()
             || config.adapters.iter().any(|a| {
                 a.harness_id.is_empty() || !a.executable.is_absolute() || !a.executable.is_file()
@@ -110,6 +128,37 @@ impl Config {
                 "listen must be private; non-loopback TCP requires TLS",
             ));
         }
+        if let Some(access) = &config.access {
+            let access_addr: std::net::SocketAddr = access.listen.parse().map_err(|_| {
+                io::Error::new(io::ErrorKind::InvalidInput, "invalid Access listen address")
+            })?;
+            if !access_addr.ip().is_loopback()
+                || access_addr.port() == 0
+                || access_addr == addr
+                || !valid_team_domain(&access.team_domain)
+                || access.audience.trim().is_empty()
+                || access.audience.trim() != access.audience
+            {
+                return Err(io::Error::new(
+                    io::ErrorKind::PermissionDenied,
+                    "Access listener must be a distinct loopback address with a team domain and audience",
+                ));
+            }
+        }
         Ok(config)
     }
+}
+
+fn valid_team_domain(domain: &str) -> bool {
+    !domain.is_empty()
+        && domain.len() <= 253
+        && domain.split('.').all(|label| {
+            !label.is_empty()
+                && label.len() <= 63
+                && label
+                    .bytes()
+                    .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+                && label.as_bytes()[0].is_ascii_alphanumeric()
+                && label.as_bytes()[label.len() - 1].is_ascii_alphanumeric()
+        })
 }

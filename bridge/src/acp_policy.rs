@@ -154,6 +154,7 @@ mod tests {
                 socket: dir.path().join("s"),
                 listen: "127.0.0.1:0".into(),
                 tls: None,
+                access: None,
                 apns: None,
                 herdr: None,
                 terminals: vec![],
