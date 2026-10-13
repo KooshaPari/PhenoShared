@@ -34,12 +34,14 @@ jobs:
           git init -q .
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" \
-            fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
-          unset AUTH
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $AUTH"
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
           git sparse-checkout init --cone
           git sparse-checkout set ResearchLedger
           git checkout --detach FETCH_HEAD
+          unset AUTH GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
           test -f ResearchLedger/package.json
 
       - name: Setup pinned Bun
@@ -69,12 +71,14 @@ jobs:
           git init -q .
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" \
-            fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
-          unset AUTH
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $AUTH"
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
           git sparse-checkout init --cone
           git sparse-checkout set ResearchLedger
           git checkout --detach FETCH_HEAD
+          unset AUTH GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
           test -f ResearchLedger/apps/desktop/src-tauri/Cargo.toml
 
       - name: Verify imported Tauri backend manifest
