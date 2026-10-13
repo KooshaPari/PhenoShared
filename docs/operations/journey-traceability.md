@@ -18,7 +18,7 @@ Every user-facing or operator-facing flow should be traceable across:
 ## User-Facing and Operator-Facing Flows
 
 | Flow                                                        | Requirement                                               | Implementation surface                                 | Autograder gates                                                | Evidence status |
-| ----------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------- | --------------- |
+| --- | --- | --- | --- | --- |
 | Founder reviews portfolio workstreams and DAG status        | FR-VNT-ORCH-001, SPECS_INDEX                              | `control-plane-api`, `venture-orchestrator`, ledger-DB | API contract tests, latency fixture, BDD journey, eval verdict  | Stubbed         |
 | Orchestrator executes workstream DAG in dependency order    | FR-VNT-ORCH-002, API_EVENTS_SPEC                          | `venture-orchestrator`, task dispatch, event log       | DAG ordering tests, blocking-on-failure tests, journey manifest | Stubbed         |
 | Artifact compiler produces deterministic outputs from specs | ARTIFACT_COMPILER_SPEC, TRACK_A_ARTIFACT_DETERMINISM_SPEC | artifact compiler, determinism harness                 | determinism replay tests, snapshot diffs, BDD journey           | Stubbed         |
@@ -29,27 +29,28 @@ Every user-facing or operator-facing flow should be traceable across:
 ## Rich Media Stubs
 
 <!-- RICH-MEDIA-STUB type="animated-gif" subject="Portfolio review and DAG status" journey="portfolio-review-dag-status" status="TODO" -->
-<!-- No GIF is tracked in this repository or its history; keep this evidence explicitly stubbed. -->
+<!-- No GIF is tracked in this repository or its history. -->
+<!-- Keep this evidence explicitly stubbed. -->
 
 _Expected capture: open the portfolio/workstream surface, show workstreams with budget, status, and DAG state, and trace selected items back to FR-VNT-ORCH-001._
 
 <!-- RICH-MEDIA-STUB type="annotated-screenshot" subject="Workstream DAG execution order" journey="workstream-dag-execution" status="TODO" -->
-<!-- The described evidence remains a stub; no image asset is tracked in this repository. -->
+<!-- Stubbed evidence; no image asset is tracked in this repository. -->
 
 _Expected capture: replay a deterministic DAG fixture, show task ordering, dispatch events, and the blocked state for dependents of a failed task._
 
 <!-- RICH-MEDIA-STUB type="journey-eval" subject="Artifact determinism verdict" journey="artifact-determinism" status="TODO" -->
-<!-- The described evidence remains a stub; no image asset is tracked in this repository. -->
+<!-- Stubbed evidence; no image asset is tracked in this repository. -->
 
 _Expected capture: run the artifact compiler against a fixture spec, replay the compile, compare outputs, and attach a pass/fail determinism verdict._
 
 <!-- RICH-MEDIA-STUB type="annotated-screenshot" subject="Compliance audit trail" journey="compliance-audit-trail" status="TODO" -->
-<!-- The described evidence remains a stub; no image asset is tracked in this repository. -->
+<!-- Stubbed evidence; no image asset is tracked in this repository. -->
 
 _Expected capture: generate a compliance evidence report from fixture activity, show audit log entries, and link back to the originating FR and SPEC._
 
 <!-- RICH-MEDIA-STUB type="journey-eval" subject="API and event contract verdict" journey="api-event-contract" status="TODO" -->
-<!-- The described evidence remains a stub; no image asset is tracked in this repository. -->
+<!-- Stubbed evidence; no image asset is tracked in this repository. -->
 
 _Expected capture: send a deterministic API request, verify the response and emitted event against the spec, and attach a pass/fail verdict for the API/event contract._
 
