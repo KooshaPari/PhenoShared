@@ -15,4 +15,16 @@ on:
       - "**"
 jobs:
   guard:
-    uses: KooshaPari/phenoShared/.github/workflows/security-guard-hook-audit.yml@95d94d5d77015368ee802130bf4feaae0b3566db
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Configure and run security hook
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config core.hooksPath .github/hooks
+          test -x .github/hooks/pre-commit
+          test -x .github/scripts/security-guard.sh
+          .github/hooks/pre-commit
