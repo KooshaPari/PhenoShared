@@ -8,6 +8,8 @@
 
 name: Trunk Check
 
+permissions: {}
+
 "on":
   pull_request:
   push:
