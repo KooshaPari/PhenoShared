@@ -39,10 +39,12 @@ async fn trusted_tls_connects_and_untrusted_certificate_fails() {
     .unwrap();
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
+    let (shutdown, receiver) = tokio::sync::watch::channel(false);
     let server = tokio::spawn(serve(
         listener,
         Router::new().route("/health", get(|| async { "healthy" })),
         Some(acceptor),
+        receiver,
     ));
     let provider = Arc::new(tokio_rustls::rustls::crypto::ring::default_provider());
     let untrusted = ClientConfig::builder_with_provider(provider.clone())
@@ -83,5 +85,11 @@ async fn trusted_tls_connects_and_untrusted_certificate_fails() {
         .unwrap()
         .unwrap();
     assert!(String::from_utf8_lossy(&output[..count]).starts_with("HTTP/1.1 200"));
-    server.abort();
+    drop(connection);
+    shutdown.send_replace(true);
+    tokio::time::timeout(Duration::from_secs(5), server)
+        .await
+        .unwrap()
+        .unwrap()
+        .unwrap();
 }

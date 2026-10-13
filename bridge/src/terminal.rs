@@ -7,6 +7,7 @@ use std::{
     sync::{atomic::Ordering, Arc},
     time::{Duration, Instant},
 };
+use tokio::sync::watch;
 
 #[derive(Clone)]
 pub struct Open {
@@ -186,13 +187,21 @@ pub fn handle(app: &App, device: &Device, method: &str, params: &Value) -> io::R
     }
 }
 
-pub async fn stream(mut socket: WebSocket, pty: Arc<Pty>, mut cursor: u64) {
+pub async fn stream(
+    mut socket: WebSocket,
+    pty: Arc<Pty>,
+    mut cursor: u64,
+    mut shutdown: watch::Receiver<bool>,
+) {
     let Ok(_attachment) = pty.attach(cursor) else {
         let _ = socket.send(Message::Close(None)).await;
         return;
     };
     loop {
         let wake = pty.changed.notified();
+        if *shutdown.borrow() {
+            break;
+        }
         let Ok(frames) = pty.frames(cursor) else {
             let _ = socket
                 .send(Message::Close(Some(axum::extract::ws::CloseFrame {
@@ -215,6 +224,14 @@ pub async fn stream(mut socket: WebSocket, pty: Arc<Pty>, mut cursor: u64) {
         if pty.ended.load(Ordering::Acquire) {
             break;
         }
-        tokio::select! {_=wake=>{},message=socket.recv()=>{if matches!(message,None|Some(Err(_))|Some(Ok(Message::Close(_)))){break;}}}
+        tokio::select! {
+            _ = wake => {},
+            changed = shutdown.changed() => {
+                if changed.is_err() || *shutdown.borrow() { break; }
+            }
+            message = socket.recv() => {
+                if matches!(message,None|Some(Err(_))|Some(Ok(Message::Close(_)))) { break; }
+            }
+        }
     }
 }

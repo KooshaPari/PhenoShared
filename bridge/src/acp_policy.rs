@@ -147,6 +147,7 @@ mod tests {
         let cwd = dir.path().to_str().unwrap();
         let app = App {
             notifications: None,
+            shutdown: tokio::sync::watch::channel(false).0,
             config: Config {
                 host_id: "h".into(),
                 host_name: "h".into(),

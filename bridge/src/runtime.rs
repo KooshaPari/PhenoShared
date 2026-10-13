@@ -7,6 +7,7 @@ use std::{
     },
 };
 use tokio::sync::{mpsc, Notify};
+use tokio::task::JoinHandle;
 
 pub struct Runtime {
     storage: Option<std::path::PathBuf>,
@@ -14,6 +15,7 @@ pub struct Runtime {
     state: Mutex<History>,
     pub changed: Notify,
     pub stop: Notify,
+    supervisor: Mutex<Option<JoinHandle<()>>>,
     attached: AtomicBool,
     detached_at: Mutex<std::time::Instant>,
 }
@@ -50,6 +52,7 @@ impl Runtime {
             }),
             changed: Notify::new(),
             stop: Notify::new(),
+            supervisor: Mutex::new(None),
             attached: AtomicBool::new(false),
             detached_at: Mutex::new(std::time::Instant::now()),
         })
@@ -147,6 +150,14 @@ impl Runtime {
     pub fn end(&self) {
         self.state.lock().unwrap().ended = true;
         self.changed.notify_one();
+    }
+
+    pub fn set_supervisor(&self, supervisor: JoinHandle<()>) {
+        *self.supervisor.lock().unwrap() = Some(supervisor);
+    }
+
+    pub fn take_supervisor(&self) -> Option<JoinHandle<()>> {
+        self.supervisor.lock().unwrap().take()
     }
 }
 
