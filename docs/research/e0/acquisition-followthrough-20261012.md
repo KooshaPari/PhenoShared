@@ -57,3 +57,11 @@ Previously rejected jewelry-preview action is not retried. Current jewelry sampl
 ## End-of-batch reconciliation
 Fresh metadata shows PR285 merged October9at07:06:30Z. Earlier checkpoint's open/unmerged assertion is obsolete. PR286 remains open/draft and reports mergeable=false. PR287 remains open/draft; no merge in this pass.
 Two demonstrations saved in shopping-demonstration-20261012.md. Parent reopened three primary sources and caught a locale ambiguity in Logitech K120; removed the proposed USD price comparison. Remaining observed prices are explicitly non-checkout evidence. Timing remains unmeasured, so buyer screening cannot yet claim established delivery speed. Proposal attachment reference is this demonstration, not prior-client work.
+
+## October 14 buyer refresh (read-only)
+
+PowerPoint Master Pages Designer `2108912329672126296`: ACTIVE and can_apply, one place to hire, zero hired, one existing offer, $30–65/hour, seven Connects. Freelancer wallet 110 free Connects and zero paid. No pending invitations or submitted/pending/declined proposals in the checked account. The old preview and upload sessions expired. Owner approved a sample attachment, but the expanded sample awaits aesthetic acceptance and has not been uploaded. No proposal or message was sent. A fresh proposal preview must use the then-current job and wallet state; submission remains a separate action.
+
+The shopping research job `2109420168092105814` remains active at 14 Connects. The two eBay postings `2109399793221307700` and `2110422578840668585` still accept applications but show zero remaining hire places (five and two people hired respectively), so `can_apply` is not proof of an open slot. A public zero-spend sweep found no new fully qualified small fixed-price buyer lead; a Playwright/Node.js Reddit request has open scope and only a “>$15” budget, so it is screening-only, with no outreach.
+
+No account creation, application, attachment, contact, spending or revenue occurred in this refresh.

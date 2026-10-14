@@ -86,3 +86,7 @@ Passed:
 - https://github.com/GitGuardian/ggshield/blob/v1.55.0/ggshield/cmd/utils/common_options.py
 - https://github.com/GitGuardian/ggshield/blob/v1.55.0/ggshield/cmd/secret/scan/secret_scan_common_options.py
 
+
+## October 14 current-head check observation
+
+At PR #287 head `75271935df959143a33fda1bb6c1fa35fbea6679`, a cluster of GitHub Actions checks reported failure before any recorded step ran. Direct jobs API reads show empty runner names and zero steps, jobs ending roughly two seconds after start; job log downloads return `BlobNotFound` 404. The previous head's Docs Site check had checkout/install/build steps and succeeded. A workflow-level Quality Gate success is inconsistent with its failed gate job. This is an inconclusive pre-runner state, not evidence of failing project lint/test/docs commands. No workflow gate or source patch was made in response. Recheck via rerun or account Actions/incident diagnostics before certifying the new head; hosted CI remains unresolved.
