@@ -74,6 +74,21 @@ def _ensure_directories(home: Path, relative: Path, private_leaf: bool) -> Path:
     return result
 
 
+def _validate_existing_directories(home: Path, relative: Path) -> bool:
+    """Validate an existing directory chain without following symlink components."""
+    current = home
+    for part in relative.parts:
+        current = current / part
+        try:
+            current.lstat()
+        except FileNotFoundError:
+            return False
+        except OSError as error:
+            raise PackageError("cannot inspect managed directory: " + str(current)) from error
+        _owned(current, expect_directory=True)
+    return True
+
+
 def _safe_home(home: Optional[Path]) -> Path:
     if os.geteuid() == 0:
         raise PackageError("run this installer as the logged-in user, not as root")
@@ -285,20 +300,32 @@ def uninstall_package(
         raise PackageError("LaunchAgent removal is supported only on macOS")
     home = _safe_home(home)
     paths = _layout(home)
+    install_directory_exists = _validate_existing_directories(home, INSTALL_DIRECTORY)
+    launch_agents_exists = _validate_existing_directories(home, LAUNCH_AGENTS)
     binary_exists = _exists(paths["binary"])
     plist_exists = _exists(paths["plist"])
     if not binary_exists and not plist_exists:
         return False
+    if not install_directory_exists or not launch_agents_exists:
+        raise PackageError("managed package directory is missing; preserving all files")
     if not binary_exists or not plist_exists:
         raise PackageError("partial package state found; preserving all files")
     _owned(paths["binary"], expect_directory=False)
     _validate_managed_plist(paths["plist"], paths["binary"])
 
+    _validate_existing_directories(home, INSTALL_DIRECTORY)
+    _validate_existing_directories(home, LAUNCH_AGENTS)
     if _service_loaded(runner):
+        _validate_existing_directories(home, INSTALL_DIRECTORY)
+        _validate_existing_directories(home, LAUNCH_AGENTS)
         result = runner(["bootout", _service_target()])
         if result.returncode != 0:
             raise PackageError("launchctl bootout failed; preserving package files")
+    _validate_existing_directories(home, INSTALL_DIRECTORY)
+    _validate_existing_directories(home, LAUNCH_AGENTS)
     paths["plist"].unlink()
+    _validate_existing_directories(home, INSTALL_DIRECTORY)
+    _validate_existing_directories(home, LAUNCH_AGENTS)
     paths["binary"].unlink()
     return True
 

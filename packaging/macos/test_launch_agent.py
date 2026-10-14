@@ -157,6 +157,44 @@ class LaunchAgentPackageTests(unittest.TestCase):
         self.assertEqual(paths["binary"].read_bytes(), b"operator-owned binary")
         self.assertFalse(any(call[0] == "bootstrap" for call in runner.calls))
 
+    def test_uninstall_rejects_symlinked_install_directory_before_launchctl(self):
+        runner = FakeLaunchctl()
+        paths = launch_agent.install_package(self.binary, self.config, self.home, runner)
+        outside_dir = self.home / "outside install target"
+        outside_dir.mkdir(mode=0o700)
+        outside_binary = outside_dir / launch_agent.BINARY_NAME
+        paths["binary"].rename(outside_binary)
+        paths["install_dir"].rmdir()
+        paths["install_dir"].symlink_to(outside_dir, target_is_directory=True)
+        runner.calls.clear()
+
+        with self.assertRaisesRegex(launch_agent.PackageError, "refusing symlink"):
+            launch_agent.uninstall_package(self.home, runner)
+
+        self.assertEqual(outside_binary.read_bytes(), b"synthetic bridge executable")
+        self.assertTrue(paths["plist"].is_file())
+        self.assertEqual(runner.calls, [])
+
+    def test_uninstall_rejects_symlinked_launch_agents_before_launchctl(self):
+        runner = FakeLaunchctl()
+        paths = launch_agent.install_package(self.binary, self.config, self.home, runner)
+        outside_dir = self.home / "outside LaunchAgents target"
+        outside_dir.mkdir(mode=0o700)
+        outside_plist = outside_dir / launch_agent.PLIST_NAME
+        paths["plist"].rename(outside_plist)
+        outside_contents = outside_plist.read_bytes()
+        paths["agents_dir"].rmdir()
+        paths["agents_dir"].symlink_to(outside_dir, target_is_directory=True)
+        runner.calls.clear()
+
+        with self.assertRaisesRegex(launch_agent.PackageError, "refusing symlink"):
+            launch_agent.uninstall_package(self.home, runner)
+
+        self.assertTrue(outside_plist.is_file())
+        self.assertEqual(outside_plist.read_bytes(), outside_contents)
+        self.assertTrue(paths["binary"].is_file())
+        self.assertEqual(runner.calls, [])
+
 
 if __name__ == "__main__":
     unittest.main()
