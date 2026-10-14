@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Callable, Optional, Sequence
 
 from plist_support import build_launch_agent_plist, lint_plist
+from path_support import validate_existing_directories
 
 LABEL = "dev.kooshapari.harnessdesk.bridge"
 MANAGED_COMMENT = "Managed by HarnessDesk packaging/macos/launch_agent.py"
@@ -72,21 +73,6 @@ def _ensure_directories(home: Path, relative: Path, private_leaf: bool) -> Path:
         if leaf and private_leaf and stat.S_IMODE(metadata.st_mode) & 0o077:
             raise PackageError("directory must be private to the current user: " + str(result))
     return result
-
-
-def _validate_existing_directories(home: Path, relative: Path) -> bool:
-    """Validate an existing directory chain without following symlink components."""
-    current = home
-    for part in relative.parts:
-        current = current / part
-        try:
-            current.lstat()
-        except FileNotFoundError:
-            return False
-        except OSError as error:
-            raise PackageError("cannot inspect managed directory: " + str(current)) from error
-        _owned(current, expect_directory=True)
-    return True
 
 
 def _safe_home(home: Optional[Path]) -> Path:
@@ -300,8 +286,10 @@ def uninstall_package(
         raise PackageError("LaunchAgent removal is supported only on macOS")
     home = _safe_home(home)
     paths = _layout(home)
-    install_directory_exists = _validate_existing_directories(home, INSTALL_DIRECTORY)
-    launch_agents_exists = _validate_existing_directories(home, LAUNCH_AGENTS)
+    install_directory_exists = validate_existing_directories(
+        home, INSTALL_DIRECTORY, PackageError
+    )
+    launch_agents_exists = validate_existing_directories(home, LAUNCH_AGENTS, PackageError)
     binary_exists = _exists(paths["binary"])
     plist_exists = _exists(paths["plist"])
     if not binary_exists and not plist_exists:
@@ -313,19 +301,19 @@ def uninstall_package(
     _owned(paths["binary"], expect_directory=False)
     _validate_managed_plist(paths["plist"], paths["binary"])
 
-    _validate_existing_directories(home, INSTALL_DIRECTORY)
-    _validate_existing_directories(home, LAUNCH_AGENTS)
+    validate_existing_directories(home, INSTALL_DIRECTORY, PackageError)
+    validate_existing_directories(home, LAUNCH_AGENTS, PackageError)
     if _service_loaded(runner):
-        _validate_existing_directories(home, INSTALL_DIRECTORY)
-        _validate_existing_directories(home, LAUNCH_AGENTS)
+        validate_existing_directories(home, INSTALL_DIRECTORY, PackageError)
+        validate_existing_directories(home, LAUNCH_AGENTS, PackageError)
         result = runner(["bootout", _service_target()])
         if result.returncode != 0:
             raise PackageError("launchctl bootout failed; preserving package files")
-    _validate_existing_directories(home, INSTALL_DIRECTORY)
-    _validate_existing_directories(home, LAUNCH_AGENTS)
+    validate_existing_directories(home, INSTALL_DIRECTORY, PackageError)
+    validate_existing_directories(home, LAUNCH_AGENTS, PackageError)
     paths["plist"].unlink()
-    _validate_existing_directories(home, INSTALL_DIRECTORY)
-    _validate_existing_directories(home, LAUNCH_AGENTS)
+    validate_existing_directories(home, INSTALL_DIRECTORY, PackageError)
+    validate_existing_directories(home, LAUNCH_AGENTS, PackageError)
     paths["binary"].unlink()
     return True
 
