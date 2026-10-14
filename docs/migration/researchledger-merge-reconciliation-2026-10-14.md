@@ -27,3 +27,12 @@ Canonical provenance and related corpus remain in [PhenoShared PR #429](https://
 ## Gate
 
 Verify that the resulting tree preserves the base `archive/` subtree byte-for-byte, that the imported ResearchLedger subtree SHA is exact, and that no other root paths are present. Check that the merged PR becomes conflict-free; execute its newly isolated relevant tests on the resolved head. **Do not merge to apps-extract until owner review and current-head CI succeed.**
+
+
+## Independent byte-level application parity check (October 14)
+
+The exact ResearchLedger tree at previously green hosted [run 38472767284](https://github.com/KooshaPari/PhenoApps/actions/runs/38472767284) is `442ebedf313fc15df0a30b86cb33073102ebab20` from commit `2020409dd9ad796ebb0fae02521e8d928348730e`. The reconciled PR commit `6b49dc05536bd071675d11c3c09ad3810752b09e` contains ResearchLedger tree `8f3a5313f49870437a8b7cc0c191b1cf5f6370a6`.
+
+Recursive Git tree comparisons completed with no truncation: **316 previously existing application file/blob entries have identical Git blob IDs**, and only `ResearchLedger/docs/migration/2026-10-14-phenoapps-import.md` was added (blob `ccade56e3abf0fcbb4579bf29c8ce0d4f073075a`). No existing application source, package manifest, lockfile, frontend or Rust module was changed. This establishes byte-level continuity of the code that passed the earlier tests; it does **not** turn the failed current-head runner-setup checks into passing tests.
+
+Current-head [run 38654506013](https://github.com/KooshaPari/PhenoApps/actions/runs/38654506013) failed at job initialization twice, with zero executed steps and no available decoded diagnostic log; the precise hosted scheduler/runner cause is **unknown**. Do not claim a code failure, a billing diagnosis, or a successful current-head execution from this failure.
