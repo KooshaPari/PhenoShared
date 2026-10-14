@@ -9,7 +9,7 @@ The sample has twelve custom layouts and twelve fictional example slides. I chec
 
 I'd start by reviewing your deck and agreeing on the layouts you need. Then I'd build the master, apply it to representative slides, check the output, and include short reuse instructions.
 
-My rate is $30/hour. Before starting, let's agree on scope, an hours cap and billing. I use AI-assisted tools and will confirm you're comfortable with that before processing the deck.
+My rate is $30/hour. Before starting, let's agree on scope, an hours cap and billing.
 
 Send the deck, brand assets and PowerPoint version, and I can confirm the scope and turnaround.
 
