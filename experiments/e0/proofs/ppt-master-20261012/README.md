@@ -1,26 +1,37 @@
-# Catalog operations native-layout demonstration
+# Catalog in focus
 
-This six-slide fictional quarterly review demonstrates a reusable PowerPoint layout system. It is not client work and makes no actual performance claim.
+Six-slide fictional operating review and native PowerPoint master demonstration. Freshly built sample, not previous client work. Editorial is a working direction chosen to continue the task; the user liked the concept starting points but has not selected or accepted this deck.
 
-## Reusable layouts
+## Design sequence and provenance
 
-1. Editorial cover: dark navy background and large title.
-2. Section opener: section label, heading and context.
-3. Executive summary: primary metric and explanatory narrative.
-4. Evidence chart: native editable stacked chart plus interpretation.
-5. Comparison table: native editable evidence table plus conclusion.
-6. Recommendation: decision context and two editable content columns.
+1. AI raster dream concepts established possible art directions.
+2. External visual references informed the working direction: [Hubs pitch deck](https://www.behance.net/gallery/237204911/Pitch-Deck-Presentation-Template) for oversized black/white/orange typography and asymmetric composition; [Moscovita Studio pitch deck](https://www.behance.net/gallery/122255733/Studio-Pitch-Deck) for generous space, small metadata and page numbering. These supply design principles only. No licensed artwork or template files were copied.
+3. `wireframe.webp` and the wireframe builder output were rendered and reviewed before final drafting.
+4. Native editable text, placeholders, chart and table implement the structural plan. `assets/cover-art.jpg` is separately generated raster decorative imagery, converted from the original PNG to JPEG at quality 88 without changing its composition. It depicts a fictional still life, not real products or a client event.
+5. Every final slide was rendered and visually inspected. All six layouts passed fresh-slide creation after final PPTX reimport.
 
-The custom layouts link to a custom native slide master. The deck uses theme colors and Nimbus Sans, a modern sans-serif verified in the supplied runtime. All slides include a fictional disclosure and editable page numbers. Text, native chart series and table cells remain editable.
+## Layouts
 
-## Demonstration arithmetic
+Cover, section opener, summary, chart, exception table, proposed pilot. One custom master with six custom layouts and native placeholders. Slide 4 contains an editable column chart with a materialized literal-data workbook. Slide 5 contains an editable table. Backgrounds and decorative picture are intentionally distinct from editable evidence.
 
-Four batches contain 200 reviewed records each. Missing-source, specification-mismatch and duplicate exceptions sum to 36, 30, 24 and 18, totaling 108. Passing records equal 200 minus those totals: 164, 170, 176 and 182. Across all batches, 692 of 800 records pass (86.5%). The exception count drops 50% from the first batch to the fourth. All numbers are deliberately invented demonstration data.
+## Fictional data
 
-## Verification and limitations
+Four batches of 200 records give 800 reviewed. Exceptions 36 + 30 + 24 + 18 = 108. Passing 164 + 170 + 176 + 182 = 692. Passing rate 692 / 800 = 86.5%. Exceptions decline (36 - 18) / 36 = 50%. Missing sources, specification mismatches and duplicates are mutually exclusive. The 400-record next pilot is proposed, not observed.
 
-The finalizer checks six slides, native chart ownership on slide 4, native table ownership on slide 5, theme/font policy, package integrity and reimport. After reimporting the final PPTX, a fresh slide reused each of the six custom layouts, instantiated its native placeholders and accepted a new title. The six-slide reuse copy exported successfully. `reuse-verification.json` records the checks.
+## Reproduce
 
-Each final slide was rendered after reimport and visually inspected. `preview.webp` shows the entire deck. Individual `slide-*.png` files support full-size inspection.
+Use the installed Codex primary runtime, ArtifactTool and Presentations skill helpers. No python-pptx. Preserve `assets/cover-art.jpg` exactly. Fonts: Nimbus Sans and Nimbus Sans Narrow. Set `EDITORIAL_WORKSPACE` to this project's absolute root. Run the builder with `wireframe` before `final`.
 
-Desktop PowerPoint was unavailable. The New Slide / Reset interface and edits in actual Office remain untested. This is a PPTX with reusable native layouts, not a POTX. Artifact Tool's default master and standard layouts remain in addition to the six custom layouts. The chart uses an embedded literal-data workbook, preserving invented demonstration values rather than external source formulas. Font availability on a buyer's machine still needs confirmation.
+```sh
+mkdir -p build output
+ln -s "$CODEX_PRIMARY_RUNTIME_NODE_MODULES" build/node_modules
+export EDITORIAL_WORKSPACE="$PWD"
+"$CODEX_PRIMARY_RUNTIME_NODE" build/build.mjs wireframe
+"$CODEX_PRIMARY_RUNTIME_NODE" build/build.mjs final
+```
+
+The finalizer refuses to overwrite an existing final file. Use a clean output directory or new final filename for a rebuild. Runtime, fonts and skill paths are prerequisites. Native object structure is reproducible from source plus saved image bytes. Image-generation prompts alone do not guarantee identical pixels, nor is byte-for-byte PPTX output guaranteed across runtime versions.
+
+## Verification limits
+
+The exported PPTX reimported, rendered, and accepted six newly inserted slides using all six custom layouts with native placeholder creation. Finalizer checks passed for slide count, native chart/table, workbook data, package integrity and fonts. This does not prove desktop PowerPoint New Slide or Reset behavior. Desktop PowerPoint was not opened. This is a PPTX demonstration, not a POTX template. Font availability on another computer remains a recipient dependency. User acceptance pending. No buyer attachment or submission occurred.
