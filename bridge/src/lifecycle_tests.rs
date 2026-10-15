@@ -34,6 +34,7 @@ fn app_for(dir: &Path, adapter: Adapter) -> (Arc<App>, crate::auth::Device) {
             socket: dir.join("bridge.sock"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            access: None,
             apns: None,
             herdr: None,
             terminals: vec![],
@@ -116,7 +117,7 @@ async fn shutdown_stops_adapter_and_pty_and_removes_owned_socket() {
         *client_for_signal.lock().await = Some(UnixStream::connect(&socket_path).await.unwrap());
         tokio::time::sleep(Duration::from_millis(50)).await;
     };
-    serve_until(app.clone(), listener, Router::new(), None, signal)
+    serve_until_with_access(app.clone(), listener, Router::new(), None, None, signal)
         .await
         .unwrap();
 

@@ -23,6 +23,7 @@ async fn subprocesses_isolate_same_ids_and_survive_detach() {
             socket: dir.path().join("socket"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            access: None,
             apns: None,
             herdr: None,
             terminals: vec![],

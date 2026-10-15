@@ -10,20 +10,22 @@ use tokio_rustls::TlsAcceptor;
 
 const SHUTDOWN_GRACE: Duration = Duration::from_secs(5);
 
-pub async fn serve(
+pub async fn serve_with_access(
     app: Arc<App>,
     tcp: TcpListener,
     router: Router,
     tls: Option<TlsAcceptor>,
+    access: Option<(TcpListener, Router)>,
 ) -> io::Result<()> {
-    serve_until(app, tcp, router, tls, shutdown_signal()).await
+    serve_until_with_access(app, tcp, router, tls, access, shutdown_signal()).await
 }
 
-async fn serve_until(
+async fn serve_until_with_access(
     app: Arc<App>,
     tcp: TcpListener,
     router: Router,
     tls: Option<TlsAcceptor>,
+    access: Option<(TcpListener, Router)>,
     shutdown_signal: impl Future<Output = ()> + Send,
 ) -> io::Result<()> {
     socket::recover_stale(&app.config.socket).await?;
@@ -65,7 +67,17 @@ async fn serve_until(
         }
     });
 
-    let mut http = Box::pin(transport::serve(tcp, router, tls, app.shutdown.subscribe()));
+    let native_shutdown = app.shutdown.subscribe();
+    let access_shutdown = native_shutdown.clone();
+    let mut http = Box::pin(async move {
+        if let Some((listener, access_router)) = access {
+            let native = transport::serve(tcp, router, tls, native_shutdown);
+            let external = transport::serve(listener, access_router, None, access_shutdown);
+            tokio::try_join!(native, external).map(|_| ())
+        } else {
+            transport::serve(tcp, router, tls, access_shutdown).await
+        }
+    });
     let mut ipc = Box::pin(serve_unix(unix, app.clone()));
     enum First {
         Signal,

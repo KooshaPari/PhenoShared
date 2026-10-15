@@ -29,6 +29,7 @@ async fn websocket_replay_and_open_retry_keep_one_process() {
             socket: temp.path().join("s"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            access: None,
             apns: None,
             herdr: None,
             terminals: vec![],
