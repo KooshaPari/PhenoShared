@@ -28,3 +28,4 @@ ring = "0.17"
 tokio-tungstenite = "0.29"
 tempfile = "3"
 tower = { version = "0.5", features = ["util"] }
+rsa = { version = "0.9.10", features = ["sha2"] }
