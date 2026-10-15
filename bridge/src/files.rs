@@ -10,9 +10,11 @@ use std::{
     fs,
     io::{self, Read, Write},
     path::{Component, Path},
+    sync::Mutex,
 };
 
 const LIMIT: u64 = 1024 * 1024;
+static FILE_WRITE_LOCK: Mutex<()> = Mutex::new(());
 
 fn input<'a>(params: &'a Value, name: &str) -> io::Result<&'a str> {
     params
@@ -142,6 +144,12 @@ pub fn read(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
 }
 
 pub fn write(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
+    // Keep the revision check and replacement in one critical section. The service
+    // handles writes in one process, so this also orders unconditional writes against
+    // conditional writes that use expectedRevision.
+    let _write_guard = FILE_WRITE_LOCK
+        .lock()
+        .map_err(|_| io::Error::other("file write lock poisoned"))?;
     let (parent, name) = parent(app, device, params)?;
     let content = input(params, "content")?;
     if content.len() as u64 > LIMIT {
@@ -196,23 +204,8 @@ pub fn diff(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
     let (parent, name) = parent(app, device, params)?;
     contents(&parent, &name)?;
     let root = root(app, device, input(params, "workspaceId")?)?;
-    let mut command = std::process::Command::new("git");
+    let mut command = git_diff_command(input(params, "path")?);
     command
-        .args([
-            "--no-pager",
-            "-c",
-            "core.fsmonitor=false",
-            "diff",
-            "--no-ext-diff",
-            "--no-textconv",
-            "--no-color",
-            "HEAD",
-            "--",
-            input(params, "path")?,
-        ])
-        .env("GIT_CONFIG_NOSYSTEM", "1")
-        .env("GIT_CONFIG_GLOBAL", "/dev/null")
-        .env("GIT_OPTIONAL_LOCKS", "0")
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::null());
@@ -239,6 +232,29 @@ pub fn diff(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
     }
     let content = String::from_utf8(bytes).map_err(io::Error::other)?;
     Ok(json!({"content":content,"base":"HEAD","trackedOnly":true}))
+}
+
+fn git_diff_command(path: &str) -> std::process::Command {
+    let mut command = std::process::Command::new("git");
+    command
+        .env_clear()
+        .env("PATH", std::env::var_os("PATH").unwrap_or_default())
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .env("GIT_CONFIG_GLOBAL", "/dev/null")
+        .env("GIT_OPTIONAL_LOCKS", "0")
+        .args([
+            "--no-pager",
+            "-c",
+            "core.fsmonitor=false",
+            "diff",
+            "--no-ext-diff",
+            "--no-textconv",
+            "--no-color",
+            "HEAD",
+            "--",
+            path,
+        ]);
+    command
 }
 
 #[cfg(test)]
