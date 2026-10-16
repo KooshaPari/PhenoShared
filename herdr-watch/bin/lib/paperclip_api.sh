@@ -1,0 +1,71 @@
+# lib/paperclip_api.sh — paperclip HTTP probes + pane-binding owner resolver
+#
+# Reachability probe + the only live dispatch-path owner resolver. The
+# pane-binding path probes paperclip's actual `assignedPaneId`/`paneId`/
+# `terminalPaneId` fields; a label-only match is NOT ownership per
+# eagle DEFECT-2 / rabbit directive 2026-10-16 01:14Z. The deprecated
+# name-match function is preserved as a no-op shim for documentation.
+
+# Check paperclip reachability
+paperclip_reachable() {
+  curl -sS -m 3 -o /dev/null -w "%{http_code}" "$PAPERCLIP_BASE/api/health" 2>/dev/null | grep -q '^2\|^3' && return 0 || return 1
+}
+
+# Resolve pane to a paperclip agent via the actual pane binding
+# (assignedPaneId / paneId field) so the reportsTo chain is real.
+# Output fields: id|name|reportsTo|status|pane_binding_state
+#   pane_binding_state in {bound, unbound, schema_unknown, api_error}
+# Per rabbit directive 2026-10-16 01:14Z + eagle DEFECT-2: a label-only match
+# is NOT ownership. We probe the paperclip schema for a known pane-binding
+# field; if absent, return `schema_unknown` so the caller can mark
+# `no_pane_binding_in_paperclip_schema` and preserve the unknown.
+resolve_pane_owner_via_pane_binding() {
+  local pane_id="$1"
+  local label="$2"
+  local agent_payload
+  agent_payload=$(curl -sS -m 5 -H "X-Paperclip-Local: trusted" \
+    "$PAPERCLIP_BASE/api/companies/$COMPANY_ID/agents" 2>/dev/null) || {
+      echo "|||+api_error"
+      return
+    }
+  if [ -z "$agent_payload" ]; then
+    echo "|||+api_error"
+    return
+  fi
+  # Probe the schema for a known pane-binding field. paperclip currently
+  # exposes: assignedPaneId, paneId, terminalPaneId. We probe each in
+  # order; first match wins. If none of the keys is present in any
+  # returned agent record, the schema is unknown to us.
+  printf '%s' "$agent_payload" | python3 -c "
+import json,sys
+try:
+  d=json.load(sys.stdin).get('result',{}).get('agents',[])
+except Exception:
+  print('|||+api_error')
+  sys.exit(0)
+# Probe schema
+candidates=['assignedPaneId','paneId','terminalPaneId']
+schema_hits=set()
+for a in d:
+  for k in candidates:
+    if k in a:
+      schema_hits.add(k)
+if not schema_hits:
+  print('|||+schema_unknown')
+  sys.exit(0)
+# Find the agent whose binding field matches pane_id
+for a in d:
+  for k in candidates:
+    if a.get(k) == '$pane_id':
+      print(f\"{a.get('id','')}|{a.get('name','')}|{a.get('reportsTo') or ''}|{a.get('status','')}|bound\")
+      sys.exit(0)
+print('|||unbound')
+" 2>/dev/null
+}
+
+# Backwards-compat shim: keep the old name-match function available for
+# documentation; NOT used by the live dispatch path.
+resolve_pane_owner() {
+  local pane_label="$1"
+  echo "|||+deprecated_name_match_only"
+}
