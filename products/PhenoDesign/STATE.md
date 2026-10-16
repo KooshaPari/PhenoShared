@@ -1,8 +1,8 @@
 # PhenoDesign — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1169864396`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-09-20. **Repository ID:** `1169864396`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `d11733b1525cb97e045dc7f8d67a05df5501f6c1` (2026-09-09T07:55:14Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `825c158e4b46ca55bd84dd0422335f11272be922` (2026-09-20T08:09:51Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

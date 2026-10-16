@@ -1,8 +1,8 @@
 # ShareCLI — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1191459198`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-16. **Repository ID:** `1191459198`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `19cdb88da5e79f0b06953499d51444016c07e8d2` (2026-09-16T10:03:02Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `e182151d4183c964547c017a4cc3f606a7cfb8ae` (2026-10-16T23:20:03Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

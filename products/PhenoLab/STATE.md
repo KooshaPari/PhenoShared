@@ -1,8 +1,8 @@
 # PhenoLab — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1269695199`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-04. **Repository ID:** `1269695199`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `47758a1010adb89629cdf8e2827c795b0158e0f0` (2026-09-12T06:14:58Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `7ecaea282fe4cf8be5862df171c09f113c4fc442` (2026-10-01T20:40:21Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

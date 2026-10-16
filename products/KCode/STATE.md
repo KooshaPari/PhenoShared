@@ -1,8 +1,8 @@
 # KCode — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1365855438`. **Default branch:** `master`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-16. **Repository ID:** `1365855438`. **Default branch:** `master`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `88a996e030c203e776b31ca61720d09b362d787a` (2026-09-15T23:00:41Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `748eeaa1e1f45a87a5d6d230963c6ad98495525b` (2026-10-16T22:33:17Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

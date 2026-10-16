@@ -1,6 +1,6 @@
 # CivicWarfare — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1308570444`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-02. **Repository ID:** `1308570444`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
 **Sampled commit:** `f300fe92589995fe8a2a5cd984916cf59b7f94d4` (2026-09-12T07:46:39Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 

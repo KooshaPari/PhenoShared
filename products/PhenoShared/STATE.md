@@ -1,8 +1,8 @@
 # PhenoShared — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1200273587`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-16. **Repository ID:** `1200273587`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `345c602d789649a008c003fd19d0773c7cd8f846` (2026-09-16T10:17:42Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `1448514e5692d8de6e40be8c7b67c6b5168f9fe2` (2026-10-15T03:53:41Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

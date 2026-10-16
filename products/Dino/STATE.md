@@ -1,8 +1,8 @@
 # Dino — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1177712269`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-14. **Repository ID:** `1177712269`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `17119051e782b32615413049c1c3cd207f0b540e` (2026-09-12T10:07:56Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `5bf5d56d13f7e89262cc351ac454143fd1b8a7db` (2026-10-01T21:46:41Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

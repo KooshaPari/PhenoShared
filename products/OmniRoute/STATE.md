@@ -1,8 +1,8 @@
 # OmniRoute — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1226171396`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-16. **Repository ID:** `1226171396`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `863b427a0077fb6a8efe350412f510521389b833` (2026-09-16T08:34:53Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `ecfe06c6f7427e3cf087961e69f02bb0139ab554` (2026-10-16T03:41:45Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

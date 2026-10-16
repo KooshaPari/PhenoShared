@@ -1,8 +1,8 @@
 # Civis — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1164684442`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-16. **Repository ID:** `1164684442`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `8650471500928f047370585d8fe5c43275b18aaf` (2026-09-16T09:35:26Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `2bcb231c7f3e11835a49e3d467fb2b91634aa988` (2026-10-16T17:14:33Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

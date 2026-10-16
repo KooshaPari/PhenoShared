@@ -1,8 +1,8 @@
 # PhenoRegistry — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1201113097`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-16. **Repository ID:** `1201113097`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `8502db07c1692fba78dd221154322938532f5bd0` (2026-09-15T20:04:40Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `1b392453fb0feb015dd2bf5434401606c478d6d9` (2026-10-16T20:54:46Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

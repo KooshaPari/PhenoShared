@@ -1,8 +1,8 @@
 # PhenoFabric — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1363521465`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-16. **Repository ID:** `1363521465`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `3c052cc28d80b5dcc0170e56c7364311373390de` (2026-09-16T05:27:34Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `235dc18b2a8ab215199a785e02e9328ed745830c` (2026-10-16T22:59:22Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

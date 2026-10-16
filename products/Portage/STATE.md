@@ -1,8 +1,8 @@
 # Portage — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1165351720`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-01. **Repository ID:** `1165351720`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `7204235dbbe81317c61ae5d2b994d671a63523f4` (2026-09-16T08:13:39Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `7593f02f9b370edbbbf447d44c17645db3d19316` (2026-09-20T08:21:27Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

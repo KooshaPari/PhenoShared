@@ -1,8 +1,8 @@
 # KooshaPari — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1349458262`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-16. **Repository ID:** `1349458262`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `9ac2bdb938453e67858e451867613224365ea85b` (2026-09-15T08:51:22Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `e95e76367f0ae4c8db98b8ffa344dff43b438777` (2026-10-16T06:32:03Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

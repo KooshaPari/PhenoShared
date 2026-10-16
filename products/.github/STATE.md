@@ -1,8 +1,8 @@
 # .github — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1199812615`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-09-29. **Repository ID:** `1199812615`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `bcd1aac744881e1600573918973b7f9494de2153` (2026-09-16T08:51:20Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `cd830c23ca4c33b9613b5e9f2f513f7267a55524` (2026-09-22T21:00:28Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

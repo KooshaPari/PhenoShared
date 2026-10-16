@@ -1,8 +1,8 @@
 # HeliosCLI — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1165315873`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-16. **Repository ID:** `1165315873`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `1615dcd44f76aea55fbd04912b27d20b3536319f` (2026-09-16T10:27:00Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `5093c0b7bb5f8a108a7e86ded6016c3b9e5d657f` (2026-10-08T07:48:59Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 

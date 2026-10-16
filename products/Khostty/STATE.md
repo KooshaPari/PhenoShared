@@ -1,8 +1,8 @@
 # Khostty — bounded current-state evaluation
 
-**Observation date:** September 16, 2026. **Repository ID:** `1322607630`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
+**Observation date:** 2026-10-16. **Repository ID:** `1322607630`. **Default branch:** `main`. **One owner chat:** user-reported, not observed here.
 
-**Sampled commit:** `79e27b63f96669b26f1346a1b9985c327311bd6e` (2026-09-15T04:39:50Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
+**Sampled commit:** `4c9e4c57a1138087053ba740083bb2d665348b6d` (2026-10-16T22:42:23Z). This is the latest default-history item returned at that repository read, not an atomic portfolio tip or a view of all branches/local state.
 
 ## What moved
 
