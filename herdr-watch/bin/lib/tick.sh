@@ -52,7 +52,13 @@ run_tick() {
 
     local owner_pane="" owner_paperclip_id="" owner_status="" verify_state="UNOWNED"
     local verify_blocker="no_paperclip_link"
-    local r="||"
+    # Hoisted owner-resolution pipe-string. Was previously `local r="||"`
+    # here AND `local r; r=$(resolve_...)` inside the if-block, which
+    # shadowed the outer `r` so the heredoc reference at line ~203 read
+    # the literal "||" instead of the resolved value (paperclip_name was
+    # always empty). Fix: hoist a uniquely-named variable and write to
+    # it directly inside the if-block, no inner `local` redeclaration.
+    local owner_resolution="||"
     local owner_name="" owner_parent=""
     local new_state="active" lifecycle_ev="" sunset_pending_at=""
     local operator_declaration="$HOME/.config/herdr-watch/operator-declarations/herdr_pane:$pane_id.json"
@@ -63,12 +69,13 @@ run_tick() {
       # (assignedPaneId or equivalent) so the reportsTo chain is real, not
       # a label guess. If paperclip has no such field, fall back to UNOWNED
       # with `no_pane_binding_in_paperclip_schema` (preserve unknowns).
-      local r; r=$(resolve_pane_owner_via_pane_binding "$pane_id" "$label")
-      owner_paperclip_id=$(printf '%s' "$r" | cut -d'|' -f1)
-      local owner_name; owner_name=$(printf '%s' "$r" | cut -d'|' -f2)
-      local owner_parent; owner_parent=$(printf '%s' "$r" | cut -d'|' -f3)
-      owner_status=$(printf '%s' "$r" | cut -d'|' -f4)
-      local pane_binding; pane_binding=$(printf '%s' "$r" | cut -d'|' -f5)
+      # Write directly to the hoisted `owner_resolution` (no inner `local`).
+      owner_resolution=$(resolve_pane_owner_via_pane_binding "$pane_id" "$label")
+      owner_paperclip_id=$(printf '%s' "$owner_resolution" | cut -d'|' -f1)
+      local owner_name; owner_name=$(printf '%s' "$owner_resolution" | cut -d'|' -f2)
+      local owner_parent; owner_parent=$(printf '%s' "$owner_resolution" | cut -d'|' -f3)
+      owner_status=$(printf '%s' "$owner_resolution" | cut -d'|' -f4)
+      local pane_binding; pane_binding=$(printf '%s' "$owner_resolution" | cut -d'|' -f5)
       if [ -n "$owner_paperclip_id" ] && [ -n "$owner_parent" ] && [ -n "$owner_status" ] && [ "$pane_binding" = "bound" ]; then
         verify_state="VERIFIED"
         verify_blocker=""
@@ -200,7 +207,7 @@ run_tick() {
   "owner": {
     "pane_id": "$parent_pane",
     "paperclip_id": "$owner_paperclip_id",
-    "paperclip_name": "$(printf '%s' "$r" 2>/dev/null | cut -d'|' -f2)",
+    "paperclip_name": "$(printf '%s' "$owner_resolution" 2>/dev/null | cut -d'|' -f2)",
     "verified": $([ "$verify_state" = "VERIFIED" ] && echo "true" || echo "false"),
     "verify_state": "$verify_state",
     "verify_blocker": "$verify_blocker",
@@ -246,66 +253,14 @@ EOF_HERDR
     log "group $g members=$members_n cadence=${cadence}s observe_only=true (iteration only; no separate plist)"
   done
 
-  # 3) Paperclip projects + issues inventory (per rabbit step-2 + eagle
-  # DEFECT-3). Preserve API failure as state=blocked; emit only a schema
-  # stub when paperclip is reachable but real discovery is not yet wired.
-  for kind_endpoint in "paperclip_project:projects" "paperclip_issue:issues"; do
-    local kind="${kind_endpoint%%:*}"
-    local ep="${kind_endpoint##*:}"
-    local payload http_code
-    http_code=$(curl -sS -m 5 -o /tmp/herdr-watch.${kind}.payload -w "%{http_code}" \
-      "$PAPERCLIP_BASE/api/companies/$COMPANY_ID/$ep" 2>/dev/null || echo "000")
-    payload=$(cat /tmp/herdr-watch.${kind}.payload 2>/dev/null || echo "")
-    rm -f /tmp/herdr-watch.${kind}.payload
-    local verify_state="UNOWNED" verify_blocker="kind_discovery_not_yet_implemented"
-    local item_state="active" lifecycle_ev=""
-    if [ "$paperclip_up" != "true" ]; then
-      verify_blocker="api_error=connection_refused_or_paperclip_unreachable"
-      item_state="blocked"
-      lifecycle_ev="paperclip_unreachable_at_tick"
-    elif [ "$http_code" -ge 500 ] 2>/dev/null && [ "$http_code" -lt 600 ] 2>/dev/null; then
-      verify_blocker="api_error=5xx_http=$http_code"
-      item_state="blocked"
-      lifecycle_ev="paperclip_5xx_at_tick"
-    elif [ "$http_code" -ge 400 ] 2>/dev/null && [ "$http_code" -lt 500 ] 2>/dev/null; then
-      verify_blocker="api_error=4xx_http=$http_code"
-      item_state="blocked"
-      lifecycle_ev="paperclip_4xx_at_tick"
-    elif [ -z "$payload" ]; then
-      verify_blocker="api_error=empty_payload"
-      item_state="blocked"
-      lifecycle_ev="paperclip_empty_response_at_tick"
-    fi
-    write_state "${kind}:_discovery_pending" "$(cat <<EOF_K
-{
-  "id": "${kind}:_discovery_pending",
-  "kind": "$kind",
-  "owner": {
-    "verified": false,
-    "verify_state": "$verify_state",
-    "verify_blocker": "$verify_blocker",
-    "source": "schema_stub_or_api_failure"
-  },
-  "state": "$item_state",
-  "previous_state": "$item_state",
-  "next_action": "wire_paginated_GET_/api/companies/<org>/$ep",
-  "last_evidence_at": "$now",
-  "last_evidence_source": "none_or_api_failure",
-  "blockers": ["$verify_blocker"],
-  "do_not": false,
-  "lifecycle": {
-    "completed_at": null,
-    "sunset_pending_at": null,
-    "sunset_at": null,
-    "evidence_for_terminal": "${lifecycle_ev:-}"
-  },
-  "last_tick_at": "$now",
-  "last_dispatch_action": "observed_kind_stub"
-}
-EOF_K
-)"
-  done
-  log "kinds paperclip_project paperclip_issue emitted (api_failure_preserved_as_blocked_when_applicable)"
+  # 3) Paperclip inventory: real pagination for agents/projects/issues via
+  #    lib/paperclip_inventory.sh. Replaces the prior stub-emit loop
+  #    (which wrote only _discovery_pending placeholders). When source is
+  #    healthy, per-item state files + PC_* totals are populated. When
+  #    source is unhealthy, last-known per-item state files are preserved
+  #    (no destructive overwrite) and PC_* totals are zeroed.
+  enumerate_paperclip_inventory "$paperclip_up"
+  log "paperclip_inventory: agents=$PC_AGENTS_TOTAL/$PC_AGENTS_VERIFIED projects=$PC_PROJECTS_TOTAL/$PC_PROJECTS_VERIFIED issues=$PC_ISSUES_TOTAL/$PC_ISSUES_VERIFIED"
 
   # 4) Reconcile: drop stale per-item state files for panes no longer in snapshot
   for f in "$ITEM_DIR"/herdr_pane:*.json; do
