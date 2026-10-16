@@ -216,25 +216,99 @@ _pc_historicize_discovery_stub() {
   fi
 }
 
+# Roll up existing paperclip_* per-item state files into PC_* globals.
+# Used when paperclip is unreachable so the summary exposes the
+# last-known totals instead of zeroes. Per-item state files are NOT
+# rewritten. Counts `verified`/`unowned`/`blocked` per file's
+# owner.verify_state (tolerant of malformed JSON — malformed files
+# count as blocked).
+_pc_rollup_kind() {
+  local kind="$1"
+  local prefix="$kind:"
+  local total=0 verified=0 unowned=0 blocked=0
+  local f
+  # Glob is sorted by filename so totals are deterministic across runs.
+  for f in "$ITEM_DIR"/${prefix}*.json; do
+    [ -f "$f" ] || continue
+    total=$((total + 1))
+    local vs
+    vs=$(python3 -c "
+import json, sys
+try:
+  d = json.load(open(sys.argv[1]))
+except Exception:
+  print('BLOCKED'); sys.exit(0)
+print(d.get('owner', {}).get('verify_state', 'UNOWNED'))
+" "$f" 2>/dev/null) || vs="BLOCKED"
+    case "$vs" in
+      VERIFIED) verified=$((verified + 1)) ;;
+      UNOWNED)  unowned=$((unowned + 1)) ;;
+      *)        blocked=$((blocked + 1)) ;;
+    esac
+  done
+  printf '%s\t%s\t%s\t%s\n' "$total" "$verified" "$unowned" "$blocked"
+}
+
+# Roll up all three paperclip kinds from on-disk per-item state files.
+# Sets the PC_*_TOTAL/VERIFIED/UNOWNED/BLOCKED globals. Sets PAPERCLIP_
+# INVENTORY_STALE=true so the summary records the freshness state.
+_pc_rollup_from_files() {
+  local line total verified unowned blocked
+  # Agents
+  line=$(_pc_rollup_kind "paperclip_agent")
+  total="${line%%	*}"; local rem=${line#*	}
+  verified="${rem%%	*}"; rem=${rem#*	}
+  unowned="${rem%%	*}"; blocked="${rem##*	}"
+  PC_AGENTS_TOTAL="$total"; PC_AGENTS_VERIFIED="$verified"
+  PC_AGENTS_UNOWNED="$unowned"; PC_AGENTS_BLOCKED="$blocked"
+  # Projects
+  line=$(_pc_rollup_kind "paperclip_project")
+  total="${line%%	*}"; rem=${line#*	}
+  verified="${rem%%	*}"; rem=${rem#*	}
+  unowned="${rem%%	*}"; blocked="${rem##*	}"
+  PC_PROJECTS_TOTAL="$total"; PC_PROJECTS_VERIFIED="$verified"
+  PC_PROJECTS_UNOWNED="$unowned"; PC_PROJECTS_BLOCKED="$blocked"
+  # Issues
+  line=$(_pc_rollup_kind "paperclip_issue")
+  total="${line%%	*}"; rem=${line#*	}
+  verified="${rem%%	*}"; rem=${rem#*	}
+  unowned="${rem%%	*}"; blocked="${rem##*	}"
+  PC_ISSUES_TOTAL="$total"; PC_ISSUES_VERIFIED="$verified"
+  PC_ISSUES_UNOWNED="$unowned"; PC_ISSUES_BLOCKED="$blocked"
+  PAPERCLIP_INVENTORY_STALE="true"
+}
+
 # Top-level: enumerate paperclip inventory and populate PC_* globals.
 # Args:
 #   $1 paperclip_up (true|false)
-# Returns: 0 on success (even if paperclip unhealthy; totals are zeroed).
+# Returns: 0 on success (even if paperclip unhealthy; totals are
+# rolled up from on-disk per-item state files).
 enumerate_paperclip_inventory() {
   local paperclip_up="$1"
   export NOW
   NOW=$(date -u +%FT%TZ)
 
-  # Zero all totals. Even a failed probe should leave coherent zeros.
+  # Default freshness flag — a live paginated pass is by definition fresh.
+  PAPERCLIP_INVENTORY_STALE="false"
+
+  # Zero all totals so the live pagination path can increment them
+  # cleanly. The unhealthy path overwrites these with file-rollup values
+  # inside _pc_rollup_from_files, so this zero is a no-op when paperclip
+  # is down. Per directive 2026-10-16 03:55Z.
   PC_AGENTS_TOTAL=0   PC_AGENTS_VERIFIED=0   PC_AGENTS_UNOWNED=0   PC_AGENTS_BLOCKED=0
   PC_PROJECTS_TOTAL=0 PC_PROJECTS_VERIFIED=0 PC_PROJECTS_UNOWNED=0 PC_PROJECTS_BLOCKED=0
   PC_ISSUES_TOTAL=0   PC_ISSUES_VERIFIED=0   PC_ISSUES_UNOWNED=0   PC_ISSUES_BLOCKED=0
 
   if [ "$paperclip_up" != "true" ]; then
-    # Per directive: preserve last-known per-item state files. Do NOT touch
-    # _discovery_pending stubs because we have not proven the source is
-    # healthy yet — leave them as honest evidence that the kind is unwired.
-    log "paperclip unhealthy; skipping real inventory pagination; preserving existing per-item state files"
+    # Per directive 2026-10-16 03:55Z (rabbit rollup-only fix): when paperclip
+    # is unreachable, do NOT zero the summary counters. Roll up the existing
+    # per-item state files so the report reflects last-known inventory. Mark
+    # the rollup stale via PAPERCLIP_INVENTORY_STALE=true so consumers can
+    # tell the numbers are not from a live paginated pass. Do NOT touch
+    # _discovery_pending stubs (we have not proven the source is healthy)
+    # and do NOT rewrite per-item state files.
+    _pc_rollup_from_files
+    log "paperclip unhealthy; rolled up PC inventory from per-item state files (stale=true); preserving existing per-item state files"
     return 0
   fi
 

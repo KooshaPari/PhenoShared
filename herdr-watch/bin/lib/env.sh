@@ -35,6 +35,11 @@ HERDR_PARSE_ERROR=""
 HERDR_SNAPSHOT_TS=""
 PAPERCLIP_PARSE_ERROR=""
 PAPERCLIP_LAST_HTTP="000"
+# Freshness of the inventory rollup. Set by lib/paperclip_inventory.sh: "false"
+# after a healthy paginated pass writes the totals; "true" when totals were
+# rolled up from on-disk per-item state files because paperclip was
+# unreachable. Exposed in heartbeat.last.json as paperclip_inventory_stale.
+PAPERCLIP_INVENTORY_STALE="false"
 
 log() {
   printf '%s [heartbeat] %s\n' "$(date -u +%FT%TZ)" "$*" | tee -a "$LOG_DIR/heartbeat.log"

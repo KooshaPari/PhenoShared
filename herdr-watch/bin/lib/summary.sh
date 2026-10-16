@@ -107,6 +107,11 @@ write_summary() {
   export HBS_PC_ISSUES_VERIFIED="$pc_issues_verified"
   export HBS_PC_ISSUES_UNOWNED="$pc_issues_unowned"
   export HBS_PC_ISSUES_BLOCKED="$pc_issues_blocked"
+  # Freshness of the PC inventory rollup. Set by lib/paperclip_inventory.sh:
+  # "false" when a live paginated pass wrote the totals; "true" when the
+  # totals were rolled up from on-disk per-item state files because
+  # paperclip was unreachable. Per directive 2026-10-16 03:55Z.
+  export HBS_PC_INVENTORY_STALE="${PAPERCLIP_INVENTORY_STALE:-false}"
 
   # Build missing_mappings DYNAMICALLY per directive 2026-10-16 02:58Z:
   # state only what is actually missing. We pass the lines as a
@@ -238,6 +243,7 @@ d = {
   "dispatches_skipped_donot": i('HBS_DISPATCHES_SKIPPED_DONOT'),
   "dispatches_skipped_herdr_unavailable": i('HBS_DISPATCHES_SKIPPED_HERDR_UNAVAILABLE'),
   "dispatches_completed": i('HBS_DISPATCHES_COMPLETED'),
+  "paperclip_inventory_stale": b('HBS_PC_INVENTORY_STALE', False),
   "errors": i('HBS_ERRORS'),
   "error_herdr_snapshot": i('HBS_ERROR_HERDR_SNAPSHOT'),
   "error_herdr_parse": i('HBS_ERROR_HERDR_PARSE'),
