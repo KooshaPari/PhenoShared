@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "group": "staffswe",
+  "observe_only": true,
+  "description": "StaffSWE panes. Per design (c): when VP-Engineering is in error, watchers skip the VP-Engineering poke channel. In observe-only mode, no pokes are issued at all regardless of parent state.",
+  "cadence_seconds": 600,
+  "max_stuck_minutes": 10,
+  "cooldown_minutes": 5,
+  "members": [
+    { "pane_id": "w7:p1K", "label": "StaffSWE-Jcode",   "parent": "w7:p1F", "kind": "staffswe", "intended_parent_paperclip_id": "3fcfc012-6f39-4907-bc0e-516ba6bd3779" },
+    { "pane_id": "w7:p1L", "label": "StaffSWE-Codex",   "parent": "w7:p1F", "kind": "staffswe", "intended_parent_paperclip_id": "3fcfc012-6f39-4907-bc0e-516ba6bd3779" },
+    { "pane_id": "w7:p1M", "label": "StaffSWE-Kcode",   "parent": "w7:p1F", "kind": "staffswe", "intended_parent_paperclip_id": "3fcfc012-6f39-4907-bc0e-516ba6bd3779" },
+    { "pane_id": "w7:p1N", "label": "StaffSWE-WinRemote", "parent": "w7:p1F", "kind": "staffswe", "intended_parent_paperclip_id": "3fcfc012-6f39-4907-bc0e-516ba6bd3779" }
+  ],
+  "actions": {
+    "on_error": "log_only",
+    "on_stuck": "log_only",
+    "on_recovery": "log_only"
+  },
+  "ownership_verified": false,
+  "ownership_note": "intended_parent_paperclip_id references VP-Engineering per the org chart. The pane ID itself must be confirmed against the live herdr api snapshot before observe_only is flipped to false. Until then, no messages are sent to w7:p1F (VP-Engineering) even on error."
+}

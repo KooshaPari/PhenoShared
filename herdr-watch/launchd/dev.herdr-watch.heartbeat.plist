@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>dev.herdr-watch.heartbeat</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-lc</string>
+        <string>cd /Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/herdr-watch/bin && exec ./heartbeat.sh run</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/herdr-watch/bin</string>
+
+    <!--
+      Recurring 600s heartbeat (10-min cadence per operator directive 2026-10-16 00:59Z).
+      RunAtLoad=true: ticks on launchd load (startup tick observed).
+      StartInterval=600: every 10 min thereafter.
+      ThrottleInterval=30: prevents respawn storms.
+      KeepAlive { SuccessfulExit: false }: clean exit 0 = park; non-zero = relaunch.
+    -->
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StartInterval</key>
+    <integer>600</integer>
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/kooshapari/.config/herdr-watch/logs/heartbeat.launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/kooshapari/.config/herdr-watch/logs/heartbeat.launchd.err.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>/Users/kooshapari</string>
+        <key>USER</key>
+        <string>kooshapari</string>
+        <key>LOGNAME</key>
+        <string>kooshapari</string>
+        <key>HERDR_WATCH_REPO</key>
+        <string>/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/herdr-watch</string>
+        <key>HERDR_WATCH_OBSERVE_ONLY</key>
+        <string>true</string>
+    </dict>
+</dict>
+</plist>

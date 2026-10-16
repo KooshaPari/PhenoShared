@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "group": "exec",
+  "observe_only": true,
+  "description": "Exec roots (no parent). Per design (b): notify-only, log + paperclip issue; NEVER poke. In observe-only mode, no notifications are emitted either.",
+  "cadence_seconds": 600,
+  "max_stuck_minutes": 10,
+  "cooldown_minutes": 5,
+  "members": [
+    { "pane_id": "w7:p1Q", "label": "Mux",    "parent": null, "kind": "exec_root" },
+    { "pane_id": "w7:p1X", "label": "Port",   "parent": null, "kind": "exec_root" },
+    { "pane_id": "w7:p1E", "label": "KCode",  "parent": null, "kind": "exec_root" },
+    { "pane_id": "w7:p1J", "label": "ShareCLI", "parent": null, "kind": "exec_root" }
+  ],
+  "actions": {
+    "on_error": "log_only",
+    "on_stuck": "log_only",
+    "on_recovery": "log_only"
+  },
+  "ownership_verified": false,
+  "ownership_note": "Exec roots have no paperclip parent by design. No autonomous cross-pane instructions will be issued; supervisors log only."
+}

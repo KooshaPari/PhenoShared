@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "group": "engineers",
+  "observe_only": true,
+  "description": "Engineer panes. Per design (c): when a parent StaffSWE errors, watchers skip the parent poke channel. In observe-only mode, no pokes are issued at all regardless of parent state.",
+  "cadence_seconds": 600,
+  "max_stuck_minutes": 10,
+  "cooldown_minutes": 5,
+  "members": [
+    { "pane_id": "w7:p1G", "label": "Engineer-General",    "parent": "w7:p1K", "kind": "engineer", "intended_parent_paperclip_id": null },
+    { "pane_id": "w7:p1H", "label": "Engineer-Specialist", "parent": "w7:p1L", "kind": "engineer", "intended_parent_paperclip_id": null }
+  ],
+  "actions": {
+    "on_error": "log_only",
+    "on_stuck": "log_only",
+    "on_recovery": "log_only"
+  },
+  "ownership_verified": false,
+  "ownership_note": "Engineer pane parent links to a StaffSWE pane (cross-pane). No paperclip parent IDs set because engineer panes in this host don't have a direct paperclip agent; their parent is the StaffSWE pane. In observe-only mode, no messages are sent to StaffSWE panes (w7:p1K, w7:p1L) on error."
+}

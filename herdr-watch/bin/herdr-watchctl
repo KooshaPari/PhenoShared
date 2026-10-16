@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# herdr-watchctl — controller for herdr-watch supervisors
+#
+# Usage:
+#   herdr-watchctl status                    # show all groups
+#   herdr-watchctl status <group>            # show one group
+#   herdr-watchctl tick <group>              # run one tick for a group
+#   herdr-watchctl tail <group>              # tail the group's log
+#   herdr-watchctl focused                   # show the currently-focused pane
+#   herdr-watchctl list                      # list groups
+#
+# Read-only by design. No state mutation except `tick` (which runs a single
+# herdr-watchd.sh --group <g> --once) and `tail` (which opens the log).
+
+set -uo pipefail
+
+REPO_DIR="${HERDR_WATCH_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+STATE_DIR="${HERDR_WATCH_STATE:-$HOME/.config/herdr-watch/state}"
+LOG_DIR="${HERDR_WATCH_LOG:-$HOME/.config/herdr-watch/logs}"
+LOCK_DIR="${HERDR_WATCH_LOCK:-$HOME/.config/herdr-watch/locks}"
+GROUPS=(exec staffswe engineers)
+
+cmd="${1:-help}"; shift || true
+
+show_one() {
+  local g="$1"
+  local f="$STATE_DIR/$g.json"
+  if [ -f "$f" ]; then
+    echo "=== group: $g ==="
+    cat "$f"
+    echo
+  else
+    echo "=== group: $g ==="
+    echo "(no state file yet — run \`herdr-watchctl tick $g\` first)"
+    echo
+  fi
+}
+
+case "$cmd" in
+  status)
+    target="${1:-}"
+    if [ -n "$target" ]; then
+      show_one "$target"
+    else
+      for g in "${GROUPS[@]}"; do show_one "$g"; done
+    fi
+    ;;
+  tick)
+    g="${1:-}"
+    [ -z "$g" ] && { echo "usage: herdr-watchctl tick <group>" >&2; exit 64; }
+    "$REPO_DIR/bin/herdr-watchd.sh" --group "$g" --once
+    ;;
+  tail)
+    g="${1:-}"
+    [ -z "$g" ] && { echo "usage: herdr-watchctl tail <group>" >&2; exit 64; }
+    [ -f "$LOG_DIR/$g.log" ] && tail -n 100 "$LOG_DIR/$g.log" || echo "(no log for $g yet)"
+    ;;
+  focused)
+    f="$STATE_DIR/${2:-exec}.focused"
+    if [ -f "$f" ]; then
+      cat "$f"
+    else
+      echo "(no focused-pane state yet)"
+    fi
+    ;;
+  list)
+    echo "groups: ${GROUPS[*]}"
+    for g in "${GROUPS[@]}"; do
+      lock="(no lock)"
+      [ -d "$LOCK_DIR/$g.lock.d" ] && lock="(locked)"
+      [ -f "$LOCK_DIR/$g.lock" ] && lock="(locked flock)"
+      echo "  $g  $lock"
+    done
+    ;;
+  help|-h|--help)
+    sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+  *)
+    echo "unknown command: $cmd" >&2
+    exit 64
+    ;;
+esac
