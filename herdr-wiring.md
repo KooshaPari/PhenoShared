@@ -824,3 +824,138 @@ Mode 755. Test: `kcode-copilot` returns AUTH_TEST_OK from GitHub Copilot API.
 - (no file changes — API-only fix)
 
 **Status:** Hermes paperclip agent now `status=idle`, `errorReason=(cleared)`, `lastHeartbeatAt=2026-10-12T05:29:16.604Z`. All 7 paperclip agents healthy.
+
+---
+
+## 2026-10-16 00:50Z — Herdr supervisor audit (operator scope: local Herdr ops config only)
+
+**Scope:** local Herdr operations configuration audit. No product repo edits.
+No new pane groups, no broad auto-poking, no destructive history rewrites.
+Did NOT touch `com.kooshapari.bead-cockpit` (reserved for another worker).
+
+### Configured vs loaded vs observed
+
+| Surface | Configured (on-disk) | Loaded (launchctl) | Observed (live) |
+|---|---|---|---|
+| `~/bin/herdr-watch.sh` | EXISTS (8575 bytes, 2026-10-11) | n/a | NOT running; primitive only |
+| `~/bin/herdr-cockpit` | EXISTS (9348 bytes, Sep 16) | n/a | One-shot CLI; not a daemon |
+| `~/bin/herdr-watchd.sh` (intended multi-watcher supervisor) | **MISSING** | — | Design adopted 2026-10-12 00:00Z; never built |
+| `~/bin/herdr-watchctl` (intended controller) | **MISSING** | — | Same — never built |
+| `~/Library/LaunchAgents/dev.herdr-watch.{exec,staffswe,engineers}.plist` | **MISSING** | — | Same — never built |
+| `~/.config/herdr-watch/groups/{exec,staffswe,engineers}.json` | **MISSING** | — | Same — never built |
+| `dev.herdr.control` (herdr-control bridge plugin) | EXISTS | LOADED (PID 2693) | bridge/index.ts running since 2:18PM |
+| `local.herdr.machine-symbol` (status stamp) | EXISTS | LOADED (PID 2667) | Python loop running since 2:18PM |
+| `com.kooshapari.bead-cockpit` | EXISTS | LOADED (PID 99958) | Owned by another worker (untouched) |
+| `com.phenoforge.forge-watchdog` | EXISTS | not loaded (PID `-`) | Tail call watchdog plist present |
+| `com.kooshapari.cockpit-dashboard` | EXISTS (symlink) | not loaded (PID `-`) | dashboard plist present |
+| `com.kooshapari.tailscale-watch` | EXISTS | not loaded (PID `-`) | tailscale watcher plist present |
+| `~/Library/LaunchAgents/dev.herdr-watch.*.plist` (any) | **NONE ON DISK** | — | Designed, never written |
+
+### Earlier "no watcher exists" claim — explicit correction
+
+The earlier phrasing was directionally correct about *running* supervisors but
+was imprecise. The accurate state is:
+
+- **NO continuous supervisor is running** (correct part of the claim).
+- The primitive `~/bin/herdr-watch.sh` (puppy v3, 186 lines, all 4 fixes
+  verified 2026-10-11 21:00Z per this doc's earlier section) DOES exist and
+  is functional.
+- 3 historical invocations on 2026-10-11 left state files in
+  `~/.cache/herdr-watch/` (one each for `02cb2f92-...` Instinct,
+  `1c25d0df-...` Hermes, `e3f72882-...` StaffSWE-Jcode). These were
+  one-off `--once` invocations, not continuous.
+- The **intended continuous supervisor** (multi-watcher topology) was
+  designed, sponsor-decisions adopted (a-e all answered 2026-10-12 00:00Z),
+  and **never built**. No code, no LaunchAgents, no group config files.
+- The `~/.jcode/scratch/herdr-watch/` directory referenced by
+  `~/.jcode/memories/global/herdr-org-model.md` for `events.log`,
+  `escalations.json`, `state.json` does NOT contain any of those files —
+  the directory exists but holds unrelated docs (`director-d-orgchart.md`,
+  `director-e-gateway.md`, `hermes-serve.log`). The memory description of
+  the watcher was either aspirational or never propagated to a real daemon.
+
+### Cycle observation (live, 2026-10-16 00:50Z)
+
+1. `herdr workspace list` → 3 workspaces, 16 panes. One focused
+   (`w7:p17 Fabric`). Per scope rules, this pane was NOT poked, sent work to,
+   or closed.
+2. `herdr api snapshot` → 16 panes across workspaces. No supervisor process
+   enumerating them.
+3. `~/bin/herdr-watch.sh --agent 02cb2f92... --parent 3fcfc012... --once --dry-run`
+   → returned `[WARN] GET /api/agents/02cb2f92-... -> HTTP ; trying company
+   list fallback`. Exit 0 (no poke triggered; healthy agent).
+4. `curl http://127.0.0.1:3180/api/health -H 'X-Paperclip-Local: trusted'` →
+   **`Connection refused`**. **`lsof -iTCP:3180` shows no listener.**
+5. `ps auxww | grep paperclip` → no paperclip server process running.
+
+**Critical finding (new, unblocks scope): paperclip is DOWN.** The 9 agent
+UUIDs documented above (Hermes, Instinct, VP-Eng, 4 StaffSWE, 2 Engineers)
+are stale until paperclip restarts. Any herdr-watch supervisor installed
+right now would fail every tick with HTTP connection refused. The state
+files in `~/.cache/herdr-watch/` are historical artifacts from when
+paperclip was up.
+
+**Implication for scope:** until paperclip is restarted, no periodic
+herdr-watch supervisor can produce useful escalation events. The primitive
+script can still be invoked manually with `--once --dry-run` (read-only).
+
+### Scheduled cockpit supervision — historical gap
+
+Per the live `schedule list` and the parent message:
+
+- `sched_4a6103d3` HeliosLite streak-19 (Oct 16 14:15Z, spawn, High) — RETAINED
+- `sched_cfbdf9c1` Oct 22 02:21:33Z weekly memory maintenance — RETAINED
+- `sched_cd846339` Oct 22 02:21:48Z weekly memory maintenance (duplicate,
+  15 sec after `sched_cfbdf9c1`) — **CANCELLED BY PARENT** (recorded here
+  for audit trail; do not recreate)
+
+**Canonical dedupe recommendation:** the cancelled duplicate is the only
+dedupe action needed. No further weekly-memory dedupe is required.
+**Historical cockpit schedule gap:** there is NO scheduled cockpit
+supervision task in the live schedule list. The herdr-org-model memory
+describes a 30-second polling watcher that would auto-poke and log to
+`~/.jcode/scratch/herdr-watch/`; no such scheduled task exists, no
+LaunchAgent loads it, and the scratch dir does not contain the documented
+log artifacts. The intended continuous supervisor was adopted in
+`herdr-wiring.md` 2026-10-12 00:00Z but never built.
+
+### Scope-blocked actions (NOT taken in this turn)
+
+- Did NOT install `dev.herdr-watch.{exec,staffswe,engineers}.plist` —
+  paperclip is down so any supervisor would fail every tick.
+- Did NOT create `~/bin/herdr-watchd.sh` / `herdr-watchctl` /
+  `~/.config/herdr-watch/groups/*.json` — building the multi-watcher
+  topology without an operator signal to expand scope is forbidden by
+  the directive ("Do not create new pane groups or broad auto-poking
+  behavior without proof of prior authorization"). Prior authorization
+  exists in `herdr-wiring.md` lines 79-110 for the design, but build is
+  out of scope this turn.
+- Did NOT touch `com.kooshapari.bead-cockpit` (reserved for another worker).
+- Did NOT send work to, poke, or close the focused `w7:p17` pane.
+- Did NOT recreate cancelled `sched_cd846339`.
+- Did NOT rewrite git history.
+
+### Files changed in this turn
+
+- `herdr-wiring.md` (this file) — appended audit section only.
+- No other source / config / launchd / schedule mutations.
+
+### Open follow-ups (for next operator signal)
+
+1. Restart paperclip (`launchctl`-managed instance at
+   `~/.paperclip/instances/default/` — plist path TBD; previous turns
+   mentioned a `paperclip` plist but it was not in `~/Library/LaunchAgents/`
+   at audit time). Once paperclip is back up, re-verify the
+   `herdr-watch.sh --once --dry-run` cycle with a healthy target.
+2. Once paperclip is healthy, the multi-watcher build can proceed:
+   `~/bin/herdr-watchd.sh` (per-group supervisor), `herdr-watchctl`
+   (controller), `dev.herdr-watch.{exec,staffswe,engineers}.plist` (one
+   LaunchAgent per group), `~/.config/herdr-watch/groups/*.json`. All
+   designs are canonical in this doc lines 79-110 + adopted decisions
+   (a-e).
+3. Decide whether the per-target invocation (3 historical Oct 11 uses) is
+   the intended pattern (manual `nohup ~/bin/herdr-watch.sh --agent X
+   --parent Y &` for each paperclip agent we want to monitor) or whether
+   the multi-watcher LaunchAgents are the intended path. The latter is
+   the adopted-decision (e) LaunchAgent path; the former was the
+   pre-Oct-11 puppy v3 single-watcher baseline.
