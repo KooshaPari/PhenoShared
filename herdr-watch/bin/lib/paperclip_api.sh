@@ -39,13 +39,21 @@ resolve_pane_owner_via_pane_binding() {
   local pane_id="$1"
   local label="$2"
   local agent_payload
-  agent_payload=$(curl -sS -m 5 -H "X-Paperclip-Local: trusted" \
+  # Layered bounded timeout: `timeout 2` (SIGTERM then SIGKILL) PLUS curl -m 2.
+  # Per directive 2026-10-16 05:08Z (rabbit DM): a future paperclip /agents stall
+  # MUST NOT let one per-pane call ride out the old -m 5 cap; 19 sequential
+  # per-pane calls would otherwise multiply that wait and re-create the 267s
+  # tick. Healthy paperclip /agents is ~10ms (verified 2026-10-16 05:04Z); 2s
+  # is ~200x headroom. On timeout/empty, return api_error so tick.sh marks the
+  # pane UNOWNED with `agents_fetch_failed`; last-known inventory on per-item
+  # state files is preserved by enumerate_paperclip_inventory's file rollup.
+  agent_payload=$(timeout 2 curl -sS -m 2 -H "X-Paperclip-Local: trusted" \
     "$PAPERCLIP_BASE/api/companies/$COMPANY_ID/agents" 2>/dev/null) || {
-      echo "|||+api_error"
+      echo "|||+agents_fetch_failed"
       return
     }
   if [ -z "$agent_payload" ]; then
-    echo "|||+api_error"
+    echo "|||+agents_fetch_failed"
     return
   fi
   # Probe the schema for a known pane-binding field. paperclip currently

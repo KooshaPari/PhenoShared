@@ -92,6 +92,16 @@ run_tick() {
         verify_state="UNOWNED"
         verify_blocker="no_pane_binding_in_paperclip_schema"
         items_without_evidence=$((items_without_evidence + 1))
+      elif [ "$pane_binding" = "agents_fetch_failed" ]; then
+        # Per directive 2026-10-16 05:08Z: per-pane /agents curl timed out or
+        # returned empty. Treat as a discovery failure, not a label-match miss.
+        # Increment the source-specific error counter so degraded=true and the
+        # last-known inventory is rolled up by enumerate_paperclip_inventory.
+        verify_state="UNOWNED"
+        verify_blocker="agents_fetch_failed"
+        error_paperclip_api=$((error_paperclip_api + 1))
+        errors=$((errors + 1))
+        items_without_evidence=$((items_without_evidence + 1))
       elif [ -n "$owner_paperclip_id" ] && [ -z "$owner_parent" ]; then
         verify_state="UNOWNED"
         verify_blocker="reportsTo_missing_or_unknown"
