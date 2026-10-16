@@ -36,3 +36,21 @@ The prior ZIP had 32 subject folders and 22 of these 24 current names. `.github`
 The name `PhenoShared` resolves to ID1200273587, historically Pheno/pheno in the supplied baseline. Its current handoff calls it formerly PhenoAI. Treat those as a lineage conflict to reconcile: a repository rename and absorbing another repository are different events. Do not overwrite history to fit either prose claim.
 
 Repositories absent from this listing are not certified deleted or absorbed. This update does not recreate owner chats for Substrate, Pine, ResearchLedger, SessionLedger or other no-longer-listed names. Preserve their relevant contracts and locate accepted current owners when a consumer requires them.
+
+## Cohort count reconciliation (2026-10-16)
+
+The 24 entries above are the **canonical cohort** (SSOT for STATE.md refresh, audit gating, and program-level reporting). The `products/` directory contains **34 entries total** (33 product directories + 1 `_all-projs-2026-10-14` utility snapshot); the 10 extras are **not** unindexed cohort candidates. Disambiguation:
+
+| products/ dir | Status | Reason |
+|---|---|---|
+| `PhenoShared` (in index) | Canonical | The `PhenoAI` row above is the lineage-rename; see Former/current identity handling |
+| `PhenoAI` (dir only) | Historical | `HISTORICAL_RETAINED` record; referenced by PhenoShared; out of cohort |
+| `PhenoMLX` (dir only) | Historical | Dossier marked `HISTORICAL_RETAINED_AWAITING_OWNERSHIP_RESOLUTION` (2026-09-17) |
+| `PhenoGfx`, `PhenoInfra`, `PhenoTooling` (dir only) | Historical | Retained contracts, no active owner chat |
+| `Agentora-capability` (dir only) | Historical | Retained contract, no active owner chat |
+| `Substrate`, `Pine`, `ResearchLedger`, `SessionLedger` (dir only) | Historical | Explicitly out-of-cohort per prose above |
+| `job-cockpit` (no STATE.md, PR #76 OPEN) | **Cohort candidate** | PR #76 OPEN/MERGEABLE on KooshaPari/job-cockpit; pending merge decision |
+
+**Audit finding closure:** the "24 vs 28 vs 33" cohort count discrepancy from `eco-authority.md` (2026-10-16) is resolved as **24 = canonical cohort, 33 = canonical + 9 historical/retained records**. No cohort expansion is required; the 9 historical records are documented in this section to make the SSOT-vs-disk drift visible without changing scope.
+
+**Onboarding queue:** if `job-cockpit` is approved for cohort membership, add it as the 25th row and run a STATE.md refresh. PR #76 is at `https://github.com/KooshaPari/job-cockpit/pull/76` (status: OPEN, mergeable: true, Vercel pre-commit: PASS); merge is a separate operator decision.
