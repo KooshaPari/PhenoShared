@@ -6,9 +6,25 @@
 # eagle DEFECT-2 / rabbit directive 2026-10-16 01:14Z. The deprecated
 # name-match function is preserved as a no-op shim for documentation.
 
-# Check paperclip reachability
+# Check paperclip reachability. Per directive 2026-10-16 03:38Z: persist the
+# actual HTTP status code (NOT just the boolean decision) so the summary can
+# record paperclip_last_http=200 instead of leaking "000". The code is written
+# to a tmpfile because any in-function env var is dropped by the $(...)
+# subshell at the call site. Caller reads /tmp/herdr-watch.pc.health.code
+# into PAPERCLIP_LAST_HTTP in the parent shell.
 paperclip_reachable() {
-  curl -sS -m 3 -o /dev/null -w "%{http_code}" "$PAPERCLIP_BASE/api/health" 2>/dev/null | grep -q '^2\|^3' && return 0 || return 1
+  local tmp_code="/tmp/herdr-watch.pc.health.code"
+  local code
+  # On curl failure `%{http_code}` still prints "000" to stdout BEFORE curl
+  # exits non-zero; if we used `|| echo "000"` we'd capture both ("000000").
+  # Use `|| code="000"` so we keep only the sentinel on failure.
+  code=$(curl -sS -m 3 -o /dev/null -w "%{http_code}" \
+    "$PAPERCLIP_BASE/api/health" 2>/dev/null) || code="000"
+  printf '%s' "$code" > "$tmp_code"
+  case "$code" in
+    2*|3*) return 0 ;;
+    *)      return 1 ;;
+  esac
 }
 
 # Resolve pane to a paperclip agent via the actual pane binding

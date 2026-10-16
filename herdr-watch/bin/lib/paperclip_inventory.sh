@@ -18,16 +18,23 @@
 #   PC_PROJECTS_TOTAL|VERIFIED|UNOWNED|BLOCKED
 #   PC_ISSUES_TOTAL|VERIFIED|UNOWNED|BLOCKED
 
-# Fetch a Paperclip company-scoped endpoint with timeout. Prints body.
-# Sets PAPERCLIP_LAST_HTTP in caller scope.
+# Fetch a Paperclip company-scoped endpoint with timeout. Prints body on
+# stdout and writes the actual HTTP status code to
+# /tmp/herdr-watch.pc.<endpoint>.code so the caller (in the parent shell,
+# NOT a subshell) can read PAPERCLIP_LAST_HTTP. Per directive 2026-10-16
+# 03:38Z: setting PAPERCLIP_LAST_HTTP inside this function was a subshell
+# trap — the assignment was dropped by `body=$(...)` and the summary then
+# leaked the env.sh default "000".
 _pc_fetch_endpoint() {
   local endpoint="$1"
   local tmp_body="/tmp/herdr-watch.pc.${endpoint}.body"
   local tmp_code="/tmp/herdr-watch.pc.${endpoint}.code"
   local code
+  # On curl failure `%{http_code}` still prints "000" to stdout BEFORE curl
+  # exits non-zero; if we used `|| echo "000"` we'd capture both ("000000").
+  # Use `|| code="000"` so we keep only the sentinel on failure.
   code=$(curl -sS -m 10 -o "$tmp_body" -w "%{http_code}" \
-    "$PAPERCLIP_BASE/api/companies/$COMPANY_ID/$endpoint" 2>/dev/null || echo "000")
-  PAPERCLIP_LAST_HTTP="$code"
+    "$PAPERCLIP_BASE/api/companies/$COMPANY_ID/$endpoint" 2>/dev/null) || code="000"
   printf '%s' "$code" > "$tmp_code"
   if [ "$code" -ge 200 ] 2>/dev/null && [ "$code" -lt 300 ] 2>/dev/null; then
     cat "$tmp_body" 2>/dev/null
@@ -237,7 +244,14 @@ enumerate_paperclip_inventory() {
     log "WARN paperclip /agents fetch failed (http=$PAPERCLIP_LAST_HTTP)"
     return 0
   }
-  code="$PAPERCLIP_LAST_HTTP"
+  # Read the actual http code in the parent shell — `_pc_fetch_endpoint`
+  # ran in a command-substitution subshell, so its env writes were lost.
+  # /tmp/herdr-watch.pc.agents.code is the durable handoff written by the
+  # function. Per directive 2026-10-16 03:38Z: do NOT reset a previously
+  # successful code; only overwrite with the new code (which may itself
+  # be the latest real curl return, success or non-2xx).
+  code=$(cat /tmp/herdr-watch.pc.agents.code 2>/dev/null || echo "000")
+  PAPERCLIP_LAST_HTTP="$code"
   if [ -n "$body" ]; then
     PAPERCLIP_PARSE_ERROR=""
     local parsed_line
@@ -291,7 +305,8 @@ for a in items:
     log "WARN paperclip /projects fetch failed (http=$PAPERCLIP_LAST_HTTP)"
     return 0
   }
-  code="$PAPERCLIP_LAST_HTTP"
+  code=$(cat /tmp/herdr-watch.pc.projects.code 2>/dev/null || echo "000")
+  PAPERCLIP_LAST_HTTP="$code"
   if [ -n "$body" ]; then
     local parsed_count
     parsed_count=$(printf '%s' "$body" | python3 -c "
@@ -334,7 +349,8 @@ for p in items:
     log "WARN paperclip /issues fetch failed (http=$PAPERCLIP_LAST_HTTP)"
     return 0
   }
-  code="$PAPERCLIP_LAST_HTTP"
+  code=$(cat /tmp/herdr-watch.pc.issues.code 2>/dev/null || echo "000")
+  PAPERCLIP_LAST_HTTP="$code"
   if [ -n "$body" ]; then
     local parsed_count
     parsed_count=$(printf '%s' "$body" | python3 -c "

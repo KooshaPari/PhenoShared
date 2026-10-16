@@ -27,8 +27,16 @@ run_tick() {
   log "focused_pane=${focused:-none} (safe-skip enforced; NEVER pokes focused pane)"
 
   local paperclip_up="false"
-  paperclip_reachable && paperclip_up="true"
-  log "paperclip_reachable=$paperclip_up"
+  if paperclip_reachable; then
+    paperclip_up="true"
+  fi
+  # Capture the actual health probe HTTP code into the parent shell.
+  # `paperclip_reachable` runs in a subshell; it persists the code to
+  # /tmp/herdr-watch.pc.health.code. Per directive 2026-10-16 03:38Z:
+  # do NOT reset a previously successful code back to the env.sh default
+  # "000" — read whatever the live curl actually returned.
+  PAPERCLIP_LAST_HTTP=$(cat /tmp/herdr-watch.pc.health.code 2>/dev/null || echo "000")
+  log "paperclip_reachable=$paperclip_up health_http=$PAPERCLIP_LAST_HTTP"
 
   local items_total=0 items_unowned=0 items_active=0 items_blocked=0 items_dormant=0
   local items_completed=0 items_sunset_pending=0 items_sunset=0

@@ -201,7 +201,7 @@ d = {
   "focused_pane_safe_skip_count": i('HBS_DISPATCHES_SKIPPED_FOCUSED'),
   "paperclip_reachable": b('HBS_PAPERCLIP_UP', False),
   "paperclip_parse_error": s('HBS_PAPERCLIP_PARSE_ERROR'),
-  "paperclip_last_http": s('HBS_PAPERCLIP_LAST_HTTP', '000'),
+  "paperclip_last_http": i('HBS_PAPERCLIP_LAST_HTTP', 0),
   "items_total": i('HBS_ITEMS_TOTAL'),
   "items_active": i('HBS_ITEMS_ACTIVE'),
   "items_dormant": i('HBS_ITEMS_DORMANT'),
@@ -261,10 +261,20 @@ for k in ('pid','duration_seconds','items_total','items_active','items_dormant',
          'dispatches_skipped_donot','dispatches_skipped_herdr_unavailable',
          'dispatches_completed','errors','error_herdr_snapshot','error_herdr_parse',
          'error_paperclip_unreachable','error_paperclip_api','error_paperclip_parse',
-         'focused_pane_safe_skip_count'):
+         'focused_pane_safe_skip_count','paperclip_last_http'):
   v = parsed.get(k)
   if v is not None and not isinstance(v, int):
     raise SystemExit(f"FATAL non-int summary field {k}={v!r} ({type(v).__name__})")
+
+# paperclip_last_http must be 0 (real connect-refused sentinel from curl)
+# or a valid HTTP code in 100-599. The string "000" leaking here was the
+# directive's FAIL signal — it meant a subshell dropped the in-function
+# env write. Per directive 2026-10-16 03:38Z: require numeric, real HTTP.
+http_v = parsed.get('paperclip_last_http')
+if http_v is None or not isinstance(http_v, int):
+    raise SystemExit(f"FATAL paperclip_last_http must be int, got {http_v!r}")
+if not (http_v == 0 or (100 <= http_v <= 599)):
+    raise SystemExit(f"FATAL paperclip_last_http={http_v} not in (0, 100-599); expected curl code")
 
 sys.stdout.write(out)
 PY_EOF
