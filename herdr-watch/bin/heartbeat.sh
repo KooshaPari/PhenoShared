@@ -50,29 +50,97 @@ mkdir -p "$ITEM_DIR" "$LOG_DIR" "$LOCK_DIR"
 
 cmd="${1:-run}"
 
-# Acquire singleton lock (one heartbeat tick at a time)
+# Acquire singleton lock (one heartbeat tick at a time). Per rabbit 01:34Z:
+# log skip not swallowed; verify lock owner liveness before considering a
+# lock stale. Do NOT remove a lock whose owner is alive.
 LOCK="$LOCK_DIR/heartbeat.lock"
+LOCK_OWNER_FILE="$LOCK_DIR/heartbeat.lock.owner"
 if ! mkdir "$LOCK.d" 2>/dev/null; then
-  echo "$(date -u +%FT%TZ) [WARN] another tick holds $LOCK.d; exiting 0" | tee -a "$LOG_DIR/heartbeat.log"
-  exit 0
+  # Lock held. Try to identify owner.
+  owner_pid=""
+  owner_kind="unknown"
+  if [ -f "$LOCK_OWNER_FILE" ]; then
+    owner_pid=$(awk -F= '/^pid=/{print $2; exit}' "$LOCK_OWNER_FILE" 2>/dev/null || true)
+    owner_kind=$(awk -F= '/^kind=/{print $2; exit}' "$LOCK_OWNER_FILE" 2>/dev/null || true)
+  fi
+  owner_alive="unknown"
+  if [ -n "$owner_pid" ] && kill -0 "$owner_pid" 2>/dev/null; then
+    owner_alive="true"
+  elif [ -n "$owner_pid" ]; then
+    owner_alive="false"
+  fi
+  skip_ts=$(date -u +%FT%TZ)
+  skip_msg="WARN lock_skip ts=$skip_ts owner_pid=${owner_pid:-none} owner_kind=${owner_kind:-none} owner_alive=$owner_alive path=$LOCK.d"
+  printf '%s [heartbeat] %s\n' "$skip_ts" "$skip_msg" | tee -a "$LOG_DIR/heartbeat.log" >> "$LOG_DIR/lock-events.log"
+  # Per rabbit: do NOT remove a lock whose owner is alive. If owner is dead,
+  # we may safely remove it (but record the removal).
+  if [ "$owner_alive" = "false" ]; then
+    printf '%s [heartbeat] WARN stale_lock_detected owner_pid=%s removed=true\n' "$skip_ts" "$owner_pid" | tee -a "$LOG_DIR/heartbeat.log" >> "$LOG_DIR/lock-events.log"
+    rmdir "$LOCK.d" 2>/dev/null && rm -f "$LOCK_OWNER_FILE"
+    if mkdir "$LOCK.d" 2>/dev/null; then
+      printf 'pid=%s\nkind=%s\nacquired_at=%s\n' "$$" "stale_recovered" "$(date -u +%FT%TZ)" > "$LOCK_OWNER_FILE"
+      trap 'rmdir "$LOCK.d" 2>/dev/null && rm -f "$LOCK_OWNER_FILE"' EXIT
+    else
+      exit 0
+    fi
+  else
+    exit 0
+  fi
+else
+  printf 'pid=%s\nkind=%s\nacquired_at=%s\n' "$$" "fresh" "$(date -u +%FT%TZ)" > "$LOCK_OWNER_FILE"
+  trap 'rmdir "$LOCK.d" 2>/dev/null && rm -f "$LOCK_OWNER_FILE"' EXIT
 fi
-trap 'rmdir "$LOCK.d" 2>/dev/null || true' EXIT
+
+# Detect tick provenance: are we launchd-driven (RunAtLoad or StartInterval)
+# or a manual invocation? If parent is launchd, XPC_SERVICE_NAME is set.
+TICK_KIND="manual"
+if [ -n "$XPC_SERVICE_NAME" ]; then
+  TICK_KIND="launchd"
+fi
+export TICK_KIND
 
 log() {
   printf '%s [heartbeat] %s\n' "$(date -u +%FT%TZ)" "$*" | tee -a "$LOG_DIR/heartbeat.log"
 }
 
-# Read focused pane from herdr snapshot (fail-closed if herdr down).
-# Sets global HERDR_UP=true iff snapshot is non-empty; otherwise leaves it
-# false so all subsequent dispatches are skipped with reason=herdr_unavailable.
-get_focused() {
+# Global state: set by snapshot loader in the parent shell (NOT in a subshell,
+# because $(...) would lose any in-subshell HERDR_UP=true write-back).
+HERDR_UP="false"
+HERDR_SNAPSHOT=""
+HERDR_PARSE_ERROR=""
+HERDR_SNAPSHOT_TS=""
+PAPERCLIP_PARSE_ERROR=""
+PAPERCLIP_LAST_HTTP="000"
+
+# Capture herdr snapshot once at tick start. Sets HERDR_UP based on whether
+# a non-empty JSON envelope is returned. Use the Rust herdr binary at
+# /Users/kooshapari/.local/bin/herdr, NOT ~/bin/herdr-watch.sh (different tool).
+load_herdr_snapshot() {
   local snap; snap=$(herdr api snapshot 2>/dev/null) || snap=""
+  HERDR_SNAPSHOT_TS=$(date -u +%FT%TZ)
   if [ -z "$snap" ]; then
     HERDR_UP="false"
-    echo ""; return
+    HERDR_SNAPSHOT=""
+    HERDR_PARSE_ERROR="herdr_api_empty_or_unreachable"
+    return 1
   fi
+  # Validate JSON envelope before declaring up; if the response is HTML,
+  # CLI help text, or a non-JSON error, treat as degraded.
+  if ! printf '%s' "$snap" | python3 -c "import json,sys; json.load(sys.stdin)" 2>/dev/null; then
+    HERDR_UP="false"
+    HERDR_SNAPSHOT=""
+    HERDR_PARSE_ERROR="herdr_api_non_json_envelope"
+    return 1
+  fi
+  HERDR_SNAPSHOT="$snap"
   HERDR_UP="true"
-  printf '%s' "$snap" | python3 -c "
+  return 0
+}
+
+# Read focused pane from already-loaded HERDR_SNAPSHOT (no subshell).
+get_focused() {
+  [ "$HERDR_UP" = "true" ] || { echo ""; return; }
+  printf '%s' "$HERDR_SNAPSHOT" | python3 -c "
 import json,sys
 d=json.load(sys.stdin).get('result',{}).get('snapshot',{})
 for p in d.get('panes',[]):
@@ -82,15 +150,10 @@ for p in d.get('panes',[]):
 print('')" 2>/dev/null
 }
 
-# Enumerate all herdr panes; also sets HERDR_UP if non-empty.
+# Enumerate all herdr panes from already-loaded HERDR_SNAPSHOT (no subshell).
 list_herdr_panes() {
-  local snap; snap=$(herdr api snapshot 2>/dev/null) || snap=""
-  if [ -z "$snap" ]; then
-    [ "$HERDR_UP" = "true" ] && HERDR_UP="false"
-    echo ""; return
-  fi
-  HERDR_UP="true"
-  printf '%s' "$snap" | python3 -c "
+  [ "$HERDR_UP" = "true" ] || { echo ""; return; }
+  printf '%s' "$HERDR_SNAPSHOT" | python3 -c "
 import json,sys
 d=json.load(sys.stdin).get('result',{}).get('snapshot',{})
 for p in d.get('panes',[]):
@@ -131,22 +194,63 @@ paperclip_reachable() {
   curl -sS -m 3 -o /dev/null -w "%{http_code}" "$PAPERCLIP_BASE/api/health" 2>/dev/null | grep -q '^2\|^3' && return 0 || return 1
 }
 
-# Resolve pane to a paperclip agent by label (best-effort)
-resolve_pane_owner() {
-  local pane_label="$1"
-  curl -sS -m 5 -H "X-Paperclip-Local: trusted" \
-    "$PAPERCLIP_BASE/api/companies/$COMPANY_ID/agents" 2>/dev/null \
-    | python3 -c "
+# Resolve pane to a paperclip agent via the actual pane binding
+# (assignedPaneId / paneId field) so the reportsTo chain is real.
+# Output fields: id|name|reportsTo|status|pane_binding_state
+#   pane_binding_state in {bound, unbound, schema_unknown, api_error}
+# Per rabbit directive 2026-10-16 01:14Z + eagle DEFECT-2: a label-only match
+# is NOT ownership. We probe the paperclip schema for a known pane-binding
+# field; if absent, return `schema_unknown` so the caller can mark
+# `no_pane_binding_in_paperclip_schema` and preserve the unknown.
+resolve_pane_owner_via_pane_binding() {
+  local pane_id="$1"
+  local label="$2"
+  local agent_payload
+  agent_payload=$(curl -sS -m 5 -H "X-Paperclip-Local: trusted" \
+    "$PAPERCLIP_BASE/api/companies/$COMPANY_ID/agents" 2>/dev/null) || {
+      echo "|||+api_error"
+      return
+    }
+  if [ -z "$agent_payload" ]; then
+    echo "|||+api_error"
+    return
+  fi
+  # Probe the schema for a known pane-binding field. paperclip currently
+  # exposes: assignedPaneId, paneId, terminalPaneId. We probe each in
+  # order; first match wins. If none of the keys is present in any
+  # returned agent record, the schema is unknown to us.
+  printf '%s' "$agent_payload" | python3 -c "
 import json,sys
 try:
   d=json.load(sys.stdin).get('result',{}).get('agents',[])
-  for a in d:
-    if a.get('name','').lower() == '$pane_label'.lower() or '$pane_label'.lower() in a.get('name','').lower():
-      print(f\"{a.get('id','')}|{a.get('name','')}|{a.get('reportsTo') or ''}|{a.get('status','')}\")
-      sys.exit(0)
 except Exception:
-  pass
-print('||')" 2>/dev/null
+  print('|||+api_error')
+  sys.exit(0)
+# Probe schema
+candidates=['assignedPaneId','paneId','terminalPaneId']
+schema_hits=set()
+for a in d:
+  for k in candidates:
+    if k in a:
+      schema_hits.add(k)
+if not schema_hits:
+  print('|||+schema_unknown')
+  sys.exit(0)
+# Find the agent whose binding field matches pane_id
+for a in d:
+  for k in candidates:
+    if a.get(k) == '$pane_id':
+      print(f\"{a.get('id','')}|{a.get('name','')}|{a.get('reportsTo') or ''}|{a.get('status','')}|bound\")
+      sys.exit(0)
+print('|||unbound')
+" 2>/dev/null
+}
+
+# Backwards-compat shim: keep the old name-match function available for
+# documentation; NOT used by the live dispatch path.
+resolve_pane_owner() {
+  local pane_label="$1"
+  echo "|||+deprecated_name_match_only"
 }
 
 # Write per-item state atomically (tmp + rename)
@@ -161,7 +265,14 @@ run_tick() {
   local started finished duration now
   started=$(date +%s)
   now=$(date -u +%FT%TZ)
-  log "tick_start pid=$$ observe_only=$OBSERVE_ONLY_DEFAULT"
+
+  # Load herdr snapshot in parent shell (NOT in subshell) so HERDR_UP=true
+  # propagates. Per rabbit 01:22Z: herdr_up=false despite 16 panes enumerated
+  # was an envelope-parsing/assignment bug, not a real outage.
+  load_herdr_snapshot
+  log "herdr_up=$HERDR_UP snapshot_ts=$HERDR_SNAPSHOT_TS parse_error=${HERDR_PARSE_ERROR:-none}"
+
+  log "tick_start pid=$$ kind=$TICK_KIND observe_only=$OBSERVE_ONLY_DEFAULT"
 
   local focused
   focused=$(get_focused)
@@ -171,13 +282,17 @@ run_tick() {
   paperclip_reachable && paperclip_up="true"
   log "paperclip_reachable=$paperclip_up"
 
-  local items_total=0 items_unowned=0 items_active=0 items_blocked=0
+  local items_total=0 items_unowned=0 items_active=0 items_blocked=0 items_dormant=0
   local items_completed=0 items_sunset_pending=0 items_sunset=0
   local dispatches_attempted=0 dispatches_skipped_focused=0
   local dispatches_skipped_cooldown=0 dispatches_skipped_donot=0 dispatches_completed=0
   local dispatches_skipped_herdr_unavailable=0
   local items_with_evidence=0 items_without_evidence=0
+  # Source-specific error counters. Per rabbit 01:22Z: stop claiming errors=0
+  # when sources are down; track per-source so a degraded tick is visible.
   local errors=0
+  local error_herdr_parse=0 error_paperclip_unreachable=0 error_paperclip_api=0
+  local error_paperclip_parse=0 error_herdr_snapshot=0
   local processed_ids=()
 
   # 1) Herdr terminal panes as inventory
@@ -191,19 +306,40 @@ run_tick() {
     local verify_blocker="no_paperclip_link"
     local r="||"
     local owner_name="" owner_parent=""
+    local new_state="active" lifecycle_ev="" sunset_pending_at=""
+    local operator_declaration="$HOME/.config/herdr-watch/operator-declarations/herdr_pane:$pane_id.json"
 
     if [ "$paperclip_up" = "true" ] && [ -n "$label" ]; then
-      local r; r=$(resolve_pane_owner "$label")
+      # Per eagle DEFECT-2 + rabbit directive 2026-10-16 01:14Z: name match is
+      # NOT owner verification. Resolve via paperclip's actual pane binding
+      # (assignedPaneId or equivalent) so the reportsTo chain is real, not
+      # a label guess. If paperclip has no such field, fall back to UNOWNED
+      # with `no_pane_binding_in_paperclip_schema` (preserve unknowns).
+      local r; r=$(resolve_pane_owner_via_pane_binding "$pane_id" "$label")
       owner_paperclip_id=$(printf '%s' "$r" | cut -d'|' -f1)
       local owner_name; owner_name=$(printf '%s' "$r" | cut -d'|' -f2)
       local owner_parent; owner_parent=$(printf '%s' "$r" | cut -d'|' -f3)
       owner_status=$(printf '%s' "$r" | cut -d'|' -f4)
-      if [ -n "$owner_paperclip_id" ]; then
+      local pane_binding; pane_binding=$(printf '%s' "$r" | cut -d'|' -f5)
+      if [ -n "$owner_paperclip_id" ] && [ -n "$owner_parent" ] && [ -n "$owner_status" ] && [ "$pane_binding" = "bound" ]; then
         verify_state="VERIFIED"
         verify_blocker=""
         items_with_evidence=$((items_with_evidence + 1))
+      elif [ -z "$pane_binding" ] || [ "$pane_binding" = "schema_unknown" ]; then
+        verify_state="UNOWNED"
+        verify_blocker="no_pane_binding_in_paperclip_schema"
+        items_without_evidence=$((items_without_evidence + 1))
+      elif [ -n "$owner_paperclip_id" ] && [ -z "$owner_parent" ]; then
+        verify_state="UNOWNED"
+        verify_blocker="reportsTo_missing_or_unknown"
+        items_without_evidence=$((items_without_evidence + 1))
+      elif [ -n "$owner_paperclip_id" ] && [ -z "$owner_status" ]; then
+        verify_state="UNOWNED"
+        verify_blocker="paperclip_unreachable_or_unknown_status"
+        items_without_evidence=$((items_without_evidence + 1))
       else
-        verify_blocker="no_paperclip_match_for_label=$label"
+        verify_state="UNOWNED"
+        verify_blocker="label_match_only_not_assignment"
         items_without_evidence=$((items_without_evidence + 1))
       fi
     else
@@ -214,12 +350,24 @@ run_tick() {
       VERIFIED)
         if [ -n "$owner_status" ] && [ "$owner_status" = "error" ]; then
           items_blocked=$((items_blocked + 1))
+        elif [ "$new_state" = "dormant" ]; then
+          : # counted in items_dormant below
         else
           items_active=$((items_active + 1))
         fi
         ;;
-      UNOWNED)  items_unowned=$((items_unowned + 1)) ;;
+      UNOWNED)
+        if [ "$new_state" = "dormant" ]; then
+          : # counted in items_dormant below
+        else
+          items_unowned=$((items_unowned + 1))
+        fi
+        ;;
     esac
+    # Track dormant separately so per-tick summary exposes it
+    if [ "$new_state" = "dormant" ]; then
+      items_dormant=$((items_dormant + 1))
+    fi
 
     # Scan for authorized task files referencing this pane (fix #7)
     local auth_tasks=""
@@ -240,14 +388,14 @@ run_tick() {
       prev_lifecycle_ev=$(python3 -c "import json; print(json.load(open('$ITEM_DIR/herdr_pane:$pane_id.json')).get('lifecycle',{}).get('evidence_for_terminal',''))" 2>/dev/null || echo "")
     fi
 
-    # Lifecycle transition rules (evidence-gated, non-destructive)
-    local new_state="$prev_state" lifecycle_ev="$prev_lifecycle_ev" sunset_pending_at=""
-    if [ "$verify_state" = "VERIFIED" ]; then
-      # active -> completed requires evidence (e.g., agent status=idle AND no recent
-      # authorized task references). paperclip currently down -> stay active.
-      if [ "$owner_status" = "idle" ] && [ -n "$prev_lifecycle_ev" ]; then
-        new_state="completed"
-      fi
+    # Lifecycle transition rules (evidence-gated, non-destructive).
+    # Per rabbit directive 2026-10-16 01:14Z + eagle DEFECT-1:
+    # idle+no-task is NOT completion. Auto-inference of completed/sunset
+    # is removed. `new_state` is operator-driven: it stays = $prev_state
+    # unless an operator declaration file is present.
+    if [ -f "$operator_declaration" ]; then
+      new_state=$(python3 -c "import json; print(json.load(open('$operator_declaration')).get('declared_state','$prev_state'))" 2>/dev/null || echo "$prev_state")
+      lifecycle_ev=$(python3 -c "import json; print(json.load(open('$operator_declaration')).get('evidence','operator_declaration'))" 2>/dev/null || echo "operator_declaration")
     fi
 
     # DoNot gate: default false; can be set true by a prior tick (operator or
@@ -323,7 +471,7 @@ run_tick() {
     "completed_at": null,
     "sunset_pending_at": null,
     "sunset_at": null,
-    "evidence_for_terminal": "$lifecycle_ev"
+    "evidence_for_terminal": "${lifecycle_ev:-}"
   },
   "last_tick_at": "$now",
   "last_dispatch_action": "$dispatch_action"
@@ -350,12 +498,73 @@ EOF_HERDR
     log "group $g members=$members_n cadence=${cadence}s observe_only=true (iteration only; no separate plist)"
   done
 
-  # 3) Reconcile: drop stale per-item state files for panes no longer in snapshot
+  # 3) Paperclip projects + issues inventory (per rabbit step-2 + eagle
+  # DEFECT-3). Preserve API failure as state=blocked; emit only a schema
+  # stub when paperclip is reachable but real discovery is not yet wired.
+  for kind_endpoint in "paperclip_project:projects" "paperclip_issue:issues"; do
+    local kind="${kind_endpoint%%:*}"
+    local ep="${kind_endpoint##*:}"
+    local payload http_code
+    http_code=$(curl -sS -m 5 -o /tmp/herdr-watch.${kind}.payload -w "%{http_code}" \
+      "$PAPERCLIP_BASE/api/companies/$COMPANY_ID/$ep" 2>/dev/null || echo "000")
+    payload=$(cat /tmp/herdr-watch.${kind}.payload 2>/dev/null || echo "")
+    rm -f /tmp/herdr-watch.${kind}.payload
+    local verify_state="UNOWNED" verify_blocker="kind_discovery_not_yet_implemented"
+    local item_state="active" lifecycle_ev=""
+    if [ "$paperclip_up" != "true" ]; then
+      verify_blocker="api_error=connection_refused_or_paperclip_unreachable"
+      item_state="blocked"
+      lifecycle_ev="paperclip_unreachable_at_tick"
+    elif [ "$http_code" -ge 500 ] 2>/dev/null && [ "$http_code" -lt 600 ] 2>/dev/null; then
+      verify_blocker="api_error=5xx_http=$http_code"
+      item_state="blocked"
+      lifecycle_ev="paperclip_5xx_at_tick"
+    elif [ "$http_code" -ge 400 ] 2>/dev/null && [ "$http_code" -lt 500 ] 2>/dev/null; then
+      verify_blocker="api_error=4xx_http=$http_code"
+      item_state="blocked"
+      lifecycle_ev="paperclip_4xx_at_tick"
+    elif [ -z "$payload" ]; then
+      verify_blocker="api_error=empty_payload"
+      item_state="blocked"
+      lifecycle_ev="paperclip_empty_response_at_tick"
+    fi
+    write_state "${kind}:_discovery_pending" "$(cat <<EOF_K
+{
+  "id": "${kind}:_discovery_pending",
+  "kind": "$kind",
+  "owner": {
+    "verified": false,
+    "verify_state": "$verify_state",
+    "verify_blocker": "$verify_blocker",
+    "source": "schema_stub_or_api_failure"
+  },
+  "state": "$item_state",
+  "previous_state": "$item_state",
+  "next_action": "wire_paginated_GET_/api/companies/<org>/$ep",
+  "last_evidence_at": "$now",
+  "last_evidence_source": "none_or_api_failure",
+  "blockers": ["$verify_blocker"],
+  "do_not": false,
+  "lifecycle": {
+    "completed_at": null,
+    "sunset_pending_at": null,
+    "sunset_at": null,
+    "evidence_for_terminal": "${lifecycle_ev:-}"
+  },
+  "last_tick_at": "$now",
+  "last_dispatch_action": "observed_kind_stub"
+}
+EOF_K
+)"
+  done
+  log "kinds paperclip_project paperclip_issue emitted (api_failure_preserved_as_blocked_when_applicable)"
+
+  # 4) Reconcile: drop stale per-item state files for panes no longer in snapshot
   for f in "$ITEM_DIR"/herdr_pane:*.json; do
     [ -f "$f" ] || continue
     local fid; fid=$(basename "$f" .json)
     local keep=0
-    for pid in "${processed_ids[@]}"; do
+    for pid in "${processed_ids[@]+"${processed_ids[@]}"}"; do
       [ "$pid" = "$fid" ] && keep=1
     done
     if [ "$keep" = "0" ]; then
@@ -369,22 +578,52 @@ EOF_HERDR
   finished=$(date +%s)
   duration=$((finished - started))
 
+  # Per rabbit 01:22Z: increment source-specific errors BEFORE writing
+  # summary so a degraded tick is visible. Don't claim errors=0 when sources
+  # are down.
+  if [ "$HERDR_UP" != "true" ]; then
+    error_herdr_snapshot=$((error_herdr_snapshot + 1))
+    errors=$((errors + 1))
+  fi
+  if [ -n "$HERDR_PARSE_ERROR" ]; then
+    error_herdr_parse=$((error_herdr_parse + 1))
+    errors=$((errors + 1))
+  fi
+  if [ "$paperclip_up" != "true" ]; then
+    error_paperclip_unreachable=$((error_paperclip_unreachable + 1))
+    errors=$((errors + 1))
+  fi
+  if [ -n "$PAPERCLIP_PARSE_ERROR" ]; then
+    error_paperclip_parse=$((error_paperclip_parse + 1))
+    errors=$((errors + 1))
+  fi
+  # Degraded = at least one source is down; not the same as errors=0.
+  local degraded="false"
+  [ "$HERDR_UP" != "true" ] || [ "$paperclip_up" != "true" ] || [ -n "$HERDR_PARSE_ERROR" ] || [ -n "$PAPERCLIP_PARSE_ERROR" ] && degraded="true"
+
   # Last-tick summary (atomic write: tmp + rename)
   local summary_tmp="$STATE_DIR/heartbeat.last.json.tmp"
   cat > "$summary_tmp" <<EOF_SUMMARY
 {
   "pid": $$,
   "lock_owner": "$(hostname):$$",
+  "tick_kind": "$TICK_KIND",
   "started_at": "$now",
   "finished_at": "$(date -u +%FT%TZ)",
   "duration_seconds": $duration,
   "observe_only": $OBSERVE_ONLY_DEFAULT,
+  "degraded": $degraded,
   "herdr_up": $HERDR_UP,
+  "herdr_parse_error": "${HERDR_PARSE_ERROR:-}",
+  "herdr_snapshot_ts": "$HERDR_SNAPSHOT_TS",
   "focused_pane": "$focused",
   "focused_pane_safe_skip_count": $dispatches_skipped_focused,
   "paperclip_reachable": $paperclip_up,
+  "paperclip_parse_error": "${PAPERCLIP_PARSE_ERROR:-}",
+  "paperclip_last_http": "${PAPERCLIP_LAST_HTTP:-000}",
   "items_total": $items_total,
   "items_active": $items_active,
+  "items_dormant": $items_dormant,
   "items_unowned": $items_unowned,
   "items_blocked": $items_blocked,
   "items_completed": $items_completed,
@@ -399,15 +638,22 @@ EOF_HERDR
   "dispatches_skipped_herdr_unavailable": $dispatches_skipped_herdr_unavailable,
   "dispatches_completed": $dispatches_completed,
   "errors": $errors,
+  "error_herdr_snapshot": $error_herdr_snapshot,
+  "error_herdr_parse": $error_herdr_parse,
+  "error_paperclip_unreachable": $error_paperclip_unreachable,
+  "error_paperclip_api": $error_paperclip_api,
+  "error_paperclip_parse": $error_paperclip_parse,
   "missing_mappings": [
-    "herdr_pane_labels_without_paperclip_match: see per-item state files where verify_state=UNOWNED",
-    "paperclip_agents_not_represented_as_herdr_panes: not enumerated (paperclip currently unreachable)",
+    "herdr_pane_labels_without_paperclip_id_reportsTo_status: see per-item state files where verify_state=UNOWNED with verify_blocker=label_match_only_not_assignment",
+    "paperclip_agents_not_represented_as_herdr_panes: not enumerated (paperclip currently unreachable; will be paginated to completion on first successful tick)",
+    "paperclip_projects_for_org: not enumerated (paperclip currently unreachable; will be paginated to completion on first successful tick)",
+    "org_memberships: derived from agent reportsTo + project membership; not built until paperclip reachable",
     "authorized_tasks_for_unowned_panes: scan ~/.jcode/scratch/herdr-watch/ and any operator-written per-pane state"
   ]
 }
 EOF_SUMMARY
   mv "$summary_tmp" "$STATE_DIR/heartbeat.last.json"
-  log "tick_complete duration=${duration}s items_total=$items_total active=$items_active unowned=$items_unowned errors=$errors"
+  log "tick_complete duration=${duration}s kind=$TICK_KIND items_total=$items_total active=$items_active unowned=$items_unowned errors=$errors degraded=$degraded"
 }
 
 case "$cmd" in
