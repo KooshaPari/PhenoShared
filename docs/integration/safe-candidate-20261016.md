@@ -53,3 +53,37 @@ No functionality beyond the existing branches is claimed.
 
 No screenshot, recording, device action, global configuration change, daemon
 installation/start, deployment, or remote PR merge was performed.
+
+## Additive decision/read-only integration, 2026-10-16 Pacific
+
+PR13 head 7a32878d777c19b9b54c6aca520d6e4e49fc479d (decision delivery,
+including a2b2f84) and PR14 head cae792baf21f722b352ad81d377e2c2a7159c748
+(read-only authorization, based on cc8207d) are retained as exact ancestors by
+ordinary merges 511893b and 399b1d9. Source merges were conflict-free. No new
+feature repair was added by this integration.
+
+PR2 safety files.rs remains byte-identical to 2d8406f; its regression assertions
+are retained. Web/packaging subtrees remain byte-identical to 7c08db0/f0fe741.
+PR8 superseded Access head 2e69dcc remains excluded from ancestry.
+
+Newly affected combined Rust checks, max two build jobs:
+- readonly: 3 passed, 0 failed (0.49s).
+- native ACP: 2 passed, 0 failed (0.15s).
+- native control policy: 1 passed, 0 failed (0.01s).
+- lifecycle: 2 passed, 0 failed (0.08s).
+
+Combined Swift decision (5) and refresh (1) fixtures: 6 passed in 2 suites,
+0 failures (0.312s). Built the combined Swift package using at most two jobs,
+with a separate relocated module cache. This is package/model/real-WebSocket
+fixture evidence, not an app build or native UI acceptance.
+
+Command: swift test --package-path Packages/HarnessDeskCore --jobs 2
+-Xswiftc -module-cache-path -Xswiftc /tmp/hdesk-integrated-module-cache
+--filter 'DecisionDeliveryTests|SessionBrowserDiscoveryTests'.
+
+Receipts: /tmp/hdesk-pr12-combined-swift.log, /tmp/hdesk-pr12-readonly.log,
+/tmp/hdesk-pr12-native-acp.log, /tmp/hdesk-pr12-native-policy.log,
+and /tmp/hdesk-pr12-lifecycle.log.
+Actual app/device/provider acceptance remains pending. The separate Pages
+configuration owner retains all deployed-preview work; this source integration
+changes no deployment, shared service, device, or configuration.
