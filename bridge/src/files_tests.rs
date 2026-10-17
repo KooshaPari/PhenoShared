@@ -92,6 +92,7 @@ fn scope_and_escapes() {
     let device = registry.authenticate(&token).unwrap();
     let app = App {
         notifications: None,
+        shutdown: tokio::sync::watch::channel(false).0,
         config: Config {
             host_id: "h".into(),
             host_name: "h".into(),
@@ -150,6 +151,7 @@ fn replacement_races_do_not_follow_symlinks_and_revisions_fail_closed() {
     let device = registry.authenticate(&token).unwrap();
     let app = App {
         notifications: None,
+        shutdown: tokio::sync::watch::channel(false).0,
         config: Config {
             host_id: "h".into(),
             host_name: "h".into(),

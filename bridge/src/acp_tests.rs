@@ -16,6 +16,7 @@ async fn subprocesses_isolate_same_ids_and_survive_detach() {
     let device = registry.authenticate(&token).unwrap();
     let app = Arc::new(App {
         notifications: None,
+        shutdown: tokio::sync::watch::channel(false).0,
         config: Config {
             host_id: "test".into(),
             host_name: "test".into(),

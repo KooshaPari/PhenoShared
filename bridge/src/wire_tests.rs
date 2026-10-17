@@ -1,6 +1,7 @@
 use super::*;
 use futures_util::SinkExt;
 use serde_json::json;
+use std::fs;
 use tokio_tungstenite::{
     connect_async,
     tungstenite::{client::IntoClientRequest, Message},
@@ -18,8 +19,10 @@ async fn websocket_replay_and_open_retry_keep_one_process() {
         args:vec!["-u".into(),"-c".into(),
             "import sys,json,time\nopen(sys.argv[1],'a').write('start\\n')\nfor line in sys.stdin:\n r=json.loads(line); time.sleep(.1); print(json.dumps({'jsonrpc':'2.0','id':r['id'],'result':{'ok':True}}),flush=True)".into(), marker.to_string_lossy().into()],
     };
+    let (shutdown, _) = tokio::sync::watch::channel(false);
     let app = Arc::new(App {
         notifications: None,
+        shutdown,
         config: Config {
             host_id: "h".into(),
             host_name: "h".into(),

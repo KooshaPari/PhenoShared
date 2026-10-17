@@ -5,10 +5,12 @@ mod auth;
 mod config;
 mod connections;
 mod files;
+mod lifecycle;
 mod notifications;
 mod pty;
 mod rpc;
 mod runtime;
+mod socket;
 mod terminal;
 mod transport;
 
@@ -26,18 +28,17 @@ use futures_util::StreamExt;
 use serde_json::Value;
 use std::{
     collections::HashMap,
-    env, fs, io,
+    env, io,
     path::{Path, PathBuf},
     sync::{Arc, Mutex},
 };
-use tokio::{
-    io::{AsyncBufReadExt, AsyncWriteExt, BufReader},
-    net::{TcpListener, UnixListener},
-};
+use tokio::net::TcpListener;
+use tokio::sync::watch;
 
 pub struct App {
     notifications: Option<Arc<notifications::Notifications>>,
     terminals: Mutex<HashMap<String, terminal::Open>>,
+    shutdown: watch::Sender<bool>,
     config: Config,
     registry: Registry,
     opens: Mutex<HashMap<String, Open>>,
@@ -62,6 +63,7 @@ fn app(config_path: &Path) -> io::Result<Arc<App>> {
             )
         })
         .transpose()?;
+    let (shutdown, _) = watch::channel(false);
     Ok(Arc::new(App {
         notifications,
         config,
@@ -69,7 +71,56 @@ fn app(config_path: &Path) -> io::Result<Arc<App>> {
         opens: Mutex::new(opens),
         instance_id: uuid::Uuid::new_v4().to_string(),
         terminals: Mutex::new(HashMap::new()),
+        shutdown,
     }))
+}
+
+impl App {
+    async fn stop_active(&self) {
+        self.shutdown.send_replace(true);
+        let runtimes: Vec<_> = self
+            .opens
+            .lock()
+            .unwrap()
+            .values()
+            .filter_map(|open| open.runtime.lock().unwrap().clone())
+            .collect();
+        for runtime in &runtimes {
+            runtime.stop.notify_one();
+            runtime.end();
+        }
+        let supervisors: Vec<_> = runtimes
+            .iter()
+            .filter_map(|runtime| runtime.take_supervisor())
+            .collect();
+        let ptys: Vec<_> = {
+            let mut terminals = self.terminals.lock().unwrap();
+            let ptys = terminals.values().map(|open| open.pty.clone()).collect();
+            for open in terminals.values() {
+                open.pty.stop();
+            }
+            terminals.clear();
+            ptys
+        };
+
+        let join_supervisors = async {
+            for supervisor in supervisors {
+                let _ = supervisor.await;
+            }
+        };
+        let wait_ptys = async {
+            while ptys
+                .iter()
+                .any(|pty| !pty.ended.load(std::sync::atomic::Ordering::Acquire))
+            {
+                tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+            }
+        };
+        let _ = tokio::time::timeout(std::time::Duration::from_secs(5), async {
+            tokio::join!(join_supervisors, wait_ptys)
+        })
+        .await;
+    }
 }
 
 fn bearer(headers: &HeaderMap, app: &App) -> Option<auth::Device> {
@@ -88,7 +139,18 @@ async fn rpc_upgrade(
     ws.max_message_size(1024 * 1024)
         .on_upgrade(move |mut socket| async move {
             let mut connection = rpc::Connection::new(Some(device));
-            while let Some(Ok(message)) = socket.next().await {
+            let mut shutdown = app.shutdown.subscribe();
+            loop {
+                let message = tokio::select! {
+                    changed = shutdown.changed() => {
+                        if changed.is_err() || *shutdown.borrow() { break; }
+                        continue;
+                    }
+                    message = socket.next() => message,
+                };
+                let Some(Ok(message)) = message else {
+                    break;
+                };
                 let raw = match message {
                     axum::extract::ws::Message::Text(raw) => raw,
                     axum::extract::ws::Message::Ping(_) | axum::extract::ws::Message::Pong(_) => {
@@ -169,69 +231,21 @@ async fn terminal_upgrade(
     let Some(open) = open else {
         return StatusCode::NOT_FOUND.into_response();
     };
+    let shutdown = app.shutdown.subscribe();
     ws.max_message_size(65536)
         .on_upgrade(move |socket| {
             terminal::stream(
                 socket,
                 open.pty,
                 query.get("after").and_then(|v| v.parse().ok()).unwrap_or(0),
+                shutdown,
             )
         })
         .into_response()
 }
 
-async fn unix_connection(stream: tokio::net::UnixStream, app: Arc<App>) -> io::Result<()> {
-    let (reader, mut writer) = stream.into_split();
-    let mut lines = BufReader::new(reader).lines();
-    let mut connection = rpc::Connection::new(None);
-    while let Some(line) = lines.next_line().await? {
-        if line.len() > 1024 * 1024 {
-            break;
-        }
-        let Ok(value) = serde_json::from_str(&line) else {
-            break;
-        };
-        let response = rpc::handle(&app, &mut connection, value);
-        writer.write_all(response.to_string().as_bytes()).await?;
-        writer.write_all(b"\n").await?;
-    }
-    Ok(())
-}
-
 async fn serve(app: Arc<App>) -> io::Result<()> {
-    if app.config.socket.exists() {
-        return Err(io::Error::new(
-            io::ErrorKind::AlreadyExists,
-            "socket exists; remove stale socket manually",
-        ));
-    }
     let tcp = TcpListener::bind(&app.config.listen).await?;
-    let unix = UnixListener::bind(&app.config.socket)?;
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        fs::set_permissions(&app.config.socket, fs::Permissions::from_mode(0o600))?;
-    }
-    let cleanup = app.clone();
-    tokio::spawn(async move {
-        let mut timer = tokio::time::interval(std::time::Duration::from_secs(1));
-        loop {
-            timer.tick().await;
-            cleanup.terminals.lock().unwrap().retain(|_, open| {
-                if open.pty.expired()
-                    || cleanup
-                        .registry
-                        .authenticate_token_hash(&open.token_hash)
-                        .is_none()
-                {
-                    open.pty.stop();
-                    false
-                } else {
-                    true
-                }
-            });
-        }
-    });
     let router = Router::new()
         .route("/control/v1", get(rpc_upgrade))
         .route("/acp/{id}", get(acp_upgrade))
@@ -243,19 +257,7 @@ async fn serve(app: Arc<App>) -> io::Result<()> {
         .as_ref()
         .map(transport::tls_acceptor)
         .transpose()?;
-    let http = transport::serve(tcp, router, tls);
-    tokio::select! {
-        result = http => result?,
-        result = async {
-            loop {
-                let (stream, _) = unix.accept().await?;
-                let app = app.clone();
-                tokio::spawn(async move { let _ = unix_connection(stream, app).await; });
-            }
-            #[allow(unreachable_code)] Ok::<(), io::Error>(())
-        } => result?,
-    }
-    Ok(())
+    lifecycle::serve(app, tcp, router, tls).await
 }
 
 fn usage() -> ! {

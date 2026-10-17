@@ -36,24 +36,28 @@ fn valid_frame(raw: &str) -> Option<Value> {
 }
 
 pub async fn proxy(mut ws: WebSocket, app: Arc<App>, open: Open, device: Device, mut cursor: u64) {
+    let mut shutdown = app.shutdown.subscribe();
     let runtime = {
         let mut slot = open.runtime.lock().unwrap();
-        slot.get_or_insert_with(|| {
+        if let Some(runtime) = slot.as_ref() {
+            runtime.clone()
+        } else {
             let (input, receiver) = mpsc::channel(64);
             let runtime = match open.history.clone() {
                 Some(path) => crate::runtime::Runtime::persistent(input, path),
                 None => crate::runtime::Runtime::new(input),
             };
-            tokio::spawn(supervise(
+            let supervisor = tokio::spawn(supervise(
                 app.clone(),
                 open.clone(),
                 device.clone(),
                 runtime.clone(),
                 receiver,
             ));
+            runtime.set_supervisor(supervisor);
+            *slot = Some(runtime.clone());
             runtime
-        })
-        .clone()
+        }
     };
     let Ok(_attachment) = runtime.attach(cursor) else {
         let _ = ws
@@ -66,6 +70,9 @@ pub async fn proxy(mut ws: WebSocket, app: Arc<App>, open: Open, device: Device,
     };
     loop {
         let notified = runtime.changed.notified();
+        if *shutdown.borrow() {
+            break;
+        }
         let Ok((frames, ended)) = runtime.after(cursor) else {
             let _ = ws
                 .send(Message::Close(Some(axum::extract::ws::CloseFrame {
@@ -86,6 +93,9 @@ pub async fn proxy(mut ws: WebSocket, app: Arc<App>, open: Open, device: Device,
         }
         tokio::select! {
             _ = notified => {},
+            changed = shutdown.changed() => {
+                if changed.is_err() || *shutdown.borrow() { break; }
+            }
             incoming = ws.next() => {
                 match incoming {
                     Some(Ok(Message::Text(raw))) => {
@@ -99,7 +109,7 @@ pub async fn proxy(mut ws: WebSocket, app: Arc<App>, open: Open, device: Device,
     }
 }
 
-async fn supervise(
+pub(super) async fn supervise(
     app: Arc<App>,
     open: Open,
     device: Device,

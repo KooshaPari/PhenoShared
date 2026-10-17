@@ -7,6 +7,7 @@ use hyper_util::{
 };
 use std::{fs, io, sync::Arc, time::Duration};
 use tokio::net::TcpListener;
+use tokio::{sync::watch, task::JoinSet};
 use tokio_rustls::{rustls::ServerConfig, TlsAcceptor};
 
 pub fn tls_acceptor(config: &Tls) -> io::Result<TlsAcceptor> {
@@ -40,26 +41,58 @@ pub async fn serve(
     listener: TcpListener,
     router: Router,
     tls: Option<TlsAcceptor>,
+    shutdown: watch::Receiver<bool>,
 ) -> io::Result<()> {
     let Some(acceptor) = tls else {
-        return axum::serve(listener, router).await;
+        return axum::serve(listener, router)
+            .with_graceful_shutdown(wait_for_shutdown(shutdown))
+            .await;
     };
+    let shutdown = shutdown;
+    let mut connections = JoinSet::new();
     loop {
-        let (stream, _) = listener.accept().await?;
-        let acceptor = acceptor.clone();
-        let router = router.clone();
-        tokio::spawn(async move {
-            let Ok(Ok(stream)) =
-                tokio::time::timeout(Duration::from_secs(10), acceptor.accept(stream)).await
-            else {
-                return;
-            };
-            let io = TokioIo::new(stream);
-            let service = TowerToHyperService::new(router);
-            let _ = Builder::new(TokioExecutor::new())
-                .serve_connection_with_upgrades(io, service)
-                .await;
-        });
+        tokio::select! {
+            _ = wait_for_shutdown(shutdown.clone()) => break,
+            accepted = listener.accept() => {
+                let (stream, _) = accepted?;
+                let acceptor = acceptor.clone();
+                let router = router.clone();
+                connections.spawn(async move {
+                    let Ok(Ok(stream)) =
+                        tokio::time::timeout(Duration::from_secs(10), acceptor.accept(stream)).await
+                    else {
+                        return;
+                    };
+                    let io = TokioIo::new(stream);
+                    let service = TowerToHyperService::new(router);
+                    let _ = Builder::new(TokioExecutor::new())
+                        .serve_connection_with_upgrades(io, service)
+                        .await;
+                });
+            }
+            _ = connections.join_next(), if !connections.is_empty() => {}
+        }
+    }
+    if tokio::time::timeout(Duration::from_secs(5), async {
+        while connections.join_next().await.is_some() {}
+    })
+    .await
+    .is_err()
+    {
+        connections.abort_all();
+        while connections.join_next().await.is_some() {}
+    }
+    Ok(())
+}
+
+async fn wait_for_shutdown(mut shutdown: watch::Receiver<bool>) {
+    loop {
+        if *shutdown.borrow() {
+            return;
+        }
+        if shutdown.changed().await.is_err() {
+            return;
+        }
     }
 }
 
