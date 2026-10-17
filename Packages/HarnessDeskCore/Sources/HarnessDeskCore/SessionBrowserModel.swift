@@ -37,6 +37,7 @@ public final class SessionBrowserModel {
     public private(set) var isConnected = false
     public private(set) var errorMessage: String?
 
+    private var adapterDefinitions: [JSONValue] = []
     private var control: JSONRPCClient?
     private var connectedURL: URL?
     private var connectedToken = ""
@@ -65,6 +66,11 @@ public final class SessionBrowserModel {
 
     public func connect() async {
         guard !isConnecting else { return }
+        if isConnected, let url = try? makeControlURL(hostAddress),
+           url == connectedURL, pairingToken == connectedToken {
+            await refreshSessions()
+            return
+        }
         isConnecting = true
         isConnected = false
         errorMessage = nil
@@ -105,16 +111,32 @@ public final class SessionBrowserModel {
             guard let definitions = hello["adapters"]?.arrayValue else {
                 throw BridgeClientError.invalidResponse("Host response omitted the adapter list.")
             }
-            for definition in definitions {
-                let adapter = try await loadSessions(for: definition, control: client, controlURL: controlURL)
-                adapters.append(adapter)
-            }
+            adapterDefinitions = definitions
+            await reloadCatalog(control: client, controlURL: controlURL)
         } catch {
             errorMessage = error.localizedDescription
             isConnected = false
             await closeConnections()
         }
         isConnecting = false
+    }
+
+    /// Relist on the existing ACP channels. A catalog failure must never terminate a task.
+    public func refreshSessions() async {
+        guard !isConnecting, isConnected, let control, let connectedURL else { return }
+        isConnecting = true
+        errorMessage = nil
+        await reloadCatalog(control: control, controlURL: connectedURL)
+        isConnecting = false
+    }
+
+    private func reloadCatalog(control: JSONRPCClient, controlURL: URL) async {
+        var refreshed: [HarnessAdapter] = []
+        for definition in adapterDefinitions {
+            let adapter = await loadSessions(for: definition, control: control, controlURL: controlURL)
+            refreshed.append(adapter)
+        }
+        adapters = refreshed
     }
 
     public func disconnect() {
@@ -136,6 +158,7 @@ public final class SessionBrowserModel {
         isConnected = false
         hostName = nil
         adapters = []
+        adapterDefinitions = []
         workspaces = []
         terminals = []
         errorMessage = nil

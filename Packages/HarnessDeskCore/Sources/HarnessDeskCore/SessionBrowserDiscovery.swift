@@ -1,7 +1,7 @@
 import Foundation
 
 extension SessionBrowserModel {
-    func loadSessions(for definition: JSONValue, control: JSONRPCClient, controlURL: URL) async throws -> HarnessAdapter {
+    func loadSessions(for definition: JSONValue, control: JSONRPCClient, controlURL: URL) async -> HarnessAdapter {
         let id = definition["harnessId"]?.stringValue ?? ""
         let name = definition["displayName"]?.stringValue ?? id
         let version = definition["adapterVersion"]?.stringValue ?? "unknown"
@@ -9,7 +9,12 @@ extension SessionBrowserModel {
             return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: false, sessions: [], issue: "ACP is not available for this adapter.")
         }
 
+        var unregisteredChannel: JSONRPCClient?
         do {
+            if let channel = agentChannels[id], let capabilities = agentCapabilities[id] {
+                return try await listSessions(id: id, name: name, version: version,
+                                              channel: channel, capabilities: capabilities)
+            }
             let storageKey = connectionStorageKey(id)
             let checkpointRoot = try ACPConnectionIdentity.root()
             var connectionID = try ACPConnectionIdentity.loadOrCreate(root: checkpointRoot, key: storageKey)
@@ -38,6 +43,7 @@ extension SessionBrowserModel {
             }
             let checkpointURL = checkpointRoot.appendingPathComponent(connectionID + ".json")
             let channel = JSONRPCClient(url: endpoint, bearerToken: opened["connectionToken"]?.stringValue ?? pairingToken, replayable: opened["replay"] == .bool(true), checkpointURL: checkpointURL)
+            unregisteredChannel = channel
             try await channel.connect()
             let initialized: JSONValue
             if let hello = opened["agentHello"], hello.objectValue != nil { initialized = hello }
@@ -48,42 +54,51 @@ extension SessionBrowserModel {
             ]))
             }
             agentChannels[id] = channel
-            agentCapabilities[id] = initialized["agentCapabilities"]
-            let supportsList = initialized["agentCapabilities"]?["sessionCapabilities"]?["list"] != nil
-            guard supportsList else {
-                return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: false, sessions: [], issue: "This agent does not advertise ACP session listing.")
-            }
-            var rows: [JSONValue] = []
-            var cursor: String?
-            var seen = Set<String>()
-            repeat {
-                let params: JSONValue = cursor.map { .object(["cursor": .string($0)]) } ?? .object([:])
-                let result = try await channel.call("session/list", params: params)
-                guard let page = result["sessions"]?.arrayValue else {
-                    throw BridgeClientError.invalidResponse("Agent omitted sessions.")
-                }
-                rows.append(contentsOf: page)
-                cursor = result["nextCursor"]?.stringValue
-                if let cursor, !seen.insert(cursor).inserted {
-                    throw BridgeClientError.invalidResponse("Agent repeated a pagination cursor.")
-                }
-            } while cursor != nil
-            let sessions = rows.compactMap { row -> HarnessSession? in
-                guard let sessionId = row["sessionId"]?.stringValue,
-                      let cwd = row["cwd"]?.stringValue else { return nil }
-                return HarnessSession(
-                    harnessId: id,
-                    harnessName: name,
-                    sessionId: sessionId,
-                    cwd: cwd,
-                    title: row["title"]?.stringValue,
-                    updatedAt: row["updatedAt"]?.stringValue
-                )
-            }
-            return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: true, sessions: sessions)
+            agentCapabilities[id] = initialized["agentCapabilities"] ?? .object([:])
+            unregisteredChannel = nil
+            return try await listSessions(id: id, name: name, version: version, channel: channel,
+                                          capabilities: initialized["agentCapabilities"] ?? .object([:]))
         } catch {
+            // Only detach a socket whose initialization did not complete. Established channels
+            // and their bridge children belong to the browser until explicit disconnect.
+            await unregisteredChannel?.close()
             return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: false, sessions: [], issue: error.localizedDescription)
         }
     }
 
+    private func listSessions(id: String, name: String, version: String,
+                              channel: JSONRPCClient, capabilities: JSONValue) async throws -> HarnessAdapter {
+        let listing = capabilities["sessionCapabilities"]?["list"]
+        guard listing != nil, listing != .bool(false) else {
+            return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: false, sessions: [], issue: "This agent does not advertise ACP session listing.")
+        }
+        var rows: [JSONValue] = []
+        var cursor: String?
+        var seen = Set<String>()
+        repeat {
+            let params: JSONValue = cursor.map { .object(["cursor": .string($0)]) } ?? .object([:])
+            let result = try await channel.call("session/list", params: params)
+            guard let page = result["sessions"]?.arrayValue else {
+                throw BridgeClientError.invalidResponse("Agent omitted sessions.")
+            }
+            rows.append(contentsOf: page)
+            cursor = result["nextCursor"]?.stringValue
+            if let cursor, !seen.insert(cursor).inserted {
+                throw BridgeClientError.invalidResponse("Agent repeated a pagination cursor.")
+            }
+        } while cursor != nil
+        let sessions = rows.compactMap { row -> HarnessSession? in
+            guard let sessionId = row["sessionId"]?.stringValue,
+                  let cwd = row["cwd"]?.stringValue else { return nil }
+            return HarnessSession(
+                harnessId: id,
+                harnessName: name,
+                sessionId: sessionId,
+                cwd: cwd,
+                title: row["title"]?.stringValue,
+                updatedAt: row["updatedAt"]?.stringValue
+            )
+        }
+        return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: true, sessions: sessions)
+    }
 }
