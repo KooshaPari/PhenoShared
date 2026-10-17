@@ -14,7 +14,18 @@ struct HarnessDeskMacApp: App {
 }
 
 final class ApplicationDelegate: NSObject, NSApplicationDelegate {
-    func applicationDidFinishLaunching(_ notification: Notification) { NotificationManager.shared.configure() }
-    func application(_ application: NSApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) { NotificationManager.shared.received(token: deviceToken) }
-    func application(_ application: NSApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) { NotificationManager.shared.registrationFailed(error) }
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        HarnessDeskStartup.configureNotifications { NotificationManager.shared.configure() }
+        #if DEBUG
+        if HarnessDeskStartup.isEphemeralQualification {
+            NSLog("HarnessDesk internal ephemeral qualification: host connections and APNs disabled")
+        }
+        #endif
+    }
+    func application(_ application: NSApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        HarnessDeskStartup.configureNotifications { NotificationManager.shared.received(token: deviceToken) }
+    }
+    func application(_ application: NSApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        HarnessDeskStartup.configureNotifications { NotificationManager.shared.registrationFailed(error) }
+    }
 }

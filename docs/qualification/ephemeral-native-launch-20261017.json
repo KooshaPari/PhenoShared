@@ -1,0 +1,73 @@
+{
+  "source_commit": "2f003c7b6e377aea181a62b6cf33dc294c0dd94f",
+  "app": "/Users/kooshapari/.local/state/harnessdesk-heartbeat/qualification/native-ephemeral-2f003c7/HarnessDeskQualification.app",
+  "bundle_id": "dev.kooshapari.harnessdesk.qualification.ephemeral20261017",
+  "sign_exit": 0,
+  "strict_verify_exit": 0,
+  "original_build_artifact_unchanged": true,
+  "owned_copy_hashes": {
+    "Contents/Info.plist": "a83dc05a92cf36910351a2554772da63efb399899f1742420a67462a976310d6",
+    "Contents/MacOS/HarnessDesk": "206687b00e8271120774ce5c092df7cacd68189bbba8b73a4dd7adc734250185",
+    "Contents/MacOS/HarnessDesk.debug.dylib": "00f78f97719a4caa6fec2e91b1f39f54ee81843e87306b66ddc00e0035b969f0",
+    "Contents/MacOS/__preview.dylib": "04dd852a3f07b423961b91363bd3280bbd0625d2c4a53f42895d15fbb302dcb0",
+    "Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+    "Contents/Resources/HarnessDeskCore_HarnessDeskCore.bundle/Contents/Info.plist": "5da6dca5182f08c8aaad57464066e224595cf07870aa68eaa4fc8e52a7d2a185",
+    "Contents/Resources/HarnessDeskCore_HarnessDeskCore.bundle/Contents/Resources/virtual-codex.json": "20c8ef78fad6b5df83c3ec6d59240fd580c8e75631bcdb479bfac2e6499bffa5",
+    "Contents/Resources/SwiftTerm_SwiftTerm.bundle/Contents/Info.plist": "e978b44b429f194148a77c957041c5d196de303ffd5ecfd0e974cdd2f1c07f51",
+    "Contents/_CodeSignature/CodeResources": "2c150ea18737008348978d7ed587cb1384687597a30c7a1bcba296d1cc925eca"
+  },
+  "launch": "PASS",
+  "command": [
+    "/Users/kooshapari/.local/state/harnessdesk-heartbeat/qualification/native-ephemeral-2f003c7/HarnessDeskQualification.app/Contents/MacOS/HarnessDesk",
+    "--qualification-ephemeral",
+    "-ApplePersistenceIgnoreState",
+    "YES",
+    "-NSQuitAlwaysKeepsWindows",
+    "NO"
+  ],
+  "owned_pid": 33863,
+  "survived_five_seconds": true,
+  "mode_marker_observed": true,
+  "exit_code": -15,
+  "elapsed_seconds": 5.046,
+  "cleanup_confirmed": true,
+  "network_lsof_exit": 1,
+  "network_lsof_empty": true,
+  "limitations": [
+    "Process survival only; no GUI rendering, live adapter, CVP or user acceptance observed.",
+    "lsof is a point-in-time observation; no claim of all OS/AppKit I/O or network absence.",
+    "Xcode build performed LaunchServices registration despite REGISTER_APP_WITH_LAUNCH_SERVICES=NO."
+  ],
+  "signing_identity": "adhoc",
+  "team_identifier": "not set; not distribution signing or notarization",
+  "original_build_hashes": {
+    "Contents/Info.plist": "79af71e8ecad5bbee62968a07f3ff0db1e54625c50b0fe42681233fd11751779",
+    "Contents/MacOS/HarnessDesk": "67d6f8d1357c80a80aa4e4d63dbeda153824699ab9459171bb64387c90865ef3",
+    "Contents/MacOS/HarnessDesk.debug.dylib": "d0672d049f4e29d2edab5cb13b782b6d7ab82aa0fcece26d9ebada2b9004de39",
+    "Contents/MacOS/__preview.dylib": "e42d5b63bc8ad874ce4345436d50b9e22a83b01734f415f467284f5d4901bf36",
+    "Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+    "Contents/Resources/HarnessDeskCore_HarnessDeskCore.bundle/Contents/Info.plist": "5da6dca5182f08c8aaad57464066e224595cf07870aa68eaa4fc8e52a7d2a185",
+    "Contents/Resources/HarnessDeskCore_HarnessDeskCore.bundle/Contents/Resources/virtual-codex.json": "20c8ef78fad6b5df83c3ec6d59240fd580c8e75631bcdb479bfac2e6499bffa5",
+    "Contents/Resources/SwiftTerm_SwiftTerm.bundle/Contents/Info.plist": "e978b44b429f194148a77c957041c5d196de303ffd5ecfd0e974cdd2f1c07f51"
+  },
+  "tests": {
+    "suite": "BrowserEnvironmentTests",
+    "passed": 3,
+    "failures": 0,
+    "build_seconds": 18.13,
+    "test_seconds": 0.006
+  },
+  "build": {
+    "result": "BUILD SUCCEEDED",
+    "configuration": "Debug",
+    "jobs": 2,
+    "excluded_source_file": "Shaders.metal",
+    "launch_services_registration": "OBSERVED despite REGISTER_APP_WITH_LAUNCH_SERVICES=NO"
+  },
+  "log_sha256": {
+    "process.log": "7663caa92cf440baddd51ec2c67303070da3d2cc224af10fa700d9d253d718cc",
+    "codesign-verify.txt": "72dcf2ef33400748f7b7bfb9de7cda25c20699f2ae070caffe5bdb5e7333baf6",
+    "codesign-display.txt": "4021598aeccda78f428c6cec199a9c92d83e0f5f17f2edc1f00188be3776df75"
+  },
+  "framework_saved_state": "AppKit log: existing state ignored; new state written in OS temp for unique qualification bundle identifier."
+}
