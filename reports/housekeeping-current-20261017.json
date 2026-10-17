@@ -1,0 +1,56 @@
+{
+  "schema": "read-only-post-trial-freshness/v1",
+  "started_at_utc": "2026-10-17T22:50:24.421774+00:00",
+  "scope": "single read-only query; no repair, runtime grant, browser CLI or trial",
+  "source_cleanup": "/Users/kooshapari/Downloads/browser-corrected-live-20261017-eb50f9eeec9a/remote-files/cleanup.json",
+  "decoded_query": "import json,subprocess,pathlib,os,datetime\nP=pathlib.Path\nunit='wbs2-replacement-eb50f9eeec9a.service';root='/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a';cg='/user.slice/user-1000.slice/user@1000.service/app.slice/wbs2-replacement-eb50f9eeec9a.service'\ndef cmd(argv):\n p=subprocess.run(argv,capture_output=True,text=True,timeout=5);return {'argv':argv,'exit':p.returncode,'stdout':p.stdout,'stderr':p.stderr}\nr={'observed_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'uid':os.getuid(),'unit':unit,'systemd':cmd(['systemctl','--user','is-system-running']),'failed_units':cmd(['systemctl','--user','--failed','--no-legend','--plain']),'owned_unit':cmd(['systemctl','--user','show',unit,'--property=LoadState,MainPID,ActiveState,SubState,ControlGroup']),'owned_cgroup_exists':P('/sys/fs/cgroup'+cg).exists()}\nn=0\nfor d in P('/proc').iterdir():\n if not d.name.isdigit():continue\n try:\n  if root.encode() in (d/'cmdline').read_bytes():n+=1\n except OSError:pass\nr['owned_process_match_count']=n\nr['verdict']='PASS' if r['uid']==1000 and r['systemd']['exit']==0 and r['systemd']['stdout'].strip()=='running' and r['failed_units']['exit']==0 and not r['failed_units']['stdout'].strip() and 'MainPID=0' in r['owned_unit']['stdout'] and not r['owned_cgroup_exists'] and n==0 else 'FAIL'\nprint(json.dumps(r))\n",
+  "transport": {
+    "exit": 0,
+    "stdout": "{\"observed_at_utc\": \"2026-10-17T22:50:25.337110+00:00\", \"uid\": 1000, \"unit\": \"wbs2-replacement-eb50f9eeec9a.service\", \"systemd\": {\"argv\": [\"systemctl\", \"--user\", \"is-system-running\"], \"exit\": 0, \"stdout\": \"running\\n\", \"stderr\": \"\"}, \"failed_units\": {\"argv\": [\"systemctl\", \"--user\", \"--failed\", \"--no-legend\", \"--plain\"], \"exit\": 0, \"stdout\": \"\", \"stderr\": \"\"}, \"owned_unit\": {\"argv\": [\"systemctl\", \"--user\", \"show\", \"wbs2-replacement-eb50f9eeec9a.service\", \"--property=LoadState,MainPID,ActiveState,SubState,ControlGroup\"], \"exit\": 0, \"stdout\": \"LoadState=not-found\\nActiveState=inactive\\nSubState=dead\\nMainPID=0\\nControlGroup=\\n\", \"stderr\": \"\"}, \"owned_cgroup_exists\": false, \"owned_process_match_count\": 0, \"verdict\": \"PASS\"}\n",
+    "stderr": ""
+  },
+  "observation": {
+    "observed_at_utc": "2026-10-17T22:50:25.337110+00:00",
+    "uid": 1000,
+    "unit": "wbs2-replacement-eb50f9eeec9a.service",
+    "systemd": {
+      "argv": [
+        "systemctl",
+        "--user",
+        "is-system-running"
+      ],
+      "exit": 0,
+      "stdout": "running\n",
+      "stderr": ""
+    },
+    "failed_units": {
+      "argv": [
+        "systemctl",
+        "--user",
+        "--failed",
+        "--no-legend",
+        "--plain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "owned_unit": {
+      "argv": [
+        "systemctl",
+        "--user",
+        "show",
+        "wbs2-replacement-eb50f9eeec9a.service",
+        "--property=LoadState,MainPID,ActiveState,SubState,ControlGroup"
+      ],
+      "exit": 0,
+      "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n",
+      "stderr": ""
+    },
+    "owned_cgroup_exists": false,
+    "owned_process_match_count": 0,
+    "verdict": "PASS"
+  },
+  "verdict": "PASS",
+  "finished_at_utc": "2026-10-17T22:50:25.999981+00:00"
+}
