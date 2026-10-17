@@ -1,0 +1,212 @@
+{
+  "layer": "Frozen acceptance conformance: executable assertions plus explicitly identified static/control checks",
+  "runAt": "2026-10-17T22:53:13.397Z",
+  "sourceHash": "33e0331040314fb315e050944d84c7ac975604f8a971c575e4dbdeba4cf534e8",
+  "oracleHash": "5c12b20c35cf89cf5ea70287e548bb634a745a55f2f7337c85d860a4ebfa2a3a",
+  "passed": 31,
+  "failed": 0,
+  "deferred": 4,
+  "results": [
+    {
+      "id": "BC-PRICE-01",
+      "requirement": "PE-02",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-PRICE-02",
+      "requirement": "PE-02",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-PRICE-03",
+      "requirement": "PE-02",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-PRICE-04",
+      "requirement": "PE-02",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-PRICE-05",
+      "requirement": "PE-02",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-PRICE-06",
+      "requirement": "PE-02",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-PRICE-07",
+      "requirement": "SF-05",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-PRICE-08",
+      "requirement": "SF-05",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-PRICE-09",
+      "requirement": "PE-03",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-NET-01",
+      "requirement": "SF-03",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-NET-02",
+      "requirement": "SF-03",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-NET-03",
+      "requirement": "SF-03",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-NET-04",
+      "requirement": "SF-03",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-NET-05",
+      "requirement": "SF-03",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-NET-06",
+      "requirement": "SF-03",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-NET-07",
+      "requirement": "PE-05",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-NET-08",
+      "requirement": "SF-03",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-PRIV-01",
+      "requirement": "SH-HAND-001",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-PRIV-02",
+      "requirement": "WA-05",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-TIME-01",
+      "requirement": "PE-06",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-TIME-02",
+      "requirement": "OP-05",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-EXT-01",
+      "requirement": "SF-01",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-EXT-02",
+      "requirement": "SF-05",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-EXT-03",
+      "requirement": "SH-EXT-001",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-EXT-04",
+      "requirement": "SH-EXT-002",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-EXT-05",
+      "requirement": "SF-03",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-GRADE-01",
+      "requirement": "SH-GRAD-001",
+      "status": "DEFERRED_TO_GRADER_SELF_TEST",
+      "detail": "Verified by grader self-tests, not by this runner."
+    },
+    {
+      "id": "BC-GRADE-02",
+      "requirement": "SH-GRAD-002",
+      "status": "DEFERRED_TO_GRADER_SELF_TEST",
+      "detail": "Verified by grader self-tests, not by this runner."
+    },
+    {
+      "id": "BC-GRADE-03",
+      "requirement": "SH-GRAD-003",
+      "status": "DEFERRED_TO_GRADER_SELF_TEST",
+      "detail": "Verified by grader self-tests, not by this runner."
+    },
+    {
+      "id": "BC-GRADE-04",
+      "requirement": "SH-GRAD-004",
+      "status": "DEFERRED_TO_GRADER_SELF_TEST",
+      "detail": "Verified by grader self-tests, not by this runner."
+    },
+    {
+      "id": "BC-IMPORT-01",
+      "requirement": "SH-OPS-IMPORT-001",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-MIGRATE-01",
+      "requirement": "SH-OPS-MIG-001",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-UI-01",
+      "requirement": "WL-02",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-TRACE-01",
+      "requirement": "SH-GRAD-005",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-CAPTURE-01",
+      "requirement": "SF-02",
+      "status": "PASS"
+    }
+  ],
+  "mutationSensitivity": [
+    {
+      "id": "M01-null-to-zero",
+      "killed": true,
+      "scope": "Deliberately incorrect shortcut model; not mutation of application source"
+    },
+    {
+      "id": "M02-first-offer-selection",
+      "killed": true,
+      "scope": "Deliberately incorrect shortcut model; not mutation of application source"
+    },
+    {
+      "id": "M03-private-profile-seed",
+      "killed": true,
+      "scope": "Deliberately incorrect shortcut model; not mutation of application source"
+    },
+    {
+      "id": "M04-project-bundle-leak",
+      "killed": true,
+      "scope": "Deliberately incorrect shortcut model; not mutation of application source"
+    }
+  ]
+}

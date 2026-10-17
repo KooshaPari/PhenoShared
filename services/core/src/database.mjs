@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 
 export async function bootstrap(db) {
   const original = await readFile(new URL('../../../specification/db/v1/001_foundation.reference.sql', import.meta.url), 'utf8');
-  let addon = (await Promise.all(['002_core_access.sql','003_wallet_capture_access.sql','004_deletion_requests.sql','005_preferences_access.sql','006_retailer_catalogue.sql','010_wallet_vault.sql','011_watch_source_projection.sql','013_account_privacy.sql','014_sales_follow.sql','015_outbound_attribution.sql','017_alert_read.sql'].map(name=>readFile(new URL('../../../db/migrations/'+name,import.meta.url),'utf8')))).join('\n');
+  let addon = (await Promise.all(['002_core_access.sql','003_wallet_capture_access.sql','004_deletion_requests.sql','005_preferences_access.sql','006_retailer_catalogue.sql','010_wallet_vault.sql','011_watch_source_projection.sql','013_account_privacy.sql','014_sales_follow.sql','015_outbound_attribution.sql','017_alert_read.sql','018_wallet_secret_write.sql'].map(name=>readFile(new URL('../../../db/migrations/'+name,import.meta.url),'utf8')))).join('\n');
   const addonHash=createHash('sha256').update(addon).digest('hex');
   if ((await db.query("SELECT to_regnamespace('basket_v1') AS existing")).rows[0].existing)
     throw new Error('Bootstrap requires a fresh database; existing schema was preserved.');

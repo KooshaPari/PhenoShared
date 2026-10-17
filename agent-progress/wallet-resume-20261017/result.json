@@ -1,0 +1,87 @@
+{
+  "recorded_at": "2026-10-17T22:54:20.134294+00:00",
+  "base_commit": "af4b2d98d5d994cd1455a5d00b1210a6b96b2640",
+  "branch": "work/core-account-isolation",
+  "status": "PARTIAL_QUALIFICATION",
+  "scope": "Wallet DB encrypted write boundary and actual HTTP/SQL lifecycle continuation",
+  "requirements": [
+    "P05",
+    "WA-03",
+    "BK-WAL-001",
+    "SH-SEC-001",
+    "SH-SEC-002",
+    "SH-DAT-001",
+    "SH-DAT-005",
+    "SH-DAT-006"
+  ],
+  "results": {
+    "core": {
+      "passed": 123,
+      "failed": 0,
+      "skipped": 0
+    },
+    "worker_quality": {
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0
+    },
+    "client": {
+      "passed": 13,
+      "failed": 0,
+      "build": "PASS"
+    },
+    "new_wallet_lifecycle": {
+      "passed": 3,
+      "failed": 0
+    },
+    "mutation_probes": {
+      "killed": 3,
+      "total": 3
+    },
+    "specification": {
+      "passed": 310
+    },
+    "alpha": {
+      "passed": 49,
+      "failed": 0,
+      "blocked": 5,
+      "total": 54
+    },
+    "full_gate": "FAIL: missing Chromium; alpha and new client binding BLOCKED"
+  },
+  "blocked_cases": [
+    "FA-DATA-04",
+    "FA-DATA-07",
+    "FA-ALERT-07",
+    "FA-ALERT-08",
+    "FA-WALLET-01"
+  ],
+  "limits": [
+    "embedded PostgreSQL serializes requests; native races/crash recovery not qualified",
+    "native daemon installation blocked by single-UID execution environment; native QA connections unavailable",
+    "Chromium download returned invalid archive/400; no browser success claimed",
+    "CR003/CR004/CR005 and CD001/CD002 remain unchanged",
+    "vault production gate remains disabled; key custody, rotation and retention unqualified",
+    "full initial run invalidated by concurrent source edits; full-final is final stable run",
+    "shared chat snapshot ends before reported Wallet SQL final update; G9 appears only as literal user message; no package definition inferred"
+  ],
+  "changed_sha256": {
+    "services/core/README.md": "3f9794ea67f5abbe1a8118f5827a059bdfde999a74c0b6025f93560af43580bc",
+    "services/core/quality/driver-native.json": "30019943b4c65827506af521f24dfe970b005ad4b8bc9c5e8c20cd0a2ee7fb7a",
+    "services/core/src/adapters/encryption.mjs": "05b095d992e6b351e233261eb9d899e617492cda08d5fdee5b8a01f81ae8a3a0",
+    "services/core/src/adapters/postgres-repository.mjs": "3589c9f30d7fdd0268f86da5fe102d79e5f3e21fb53b3d4e857629b9113d230a",
+    "services/core/src/application.mjs": "5149ac299db4c76dbde018277eb0e45f039c41d5876eae4b022ddddb0aece1a7",
+    "services/core/src/database.mjs": "87d0dcff69ada1ea4244f48cc4ceac53f3dcf08cb24621ae041e13f7fad5dbb0",
+    "services/core/tests/driver.json": "afb6a6c992d6d2d4f2211f43d98dbaa52ac0c4688d3159feb7a19328baf106aa",
+    "db/migrations/018_wallet_secret_write.sql": "7c538fea5072d04a38f31d28a45a188714e451a1916c8ded7c7a0dbe390a01d4",
+    "services/core/tests/wallet-write.test.mjs": "d9510be81d166f9cdf0ac80a1c0b8ffbf68cd27cd8fc86bd61a78f24cbb8e489"
+  },
+  "release_status": "BLOCKED",
+  "rollback": "Revert this additive continuation commit; no live database or deployment changed.",
+  "next": [
+    "Run native database and authenticated browser checks on qualified local/desk infra",
+    "Obtain existing independent contract/client binding reviews",
+    "Qualify vault key custody/retention before enabling real secrets"
+  ],
+  "github_actions": "No Actions triggered intentionally; commit will use [skip ci]"
+}

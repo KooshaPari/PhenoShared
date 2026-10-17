@@ -1,10 +1,12 @@
-import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
+import { createCipheriv, createDecipheriv, randomBytes, createHmac } from 'node:crypto';
 // Inject a provisioned key. No generated/default production key or disk secret.
 // This local AES-GCM adapter is not a KMS/rotation/backup qualification.
 export function encryptionAdapter(key,keyId='core-v1') {
   if(!Buffer.isBuffer(key)||key.length!==32||!/^[A-Za-z0-9_-]{1,64}$/.test(keyId))throw new Error('Invalid encryption configuration');
   const material=Buffer.from(key);
   return {
+    keyId,
+    fingerprint(value,context){return createHmac('sha256',material).update('wallet-command-v1\0'+context+'\0'+value).digest('hex');},
     seal(value,context){
       const nonce=randomBytes(12),cipher=createCipheriv('aes-256-gcm',material,nonce);
       cipher.setAAD(Buffer.from(context));

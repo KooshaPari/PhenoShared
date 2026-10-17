@@ -1,0 +1,234 @@
+{
+  "sourceHash": "33e0331040314fb315e050944d84c7ac975604f8a971c575e4dbdeba4cf534e8",
+  "runAt": "2026-10-17T22:53:12.509285+00:00",
+  "passed": 56,
+  "failed": 0,
+  "total": 56,
+  "results": [
+    {
+      "id": "test_handoff.CandidateScenarios.test_contract_gaps_remain_visible_not_silently_fixed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.CandidateScenarios.test_named_seller_cohorts_are_not_collapsed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.CandidateScenarios.test_negative_auth_request_shapes_are_otherwise_valid",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.CandidateScenarios.test_no_unlinked_service_requirements",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.CandidateScenarios.test_service_cases_have_reciprocal_matrix_edges",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.CandidateScenarios.test_unique_cases_and_assertions",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_complete_228_row_matrix",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_local_integrity_detects_changed_bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_missing_protected_file_fails",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_no_customer_private_defaults_in_fixture",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_nonfinite_json_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_original_normative_wording_preserved",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_original_oracle_unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_plan_only_never_qualified",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_service_cases_do_not_claim_implementation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_symlinks_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_traversal_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Integrity.test_version_streams_are_not_renumbered",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_absent_is_not_null",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_bool_is_not_money",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_expected_values_never_passed_to_driver",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_false_status_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_json_pointer_arrays_and_escapes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_missing_implementation_blocks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_missing_required_field_fails",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_non_json_driver_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_one_of_requires_exact_values",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_oversized_driver_line_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_timeout_is_not_skip_or_pass",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_unknown_operator_fails",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_unsafe_reset_cannot_run_actions",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Protocol.test_wrong_sequence_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_boolean_failure_cannot_be_hidden",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_complete_case_pass",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_counter_claim_cannot_replace_results",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_delegation_requires_exact_allowance",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_duplicate_identifier",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_empty_suite_not_green",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_forged_pass_counter",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_hidden_row_failure",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_junit_skip_and_zero_are_not_success",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_missing_required_case",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_skipped_is_not_success",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Receipts.test_unexecuted_boolean_record",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_alpha_explicit_subset_retains_case",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_default_fast_includes_all_core",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_empty_alpha_selection_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_full_cannot_be_filtered",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_future_case_requires_explicit_phase",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_new_client_cannot_inherit_preview_qualification",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_services_select_blocked_integration",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_unknown_alpha_case_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_unknown_packet_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_unknown_path_gets_conservative_suite",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_unknown_requirement_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_handoff.Selection.test_v2_migration_does_not_gate_v1",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Tests of handoff/selection/protocol/trace integrity, NOT completed product services."
+}

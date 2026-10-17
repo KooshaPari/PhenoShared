@@ -30,6 +30,22 @@ async function receipt(repository, owner, operation, key, body, mutate) {
   return result;
 }
 
+function walletReceiptBody(body,ports,owner,operation) {
+  if(!Object.hasOwn(body,'code'))return body;
+  const {code,...metadata}=body;
+  return {...metadata,secret_command:code===null?{clear:true}:{key_id:ports.encryption.keyId,
+    fingerprint:ports.encryption.fingerprint(code,owner+':'+operation)}};
+}
+function vaultReady(ports) {
+  return ports.walletVault===true && typeof ports.encryption?.seal==='function' &&
+    typeof ports.encryption?.fingerprint==='function' && typeof ports.encryption?.keyId==='string';
+}
+async function writeWalletSecret(repository,ports,owner,row,code) {
+  const ciphertext=code===null?null:ports.encryption.seal(code,'wallet:'+owner+':'+row.id);
+  if(!await repository.writeWalletSecret(row.id,owner,Number(row.version),ciphertext,code===null?null:ports.encryption.keyId))
+    throw new Error('wallet_secret_write_conflict');
+}
+
 export async function executeCommand(repository, request, owner, hash, ports={}) {
   const url=new URL(request.target,'http://localhost');
   const path=url.pathname;
@@ -147,11 +163,12 @@ export async function executeCommand(repository, request, owner, hash, ports={})
     if(body.expiry.precision==='date'){
       try{new Intl.DateTimeFormat('en-US',{timeZone:body.expiry.timezone});}catch{return fail(400,'invalid_request','Invalid expiry timezone.');}
     }
-    if(body.code!==null)return fail(503,'release_disabled','Wallet secret storage requires a qualified vault service.');
+    if(body.code!==null&&!vaultReady(ports))return fail(503,'release_disabled','Wallet secret storage requires a qualified vault service.');
     if(!uuid.test(body.retailer_id))return fail(404,'not_found','Retailer unavailable.');
-    return receipt(repository,owner,'POST /wallet',request.idempotencyKey,body,async()=>{
+    return receipt(repository,owner,'POST /wallet',request.idempotencyKey,walletReceiptBody(body,ports,owner,'POST /wallet'),async()=>{
       if(!await repository.retailerExists(body.retailer_id))return fail(404,'not_found','Retailer unavailable.');
-      const row=await repository.createWallet({id:randomUUID(),owner,body});
+      const row=await repository.createWallet({id:randomUUID(),owner,body,hasCode:body.code!==null});
+      if(body.code!==null)await writeWalletSecret(repository,ports,owner,row,body.code);
       const snapshot=validResponse('Wallet',walletProjection(row));
       await repository.walletRevision({id:randomUUID(),owner,snapshot});
       await repository.audit({id:randomUUID(),owner,action:'wallet.create',resource:row.id});
@@ -188,12 +205,13 @@ export async function executeCommand(repository, request, owner, hash, ports={})
     const row=await repository.wallet(walletMatch[1]);
     if(!row)return fail(404,'not_found','Wallet item unavailable.');
     const body=await request.readBody();
-    if(!validators.WalletPatch(body))return fail(400,'invalid_request','Invalid Wallet update.');
-    if(Object.hasOwn(body,'code'))return fail(503,'release_disabled','Wallet secret changes require a qualified vault service.');
-    return receipt(repository,owner,'PATCH '+path,request.idempotencyKey,body,async()=>{
+    if(!validators.WalletPatch(body)||!Number.isSafeInteger(body.expected_version))return fail(400,'invalid_request','Invalid Wallet update.');
+    if(Object.hasOwn(body,'code')&&!vaultReady(ports))return fail(503,'release_disabled','Wallet secret changes require a qualified vault service.');
+    return receipt(repository,owner,'PATCH '+path,request.idempotencyKey,walletReceiptBody(body,ports,owner,'PATCH '+path),async()=>{
       const current=await repository.wallet(walletMatch[1]);
       if(!current)return fail(404,'not_found','Wallet item unavailable.');
-      const merged={...walletProjection(current),...body};delete merged.expected_version;
+      const merged={...walletProjection(current),...body};delete merged.expected_version;delete merged.code;
+      if(Object.hasOwn(body,'code'))merged.has_code=body.code!==null;
       if(!validators.Wallet(merged)||
         (merged.primary_value==='amount' && !merged.amount)||
         (merged.primary_value==='percent' && merged.percent_bps===null)||
@@ -206,6 +224,7 @@ export async function executeCommand(repository, request, owner, hash, ports={})
       const scheduleChanged=canonical([merged.expiry,[...merged.reminder_days].sort((a,b)=>a-b)])!==canonical([prior.expiry,[...prior.reminder_days].sort((a,b)=>a-b)]);
       const updated=await repository.updateWallet({id:walletMatch[1],body:merged,expectedVersion:body.expected_version,scheduleChanged});
       if(!updated)return fail(409,'conflict','This Wallet item changed. Reload before editing.');
+      if(Object.hasOwn(body,'code'))await writeWalletSecret(repository,ports,owner,updated,body.code);
       const snapshot=validResponse('Wallet',walletProjection(updated));
       await repository.walletRevision({id:randomUUID(),owner,snapshot});
       await repository.audit({id:randomUUID(),owner,action:'wallet.update',resource:updated.id});

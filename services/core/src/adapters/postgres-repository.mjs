@@ -26,24 +26,27 @@ export function postgresRepository(db) {
     async listWallet(cursor,limit) { return (await db.query("SELECT * FROM basket_v1.wallet_item WHERE deletion_requested_at IS NULL AND ($1::uuid IS NULL OR id>$1::uuid) ORDER BY id LIMIT $2",[cursor,limit])).rows; },
     async wallet(id) { return (await db.query('SELECT * FROM basket_v1.wallet_item WHERE id=$1 AND deletion_requested_at IS NULL',[id])).rows[0]; },
     async walletSecret(id,owner,version) { return (await db.query('SELECT basket_v1.read_owned_wallet_secret($1,$2,$3) AS ciphertext',[id,owner,version])).rows[0].ciphertext; },
+    async writeWalletSecret(id,owner,version,ciphertext,keyId) {
+      return (await db.query('SELECT basket_v1.write_owned_wallet_secret($1,$2,$3,$4,$5) AS written',[id,owner,version,ciphertext,keyId])).rows[0].written;
+    },
     async retailerExists(id) { return (await db.query('SELECT id FROM basket_v1.retailer WHERE id=$1',[id])).rows.length>0; },
-    async createWallet({id,owner,body}) {
+    async createWallet({id,owner,body,hasCode=false}) {
       return (await db.query(`INSERT INTO basket_v1.wallet_item
         (id,owner_id,retailer_id,kind,primary_value,amount_minor,currency,percent_bps,has_code,expiry_precision,expiry_instant,
          expiry_date,expiry_timezone,timezone_assumed,terms,status,source,value_origin,reminder_days,muted,version,reminder_schedule_revision,created_at)
-        VALUES($1,$2,$3,$4,$5,$6,$7,$8,false,$9,$10,$11,$12,$13,$14,$15,'user_entered',$16,$17,$18,1,1,statement_timestamp()) RETURNING *`,
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$19,$9,$10,$11,$12,$13,$14,$15,'user_entered',$16,$17,$18,1,1,statement_timestamp()) RETURNING *`,
         [id,owner,body.retailer_id,body.kind,body.primary_value,body.amount?.amount_minor??null,body.amount?.currency??null,
          body.percent_bps,body.expiry.precision,body.expiry.instant,body.expiry.date,body.expiry.timezone,body.expiry.timezone_assumed,
-         body.terms,body.status,body.value_origin,JSON.stringify(body.reminder_days),body.muted])).rows[0];
+         body.terms,body.status,body.value_origin,JSON.stringify(body.reminder_days),body.muted,hasCode])).rows[0];
     },
     async updateWallet({id,body,expectedVersion,scheduleChanged}) {
       return (await db.query(`UPDATE basket_v1.wallet_item SET retailer_id=$1,kind=$2,primary_value=$3,amount_minor=$4,currency=$5,
         percent_bps=$6,expiry_precision=$7,expiry_instant=$8,expiry_date=$9,expiry_timezone=$10,timezone_assumed=$11,
         terms=$12,status=$13,value_origin=$14,reminder_days=$15,muted=$16,version=version+1,
-        reminder_schedule_revision=reminder_schedule_revision+$17 WHERE id=$18 AND version=$19 AND deletion_requested_at IS NULL RETURNING *`,
+        has_code=$20,reminder_schedule_revision=reminder_schedule_revision+$17 WHERE id=$18 AND version=$19 AND deletion_requested_at IS NULL RETURNING *`,
         [body.retailer_id,body.kind,body.primary_value,body.amount?.amount_minor??null,body.amount?.currency??null,body.percent_bps,
          body.expiry.precision,body.expiry.instant,body.expiry.date,body.expiry.timezone,body.expiry.timezone_assumed,body.terms,
-         body.status,body.value_origin,JSON.stringify(body.reminder_days),body.muted,scheduleChanged?1:0,id,expectedVersion])).rows[0];
+         body.status,body.value_origin,JSON.stringify(body.reminder_days),body.muted,scheduleChanged?1:0,id,expectedVersion,body.has_code])).rows[0];
     },
     async walletRevision({id,owner,snapshot}) { await db.query(`INSERT INTO basket_v1.wallet_revision
       (id,wallet_item_id,owner_id,version,redacted_snapshot,changed_at) VALUES($1,$2,$3,$4,$5,statement_timestamp())`,

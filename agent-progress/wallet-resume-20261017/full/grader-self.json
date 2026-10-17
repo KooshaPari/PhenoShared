@@ -1,0 +1,86 @@
+{
+  "scope": "grader fixture tests only; no reviewer approval issued",
+  "sourceHash": "33e0331040314fb315e050944d84c7ac975604f8a971c575e4dbdeba4cf534e8",
+  "graderHash": "a568c190de3473071d99e22dcf12084500653617472cc29fd1022566daa85c14",
+  "runAt": "2026-10-17T22:52:27.548983+00:00",
+  "passed": 19,
+  "failed": 0,
+  "results": [
+    {
+      "id": "BC-GRADE-01-missing",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-GRADE-01-hard-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-GRADE-04-stale",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-GRADE-02-tamper",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-GRADE-03-no-trust",
+      "status": "PASS"
+    },
+    {
+      "id": "reference-does-not-alias-offline",
+      "status": "PASS"
+    },
+    {
+      "id": "artifact-manifest-scoped",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-GRADE-04-required-live",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-GRADE-01-zero-tests",
+      "status": "PASS"
+    },
+    {
+      "id": "BC-GRADE-04-device-separate",
+      "status": "PASS"
+    },
+    {
+      "id": "receipt-count-with-missing-case",
+      "status": "PASS"
+    },
+    {
+      "id": "receipt-forged-count",
+      "status": "PASS"
+    },
+    {
+      "id": "receipt-duplicate-id",
+      "status": "PASS"
+    },
+    {
+      "id": "receipt-row-failure-hidden",
+      "status": "PASS"
+    },
+    {
+      "id": "signature-roundtrip",
+      "status": "PASS"
+    },
+    {
+      "id": "signature-tamper-rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "signature-untrusted-scope",
+      "status": "PASS"
+    },
+    {
+      "id": "signature-wrong-oracle",
+      "status": "PASS"
+    },
+    {
+      "id": "signature-wrong-artifact",
+      "status": "PASS"
+    }
+  ]
+}

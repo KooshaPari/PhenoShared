@@ -1,0 +1,236 @@
+{
+  "schema_version": "SH-RUN-1",
+  "harness": "AG-1.0.0",
+  "kit": "SH-KIT-2026.10.05.2",
+  "run_id": "20261017T225310Z-b8f8a64f",
+  "started_at": "2026-10-17T22:53:10.739863+00:00",
+  "ended_at": "2026-10-17T22:53:39.784922+00:00",
+  "result": "FAIL",
+  "tier": "full",
+  "selection": "full",
+  "requirements_selected": [],
+  "input_digest": "6be40c4f46f40af9d59863514aaadcbcc36dc12652b8f66361be4aabf4095259",
+  "locks": {
+    "behavior/oracle.lock.json": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5",
+    "agent/baseline.lock.json": "5dd9519c794511731fc84bd03447771b639f153e72a18c7f35a7f7eecd52188d"
+  },
+  "environment": {
+    "os": "Linux-6.18.55-x86_64-with-glibc2.39",
+    "python": "3.12.14",
+    "node": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "tsc": "/tmp/shopping-tools/node_modules/.bin/tsc",
+    "runtime_versions": {
+      "node": "v24.19.0",
+      "tsc": "Version 5.8.3"
+    }
+  },
+  "trace": {
+    "status": "PASS",
+    "requirements": 228,
+    "verification_plans": 61,
+    "source_requirements": 39,
+    "test_catalog_entries": 687,
+    "execution_packets": 13,
+    "errors": [],
+    "scope": "Trace integrity, not behavioral or production proof"
+  },
+  "plan_only_requirements_in_selection": 178,
+  "unbound_new_client_roots": [
+    "apps/web"
+  ],
+  "suite_results": [
+    {
+      "id": "compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.129,
+      "scope": "new temporary build, not the shipped Drop"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.668,
+      "id": "handoff-self",
+      "command": [
+        "/tmp/shopping-venv/bin/python",
+        "tests_handoff/run.py"
+      ],
+      "working_directory": ".",
+      "case_count": 56,
+      "passed": 56,
+      "deferred": 0,
+      "receipt_sha256": "08988e745ac331cc0be06069779ba7f93b9325fc5c2ad906b8046453e67cb2f6"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.165,
+      "id": "domain",
+      "command": [
+        "node",
+        "tests/domain.test.cjs"
+      ],
+      "working_directory": "prototype",
+      "case_count": 72,
+      "passed": 72,
+      "deferred": 0,
+      "receipt_sha256": "457fc81e885c9c53116e6cbd248d37e542b3d49d7a482904b17c29fbfad772b8"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.115,
+      "id": "parity",
+      "command": [
+        "/tmp/shopping-venv/bin/python",
+        "tests/parity.py"
+      ],
+      "working_directory": "prototype",
+      "case_count": 28,
+      "passed": 28,
+      "deferred": 0,
+      "receipt_sha256": "9edfc8178c748b085b45f2684c99e933ccc327f6d5244523cfb585d074038f8c"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.428,
+      "id": "replay",
+      "command": [
+        "node",
+        "tests/replay.test.cjs"
+      ],
+      "working_directory": "prototype",
+      "case_count": 4,
+      "passed": 4,
+      "deferred": 0,
+      "receipt_sha256": "2b2689ccb2d3f1c825015d28eac665236e41e6c1de76c5735a4ab01595836678"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.164,
+      "id": "acceptance",
+      "command": [
+        "node",
+        "grader/acceptance.cjs"
+      ],
+      "working_directory": ".",
+      "case_count": 35,
+      "passed": 31,
+      "deferred": 4,
+      "receipt_sha256": "0a6527ad3c3ea9462d2da233eda5da44e76b82c31ebbbd516bf566d177ba21b2"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.114,
+      "id": "grader-self",
+      "command": [
+        "/tmp/shopping-venv/bin/python",
+        "grader/self_test.py"
+      ],
+      "working_directory": ".",
+      "case_count": 19,
+      "passed": 19,
+      "deferred": 0,
+      "receipt_sha256": "da4f0a42f308350772ccb87203e27ace2d390c28991f9851ebfda7e77b25628f"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.117,
+      "id": "package",
+      "command": [
+        "/tmp/shopping-venv/bin/python",
+        "grader/package_boundaries.py"
+      ],
+      "working_directory": ".",
+      "case_count": 12,
+      "passed": 12,
+      "deferred": 0,
+      "receipt_sha256": "4b07959af7ff8ab1460f8b8daf38b85278d2ca3dda5efe11089c626cf614af19"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.217,
+      "id": "http",
+      "command": [
+        "/tmp/shopping-venv/bin/python",
+        "grader/http_defaults.py"
+      ],
+      "working_directory": ".",
+      "case_count": 8,
+      "passed": 8,
+      "deferred": 0,
+      "receipt_sha256": "b35be3009626f11e62dfb2a9dfda154897c3659b1fcafadedeb80c4b83c48af4"
+    },
+    {
+      "status": "FAIL",
+      "exit_code": 1,
+      "seconds": 0.422,
+      "id": "browser-dom",
+      "command": [
+        "/tmp/shopping-venv/bin/python",
+        "tests/browser.py"
+      ],
+      "working_directory": "prototype",
+      "reason": "NO_FRESH_RECEIPT"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.484,
+      "id": "specification",
+      "command": [
+        "/tmp/shopping-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=/workspace/scratch/bd86dadaaf08/shopping-home/agent-progress/wallet-resume-20261017/full-final/specification.junit.xml"
+      ],
+      "working_directory": "specification",
+      "case_count": 310
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.126,
+      "id": "type-interfaces",
+      "command": [
+        "/tmp/shopping-tools/node_modules/.bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--lib",
+        "ES2022,DOM",
+        "contracts/adapter.interface.ts",
+        "contracts/v1/adapter.interface.ts"
+      ],
+      "working_directory": "specification"
+    },
+    {
+      "status": "BLOCKED",
+      "exit_code": 2,
+      "seconds": 22.789,
+      "id": "alpha",
+      "passed": 49,
+      "case_count": 54,
+      "mode": "real_services",
+      "receipt_sha256": "57e7a2489da7a800711c33142651871bbc06b441a84dde7e81366ed6802d4f97",
+      "reason": "REAL_SERVICE_INTEGRATION_NOT_ESTABLISHED"
+    },
+    {
+      "id": "new-client-binding",
+      "status": "BLOCKED",
+      "reason": "New web/mobile/extension application tree is not exercised by the inherited preview runner. Supply a reviewed action-level binding to the protected client cases; a passing old preview suite cannot qualify the replacement."
+    }
+  ],
+  "behavioral_status": "PARTIAL_LOCAL_EVIDENCE_ONLY",
+  "merge_status": "INDEPENDENT_REVIEW_AND_APPLICABLE_EXTERNAL_GATES_REQUIRED",
+  "release_status": "BLOCKED",
+  "release_reason": "This command never grants consumer-beta, hosting, signing, payment, rights or independent approval. See inherited grader profiles.",
+  "trust_boundary": "Executed code is trusted by the local operator only. No cryptographic independent attestation is created."
+}

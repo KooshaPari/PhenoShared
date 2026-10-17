@@ -1,0 +1,2423 @@
+{
+  "schema_version": "SH-RUN-1",
+  "suite": "alpha",
+  "profile": "founder-alpha",
+  "acceptance_inputs": {
+    "agent/alpha_scenarios.json": "e809fb60d27b0908e1cbacd2267010294d8efe220a0abe2ce3baed0b6b07b984",
+    "agent/baseline.lock.json": "5dd9519c794511731fc84bd03447771b639f153e72a18c7f35a7f7eecd52188d",
+    "behavior/oracle.lock.json": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5",
+    "tools/alpha_acceptance.py": "7b1c0c08e6a3db6704ad9df0a771f82b4eeb972bda262b614794e73ac5f7b5cf",
+    "tools/agentlib/core.py": "20bfded6c15d0a6f0d19ce4e015763af309241ab759bb0825fb15668554e689f",
+    "tools/agentlib/protocol.py": "96fdbf3f5bcfe3c3168a9d862173fbaf4e972ce1989abc896953528cf510cf69",
+    "agent/fixtures/alpha_base.json": "4fadac52d897a48d684af5b0e11eb3f7ca3eafe3cf5b68edd908bfd44522624d"
+  },
+  "implementation_files": {
+    "db/migrations/002_core_access.sql": "78a383c0650f4e02cb888c7576d571f75bbb406f026e0695b70162fb93a8263e",
+    "db/migrations/003_wallet_capture_access.sql": "6635e78ba17ab1158db4277fa9e9a3c57775049c34434fe3faadf1e0de224b7f",
+    "db/migrations/004_deletion_requests.sql": "5d1ed242d212f7dbce3f2dd00e011e42b154244c49bbd94609d8fc9a2ee706d5",
+    "db/migrations/005_preferences_access.sql": "dc3f13d4b1bc6b5e80f3c6c655b7cd052ccdf71cf2dfcdaf0b5995bd3ebb0cbb",
+    "db/migrations/006_retailer_catalogue.sql": "72c9cfb0b891e0211b04ec956c8fb4ee4f4b7c307a870556d89c81fa02585123",
+    "db/migrations/007_source_worker.sql": "b6054f4d0179d436c716cb2977b4af43aa5f2c432446bad95b2e00bd34023939",
+    "db/migrations/008_alert_worker.sql": "4268c38bf91bfa76773d4ec380a8bd491e89739b50b8f110deefb508c8761d35",
+    "db/migrations/009_wallet_worker.sql": "2e1415c0989cea1961ba1a695be754c926bfc3c177cac10c0b9bea7aa53a7b15",
+    "db/migrations/010_wallet_vault.sql": "0934c43c7c437b36a8df6017fe8ddeae93c7150ce17038ee6bac23e00ca3bd0a",
+    "db/migrations/011_watch_source_projection.sql": "4d343bfce01caf9b7ebf81f4004d39dce83a0ff9e377fb368930aade4cc2678c",
+    "db/migrations/012_alert_context_state.sql": "6aacb106e1007b4614825d6cb32b231ca81869e260c461f6a2b7428ea5ba4db2",
+    "db/migrations/013_account_privacy.sql": "6089ae71d6bbc85ff5fbe9ebe3784db4e99f26c03164cbf213ad38aa5b59bf89",
+    "db/migrations/014_sales_follow.sql": "4f4416be534a7a7ef246821800492953875674f76c843c376988e51fe867a122",
+    "db/migrations/015_outbound_attribution.sql": "970d2b9c2f7c43716f46c93985bc26fa2a041be50379ac645da3f28f06da9abd",
+    "db/migrations/016_source_leases.sql": "e15a0241516653c060ed905096d6578cda56ae24029a0ca5c1216409178e48b6",
+    "db/migrations/017_alert_read.sql": "96394c14d2637c840c7e1a6041d2eebdbd6b53bf5d39b9f2b32d5c122c1ca83a",
+    "db/migrations/018_source_privacy_fence.sql": "dbc8a5a61629f6bb189f3afa4ad8a8bee2120d64954efe35d2b6ff6cb1e422ca",
+    "db/migrations/018_wallet_secret_write.sql": "7c538fea5072d04a38f31d28a45a188714e451a1916c8ded7c7a0dbe390a01d4",
+    "services/core/package-lock.json": "cd2c5e362ef4ef6481793bd42b7126a96cd0efd994428718bc134d02bcf36296",
+    "services/core/package.json": "af73ba445198c53287eb4b66cdb9149ef372ec80e82f0cc4de26746cde45ef7f",
+    "services/core/src/adapters/encryption.mjs": "05b095d992e6b351e233261eb9d899e617492cda08d5fdee5b8a01f81ae8a3a0",
+    "services/core/src/adapters/outbound-repository.mjs": "bf75bdef3fe2be4b4c5510b586d2f8104e3729f9771b87014a4ce94c1858a6fd",
+    "services/core/src/adapters/postgres-repository.mjs": "3589c9f30d7fdd0268f86da5fe102d79e5f3e21fb53b3d4e857629b9113d230a",
+    "services/core/src/adapters/sales-repository.mjs": "abf86d9c6e2529efc565dded81cfa95cd55549c0fee61ff021cef0587f9ce6d6",
+    "services/core/src/application.mjs": "5149ac299db4c76dbde018277eb0e45f039c41d5876eae4b022ddddb0aece1a7",
+    "services/core/src/contracts.mjs": "e8748d573b7f931e1702b6d7d5e77e37d134121bd2c563aa290ff0d8f04e33f5",
+    "services/core/src/database.mjs": "87d0dcff69ada1ea4244f48cc4ceac53f3dcf08cb24621ae041e13f7fad5dbb0",
+    "services/core/src/domain/alert.mjs": "ec4634e16e539818ef9ee4e060a774ea44a488b46c7ea60962b9062f24002500",
+    "services/core/src/domain/capture-resolution.mjs": "f4b7af4ac0a47ed76be15b22bf5a44572e63e727ba84fc818afb74e4326ca7fd",
+    "services/core/src/domain/operation.mjs": "c1d476cff4b99d75d745e0e76ec506f1342e3404182747903ad3b7f893939f39",
+    "services/core/src/domain/outbound-route.mjs": "e9792cc78c0fcb27e3b2a1fb26f65f4c2b357b8fdd711fbdd6a8abf5d04fba49",
+    "services/core/src/domain/preferences.mjs": "d73bf1bc70df4fb6a9010f416882216a23d3a55955d6abfeabad56e02f2287cc",
+    "services/core/src/domain/retailer.mjs": "23df22a2da43a104dd5404b4b268a0e45676f788021e92c01113d248d6615d87",
+    "services/core/src/domain/sales.mjs": "c35cfcc6b934382defdb5395d80347e568d1d8394e31a55a3f222bc3d28de7a8",
+    "services/core/src/domain/wallet.mjs": "d4527418c27cec97feb57fd31709aa350f26d3b9418dd5f5de82b473b0d7879f",
+    "services/core/src/domain/watch.mjs": "7684fc679bea38216dfd8fe676d72d539981a642a491926d4dad46b0df5fa6c0",
+    "services/core/src/main.mjs": "a89a077bcf5abb1283d3642a72469ff5c0a027b3c783e7d7ff08b4ca34fdd4cb",
+    "services/core/src/result.mjs": "64c0d832b06bdf41aab1ce202e526e086137dfab41f8a5ccab00ae0e442c68f0",
+    "services/core/src/sales-application.mjs": "2a02013f61e8c178b2156757dd1984a804dfe57c35329bea38c01ee1ead6f0f0",
+    "services/core/src/service.mjs": "20cd2cc89b5484140598759638bdcb38762d88ecb4f747f69534bf181b9f184c",
+    "services/core/tests/architecture.test.mjs": "e4bc78dad177e695a41d071adfdf6f8d49d5587834dddd460161fe6a7d7991a1",
+    "services/core/tests/behavior.test.mjs": "754065cb7a28c7f0b674b446ea55ec9968ad7d7d39e00c509250c1e1f9a0eb58",
+    "services/core/tests/capture-resolution.test.mjs": "c21c5d7c181b63871cd04747f5cf8bec487bcba3f4bd5afafa9eb2fc97da0fff",
+    "services/core/tests/capture-wallet.test.mjs": "fd797b4086e3e56d4cb8ec317954ace76066c4a6e01eaf20731b8b0977f68421",
+    "services/core/tests/core.test.mjs": "a0eb2e7949d557c41f0864635f579be7bbbaa6e86badb0e4f3e3c7dc1356fa64",
+    "services/core/tests/deletion.test.mjs": "41c31e13f5a3d4d09cb1264669d20dbf0e9f99eca2c6736655555d79498bc060",
+    "services/core/tests/driver-alerts.mjs": "d54846954f7e5fe1750bfea8fbea78d55cf1d1089428ba53b29c3cd3ad2b00f5",
+    "services/core/tests/driver-capture.mjs": "ce54d84baddb89cb76cc09ebfd45d5970105c9b81b7be236c23d59f3f16a3883",
+    "services/core/tests/driver-outbound.mjs": "7c25cae43eaa7dcd283bd0f4aaa1490a98608db8148d897dd39f3e43470ea320",
+    "services/core/tests/driver-sales.mjs": "9d90321052f5ba2d3af4960a455008c1cd2e7ed377b7374e41eb132f1f139621",
+    "services/core/tests/driver-source.mjs": "26f65a81cc8cb5b9b0f6964800de7c0e6daf3dd80a67c34aa742ef97f20d5a68",
+    "services/core/tests/driver-wallet.mjs": "4e95981a55318f21209fc20badbdf79b21f67dba7b919945235c76a24f12b022",
+    "services/core/tests/driver.mjs": "7ca02f8b61d78568571f99db3d40d4431f04169633835dfbe9d1f8ef0f75d18d",
+    "services/core/tests/operations.test.mjs": "b5aab3da3a96590c5c020ef4c14658bcc7e6173b0dce98c20fd2eb1c1ca2e563",
+    "services/core/tests/outbound-route.test.mjs": "8f2c0358238787f0fbe450f86b9a82f7402e15794421f8ebc215777285ff8f55",
+    "services/core/tests/preferences.test.mjs": "538d8e7bdc890eee5f42b4f8dd4ad4992362a77bf361f8e04114cddb3483dbbe",
+    "services/core/tests/privacy-account.test.mjs": "57cf4567c6a4427cfd7c30d21387b8d46fb8d38b9c234c2a6e52c47b23f35887",
+    "services/core/tests/privacy-source-boundary.test.mjs": "a477a1afa9b38f72a1e63ec723f6584d09c8f4b804e8cecc2dd4248f15e6fcfc",
+    "services/core/tests/retailers.test.mjs": "7f1dd42b7742feff1fedfecb771f29e7e6023c5a24c68b888694be7fa90ac9e4",
+    "services/core/tests/sales.test.mjs": "7fefb559323bacd38ee18a935ba2d02032f649f40688eec959ee53205ac61c71",
+    "services/core/tests/schema-server.mjs": "91f05f76be8e0bd852113de55d33758599ee7fc172ef6790c33c15946366dd77",
+    "services/core/tests/support.mjs": "cf8b871bb10363636bf0ec706972c864074b28a53e0aff9c8136e0297c36abb4",
+    "services/core/tests/transport-receipts.test.mjs": "2caafc45d0e7954cc2d3f89f129bc29ae6362f3bdeaa4db15365efea36439cf5",
+    "services/core/tests/wallet-vault.test.mjs": "2448e9f7f6365e214e3d5e66cbd7394acb51348074e4529ff95b1989a94f6255",
+    "services/core/tests/wallet-write.test.mjs": "d9510be81d166f9cdf0ac80a1c0b8ffbf68cd27cd8fc86bd61a78f24cbb8e489",
+    "services/core/tests/watch-source-projection.test.mjs": "9b85b9b1c1c4660dd19cfe886270cb6b84eb6840b95bc439c7c8c6e4a2ebaa0c",
+    "services/core/tests/worker-boundary.test.mjs": "3c3b193174b2e8b9ca0aa390dbe60418e3511ed84b0eea8f53e06bc007cd363c",
+    "services/worker/alerts.mjs": "a5ff15f242cc5cb74c548a92ce12aaf0ba7832e675e657e637d9083080647115",
+    "services/worker/alerts.test.mjs": "d3b7c16a09ac7b61ed596b75c647a27348649d76dfb36e0824b0fe2dffa5d011",
+    "services/worker/database.mjs": "7ae11c2fbe08295f70fcd27a739aba33041aef874294fb1618f7a3d01c2963e6",
+    "services/worker/privacy-ledger.mjs": "a912dc3a835f6a2ff8624dbc72821f5865c5891cce166876016c03f594f2f686",
+    "services/worker/privacy.mjs": "a927a91849777e481ba15ef7c29921c9c192a6e7a944835dd0c5161c5b00e02c",
+    "services/worker/sales.mjs": "0d734b7fd7a7bbd3b532c554de70504ad7f80fd7a7b2f649994685d6b37c798b",
+    "services/worker/source-operations.test.mjs": "5216856bb02f5c94763dbf39efa0a04cbea4560f15c2aa26d8441d81a59677bd",
+    "services/worker/source.mjs": "b1c85b0704ab60a6eea4343dd5a24660996871b17952cd8dd44f9ce4aa176444",
+    "services/worker/source.test.mjs": "ed7e928f077471e057d6e95fa65ca58d3f222f5e3cdde0af33f90be2058f4244",
+    "services/worker/wallet.mjs": "4533fed9a8afdddafc6aa255950491d6961896f79c4fb6b986539ae8447ae733",
+    "services/worker/wallet.test.mjs": "0302a0d3eb2bdd730ecfa58ebb4fd4c8914827a635e544f05d8fe0efacdc9400",
+    "specification/contracts/v1/Alert.schema.json": "85be95f66a3f4409487af80ae576b0fd7fbca015af7173ec6915b859cc87a4d2",
+    "specification/contracts/v1/AlertPage.schema.json": "bbdd66daa29acac65707f752f6b5c87bbf3608c7f38b28793e3cd8d77196c0bd",
+    "specification/contracts/v1/AlertSuppressionRequest.schema.json": "e1b3b1208701b69bcc50eadfbd302afa8fee79858de6d47fec11567b9c1a6149",
+    "specification/contracts/v1/Capture.schema.json": "8fe8c3ed8326bca1093abca706bbaa302dd1b2573b582bb16055b2e39a3d6136",
+    "specification/contracts/v1/CaptureRequest.schema.json": "123ca72e6c679191ccdeb3232d4577eac1a0a13bdfe44060d6bb3e09b74cd26c",
+    "specification/contracts/v1/DeleteRequest.schema.json": "2326cf926b1a18696110268074d429a2bbc5e35d4573bc2506bd191d623dcb9e",
+    "specification/contracts/v1/Error.schema.json": "bb61c3b93805ae6555704acc7d5c023fcd89e375f042b054efb77cbb5b16b79b",
+    "specification/contracts/v1/ExportStatus.schema.json": "72dc14798daed8e5df371c9e1ccf1cc1ab683cf97cae4b3b9eb6a3221ab34d0e",
+    "specification/contracts/v1/FollowRequest.schema.json": "db914625b44bbfc5a1527f8e72b79421cecb43f1c570f7abf6810d08b7a0b6af",
+    "specification/contracts/v1/Money.schema.json": "35578ea27016208b683b69fabfb7b8f61c9565408d6e9d78fde1f6b293fd3e19",
+    "specification/contracts/v1/Observation.schema.json": "173f7f0da11b97961b242a9569212c93a58868ad465603ef902e4bccd2056b70",
+    "specification/contracts/v1/ObservationCorrectionRequest.schema.json": "680c3fb1a6dfa08c96cde5bebff92dfd48debf43ddac68e872e835e85ac9d6bd",
+    "specification/contracts/v1/ObservationPage.schema.json": "f881578fc4c8b1d9da20eaf91628852baea3d9306e62916778441ab19508a6b6",
+    "specification/contracts/v1/Operation.schema.json": "122425586718c86153c0c7957e224cd5addc5f087203acdcb0402ae6a6525515",
+    "specification/contracts/v1/OperatorReviewCase.schema.json": "f609e4161ff64f59cac3ed2da6eec3dc76a7a233869c5b7eedabd9fd28e0925d",
+    "specification/contracts/v1/OperatorReviewPage.schema.json": "08f43e2ad6a0a863a00fc476801d845ebb7a6ec9506f2e31eeaf310371aefe63",
+    "specification/contracts/v1/OperatorSourceHealth.schema.json": "8682df038dbd748a841a8d9bc0fc50ef3073a167295e98d02a40df7eb5d13d1f",
+    "specification/contracts/v1/OperatorSourceHealthPage.schema.json": "3c53b2feadeb9e6bb69b03a4f39ba8cc697134371b1a153cc159806f40b540bf",
+    "specification/contracts/v1/OutboundRequest.schema.json": "25a17ca536115d98a598c2638a3e78e00bd240477a1028aab854b01c67a5904b",
+    "specification/contracts/v1/OutboundRoute.schema.json": "d7229d53ed59e90ebdb9e128b7366cb9da8f2d8121ba2a6692e2dc3f9d4d20cc",
+    "specification/contracts/v1/Outcome.schema.json": "7e9a43526bce371856e87ef26bc3c7a230da8cb4e8156905ee7cb61dc9ef0084",
+    "specification/contracts/v1/OutcomeRequest.schema.json": "5d89936fda6af05c0cf8451ca00f48f06cdd622ae3e69a1d0b4f737416830cd5",
+    "specification/contracts/v1/Preferences.schema.json": "e5154aba610f6a5c29c0cc38469222ea923ffdba61d6c86e1197ffac8b0b5995",
+    "specification/contracts/v1/PreferencesPatch.schema.json": "391ef3591d3365caccfc24694d83683c3370c3cf2ee2ca5934c0ff59ca5064a3",
+    "specification/contracts/v1/Retailer.schema.json": "91fe611168ebaf2ccd0cbea339f4bfc1e29ec4d2ed7386abaeb2926613c8072e",
+    "specification/contracts/v1/RetailerOffer.schema.json": "015ab209dca9f6670d1b9673e12f33e9c84a17e151e8fa50ddf33c833c971455",
+    "specification/contracts/v1/RetailerOfferPage.schema.json": "e4b8b9f8251e0fb0a5d9e5c0bc6664894f2ea4681f18b3560b2122ee10f1d5fd",
+    "specification/contracts/v1/RetailerPage.schema.json": "764fae5b71b0b23ee0bc694e422fa30725e9fdf3b828201fccf8b7493b4fda00",
+    "specification/contracts/v1/RevealRequest.schema.json": "aa3d4e0f3a3d9e6edb6b113b73752863cc2563ad98a3d6ebd3068f16fd3cea48",
+    "specification/contracts/v1/RevealedSecret.schema.json": "5becb299c4b5a7261f132db2ec8c51df085164dacbf0522942835034cbb50350",
+    "specification/contracts/v1/SourceControlRequest.schema.json": "953b63ffe1fd49634928b03c28ac32dea6d447ad2d8536a6724379514d7a00d6",
+    "specification/contracts/v1/VariantSelection.schema.json": "ff94a43e540e6a4b4c26808f44ed1de9e852c194dc5924abcc7fa4ebeb5dc280",
+    "specification/contracts/v1/Wallet.schema.json": "30dac06c0fb5e0510b0eef84d3340648f6b498a9a62d0eacfcacae3e16de12a8",
+    "specification/contracts/v1/WalletCreate.schema.json": "3fc893932951def141d2815b4abd5d660f5f542f5c3ed21694d840eb809ac55a",
+    "specification/contracts/v1/WalletExpiry.schema.json": "887a7700a7e1aac6b4a556eb3d43a741e030fcb75bcafc20acf140c912dd4da5",
+    "specification/contracts/v1/WalletPage.schema.json": "879df28cfdbed474e3a43f4464e9cafbf09a0c53feb0ad70f07f8fee58c5e3a4",
+    "specification/contracts/v1/WalletPatch.schema.json": "848290731b596c61cb7fdf1d0d83350c24bd906a9715c565ab685b06bee46424",
+    "specification/contracts/v1/WalletTerms.schema.json": "be7b0943118137cfc986d332fa30f26dd27f87b0b05a23bf2ba83877b575c3e4",
+    "specification/contracts/v1/Watch.schema.json": "fbba28459f030a79c6668a51528c1696a8eb956d16bfdeb13ecefbef5a831086",
+    "specification/contracts/v1/WatchCreate.schema.json": "722eadb0b8000d393dcc01f08c76d874e6b7cd892a5402db6a35515f25f88c93",
+    "specification/contracts/v1/WatchPage.schema.json": "9476070e4b5fe5c49e779f91fe6a5c8534dd1d68c85aeb05ad7ab50378341aed",
+    "specification/contracts/v1/WatchPatch.schema.json": "5393f6375c7a15b00afa9ee0bd749bf51b569bf24c37b94480845289151f6052",
+    "specification/contracts/v1/WatchRule.schema.json": "011cbf913592a463c85e09779226d09551294acae60e792bcc06024213b8adfe",
+    "specification/db/v1/001_foundation.reference.sql": "05303ecbde72b7be0fca015aae649c989eb49e862da32f3dcaf4d7eaed22aad2"
+  },
+  "started_at": "2026-10-17T22:53:16.969723+00:00",
+  "ended_at": "2026-10-17T22:53:39.695979+00:00",
+  "result": "BLOCKED",
+  "mode": "real_services",
+  "driver_config_sha256": "afb6a6c992d6d2d4f2211f43d98dbaa52ac0c4688d3159feb7a19328baf106aa",
+  "scenario_sha256": "e809fb60d27b0908e1cbacd2267010294d8efe220a0abe2ce3baed0b6b07b984",
+  "fixture_sha256": "4fadac52d897a48d684af5b0e11eb3f7ca3eafe3cf5b68edd908bfd44522624d",
+  "passed": 49,
+  "failed": 0,
+  "blocked": 5,
+  "total": 54,
+  "results": [
+    {
+      "id": "FA-AUTH-01",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/body/items",
+              "op": "absent",
+              "passed": true
+            }
+          ],
+          "result_sha256": "40d88a881870ebc148251a2cb5a4c69ed76a7e73875d803157c97a3db8946b15"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-02",
+      "requirements": [
+        "BK-API-001",
+        "SH-SEC-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "revoke_session",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "36388e949d5beb6d31b4de08c7a2383fe3621a8abfd83a8bdd33c17c7b874ea2"
+        },
+        {
+          "step": 2,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "bb0b451f96d814facaae0ef8e0bdf6b0a99395bc0a8f731cee68471d16fe9175"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-03",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "827a59b3c6cefa335fda9fbd63596f81fbcef4fa39e8355ad88b345807a52f9d"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/captures_created",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "7087057cc85c18f1519a8abb9d846f3cda11b443390bc996a35336bca3890353"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-04",
+      "requirements": [
+        "BK-API-001",
+        "SH-SEC-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "one_of",
+              "passed": true
+            },
+            {
+              "path": "/body/title",
+              "op": "absent",
+              "passed": true
+            }
+          ],
+          "result_sha256": "fdf0dc80e93573308eb21935b5d78030fe6992761b824265bcec1d7b7ec6442b"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-05",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "one_of",
+              "passed": true
+            }
+          ],
+          "result_sha256": "63a2096c09ba7511dd5bd515b48ea138303e100a442aef9df9f2efab610e24f6"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/notes",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "a422357140b171e71239e2b3e77ca9a1cfa1d86da98498694cefa16fa64fb3fa"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-06",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "one_of",
+              "passed": true
+            }
+          ],
+          "result_sha256": "f61219af11b820095db217fff923b45b3a9a724e906fa05707d1add4f7b65e62"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/wallet-a/amount_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "23e52142ffba4336ab2ddb5d972fa1d951730e145ee4891db25aa8514a1785a7"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-07",
+      "requirements": [
+        "BK-API-002"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "d1ac35c668130854b63a5bc8dac93820611e518f34e34f768b669fc78a229f5b"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/source-a/enabled",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "b1a1e3b7d69661dd77f9a572945553825dbf236ba2e0369bde6871f7bd864e98"
+        }
+      ]
+    },
+    {
+      "id": "FA-AUTH-08",
+      "requirements": [
+        "BK-API-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "7691abb4c58a73897c181fb9e1e90b566479b096b19853725aee4dd07043a9a3"
+        },
+        {
+          "step": 2,
+          "action": "project_response",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/items",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "9da458ad4ced759f34dd7a30e872d0cc7fa841ea41d5a006169951135afa3462"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-01",
+      "requirements": [
+        "SH-DAT-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "ff2d2d78388a9a38a82fd64dc9a568df42f7b77eaebafb83ef06697583c98311"
+        },
+        {
+          "step": 2,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "ff2d2d78388a9a38a82fd64dc9a568df42f7b77eaebafb83ef06697583c98311"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch_note_mutations",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "cf2f35866d2ddbaf3df17bc0f676e497060730d7b8d87c84d8ff4157ca3e369d"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-02",
+      "requirements": [
+        "SH-DAT-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "f6d1989d91eca0b8073474966b716bc194abfc88b911ed32b403b5f75e81a705"
+        },
+        {
+          "step": 2,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "34b986787017d0b01774f3413d80cb5219f60be6a2ee0a1e116722337fd9b7e5"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/notes",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "451ab2cafbef3b527a02282fb0e9b4f2d560d19a0c3677940e411970dd68d2c0"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-03",
+      "requirements": [
+        "BK-API-001",
+        "SH-DAT-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "1e1218a2b3c2379000b99ef563426e1aa84ff217dfc7239a21eed7d7bbc8999f"
+        },
+        {
+          "step": 2,
+          "action": "command",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "b7f9f11664a411ca5b5ab72a3fe2190d9bcc99e6f23550cf4be098daf245d9fb"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/notes",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "7bb02480c5d27bc9672b31d763869b8d1ffaf7b6348518013e36f573a2fa262f"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-04",
+      "requirements": [
+        "SH-DAT-005"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "arm_fault",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-05",
+      "requirements": [
+        "WA-05",
+        "BK-WAL-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "request",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "b1f7550638394bbec554f9f5d238044db3bf96cdceb5c1350886a2c4921e2b0e"
+        },
+        {
+          "step": 2,
+          "action": "project_response",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/plaintext_codes",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/ciphertexts",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "83fdc2e582ce0b76ce15d65a1d1bec9a18f4b7fc207381f647cf459580869884"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-06",
+      "requirements": [
+        "WA-05",
+        "BK-API-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "reveal",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "one_of",
+              "passed": true
+            }
+          ],
+          "result_sha256": "67531250141a2fa9e927295cf6821bc362b3398d6abd11c81a8ea1c3d2801c15"
+        },
+        {
+          "step": 2,
+          "action": "reveal",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/status",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/headers/cache-control",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/code",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "4b34f6d38a3b0f2bd5b012b346b896b26d6a733f7e480560cb4c80a0cb85f65b"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/secret_reveals",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/logged_secret_values",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "1e4aab86530d513565a589237cd078761aca4aa005931b6b33bd25852524901d"
+        }
+      ]
+    },
+    {
+      "id": "FA-DATA-07",
+      "requirements": [
+        "SH-SEC-004",
+        "SH-OPS-003"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "backup",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-01",
+      "requirements": [
+        "SF-06",
+        "SH-INT-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "capture",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "7fc1b63308dc38459fae25ba4692718867c944c65b8c7641bd87e7c1151ef17f"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/latest/preserved",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/latest/tracking",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/latest/accepted_price",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "3ecf4f5fcb0fd39baabb002d9fa6a25a89f57561a8c05e41b9a85fc689ff7b17"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-02",
+      "requirements": [
+        "SF-02",
+        "SF-04"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "capture",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "ae3dc00ac2369ed9b295f6f2b69dee3a1eecca2d44923c725ddf11334aaf9e4b"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/latest/original_url",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/latest/canonical_url",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5ca8cab7be7be9a4091c7f0c0788c4ea58af29ba14df0bf75ae7ef44e7e858e5"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-03",
+      "requirements": [
+        "SF-05",
+        "PE-02"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "7247366aae05c96c4bae4ab7c0334773a2cee71af540bf4d832c9d37ca4ed58d"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "a422357140b171e71239e2b3e77ca9a1cfa1d86da98498694cefa16fa64fb3fa"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5533132606083f1ee1f676aac3d5396600e597df27329b4d5e117d8a570f24b4"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-04",
+      "requirements": [
+        "SH-NET-002",
+        "PE-03"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "7247366aae05c96c4bae4ab7c0334773a2cee71af540bf4d832c9d37ca4ed58d"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "a422357140b171e71239e2b3e77ca9a1cfa1d86da98498694cefa16fa64fb3fa"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5533132606083f1ee1f676aac3d5396600e597df27329b4d5e117d8a570f24b4"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-05",
+      "requirements": [
+        "PE-02"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "7247366aae05c96c4bae4ab7c0334773a2cee71af540bf4d832c9d37ca4ed58d"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "a422357140b171e71239e2b3e77ca9a1cfa1d86da98498694cefa16fa64fb3fa"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-06",
+      "requirements": [
+        "SH-NET-002",
+        "PE-02"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "7247366aae05c96c4bae4ab7c0334773a2cee71af540bf4d832c9d37ca4ed58d"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "a422357140b171e71239e2b3e77ca9a1cfa1d86da98498694cefa16fa64fb3fa"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5533132606083f1ee1f676aac3d5396600e597df27329b4d5e117d8a570f24b4"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-07",
+      "requirements": [
+        "PE-02",
+        "SH-ACQ-002"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "7247366aae05c96c4bae4ab7c0334773a2cee71af540bf4d832c9d37ca4ed58d"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/currency",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "a422357140b171e71239e2b3e77ca9a1cfa1d86da98498694cefa16fa64fb3fa"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-08",
+      "requirements": [
+        "SH-SRC-003",
+        "PE-05"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "source_policy",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3ad88cfeb51231ef2c348b1fdf4af5dc9b828dc2e87546b1b01951063649f278"
+        },
+        {
+          "step": 2,
+          "action": "run_due_checks",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "39985d9b40bae0a9421841f264a3adde5afd27966812794ffa2db3ae6234279f"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/source-a/request_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "2c3bc84bb2efb962969462f6f65f56ea0238cc370c76c7d22a4ffe2079362b39"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-09",
+      "requirements": [
+        "OP-01"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "source_control",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3ad88cfeb51231ef2c348b1fdf4af5dc9b828dc2e87546b1b01951063649f278"
+        },
+        {
+          "step": 2,
+          "action": "run_due_checks",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "39985d9b40bae0a9421841f264a3adde5afd27966812794ffa2db3ae6234279f"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/source-a/request_count",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/source-b/request_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "2c3bc84bb2efb962969462f6f65f56ea0238cc370c76c7d22a4ffe2079362b39"
+        },
+        {
+          "step": 4,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/exists",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "3ae41960755e7eb9ff38fc0c315af8f84b1615772e1b488df76d80ad6e0b68ed"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-10",
+      "requirements": [
+        "PE-04"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "fa746853cc11470022ba444564f7311765bbf3baf4d851e1b50a6dd318cabd1a"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/o1/decision",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "06da1b4513901ef39b515cd671177a65e8185de94c7b2f3a48dde2b60418f24e"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "a422357140b171e71239e2b3e77ca9a1cfa1d86da98498694cefa16fa64fb3fa"
+        },
+        {
+          "step": 4,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5533132606083f1ee1f676aac3d5396600e597df27329b4d5e117d8a570f24b4"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-11",
+      "requirements": [
+        "OP-02",
+        "SH-DAT-002"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "fa746853cc11470022ba444564f7311765bbf3baf4d851e1b50a6dd318cabd1a"
+        },
+        {
+          "step": 2,
+          "action": "correct_observation",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3dae2e9c00ba3ba6b5352398ec1d075f3acf7e3ea0dd6dd6ef53be4cf152cea9"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/o1/price_minor",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/latest/supersedes",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "c71069bc53fcae5a5b91434f3a2f4f7aa76d7cde792ad7a42d55fb9085d6c59d"
+        },
+        {
+          "step": 4,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/observation_corrections",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5870277a7b94e9a198e480b3e03eb98784ddf6a25c64f54597f0fa7e11065ac1"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-12",
+      "requirements": [
+        "BK-ALT-002"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+        },
+        {
+          "step": 2,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "5a4fb79fcb3da48af46a74ffeab869e324a047862e19f3e7126086f8c5d6f3ed"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "e34a6de274dfb0714366eaa3547f7a144cf831fae903d7e70ceee910cea8bf19"
+        },
+        {
+          "step": 4,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "2fb33c2f9998762ee5df3fb22dc4aab2f8e30dd0afbde26f88cc0f5fea59348e"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-13",
+      "requirements": [
+        "SH-INTEL-001",
+        "PE-03"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/last_observed_at",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "6098491bfbef214f256578b6341b6ffd9febeb3d02997bafa2ca9dd8efa0226c"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5533132606083f1ee1f676aac3d5396600e597df27329b4d5e117d8a570f24b4"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-14",
+      "requirements": [
+        "BK-OBS-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "check_failed",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "e066deba4e5894d18a5ab7bc36113e9a33ae1e95fded873429c91473c38dbfda"
+        },
+        {
+          "step": 2,
+          "action": "check_failed",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "e066deba4e5894d18a5ab7bc36113e9a33ae1e95fded873429c91473c38dbfda"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/freshness",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "81538b2b33fb58cd78c495f4a0068b25431a074a11952996720e0612c784846e"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-15",
+      "requirements": [
+        "SH-ACQ-005"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "configure_checks",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "5f53755afbea39e8a41475bac13892d90a81e8bb0004e6aecba16b50264eada4"
+        },
+        {
+          "step": 2,
+          "action": "run_due_checks",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "7208f504d1593d9dabc46f0b3f076a75ae282f22b9a91afa0854547c8a489533"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/public_requests",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/private_requests",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "38e43decbc8ac96c14855d80ef7f799f6c07e023aadcf612ed0c15d7746f909f"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-16",
+      "requirements": [
+        "PE-01",
+        "PE-06"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "configure_checks",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "5f53755afbea39e8a41475bac13892d90a81e8bb0004e6aecba16b50264eada4"
+        },
+        {
+          "step": 2,
+          "action": "run_due_checks",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "7208f504d1593d9dabc46f0b3f076a75ae282f22b9a91afa0854547c8a489533"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/due",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/dispatched",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/missed",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "b6cc815009258d8a6e9fd7548c2a9f8fd07ed6b71b97f1f9fe92ca1175dbe277"
+        }
+      ]
+    },
+    {
+      "id": "FA-SOURCE-17",
+      "requirements": [
+        "SH-ACQ-006",
+        "SH-OPS-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "set_budget",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3ad88cfeb51231ef2c348b1fdf4af5dc9b828dc2e87546b1b01951063649f278"
+        },
+        {
+          "step": 2,
+          "action": "run_due_checks",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "39985d9b40bae0a9421841f264a3adde5afd27966812794ffa2db3ae6234279f"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/source-a/request_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "2c3bc84bb2efb962969462f6f65f56ea0238cc370c76c7d22a4ffe2079362b39"
+        },
+        {
+          "step": 4,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/source-a/state",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "1c19ddd7bab80c7e1f9de34e1c180aaedbb869853ae8100ef9d9ba6e6d3fe43c"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-01",
+      "requirements": [
+        "BK-ALT-001",
+        "OP-04"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+        },
+        {
+          "step": 2,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "5a4fb79fcb3da48af46a74ffeab869e324a047862e19f3e7126086f8c5d6f3ed"
+        },
+        {
+          "step": 3,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3f2db462d5e16372e48c321e568d362a7adde4fdafa87fe173129f1d84838fa0"
+        },
+        {
+          "step": 4,
+          "action": "run_jobs",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "5da9fbd04d876ec8d0b361836d4df1c8a8d6755a579c23da3ad4008f737d6055"
+        },
+        {
+          "step": 5,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/provider_submit_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "156423ae3d8cd2af630c6b95a67dde81068bd7c76b54b22570b0a80730932245"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-02",
+      "requirements": [
+        "BK-ALT-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+        },
+        {
+          "step": 2,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "5a4fb79fcb3da48af46a74ffeab869e324a047862e19f3e7126086f8c5d6f3ed"
+        },
+        {
+          "step": 3,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3f2db462d5e16372e48c321e568d362a7adde4fdafa87fe173129f1d84838fa0"
+        },
+        {
+          "step": 4,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "2fb33c2f9998762ee5df3fb22dc4aab2f8e30dd0afbde26f88cc0f5fea59348e"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-03",
+      "requirements": [
+        "SH-WAT-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "clear_baseline",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3ad88cfeb51231ef2c348b1fdf4af5dc9b828dc2e87546b1b01951063649f278"
+        },
+        {
+          "step": 2,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5533132606083f1ee1f676aac3d5396600e597df27329b4d5e117d8a570f24b4"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-04",
+      "requirements": [
+        "SF-05",
+        "SH-WAT-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "set_prior_stock",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3ad88cfeb51231ef2c348b1fdf4af5dc9b828dc2e87546b1b01951063649f278"
+        },
+        {
+          "step": 2,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5533132606083f1ee1f676aac3d5396600e597df27329b4d5e117d8a570f24b4"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-05",
+      "requirements": [
+        "SH-WAT-003",
+        "OP-04"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "set_prior_stock",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3ad88cfeb51231ef2c348b1fdf4af5dc9b828dc2e87546b1b01951063649f278"
+        },
+        {
+          "step": 2,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+        },
+        {
+          "step": 3,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "5a4fb79fcb3da48af46a74ffeab869e324a047862e19f3e7126086f8c5d6f3ed"
+        },
+        {
+          "step": 4,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "2fb33c2f9998762ee5df3fb22dc4aab2f8e30dd0afbde26f88cc0f5fea59348e"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-06",
+      "requirements": [
+        "BK-ALT-002",
+        "WL-05"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "set_lifecycle",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "dc9297a98bfc1189b8118f0f67a3ec3ceabe927f7683aa11dc4351b2f8e6ff9e"
+        },
+        {
+          "step": 2,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+        },
+        {
+          "step": 3,
+          "action": "delete_watch",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "263d6faa6c81db3bb6c6375af64ee1c21112721841d85aaa8b38903bf8461b2b"
+        },
+        {
+          "step": 4,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "5a4fb79fcb3da48af46a74ffeab869e324a047862e19f3e7126086f8c5d6f3ed"
+        },
+        {
+          "step": 5,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/new_episode_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5533132606083f1ee1f676aac3d5396600e597df27329b4d5e117d8a570f24b4"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-07",
+      "requirements": [
+        "SH-WAT-007",
+        "OP-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "arm_fault",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-08",
+      "requirements": [
+        "BK-ALT-003",
+        "OP-04"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "provider_mode",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "21ec0a0fd3cdd5a2645883ddb2b125578d15f9799ec12f98175191195526c4b5"
+        },
+        {
+          "step": 2,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+        },
+        {
+          "step": 3,
+          "action": "run_jobs",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "657c91b9dfb8cff9c7138fd1ceab84dea7fd22e619865f73d7b60091e4abfb52"
+        },
+        {
+          "step": 4,
+          "action": "restart",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-09",
+      "requirements": [
+        "BK-ALT-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "provider_mode",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "21ec0a0fd3cdd5a2645883ddb2b125578d15f9799ec12f98175191195526c4b5"
+        },
+        {
+          "step": 2,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+        },
+        {
+          "step": 3,
+          "action": "run_jobs",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "657c91b9dfb8cff9c7138fd1ceab84dea7fd22e619865f73d7b60091e4abfb52"
+        },
+        {
+          "step": 4,
+          "action": "run_jobs",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "657c91b9dfb8cff9c7138fd1ceab84dea7fd22e619865f73d7b60091e4abfb52"
+        },
+        {
+          "step": 5,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/provider_submit_count",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/latest_delivery_state",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "e47a208eb2a6f5e459735075af695e95321876f437a5bacdd22ed971ddf3a6b7"
+        }
+      ]
+    },
+    {
+      "id": "FA-ALERT-10",
+      "requirements": [
+        "SH-WAT-006"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "quiet_hours",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "42b0b0cf89f1eca02add207672741c5a062dab0e5d129509572897a6dcf58809"
+        },
+        {
+          "step": 2,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+        },
+        {
+          "step": 3,
+          "action": "run_jobs",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "dbf004c39595970948a6bd547c01b5d12bd82a1998cf5c9ef526242697dc1807"
+        },
+        {
+          "step": 4,
+          "action": "observe",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "5a4fb79fcb3da48af46a74ffeab869e324a047862e19f3e7126086f8c5d6f3ed"
+        },
+        {
+          "step": 5,
+          "action": "quiet_hours",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "46973484daee481ef056d28dcc4078ae150bf9e6274b39b56727a6539bae6529"
+        },
+        {
+          "step": 6,
+          "action": "run_jobs",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "dbf004c39595970948a6bd547c01b5d12bd82a1998cf5c9ef526242697dc1807"
+        },
+        {
+          "step": 7,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/provider_submit_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "7189277e150b7ff1bc1b346c03cb2d7619777c422e785efe169e43f9e97dc258"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-01",
+      "requirements": [
+        "WA-02",
+        "BK-WAL-002"
+      ],
+      "status": "BLOCKED",
+      "reason": "ACTION_NOT_IMPLEMENTED",
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_reminders",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "31675cf20ee8db39de3e2f6a0bfac471287dde157b392b76cd392d92d42f42bb"
+        },
+        {
+          "step": 2,
+          "action": "wallet_edit",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-02",
+      "requirements": [
+        "WA-02",
+        "BK-WAL-002"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_schedule",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "b9f9d92f98ffd49bd4d8484d161c472f481aa1d0653f71d20997b5dc92ecab5b"
+        },
+        {
+          "step": 2,
+          "action": "wallet_edit",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "99474bee56dac9f6ff031b5ff7f081268cdc844308b9ae860b535429aa5b46fc"
+        },
+        {
+          "step": 3,
+          "action": "run_jobs",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "dbf004c39595970948a6bd547c01b5d12bd82a1998cf5c9ef526242697dc1807"
+        },
+        {
+          "step": 4,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/wallet-a/schedule_revision",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "c8bdb634d3c44a48891c99e0b3d7ea8403535ba1100a6a414d48d00cba9c5d32"
+        },
+        {
+          "step": 5,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/old_schedule_dispatch_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5533132606083f1ee1f676aac3d5396600e597df27329b4d5e117d8a570f24b4"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-03",
+      "requirements": [
+        "BK-WAL-001",
+        "WA-02"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_edit",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "ad407f1a768254674d52d53808161caef16e9889a255583975095c45141fe088"
+        },
+        {
+          "step": 2,
+          "action": "wallet_schedule",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "947cb1db718d776c769e4f78aedc967822cb3614f06981c19e9cc83e3951cf06"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/window_1/at",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/window_3/at",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "4a6d262ee147442e0ce51b619207ef811ed19e67e00e1e7e2929f3eb22a34873"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-04",
+      "requirements": [
+        "WA-02"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_edit",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "f5c34dbe4ff699d7bfbf0639e39b54c97559bde8e3e7139a2981ca13c4f76c92"
+        },
+        {
+          "step": 2,
+          "action": "wallet_reminders",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "b33680c42403372df593f8a0a25f21364f96fe19de75c122f9b7142baa516081"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/wallet_reminder_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "e62ddcbc5ceb873298c8576bda69c16d923ddc7d67baae1013d388993a3faa27"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-05",
+      "requirements": [
+        "WA-03"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_edit",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "ea833f296f7202e8ff5302427ee133767d7193d9ca8f3ccf35f37984d202d852"
+        },
+        {
+          "step": 2,
+          "action": "wallet_reminders",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "6231c1733ec415df03df9b79c608dbdff13552ae9a56296d2d3c568e1b600dd0"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/wallet_reminder_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "5533132606083f1ee1f676aac3d5396600e597df27329b4d5e117d8a570f24b4"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-06",
+      "requirements": [
+        "WA-03",
+        "BK-VAL-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_edit",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "dd10dc62ee6c900834e70929536c53851ad6eca109783cf76c3ecfe24a53d655"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/wallet-a/amount_minor",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/wallet-a/value_origin",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/wallet-a/adjustments_count",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "3eb76d6bc33aa931382be093396918e52f4b09386dc9daea133991607d866c06"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/automatic_new_savings_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "e623761f22cb5af576b0d1861e501f36ce575dd31ec0487223c7e086640fbe71"
+        }
+      ]
+    },
+    {
+      "id": "FA-WALLET-07",
+      "requirements": [
+        "BK-WAL-001"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "wallet_edit",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "231b9bb01665f3ce1080dd8038af3916cebc01094c2fddf7debf16f51aa4f2f3"
+        },
+        {
+          "step": 2,
+          "action": "wallet_schedule",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "0a5796e93f9b57ddf7c45f860485cbb7353fc0eda3dca753a444d0fd2a1573fe"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/jobs",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "0a5796e93f9b57ddf7c45f860485cbb7353fc0eda3dca753a444d0fd2a1573fe"
+        }
+      ]
+    },
+    {
+      "id": "FA-SALE-01",
+      "requirements": [
+        "RS-01",
+        "RS-02",
+        "RS-04"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "sale_fixture",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "0faaae70876ee537d1917a3e0275c4bd3e8808bb77dc4d3b554d58b2713bec86"
+        },
+        {
+          "step": 2,
+          "action": "sale_fixture",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "c11efd5095c128f5ca8ced87d0e9a950fd147baeff372ebbeb80e92f24e1660e"
+        },
+        {
+          "step": 3,
+          "action": "digest",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3cc9a01d06cfa9f7b6373cdb10fc631de2ecadac927c9bcd2e9a570ece393ace"
+        },
+        {
+          "step": 4,
+          "action": "digest",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "5d485673c10354fab8a5fadfa46abe0759ad57d13c4efa85c3c597b07a532067"
+        },
+        {
+          "step": 5,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/sale_event_ids",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/sale_digest_entries",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "d48669f471b33437479b3446576e77f292d833aba785ffc99ab1a8b22a798615"
+        }
+      ]
+    },
+    {
+      "id": "FA-SALE-02",
+      "requirements": [
+        "WA-04",
+        "RS-04"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "sale_fixture",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "501a1796126b105c5a552d9c78e86ce1a3ae78f65f82f00219d2a74c0310e570"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/last_price_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "a422357140b171e71239e2b3e77ca9a1cfa1d86da98498694cefa16fa64fb3fa"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/automatic_new_savings_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "e623761f22cb5af576b0d1861e501f36ce575dd31ec0487223c7e086640fbe71"
+        }
+      ]
+    },
+    {
+      "id": "FA-ROUTE-01",
+      "requirements": [
+        "SF-07",
+        "BK-VAL-002"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "outbound",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "2af66fb53d538184a31fda3dcf7c0fd8e5e1e4cc9fa0cb1bc622eab9e4d815d1"
+        },
+        {
+          "step": 2,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/basket_attribution_added",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/original_route_preserved",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "35cc4d8cab23b96f81ddcbe6259576eaa72b7e26975db7bb53b6f8dd30161e01"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/automatic_new_savings_minor",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "e623761f22cb5af576b0d1861e501f36ce575dd31ec0487223c7e086640fbe71"
+        }
+      ]
+    },
+    {
+      "id": "FA-OPS-01",
+      "requirements": [
+        "SH-HAND-003",
+        "SH-OPS-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "operating_state",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3ad88cfeb51231ef2c348b1fdf4af5dc9b828dc2e87546b1b01951063649f278"
+        },
+        {
+          "step": 2,
+          "action": "run_due_checks",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "f9181e585adae4a996effb1b7e53e93cf9466002ad0765c3f4b2023314bb4698"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/total_requests",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "d93599be3a2209421992a451f746cbdf1856a7e9400fb20086ab3ff630a04859"
+        },
+        {
+          "step": 4,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/watch-a/exists",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "a422357140b171e71239e2b3e77ca9a1cfa1d86da98498694cefa16fa64fb3fa"
+        }
+      ]
+    },
+    {
+      "id": "FA-OPS-02",
+      "requirements": [
+        "SH-HAND-002",
+        "SH-HAND-003"
+      ],
+      "status": "PASS",
+      "reason": null,
+      "steps": [
+        {
+          "step": 1,
+          "action": "operating_state",
+          "status": "PASS",
+          "assertions": [],
+          "result_sha256": "3ad88cfeb51231ef2c348b1fdf4af5dc9b828dc2e87546b1b01951063649f278"
+        },
+        {
+          "step": 2,
+          "action": "enable_capability",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/allowed",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "3a60061947d350e063c1e5f3255de367587628dcd0a355766ec128b5b36c4d14"
+        },
+        {
+          "step": 3,
+          "action": "inspect",
+          "status": "PASS",
+          "assertions": [
+            {
+              "path": "/purchase_execution",
+              "op": "eq",
+              "passed": true
+            },
+            {
+              "path": "/route_protection",
+              "op": "eq",
+              "passed": true
+            }
+          ],
+          "result_sha256": "f2391ab2fe06508f83b5303824ea498c85b2e5ca0ebb5879e4a08ace92aaae97"
+        }
+      ]
+    }
+  ],
+  "release_status": "BLOCKED",
+  "qualification_limit": "Self-declared driver mode is not proof. Real-service receipts require independent database/provider, actual-host, rights and device evidence. This is not release approval.",
+  "privacy": "No complete driver responses are echoed; synthetic result hashes and assertion locations retained. Review stderr before sharing."
+}
