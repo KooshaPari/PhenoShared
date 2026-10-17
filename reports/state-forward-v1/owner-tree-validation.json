@@ -1,0 +1,37 @@
+{
+  "generated_at_utc": "2026-10-17T22:47:47.580301+00:00",
+  "row_count": 25,
+  "mature_intents": 16,
+  "bounded_or_authority_rows": 9,
+  "unique_row_ids": true,
+  "all_nonunknown_sources_exist": true,
+  "rendered_hashes_match": true,
+  "counts": {
+    "Implementation": {
+      "UNKNOWN": 18,
+      "PASS": 5,
+      "FAIL": 1,
+      "BLOCKED": 1
+    },
+    "Usability": {
+      "UNKNOWN": 17,
+      "PASS": 4,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 1,
+      "BLOCKED": 2
+    },
+    "Validation": {
+      "UNKNOWN": 16,
+      "PASS": 5,
+      "FAIL": 1,
+      "NOT_RUN": 1,
+      "BLOCKED": 2
+    },
+    "Assurance": {
+      "UNKNOWN": 20,
+      "PASS": 4,
+      "BLOCKED": 1
+    }
+  },
+  "formal_sfd_unchanged": true
+}

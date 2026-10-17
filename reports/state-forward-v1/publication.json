@@ -1,8 +1,8 @@
 {
-  "observed_at": "2026-10-17T19:55:41.592200+00:00",
+  "observed_at": "2026-10-17T22:16:14.167949+00:00",
   "repository": "KooshaPari/phenoreg-browser-audit",
-  "input_source_commit": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
-  "input_remote_commit_verified": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+  "input_source_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15",
+  "input_remote_commit_verified": "9b4e452f0b9564ef683ecff8513451f821a85d15",
   "input_branch": "main",
   "input_default_branch": "main",
   "input_commit_on_default_branch": true,
@@ -19,12 +19,16 @@
   "future_output_publication_commit": null,
   "self_reference_rule": "No selfhash: sourceparent is priorverifiedcommit; generatedoutputhashes omitpublicationreceipt; externalfinalreceipt binds laterremotecommit",
   "product_acceptance": false,
-  "snapshot_id": "browser-sfd-20261017T1953Z",
-  "source_sha256": "65ead320fcc012c374e635673793f517b756920e232665f4ee1c8884070117ae",
-  "build_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+  "current_projection_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15",
+  "runtime_source_commit": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+  "snapshot_id": "browser-sfd-20261017T2237Z",
+  "source_sha256": "100cb8c3e521516a082ab11bb90f105c5b80df10f2208df31fafc3dc800e3646",
+  "build_parent": "9b4e452f0b9564ef683ecff8513451f821a85d15",
   "artifact_sha256": {
-    "reports/state-forward-v1/ASSESSMENT.md": "cdfa6e19d67acb322f5d9054f3ce8cbfde34204f42a915fb8034ed3004881436",
-    "reports/state-forward-v1/ASSESSMENT.html": "b8752807a7d99dfe0e5c3ad284a1b2f6595ab08b7dc4cd186babba3d36a0237d",
-    "output/pdf/browser-state-forward-docket.pdf": "70723c24b37c7abc246293a1b709ff54974b3974e5232dacd671f86b4d580384"
+    "reports/state-forward-v1/ASSESSMENT.md": "64de025e8373736f467dbacbffdbf8880afa240a1581729b572be0e82375edba",
+    "reports/state-forward-v1/ASSESSMENT.html": "de51a9274f37f3028d1ab77bd076c99837b3aa92a9c5b657271116eee1f422c1",
+    "reports/state-forward-v1/VERDICT-TREE.md": "e852abd957c7a058af28af994945d96a54ee3a0c5e205499250ce9c8989df220",
+    "reports/state-forward-v1/verdict-tree.json": "76fce5ea5d809f6ef83dda3da4e0d3a62582ac62e601901ee951f2ee0a5e983f",
+    "output/pdf/browser-state-forward-docket.pdf": "3720bfa34294c879cc12adc18ae65c3686e62c37ea3e4401c0ea8972be0491ff"
   }
 }

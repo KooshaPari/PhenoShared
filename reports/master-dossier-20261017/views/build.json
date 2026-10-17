@@ -4,13 +4,13 @@
   "renderer_digest": "sha256:6504776ad4708c2799d3fbc50bbabc8d403a004ce42cb074e67b648a94f809ba",
   "core_reducer_digest": "sha256:ac58230d111f1bb4542ad0818bd15e618b30067cc0f1c09d10355f6b21e48c52",
   "schema_digest": "sha256:324acd4bc92509dd6b31f1d34ca06baba8fc4612d1987b967da26ac371f17a61",
-  "input_manifest_digest": "sha256:41c1a5f4b4139fd0cb54adf010c7ae499cf243dc05e0405c21e086efb1bde205",
+  "input_manifest_digest": "sha256:d3666e00688302ecf89efcae56ddc7c1731210359695112d506aa88fa00497c1",
   "input_digest_profile": "PEP Python JSON digest profile; NOT RFC8785/JCS",
   "inputs": [
     {
       "path": "assessment.json",
-      "bytes": 2251,
-      "digest": "sha256:18c586a7490a8bf6d20f9bb1bd00cf80423e51e91a09bc31a16fd7dc4f440c7c"
+      "bytes": 2746,
+      "digest": "sha256:e2da93d225f85e1f791ded37ae33d64c57de717cb91345f393c038ca17a3a322"
     },
     {
       "path": "assignment.json",
@@ -205,7 +205,7 @@
     {
       "path": "raw/sfd-traceability.json",
       "bytes": 26348,
-      "digest": "sha256:b2ab33772c9b5b1e96758c1c630cf2a9a5af714df09398d26045566ae7c9ef43"
+      "digest": "sha256:3ccf0caecd758a5b8ce8d31a340179a477c1bafe7aaca589523e79f43eb9d9c9"
     },
     {
       "path": "raw/source-baseline.json",
@@ -364,15 +364,15 @@
     },
     {
       "path": "views/assessment.json",
-      "digest": "sha256:316e70030d00eb1d5d44a047b4079ef5f2c109144312639e5ad43aa7746b883b"
+      "digest": "sha256:9ecf49d4583a1df5f2d6138bf6079edd540741e441dc9fcf596392fa7eb852a6"
     },
     {
       "path": "views/assessment.yaml",
-      "digest": "sha256:07b25b3d83a707c780375cb7b7d189520643cb623d8252592fba534484a097d1"
+      "digest": "sha256:271cf2a89f1a5f438837edf8d9ed468dcb15e27940f863a8ce8312cd4c2287d3"
     },
     {
       "path": "views/records.jsonl",
-      "digest": "sha256:a99e8042ef1313734a2b68194af24964f397d5f756336a6f957c9b5631c95a42"
+      "digest": "sha256:e569b4750c23f2d3dfff501829463ee28364e714b50d49d4a52bd9915bd8e333"
     }
   ],
   "generated_build_receipt_is_not_signed": true,

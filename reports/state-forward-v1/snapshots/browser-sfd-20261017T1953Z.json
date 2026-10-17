@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.0.0",
+  "record_class": "OPERATIONAL",
+  "snapshot_id": "browser-sfd-20261017T1953Z",
+  "previous_snapshot_id": "browser-sfd-20261017T0933Z",
+  "product_id": "browser-computer-use",
+  "subject_id": "browser-local-qualification-and-mature-intent",
+  "baseline_id": "browser-full-intent-20261017-v1",
+  "as_of": "2026-10-17T19:55:41.592200+00:00",
+  "evidence": [
+    {
+      "id": "E0",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/01-INDEX.md",
+      "sha256": "f982b418c753a066704b59ad74aff39ceb127c6a09165fa777c90ee73740197a"
+    },
+    {
+      "id": "E1",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/02-FULL-STATE.md",
+      "sha256": "cf17ba00e2b7249c827123a9ab5badb8ce5d913a5ef93ca49b4cecf7172802be"
+    },
+    {
+      "id": "E2",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/03-GOALS-AND-REQUIREMENTS.md",
+      "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8"
+    },
+    {
+      "id": "E3",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/04-GAPS-AND-TIMING.md",
+      "sha256": "bb3eb78c3968e2e48162d7cf88165dbd352c0a45e64cc1f25032531cca844099"
+    },
+    {
+      "id": "E4",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/05-FORWARD-PATH-AND-ACCEPTANCE.md",
+      "sha256": "3c0eaf6bd984e1e97a88e8558f5573fe262ee87818d71a95c0d7764194783469"
+    },
+    {
+      "id": "E5",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/06-EVIDENCE-AND-SOURCE.md",
+      "sha256": "f134b9fbdebe188ed7f1f4ca95e6ceaa2f14a052a81f0f7bd330e536bd22e71d"
+    },
+    {
+      "id": "E6",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/.loop/projects/wbs2-browser-review/state.json",
+      "sha256": "0fadd122c53ea4860850a989d50e7d5b82d0dbd42a84e0d46f4c79fa0752b9e8"
+    },
+    {
+      "id": "E7",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/.loop/projects/wbs2-browser-review/FULL-STATE-AND-FORWARD-PATH-20261016.md",
+      "sha256": "12ffda4d4f1e4b50e233d8a53b4627089cb40e70df3d2bb6cb25fe6448e0e20a"
+    },
+    {
+      "id": "E8",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/REVIEW.md",
+      "sha256": "c1571e0b236e1a5cf5e7cae43bf5e995c00adbdc3b5bec7871cdd4877b6ca665"
+    },
+    {
+      "id": "E9",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/RESULT-HASHES.json",
+      "sha256": "b30d037bf8b677a735b20193dd579075367d85c3b98144fb8464b434f4ac64b4"
+    },
+    {
+      "id": "E10",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/remote-files/outcome.json",
+      "sha256": "eca6f651b340fd5db21ae5253ddfac6a4da5ec36028b78c9fb0878817d023d39"
+    },
+    {
+      "id": "E11",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/remote-files/setup-proof.json",
+      "sha256": "f305dde9d9ca96b09a53f8b96701bc063cba478dfb442fa0134ecb1304112d08"
+    },
+    {
+      "id": "E12",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/remote-files/exact-attach-argv.json",
+      "sha256": "22de2b92bb2cbc2cdd34b2e1c05e9a951f751bc963d4b875e7fe790fcad0da8c"
+    },
+    {
+      "id": "E13",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T09:27:35.752016+00:00",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/remote-files/cleanup.json",
+      "sha256": "34f12bf5107e11ab3db7e2726ddd2e769f0268f1004ea111b3dadd3741099395"
+    },
+    {
+      "id": "LIVE-manifest-json",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/manifest.json",
+      "sha256": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9"
+    },
+    {
+      "id": "LIVE-evidence-outcome-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/outcome.json",
+      "sha256": "00ae6f58688ffd14f7d5095b4d35bd30c44633ee9b02e294a49fe9799021a691"
+    },
+    {
+      "id": "LIVE-evidence-target-correlation-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/target-correlation.json",
+      "sha256": "67acd8247ca1e5a2ffedc4ffd2185d8a47343c05e5152250a7bd1692b9025876"
+    },
+    {
+      "id": "LIVE-evidence-binding-post-observation-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/binding-post-observation.json",
+      "sha256": "c8af702e200e722c51764d03fe792e33facef86a30ec25ab9d7ab3ba559892df"
+    },
+    {
+      "id": "LIVE-evidence-setup-proof-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/setup-proof.json",
+      "sha256": "4023d25aa74db75e99d953274465997818c3100ae0a25827357b525e435ab5aa"
+    },
+    {
+      "id": "LIVE-evidence-cleanup-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/cleanup.json",
+      "sha256": "fe4278f8c2122a13dd936cb163797580ca41e31aca000678828f0372113dfb43"
+    },
+    {
+      "id": "LIVE-evidence-memory-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/memory.json",
+      "sha256": "75cb0434a1c49f75726ee7ea51adf7f13df01c90a27013a14c021f481ae8f548"
+    },
+    {
+      "id": "LIVE-test-receipt-json",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/test-receipt.json",
+      "sha256": "bd43936a132b54fce5a1fa95d7bd6f63088282c8193524514af8c3e48b0d7452"
+    },
+    {
+      "id": "LIVE-README-md",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/README.md",
+      "sha256": "4ac045a2e56ea68b70c515ba87702e7ca44875eeaedb1428345d875f178e0df8"
+    }
+  ],
+  "leaves": [
+    {
+      "id": "W01",
+      "title": "Inventory / integrity",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E0",
+        "E5",
+        "E7"
+      ]
+    },
+    {
+      "id": "W02",
+      "title": "Pins / licenses",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E2",
+        "LIVE-manifest-json"
+      ]
+    },
+    {
+      "id": "W03",
+      "title": "Supported startup",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "LIVE-evidence-outcome-json",
+        "LIVE-evidence-target-correlation-json",
+        "LIVE-evidence-binding-post-observation-json",
+        "E10"
+      ]
+    },
+    {
+      "id": "W04",
+      "title": "Containment / resources",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "LIVE-evidence-setup-proof-json",
+        "LIVE-evidence-memory-json",
+        "E3"
+      ]
+    },
+    {
+      "id": "W05",
+      "title": "Auth / viewer",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "id": "W06",
+      "title": "Autonomous adapters",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
+    },
+    {
+      "id": "W07",
+      "title": "Independent verifiers",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
+    },
+    {
+      "id": "W08",
+      "title": "Broker faults",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "id": "W09",
+      "title": "Controlled comparison",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
+    },
+    {
+      "id": "W10",
+      "title": "Useful public tasks",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
+    },
+    {
+      "id": "W11",
+      "title": "Capacity / soak",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E2",
+        "LIVE-evidence-memory-json"
+      ]
+    },
+    {
+      "id": "W12",
+      "title": "Workflow compilation",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "id": "W13",
+      "title": "Retrieval alternatives",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
+    },
+    {
+      "id": "W14",
+      "title": "Desktop / native",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "id": "W15",
+      "title": "Pareto recommendation",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
+    },
+    {
+      "id": "W16",
+      "title": "Ownership / adoption",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": false,
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "id": "U01",
+      "title": "Public task to verified artifact",
+      "axis": "usable",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E2",
+        "LIVE-evidence-outcome-json"
+      ]
+    },
+    {
+      "id": "U02",
+      "title": "Permitted auth restart/takeover",
+      "axis": "usable",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "id": "U03",
+      "title": "Concurrent isolated profile branches",
+      "axis": "usable",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "id": "U04",
+      "title": "Learned workflow replay/native transition",
+      "axis": "usable",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
+    },
+    {
+      "id": "A01",
+      "title": "Integrity/provenance",
+      "axis": "assurance",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E5",
+        "LIVE-manifest-json"
+      ]
+    },
+    {
+      "id": "A02",
+      "title": "Isolation/privacy/security",
+      "axis": "assurance",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E3",
+        "LIVE-evidence-setup-proof-json"
+      ]
+    },
+    {
+      "id": "A03",
+      "title": "Independent correctness",
+      "axis": "assurance",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E4",
+        "LIVE-evidence-target-correlation-json"
+      ]
+    },
+    {
+      "id": "A04",
+      "title": "Recovery/resources",
+      "axis": "assurance",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E3",
+        "LIVE-evidence-cleanup-json",
+        "LIVE-evidence-memory-json"
+      ]
+    },
+    {
+      "id": "A05",
+      "title": "Delivery/operations",
+      "axis": "assurance",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E0",
+        "E5"
+      ]
+    }
+  ],
+  "limitations": [
+    "First SFD baseline; no accepted scored predecessor.",
+    "All reviews proposed; no operational accepted credit.",
+    "Raw implementation denominator unknown; real user validation unknown.",
+    "No fresh live attach, navigation, or user session.",
+    "R requirements trace to WBS leaves; not double-counted.",
+    "20261017blank-target diagnosticpassed; W03fullgoalnotaccepted; all formalreviewsPROPOSED.36obligations refineknownscope without adding scoredleaves.",
+    "E6 is an older mutable-local managementstate source observation. Its originalhash is retained forhistory, not asserted against currentbytes; no currentleaf referencesE6. ImmutableGitHub and portablecandidate refs supportcurrentclaims."
+  ]
+}

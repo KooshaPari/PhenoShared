@@ -277,6 +277,9 @@
     - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
     - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
     - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
   "registration_state": "NOT_REQUESTED"
   "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
 "assignment":
@@ -624,6 +627,9 @@
     - "Whole catalog not evaluated.26selected criteria are assurance decomposition, not extra WBS outcomes."
     - "Earlier source baseline17-test narrative superseded by published21-test exactsubject receipt."
     - "AgilePlus unavailable, Tracera NOT_INSPECTED; no remote tracking receipts."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
     - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
     - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
     - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
@@ -1914,8 +1920,8 @@
 "input_files":
   -
     "path": "assessment.json"
-    "bytes": 2251
-    "digest": "sha256:18c586a7490a8bf6d20f9bb1bd00cf80423e51e91a09bc31a16fd7dc4f440c7c"
+    "bytes": 2746
+    "digest": "sha256:e2da93d225f85e1f791ded37ae33d64c57de717cb91345f393c038ca17a3a322"
   -
     "path": "assignment.json"
     "bytes": 19356
@@ -2071,7 +2077,7 @@
   -
     "path": "raw/sfd-traceability.json"
     "bytes": 26348
-    "digest": "sha256:b2ab33772c9b5b1e96758c1c630cf2a9a5af714df09398d26045566ae7c9ef43"
+    "digest": "sha256:3ccf0caecd758a5b8ce8d31a340179a477c1bafe7aaca589523e79f43eb9d9c9"
   -
     "path": "raw/source-baseline.json"
     "bytes": 9403

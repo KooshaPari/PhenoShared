@@ -146,7 +146,12 @@
     "owner": "runtime/assurance owner",
     "effort_low_likely_high": "1/2/4 engineer-days",
     "authority": "ACCEPTED_INTENT_OR_DERIVED_COMPLETION_OBLIGATION",
-    "review": "PROPOSED"
+    "review": "PROPOSED_WITH_POSTRUN_CONTROL_LIMITATIONS",
+    "explicit_future_proof_gaps": [
+      "Retain exact CLI/daemon PID membership",
+      "Retain raw terminal cgroup.events",
+      "Record executor FD identity with independent process/FD snapshot"
+    ]
   },
   {
     "id": "O06",
@@ -568,7 +573,14 @@
     "owner": "adapter owner",
     "effort_low_likely_high": "1/3/5 engineer-days",
     "authority": "ACCEPTED_INTENT_OR_DERIVED_COMPLETION_OBLIGATION",
-    "review": "PROPOSED"
+    "review": "PROPOSED",
+    "source_capture_eligibility": {
+      "Browser Use": "ordinary Agent path FAIL strict no-capture",
+      "Skyvern": "internal flag exists; full supported agent configuration UNKNOWN",
+      "receipt": "reports/state-forward-v1/primary-research-20261017.json",
+      "requirement": "R14",
+      "new_scored_leaf": false
+    }
   },
   {
     "id": "O20",
@@ -598,7 +610,14 @@
     "owner": "adapter owner",
     "effort_low_likely_high": "2/4/6 engineer-days overlappingW06",
     "authority": "ACCEPTED_INTENT_OR_DERIVED_COMPLETION_OBLIGATION",
-    "review": "PROPOSED"
+    "review": "PROPOSED",
+    "source_capture_eligibility": {
+      "Browser Use": "ordinary Agent path FAIL strict no-capture",
+      "Skyvern": "internal flag exists; full supported agent configuration UNKNOWN",
+      "receipt": "reports/state-forward-v1/primary-research-20261017.json",
+      "requirement": "R14",
+      "new_scored_leaf": false
+    }
   },
   {
     "id": "O21",
@@ -974,7 +993,12 @@
     "owner": "operations/security owner",
     "effort_low_likely_high": "1/2/4 engineer-days",
     "authority": "ACCEPTED_INTENT_OR_DERIVED_COMPLETION_OBLIGATION",
-    "review": "PROPOSED"
+    "review": "PROPOSED_WITH_POSTRUN_CONTROL_LIMITATIONS",
+    "explicit_future_proof_gaps": [
+      "Retain exact CLI/daemon PID membership",
+      "Retain raw terminal cgroup.events",
+      "Record executor FD identity with independent process/FD snapshot"
+    ]
   },
   {
     "id": "O33",
@@ -1096,6 +1120,11 @@
     "owner": "managementowner",
     "effort_low_likely_high": "0.25/0.5/1 engineer-day; ongoingticks notvalue",
     "authority": "ACCEPTED_INTENT_OR_DERIVED_COMPLETION_OBLIGATION",
-    "review": "PROPOSED"
+    "review": "PROPOSED_WITH_POSTRUN_CONTROL_LIMITATIONS",
+    "explicit_future_proof_gaps": [
+      "Retain exact CLI/daemon PID membership",
+      "Retain raw terminal cgroup.events",
+      "Record executor FD identity with independent process/FD snapshot"
+    ]
   }
 ]

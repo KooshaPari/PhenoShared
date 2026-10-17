@@ -84,7 +84,14 @@
     "acceptance": "NOT_ACCEPTED",
     "obligation_ids": [
       "O03"
-    ]
+    ],
+    "confidence": "Bounded technical attach result supported; executor lockFD and raw terminal cgroup proof not independently established; CLI/daemon PIDs absent.",
+    "control_limitations": [
+      "L-LOCK",
+      "L-PIDS",
+      "L-CGROUP"
+    ],
+    "publication_projection_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15"
   },
   {
     "id": "CLAIM-W04",
@@ -114,7 +121,14 @@
       "O05",
       "O21",
       "O32"
-    ]
+    ],
+    "confidence": "Bounded technical attach result supported; executor lockFD and raw terminal cgroup proof not independently established; CLI/daemon PIDs absent.",
+    "control_limitations": [
+      "L-LOCK",
+      "L-PIDS",
+      "L-CGROUP"
+    ],
+    "publication_projection_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15"
   },
   {
     "id": "CLAIM-W05",
@@ -238,7 +252,14 @@
       "O21",
       "O22",
       "O32"
-    ]
+    ],
+    "confidence": "Bounded technical attach result supported; executor lockFD and raw terminal cgroup proof not independently established; CLI/daemon PIDs absent.",
+    "control_limitations": [
+      "L-LOCK",
+      "L-PIDS",
+      "L-CGROUP"
+    ],
+    "publication_projection_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15"
   },
   {
     "id": "CLAIM-W09",
@@ -324,7 +345,14 @@
     "obligation_ids": [
       "O05",
       "O24"
-    ]
+    ],
+    "confidence": "Bounded technical attach result supported; executor lockFD and raw terminal cgroup proof not independently established; CLI/daemon PIDs absent.",
+    "control_limitations": [
+      "L-LOCK",
+      "L-PIDS",
+      "L-CGROUP"
+    ],
+    "publication_projection_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15"
   },
   {
     "id": "CLAIM-W12",
@@ -582,7 +610,14 @@
     "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
     "review": "PROPOSED",
     "acceptance": "NOT_ACCEPTED",
-    "obligation_ids": []
+    "obligation_ids": [],
+    "confidence": "Bounded technical attach result supported; executor lockFD and raw terminal cgroup proof not independently established; CLI/daemon PIDs absent.",
+    "control_limitations": [
+      "L-LOCK",
+      "L-PIDS",
+      "L-CGROUP"
+    ],
+    "publication_projection_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15"
   },
   {
     "id": "CLAIM-A02",
@@ -606,7 +641,14 @@
     "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
     "review": "PROPOSED",
     "acceptance": "NOT_ACCEPTED",
-    "obligation_ids": []
+    "obligation_ids": [],
+    "confidence": "Bounded technical attach result supported; executor lockFD and raw terminal cgroup proof not independently established; CLI/daemon PIDs absent.",
+    "control_limitations": [
+      "L-LOCK",
+      "L-PIDS",
+      "L-CGROUP"
+    ],
+    "publication_projection_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15"
   },
   {
     "id": "CLAIM-A03",
@@ -655,7 +697,14 @@
     "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
     "review": "PROPOSED",
     "acceptance": "NOT_ACCEPTED",
-    "obligation_ids": []
+    "obligation_ids": [],
+    "confidence": "Bounded technical attach result supported; executor lockFD and raw terminal cgroup proof not independently established; CLI/daemon PIDs absent.",
+    "control_limitations": [
+      "L-LOCK",
+      "L-PIDS",
+      "L-CGROUP"
+    ],
+    "publication_projection_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15"
   },
   {
     "id": "CLAIM-A05",
@@ -701,15 +750,23 @@
       "LIVE-evidence-cleanup-json",
       "LIVE-evidence-memory-json",
       "LIVE-test-receipt-json",
-      "LIVE-README-md"
+      "LIVE-README-md",
+      "PROJECTION-REDACTION-20261017"
     ],
     "contrary_evidence_ids": [
       "E10"
     ],
-    "counterevidence_or_limit": "No navigation/siteworkflow/useracceptance; CLI/daemonPID membership notindependently enumerated; no capacity/soak",
+    "counterevidence_or_limit": "No siteworkflow/useracceptance. Exactpath metadata existed in earlierprivate projection, now sanitized; no credential incident claimed. LockFD selfreported/noindependent FDsnapshot; CLI/daemon PIDs and raw terminal cgroup.events not retained.",
     "observed_at": "2026-10-17T11:10:00Z",
     "freshness_rule": "Validonly for exactsource/fixture/environment; anychangedbinding/commandinvalidates dependentruntimeclaim",
     "review": "PROPOSED",
-    "acceptance": "NOT_FULL_PRODUCT_ACCEPTED"
+    "acceptance": "NOT_FULL_PRODUCT_ACCEPTED",
+    "confidence": "Bounded technical attach result supported; executor lockFD and raw terminal cgroup proof not independently established; CLI/daemon PIDs absent.",
+    "control_limitations": [
+      "L-LOCK",
+      "L-PIDS",
+      "L-CGROUP"
+    ],
+    "publication_projection_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15"
   }
 ]

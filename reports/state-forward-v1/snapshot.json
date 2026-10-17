@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "record_class": "OPERATIONAL",
-  "snapshot_id": "browser-sfd-20261017T1953Z",
-  "previous_snapshot_id": "browser-sfd-20261017T0933Z",
+  "snapshot_id": "browser-sfd-20261017T2237Z",
+  "previous_snapshot_id": "browser-sfd-20261017T1953Z",
   "product_id": "browser-computer-use",
   "subject_id": "browser-local-qualification-and-mature-intent",
   "baseline_id": "browser-full-intent-20261017-v1",
-  "as_of": "2026-10-17T19:55:41.592200+00:00",
+  "as_of": "2026-10-17T22:37:55.578749+00:00",
   "evidence": [
     {
       "id": "E0",
@@ -172,12 +172,12 @@
     },
     {
       "id": "LIVE-evidence-setup-proof-json",
-      "kind": "EXECUTED_PRODUCT",
+      "kind": "SOURCE_REPORT",
       "subject_id": "browser-local-qualification-and-mature-intent",
       "observed_at": "2026-10-17T11:10:00Z",
       "valid_until": null,
-      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/setup-proof.json",
-      "sha256": "4023d25aa74db75e99d953274465997818c3100ae0a25827357b525e435ab5aa"
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/9b4e452f0b9564ef683ecff8513451f821a85d15/qualification/candidates/20261017-eb50f9eeec9a/evidence/setup-proof.json",
+      "sha256": "35a35c44024a9a82fac1ca0653d7d01082e0c5be6157deccf56d56d6babdb143"
     },
     {
       "id": "LIVE-evidence-cleanup-json",
@@ -214,6 +214,15 @@
       "valid_until": null,
       "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/README.md",
       "sha256": "4ac045a2e56ea68b70c515ba87702e7ca44875eeaedb1428345d875f178e0df8"
+    },
+    {
+      "id": "PROJECTION-REDACTION-20261017",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T22:02:32.211384+00:00",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/9b4e452f0b9564ef683ecff8513451f821a85d15/qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json",
+      "sha256": "a98a1c87c65fe6cd3cc5b5cef2b64eb844231d9334d44b9a442912e72bc7d6fb"
     }
   ],
   "leaves": [
@@ -605,6 +614,7 @@
     "No fresh live attach, navigation, or user session.",
     "R requirements trace to WBS leaves; not double-counted.",
     "20261017blank-target diagnosticpassed; W03fullgoalnotaccepted; all formalreviewsPROPOSED.36obligations refineknownscope without adding scoredleaves.",
-    "E6 is an older mutable-local managementstate source observation. Its originalhash is retained forhistory, not asserted against currentbytes; no currentleaf referencesE6. ImmutableGitHub and portablecandidate refs supportcurrentclaims."
+    "E6 is an older mutable-local managementstate source observation. Its originalhash is retained forhistory, not asserted against currentbytes; no currentleaf referencesE6. ImmutableGitHub and portablecandidate refs supportcurrentclaims.",
+    "Independent postrun review: lockFD selfreported/noindependent FDsnapshot; CLI/daemonPIDs absent; terminalcgroup.events absent. Currentprojection sanitized pathmetadata; oldprivateGit history retained. No newruntime or productcredit."
   ]
 }

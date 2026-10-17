@@ -1,0 +1,56 @@
+{
+  "review_id": "INDEPENDENT-POSTRUN-20261017",
+  "reviewer": "/root/attach_caller_contract_audit",
+  "source": "Direct collaborator review messages to docket owner; source-agent provenance retained",
+  "observed_at": "2026-10-17T22:16:14.167949+00:00",
+  "runtime_subject_commit": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+  "current_publication_projection_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15",
+  "technical_result": "Bounded original blank-target attach internally supported; no task or full-product acceptance",
+  "limitations": [
+    {
+      "id": "L-PATH",
+      "finding": "Earlier published setup-proof renderer argv contained exact leased-profile path metadata. It did not contain raw profile contents or the lease token field/value pair. Current sanitized projection redacts3 path occurrences.",
+      "future_proof": "Explicit sanitized projection/raw-source digest/rules receipt; never claim old private Git history was purged."
+    },
+    {
+      "id": "L-LOCK",
+      "finding": "PID55108 and lock/dispatch-intent/terminal timestamps agree, but lock-held assertion is executor self-report; no FD number or contemporaneous lsof/proc-FD inventory retained.",
+      "future_proof": "Record actual executor FD identity and independently observed process/FD correlation for the next separately authorized relevant trial."
+    },
+    {
+      "id": "L-PIDS",
+      "finding": "No CLI or daemon PID was retained; one controller dispatch and one CLI count/result/argv were recorded.",
+      "future_proof": "Independently enumerate exact CLI/daemon process and cgroup identities before claiming whole-worker accounting."
+    },
+    {
+      "id": "L-CGROUP",
+      "finding": "Cgroup-empty disposition is controller Boolean; no raw terminal cgroup.events artifact retained.",
+      "future_proof": "Retain raw cgroup.events/process membership and timestamped terminal samples."
+    }
+  ],
+  "privacy_projection": {
+    "receipt": "qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json",
+    "receipt_sha256": "a98a1c87c65fe6cd3cc5b5cef2b64eb844231d9334d44b9a442912e72bc7d6fb",
+    "raw_setup_sha256": "4023d25aa74db75e99d953274465997818c3100ae0a25827357b525e435ab5aa",
+    "projected_setup_sha256": "35a35c44024a9a82fac1ca0653d7d01082e0c5be6157deccf56d56d6babdb143",
+    "raw_bundle_files_unchanged": 52,
+    "current_publication_index_entries": 40,
+    "older_independent_inventory_count": 50,
+    "count_boundary": "50 earlier reviewed entries and52 later complete raw inventory are distinct observations; not summed.",
+    "old_private_git_history": "RETAINED_NOT_PURGED",
+    "lease_token": "Integer fencing counter; no field/value pair matched in current projection scan; standalone decimal-byte absence not claimed",
+    "credential_incident_or_rotation": "NOT_CLAIMED"
+  },
+  "post_cleanup_observation": {
+    "observed_at": "2026-10-17T19:55:40Z",
+    "reported_by": "Durable saved transport/process observation",
+    "result": "Unit absent/MainPID0/cgroup absent/no owned process; systemd running, failed units none",
+    "raw_locator": "reports/housekeeping-20261017.json",
+    "limitation": "Dated 19:55:40Z process observation; not later current runtime health.",
+    "receipt_commit": "ebbc4872a91a8d596f3ebfa0b2396df016b95bfd",
+    "receipt_sha256": "7827e9b017a02b7d171dcf16661cf96f493011886b72c211410bd641db533558"
+  },
+  "runtime_or_grant_change": false,
+  "formal_product_credit_change": 0,
+  "review_disposition": "Technical subgoal supported; stated control limitations remain open"
+}

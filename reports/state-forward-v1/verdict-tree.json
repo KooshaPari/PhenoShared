@@ -1,0 +1,734 @@
+{
+  "schema_version": "1.0.0-owner-four-dimension",
+  "generated_at_utc": "2026-10-17T22:37:55.578749+00:00",
+  "formal_sfd_schema_unchanged": true,
+  "dimensions": [
+    "Implementation",
+    "Usability",
+    "Validation",
+    "Assurance"
+  ],
+  "rows": [
+    {
+      "id": "W01",
+      "intent": "Inventory / integrity",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W01"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W01"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W01"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W01"
+        }
+      }
+    },
+    {
+      "id": "W02",
+      "intent": "Pins / licenses",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W02"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W02"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W02"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W02"
+        }
+      }
+    },
+    {
+      "id": "W03",
+      "intent": "Supported startup",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W03"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W03"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W03"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W03"
+        }
+      }
+    },
+    {
+      "id": "W04",
+      "intent": "Containment / resources",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W04"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W04"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W04"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W04"
+        }
+      }
+    },
+    {
+      "id": "W05",
+      "intent": "Auth / viewer",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W05"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W05"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W05"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W05"
+        }
+      }
+    },
+    {
+      "id": "W06",
+      "intent": "Autonomous adapters",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W06"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W06"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W06"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W06"
+        }
+      }
+    },
+    {
+      "id": "W07",
+      "intent": "Independent verifiers",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W07"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W07"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W07"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W07"
+        }
+      }
+    },
+    {
+      "id": "W08",
+      "intent": "Broker faults",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W08"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W08"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W08"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W08"
+        }
+      }
+    },
+    {
+      "id": "W09",
+      "intent": "Controlled comparison",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W09"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W09"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W09"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W09"
+        }
+      }
+    },
+    {
+      "id": "W10",
+      "intent": "Useful public tasks",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W10"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W10"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W10"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W10"
+        }
+      }
+    },
+    {
+      "id": "W11",
+      "intent": "Capacity / soak",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W11"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W11"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W11"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W11"
+        }
+      }
+    },
+    {
+      "id": "W12",
+      "intent": "Workflow compilation",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W12"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W12"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W12"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W12"
+        }
+      }
+    },
+    {
+      "id": "W13",
+      "intent": "Retrieval alternatives",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W13"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W13"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W13"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W13"
+        }
+      }
+    },
+    {
+      "id": "W14",
+      "intent": "Desktop / native",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W14"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W14"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W14"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W14"
+        }
+      }
+    },
+    {
+      "id": "W15",
+      "intent": "Pareto recommendation",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W15"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W15"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W15"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W15"
+        }
+      }
+    },
+    {
+      "id": "W16",
+      "intent": "Ownership / adoption",
+      "scope": "Complete mature goal; bounded witnesses below grant no whole-goal credit",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W16"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W16"
+        },
+        "Validation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W16"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Complete predicate unestablished; see claims.json#CLAIM-W16"
+        }
+      }
+    },
+    {
+      "id": "D1",
+      "intent": "Original blank-target attach",
+      "scope": "Bounded witness only",
+      "cells": {
+        "Implementation": {
+          "verdict": "PASS",
+          "source": "qualification/candidates/20261017-eb50f9eeec9a/evidence/target-correlation.json",
+          "note": "One11:09:46-11:10:18UTC diagnostic only; lockFD/CLI/daemon PID/raw terminal cgroup proof missing; independent-postrun-review.json"
+        },
+        "Usability": {
+          "verdict": "PASS",
+          "source": "qualification/candidates/20261017-eb50f9eeec9a/evidence/target-correlation.json",
+          "note": "One11:09:46-11:10:18UTC diagnostic only; lockFD/CLI/daemon PID/raw terminal cgroup proof missing; independent-postrun-review.json"
+        },
+        "Validation": {
+          "verdict": "PASS",
+          "source": "qualification/candidates/20261017-eb50f9eeec9a/evidence/target-correlation.json",
+          "note": "One11:09:46-11:10:18UTC diagnostic only; lockFD/CLI/daemon PID/raw terminal cgroup proof missing; independent-postrun-review.json"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "One11:09:46-11:10:18UTC diagnostic only; lockFD/CLI/daemon PID/raw terminal cgroup proof missing; independent-postrun-review.json"
+        }
+      }
+    },
+    {
+      "id": "D2",
+      "intent": "Saved cleanup19:55:40Z",
+      "scope": "Bounded witness only",
+      "cells": {
+        "Implementation": {
+          "verdict": "PASS",
+          "source": "reports/housekeeping-20261017.json",
+          "note": "Recorded process/systemd observation only; not later runtime health"
+        },
+        "Usability": {
+          "verdict": "PASS",
+          "source": "reports/housekeeping-20261017.json",
+          "note": "Recorded process/systemd observation only; not later runtime health"
+        },
+        "Validation": {
+          "verdict": "PASS",
+          "source": "reports/housekeeping-20261017.json",
+          "note": "Recorded process/systemd observation only; not later runtime health"
+        },
+        "Assurance": {
+          "verdict": "PASS",
+          "source": "reports/housekeeping-20261017.json",
+          "note": "Recorded process/systemd observation only; not later runtime health"
+        }
+      }
+    },
+    {
+      "id": "D3",
+      "intent": "Sanitized current projection",
+      "scope": "Bounded witness only",
+      "cells": {
+        "Implementation": {
+          "verdict": "PASS",
+          "source": "qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json",
+          "note": "Three renderer argv path fields; raw52 unchanged; published40 hashes. Old private history retained."
+        },
+        "Usability": {
+          "verdict": "PASS",
+          "source": "qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json",
+          "note": "Three renderer argv path fields; raw52 unchanged; published40 hashes. Old private history retained."
+        },
+        "Validation": {
+          "verdict": "PASS",
+          "source": "qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json",
+          "note": "Three renderer argv path fields; raw52 unchanged; published40 hashes. Old private history retained."
+        },
+        "Assurance": {
+          "verdict": "PASS",
+          "source": "qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json",
+          "note": "Three renderer argv path fields; raw52 unchanged; published40 hashes. Old private history retained."
+        }
+      }
+    },
+    {
+      "id": "D4",
+      "intent": "Owner dossier record consistency",
+      "scope": "Bounded witness only",
+      "cells": {
+        "Implementation": {
+          "verdict": "PASS",
+          "source": "reports/master-closeout-validation-20261017.json",
+          "note": "Record consistency only; product instrument qualification pending"
+        },
+        "Usability": {
+          "verdict": "PASS",
+          "source": "reports/master-closeout-validation-20261017.json",
+          "note": "Record consistency only; product instrument qualification pending"
+        },
+        "Validation": {
+          "verdict": "PASS",
+          "source": "reports/master-closeout-validation-20261017.json",
+          "note": "Record consistency only; product instrument qualification pending"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Record consistency only; product instrument qualification pending"
+        }
+      }
+    },
+    {
+      "id": "D5",
+      "intent": "Immutable toolkit distribution",
+      "scope": "Bounded witness only",
+      "cells": {
+        "Implementation": {
+          "verdict": "PASS",
+          "source": "reports/master-validation-20261017.json",
+          "note": "Actual check-package rejection: missing qualification/unit-tests.log; not fabricated"
+        },
+        "Usability": {
+          "verdict": "FAIL",
+          "source": "reports/master-validation-20261017.json",
+          "note": "Actual check-package rejection: missing qualification/unit-tests.log; not fabricated"
+        },
+        "Validation": {
+          "verdict": "FAIL",
+          "source": "reports/master-validation-20261017.json",
+          "note": "Actual check-package rejection: missing qualification/unit-tests.log; not fabricated"
+        },
+        "Assurance": {
+          "verdict": "PASS",
+          "source": "reports/master-validation-20261017.json",
+          "note": "Actual check-package rejection: missing qualification/unit-tests.log; not fabricated"
+        }
+      }
+    },
+    {
+      "id": "D6",
+      "intent": "Browser Use ordinary Agent no capture",
+      "scope": "Bounded witness only",
+      "cells": {
+        "Implementation": {
+          "verdict": "FAIL",
+          "source": "reports/state-forward-v1/primary-research-20261017.json",
+          "note": "Static source policy rejection; runtime excluded from this review"
+        },
+        "Usability": {
+          "verdict": "NOT_APPLICABLE",
+          "source": "reports/state-forward-v1/primary-research-20261017.json",
+          "note": "Static source policy rejection; runtime excluded from this review"
+        },
+        "Validation": {
+          "verdict": "PASS",
+          "source": "reports/state-forward-v1/primary-research-20261017.json",
+          "note": "Static source policy rejection; runtime excluded from this review"
+        },
+        "Assurance": {
+          "verdict": "PASS",
+          "source": "reports/state-forward-v1/primary-research-20261017.json",
+          "note": "Static source policy rejection; runtime excluded from this review"
+        }
+      }
+    },
+    {
+      "id": "D7",
+      "intent": "Skyvern supported no capture",
+      "scope": "Bounded witness only",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Internal flag insufficient to qualify full supported agent; no driver run"
+        },
+        "Usability": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Internal flag insufficient to qualify full supported agent; no driver run"
+        },
+        "Validation": {
+          "verdict": "NOT_RUN",
+          "source": "reports/state-forward-v1/primary-research-20261017.json",
+          "note": "Internal flag insufficient to qualify full supported agent; no driver run"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Internal flag insufficient to qualify full supported agent; no driver run"
+        }
+      }
+    },
+    {
+      "id": "A1",
+      "intent": "Exact existing implementation destination",
+      "scope": "Bounded witness only",
+      "cells": {
+        "Implementation": {
+          "verdict": "BLOCKED",
+          "source": "reports/state-forward-v1/dossier.json#sections/13",
+          "note": "Operator selected existing repo; exact owner/name pending. Audit home not platform adoption."
+        },
+        "Usability": {
+          "verdict": "BLOCKED",
+          "source": "reports/state-forward-v1/dossier.json#sections/13",
+          "note": "Operator selected existing repo; exact owner/name pending. Audit home not platform adoption."
+        },
+        "Validation": {
+          "verdict": "BLOCKED",
+          "source": "reports/state-forward-v1/dossier.json#sections/13",
+          "note": "Operator selected existing repo; exact owner/name pending. Audit home not platform adoption."
+        },
+        "Assurance": {
+          "verdict": "BLOCKED",
+          "source": "reports/state-forward-v1/dossier.json#sections/13",
+          "note": "Operator selected existing repo; exact owner/name pending. Audit home not platform adoption."
+        }
+      }
+    },
+    {
+      "id": "A2",
+      "intent": "New realistic task authority",
+      "scope": "Bounded witness only",
+      "cells": {
+        "Implementation": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Prior single-invocation grants consumed; no new browser/site/account authority"
+        },
+        "Usability": {
+          "verdict": "BLOCKED",
+          "source": "reports/state-forward-v1/dossier.json#sections/13",
+          "note": "Prior single-invocation grants consumed; no new browser/site/account authority"
+        },
+        "Validation": {
+          "verdict": "BLOCKED",
+          "source": "reports/state-forward-v1/dossier.json#sections/13",
+          "note": "Prior single-invocation grants consumed; no new browser/site/account authority"
+        },
+        "Assurance": {
+          "verdict": "UNKNOWN",
+          "source": null,
+          "note": "Prior single-invocation grants consumed; no new browser/site/account authority"
+        }
+      }
+    }
+  ],
+  "cheapest_unknowns": [
+    {
+      "cell": "D4.Assurance",
+      "action": "Inspect current independent instrument qualification receipt if an owner supplies one; record consistency cannot substitute."
+    },
+    {
+      "cell": "D7.Implementation",
+      "action": "Review supported Skyvern configuration and all recording paths statically before proposing a separately authorized run."
+    },
+    {
+      "cell": "W01.Implementation",
+      "action": "Owner defines complete checkpoint inventory and compares existing source evidence; do not infer completeness from file existence."
+    }
+  ],
+  "authority_blocks": [
+    "A1: exact existing repository owner/name",
+    "A2: exact task/verifier and fresh runtime authority"
+  ],
+  "no_product_credit": true,
+  "verdict_counts": {
+    "Implementation": {
+      "UNKNOWN": 18,
+      "PASS": 5,
+      "FAIL": 1,
+      "BLOCKED": 1
+    },
+    "Usability": {
+      "UNKNOWN": 17,
+      "PASS": 4,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 1,
+      "BLOCKED": 2
+    },
+    "Validation": {
+      "UNKNOWN": 16,
+      "PASS": 5,
+      "FAIL": 1,
+      "NOT_RUN": 1,
+      "BLOCKED": 2
+    },
+    "Assurance": {
+      "UNKNOWN": 20,
+      "PASS": 4,
+      "BLOCKED": 1
+    }
+  }
+}

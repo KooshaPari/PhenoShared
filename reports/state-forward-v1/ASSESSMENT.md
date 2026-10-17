@@ -2,13 +2,15 @@
 
 The mature intent is a local browser/computer execution capability that produces trustworthy real outcomes with reusable authentication, isolated concurrent sessions, durable artifacts, lower resource cost, and learned workflow reuse. The current deliverable is a private audit repository plus an offline evidence-inspection CLI; it is not an adopted browser platform or a fork.
 
-NEW bounded result: one corrected original about:blank target attach passed on 2026-10-17 at 11:09-11:10 UTC. Exactly one user CLI reported reused=true,launched=false,relaunchedBrowser=false; original target2332CB842F790F0A15DF7693ECC4542F matched preseed INPUT, independent post-CDP and returned binding. Clean shutdown/unit stop/MainPID0/cgroup empty were recorded. No navigation/site actions/capture occurred. This closes the exact diagnostic subgoal only; useful browser task, authenticated platform, resource/capacity and user acceptance remain unproved.
+NEW bounded result: one corrected original about:blank target attach passed on 2026-10-17 at 11:09-11:10 UTC. Exactly one user CLI reported reused=true,launched=false,relaunchedBrowser=false; original target2332CB842F790F0A15DF7693ECC4542F matched preseed INPUT, independent post-CDP and returned binding. Clean shutdown, unit stop and MainPID0 were recorded; cgroup emptiness is controller-reported without raw terminal cgroup.events. No navigation/site actions/capture occurred. This closes the exact diagnostic subgoal only; useful browser task, authenticated platform, resource/capacity and user acceptance remain unproved.
 
 Use today: inspect preserved evidence through a local CLI, detect tampering and malformed bundles, and read this source-linked docket. Browser task usability and actual user validation remain unproven. A report is not a user outcome.
 
 Published offline tool source is bound to commit fab84a2594250c17ecbd695520b63b3a59014702. Its 21 tests pass; measured line coverage 134/147=91.16%, branch coverage NOT_MEASURED and overall Atlas gate NOT_CLAIMED. The source hash is 5b606838843d6204926a1ee2b2dd60d8416651375529913ee4a79dd024361b64. Independent review reproduced two symlink/input-preservation regressions after a discovered output-path bypass was fixed. This is real evidence/DX progress, not browser CVP credit.
 
-The new source-parent is 0b2722180d79cdbe293e2b8b843ac47da3bb865b. Registry PR 664 was refreshed as OPEN, head 29b3db6996a70d9221d83e120825f9936be84c00, mergedAt=null. Current user direction remains an existing implementation repository, exact owner/name pending. The private audit home is not silently adopted as platform source.
+Runtime-source parent remains0b2722180d79cdbe293e2b8b843ac47da3bb865b; sanitized publication projection is9b4e452f0b9564ef683ecff8513451f821a85d15. Registry PR 664 was refreshed as OPEN, head 29b3db6996a70d9221d83e120825f9936be84c00, mergedAt=null. Current user direction remains an existing implementation repository, exact owner/name pending. The private audit home is not silently adopted as platform source.
+
+The separate owner-held four-dimension tree follows in sections19-23 and VERDICT-TREE.md / verdict-tree.json. It preserves all16 full-intent WBS rows and keeps bounded witnesses beneath their narrower scope. The versioned formal SFD schema retains engineering/usable/assurance; this owner view does not invent a fourth formal SFD axis or award acceptance.
 
 | Dimension | Current evidence | Accepted progress |
 | --- | --- | --- |
@@ -29,6 +31,8 @@ SFD axes are engineering, usable and assurance. Raw implementation checkpoints a
 The four journey leaves are a proposed initial coverage decomposition, not a claim that the mature journey set is exhaustively enumerated. Full source/conversation archaeology could add leaves; any such addition requires an explicit denominator restatement. The baseline currently covers 16 WBS goals and 15 mapped requirements; implementation maturity remains UNKNOWN rather than equating authored source with done.
 
 New 1953Z snapshot preserves immutable 0900Z/0933Z snapshots. The observed attach subgoal changed from failed/unrun corrected candidate to a bounded success; the whole W03 leaf now explicitly UNKNOWN rather than carrying the old rawFAIL. All accepted P/F/U totals remain unchanged because no completeleaf adjudication is claimed. The36 inventory rows and15 crosswalk rows refine traceability, not a scored scope increase. Proposed journey-family applicability still requires owner review.
+
+Accuracy-only2237Z delta: independent post-run caveats and sanitized publication identity are recorded. Blank-target technical support is retained. New full-goal accepted credit0; lost0; same16/4/5 denominators. Runtime candidate and consumed grants are unchanged.
 
 ```text
 FULL INTENT (baseline membership retained)
@@ -192,7 +196,7 @@ Positive and negative oracles are proposed closure contracts, not executed passe
 | O02 Transitive pins, reproducible build and licenses;R11,R15,W02 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R11, R15, W02. Named tool versions and official agent-browser digest exist; full dependency/image/license chain is unqualified. | A supposedly identical run may differ or silently use cloud browsers. Dependencies: Selected adapter/runtime owner. Owner: runtime owner | Recreate pinned environment with artifact/license/BOM and explicit local/cloud configuration. NEGATIVE: Modified binaries, unsupported dependencies and cloud-default config rejected. EffortL/L/H: 0.5/1/3 engineer-days |
 | O03 Retained exact-target attach and supported startup;R01,W03 | qualification/candidates/20261017-eb50f9eeec9a/evidence/outcome.json; revision:0b2722180d79cdbe293e2b8b843ac47da3bb865b; definition 192ccd6 R01, W03. One original blank target now attaches with reused=true,launched=false and correlated post-CDP; full supported task startup suite not run. | A blank attach alone cannot execute useful browser work. Dependencies: Fresh exact task scope; candidate review. Owner: runtime owner | Current pinned startup performs exact allowed task against retained owned endpoint and original target. NEGATIVE: Wrong target/browser, second launch, changed contract bytes and missing binding rejected. EffortL/L/H: 0.25/0.5/2 engineer-days |
 | O04 Filesystem/network isolation and browser sandbox;R01,R14,W04,W08 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R01, R14, W04, W08. Renderer sandbox/cgroup setup checked for diagnostic; cgroups do not provide filesystem or network policy. | Untrusted task content could reach host files, credentials or unapproved egress. Dependencies: Threat model and chosen execution boundary. Owner: security/runtime owner | Unprivileged sandbox with explicit filesystem/egress policy and scoped secret exposure. NEGATIVE: Host-home access, disallowed egress, privilege/sandbox bypass and tenant escape independently denied. EffortL/L/H: 1/3/6 engineer-days |
-| O05 Whole worker identity and startup/terminal resource accounting;R07,W04,W11 | qualification/candidates/20261017-eb50f9eeec9a/evidence/memory.json; revision:0b2722180d79cdbe293e2b8b843ac47da3bb865b; definition 192ccd6 R07, W04, W11. 140 whole-unit samples peak 421916672 B<1GiB; CLI/daemon PIDs not independently enumerated; no terminal/soak qualification. | Memory/capacity/cost inference can omit processes or leak after finish. Dependencies: Working task; isolated controlled workload. Owner: runtime/assurance owner | Enumerate all worker/browser/CLI/daemon members, startup peaks, terminal reclaim and disclosed shared overhead. NEGATIVE: Escaped process, missing terminal sample or stale identity invalidates resource result. EffortL/L/H: 1/2/4 engineer-days |
+| O05 Whole worker identity and startup/terminal resource accounting;R07,W04,W11 | qualification/candidates/20261017-eb50f9eeec9a/evidence/memory.json; revision:0b2722180d79cdbe293e2b8b843ac47da3bb865b; definition 192ccd6 R07, W04, W11. 140 whole-unit samples peak 421916672 B<1GiB; CLI/daemon PIDs not independently enumerated; no terminal/soak qualification. | Memory/capacity/cost inference can omit processes or leak after finish. Dependencies: Working task; isolated controlled workload. Owner: runtime/assurance owner | Enumerate all worker/browser/CLI/daemon members, startup peaks, terminal reclaim and disclosed shared overhead. NEGATIVE: Escaped process, missing terminal sample or stale identity invalidates resource result. EffortL/L/H: 1/2/4 engineer-days Future proof: CLI/daemon PID inventory, raw terminal cgroup.events and independent executor FD correlation remain missing. |
 | O06 Reusable authentication restart and expiry;R03,R14,W05 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R03, R14, W05. Auth templates/demo paths exist; no accepted real permitted-auth lifecycle. | Operator must relogin or risks leaking/wrong-account state. Dependencies: Exact permitted auth task; identity model. Owner: auth owner | Authorized session resumes after clean restart with expiry recovery and clear account binding. NEGATIVE: Expired/revoked/wrong-account session cannot act; no secrets enter artifacts. EffortL/L/H: 2/4/8 engineer-days |
 | O07 Exact worker viewer and safe takeover;R03,R08,R14,W05 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R03, R08, R14, W05. No accepted session-bound viewer/takeover interface. | Human intervention may control the wrong worker or bypass policy. Dependencies: Identity/action gateway; runtime ownership. Owner: viewer owner | Viewer routes to exact lease/worker; bounded human takeover safely returns control. NEGATIVE: Wrong tenant/session, revoked lease, stale routing and simultaneous controllers denied. EffortL/L/H: 2/3/4 engineer-weeks |
 | O08 Principal, tenant and scope enforcement;R05,R06,R14,W08 | archive kit/broker.py:11,24,43; revision:sha256:33e2ebf22acd38f6f3161257f8775824f293e696d082b7be5afd7dce40950d31; definition 192ccd6 R05, R06, R14, W08. Broker trusts caller principal and stores scopes; cooperative validation is not IAM. | A caller can cross account/tenant boundaries despite a valid token. Dependencies: Platform owner/security architecture. Owner: security/broker owner | Authenticated principal and requested scope checked for every mediated action. NEGATIVE: Wrong principal/scope/cross-tenant reads+writes denied without side effects. EffortL/L/H: part of3/4/6 engineer-week broker lane, nonadditive |
@@ -219,11 +223,11 @@ Positive and negative oracles are proposed closure contracts, not executed passe
 | O29 Cost accounting and Pareto recommendation;R07,R11,R12,R13,W09,W12,W15 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R07, R11, R12, R13, W09, W12, W15. No measured winner, local economic advantage or cost claim. | Local execution can still bill upstream and consume human/repair resources. Dependencies: Comparison, capacity and real outcomes. Owner: evaluation/product owner | Measure totalworker+shared resources, calls/tokens/repair/human time and actualcompletion; recompute frontier. NEGATIVE: Missing cost stages, stale rates and successful-tick/traffic-as-value claims rejected. EffortL/L/H: 1/2/3 engineer-days after evidence |
 | O30 Packaging, clean install and developer/agent contract;R15,W01,W02,W16 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R15, W01, W02, W16. Offline evidenceCLI runs fromcheckout; no installed browser-product entrypoint. | Operator needs researcher context instead of one reliable command/API. Dependencies: Owner/runtime/CVP stability. Owner: delivery owner | Clean install frompinned artifact; validated config, stabletask/result/cancel contract and actionable diagnostics. NEGATIVE: Missing dependency/model, unsupported input and developerleftovers fail clearly; clean-machine smoke. EffortL/L/H: 2/3/5 engineer-days after CVP |
 | O31 Usability, accessibility and error/recovery experience;R03,R08,R09,R15,W05,W10,W16 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R03, R08, R09, R15, W05, W10, W16. No shipped platform GUI/AX study or actualoperator task validation observed. | A technical result may be hard tofind, interpret or recover. Dependencies: First usefuljourney; applicableinterface choice. Owner: UX/AX/CVP owner | Operator can invoke task, understand progress/error, locateverified output and recover; keyboard/text alternatives as applicable. NEGATIVE: Ambiguous failure, inaccessible controls, wrong-session takeover and misleading completion detected. EffortL/L/H: 1/3/5 engineer-days plus realfeedback wait |
-| O32 Operations, sanitized logs and failed dependency recovery;R01,R14,R15,W04,W08,W16 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R01, R14, R15, W04, W08, W16. Diagnostic cleanup works; intentionalstop leaves owned failed marker; matureobservability/recovery unqualified. | Health markers, secretlogs or failed dependencies can mislead operators. Dependencies: Runtime ownership and log/privacy policy. Owner: operations/security owner | Correlated task/lease/process logs withoutsecrets, exact owned cleanup/marker repair and dependency recovery runbook. NEGATIVE: Unrelatedservice restart, broadprocess kill, credentialleak and silentcleanup failure rejected. EffortL/L/H: 1/2/4 engineer-days |
+| O32 Operations, sanitized logs and failed dependency recovery;R01,R14,R15,W04,W08,W16 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R01, R14, R15, W04, W08, W16. Diagnostic cleanup works; intentionalstop leaves owned failed marker; matureobservability/recovery unqualified. | Health markers, secretlogs or failed dependencies can mislead operators. Dependencies: Runtime ownership and log/privacy policy. Owner: operations/security owner | Correlated task/lease/process logs withoutsecrets, exact owned cleanup/marker repair and dependency recovery runbook. NEGATIVE: Unrelatedservice restart, broadprocess kill, credentialleak and silentcleanup failure rejected. EffortL/L/H: 1/2/4 engineer-days Future proof: CLI/daemon PID inventory, raw terminal cgroup.events and independent executor FD correlation remain missing. |
 | O33 Tracking, releases and source-of-truth continuity;R15,W01,W16 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R15, W01, W16. AgilePlus refused/CLIabsent atinspection; Tracera notinspected; dossierrecords portable only. | Task status and acceptance can drift without receipts. Dependencies: Existingservice access/ownerintegration. Owner: tracking/delivery owner | Actualsupported trackingcontract ingestion/release/handoff receipts with exactsourcebuildidentity. NEGATIVE: Invented engine state, schema-only pass and branch/PR/merge/install conflation rejected. EffortL/L/H: 0.5/1/3 engineer-days plus externalservicewait |
 | O34 Platform ownership and build/adopt lineage;R11,R15,W16 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R11, R15, W16. Operator chose existingimplementationrepo direction; exact owner/name remains pending. | Silent placement could create competing platform or wrongfork obligations. Dependencies: Operator exactrepo answer and measuredslice. Owner: projectowner/operator | Explicitowner/boundary and acceptedbuild/adoptADR based on inspected reuse and realconsumer. NEGATIVE: Auditrepo promoted into platform, guessedPhenoShared/Registry ownership or upstreampublishing denied. EffortL/L/H: 0.5/1/3 engineer-days plus authoritywait |
 | O35 Real useful CVP and user feedback;R09,R12,R15,W10,W16 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R09, R12, R15, W10, W16. Blank attach passed; no actualsiteworkflow or user acceptance. | Reports and tests may advance while intendedconsumer gets no usefulresult. Dependencies: Owner, task, verifier, runtime and feedback. Owner: CVPowner/operator | One allowed realistic task returns independentlyverified durableartifact with restart/error/cleanup, then operator uses it. NEGATIVE: No-op/wrongartifact, fabricated user sessions or attach-as-value credit rejected. EffortL/L/H: 2/5/10 workdays conditional; humanfeedbackseparate |
-| O36 Heartbeat completion, stop and explicit sunset;R15,W01,W16 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R15, W01, W16. 600s managementheartbeat nowread-only; historical grants/stop intent preserved. | Repeated audits can churn or a latechild can overwrite terminalstop. Dependencies: Canonicaldocket/currentownerreceipts. Owner: managementowner | Onlyverifiedaccepted scope or explicitstop/sunset retires loop; ownership/stoprace preserved. NEGATIVE: Unchangedblocker, timeout, genericgo or missinglogs never authorize retry/sunset; activechild cannot override stop. EffortL/L/H: 0.25/0.5/1 engineer-day; ongoingticks notvalue |
+| O36 Heartbeat completion, stop and explicit sunset;R15,W01,W16 | Implementation location:null; unlocalized frontier; revision:None; definition 192ccd6 R15, W01, W16. 600s managementheartbeat nowread-only; historical grants/stop intent preserved. | Repeated audits can churn or a latechild can overwrite terminalstop. Dependencies: Canonicaldocket/currentownerreceipts. Owner: managementowner | Onlyverifiedaccepted scope or explicitstop/sunset retires loop; ownership/stoprace preserved. NEGATIVE: Unchangedblocker, timeout, genericgo or missinglogs never authorize retry/sunset; activechild cannot override stop. EffortL/L/H: 0.25/0.5/1 engineer-day; ongoingticks notvalue Future proof: CLI/daemon PID inventory, raw terminal cgroup.events and independent executor FD correlation remain missing. |
 
 # 08 / Assurance, tests and contrary evidence
 
@@ -270,9 +274,11 @@ Developer gaps include transitive lock/rebuild instructions, configuration valid
 
 The initial shortlist is agent-browser + Chromium, Browser Use + Chromium and self-hosted Skyvern. It is not a measured top-three recommendation. Browser Use/Skyvern runtime paths need explicit model configuration; a loopback proxy may still bill upstream. Deterministic CLI results cannot be ranked as equivalent autonomous intelligence.
 
-Retrieval-only alternatives include Crawl4AI, Scrapling, Crawlee, Spider, Firecrawl, Jina and Lightpanda; desktop leads include Cua, Agent S/UI-TARS and Windows UFO. These are historical research leads, not freshly verified recommendations. Current primary research in this run is limited to the official agent-browser release/source trace and governing assessment records. A selection must fit the consumer task and permitted evidence policy.
+Retrieval-only alternatives include Crawl4AI, Scrapling, Crawlee, Spider, Firecrawl, Jina and Lightpanda; desktop leads include Cua, Agent S/UI-TARS and Windows UFO. These are historical research leads, not freshly verified recommendations. Current primary research in this run is also includes pinned Browser Use and Skyvern source-path inspection recorded in primary-research-20261017.json. A selection must fit the consumer task and permitted evidence policy.
 
 Adopt versus build remains open: inspect surviving PhenoShared and other named lineage before inventing a parallel platform. The private audit home is not evidence of adoption. Prefer the smallest real identity-preserving task over a broad comparison without usable results.
+
+Browser Use ordinary Agent path at aa093a843da5edbf323c0b4145c9b6a0db3ecde8 requests include_screenshot=True unconditionally at service.py1095-1101 even with use_vision=False: FAIL against strict no-capture policy for that path. Skyvern internal scraper exposes take_screenshots=False at 2d274fcf0c1066314bb620e419ffb11f18477efb scraper.py672-744; full supported no-capture agent configuration is UNQUALIFIED, and record_video_dir in browser_factory.py788-834 is a separate recording concern. Static primary-source review only; neither driver ran. No blanket all-path capture claim and no cost ranking.
 
 | Decision | Evidence now | Next discriminating test |
 | --- | --- | --- |
@@ -281,6 +287,12 @@ Adopt versus build remains open: inspect surviving PhenoShared and other named l
 | Todo persistence | Chosen React fixture has in-memory state | Select legitimate persistent fixture or explicitly amend criterion; never inject hidden storage |
 | Implementation owner | No adopted platform repo | Inspect reuse and record accepted boundary/ADR |
 | Local economics | No measured total cost | Whole-worker+shared model memory, token/repair/human cost and actual completion |
+
+[Browser Use strict no-capture source decision](https://github.com/browser-use/browser-use/blob/aa093a843da5edbf323c0b4145c9b6a0db3ecde8/browser_use/agent/service.py#L1095-L1101)
+
+[Skyvern internal scraper flag](https://github.com/Skyvern-AI/skyvern/blob/2d274fcf0c1066314bb620e419ffb11f18477efb/skyvern/webeye/scraper/scraper.py#L672-L744)
+
+[Skyvern separate video configuration](https://github.com/Skyvern-AI/skyvern/blob/2d274fcf0c1066314bb620e419ffb11f18477efb/skyvern/webeye/browser_factory.py#L788-L834)
 
 # 11 / Original project, fork and rewrite status
 
@@ -343,7 +355,7 @@ Operator selected an existing implementation repository, but has not supplied th
 
 # 14 / Operations, privacy, cost and value
 
-The10-minute management heartbeat is project-scoped and read-only. A03:39Pacific receipt preserved consumedgrants, historicalUNKNOWN,600-second cadence and stop/lock/backoff machinery while pointing to canonicaldocket/currentowners. The later liveexecutor separately held tick.lock through preflight/fsyncedterminalreceipts. Neither schedulerexit0 nor lockownership proves usefulbrowser tasks. Scheduling retirement requires acceptedcompletion or explicitstop/sunset; no such retirement is claimed.
+The10-minute management heartbeat is project-scoped and read-only. A03:39Pacific receipt preserved consumedgrants, historicalUNKNOWN,600-second cadence and stop/lock/backoff machinery while pointing to canonicaldocket/currentowners. The later executor records consistently report PID55108 holding tick.lock through terminal fsync; no independent process/FD snapshot was retained. Neither schedulerexit0 nor lockownership proves usefulbrowser tasks. Scheduling retirement requires acceptedcompletion or explicitstop/sunset; no such retirement is claimed.
 
 Total cost must include browser+worker cgroup, shared verifier/model overhead, startup peaks, swap/CPU, model calls/tokens, retries, repair, human interventions, storage/retention and operational labor. No supported economic advantage or revenue claim is available. Capacity is unqualified. Heavy controlled runs belong on an appropriate resource host; this run uses local lightweight source/file processing only.
 
@@ -397,6 +409,14 @@ The next actual usable result is one explicitly allowed realistic task returning
 
 Full project is NOT COMPLETE, not sunset, not a qualified fork, and not a measured top-three ranking. Unfinished accepted goals remain W01-W16 and mapped R01-R15, with individual closure oracles/dependencies above. No statistical completion date is asserted.
 
+Independent post-run review supports the one original blank-target attach, with four explicit limits: earlier renderer argv exposed leased-profile PATH metadata, now redacted in a labeled sanitized projection; executor lock-held records are self-reported without FD inventory; CLI/daemon PIDs were not retained; and terminal cgroup emptiness is a controller Boolean without raw cgroup.events. These are future proof obligations, not new passes. Profile contents were not published; no credential incident or rotation is claimed. The token is an integer fencing counter, so absence of its standalone digits is not claimed. Raw local52-file inventory and older private Git history remain preserved, not purged.
+
+A separate cleanup observation reported at2026-10-17T19:55:40Z found the owned unit/cgroup/process absent, MainPID0, systemd running and no failed units. This is dated durable receipt reports/housekeeping-20261017.json (commit ebbc4872a91a8d596f3ebfa0b2396df016b95bfd), not a statement about later current health. No new browser trial, grant consumption, scored leaf, denominator or accepted product credit is introduced by this accuracy delta.
+
+[Sanitized projection receipt and unchanged raw-source identity](https://github.com/KooshaPari/phenoreg-browser-audit/blob/9b4e452f0b9564ef683ecff8513451f821a85d15/qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json)
+
+[Independent post-run review and exact control limitations](https://github.com/KooshaPari/phenoreg-browser-audit/blob/main/reports/state-forward-v1/independent-postrun-review.json)
+
 # 18 / Evidence index and exact references
 
 Every copied historical result keeps its subject/time boundary. Source lock hashes files inspected locally; missing or unread evidence is explicit. Source-report references are not independent confirmations. The output manifest excludes itself to avoid self-hashing. Exact final publication commit is a later receipt, never a self-referential source hash.
@@ -434,3 +454,216 @@ Stable CLAIM-W01..W16, CLAIM-U01..U04, CLAIM-A01..A05 and CLAIM-ATTACH-ONE recor
 [Registry publication PR664 (OPEN at observation)](https://github.com/KooshaPari/PhenoRegistry/pull/664)
 
 [Current generated publication receipt](https://github.com/KooshaPari/phenoreg-browser-audit/blob/main/reports/state-forward-v1/publication.json)
+
+[Sanitized projection receipt and unchanged raw-source identity](https://github.com/KooshaPari/phenoreg-browser-audit/blob/9b4e452f0b9564ef683ecff8513451f821a85d15/qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json)
+
+[Independent post-run review and exact control limitations](https://github.com/KooshaPari/phenoreg-browser-audit/blob/main/reports/state-forward-v1/independent-postrun-review.json)
+
+# 19 / Four-dimension owner tree
+
+P PASS; F FAIL; - NOT_RUN; ? UNKNOWN; S STALE; B BLOCKED; N NOT_APPLICABLE. Cell citations resolve in section23 and VERDICT-TREE.md. Full mature goals remain UNKNOWN; bounded witnesses do not confer whole-product credit.
+
+```text
+W01 Inventory / integrity
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W02 Pins / licenses
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W03 Supported startup
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W04 Containment / resources
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W05 Auth / viewer
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W06 Autonomous adapters
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W07 Independent verifiers
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W08 Broker faults
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+```
+
+# 20 / Four-dimension owner tree
+
+P PASS; F FAIL; - NOT_RUN; ? UNKNOWN; S STALE; B BLOCKED; N NOT_APPLICABLE. Cell citations resolve in section23 and VERDICT-TREE.md. Full mature goals remain UNKNOWN; bounded witnesses do not confer whole-product credit.
+
+```text
+W09 Controlled comparison
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W10 Useful public tasks
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W11 Capacity / soak
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W12 Workflow compilation
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W13 Retrieval alternatives
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W14 Desktop / native
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W15 Pareto recommendation
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+
+W16 Ownership / adoption
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: ?
+  +-- Assurance: ?
+```
+
+# 21 / Four-dimension owner tree
+
+P PASS; F FAIL; - NOT_RUN; ? UNKNOWN; S STALE; B BLOCKED; N NOT_APPLICABLE. Cell citations resolve in section23 and VERDICT-TREE.md. Full mature goals remain UNKNOWN; bounded witnesses do not confer whole-product credit.
+
+```text
+D1 Original blank-target attach
+  +-- Implementation: P [D1:I]
+  +-- Usability: P [D1:U]
+  +-- Validation: P [D1:V]
+  +-- Assurance: ?
+
+D2 Saved cleanup19:55:40Z
+  +-- Implementation: P [D2:I]
+  +-- Usability: P [D2:U]
+  +-- Validation: P [D2:V]
+  +-- Assurance: P [D2:A]
+
+D3 Sanitized current projection
+  +-- Implementation: P [D3:I]
+  +-- Usability: P [D3:U]
+  +-- Validation: P [D3:V]
+  +-- Assurance: P [D3:A]
+
+D4 Owner dossier record consistency
+  +-- Implementation: P [D4:I]
+  +-- Usability: P [D4:U]
+  +-- Validation: P [D4:V]
+  +-- Assurance: ?
+
+D5 Immutable toolkit distribution
+  +-- Implementation: P [D5:I]
+  +-- Usability: F [D5:U]
+  +-- Validation: F [D5:V]
+  +-- Assurance: P [D5:A]
+
+D6 Browser Use ordinary Agent no capture
+  +-- Implementation: F [D6:I]
+  +-- Usability: N [D6:U]
+  +-- Validation: P [D6:V]
+  +-- Assurance: P [D6:A]
+
+D7 Skyvern supported no capture
+  +-- Implementation: ?
+  +-- Usability: ?
+  +-- Validation: - [D7:V]
+  +-- Assurance: ?
+
+A1 Exact existing implementation destination
+  +-- Implementation: B [A1:I]
+  +-- Usability: B [A1:U]
+  +-- Validation: B [A1:V]
+  +-- Assurance: B [A1:A]
+```
+
+# 22 / Four-dimension owner tree
+
+P PASS; F FAIL; - NOT_RUN; ? UNKNOWN; S STALE; B BLOCKED; N NOT_APPLICABLE. Cell citations resolve in section23 and VERDICT-TREE.md. Full mature goals remain UNKNOWN; bounded witnesses do not confer whole-product credit.
+
+```text
+A2 New realistic task authority
+  +-- Implementation: ?
+  +-- Usability: B [A2:U]
+  +-- Validation: B [A2:V]
+  +-- Assurance: ?
+```
+
+# 23 / Owner tree counts, witnesses and authority
+
+Generated from dossier.json owner_cockpit at 2026-10-17T22:37:55.578749+00:00
+
+Every cited cell points to its row source below; UNKNOWN cells grant no credit. Counts are observations, never completion percentages.
+
+Cheapest unknown D4.Assurance: Inspect current independent instrument qualification receipt if an owner supplies one; record consistency cannot substitute.
+
+Cheapest unknown D7.Implementation: Review supported Skyvern configuration and all recording paths statically before proposing a separately authorized run.
+
+Cheapest unknown W01.Implementation: Owner defines complete checkpoint inventory and compares existing source evidence; do not infer completeness from file existence.
+
+A1: exact existing repository owner/name
+
+A2: exact task/verifier and fresh runtime authority
+
+| Dimension | Verdict counts |
+| --- | --- |
+| Implementation | {"BLOCKED": 1, "FAIL": 1, "PASS": 5, "UNKNOWN": 18} |
+| Usability | {"BLOCKED": 2, "FAIL": 1, "NOT_APPLICABLE": 1, "PASS": 4, "UNKNOWN": 17} |
+| Validation | {"BLOCKED": 2, "FAIL": 1, "NOT_RUN": 1, "PASS": 5, "UNKNOWN": 16} |
+| Assurance | {"BLOCKED": 1, "PASS": 4, "UNKNOWN": 20} |
+
+| Cell keys | Source | Scope / limit |
+| --- | --- | --- |
+| D1:I/U/V/A | qualification/candidates/20261017-eb50f9eeec9a/evidence/target-correlation.json | One11:09:46-11:10:18UTC diagnostic only; lockFD/CLI/daemon PID/raw terminal cgroup proof missing; independent-postrun-review.json |
+| D2:I/U/V/A | reports/housekeeping-20261017.json | Recorded process/systemd observation only; not later runtime health |
+| D3:I/U/V/A | qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json | Three renderer argv path fields; raw52 unchanged; published40 hashes. Old private history retained. |
+| D4:I/U/V/A | reports/master-closeout-validation-20261017.json | Record consistency only; product instrument qualification pending |
+| D5:I/U/V/A | reports/master-validation-20261017.json | Actual check-package rejection: missing qualification/unit-tests.log; not fabricated |
+| D6:I/U/V/A | reports/state-forward-v1/primary-research-20261017.json | Static source policy rejection; runtime excluded from this review |
+| D7:I/U/V/A | reports/state-forward-v1/primary-research-20261017.json | Internal flag insufficient to qualify full supported agent; no driver run |
+| A1:I/U/V/A | reports/state-forward-v1/dossier.json#sections/13 | Operator selected existing repo; exact owner/name pending. Audit home not platform adoption. |
+| A2:I/U/V/A | reports/state-forward-v1/dossier.json#sections/13 | Prior single-invocation grants consumed; no new browser/site/account authority |

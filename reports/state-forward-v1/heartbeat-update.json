@@ -1,0 +1,10 @@
+{
+  "generated_at_utc": "2026-10-17T22:46:40.972254+00:00",
+  "scope": "Project prompt/state only; no scheduler/runtime/grant changes",
+  "files": {
+    "/Users/kooshapari/.loop/projects/wbs2-browser-review/prompt.md": "ed20994b30c994d70cabc3bce1971e6c870dd12d12a38a7bc7bdb8617005c89d",
+    "/Users/kooshapari/.loop/projects/wbs2-browser-review/state.json": "d6c30d74743e4848fd94dc6554c191e90a564c38ef2f36c7a931e0c80cfc4fcf"
+  },
+  "historical_grants_preserved": true,
+  "interval_seconds": 600
+}

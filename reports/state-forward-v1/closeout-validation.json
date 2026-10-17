@@ -1,7 +1,7 @@
 {
-  "observed_at": "2026-10-17T20:19:57.984292+00:00",
-  "snapshot_id": "browser-sfd-20261017T1953Z",
-  "source_sha256": "65ead320fcc012c374e635673793f517b756920e232665f4ee1c8884070117ae",
+  "observed_at": "2026-10-17T22:47:46.683669+00:00",
+  "snapshot_id": "browser-sfd-20261017T2237Z",
+  "source_sha256": "100cb8c3e521516a082ab11bb90f105c5b80df10f2208df31fafc3dc800e3646",
   "checks": [
     {
       "name": "actual_sfd_validate",

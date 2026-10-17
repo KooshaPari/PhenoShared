@@ -5,8 +5,9 @@ Private canonical audit and qualification-assurance home. This is an original lo
 ## Current State & Forward Docket
 
 - [Two-minute cockpit and complete assessment](reports/state-forward-v1/ASSESSMENT.md)
+- [Four-dimension verdict tree](reports/state-forward-v1/VERDICT-TREE.md) and [machine-readable evidence cells](reports/state-forward-v1/verdict-tree.json)
 - [Accessible HTML reading edition](reports/state-forward-v1/ASSESSMENT.html)
-- [25-page PDF](output/pdf/browser-state-forward-docket.pdf)
+- [30-page PDF](output/pdf/browser-state-forward-docket.pdf)
 - [Canonical typed source](reports/state-forward-v1/dossier.json), [SFD baseline](reports/state-forward-v1/snapshot.json), [source locks](reports/state-forward-v1/source-lock.json), [build hashes](reports/state-forward-v1/build.json)
 - [Offline evidence CLI](tools/README.md): a real saved-bundle inspection path; its failure disposition is not browser runtime success.
 

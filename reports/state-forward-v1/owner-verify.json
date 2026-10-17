@@ -1,0 +1,7 @@
+{
+  "status": "CONSISTENT",
+  "dossier_id": "BROWSER-DOSSIER-20261017",
+  "example_class": "REAL_ASSESSMENT",
+  "outputs_checked": 6,
+  "claim_limit": "Record, local digest, and rendering consistency only; not independent authentication or real-product acceptance."
+}

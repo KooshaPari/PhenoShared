@@ -2,6 +2,7 @@
 """Render the owner-held typed dossier to Markdown, HTML and paginated PDF."""
 import hashlib, html, json, pathlib, sys, re
 from xml.sax.saxutils import escape
+from build_docket_cockpit import render_cockpit
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_LEFT
@@ -16,6 +17,7 @@ def linked(text, pdf=False):
 def build():
     source = BASE / 'dossier.json'
     d = json.loads(source.read_text())
+    d['sections'] = [s for s in d['sections'] if int(s['id']) < 19] + render_cockpit(d, BASE)
     (BASE/'snapshot.json').write_text(json.dumps(d['sfd_snapshot'],indent=2)+'\n')
     (BASE/'records.jsonl').write_text('\n'.join(json.dumps(x) for x in d['events'])+'\n')
     styles = getSampleStyleSheet()
@@ -62,7 +64,7 @@ def build():
         canvas.drawString(44,26,'Browser / Computer Use | evidence-bound project docket')
         canvas.drawRightString(A4[0]-44,26,str(doc.page))
     SimpleDocTemplate(str(pdf),pagesize=A4,rightMargin=44,leftMargin=44,topMargin=40,bottomMargin=44,title='Browser Project State and Forward Docket',author='KooshaPari / Codex',invariant=1).build(story,onFirstPage=footer,onLaterPages=footer)
-    out={'schema_version':'1.0.0','snapshot_id':d['snapshot_id'],'source_sha256':digest(source),'generator_sha256':digest(pathlib.Path(__file__)),'python_version':sys.version,'reportlab_version':__import__('reportlab').Version,'outputs':{str(x.relative_to(ROOT)):digest(x) for x in [BASE/'ASSESSMENT.md',BASE/'ASSESSMENT.html',pdf]}}
+    out={'schema_version':'1.0.0','snapshot_id':d['snapshot_id'],'source_sha256':digest(source),'generator_sha256':digest(pathlib.Path(__file__)),'python_version':sys.version,'reportlab_version':__import__('reportlab').Version,'outputs':{str(x.relative_to(ROOT)):digest(x) for x in [BASE/'ASSESSMENT.md',BASE/'ASSESSMENT.html',BASE/'VERDICT-TREE.md',BASE/'verdict-tree.json',pdf]}}
     (BASE/'build.json').write_text(json.dumps(out,indent=2)+'\n')
     pub=dict(d['publication_source']);pub.update(snapshot_id=d['snapshot_id'],source_sha256=out['source_sha256'],build_parent=d['repo_input_commit'],artifact_sha256=out['outputs'])
     (BASE/'publication.json').write_text(json.dumps(pub,indent=2)+'\n')
