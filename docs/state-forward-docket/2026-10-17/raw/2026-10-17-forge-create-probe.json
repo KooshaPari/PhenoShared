@@ -1,0 +1,95 @@
+{
+  "root": "/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/hd-forge-create-ki7cqutx",
+  "status": "SESSION_NEW_REJECTED",
+  "sourceCommit": "61efe6e0aaadddce4490b9ea521dbd6f40c45c25",
+  "binarySHA256": "d21713f6b7779babd6425a2c2882dbfcfc2043ee773d18786e420ea75e8806cc",
+  "requests": [
+    {
+      "jsonrpc": "2.0",
+      "id": "init",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": 1,
+        "clientCapabilities": {},
+        "clientInfo": {
+          "name": "HarnessDesk direct disposable session probe",
+          "version": "2026-10-17"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "create",
+      "method": "session/new",
+      "params": {
+        "cwd": "/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/hd-forge-create-ki7cqutx/workspace",
+        "mcpServers": []
+      }
+    }
+  ],
+  "frames": [
+    {
+      "jsonrpc": "2.0",
+      "id": "init",
+      "result": {
+        "protocolVersion": 1,
+        "agentCapabilities": {
+          "loadSession": true,
+          "promptCapabilities": {
+            "image": false,
+            "audio": false,
+            "embeddedContext": false
+          },
+          "mcpCapabilities": {
+            "http": false,
+            "sse": false
+          },
+          "sessionCapabilities": {
+            "list": {}
+          },
+          "auth": {},
+          "_meta": {
+            "io.phenotype/interactionController": true
+          }
+        },
+        "authMethods": [],
+        "agentInfo": {
+          "name": "helioslite",
+          "title": "Forge / HeliosLite",
+          "version": "2.13.21"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "create",
+      "error": {
+        "code": -32602,
+        "message": "runtime startup pending; retry session/load without creating another conversation"
+      }
+    }
+  ],
+  "checks": [
+    "No config/auth guessed following original error"
+  ],
+  "sessionId": null,
+  "modelPromptsSubmitted": 0,
+  "credentialsInherited": false,
+  "globalConfigChanged": false,
+  "bridgeUsed": false,
+  "uiAcceptance": false,
+  "cleanup": "Owned isolated ACP process group terminated; no existing processes targeted",
+  "interpretation": {
+    "createOutcome": "UNKNOWN: method returned startup-pending error without sessionId; do not infer no conversation was persisted",
+    "followup": "No retries, second creation, list, load, controller acquisition or model prompt attempted after the error",
+    "profileDependency": "Fresh isolated profile did not complete runtime startup; exact cause/provider dependency UNKNOWN, no guessed config/auth introduced",
+    "acceptance": "Direct cached adapter initialize and negative session/new result only; no bridge/native UI or live actor acceptance"
+  },
+  "startupAPICalls": "UNKNOWN; no API/network instrumentation performed. Zero submitted model prompts does not establish zero startup API calls.",
+  "followupOperations": {
+    "session/list": "NOT RUN after session/new startup-pending response",
+    "session/load": "NOT RUN; no sessionId supplied",
+    "explicitControllerNegotiation": "NOT RUN; no sessionId supplied",
+    "blindResend": false
+  }
+}

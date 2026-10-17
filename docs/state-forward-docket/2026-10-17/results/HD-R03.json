@@ -1,0 +1,27 @@
+{
+  "kind": "result",
+  "schema_version": "1.0.0",
+  "id": "HD-R03",
+  "instance_id": "HD-I03",
+  "criterion_id": "PEP-03-03-06",
+  "assignment_id": "HD-A-20261017",
+  "epoch_id": "HD-EPOCH-KNOWN-v1",
+  "subject_digest": "sha256:a8dc3150d5c8ab65bc5db36c237287ea0768970b630135d9cf719f33c890df77",
+  "execution": "NOT_STARTED",
+  "verdict": "UNKNOWN",
+  "evidence_state": "MISSING",
+  "review_status": "PROPOSED",
+  "observed_at": "2026-10-17T11:20:00Z",
+  "expires_at": null,
+  "evidence_ids": [],
+  "qualification_ids": [],
+  "evaluator_id": "HarnessDesk-docket-source-adapter/1.0.0-NOT_EXECUTED",
+  "evaluator_digest": "sha256:9c8f399e902a35cc157980f58da370a1614e8941dbea4a62514301eae880c8b5",
+  "observation": {
+    "summary": "Whole predicate not executed/accepted on this exact subject. Source/build/fixture reports remain separately classified in records.json.",
+    "assertions_executed": null,
+    "modality": "DYNAMIC"
+  },
+  "supersedes": [],
+  "assignment_digest": "sha256:8491ccbe52db9bd90b9db0d5dabb2e5ad4172cf6765acb76be6e33066230d296"
+}
