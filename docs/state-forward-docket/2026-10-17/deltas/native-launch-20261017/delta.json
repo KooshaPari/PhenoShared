@@ -1,0 +1,193 @@
+{
+  "format": "harnessdesk-owner-delta/1.0",
+  "id": "HD-DELTA-NATIVE-20261017",
+  "record_class": "OWNER_REPORTED_COMPONENT_DELTA",
+  "generated_at": "2026-10-17T19:58:38.760764+00:00",
+  "observation_window": {
+    "start": null,
+    "end": null,
+    "reason": "Upstream receipt dates the trial to 2026-10-17 but does not expose exact UTC start/end; no invented time."
+  },
+  "baseline": {
+    "commit": "3a5413611eea8eeeb8c29a9585ed2e98b048c2f8",
+    "records_path": "../../records.json",
+    "records_sha256": "ad84ff3a3fe4a22cbe017c86a33727e8e75886ff84315f960555092cf760e476",
+    "manifest_sha256": "5d399268a11db0a7b7abd77f266b746424e7d760a0cc776f136531c822653a3e",
+    "pdf_sha256": "45fadf3a8933b5a8646d373b01c65168a28f428f3f150b653c619596ceb3a2a9",
+    "snapshot_id": "HD-SFD-20261017-T100000Z",
+    "membership": [
+      "HD-G01",
+      "HD-G02",
+      "HD-G03",
+      "HD-G04",
+      "HD-G05",
+      "HD-G06",
+      "HD-G07",
+      "HD-G08",
+      "HD-G09",
+      "HD-G10",
+      "HD-G11",
+      "HD-G12",
+      "HD-G13",
+      "HD-G14",
+      "HD-G15"
+    ]
+  },
+  "authority": {
+    "docket_draft_revision": "05e163820f1a207f2f827a5485ce6ca04084107f",
+    "docket_pr": "https://github.com/KooshaPari/PhenoRegistry/pull/660",
+    "masterkit_repository_revision": "1d438f62aaec12742be454786f63f95528cdcf8e",
+    "masterkit_contract": "1.1",
+    "direct_user": "Current conversation: full accepted intent, implement useful work, no captures, push owner/registry docs, real Safari open; no fabricated acceptance."
+  },
+  "subject": {
+    "tested_built_source": "2f003c7b6e377aea181a62b6cf33dc294c0dd94f",
+    "pr21_head": "2c2de3604625d784497062b5990b515ba1fc53b1",
+    "integrated_candidate": "aed4bc4fcd42e1dc9391533dd56068fb948c05b0",
+    "pr21_state": "MERGED_INTO_PR12_CANDIDATE",
+    "pr12_state": "OPEN_DRAFT",
+    "non_doc_records": 102,
+    "non_doc_tree_sha256": "9f9d9b15051e33c536aea70bae023ffa83a46f3c19171298bb3b875c385dc5e2",
+    "default_unchanged": "4cda9fc62d8fece1f28946ca89e2332a531104d2",
+    "environment": "macOS arm64 CPU Debug, shader excluded, two build jobs; local compute",
+    "artifact": "/Users/kooshapari/.local/state/harnessdesk-heartbeat/qualification/native-ephemeral-2f003c7/HarnessDeskQualification.app",
+    "bundle_id": "dev.kooshapari.harnessdesk.qualification.ephemeral20261017",
+    "artifact_dylib_sha256": "00f78f97719a4caa6fec2e91b1f39f54ee81843e87306b66ddc00e0035b969f0"
+  },
+  "admission": {
+    "sfd_native_snapshot": false,
+    "qualification_records_created": 0,
+    "accepted_full_goal_credit": 0,
+    "full_goal_verdict": "UNKNOWN",
+    "user_value": "NOT_OBSERVED",
+    "implementation_fraction": null,
+    "reason": "Local additive DeltaTree record class, not a native SFD snapshot, qualified instrument, accepted result or engine registration. No complete checkpoint or acceptance denominator."
+  },
+  "scope": {
+    "membership": "UNCHANGED",
+    "count": 15,
+    "changed_branches": [
+      "HD-G01",
+      "HD-G14"
+    ],
+    "affected_ancestors": [
+      "HD-ROOT"
+    ],
+    "other_branches": "UNCHANGED_BY_THIS_EVENT; no new observation asserted about their runtime state",
+    "journeys": "All six baseline surface verdicts unchanged; no accepted whole usable journey"
+  },
+  "changes": [
+    {
+      "id": "HD-G01",
+      "parent": "HD-ROOT",
+      "title": "Install/open separate native Mac and iPhone apps",
+      "before": "Current signed launch UNKNOWN; CPU unsigned build with no launch recorded in frozen candidate update.",
+      "after": "Owned uniquely identified ad-hoc signed Debug copy strictly verified, mode marker observed, PID 33863 survived five seconds and TERM cleanup confirmed.",
+      "earned": "Bounded process-start component evidence and source/test proof of app-owned volatile startup gates.",
+      "retained": "Historical source/build evidence remains attributed to its original subjects. Full Mac/iPhone install/open goal stays UNKNOWN.",
+      "lost": "No accepted credit lost; earlier no-launch statement remains true for the frozen artifact, not the newer qualification copy.",
+      "uncertainty": "GUI rendering, keyboard/IME, real adapter, physical iPhone and useful journey remain NOT_OBSERVED."
+    },
+    {
+      "id": "HD-G14",
+      "parent": "HD-ROOT",
+      "title": "Release-quality signed install/update/rollback and documented acceptance",
+      "before": "No signed distribution or documented whole-product acceptance established.",
+      "after": "Local ad-hoc strict signature verification succeeded for one owned qualification copy.",
+      "earned": "Reproducible local signing/launch receipt; not distribution signing, install/update/rollback or notarization.",
+      "retained": "85% denominator, independent controls, release/device and operator acceptance remain unresolved.",
+      "lost": "No accepted credit lost or new release credit admitted.",
+      "uncertainty": "No TeamID; distribution, rollback, OS-wide isolation and release behavior remain unproven."
+    }
+  ],
+  "claims": [
+    {
+      "id": "HD-N01",
+      "claim": "Three focused spy tests pass; live service/client factories and notification setup are blocked in qualification. Normal injected startup path is exercised.",
+      "method": "BrowserEnvironmentTests; 3 passed, 0 failed, exact source pin.",
+      "limit": "Unit injection and source review do not establish live integration."
+    },
+    {
+      "id": "HD-N02",
+      "claim": "CPU Debug macOS build succeeded; shader excluded. SwiftTerm 1.19 CoreGraphics default, Metal opt-in, no HarnessDesk setUseMetal call in inspected source.",
+      "method": "Recorded xcodebuild and source route inspection.",
+      "limit": "CPU renderer SOURCE question only; actual terminal rendering NOT_OBSERVED."
+    },
+    {
+      "id": "HD-N03",
+      "claim": "Strict ad-hoc signature verification and five-second owned-process launch succeeded; mode marker and cleanup observed.",
+      "method": "Pinned JSON artifact hashes, PID 33863, exit -15, elapsed 5.046 seconds.",
+      "limit": "No GUI, CVP, real adapter, device or user acceptance."
+    },
+    {
+      "id": "HD-N04",
+      "claim": "PID-scoped lsof socket snapshot empty (exit 1).",
+      "method": "One point-in-time process-scoped CLI observation.",
+      "limit": "Not continuous monitoring, network absence proof or OS sandbox."
+    },
+    {
+      "id": "HD-N05",
+      "claim": "Xcode registered the owned build with LaunchServices despite NO setting; AppKit wrote unique-bundle saved state in OS temp despite fresh HOME.",
+      "method": "Actual build/process receipt and logs.",
+      "limit": "Universal OS isolation explicitly not claimed; no cleanup of shared OS records attempted."
+    },
+    {
+      "id": "HD-N06",
+      "claim": "PR21 integrated ordinarily into PR12 candidate; all 102 non-doc tracked records equivalent to tested source.",
+      "method": "Integration receipt pins ordered NUL ls-tree digest; live PR12 head verified.",
+      "limit": "No new test/build rerun and no default-branch merge or new artifact observation."
+    }
+  ],
+  "uncertainty": {
+    "retained": [
+      "Full goal denominator unresolved; fifteen PROPOSED known intent branches are not exhaustive history or accepted membership.",
+      "No complete Mac+adapter+operator journey; zero observed user sessions does not prove no historical use.",
+      "No release, physical-device, distribution-signing, installed or hosted-engine completion."
+    ],
+    "resolved_bounded": [
+      "App-owned qualification selection precedes live factory and uses volatile device/preferences/token state.",
+      "One exact owned Debug artifact can be ad-hoc signed and survive a five-second process launch.",
+      "PR12 non-document source/test equivalence to the build subject is recorded."
+    ],
+    "new": [
+      "Xcode ignores the requested LaunchServices registration setting on this build path.",
+      "Fresh HOME does not prevent AppKit OS temporary saved-state writes."
+    ],
+    "lost_or_stale": [
+      "No accepted result invalidated by this documentation event. The historical artifact receipt is not automatically refreshed by source-equivalent integration."
+    ]
+  },
+  "next": {
+    "action": "Separate OS-containment qualification from a later authorized real-adapter and operator journey; preserve full native phone/release goals.",
+    "stop": "Do not infer GUI, CVP, acceptance, OS sandbox or release readiness from these component receipts.",
+    "scope": "No recurring schedule, new acceptance authority, implementation task or estimate is created."
+  },
+  "evidence": [
+    {
+      "id": "HD-NE1",
+      "path": "raw/ephemeral-candidate-integration-20261017.md",
+      "sha256": "853bb4d9fa633ab3aea070564beff3771dcf28c1494888bd91c8c2f5bae65e40",
+      "origin": "https://github.com/KooshaPari/HarnessDesk/blob/aed4bc4fcd42e1dc9391533dd56068fb948c05b0/docs/qualification/ephemeral-candidate-integration-20261017.md",
+      "review": "Author-reported execution; exact source independent review APPROVE reported in receipt; delta author checks custody/limits, does not independently rerun."
+    },
+    {
+      "id": "HD-NE2",
+      "path": "raw/ephemeral-native-launch-20261017.json",
+      "sha256": "bbcf5075fac08c3e4dbea10ce66c1d7c44b1dd43fba2acbe4527660886a0debc",
+      "origin": "https://github.com/KooshaPari/HarnessDesk/blob/aed4bc4fcd42e1dc9391533dd56068fb948c05b0/docs/qualification/ephemeral-native-launch-20261017.json",
+      "review": "Author-reported execution; exact source independent review APPROVE reported in receipt; delta author checks custody/limits, does not independently rerun."
+    },
+    {
+      "id": "HD-NE3",
+      "path": "raw/ephemeral-native-launch-20261017.md",
+      "sha256": "36c858a8a23bccff27dbd8e7c4e3711c5eb5e521fef3c0b83f67ba8620256668",
+      "origin": "https://github.com/KooshaPari/HarnessDesk/blob/aed4bc4fcd42e1dc9391533dd56068fb948c05b0/docs/qualification/ephemeral-native-launch-20261017.md",
+      "review": "Author-reported execution; exact source independent review APPROVE reported in receipt; delta author checks custody/limits, does not independently rerun."
+    }
+  ],
+  "evaluator": {
+    "id": "render_delta.py/1.0",
+    "semantics": "Structural schema + exact hashes + branch/ancestor membership assertions + negative mutation checks; not semantic product admission.",
+    "freshness": "Reconcile moved PR head before publication. Changes to source, artifact, config or environment require impact review; no time-only auto-PASS."
+  }
+}

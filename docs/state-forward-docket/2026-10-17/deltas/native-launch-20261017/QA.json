@@ -1,0 +1,26 @@
+{
+  "record_class": "DOCUMENT_QA_RECEIPT",
+  "reviewer": "Codex delta author; not independent product evaluator",
+  "pdf_sha256": "bb257d8f62a3368c8b5ed35db8d1ad0720678459e376bd06fcca556e4ef6ec4c",
+  "pages": 4,
+  "render": "Poppler 85dpi, all four document pages inspected after final render; no clipping, overlap or broken glyphs observed. Document renders only; no screen capture.",
+  "bounds": "All text word boxes within page bounds",
+  "pdf_links": {
+    "unique": 3,
+    "targets": [
+      "https://github.com/KooshaPari/HarnessDesk/blob/aed4bc4fcd42e1dc9391533dd56068fb948c05b0/docs/qualification/ephemeral-candidate-integration-20261017.md",
+      "https://github.com/KooshaPari/HarnessDesk/blob/aed4bc4fcd42e1dc9391533dd56068fb948c05b0/docs/qualification/ephemeral-native-launch-20261017.json",
+      "https://github.com/KooshaPari/HarnessDesk/blob/aed4bc4fcd42e1dc9391533dd56068fb948c05b0/docs/qualification/ephemeral-native-launch-20261017.md"
+    ]
+  },
+  "checks": "JSON schema, baseline record/manifest hashes, branch/parent/witness identity and four negative mutations PASS",
+  "baseline_pdf_hash_verified_unchanged": true,
+  "safari": {
+    "command": "open -a Safari <absolute final PDF path>",
+    "exit": 0,
+    "scope": "OS dispatch success; Safari display/read/GUI acceptance unobserved"
+  },
+  "source_tests": "Not rerun; source-pinned inherited receipt only",
+  "manifest_sha256": "ab681482ed7f92f1662dece31ed567b5b7f36b00625a78f2944f30ab2fb2c6bb",
+  "output_pdf_ignored": true
+}
