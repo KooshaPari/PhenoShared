@@ -1,11 +1,11 @@
 {
-  "observed_at": "2026-10-17T09:34:28.933666+00:00",
+  "observed_at": "2026-10-17T20:24:23.455792+00:00",
   "artifact": "output/pdf/browser-state-forward-docket.pdf",
   "method": "open -a Safari absolute local PDF",
   "exit_code": 0,
   "safari_process_pid": 15253,
   "status": "OPEN_REQUEST_SUCCEEDED_PROCESS_PRESENT",
   "limitation": "No screen capture or UI visual attestation; OS open exit and process observation only",
-  "snapshot_id": "browser-sfd-20261017T0933Z",
-  "pdf_sha256": "c9343a034586da324559400f990deb19345b7f6b8381a85325d32ddf02444120"
+  "snapshot_id": "browser-sfd-20261017T1953Z",
+  "pdf_sha256": "70723c24b37c7abc246293a1b709ff54974b3974e5232dacd671f86b4d580384"
 }

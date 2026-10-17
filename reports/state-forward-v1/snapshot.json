@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "record_class": "OPERATIONAL",
-  "snapshot_id": "browser-sfd-20261017T0933Z",
-  "previous_snapshot_id": "browser-sfd-20261017T0900Z",
+  "snapshot_id": "browser-sfd-20261017T1953Z",
+  "previous_snapshot_id": "browser-sfd-20261017T0933Z",
   "product_id": "browser-computer-use",
   "subject_id": "browser-local-qualification-and-mature-intent",
   "baseline_id": "browser-full-intent-20261017-v1",
-  "as_of": "2026-10-17T09:33:00Z",
+  "as_of": "2026-10-17T19:55:41.592200+00:00",
   "evidence": [
     {
       "id": "E0",
@@ -133,6 +133,87 @@
       "valid_until": null,
       "locator": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/remote-files/cleanup.json",
       "sha256": "34f12bf5107e11ab3db7e2726ddd2e769f0268f1004ea111b3dadd3741099395"
+    },
+    {
+      "id": "LIVE-manifest-json",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/manifest.json",
+      "sha256": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9"
+    },
+    {
+      "id": "LIVE-evidence-outcome-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/outcome.json",
+      "sha256": "00ae6f58688ffd14f7d5095b4d35bd30c44633ee9b02e294a49fe9799021a691"
+    },
+    {
+      "id": "LIVE-evidence-target-correlation-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/target-correlation.json",
+      "sha256": "67acd8247ca1e5a2ffedc4ffd2185d8a47343c05e5152250a7bd1692b9025876"
+    },
+    {
+      "id": "LIVE-evidence-binding-post-observation-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/binding-post-observation.json",
+      "sha256": "c8af702e200e722c51764d03fe792e33facef86a30ec25ab9d7ab3ba559892df"
+    },
+    {
+      "id": "LIVE-evidence-setup-proof-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/setup-proof.json",
+      "sha256": "4023d25aa74db75e99d953274465997818c3100ae0a25827357b525e435ab5aa"
+    },
+    {
+      "id": "LIVE-evidence-cleanup-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/cleanup.json",
+      "sha256": "fe4278f8c2122a13dd936cb163797580ca41e31aca000678828f0372113dfb43"
+    },
+    {
+      "id": "LIVE-evidence-memory-json",
+      "kind": "EXECUTED_PRODUCT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/memory.json",
+      "sha256": "75cb0434a1c49f75726ee7ea51adf7f13df01c90a27013a14c021f481ae8f548"
+    },
+    {
+      "id": "LIVE-test-receipt-json",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/test-receipt.json",
+      "sha256": "bd43936a132b54fce5a1fa95d7bd6f63088282c8193524514af8c3e48b0d7452"
+    },
+    {
+      "id": "LIVE-README-md",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "browser-local-qualification-and-mature-intent",
+      "observed_at": "2026-10-17T11:10:00Z",
+      "valid_until": null,
+      "locator": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/README.md",
+      "sha256": "4ac045a2e56ea68b70c515ba87702e7ca44875eeaedb1428345d875f178e0df8"
     }
   ],
   "leaves": [
@@ -146,7 +227,11 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E0",
+        "E5",
+        "E7"
+      ]
     },
     {
       "id": "W02",
@@ -158,7 +243,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "LIVE-manifest-json"
+      ]
     },
     {
       "id": "W03",
@@ -167,10 +255,15 @@
       "weight": 1,
       "applicability": "APPLICABLE",
       "exclusion_authority": null,
-      "status": "FAIL",
+      "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "LIVE-evidence-outcome-json",
+        "LIVE-evidence-target-correlation-json",
+        "LIVE-evidence-binding-post-observation-json",
+        "E10"
+      ]
     },
     {
       "id": "W04",
@@ -182,7 +275,11 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "LIVE-evidence-setup-proof-json",
+        "LIVE-evidence-memory-json",
+        "E3"
+      ]
     },
     {
       "id": "W05",
@@ -194,7 +291,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
     },
     {
       "id": "W06",
@@ -206,7 +306,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
     },
     {
       "id": "W07",
@@ -218,7 +321,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
     },
     {
       "id": "W08",
@@ -230,7 +336,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
     },
     {
       "id": "W09",
@@ -242,7 +351,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
     },
     {
       "id": "W10",
@@ -254,7 +366,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
     },
     {
       "id": "W11",
@@ -266,7 +381,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "LIVE-evidence-memory-json"
+      ]
     },
     {
       "id": "W12",
@@ -278,7 +396,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
     },
     {
       "id": "W13",
@@ -290,7 +411,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
     },
     {
       "id": "W14",
@@ -302,7 +426,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
     },
     {
       "id": "W15",
@@ -314,7 +441,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
     },
     {
       "id": "W16",
@@ -326,7 +456,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": false,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ]
     },
     {
       "id": "U01",
@@ -338,7 +471,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "LIVE-evidence-outcome-json"
+      ]
     },
     {
       "id": "U02",
@@ -350,7 +486,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
     },
     {
       "id": "U03",
@@ -362,7 +501,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
     },
     {
       "id": "U04",
@@ -374,7 +516,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E2",
+        "E4"
+      ]
     },
     {
       "id": "A01",
@@ -386,7 +531,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E5",
+        "LIVE-manifest-json"
+      ]
     },
     {
       "id": "A02",
@@ -398,7 +546,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E3",
+        "LIVE-evidence-setup-proof-json"
+      ]
     },
     {
       "id": "A03",
@@ -410,7 +561,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E4",
+        "LIVE-evidence-target-correlation-json"
+      ]
     },
     {
       "id": "A04",
@@ -422,7 +576,11 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E3",
+        "LIVE-evidence-cleanup-json",
+        "LIVE-evidence-memory-json"
+      ]
     },
     {
       "id": "A05",
@@ -434,7 +592,10 @@
       "status": "UNKNOWN",
       "review": "PROPOSED",
       "critical": true,
-      "evidence_ids": []
+      "evidence_ids": [
+        "E0",
+        "E5"
+      ]
     }
   ],
   "limitations": [
@@ -442,6 +603,8 @@
     "All reviews proposed; no operational accepted credit.",
     "Raw implementation denominator unknown; real user validation unknown.",
     "No fresh live attach, navigation, or user session.",
-    "R requirements trace to WBS leaves; not double-counted."
+    "R requirements trace to WBS leaves; not double-counted.",
+    "20261017blank-target diagnosticpassed; W03fullgoalnotaccepted; all formalreviewsPROPOSED.36obligations refineknownscope without adding scoredleaves.",
+    "E6 is an older mutable-local managementstate source observation. Its originalhash is retained forhistory, not asserted against currentbytes; no currentleaf referencesE6. ImmutableGitHub and portablecandidate refs supportcurrentclaims."
   ]
 }

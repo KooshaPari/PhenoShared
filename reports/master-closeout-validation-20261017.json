@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-10-17T20:11:29.028769+00:00",
+  "checks": [
+    {
+      "check": "actualowner_verify",
+      "result": {
+        "status": "CONSISTENT",
+        "dossier_id": "BROWSER-DOSSIER-20261017",
+        "example_class": "REAL_ASSESSMENT",
+        "outputs_checked": 6,
+        "claim_limit": "Record, local digest, and rendering consistency only; not independent authentication or real-product acceptance."
+      }
+    },
+    {
+      "check": "evidence_tamper",
+      "result": "EXPECTED_REJECTION",
+      "reason": "evidence digest mismatch: B-E02"
+    },
+    {
+      "check": "assignment_unrebound",
+      "result": "EXPECTED_REJECTION",
+      "reason": "assignment digest mismatch"
+    },
+    {
+      "check": "symlink_evidence",
+      "result": "EXPECTED_REJECTION",
+      "reason": "symlink forbidden: raw/evidence-cli-result.json"
+    }
+  ],
+  "weights": {
+    "pass_weight": 0.0,
+    "fail_weight": 0.0,
+    "unknown_weight": 25.0,
+    "unresolved_applicability_weight": 1.0,
+    "not_applicable_weight": 0.0
+  },
+  "scope_locked": false,
+  "registration_state": "NOT_REQUESTED",
+  "actualdistribution_check_package": "Prior executed FAIL missingqualification/unit-tests.log preserved in reports/master-validation-20261017.json; no forgedlogs or claimedqualification",
+  "meaning": "Ownerrecordconsistency andnegativecontrols only; not fullbrowserqualification"
+}

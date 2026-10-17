@@ -1,0 +1,52 @@
+{
+  "observed_at": "2026-10-17T20:24:22.893365+00:00",
+  "snapshot_id": "browser-sfd-20261017T1953Z",
+  "html_hrefs": 35,
+  "expected_active_https_links": 9,
+  "pdf_annotation_distinct_targets": 9,
+  "all_expected_html_and_pdf_targets_present": true,
+  "internal_anchors_resolve": true,
+  "targets": [
+    {
+      "url": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/PUBLISHED-HASHES.json",
+      "status": "EXACT_COMMIT_OBJECT_EXISTS_SOURCE_PARENT_REMOTE_VERIFIED"
+    },
+    {
+      "url": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/outcome.json",
+      "status": "EXACT_COMMIT_OBJECT_EXISTS_SOURCE_PARENT_REMOTE_VERIFIED"
+    },
+    {
+      "url": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/main/reports/state-forward-v1/publication.json",
+      "status": "LOCAL_GENERATED_TARGET_EXISTS_REMOTE_PENDING_PUBLICATION"
+    },
+    {
+      "url": "https://github.com/KooshaPari/phenoreg-browser-audit/tree/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a",
+      "status": "EXACT_COMMIT_OBJECT_EXISTS_SOURCE_PARENT_REMOTE_VERIFIED"
+    },
+    {
+      "url": "https://github.com/vercel-labs/agent-browser/tree/39a74c70d7759d5a6de7a22c04570bb626bbd081",
+      "status": "HTTPS_TARGET_AND_ANNOTATION_VALIDATED;PR_STATE_REFRESHED_OR_UPSTREAM_ID_PINNED;NO_PUBLIC_ACCESS_CLAIM"
+    },
+    {
+      "url": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/0b2722180d79cdbe293e2b8b843ac47da3bb865b/qualification/candidates/20261017-eb50f9eeec9a/evidence/target-correlation.json",
+      "status": "EXACT_COMMIT_OBJECT_EXISTS_SOURCE_PARENT_REMOTE_VERIFIED"
+    },
+    {
+      "url": "https://github.com/KooshaPari/PhenoRegistry/blob/05e163820f1a207f2f827a5485ce6ca04084107f/handbook/specs/assessment/state-forward-docket-v1/CONTRACT.md",
+      "status": "EXACT_PINNED_REGISTRY_OBJECT_EXISTS"
+    },
+    {
+      "url": "https://github.com/KooshaPari/PhenoRegistry/pull/664",
+      "status": "HTTPS_TARGET_AND_ANNOTATION_VALIDATED;PR_STATE_REFRESHED_OR_UPSTREAM_ID_PINNED;NO_PUBLIC_ACCESS_CLAIM"
+    },
+    {
+      "url": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/192ccd6fad026ca3799648313beb3eb2a35295fd/03-GOALS-AND-REQUIREMENTS.md",
+      "status": "EXACT_COMMIT_OBJECT_EXISTS_SOURCE_PARENT_REMOTE_VERIFIED"
+    }
+  ],
+  "page_count": 25,
+  "section_titles_found": 19,
+  "off_page_words": [],
+  "pdf_sha256": "70723c24b37c7abc246293a1b709ff54974b3974e5232dacd671f86b4d580384",
+  "limitation": "Linktarget checks establish actualannotations/exactsourceobjects, not publicaccess toprivaterepos. Newpublication.json remoteexistence checkedafterpush. Visualpageinspection recordedseparately."
+}

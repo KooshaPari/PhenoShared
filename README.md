@@ -6,11 +6,11 @@ Private canonical audit and qualification-assurance home. This is an original lo
 
 - [Two-minute cockpit and complete assessment](reports/state-forward-v1/ASSESSMENT.md)
 - [Accessible HTML reading edition](reports/state-forward-v1/ASSESSMENT.html)
-- [20-page PDF](output/pdf/browser-state-forward-docket.pdf)
+- [25-page PDF](output/pdf/browser-state-forward-docket.pdf)
 - [Canonical typed source](reports/state-forward-v1/dossier.json), [SFD baseline](reports/state-forward-v1/snapshot.json), [source locks](reports/state-forward-v1/source-lock.json), [build hashes](reports/state-forward-v1/build.json)
 - [Offline evidence CLI](tools/README.md): a real saved-bundle inspection path; its failure disposition is not browser runtime success.
 
-The current edition covers the mature intent, W01-W16 with R01-R15 traceability, proposed usable-journey families, gaps and closure oracles, security/privacy, alternatives, operations, conditional milestones, and inspected-source limits. Implementation, assurance, usability and actual user validation remain separate. Exact `--pin-tab` binding semantics are under review; no corrected live success is claimed in this snapshot.
+The current edition covers the mature intent, W01-W16 with R01-R15 traceability, proposed usable-journey families, gaps and closure oracles, security/privacy, alternatives, operations, conditional milestones, and inspected-source limits. Implementation, assurance, usability and actual user validation remain separate. One exact corrected original blank-target attach passed; it establishes no site workflow or user acceptance. The current docket includes15sourced requirement crosswalk rows,36known unfinished obligations,26claim records, active evidence hyperlinks and decomposed forecasts.
 
 Generate all reading formats from the same source with `python3 scripts/build_docket.py` (ReportLab 5.0.1). See [generation and validation](scripts/README.md). The report is an SFD supplemental owner record; an actual [Master Assessment Kit owner dossier](reports/master-dossier-20261017/ASSESSMENT.md) is now included with [executed validation receipts](reports/master-validation-20261017.json). Owner render/verify, retained core 68 self-tests and three tamper controls passed; distribution checks fail because immutable manifests reference an absent unit-tests.log. Product instrument qualification and live AgilePlus/Tracera receipts remain pending, not fabricated.
 

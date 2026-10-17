@@ -6,7 +6,7 @@
   "created_at": "2026-10-17T09:31:55.548117+00:00",
   "criterion_id": "PEP-08-01-01",
   "instance_id": "B-I08",
-  "subject_scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification",
+  "subject_scope": "Mature browser/computer-use Phase A inventory; derived WBS W06,W12; R R10,R11,R13; obligations O19,O20,O21,O26,O29; canonical mapping raw/sfd-traceability.json",
   "modality": "DYNAMIC",
   "method": "Proposed unqualified instrument: Use an unprimed authorized agent or scripted consumer to discover operations and parse outcomes; perturb arguments and schemas. Evaluate this predicate specifically: Available operations are discoverable through a documented machine-facing surface.",
   "expected_behavior": "Available operations are discoverable through a documented machine-facing surface.",

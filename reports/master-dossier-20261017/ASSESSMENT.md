@@ -8,7 +8,7 @@ Phase A inventory against retained Master Assessment Kit; no product acceptance
 
 ## Decision brief
 
-**Next action:** Qualify instruments and obtain exactowned runtime/consumer evidence before locking selected scope
+**Next action:** Use exactallowed task/verifier and explicitimplementationowner to produce durableusefuloutcome; one blank-target attach subgoal nowpassed separately; qualify fullproduct instruments beforelocking scope.
 
 **Stage:** PHASE_A_INVENTORY_UNQUALIFIED
 
@@ -22,17 +22,17 @@ Package consistency only; zero accepted product result; SFD full known goals pre
 - Beneficiary: KooshaPari operator and implementation owners
 - Boundary: Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification
 - Subject digest: `sha256:4cf300aa02a321b8ae34e9eb521bc1832839fd54b3841132d526431ef857db67`.
-- Assignment byte digest: `sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7`.
+- Assignment byte digest: `sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1`.
 - Source revision: `fab84a2594250c17ecbd695520b63b3a59014702`.
 - Identity method: Audit source commit plus portable archive/evidence hashes, not adopted platform source
 - Evidence cutoff: `2026-10-17T09:31:55.548117+00:00`.
 - Registry: `NOT_REQUESTED`; signature: **UNSIGNED**.
 
-Audittool source pinned; mature platform canonicalsource not yet selected
+Tool subject stays pinned; currentSFD includes later diagnostic evidence on different exactcandidate. No source/build identities merged into fullproduct proof.
 
 ## Scope, coverage, and gates
 
-Phase A:26 selected criteria across18 domains plus explicit recovery/security/artifact obligations. Remaining catalog unassessed. SFD W01-W16/R01-R15 mapping separately retains complete known project scope. No accepted scope lock or product credit.
+Phase A:26 selected criteria,25 applicable UNKNOWN plus1 unresolvedvisual applicability. Actual SFD same16WBS/4journey/5assurance leaves; derived crosswalk/36known obligations refine traceability, not accepted credit. Fullcatalogunassessed, scopePENDING.
 
 **Admissible evidence reduction:** assessed pass rate Not defined; assessment coverage 0.0%; verified satisfaction within settled applicability 0.0%.
 **Current mandatory gate state:** `NOT_EVALUATED`. Passing toy gates never implies real-product maturity.
@@ -102,7 +102,7 @@ Each row is scoped to this assignment. The full catalog is not claimed evaluated
 
 **Predicate:** The current work has an identifiable source of delegated authority.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W01,W16; R R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -114,7 +114,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Each material research claim has an identifiable source record.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W02,W09,W13,W14,W15; R R02,R11,R12,R13,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -126,7 +126,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** The inventory identifies actual externally reachable entrypoints.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W03,W05,W10,W12; R R01,R03,R08,R09,R10,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -138,7 +138,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Each authoritative data object has one designated owner.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -150,7 +150,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** The core operation produces the required result for a representative valid input.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W02,W06; R R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -162,7 +162,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** The test inventory identifies which accepted obligations each suite exercises.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -174,7 +174,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** A clean checkout identifies the minimum required tools.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W01,W16; R R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -186,7 +186,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Available operations are discoverable through a documented machine-facing surface.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W06,W12; R R10,R11,R13. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -198,7 +198,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** A new intended user can identify the primary purpose.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W05,W10; R R03,R08,R09,R12,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -210,7 +210,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** All required interactive controls are reachable by keyboard.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W05,W10,W16; R R03,R08,R09,R12,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -222,7 +222,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Repeated components use consistent visual semantics.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W05,W14; R R02,R03,R08,R11,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNRESOLVED — applicability not accepted.
 
@@ -234,7 +234,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** The workload represents the claimed user or agent scenario.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W04,W11,W15; R R01,R07,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -246,7 +246,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Required operations emit an observable completion or failure signal.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W04,W08,W11; R R01,R04,R05,R06,R07,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -258,7 +258,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Sensitive assets are identified for the selected product slice.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -270,7 +270,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Required fields cannot be silently omitted from accepted records.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W05,W07,W08,W10; R R01,R03,R04,R05,R06,R08,R09,R12,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -282,7 +282,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** The package contains the files required for its promised capability.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W01,W02,W16; R R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -294,7 +294,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Records have stable unique identifiers within their declared namespace.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W01,W02,W07; R R09,R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -306,7 +306,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Concept maturity does not imply implemented behavior.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W09,W12,W15,W16; R R10,R11,R12,R13,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -318,7 +318,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** A interrupted journey has an explicit continuation or recovery path.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W03,W05,W10,W12; R R01,R03,R08,R09,R10,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -330,7 +330,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Recovery does not duplicate an already completed irreversible effect.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -342,7 +342,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** A corrupted expected artifact is detected.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -354,7 +354,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** The end-to-end test starts without privileged developer leftovers.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -366,7 +366,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Failure recovery is included in the required journey suite.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -378,7 +378,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Cross-tenant reads are denied where tenant isolation is required.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -390,7 +390,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Cross-tenant writes are denied where tenant isolation is required.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -402,7 +402,7 @@ Evidence: not supplied. This absence is preserved, not converted into a pass.
 
 **Predicate:** Build artifacts map back to the selected source revisions.
 
-**Interpretation:** Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted
+**Interpretation:** Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.
 
 **Reducer:** UNKNOWN — execution not completed.
 
@@ -441,7 +441,7 @@ Reversal: Operator changes intent or evidence invalidates selectedtask/owner
 
 **Rejected or tested hypotheses:** No-URL open triggers local relaunch; pin-tab withoutbinding adds target.
 
-**Next reproduction:** Correcttargetbinding candidate plus independent review; separate permitted runtime evidence
+**Next reproduction:** One allowedrealistic task + independenttruth + durableartifact/error/restart/cleanup; do not rediagnoseprovedblankattach cause.
 
 **Budget and permissions:** Offline package only; actual authority lives with directoperator instructions
 

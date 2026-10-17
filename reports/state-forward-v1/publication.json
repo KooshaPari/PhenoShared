@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-10-17T19:55:41.592200+00:00",
+  "repository": "KooshaPari/phenoreg-browser-audit",
+  "input_source_commit": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+  "input_remote_commit_verified": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+  "input_branch": "main",
+  "input_default_branch": "main",
+  "input_commit_on_default_branch": true,
+  "project_private": true,
+  "registry": {
+    "repository": "KooshaPari/PhenoRegistry",
+    "pr": 664,
+    "state": "OPEN",
+    "head": "29b3db6996a70d9221d83e120825f9936be84c00",
+    "merged_at": null,
+    "url": "https://github.com/KooshaPari/PhenoRegistry/pull/664",
+    "scope": "Registrypointer/SDKgates only; not browseracceptance"
+  },
+  "future_output_publication_commit": null,
+  "self_reference_rule": "No selfhash: sourceparent is priorverifiedcommit; generatedoutputhashes omitpublicationreceipt; externalfinalreceipt binds laterremotecommit",
+  "product_acceptance": false,
+  "snapshot_id": "browser-sfd-20261017T1953Z",
+  "source_sha256": "65ead320fcc012c374e635673793f517b756920e232665f4ee1c8884070117ae",
+  "build_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+  "artifact_sha256": {
+    "reports/state-forward-v1/ASSESSMENT.md": "cdfa6e19d67acb322f5d9054f3ce8cbfde34204f42a915fb8034ed3004881436",
+    "reports/state-forward-v1/ASSESSMENT.html": "b8752807a7d99dfe0e5c3ad284a1b2f6595ab08b7dc4cd186babba3d36a0237d",
+    "output/pdf/browser-state-forward-docket.pdf": "70723c24b37c7abc246293a1b709ff54974b3974e5232dacd671f86b4d580384"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-10-17T20:19:57.984292+00:00",
+  "snapshot_id": "browser-sfd-20261017T1953Z",
+  "source_sha256": "65ead320fcc012c374e635673793f517b756920e232665f4ee1c8884070117ae",
+  "checks": [
+    {
+      "name": "actual_sfd_validate",
+      "status": "PASS"
+    },
+    {
+      "name": "dangling_evidence_ref",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Missing evidence reference"
+    },
+    {
+      "name": "source_report_cannot_be_accepted_productpass",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Accepted operational results need bound executed-product evidence"
+    }
+  ],
+  "crosswalk_rows": 15,
+  "known_obligation_rows": 36,
+  "claims": 26,
+  "formal_leaves": 25,
+  "all_formal_leaf_refs_resolve": true,
+  "all_formal_reviews": "PROPOSED",
+  "accepted_credit": 0,
+  "leaf_denominator_changed": false,
+  "scope_limit": "Knowninspectedfrontier only; doesnotclaimexhaustivechat/repository/behaviorcoverage"
+}

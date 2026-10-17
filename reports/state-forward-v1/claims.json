@@ -1,0 +1,715 @@
+[
+  {
+    "id": "CLAIM-W01",
+    "leaf_id": "W01",
+    "title": "Inventory / integrity",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E0",
+      "E5",
+      "E7"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O01",
+      "O30",
+      "O33",
+      "O36"
+    ]
+  },
+  {
+    "id": "CLAIM-W02",
+    "leaf_id": "W02",
+    "title": "Pins / licenses",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "LIVE-manifest-json"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O02",
+      "O30"
+    ]
+  },
+  {
+    "id": "CLAIM-W03",
+    "leaf_id": "W03",
+    "title": "Supported startup",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9"
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "LIVE-evidence-outcome-json",
+      "LIVE-evidence-target-correlation-json",
+      "LIVE-evidence-binding-post-observation-json",
+      "E10"
+    ],
+    "contrary_evidence_ids": [
+      "E10"
+    ],
+    "counterevidence_or_limit": "Earlier attach failed but latest exacttarget diagnostic passed; fullstartup/tasks stillunqualified",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O03"
+    ]
+  },
+  {
+    "id": "CLAIM-W04",
+    "leaf_id": "W04",
+    "title": "Containment / resources",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9"
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "LIVE-evidence-setup-proof-json",
+      "LIVE-evidence-memory-json",
+      "E3"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O04",
+      "O05",
+      "O21",
+      "O32"
+    ]
+  },
+  {
+    "id": "CLAIM-W05",
+    "leaf_id": "W05",
+    "title": "Auth / viewer",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E3"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O06",
+      "O07",
+      "O10",
+      "O25",
+      "O31"
+    ]
+  },
+  {
+    "id": "CLAIM-W06",
+    "leaf_id": "W06",
+    "title": "Autonomous adapters",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E4"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O19",
+      "O20",
+      "O21"
+    ]
+  },
+  {
+    "id": "CLAIM-W07",
+    "leaf_id": "W07",
+    "title": "Independent verifiers",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E4"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O15",
+      "O16",
+      "O17",
+      "O18",
+      "O22"
+    ]
+  },
+  {
+    "id": "CLAIM-W08",
+    "leaf_id": "W08",
+    "title": "Broker faults",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E3"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O04",
+      "O08",
+      "O09",
+      "O10",
+      "O11",
+      "O12",
+      "O13",
+      "O14",
+      "O21",
+      "O22",
+      "O32"
+    ]
+  },
+  {
+    "id": "CLAIM-W09",
+    "leaf_id": "W09",
+    "title": "Controlled comparison",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E4"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O22",
+      "O23",
+      "O29"
+    ]
+  },
+  {
+    "id": "CLAIM-W10",
+    "leaf_id": "W10",
+    "title": "Useful public tasks",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E4"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O15",
+      "O16",
+      "O18",
+      "O25",
+      "O31",
+      "O35"
+    ]
+  },
+  {
+    "id": "CLAIM-W11",
+    "leaf_id": "W11",
+    "title": "Capacity / soak",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9"
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "LIVE-evidence-memory-json"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O05",
+      "O24"
+    ]
+  },
+  {
+    "id": "CLAIM-W12",
+    "leaf_id": "W12",
+    "title": "Workflow compilation",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E3"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O26",
+      "O29"
+    ]
+  },
+  {
+    "id": "CLAIM-W13",
+    "leaf_id": "W13",
+    "title": "Retrieval alternatives",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E4"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O27"
+    ]
+  },
+  {
+    "id": "CLAIM-W14",
+    "leaf_id": "W14",
+    "title": "Desktop / native",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E3"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O28"
+    ]
+  },
+  {
+    "id": "CLAIM-W15",
+    "leaf_id": "W15",
+    "title": "Pareto recommendation",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E4"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O23",
+      "O29"
+    ]
+  },
+  {
+    "id": "CLAIM-W16",
+    "leaf_id": "W16",
+    "title": "Ownership / adoption",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E1",
+      "E2"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": [
+      "O30",
+      "O31",
+      "O32",
+      "O33",
+      "O34",
+      "O35",
+      "O36"
+    ]
+  },
+  {
+    "id": "CLAIM-U01",
+    "leaf_id": "U01",
+    "title": "Public task to verified artifact",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9"
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "LIVE-evidence-outcome-json"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": []
+  },
+  {
+    "id": "CLAIM-U02",
+    "leaf_id": "U02",
+    "title": "Permitted auth restart/takeover",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E3"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": []
+  },
+  {
+    "id": "CLAIM-U03",
+    "leaf_id": "U03",
+    "title": "Concurrent isolated profile branches",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E3"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": []
+  },
+  {
+    "id": "CLAIM-U04",
+    "leaf_id": "U04",
+    "title": "Learned workflow replay/native transition",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E2",
+      "E4"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": []
+  },
+  {
+    "id": "CLAIM-A01",
+    "leaf_id": "A01",
+    "title": "Integrity/provenance",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E5",
+      "LIVE-manifest-json"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": []
+  },
+  {
+    "id": "CLAIM-A02",
+    "leaf_id": "A02",
+    "title": "Isolation/privacy/security",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9"
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E3",
+      "LIVE-evidence-setup-proof-json"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": []
+  },
+  {
+    "id": "CLAIM-A03",
+    "leaf_id": "A03",
+    "title": "Independent correctness",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9"
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E4",
+      "LIVE-evidence-target-correlation-json"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": []
+  },
+  {
+    "id": "CLAIM-A04",
+    "leaf_id": "A04",
+    "title": "Recovery/resources",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9"
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E3",
+      "LIVE-evidence-cleanup-json",
+      "LIVE-evidence-memory-json"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": []
+  },
+  {
+    "id": "CLAIM-A05",
+    "leaf_id": "A05",
+    "title": "Delivery/operations",
+    "authority_class": "DERIVED_ASSESSMENT_OVER_DIRECT_INTENT_AND_BOUND_EVIDENCE",
+    "exact_subject": {
+      "project": "browser-local-qualification-and-mature-intent",
+      "audit_source_parent": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+      "runtime_candidate_manifest": null
+    },
+    "method": "Bounded direct/source-report review; attached evidence does not by itself establish the complete predicate",
+    "result": "UNKNOWN_COMPLETE_GOAL",
+    "supporting_evidence_ids": [
+      "E0",
+      "E5"
+    ],
+    "contrary_evidence_ids": [],
+    "counterevidence_or_limit": "No fullaccepted consumer/gate result for thisgoal in inspected frontier; authored code/synthetic tests are not runtimeacceptance",
+    "observed_at": "2026-10-17T19:55:41.592200+00:00",
+    "freshness_rule": "Invalidate dependent claims on selectedsource/config/oracle/environment change; historical observations remain dated, not currentlive proof",
+    "review": "PROPOSED",
+    "acceptance": "NOT_ACCEPTED",
+    "obligation_ids": []
+  },
+  {
+    "id": "CLAIM-ATTACH-ONE",
+    "leaf_id": "W03",
+    "authority_class": "EXECUTED_BOUNDED_DIAGNOSTIC",
+    "exact_subject": {
+      "manifest": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9",
+      "target_id": "2332CB842F790F0A15DF7693ECC4542F",
+      "contract_sha256": "39581b08eac3df5e1d92b0aff5bd9d366dae4b7f4490c3b506b3cf7980806c3b"
+    },
+    "method": "OneuserCLI tablist; preseedINPUT correlated to independentpostCDP and output; ownedcleanup",
+    "result": "OBSERVED_PASS_SUBGOAL_ONLY",
+    "supporting_evidence_ids": [
+      "LIVE-manifest-json",
+      "LIVE-evidence-outcome-json",
+      "LIVE-evidence-target-correlation-json",
+      "LIVE-evidence-binding-post-observation-json",
+      "LIVE-evidence-setup-proof-json",
+      "LIVE-evidence-cleanup-json",
+      "LIVE-evidence-memory-json",
+      "LIVE-test-receipt-json",
+      "LIVE-README-md"
+    ],
+    "contrary_evidence_ids": [
+      "E10"
+    ],
+    "counterevidence_or_limit": "No navigation/siteworkflow/useracceptance; CLI/daemonPID membership notindependently enumerated; no capacity/soak",
+    "observed_at": "2026-10-17T11:10:00Z",
+    "freshness_rule": "Validonly for exactsource/fixture/environment; anychangedbinding/commandinvalidates dependentruntimeclaim",
+    "review": "PROPOSED",
+    "acceptance": "NOT_FULL_PRODUCT_ACCEPTED"
+  }
+]

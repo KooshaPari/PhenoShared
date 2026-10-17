@@ -27,7 +27,7 @@
   "subject_identity": {
     "source_revision": "fab84a2594250c17ecbd695520b63b3a59014702",
     "identity_method": "Audit source commit plus portable archive/evidence hashes, not adopted platform source",
-    "limitation": "Audittool source pinned; mature platform canonicalsource not yet selected"
+    "limitation": "Tool subject stays pinned; currentSFD includes later diagnostic evidence on different exactcandidate. No source/build identities merged into fullproduct proof."
   },
   "inventory": [
     {
@@ -92,14 +92,14 @@
     "B-D01"
   ],
   "semantic_reviews": [],
-  "next_action": "Qualify instruments and obtain exactowned runtime/consumer evidence before locking selected scope",
+  "next_action": "Use exactallowed task/verifier and explicitimplementationowner to produce durableusefuloutcome; one blank-target attach subgoal nowpassed separately; qualify fullproduct instruments beforelocking scope.",
   "stop_condition": "No product completion claim without actual accepted predicate evidence and userusable journey",
   "restart_packet": {
     "accepted_baseline": "No accepted scoring baseline; full intent preserved in SFD",
     "failed_hypotheses": [
       "No-URL open triggers local relaunch; pin-tab withoutbinding adds target"
     ],
-    "next_reproduction": "Correcttargetbinding candidate plus independent review; separate permitted runtime evidence",
+    "next_reproduction": "One allowedrealistic task + independenttruth + durableartifact/error/restart/cleanup; do not rediagnoseprovedblankattach cause.",
     "budget_and_permissions": "Offline package only; actual authority lives with directoperator instructions"
   },
   "lineage": {
@@ -112,157 +112,157 @@
     {
       "instance_id": "B-I01",
       "title": "The current work has an identifiable source of delegated authority.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W01,W16; R R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I02",
       "title": "Each material research claim has an identifiable source record.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W02,W09,W13,W14,W15; R R02,R11,R12,R13,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I03",
       "title": "The inventory identifies actual externally reachable entrypoints.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W03,W05,W10,W12; R R01,R03,R08,R09,R10,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I04",
       "title": "Each authoritative data object has one designated owner.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I05",
       "title": "The core operation produces the required result for a representative valid input.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W02,W06; R R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I06",
       "title": "The test inventory identifies which accepted obligations each suite exercises.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I07",
       "title": "A clean checkout identifies the minimum required tools.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W01,W16; R R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I08",
       "title": "Available operations are discoverable through a documented machine-facing surface.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W06,W12; R R10,R11,R13. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I09",
       "title": "A new intended user can identify the primary purpose.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W05,W10; R R03,R08,R09,R12,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I10",
       "title": "All required interactive controls are reachable by keyboard.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W05,W10,W16; R R03,R08,R09,R12,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I11",
       "title": "Repeated components use consistent visual semantics.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W05,W14; R R02,R03,R08,R11,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I12",
       "title": "The workload represents the claimed user or agent scenario.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W04,W11,W15; R R01,R07,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I13",
       "title": "Required operations emit an observable completion or failure signal.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W04,W08,W11; R R01,R04,R05,R06,R07,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I14",
       "title": "Sensitive assets are identified for the selected product slice.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I15",
       "title": "Required fields cannot be silently omitted from accepted records.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W05,W07,W08,W10; R R01,R03,R04,R05,R06,R08,R09,R12,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I16",
       "title": "The package contains the files required for its promised capability.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W01,W02,W16; R R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I17",
       "title": "Records have stable unique identifiers within their declared namespace.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W01,W02,W07; R R09,R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I18",
       "title": "Concept maturity does not imply implemented behavior.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W09,W12,W15,W16; R R10,R11,R12,R13,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I19",
       "title": "A interrupted journey has an explicit continuation or recovery path.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W03,W05,W10,W12; R R01,R03,R08,R09,R10,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I20",
       "title": "Recovery does not duplicate an already completed irreversible effect.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I21",
       "title": "A corrupted expected artifact is detected.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I22",
       "title": "The end-to-end test starts without privileged developer leftovers.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I23",
       "title": "Failure recovery is included in the required journey suite.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I24",
       "title": "Cross-tenant reads are denied where tenant isolation is required.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I25",
       "title": "Cross-tenant writes are denied where tenant isolation is required.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     },
     {
       "instance_id": "B-I26",
       "title": "Build artifacts map back to the selected source revisions.",
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "interpretation": "Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json.",
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     }
   ]

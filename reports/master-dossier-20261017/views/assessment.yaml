@@ -27,7 +27,7 @@
   "subject_identity":
     "source_revision": "fab84a2594250c17ecbd695520b63b3a59014702"
     "identity_method": "Audit source commit plus portable archive/evidence hashes, not adopted platform source"
-    "limitation": "Audittool source pinned; mature platform canonicalsource not yet selected"
+    "limitation": "Tool subject stays pinned; currentSFD includes later diagnostic evidence on different exactcandidate. No source/build identities merged into fullproduct proof."
   "inventory":
     -
       "id": "INV-1"
@@ -81,13 +81,13 @@
   "decision_ids":
     - "B-D01"
   "semantic_reviews": []
-  "next_action": "Qualify instruments and obtain exactowned runtime/consumer evidence before locking selected scope"
+  "next_action": "Use exactallowed task/verifier and explicitimplementationowner to produce durableusefuloutcome; one blank-target attach subgoal nowpassed separately; qualify fullproduct instruments beforelocking scope."
   "stop_condition": "No product completion claim without actual accepted predicate evidence and userusable journey"
   "restart_packet":
     "accepted_baseline": "No accepted scoring baseline; full intent preserved in SFD"
     "failed_hypotheses":
       - "No-URL open triggers local relaunch; pin-tab withoutbinding adds target"
-    "next_reproduction": "Correcttargetbinding candidate plus independent review; separate permitted runtime evidence"
+    "next_reproduction": "One allowedrealistic task + independenttruth + durableartifact/error/restart/cleanup; do not rediagnoseprovedblankattach cause."
     "budget_and_permissions": "Offline package only; actual authority lives with directoperator instructions"
   "lineage":
     "previous_dossier_id": null
@@ -98,132 +98,132 @@
     -
       "instance_id": "B-I01"
       "title": "The current work has an identifiable source of delegated authority."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W01,W16; R R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I02"
       "title": "Each material research claim has an identifiable source record."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W02,W09,W13,W14,W15; R R02,R11,R12,R13,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I03"
       "title": "The inventory identifies actual externally reachable entrypoints."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W03,W05,W10,W12; R R01,R03,R08,R09,R10,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I04"
       "title": "Each authoritative data object has one designated owner."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I05"
       "title": "The core operation produces the required result for a representative valid input."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W02,W06; R R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I06"
       "title": "The test inventory identifies which accepted obligations each suite exercises."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I07"
       "title": "A clean checkout identifies the minimum required tools."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W01,W16; R R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I08"
       "title": "Available operations are discoverable through a documented machine-facing surface."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W06,W12; R R10,R11,R13. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I09"
       "title": "A new intended user can identify the primary purpose."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W05,W10; R R03,R08,R09,R12,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I10"
       "title": "All required interactive controls are reachable by keyboard."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W05,W10,W16; R R03,R08,R09,R12,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I11"
       "title": "Repeated components use consistent visual semantics."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W05,W14; R R02,R03,R08,R11,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I12"
       "title": "The workload represents the claimed user or agent scenario."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W04,W11,W15; R R01,R07,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I13"
       "title": "Required operations emit an observable completion or failure signal."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W04,W08,W11; R R01,R04,R05,R06,R07,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I14"
       "title": "Sensitive assets are identified for the selected product slice."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I15"
       "title": "Required fields cannot be silently omitted from accepted records."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W05,W07,W08,W10; R R01,R03,R04,R05,R06,R08,R09,R12,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I16"
       "title": "The package contains the files required for its promised capability."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W01,W02,W16; R R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I17"
       "title": "Records have stable unique identifiers within their declared namespace."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W01,W02,W07; R R09,R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I18"
       "title": "Concept maturity does not imply implemented behavior."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W09,W12,W15,W16; R R10,R11,R12,R13,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I19"
       "title": "A interrupted journey has an explicit continuation or recovery path."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W03,W05,W10,W12; R R01,R03,R08,R09,R10,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I20"
       "title": "Recovery does not duplicate an already completed irreversible effect."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I21"
       "title": "A corrupted expected artifact is detected."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I22"
       "title": "The end-to-end test starts without privileged developer leftovers."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I23"
       "title": "Failure recovery is included in the required journey suite."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I24"
       "title": "Cross-tenant reads are denied where tenant isolation is required."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I25"
       "title": "Cross-tenant writes are denied where tenant isolation is required."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     -
       "instance_id": "B-I26"
       "title": "Build artifacts map back to the selected source revisions."
-      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+      "interpretation": "Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
       "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
 "assessment":
   "kind": "assessment"
@@ -273,8 +273,12 @@
     - "Whole catalog not evaluated.26selected criteria are assurance decomposition, not extra WBS outcomes."
     - "Earlier source baseline17-test narrative superseded by published21-test exactsubject receipt."
     - "AgilePlus unavailable, Tracera NOT_INSPECTED; no remote tracking receipts."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
   "registration_state": "NOT_REQUESTED"
-  "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+  "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
 "assignment":
   "kind": "assignment"
   "schema_version": "1.0.0"
@@ -288,7 +292,7 @@
   "intent_ref": "raw/authority-and-intent.json"
   "catalog_digest": "sha256:1d6e8a8f14423a541573c0c95b4921979b6da8ba01596a8268b93f6650002e58"
   "profile_id": "browser-full-intent-discovery"
-  "coverage_statement": "Phase A:26 selected criteria across18 domains plus explicit recovery/security/artifact obligations. Remaining catalog unassessed. SFD W01-W16/R01-R15 mapping separately retains complete known project scope. No accepted scope lock or product credit."
+  "coverage_statement": "Phase A:26 selected criteria,25 applicable UNKNOWN plus1 unresolvedvisual applicability. Actual SFD same16WBS/4journey/5assurance leaves; derived crosswalk/36known obligations refine traceability, not accepted credit. Fullcatalogunassessed, scopePENDING."
   "created_at": "2026-10-17T09:31:55.548117+00:00"
   "scope_review_status": "PENDING"
   "scope_review_ref": null
@@ -298,7 +302,7 @@
       "criterion_id": "PEP-01-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-01-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W01,W16; R R15; obligations O01,O30,O31,O32,O33,O34,O35,O36; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -310,7 +314,7 @@
       "criterion_id": "PEP-02-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-02-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W02,W09,W13,W14,W15; R R02,R11,R12,R13,R15; obligations O02,O22,O23,O27,O28,O29,O30; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -322,7 +326,7 @@
       "criterion_id": "PEP-03-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-03-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W03,W05,W10,W12; R R01,R03,R08,R09,R10,R12,R13,R14; obligations O03,O06,O07,O10,O15,O16,O18,O25,O26,O29,O31,O35; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -334,7 +338,7 @@
       "criterion_id": "PEP-04-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-04-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15; obligations O04,O05,O08,O09,O10,O11,O12,O13,O14,O21,O22,O30,O31,O32,O33,O34,O35,O36; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -346,7 +350,7 @@
       "criterion_id": "PEP-05-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-05-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W02,W06; R R11,R15; obligations O02,O19,O20,O21,O30; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -358,7 +362,7 @@
       "criterion_id": "PEP-06-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-06-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14; obligations O04,O08,O09,O10,O11,O12,O13,O14,O15,O16,O17,O18,O21,O22,O23,O29,O32; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -370,7 +374,7 @@
       "criterion_id": "PEP-07-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-07-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W01,W16; R R15; obligations O01,O30,O31,O32,O33,O34,O35,O36; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -382,7 +386,7 @@
       "criterion_id": "PEP-08-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-08-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W06,W12; R R10,R11,R13; obligations O19,O20,O21,O26,O29; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -394,7 +398,7 @@
       "criterion_id": "PEP-09-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-09-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W05,W10; R R03,R08,R09,R12,R14; obligations O06,O07,O10,O15,O16,O18,O25,O31,O35; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -406,7 +410,7 @@
       "criterion_id": "PEP-10-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-10-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W05,W10,W16; R R03,R08,R09,R12,R14,R15; obligations O06,O07,O10,O15,O16,O18,O25,O30,O31,O32,O33,O34,O35,O36; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -418,7 +422,7 @@
       "criterion_id": "PEP-11-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-11-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W05,W14; R R02,R03,R08,R11,R14; obligations O06,O07,O10,O25,O28,O31; canonical mapping raw/sfd-traceability.json"
       "applicability": "UNRESOLVED"
       "applicability_reason": "Visual qualification constrained by no-capture policy; applicability requires review"
       "applicability_decision_ref": null
@@ -430,7 +434,7 @@
       "criterion_id": "PEP-12-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-12-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W04,W11,W15; R R01,R07,R11,R12,R13,R14; obligations O04,O05,O21,O23,O24,O29,O32; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -442,7 +446,7 @@
       "criterion_id": "PEP-13-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-13-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W04,W08,W11; R R01,R04,R05,R06,R07,R14; obligations O04,O05,O08,O09,O10,O11,O12,O13,O14,O21,O22,O24,O32; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -454,7 +458,7 @@
       "criterion_id": "PEP-14-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-14-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14; obligations O04,O05,O06,O07,O08,O09,O10,O11,O12,O13,O14,O21,O22,O25,O31,O32; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -466,7 +470,7 @@
       "criterion_id": "PEP-15-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-15-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W05,W07,W08,W10; R R01,R03,R04,R05,R06,R08,R09,R12,R14; obligations O04,O06,O07,O08,O09,O10,O11,O12,O13,O14,O15,O16,O17,O18,O21,O22,O25,O31,O32,O35; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -478,7 +482,7 @@
       "criterion_id": "PEP-16-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-16-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W01,W02,W16; R R11,R15; obligations O01,O02,O30,O31,O32,O33,O34,O35,O36; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -490,7 +494,7 @@
       "criterion_id": "PEP-17-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-17-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W01,W02,W07; R R09,R11,R15; obligations O01,O02,O15,O16,O17,O18,O22,O30,O33,O36; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -502,7 +506,7 @@
       "criterion_id": "PEP-18-01-01"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-18-01-01@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W09,W12,W15,W16; R R10,R11,R12,R13,R15; obligations O22,O23,O26,O29,O30,O31,O32,O33,O34,O35,O36; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -514,7 +518,7 @@
       "criterion_id": "PEP-03-03-05"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-03-03-05@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W03,W05,W10,W12; R R01,R03,R08,R09,R10,R12,R13,R14; obligations O03,O06,O07,O10,O15,O16,O18,O25,O26,O29,O31,O35; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -526,7 +530,7 @@
       "criterion_id": "PEP-04-04-07"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-04-04-07@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15; obligations O04,O05,O08,O09,O10,O11,O12,O13,O14,O21,O22,O30,O31,O32,O33,O34,O35,O36; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -538,7 +542,7 @@
       "criterion_id": "PEP-06-02-04"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-06-02-04@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14; obligations O04,O08,O09,O10,O11,O12,O13,O14,O15,O16,O17,O18,O21,O22,O23,O29,O32; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -550,7 +554,7 @@
       "criterion_id": "PEP-06-03-08"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-06-03-08@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14; obligations O04,O08,O09,O10,O11,O12,O13,O14,O15,O16,O17,O18,O21,O22,O23,O29,O32; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -562,7 +566,7 @@
       "criterion_id": "PEP-06-03-09"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-06-03-09@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14; obligations O04,O08,O09,O10,O11,O12,O13,O14,O15,O16,O17,O18,O21,O22,O23,O29,O32; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -574,7 +578,7 @@
       "criterion_id": "PEP-14-03-04"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-14-03-04@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14; obligations O04,O05,O06,O07,O08,O09,O10,O11,O12,O13,O14,O21,O22,O25,O31,O32; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -586,7 +590,7 @@
       "criterion_id": "PEP-14-03-05"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-14-03-05@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14; obligations O04,O05,O06,O07,O08,O09,O10,O11,O12,O13,O14,O21,O22,O25,O31,O32; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -598,7 +602,7 @@
       "criterion_id": "PEP-04-06-02"
       "criterion_revision": "1.0.0"
       "obligation_key": "PEP-04-06-02@browser-full-intent"
-      "scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification"
+      "scope": "Mature browser/computer-use Phase A inventory; derived WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15; obligations O04,O05,O08,O09,O10,O11,O12,O13,O14,O21,O22,O30,O31,O32,O33,O34,O35,O36; canonical mapping raw/sfd-traceability.json"
       "applicability": "APPLICABLE"
       "applicability_reason": "Mature browser product has this assurance obligation; no completion evidence is inferred"
       "applicability_decision_ref": null
@@ -614,12 +618,16 @@
   "as_of": "2026-10-17T09:31:55.548117+00:00"
   "record_status": "OPERATIONAL"
   "interpretation": "Consistency-based reduction of accepted input records, NOT independent authentication, product verification, or publication authorization."
-  "coverage_statement": "Phase A:26 selected criteria across18 domains plus explicit recovery/security/artifact obligations. Remaining catalog unassessed. SFD W01-W16/R01-R15 mapping separately retains complete known project scope. No accepted scope lock or product credit."
+  "coverage_statement": "Phase A:26 selected criteria,25 applicable UNKNOWN plus1 unresolvedvisual applicability. Actual SFD same16WBS/4journey/5assurance leaves; derived crosswalk/36known obligations refine traceability, not accepted credit. Fullcatalogunassessed, scopePENDING."
   "coverage_limitations":
     - "Real Phase A inventory; no accepted instrument qualifications or product maturity credit."
     - "Whole catalog not evaluated.26selected criteria are assurance decomposition, not extra WBS outcomes."
     - "Earlier source baseline17-test narrative superseded by published21-test exactsubject receipt."
     - "AgilePlus unavailable, Tracera NOT_INSPECTED; no remote tracking receipts."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
+    - "Canonical SFD1953Z records one real blanktarget attach subgoal; fullproduct criteria stillUNKNOWN; mappings sourced from sameSFD, not separateexecutionboard."
   "weights":
     "pass_weight": 0.0
     "fail_weight": 0.0
@@ -871,7 +879,7 @@
     "weight": 1
     "mandatory": true
     "title": "The current work has an identifiable source of delegated authority."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W01,W16; R R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D01"
     "predicate": "The current work has an identifiable source of delegated authority."
@@ -901,7 +909,7 @@
           "assertions_executed": 0
           "modality": "SEMANTIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I02"
@@ -911,7 +919,7 @@
     "weight": 1
     "mandatory": true
     "title": "Each material research claim has an identifiable source record."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W02,W09,W13,W14,W15; R R02,R11,R12,R13,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D02"
     "predicate": "Each material research claim has an identifiable source record."
@@ -941,7 +949,7 @@
           "assertions_executed": 0
           "modality": "STRUCTURAL"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I03"
@@ -951,7 +959,7 @@
     "weight": 1
     "mandatory": true
     "title": "The inventory identifies actual externally reachable entrypoints."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W03,W05,W10,W12; R R01,R03,R08,R09,R10,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D03"
     "predicate": "The inventory identifies actual externally reachable entrypoints."
@@ -981,7 +989,7 @@
           "assertions_executed": 0
           "modality": "STRUCTURAL"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I04"
@@ -991,7 +999,7 @@
     "weight": 1
     "mandatory": true
     "title": "Each authoritative data object has one designated owner."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D04"
     "predicate": "Each authoritative data object has one designated owner."
@@ -1021,7 +1029,7 @@
           "assertions_executed": 0
           "modality": "SEMANTIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I05"
@@ -1031,7 +1039,7 @@
     "weight": 1
     "mandatory": true
     "title": "The core operation produces the required result for a representative valid input."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W02,W06; R R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D05"
     "predicate": "The core operation produces the required result for a representative valid input."
@@ -1061,7 +1069,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I06"
@@ -1071,7 +1079,7 @@
     "weight": 1
     "mandatory": true
     "title": "The test inventory identifies which accepted obligations each suite exercises."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D06"
     "predicate": "The test inventory identifies which accepted obligations each suite exercises."
@@ -1101,7 +1109,7 @@
           "assertions_executed": 0
           "modality": "STRUCTURAL"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I07"
@@ -1111,7 +1119,7 @@
     "weight": 1
     "mandatory": true
     "title": "A clean checkout identifies the minimum required tools."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W01,W16; R R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D07"
     "predicate": "A clean checkout identifies the minimum required tools."
@@ -1141,7 +1149,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I08"
@@ -1151,7 +1159,7 @@
     "weight": 1
     "mandatory": true
     "title": "Available operations are discoverable through a documented machine-facing surface."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W06,W12; R R10,R11,R13. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D08"
     "predicate": "Available operations are discoverable through a documented machine-facing surface."
@@ -1181,7 +1189,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I09"
@@ -1191,7 +1199,7 @@
     "weight": 1
     "mandatory": true
     "title": "A new intended user can identify the primary purpose."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W05,W10; R R03,R08,R09,R12,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D09"
     "predicate": "A new intended user can identify the primary purpose."
@@ -1221,7 +1229,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I10"
@@ -1231,7 +1239,7 @@
     "weight": 1
     "mandatory": true
     "title": "All required interactive controls are reachable by keyboard."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W05,W10,W16; R R03,R08,R09,R12,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D10"
     "predicate": "All required interactive controls are reachable by keyboard."
@@ -1261,7 +1269,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I11"
@@ -1271,7 +1279,7 @@
     "weight": 1
     "mandatory": true
     "title": "Repeated components use consistent visual semantics."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W05,W14; R R02,R03,R08,R11,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D11"
     "predicate": "Repeated components use consistent visual semantics."
@@ -1301,7 +1309,7 @@
           "assertions_executed": 0
           "modality": "SEMANTIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I12"
@@ -1311,7 +1319,7 @@
     "weight": 1
     "mandatory": true
     "title": "The workload represents the claimed user or agent scenario."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W04,W11,W15; R R01,R07,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D12"
     "predicate": "The workload represents the claimed user or agent scenario."
@@ -1341,7 +1349,7 @@
           "assertions_executed": 0
           "modality": "STRUCTURAL"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I13"
@@ -1351,7 +1359,7 @@
     "weight": 1
     "mandatory": true
     "title": "Required operations emit an observable completion or failure signal."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W04,W08,W11; R R01,R04,R05,R06,R07,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D13"
     "predicate": "Required operations emit an observable completion or failure signal."
@@ -1381,7 +1389,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I14"
@@ -1391,7 +1399,7 @@
     "weight": 1
     "mandatory": true
     "title": "Sensitive assets are identified for the selected product slice."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D14"
     "predicate": "Sensitive assets are identified for the selected product slice."
@@ -1421,7 +1429,7 @@
           "assertions_executed": 0
           "modality": "SEMANTIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I15"
@@ -1431,7 +1439,7 @@
     "weight": 1
     "mandatory": true
     "title": "Required fields cannot be silently omitted from accepted records."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W05,W07,W08,W10; R R01,R03,R04,R05,R06,R08,R09,R12,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D15"
     "predicate": "Required fields cannot be silently omitted from accepted records."
@@ -1461,7 +1469,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I16"
@@ -1471,7 +1479,7 @@
     "weight": 1
     "mandatory": true
     "title": "The package contains the files required for its promised capability."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W01,W02,W16; R R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D16"
     "predicate": "The package contains the files required for its promised capability."
@@ -1501,7 +1509,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I17"
@@ -1511,7 +1519,7 @@
     "weight": 1
     "mandatory": true
     "title": "Records have stable unique identifiers within their declared namespace."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W01,W02,W07; R R09,R11,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D17"
     "predicate": "Records have stable unique identifiers within their declared namespace."
@@ -1541,7 +1549,7 @@
           "assertions_executed": 0
           "modality": "STRUCTURAL"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I18"
@@ -1551,7 +1559,7 @@
     "weight": 1
     "mandatory": true
     "title": "Concept maturity does not imply implemented behavior."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W09,W12,W15,W16; R R10,R11,R12,R13,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D18"
     "predicate": "Concept maturity does not imply implemented behavior."
@@ -1581,7 +1589,7 @@
           "assertions_executed": 0
           "modality": "SEMANTIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I19"
@@ -1591,7 +1599,7 @@
     "weight": 1
     "mandatory": true
     "title": "A interrupted journey has an explicit continuation or recovery path."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W03,W05,W10,W12; R R01,R03,R08,R09,R10,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D03"
     "predicate": "A interrupted journey has an explicit continuation or recovery path."
@@ -1621,7 +1629,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I20"
@@ -1631,7 +1639,7 @@
     "weight": 1
     "mandatory": true
     "title": "Recovery does not duplicate an already completed irreversible effect."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D04"
     "predicate": "Recovery does not duplicate an already completed irreversible effect."
@@ -1661,7 +1669,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I21"
@@ -1671,7 +1679,7 @@
     "weight": 1
     "mandatory": true
     "title": "A corrupted expected artifact is detected."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D06"
     "predicate": "A corrupted expected artifact is detected."
@@ -1701,7 +1709,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I22"
@@ -1711,7 +1719,7 @@
     "weight": 1
     "mandatory": true
     "title": "The end-to-end test starts without privileged developer leftovers."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D06"
     "predicate": "The end-to-end test starts without privileged developer leftovers."
@@ -1741,7 +1749,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I23"
@@ -1751,7 +1759,7 @@
     "weight": 1
     "mandatory": true
     "title": "Failure recovery is included in the required journey suite."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W07,W08,W09; R R01,R04,R05,R06,R09,R11,R12,R13,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D06"
     "predicate": "Failure recovery is included in the required journey suite."
@@ -1781,7 +1789,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I24"
@@ -1791,7 +1799,7 @@
     "weight": 1
     "mandatory": true
     "title": "Cross-tenant reads are denied where tenant isolation is required."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D14"
     "predicate": "Cross-tenant reads are denied where tenant isolation is required."
@@ -1821,7 +1829,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I25"
@@ -1831,7 +1839,7 @@
     "weight": 1
     "mandatory": true
     "title": "Cross-tenant writes are denied where tenant isolation is required."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W04,W05,W08; R R01,R03,R04,R05,R06,R07,R08,R14. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D14"
     "predicate": "Cross-tenant writes are denied where tenant isolation is required."
@@ -1861,7 +1869,7 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
   -
     "instance_id": "B-I26"
@@ -1871,7 +1879,7 @@
     "weight": 1
     "mandatory": true
     "title": "Build artifacts map back to the selected source revisions."
-    "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted"
+    "interpretation": "Derived crosswalk: WBS W04,W08,W16; R R01,R04,R05,R06,R07,R14,R15. PhaseA unknown, unqualified binding; see raw/sfd-traceability.json."
     "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
     "domain": "D04"
     "predicate": "Build artifacts map back to the selected source revisions."
@@ -1901,25 +1909,25 @@
           "assertions_executed": 0
           "modality": "DYNAMIC"
         "supersedes": []
-        "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+        "assignment_digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
     "evidence": []
 "input_files":
   -
     "path": "assessment.json"
-    "bytes": 1591
-    "digest": "sha256:9f7f5deacf993c5d1e8a249125896a8204e92ba6733a8cbcfb435a93e148801f"
+    "bytes": 2251
+    "digest": "sha256:18c586a7490a8bf6d20f9bb1bd00cf80423e51e91a09bc31a16fd7dc4f440c7c"
   -
     "path": "assignment.json"
-    "bytes": 17032
-    "digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+    "bytes": 19356
+    "digest": "sha256:3914ae3565cb757c1a0c0a638635185dc9dc74e523b829d42014e48db960fec1"
   -
     "path": "decisions/B-D01.json"
     "bytes": 893
     "digest": "sha256:4ab0bfe27e3fd56338a688e80ae5936cf86e23dfd13b6078b493c13e222ac595"
   -
     "path": "dossier.json"
-    "bytes": 14901
-    "digest": "sha256:99362dace9fe76e6249cdd15a4ad62d25e82db945ac02f1dff555c1b7bcf34de"
+    "bytes": 15804
+    "digest": "sha256:691ed0b4333e4938e73e4668811ab24d93a3e53db9b40b23733bf3dcd5a06141"
   -
     "path": "evidence/B-E01.json"
     "bytes": 543
@@ -1942,108 +1950,108 @@
     "digest": "sha256:352a17e5e027d01dbdac633d0d0c49c1947699355f07b6c17c68f70b9c6fdaa8"
   -
     "path": "measurement-bindings/B-I01.json"
-    "bytes": 2051
-    "digest": "sha256:4d97eb466dfe30f5e2c2b24a3c892de4e8b5b5cb013050544daf4b94ea57b488"
+    "bytes": 2098
+    "digest": "sha256:57c87ef0b17870539c2b13f1615455a62a94e243dd029ecb2869157f48fad228"
   -
     "path": "measurement-bindings/B-I02.json"
-    "bytes": 1975
-    "digest": "sha256:6f033c6842b83af883b98a4a52fb1b3f1b0acaef7c511fd3286167ffaa1c0418"
+    "bytes": 2046
+    "digest": "sha256:a5a0a62351907d222a47611453cd1b4699bb7d4533ad7c12cd0accb3160a623b"
   -
     "path": "measurement-bindings/B-I03.json"
-    "bytes": 1980
-    "digest": "sha256:cc94794f3c6fe462b7533bb2eab76e4ad895009089cc861b4c98f46640e10bb5"
+    "bytes": 2079
+    "digest": "sha256:053a7f941ea31569d68f62bc00d3c2ee6466cf31c1ac3daef5614c4091c44088"
   -
     "path": "measurement-bindings/B-I04.json"
-    "bytes": 2010
-    "digest": "sha256:1ff3c56c8b0c442075d2b26fe88027c04703636fed2d89d69cb9297ab3b586ae"
+    "bytes": 2125
+    "digest": "sha256:3b2c0a205b499250308ed328b8116e3884eb99b4e8de52a2deb5076381bb772c"
   -
     "path": "measurement-bindings/B-I05.json"
-    "bytes": 2057
-    "digest": "sha256:b2f8a2f5d6c0a22cf2469cfe05592dde7daee4da2d337ae105ae0d212ea9315c"
+    "bytes": 2096
+    "digest": "sha256:0beef4bc291daceb5bf33657c0922aed3d79f226d8dfcc2506b94ebe4017f7d1"
   -
     "path": "measurement-bindings/B-I06.json"
-    "bytes": 2014
-    "digest": "sha256:6f9e56a93e09c644732ec94718fd318202ae9ddf1d73eaf08efe7fbced20a795"
+    "bytes": 2133
+    "digest": "sha256:43eeeca314154da20445719d63435c96e06d588778e696130246343f250ea89c"
   -
     "path": "measurement-bindings/B-I07.json"
-    "bytes": 1975
-    "digest": "sha256:0657e56df359c7f821b3421819d5d0a0d9323f678386abf0ec9addd8b7ddaa1e"
+    "bytes": 2022
+    "digest": "sha256:0e41fdc4b961abf7740741292679f81745ca733cc3dde31586c124c55e7348ce"
   -
     "path": "measurement-bindings/B-I08.json"
-    "bytes": 2064
-    "digest": "sha256:43d5cd14a131f2cd39c954a361b2d009bc1fa706a50531fcf331034842fc7da8"
+    "bytes": 2107
+    "digest": "sha256:d8495558464cd6f3315ce3778697adbbb290705da6c0151efeef106b2a553184"
   -
     "path": "measurement-bindings/B-I09.json"
-    "bytes": 1951
-    "digest": "sha256:491402ad3ed1a13028716e244bda6a4f9bb1bd3207fefea5db934a8608ff0b1e"
+    "bytes": 2018
+    "digest": "sha256:5a853096addb5b3659e431dbe48017cfbe12316680c29c3cea3769d7c8165941"
   -
     "path": "measurement-bindings/B-I10.json"
-    "bytes": 1984
-    "digest": "sha256:9d6a614e792fa091e79c225d5bda2a572cff9bd0bd6c271d8e193e6e25376d74"
+    "bytes": 2079
+    "digest": "sha256:fd93bb9110c38cb7cc34bf3b6886ddef8d37449e856e56da0f11f534a761e8a1"
   -
     "path": "measurement-bindings/B-I11.json"
-    "bytes": 1999
-    "digest": "sha256:e69f73f879d97d7b0bbbe8a93acf784daaa374997d3f81bec54ea02fce8346ba"
+    "bytes": 2054
+    "digest": "sha256:f5f89f08e03b284ae49fab80ceeac99c7d8253274cc8859ad8680fd1be2f839c"
   -
     "path": "measurement-bindings/B-I12.json"
-    "bytes": 1937
-    "digest": "sha256:497e5a5d2810caf8a8ef125e36009b81774efe5b47aea92dd83455cd1b319884"
+    "bytes": 2004
+    "digest": "sha256:21f0f43c3586358ac39ad799c0736296647d3cfb218e3f8ff78670741774288b"
   -
     "path": "measurement-bindings/B-I13.json"
-    "bytes": 2006
-    "digest": "sha256:bfa8e1bd278bac7228144144b8af6adc0160b7e28faa578845057d4f6937a002"
+    "bytes": 2097
+    "digest": "sha256:ce0774313097a0e8ac185c8b9c6d0336f502dcce20d9530f3e2c5fc77606ca1d"
   -
     "path": "measurement-bindings/B-I14.json"
-    "bytes": 2026
-    "digest": "sha256:830001138aabe4a9c5f2dc4a7b93c1bb2445fb83c919264b336de8042ed67478"
+    "bytes": 2137
+    "digest": "sha256:5ad3b39851e6ce3d8fb215c9bf528537a8146d908de65e72f44a824fe628626f"
   -
     "path": "measurement-bindings/B-I15.json"
-    "bytes": 2014
-    "digest": "sha256:84fe79ebdc96b67f52e076e1580d2970f0b6e88e855e81f4950cbfaa8875a13a"
+    "bytes": 2149
+    "digest": "sha256:aa4f03644c9e98a1728fd763aa1a9e9a082448fcb55fb41e1685e803f2cf0279"
   -
     "path": "measurement-bindings/B-I16.json"
-    "bytes": 2011
-    "digest": "sha256:3574551d7af44d253939799f71b4c3fcf9d522151f1f607c9116b7d89494872e"
+    "bytes": 2070
+    "digest": "sha256:dff626f8401a2951c6c5029399c1eb29e0a147fc27e9ab899aac393e4a21245c"
   -
     "path": "measurement-bindings/B-I17.json"
-    "bytes": 1992
-    "digest": "sha256:cd08d50410b78be838f1d9684818465432a6c3b4a57f26e7db6004eb1e21c23c"
+    "bytes": 2059
+    "digest": "sha256:55109cdd73f8902794c4faf3da8812cb30cec2ff4659a9ac286fd9adbefffd18"
   -
     "path": "measurement-bindings/B-I18.json"
-    "bytes": 1996
-    "digest": "sha256:a5d03f4dd19a756025eb15eb1316eae04b48286c8ff6d3553434a3d68d196fb6"
+    "bytes": 2079
+    "digest": "sha256:5afd57cdde97d3e618a51f046db413ff270a1bff0f792943e5c371172f0a8cb1"
   -
     "path": "measurement-bindings/B-I19.json"
-    "bytes": 2017
-    "digest": "sha256:b788fb4bcc0eb1386f16f2ab24f0692127f8ced6d9d964d7f77bcb8abd8acdcd"
+    "bytes": 2116
+    "digest": "sha256:1d61a8cb8706405ca1ece7f743732a321c2623f523d5c4850a21b8d75219eccd"
   -
     "path": "measurement-bindings/B-I20.json"
-    "bytes": 2018
-    "digest": "sha256:87b243bf95a4c6dcbc8c01ddfec28ecdf35c040c558f50dd89d9ae8690fcf437"
+    "bytes": 2133
+    "digest": "sha256:6aa1a058225644e39b283cf77e81c6dc9bcca302a33379dea0ecb3d877bda3b8"
   -
     "path": "measurement-bindings/B-I21.json"
-    "bytes": 1913
-    "digest": "sha256:c66770ac84b0dfedc795162e0fcf318d5a696194834a6aee29ad3eee8191e98d"
+    "bytes": 2032
+    "digest": "sha256:cd867e3b57dccf02064e284cd392b86dac1d162fb370cc54b3cd07ffaf274ea7"
   -
     "path": "measurement-bindings/B-I22.json"
-    "bytes": 1997
-    "digest": "sha256:7090e58f29d4a65b906c9edcd3960579058de4d03e79ef12f3dc465ed15ab533"
+    "bytes": 2116
+    "digest": "sha256:37f5ca739ea95d238e03b5f46707b56c5c0feca5abfa311a26fa2bb6528a5660"
   -
     "path": "measurement-bindings/B-I23.json"
-    "bytes": 1969
-    "digest": "sha256:baf4fa236374749faa158d0c54ede2d21352ff4cfe0f32f9544ea2fcd9ee1ba3"
+    "bytes": 2088
+    "digest": "sha256:45768cd5601ad18dd9e609e9d6bd18ce4036a814f2bc33638a14c652726d2351"
   -
     "path": "measurement-bindings/B-I24.json"
-    "bytes": 1980
-    "digest": "sha256:4849dc242938506f9380a6990a760200fc1e6640d987a103a5104a96f2ec1ff9"
+    "bytes": 2091
+    "digest": "sha256:6243c64190c0026d5e191c231bd1308c34c18563d9fb750166259f0bb5df2b63"
   -
     "path": "measurement-bindings/B-I25.json"
-    "bytes": 1984
-    "digest": "sha256:33250a284c0683c091e76554a0913277b37fb4757707835108f2a816797e6762"
+    "bytes": 2095
+    "digest": "sha256:0a6155cbd8e0eeddd8c356a1ce14004f7e99998febe1e5122b8f03be07d5d947"
   -
     "path": "measurement-bindings/B-I26.json"
-    "bytes": 1980
-    "digest": "sha256:bfc1e1a5405bcdb68a86c710d6bd86155f4773a6e5c139761a5f27cbaf9bfb27"
+    "bytes": 2095
+    "digest": "sha256:2a33c3f4614cf01271b9981503da2cddb381c9848f2efa420c9ca0b533c21862"
   -
     "path": "raw/authority-and-intent.json"
     "bytes": 538
@@ -2061,6 +2069,10 @@
     "bytes": 503
     "digest": "sha256:173b00136c89355b74ed86a9abac039fe81f379406fe2621d35c051e21d82c4e"
   -
+    "path": "raw/sfd-traceability.json"
+    "bytes": 26348
+    "digest": "sha256:b2ab33772c9b5b1e96758c1c630cf2a9a5af714df09398d26045566ae7c9ef43"
+  -
     "path": "raw/source-baseline.json"
     "bytes": 9403
     "digest": "sha256:05fe07a86bb753a1f1319f1779047ba97b1e8c51960e098f43f46be1fb037e8e"
@@ -2071,107 +2083,107 @@
   -
     "path": "results/B-R-B-I01.json"
     "bytes": 1028
-    "digest": "sha256:d68ed6074b2d11549d5df84a1f3b97ddaf888ecbe6fb61560b0c16705268b276"
+    "digest": "sha256:c8edcb914ef13682bfba18ef71825b4094feecc74f8041e84244bace86af91a4"
   -
     "path": "results/B-R-B-I02.json"
     "bytes": 1030
-    "digest": "sha256:db5f9d95f00fd444056410005bd47cad411642cbc23a7d60d8f74e13d5f6a800"
+    "digest": "sha256:999acfb1f35b2362e27c54392c376c1c1733f226520b97b5f3456407de809dc5"
   -
     "path": "results/B-R-B-I03.json"
     "bytes": 1030
-    "digest": "sha256:e8c5acb34f2299286bfd834bb5c184e81e03bb8675a422952c851d99dd4b033c"
+    "digest": "sha256:56f304bf8ada10b215b29ddf255e684e1586b1df7fd6b796f5fadf0604758c5a"
   -
     "path": "results/B-R-B-I04.json"
     "bytes": 1028
-    "digest": "sha256:ce4c354fd6ef06a3b40fe669c7af6f413cbc208c886f310c528d2266e71befdf"
+    "digest": "sha256:519e4635d40714b552a7d425a98c57a6bb223ecf9b340f2afa514c29ec5baa0f"
   -
     "path": "results/B-R-B-I05.json"
     "bytes": 1027
-    "digest": "sha256:7821b28ed0b7d1e9d04d8e82423bead0787fe316ebc3ca681eeb22b562491dc0"
+    "digest": "sha256:a9553af988f5e767e8cc0cc63d8e2a96ac0b2c0992c20512ee1ea7c5c1fbfaf6"
   -
     "path": "results/B-R-B-I06.json"
     "bytes": 1030
-    "digest": "sha256:d216185ab5e8d83e42004d583893a3787314a92056b725e9633b2923eb75aa00"
+    "digest": "sha256:9b661a79173f23191d9116823ceb3925aa682b78b94fdba53f0b0e9bb0bdd553"
   -
     "path": "results/B-R-B-I07.json"
     "bytes": 1027
-    "digest": "sha256:2f8de6231f8a701154383049d91aa82bb4e2fa3d139e00b1addf1e0d2e83a1dd"
+    "digest": "sha256:8f130ab5130534aa059a335cd7ca4f0187233f4f61f0da40772d459d641c56f7"
   -
     "path": "results/B-R-B-I08.json"
     "bytes": 1027
-    "digest": "sha256:9ea6fd1826195bd5fc96e0479394493140bffaa02653fd72fe3978ed3bcad359"
+    "digest": "sha256:191c2a5b2317d49b2c78bcc3694128d7cb4d7b3a985da4a1d5090460048ec6b8"
   -
     "path": "results/B-R-B-I09.json"
     "bytes": 1027
-    "digest": "sha256:9d210e6625e0cbd359e73f95b26c0f6551c821acc1c34d05b58e65bbeec7ebb6"
+    "digest": "sha256:70c160b4bb714f8985b85bbd55f03d70daf8722903c66c81a28fb62a59691710"
   -
     "path": "results/B-R-B-I10.json"
     "bytes": 1027
-    "digest": "sha256:7890abcea0ac299adefc36e4c7dfa16952b255f5da22200b50bad1b5bfe64570"
+    "digest": "sha256:8fa03e35213e5997845304671e0bfa6a581e03b7af04a08b6ac7769d668aa6f8"
   -
     "path": "results/B-R-B-I11.json"
     "bytes": 1028
-    "digest": "sha256:39aff7c8a29198d04c7e0d16a0c041812b358884857769eabc6b0c8fb851e117"
+    "digest": "sha256:a48d89987f52b44ca817bcc5954b5a18b7fe897d8dfeb77bb96fcf592f4e0bee"
   -
     "path": "results/B-R-B-I12.json"
     "bytes": 1030
-    "digest": "sha256:0c99c57b675cdcdce21402d742fe2d0e35c2b6efe80f50b6c7d5de341d197cea"
+    "digest": "sha256:86bbb10d0f37c5579a2cdd704949fcebb071e5d76c9763999c105b43e252dca5"
   -
     "path": "results/B-R-B-I13.json"
     "bytes": 1027
-    "digest": "sha256:c7fc0f61345cea343f4eca65278eae7727026c2741985d668722e8b354bb57d5"
+    "digest": "sha256:4d87abef76ad28a6d73e966c27aaf1029696ca81b76a8521f371e0aad670000b"
   -
     "path": "results/B-R-B-I14.json"
     "bytes": 1028
-    "digest": "sha256:b28705b36a4b02717dfad1a9818e7e60d502e7d30a405d80da214c7f0bcfedd2"
+    "digest": "sha256:15c2063e01dc0d322fd2f3c113092b6fa183a604df54a4acefbde8f504828313"
   -
     "path": "results/B-R-B-I15.json"
     "bytes": 1027
-    "digest": "sha256:67e9507413928f7bbae4cc24c48193d916e57fd8397a202248f6bf296fa0f413"
+    "digest": "sha256:2e642ef2596bb35284980162c0525b1640bd2a570c5ebcbbe1e8676c4b0be232"
   -
     "path": "results/B-R-B-I16.json"
     "bytes": 1027
-    "digest": "sha256:17c4b1c8590470acb9eb91d1d9c0504f0a07b7c6cf1368baec3685ecd865b068"
+    "digest": "sha256:602de69cb3de63a442c2ea45dd738d7daf599008a602e6afbb8872655c803fcf"
   -
     "path": "results/B-R-B-I17.json"
     "bytes": 1030
-    "digest": "sha256:8352820dc38426c49dadfab54cc095c65b23d546e8229651e8442fbde3cd9aea"
+    "digest": "sha256:a133ce9aa551b6e17c3178f2097b962fe4a9fe3469e550892fdca5675b68c6c2"
   -
     "path": "results/B-R-B-I18.json"
     "bytes": 1028
-    "digest": "sha256:3d012c2c4738d97b9046240c4a968b8367e18f56515cb44db7f51eebce1effc4"
+    "digest": "sha256:72d8076f899bfbe5937ef40ff4431a8b65f5947e41a1e058697c2f602dfd5ce0"
   -
     "path": "results/B-R-B-I19.json"
     "bytes": 1027
-    "digest": "sha256:ecbefa8c08b151f324d8492092f9c3d9e11a650cf44287602c1cd605c043072c"
+    "digest": "sha256:b252970ff8c019cf90616baeb0d48cb5395b064983eccce5f767e6b1b787aca2"
   -
     "path": "results/B-R-B-I20.json"
     "bytes": 1027
-    "digest": "sha256:1126d712ef393ba59b3d39c80fa77ff8c0edfd61fa28e60e7b1049f742776749"
+    "digest": "sha256:10051a42848998b3deccf7d6da0fc179ceb49204fe3e1fd892a682f56f55fdc4"
   -
     "path": "results/B-R-B-I21.json"
     "bytes": 1027
-    "digest": "sha256:36761d9210e28a07901eed926ee8bfbddd7e9ab2d0b39656c39816bf2869c489"
+    "digest": "sha256:8a911cd0789fa9e86e20eecac5aacdc8c7cf67c0e5d49d859c69c26de4882747"
   -
     "path": "results/B-R-B-I22.json"
     "bytes": 1027
-    "digest": "sha256:23739d013e96f945158b1d54515281eb9de2d70b6a9b2e09f08410456951c8bb"
+    "digest": "sha256:c4ab1e52c80c6440c7aa70016e89612f19fc853ae8ab9253453dfa8a03a7033f"
   -
     "path": "results/B-R-B-I23.json"
     "bytes": 1027
-    "digest": "sha256:097edeac5c7f1bc6e9763244bd525f43c5e16f56979959a04aea39579f731e70"
+    "digest": "sha256:206873f4a293dacb894dd5f0e16d2ee3fb1bbd9d8f7c5032b7a716961b3cccfc"
   -
     "path": "results/B-R-B-I24.json"
     "bytes": 1027
-    "digest": "sha256:2573221beac592d115e9505fd7a17ba5781e19e8ed8e6385518ce9d834b0502f"
+    "digest": "sha256:a29aa4999546fb3a9c3ed5dbbdebc5127b4efdfa977af17fc1d02268051b8750"
   -
     "path": "results/B-R-B-I25.json"
     "bytes": 1027
-    "digest": "sha256:477e10eff8c769994e36ee7a98e9d68a5e98bf1b62aaa83b0f2b37b9a3b3b60d"
+    "digest": "sha256:d9b0573557fbe7b89b9aca9aafb36d10406524299cf173e66d5629f98cf1d09c"
   -
     "path": "results/B-R-B-I26.json"
     "bytes": 1027
-    "digest": "sha256:ef9997b9e50335960d511b1456e1d9fe1b4654f18addc96a9de72cf122fa267b"
+    "digest": "sha256:fca712e4583e4a178ad9dfa0002f71ff91c7b83b5acdd14445352de794880894"
   -
     "path": "subject.json"
     "bytes": 702

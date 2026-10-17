@@ -1,0 +1,1234 @@
+{
+  "canonical_sfd_snapshot_id": "browser-sfd-20261017T1953Z",
+  "canonical_sfd_path": "reports/state-forward-v1/dossier.json",
+  "canonical_source_sha256": "sha256:65ead320fcc012c374e635673793f517b756920e232665f4ee1c8884070117ae",
+  "requirement_crosswalk": [
+    {
+      "requirement": "R01",
+      "title": "Local isolation",
+      "work_packages": [
+        "W03",
+        "W04",
+        "W08"
+      ],
+      "journeys": [
+        "U01",
+        "U03"
+      ],
+      "assurance": [
+        "A02",
+        "A04"
+      ],
+      "rationale": "Safe local outcomes need supported startup, actual containment and enforceable coordination.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R01"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R02",
+      "title": "Browser/native transitions",
+      "work_packages": [
+        "W14"
+      ],
+      "journeys": [
+        "U04"
+      ],
+      "assurance": [
+        "A03",
+        "A04"
+      ],
+      "rationale": "The same-task native handoff must produce independently checked durable output within the no-capture policy.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R02"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R03",
+      "title": "Reusable auth",
+      "work_packages": [
+        "W05"
+      ],
+      "journeys": [
+        "U02"
+      ],
+      "assurance": [
+        "A02",
+        "A04"
+      ],
+      "rationale": "Auth persistence, takeover, expiry and restart are a single session-bound consumer lifecycle.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R03"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R04",
+      "title": "Profile forks",
+      "work_packages": [
+        "W08"
+      ],
+      "journeys": [
+        "U03"
+      ],
+      "assurance": [
+        "A02",
+        "A04"
+      ],
+      "rationale": "Consistent encrypted generations and independent branches require broker lifecycle, not ordinary database merging.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R04"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R05",
+      "title": "Lease coordination",
+      "work_packages": [
+        "W08"
+      ],
+      "journeys": [
+        "U03"
+      ],
+      "assurance": [
+        "A02",
+        "A04"
+      ],
+      "rationale": "Authenticated ownership, expiry and per-action fencing must be enforced before concurrent control is useful.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R05"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R06",
+      "title": "Account coordination",
+      "work_packages": [
+        "W08"
+      ],
+      "journeys": [
+        "U03"
+      ],
+      "assurance": [
+        "A02",
+        "A03"
+      ],
+      "rationale": "Account scope and ambiguous remote effects require enforced authorization and reconciliation.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R06"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R07",
+      "title": "Low memory/capacity",
+      "work_packages": [
+        "W04",
+        "W11"
+      ],
+      "journeys": [
+        "U01",
+        "U03"
+      ],
+      "assurance": [
+        "A04"
+      ],
+      "rationale": "Whole-worker startup/terminal accounting and controlled load/soak are distinct from one diagnostic peak.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R07"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R08",
+      "title": "Challenge handling",
+      "work_packages": [
+        "W05",
+        "W10"
+      ],
+      "journeys": [
+        "U01",
+        "U02"
+      ],
+      "assurance": [
+        "A03",
+        "A04"
+      ],
+      "rationale": "Bounded retry/takeover must preserve the task and measure intervention without unauthorized account actions.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R08"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R09",
+      "title": "Saved artifacts",
+      "work_packages": [
+        "W07",
+        "W10"
+      ],
+      "journeys": [
+        "U01"
+      ],
+      "assurance": [
+        "A01",
+        "A03",
+        "A04"
+      ],
+      "rationale": "A correct real task needs independent truth, atomic durable output and recovery/provenance controls.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R09"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R10",
+      "title": "Learned traversal",
+      "work_packages": [
+        "W12"
+      ],
+      "journeys": [
+        "U04"
+      ],
+      "assurance": [
+        "A03",
+        "A04"
+      ],
+      "rationale": "Replay must parameterize inputs, check preconditions and repair drift while measuring cost.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R10"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R11",
+      "title": "Broad evaluation",
+      "work_packages": [
+        "W02",
+        "W06",
+        "W09",
+        "W13",
+        "W14",
+        "W15"
+      ],
+      "journeys": [
+        "U01",
+        "U04"
+      ],
+      "assurance": [
+        "A03",
+        "A04"
+      ],
+      "rationale": "Pinned real candidates and distinct retrieval/native lanes need matched independent evidence before recommendations.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R11"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R12",
+      "title": "Ranked top three real sites",
+      "work_packages": [
+        "W09",
+        "W10",
+        "W15"
+      ],
+      "journeys": [
+        "U01"
+      ],
+      "assurance": [
+        "A03",
+        "A04"
+      ],
+      "rationale": "Qualified public-target tasks, not historical real-account proposals or source presence, support a ranking.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R12"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R13",
+      "title": "Token/cost efficiency",
+      "work_packages": [
+        "W09",
+        "W12",
+        "W15"
+      ],
+      "journeys": [
+        "U04"
+      ],
+      "assurance": [
+        "A04"
+      ],
+      "rationale": "Model, repair, human and shared-resource costs must be compared on matched successful outcomes.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R13"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R14",
+      "title": "Separation/privacy",
+      "work_packages": [
+        "W04",
+        "W05",
+        "W08"
+      ],
+      "journeys": [
+        "U02",
+        "U03"
+      ],
+      "assurance": [
+        "A02"
+      ],
+      "rationale": "Tenant/session/viewer isolation, scoped action/egress and encrypted auth/key lifecycle span runtime and broker.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R14"
+      },
+      "review": "PROPOSED"
+    },
+    {
+      "requirement": "R15",
+      "title": "Local continuation",
+      "work_packages": [
+        "W01",
+        "W02",
+        "W16"
+      ],
+      "journeys": [
+        "U01"
+      ],
+      "assurance": [
+        "A01",
+        "A05"
+      ],
+      "rationale": "A usable maintained handoff requires integrity, reproducibility, ownership and an installed consumer entrypoint.",
+      "authority": "DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN",
+      "source": {
+        "path": "03-GOALS-AND-REQUIREMENTS.md",
+        "revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+        "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "anchor": "R15"
+      },
+      "review": "PROPOSED"
+    }
+  ],
+  "criterion_mapping": {
+    "B-I01": {
+      "criterion_id": "PEP-01-01-01",
+      "work_packages": [
+        "W01",
+        "W16"
+      ],
+      "requirement_ids": [
+        "R15"
+      ],
+      "obligation_ids": [
+        "O01",
+        "O30",
+        "O31",
+        "O32",
+        "O33",
+        "O34",
+        "O35",
+        "O36"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I02": {
+      "criterion_id": "PEP-02-01-01",
+      "work_packages": [
+        "W02",
+        "W09",
+        "W13",
+        "W14",
+        "W15"
+      ],
+      "requirement_ids": [
+        "R02",
+        "R11",
+        "R12",
+        "R13",
+        "R15"
+      ],
+      "obligation_ids": [
+        "O02",
+        "O22",
+        "O23",
+        "O27",
+        "O28",
+        "O29",
+        "O30"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I03": {
+      "criterion_id": "PEP-03-01-01",
+      "work_packages": [
+        "W03",
+        "W05",
+        "W10",
+        "W12"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R03",
+        "R08",
+        "R09",
+        "R10",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O03",
+        "O06",
+        "O07",
+        "O10",
+        "O15",
+        "O16",
+        "O18",
+        "O25",
+        "O26",
+        "O29",
+        "O31",
+        "O35"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I04": {
+      "criterion_id": "PEP-04-01-01",
+      "work_packages": [
+        "W04",
+        "W08",
+        "W16"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R14",
+        "R15"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O05",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O21",
+        "O22",
+        "O30",
+        "O31",
+        "O32",
+        "O33",
+        "O34",
+        "O35",
+        "O36"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I05": {
+      "criterion_id": "PEP-05-01-01",
+      "work_packages": [
+        "W02",
+        "W06"
+      ],
+      "requirement_ids": [
+        "R11",
+        "R15"
+      ],
+      "obligation_ids": [
+        "O02",
+        "O19",
+        "O20",
+        "O21",
+        "O30"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I06": {
+      "criterion_id": "PEP-06-01-01",
+      "work_packages": [
+        "W07",
+        "W08",
+        "W09"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R04",
+        "R05",
+        "R06",
+        "R09",
+        "R11",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O15",
+        "O16",
+        "O17",
+        "O18",
+        "O21",
+        "O22",
+        "O23",
+        "O29",
+        "O32"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I07": {
+      "criterion_id": "PEP-07-01-01",
+      "work_packages": [
+        "W01",
+        "W16"
+      ],
+      "requirement_ids": [
+        "R15"
+      ],
+      "obligation_ids": [
+        "O01",
+        "O30",
+        "O31",
+        "O32",
+        "O33",
+        "O34",
+        "O35",
+        "O36"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I08": {
+      "criterion_id": "PEP-08-01-01",
+      "work_packages": [
+        "W06",
+        "W12"
+      ],
+      "requirement_ids": [
+        "R10",
+        "R11",
+        "R13"
+      ],
+      "obligation_ids": [
+        "O19",
+        "O20",
+        "O21",
+        "O26",
+        "O29"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I09": {
+      "criterion_id": "PEP-09-01-01",
+      "work_packages": [
+        "W05",
+        "W10"
+      ],
+      "requirement_ids": [
+        "R03",
+        "R08",
+        "R09",
+        "R12",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O06",
+        "O07",
+        "O10",
+        "O15",
+        "O16",
+        "O18",
+        "O25",
+        "O31",
+        "O35"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I10": {
+      "criterion_id": "PEP-10-01-01",
+      "work_packages": [
+        "W05",
+        "W10",
+        "W16"
+      ],
+      "requirement_ids": [
+        "R03",
+        "R08",
+        "R09",
+        "R12",
+        "R14",
+        "R15"
+      ],
+      "obligation_ids": [
+        "O06",
+        "O07",
+        "O10",
+        "O15",
+        "O16",
+        "O18",
+        "O25",
+        "O30",
+        "O31",
+        "O32",
+        "O33",
+        "O34",
+        "O35",
+        "O36"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I11": {
+      "criterion_id": "PEP-11-01-01",
+      "work_packages": [
+        "W05",
+        "W14"
+      ],
+      "requirement_ids": [
+        "R02",
+        "R03",
+        "R08",
+        "R11",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O06",
+        "O07",
+        "O10",
+        "O25",
+        "O28",
+        "O31"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I12": {
+      "criterion_id": "PEP-12-01-01",
+      "work_packages": [
+        "W04",
+        "W11",
+        "W15"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R07",
+        "R11",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O05",
+        "O21",
+        "O23",
+        "O24",
+        "O29",
+        "O32"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I13": {
+      "criterion_id": "PEP-13-01-01",
+      "work_packages": [
+        "W04",
+        "W08",
+        "W11"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O05",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O21",
+        "O22",
+        "O24",
+        "O32"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I14": {
+      "criterion_id": "PEP-14-01-01",
+      "work_packages": [
+        "W04",
+        "W05",
+        "W08"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O05",
+        "O06",
+        "O07",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O21",
+        "O22",
+        "O25",
+        "O31",
+        "O32"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I15": {
+      "criterion_id": "PEP-15-01-01",
+      "work_packages": [
+        "W05",
+        "W07",
+        "W08",
+        "W10"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R08",
+        "R09",
+        "R12",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O06",
+        "O07",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O15",
+        "O16",
+        "O17",
+        "O18",
+        "O21",
+        "O22",
+        "O25",
+        "O31",
+        "O32",
+        "O35"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I16": {
+      "criterion_id": "PEP-16-01-01",
+      "work_packages": [
+        "W01",
+        "W02",
+        "W16"
+      ],
+      "requirement_ids": [
+        "R11",
+        "R15"
+      ],
+      "obligation_ids": [
+        "O01",
+        "O02",
+        "O30",
+        "O31",
+        "O32",
+        "O33",
+        "O34",
+        "O35",
+        "O36"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I17": {
+      "criterion_id": "PEP-17-01-01",
+      "work_packages": [
+        "W01",
+        "W02",
+        "W07"
+      ],
+      "requirement_ids": [
+        "R09",
+        "R11",
+        "R15"
+      ],
+      "obligation_ids": [
+        "O01",
+        "O02",
+        "O15",
+        "O16",
+        "O17",
+        "O18",
+        "O22",
+        "O30",
+        "O33",
+        "O36"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I18": {
+      "criterion_id": "PEP-18-01-01",
+      "work_packages": [
+        "W09",
+        "W12",
+        "W15",
+        "W16"
+      ],
+      "requirement_ids": [
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R15"
+      ],
+      "obligation_ids": [
+        "O22",
+        "O23",
+        "O26",
+        "O29",
+        "O30",
+        "O31",
+        "O32",
+        "O33",
+        "O34",
+        "O35",
+        "O36"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I19": {
+      "criterion_id": "PEP-03-03-05",
+      "work_packages": [
+        "W03",
+        "W05",
+        "W10",
+        "W12"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R03",
+        "R08",
+        "R09",
+        "R10",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O03",
+        "O06",
+        "O07",
+        "O10",
+        "O15",
+        "O16",
+        "O18",
+        "O25",
+        "O26",
+        "O29",
+        "O31",
+        "O35"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I20": {
+      "criterion_id": "PEP-04-04-07",
+      "work_packages": [
+        "W04",
+        "W08",
+        "W16"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R14",
+        "R15"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O05",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O21",
+        "O22",
+        "O30",
+        "O31",
+        "O32",
+        "O33",
+        "O34",
+        "O35",
+        "O36"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I21": {
+      "criterion_id": "PEP-06-02-04",
+      "work_packages": [
+        "W07",
+        "W08",
+        "W09"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R04",
+        "R05",
+        "R06",
+        "R09",
+        "R11",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O15",
+        "O16",
+        "O17",
+        "O18",
+        "O21",
+        "O22",
+        "O23",
+        "O29",
+        "O32"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I22": {
+      "criterion_id": "PEP-06-03-08",
+      "work_packages": [
+        "W07",
+        "W08",
+        "W09"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R04",
+        "R05",
+        "R06",
+        "R09",
+        "R11",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O15",
+        "O16",
+        "O17",
+        "O18",
+        "O21",
+        "O22",
+        "O23",
+        "O29",
+        "O32"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I23": {
+      "criterion_id": "PEP-06-03-09",
+      "work_packages": [
+        "W07",
+        "W08",
+        "W09"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R04",
+        "R05",
+        "R06",
+        "R09",
+        "R11",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O15",
+        "O16",
+        "O17",
+        "O18",
+        "O21",
+        "O22",
+        "O23",
+        "O29",
+        "O32"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I24": {
+      "criterion_id": "PEP-14-03-04",
+      "work_packages": [
+        "W04",
+        "W05",
+        "W08"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O05",
+        "O06",
+        "O07",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O21",
+        "O22",
+        "O25",
+        "O31",
+        "O32"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I25": {
+      "criterion_id": "PEP-14-03-05",
+      "work_packages": [
+        "W04",
+        "W05",
+        "W08"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R14"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O05",
+        "O06",
+        "O07",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O21",
+        "O22",
+        "O25",
+        "O31",
+        "O32"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    },
+    "B-I26": {
+      "criterion_id": "PEP-04-06-02",
+      "work_packages": [
+        "W04",
+        "W08",
+        "W16"
+      ],
+      "requirement_ids": [
+        "R01",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R14",
+        "R15"
+      ],
+      "obligation_ids": [
+        "O04",
+        "O05",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O21",
+        "O22",
+        "O30",
+        "O31",
+        "O32",
+        "O33",
+        "O34",
+        "O35",
+        "O36"
+      ],
+      "mapping_class": "DERIVED_PHASE_A_TRACEABILITY_NOT_QUALIFIED_MEASUREMENT"
+    }
+  },
+  "obligation_ids": [
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09",
+    "O10",
+    "O11",
+    "O12",
+    "O13",
+    "O14",
+    "O15",
+    "O16",
+    "O17",
+    "O18",
+    "O19",
+    "O20",
+    "O21",
+    "O22",
+    "O23",
+    "O24",
+    "O25",
+    "O26",
+    "O27",
+    "O28",
+    "O29",
+    "O30",
+    "O31",
+    "O32",
+    "O33",
+    "O34",
+    "O35",
+    "O36"
+  ],
+  "governance": "Derived PhaseA mappings; no taskregistry, instrumentqualification, scopeacceptance or productscore inferred."
+}
