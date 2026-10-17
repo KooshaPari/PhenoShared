@@ -38,6 +38,8 @@ public final class SessionBrowserModel {
     public private(set) var isConnected = false
     public private(set) var errorMessage: String?
 
+    private let environment: BrowserEnvironment
+
     private var adapterDefinitions: [JSONValue] = []
     private var control: JSONRPCClient?
     private var connectedURL: URL?
@@ -47,10 +49,15 @@ public final class SessionBrowserModel {
     var connectionIDs: [String: String] = [:]
     var agentChannels: [String: JSONRPCClient] = [:]
 
-    public init() {
-        hostAddress = UserDefaults.standard.string(forKey: "HarnessDesk.lastHost") ?? ""
+    public convenience init() {
+        self.init(environment: .startup(qualification: HarnessDeskStartup.isEphemeralQualification))
+    }
+
+    init(environment: BrowserEnvironment) {
+        self.environment = environment
+        hostAddress = environment.preferences.string(forKey: "HarnessDesk.lastHost") ?? ""
         if !hostAddress.isEmpty {
-            do { pairingToken = try PairingStore.token(for: hostAddress) ?? "" }
+            do { pairingToken = try environment.pairing.token(for: hostAddress) ?? "" }
             catch { errorMessage = error.localizedDescription }
         }
     }
@@ -58,14 +65,18 @@ public final class SessionBrowserModel {
     public func forgetHost() {
         disconnect()
         do {
-            try PairingStore.forget(host: hostAddress)
-            UserDefaults.standard.removeObject(forKey: "HarnessDesk.lastHost")
+            try environment.pairing.forget(host: hostAddress)
+            environment.preferences.removeObject(forKey: "HarnessDesk.lastHost")
             pairingToken = ""
             hostAddress = ""
         } catch { errorMessage = error.localizedDescription }
     }
 
     public func connect() async {
+        guard environment.permitsConnections else {
+            errorMessage = "Internal qualification mode disables host connections."
+            return
+        }
         guard !isConnecting else { return }
         if isConnected, let url = try? makeControlURL(hostAddress),
            url == connectedURL, pairingToken == connectedToken {
@@ -80,7 +91,7 @@ public final class SessionBrowserModel {
 
         do {
             let controlURL = try makeControlURL(hostAddress)
-            let client = JSONRPCClient(url: controlURL, bearerToken: pairingToken)
+            let client = try environment.makeClient(controlURL, pairingToken)
             try await client.connect()
             control = client
             connectedURL = controlURL
@@ -94,10 +105,10 @@ public final class SessionBrowserModel {
             guard hello["protocolVersion"] == .string("1") else {
                 throw BridgeClientError.invalidResponse("Host selected an unsupported protocol version.")
             }
-            try PairingStore.save(token: pairingToken, for: hostAddress)
-            UserDefaults.standard.set(hostAddress, forKey: "HarnessDesk.lastHost")
+            try environment.pairing.save(token: pairingToken, for: hostAddress)
+            environment.preferences.set(hostAddress, forKey: "HarnessDesk.lastHost")
             hostID = hello["hostId"]?.stringValue ?? ""
-            UserDefaults.standard.set(hostAddress, forKey: "HarnessDesk.host." + hostID)
+            environment.preferences.set(hostAddress, forKey: "HarnessDesk.host." + hostID)
             notificationsSupported = hello["capabilities"]?["notifications"] == .string("1")
             if notificationsSupported { await NotificationManager.shared.restore(host: hostID, channel: client) }
             hostName = hello["hostName"]?.stringValue ?? hello["hostId"]?.stringValue ?? "Paired host"
@@ -166,20 +177,23 @@ public final class SessionBrowserModel {
     }
 
     public func enableNotifications() async {
+        guard environment.permitsConnections else { return }
         if notificationsSupported, let control { await NotificationManager.shared.enable(host: hostID, channel: control) }
     }
 
     public func disableNotifications() async {
+        guard environment.permitsConnections else { return }
         if let control { await NotificationManager.shared.revoke(host: hostID, channel: control) }
     }
 
     public func open(_ route: NotificationRoute) async {
+        guard environment.permitsConnections else { return }
         if hostID != route.hostID || !isConnected {
-            guard let address = UserDefaults.standard.string(forKey: "HarnessDesk.host." + route.hostID) else {
+            guard let address = environment.preferences.string(forKey: "HarnessDesk.host." + route.hostID) else {
                 errorMessage = "The notification refers to an unpaired host."
                 return
             }
-            do { pairingToken = try PairingStore.token(for: address) ?? "" }
+            do { pairingToken = try environment.pairing.token(for: address) ?? "" }
             catch { errorMessage = error.localizedDescription; return }
             hostAddress = address
             await connect()
@@ -208,9 +222,9 @@ public final class SessionBrowserModel {
 
     public var deviceId: String {
         let key = "HarnessDesk.deviceId"
-        if let existing = UserDefaults.standard.string(forKey: key) { return existing }
+        if let existing = environment.preferences.string(forKey: key) { return existing }
         let created = UUID().uuidString
-        UserDefaults.standard.set(created, forKey: key)
+        environment.preferences.set(created, forKey: key)
         return created
     }
 
