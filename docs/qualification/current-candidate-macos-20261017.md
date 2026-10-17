@@ -141,3 +141,56 @@ commit323209e, SHA256c9e0c390b3c5be72f3895bd48b997b8d89d5fc3a981b8fc1f2b086a3dc3
 All application source still matchescd7d702. Heartbeat STEERING received a separate
 append-only handoff naming the native-decision, Mac-component, and Forge-profile
 owners; no scheduler or global policy was changed.
+
+
+## PR17 decision-presentation integration and guarded build stop
+
+PR17 head ce5a1493bbd5550c5b0b9b0802c68f8344ca7714 was merged ordinarily
+as58ccb8bfd5209a97eb2270110da2c4b5af9e254b. Existing candidate history,
+safety source and documentation receipts are preserved. No source conflict or
+new feature repair was required. PR16 documentation integration remains deferred
+until its owner provides a final handoff; no duplicate Forge source work occurred.
+
+Updated Swift package compiled with at most two jobs. The initial5decision-delivery
+and1refresh fixture run passed6/6 (3.926s), observed before its /tmp log disappeared
+during external filesystem activity. A subsequent non-building test invocation
+retained the complete current-source result under managed state:
+
+```
+swift test --skip-build --package-path Packages/HarnessDeskCore \
+  --filter 'DecisionDeliveryTests|DecisionPresentationTests|SessionBrowserDiscoveryTests'
+```
+
+**PASS:10 tests in3 suites,0 failures,4.529s** (5delivery,4presentation,1refresh),
+on exact source58ccb8b. Log:
+`/Users/kooshapari/.local/state/harnessdesk-heartbeat/qualification/decision-ui-58ccb8b/combined.log`
+Log SHA256: a9b3ec52808250eeff53038c5e184b1e546b4372253c0127dc3407be12e563be.
+A direct invocation of the XCTest Mach-O bundle was rejected as non-executable;
+no result is counted from that attempt. Final evidence above uses SwiftPM normally.
+
+**No updated Mac app build was started.** Available disk reached327300KiB,
+below the2GiB guard, so the planned incremental CPU app build was stopped before
+launching xcodebuild. Root subsequently held further app compilation. The existing
+CPU-only app artifact/hash above maps tocd7d702 and is **stale for this new UI
+source**. No current58ccb8b app hash or runtime/UI acceptance is claimed.
+Standard Metal setup remains failed; no unchanged standard failure was rerun.
+
+Scoped disposable compiler-cache triage, in KiB (du -sk):
+
+| Owned path under /tmp/hdesk-macos-cd7d702-20261017 | KiB |
+| --- | ---: |
+| cpu/Build/Intermediates.noindex | 33492 |
+| standard/Build/Intermediates.noindex | 3772 |
+| cpu/ModuleCache.noindex | 182044 |
+| standard/ModuleCache.noindex | 33516 |
+| cpu/Index.noindex | 32536 |
+| standard/Index.noindex | absent |
+
+These five existing top-level paths are not symlinks and resolve beneath the
+owned /private/tmp/hdesk-macos-cd7d702-20261017 directory. Total approximately279MiB.
+No deletion was performed: available space recovered externally to21558008KiB
+at triage and15732703232bytes at the final pre-receipt check. This worker reclaimed
+**0bytes**, attributes no external change to a specific writer, and preserves all
+compiler caches, SourcePackages, Products/app artifacts, source, manifests, logs,
+and prior evidence. No broad cleanup, process kill, app launch/install, signing,
+service action, screenshot, SDK/config switch, or deployment occurred.
