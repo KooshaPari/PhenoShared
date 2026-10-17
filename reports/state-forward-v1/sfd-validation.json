@@ -1,0 +1,42 @@
+{
+  "structurally_valid": true,
+  "not_product_acceptance": true,
+  "record_class": "OPERATIONAL",
+  "operational": {
+    "assurance": {
+      "pass": 0.0,
+      "fail": 0.0,
+      "unknown": 5.0,
+      "applicable": 5.0,
+      "unresolved_applicability": 0.0,
+      "excluded": 0.0,
+      "assessed_pass_rate": null,
+      "assessment_coverage": 0.0,
+      "verified_satisfaction": 0.0
+    },
+    "engineering": {
+      "pass": 0.0,
+      "fail": 0.0,
+      "unknown": 16.0,
+      "applicable": 16.0,
+      "unresolved_applicability": 0.0,
+      "excluded": 0.0,
+      "assessed_pass_rate": null,
+      "assessment_coverage": 0.0,
+      "verified_satisfaction": 0.0
+    },
+    "usable": {
+      "pass": 0.0,
+      "fail": 0.0,
+      "unknown": 4.0,
+      "applicable": 4.0,
+      "unresolved_applicability": 0.0,
+      "excluded": 0.0,
+      "assessed_pass_rate": null,
+      "assessment_coverage": 0.0,
+      "verified_satisfaction": 0.0
+    }
+  },
+  "scenario": null,
+  "gate_status": "BLOCKED"
+}

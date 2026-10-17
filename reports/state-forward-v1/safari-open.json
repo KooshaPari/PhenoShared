@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-10-17T09:29:56.486484+00:00",
+  "artifact": "output/pdf/browser-state-forward-docket.pdf",
+  "method": "open -a Safari absolute local PDF",
+  "exit_code": 0,
+  "safari_process_pid": 15253,
+  "status": "OPEN_REQUEST_SUCCEEDED_PROCESS_PRESENT",
+  "limitation": "No screen capture or UI visual attestation; OS open exit and process observation only"
+}

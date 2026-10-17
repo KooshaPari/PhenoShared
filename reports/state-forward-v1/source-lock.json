@@ -1,0 +1,94 @@
+{
+  "observed_at": "2026-10-17T09:27:35.752016+00:00",
+  "repo_base": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+  "sfd_revision": "05e163820f1a207f2f827a5485ce6ca04084107f",
+  "sfd_status": "PR660_OPEN_NOT_MAIN",
+  "files": [
+    {
+      "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/01-INDEX.md",
+      "sha256": "f982b418c753a066704b59ad74aff39ceb127c6a09165fa777c90ee73740197a",
+      "bytes": 1417
+    },
+    {
+      "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/02-FULL-STATE.md",
+      "sha256": "cf17ba00e2b7249c827123a9ab5badb8ce5d913a5ef93ca49b4cecf7172802be",
+      "bytes": 8569
+    },
+    {
+      "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/03-GOALS-AND-REQUIREMENTS.md",
+      "sha256": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+      "bytes": 5380
+    },
+    {
+      "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/04-GAPS-AND-TIMING.md",
+      "sha256": "bb3eb78c3968e2e48162d7cf88165dbd352c0a45e64cc1f25032531cca844099",
+      "bytes": 4548
+    },
+    {
+      "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/05-FORWARD-PATH-AND-ACCEPTANCE.md",
+      "sha256": "3c0eaf6bd984e1e97a88e8558f5573fe262ee87818d71a95c0d7764194783469",
+      "bytes": 6953
+    },
+    {
+      "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/06-EVIDENCE-AND-SOURCE.md",
+      "sha256": "f134b9fbdebe188ed7f1f4ca95e6ceaa2f14a052a81f0f7bd330e536bd22e71d",
+      "bytes": 4336
+    },
+    {
+      "path": "/Users/kooshapari/.loop/projects/wbs2-browser-review/state.json",
+      "sha256": "0fadd122c53ea4860850a989d50e7d5b82d0dbd42a84e0d46f4c79fa0752b9e8",
+      "bytes": 3382
+    },
+    {
+      "path": "/Users/kooshapari/.loop/projects/wbs2-browser-review/FULL-STATE-AND-FORWARD-PATH-20261016.md",
+      "sha256": "12ffda4d4f1e4b50e233d8a53b4627089cb40e70df3d2bb6cb25fe6448e0e20a",
+      "bytes": 23570
+    },
+    {
+      "path": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/REVIEW.md",
+      "sha256": "c1571e0b236e1a5cf5e7cae43bf5e995c00adbdc3b5bec7871cdd4877b6ca665",
+      "bytes": 1789
+    },
+    {
+      "path": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/RESULT-HASHES.json",
+      "sha256": "b30d037bf8b677a735b20193dd579075367d85c3b98144fb8464b434f4ac64b4",
+      "bytes": 2853
+    },
+    {
+      "path": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/remote-files/outcome.json",
+      "sha256": "eca6f651b340fd5db21ae5253ddfac6a4da5ec36028b78c9fb0878817d023d39",
+      "bytes": 3120
+    },
+    {
+      "path": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/remote-files/setup-proof.json",
+      "sha256": "f305dde9d9ca96b09a53f8b96701bc063cba478dfb442fa0134ecb1304112d08",
+      "bytes": 5879
+    },
+    {
+      "path": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/remote-files/exact-attach-argv.json",
+      "sha256": "22de2b92bb2cbc2cdd34b2e1c05e9a951f751bc963d4b875e7fe790fcad0da8c",
+      "bytes": 331
+    },
+    {
+      "path": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d/remote-files/cleanup.json",
+      "sha256": "34f12bf5107e11ab3db7e2726ddd2e769f0268f1004ea111b3dadd3741099395",
+      "bytes": 399
+    },
+    {
+      "path": "/Users/kooshapari/Downloads/browser-project-baseline-observations-20261017.json",
+      "sha256": "05fe07a86bb753a1f1319f1779047ba97b1e8c51960e098f43f46be1fb037e8e",
+      "bytes": 9403
+    },
+    {
+      "path": "/Users/kooshapari/Downloads/browser-evidence-line-coverage-20261017.json",
+      "sha256": "173b00136c89355b74ed86a9abac039fe81f379406fe2621d35c051e21d82c4e",
+      "bytes": 503
+    },
+    {
+      "path": "/Users/kooshapari/Downloads/browser-project-offline-evidence-audit-20261017.json",
+      "sha256": "a75372b9fb4474a13f609c1b3b116b6714747249b7591e405e76f8367adee045",
+      "bytes": 5069
+    }
+  ],
+  "repo_input_commit": "fab84a2594250c17ecbd695520b63b3a59014702"
+}

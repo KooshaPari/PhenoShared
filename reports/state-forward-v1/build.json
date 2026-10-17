@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "browser-sfd-20261017T0900Z",
+  "source_sha256": "c32cb6c78ef5d2d1d2077ec2559d4537b466444c1b4c2ed58247962af425a22d",
+  "generator_sha256": "c2535e8c94199b833c8cc59e5b6f14ee6d02065d286c64b00dc3471966bf9082",
+  "python_version": "3.9.6 (default, Aug 13 2025, 15:58:52) \n[Clang 17.0.0 (clang-1700.3.19.1)]",
+  "reportlab_version": "5.0.1",
+  "outputs": {
+    "reports/state-forward-v1/ASSESSMENT.md": "e7cfc5f4b4b2af36ed4fcd36e2ed9cce6fdd88aa4b616a0b17641a72d8042536",
+    "reports/state-forward-v1/ASSESSMENT.html": "ea9cff8719d16999424c108ba404e5e6f1cb6b9afc52f2e96498131783a97269",
+    "output/pdf/browser-state-forward-docket.pdf": "bf9abd727393b06ed588a36e92ba16695ce341c5a9426ad36e28397a5b4e3b69"
+  }
+}

@@ -1,10 +1,22 @@
 # Browser / Computer-Use Project Audit
 
-This private repository is the canonical Markdown home for the browser and computer-use project audit. It records the full project state, goals, requirements, evidence gaps, planning ranges, and bounded forward path.
+Private canonical audit and qualification-assurance home. This is an original local qualification effort, not an adopted browser platform or software fork. The mature browser product remains unfinished; no real user acceptance is claimed.
 
-The audit describes a software project that remains unqualified. No adopted platform, source fork, successful end-to-end browser task, or release acceptance is established. The latest bounded runtime attempt failed during `agent-browser` executable discovery; isolated Chromium setup and cleanup evidence do not establish browser task success. See the evidence note for the exact boundary.
+## Current State & Forward Docket
 
-## Reading order
+- [Two-minute cockpit and complete assessment](reports/state-forward-v1/ASSESSMENT.md)
+- [Accessible HTML reading edition](reports/state-forward-v1/ASSESSMENT.html)
+- [20-page PDF](output/pdf/browser-state-forward-docket.pdf)
+- [Canonical typed source](reports/state-forward-v1/dossier.json), [SFD baseline](reports/state-forward-v1/snapshot.json), [source locks](reports/state-forward-v1/source-lock.json), [build hashes](reports/state-forward-v1/build.json)
+- [Offline evidence CLI](tools/README.md): a real saved-bundle inspection path; its failure disposition is not browser runtime success.
+
+The current edition covers the mature intent, W01-W16 with R01-R15 traceability, proposed usable-journey families, gaps and closure oracles, security/privacy, alternatives, operations, conditional milestones, and inspected-source limits. Implementation, assurance, usability and actual user validation remain separate. Exact `--pin-tab` binding semantics are under review; no corrected live success is claimed in this snapshot.
+
+Generate all reading formats from the same source with `python3 scripts/build_docket.py` (ReportLab 5.0.1). See [generation and validation](scripts/README.md). The report is an SFD supplemental owner record; full Master Assessment Kit core qualification and live AgilePlus/Tracera receipts remain pending, not fabricated.
+
+## Preserved historical assessment
+
+The following six files are the earlier snapshot. Their PENDING statements and then-current next actions are historical and superseded by the current docket; they are preserved rather than silently rewritten.
 
 1. [Index and scope](01-INDEX.md)
 2. [Full state](02-FULL-STATE.md)
@@ -13,4 +25,4 @@ The audit describes a software project that remains unqualified. No adopted plat
 5. [Forward path and acceptance](05-FORWARD-PATH-AND-ACCEPTANCE.md)
 6. [Evidence and source](06-EVIDENCE-AND-SOURCE.md)
 
-The Markdown files are the navigable source set. The PDF reading copy remains in the local source bundle and is not required for this repository. `SHA256SUMS.txt` contains the hashes of the published Markdown files.
+`SHA256SUMS.txt` continues to identify those historical Markdown files. Current generated artifacts use the versioned build receipt and manifest in the docket directory. No source platform is silently adopted by publishing this audit.
