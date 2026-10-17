@@ -156,6 +156,13 @@ public actor JSONRPCClient {
         decisionDelivery[requestKey(request.requestID)] ?? .pending
     }
 
+    func pendingDecisions(sessionID: String) -> [(PendingInteraction, DecisionDeliveryState)] {
+        incomingRequests.values.compactMap { event in
+            guard let request = PendingInteraction(event: event, sessionID: sessionID) else { return nil }
+            return (request, deliveryState(for: request))
+        }.sorted { $0.0.id < $1.0.id }
+    }
+
     public func respond(to request: PendingInteraction, sessionID: String, result: JSONValue) async throws {
         let key = requestKey(request.requestID)
         guard let original = incomingRequests[key],

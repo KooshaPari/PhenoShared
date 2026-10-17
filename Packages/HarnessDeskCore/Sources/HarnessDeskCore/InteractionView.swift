@@ -2,6 +2,8 @@ import SwiftUI
 
 public struct InteractionView: View {
     public let request: PendingInteraction
+    public var answersEnabled = true
+    public var allowsLocalDismiss = false
     public let dismiss: () -> Void
     public let respond: (JSONValue) -> Void
     @State private var text: [String: String] = [:]
@@ -13,7 +15,14 @@ public struct InteractionView: View {
         TimelineView(.periodic(from: .now, by: 1)) { timeline in
             if let expires = request.expiresAt, expires <= timeline.date {
                 GroupBox("Request expired") { Button("Dismiss") { dismiss() } }
-            } else { content }
+            } else {
+                VStack(alignment: .leading) {
+                    content.disabled(!answersEnabled)
+                    if allowsLocalDismiss {
+                        Button("Dismiss locally") { dismiss() }
+                    }
+                }
+            }
         }
     }
 
