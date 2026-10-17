@@ -89,3 +89,55 @@ shared bridge/service start, screenshot/recording, global configuration edit, or
 software/toolchain download was performed. Runtime, real session identity/control,
 rendering, keyboard/IME/accessibility, pairing, signing/distribution, and physical
 Mac/iPhone acceptance remain open. Stop condition is this build receipt.
+
+
+## Official Metal component setup follow-up, 2026-10-17 UTC
+
+Root authorized the necessary reversible Apple build-component setup, lifting the
+prior task-specific no-install restriction for Metal only. Local Mac placement is
+required; network preparation may run alongside the separate native test owner.
+No standard app rebuild was authorized while that owner held the CPU slot.
+
+Apple's official component documentation and local `xcodebuild -help` support
+`-showComponent MetalToolchain -json` and `-downloadComponent MetalToolchain`:
+https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components
+
+Fresh read-only preflight:
+- Selected component build requested by Xcode: **17B5050g**, status **uninstalled**.
+- Apple local MobileAsset catalog advertised build **17B5045g**, download
+  **704643072 bytes (672MiB)**, unarchived **716324864 bytes (683MiB)**.
+  Its base URL is Apple CDN `https://updates.cdn-apple.com/2025/mobileassets/`.
+- Conservative download plus unpack footprint approximately1.33GiB, below the
+  authorized10GB maximum. Available filesystem space4.2GiB before the attempt.
+  Root required a stop below2GiB; no deletion or cleanup was performed here.
+
+Official unattended command, no sudo, no export/metadata changes:
+
+```
+xcodebuild -downloadComponent MetalToolchain
+```
+
+**FAIL, exit70.** Diagnostic: Failed fetching catalog for assetType
+`com.apple.MobileAsset.MetalToolchain`, RequestedBuild **17B5050g**.
+No administrative prompt or purchase appeared; no component became available.
+Afterward `-showComponent ... -json` still returned17B5050g/uninstalled and
+`xcrun metal --version` still failed with missing Metal Toolchain.
+The known local catalog build differs from the requested build; the command's
+failure does not establish why Apple's requested catalog could not be fetched.
+No build-version spoofing, asset metadata patch, SDK/toolchain switch, global
+harness configuration change, or unofficial download workaround was attempted.
+
+Available space afterward20GiB, reflecting an external filesystem change; this
+worker performed no cleanup. No dependent standard build was started. CPU-only
+artifact above remains available and the standard-build gate remains RED.
+
+Logs: `/tmp/hdesk-metal-component-setup.log`,
+`/tmp/hdesk-metal-component-before.json`, `/tmp/hdesk-metal-component-after.json`.
+Apple's command also emitted an error xcresult at
+`/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/ResultBundle_2026-17-10_00-22-0014.xcresult`.
+
+Delegated Forge preflight receipt was subsequently adopted unchanged in docs-only
+commit323209e, SHA256c9e0c390b3c5be72f3895bd48b997b8d89d5fc3a981b8fc1f2b086a3dc3592c0.
+All application source still matchescd7d702. Heartbeat STEERING received a separate
+append-only handoff naming the native-decision, Mac-component, and Forge-profile
+owners; no scheduler or global policy was changed.
