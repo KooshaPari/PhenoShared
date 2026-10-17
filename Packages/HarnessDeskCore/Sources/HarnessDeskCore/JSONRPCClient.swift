@@ -28,7 +28,13 @@ public struct JSONRPCFailure: Codable, Sendable, Error {
     }
 }
 
+public enum DecisionDeliveryState: Sendable {
+    case pending, sending, uncertain
+}
+
 public actor JSONRPCClient {
+    private var decisionDelivery: [String: DecisionDeliveryState] = [:]
+    private var decisionSender: (@Sendable (String) async throws -> Void)?
     private let request: URLRequest
     private let replayable: Bool
     private let checkpointStore: ACPCheckpointStore?
@@ -133,11 +139,48 @@ public actor JSONRPCClient {
         try await socket.send(.string(String(decoding: try JSONEncoder().encode(message), as: UTF8.self)))
     }
 
-    public func respond(to id: JSONValue, result: JSONValue) async throws {
-        guard let socket else { throw URLError(.notConnectedToInternet) }
-        incomingRequests.removeValue(forKey: requestKey(id))
-        let message = JSONRPCMessage(id: id, result: result)
-        try await socket.send(.string(String(decoding: try JSONEncoder().encode(message), as: UTF8.self)))
+    // Internal transport seam exercises the same response path without a live actor.
+    init(decisionSender: @escaping @Sendable (String) async throws -> Void) {
+        request = URLRequest(url: URL(string: "ws://localhost")!)
+        replayable = false
+        checkpointStore = nil
+        self.decisionSender = decisionSender
+    }
+
+    func recordIncomingRequest(_ message: JSONRPCMessage) {
+        guard let id = message.id else { return }
+        incomingRequests[requestKey(id)] = message
+    }
+
+    public func deliveryState(for request: PendingInteraction) -> DecisionDeliveryState {
+        decisionDelivery[requestKey(request.requestID)] ?? .pending
+    }
+
+    public func respond(to request: PendingInteraction, sessionID: String, result: JSONValue) async throws {
+        let key = requestKey(request.requestID)
+        guard let original = incomingRequests[key],
+              let current = PendingInteraction(event: original, sessionID: sessionID),
+              current.method == request.method, current.params == request.params,
+              current.expiresAt.map({ $0 > Date() }) ?? true else {
+            throw BridgeClientError.invalidResponse("The original decision is no longer pending for this session.")
+        }
+        guard decisionDelivery[key] == nil else {
+            throw BridgeClientError.invalidResponse("Decision delivery is pending or uncertain. Check the original request on the host before continuing.")
+        }
+        guard socket != nil || decisionSender != nil else { throw URLError(.notConnectedToInternet) }
+        let message = JSONRPCMessage(id: request.requestID, result: result)
+        let text = String(decoding: try JSONEncoder().encode(message), as: UTF8.self)
+        decisionDelivery[key] = .sending
+        do {
+            if let decisionSender { try await decisionSender(text) }
+            else if let socket { try await socket.send(.string(text)) }
+            incomingRequests.removeValue(forKey: key)
+            decisionDelivery.removeValue(forKey: key)
+        } catch {
+            // A failed send can have reached the peer. Keep the original, but never retry blindly.
+            decisionDelivery[key] = .uncertain
+            throw error
+        }
     }
 
     public func requests() -> [JSONRPCMessage] { Array(incomingRequests.values) }
@@ -204,8 +247,8 @@ public actor JSONRPCClient {
                         continuation.resume(throwing: URLError(.cannotParseResponse))
                     }
                 } else {
-                    if message.method != nil, let id = message.id {
-                        incomingRequests[requestKey(id)] = message
+                    if message.method != nil, message.id != nil {
+                        recordIncomingRequest(message)
                     }
                     for continuation in listeners.values {
                         continuation.yield(message)

@@ -24,6 +24,7 @@ public final class SessionTranscriptModel {
     public private(set) var sending = false
     public private(set) var acquiring = false
     public private(set) var pending: [PendingInteraction] = []
+    public private(set) var decisionDelivery: [String: DecisionDeliveryState] = [:]
     public let controllerKey: String?
     private let channel: JSONRPCClient
     private var observer: Task<Void, Never>?
@@ -52,7 +53,7 @@ public final class SessionTranscriptModel {
             }
             self?.status = "Disconnected"
             self?.controlled = false
-            self?.pending = []
+            // Retain unresolved decisions for visible delivery uncertainty after disconnect.
         }
         if alreadyLoaded {
             status = "Restored - view only"
@@ -140,11 +141,21 @@ public final class SessionTranscriptModel {
     public func respond(_ request: PendingInteraction, result: JSONValue) async {
         guard request.expiresAt.map({ $0 > Date() }) ?? true else { dismissRequest(request); return }
         guard controlled, pending.contains(where: { $0.id == request.id }) else { return }
-        pending.removeAll { $0.id == request.id }
+        guard decisionDelivery[request.id] == nil else { return }
+        decisionDelivery[request.id] = .sending
         do {
-            try await channel.respond(to: request.requestID, result: result)
-            status = "Decision sent"
-        } catch { self.error = error.localizedDescription }
+            try await channel.respond(to: request, sessionID: session.sessionId, result: result)
+            pending.removeAll { $0.id == request.id }
+            decisionDelivery.removeValue(forKey: request.id)
+            status = "Decision submitted"
+        } catch {
+            let state = await channel.deliveryState(for: request)
+            if state == .pending { decisionDelivery.removeValue(forKey: request.id) }
+            else { decisionDelivery[request.id] = state }
+            self.error = state == .uncertain
+                ? "Decision delivery is uncertain. Check the original request on the host; automatic retry is blocked."
+                : error.localizedDescription
+        }
     }
 
     public func stop() {
@@ -194,6 +205,11 @@ public struct SessionTranscriptView: View {
             if let request = model.pending.first {
                 InteractionView(request: request, dismiss: { model.dismissRequest(request) }) { result in
                     Task { await model.respond(request, result: result) }
+                }
+                .disabled(!model.controlled || model.decisionDelivery[request.id] != nil)
+                if let state = model.decisionDelivery[request.id] {
+                    Text(state == .sending ? "Submitting decision..." : "Delivery uncertain - check the original request on the host.")
+                        .foregroundStyle(.secondary)
                 }
             }
             if model.entries.isEmpty {
