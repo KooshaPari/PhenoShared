@@ -62,7 +62,7 @@ extension SessionBrowserModel {
             // Only detach a socket whose initialization did not complete. Established channels
             // and their bridge children belong to the browser until explicit disconnect.
             await unregisteredChannel?.close()
-            return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: false, sessions: [], issue: error.localizedDescription)
+            return HarnessAdapter(id: id, name: name, version: version, sessionListSupported: false, sessions: [], issue: error.localizedDescription, discoveryFailed: true)
         }
     }
 

@@ -19,6 +19,7 @@ public struct HarnessAdapter: Identifiable, Sendable {
     public var sessionListSupported: Bool
     public var sessions: [HarnessSession]
     public var issue: String?
+    public var discoveryFailed = false
 }
 
 @MainActor
