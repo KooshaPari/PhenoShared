@@ -21,7 +21,9 @@ and f0fe741 were replayed additively as 8512813, 1d12760, and 1408707.
 Their packaging subtree is byte-identical to PR9. Old Access head 2e69dcc is
 not an ancestor of this candidate. PR8 and PR9 remain untouched remotely.
 
-All source merges were conflict-free. PR2 files.rs is byte-identical to 2d8406f;
+All source merges were textually conflict-free. Integrated compilation exposed a
+new PR2 test helper missing shutdown/access fields from sibling branches; the
+helper now supplies those two fields without changing test assertions. PR2 files.rs is byte-identical to 2d8406f;
 its regression tests retain all assertions, with only shutdown/access constructor
 fields added. PR11 browser source differs only by PR4's hostID argument.
 The web subtree remains the existing authenticated disconnected preview shell.
@@ -31,7 +33,15 @@ No functionality beyond the existing branches is claimed.
 
 - git diff --check from PR11: PASS.
 - Packaging unittest discovery: 6 tests, PASS (0.463s).
-- Integrated Rust bridge test gate: pending; exact receipt recorded below when complete.
+- Integrated Rust bridge gate: compilation PASS after test-helper constructor integration;
+  full gate RED, 26 passed / 1 failed (7.72s). Lifecycle shutdown asserted the TCP
+  listener rejects connections after service return, but connect succeeded at
+  lifecycle_tests.rs:128. Focused rerun of that one failing test: PASS (0.06s).
+  This inconsistent result remains an unresolved lifecycle qualification finding;
+  no broad repeat or production lifecycle repair was performed.
+- Source safety controls: files.rs exactly matches PR2; all four file-safety tests
+  pass in the integrated Rust gate, including concurrent writers and environment
+  isolation. Access and replay/wire tests also pass in that gate.
 - Native integrated build and new decision reliability: separate owner, pending.
 - Actual installed Mac/iPhone and bridge/Tunnel/provider acceptance: pending.
 

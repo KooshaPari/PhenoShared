@@ -13,12 +13,14 @@ fn app_for(root: &std::path::Path, state: &std::path::Path) -> (App, Device) {
     let device = registry.authenticate(&token).unwrap();
     let app = App {
         notifications: None,
+        shutdown: tokio::sync::watch::channel(false).0,
         config: Config {
             host_id: "h".into(),
             host_name: "h".into(),
             socket: state.join("s"),
             listen: "127.0.0.1:0".into(),
             tls: None,
+            access: None,
             apns: None,
             herdr: None,
             terminals: vec![],
