@@ -1,0 +1,88 @@
+{
+  "started_at": "2026-10-17T19:55:33.561761+00:00",
+  "finished_at": "2026-10-17T19:55:40.920314+00:00",
+  "scope": "post-trial exact-unit marker housekeeping; fresh grant consumed, CLI count unchanged at one",
+  "source_cleanup_bundle": "/Users/kooshapari/Downloads/browser-corrected-live-20261017-eb50f9eeec9a/remote-files/cleanup.json",
+  "transport": {
+    "argv": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=8",
+      "desk",
+      "powershell.exe",
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-EncodedCommand",
+      "JABQAHIAbwBnAHIAZQBzAHMAUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwBpAGwAZQBuAHQAbAB5AEMAbwBuAHQAaQBuAHUAZQAnADsAIAAkAGIAPQBbAEMAbwBuAHMAbwBsAGUAXQA6ADoASQBuAC4AUgBlAGEAZABUAG8ARQBuAGQAKAApADsAIABbAFQAZQB4AHQALgBFAG4AYwBvAGQAaQBuAGcAXQA6ADoAVQBUAEYAOAAuAEcAZQB0AFMAdAByAGkAbgBnACgAWwBDAG8AbgB2AGUAcgB0AF0AOgA6AEYAcgBvAG0AQgBhAHMAZQA2ADQAUwB0AHIAaQBuAGcAKAAkAGIAKQApACAAfAAgACYAIAB3AHMAbAAuAGUAeABlACAALQBkACAARgBlAGQAbwByAGEATABpAG4AdQB4AC0ANAA0ACAALQB1ACAAawBvAG8AcwBoAGEAcABhAHIAaQAgAC0ALQAgAHAAeQB0AGgAbwBuADMAIAAtADsAIABlAHgAaQB0ACAAJABMAEEAUwBUAEUAWABJAFQAQwBPAEQARQA="
+    ],
+    "decoded_script": "import subprocess,pathlib,json,datetime,os\nP=pathlib.Path\nunit='wbs2-replacement-eb50f9eeec9a.service';runtime='/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a';cg='/user.slice/user-1000.slice/user@1000.service/app.slice/wbs2-replacement-eb50f9eeec9a.service'\ndef cmd(argv):\n p=subprocess.run(argv,capture_output=True,text=True,timeout=5);return {'argv':argv,'exit':p.returncode,'stdout':p.stdout,'stderr':p.stderr}\nr={'observed_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'scope':'EXACT_NEW_OWNED_FAILED_MARKER_ONLY_NO_TRIAL','uid':os.getuid(),'unit':unit}\nr['before']=cmd(['systemctl','--user','show',unit,'--property=LoadState,MainPID,ControlGroup,ActiveState,SubState,ExecStart'])\nprops=dict(s.split('=',1) for s in r['before']['stdout'].splitlines() if '=' in s)\nassert os.getuid()==1000 and props.get('MainPID')=='0'\ncurrent=props.get('ControlGroup') or cg;assert unit in current\npath=P('/sys/fs/cgroup'+current);r['cgroup']={'path':str(path),'exists':path.exists()}\nif path.exists():\n r['cgroup'].update(procs=(path/'cgroup.procs').read_text(),events=(path/'cgroup.events').read_text());assert not r['cgroup']['procs'].strip() and 'populated 0' in r['cgroup']['events']\nmatches=[]\nfor d in P('/proc').iterdir():\n if not d.name.isdigit():continue\n try:\n  argv=(d/'cmdline').read_bytes().replace(bytes([0]),b' ').decode(errors='replace')\n  if runtime in argv:matches.append({'pid':int(d.name),'argv':argv})\n except OSError:pass\nr['owned_process_matches']=matches;assert not matches\nif props.get('ActiveState')=='failed':\n assert runtime in props.get('ExecStart','')\n r['reset']=cmd(['systemctl','--user','reset-failed',unit]);assert r['reset']['exit']==0\nelse:r['reset']={'performed':False,'reason':'exact owned unit has no failed marker','observed_state':props}\nr['systemd_after']=cmd(['systemctl','--user','is-system-running'])\nr['failed_after']=cmd(['systemctl','--user','--failed','--no-legend','--plain'])\nr['passed']=r['systemd_after']['exit']==0 and r['systemd_after']['stdout'].strip()=='running' and r['failed_after']['exit']==0 and not r['failed_after']['stdout'].strip()\nprint(json.dumps(r))\n",
+    "exit": 0,
+    "stdout": "{\"observed_at\": \"2026-10-17T19:55:40.623116+00:00\", \"scope\": \"EXACT_NEW_OWNED_FAILED_MARKER_ONLY_NO_TRIAL\", \"uid\": 1000, \"unit\": \"wbs2-replacement-eb50f9eeec9a.service\", \"before\": {\"argv\": [\"systemctl\", \"--user\", \"show\", \"wbs2-replacement-eb50f9eeec9a.service\", \"--property=LoadState,MainPID,ControlGroup,ActiveState,SubState,ExecStart\"], \"exit\": 0, \"stdout\": \"LoadState=not-found\\nActiveState=inactive\\nSubState=dead\\nMainPID=0\\nControlGroup=\\n\", \"stderr\": \"\"}, \"cgroup\": {\"path\": \"/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/wbs2-replacement-eb50f9eeec9a.service\", \"exists\": false}, \"owned_process_matches\": [], \"reset\": {\"performed\": false, \"reason\": \"exact owned unit has no failed marker\", \"observed_state\": {\"LoadState\": \"not-found\", \"ActiveState\": \"inactive\", \"SubState\": \"dead\", \"MainPID\": \"0\", \"ControlGroup\": \"\"}}, \"systemd_after\": {\"argv\": [\"systemctl\", \"--user\", \"is-system-running\"], \"exit\": 0, \"stdout\": \"running\\n\", \"stderr\": \"\"}, \"failed_after\": {\"argv\": [\"systemctl\", \"--user\", \"--failed\", \"--no-legend\", \"--plain\"], \"exit\": 0, \"stdout\": \"\", \"stderr\": \"\"}, \"passed\": true}\n",
+    "stderr": ""
+  },
+  "repository": {
+    "local_commit": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
+    "remote_main": "0b2722180d79cdbe293e2b8b843ac47da3bb865b\trefs/heads/main",
+    "worktree_porcelain": "?? tmp/\n"
+  },
+  "observation": {
+    "observed_at": "2026-10-17T19:55:40.623116+00:00",
+    "scope": "EXACT_NEW_OWNED_FAILED_MARKER_ONLY_NO_TRIAL",
+    "uid": 1000,
+    "unit": "wbs2-replacement-eb50f9eeec9a.service",
+    "before": {
+      "argv": [
+        "systemctl",
+        "--user",
+        "show",
+        "wbs2-replacement-eb50f9eeec9a.service",
+        "--property=LoadState,MainPID,ControlGroup,ActiveState,SubState,ExecStart"
+      ],
+      "exit": 0,
+      "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n",
+      "stderr": ""
+    },
+    "cgroup": {
+      "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/wbs2-replacement-eb50f9eeec9a.service",
+      "exists": false
+    },
+    "owned_process_matches": [],
+    "reset": {
+      "performed": false,
+      "reason": "exact owned unit has no failed marker",
+      "observed_state": {
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "MainPID": "0",
+        "ControlGroup": ""
+      }
+    },
+    "systemd_after": {
+      "argv": [
+        "systemctl",
+        "--user",
+        "is-system-running"
+      ],
+      "exit": 0,
+      "stdout": "running\n",
+      "stderr": ""
+    },
+    "failed_after": {
+      "argv": [
+        "systemctl",
+        "--user",
+        "--failed",
+        "--no-legend",
+        "--plain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "passed": true
+  }
+}
