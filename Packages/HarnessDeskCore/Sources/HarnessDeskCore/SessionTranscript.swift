@@ -13,6 +13,7 @@ public struct TranscriptEntry: Identifiable {
 @Observable
 public final class SessionTranscriptModel {
     public let session: HarnessSession
+    public let hostID: String?
     public private(set) var entries: [TranscriptEntry] = []
     public private(set) var status = "Not loaded"
     public private(set) var error: String?
@@ -28,10 +29,11 @@ public final class SessionTranscriptModel {
     private let channel: JSONRPCClient
     private var observer: Task<Void, Never>?
 
-    public init(session: HarnessSession, channel: JSONRPCClient, controllerKey: String? = nil, imageAttachments: Bool = false, embeddedAttachments: Bool = false) {
+    public init(session: HarnessSession, channel: JSONRPCClient, hostID: String? = nil, controllerKey: String? = nil, imageAttachments: Bool = false, embeddedAttachments: Bool = false) {
         self.imageAttachments = imageAttachments
         self.embeddedAttachments = embeddedAttachments
         self.controllerKey = controllerKey
+        self.hostID = hostID
         self.session = session
         self.channel = channel
     }
@@ -187,9 +189,16 @@ public struct SessionTranscriptView: View {
 
     public var body: some View {
         VStack(alignment: .leading) {
-            Text(model.session.harnessName).font(.headline)
-            Text(model.session.sessionId).font(.caption).textSelection(.enabled)
-            Text(model.status).foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("\(model.session.harnessName) · \(model.session.harnessId)").font(.headline)
+                contextLine("Host", model.hostID)
+                contextLine("Session", model.session.sessionId)
+                contextLine("Workspace", model.session.cwd)
+                contextLine("Terminal / pane", nil)
+                Label(controlStatus, systemImage: model.controlled ? "lock.open" : "eye")
+                    .font(.caption).foregroundStyle(.secondary)
+                Text(model.status).font(.caption2).foregroundStyle(.secondary)
+            }
             if let error = model.error { Text(error).foregroundStyle(.red) }
             if let request = model.pending.first {
                 InteractionView(request: request, dismiss: { model.dismissRequest(request) }) { result in
@@ -247,5 +256,17 @@ public struct SessionTranscriptView: View {
         case "agent_thought_chunk": return "Reasoning"
         default: return "Tool"
         }
+    }
+
+    private var controlStatus: String {
+        if model.controlled { return "Control held by this client" }
+        if model.acquiring { return "Requesting control" }
+        if model.controllerKey != nil { return "View only · control request available" }
+        return "View only · control unavailable"
+    }
+
+    private func contextLine(_ label: String, _ value: String?) -> some View {
+        LabeledContent(label, value: value.flatMap { $0.isEmpty ? nil : $0 } ?? "Unavailable")
+            .font(.caption).textSelection(.enabled)
     }
 }
