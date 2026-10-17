@@ -1,17 +1,27 @@
-use crate::{acp::Open, auth::Device, App};
+use crate::{
+    acp::Open,
+    auth::{AuthorizationClass, Device},
+    App,
+};
 use serde_json::{json, Value};
 use std::sync::Arc;
 
 pub struct Connection {
     pub device: Option<Device>,
     pub initialized: bool,
+    authorization: AuthorizationClass,
 }
 
 impl Connection {
     pub fn new(device: Option<Device>) -> Self {
+        Self::with_authorization(device, AuthorizationClass::Native)
+    }
+
+    pub fn with_authorization(device: Option<Device>, authorization: AuthorizationClass) -> Self {
         Self {
             device,
             initialized: false,
+            authorization,
         }
     }
 }
@@ -80,12 +90,15 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
         if app.notifications.is_some() {
             capabilities["notifications"] = json!("1");
         }
+        if connection.authorization == AuthorizationClass::WebReadOnly {
+            capabilities = json!({});
+        }
         return json!({"jsonrpc":"2.0","id":id,"result":{
             "protocolVersion":"1","bridgeInstanceId":app.instance_id,
             "hostId":app.config.host_id,"hostName":app.config.host_name,
             "adapters":adapters,"capabilities":capabilities,
             "workspaces":device.workspaces,
-            "terminals":if app.config.herdr.is_some(){app.config.terminals.iter().filter(|t|device.workspaces.contains(&t.workspace_id)).collect::<Vec<_>>()}else{vec![]}
+            "terminals":if connection.authorization == AuthorizationClass::Native && app.config.herdr.is_some(){app.config.terminals.iter().filter(|t|device.workspaces.contains(&t.workspace_id)).collect::<Vec<_>>()}else{vec![]}
         }});
     }
     if !connection.initialized {
@@ -100,6 +113,11 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
         .is_none()
     {
         return error(id, -32002, "device revoked");
+    }
+    if connection.authorization == AuthorizationClass::WebReadOnly
+        && !matches!(method, "bridge/health" | "acp/open" | "acp/close")
+    {
+        return error(id, -32004, "read-only connection");
     }
     let result = match method {
         "bridge/health" => Ok(json!({"ready":true,"hostId":app.config.host_id,
@@ -128,7 +146,7 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                 let connection_id = connection_id.to_owned();
                 let mut opens = app.opens.lock().unwrap();
                 if let Some(existing) = opens.get(&connection_id) {
-                    if existing.owner != device.device_id
+                    if !existing.authorizes(device, connection.authorization)
                         || existing.adapter.harness_id != harness
                         || existing.mode != mode
                         || existing.adapter.executable != adapter.executable
@@ -143,13 +161,14 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                 }
                 opens.insert(
                     connection_id.clone(),
-                    Open {
-                        owner: device.device_id.clone(),
-                        adapter: adapter.clone(),
-                        mode: mode.into(),
-                        history: crate::connections::history_path(&app.config, &connection_id).ok(),
-                        runtime: Arc::new(std::sync::Mutex::new(None)),
-                    },
+                    Open::new(
+                        device.device_id.clone(),
+                        adapter.clone(),
+                        mode.into(),
+                        connection.authorization,
+                        crate::connections::history_path(&app.config, &connection_id).ok(),
+                        Arc::new(std::sync::Mutex::new(None)),
+                    ),
                 );
                 if crate::connections::save(
                     &app.config,
@@ -172,7 +191,10 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                 .and_then(Value::as_str)
                 .unwrap_or("");
             let mut opens = app.opens.lock().unwrap();
-            if opens.get(key).is_some_and(|o| o.owner == device.device_id) {
+            if opens
+                .get(key)
+                .is_some_and(|o| o.authorizes(device, connection.authorization))
+            {
                 if crate::connections::close(&app.config, key).is_err() {
                     return error(id, -32004, "connection close persistence failed");
                 }

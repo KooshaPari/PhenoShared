@@ -191,7 +191,7 @@ async fn acp_upgrade(
     };
     let open = {
         let opens = app.opens.lock().unwrap();
-        if opens.get(&id).is_some_and(|o| o.owner == device.device_id) {
+        if opens.get(&id).is_some_and(|o| o.authorizes(&device, auth::AuthorizationClass::Native)) {
             opens.get(&id).cloned()
         } else {
             None
@@ -345,3 +345,6 @@ async fn main() -> io::Result<()> {
 
 #[cfg(test)]
 mod wire_tests;
+
+#[cfg(test)]
+mod readonly_tests;

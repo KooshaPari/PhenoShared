@@ -7,6 +7,16 @@ use std::{
     sync::Mutex,
 };
 
+/// Selected by a trusted transport, never by RPC parameters.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum AuthorizationClass {
+    // Historical persisted connections were exclusively native.
+    #[default]
+    Native,
+    WebReadOnly,
+}
+
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Device {

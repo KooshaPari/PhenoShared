@@ -1,4 +1,8 @@
-use crate::{auth::Device, config::Adapter, App};
+use crate::{
+    auth::{AuthorizationClass, Device},
+    config::Adapter,
+    App,
+};
 use axum::extract::ws::{Message, WebSocket};
 use futures_util::StreamExt;
 use serde_json::Value;
@@ -12,10 +16,39 @@ use tokio::{
 #[derive(Clone)]
 pub struct Open {
     pub owner: String,
+    authorization: AuthorizationClass,
     pub adapter: Adapter,
     pub mode: String,
     pub history: Option<std::path::PathBuf>,
     pub runtime: Arc<std::sync::Mutex<Option<Arc<crate::runtime::Runtime>>>>,
+}
+
+impl Open {
+    pub fn new(
+        owner: String,
+        adapter: Adapter,
+        mode: String,
+        authorization: AuthorizationClass,
+        history: Option<std::path::PathBuf>,
+        runtime: Arc<std::sync::Mutex<Option<Arc<crate::runtime::Runtime>>>>,
+    ) -> Self {
+        Self {
+            owner,
+            adapter,
+            mode,
+            authorization,
+            history,
+            runtime,
+        }
+    }
+
+    pub fn authorization(&self) -> AuthorizationClass {
+        self.authorization
+    }
+
+    pub fn authorizes(&self, device: &Device, authorization: AuthorizationClass) -> bool {
+        self.owner == device.device_id && self.authorization == authorization
+    }
 }
 
 fn id(value: &Value) -> Option<String> {
@@ -145,7 +178,7 @@ pub(super) async fn supervise(
             }
         }
     });
-    let mut policy = crate::acp_policy::Policy::default();
+    let mut policy = crate::acp_policy::Policy::new(open.authorization);
     let mut lifecycle = tokio::time::interval(std::time::Duration::from_secs(30));
     loop {
         tokio::select! {
@@ -163,6 +196,7 @@ pub(super) async fn supervise(
                         if policy.pending.insert(key,value.clone()).is_some() { break; }
                     }
                 } else if let Some(key) = id(&value) {
+                    if open.authorization == AuthorizationClass::WebReadOnly { break; }
                     if !policy.agent_pending.remove(&key).is_some_and(|session| policy.owned.contains(&session)) { break; }
                 } else { break; }
                 if stdin.write_all(raw.as_bytes()).await.is_err() || stdin.write_all(b"\n").await.is_err() { break; }
@@ -174,7 +208,7 @@ pub(super) async fn supervise(
                 if value.get("method").is_some() {
                     if let Some(key) = id(&value) {
                         let session = value["params"]["sessionId"].as_str().or_else(|| value["params"]["_meta"]["io.phenotype/sessionId"].as_str()).unwrap_or("").to_owned();
-                        if !policy.owned.contains(&session) {
+                        if open.authorization == AuthorizationClass::WebReadOnly || !policy.owned.contains(&session) {
                             let result = if value["method"] == "session/request_permission" {
                                 serde_json::json!({"outcome":{"outcome":"cancelled"}})
                             } else { serde_json::json!({"action":"cancel"}) };
