@@ -29,6 +29,7 @@ public final class SessionTranscriptModel {
     public let controllerKey: String?
     private let channel: JSONRPCClient
     private var observer: Task<Void, Never>?
+    private var locallyDismissed: Set<String> = []
 
     public init(session: HarnessSession, channel: JSONRPCClient, hostID: String? = nil, controllerKey: String? = nil, imageAttachments: Bool = false, embeddedAttachments: Bool = false) {
         self.imageAttachments = imageAttachments
@@ -47,12 +48,13 @@ public final class SessionTranscriptModel {
         let (restored, alreadyLoaded, events) = await channel.transcriptEvents(sessionID: session.sessionId)
         entries = restored.map { TranscriptEntry(kind: $0.kind, text: $0.text) }
         controlled = false
-        pending = []
+        await restoreDecisions()
         observer = Task { [weak self] in
             for await event in events {
                 guard !Task.isCancelled else { return }
-                self?.receive(event)
+                await self?.receive(event)
             }
+            guard !Task.isCancelled else { return }
             self?.status = "Disconnected"
             self?.controlled = false
             // Retain unresolved decisions for visible delivery uncertainty after disconnect.
@@ -83,14 +85,13 @@ public final class SessionTranscriptModel {
         defer { acquiring = false }
         do {
             entries = []
-            await channel.clearRequests(sessionID: session.sessionId)
             let result = try await channel.call("session/load", params: .object([
                 "sessionId": .string(session.sessionId), "cwd": .string(session.cwd),
                 "mcpServers": .array([]), "_meta": .object([controllerKey: .bool(true)])
             ]))
             controlled = result["_meta"]?[controllerKey] == .bool(true)
             status = controlled ? "Control acquired" : "View only - control not granted"
-            if controlled { for request in await channel.requests() { receive(request) } }
+            await restoreDecisions()
         } catch { self.error = error.localizedDescription; controlled = false }
     }
 
@@ -137,13 +138,19 @@ public final class SessionTranscriptModel {
     }
 
     public func dismissRequest(_ request: PendingInteraction) {
+        locallyDismissed.insert(request.id)
         pending.removeAll { $0.id == request.id }
+    }
+
+    public func canRespond(to request: PendingInteraction) -> Bool {
+        controlled && !acquiring && decisionDelivery[request.id] == nil
+            && pending.contains(where: { $0.id == request.id })
+            && (request.expiresAt.map { $0 > Date() } ?? true)
     }
 
     public func respond(_ request: PendingInteraction, result: JSONValue) async {
         guard request.expiresAt.map({ $0 > Date() }) ?? true else { dismissRequest(request); return }
-        guard controlled, pending.contains(where: { $0.id == request.id }) else { return }
-        guard decisionDelivery[request.id] == nil else { return }
+        guard canRespond(to: request) else { return }
         decisionDelivery[request.id] = .sending
         do {
             try await channel.respond(to: request, sessionID: session.sessionId, result: result)
@@ -165,9 +172,18 @@ public final class SessionTranscriptModel {
         observer = nil
     }
 
-    private func receive(_ event: JSONRPCMessage) {
-        if let interaction = PendingInteraction(event: event, sessionID: session.sessionId), controlled {
-            if !pending.contains(where: { $0.id == interaction.id }) { pending.append(interaction) }
+    private func restoreDecisions() async {
+        let retained = await channel.pendingDecisions(sessionID: session.sessionId)
+        guard !Task.isCancelled else { return }
+        pending = retained.map(\.0).filter { !locallyDismissed.contains($0.id) }
+        decisionDelivery = Dictionary(uniqueKeysWithValues: retained.compactMap { request, state in
+            state == .pending ? nil : (request.id, state)
+        })
+    }
+
+    private func receive(_ event: JSONRPCMessage) async {
+        if PendingInteraction(event: event, sessionID: session.sessionId) != nil {
+            await restoreDecisions()
             return
         }
         guard event.method == "session/update",
@@ -176,8 +192,7 @@ public final class SessionTranscriptModel {
               let kind = update["sessionUpdate"]?.stringValue else { return }
         if let key = controllerKey, update["_meta"]?[key] == .bool(false) {
             controlled = false
-            pending = []
-            Task { await channel.clearRequests(sessionID: session.sessionId) }
+            await restoreDecisions()
             status = "Control lost - view only"
         }
         switch kind {
@@ -212,10 +227,10 @@ public struct SessionTranscriptView: View {
             }
             if let error = model.error { Text(error).foregroundStyle(.red) }
             if let request = model.pending.first {
-                InteractionView(request: request, dismiss: { model.dismissRequest(request) }) { result in
+                InteractionView(request: request, answersEnabled: model.canRespond(to: request),
+                                allowsLocalDismiss: model.decisionDelivery[request.id] == .uncertain, dismiss: { model.dismissRequest(request) }) { result in
                     Task { await model.respond(request, result: result) }
                 }
-                .disabled(!model.controlled || model.decisionDelivery[request.id] != nil)
                 if let state = model.decisionDelivery[request.id] {
                     Text(state == .sending ? "Submitting decision..." : "Delivery uncertain - check the original request on the host.")
                         .foregroundStyle(.secondary)
