@@ -1,0 +1,117 @@
+{
+  "dateUTC": "2026-10-17T06:40:38.397749+00:00",
+  "productCommit": "cd7d7023506e26cc5b2cd4eda90faa5503b8d03d",
+  "status": "BLOCKED_AT_ADAPTER_PREFLIGHT",
+  "scope": "Installed Forge-family ACP profile for isolated HarnessDesk real workflow; no UI acceptance",
+  "clientVersion": "Not launched; candidate native client source cd7d702",
+  "bridgeVersion": "Not launched; candidate bridge source cd7d702; bridge/target/debug/harnessdesk-bridge absent",
+  "installedArtifacts": [
+    {
+      "path": "/Users/kooshapari/.local/bin/forge",
+      "sha256": "4b26bfe8dfcadd371b8cb0d0d6709e67d5da7d048dffb7e0b2827eff1a954d10",
+      "bytes": 39878512,
+      "sourceCommit": "UNKNOWN; installed binary has no source receipt verified in this run",
+      "probes": [
+        {
+          "arguments": [
+            "--version"
+          ],
+          "exitCode": 0,
+          "output": "forge 2.13.21-h.0.2.7"
+        },
+        {
+          "arguments": [
+            "--help"
+          ],
+          "exitCode": 0,
+          "output": "Usage: forge [OPTIONS] [COMMAND]\n\nCommands:\n  agent         Manage agents\n  zsh           Generate shell extension scripts\n  list          List agents, models, providers, tools, or MCP servers\n  banner        Display the banner with version information\n  info          Show configuration, active model, and environment status\n  config        Get, set, or list configuration values\n  conversation  Manage conversation history and state\n  sessions      Import standard Forge sessions into the isolated HeliosLite store\n  commit        Generate and optionally commit changes with AI-generated message\n  mcp           Manage Model Context Protocol servers\n  suggest       Suggest shell commands from natural language\n  provider      Manage API provider authentication\n  cmd           Run or list custom commands\n  workspace     Manage workspaces for semantic search\n  data          Process JSONL data through LLM with schema-constrained tools\n  vscode        VS Code integration commands\n  update        Update forge to the latest version\n  setup         Setup zsh integration by updating .zshrc with plugin and theme (alias for `zsh setup`)\n  doctor        Run diagnostics on shell environment (alias for `zsh doctor`)\n  logs          Stream forge log output (defaults to the most recent log file)\n  select        Interactive fuzzy item picker\n  maintenance   Database maintenance commands. Safe to run at any time; idempotent\n  import        One-way import of conversations from an official forge-lineage SQLite database\n  export        One-way export of conversations from this repository to a freshly-created official-schema SQLite file\n  migrate       Migrate the legacy ~/.forge data directory into the canonical ~/.helioslite data directory\n  test          Run tests or benchmarks using `cargo test` / `cargo bench`\n  forget        Delete conversations by exact id, source, or age\n  heliosdoctor  Print heliosLite/forge environment diagnostics (base path, db path, updater channel, binary identity)\n  agileplus     Inspect the AgilePlus 31-pillar scorecard and velocity reports\n  lsp           Query language-server capabilities (diagnostics, hover, definitions, references, rename) through the forge_lsp facade\n  share         Publish, subscribe, broadcast, and serve the in-process ShareCLI realtime relay\n  help          Print this message or the help of the given subcommand(s)\n\nOptions:\n  -p, --prompt <PROMPT>\n          Direct prompt to process without entering interactive mode.\n          \n          When provided, executes a single command and exits instead of starting an interactive session. Content can also be piped: `cat prompt.txt | forge`.\n\n      --conversation <CONVERSATION>\n          Path to a JSON file containing the conversation to execute\n\n      --conversation-id <CONVERSATION_ID>\n          Conversation ID to use for this session.\n          \n          When provided, resumes or continues an existing conversation instead of generating a new conversation ID.\n\n  -C, --directory <DIRECTORY>\n          Working directory to use before starting the session.\n          \n          When provided, changes to this directory before starting forge.\n\n      --sandbox <SANDBOX>\n          Name for an isolated git worktree to create for experimentation\n\n      --verbose\n          Enable verbose logging output\n\n      --check-a11y\n          Run accessibility audit on CLI output\n\n      --agent <AGENT>\n          Agent ID to use for this session\n\n  -e, --event <EVENT>\n          Event to dispatch to the workflow in JSON format\n\n      --stream-json\n          Emit each streaming ChatResponse as one NDJSON line to stdout\n\n      --stream-json-log <STREAM_JSON_LOG>\n          Path to append NDJSON streaming log to\n\n  -h, --help\n          Print help (see a summary with '-h')\n\n  -V, --version\n          Print version"
+        },
+        {
+          "arguments": [
+            "acp",
+            "--help"
+          ],
+          "exitCode": 2,
+          "output": "error: unrecognized subcommand 'acp'\n\n  tip: a similar subcommand exists: 'mcp'\n\nUsage: forge [OPTIONS] [COMMAND]\n\nFor more information, try '--help'."
+        },
+        {
+          "arguments": [
+            "--acp",
+            "--help"
+          ],
+          "exitCode": 2,
+          "output": "error: unexpected argument '--acp' found\n\nUsage: forge [OPTIONS] [COMMAND]\n\nFor more information, try '--help'."
+        }
+      ]
+    },
+    {
+      "path": "/Users/kooshapari/.helioslite/bin/helioslite",
+      "sha256": "88a4c413ce57d5c747bc86975daee6302901722cabe1b38109a471b7afbf7c06",
+      "bytes": 40463040,
+      "sourceCommit": "UNKNOWN; installed binary has no source receipt verified in this run",
+      "probes": [
+        {
+          "arguments": [
+            "--version"
+          ],
+          "exitCode": 0,
+          "output": "helioslite 2.13.21-h.0.2.9"
+        },
+        {
+          "arguments": [
+            "--help"
+          ],
+          "exitCode": 0,
+          "output": "Usage: helioslite [OPTIONS] [COMMAND]\n\nCommands:\n  agent         Manage agents\n  zsh           Generate shell extension scripts\n  list          List agents, models, providers, tools, or MCP servers\n  banner        Display the banner with version information\n  info          Show configuration, active model, and environment status\n  config        Get, set, or list configuration values\n  conversation  Manage conversation history and state\n  sessions      Import standard Forge sessions into the isolated HeliosLite store\n  commit        Generate and optionally commit changes with AI-generated message\n  mcp           Manage Model Context Protocol servers\n  suggest       Suggest shell commands from natural language\n  provider      Manage API provider authentication\n  cmd           Run or list custom commands\n  workspace     Manage workspaces for semantic search\n  data          Process JSONL data through LLM with schema-constrained tools\n  vscode        VS Code integration commands\n  update        Update forge to the latest version\n  setup         Setup zsh integration by updating .zshrc with plugin and theme (alias for `zsh setup`)\n  doctor        Run diagnostics on shell environment (alias for `zsh doctor`)\n  logs          Stream forge log output (defaults to the most recent log file)\n  select        Interactive fuzzy item picker\n  maintenance   Database maintenance commands. Safe to run at any time; idempotent\n  import        One-way import of conversations from an official forge-lineage SQLite database\n  export        One-way export of conversations from this repository to a freshly-created official-schema SQLite file\n  migrate       Migrate the legacy ~/.forge data directory into the canonical ~/.helioslite data directory\n  test          Run tests or benchmarks using `cargo test` / `cargo bench`\n  forget        Delete conversations by exact id, source, or age\n  heliosdoctor  Print heliosLite/forge environment diagnostics (base path, db path, updater channel, binary identity)\n  agileplus     Inspect the AgilePlus 31-pillar scorecard and velocity reports\n  lsp           Query language-server capabilities (diagnostics, hover, definitions, references, rename) through the forge_lsp facade\n  share         Publish, subscribe, broadcast, and serve the in-process ShareCLI realtime relay\n  help          Print this message or the help of the given subcommand(s)\n\nOptions:\n  -p, --prompt <PROMPT>\n          Direct prompt to process without entering interactive mode.\n          \n          When provided, executes a single command and exits instead of starting an interactive session. Content can also be piped: `cat prompt.txt | forge`.\n\n      --conversation <CONVERSATION>\n          Path to a JSON file containing the conversation to execute\n\n      --conversation-id <CONVERSATION_ID>\n          Conversation ID to use for this session.\n          \n          When provided, resumes or continues an existing conversation instead of generating a new conversation ID.\n\n  -C, --directory <DIRECTORY>\n          Working directory to use before starting the session.\n          \n          When provided, changes to this directory before starting forge.\n\n      --sandbox <SANDBOX>\n          Name for an isolated git worktree to create for experimentation\n\n      --verbose\n          Enable verbose logging output\n\n      --check-a11y\n          Run accessibility audit on CLI output\n\n      --agent <AGENT>\n          Agent ID to use for this session\n\n  -e, --event <EVENT>\n          Event to dispatch to the workflow in JSON format\n\n      --stream-json\n          Emit each streaming ChatResponse as one NDJSON line to stdout\n\n      --stream-json-log <STREAM_JSON_LOG>\n          Path to append NDJSON streaming log to\n\n  -h, --help\n          Print help (see a summary with '-h')\n\n  -V, --version\n          Print version"
+        },
+        {
+          "arguments": [
+            "acp",
+            "--help"
+          ],
+          "exitCode": 2,
+          "output": "error: unrecognized subcommand 'acp'\n\n  tip: a similar subcommand exists: 'mcp'\n\nUsage: helioslite [OPTIONS] [COMMAND]\n\nFor more information, try '--help'."
+        },
+        {
+          "arguments": [
+            "--acp",
+            "--help"
+          ],
+          "exitCode": 2,
+          "output": "error: unexpected argument '--acp' found\n\nUsage: helioslite [OPTIONS] [COMMAND]\n\nFor more information, try '--help'."
+        }
+      ]
+    }
+  ],
+  "historicalEvidence": {
+    "receipt": "docs/qualification/2026-10-01-native-bridge.json",
+    "adapterSource": "61efe6e0aaadddce4490b9ea521dbd6f40c45c25",
+    "adapterBinarySHA256": "d21713f6b7779babd6425a2c2882dbfcfc2043ee773d18786e420ea75e8806cc",
+    "fixturePath": "/private/tmp/hl-actor-_svi8pbg/fixture.json",
+    "fixtureExists": false,
+    "currentAcceptance": false
+  },
+  "observations": [
+    "Installed forge 2.13.21-h.0.2.7 and helioslite 2.13.21-h.0.2.9 reject acp subcommand and --acp flag.",
+    "Repository host bridge accepts browse mode and launches configured adapter executable/arguments; it is not itself a Forge protocol implementation.",
+    "Historical actor scripts require an external fixture with binary/acpArguments/environment; absent fixture cannot be recreated by guessing.",
+    "No candidate bridge binary is available at its normal debug path. No Rust build justified until supported adapter profile identified."
+  ],
+  "workflowGates": {
+    "passiveExactSessionHistoryListAttach": "NOT_RUN; supported installed ACP profile not identified",
+    "explicitControlPrompt": "NOT_RUN; supported installed ACP profile not identified",
+    "originalPendingDecision": "NOT_RUN; supported installed ACP profile not identified",
+    "cancel": "NOT_RUN; supported installed ACP profile not identified",
+    "closeReopenWithoutDuplicate": "NOT_RUN; supported installed ACP profile not identified"
+  },
+  "isolation": {
+    "actorsCreated": 0,
+    "modelCalls": 0,
+    "builds": 0,
+    "globalConfigurationChanges": 0,
+    "existingSessionsTouched": false,
+    "screenshotsOrRecordings": false,
+    "servicesInstalledOrDeployed": false
+  },
+  "nextStep": "Identify an attributable supported current Forge ACP adapter executable and exact isolated profile/actor creation recipe; then request build slot, prepare temp workspace/state/pairing/loopback bridge and execute one bounded real witness. Do not use terminal injection or historical fixture substitution."
+}
