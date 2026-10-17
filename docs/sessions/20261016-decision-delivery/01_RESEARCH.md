@@ -18,7 +18,7 @@ swift test --package-path Packages/HarnessDeskCore --jobs 2 \
   --filter DecisionDeliveryTests
 ```
 
-Warm cache copied with APFS clone from PR11 worktree; inherited absolute PCH paths initially failed. Separate module cache corrected this. Final focused test run: 4 tests passed, covering failed-send retention and uncertain replay protection; exact original callback IDs for permission/form; stale session/reused ID rejection; and suspended/concurrent submission.
+Warm cache copied with APFS clone from PR11 worktree; inherited absolute PCH paths initially failed. Separate module cache corrected this. Final focused test run: 5 tests passed, covering failed-send retention and uncertain replay protection; exact original callback IDs for permission/form; stale session/reused ID rejection; suspended/concurrent submission; and disconnected preflight retaining a retryable original.
 
 RED: temporarily reintroduced the original eager incomingRequests removal immediately before sending in the repaired path. `failedSendKeepsOriginalAndBlocksUncertainRetry` failed at line32: pending request count was not1. Restored the repair; all4tests passed. This RED is an explicit regression mutation reproducing original behavior, not an unmodified-baseline run. Receipts captured in /tmp/hdesk-decision-red.log and /tmp/hdesk-decision-green.log.
 

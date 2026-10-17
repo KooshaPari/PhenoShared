@@ -80,6 +80,18 @@ import Testing
         #expect(await channel.requests().count == 1)
     }
 
+    @Test func disconnectedPreflightPreservesRetryableOriginal() async throws {
+        let channel = JSONRPCClient(url: URL(string: "ws://localhost")!, bearerToken: nil)
+        let original = event()
+        let request = try #require(PendingInteraction(event: original, sessionID: "original"))
+        await channel.recordIncomingRequest(original)
+        await #expect(throws: (any Error).self) {
+            try await channel.respond(to: request, sessionID: "original", result: .string("allow"))
+        }
+        #expect(await channel.requests().count == 1)
+        #expect(await channel.deliveryState(for: request) == .pending)
+    }
+
     @Test func suspendedSendRetainsRequestAndRejectsConcurrentSubmission() async throws {
         actor Gate {
             var release: CheckedContinuation<Void, Never>?
