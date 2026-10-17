@@ -1,0 +1,16 @@
+{
+  "record_class": "PUBLICATION_RECEIPT",
+  "observed_at": "2026-10-17T20:11:07.481461+00:00",
+  "repository": "https://github.com/KooshaPari/HarnessDesk",
+  "pull_request": "https://github.com/KooshaPari/HarnessDesk/pull/22",
+  "state": "OPEN",
+  "base_branch": "codex/state-forward-docket-20261017",
+  "base_head": "3a5413611eea8eeeb8c29a9585ed2e98b048c2f8",
+  "content_commit": "30361ea86f06026ca4ec1e7eba9a2877b9b1924d",
+  "head_branch": "codex/native-launch-delta-20261017",
+  "pdf_local_only": true,
+  "pdf_sha256": "bb257d8f62a3368c8b5ed35db8d1ad0720678459e376bd06fcca556e4ef6ec4c",
+  "canonical_delta_sha256": "211ed5c8d6735c5526100975925e7fd9b519a7b56d648790ad00cac6bd1ec7d4",
+  "manifest_sha256": "ab681482ed7f92f1662dece31ed567b5b7f36b00625a78f2944f30ab2fb2c6bb",
+  "boundary": "Open owner-fork PR, no default merge/deploy/release/product acceptance. Receipt follows content commit and does not embed its own commit identity."
+}
