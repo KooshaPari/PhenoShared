@@ -92,6 +92,70 @@ fn verify(app: &App, terminal: &TerminalBinding) -> io::Result<()> {
     Ok(())
 }
 
+fn run(app: &App, target: &TerminalBinding, args: &[&str]) -> io::Result<Value> {
+    let program = app
+        .config
+        .herdr
+        .as_ref()
+        .ok_or_else(|| io::Error::other("Herdr not configured"))?;
+    let mut command = std::process::Command::new(program);
+    command
+        .args(["--session", &target.herdr_session])
+        .args(args)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::null());
+    let output = command.output()?;
+    if !output.status.success() {
+        return Err(io::Error::other("Herdr request failed"));
+    }
+    let body: Value = serde_json::from_slice(&output.stdout).map_err(io::Error::other)?;
+    if body.get("error").is_some() {
+        return Err(io::Error::new(
+            io::ErrorKind::PermissionDenied,
+            "Herdr rejected request",
+        ));
+    }
+    Ok(body.get("result").cloned().unwrap_or(body))
+}
+
+/// Raises/foregrounds the pane behind `target` so an operator sees it.
+///
+/// Herdr's `agent focus` resolves an agent target by public pane id first, then
+/// by unique agent name, so the pane id is authoritative and unambiguous.
+pub fn focus(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
+    let name = params["terminalId"]
+        .as_str()
+        .ok_or_else(|| io::Error::other("terminalId required"))?;
+    let target = binding(app, device, name)?;
+    verify(app, target)?;
+    let result = run(app, target, &["agent", "focus", &target.pane_id])?;
+    let agent = result["agent"].clone();
+    if agent["pane_id"] != target.pane_id {
+        return Err(io::Error::new(
+            io::ErrorKind::PermissionDenied,
+            "Herdr focused an unexpected pane",
+        ));
+    }
+    // `pane current` is not authoritative for which pane holds focus, so confirm
+    // against the layout before reporting success.
+    let edges = run(app, target, &["pane", "edges", "--current"])?;
+    let focused = &edges["edges"]["layout"]["focused_pane_id"];
+    if focused != target.pane_id.as_str() {
+        return Err(io::Error::new(
+            io::ErrorKind::PermissionDenied,
+            "Herdr did not raise the requested pane",
+        ));
+    }
+    Ok(json!({"focused":true,"terminalId":name,"paneId":target.pane_id,
+        "sessionId":target.session_id,"verifiedPaneId":focused,"agent":agent}))
+}
+
+/// Reports whether Herdr can raise panes, so advertisement is never a literal.
+pub fn focus_available(app: &App) -> bool {
+    app.config.herdr.is_some() && !app.config.terminals.is_empty()
+}
+
 pub fn handle(app: &App, device: &Device, method: &str, params: &Value) -> io::Result<Value> {
     let id = params["connectionId"]
         .as_str()
