@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0-owner",
-  "snapshot_id": "browser-sfd-20261017T0900Z",
+  "snapshot_id": "browser-sfd-20261017T0933Z",
   "baseline_id": "browser-full-intent-20261017-v1",
-  "observed_at": "2026-10-17T09:28:00Z",
+  "observed_at": "2026-10-17T09:33:00Z",
   "subject_id": "browser-local-qualification-and-mature-intent",
   "repo_base": "192ccd6fad026ca3799648313beb3eb2a35295fd",
   "sections": [
@@ -64,7 +64,8 @@
         "This is the first SFD baseline for this project, ID browser-full-intent-20261017-v1. The prior six-file audit is retained as historical evidence, not treated as a compatible scored snapshot. Therefore no like-for-like hourly percentage delta is claimed. Subsequent snapshots must retain leaf membership or explicitly restate the denominator.",
         "New engineering outcomes in this run are confined to offline evidence tooling and reproducible dossier generation. They do not earn browser runtime, capacity, auth, or user-value credit. The explicit-CDP root-cause explanation became stronger after official binary/source equivalence; the corrected operation has no live result. Independent semantic acceptance is still pending.",
         "SFD axes are engineering, usable and assurance. Raw implementation checkpoints and human validation live in supplemental owner records. Applicable unknown leaves remain in denominators; overlapping R requirements map to WBS leaves instead of being counted again. Assessed pass rate P/(P+F), coverage (P+F)/(P+F+U), and verified satisfaction P/(P+F+U) require accepted current observations. With no accepted adjudication, engineering coverage 0/16 and satisfaction 0/16; usable coverage 0/4 and satisfaction 0/4; assurance coverage 0/5 and satisfaction 0/5; each assessed pass rate is undefined. Axes are not added into a product completion score. This is an assurance accounting state, not a claim that all implementation is absent.",
-        "The four journey leaves are a proposed initial coverage decomposition, not a claim that the mature journey set is exhaustively enumerated. Full source/conversation archaeology could add leaves; any such addition requires an explicit denominator restatement. The baseline currently covers 16 WBS goals and 15 mapped requirements; implementation maturity remains UNKNOWN rather than equating authored source with done."
+        "The four journey leaves are a proposed initial coverage decomposition, not a claim that the mature journey set is exhaustively enumerated. Full source/conversation archaeology could add leaves; any such addition requires an explicit denominator restatement. The baseline currently covers 16 WBS goals and 15 mapped requirements; implementation maturity remains UNKNOWN rather than equating authored source with done.",
+        "Correction snapshot0933Z retains all prior denominators and zero accepted browser credit. It corrects the offline output-overwrite wording and adds the real Master Kit owner-package receipts; previous snapshot0900Z is retained immutably under snapshots/ and in publication commitdbd2d35fcefb1ba215cf5567a34d446f2010f5c5. No runtime change or user feedback is inferred."
       ],
       "tables": [],
       "diagram": "FULL INTENT\n+-- Engineering W01-W16: 0 accepted / 16\n|   +-- W03 startup: latest runtime FAIL; corrected command NOT_RUN\n|   +-- W01 evidence: offline integrity tooling added (separate slice)\n+-- Usable U01-U04: 0 accepted / 4\n+-- Assurance A01-A05: 0 accepted / 5\n+-- Raw implementation: UNKNOWN denominator\n+-- Human validation: UNKNOWN; no observed user trial\n\nDelta: retained legacy evidence + new offline tools + stronger diagnosis\n       no browser outcome credit earned; no scope silently removed"
@@ -186,7 +187,7 @@
       "paragraphs": [
         "The repository is an audit/evidence tool with a real offline CLI path. The source platform kit remains a qualification prototype. An evidence checker reads supplied files and emits durable JSON; it neither runs browsers nor converts recorded cleanup declarations into fresh independent proof. No authenticated GUI/API/SDK is claimed.",
         "Technical inspection of one saved failed trial is useful for operator diagnosis. It does not deliver the mature browser journey. Actual operator validation of even the new offline CLI has not been observed. The first browser CVP must preserve its local execution identity and prove a real outcome before broader rankings become useful.",
-        "Real local journey exercised by implementation owner: python3 tools/evidence_audit.py /Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d --output /Users/kooshapari/Downloads/browser-project-offline-evidence-audit-20261017.json. Result exits1 as designed, ATTACH_FAILED / RECORDED_CONFIRMED / MATCHED_LOCAL_MANIFEST,29 matching records. Durable output is JSON. Restart is a new read-only CLI process; existing output is refused, path escapes/symlinks and mutated input are negative controls. RECORDED_CONFIRMED means saved cleanup assertions, not fresh process proof."
+        "Real local journey exercised by implementation owner: python3 tools/evidence_audit.py /Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d --output /Users/kooshapari/Downloads/browser-project-offline-evidence-audit-20261017.json. Result exits1 as designed, ATTACH_FAILED / RECORDED_CONFIRMED / MATCHED_LOCAL_MANIFEST,29 matching records. Durable output is JSON. Restart is a new read-only CLI process; safe external output is written atomically and may replace an existing report; output into input or through symlinks is refused, and path escapes/mutated inputs are negative controls. RECORDED_CONFIRMED means saved cleanup assertions, not fresh process proof."
       ],
       "tables": [
         {
@@ -852,7 +853,7 @@
         "Canonical owner source for this reading edition is reports/state-forward-v1/dossier.json. scripts/build_docket.py generates ASSESSMENT.md, ASSESSMENT.html and output/pdf/browser-state-forward-docket.pdf from it. build.json binds generator version, source/output hashes and evaluator versions. Snapshot JSON is an SFD supplemental view; authored owner records preserve raw implementation and validation dimensions.",
         "The original six Markdown audit files remain immutable historical records at base192ccd6fad026ca3799648313beb3eb2a35295fd. Their stale PENDING statements must be read as historical snapshots superseded by this edition, not current commands. The mature source implementation still lives in preserved qualification archives/local kit and is not silently adopted by this report.",
         "Publication receipts (branch, full SHA, remote match, private status, PR/default branch state), page inspection and Safari opening belong in build/publication receipts after actual execution. A local document, pushed branch, open PR, merged default branch, installed artifact and accepted product are distinct. No such state is inferred from generation alone.",
-        "This is an owner-held supplemental SFD docket, not a claim of full retained-core Master Assessment Kit qualification. SFD validate/rollup results are recorded; retained-core dossier initialization, criterion bindings/instrument qualification and AgilePlus/Tracera ingestion remain pending. We preserve the existing kit instead of inventing compatible receipts. PDF has semantic text but is not tagged; accessible HTML is the primary structured reading equivalent."
+        "This is an owner-held supplemental SFD docket, not a claim of full retained-core Master Assessment Kit qualification. SFD validate/rollup results are recorded. The subsequent actual Master Kit owner package has subject/assignment/assessment/dossier,26 selected criteria,26 unqualified bindings/results and4 portable evidence references, with all product results UNKNOWN. Actual dossier render/verify, retained core68 self-tests and three owner-package tamper controls passed. Both distribution check-package commands fail on missing qualification/unit-tests.log in the immutable tracked distribution; no logs or manifests were fabricated. Instrument qualification and AgilePlus/Tracera ingestion remain pending. We preserve the existing kit instead of inventing compatible receipts. PDF has semantic text but is not tagged; accessible HTML is the primary structured reading equivalent."
       ],
       "tables": [
         {
@@ -1045,12 +1046,12 @@
   "sfd_snapshot": {
     "schema_version": "1.0.0",
     "record_class": "OPERATIONAL",
-    "snapshot_id": "browser-sfd-20261017T0900Z",
-    "previous_snapshot_id": null,
+    "snapshot_id": "browser-sfd-20261017T0933Z",
+    "previous_snapshot_id": "browser-sfd-20261017T0900Z",
     "product_id": "browser-computer-use",
     "subject_id": "browser-local-qualification-and-mature-intent",
     "baseline_id": "browser-full-intent-20261017-v1",
-    "as_of": "2026-10-17T09:27:35.752016+00:00",
+    "as_of": "2026-10-17T09:33:00Z",
     "evidence": [
       {
         "id": "E0",
@@ -1706,5 +1707,13 @@
       "cleanup": "RECORDED_CONFIRMED",
       "user_acceptance": null
     }
-  ]
+  ],
+  "correction_event": {
+    "prior_snapshot": "browser-sfd-20261017T0900Z",
+    "classification": "DOC_CORRECTION_AND_MASTER_OWNER_PACKAGE",
+    "retained_axes": "engineering0/16;usable0/4;assurance0/5 accepted pass",
+    "earned_browser_credit": 0,
+    "scope_change": false,
+    "source_note": "Safe external output can be atomically replaced; input/symlink output paths refused"
+  }
 }

@@ -1,0 +1,56 @@
+{
+  "observed_at": "2026-10-17T09:32:33.738017+00:00",
+  "python": "3.12",
+  "package_source_path": "PhenoRegistry handbook/specs/assessment/agent-lab-dossiers-v1.1",
+  "renderer_sha256": "6504776ad4708c2799d3fbc50bbabc8d403a004ce42cb074e67b648a94f809ba",
+  "core_sha256": "ac58230d111f1bb4542ad0818bd15e618b30067cc0f1c09d10355f6b21e48c52",
+  "checks": [
+    {
+      "check": "owner positive dossier.verify",
+      "result": {
+        "status": "CONSISTENT",
+        "dossier_id": "BROWSER-DOSSIER-20261017",
+        "example_class": "REAL_ASSESSMENT",
+        "outputs_checked": 6,
+        "claim_limit": "Record, local digest, and rendering consistency only; not independent authentication or real-product acceptance."
+      }
+    },
+    {
+      "check": "tampered raw evidence",
+      "result": "EXPECTED_REJECTION",
+      "reason": "evidence digest mismatch: B-E02"
+    },
+    {
+      "check": "assignment edit without lock rebinding",
+      "result": "EXPECTED_REJECTION",
+      "reason": "assignment digest mismatch"
+    },
+    {
+      "check": "symlink evidence",
+      "result": "EXPECTED_REJECTION",
+      "reason": "symlink forbidden: raw/evidence-cli-result.json"
+    },
+    {
+      "check": "tools/dossier.py check-package",
+      "exit_code": 2,
+      "result": "{\n  \"status\": \"ERROR\",\n  \"message\": \"missing regular file: core-v1.0/qualification/unit-tests.log\"\n}\n",
+      "output_sha256": "48cfe4910873d1b5fdc9777ee2c1e5a9bcf64ab4a361369c1c83efd13c7ed22b"
+    },
+    {
+      "check": "core-v1.0/tools/pep.py check-package",
+      "exit_code": 2,
+      "result": "{\"status\": \"ERROR\", \"message\": \"missing regular file: qualification/unit-tests.log\"}\n",
+      "output_sha256": "cf0cccc0019b0e525eb0c410c7f6e26d4cd62f0f9d8440ed977b62592498d520"
+    },
+    {
+      "check": "core-v1.0/tools/pep.py self-test",
+      "exit_code": 0,
+      "result": "t_kernel.KernelTests.test_64_undefined_denominator_not_perfect) ... ok\ntest_65_unknown_evidence_record_rejected (test_kernel.KernelTests.test_65_unknown_evidence_record_rejected) ... ok\ntest_66_invalid_expiry_order_rejected (test_kernel.KernelTests.test_66_invalid_expiry_order_rejected) ... ok\ntest_67_deterministic_reduction (test_kernel.KernelTests.test_67_deterministic_reduction) ... ok\ntest_68_source_kind_mismatch_rejected (test_kernel.KernelTests.test_68_source_kind_mismatch_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 68 tests in 3.975s\n\nOK\n",
+      "output_sha256": "2331eaf3ec3f7c68866d4f84c2cb35ac5d77bde21d67573abb8689642033dd66"
+    }
+  ],
+  "scope": "Record consistency and local negative controls only; not maturebrowser acceptance",
+  "distribution_blocker": "Both immutable-distribution check-package commands fail because tracked manifest references absent qualification/unit-tests.log; did not fabricate logs or patch manifests. Retained core68tests actually PASS; owner render/verify and3tamper controls PASS.",
+  "kit_source_revision": "1d438f62aaec12742be454786f63f95528cdcf8e",
+  "note": "Kit gitarchive HEAD at09:30; same observedcommit timestamp09:09. Renderer/core hashes pinned; logs absent in trackeddistribution."
+}

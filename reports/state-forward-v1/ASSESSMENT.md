@@ -26,6 +26,8 @@ SFD axes are engineering, usable and assurance. Raw implementation checkpoints a
 
 The four journey leaves are a proposed initial coverage decomposition, not a claim that the mature journey set is exhaustively enumerated. Full source/conversation archaeology could add leaves; any such addition requires an explicit denominator restatement. The baseline currently covers 16 WBS goals and 15 mapped requirements; implementation maturity remains UNKNOWN rather than equating authored source with done.
 
+Correction snapshot0933Z retains all prior denominators and zero accepted browser credit. It corrects the offline output-overwrite wording and adds the real Master Kit owner-package receipts; previous snapshot0900Z is retained immutably under snapshots/ and in publication commitdbd2d35fcefb1ba215cf5567a34d446f2010f5c5. No runtime change or user feedback is inferred.
+
 ```text
 FULL INTENT
 +-- Engineering W01-W16: 0 accepted / 16
@@ -84,7 +86,7 @@ The repository is an audit/evidence tool with a real offline CLI path. The sourc
 
 Technical inspection of one saved failed trial is useful for operator diagnosis. It does not deliver the mature browser journey. Actual operator validation of even the new offline CLI has not been observed. The first browser CVP must preserve its local execution identity and prove a real outcome before broader rankings become useful.
 
-Real local journey exercised by implementation owner: python3 tools/evidence_audit.py /Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d --output /Users/kooshapari/Downloads/browser-project-offline-evidence-audit-20261017.json. Result exits1 as designed, ATTACH_FAILED / RECORDED_CONFIRMED / MATCHED_LOCAL_MANIFEST,29 matching records. Durable output is JSON. Restart is a new read-only CLI process; existing output is refused, path escapes/symlinks and mutated input are negative controls. RECORDED_CONFIRMED means saved cleanup assertions, not fresh process proof.
+Real local journey exercised by implementation owner: python3 tools/evidence_audit.py /Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d --output /Users/kooshapari/Downloads/browser-project-offline-evidence-audit-20261017.json. Result exits1 as designed, ATTACH_FAILED / RECORDED_CONFIRMED / MATCHED_LOCAL_MANIFEST,29 matching records. Durable output is JSON. Restart is a new read-only CLI process; safe external output is written atomically and may replace an existing report; output into input or through symlinks is refused, and path escapes/mutated inputs are negative controls. RECORDED_CONFIRMED means saved cleanup assertions, not fresh process proof.
 
 | Layer | Audit/evidence tool | Browser execution platform |
 | --- | --- | --- |
@@ -320,7 +322,7 @@ The original six Markdown audit files remain immutable historical records at bas
 
 Publication receipts (branch, full SHA, remote match, private status, PR/default branch state), page inspection and Safari opening belong in build/publication receipts after actual execution. A local document, pushed branch, open PR, merged default branch, installed artifact and accepted product are distinct. No such state is inferred from generation alone.
 
-This is an owner-held supplemental SFD docket, not a claim of full retained-core Master Assessment Kit qualification. SFD validate/rollup results are recorded; retained-core dossier initialization, criterion bindings/instrument qualification and AgilePlus/Tracera ingestion remain pending. We preserve the existing kit instead of inventing compatible receipts. PDF has semantic text but is not tagged; accessible HTML is the primary structured reading equivalent.
+This is an owner-held supplemental SFD docket, not a claim of full retained-core Master Assessment Kit qualification. SFD validate/rollup results are recorded. The subsequent actual Master Kit owner package has subject/assignment/assessment/dossier,26 selected criteria,26 unqualified bindings/results and4 portable evidence references, with all product results UNKNOWN. Actual dossier render/verify, retained core68 self-tests and three owner-package tamper controls passed. Both distribution check-package commands fail on missing qualification/unit-tests.log in the immutable tracked distribution; no logs or manifests were fabricated. Instrument qualification and AgilePlus/Tracera ingestion remain pending. We preserve the existing kit instead of inventing compatible receipts. PDF has semantic text but is not tagged; accessible HTML is the primary structured reading equivalent.
 
 | Artifact | Canonical or generated | Purpose |
 | --- | --- | --- |

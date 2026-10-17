@@ -1,0 +1,24 @@
+{
+  "kind": "decision",
+  "schema_version": "1.0.0",
+  "id": "B-D01",
+  "record_status": "OPERATIONAL",
+  "created_at": "2026-10-17T09:33:22.880134+00:00",
+  "subject_ref": "subject.json",
+  "authority_ref": "raw/authority-and-intent.json",
+  "disposition": "IMPROVE",
+  "status": "PROPOSED",
+  "evidence_refs": [
+    "B-E01",
+    "B-E02"
+  ],
+  "alternatives": [
+    "Qualify existing package with minimal ownedcontrol layer",
+    "Inspect namedexisting implementationrepo thenadopt",
+    "Keep qualification-only if explicitly chosen"
+  ],
+  "rationale": "Prioritize real operatoroutcome while preserving complete knownintent and no-capture limits; existingrepo direction accepted, exactname unresolved",
+  "resource_envelope_ref": "raw/subject-environment.json",
+  "reversal_condition": "Operator changes intent or evidence invalidates selectedtask/owner",
+  "execution_receipt_refs": []
+}

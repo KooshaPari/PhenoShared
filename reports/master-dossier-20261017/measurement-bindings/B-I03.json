@@ -1,0 +1,31 @@
+{
+  "kind": "measurement-binding",
+  "schema_version": "1.0.0",
+  "id": "MB-B-I03",
+  "record_status": "OPERATIONAL",
+  "created_at": "2026-10-17T09:31:55.548117+00:00",
+  "criterion_id": "PEP-03-01-01",
+  "instance_id": "B-I03",
+  "subject_scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification",
+  "modality": "STRUCTURAL",
+  "method": "Proposed unqualified instrument: Enumerate actual entrypoints, exports, jobs, assets and dependencies using parsers and observed behavior; label inference and collection limits. Evaluate this predicate specifically: The inventory identifies actual externally reachable entrypoints.",
+  "expected_behavior": "The inventory identifies actual externally reachable entrypoints.",
+  "units_or_anchors": "Exact subject, required negative controls and independent semantic review; no score threshold invented",
+  "environment_ref": "raw/subject-environment.json",
+  "fixtures": [],
+  "positive_control": "Use a valid record or structure satisfying the predicate and confirm acceptance. Target predicate: The inventory identifies actual externally reachable entrypoints.",
+  "negative_control": "Remove or alter the specific required binding or structure while leaving plausible surrounding files; confirm rejection. Target predicate: The inventory identifies actual externally reachable entrypoints.",
+  "qualification_refs": [],
+  "resource_limit": "Offline owner-record review only; no live browser or new external action authorized by package",
+  "side_effects": [
+    "Local generated dossier files only"
+  ],
+  "authority_ref": "raw/authority-and-intent.json",
+  "freshness_rule": "Invalidate dependent conclusions on subject/oracle/config changes; no accepted result yet",
+  "evidence_requirements": [
+    "Actual parsed records or observed metadata",
+    "Pinned subject and parser version",
+    "Input/output digests",
+    "Explicit inspected and excluded scope"
+  ]
+}

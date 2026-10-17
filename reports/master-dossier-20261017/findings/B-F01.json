@@ -1,0 +1,23 @@
+{
+  "kind": "finding",
+  "schema_version": "1.0.0",
+  "id": "B-F01",
+  "record_status": "OPERATIONAL",
+  "created_at": "2026-10-17T09:33:22.880134+00:00",
+  "subject_ref": "subject.json",
+  "instance_refs": [
+    "B-I06"
+  ],
+  "class": "VERIFICATION_GAP",
+  "severity": "CRITICAL",
+  "claim": "No completed browser task or corrected retained-target attach acceptance in current bounded evidence; saved tool result records ATTACH_FAILED",
+  "evidence_refs": [
+    "B-E01",
+    "B-E02"
+  ],
+  "counterevidence_refs": [],
+  "owner_ref": "runtime owner under coordinator",
+  "next_action_kind": "TEST",
+  "status": "PROPOSED",
+  "wakeup_condition": "Exact corrected target-binding candidate with distinct permitted runtime receipt"
+}

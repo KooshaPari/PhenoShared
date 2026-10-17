@@ -1,0 +1,26 @@
+{
+  "kind": "stdlib trace executable line coverage; subprocess CLI not counted",
+  "subject_sha256": "5b606838843d6204926a1ee2b2dd60d8416651375529913ee4a79dd024361b64",
+  "executed_lines": 134,
+  "executable_lines": 147,
+  "line_coverage_percent": 91.16,
+  "missing_lines": [
+    32,
+    40,
+    50,
+    78,
+    95,
+    98,
+    100,
+    142,
+    153,
+    155,
+    158,
+    159,
+    166
+  ],
+  "tests_run": 21,
+  "tests_passed": true,
+  "branch_coverage": "NOT_MEASURED",
+  "atlas_gate": "NOT_CLAIMED"
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "measurement-binding",
+  "schema_version": "1.0.0",
+  "id": "MB-B-I14",
+  "record_status": "OPERATIONAL",
+  "created_at": "2026-10-17T09:31:55.548117+00:00",
+  "criterion_id": "PEP-14-01-01",
+  "instance_id": "B-I14",
+  "subject_scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification",
+  "modality": "SEMANTIC",
+  "method": "Proposed unqualified instrument: Map assets, actors, entrypoints and trust boundaries; derive plausible misuse cases and challenge assumptions with authorized tests. Evaluate this predicate specifically: Sensitive assets are identified for the selected product slice.",
+  "expected_behavior": "Sensitive assets are identified for the selected product slice.",
+  "units_or_anchors": "Exact subject, required negative controls and independent semantic review; no score threshold invented",
+  "environment_ref": "raw/subject-environment.json",
+  "fixtures": [],
+  "positive_control": "Provide an independently justified case satisfying the criterion; a reviewer must accept the meaning, not matching wording. Target predicate: Sensitive assets are identified for the selected product slice.",
+  "negative_control": "Provide a superficially polished case that violates the exact predicate; the reviewer must identify the violated claim. Target predicate: Sensitive assets are identified for the selected product slice.",
+  "qualification_refs": [],
+  "resource_limit": "Offline owner-record review only; no live browser or new external action authorized by package",
+  "side_effects": [
+    "Local generated dossier files only"
+  ],
+  "authority_ref": "raw/authority-and-intent.json",
+  "freshness_rule": "Invalidate dependent conclusions on subject/oracle/config changes; no accepted result yet",
+  "evidence_requirements": [
+    "Claim-specific supporting anchors",
+    "Credible counterevidence or explicit search limits",
+    "Anchored reviewer verdict and uncertainty",
+    "Author/model and procedure version"
+  ]
+}

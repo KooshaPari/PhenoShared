@@ -1,0 +1,11 @@
+{
+  "subject_id": "browser-computer-use-full-intent",
+  "source_revision": "fab84a2594250c17ecbd695520b63b3a59014702",
+  "repository": "KooshaPari/phenoreg-browser-audit",
+  "platform_source_revision": null,
+  "identity_method": "Audit source commit plus portable archive/evidence hashes, not adopted platform source",
+  "audit_tool_source_sha256": "5b606838843d6204926a1ee2b2dd60d8416651375529913ee4a79dd024361b64",
+  "original_archive_sha256": "78eb3058299be2df0a259b49d0e318b1c6ece3b2d34ca9c99dd572f436ac7fe6",
+  "boundary": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification",
+  "observed_at": "2026-10-17T09:31:55.548117+00:00"
+}

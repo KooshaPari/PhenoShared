@@ -1,0 +1,269 @@
+{
+  "kind": "dossier",
+  "schema_version": "1.1.0",
+  "id": "BROWSER-DOSSIER-20261017",
+  "record_status": "OPERATIONAL",
+  "example_class": "REAL_ASSESSMENT",
+  "title": "Browser / Computer Use - owner Assessment Dossier",
+  "subtitle": "Phase A inventory against retained Master Assessment Kit; no product acceptance",
+  "purpose": "Bind real subject, portable evidence and selected obligations without inventing completion",
+  "boundary": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification",
+  "beneficiary": "KooshaPari operator and implementation owners",
+  "authorship": "AGENT_DERIVED",
+  "intent_status": "Direct intent known; exact implementation owner/name unresolved",
+  "genesis_rationale": "Original qualification effort; private audit repository explicitly authorized; no fork adopted",
+  "alternatives": [
+    "Adopt existing browser adapter and owned control layer",
+    "Reuse named existing project after exact ownership decision",
+    "Managed alternative after measured costs; current pricing not evaluated",
+    "No new platform until useful task proof"
+  ],
+  "authority": "Direct operator full-project assessment/completion request2026-10-17 plus no-capture policy; root assigned this audit/docset lane",
+  "non_goals": [
+    "No platform adoption inferred",
+    "No new live action from dossier",
+    "No upstream publishing"
+  ],
+  "subject_identity": {
+    "source_revision": "fab84a2594250c17ecbd695520b63b3a59014702",
+    "identity_method": "Audit source commit plus portable archive/evidence hashes, not adopted platform source",
+    "limitation": "Audittool source pinned; mature platform canonicalsource not yet selected"
+  },
+  "inventory": [
+    {
+      "id": "INV-1",
+      "item": "Runtime",
+      "declared": "Owned sandboxed tasks and recovery",
+      "observed_or_assumed": "Known planned obligation; runtime acceptance unproved",
+      "evidence_basis": "raw/source-baseline.json and SFD source-lock; source limits retained",
+      "gap": "See exactgap records and WBS oracles in SFD docket"
+    },
+    {
+      "id": "INV-2",
+      "item": "Auth/broker",
+      "declared": "Private sessions, enforceable leases and profiles",
+      "observed_or_assumed": "Known planned obligation; runtime acceptance unproved",
+      "evidence_basis": "raw/source-baseline.json and SFD source-lock; source limits retained",
+      "gap": "See exactgap records and WBS oracles in SFD docket"
+    },
+    {
+      "id": "INV-3",
+      "item": "Artifacts",
+      "declared": "Independent truth, atomic outputs and retention",
+      "observed_or_assumed": "Known planned obligation; runtime acceptance unproved",
+      "evidence_basis": "raw/source-baseline.json and SFD source-lock; source limits retained",
+      "gap": "See exactgap records and WBS oracles in SFD docket"
+    },
+    {
+      "id": "INV-4",
+      "item": "Cost/capacity",
+      "declared": "Wholeworker/shared overhead, modelcost and soaks",
+      "observed_or_assumed": "Known planned obligation; runtime acceptance unproved",
+      "evidence_basis": "raw/source-baseline.json and SFD source-lock; source limits retained",
+      "gap": "See exactgap records and WBS oracles in SFD docket"
+    },
+    {
+      "id": "INV-5",
+      "item": "Workflow/native",
+      "declared": "Changedinput replay and permitted native transitions",
+      "observed_or_assumed": "Known planned obligation; runtime acceptance unproved",
+      "evidence_basis": "raw/source-baseline.json and SFD source-lock; source limits retained",
+      "gap": "See exactgap records and WBS oracles in SFD docket"
+    },
+    {
+      "id": "INV-6",
+      "item": "Delivery",
+      "declared": "Owned maintained interface and real user outcome",
+      "observed_or_assumed": "Known planned obligation; runtime acceptance unproved",
+      "evidence_basis": "raw/source-baseline.json and SFD source-lock; source limits retained",
+      "gap": "See exactgap records and WBS oracles in SFD docket"
+    }
+  ],
+  "maturity": {
+    "scenario_or_scoped_label": "PHASE_A_INVENTORY_UNQUALIFIED",
+    "claim_limit": "Package consistency only; zero accepted product result; SFD full known goals preserved",
+    "axes": [],
+    "value_evidence": "No actual user acceptance observed"
+  },
+  "finding_ids": [
+    "B-F01"
+  ],
+  "decision_ids": [
+    "B-D01"
+  ],
+  "semantic_reviews": [],
+  "next_action": "Qualify instruments and obtain exactowned runtime/consumer evidence before locking selected scope",
+  "stop_condition": "No product completion claim without actual accepted predicate evidence and userusable journey",
+  "restart_packet": {
+    "accepted_baseline": "No accepted scoring baseline; full intent preserved in SFD",
+    "failed_hypotheses": [
+      "No-URL open triggers local relaunch; pin-tab withoutbinding adds target"
+    ],
+    "next_reproduction": "Correcttargetbinding candidate plus independent review; separate permitted runtime evidence",
+    "budget_and_permissions": "Offline package only; actual authority lives with directoperator instructions"
+  },
+  "lineage": {
+    "previous_dossier_id": null,
+    "change_class": "INITIAL_OWNER_INVENTORY",
+    "description": "First actual MasterKit-shaped owner package for this subject"
+  },
+  "provenance_notice": "Real source inventory with UNKNOWN proposed results; no fictional kitexample scores or qualifications imported.",
+  "row_notes": [
+    {
+      "instance_id": "B-I01",
+      "title": "The current work has an identifiable source of delegated authority.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I02",
+      "title": "Each material research claim has an identifiable source record.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I03",
+      "title": "The inventory identifies actual externally reachable entrypoints.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I04",
+      "title": "Each authoritative data object has one designated owner.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I05",
+      "title": "The core operation produces the required result for a representative valid input.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I06",
+      "title": "The test inventory identifies which accepted obligations each suite exercises.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I07",
+      "title": "A clean checkout identifies the minimum required tools.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I08",
+      "title": "Available operations are discoverable through a documented machine-facing surface.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I09",
+      "title": "A new intended user can identify the primary purpose.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I10",
+      "title": "All required interactive controls are reachable by keyboard.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I11",
+      "title": "Repeated components use consistent visual semantics.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I12",
+      "title": "The workload represents the claimed user or agent scenario.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I13",
+      "title": "Required operations emit an observable completion or failure signal.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I14",
+      "title": "Sensitive assets are identified for the selected product slice.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I15",
+      "title": "Required fields cannot be silently omitted from accepted records.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I16",
+      "title": "The package contains the files required for its promised capability.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I17",
+      "title": "Records have stable unique identifiers within their declared namespace.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I18",
+      "title": "Concept maturity does not imply implemented behavior.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I19",
+      "title": "A interrupted journey has an explicit continuation or recovery path.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I20",
+      "title": "Recovery does not duplicate an already completed irreversible effect.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I21",
+      "title": "A corrupted expected artifact is detected.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I22",
+      "title": "The end-to-end test starts without privileged developer leftovers.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I23",
+      "title": "Failure recovery is included in the required journey suite.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I24",
+      "title": "Cross-tenant reads are denied where tenant isolation is required.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I25",
+      "title": "Cross-tenant writes are denied where tenant isolation is required.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    },
+    {
+      "instance_id": "B-I26",
+      "title": "Build artifacts map back to the selected source revisions.",
+      "interpretation": "Applicable product obligation with no qualified executed measurement; visualscope unresolved where noted",
+      "next_action": "Execute and independently qualify exactpositive/negative controls before acceptance"
+    }
+  ]
+}

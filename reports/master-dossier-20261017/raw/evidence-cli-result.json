@@ -1,0 +1,138 @@
+{
+  "actual_cli_invocations": 1,
+  "cleanup": "RECORDED_CONFIRMED",
+  "cli_returncode": 1,
+  "confidence": "recorded_evidence_only",
+  "disposition": "ATTACH_FAILED",
+  "errors": [],
+  "evaluator_version": "1.0.0",
+  "integrity": "MATCHED_LOCAL_MANIFEST",
+  "limitations": [
+    "Local manifest matching is not authentication or provenance attestation.",
+    "No source/binary equivalence, live state, browser identity, navigation or product acceptance inferred."
+  ],
+  "observed_at": "2026-10-17T09:19:23.004089+00:00",
+  "records": {
+    "REVIEW.md": {
+      "matches": true,
+      "sha256": "c1571e0b236e1a5cf5e7cae43bf5e995c00adbdc3b5bec7871cdd4877b6ca665"
+    },
+    "attach_controller_candidate.py": {
+      "matches": true,
+      "sha256": "e163ac8c9b03b1240d910bd74b7a912891083dad138554d0b04abd63d8111a22"
+    },
+    "bus_endpoint.py": {
+      "matches": true,
+      "sha256": "fb6ae3fa5f3cdf30f649b579432154312f193a8e5bb4b47dffa71f762820c6b5"
+    },
+    "deploy-verified.json": {
+      "matches": true,
+      "sha256": "467f5fe8200a37becb7e9358a65ef2be48b532d55e37de97fef8b0c37f93cb33"
+    },
+    "dispatch.json": {
+      "matches": true,
+      "sha256": "d71ab6b2f06577a5147631112480132432e6a748a2d87d36bd8a55bd29a1473c"
+    },
+    "failed-units.json": {
+      "matches": true,
+      "sha256": "7cdaf1268684bb18e013748cac92b09ea497f63464635413e47adc93fb35b4eb"
+    },
+    "identity-only.patch": {
+      "matches": true,
+      "sha256": "36d262e69350f5b19815f01d9dbb765d0a831f1ac58d30a77e79b7b442a5a3fc"
+    },
+    "live-preflight.json": {
+      "matches": true,
+      "sha256": "47e4b6661727b4fe2674d24ee22e0150d0c75b3e4bd550c8f9b17c5a0f3d905b"
+    },
+    "manifest.json": {
+      "matches": true,
+      "sha256": "e64f096f441600c6a3458b05f2c698a327e885d85427fd5e0439fd03fd67b38e"
+    },
+    "milestone.json": {
+      "matches": true,
+      "sha256": "d450a1dd716e284d581e940b0fb4e40ae4a6af960ad57daeabc4d9a83ebdeb32"
+    },
+    "owned-marker-cleanup.json": {
+      "matches": true,
+      "sha256": "badfceb23769ee0cfcc665938ee4a899240d587e2e344b7079e3b3b628797a5a"
+    },
+    "remote-evidence.json": {
+      "matches": true,
+      "sha256": "2d9f034cfb9398f19ebcc6db418fdc60ce5f2826562a61870dc0736a06c706ab"
+    },
+    "remote-files/cleanup.json": {
+      "matches": true,
+      "sha256": "34f12bf5107e11ab3db7e2726ddd2e769f0268f1004ea111b3dadd3741099395"
+    },
+    "remote-files/controller-error.json": {
+      "matches": true,
+      "sha256": "fda7ea1d5a6bc36c4060dfb040f40372cb8913f6ae9769b81ae7606149baaf24"
+    },
+    "remote-files/exact-attach-argv.json": {
+      "matches": true,
+      "sha256": "22de2b92bb2cbc2cdd34b2e1c05e9a951f751bc963d4b875e7fe790fcad0da8c"
+    },
+    "remote-files/launch-argv.json": {
+      "matches": true,
+      "sha256": "c6027c24add50b93cee53aacaed1a309802092d29e8d7c1d6b84e40ad693cbd2"
+    },
+    "remote-files/memory.json": {
+      "matches": true,
+      "sha256": "4a11a8f7d1c0ae79a912718b10cf203e0f59728fb5c231de60ebff877e6446a8"
+    },
+    "remote-files/outcome.json": {
+      "matches": true,
+      "sha256": "eca6f651b340fd5db21ae5253ddfac6a4da5ec36028b78c9fb0878817d023d39"
+    },
+    "remote-files/run/attach-preflight.json": {
+      "matches": true,
+      "sha256": "3c3914e8d93835d1d10e9f00c08f98b04f283c26d3d87716e86ae057c978cb5e"
+    },
+    "remote-files/run/browser-bus-policy.json": {
+      "matches": true,
+      "sha256": "c8367c0df6c93058716230c05fed5e8d8b9aef3177b8a7278eb8ad8d92539ed1"
+    },
+    "remote-files/run/browser-clean-shutdown.json": {
+      "matches": true,
+      "sha256": "e3b36bf52c63154d2e9c6a09386fc4a2393223bbc302c24017c5cde7c04b4e8e"
+    },
+    "remote-files/run/checkpoint.json": {
+      "matches": true,
+      "sha256": "3e457568bdbe9c0cac31daa56f1e7af54450ff3968af13a2632ef93c168674a0"
+    },
+    "remote-files/run/chrome.log": {
+      "matches": true,
+      "sha256": "d199bdb0c29fae0e9fbcc4441ee0e1be3ef5bf374b92a2affed4c9b3db459874"
+    },
+    "remote-files/run/runtime.json": {
+      "matches": true,
+      "sha256": "9b977b7c8a6dc2a9b3cd34d745ad1bbe8c4b6ad28004bf599472cabd66991bd3"
+    },
+    "remote-files/run/worker.log": {
+      "matches": true,
+      "sha256": "ac21222fbd3df1d6ebdd2bca76016593554ea4a308cf16324b2573f5697af467"
+    },
+    "remote-files/setup-proof.json": {
+      "matches": true,
+      "sha256": "f305dde9d9ca96b09a53f8b96701bc063cba478dfb442fa0134ecb1304112d08"
+    },
+    "reservation.json": {
+      "matches": true,
+      "sha256": "3b3fe46ec5f7a23b13edec1c06e61305a1c8a38eacd23489f4b69572504b71e4"
+    },
+    "result-poll.json": {
+      "matches": true,
+      "sha256": "a233e987205d533204521e68a240c5251b7904b8367e470054055050dee8013e"
+    },
+    "source-transfer.json": {
+      "matches": true,
+      "sha256": "1d569e509325ee63f41ff1608d3fe9715544988af0a99373af3a4b31fc81891a"
+    }
+  },
+  "schema": "browser-evidence-audit/v1",
+  "subject": {
+    "bundle": "/Users/kooshapari/Downloads/browser-replacement-attach-candidate-20261017-0405-d2491f5d",
+    "manifest_sha256": "b30d037bf8b677a735b20193dd579075367d85c3b98144fb8464b434f4ac64b4"
+  }
+}

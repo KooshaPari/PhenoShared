@@ -12,7 +12,7 @@ Private canonical audit and qualification-assurance home. This is an original lo
 
 The current edition covers the mature intent, W01-W16 with R01-R15 traceability, proposed usable-journey families, gaps and closure oracles, security/privacy, alternatives, operations, conditional milestones, and inspected-source limits. Implementation, assurance, usability and actual user validation remain separate. Exact `--pin-tab` binding semantics are under review; no corrected live success is claimed in this snapshot.
 
-Generate all reading formats from the same source with `python3 scripts/build_docket.py` (ReportLab 5.0.1). See [generation and validation](scripts/README.md). The report is an SFD supplemental owner record; full Master Assessment Kit core qualification and live AgilePlus/Tracera receipts remain pending, not fabricated.
+Generate all reading formats from the same source with `python3 scripts/build_docket.py` (ReportLab 5.0.1). See [generation and validation](scripts/README.md). The report is an SFD supplemental owner record; an actual [Master Assessment Kit owner dossier](reports/master-dossier-20261017/ASSESSMENT.md) is now included with [executed validation receipts](reports/master-validation-20261017.json). Owner render/verify, retained core 68 self-tests and three tamper controls passed; distribution checks fail because immutable manifests reference an absent unit-tests.log. Product instrument qualification and live AgilePlus/Tracera receipts remain pending, not fabricated.
 
 ## Preserved historical assessment
 

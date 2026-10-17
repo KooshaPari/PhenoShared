@@ -1,0 +1,13 @@
+{
+  "kind": "evidence",
+  "schema_version": "1.0.0",
+  "id": "B-E02",
+  "subject_digest": "sha256:4cf300aa02a321b8ae34e9eb521bc1832839fd54b3841132d526431ef857db67",
+  "path": "raw/evidence-cli-result.json",
+  "digest": "sha256:a75372b9fb4474a13f609c1b3b116b6714747249b7591e405e76f8367adee045",
+  "observed_at": "2026-10-17T09:31:55.548117+00:00",
+  "sensitivity": "PRIVATE",
+  "role": "OBSERVATION",
+  "origin": "LOCAL_OBSERVATION",
+  "summary": "Portable preserved local record; reports historical observations, not current browser acceptance"
+}

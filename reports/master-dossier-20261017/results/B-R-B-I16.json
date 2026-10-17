@@ -1,0 +1,27 @@
+{
+  "kind": "result",
+  "schema_version": "1.0.0",
+  "id": "B-R-B-I16",
+  "instance_id": "B-I16",
+  "criterion_id": "PEP-16-01-01",
+  "assignment_id": "BROWSER-ASSIGNMENT-20261017",
+  "epoch_id": "browser-full-intent-20261017-v1",
+  "subject_digest": "sha256:4cf300aa02a321b8ae34e9eb521bc1832839fd54b3841132d526431ef857db67",
+  "execution": "NOT_STARTED",
+  "verdict": "UNKNOWN",
+  "evidence_state": "MISSING",
+  "review_status": "PROPOSED",
+  "observed_at": "2026-10-17T09:31:55.548117+00:00",
+  "expires_at": null,
+  "evidence_ids": [],
+  "qualification_ids": [],
+  "evaluator_id": "phase-a-owner-inventory",
+  "evaluator_digest": "sha256:c55313c493aca9c1ee15542e64607ed7c4ac803635987d926485906620fb515e",
+  "observation": {
+    "summary": "Criterion identified and unqualified binding proposed; exact product predicate has not been evaluated",
+    "assertions_executed": 0,
+    "modality": "DYNAMIC"
+  },
+  "supersedes": [],
+  "assignment_digest": "sha256:41d1961478e352bbf9f249c274d0ce0515b30fd66c9ca3f01e79e6302a140db7"
+}

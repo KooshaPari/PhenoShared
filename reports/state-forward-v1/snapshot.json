@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "record_class": "OPERATIONAL",
-  "snapshot_id": "browser-sfd-20261017T0900Z",
-  "previous_snapshot_id": null,
+  "snapshot_id": "browser-sfd-20261017T0933Z",
+  "previous_snapshot_id": "browser-sfd-20261017T0900Z",
   "product_id": "browser-computer-use",
   "subject_id": "browser-local-qualification-and-mature-intent",
   "baseline_id": "browser-full-intent-20261017-v1",
-  "as_of": "2026-10-17T09:27:35.752016+00:00",
+  "as_of": "2026-10-17T09:33:00Z",
   "evidence": [
     {
       "id": "E0",

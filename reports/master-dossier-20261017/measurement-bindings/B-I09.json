@@ -1,0 +1,31 @@
+{
+  "kind": "measurement-binding",
+  "schema_version": "1.0.0",
+  "id": "MB-B-I09",
+  "record_status": "OPERATIONAL",
+  "created_at": "2026-10-17T09:31:55.548117+00:00",
+  "criterion_id": "PEP-09-01-01",
+  "instance_id": "B-I09",
+  "subject_scope": "Full accepted browser/computer-use intent; this owner package is Phase A inventory, not mature-product qualification",
+  "modality": "DYNAMIC",
+  "method": "Proposed unqualified instrument: Use a clean intended-user account and representative starting state; follow the first-value path without developer-only shortcuts. Evaluate this predicate specifically: A new intended user can identify the primary purpose.",
+  "expected_behavior": "A new intended user can identify the primary purpose.",
+  "units_or_anchors": "Exact subject, required negative controls and independent semantic review; no score threshold invented",
+  "environment_ref": "raw/subject-environment.json",
+  "fixtures": [],
+  "positive_control": "Run a valid implementation through the actual operation and independently check the predicate. Target predicate: A new intended user can identify the primary purpose.",
+  "negative_control": "Seed a focused violation of the predicate, including a plausible false-success path; the same instrument must reject it. Target predicate: A new intended user can identify the primary purpose.",
+  "qualification_refs": [],
+  "resource_limit": "Offline owner-record review only; no live browser or new external action authorized by package",
+  "side_effects": [
+    "Local generated dossier files only"
+  ],
+  "authority_ref": "raw/authority-and-intent.json",
+  "freshness_rule": "Invalidate dependent conclusions on subject/oracle/config changes; no accepted result yet",
+  "evidence_requirements": [
+    "Actual command or action sequence",
+    "Fixture and environment identity",
+    "Outcome assertions and raw observations",
+    "Subject/evaluator digests and exit/error semantics"
+  ]
+}
