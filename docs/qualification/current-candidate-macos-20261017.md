@@ -194,3 +194,63 @@ at triage and15732703232bytes at the final pre-receipt check. This worker reclai
 compiler caches, SourcePackages, Products/app artifacts, source, manifests, logs,
 and prior evidence. No broad cleanup, process kill, app launch/install, signing,
 service action, screenshot, SDK/config switch, or deployment occurred.
+
+
+## Current-source incremental CPU Mac build after PR16 receipt integration
+
+PR16 final docs head525709b2d20b8265f90a8668b506a0ae7b0d7152 was independently
+verified OPEN and merged ordinarily as **743543cddcdd11e1236d95c30ce639b3e51ed4c6**. Only the final Forge
+profile/create-probe receipt JSONs were added; no overlap with the previously
+adopted preflight receipt and no production source changed. Exact PR17 source and
+all prior candidate ancestors remain retained. Existing10focused decision/refresh
+tests qualify unchanged production source; no green tests were rerun.
+
+**PASS: incremental CPU-only Mac build**, exit0, **26.04seconds**,
+using the same prior CPU DerivedData and cached SourcePackages. Standard Metal
+failure/setup was not repeated. Source HEAD was clean at build start and remained
+unchanged through artifact capture. This subsequent receipt commit is docs-only.
+
+Per-invocation flags retain Debug, arm64/macOS14.0 deployment, `-jobs 2`,
+`CODE_SIGNING_ALLOWED=NO`, `EXCLUDED_SOURCE_FILE_NAMES=Shaders.metal`, disabled
+package auto-resolution/updates, and the previously inspected package-plugin
+validation exemption. Added `REGISTER_APP_WITH_LAUNCH_SERVICES=NO`; no
+RegisterWithLaunchServices action appears in this build log. Xcode scheduler was
+limited to2jobs; its generated Swift compiler command separately advertised-j10,
+so this receipt does not assert an independently enforced2frontend-process limit.
+
+Guard: refuse/start-stop below2GiB, timeout600seconds, terminate only the owned
+xcodebuild process group if necessary. No guard fired. Actual guarded available
+space: before29204647936bytes, minimum29101199360bytes,
+after29073543168bytes. Disk changes before these checks were external;
+no cleanup/reclamation is attributed to this worker.
+
+Preserved current-source artifact: `/Users/kooshapari/.local/state/harnessdesk-heartbeat/qualification/macos-743543c/HarnessDesk.app`
+
+| Hash | SHA256 |
+| --- | --- |
+| Main executable (debug launch stub) | `dc2084edc1265c4c9db7d9f2f4a104a220545c1ccda7288dc3e7c572ce4cb4ab` |
+| Debug dylib (updated compiled app code) | `1d54000248679e15ca4d2f6a0e0f1297ebb9e6f125ba6bce14d686c4f2bd21e4` |
+| Full8-file bundle manifest | `36782fbee07fd2f433f0732bf975c5e96751bbe3414eb08d85561d65e6d9e863` |
+
+The main executable stub matches the older artifact; the updated compiled
+application code is identified by the distinct debug dylib hash. Previous
+cd7d702app was APFS-copied to `prior-cd7d702.app` in this same receipt directory
+before the reused Products path was rebuilt. The old /tmp Products path now
+contains this newer app; use preserved per-source artifact paths for attribution.
+
+Strict codesign bundle verification still **FAILS** (unsealed linker ad hoc code,
+no TeamIdentifier); signing was disabled and no signing action performed.
+Shader/Metal rendering, app process/UI launch, live host/session controls,
+keyboard/IME/accessibility, install/device/provider/release acceptance remain open.
+
+Retained logs and machine-readable receipts:
+`/Users/kooshapari/.local/state/harnessdesk-heartbeat/qualification/macos-743543c/build.log`, `build-result.json`, `artifact-receipt.json`,
+`app-files-sha256.json`, `codesign.txt`, and `codesign-verify.txt`.
+
+Next recommended bounded existing-session repair: preserve discovery error
+presentation when all adapters are empty. Actual pinned Forge profile returned a
+supported empty list; the separate new-session probe returned startup-pending
+without an ID and unknown persistence. Current empty view hides adapter.issue and
+can mislabel failures as unsupported listing. Proposed oracle distinguishes
+supported-empty/unsupported/failure with per-adapter error visibility and retains
+refresh channel ownership. This is a recommendation only, no new feature edits.
