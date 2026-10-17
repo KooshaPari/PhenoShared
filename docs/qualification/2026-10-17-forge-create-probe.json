@@ -84,5 +84,12 @@
     "followup": "No retries, second creation, list, load, controller acquisition or model prompt attempted after the error",
     "profileDependency": "Fresh isolated profile did not complete runtime startup; exact cause/provider dependency UNKNOWN, no guessed config/auth introduced",
     "acceptance": "Direct cached adapter initialize and negative session/new result only; no bridge/native UI or live actor acceptance"
+  },
+  "startupAPICalls": "UNKNOWN; no API/network instrumentation performed. Zero submitted model prompts does not establish zero startup API calls.",
+  "followupOperations": {
+    "session/list": "NOT RUN after session/new startup-pending response",
+    "session/load": "NOT RUN; no sessionId supplied",
+    "explicitControllerNegotiation": "NOT RUN; no sessionId supplied",
+    "blindResend": false
   }
 }
