@@ -93,6 +93,11 @@ async fn shutdown_stops_adapter_and_pty_and_removes_owned_socket() {
 
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
+    // Qualify the release probe: it must reject a listener that still owns the port.
+    assert_eq!(
+        TcpListener::bind(address).await.unwrap_err().kind(),
+        std::io::ErrorKind::AddrInUse
+    );
     let app_for_signal = app.clone();
     let socket_path = app.config.socket.clone();
     let connected_client = Arc::new(AsyncMutex::new(None));
@@ -125,7 +130,16 @@ async fn shutdown_stops_adapter_and_pty_and_removes_owned_socket() {
     assert!(pty.ended.load(Ordering::Acquire));
     assert!(app.terminals.lock().unwrap().is_empty());
     assert!(!app.config.socket.exists());
-    assert!(TcpStream::connect(address).await.is_err());
+    // Rebinding verifies that this service released its listener. A connection
+    // refusal cannot prove that: concurrent tests may acquire this ephemeral port
+    // after it is released, making a successful connection belong to a new owner.
+    let released_port = TcpListener::bind(address)
+        .await
+        .expect("shutdown must release the owned TCP listener");
+    // Independent negative control for the old connectivity assertion: this
+    // different listener can accept connections although the bridge has closed.
+    assert!(TcpStream::connect(address).await.is_ok());
+    drop(released_port);
     let mut client = connected_client.lock().await.take().unwrap();
     let mut byte = [0];
     let result = tokio::time::timeout(Duration::from_secs(1), client.read(&mut byte))

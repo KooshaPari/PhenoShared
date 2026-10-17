@@ -33,12 +33,18 @@ No functionality beyond the existing branches is claimed.
 
 - git diff --check from PR11: PASS.
 - Packaging unittest discovery: 6 tests, PASS (0.463s).
-- Integrated Rust bridge gate: compilation PASS after test-helper constructor integration;
-  full gate RED, 26 passed / 1 failed (7.72s). Lifecycle shutdown asserted the TCP
-  listener rejects connections after service return, but connect succeeded at
-  lifecycle_tests.rs:128. Focused rerun of that one failing test: PASS (0.06s).
-  This inconsistent result remains an unresolved lifecycle qualification finding;
-  no broad repeat or production lifecycle repair was performed.
+- Integrated Rust bridge gate: compilation PASS after test-helper constructor integration.
+  Initial full gate RED, 26 passed / 1 failed (7.72s), because the lifecycle test
+  expected all connections to its released ephemeral address to fail. Focused
+  unchanged rerun PASS (0.07s). The original successful peer identity was not
+  captured; concurrent port reuse is an inference, not a proven original cause.
+- Listener release probe now checks AddrInUse while the original listener owns the
+  address, then requires successful same-address rebind after shutdown. A negative
+  control demonstrates a different replacement listener can accept TCP after the
+  bridge closes; connectivity alone cannot identify the original listener owner.
+  No production lifecycle code changed. Focused release probe PASS (0.08s).
+- Final full integrated Rust gate: 27 passed, 0 failed, 0 ignored (2.13s),
+  cargo test --locked --manifest-path bridge/Cargo.toml -j 2.
 - Source safety controls: files.rs exactly matches PR2; all four file-safety tests
   pass in the integrated Rust gate, including concurrent writers and environment
   isolation. Access and replay/wire tests also pass in that gate.
