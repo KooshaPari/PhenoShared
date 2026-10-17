@@ -67,3 +67,32 @@ profile contents and unrelated raw transport payloads. The full local bundle is
 `ORIGINAL-LOCAL-BUNDLE-HASHES.json` describes that larger original bundle, including
 files intentionally omitted here. `PUBLISHED-HASHES.json` covers only this published
 set and is the appropriate portable integrity check.
+
+## Publication projection correction (2026-10-17)
+
+`evidence/setup-proof.json` is now an explicitly marked sanitized publication
+projection. Three renderer argv fields previously included an exact leased profile
+path. Rules version `browser-publication-redaction/v1` replaces that path with
+`<REDACTED_LEASE_PROFILE_PATH>`. The independent raw local bundle remains unchanged.
+`publication-redaction-20261017.json` records source/output hashes and JSON Pointer
+locations without recording the sensitive path. Frozen runtime sources, trial
+count, target identity and cleanup observations are unchanged.
+
+The previous index is retained as
+`PUBLISHED-HASHES.before-redaction-20261017.json`: it describes the historical
+pre-redaction projection and must not be used as the current byte inventory.
+`PUBLISHED-HASHES.json` is the current projection inventory. The original local
+bundle index is unchanged. Earlier private Git history retains the prior bytes;
+this fix-forward correction does not claim to purge history.
+
+The local lease token is an integer fencing counter. The publication scan checks
+for an actual lease-token field/value pair or credential object; it does not claim
+that an ordinary decimal integer is absent from all published bytes. No matching
+lease-token field/value pair was found. The consumed nonce is an identifier for
+an already-used, fixed-root allowance and cannot authorize another trial.
+
+Additional assurance limits: heartbeat lock ownership was self-reported by the
+executor; no independent held-FD snapshot was retained. CLI/daemon PIDs were not
+recorded separately. The controller checked cgroup emptiness, but the publication
+does not retain raw terminal `cgroup.events` bytes. These limits require prospective
+instrumentation in any future authorized trial, not reconstruction of missing proof.

@@ -1,0 +1,42 @@
+{
+  "schema": "publication-redaction-receipt/v1",
+  "observed_at": "2026-10-17T22:02:32.211384+00:00",
+  "rules_version": "browser-publication-redaction/v1",
+  "source_revision": "abc754b56f5883bbc6dea08dcea5423fabfc62db",
+  "projection": "evidence/setup-proof.json",
+  "canonical_raw_source": "/Users/kooshapari/Downloads/browser-corrected-live-20261017-eb50f9eeec9a/remote-files/setup-proof.json",
+  "canonical_raw_source_sha256": "4023d25aa74db75e99d953274465997818c3100ae0a25827357b525e435ab5aa",
+  "projected_output_sha256": "35a35c44024a9a82fac1ca0653d7d01082e0c5be6157deccf56d56d6babdb143",
+  "json_field_locations": [
+    {
+      "json_pointer": "/renderer_sandbox/0/argv",
+      "replacement_label": "<REDACTED_LEASE_PROFILE_PATH>",
+      "occurrences": 1
+    },
+    {
+      "json_pointer": "/renderer_sandbox/1/argv",
+      "replacement_label": "<REDACTED_LEASE_PROFILE_PATH>",
+      "occurrences": 1
+    },
+    {
+      "json_pointer": "/renderer_sandbox/2/argv",
+      "replacement_label": "<REDACTED_LEASE_PROFILE_PATH>",
+      "occurrences": 1
+    }
+  ],
+  "raw_bundle_unchanged": {
+    "file_count": 52,
+    "all_hashes_equal_before_after": true,
+    "inventory_sha256": "e2da7c3a40f08f067f410be225048ef5f8739d4e4086300bb30df187fa53e1b9"
+  },
+  "current_tracked_publication_scan": {
+    "file_count": 163,
+    "exact_lease_profile_path_matches": 0,
+    "lease_token_field_value_matches": 0,
+    "token_type": "integer fencing counter; standalone decimal-byte absence not claimed"
+  },
+  "historical_index": "PUBLISHED-HASHES.before-redaction-20261017.json",
+  "old_git_history": "retained; not rewritten or purged",
+  "runtime_sources_and_grant": "unchanged; one consumed trial; no new runtime",
+  "verification": "2 fake-sensitive-path projection tests passed; exact real source value loaded locally and not included in this receipt"
+}
