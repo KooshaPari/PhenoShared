@@ -1,0 +1,5 @@
+{
+  "returncode": 0,
+  "stdout": "{\"success\":true,\"data\":{\"lifecycle\":{\"effectiveLaunch\":{\"browserLaunched\":true,\"engine\":\"chrome\",\"launchHash\":18209342943048190910},\"launched\":false,\"relaunchedBrowser\":false,\"restartedBackground\":false,\"restoreStatus\":\"not_configured\",\"reused\":true,\"saveStatus\":\"not_attempted\"},\"tabs\":[{\"active\":true,\"label\":null,\"tabId\":\"t1\",\"targetId\":\"2332CB842F790F0A15DF7693ECC4542F\",\"title\":\"about:blank\",\"type\":\"page\",\"url\":\"about:blank\"}]},\"error\":null}\n",
+  "stderr": ""
+}

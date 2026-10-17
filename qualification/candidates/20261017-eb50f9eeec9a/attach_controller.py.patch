@@ -1,0 +1,36 @@
+--- superseded/attach_controller.py
++++ candidate/attach_controller.py
+@@ -2,12 +2,12 @@
+ import hashlib,json,os,pathlib,subprocess,sys,time,urllib.request,uuid,importlib.util
+ P=pathlib.Path
+ KIT=P('/home/kooshapari/browser-qualification/20261011-0143-agent-browser/browser-computer-use-continuation/kit')
+-WORKER=P('/home/kooshapari/browser-qualification/wbs2-corrected-20261017-e5a140ceb838.candidate/public_suite/worker.py')
+-EXPECTED='dce26bf07d7368965c4e56ed21d8b0b441446862f9e00148cd71ef2654f9e8c6'
++WORKER=P('/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate/public_suite/worker.py')
++EXPECTED='13f3bcf5f3728c656b480a91860f195788ca483aaa12fd0945050fdc96a65149'
+ BINARY=KIT/'.tools/agent-browser-linux-x64'
+ BINARY_HASH='a54b765192db774666f0513fa8b545a298753b6f29e73bcdf4a1e78f18e7c0e1'
+ CAP=1073741824
+-FIXED_ROOT=P('/home/kooshapari/browser-qualification/wbs2-corrected-20261017-e5a140ceb838')
++FIXED_ROOT=P('/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a')
+ 
+ def pinned_contract():
+  import hashlib,types
+@@ -65,7 +65,7 @@
+ def main(root):
+  assert root==FIXED_ROOT,'Allowance binds one fixed remote root'
+  grant=root.with_suffix('.allowance.json');g=json.loads(grant.read_text())
+- assert g['consumed'] is True and g['remote_root']==str(FIXED_ROOT) and type(g['limit']) is int and g['limit']==1 and g['nonce']=='e5a140ceb8384b2ca41cc92a9e5949f5'
++ assert g['consumed'] is True and g['remote_root']==str(FIXED_ROOT) and type(g['limit']) is int and g['limit']==1 and g['nonce']=='eb50f9eeec9a4cad997d7e8bab050cfa'
+  os.umask(0o077);root.mkdir(mode=0o700,exist_ok=False)
+  assert os.getuid()==1000 and ctl('is-system-running').stdout.strip()=='running'
+  assert hashlib.sha256(WORKER.read_bytes()).hexdigest()==EXPECTED
+@@ -117,7 +117,7 @@
+     assert children and all('Seccomp:\t2' in c['status'] and 'NoNewPrivs:\t1' in c['status'] for c in children),'Sandboxed renderer proof required'
+     target=blank_targets(pages(rt['cdp_url']));write(root/'setup-proof.json',{'membership':proof,'renderer_sandbox':children,'blank_target':target,'service':st,'bus_policy':json.loads((out/'browser-bus-policy.json').read_text())})
+     # One-use authorization marker is reserved by root before this controller starts.
+-    grant=root.with_suffix('.allowance.json');g=json.loads(grant.read_text());assert g['consumed'] is True and g['remote_root']==str(FIXED_ROOT) and g['limit']==1 and g['nonce']=='e5a140ceb8384b2ca41cc92a9e5949f5'
++    grant=root.with_suffix('.allowance.json');g=json.loads(grant.read_text());assert g['consumed'] is True and g['remote_root']==str(FIXED_ROOT) and g['limit']==1 and g['nonce']=='eb50f9eeec9a4cad997d7e8bab050cfa'
+     write(root/'exact-attach-argv.json',[str(BINARY),'--session','public-'+out.name,'--cdp',rt['ws_url'],'--pin-tab','--json','tab','list'])
+     write(out/'ack-setup.json',{'ok':True});acked=True
+    if st.get('SubState') in ['exited','dead','failed']:break

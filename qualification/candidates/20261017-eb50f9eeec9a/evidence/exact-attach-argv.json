@@ -1,0 +1,11 @@
+[
+  "/home/kooshapari/browser-qualification/20261011-0143-agent-browser/browser-computer-use-continuation/kit/.tools/agent-browser-linux-x64",
+  "--session",
+  "public-402a577262e8466192a3325fe6845ca1",
+  "--cdp",
+  "ws://127.0.0.1:34259/devtools/browser/ebb0b62e-132e-478b-9ae3-9e9f0cfa1f82",
+  "--pin-tab",
+  "--json",
+  "tab",
+  "list"
+]

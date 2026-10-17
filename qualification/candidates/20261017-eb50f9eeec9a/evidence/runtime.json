@@ -1,0 +1,10 @@
+{
+  "cdp_url": "http://127.0.0.1:34259",
+  "ws_url": "ws://127.0.0.1:34259/devtools/browser/ebb0b62e-132e-478b-9ae3-9e9f0cfa1f82",
+  "worker_pid": 778267,
+  "chrome_pid": 778277,
+  "browser_version": "Chrome/145.0.7632.6",
+  "sandbox_disabled": false,
+  "target_id": "2332CB842F790F0A15DF7693ECC4542F",
+  "cli_socket_dir": "/run/user/1000/bq-402a577262e8466192a3325fe6845ca1"
+}

@@ -1,0 +1,21 @@
+{
+  "original_target": "2332CB842F790F0A15DF7693ECC4542F",
+  "binding": {
+    "targetId": "2332CB842F790F0A15DF7693ECC4542F",
+    "url": "about:blank",
+    "pinned": true
+  },
+  "pages": [
+    {
+      "description": "",
+      "devtoolsFrontendUrl": "https://chrome-devtools-frontend.appspot.com/serve_rev/@47e20adcc15fc15f01825aa17e570c8f5492ac0f/inspector.html?ws=127.0.0.1:34259/devtools/page/2332CB842F790F0A15DF7693ECC4542F",
+      "id": "2332CB842F790F0A15DF7693ECC4542F",
+      "title": "about:blank",
+      "type": "page",
+      "url": "about:blank",
+      "webSocketDebuggerUrl": "ws://127.0.0.1:34259/devtools/page/2332CB842F790F0A15DF7693ECC4542F"
+    }
+  ],
+  "cli_returncode": 0,
+  "evidence_role": "INDEPENDENT_POST_ATTACH_CORRELATION"
+}

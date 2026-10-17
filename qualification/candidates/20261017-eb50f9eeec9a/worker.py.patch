@@ -1,0 +1,39 @@
+--- superseded/worker.py
++++ candidate/worker.py
+@@ -179,16 +179,17 @@
+ 
+ 
+ async def attach_pinned_target(candidate, runtime, run_dir, socket_dir):
+-    select_pinned_target=pinned_contract().load_pinned_sibling(__file__,'target_correlation','a3c5c3b9b5a1cfc059b91959d122321cd3e1a5dcda1e1d2d7ef8a42703222854').select_pinned_target
++    contract=pinned_contract()
++    select_pinned_target=contract.load_pinned_sibling(__file__,'target_correlation','a3c5c3b9b5a1cfc059b91959d122321cd3e1a5dcda1e1d2d7ef8a42703222854').select_pinned_target
+     env=dict(os.environ);env['AGENT_BROWSER_SOCKET_DIR']=str(socket_dir)
+     env.pop('AGENT_BROWSER_NAMESPACE',None)
+     session='public-'+run_dir.name
+-    from attach_contract import attach_argv, seed_binding, blank_target, validate_binding
++    atomic(run_dir/'import-provenance.json',{'contract':{'path':contract.__file__,'sha256':contract.__source_sha256__},'critical_path':'verified contract object methods only'})
+     with urllib.request.urlopen(runtime['cdp_url']+'/json/list',timeout=3) as response:before=json.load(response)
+-    expected=blank_target(before)
+-    seed=seed_binding(socket_dir,session,before)
++    expected=contract.blank_target(before)
++    seed=contract.seed_binding(socket_dir,session,before)
+     atomic(run_dir/'binding-input.json',{'target_id':expected,'origin':'independent owned blank CDP inventory','path':str(seed),'evidence_role':'INPUT_NOT_ATTACH_PROOF'})
+-    command=attach_argv(candidate['binary'],run_dir.name,runtime['ws_url'])
++    command=contract.attach_argv(candidate['binary'],run_dir.name,runtime['ws_url'])
+     atomic(run_dir/'actual-attach-command.json',{'argv':command,'invocation_limit':1,'socket_dir':str(socket_dir),'namespace_unset':'AGENT_BROWSER_NAMESPACE' not in env})
+     proc=await asyncio.create_subprocess_exec(*command,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE,env=env)
+     communication=asyncio.create_task(proc.communicate())
+@@ -207,11 +208,11 @@
+         atomic(run_dir/'attach-interruption.json',{'exception':type(exc).__name__,'returncode':proc.returncode,'stdout':out.decode(errors='replace'),'stderr':err.decode(errors='replace'),'cli_reaped':proc.returncode is not None})
+         raise
+     retain_attach_result(run_dir,proc.returncode,out,err)
+-    validate_cli_result(proc.returncode,out.decode(errors='replace'),expected)
++    contract.validate_cli_result(proc.returncode,out.decode(errors='replace'),expected)
+     binding=json.loads((socket_dir/(session+'.target')).read_text())
+     if binding.get('pinned') is not True:raise RuntimeError('Binding not pinned')
+     with urllib.request.urlopen(runtime['cdp_url']+'/json/list',timeout=3) as response:pages=json.load(response)
+-    validate_binding(binding,pages,expected)
++    contract.validate_binding(binding,pages,expected)
+     page=select_pinned_target(pages,binding.get('targetId'))
+     atomic(run_dir/'binding-post-observation.json',{'original_target':expected,'binding':binding,'pages':pages,'cli_returncode':proc.returncode,'evidence_role':'INDEPENDENT_POST_ATTACH_CORRELATION'})
+     runtime['target_id']=page['id'];runtime['cli_socket_dir']=str(socket_dir)

@@ -1,0 +1,15 @@
+{
+  "confirmed": true,
+  "errors": [],
+  "unit": "wbs2-replacement-eb50f9eeec9a.service",
+  "stop_returncode": 0,
+  "service": {
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "MainPID": "0",
+    "ExecMainStatus": "1",
+    "ControlGroup": "",
+    "MemoryMax": "1073741824"
+  },
+  "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/wbs2-replacement-eb50f9eeec9a.service"
+}

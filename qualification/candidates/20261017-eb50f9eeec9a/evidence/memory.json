@@ -1,0 +1,702 @@
+[
+  {
+    "time": 1792235399.1373122,
+    "memory_current": 3973120,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235399.2499857,
+    "memory_current": 7634944,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235399.362439,
+    "memory_current": 7634944,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235399.4746478,
+    "memory_current": 7634944,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235399.5876377,
+    "memory_current": 13271040,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235399.7000253,
+    "memory_current": 17723392,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235399.8127153,
+    "memory_current": 21897216,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235399.924773,
+    "memory_current": 23683072,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235400.035609,
+    "memory_current": 25206784,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235400.1478102,
+    "memory_current": 28028928,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235400.2596085,
+    "memory_current": 29802496,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235400.3717985,
+    "memory_current": 32354304,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235400.4839928,
+    "memory_current": 52506624,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235400.5967274,
+    "memory_current": 66641920,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235400.7149348,
+    "memory_current": 106856448,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235400.8274455,
+    "memory_current": 106844160,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235400.9400072,
+    "memory_current": 110444544,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235401.0557516,
+    "memory_current": 114880512,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235401.1683888,
+    "memory_current": 115142656,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235401.2818778,
+    "memory_current": 115666944,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235401.3953447,
+    "memory_current": 116854784,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235401.5075295,
+    "memory_current": 121942016,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235401.6195824,
+    "memory_current": 126361600,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235401.7321067,
+    "memory_current": 134262784,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235401.8442225,
+    "memory_current": 136089600,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235401.9578555,
+    "memory_current": 138448896,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235402.07063,
+    "memory_current": 143732736,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235402.1839736,
+    "memory_current": 152457216,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235402.2979524,
+    "memory_current": 152883200,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235402.4168684,
+    "memory_current": 153300992,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235402.5288239,
+    "memory_current": 156327936,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235402.6405396,
+    "memory_current": 160776192,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235402.753001,
+    "memory_current": 161763328,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235402.864828,
+    "memory_current": 164012032,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235402.9772327,
+    "memory_current": 173748224,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235403.08932,
+    "memory_current": 174718976,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235403.2014077,
+    "memory_current": 175644672,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235403.3134375,
+    "memory_current": 176914432,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235403.4251697,
+    "memory_current": 177164288,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235403.5371497,
+    "memory_current": 178212864,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235403.649517,
+    "memory_current": 178999296,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235403.7618222,
+    "memory_current": 179679232,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235403.877464,
+    "memory_current": 207986688,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235403.9903846,
+    "memory_current": 216440832,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235404.103144,
+    "memory_current": 227655680,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235404.2212448,
+    "memory_current": 227131392,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235404.333652,
+    "memory_current": 227655680,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235404.4464478,
+    "memory_current": 230010880,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235404.561205,
+    "memory_current": 230010880,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235404.6735778,
+    "memory_current": 230002688,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235404.786055,
+    "memory_current": 234459136,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235404.8984196,
+    "memory_current": 234459136,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235405.0107725,
+    "memory_current": 242827264,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235405.123588,
+    "memory_current": 242827264,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235405.2360673,
+    "memory_current": 245444608,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235405.3484197,
+    "memory_current": 245444608,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235405.4601183,
+    "memory_current": 247267328,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235405.5723975,
+    "memory_current": 252510208,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235405.704091,
+    "memory_current": 277643264,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235405.8159544,
+    "memory_current": 279875584,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235405.9285958,
+    "memory_current": 279871488,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235406.0591774,
+    "memory_current": 279699456,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235406.172901,
+    "memory_current": 288063488,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235406.2852995,
+    "memory_current": 288624640,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235406.4049978,
+    "memory_current": 288858112,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235406.5205631,
+    "memory_current": 288759808,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235406.633018,
+    "memory_current": 288636928,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235406.7457123,
+    "memory_current": 289587200,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235406.8698463,
+    "memory_current": 289587200,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235406.9826417,
+    "memory_current": 289845248,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235407.095504,
+    "memory_current": 290095104,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235407.2077312,
+    "memory_current": 289878016,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235407.32007,
+    "memory_current": 290390016,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235407.432382,
+    "memory_current": 290652160,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235407.5438762,
+    "memory_current": 290885632,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235407.6556249,
+    "memory_current": 290443264,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235407.7664976,
+    "memory_current": 290443264,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235407.8788555,
+    "memory_current": 290701312,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235407.9909346,
+    "memory_current": 290693120,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235408.1018703,
+    "memory_current": 295411712,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235408.214953,
+    "memory_current": 303198208,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235408.3275268,
+    "memory_current": 311582720,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235408.4411376,
+    "memory_current": 311566336,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235408.589922,
+    "memory_current": 313614336,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235408.702482,
+    "memory_current": 311033856,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235408.8168223,
+    "memory_current": 293982208,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235408.9296327,
+    "memory_current": 295112704,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235409.0441191,
+    "memory_current": 295034880,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235409.156242,
+    "memory_current": 303419392,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235409.2691913,
+    "memory_current": 303239168,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235409.3820133,
+    "memory_current": 303226880,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235409.5013509,
+    "memory_current": 303472640,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235409.6136339,
+    "memory_current": 305496064,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235409.7262068,
+    "memory_current": 306540544,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235409.8391826,
+    "memory_current": 306528256,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235409.951349,
+    "memory_current": 306790400,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235410.0639215,
+    "memory_current": 307023872,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235410.1760075,
+    "memory_current": 307023872,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235410.2890527,
+    "memory_current": 306941952,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235410.4018724,
+    "memory_current": 306933760,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235410.5146146,
+    "memory_current": 308326400,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235410.626548,
+    "memory_current": 308563968,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235410.7387588,
+    "memory_current": 312483840,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235410.8520007,
+    "memory_current": 312741888,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235410.9638965,
+    "memory_current": 315351040,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235411.0760183,
+    "memory_current": 320323584,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235411.1881897,
+    "memory_current": 322191360,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235411.2996829,
+    "memory_current": 322453504,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235411.4108894,
+    "memory_current": 322453504,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235411.5235143,
+    "memory_current": 322715648,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235411.6360834,
+    "memory_current": 322977792,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235411.7648401,
+    "memory_current": 322027520,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235411.877015,
+    "memory_current": 326475776,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235411.9894345,
+    "memory_current": 331456512,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235412.1007254,
+    "memory_current": 334635008,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235412.2125766,
+    "memory_current": 335302656,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235412.3257546,
+    "memory_current": 350240768,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235412.4382207,
+    "memory_current": 352108544,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235412.5502715,
+    "memory_current": 352108544,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235412.6627166,
+    "memory_current": 356556800,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235412.7749774,
+    "memory_current": 364941312,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235412.887414,
+    "memory_current": 372015104,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235412.9994414,
+    "memory_current": 380395520,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235413.1117885,
+    "memory_current": 380260352,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235413.2239306,
+    "memory_current": 384978944,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235413.3360212,
+    "memory_current": 393363456,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235413.4484787,
+    "memory_current": 393351168,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235413.561269,
+    "memory_current": 396750848,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235413.6733007,
+    "memory_current": 401207296,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235413.7854528,
+    "memory_current": 401207296,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235413.8979766,
+    "memory_current": 409055232,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235414.0098612,
+    "memory_current": 409317376,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235414.1220908,
+    "memory_current": 413511680,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235414.2344584,
+    "memory_current": 421916672,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235414.3468823,
+    "memory_current": 402456576,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235414.4591782,
+    "memory_current": 403484672,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235414.5712504,
+    "memory_current": 391520256,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235414.6842391,
+    "memory_current": 389890048,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235414.7964923,
+    "memory_current": 389885952,
+    "memory_max": "1073741824"
+  },
+  {
+    "time": 1792235414.9078307,
+    "memory_current": 337985536,
+    "memory_max": "1073741824"
+  }
+]

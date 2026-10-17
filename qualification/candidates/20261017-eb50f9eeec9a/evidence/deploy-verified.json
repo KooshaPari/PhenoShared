@@ -1,0 +1,60 @@
+{
+  "grant_consumed": true,
+  "root_absent": true,
+  "sources": {
+    "worker.py": {
+      "path": "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate/public_suite/worker.py",
+      "sha256": "13f3bcf5f3728c656b480a91860f195788ca483aaa12fd0945050fdc96a65149",
+      "uid": 1000,
+      "mode": "0o600"
+    },
+    "attach_controller.py": {
+      "path": "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate/public_suite/attach_controller.py",
+      "sha256": "2ea2bab485535fb10a6e1dc0929de06725b80c13bea6d9d13bc62b425de40d2f",
+      "uid": 1000,
+      "mode": "0o600"
+    },
+    "attach_contract.py": {
+      "path": "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate/public_suite/attach_contract.py",
+      "sha256": "39581b08eac3df5e1d92b0aff5bd9d366dae4b7f4490c3b506b3cf7980806c3b",
+      "uid": 1000,
+      "mode": "0o600"
+    },
+    "broker.py": {
+      "path": "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate/public_suite/broker.py",
+      "sha256": "33e2ebf22acd38f6f3161257f8775824f293e696d082b7be5afd7dce40950d31",
+      "uid": 1000,
+      "mode": "0o600"
+    },
+    "bus_endpoint.py": {
+      "path": "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate/public_suite/bus_endpoint.py",
+      "sha256": "fb6ae3fa5f3cdf30f649b579432154312f193a8e5bb4b47dffa71f762820c6b5",
+      "uid": 1000,
+      "mode": "0o600"
+    },
+    "target_correlation.py": {
+      "path": "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate/public_suite/target_correlation.py",
+      "sha256": "a3c5c3b9b5a1cfc059b91959d122321cd3e1a5dcda1e1d2d7ef8a42703222854",
+      "uid": 1000,
+      "mode": "0o600"
+    }
+  },
+  "grant": {
+    "schema": "one-new-corrected-attach-grant/v1",
+    "authorization_source": "user full-project real E2E instruction 2026-10-17T08:08Z; root explicit one-trial dispatch after independent review PASS",
+    "created_at": "2026-10-17T11:09:49.919054+00:00",
+    "expiry": "2026-10-17T11:24:49.919061+00:00",
+    "nonce": "eb50f9eeec9a4cad997d7e8bab050cfa",
+    "remote_root": "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a",
+    "limit": 1,
+    "consumed": true,
+    "consumed_at": "2026-10-17T11:09:49.919073+00:00",
+    "status": "consumed_before_deployment_and_dispatch",
+    "manifest_sha256": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9",
+    "controller_sha256": "2ea2bab485535fb10a6e1dc0929de06725b80c13bea6d9d13bc62b425de40d2f",
+    "worker_sha256": "13f3bcf5f3728c656b480a91860f195788ca483aaa12fd0945050fdc96a65149",
+    "historical_grants_reused": false,
+    "scope": "tab list ONLY; owned sole about:blank; no navigation/site actions/capture",
+    "owner_pid": 55108
+  }
+}

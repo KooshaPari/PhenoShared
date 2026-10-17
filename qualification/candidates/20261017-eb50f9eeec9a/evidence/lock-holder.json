@@ -1,0 +1,7 @@
+{
+  "pid": 55108,
+  "acquired_at": "2026-10-17T11:09:46.462766+00:00",
+  "lock": "/Users/kooshapari/.loop/projects/wbs2-browser-review/tick.lock",
+  "manifest_sha256": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9",
+  "proof": "LOCK_EX|LOCK_NB succeeded; descriptor remains open until terminal fsync"
+}

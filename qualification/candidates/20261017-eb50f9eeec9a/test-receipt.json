@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-10-17T10:43:49.999635+00:00",
+  "runtime_execution": false,
+  "behavior_suite": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_additional_blank_target_is_rejected (test_actual_attach_path.ActualAttachPath) ... ok\ntest_cli_nonzero_retains_diagnostics (test_actual_attach_path.ActualAttachPath) ... ok\ntest_exit_zero_unchanged_seed_without_response_is_rejected (test_actual_attach_path.ActualAttachPath) ... ok\ntest_independent_post_cdp_wrong_target_is_rejected (test_actual_attach_path.ActualAttachPath) ... ok\ntest_success_uses_verified_contract_despite_poisoned_import (test_actual_attach_path.ActualAttachPath) ... ok\ntest_both_entrypoints_ignore_shadow_and_reject_substitution (test_bootstrap_provenance.BootstrapProvenance) ... ok\ntest_cancel_retains_output_and_reaps_one_cli (test_worker_interruptions.Interruptions) ... ok\ntest_timeout_retains_output_and_reaps_one_cli (test_worker_interruptions.Interruptions) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.129s\n\nOK\n"
+  },
+  "negative_control_old_bare_import_restored": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "test_success_uses_verified_contract_despite_poisoned_import (__main__.ActualAttachPath) ... FAIL\n\n======================================================================\nFAIL: test_success_uses_verified_contract_despite_poisoned_import (__main__.ActualAttachPath)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/async_case.py\", line 65, in _callTestMethod\n    self._callMaybeAsync(method)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/async_case.py\", line 88, in _callMaybeAsync\n    return self._asyncioTestLoop.run_until_complete(fut)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py\", line 642, in run_until_complete\n    return future.result()\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/async_case.py\", line 102, in _asyncioLoopRunner\n    ret = await awaitable\n  File \"/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/tmpvqh_uoxu/test_actual_attach_path.py\", line 49, in test_success_uses_verified_contract_despite_poisoned_import\n    self.assertIsNone(await self.exercise())\n  File \"/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/tmpvqh_uoxu/test_actual_attach_path.py\", line 32, in exercise\n    self.assertEqual(calls,[])\nAssertionError: Lists differ: ['__path__'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'__path__'\n\n- ['__path__']\n+ []\n\n----------------------------------------------------------------------\nRan 1 test in 0.039s\n\nFAILED (failures=1)\n",
+    "expected": "failure; malicious attach_contract import is detected"
+  },
+  "compileall": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

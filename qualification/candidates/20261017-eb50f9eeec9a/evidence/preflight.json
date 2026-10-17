@@ -1,0 +1,38 @@
+{
+  "at": "2026-10-17T11:09:48.963741+00:00",
+  "uid": 1000,
+  "systemd": {
+    "argv": [
+      "systemctl",
+      "--user",
+      "is-system-running"
+    ],
+    "exit": 0,
+    "stdout": "running\n",
+    "stderr": ""
+  },
+  "cgroup": {
+    "argv": [
+      "stat",
+      "-fc",
+      "%T",
+      "/sys/fs/cgroup"
+    ],
+    "exit": 0,
+    "stdout": "cgroup2fs\n",
+    "stderr": ""
+  },
+  "controllers": "cpuset cpu io memory hugetlb pids rdma\n",
+  "hashes": {
+    "/home/kooshapari/browser-qualification/20261011-0143-agent-browser/browser-computer-use-continuation/kit/public_suite/worker.py": "201047b94dbe8dc7628835170e783ad2dd10735a1c127dcb720cb4563cc14650",
+    "/home/kooshapari/browser-qualification/20261011-0143-agent-browser/browser-computer-use-continuation/kit/public_suite/bus_endpoint.py": "fb6ae3fa5f3cdf30f649b579432154312f193a8e5bb4b47dffa71f762820c6b5",
+    "/home/kooshapari/browser-qualification/20261011-0143-agent-browser/browser-computer-use-continuation/kit/.tools/agent-browser-linux-x64": "a54b765192db774666f0513fa8b545a298753b6f29e73bcdf4a1e78f18e7c0e1",
+    "/home/kooshapari/browser-qualification/20261011-0143-agent-browser/browser/chrome-linux64/chrome": "481fea1516a1f2b76454664272f12cd9dd1f20117b21e1f1498e08bc7f872c00"
+  },
+  "existing": {
+    "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a": false,
+    "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate": false,
+    "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.allowance.json": false,
+    "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.dispatch.json": false
+  }
+}

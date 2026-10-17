@@ -1,0 +1,30 @@
+{
+  "started_at": "2026-10-17T11:09:46.460223+00:00",
+  "owner_pid": 55108,
+  "scope": "ONE_NEW_ATTACH_ONLY_TRIAL_NO_NAVIGATION_NO_CAPTURE",
+  "manifest_sha256": "bba4479961fd34633bae9443b8bf5ab7497c1eaf9e8924c913a210fd5157eee9",
+  "actual_controller_dispatch_attempts": 1,
+  "actual_cli_invocations": 1,
+  "grant_state": "CONSUMED",
+  "lock_held": true,
+  "outcome": {
+    "passed": true,
+    "attach_dispatched": true,
+    "result": {
+      "returncode": 0,
+      "stdout": "{\"success\":true,\"data\":{\"lifecycle\":{\"effectiveLaunch\":{\"browserLaunched\":true,\"engine\":\"chrome\",\"launchHash\":18209342943048190910},\"launched\":false,\"relaunchedBrowser\":false,\"restartedBackground\":false,\"restoreStatus\":\"not_configured\",\"reused\":true,\"saveStatus\":\"not_attempted\"},\"tabs\":[{\"active\":true,\"label\":null,\"tabId\":\"t1\",\"targetId\":\"2332CB842F790F0A15DF7693ECC4542F\",\"title\":\"about:blank\",\"type\":\"page\",\"url\":\"about:blank\"}]},\"error\":null}\n",
+      "stderr": ""
+    },
+    "binding": {
+      "target_id": "2332CB842F790F0A15DF7693ECC4542F",
+      "pinned": true,
+      "session": "public-402a577262e8466192a3325fe6845ca1"
+    },
+    "intentional_stop": true,
+    "cleanup_confirmed": true,
+    "primary_worker_failure": "RuntimeError: Attach-only diagnostic complete; no site actions authorized",
+    "worker_log": "Traceback (most recent call last):\n  File \"/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate/public_suite/worker.py\", line 335, in <module>\n    asyncio.run(run(parser.parse_args()))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib64/python3.14/asyncio/runners.py\", line 204, in run\n    return runner.run(main)\n           ~~~~~~~~~~^^^^^^\n  File \"/usr/lib64/python3.14/asyncio/runners.py\", line 127, in run\n    return self._loop.run_until_complete(task)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/lib64/python3.14/asyncio/base_events.py\", line 719, in run_until_complete\n    return future.result()\n           ~~~~~~~~~~~~~^^\n  File \"/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate/public_suite/worker.py\", line 301, in run\n    raise RuntimeError('Attach-only diagnostic complete; no site actions authorized')\nRuntimeError: Attach-only diagnostic complete; no site actions authorized\n"
+  },
+  "cleanup_confirmed": true,
+  "finished_at": "2026-10-17T11:10:18.083612+00:00"
+}

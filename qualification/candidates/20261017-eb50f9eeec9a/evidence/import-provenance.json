@@ -1,0 +1,7 @@
+{
+  "contract": {
+    "path": "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate/public_suite/attach_contract.py",
+    "sha256": "39581b08eac3df5e1d92b0aff5bd9d366dae4b7f4490c3b506b3cf7980806c3b"
+  },
+  "critical_path": "verified contract object methods only"
+}

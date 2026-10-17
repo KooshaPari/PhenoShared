@@ -1,0 +1,96 @@
+{
+  "state": "OFFLINE_NOT_EXECUTED_REQUIRES_INDEPENDENT_REVIEW",
+  "nonce": "eb50f9eeec9a4cad997d7e8bab050cfa",
+  "remote_root": "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a",
+  "candidate_source_root": "/home/kooshapari/browser-qualification/wbs2-corrected-20261017-eb50f9eeec9a.candidate",
+  "candidate_files_remote_layout": "candidate_source_root/public_suite/{worker.py,attach_controller.py,attach_contract.py,broker.py,bus_endpoint.py,target_correlation.py}; tests not deployed",
+  "supersedes": "/Users/kooshapari/Downloads/browser-corrected-provenance-20261017-e5a140ceb838",
+  "upstream_commit": "39a74c70d7759d5a6de7a22c04570bb626bbd081",
+  "files": {
+    "worker.py": "13f3bcf5f3728c656b480a91860f195788ca483aaa12fd0945050fdc96a65149",
+    "test_worker_interruptions.py": "b60f4396666b6ccafd4cf13c22c6c82d4a8e29cd541004b4891025eaebaaea6f",
+    "test_actual_attach_path.py": "f07f6687e96aa225be488521477e4eaa87c2861428e1e7cbb738799c0cf42d2f",
+    "target_correlation.py": "a3c5c3b9b5a1cfc059b91959d122321cd3e1a5dcda1e1d2d7ef8a42703222854",
+    "attach_controller.py.patch": "d3d9b0a4481dfc49a6dd6d5de785c9039f68a3eb4e37f1f3037cfc5dbeae8aec",
+    "test_bootstrap_provenance.py": "001652825fda292ea433a1b9f1a9fd3dd86f8c65b5c10aef8d167d55abd7d9a5",
+    "test-receipt.json": "bd43936a132b54fce5a1fa95d7bd6f63088282c8193524514af8c3e48b0d7452",
+    "bus_endpoint.py": "fb6ae3fa5f3cdf30f649b579432154312f193a8e5bb4b47dffa71f762820c6b5",
+    "attach_controller.py": "2ea2bab485535fb10a6e1dc0929de06725b80c13bea6d9d13bc62b425de40d2f",
+    "worker.py.patch": "8d4a090818f43e6ae5a848d122449ded4c271313671ccb026231b355dfe15bae",
+    "attach_contract.py": "39581b08eac3df5e1d92b0aff5bd9d366dae4b7f4490c3b506b3cf7980806c3b",
+    "broker.py": "33e2ebf22acd38f6f3161257f8775824f293e696d082b7be5afd7dce40950d31"
+  },
+  "support_provenance": {
+    "actual_remote_read_record": "/Users/kooshapari/Downloads/browser-corrected-contract-20261017-cc975c8faea0/support-provenance-readonly.json",
+    "hashes": {
+      "broker.py": "33e2ebf22acd38f6f3161257f8775824f293e696d082b7be5afd7dce40950d31",
+      "target_correlation.py": "a3c5c3b9b5a1cfc059b91959d122321cd3e1a5dcda1e1d2d7ef8a42703222854",
+      "bus_endpoint.py": "fb6ae3fa5f3cdf30f649b579432154312f193a8e5bb4b47dffa71f762820c6b5"
+    },
+    "local_support_transitive_closure": "broker/target_correlation/bus_endpoint import only Python standard library",
+    "import_inventory": {
+      "worker.py": [
+        "import argparse",
+        "import asyncio",
+        "import importlib.metadata",
+        "import json",
+        "import os",
+        "import subprocess",
+        "import time",
+        "import urllib.request",
+        "from pathlib import Path",
+        "import hashlib, types",
+        "from pathlib import Path",
+        "from attach_contract import attach_argv, seed_binding, blank_target, validate_binding",
+        "import threading",
+        "from urllib.parse import urlsplit",
+        "import websocket",
+        "from browser_use import Agent, Browser, ChatOpenAI",
+        "from skyvern import Skyvern",
+        "from skyvern.schemas.llm import LLMConfig",
+        "import websocket",
+        "from verifier import observe"
+      ],
+      "target_correlation.py": [],
+      "bus_endpoint.py": [
+        "import os",
+        "from pathlib import Path"
+      ],
+      "attach_controller.py": [
+        "import hashlib, json, os, pathlib, subprocess, sys, time, urllib.request, uuid, importlib.util",
+        "import hashlib, types",
+        "from pathlib import Path"
+      ],
+      "attach_contract.py": [
+        "import json",
+        "import hashlib",
+        "import types",
+        "import os",
+        "from pathlib import Path",
+        "import re",
+        "import tempfile",
+        "from urllib.parse import urlsplit"
+      ],
+      "broker.py": [
+        "import argparse, json, os, shutil, sqlite3, time, uuid",
+        "from pathlib import Path"
+      ]
+    }
+  },
+  "runtime_executed": false,
+  "grant_created": false,
+  "executor_requirements": [
+    "fresh external grant atomically reserved/consumed before dispatch; controller verifies identity but does not reserve it",
+    "hold project heartbeat tick.lock across reservation/deploy/run/cleanup; candidate does not acquire scheduler lock",
+    "one user CLI dispatch; daemon subprocesses separately recorded; no navigation or capture"
+  ],
+  "offline_validation": {
+    "complete_actual_path_tests": 5,
+    "timeout_cancel_tests": 2,
+    "bootstrap_both_entrypoints_test": 1,
+    "behavior_suite_exit": 0,
+    "restored_bare_import_negative_control_exit": 1,
+    "compileall_exit": 0,
+    "runtime_executed": false
+  }
+}
