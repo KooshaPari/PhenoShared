@@ -1,0 +1,5 @@
+# Scope: offline ACP qualification. Runs against the full staged tree.
+pre-commit:
+  commands:
+    isolated-acp-qualification:
+      run: python3 tools/qualification/check_staged_acp.py
