@@ -126,8 +126,14 @@ async fn websocket_replay_and_open_retry_keep_one_process() {
 }
 
 /// Builds an App whose config drives Herdr availability off `herdr`/`terminals`.
-fn focus_app(temp: &std::path::Path, registry: Registry, herdr: Option<&std::path::Path>) -> (Arc<App>, auth::Device) {
-    let token = registry.pair("device", vec!["workspace".to_string()]).unwrap();
+fn focus_app(
+    temp: &std::path::Path,
+    registry: Registry,
+    herdr: Option<&std::path::Path>,
+) -> (Arc<App>, auth::Device) {
+    let token = registry
+        .pair("device", vec!["workspace".to_string()])
+        .unwrap();
     let device = registry.authenticate(&token).unwrap();
     let workspace = temp.join("workspace");
     std::fs::create_dir_all(&workspace).unwrap();
@@ -186,7 +192,11 @@ fn initialized(app: &Arc<App>, device: auth::Device) -> rpc::Connection {
 fn terminal_focus_is_dispatched_and_rejects_unknown_terminal() {
     let temp = tempfile::tempdir().unwrap();
     let registry = Registry::open(&temp.path().join("devices")).unwrap();
-    let (app, device) = focus_app(temp.path(), registry, Some(std::path::Path::new("/usr/bin/true")));
+    let (app, device) = focus_app(
+        temp.path(),
+        registry,
+        Some(std::path::Path::new("/usr/bin/true")),
+    );
     let mut control = initialized(&app, device);
 
     // Registered: not "method not found" even though the Herdr identity probe fails.
@@ -220,16 +230,27 @@ fn terminal_focus_is_dispatched_and_rejects_unknown_terminal() {
 fn capability_advertisement_tracks_real_herdr_availability() {
     let temp = tempfile::tempdir().unwrap();
     let registry = Registry::open(&temp.path().join("devices")).unwrap();
-    let (with_herdr, device) = focus_app(temp.path(), registry, Some(std::path::Path::new("/usr/bin/true")));
+    let (with_herdr, device) = focus_app(
+        temp.path(),
+        registry,
+        Some(std::path::Path::new("/usr/bin/true")),
+    );
     let mut control = initialized(&with_herdr, device);
     let advertised = rpc::handle(
         &with_herdr,
         &mut control,
         json!({"jsonrpc":"2.0","id":1,"method":"bridge/initialize","params":{"protocolVersions":["1"],"deviceId":"device"}}),
     );
-    assert_eq!(advertised["result"]["capabilities"]["terminalFocus"], "1");
-    let health = rpc::handle(&with_herdr, &mut control, json!({"jsonrpc":"2.0","id":2,"method":"bridge/health"}));
-    assert_eq!(health["result"]["herdrTerminal"], true);
+    // A configured executable that cannot prove pane identity is not ready.
+    assert!(advertised["result"]["capabilities"]
+        .get("terminalFocus")
+        .is_none());
+    let health = rpc::handle(
+        &with_herdr,
+        &mut control,
+        json!({"jsonrpc":"2.0","id":2,"method":"bridge/health"}),
+    );
+    assert_eq!(health["result"]["herdrTerminal"], false);
 
     let registry = Registry::open(&temp.path().join("devices2")).unwrap();
     let (without_herdr, device) = focus_app(temp.path(), registry, None);
@@ -239,7 +260,13 @@ fn capability_advertisement_tracks_real_herdr_availability() {
         &mut control,
         json!({"jsonrpc":"2.0","id":1,"method":"bridge/initialize","params":{"protocolVersions":["1"],"deviceId":"device"}}),
     );
-    assert!(advertised["result"]["capabilities"].get("terminalFocus").is_none());
-    let health = rpc::handle(&without_herdr, &mut control, json!({"jsonrpc":"2.0","id":2,"method":"bridge/health"}));
+    assert!(advertised["result"]["capabilities"]
+        .get("terminalFocus")
+        .is_none());
+    let health = rpc::handle(
+        &without_herdr,
+        &mut control,
+        json!({"jsonrpc":"2.0","id":2,"method":"bridge/health"}),
+    );
     assert_eq!(health["result"]["herdrTerminal"], false);
 }

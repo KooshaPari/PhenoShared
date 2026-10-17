@@ -3,11 +3,15 @@ use axum::extract::ws::{Message, WebSocket};
 use base64::Engine;
 use serde_json::{json, Value};
 use std::{
-    io::{self, Read},
+    io,
     sync::{atomic::Ordering, Arc},
     time::{Duration, Instant},
 };
 use tokio::sync::watch;
+
+#[path = "terminal_command.rs"]
+mod command;
+const REQUEST_TIMEOUT: Duration = Duration::from_secs(3);
 
 #[derive(Clone)]
 pub struct Open {
@@ -26,55 +30,9 @@ fn binding<'a>(app: &'a App, device: &Device, id: &str) -> io::Result<&'a Termin
         .ok_or_else(|| io::Error::new(io::ErrorKind::PermissionDenied, "terminal unavailable"))
 }
 
-fn verify(app: &App, terminal: &TerminalBinding) -> io::Result<()> {
-    let program = app
-        .config
-        .herdr
-        .as_ref()
-        .ok_or_else(|| io::Error::other("Herdr not configured"))?;
-    let mut child = std::process::Command::new(program)
-        .args([
-            "--session",
-            &terminal.herdr_session,
-            "pane",
-            "get",
-            &terminal.pane_id,
-        ])
-        .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::piped())
-        .stderr(std::process::Stdio::null())
-        .spawn()?;
-    let deadline = Instant::now() + Duration::from_secs(3);
-    let status = loop {
-        if let Some(status) = child.try_wait()? {
-            break status;
-        }
-        if Instant::now() > deadline {
-            let _ = child.kill();
-            let _ = child.wait();
-            return Err(io::Error::new(
-                io::ErrorKind::TimedOut,
-                "Herdr lookup timed out",
-            ));
-        }
-        std::thread::sleep(Duration::from_millis(10));
-    };
-    if !status.success() {
-        return Err(io::Error::other("Herdr pane lookup failed"));
-    }
-    let mut bytes = Vec::new();
-    child
-        .stdout
-        .take()
-        .unwrap()
-        .take(65537)
-        .read_to_end(&mut bytes)?;
-    if bytes.len() > 65536 {
-        return Err(io::Error::other("Herdr response too large"));
-    }
-    let value: Value = serde_json::from_slice(&bytes).map_err(io::Error::other)?;
-    let body = value.get("result").unwrap_or(&value);
-    let pane = body.get("pane").unwrap_or(body);
+fn verify(app: &App, terminal: &TerminalBinding, deadline: Instant) -> io::Result<()> {
+    let body = run(app, terminal, &["pane", "get", &terminal.pane_id], deadline)?;
+    let pane = body.get("pane").unwrap_or(&body);
     let cwd = pane["cwd"]
         .as_str()
         .and_then(|p| std::fs::canonicalize(p).ok());
@@ -92,31 +50,15 @@ fn verify(app: &App, terminal: &TerminalBinding) -> io::Result<()> {
     Ok(())
 }
 
-fn run(app: &App, target: &TerminalBinding, args: &[&str]) -> io::Result<Value> {
+fn run(app: &App, target: &TerminalBinding, args: &[&str], deadline: Instant) -> io::Result<Value> {
     let program = app
         .config
         .herdr
         .as_ref()
         .ok_or_else(|| io::Error::other("Herdr not configured"))?;
-    let mut command = std::process::Command::new(program);
-    command
-        .args(["--session", &target.herdr_session])
-        .args(args)
-        .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::piped())
-        .stderr(std::process::Stdio::null());
-    let output = command.output()?;
-    if !output.status.success() {
-        return Err(io::Error::other("Herdr request failed"));
-    }
-    let body: Value = serde_json::from_slice(&output.stdout).map_err(io::Error::other)?;
-    if body.get("error").is_some() {
-        return Err(io::Error::new(
-            io::ErrorKind::PermissionDenied,
-            "Herdr rejected request",
-        ));
-    }
-    Ok(body.get("result").cloned().unwrap_or(body))
+    let mut scoped = vec!["--session", target.herdr_session.as_str()];
+    scoped.extend_from_slice(args);
+    command::run(program, &scoped, deadline)
 }
 
 /// Raises/foregrounds the pane behind `target` so an operator sees it.
@@ -128,8 +70,9 @@ pub fn focus(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
         .as_str()
         .ok_or_else(|| io::Error::other("terminalId required"))?;
     let target = binding(app, device, name)?;
-    verify(app, target)?;
-    let result = run(app, target, &["agent", "focus", &target.pane_id])?;
+    let deadline = Instant::now() + REQUEST_TIMEOUT;
+    verify(app, target, deadline)?;
+    let result = run(app, target, &["agent", "focus", &target.pane_id], deadline)?;
     let agent = result["agent"].clone();
     if agent["pane_id"] != target.pane_id {
         return Err(io::Error::new(
@@ -139,7 +82,7 @@ pub fn focus(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
     }
     // `pane current` is not authoritative for which pane holds focus, so confirm
     // against the layout before reporting success.
-    let edges = run(app, target, &["pane", "edges", "--current"])?;
+    let edges = run(app, target, &["pane", "edges", "--current"], deadline)?;
     let focused = &edges["edges"]["layout"]["focused_pane_id"];
     if focused != target.pane_id.as_str() {
         return Err(io::Error::new(
@@ -147,13 +90,30 @@ pub fn focus(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
             "Herdr did not raise the requested pane",
         ));
     }
-    Ok(json!({"focused":true,"terminalId":name,"paneId":target.pane_id,
-        "sessionId":target.session_id,"verifiedPaneId":focused,"agent":agent}))
+    Ok(
+        json!({"focused":true,"terminalId":name,"paneId":target.pane_id,
+        "sessionId":target.session_id,"verifiedPaneId":focused,"agent":agent}),
+    )
 }
 
-/// Reports whether Herdr can raise panes, so advertisement is never a literal.
-pub fn focus_available(app: &App) -> bool {
-    app.config.herdr.is_some() && !app.config.terminals.is_empty()
+/// Read-only identity probes, scoped to this device and one aggregate time budget.
+/// Readiness is a snapshot; focus always revalidates the binding before mutation.
+pub fn readiness(app: &App, device: &Device) -> Vec<Value> {
+    let deadline = Instant::now() + REQUEST_TIMEOUT;
+    if app.config.herdr.is_none() {
+        return vec![];
+    }
+    app.config
+        .terminals
+        .iter()
+        .filter(|t| device.workspaces.contains(&t.workspace_id))
+        .map(|target| {
+            let ready = verify(app, target, deadline).is_ok();
+            let mut row = serde_json::to_value(target).unwrap();
+            row["focusAvailable"] = json!(ready);
+            row
+        })
+        .collect()
 }
 
 pub fn handle(app: &App, device: &Device, method: &str, params: &Value) -> io::Result<Value> {
@@ -181,7 +141,7 @@ pub fn handle(app: &App, device: &Device, method: &str, params: &Value) -> io::R
             if opens.len() >= 16 {
                 return Err(io::Error::other("terminal capacity reached"));
             }
-            verify(app, target)?;
+            verify(app, target, Instant::now() + REQUEST_TIMEOUT)?;
             let mut args = vec![
                 "--session".into(),
                 target.herdr_session.clone(),
@@ -299,3 +259,7 @@ pub async fn stream(
         }
     }
 }
+
+#[cfg(test)]
+#[path = "terminal_focus_tests.rs"]
+mod focus_tests;
