@@ -140,21 +140,17 @@ public struct SessionBrowserView: View {
                     systemImage: "network.slash",
                     description: Text("Connect to a paired host to browse its agent sessions.")
                 )
-            } else if model.adapters.allSatisfy({ $0.sessions.isEmpty }) {
+            } else if model.adapters.isEmpty {
                 ContentUnavailableView(
-                    "No sessions to show",
+                    "No harness adapters",
                     systemImage: "terminal",
-                    description: Text(emptyDescription)
+                    description: Text("The host reported no available harness adapters.")
                 )
             } else {
                 List {
                     ForEach(model.adapters) { adapter in
                         Section(adapter.name) {
-                            if let issue = adapter.issue {
-                                Text(issue)
-                                    .font(.callout)
-                                    .foregroundStyle(.secondary)
-                            }
+                            discoveryStatus(for: adapter)
                             ForEach(adapter.sessions) { session in
                                 if let transcript = model.transcript(for: session) {
                                     NavigationLink {
@@ -172,13 +168,23 @@ public struct SessionBrowserView: View {
         .navigationTitle(model.isConnected ? (model.hostName ?? "Sessions") : "Sessions")
     }
 
-    private var emptyDescription: String {
-        if model.adapters.isEmpty { return "The host reported no available harness adapters." }
-        if model.adapters.allSatisfy({ !$0.sessionListSupported }) {
-            return "None of the connected agents advertised ACP session listing."
+    @ViewBuilder
+    private func discoveryStatus(for adapter: HarnessAdapter) -> some View {
+        let presentation = adapter.discoveryPresentation
+        if presentation.state != .available || presentation.detail != nil {
+            VStack(alignment: .leading, spacing: 4) {
+                if presentation.state != .available {
+                    Text(presentation.title).font(.callout)
+                }
+                if let detail = presentation.detail {
+                    Text(detail).font(.caption).textSelection(.enabled)
+                }
+            }
+            .foregroundStyle(adapter.discoveryFailed ? Color.red : Color.secondary)
+            .accessibilityElement(children: .combine)
         }
-        return "The connected agents returned empty session lists."
     }
+
 }
 
 private struct SessionRow: View {
