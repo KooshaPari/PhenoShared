@@ -1,0 +1,117 @@
+{
+  "status": "PASSIVE_INITIALIZE_AND_LIST_COMPLETED",
+  "root": "/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/hd-forge-passive-xlgxn2sz",
+  "binary": "/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk/.qualification/forge-lifetime/helioslite",
+  "binarySHA256": "d21713f6b7779babd6425a2c2882dbfcfc2043ee773d18786e420ea75e8806cc",
+  "source": "61efe6e0aaadddce4490b9ea521dbd6f40c45c25",
+  "invocation": [
+    "/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk/.qualification/forge-lifetime/helioslite",
+    "--directory",
+    "/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn/T/hd-forge-passive-xlgxn2sz/workspace",
+    "acp"
+  ],
+  "environmentKeys": [
+    "HELIOSLITE_HOME",
+    "HOME",
+    "PATH",
+    "TMPDIR",
+    "XDG_CACHE_HOME",
+    "XDG_CONFIG_HOME",
+    "XDG_DATA_HOME"
+  ],
+  "credentialsPassed": false,
+  "frames": [
+    {
+      "jsonrpc": "2.0",
+      "id": "init",
+      "result": {
+        "protocolVersion": 1,
+        "agentCapabilities": {
+          "loadSession": true,
+          "promptCapabilities": {
+            "image": false,
+            "audio": false,
+            "embeddedContext": false
+          },
+          "mcpCapabilities": {
+            "http": false,
+            "sse": false
+          },
+          "sessionCapabilities": {
+            "list": {}
+          },
+          "auth": {},
+          "_meta": {
+            "io.phenotype/interactionController": true
+          }
+        },
+        "authMethods": [],
+        "agentInfo": {
+          "name": "helioslite",
+          "title": "Forge / HeliosLite",
+          "version": "2.13.21"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "list",
+      "result": {
+        "sessions": []
+      }
+    }
+  ],
+  "exitAfterOwnedTerminate": -15,
+  "modelCallsRequested": 0,
+  "actorsCreated": 0,
+  "bridgeUsed": false,
+  "uiAcceptance": false,
+  "dateUTC": "2026-10-17",
+  "productSource": "cd7d7023506e26cc5b2cd4eda90faa5503b8d03d",
+  "qualification": "PASSIVE_PROFILE_ONLY",
+  "supersedes": "Earlier installed-binary preflight excludes only the globally installed binaries; it does not establish absence of a supported Forge ACP artifact.",
+  "artifact": {
+    "path": ".qualification/forge-lifetime/helioslite in canonical HarnessDesk checkout",
+    "sourceCommit": "61efe6e0aaadddce4490b9ea521dbd6f40c45c25",
+    "bytes": 215291576,
+    "sha256": "d21713f6b7779babd6425a2c2882dbfcfc2043ee773d18786e420ea75e8806cc",
+    "zipSHA256": "e472d7bc24db05368ba72992ffddfeca675e50ef983ea92714abddf90852301a",
+    "version": "2.13.21",
+    "platform": "Darwin arm64",
+    "historicalBranch": "feat/forge-live-control-acp-20260927",
+    "historicalArtifactID": 11061777886,
+    "historicalWorkflowRunID": 36628742112,
+    "hashesMatchCommittedReceipt": "docs/qualification/2026-10-01-native-bridge.json; independently recomputed this run",
+    "currentHostedArtifactAvailability": "UNKNOWN; historical artifact receipt only, no hosting query performed"
+  },
+  "classification": {
+    "nativeACP": "Built into the cached custom HeliosLite executable; acp --help explicitly advertises stdio ACP v1.",
+    "externalProtocolTranslationWrapper": "Not used by the located recipe. HarnessDesk bridge launches that executable with ACP arguments and proxies JSON-RPC.",
+    "historicalActor": "A real actor using a deterministic synthetic local provider; prior original-tool callback evidence is historical, not current operator/model/UI acceptance.",
+    "globalInstalledProfiles": "forge 2.13.21-h.0.2.7 and helioslite 2.13.21-h.0.2.9 reject acp and --acp; they differ from the cached ACP-enabled artifact."
+  },
+  "reproduciblePassiveProfile": {
+    "executable": "<canonical HarnessDesk>/.qualification/forge-lifetime/helioslite",
+    "arguments": [
+      "--directory",
+      "<fresh workspace>",
+      "acp"
+    ],
+    "environment": "Fresh HOME and HELIOSLITE_HOME, TMPDIR, XDG_CONFIG_HOME, XDG_DATA_HOME, XDG_CACHE_HOME; minimal PATH; no credential variables inherited",
+    "rpc": [
+      "initialize(protocolVersion=1, clientCapabilities={})",
+      "session/list({})"
+    ],
+    "deadlines": "20 seconds per RPC, 5 seconds owned termination; observed immediate completion",
+    "transport": "stdio only; no host bridge/listener",
+    "cleanup": "Only owned ACP process terminated by exact child handle; retained isolated receipt/state"
+  },
+  "remainingGates": [
+    "Current installed-profile integration has not been implemented or changed.",
+    "Current actor creation recipe with explicit ownership, isolated canonical provider/config and exact runtime identity has not been qualified; old temporary actor fixture is absent.",
+    "session/load against an existing real session was not attempted; whether that path needs provider credentials/model work remains UNKNOWN.",
+    "Prompt/cancel/original questions/permission responses and duplicate-safe close/reopen remain NOT RUN.",
+    "Candidate bridge integration and native UI acceptance remain NOT RUN."
+  ],
+  "smallestNextPath": "Retain existing native ACP architecture. Use this attributable cached artifact only as an explicitly pinned qualification profile, or have its owning repository deliver an attributable current ACP-enabled build. Separately qualify isolated actor creation and provider authorization before a single bounded actor witness; no terminal parser or new adapter rewrite is justified by these findings."
+}
