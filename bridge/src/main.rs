@@ -1,3 +1,4 @@
+mod access;
 mod acp;
 mod acp_policy;
 mod apns;
@@ -19,6 +20,7 @@ use auth::Registry;
 use axum::{
     extract::{Path as RoutePath, Query, State, WebSocketUpgrade},
     http::{header::AUTHORIZATION, HeaderMap, StatusCode},
+    middleware,
     response::IntoResponse,
     routing::get,
     Router,
@@ -246,18 +248,34 @@ async fn terminal_upgrade(
 
 async fn serve(app: Arc<App>) -> io::Result<()> {
     let tcp = TcpListener::bind(&app.config.listen).await?;
-    let router = Router::new()
-        .route("/control/v1", get(rpc_upgrade))
-        .route("/acp/{id}", get(acp_upgrade))
-        .route("/terminal/{id}", get(terminal_upgrade))
-        .with_state(app.clone());
+    let router = bridge_router(app.clone());
     let tls = app
         .config
         .tls
         .as_ref()
         .map(transport::tls_acceptor)
         .transpose()?;
-    lifecycle::serve(app, tcp, router, tls).await
+    let access = if let Some(config) = &app.config.access {
+        let listener = TcpListener::bind(&config.listen).await?;
+        let verifier = access::AccessVerifier::new(&config.team_domain, &config.audience)
+            .map_err(|error| io::Error::new(io::ErrorKind::InvalidInput, error))?;
+        let router = bridge_router(app.clone()).layer(middleware::from_fn_with_state(
+            verifier,
+            access::require_access,
+        ));
+        Some((listener, router))
+    } else {
+        None
+    };
+    lifecycle::serve_with_access(app, tcp, router, tls, access).await
+}
+
+fn bridge_router(app: Arc<App>) -> Router {
+    Router::new()
+        .route("/control/v1", get(rpc_upgrade))
+        .route("/acp/{id}", get(acp_upgrade))
+        .route("/terminal/{id}", get(terminal_upgrade))
+        .with_state(app)
 }
 
 fn usage() -> ! {
