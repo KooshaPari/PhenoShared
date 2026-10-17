@@ -1,0 +1,76 @@
+{
+  "record_id": "browser-management-continuity-20261017T103912Z",
+  "observed_at": "2026-10-17T10:39:50.385799+00:00",
+  "action_timestamp_pacific": "2026-10-17T03:39:12.182113-07:00",
+  "project": "browser-computer-use / existingWBS2heartbeat",
+  "scope": "Project-specific prompt/state/appendledger only; no harness/globalconfigchanges",
+  "canonical_docket_commit": "dadaf0a71ddd395fb7e284bac7e269aea6775806",
+  "docket_snapshot": "browser-sfd-20261017T0933Z",
+  "docket_not_regenerated": true,
+  "management_state_phase": "full_project_offline_hardening_and_reviewed_attach_candidate",
+  "lock_result": "APPLIED_UNDER_EXISTING_NONBLOCKING_TICK_LOCK",
+  "historical_attempt_records_unchanged": true,
+  "scheduler_fields_unchanged": true,
+  "prompt_sha256": "23338d7ffa49a9573d0d68fd50b2f34f8a832c42687624ae8bc70f62b1418285",
+  "raw_local_receipt": "/Users/kooshapari/.loop/projects/wbs2-browser-review/logs/management-continuity-20261017T103912Z.json",
+  "raw_receipt_sha256": "08a5d8498f29a23413f63734c11db5aaaf530d21fd0c27293ae41509c70fd45a",
+  "launch_agent": {
+    "label": "com.kooshapari.wbs2-browser-review-heartbeat",
+    "exit_code": 0,
+    "status_lines": [
+      "state = not running",
+      "runs = 134",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = exited"
+    ],
+    "start_interval_seconds": 600,
+    "meaning": "Loaded10minute registration; idleexited job is normal, not productcompletion or livechildproof"
+  },
+  "unchanged_scheduler_code": {
+    "tick.py": "a8f025b287c76b2a9ca61118c96a6acbe7d8f9db8f52ca55446771081372229a",
+    "stop.sh": "c2609e70347d7b3a4b89a0b23b435452a33ac30c947b0339e45df993bf08a2b1"
+  },
+  "active_owner_work": [
+    "/root/corrected_attach: actualimportcallsite repair andindependentreview",
+    "/root/docket_delivery: queuedrevieweddocketfixes underrootassignment"
+  ],
+  "heartbeat_authority": "Read-onlylocalmanagement receipts; noSSH/browser/grantcreationorconsumption/dispatchedworkers/duplicateowners",
+  "implementation_repo_choice": {
+    "direction": "EXISTING_REPOSITORY",
+    "owner_repo": null,
+    "status": "Exactnamepending"
+  },
+  "registry_pointer": {
+    "pr": 664,
+    "state": "OPEN_NOT_MERGED",
+    "head": "29b3db6996a70d9221d83e120825f9936be84c00",
+    "gate_scope": "REGISTRY_ONLY",
+    "sdk_tests": "17/17 SDK26",
+    "line_coverage_percent": 95.57
+  },
+  "source_diagnosis": {
+    "status": "PROVEN_OFFLINE",
+    "cause": "no-URL open dispatches secondlocal launch afterexplicitCDP attach",
+    "pin_tab_caveat": "Missing persisted .target createsnewblank; mustretainsoleownedtargetguard",
+    "corrected_live_result": "NO_NEW_OBSERVATION"
+  },
+  "candidate_status": {
+    "owner": "/root/corrected_attach",
+    "candidate_sha_prefix_reported": "e5a140ceb838",
+    "manifest_sha_prefix_reported": "38c485",
+    "identity_limit": "Prefixes supplied by root; no new fullhash assertion by heartbeat",
+    "status": "PENDING_REVIEW_WITH_IMPORT_CALLSITE_REPAIR",
+    "new_grant_consumed": false,
+    "authority": "Heartbeat hasnone todispatchorconsume"
+  },
+  "terminal_status": "Ongoingcompletion management; notsunset/notacceptedcomplete",
+  "limitations": [
+    "Candidatehashes are reportedprefixes only, not newlyverifiedfullidentity",
+    "No currentremote/browserhealthquery; no grantconsumed bythisupdate",
+    "Schedulerlasttick andlastfinished are distinctevents; preservedwithoutinventingchildcompletion",
+    "Futuretickmaychange state; thisreceiptis dated"
+  ]
+}
