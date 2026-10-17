@@ -80,3 +80,7 @@ pass; actual helper compiled with `-Wall -Wextra -Werror`; six actual OS control
 pass before each real adapter invocation. An independent unsandboxed owned-scratch
 negative control proves the helper reports all four forbidden operations as
 allowed when the OS boundary is absent, and exits nonzero. No screenshots or recordings.
+
+Ledger receipt: implementation commit `0d28ce9` was validated by the seven
+safety checks above; the following documentation commit records its validation
+with separate canonical ledger trailers. No history was rewritten.
