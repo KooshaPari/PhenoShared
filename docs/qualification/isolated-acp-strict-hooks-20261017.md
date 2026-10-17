@@ -63,3 +63,21 @@ The original OS controls/discovery evidence is retained separately. Passive
 load still failed in prior evidence; this hook change does not repair or qualify
 runtime replay. No deployment, merge, push, PR publication, or global install is
 performed by this task.
+
+## Normal-wrapper commit proof
+
+Repair commit `a3cb976db171a58abf102bfd450c25fd9a4ad0ec` was created by the
+normal git-commit wrapper with all commands above passing, seven tests passing,
+and staged tree `ec3300a4ab3cab4bc8332394851f85386259c6ff`.
+Trace2 records an actual child hook `pre-commit`, argv `.git/hooks/pre-commit`.
+Private output `isolated-acp-strict-hook-commit-20261017.txt` SHA256:
+`a4f924fd14c7bf33fe9630bd59cd3072fd4e5bc811d7045608f3ccb1024c25d8`.
+
+A second negative control invoked the normal git-commit wrapper with the same
+invalid C blob staged only in a temporary index. The installed hook ran, clang
+reported the deliberate staged error, commit exited 1, and HEAD remained exactly
+`a3cb976db171a58abf102bfd450c25fd9a4ad0ec`. No bad commit was created.
+Private output `isolated-acp-strict-hook-negative-commit-20261017.txt` SHA256:
+`3e33c41e0b8354c67b1363c60a68e42280f686878cfee2a50c341fda12523021`.
+This proves both the hook command and its actual normal-commit wiring reject
+corrupted staged code, independently of the valid worktree copy.
