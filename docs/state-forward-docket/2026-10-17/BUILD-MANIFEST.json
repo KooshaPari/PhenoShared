@@ -1,8 +1,8 @@
 {
-  "renderer_version": "1.0.0",
+  "renderer_version": "1.0.1",
   "python": "3.9.6",
   "reportlab": "5.0.1",
-  "source_records_sha256": "6307a9e00d7c72e67fb78dcf258e595365a2e06cc47fd9f081668aa8848bd9a1",
+  "source_records_sha256": "ad84ff3a3fe4a22cbe017c86a33727e8e75886ff84315f960555092cf760e476",
   "subject": {
     "id": "HD-SUBJECT-743543c",
     "repository": "https://github.com/KooshaPari/HarnessDesk",
@@ -122,7 +122,7 @@
     },
     {
       "path": "records.json",
-      "sha256": "6307a9e00d7c72e67fb78dcf258e595365a2e06cc47fd9f081668aa8848bd9a1"
+      "sha256": "ad84ff3a3fe4a22cbe017c86a33727e8e75886ff84315f960555092cf760e476"
     },
     {
       "path": "results/HD-R01.json",
@@ -178,24 +178,24 @@
     },
     {
       "path": "/Users/kooshapari/.codex/worktrees/harnessdesk-docket-20261017/tools/assessment/render_docket.py",
-      "sha256": "1be4c4b42d4773a9fab1bbabb94c6b8dab339e15a616cd455eaf981056abadaa"
+      "sha256": "e31f140d5165fd359f94ad66b49fb42cc9e9813463ae8a04823b9173a78ceb1e"
     }
   ],
   "output_files": [
     {
       "path": "/Users/kooshapari/.codex/worktrees/harnessdesk-docket-20261017/docs/state-forward-docket/2026-10-17/DOCKET.md",
-      "sha256": "26772299a2a9c0b6e2435332c9198fadfb5e8725ea98bea2c170a09ba6aef1ee",
-      "bytes": 67360
+      "sha256": "10df7db291de1b1a6835bb53dfe3b2ca77ff4d877efdd9828478bd04564b983d",
+      "bytes": 67309
     },
     {
       "path": "/Users/kooshapari/.codex/worktrees/harnessdesk-docket-20261017/docs/state-forward-docket/2026-10-17/DOCKET.html",
-      "sha256": "b614bc5ea02598f0eea2359ed91f7dbfd0361758696316a3919401262130bd5f",
-      "bytes": 75504
+      "sha256": "dd9208d77061042b551add27ddd5c802cb8aaad72864cb197a4e2ccd42445c67",
+      "bytes": 75917
     },
     {
       "path": "output/pdf/harnessdesk-state-forward-docket-20261017.pdf",
-      "sha256": "cf4f3169af1c00cc79ca572a3c3fd7045fedfcd5f973be6e4b9e21377b6d9656",
-      "bytes": 77174
+      "sha256": "45fadf3a8933b5a8646d373b01c65168a28f428f3f150b653c619596ceb3a2a9",
+      "bytes": 77091
     }
   ],
   "note": "Manifest excludes own bytes; publication receipts append separately. Input JSON canonical; reading projections generated. PDF invariant metadata timestamp is deterministic; actual observation time is records.as_of."

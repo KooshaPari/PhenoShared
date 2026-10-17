@@ -17,7 +17,20 @@ from reportlab.lib.enums import TA_LEFT
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether
 from reportlab.graphics.shapes import Drawing, Rect, String, Line
 
-VERSION = '1.0.0'
+VERSION = '1.0.1'
+
+def linkify(text):
+    """Escape text and link only URL bytes, leaving prose punctuation outside."""
+    parts=[]; cursor=0
+    for match in re.finditer(r"https?://[^\s<>\"']+",str(text)):
+        raw=match.group(); url=raw.rstrip('.,;:!?)')
+        parts.append(html.escape(str(text)[cursor:match.start()],quote=True))
+        safe=html.escape(url,quote=True)
+        parts.append('<a href="'+safe+'">'+safe+'</a>')
+        parts.append(html.escape(raw[len(url):],quote=True)); cursor=match.end()
+    parts.append(html.escape(str(text)[cursor:],quote=True))
+    return ''.join(parts)
+
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -64,12 +77,10 @@ def main():
     styles['Heading1'].textColor=colors.HexColor('#173953'); styles['Heading1'].fontSize=20;styles['Heading1'].leading=25
     styles['Heading2'].textColor=colors.HexColor('#225c7d');styles['Heading2'].fontSize=13
     def para(text,style='BodyHD'):
-        value=escape(str(text))
-        value=re.sub(r'https?://[^ ;&]+',lambda m:'<a href="'+m.group()+'" color="#126486">'+m.group()+'</a>',value)
-        return Paragraph(value,styles[style])
+        return Paragraph(linkify(text),styles[style])
     story=[]; md=['# HarnessDesk State & Forward Docket','',f"Snapshot: {r['snapshot_id']} | As of: {r['as_of']}",'','Evidence class: owner-held operational assessment with PROPOSED observations; no product acceptance.','']
     web=['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HarnessDesk State & Forward Docket</title><style>body{max-width:1000px;margin:3rem auto;padding:0 2rem;font:17px/1.6 system-ui;color:#173953}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #cbd5df;padding:8px;text-align:left;overflow-wrap:anywhere}th{background:#e6eff8}h1,h2{line-height:1.2}section{margin:4rem 0}pre{white-space:pre-wrap}a{color:#126486}</style><main><h1>HarnessDesk State &amp; Forward Docket</h1>']
-    def text(s):story.append(para(s));md.extend([s,'']);web.append('<p>'+html.escape(s)+'</p>')
+    def text(s):story.append(para(s));md.extend([s,'']);web.append('<p>'+linkify(s)+'</p>')
     def table(headers, rows, widths=None):
         cells=[[para(x,'CellHD')for x in headers]]+[[para(x,'CellHD')for x in row]for row in rows]
         t=Table(cells,colWidths=widths or [480/len(headers)]*len(headers),repeatRows=1,hAlign='LEFT')
@@ -77,7 +88,7 @@ def main():
         story.extend([t,Spacer(1,12)])
         clean=lambda x:str(x).replace('|','/').replace('\n',' ')
         md.extend(['| '+' | '.join(headers)+' |','| '+' | '.join(['---']*len(headers))+' |']+['| '+' | '.join(clean(x)for x in row)+' |'for row in rows]+[''])
-        web.append('<table><thead><tr>'+''.join('<th>'+html.escape(x)+'</th>'for x in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+html.escape(str(x))+'</td>'for x in row)+'</tr>'for row in rows)+'</tbody></table>')
+        web.append('<table><thead><tr>'+''.join('<th>'+html.escape(x)+'</th>'for x in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+linkify(x)+'</td>'for x in row)+'</tr>'for row in rows)+'</tbody></table>')
     for num,title,paragraphs in r['chapters']:
         if story:story.append(PageBreak())
         story.append(para(num+' / '+title,'Heading1'));md.extend(['## '+num+' / '+title,'']);web.append('<section id="s'+num+'"><h2>'+html.escape(num+' / '+title)+'</h2>')
