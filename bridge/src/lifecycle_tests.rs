@@ -62,13 +62,14 @@ async fn shutdown_stops_adapter_and_pty_and_removes_owned_socket() {
     let (app, device) = app_for(temp.path(), adapter.clone());
     let (input, receiver) = mpsc::channel(4);
     let runtime = Runtime::new(input);
-    let open = Open {
-        owner: device.device_id.clone(),
+    let open = Open::new(
+        device.device_id.clone(),
         adapter,
-        mode: "browse".into(),
-        history: None,
-        runtime: Arc::new(Mutex::new(Some(runtime.clone()))),
-    };
+        "browse".into(),
+        crate::auth::AuthorizationClass::Native,
+        None,
+        Arc::new(Mutex::new(Some(runtime.clone()))),
+    );
     let supervisor = tokio::spawn(acp::supervise(
         app.clone(),
         open.clone(),

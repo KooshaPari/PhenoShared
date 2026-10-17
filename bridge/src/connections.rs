@@ -1,5 +1,6 @@
 use crate::{
     acp::Open,
+    auth::AuthorizationClass,
     config::{Adapter, Config},
     runtime::Runtime,
 };
@@ -17,6 +18,8 @@ struct Record {
     owner: String,
     adapter: Adapter,
     mode: String,
+    #[serde(default)]
+    authorization: AuthorizationClass,
 }
 
 fn directory(config: &Config) -> io::Result<PathBuf> {
@@ -64,6 +67,7 @@ pub fn save(config: &Config, id: &str, open: &Open) -> io::Result<()> {
         owner: open.owner.clone(),
         adapter: open.adapter.clone(),
         mode: open.mode.clone(),
+        authorization: open.authorization(),
     };
     let path = history_path(config, id)?.with_extension("json");
     let mut file = crate::auth::private_file(&path)?;
@@ -95,13 +99,14 @@ pub fn load(config: &Config) -> io::Result<HashMap<String, Open>> {
         let runtime = Runtime::restore(history_path(config, &record.id)?)?;
         opens.insert(
             record.id,
-            Open {
-                owner: record.owner,
-                adapter: record.adapter,
-                mode: record.mode,
-                runtime: Arc::new(Mutex::new(Some(runtime))),
-                history: None,
-            },
+            Open::new(
+                record.owner,
+                record.adapter,
+                record.mode,
+                record.authorization,
+                None,
+                Arc::new(Mutex::new(Some(runtime))),
+            ),
         );
         if opens.len() > 32 {
             return Err(io::Error::new(

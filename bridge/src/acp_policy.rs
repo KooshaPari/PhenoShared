@@ -1,4 +1,8 @@
-use crate::{acp::Open, auth::Device, App};
+use crate::{
+    acp::Open,
+    auth::{AuthorizationClass, Device},
+    App,
+};
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 
@@ -9,6 +13,7 @@ pub struct Policy {
     pub owned: HashSet<String>,
     known: HashMap<String, String>,
     controllers: Vec<String>,
+    authorization: AuthorizationClass,
 }
 
 pub fn inside(device: &Device, app: &App, path: &str) -> bool {
@@ -24,7 +29,22 @@ pub fn inside(device: &Device, app: &App, path: &str) -> bool {
 }
 
 impl Policy {
+    pub fn new(authorization: AuthorizationClass) -> Self {
+        Self {
+            authorization,
+            ..Self::default()
+        }
+    }
+
     pub fn permits(&self, value: &Value, open: &Open, device: &Device, app: &App) -> bool {
+        if open.authorization() == AuthorizationClass::WebReadOnly {
+            let method = value.get("method").and_then(Value::as_str);
+            if !matches!(method, Some("initialize" | "session/list" | "session/load"))
+                || value.pointer("/params/_meta").is_some()
+            {
+                return false;
+            }
+        }
         let Some(method) = value.get("method").and_then(Value::as_str) else {
             return true;
         };
@@ -65,6 +85,15 @@ impl Policy {
         let Some(request) = self.pending.remove(key) else {
             return false;
         };
+        if self.authorization == AuthorizationClass::WebReadOnly {
+            self.owned.clear();
+            for pointer in ["/result/agentCapabilities/_meta", "/result/_meta"] {
+                if let Some(meta) = value.pointer_mut(pointer).and_then(Value::as_object_mut) {
+                    meta.remove("jcode.interactionController");
+                    meta.remove("io.phenotype/interactionController");
+                }
+            }
+        }
         match request.get("method").and_then(Value::as_str).unwrap_or("") {
             "initialize" => {
                 self.controllers = [
@@ -166,18 +195,19 @@ mod tests {
             instance_id: "i".into(),
             terminals: Mutex::new(HashMap::new()),
         };
-        let open = Open {
-            owner: "device".into(),
-            adapter: Adapter {
+        let open = Open::new(
+            "device".into(),
+            Adapter {
                 harness_id: "kcode".into(),
                 display_name: "KCode".into(),
                 executable: "/bin/echo".into(),
                 args: vec![],
             },
-            mode: "browse".into(),
-            history: None,
-            runtime: Arc::new(Mutex::new(None)),
-        };
+            "browse".into(),
+            AuthorizationClass::Native,
+            None,
+            Arc::new(Mutex::new(None)),
+        );
         let mut policy = Policy::default();
         let prompt = json!({"method":"session/prompt","params":{"sessionId":"session"}});
         assert!(!policy.permits(&prompt, &open, &device, &app));

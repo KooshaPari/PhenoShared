@@ -43,13 +43,14 @@ async fn subprocesses_isolate_same_ids_and_survive_detach() {
         let adapter = Adapter { harness_id:marker.into(), display_name:marker.into(),
             executable:"/usr/bin/python3".into(), args:vec!["-u".into(),"-c".into(),
                 "import sys,json,time\nfor line in sys.stdin:\n r=json.loads(line); time.sleep(.05); print(json.dumps({'jsonrpc':'2.0','id':r['id'],'result':{'marker':sys.argv[1]}}),flush=True)".into(), marker.into()] };
-        let open = Open {
-            owner: device.device_id.clone(),
+        let open = Open::new(
+            device.device_id.clone(),
             adapter,
-            mode: "browse".into(),
-            history: None,
-            runtime: Arc::new(Mutex::new(None)),
-        };
+            "browse".into(),
+            AuthorizationClass::Native,
+            None,
+            Arc::new(Mutex::new(None)),
+        );
         tasks.push(tokio::spawn(supervise(
             app.clone(),
             open,
