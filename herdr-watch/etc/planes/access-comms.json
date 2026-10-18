@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "plane": "access-comms",
+  "name": "access+comms",
+  "window_seconds": 3600,
+  "description": "Access + comms plane. The four dimensions (Implementation/Usability/Validation/Assurance) never collapse. Cells are evidence cells only: PASS / FAIL / NOT_RUN / UNKNOWN / STALE / BLOCKED / NOT_APPLICABLE / ?. NEVER a percentage. A cell that has no evidence renders as UNKNOWN, never as 0.",
+  "census": {
+    "description": "lanes_total is a LIVE pane census from `herdr api snapshot`. It is NEVER hardcoded and NEVER inferred from an item file or a prior digest. A pane that disappeared disappears from the denominator.",
+    "source": "herdr api snapshot -> result.snapshot.panes[]"
+  },
+  "cell_rules": {
+    "implementation": {
+      "pass_when": "the pane's cwd resolves to an artifact that exists on disk (git top-level or a real directory)",
+      "source": "herdr-snapshot.cwd + fs probe",
+      "fail_when": "cwd is empty or does not exist on disk"
+    },
+    "usability": {
+      "pass_when": "the pane's agent is live and usable right now (agent_status == working)",
+      "source": "herdr-snapshot.agent_status",
+      "note": "idle / done / unknown panes are NOT usable; they render FAIL against usability, never PASS. '15 of 30 idle or done' is a fact this rule exists to keep visible."
+    },
+    "validation": {
+      "pass_when": "a durable per-item state file exists for the pane AND its last_evidence_at falls inside the reporting window",
+      "source": "~/.config/herdr-watch/state/items/herdr_pane:<pane_id>.json:last_evidence_at",
+      "note": "an item file older than the window renders STALE, never PASS."
+    },
+    "assurance": {
+      "pass_when": "owner.verify_state == VERIFIED, i.e. paperclip carries a real pane binding for this pane",
+      "source": "~/.config/herdr-watch/state/items/herdr_pane:<pane_id>.json:owner.verify_state",
+      "note": "first-party evidence (the herdr snapshot alone) is NEVER assurance. UNOWNED renders FAIL, and names its verify_blocker."
+    }
+  },
+  "repo_roots": [
+    "/Users/kooshapari/CodeProjects/Phenotype/repos",
+    "/Users/kooshapari/CodeProjects"
+  ],
+  "tracked_repos": [
+    "KCode",
+    "PhenoRegistry",
+    "ShareCLI",
+    "Tracera",
+    "HarnessDesk",
+    "herdr",
+    "Khostty",
+    "PhenoBot",
+    "PhenoAI",
+    "job-cockpit",
+    "cmux"
+  ],
+  "repo_policy": {
+    "description": "Repos are DISCOVERED under repo_roots (git checkouts) and QUERIED for open PRs. A repo with no local checkout is reported UNKNOWN for local state -- never silently skipped, because that is exactly how KCode (7 open PRs, no local checkout) became invisible.",
+    "max_local_scan": 25,
+    "per_repo_timeout_seconds": 6,
+    "pr_batch_size": 6,
+    "pr_timeout_seconds": 20
+  },
+  "boot_tasks": [
+    { "task": "tracera-origin-boot", "match": "tracera" },
+    { "task": "imbridge-boot", "match": "imbridge" },
+    { "task": "cloudflared-tunnel-boot", "match": "cloudflared" }
+  ],
+  "boot_policy": {
+    "description": "A boot task renders UNKNOWN unless there is POSITIVE evidence it survived a reboot: a launchd label loaded AND a plist on disk. A plist that exists but is renamed *.plist.disabled, or that is not in `launchctl list`, is reported as FAIL with the path as its citation. A task with no launchd artifact at all is UNKNOWN with the reason 'boot-survival is UNVERIFIED' -- never reported as running, and never repaired, renamed, enabled or deleted here. That is the operator's call.",
+    "positive_evidence": "label present in `launchctl list` AND matching plist present in ~/Library/LaunchAgents",
+    "disabled_glob": "*.plist.disabled"
+  },
+  "asks": {
+    "asks_open": "?",
+    "asks_blocked": "?",
+    "reason": "The ask-ledger has NO ask table. Tables are only sessions, provider_spend, opencode_usage, openai_chatgpt_*. There is no status/owner/priority/plane column anywhere, so an open-ask count is UNKNOWN. A 0 here would be a fabricated measurement.",
+    "source": "ask-ledger inspect_schema"
+  }
+}

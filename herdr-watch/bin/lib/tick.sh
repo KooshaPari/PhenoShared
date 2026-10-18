@@ -334,4 +334,14 @@ EOF_HERDR
     "$errors" "$error_herdr_snapshot" "$error_herdr_parse" \
     "$error_paperclip_unreachable" "$error_paperclip_api" "$error_paperclip_parse"
   log "tick_complete duration=${duration}s kind=$TICK_KIND items_total=$items_total active=$items_active unowned=$items_unowned errors=$errors degraded=$degraded"
+
+  # 5) Hourly plane digest. Derived from THIS tick (no new timer, no new
+  #    launchd job -- spec §0.4: no hourly job exists anywhere). Emits at most
+  #    one line per clock hour and is a no-op for the rest of the hour.
+  #    Runs AFTER write_summary so heartbeat.last.json is fresh for the
+  #    stale/degraded verdict. plane_digest_maybe_emit never throws and
+  #    never returns non-zero: a digest failure must not stop the heartbeat.
+  if declare -f plane_digest_maybe_emit >/dev/null 2>&1; then
+    plane_digest_maybe_emit || true
+  fi
 }
