@@ -137,18 +137,25 @@ pub fn focus(app: &App, device: &Device, params: &Value) -> io::Result<Value> {
             "Herdr focused an unexpected pane",
         ));
     }
-    // `pane current` is not authoritative for which pane holds focus, so confirm
-    // against the layout before reporting success.
-    let edges = run(app, target, &["pane", "edges", "--current"])?;
-    let focused = &edges["edges"]["layout"]["focused_pane_id"];
-    if focused != target.pane_id.as_str() {
+    // Second gate: confirm the raise actually landed, reading the TARGET pane's
+    // OWN `focused` flag via `pane get <pane_id>`. A per-pane lookup is not
+    // scoped to any tab or workspace, so a cross-tab target verifies correctly.
+    //
+    // `pane edges --current` is deliberately NOT used here: it reflects the
+    // ATTACHED UI TAB, not programmatic focus. After `agent focus` moves focus
+    // to a pane in another tab or workspace, `--current` still reports the old
+    // attached tab's layout, so a layout read yields a false negative for every
+    // cross-tab target. Only a rejected raise may be reported as a failure.
+    let pane = run(app, target, &["pane", "get", &target.pane_id])?;
+    let pane = pane.get("pane").unwrap_or(&pane);
+    if pane["pane_id"] != target.pane_id || pane["focused"] != json!(true) {
         return Err(io::Error::new(
             io::ErrorKind::PermissionDenied,
             "Herdr did not raise the requested pane",
         ));
     }
     Ok(json!({"focused":true,"terminalId":name,"paneId":target.pane_id,
-        "sessionId":target.session_id,"verifiedPaneId":focused,"agent":agent}))
+        "sessionId":target.session_id,"verifiedPaneId":target.pane_id,"agent":agent}))
 }
 
 /// Reports whether Herdr can raise panes, so advertisement is never a literal.
