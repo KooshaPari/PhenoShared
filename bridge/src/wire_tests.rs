@@ -50,11 +50,11 @@ async fn websocket_replay_and_open_retry_keep_one_process() {
         axum::serve(listener, router).await.unwrap();
     });
     let mut control = rpc::Connection::new(Some(device));
-    assert!(rpc::handle(&app,&mut control,json!({"jsonrpc":"2.0","id":0,"method":"bridge/initialize","params":{"protocolVersions":["1"],"deviceId":"device"}})).get("result").is_some());
+    assert!(rpc::handle(&app,&mut control,json!({"jsonrpc":"2.0","id":0,"method":"bridge/initialize","params":{"protocolVersions":["1"],"deviceId":"device"}})).await.get("result").is_some());
     let id = uuid::Uuid::new_v4().to_string();
     let request = json!({"jsonrpc":"2.0","id":1,"method":"acp/open","params":{"harnessId":"synthetic","mode":"browse","connectionId":id}});
-    let first = rpc::handle(&app, &mut control, request.clone());
-    assert_eq!(first, rpc::handle(&app, &mut control, request));
+    let first = rpc::handle(&app, &mut control, request.clone()).await;
+    assert_eq!(first, rpc::handle(&app, &mut control, request).await);
     assert_eq!(app.opens.lock().unwrap().len(), 1);
     let endpoint = format!("ws://{address}/acp/{id}");
     assert!(connect_async(&endpoint).await.is_err());
@@ -101,7 +101,7 @@ async fn websocket_replay_and_open_retry_keep_one_process() {
         &app,
         &mut control,
         json!({"jsonrpc":"2.0","id":"new-client","method":"acp/open","params":{"harnessId":"synthetic","mode":"browse","connectionId":id}}),
-    );
+    ).await;
     assert_eq!(reopened["result"]["agentHello"]["ok"], true);
     assert_eq!(reopened["result"]["ended"], false);
     let restored = connections::load(&app.config).unwrap();
@@ -121,7 +121,8 @@ async fn websocket_replay_and_open_retry_keep_one_process() {
         &app,
         &mut control,
         json!({"jsonrpc":"2.0","id":2,"method":"acp/close","params":{"connectionId":id}}),
-    );
+    )
+    .await;
     server.abort();
 }
 
@@ -176,20 +177,20 @@ fn focus_app(
     (app, device)
 }
 
-fn initialized(app: &Arc<App>, device: auth::Device) -> rpc::Connection {
+async fn initialized(app: &Arc<App>, device: auth::Device) -> rpc::Connection {
     let mut control = rpc::Connection::new(Some(device));
     assert!(rpc::handle(
         app,
         &mut control,
         json!({"jsonrpc":"2.0","id":0,"method":"bridge/initialize","params":{"protocolVersions":["1"],"deviceId":"device"}}),
-    )
+    ).await
     .get("result")
     .is_some());
     control
 }
 
-#[test]
-fn terminal_focus_is_dispatched_and_rejects_unknown_terminal() {
+#[tokio::test]
+async fn terminal_focus_is_dispatched_and_rejects_unknown_terminal() {
     let temp = tempfile::tempdir().unwrap();
     let registry = Registry::open(&temp.path().join("devices")).unwrap();
     let (app, device) = focus_app(
@@ -197,14 +198,15 @@ fn terminal_focus_is_dispatched_and_rejects_unknown_terminal() {
         registry,
         Some(std::path::Path::new("/usr/bin/true")),
     );
-    let mut control = initialized(&app, device);
+    let mut control = initialized(&app, device).await;
 
     // Registered: not "method not found" even though the Herdr identity probe fails.
     let missing = rpc::handle(
         &app,
         &mut control,
         json!({"jsonrpc":"2.0","id":1,"method":"terminal/focus","params":{"terminalId":"absent"}}),
-    );
+    )
+    .await;
     assert_eq!(missing["error"]["code"], -32004);
     assert_ne!(missing["error"]["message"], "method not found");
 
@@ -213,7 +215,8 @@ fn terminal_focus_is_dispatched_and_rejects_unknown_terminal() {
         &app,
         &mut control,
         json!({"jsonrpc":"2.0","id":2,"method":"terminal/focus","params":{"terminalId":"term"}}),
-    );
+    )
+    .await;
     assert_ne!(known["error"]["message"], "method not found");
     assert!(known.get("result").is_some() || known["error"]["code"] == -32004);
 
@@ -222,12 +225,13 @@ fn terminal_focus_is_dispatched_and_rejects_unknown_terminal() {
         &app,
         &mut control,
         json!({"jsonrpc":"2.0","id":3,"method":"terminal/focus","params":{}}),
-    );
+    )
+    .await;
     assert_eq!(malformed["error"]["code"], -32004);
 }
 
-#[test]
-fn capability_advertisement_tracks_real_herdr_availability() {
+#[tokio::test]
+async fn capability_advertisement_tracks_real_herdr_availability() {
     let temp = tempfile::tempdir().unwrap();
     let registry = Registry::open(&temp.path().join("devices")).unwrap();
     let (with_herdr, device) = focus_app(
@@ -235,12 +239,12 @@ fn capability_advertisement_tracks_real_herdr_availability() {
         registry,
         Some(std::path::Path::new("/usr/bin/true")),
     );
-    let mut control = initialized(&with_herdr, device);
+    let mut control = initialized(&with_herdr, device).await;
     let advertised = rpc::handle(
         &with_herdr,
         &mut control,
         json!({"jsonrpc":"2.0","id":1,"method":"bridge/initialize","params":{"protocolVersions":["1"],"deviceId":"device"}}),
-    );
+    ).await;
     // A configured executable that cannot prove pane identity is not ready.
     assert!(advertised["result"]["capabilities"]
         .get("terminalFocus")
@@ -249,17 +253,18 @@ fn capability_advertisement_tracks_real_herdr_availability() {
         &with_herdr,
         &mut control,
         json!({"jsonrpc":"2.0","id":2,"method":"bridge/health"}),
-    );
+    )
+    .await;
     assert_eq!(health["result"]["herdrTerminal"], false);
 
     let registry = Registry::open(&temp.path().join("devices2")).unwrap();
     let (without_herdr, device) = focus_app(temp.path(), registry, None);
-    let mut control = initialized(&without_herdr, device);
+    let mut control = initialized(&without_herdr, device).await;
     let advertised = rpc::handle(
         &without_herdr,
         &mut control,
         json!({"jsonrpc":"2.0","id":1,"method":"bridge/initialize","params":{"protocolVersions":["1"],"deviceId":"device"}}),
-    );
+    ).await;
     assert!(advertised["result"]["capabilities"]
         .get("terminalFocus")
         .is_none());
@@ -267,6 +272,7 @@ fn capability_advertisement_tracks_real_herdr_availability() {
         &without_herdr,
         &mut control,
         json!({"jsonrpc":"2.0","id":2,"method":"bridge/health"}),
-    );
+    )
+    .await;
     assert_eq!(health["result"]["herdrTerminal"], false);
 }

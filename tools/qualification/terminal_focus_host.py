@@ -10,7 +10,7 @@ import threading
 
 root = Path(sys.argv[1])
 lock = threading.Lock()
-state = {"focuses": 0}
+state = {"focuses": 0, "attaches": 0}
 
 
 def exact(stream, size):
@@ -62,6 +62,11 @@ class Handler(socketserver.StreamRequestHandler):
                         else:
                             result = {"focused": True, "terminalId": terminal, "sessionId": "session",
                                 "paneId": "w1:p1", "verifiedPaneId": "wrong" if terminal == "wrong" else "w1:p1"}
+                    elif method == "terminal/attach":
+                        state["attaches"] += 1
+                        result = {"connectionId": message["params"]["connectionId"],
+                            "endpoint": "ws://127.0.0.1:1/terminal/fixture", "sessionId": "session",
+                            "paneId": "w1:p1", "input": message["params"].get("input", False)}
                     elif method == "fixture/state":
                         result = dict(state)
                     elif method == "fixture/shutdown":

@@ -10,8 +10,16 @@ import Testing
             fields["focusAvailable"] = ready
             return .object(fields)
         }
-        let capabilities: JSONValue = .object(["terminalFocus": .string("1")])
-        #expect(RemoteTerminal.parse(row(.bool(true)), capabilities: capabilities)?.focusAvailable == true)
+        let capabilities: JSONValue = .object(["terminalFocus": .string("1"), "terminalAttach": .string("1")])
+        let fullyReady = RemoteTerminal.parse(row(.bool(true)), capabilities: capabilities)
+        #expect(fullyReady?.focusAvailable == true)
+        #expect(fullyReady?.attachAvailable == true)
+        let attachOnly = RemoteTerminal.parse(row(.bool(false)), capabilities: .object(["terminalAttach": .string("1")]))
+        #expect(attachOnly?.focusAvailable == false)
+        #expect(attachOnly?.attachAvailable == true)
+        let focusOnly = RemoteTerminal.parse(row(.bool(true)), capabilities: .object(["terminalFocus": .string("1")]))
+        #expect(focusOnly?.focusAvailable == true)
+        #expect(focusOnly?.attachAvailable == false)
         #expect(RemoteTerminal.parse(row(.bool(true)), capabilities: nil)?.focusAvailable == false)
         #expect(RemoteTerminal.parse(row(.bool(false)), capabilities: capabilities)?.focusAvailable == false)
         #expect(RemoteTerminal.parse(row(nil), capabilities: capabilities)?.focusAvailable == false)
@@ -66,6 +74,57 @@ import Testing
                 #expect(!rejected.isFocusing)
             }
             #expect(try await control.call("fixture/state")["focuses"] == .number(3))
+            _ = try await control.call("fixture/shutdown")
+            await control.close()
+        } catch {
+            _ = try? await control.call("fixture/shutdown")
+            await control.close()
+            throw error
+        }
+    }
+
+    @MainActor @Test func attachCallsRequireNegotiatedCapabilityAndDoNotRequireFocus() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        var fixture = URL(fileURLWithPath: #filePath)
+        for _ in 0..<5 { fixture.deleteLastPathComponent() }
+        fixture.appendPathComponent("tools/qualification/terminal_focus_host.py")
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+        process.arguments = [fixture.path, root.path]
+        try process.run()
+        defer { if process.isRunning { process.terminate() } }
+        let manifest = root.appendingPathComponent("endpoint")
+        for _ in 0..<1500 {
+            if !process.isRunning { throw BridgeClientError.invalidResponse("Attach fixture exited before readiness.") }
+            if FileManager.default.fileExists(atPath: manifest.path) { break }
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        let endpoint = try #require(URL(string: String(contentsOf: manifest, encoding: .utf8)))
+        let control = JSONRPCClient(url: endpoint, bearerToken: nil)
+        try await control.connect()
+        do {
+            let deniedTerminal = RemoteTerminal(id: "denied", sessionID: "session", paneID: "w1:p1",
+                                                herdrSession: "fixture", attachAvailable: false,
+                                                focusAvailable: true)
+            let denied = RemoteTerminalModel(terminal: deniedTerminal, control: control, origin: endpoint, token: "")
+            #expect(denied.canFocus)
+            #expect(!denied.canAttach)
+            await denied.connect()
+            #expect(denied.status.contains("did not negotiate terminalAttach"))
+            #expect(try await control.call("fixture/state")["attaches"] == .number(0))
+
+            let attachOnlyTerminal = RemoteTerminal(id: "allowed", sessionID: "session", paneID: "w1:p1",
+                                                    herdrSession: "fixture", attachAvailable: true,
+                                                    focusAvailable: false)
+            let attachOnly = RemoteTerminalModel(terminal: attachOnlyTerminal, control: control,
+                                                 origin: endpoint, token: "")
+            #expect(attachOnly.canAttach)
+            #expect(!attachOnly.canFocus)
+            await attachOnly.connect()
+            #expect(attachOnly.status == "Terminal identity or endpoint mismatch.")
+            #expect(try await control.call("fixture/state")["attaches"] == .number(1))
             _ = try await control.call("fixture/shutdown")
             await control.close()
         } catch {

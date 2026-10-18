@@ -27,7 +27,7 @@ fn opened(id: &str, open: &Open) -> Value {
         "ended":runtime.as_ref().is_some_and(|r| r.ended())})
 }
 
-pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value {
+pub async fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value {
     let id = req.get("id").cloned().unwrap_or(Value::Null);
     if req.get("jsonrpc").and_then(Value::as_str) != Some("2.0")
         || !(id.is_number() || id.is_string())
@@ -78,7 +78,13 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                 })
             })
             .collect();
-        let terminals = crate::terminal::readiness(app, device);
+        let readiness_app = app.clone();
+        let readiness_device = device.clone();
+        let terminals = tokio::task::spawn_blocking(move || {
+            crate::terminal::readiness(&readiness_app, &readiness_device)
+        })
+        .await
+        .unwrap_or_default();
         let terminal_ready = terminals.iter().any(|t| t["focusAvailable"] == true);
         let mut capabilities = json!({"filesList":"1","filesRead":"1","filesWrite":"1","filesDiff":"1","filesPreview":"1"});
         if terminal_ready {
@@ -116,10 +122,19 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
         return error(id, -32002, "device revoked");
     }
     let result = match method {
-        "bridge/health" => Ok(json!({"ready":true,"hostId":app.config.host_id,
-            "bridgeInstanceId":app.instance_id,"remoteTls":app.config.tls.is_some(),
-            "apns":app.notifications.is_some(),
-            "herdrTerminal":crate::terminal::readiness(app, device).iter().any(|t|t["focusAvailable"] == true)})),
+        "bridge/health" => {
+            let readiness_app = app.clone();
+            let readiness_device = device.clone();
+            let terminals = tokio::task::spawn_blocking(move || {
+                crate::terminal::readiness(&readiness_app, &readiness_device)
+            })
+            .await
+            .unwrap_or_default();
+            Ok(json!({"ready":true,"hostId":app.config.host_id,
+                "bridgeInstanceId":app.instance_id,"remoteTls":app.config.tls.is_some(),
+                "apns":app.notifications.is_some(),
+                "herdrTerminal":terminals.iter().any(|t|t["focusAvailable"] == true)}))
+        }
         "acp/open" => {
             let harness = params
                 .get("harnessId")

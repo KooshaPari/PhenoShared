@@ -90,6 +90,11 @@ Normalize only observed events: session created/resumed/exited, prompt accepted,
 
 Capability discovery is granular, including session list, attach/resume, prompt, cancel, transcript replay, tool updates, elicitation forms/URL, permission decisions, terminal attach/input/resize, files, diff/preview, dictation, and notifications. Each value records protocol/source version and evidence state. Unsupported actions do not appear as tappable controls. A terminal-only fallback is called terminal-only; it must not be labeled transcript, agent status, question, or approval support.
 
+Terminal attach and pane focus are independent capabilities. Native terminal
+auto-attach requires negotiated `terminalAttach`; native pane-focus controls
+require negotiated `terminalFocus` plus that terminal's `focusAvailable` state.
+A terminal that can attach may remain usable when pane focus is unavailable.
+
 For terminal focus, `bridge/initialize` advertises `terminalFocus: "1"` only
 when a read-only identity probe matches an authorized terminal for this device.
 Each returned terminal has its own `focusAvailable` boolean; native focus controls

@@ -176,7 +176,7 @@ async fn unix_connection(stream: tokio::net::UnixStream, app: Arc<App>) -> io::R
         let Ok(value) = serde_json::from_str(&line) else {
             break;
         };
-        let response = crate::rpc::handle(&app, &mut connection, value);
+        let response = crate::rpc::handle(&app, &mut connection, value).await;
         writer.write_all(response.to_string().as_bytes()).await?;
         writer.write_all(b"\n").await?;
     }

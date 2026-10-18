@@ -7,12 +7,14 @@ public struct RemoteTerminal: Identifiable, Sendable {
     public let sessionID: String
     public let paneID: String
     public let herdrSession: String
+    public var attachAvailable = false
     public var focusAvailable = false
 
     static func parse(_ row: JSONValue, capabilities: JSONValue?) -> RemoteTerminal? {
         guard let id = row["terminalId"]?.stringValue, let session = row["sessionId"]?.stringValue,
               let pane = row["paneId"]?.stringValue, let herdr = row["herdrSession"]?.stringValue else { return nil }
         return RemoteTerminal(id: id, sessionID: session, paneID: pane, herdrSession: herdr,
+                              attachAvailable: capabilities?["terminalAttach"] == .string("1"),
                               focusAvailable: capabilities?["terminalFocus"] == .string("1") && row["focusAvailable"] == .bool(true))
     }
 }
@@ -35,9 +37,10 @@ public final class RemoteTerminalModel {
     public private(set) var generation = UUID()
     public private(set) var connected = false
     public private(set) var inputEnabled = false
-    public private(set) var status = "Not attached"
+    public private(set) var status: String
     public private(set) var focusStatus = ""
     public private(set) var isFocusing = false
+    public var canAttach: Bool { terminal.attachAvailable }
     public var canFocus: Bool { terminal.focusAvailable }
     private let control: JSONRPCClient
     private let origin: URL
@@ -53,6 +56,7 @@ public final class RemoteTerminalModel {
         self.control = control
         self.origin = origin
         self.token = token
+        status = terminal.attachAvailable ? "Not attached" : "Terminal attach unavailable: host did not negotiate terminalAttach."
     }
 
     /// Focus is separate from terminal input and never attaches or takes control of ACP.
@@ -79,6 +83,10 @@ public final class RemoteTerminalModel {
     }
 
     public func connect(input: Bool = false) async {
+        guard canAttach else {
+            status = "Terminal attach unavailable: host did not negotiate terminalAttach."
+            return
+        }
         guard reader == nil else { return }
         status = "Attaching to Herdr pane"
         let key = "HarnessDesk.terminal.\(origin.absoluteString).\(terminal.id).\(input)"
@@ -191,6 +199,7 @@ public final class RemoteTerminalModel {
     }
 
     public func enableInput() async {
+        guard canAttach else { return }
         await disconnect()
         await connect(input: true)
     }
@@ -212,25 +221,37 @@ public struct RemoteTerminalView: View {
                     Text(model.focusStatus).font(.caption).foregroundStyle(.secondary)
                 }
             }
-            TerminalSurface(chunks: model.chunks, activate: keyboard, input: { bytes in Task { await model.send(Data(bytes)) } }, resize: { cols, rows in Task { await model.resize(cols: cols, rows: rows) } })
-                .id(model.generation)
-                .frame(minHeight: 320)
-            if !model.connected { Button("Reconnect terminal") { Task { await model.reconnect() } } }
-            if model.inputEnabled {
-                HStack {
-                    Button("Keyboard") { keyboard.toggle() }
-                    Button("Esc") { send("\u{1b}") }
-                    Button("Tab") { send("\t") }
-                    Button("Ctrl-C") { send("\u{3}") }
-                    Button("Return") { send("\r") }
-                }.disabled(!model.connected)
+            if model.canAttach {
+                TerminalSurface(chunks: model.chunks, activate: keyboard, input: { bytes in Task { await model.send(Data(bytes)) } }, resize: { cols, rows in Task { await model.resize(cols: cols, rows: rows) } })
+                    .id(model.generation)
+                    .frame(minHeight: 320)
+                if !model.connected { Button("Reconnect terminal") { Task { await model.reconnect() } } }
+                if model.inputEnabled {
+                    HStack {
+                        Button("Keyboard") { keyboard.toggle() }
+                        Button("Esc") { send("\u{1b}") }
+                        Button("Tab") { send("\t") }
+                        Button("Ctrl-C") { send("\u{3}") }
+                        Button("Return") { send("\r") }
+                    }.disabled(!model.connected)
+                } else {
+                    Button("Enable terminal input") { Task { await model.enableInput() } }.disabled(!model.connected)
+                }
             } else {
-                Button("Enable terminal input") { Task { await model.enableInput() } }.disabled(!model.connected)
+                ContentUnavailableView(
+                    "Terminal attach unavailable",
+                    systemImage: "terminal",
+                    description: Text(model.canFocus
+                        ? "The host did not negotiate terminal attach. Pane focus is available separately."
+                        : "The host did not negotiate terminal attach or pane focus.")
+                )
             }
         }
         .padding()
         .navigationTitle(model.terminal.id)
-        .task { await model.connect() }
+        .task {
+            if model.canAttach { await model.connect() }
+        }
         .onDisappear { Task { await model.disconnect() } }
     }
 

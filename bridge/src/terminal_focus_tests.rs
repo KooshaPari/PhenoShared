@@ -11,7 +11,7 @@ root = pathlib.Path(__file__).parent
 mode = (root / 'mode').read_text() if (root / 'mode').exists() else 'good'
 args = sys.argv[3:]
 with (root / 'calls').open('a') as log: log.write(json.dumps(args) + '\n')
-if mode == 'hang' and args[:2] == ['agent', 'focus']:
+if mode == 'hang' and args[:2] in (['agent', 'focus'], ['pane', 'get']):
     (root / 'pid').write_text(str(os.getpid()))
     time.sleep(60)
 if mode == 'flood':
@@ -73,7 +73,7 @@ print(json.dumps({'result': result}))
     (app, device)
 }
 
-fn rpc_call(app: &Arc<App>, device: &Device, method: &str, params: Value) -> Value {
+async fn rpc_call(app: &Arc<App>, device: &Device, method: &str, params: Value) -> Value {
     let mut connection = rpc::Connection::new(Some(device.clone()));
     connection.initialized = true;
     rpc::handle(
@@ -81,10 +81,11 @@ fn rpc_call(app: &Arc<App>, device: &Device, method: &str, params: Value) -> Val
         &mut connection,
         json!({"jsonrpc":"2.0","id":1,"method":method,"params":params}),
     )
+    .await
 }
 
-#[test]
-fn focus_reports_only_the_exact_verified_pane() {
+#[tokio::test]
+async fn focus_reports_only_the_exact_verified_pane() {
     let root = tempfile::tempdir().unwrap();
     let (app, device) = fixture(root.path());
     let reply = rpc_call(
@@ -92,7 +93,8 @@ fn focus_reports_only_the_exact_verified_pane() {
         &device,
         "terminal/focus",
         json!({"terminalId":"term"}),
-    );
+    )
+    .await;
     assert_eq!(reply["result"]["focused"], true);
     assert_eq!(reply["result"]["paneId"], "w1:p1");
     assert_eq!(reply["result"]["verifiedPaneId"], "w1:p1");
@@ -107,41 +109,43 @@ fn focus_reports_only_the_exact_verified_pane() {
             &device,
             "terminal/focus",
             json!({"terminalId":"term"}),
-        );
+        )
+        .await;
         assert_eq!(reply["error"]["code"], -32004, "{mode}: {reply}");
         assert!(reply.get("result").is_none());
     }
 }
 
-#[test]
-fn readiness_is_device_scoped_and_requires_a_live_matching_binding() {
+#[tokio::test]
+async fn readiness_is_device_scoped_and_requires_a_live_matching_binding() {
     let root = tempfile::tempdir().unwrap();
     let (app, device) = fixture(root.path());
-    let hello = |device: &Device| {
+    async fn hello(app: &Arc<App>, device: &Device) -> Value {
         rpc_call(
-            &app,
+            app,
             device,
             "bridge/initialize",
             json!({"protocolVersions":["1"],"deviceId":device.device_id}),
         )
-    };
-    let ready = hello(&device);
+        .await
+    }
+    let ready = hello(&app, &device).await;
     assert_eq!(ready["result"]["capabilities"]["terminalFocus"], "1");
     assert_eq!(ready["result"]["terminals"][0]["focusAvailable"], true);
     assert_eq!(
-        rpc_call(&app, &device, "bridge/health", json!({}))["result"]["herdrTerminal"],
+        rpc_call(&app, &device, "bridge/health", json!({})).await["result"]["herdrTerminal"],
         true
     );
     fs::remove_file(root.path().join("calls")).unwrap();
     let restricted_token = app.registry.pair("restricted", vec![]).unwrap();
     let restricted = app.registry.authenticate(&restricted_token).unwrap();
-    let hidden = hello(&restricted);
+    let hidden = hello(&app, &restricted).await;
     assert!(hidden["result"]["capabilities"]
         .get("terminalFocus")
         .is_none());
     assert_eq!(hidden["result"]["terminals"], json!([]));
     assert_eq!(
-        rpc_call(&app, &restricted, "bridge/health", json!({}))["result"]["herdrTerminal"],
+        rpc_call(&app, &restricted, "bridge/health", json!({})).await["result"]["herdrTerminal"],
         false
     );
     assert!(rpc_call(
@@ -150,6 +154,7 @@ fn readiness_is_device_scoped_and_requires_a_live_matching_binding() {
         "terminal/focus",
         json!({"terminalId":"term"})
     )
+    .await
     .get("error")
     .is_some());
     assert!(
@@ -157,30 +162,77 @@ fn readiness_is_device_scoped_and_requires_a_live_matching_binding() {
         "unauthorized requests must not invoke Herdr"
     );
     fs::write(root.path().join("mode"), "stale").unwrap();
-    let stale = hello(&device);
+    let stale = hello(&app, &device).await;
     assert!(stale["result"]["capabilities"]
         .get("terminalFocus")
         .is_none());
     assert_eq!(stale["result"]["terminals"][0]["focusAvailable"], false);
     assert_eq!(
-        rpc_call(&app, &device, "bridge/health", json!({}))["result"]["herdrTerminal"],
+        rpc_call(&app, &device, "bridge/health", json!({})).await["result"]["herdrTerminal"],
         false
     );
     app.registry.revoke("device").unwrap();
-    assert_eq!(hello(&device)["error"]["code"], -32002);
+    assert_eq!(hello(&app, &device).await["error"]["code"], -32002);
     assert_eq!(
         rpc_call(
             &app,
             &device,
             "terminal/focus",
             json!({"terminalId":"term"})
-        )["error"]["code"],
+        )
+        .await["error"]["code"],
         -32002
     );
 }
 
-#[test]
-fn focus_and_inherited_pipes_have_a_deadline_and_output_limit() {
+#[tokio::test(flavor = "current_thread")]
+async fn initialize_and_health_wait_for_readiness_without_blocking_the_executor() {
+    let root = tempfile::tempdir().unwrap();
+    let (app, device) = fixture(root.path());
+    fs::write(root.path().join("mode"), "hang").unwrap();
+
+    async fn prove_executor_progress(
+        app: Arc<App>,
+        device: Device,
+        method: &'static str,
+        initialized: bool,
+    ) -> Value {
+        let mut connection = rpc::Connection::new(Some(device.clone()));
+        connection.initialized = initialized;
+        let req = if method == "bridge/initialize" {
+            json!({"jsonrpc":"2.0","id":1,"method":method,"params":{"protocolVersions":["1"],"deviceId":device.device_id}})
+        } else {
+            json!({"jsonrpc":"2.0","id":2,"method":method,"params":{}})
+        };
+        let rpc_app = app.clone();
+        let rpc_task =
+            tokio::spawn(async move { rpc::handle(&rpc_app, &mut connection, req).await });
+        let (tick, ticked) = tokio::sync::oneshot::channel();
+        tokio::spawn(async move {
+            tokio::time::sleep(Duration::from_millis(10)).await;
+            let _ = tick.send(());
+        });
+        let started = Instant::now();
+        tokio::time::timeout(Duration::from_millis(500), ticked)
+            .await
+            .expect("executor timer must run while Herdr is still blocked")
+            .unwrap();
+        assert!(started.elapsed() < Duration::from_millis(500));
+        rpc_task.await.unwrap()
+    }
+
+    let initialized =
+        prove_executor_progress(app.clone(), device.clone(), "bridge/initialize", false).await;
+    assert_eq!(
+        initialized["result"]["terminals"][0]["focusAvailable"],
+        false
+    );
+    let health = prove_executor_progress(app, device, "bridge/health", true).await;
+    assert_eq!(health["result"]["herdrTerminal"], false);
+}
+
+#[tokio::test]
+async fn focus_and_inherited_pipes_have_a_deadline_and_output_limit() {
     let root = tempfile::tempdir().unwrap();
     let (app, device) = fixture(root.path());
     fs::write(root.path().join("mode"), "hang").unwrap();

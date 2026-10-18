@@ -164,7 +164,7 @@ async fn rpc_upgrade(
                     Ok(value) => value,
                     Err(_) => break,
                 };
-                let response = rpc::handle(&app, &mut connection, req);
+                let response = rpc::handle(&app, &mut connection, req).await;
                 if socket
                     .send(axum::extract::ws::Message::Text(
                         response.to_string().into(),
