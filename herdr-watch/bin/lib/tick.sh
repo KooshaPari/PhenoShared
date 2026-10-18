@@ -38,6 +38,20 @@ run_tick() {
   PAPERCLIP_LAST_HTTP=$(cat /tmp/herdr-watch.pc.health.code 2>/dev/null || echo "000")
   log "paperclip_reachable=$paperclip_up health_http=$PAPERCLIP_LAST_HTTP"
 
+  # ONE pane-binding /agents fetch per tick. Per directive 2026-10-18: the
+  # fetch used to live inside the per-pane resolve call, so its timeout was
+  # multiplied by the pane count (267s tick under a slow endpoint). Priming
+  # once here into parent-shell globals makes every per-pane resolve a pure
+  # cache read, so the fetch timeout can be generous without regressing the
+  # tick. Called in the parent shell so the globals survive into the loop.
+  if [ "$paperclip_up" = "true" ]; then
+    local _pbt_start _pbt_end
+    _pbt_start=$(date +%s)
+    prime_pane_binding_probe
+    _pbt_end=$(date +%s)
+    log "pane_binding_probe_fetch=$PANE_BIND_PROBE_FETCH duration_s=$((_pbt_end - _pbt_start)) payload_bytes=${#PANE_BIND_PROBE_BODY}"
+  fi
+
   local items_total=0 items_unowned=0 items_active=0 items_blocked=0 items_dormant=0
   local items_completed=0 items_sunset_pending=0 items_sunset=0
   local dispatches_attempted=0 dispatches_skipped_focused=0
@@ -89,16 +103,21 @@ run_tick() {
         verify_blocker=""
         items_with_evidence=$((items_with_evidence + 1))
       elif [ -z "$pane_binding" ] || [ "$pane_binding" = "schema_unknown" ]; then
+        # The probe COMPLETED: it fetched, parsed, and inspected every agent
+        # record and found no assignedPaneId/paneId/terminalPaneId. That is a
+        # real schema finding, so it may honestly claim the blocker.
         verify_state="UNOWNED"
         verify_blocker="no_pane_binding_in_paperclip_schema"
         items_without_evidence=$((items_without_evidence + 1))
-      elif [ "$pane_binding" = "agents_fetch_failed" ]; then
-        # Per directive 2026-10-16 05:08Z: per-pane /agents curl timed out or
-        # returned empty. Treat as a discovery failure, not a label-match miss.
-        # Increment the source-specific error counter so degraded=true and the
+      elif [ "$pane_binding" = "agents_fetch_failed" ] || [ "$pane_binding" = "api_error" ]; then
+        # The probe FAILED to complete (fetch timeout, empty body, or a payload
+        # shape we could not inspect). This is NOT a schema finding and MUST
+        # NOT be reported as one. Blocker names the probe failure; the
+        # source-specific error counter makes degraded=true so the plane
+        # surfaces UNKNOWN rather than a false assurance claim, and the
         # last-known inventory is rolled up by enumerate_paperclip_inventory.
         verify_state="UNOWNED"
-        verify_blocker="agents_fetch_failed"
+        verify_blocker="pane_binding_probe_failed"
         error_paperclip_api=$((error_paperclip_api + 1))
         errors=$((errors + 1))
         items_without_evidence=$((items_without_evidence + 1))

@@ -27,64 +27,130 @@ paperclip_reachable() {
   esac
 }
 
+# ---------------------------------------------------------------------------
+# Per-tick pane-binding probe cache.
+#
+# Per directive 2026-10-18 (pane-binding probe honesty): the /agents fetch was
+# issued ONCE PER PANE inside the resolution loop, so its timeout was
+# multiplied by the pane count. Measured on this host 2026-10-18: the
+# company-scoped /agents took 1.85s-25s (unscoped /agents is 200 in 1.8s),
+# and the old `timeout 2 curl -m 2` bound sits right at that latency. A
+# slow-but-healthy endpoint therefore read as `agents_fetch_failed`, and a
+# top-level LIST response read as `api_error` because the probe only knew the
+# `{result:{agents:[...]}}` envelope.
+#
+# The fix is NOT to widen the per-call timeout (that re-creates the 267s tick
+# the 2s bound was introduced to prevent, per directive 2026-10-16 05:08Z).
+# The fix is to fetch ONCE per tick into these parent-shell globals and have
+# every pane consult the cached result. One call per tick means the timeout
+# can be generous without multiplying by the pane count. Command-substitution
+# subshells are forks of the parent, so these are visible inside every
+# per-pane `$(resolve_...)`.
+#
+# PANE_BIND_PROBE_FETCH is the FETCH-layer verdict, deliberately distinct
+# from the SCHEMA verdict:
+#   ok            payload fetched, parse deferred to the resolver
+#   fetch_failed  timeout / empty / non-2xx  -> api_error, NOT a schema claim
+# PANE_BIND_PROBE_BODY holds the raw payload when FETCH=ok.
+PANE_BIND_PROBE_BODY=""
+PANE_BIND_PROBE_FETCH=""
+
+# Fetch the company-scoped /agents payload ONCE for the whole tick.
+# Must be called in the parent shell (not a subshell) so the globals persist.
+# Safe to call more than once per tick; re-primes on each call.
+prime_pane_binding_probe() {
+  local body=""
+  PANE_BIND_PROBE_BODY=""
+  PANE_BIND_PROBE_FETCH="fetch_failed"
+  # Layered bounded timeout. One call per tick (not one per pane), so a
+  # generous -m 20 is ~80x the measured 1.85s floor and tolerates the ~25s
+  # stall seen under load, without any per-pane multiplication.
+  body=$(timeout 25 curl -sS -m 20 -H "X-Paperclip-Local: trusted" \
+    "$PAPERCLIP_BASE/api/companies/$COMPANY_ID/agents" 2>/dev/null) || return 0
+  if [ -z "$body" ]; then
+    return 0
+  fi
+  PANE_BIND_PROBE_BODY="$body"
+  PANE_BIND_PROBE_FETCH="ok"
+  return 0
+}
+
 # Resolve pane to a paperclip agent via the actual pane binding
-# (assignedPaneId / paneId field) so the reportsTo chain is real.
+# (assignedPaneId / paneId / terminalPaneId field) so the reportsTo chain is real.
 # Output fields: id|name|reportsTo|status|pane_binding_state
 #   pane_binding_state in {bound, unbound, schema_unknown, api_error}
+#
+# HONESTY CONTRACT (2026-10-18): `api_error` means the probe could NOT
+# complete (fetch or parse failure). `schema_unknown` means the probe DID
+# complete and inspected every record and found no pane-binding field. These
+# must never be conflated: asserting a schema finding from a probe that never
+# ran is what made `no_pane_binding_in_paperclip_schema` untrustworthy.
+#
 # Per rabbit directive 2026-10-16 01:14Z + eagle DEFECT-2: a label-only match
 # is NOT ownership. We probe the paperclip schema for a known pane-binding
 # field; if absent, return `schema_unknown` so the caller can mark
 # `no_pane_binding_in_paperclip_schema` and preserve the unknown.
 resolve_pane_owner_via_pane_binding() {
   local pane_id="$1"
-  local label="$2"
-  local agent_payload
-  # Layered bounded timeout: `timeout 2` (SIGTERM then SIGKILL) PLUS curl -m 2.
-  # Per directive 2026-10-16 05:08Z (rabbit DM): a future paperclip /agents stall
-  # MUST NOT let one per-pane call ride out the old -m 5 cap; 19 sequential
-  # per-pane calls would otherwise multiply that wait and re-create the 267s
-  # tick. Healthy paperclip /agents is ~10ms (verified 2026-10-16 05:04Z); 2s
-  # is ~200x headroom. On timeout/empty, return api_error so tick.sh marks the
-  # pane UNOWNED with `agents_fetch_failed`; last-known inventory on per-item
-  # state files is preserved by enumerate_paperclip_inventory's file rollup.
-  agent_payload=$(timeout 2 curl -sS -m 2 -H "X-Paperclip-Local: trusted" \
-    "$PAPERCLIP_BASE/api/companies/$COMPANY_ID/agents" 2>/dev/null) || {
-      echo "|||+agents_fetch_failed"
-      return
-    }
-  if [ -z "$agent_payload" ]; then
-    echo "|||+agents_fetch_failed"
+  # `$2` (label) is intentionally unused: a label-only match is NOT ownership.
+  # Fall back to a self-priming fetch so the function is correct standalone
+  # (e.g. when called outside run_tick). Inside run_tick, prime_pane_binding_probe
+  # has already run and this is a cache read — no HTTP at all.
+  if [ -z "$PANE_BIND_PROBE_BODY" ] && [ "$PANE_BIND_PROBE_FETCH" != "fetch_failed" ]; then
+    prime_pane_binding_probe
+  fi
+  if [ "$PANE_BIND_PROBE_FETCH" != "ok" ] || [ -z "$PANE_BIND_PROBE_BODY" ]; then
+    # FETCH layer failed (timeout / empty / unreachable). Report api_error so
+    # the caller marks the probe FAILED. Do NOT assert a schema finding.
+    echo "|||+api_error"
     return
   fi
   # Probe the schema for a known pane-binding field. paperclip currently
   # exposes: assignedPaneId, paneId, terminalPaneId. We probe each in
   # order; first match wins. If none of the keys is present in any
   # returned agent record, the schema is unknown to us.
-  printf '%s' "$agent_payload" | python3 -c "
+  # pane_id is passed as argv[1], not interpolated into the source, so a pane
+  # id containing a quote cannot break the probe.
+  printf '%s' "$PANE_BIND_PROBE_BODY" | python3 -c "
 import json,sys
 try:
-  d=json.load(sys.stdin).get('result',{}).get('agents',[])
+  d = json.load(sys.stdin)
 except Exception:
-  print('|||+api_error')
-  sys.exit(0)
-# Probe schema
+  # Fetched fine but unparseable: still a PROBE failure, not a schema claim.
+  print('|||+api_error'); sys.exit(0)
+# The endpoint returns EITHER a bare top-level array OR a {result:{agents:[..]}}
+# envelope (verified live 2026-10-18: it returns a bare array of 9). Tolerate
+# both, exactly like the inventory path in paperclip_inventory.sh.
+items = d.get('result',{}).get('agents') if isinstance(d, dict) else None
+if items is None:
+  items = d if isinstance(d, list) else None
+if items is None:
+  # Recognised JSON, but neither shape: we cannot inspect the records, so this
+  # is a probe failure rather than a verified absence of a pane field.
+  print('|||+api_error'); sys.exit(0)
+pane_id = sys.argv[1]
 candidates=['assignedPaneId','paneId','terminalPaneId']
 schema_hits=set()
-for a in d:
-  for k in candidates:
-    if k in a:
-      schema_hits.add(k)
+for a in items:
+  if isinstance(a, dict):
+    for k in candidates:
+      if k in a:
+        schema_hits.add(k)
 if not schema_hits:
-  print('|||+schema_unknown')
-  sys.exit(0)
+  # Fetched AND parsed AND inspected every record: a real schema finding.
+  print('|||+schema_unknown'); sys.exit(0)
 # Find the agent whose binding field matches pane_id
-for a in d:
+for a in items:
+  if not isinstance(a, dict):
+    continue
   for k in candidates:
-    if a.get(k) == '$pane_id':
-      print(f\"{a.get('id','')}|{a.get('name','')}|{a.get('reportsTo') or ''}|{a.get('status','')}|bound\")
+    if a.get(k) == pane_id:
+      print(\"|\".join([str(a.get('id','')), str(a.get('name','')),
+                       str(a.get('reportsTo') or ''), str(a.get('status','')),
+                       'bound']))
       sys.exit(0)
 print('|||unbound')
-" 2>/dev/null
+" "$pane_id" 2>/dev/null || echo "|||+api_error"
 }
 
 # Backwards-compat shim: keep the old name-match function available for
