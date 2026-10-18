@@ -1,0 +1,158 @@
+{
+  "evidence_class": "USER_SUPPLIED_SOURCE_REPORT",
+  "source": "Fresh read-only Vercel deployment and HTTP evidence supplied in the active conversation; raw provider response bodies were not attached to the docket worktree.",
+  "observed_at": "2026-10-18T06:39:24Z",
+  "deployment": {
+    "id": "dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG",
+    "target": "production",
+    "git_ref": "preview",
+    "source_revision": "7c08db0e57d9adc064785220bbb341251166cf09",
+    "created_at": "2026-10-15T03:43:31Z",
+    "hostname": "harnessdesk-preview-6m8zcktb8-koosha-paridehpours-projects.vercel.app"
+  },
+  "environment_variable_metadata": {
+    "name": "VITE_WORKOS_CLIENT_ID",
+    "scopes": ["Preview"],
+    "branch": "preview",
+    "created_at": "2026-10-17T04:37:08Z",
+    "value_included": false
+  },
+  "environment_variable_observations": [
+    {
+      "observed_at": "2026-10-18T06:31:48Z",
+      "source": "USER_SUPPLIED_READ_ONLY_QUERY_SUMMARY",
+      "scope": "Vercel project environment-variable metadata",
+      "name": "VITE_WORKOS_CLIENT_ID",
+      "targets": ["preview"],
+      "git_branch": "preview",
+      "value_decrypted_or_recorded": false,
+      "exact_deployment_linkage_observed": false
+    },
+    {
+      "observed_at": "2026-10-17T04:37:08Z",
+      "source": "Vercel environment-variable metadata creation timestamp supplied in the active conversation",
+      "name": "VITE_WORKOS_CLIENT_ID",
+      "targets": ["preview"],
+      "git_branch": "preview",
+      "value_included": false,
+      "effective_environment_for_deployment_dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG": "NOT_OBSERVED"
+    },
+    {
+      "observed_at": "2026-10-17T20:08:17Z",
+      "source": "auth-exposure-refresh-20261017 report",
+      "report_sha256": "94b22131b9e51bb717c8fa579e6f41dff27718a370545a48191891b90206c706",
+      "finding": "The deployed app response was not fetched through SSO; exact build-time client-ID linkage and emitted bundle remained unverified."
+    },
+    {
+      "observed_at": "2026-10-17T20:08:15Z",
+      "source": "auth-exposure-refresh-20261017 JSON receipt",
+      "receipt_sha256": "150949ef430def038fda3150b5c3ab439c1fd359f35a1c7ca75deeda6d00e1fc",
+      "deployment_metadata_fields": {
+        "target": "production",
+        "readyState": "READY",
+        "readySubstate": "PROMOTED",
+        "aliasAssigned": true,
+        "alias": [
+          "harnessdesk-preview.vercel.app",
+          "harnessdesk-preview-koosha-paridehpours-projects.vercel.app",
+          "harnessdesk-preview-git-preview-koosha-paridehpours-projects.vercel.app"
+        ]
+      },
+      "current_alias_inventory_at_that_observation": "excluded all three historical production aliases"
+    }
+  ],
+  "cause_analysis": {
+    "observed_facts": [
+      "The deployment targeted Production despite Git ref preview and was created before the reported Preview-only variable metadata entry.",
+      "The user-provided page shows the missing-client-ID fallback; source revision 7c08db0e57d9adc064785220bbb341251166cf09 contains an AuthKit panel and a disconnected/no-host shell.",
+      "The deployed application bundle and effective environment for the exact build were not inspected."
+    ],
+    "leading_hypothesis": "The Production build may not have received the later Preview-only VITE_WORKOS_CLIENT_ID, leaving the client ID unset at build time.",
+    "confidence": "PLAUSIBLE_NOT_PROVEN",
+    "alternatives": [
+      "The URL or observed page may resolve to a different deployment or cached bundle than dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG.",
+      "The build may have used another environment source, a different variable name, or a code fallback independent of the recorded project variable.",
+      "The historical e73cffeb-d4e5-4944-959f-38ccc3291625 attribution may refer to a different provider/deployment record; its exact Vercel identity is unverified."
+    ],
+    "falsifier": "With authorized SSO access, map the exact failing URL to its immutable deployment, inspect that deployment's build-time variable snapshot and emitted JavaScript without exposing the value, and verify whether the expected public client ID is present. A matching build with the ID present falsifies Preview-scope omission as the cause; a bundle with the ID absent supports, but does not alone prove, the cause."
+  },
+  "http": {
+    "observed_at": "2026-10-18T06:39:24Z",
+    "deployment_hostname": {
+      "method": "GET",
+      "get_initial_status": 302,
+      "redirect_destination_class": "Vercel SSO/login",
+      "get_final_status": 200,
+      "get_final_content_class": "Vercel login"
+    },
+    "aliases_listed_by_provider": [
+      {
+        "hostname": "harnessdesk-preview.vercel.app",
+        "methods": ["GET", "HEAD"],
+        "get_status": 404,
+        "head_status": 404
+      },
+      {
+        "hostname": "harnessdesk-preview-koosha-paridehpours-projects.vercel.app",
+        "methods": ["GET", "HEAD"],
+        "get_status": 404,
+        "head_status": 404
+      },
+      {
+        "hostname": "harnessdesk-preview-git-preview-koosha-paridehpours-projects.vercel.app",
+        "methods": ["GET", "HEAD"],
+        "get_status": 404,
+        "head_status": 404
+      }
+    ]
+  },
+  "provider_api_observations": [
+    {
+      "observed_at": "2026-10-18T06:39:24Z",
+      "endpoint": "deployment metadata API response (exact path/method not retained in supplied report)",
+      "field": "alias",
+      "result": [
+        "harnessdesk-preview.vercel.app",
+        "harnessdesk-preview-koosha-paridehpours-projects.vercel.app",
+        "harnessdesk-preview-git-preview-koosha-paridehpours-projects.vercel.app"
+      ],
+      "source": "USER_SUPPLIED_SOURCE_REPORT"
+    },
+    {
+      "observed_at": "2026-10-18T06:52:31Z",
+      "endpoint": "GET /v13/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG",
+      "field": "deployment.alias",
+      "result": [
+        "harnessdesk-preview.vercel.app",
+        "harnessdesk-preview-koosha-paridehpours-projects.vercel.app",
+        "harnessdesk-preview-git-preview-koosha-paridehpours-projects.vercel.app"
+      ],
+      "source": "DIRECT_READ_ONLY_API_TOOL_OBSERVATION"
+    },
+    {
+      "observed_at": "2026-10-18T06:52:31Z",
+      "endpoint": "GET /v2/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG/aliases",
+      "field": "aliases",
+      "result": [],
+      "source": "DIRECT_READ_ONLY_API_TOOL_OBSERVATION"
+    }
+  ],
+  "provider_alias_attachment_state": "UNRESOLVED_CONFLICTING_API_VIEWS",
+  "historical_deployment_attribution": {
+    "identifier": "e73cffeb-d4e5-4944-959f-38ccc3291625",
+    "status": "UNVERIFIED_HISTORICAL_ATTRIBUTION",
+    "note": "Earlier docket text attributed a client ID to this deployment identifier. The 2026-10-17 auth refresh places e73... in historical Cloudflare Pages context; direct Vercel lookup returned not_found. Preserve only as an unverified historical attribution; do not assert a provider identity or identify it with dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG."
+  },
+  "direct_lookup_of_historical_identifier": {
+    "observed_at": "2026-10-18T06:52:31Z",
+    "endpoint": "GET /v13/deployments/e73cffeb-d4e5-4944-959f-38ccc3291625",
+    "result": "404 not_found",
+    "meaning": "This read did not substantiate the historical Vercel attribution; it does not establish absence from other providers or accounts."
+  },
+  "limits": [
+    "The deployment application bundle was inaccessible behind Vercel SSO, so presence or absence of the client ID in emitted JavaScript was not directly verified.",
+    "The Preview-only variable was added after the Production-target deployment was created. This makes build-time omission the most plausible explanation for the missing client ID, but the bundle was not inspectable to prove it.",
+    "The deployment-detail endpoint lists three aliases while the dedicated aliases endpoint returns an empty list for the same deployment. Preserve both endpoint-specific observations; provider-side alias attachment is unresolved.",
+    "The three listed alias hosts returned GET and HEAD 404 at 2026-10-18T06:39:24Z. This is edge-response evidence only; it does not prove alias bindings were removed or that all access paths are contained."
+  ]
+}
