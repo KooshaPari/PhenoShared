@@ -14,7 +14,6 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, symlink, rm } from "node:fs/promises";
 import { spawn } from "node:child_process";
-import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,49 +22,48 @@ const ENTRYPOINT = fileURLToPath(new URL("../src/index.js", import.meta.url));
 const TOKEN = "synthetic-test-token-not-real-0000";
 
 /**
- * Reserve an ephemeral loopback port, then release it for the child to bind.
- * The receiver's own contract rejects port 0 (it wants 1-65535), so the test must
- * hand it a concrete free port rather than 0.
- *
- * @returns {Promise<number>}
- */
-async function freePort() {
-  return new Promise((resolve, reject) => {
-    const probe = createServer();
-    probe.once("error", reject);
-    probe.listen(0, "127.0.0.1", () => {
-      const address = probe.address();
-      const port = typeof address === "object" && address ? address.port : 0;
-      probe.close(() => resolve(port));
-    });
-  });
-}
-
-/**
  * Spawn the entrypoint and observe whether it actually bound a port.
  *
- * Resolution is driven by the child's own "[wake] listening" line (the authoritative
- * evidence that a port was bound) or by the child exiting (the authoritative evidence of
- * the silent-failure bug). stdout/stderr are fully drained before returning so pipe
- * backpressure can never drop output.
+ * PORT. The child is launched with WAKE_RECEIVER_PORT=0 and we read the real bound port
+ * back from its "[wake] listening" line. The previous `freePort()` helper probed an
+ * ephemeral port, CLOSED it, then handed the released number to the child -- a TOCTOU race,
+ * because under `node --test` the files run concurrently and any other test could take that
+ * port in the gap. Letting the OS assign the port removes the race entirely.
+ *
+ * TEARDOWN. `t.after` is registered immediately after spawn and kills the child on EVERY
+ * path: success, assertion failure, or timeout. Without it the two BINDING tests left a
+ * live child holding a port, which kept the event loop alive and hung the whole file until
+ * the runner's file-level timeout (280s) -- all assertions had already passed.
  *
  * @param {string} launchPath path handed to `node`, which may be a symlink
- * @param {{port: number, stateDir: string, token?: string}} options
- * @returns {Promise<{stdout: string, stderr: string, exitCode: number | null, bound: boolean}>}
+ * @param {{stateDir: string, token?: string}} options
+ * @param {import("node:test").TestContext} t
+ * @returns {Promise<{stdout: string, stderr: string, exitCode: number | null, bound: boolean, port: number | null}>}
  */
-async function spawnReceiver(launchPath, { port, stateDir, token = TOKEN }) {
+async function spawnReceiver(launchPath, { stateDir, token = TOKEN }, t) {
   const child = spawn(process.execPath, [launchPath], {
     env: {
       ...process.env,
       WAKE_RECEIVER_TOKEN: token,
-      WAKE_RECEIVER_PORT: String(port),
+      WAKE_RECEIVER_PORT: "0", // ephemeral; the real port comes back on the listening line
       WAKE_RECEIVER_STATE: stateDir,
       WAKE_RECEIVER_DRY_RUN: "1",
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
 
-  const LISTENING = /\[wake\] listening on http:\/\/127\.0\.0\.1:\d+\/wake/;
+  // Registered the instant the child exists, so no path can leak it.
+  t.after(async () => {
+    if (child.exitCode === null && child.signalCode === null) {
+      child.kill("SIGKILL");
+      await Promise.race([
+        new Promise((resolve) => child.once("close", resolve)),
+        new Promise((resolve) => setTimeout(resolve, 5000)),
+      ]);
+    }
+  });
+
+  const LISTENING = /\[wake\] listening on http:\/\/127\.0\.0\.1:(\d+)\/wake/;
 
   let stdout = "";
   let stderr = "";
@@ -110,13 +108,26 @@ async function spawnReceiver(launchPath, { port, stateDir, token = TOKEN }) {
   if (exit.code === null && !LISTENING.test(stdout)) {
     // Still no evidence of either outcome: reap it so nothing is left running.
     child.kill("SIGKILL");
+  } else if (exit.code === null) {
+    // The child bound and is still running. Reap it here, ALWAYS. Leaving it alive keeps
+    // the test runner's event loop open, so the FILE never exits and the suite hangs
+    // until the harness timeout. This is not optional cleanup: a bound receiver is a
+    // long-lived process by design.
+    child.kill("SIGKILL");
   }
   await Promise.race([
     closed,
     new Promise((resolve) => setTimeout(resolve, 5000)),
   ]);
 
-  return { stdout, stderr, exitCode: exit.code, bound: LISTENING.test(stdout) };
+  const boundPort = stdout.match(LISTENING)?.[1];
+  return {
+    stdout,
+    stderr,
+    exitCode: exit.code,
+    bound: LISTENING.test(stdout),
+    port: boundPort ? Number(boundPort) : null,
+  };
 }
 
 describe("entrypoint detection", () => {
@@ -134,10 +145,7 @@ describe("entrypoint detection", () => {
       await rm(linkDir, { recursive: true, force: true });
     });
 
-    const { stdout, stderr, exitCode, bound } = await spawnReceiver(linkPath, {
-      port: await freePort(),
-      stateDir,
-    });
+    const { stdout, stderr, exitCode, bound } = await spawnReceiver(linkPath, { stateDir }, t);
 
     // The historical bug: guard false, main() never ran, process exited 0, nothing bound.
     assert.equal(
@@ -163,14 +171,17 @@ describe("entrypoint detection", () => {
       await rm(stateDir, { recursive: true, force: true });
     });
 
-    const { stdout, exitCode, bound } = await spawnReceiver(ENTRYPOINT, {
-      port: await freePort(),
-      stateDir,
-    });
+    const { stdout, exitCode, bound, port } = await spawnReceiver(ENTRYPOINT, { stateDir }, t);
 
     assert.equal(bound, true, "the realpath launch path must still bind");
     assert.notEqual(exitCode, 0, "a running receiver is killed, never a clean exit");
     assert.match(stdout, /\[wake\] listening on http:\/\/127\.0\.0\.1:\d+\/wake/);
+    // WAKE_RECEIVER_PORT=0 must yield a real, OS-assigned port reported back on the
+    // listening line. This is what removed the probe-and-release TOCTOU race.
+    assert.ok(
+      port !== null && port > 0 && port <= 65535,
+      `an ephemeral port must be reported back (got ${port})`,
+    );
   });
 
   test("startup failure exits non-zero and explains itself on stderr", async (t) => {
@@ -185,11 +196,11 @@ describe("entrypoint detection", () => {
     const linkPath = join(linkDir, "index.js");
     await symlink(ENTRYPOINT, linkPath);
 
-    const { stdout, stderr, exitCode, bound } = await spawnReceiver(linkPath, {
-      port: await freePort(),
-      stateDir,
-      token: "",
-    });
+    const { stdout, stderr, exitCode, bound } = await spawnReceiver(
+      linkPath,
+      { stateDir, token: "" },
+      t,
+    );
 
     assert.equal(exitCode, 1, "a failed startup must be a non-zero exit");
     assert.equal(bound, false, "a failed startup must never look like a bound receiver");

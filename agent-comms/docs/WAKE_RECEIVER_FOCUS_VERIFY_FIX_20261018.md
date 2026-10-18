@@ -186,37 +186,74 @@ tests + 3 F1 entrypoint tests + 10 new focus-verification tests).
 The 27 pre-existing tests pass unmodified; no wire contract, status code, or auth semantic
 was touched.
 
-### Flakiness: root cause found and fixed
+### Flakiness: root cause found and fixed (two distinct defects)
 
-An intermittent failure in `test/entrypoint.test.js` was reported and **is not** a port race.
-Isolating that file alone (none of my code involved) reproduced it: **2 failures in 6 runs**,
-and 8/8 failures under load. The real mechanism:
+The suite was unstable. Both causes were measured, not guessed, and neither was a port
+collision in the sense first suspected.
 
-- `spawnReceiver` polled for 5s, then `SIGKILL`ed the child unconditionally.
-- Measured node startup on this (heavily loaded) machine: **2.0s, 3.3s, 3.4s, 4.1s, 5.3s**.
-- When startup exceeded 5s, the test killed a child that was about to exit `1` on its own,
-  then asserted `exitCode === 1` against the `null` it had just caused itself.
+**(a) Self-inflicted null exitCode.** `spawnReceiver` polled for 5s then `SIGKILL`ed the
+child unconditionally. Node startup on this (heavily loaded) machine measures
+**2.0s, 3.3s, 3.4s, 4.1s, 5.3s**. When startup exceeded 5s the test killed a child that was
+about to exit `1` on its own, then asserted `exitCode === 1` against the `null` it had just
+caused itself. Isolated proof: `entrypoint.test.js` alone, with none of my code involved,
+failed **2 of 6 runs** and **8 of 8 runs** under load. Fixed by polling until the child has
+bound *or* exited, and killing only a genuinely unresponsive child.
 
-Fix (in `test/entrypoint.test.js` only): poll until the child has bound **or exited**, give an
-already-failing child time to finish exiting so its code is observable, and `SIGKILL` only a
-genuinely unresponsive child. Timeout raised to 30s; post-kill wait to 5s.
+**(b) Leaked children hanging the file (the real hang).** The two BINDING tests spawned a
+child that binds a port and is a long-lived process by design; nothing killed it on the happy
+path. The child kept the event loop alive, so after all three assertions had **passed** the
+file still hung until the runner's file-level timeout. Symptom: `tests 40, pass 40, fail 0`
+plus `✖ test/entrypoint.test.js (279236ms)`. Fixed by registering `t.after(...)` immediately
+after every spawn to kill the child on *every* path (success, assertion failure, timeout), plus
+an unconditional reap of a bound child inside the wait loop.
+
+**(c) TOCTOU port race removed.** `freePort()` probed an ephemeral port, CLOSED it, then handed
+the released number to the child; under `node --test` (concurrent files) anything could take
+that port in the gap. Replaced entirely: the child now runs with `WAKE_RECEIVER_PORT=0` and
+the real bound port is read back from the `[wake] listening on http://127.0.0.1:<port>/wake`
+line. `src/index.js`'s validation now accepts `0` as "let the OS choose" (was 1-65535); the
+entrypoint guard itself is untouched. A test asserts the reported port is a real value in
+range, so the ephemeral path cannot silently regress.
 
 Independently, my first draft of the new tests put a fake `herdr` executable on `PATH` and
-spawned ~40 child processes per run. That was removed in favour of the injected runner — the
-focus suite went from ~33s to ~0.4s and now contributes zero scheduling pressure to other
-files. This was a real defect in my own work, found and corrected, though it was not the
-flake's cause.
+spawned ~40 child processes per run. Removed in favour of the injected runner: the focus
+suite went from ~33s to ~0.4s and now contributes zero scheduling pressure to other files.
+
+### Final results — `npm test`, three consecutive runs, no editing in between
+
+| Run | tests | pass | fail | wall |
+|---|---|---|---|---|
+| 1 | 40 | 40 | 0 | 6s |
+| 2 | 40 | 40 | 0 | 6s |
+| 3 | 40 | 40 | 0 | 6s |
+
+`test/entrypoint.test.js` alone: **3/3 pass in 0.4s** (was hanging for 200-280s).
+
+Leftover processes after all runs: **0 receiver, 0 symlink, 0 test** processes. Verified by
+`ps aux` immediately after the three runs.
+
+The suite is now deterministic: identical count, zero failures, identical duration, no
+leaked processes on every run.
 
 ---
 
 ## 7. Commit status
 
-Committed on `harness-ops` branch `main`, with **explicit pathspecs only** (never `git add -A`,
-because `agent-comms/docs/` holds other agents' untracked work):
+Two commits on `harness-ops` branch `main`, both staged with **explicit pathspecs** (never
+`git add -A`, because `agent-comms/docs/` holds other agents' untracked work).
 
-- `src/herdr.js` — pane-scoped verification, walk seed fix, injectable `runHerdr` seam
-- `test/focus-verify.test.js` — new, 10 deterministic tests
-- `test/entrypoint.test.js` — flake fix only (the `spawnReceiver` wait/kill logic). The F1
-  entrypoint guard in `src/index.js` was **not** modified.
+**`64b30b8`** — pane-scoped focus verification:
+- `agent-comms/receiver/src/herdr.js` — pane-scoped verification, walk-seed fix, injectable `runHerdr` seam
+- `agent-comms/receiver/test/focus-verify.test.js` — new, 10 deterministic tests
+- `agent-comms/docs/WAKE_RECEIVER_FOCUS_VERIFY_FIX_20261018.md` — this document
+- `agent-comms/receiver/test/entrypoint.test.js` — exitCode race fix
 
-`src/index.js`, `src/server.js`, `src/receipt.js`, `src/store.js`, and `package.json` are unchanged.
+**second commit** — test-suite determinism (no amend; `64b30b8` is already in history):
+- `agent-comms/receiver/test/entrypoint.test.js` — guaranteed child teardown via `t.after`,
+  `WAKE_RECEIVER_PORT=0` (TOCTOU removed), `freePort()` deleted, ephemeral-port assertion
+- `agent-comms/receiver/src/index.js` — **port validation only**: accept `0` as "let the OS
+  choose" (was 1-65535). The F1 entrypoint guard (`isEntrypoint`) is **not** modified.
+- `agent-comms/docs/WAKE_RECEIVER_FOCUS_VERIFY_FIX_20261018.md` — final results
+
+`src/server.js`, `src/receipt.js`, `src/store.js`, and `package.json` are unchanged. No wire
+contract, status code, or auth semantic was altered.

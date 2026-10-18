@@ -23,8 +23,11 @@ export function readConfig(env) {
   if (!token) throw new Error("WAKE_RECEIVER_TOKEN is required");
 
   const port = Number(env.WAKE_RECEIVER_PORT ?? "3211");
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error("WAKE_RECEIVER_PORT must be an integer 1-65535");
+  // 0 is allowed and means "let the OS pick an ephemeral port". The bound port is printed
+  // on the listening line, so a supervisor (or a test) can discover it without a TOCTOU
+  // race against a port it probed and released. Negative/oversized/non-integer are refused.
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    throw new Error("WAKE_RECEIVER_PORT must be an integer 0-65535 (0 = ephemeral)");
   }
 
   const dryRun = env.WAKE_RECEIVER_DRY_RUN === "1";
