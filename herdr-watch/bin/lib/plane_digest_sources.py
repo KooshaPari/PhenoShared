@@ -24,6 +24,8 @@ import os
 import subprocess
 from collections import Counter
 
+import plane_digest_desk as desk
+
 UNKNOWN = "?"
 
 
@@ -207,19 +209,16 @@ def repo_census(cfg):
     return rows
 
 
-# ------------------------------------------------------------------ boot tasks
-def boot_tasks(cfg):
-    """Positive-evidence-only boot check.
+def _mac_launchd_signal(needle):
+    """Mac-side launchd facts for one task: (cell_hint, detail, path).
 
-    PASS requires BOTH a loaded label AND a plist on disk. A `.plist.disabled`
-    is reported verbatim as FAIL with its path -- it is never renamed, enabled
-    or removed here.
-
-    A task entry is `{task, label?, match?}`. `label` is the launchd label to
-    look for; `match` is a substring used when the label is unknown (defaults
-    to `task`). Matching is case-insensitive because APFS is.
+    This is an ADDITIONAL signal, not the primary one. The three boot tasks in
+    this plane are WINDOWS Scheduled Tasks on the desk, so a Mac launchd
+    artifact is neither necessary nor sufficient for them -- but a task CAN
+    legitimately be disabled on the Mac too, and "disabled on BOTH ends" is the
+    useful truth. So the Mac side is read and reported, never used to overturn
+    desk-derived evidence.
     """
-    labels = cfg.get("boot_tasks") or []
     rc, loaded = _run(["launchctl", "list"], 10)
     loaded_set = {ln.split()[-1].strip().lower() for ln in loaded.splitlines() if ln.split()}
     dirs = [os.path.expanduser(p) for p in ("~/Library/LaunchAgents", "~/Library/LaunchDaemons")]
@@ -229,42 +228,91 @@ def boot_tasks(cfg):
             for fn in os.listdir(d):
                 inventory[fn.lower()] = os.path.join(d, fn)
 
+    hit_loaded = [l for l in loaded_set if l == needle or needle in l]
+    plist = next((v for k, v in inventory.items() if k.endswith(".plist") and needle in k), None)
+    disabled = next((v for k, v in inventory.items() if k.endswith(".disabled") and needle in k), None)
+
+    if disabled:
+        return "mac_disabled", "Mac plist present but *.plist.disabled and NOT loaded", disabled
+    if hit_loaded and plist:
+        return "mac_active", "Mac plist present AND label in `launchctl list`", plist
+    if plist:
+        return "mac_unloaded", "Mac plist present but label NOT in `launchctl list`", plist
+    return "mac_absent", "no Mac plist under ~/Library/LaunchAgents|LaunchDaemons", "ls ~/Library/LaunchAgents"
+
+
+# ------------------------------------------------------------------ boot tasks
+def boot_tasks(cfg):
+    """Desk-primary boot check, with the Mac launchd side kept as a signal.
+
+    PRIMARY SOURCE is the desk's Windows Scheduled Tasks, reached over ssh,
+    because `tracera-origin-boot`, `imbridge-boot` and `cloudflared-tunnel-boot`
+    are WINDOWS tasks on the desk. The previous implementation looked for
+    `~/Library/LaunchAgents` on the Mac -- the WRONG MACHINE -- so it could
+    never have granted PASS to any of them and reported `?` for two that are
+    in fact reboot-proven and healthy.
+
+    Decision rules (see plane_digest_desk.score for the full contract):
+      PASS    : Enabled AND last run STRICTLY AFTER LastBootUpTime AND result 0.
+      UNKNOWN : exists + Enabled but never ran, or last run has no post-boot
+                proof. NEVER PASS on "Enabled" alone.
+      FAIL    : Disabled on the desk, a known-dead duplicate, or a post-boot
+                run that returned non-zero. Cites the evidence path.
+      UNKNOWN : desk unreachable / task absent / fields unparseable -- with the
+                reason. NEVER 0 and NEVER PASS.
+
+    A task entry is `{task, label?, match?, dead_duplicate?}`. `dead_duplicate`
+    marks a task known to be a non-functional duplicate (operator-verified);
+    that is a measured FAIL on its own facts, cited with the reason.
+
+    Nothing here creates, starts, stops, enables, disables, renames or deletes
+    anything, on either machine.
+    """
+    labels = cfg.get("boot_tasks") or []
+    cen = desk.census(cfg)
+
+    # An unreachable desk is UNMEASURED, not a FAIL: every task renders `?` with
+    # the reachability reason, and the Mac signal is still reported alongside so
+    # a reader can see what is known from this side.
     rows = []
     for entry in labels:
         if isinstance(entry, str):
             entry = {"task": entry}
         task = entry.get("task", UNKNOWN)
         needle = (entry.get("match") or task).lower()
-        # Exact label first, then substring over both loaded labels and plists.
-        hit_loaded = [l for l in loaded_set if l == needle or needle in l]
-        plist = next((v for k, v in inventory.items() if k.endswith(".plist") and needle in k), None)
-        disabled = next((v for k, v in inventory.items() if k.endswith(".disabled") and needle in k), None)
+        mac_hint, mac_detail, mac_path = _mac_launchd_signal(needle)
 
-        if hit_loaded and plist:
-            cell, ev, src = "PASS", "loaded in `launchctl list` AND plist present", plist
-        elif hit_loaded:
-            cell, ev, src = "UNKNOWN", "label loaded but no plist on disk", "launchctl list:" + ",".join(hit_loaded)
-        elif disabled:
-            cell, ev, src = (
-                "FAIL",
-                "plist present but DISABLED (*.plist.disabled) and NOT in `launchctl list`; "
-                "no reboot-survival evidence. NOT repaired by this digest (operator decision).",
-                disabled,
+        if not cen["reachable"]:
+            cell, ev = UNKNOWN, (
+                "desk UNREACHABLE (%s); reboot-survival UNMEASURED — not PASS, not 0. "
+                "Mac side: %s" % (cen["reason"], mac_detail)
             )
-        elif plist:
-            cell, ev, src = (
-                "FAIL",
-                "plist present but label NOT in `launchctl list` (not loaded; no reboot-survival evidence)",
-                plist,
-            )
+            src = "%s | mac:%s" % (cen["source"], mac_path)
+            rows.append({"task": task, "cell": cell, "evidence": ev, "source": src})
+            continue
+
+        scored = desk.score(
+            task, cen["tasks"].get(task), cen["boot_dt"], cen["boot_offset"], cen["boot_time"]
+        )
+        cell, ev, src = scored["cell"], scored["evidence"], scored["source"]
+
+        # An operator-verified dead duplicate is a measured FAIL regardless of
+        # how the desk currently reports the task's configured state.
+        if entry.get("dead_duplicate"):
+            cell = "FAIL"
+            ev = "%s | KNOWN DEAD DUPLICATE per operator audit (never ran; superseded)" % ev
+            src = "%s | %s" % (src, entry.get("dead_reason", "duplicate"))
+
+        # Append the Mac-side fact so "disabled on BOTH ends" stays visible: a
+        # task disabled on the Mac AND dead on the desk is a whole-plane fact
+        # that neither machine's view can show on its own.
+        if mac_hint == "mac_disabled":
+            ev = "%s | mac: %s (DISABLED ON BOTH ENDS)" % (ev, mac_detail)
         else:
-            cell, ev, src = (
-                UNKNOWN,
-                "no plist matching this task under ~/Library/LaunchAgents|LaunchDaemons; "
-                "boot-survival is UNVERIFIED (a task with no launchd artifact cannot survive a reboot)",
-                "ls ~/Library/LaunchAgents",
-            )
+            ev = "%s | mac: %s" % (ev, mac_detail)
+        src = "%s | mac:%s" % (src, mac_path)
         rows.append({"task": task, "cell": cell, "evidence": ev, "source": src})
+
     return rows
 
 

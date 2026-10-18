@@ -55,13 +55,24 @@
     "pr_timeout_seconds": 20
   },
   "boot_tasks": [
-    { "task": "tracera-origin-boot", "match": "tracera" },
-    { "task": "imbridge-boot", "match": "imbridge" },
-    { "task": "cloudflared-tunnel-boot", "match": "cloudflared" }
+    { "task": "tracera-origin-boot", "match": "tracera", "where": "desk:windows-scheduled-task" },
+    { "task": "imbridge-boot", "match": "imbridge", "where": "desk:windows-scheduled-task" },
+    { "task": "cloudflared-tunnel-boot", "match": "cloudflared", "where": "desk:windows-scheduled-task",
+      "dead_duplicate": true,
+      "dead_reason": "never ran (Last Result 267011 == SCHED_S_TASK_HAS_NOT_RUN); superseded duplicate, disabled on the Mac as com.kooshapari.cloudflared-paperclip.plist.disabled AND never run on the desk" }
   ],
   "boot_policy": {
-    "description": "A boot task renders UNKNOWN unless there is POSITIVE evidence it survived a reboot: a launchd label loaded AND a plist on disk. A plist that exists but is renamed *.plist.disabled, or that is not in `launchctl list`, is reported as FAIL with the path as its citation. A task with no launchd artifact at all is UNKNOWN with the reason 'boot-survival is UNVERIFIED' -- never reported as running, and never repaired, renamed, enabled or deleted here. That is the operator's call.",
-    "positive_evidence": "label present in `launchctl list` AND matching plist present in ~/Library/LaunchAgents",
+    "description": "The PRIMARY source is the DESK's Windows Scheduled Tasks over ssh, because these three boot tasks run on the desk, not on the Mac. The previous implementation searched the Mac's ~/Library/LaunchAgents for them -- the WRONG MACHINE -- so it could never grant PASS and rendered UNKNOWN for two tasks that are reboot-proven and healthy. A `?` there understated real health.",
+    "where": "desk:windows-scheduled-task (ssh alias `desk`; remote default shell is cmd.exe, so the probe is cmd-framed with `&` sequencing and powershell.exe -NoProfile for CIM; POSIX work on the desk goes through wsl.exe -e bash -lc and is NOT used here because these are Windows-side facts)",
+    "pass_when": "the task is Enabled AND its Last Run Time is STRICTLY AFTER the machine's LastBootUpTime AND that run returned Last Result 0. Evidence cites the post-boot delta and the machine boot time so the verdict is auditable.",
+    "unknown_when": "the desk is unreachable, the task is absent, the fields are unparseable, the task is Enabled but has NEVER RUN, or the last run predates boot with no post-boot evidence. NEVER PASS a boot task on 'Enabled' alone -- Enabled is a CONFIGURED state, not a running one, and that unverified claim was already retracted once on this plane. An UNKNOWN renders `?`, never 0.",
+    "fail_when": "the task is Disabled on the desk, is an operator-verified dead duplicate, or ran after boot but returned a non-zero Last Result. The evidence path is cited verbatim.",
+    "positive_evidence": "schtasks /query /tn <name> /v /fo LIST: Scheduled Task State=Enabled AND Last Run Time > (Get-CimInstance Win32_OperatingSystem).LastBootUpTime AND Last Result=0",
+    "mac_side": "The Mac launchd check is retained as an ADDITIONAL signal and is appended to every task's evidence and source. It never overturns desk-derived evidence, because a task can legitimately be disabled on the Mac while healthy on the desk -- but 'disabled on BOTH ends' is the useful whole-plane truth and is rendered explicitly.",
+    "never_run_sentinel": "schtasks reports Last Run Time 11/30/1999 12:00:00 AM with Last Result 267011 (0x41303 == SCHED_S_TASK_HAS_NOT_RUN) for a task that has never run. That sentinel is normalized away and can never be read as a real run time.",
+    "timeouts": { "desk_connect_timeout_seconds": 8, "desk_query_timeout_seconds": 20 },
+    "bounds": "Every ssh call carries -o BatchMode=yes, -o ConnectTimeout=8, -o ServerAliveInterval=3, -o ServerAliveCountMax=1 and a subprocess timeout, so a wedged desk renders UNKNOWN within the bound instead of extending the tick.",
+    "safety": "Strictly read-only. Only `schtasks /query` and CIM reads. This module never creates, starts, stops, enables, disables, renames or deletes anything on either machine, and never reads a secret value.",
     "disabled_glob": "*.plist.disabled"
   },
   "asks": {

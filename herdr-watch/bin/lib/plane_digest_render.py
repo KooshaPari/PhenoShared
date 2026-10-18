@@ -129,15 +129,14 @@ def main():
         )
 
     # -- Boot tasks: UNKNOWN unless positively proven.
+    # The one-line log is space-delimited, so the in-line citation is the
+    # space-free desk QUERY (who was asked, and whether the run beat boot).
+    # Full evidence prose and full filesystem paths stay in the state JSON, which
+    # the line already points at via full_payload=; truncating them here is what
+    # keeps the field greppable and stops a 3KB line from becoming unreadable.
     boots = d.get("boot_tasks") or []
     if boots:
-        parts.append(
-            "boot="
-            + ";".join(
-                "%s=%s@%s" % (b.get("task"), b.get("cell", "?"), b.get("source", "?"))
-                for b in boots
-            )
-        )
+        parts.append("boot=" + ";".join("%s=%s@%s" % (b.get("task"), b.get("cell", "?"), _boot_src(b)) for b in boots))
 
     parts.append("stale_reasons=%s" % (";".join(d.get("stale_reasons") or []) or "none"))
     parts.append("hb_age_s=%s" % d.get("heartbeat_age_seconds", "?"))
@@ -155,6 +154,39 @@ def main():
     # `log()` supplies the `<ts> [heartbeat] ` prefix; emit the BODY only.
     sys.stdout.write("%s\n" % " ".join(parts))
     return 0
+
+
+def _boot_src(b):
+    """Space-free citation for the one-line boot field.
+
+    The log line is space-delimited, so a citation containing spaces would be
+    truncated by every reader at the first space (that is exactly how the old
+    `?@ls ~/Library/LaunchAgents` field was clipped). This returns a compact
+    slug instead:
+
+        ssh_desk/post_boot_result_0   ran after boot, returned 0
+        ssh_desk/never_ran            exists + Enabled but never executed
+        ssh_desk/disabled_both_ends   dead on the desk AND disabled on the Mac
+        ssh_desk/unknown              measured but no post-boot proof
+
+    The slug is derived from the SAME cell + evidence + source the state JSON
+    carries in full, so the one-line field can never disagree with the payload.
+    """
+    src = (b.get("source") or "?").replace("\n", " ")
+    ev = (b.get("evidence") or "").replace("\n", " ")
+    cell = b.get("cell", "?")
+    marker = "ssh_desk" if src.startswith("ssh desk") else "mac"
+    if "DISABLED ON BOTH ENDS" in ev:
+        tail = "disabled_both_ends"
+    elif "HAS_NOT_RUN" in ev:
+        tail = "never_ran"
+    elif cell == "PASS":
+        tail = "post_boot_result_0"
+    elif cell == "FAIL":
+        tail = "post_boot_nonzero"
+    else:
+        tail = "unknown"
+    return "%s/%s" % (marker, tail)
 
 
 def _flat(counter):
