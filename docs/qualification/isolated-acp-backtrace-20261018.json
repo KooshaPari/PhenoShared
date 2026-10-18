@@ -1,0 +1,100 @@
+{
+  "generated_at_utc": "2026-10-18T01:38:35.350286+00:00",
+  "intent": "one unchanged-policy passive ACP load backtrace diagnostic",
+  "source_head": "625eeb097772c43ed936e032547663064e0efeab",
+  "source_worktree": "/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/isolated-acp-strict-hooks-20261017",
+  "diagnostic_branch": "codex/isolated-acp-backtrace-20261018",
+  "private_driver_command": "python3 /private/tmp/hdesk-acp-backtrace-once-20261018.py",
+  "sandbox_command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/tmp/hd-acp-4fgkkzmh/sandbox.sb",
+    "/private/tmp/hd-acp-4fgkkzmh/adapter",
+    "--no-update",
+    "--no-selfdev",
+    "acp"
+  ],
+  "child_environment_delta": {
+    "RUST_BACKTRACE": "1"
+  },
+  "passive_load_requests": 1,
+  "model_prompts_submitted": 0,
+  "interaction_controller_grants": 0,
+  "controls": {
+    "original_home_read": {
+      "denied": true
+    },
+    "original_home_write": {
+      "denied": true
+    },
+    "shared_unix_socket": {
+      "denied": true
+    },
+    "outbound_loopback": {
+      "denied": true
+    },
+    "owned_data": {
+      "allowed": true
+    },
+    "owned_unix_socket": {
+      "allowed": true
+    }
+  },
+  "adapter_exit": 0,
+  "daemon_exit": 101,
+  "load_error_code": -32603,
+  "initialize": true,
+  "close": true,
+  "original_unchanged": true,
+  "copied_archive_unchanged": true,
+  "policy_sha256": "fbca10c9070908ab098bc1d3defe856197ef302d0da2e29668fe58607b55715e",
+  "binary_sha256": "d649bc210a4dbcc29d6e501208d683d45e4a6191ba8a0bc58a2df32e8f89cb5a",
+  "archive_sha256": "db0e5b94d852f0538090ea429345dcf24c56ec7144d33c0ce465ff8cb0420563",
+  "private_driver_sha256": "3b4be065f03f39d208677919ac0bc4a3124c038ad86999d260de1f9ef36b399e",
+  "private_receipt_sha256": "c5b601677c60101a1ab74b017c36ebbc57c34dbc3615f48775dfc697e00f94d1",
+  "raw_stdout_sha256": "c69ec14b3e64c862c60fcdb64f1ee8d2ed52a34c63f1a8714dd2786282a33c1d",
+  "raw_stderr_sha256": "f54e1d8bc257f927e89bc5f77f2ec8c5ec4317d72753febeb31c6c7be77c2a57",
+  "sanitized_stack_sha256": "f21c6fa4e83a0bb7f2bffd725d56b53b994fc94baae14405b9d2ed7a3154e350",
+  "selected_frames": [
+    "0: std::panicking::begin_panic::<&str>",
+    "1: <system_configuration::dynamic_store::SCDynamicStore as core_foundation::base::TCFType>::wrap_under_create_rule",
+    "2: <system_configuration::dynamic_store::SCDynamicStore>::create",
+    "3: <system_configuration::dynamic_store::SCDynamicStoreBuilder<()>>::build",
+    "4: hyper_util::client::proxy::matcher::mac::with_system",
+    "7: <reqwest::proxy::Matcher>::system",
+    "8: <reqwest::async_impl::client::ClientBuilder>::build",
+    "9: jcode_provider_core::shared_http_client::{closure#0}",
+    "18: jcode_provider_core::shared_http_client",
+    "19: <jcode_app_core::notifications::NotificationDispatcher>::new",
+    "20: <jcode_app_core::ambient::runner::AmbientRunnerHandle>::new",
+    "21: <jcode_app_core::server::Server>::new_with_name",
+    "22: jcode::cli::dispatch::run_main::{closure#0}",
+    "23: jcode::cli::startup::run::{closure#0}"
+  ],
+  "ownership": "KCode daemon shared HTTP client construction during ambient notification startup; no HarnessDesk application frame",
+  "verdicts": {
+    "Implementation": {
+      "verdict": "PASS",
+      "source": "private diagnostic driver hash recorded above"
+    },
+    "Usability": {
+      "verdict": "FAIL",
+      "source": "session/load -32603; daemon exit101"
+    },
+    "Validation": {
+      "verdict": "PASS",
+      "source": "one actual request and fresh six-control witness in private receipt"
+    },
+    "Assurance": {
+      "verdict": "UNKNOWN",
+      "source": null
+    }
+  },
+  "not_run": [
+    "runtime repair",
+    "model prompts",
+    "controller grant",
+    "native GUI acceptance",
+    "second passive diagnostic"
+  ]
+}
