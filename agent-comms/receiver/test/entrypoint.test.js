@@ -90,18 +90,30 @@ async function spawnReceiver(launchPath, { port, stateDir, token = TOKEN }) {
     });
   });
 
-  // Wait until the child has bound (listening line), failed loudly, or gone quiet.
-  const TIMEOUT_MS = 5000;
+  // Wait until the child has bound (listening line), exited, or is clearly stuck.
+  //
+  // TIMEOUT. Node startup on this machine measures 2-5s under load, so 5s was not enough:
+  // the loop expired, SIGKILLed a child that was about to exit 1 on its own, and the test
+  // then asserted `exitCode === 1` against a null it had itself caused. Only SIGKILL when
+  // the child is genuinely unresponsive (i.e. it neither bound nor exited); a child that
+  // has already announced its failure is given time to exit so its code can be observed.
+  const TIMEOUT_MS = 30_000;
   const startedAt = Date.now();
+  // Poll until the child either bound (listening line) or exited. A child that has printed
+  // "startup failed" is NOT killed here: letting it exit is what makes its code observable.
   while (Date.now() - startedAt < TIMEOUT_MS) {
-    if (LISTENING.test(stdout) || exit.code !== null || stderr.includes("startup failed")) break;
+    if (LISTENING.test(stdout)) break;
+    if (exit.code !== null) break;
     await new Promise((resolve) => setTimeout(resolve, 25));
   }
 
-  child.kill("SIGKILL");
+  if (exit.code === null && !LISTENING.test(stdout)) {
+    // Still no evidence of either outcome: reap it so nothing is left running.
+    child.kill("SIGKILL");
+  }
   await Promise.race([
     closed,
-    new Promise((resolve) => setTimeout(resolve, 2000)),
+    new Promise((resolve) => setTimeout(resolve, 5000)),
   ]);
 
   return { stdout, stderr, exitCode: exit.code, bound: LISTENING.test(stdout) };
