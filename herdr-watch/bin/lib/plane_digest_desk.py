@@ -90,56 +90,43 @@ import os
 import subprocess
 from datetime import datetime, timedelta
 
+import plane_digest_schtasks as sch
+
 UNKNOWN = "?"
 
-# schtasks LIST output repeats the whole record once per host it knows about;
-# the fields we read are identical in each copy, so the parser takes the FIRST
+# schtasks LIST output repeats the whole record once per Schedule Type, and the
+# fields we read are identical in each copy, so the parser takes the FIRST
 # occurrence of each key and ignores the rest.
 #
 # `Status` is captured alongside `Scheduled Task State` because both labels are
 # emitted by Windows builds in the field (verified on the desk 2026-10-19:
-# 706/706 records carry BOTH). They are NOT synonyms on every build, so neither
-# is allowed to silently overwrite the other and precedence is explicit below in
-# `_state_field`:
+# 706/706 records carry BOTH). They are NOT synonyms, so neither is allowed to
+# silently overwrite the other and precedence is explicit in `_state_field`:
 #   1. `Scheduled Task State`  -- Enabled/Disabled, the CONFIGURED state.
 #   2. `Status`                -- Ready/Running/Disabled/Queued, the RUNTIME
 #                                state. Used only when (1) is absent.
-_FIELDS = ("Last Run Time", "Last Result", "Scheduled Task State", "Status", "TaskName")
+#
+# The label names, the runtime vocabulary, and the Windows result codes all live
+# in plane_digest_schtasks so this module stays about SCORING, not about wording.
+_FIELDS = sch.FIELDS
 
-# `Status` vocabulary differs from `Scheduled Task State`: it is the scheduler's
-# runtime phase, not a configuration bit. All words are normalised to lower case.
-_STATUS_READY = "ready"      # scheduled, nothing running right now
-_STATUS_RUNNING = "running"  # an instance is executing right now
-_STATUS_QUEUED = "queued"    # pending start
-_STATUS_DISABLED = "disabled"
+# Re-exported for the callers and validators that read them off this module.
+_NEVER_RUN_SENTINELS = sch.NEVER_RUN_SENTINELS
+_TASK_NEVER_RUN_RESULT = sch.NEVER_RUN_RESULT
+_STATUS_NONTERMINAL = sch.STATUS_NONTERMINAL
+_STATUS_RECOGNISED = sch.STATUS_RECOGNISED
 
-# Statuses that mean "this task exists and is scheduled on this machine". Only
-# these may accompany a PASS from a Status-only record; `running` is excluded
-# (an in-flight run has not exited, so it is not a completed proof) and
-# `disabled` is a measured FAIL upstream. An UNRECOGNISED word is in neither set
-# and therefore never reads as proof.
-_STATUS_NONTERMINAL = frozenset({_STATUS_READY, _STATUS_QUEUED})
-_STATUS_RECOGNISED = _STATUS_NONTERMINAL | frozenset({_STATUS_RUNNING, _STATUS_DISABLED})
-
-# Windows reports "has not run since install" as this sentinel timestamp with
-# exit code 0x41303 (SCHED_S_TASK_HAS_NOT_RUN). Verified on the live desk for
-# cloudflared-tunnel-boot. Treating it as a real date would let a dead task
-# look decades-old-but-real, so it is normalized away.
-_NEVER_RUN_SENTINELS = frozenset({
-    "11/30/1999 12:00:00 AM",
-    "1/1/1970 12:00:00 AM",
-})
-_TASK_NEVER_RUN_RESULT = "267011"  # 0x41303 SCHED_S_TASK_HAS_NOT_RUN
-# 0x41301 SCHED_S_TASK_RUNNING. Windows writes this into `Last Result` for a task
-# whose CURRENTLY RUNNING instance has not exited yet, so the run is IN FLIGHT:
-# it has not failed. Reading it as a non-zero exit code turned the desk's live
-# cloudflared-tunnel-boot into `FAIL post-boot_nonzero`, which is a cell that
-# softens-to-look-bad rather than an honest "still running". It is evidence of
-# activity, not of failure, and it is NOT a completed post-boot proof either, so
-# it renders UNKNOWN with the reason stated.
-_TASK_RUNNING_RESULT = "267009"  # 0x41301
-# 0x41300 SCHED_S_TASK_READY: scheduled and ready to run, nothing running.
-_TASK_READY_RESULT = "267008"  # 0x41300
+# The Windows Task Scheduler wording (the 0x413xx result codes and the
+# never-run sentinel timestamps) lives in plane_digest_schtasks. The
+# 0x41301 SCHED_S_TASK_RUNNING case deserves a note here because it changed a
+# cell: Windows writes it into `Last Result` for a task whose CURRENTLY RUNNING
+# instance has not exited yet, so the run is IN FLIGHT. Reading it as an
+# ordinary non-zero exit turned the desk's live cloudflared-tunnel-boot into
+# `FAIL post-boot_nonzero`, a cell that softens-to-look-bad rather than the
+# honest "still running". It is evidence of activity, not of failure, and it is
+# NOT a completed post-boot proof either, so it renders UNKNOWN, named.
+_TASK_RUNNING_RESULT = sch.IN_FLIGHT_RESULT
+_TASK_READY_RESULT = str(sch.TASK_READY)
 
 _RUN_FMT = "%m/%d/%Y %I:%M:%S %p"
 _BOOT_FMT = "%Y-%m-%d %H:%M:%S"
@@ -275,12 +262,12 @@ def _state_field(fields):
     dark"). Collapsing the two is what made a `?@ssh_desk/unknown` line
     ambiguous to an operator.
     """
-    st = (fields.get("Scheduled Task State") or "").strip()
+    st = (fields.get(sch.LABEL_CONFIGURED) or "").strip()
     if st:
-        return st, "Scheduled Task State"
-    rt = (fields.get("Status") or "").strip()
+        return st, sch.LABEL_CONFIGURED
+    rt = (fields.get(sch.LABEL_RUNTIME) or "").strip()
     if rt:
-        return rt, "Status"
+        return rt, sch.LABEL_RUNTIME
     return "", None
 
 
@@ -429,7 +416,7 @@ def _proves_boot_survival(state_l, ran_dt, boot_dt, result_raw):
         return False
     if state_l not in _STATUS_NONTERMINAL:
         return False
-    return ran_dt > boot_dt and result_raw == "0"
+    return ran_dt > boot_dt and result_raw == sch.SUCCESS_RESULT
 
 
 def score(name, fields, boot_dt, offset, boot_time, mac_signal=None):
@@ -468,11 +455,13 @@ def score(name, fields, boot_dt, offset, boot_time, mac_signal=None):
     result_raw = (fields.get("Last Result") or "").strip()
     run_raw = (fields.get("Last Run Time") or "").strip()
     ran_dt = _parse_run_time(run_raw, offset)
-    enabled = state_l.startswith("enabled")
+    enabled = sch.is_enabled(state_l)
     # A `Status`-sourced word is a RUNTIME phase, not a configuration bit, so it
-    # can never grant PASS on its own. It only ever proves an explicit Disabled
-    # or downgrades to a named UNKNOWN.
-    from_status = state_src == "Status"
+    # is not the same claim as `Enabled`. It proves an explicit Disabled, and it
+    # can carry a PASS only when paired with the same post-boot result-0 proof
+    # the configured path requires (see `_proves_boot_survival`); otherwise it
+    # downgrades to a named UNKNOWN.
+    from_status = state_src == sch.LABEL_RUNTIME
 
     # A task the desk ANSWERED for, whose record carried NEITHER state field.
     # This is the PARSER-SIDE unknown and must not read like a dark desk, so it
@@ -495,7 +484,7 @@ def score(name, fields, boot_dt, offset, boot_time, mac_signal=None):
     # its say too (mac_signal), because a task legitimately disabled on the
     # Mac while healthy on the desk must not be double-penalised. The caller
     # decides which side wins; here we surface the desk state.
-    if state_l.startswith("disabled") or state_l == _STATUS_DISABLED:
+    if sch.is_disabled(state_l):
         return {
             "cell": "FAIL",
             "evidence": "task DISABLED on the desk (%s=%s); no reboot-survival proof" % (
@@ -541,7 +530,7 @@ def score(name, fields, boot_dt, offset, boot_time, mac_signal=None):
             # `unrecognised_status` says "the desk told me something this parser
             # has never seen" -- which is a parser-side maintenance signal, not a
             # statement about the task's health. Guessing either way is forbidden.
-            unrecognised = state_l not in _STATUS_RECOGNISED
+            unrecognised = not sch.is_recognised_status(state_l)
             if unrecognised:
                 return {
                     "cell": UNKNOWN,
@@ -577,7 +566,7 @@ def score(name, fields, boot_dt, offset, boot_time, mac_signal=None):
             "source": "ssh desk: schtasks /tn %s" % name,
         }
 
-    if result_raw == _TASK_RUNNING_RESULT:
+    if sch.is_in_flight(result_raw):
         # 0x41301 SCHED_S_TASK_RUNNING: the instance is STILL RUNNING. That is a
         # run in flight, NOT a non-zero exit. FAIL would invent a failure the
         # desk never reported; PASS would claim a completed proof we do not
@@ -611,7 +600,7 @@ def score(name, fields, boot_dt, offset, boot_time, mac_signal=None):
             "source": "ssh desk: schtasks /tn %s" % name,
         }
 
-    if ran_dt > boot_dt and result_raw == "0":
+    if ran_dt > boot_dt and result_raw == sch.SUCCESS_RESULT:
         delta = int((ran_dt - boot_dt).total_seconds())
         return {
             "cell": "PASS",
