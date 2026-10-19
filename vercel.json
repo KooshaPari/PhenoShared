@@ -1,15 +1,6 @@
 {
   "version": 2,
   "name": "bifrost-promptadapter",
-  "env": {
-    "REDIS_URL": {
-      "description": "Redis connection URL (use Upstash free tier)",
-      "required": true
-    },
-    "LOG_LEVEL": {
-      "default": "INFO"
-    }
-  },
   "functions": {
     "api/adapt.py": {
       "runtime": "python3.11",
