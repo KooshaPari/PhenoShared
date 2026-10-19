@@ -30,12 +30,19 @@ run_tick() {
   if paperclip_reachable; then
     paperclip_up="true"
   fi
-  # Capture the actual health probe HTTP code into the parent shell.
-  # `paperclip_reachable` runs in a subshell; it persists the code to
-  # /tmp/herdr-watch.pc.health.code. Per directive 2026-10-16 03:38Z:
-  # do NOT reset a previously successful code back to the env.sh default
-  # "000" — read whatever the live curl actually returned.
-  PAPERCLIP_LAST_HTTP=$(cat /tmp/herdr-watch.pc.health.code 2>/dev/null || echo "000")
+  # `paperclip_reachable` is invoked as an `if` CONDITION, which runs it in the
+  # CURRENT (parent) shell — it publishes the live HTTP code straight into
+  # PAPERCLIP_LAST_HTTP. Per directive 2026-10-16 03:38Z: keep the code the live
+  # curl actually returned (do NOT reset it to the env.sh default "000"), but
+  # read it from the parent-shell variable the probe just set.
+  #
+  # HISTORY (fixed 2026-10-19 — concurrent-probe clobber). This used to
+  # `cat /tmp/herdr-watch.pc.health.code`, a FIXED-PATH side channel shared by
+  # every concurrent tick. A tick could read the OTHER tick's transient `000`
+  # and wrongly report Paperclip DOWN (error_paperclip_unreachable=1,
+  # degraded=true) on a healthy host. There is no file to read any more; the
+  # only writer of PAPERCLIP_LAST_HTTP is the probe in THIS process.
+  : "${PAPERCLIP_LAST_HTTP:=000}"
   log "paperclip_reachable=$paperclip_up health_http=$PAPERCLIP_LAST_HTTP"
 
   # ONE pane-binding /agents fetch per tick. Per directive 2026-10-18: the

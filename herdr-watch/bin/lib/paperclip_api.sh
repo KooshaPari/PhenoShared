@@ -8,23 +8,51 @@
 
 # Check paperclip reachability. Per directive 2026-10-16 03:38Z: persist the
 # actual HTTP status code (NOT just the boolean decision) so the summary can
-# record paperclip_last_http=200 instead of leaking "000". The code is written
-# to a tmpfile because any in-function env var is dropped by the $(...)
-# subshell at the call site. Caller reads /tmp/herdr-watch.pc.health.code
-# into PAPERCLIP_LAST_HTTP in the parent shell.
+# record paperclip_last_http=200 instead of leaking "000".
+#
+# The code is published as the parent-shell global PAPERCLIP_LAST_HTTP directly.
+#
+# HISTORY (fixed 2026-10-19 — the concurrent-probe clobber). This function used
+# to write the code to a FIXED-PATH tmpfile (/tmp/herdr-watch.pc.health.code)
+# and the caller read it back, on the (incorrect) belief that `paperclip_reachable`
+# runs in a $(...) subshell so an env var could not survive. That belief is wrong:
+# a function invoked as an `if` CONDITION — which is exactly how tick.sh calls
+# this — runs in the CURRENT shell, so the assignment already reaches the parent.
+# The constant filename meant two overlapping ticks clobbered each other: one
+# tick could read the other's transient `000` and wrongly report Paperclip DOWN
+# (the observed `errors=1 degraded=true` with error_paperclip_unreachable=1 on a
+# healthy host). Publishing to the parent-shell global removes the entire
+# cross-process side-channel class; the only writer is the caller itself.
 paperclip_reachable() {
-  local tmp_code="/tmp/herdr-watch.pc.health.code"
-  local code
-  # On curl failure `%{http_code}` still prints "000" to stdout BEFORE curl
-  # exits non-zero; if we used `|| echo "000"` we'd capture both ("000000").
-  # Use `|| code="000"` so we keep only the sentinel on failure.
+  local code="" code2=""
+  # Attempt 1. On curl failure `%{http_code}` still prints "000" to stdout
+  # BEFORE curl exits non-zero; if we used `|| echo "000"` we'd capture both
+  # ("000000"). Use `|| code="000"` so we keep only the sentinel on failure.
   code=$(curl -sS -m 3 -o /dev/null -w "%{http_code}" \
     "$PAPERCLIP_BASE/api/health" 2>/dev/null) || code="000"
-  printf '%s' "$code" > "$tmp_code"
   case "$code" in
-    2*|3*) return 0 ;;
-    *)      return 1 ;;
+    2*|3*)
+      PAPERCLIP_LAST_HTTP="$code"
+      return 0
+      ;;
   esac
+  # Inconclusive. Confirm with a second, independent probe before claiming down.
+  code2=$(curl -sS -m 3 -o /dev/null -w "%{http_code}" \
+    "$PAPERCLIP_BASE/api/health" 2>/dev/null) || code2="000"
+  case "$code2" in
+    2*|3*)
+      # The retry answered: Paperclip IS up. Publish the code we really got,
+      # NOT the first probe's inconclusive sentinel.
+      PAPERCLIP_LAST_HTTP="$code2"
+      log "paperclip_health_probe retry_after_inconclusive first=$code retry=$code2 verdict=up"
+      return 0
+      ;;
+  esac
+  # Two consecutive inconclusive probes. This is the only path that may assert
+  # unreachability, and it publishes the sentinel so the summary records 000.
+  PAPERCLIP_LAST_HTTP="000"
+  log "paperclip_health_probe confirmed_unreachable attempts=$code,$code2 verdict=down"
+  return 1
 }
 
 # ---------------------------------------------------------------------------
