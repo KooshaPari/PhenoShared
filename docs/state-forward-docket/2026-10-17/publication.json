@@ -1,14 +1,21 @@
 {
-  "observed_at": "2026-10-17T11:27:22.583135+00:00",
+  "observed_at": "2026-10-19T23:41:05Z",
   "Safari": {
-    "command": "open -a Safari /Users/kooshapari/.codex/worktrees/harnessdesk-docket-20261017/output/pdf/harnessdesk-state-forward-docket-20261017.pdf",
+    "command": "open -a Safari /Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/vercel-deployment-evidence-20261018/output/pdf/harnessdesk-state-forward-docket-20261019.pdf",
     "exit_code": 0,
     "state": "OPEN_REQUEST_SUCCEEDED",
+    "observed_at": "2026-10-19T23:41:05Z",
+    "safari_process_observed": true,
+    "safari_pid_observed": 719,
+    "file_sha256_before_open": "562aba980fd522ecb010f1df0e5adbb2b264faac660d25a953c7a4e3d6c8707c",
+    "file_sha256_after_open": "562aba980fd522ecb010f1df0e5adbb2b264faac660d25a953c7a4e3d6c8707c",
     "user_viewed": "UNKNOWN",
-    "user_acceptance": "NOT_OBSERVED",
+    "acceptance": "UNKNOWN",
+    "user_acceptance": "UNKNOWN",
+    "screenshots": "PROHIBITED_NOT_TAKEN",
     "stderr": ""
   },
-  "pdf_sha256": "cf4f3169af1c00cc79ca572a3c3fd7045fedfcd5f973be6e4b9e21377b6d9656",
+  "pdf_sha256": "562aba980fd522ecb010f1df0e5adbb2b264faac660d25a953c7a4e3d6c8707c",
   "owner_remote": {
     "branch": "codex/state-forward-docket-20261017",
     "source_docset_commit": "f285fb4c4d1b2ba0de1a9e19f105bab56c290504",
@@ -21,7 +28,7 @@
   "registry_remote": "PENDING_REGISTRY_OWNER",
   "note": "No screen capture. OS-open exit0 does not establish visible page/user reading.",
   "latest_edition": {
-    "observed_at": "2026-10-19T23:05:37Z",
+    "observed_at": "2026-10-19T23:41:05Z",
     "pdf_path": "output/pdf/harnessdesk-state-forward-docket-20261019.pdf",
     "pdf_sha256": "562aba980fd522ecb010f1df0e5adbb2b264faac660d25a953c7a4e3d6c8707c",
     "pdf_pages": 40,
@@ -30,9 +37,16 @@
       "command": "open -a Safari /Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/vercel-deployment-evidence-20261018/output/pdf/harnessdesk-state-forward-docket-20261019.pdf",
       "exit_code": 0,
       "state": "OPEN_REQUEST_SUCCEEDED",
+      "observed_at": "2026-10-19T23:41:05Z",
+      "safari_process_observed": true,
+      "safari_pid_observed": 719,
+      "file_sha256_before_open": "562aba980fd522ecb010f1df0e5adbb2b264faac660d25a953c7a4e3d6c8707c",
+      "file_sha256_after_open": "562aba980fd522ecb010f1df0e5adbb2b264faac660d25a953c7a4e3d6c8707c",
       "user_viewed": "UNKNOWN",
-      "user_acceptance": "NOT_OBSERVED",
-      "screenshots": "PROHIBITED_NOT_TAKEN"
+      "acceptance": "UNKNOWN",
+      "user_acceptance": "UNKNOWN",
+      "screenshots": "PROHIBITED_NOT_TAKEN",
+      "stderr": ""
     },
     "validation": {
       "master_kit_pinned_commit": "1d438f62aaec12742be454786f63f95528cdcf8e",
