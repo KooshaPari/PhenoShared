@@ -197,16 +197,84 @@ def cells(cen, window):
     return by_dim, refs, ev_items, ev_stale, blockers
 
 
+# ---------------------------------------------------------- evidence sources
+def source_states(boots, repos, cen):
+    """Classify each evidence SOURCE from states the code already computed.
+
+    Per source, ONE of two states is emitted here -- never a bare boolean, so
+    a reader can tell WHICH source is dark and WHY the flag moved:
+
+      measured    : the source answered and was parsed. Its cells are real.
+      unmeasured  : the source could not be consulted AT ALL right now (desk
+                    unreachable, repo PR surface unreadable). Every cell drawn
+                    from it is `?`, so it cannot support a healthy verdict.
+
+    A source that was REACHED and answered "something is wrong" is not
+    unmeasurable -- `failed_sources` derives that separate verdict below, so a
+    reviewer can tell "the desk is down" from "the desk answered and the task
+    failed". Derived ONLY from states the payload already carries (boot row
+    `cell` + `desk_reachable`, repo `pr_state`, census lanes_total). No new
+    probing, and no extra ssh or gh call is added by this.
+    """
+    desks = {}
+    if boots:
+        desks["desk"] = "measured" if all(r.get("desk_reachable") for r in boots) else "unmeasured"
+    if any(r.get("pr_state") != "measured" for r in repos):
+        desks["github_prs"] = "unmeasured"
+    if cen["lanes_total"] == UNKNOWN:
+        desks["herdr_census"] = "unmeasured"
+    return desks
+
+
+def unmeasured_sources(states):
+    """Sources in the `unmeasured` state. Their cells are all `?`."""
+    return sorted(k for k, v in states.items() if v == "unmeasured")
+
+
+def failed_sources(states, boots, repos):
+    """Sources REACHED and answering "something is wrong", minus the unmeasured.
+
+    `failed` is disjoint from `unmeasured` by construction: a desk that is both
+    unreachable and has a known-dead duplicate is reported ONCE, as
+    unmeasured. Reporting both would double-count one source and imply two
+    independent problems from one.
+    """
+    out = set()
+    if any(b.get("cell") == "FAIL" for b in boots):
+        out.add("desk")
+    if any(r.get("pr_state") != "measured" for r in repos):
+        out.add("github_prs")
+    return sorted(out - set(unmeasured_sources(states)))
+
+
 # ---------------------------------------------------------------------- stale
-def stale_and_degraded(cen):
+def stale_and_degraded(cen, states=None, boots=None, repos=None):
     """stale/degraded computed from real signals, never defaulted.
 
     stale    : census unavailable, OR the last tick summary rolled its
                paperclip inventory up from disk (paperclip_inventory_stale),
                OR the heartbeat itself aged past 3x its 600s interval.
-    degraded : mirrors heartbeat.last.json.degraded; forced true when the
-               census could not be taken, because an unverifiable tick is
-               degraded by definition.
+               UNCHANGED by this commit: `stale` is about the AGE of a
+               measurement, not about whether a source could be measured at
+               all, so an unmeasurable desk does NOT set stale. Only the
+               summary read path had that coupling, and `stale` keeps it.
+    degraded : true when the tick itself reported a source down, when the
+               census was unmeasurable, OR -- the fix that motivated this --
+               when ANY EVIDENCE SOURCE IS UNMEASURABLE. A cell that renders
+               `?` because its source went dark must not leave the summary
+               claiming `degraded=false`: an operator scanning only that flag
+               would read a whole dark source as healthy. Observed over a
+               17-hour unattended run (2026-10-18T07:00Z -> 2026-10-19T00:00Z):
+               every boot cell correctly degraded to `?@ssh_desk/unknown` from
+               10:10:28Z onward, yet the same line still read
+               `degraded=false stale=false ev_stale=0`. The cells honoured the
+               "an unmeasured value is ?" rule and the aggregate did not.
+               Sensitivity is unchanged for every other condition: sources that
+               answer normally contribute nothing, so this cannot flip on
+               ordinary transient noise.
+
+    `degraded_reasons` keeps FAILED and UNMEASURED apart so a reviewer can tell
+    "the desk is down" from "the probe could not read the schema".
     """
     degraded = None
     pc_stale = False
@@ -223,6 +291,10 @@ def stale_and_degraded(cen):
     except (OSError, ValueError):
         pass
 
+    states = states or {}
+    unmeasured = unmeasured_sources(states)
+    failed = failed_sources(states, boots or [], repos or [])
+
     reasons = []
     if cen["lanes_total"] == UNKNOWN:
         reasons.append("census_unknown")
@@ -231,7 +303,22 @@ def stale_and_degraded(cen):
         reasons.append("paperclip_inventory_stale")
     if tick_age is not None and tick_age > 1800:
         reasons.append(f"heartbeat_age={int(tick_age)}s>1800s")
-    return bool(reasons), degraded, reasons, tick_age
+
+    # WHY an unmeasurable source must mark the summary degraded -- see the
+    # docstring's 17-hour observation. Summarised: `?` means "not measured",
+    # and a summary that reads `degraded=false` beside three `?` cells is a
+    # healthy-looking claim about something nobody measured.
+    d_reasons = []
+    for name in failed:
+        d_reasons.append(f"source_failed:{name}")
+    for name in unmeasured:
+        d_reasons.append(f"source_unmeasured:{name}")
+    # True for BOTH cases, and true even when heartbeat.last.json reported
+    # degraded=false -- that reporting gap is the bug this fixes.
+    if d_reasons:
+        degraded = True
+
+    return bool(reasons), degraded, reasons, tick_age, states, d_reasons
 
 
 def main():
@@ -244,7 +331,10 @@ def main():
     by_dim, refs, ev_items, ev_stale, blockers = cells(cen, window)
     repos = sources.repo_census(cfg)
     boots = sources.boot_tasks(cfg)
-    stale, degraded, stale_reasons, tick_age = stale_and_degraded(cen)
+    states = source_states(boots, repos, cen)
+    stale, degraded, stale_reasons, tick_age, states, degraded_reasons = stale_and_degraded(
+        cen, states, boots, repos
+    )
 
     lanes = cen["lanes_total"]
 
@@ -298,6 +388,8 @@ def main():
             for r in repos if r["path"]
         },
         "boot_tasks": boots,
+        "source_states": states,
+        "degraded_reasons": degraded_reasons,
         "degraded": degraded if degraded is not None else UNKNOWN,
         "evidence_refs": refs,
     }

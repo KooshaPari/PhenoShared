@@ -288,7 +288,11 @@ def boot_tasks(cfg):
                 "Mac side: %s" % (cen["reason"], mac_detail)
             )
             src = "%s | mac:%s" % (cen["source"], mac_path)
-            rows.append({"task": task, "cell": cell, "evidence": ev, "source": src})
+            # `desk_reachable` is the SOURCE-level state behind this row. The
+            # summary flag reads it so a dark desk makes degraded=true without
+            # the renderer having to re-parse the evidence prose.
+            rows.append({"task": task, "cell": cell, "evidence": ev, "source": src,
+                         "desk_reachable": False})
             continue
 
         scored = desk.score(
@@ -311,7 +315,11 @@ def boot_tasks(cfg):
         else:
             ev = "%s | mac: %s" % (ev, mac_detail)
         src = "%s | mac:%s" % (src, mac_path)
-        rows.append({"task": task, "cell": cell, "evidence": ev, "source": src})
+        # The desk WAS reachable on this row, so the source is measured even
+        # when the cell itself is FAIL/UNKNOWN. A FAIL cell is a measured
+        # failure, not an unmeasurable source, and the two must not collapse.
+        rows.append({"task": task, "cell": cell, "evidence": ev, "source": src,
+                     "desk_reachable": True})
 
     return rows
 

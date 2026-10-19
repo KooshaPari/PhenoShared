@@ -58,6 +58,7 @@ Evidence discipline (binding)
     printed — only task names and timing metadata come back.
 """
 
+import os
 import subprocess
 from datetime import datetime, timedelta
 
@@ -103,9 +104,20 @@ def _ssh_argv(remote_cmd, connect_timeout, cmd_timeout):
         "-o", f"ConnectTimeout={int(connect_timeout)}",
         "-o", "ServerAliveInterval=3",
         "-o", "ServerAliveCountMax=1",
-        "desk",
+        _ssh_host(),
         remote_cmd,
     ]
+
+
+def _ssh_host():
+    """ssh destination for the desk, overridable via PLANE_DESK_SSH_HOST.
+
+    Default is the `desk` ssh alias. `PLANE_DESK_SSH_HOST` exists so the
+    UNREACHABLE path can be exercised deterministically in validation (point
+    it at a blackholed address) WITHOUT taking the real desk down and WITHOUT
+    touching the network or the ssh config: the alias itself is never edited.
+    """
+    return os.environ.get("PLANE_DESK_SSH_HOST") or "desk"
 
 
 def _run(argv, timeout):

@@ -139,6 +139,21 @@ def main():
         parts.append("boot=" + ";".join("%s=%s@%s" % (b.get("task"), b.get("cell", "?"), _boot_src(b)) for b in boots))
 
     parts.append("stale_reasons=%s" % (";".join(d.get("stale_reasons") or []) or "none"))
+    # WHY: `degraded=true` alone does not say WHICH source went dark, and a
+    # reviewer must be able to tell "the desk is down" from "the desk answered
+    # and a task failed" from "GitHub could not be read". `unmeasured` means the
+    # source could not be consulted, so its cells are `?` and nothing about it
+    # supports a healthy verdict. Tokens are space-free and comma-joined so
+    # this field cannot be truncated at the first space.
+    parts.append(
+        "degraded_reasons=%s" % (",".join(d.get("degraded_reasons") or []) or "none")
+    )
+    src_states = d.get("source_states") or {}
+    if src_states:
+        parts.append(
+            "sources=%s"
+            % ",".join("%s:%s" % (k, v) for k, v in sorted(src_states.items()))
+        )
     parts.append("hb_age_s=%s" % d.get("heartbeat_age_seconds", "?"))
     parts.append("full_payload=state/plane_digest.last.json")
 
