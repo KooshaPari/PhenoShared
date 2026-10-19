@@ -241,6 +241,38 @@ def _mac_launchd_signal(needle):
     return "mac_absent", "no Mac plist under ~/Library/LaunchAgents|LaunchDaemons", "ls ~/Library/LaunchAgents"
 
 
+_ACK_ALWAYS = (
+    # Fields that mean "the operator has ACKNOWLEDGED this as an accepted
+    # state" and therefore mark the entry regardless of value. Extend this
+    # tuple when a new acknowledgement flag is introduced -- never a task-name
+    # list: the names live in the plane config, the semantics live here.
+    "dead_duplicate",
+)
+# Acknowledgement flags that only count when truthy. `false`/`null`/absent means
+# NOT acknowledged, which is the fail-safe direction.
+_ACK_WHEN_TRUE = ("acknowledged",)
+
+
+def _acknowledged(entry):
+    """Does the plane config mark this boot task as an ACKNOWLEDGED state?
+
+    A task the operator has ACCEPTED as-is (it is supposed to be dead, a known
+    duplicate, a permanently-disabled leftover) keeps its FAIL cell and keeps
+    appearing in `blockers=`, but must NOT drive the top-level `degraded`
+    aggregate: a flag pinned permanently true by an accepted state is exactly
+    as useless to an operator as one pinned permanently false.
+
+    Read from the config, never from a hardcoded task-name list in code.
+    """
+    for k in _ACK_ALWAYS:
+        if entry.get(k):
+            return True
+    for k in _ACK_WHEN_TRUE:
+        if entry.get(k) is True:
+            return True
+    return False
+
+
 # ------------------------------------------------------------------ boot tasks
 def boot_tasks(cfg):
     """Desk-primary boot check, with the Mac launchd side kept as a signal.
@@ -281,6 +313,11 @@ def boot_tasks(cfg):
         task = entry.get("task", UNKNOWN)
         needle = (entry.get("match") or task).lower()
         mac_hint, mac_detail, mac_path = _mac_launchd_signal(needle)
+        # Whether the operator has ACCEPTED this task's state as-is. Carried on
+        # the row so the summary can exclude an accepted FAIL from the degraded
+        # aggregate without re-reading the config or the evidence prose. The
+        # CELL is unaffected: an acknowledged dead task still renders FAIL.
+        ack = _acknowledged(entry)
 
         if not cen["reachable"]:
             cell, ev = UNKNOWN, (
@@ -292,7 +329,7 @@ def boot_tasks(cfg):
             # summary flag reads it so a dark desk makes degraded=true without
             # the renderer having to re-parse the evidence prose.
             rows.append({"task": task, "cell": cell, "evidence": ev, "source": src,
-                         "desk_reachable": False})
+                         "desk_reachable": False, "acknowledged": ack})
             continue
 
         scored = desk.score(
@@ -319,7 +356,7 @@ def boot_tasks(cfg):
         # when the cell itself is FAIL/UNKNOWN. A FAIL cell is a measured
         # failure, not an unmeasurable source, and the two must not collapse.
         rows.append({"task": task, "cell": cell, "evidence": ev, "source": src,
-                     "desk_reachable": True})
+                     "desk_reachable": True, "acknowledged": ack})
 
     return rows
 

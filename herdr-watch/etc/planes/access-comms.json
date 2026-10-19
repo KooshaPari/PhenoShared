@@ -62,6 +62,12 @@
       "dead_reason": "never ran (Last Result 267011 == SCHED_S_TASK_HAS_NOT_RUN); superseded duplicate, disabled on the Mac as com.kooshapari.cloudflared-paperclip.plist.disabled AND never run on the desk" }
   ],
   "boot_policy": {
+    "acknowledged_markers": {
+      "description": "Fields that mark a boot_tasks entry as an OPERATOR-ACKNOWLEDGED state -- one the operator has accepted as-is and expects to stay that way. An acknowledged task keeps its FAIL CELL and keeps appearing in blockers= (as boot_task_dead_accepted:<task>), but does NOT drive the top-level degraded flag. Rationale: a degraded flag pinned permanently true by an accepted state is exactly as useless to an operator as one pinned permanently false; both train the reader to ignore the flag. The CELL is never softened to make a summary look good. An acknowledgement NEVER suppresses an UNMEASURED source -- if the desk cannot be consulted, degraded=true regardless. Read from this config, never from a hardcoded task-name list in code (see plane_digest_sources._acknowledged / _ACK_ALWAYS / _ACK_WHEN_TRUE).",
+      "presence_marks_acknowledged": ["dead_duplicate"],
+      "true_marks_acknowledged": ["acknowledged"],
+      "fail_safe": "absent, null or false means NOT acknowledged, which drives degraded=true"
+    },
     "description": "The PRIMARY source is the DESK's Windows Scheduled Tasks over ssh, because these three boot tasks run on the desk, not on the Mac. The previous implementation searched the Mac's ~/Library/LaunchAgents for them -- the WRONG MACHINE -- so it could never grant PASS and rendered UNKNOWN for two tasks that are reboot-proven and healthy. A `?` there understated real health.",
     "where": "desk:windows-scheduled-task (ssh alias `desk`; remote default shell is cmd.exe, so the probe is cmd-framed with `&` sequencing and powershell.exe -NoProfile for CIM; POSIX work on the desk goes through wsl.exe -e bash -lc and is NOT used here because these are Windows-side facts)",
     "pass_when": "the task is Enabled AND its Last Run Time is STRICTLY AFTER the machine's LastBootUpTime AND that run returned Last Result 0. Evidence cites the post-boot delta and the machine boot time so the verdict is auditable.",

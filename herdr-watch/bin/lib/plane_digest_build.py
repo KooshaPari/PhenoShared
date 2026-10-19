@@ -232,19 +232,42 @@ def unmeasured_sources(states):
 
 
 def failed_sources(states, boots, repos):
-    """Sources REACHED and answering "something is wrong", minus the unmeasured.
+    """Sources REACHED and answering "something is wrong" with a NEW problem.
+
+    A FAIL cell whose task the operator has ACKNOWLEDGED as an accepted state
+    is EXCLUDED. That task is supposed to be dead; it keeps its FAIL cell and
+    keeps appearing in `blockers=` (see `boot_blockers`) so it is never
+    forgotten, but it is not a new degradation. Counting it would pin
+    `degraded=true` forever, and a flag an operator learns to ignore is as
+    useless as one that lies in the other direction.
 
     `failed` is disjoint from `unmeasured` by construction: a desk that is both
-    unreachable and has a known-dead duplicate is reported ONCE, as
-    unmeasured. Reporting both would double-count one source and imply two
-    independent problems from one.
+    unreachable and holds a dead duplicate is reported ONCE, as unmeasured.
+    An acknowledgement NEVER suppresses an unmeasurable source -- a source that
+    cannot be consulted is dark regardless of what is known about its tasks.
     """
     out = set()
-    if any(b.get("cell") == "FAIL" for b in boots):
+    if any(b.get("cell") == "FAIL" and not b.get("acknowledged") for b in boots):
         out.add("desk")
     if any(r.get("pr_state") != "measured" for r in repos):
         out.add("github_prs")
     return sorted(out - set(unmeasured_sources(states)))
+
+
+def boot_blockers(boots):
+    """Acknowledged FAIL cells, so the aggregate never hides them.
+
+    These are the tasks the operator accepted as-is. They are reported as
+    `accepted_fail:<task>` in `degraded_reasons` -- which is why a line reading
+    `degraded=false ... boot=cloudflared-tunnel-boot=FAIL@...` is explicable
+    from the line alone: the FAIL is visible, it is named, and it is declared
+    accepted rather than silently dropped.
+    """
+    return sorted(
+        b.get("task") or UNKNOWN
+        for b in boots
+        if b.get("cell") == "FAIL" and b.get("acknowledged")
+    )
 
 
 # ---------------------------------------------------------------------- stale
@@ -294,6 +317,7 @@ def stale_and_degraded(cen, states=None, boots=None, repos=None):
     states = states or {}
     unmeasured = unmeasured_sources(states)
     failed = failed_sources(states, boots or [], repos or [])
+    accepted = boot_blockers(boots or [])
 
     reasons = []
     if cen["lanes_total"] == UNKNOWN:
@@ -308,14 +332,21 @@ def stale_and_degraded(cen, states=None, boots=None, repos=None):
     # docstring's 17-hour observation. Summarised: `?` means "not measured",
     # and a summary that reads `degraded=false` beside three `?` cells is a
     # healthy-looking claim about something nobody measured.
+    #
+    # The flag is built ONLY from reasons that can actually move: an
+    # UNMEASURED source, or a source that FAILED on something NOT acknowledged.
+    # An accepted FAIL is emitted as `accepted_fail:<task>` so it stays named on
+    # the line, and it deliberately does NOT set the flag -- otherwise the
+    # operator's own accepted state would pin degraded=true permanently, which
+    # is the mirror image of the bug this whole change exists to fix.
     d_reasons = []
     for name in failed:
         d_reasons.append(f"source_failed:{name}")
     for name in unmeasured:
         d_reasons.append(f"source_unmeasured:{name}")
-    # True for BOTH cases, and true even when heartbeat.last.json reported
-    # degraded=false -- that reporting gap is the bug this fixes.
-    if d_reasons:
+    for task in accepted:
+        d_reasons.append(f"accepted_fail:{task}")
+    if failed or unmeasured:
         degraded = True
 
     return bool(reasons), degraded, reasons, tick_age, states, d_reasons
@@ -371,7 +402,14 @@ def main():
         "stale_reasons": stale_reasons,
         "heartbeat_age_seconds": int(tick_age) if tick_age is not None else UNKNOWN,
         "blockers": dict(blockers),
-        "blockers_kv": sources.blocker_kv(blockers),
+        # Acknowledged boot FAILs are appended here too. They are accepted, so
+        # they do not drive `degraded`, but they MUST stay visible in `blockers=`
+        # or an accepted state would quietly stop being reported at all.
+        "blockers_kv": sources.blocker_kv(
+            blockers + Counter(
+                {"boot_task_dead_accepted:%s" % t: 1 for t in boot_blockers(boots)}
+            )
+        ),
         "repos": repos,
         "repos_tracked": len(cfg.get("tracked_repos") or []),
         "repos_with_local_checkout": sum(1 for r in repos if r["path"]),
