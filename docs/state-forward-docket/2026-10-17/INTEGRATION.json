@@ -20,7 +20,7 @@
   },
   "identity_locks": {
     "subject_value_digest": "sha256:a8dc3150d5c8ab65bc5db36c237287ea0768970b630135d9cf719f33c890df77",
-    "assignment_file_digest": "sha256:b9c999ebfc14d6f2eb2c5513a574e453b871496ae2ade6da71f4e13cf6c74bab",
+    "assignment_file_digest": "sha256:1d89fdec8585826ac2c12a68ca9c28b1f3cee2e565cf1f2de6baa1ca364498b5",
     "catalog_file_digest": "sha256:1d6e8a8f14423a541573c0c95b4921979b6da8ba01596a8268b93f6650002e58"
   },
   "qualifications": {

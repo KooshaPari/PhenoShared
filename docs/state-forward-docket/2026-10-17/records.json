@@ -1,9 +1,9 @@
 {
   "format": "HarnessDesk owner-held Docket adapter1.0",
-  "snapshot_id": "HD-SFD-20261018-T065231Z",
-  "previous_snapshot_id": "HD-SFD-20261017-T100000Z",
+  "snapshot_id": "HD-SFD-20261019-T002738Z",
+  "previous_snapshot_id": "HD-SFD-20261018-T065231Z",
   "baseline_id": "HD-KNOWN-INTENT-v1",
-  "as_of": "2026-10-18T06:52:31Z",
+  "as_of": "2026-10-19T00:27:38Z",
   "scope_status": "PROPOSED denominator:15 complete known inspected contract goal branches; historical frontier unresolved; membership restated14 ->15 for explicit create/resume.",
   "subject": {
     "id": "HD-SUBJECT-743543c",
@@ -177,6 +177,18 @@
       "summary": "Read-only refresh separates saved deployment alias fields from current alias inventory and explicitly leaves exact deployed bundle/environment linkage unverified behind SSO; prior e73... attribution appears in historical Cloudflare context.",
       "freshness_rule": "Historical source report; use only for claims bounded to its recorded observation time and preserve its stated limits.",
       "original_custody_locator": "/Users/kooshapari/.local/state/harnessdesk-heartbeat/audit/auth-exposure-refresh-20261017.json SHA-256 150949ef430def038fda3150b5c3ab439c1fd359f35a1c7ca75deeda6d00e1fc"
+    },
+    {
+      "id": "E-VERCEL-ALIAS-20261019",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-19T00:27:38Z",
+      "valid_until": null,
+      "locator": "raw/vercel-alias-observation-20261019.json",
+      "sha256": "69c7b470b020ca85e97021dd059f6b09939add5932402e5c75ab17b16c9e2514",
+      "summary": "Fresh explicit-domain Vercel CLI /v4/aliases queries and deployment /aliases query returned empty lists; deployment GET redirects to SSO/login and latest three alias GET/HEAD requests returned 404. Older deployment-detail alias field is preserved separately; response bodies discarded and provider-side attachment is not inferred.",
+      "freshness_rule": "Bounded read-only provider/edge observation window ending 2026-10-19T00:27:38Z; re-read before access, routing, alias-removal, or full-containment claims.",
+      "original_custody_locator": "Fresh read-only Vercel CLI/API and HTTP observations supplied in current conversation, 2026-10-19T00:12:00Z through 2026-10-19T00:27:38Z."
     }
   ],
   "goals": [
@@ -1079,9 +1091,10 @@
     "PDF is a reading projection, not additional evidence; hashes do not authenticate claims.",
     "Known goal membership explicitly restated14 ->15 for normative create/resume; all IDs/weights proposed, not accepted full-history denominator.",
     "AgilePlus local specification created and confirmed; no completed work-package/governance/remote-engine durability receipt; Tracera registration NOT_RUN.",
-    "Vercel deployment-detail responses retain three alias names while the dedicated deployment-alias endpoint and the 2026-10-17 current project alias inventory return no matching active assignment; preserve these endpoint/time-specific observations and leave provider binding unresolved. Three HTTP GET/HEAD 404s at 2026-10-18T06:39:24Z are edge-response evidence, not proof of unbinding or complete containment.",
+    "Historical deployment-detail responses retain three alias names, while the 2026-10-18 dedicated deployment-alias endpoint and 2026-10-19 explicit-domain Vercel CLI /v4/aliases and deployment /aliases queries return empty lists. Preserve each endpoint and observation time separately; effective provider alias attachment remains unresolved. At 2026-10-19T00:27:38Z all three alias GET/HEAD responses were 404; the deployment hostname returned GET 302 to SSO/login then 200 login and HEAD 302. Bodies were discarded. These edge responses do not prove global unbinding or complete containment.",
     "The user-provided UI shows a missing-client-ID fallback and source 7c08db0e57d9adc064785220bbb341251166cf09 contains an AuthKit panel and disconnected-host shell. Deployment dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG targeted Production from ref preview. Project metadata separately shows VITE_WORKOS_CLIENT_ID scoped to Preview/branch preview and added after that deployment was created. Effective environment linkage and emitted bundle were not inspected behind SSO; Preview-scope omission is plausible, not proven. Alternatives and a falsifier are recorded under vercel_observation.cause_analysis.",
-    "The earlier e73cffeb-d4e5-4944-959f-38ccc3291625 client-ID attribution remains an unverified historical claim. The 2026-10-17 refresh places this identifier in historical Cloudflare Pages context, while direct Vercel lookup returns not_found; do not rewrite this attribution as confirmed fact."
+    "The earlier e73cffeb-d4e5-4944-959f-38ccc3291625 client-ID attribution remains an unverified historical claim. The 2026-10-17 refresh places this identifier in historical Cloudflare Pages context, while direct Vercel lookup returns not_found; do not rewrite this attribution as confirmed fact.",
+    "Fresh Vercel/API and HTTP responses in this delta were supplied as read-only observations. HTTP bodies were discarded; no settings, deployment, or alias mutation was performed."
   ],
   "http": [
     {
@@ -1170,10 +1183,70 @@
         "provider_api_endpoint": "GET /v2/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG/aliases",
         "provider_field": "aliases",
         "aliases_listed": []
+      },
+      {
+        "observed_at_window": {
+          "start": "2026-10-19T00:12:00Z",
+          "end": "2026-10-19T00:27:00Z"
+        },
+        "source": "USER_SUPPLIED_SOURCE_REPORT",
+        "provider_api_endpoint": "Vercel CLI GET /v4/aliases with explicit domain filter",
+        "provider_field": "aliases",
+        "domain_filter": "harnessdesk-preview.vercel.app",
+        "aliases_listed": []
+      },
+      {
+        "observed_at_window": {
+          "start": "2026-10-19T00:12:00Z",
+          "end": "2026-10-19T00:27:00Z"
+        },
+        "source": "USER_SUPPLIED_SOURCE_REPORT",
+        "provider_api_endpoint": "Vercel CLI GET /v4/aliases with explicit domain filter",
+        "provider_field": "aliases",
+        "domain_filter": "harnessdesk-preview-koosha-paridehpours-projects.vercel.app",
+        "aliases_listed": []
+      },
+      {
+        "observed_at_window": {
+          "start": "2026-10-19T00:12:00Z",
+          "end": "2026-10-19T00:27:00Z"
+        },
+        "source": "USER_SUPPLIED_SOURCE_REPORT",
+        "provider_api_endpoint": "Vercel CLI GET /v4/aliases with explicit domain filter",
+        "provider_field": "aliases",
+        "domain_filter": "harnessdesk-preview-git-preview-koosha-paridehpours-projects.vercel.app",
+        "aliases_listed": []
+      },
+      {
+        "observed_at_window": {
+          "start": "2026-10-19T00:12:00Z",
+          "end": "2026-10-19T00:27:00Z"
+        },
+        "source": "USER_SUPPLIED_SOURCE_REPORT",
+        "provider_api_endpoint": "GET /v2/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG/aliases",
+        "provider_field": "aliases",
+        "aliases_listed": []
       }
     ],
-    "provider_alias_attachment": "UNRESOLVED_CONFLICTING_API_VIEWS",
-    "edge_http_state": "Three provider-metadata aliases returned GET and HEAD 404 at 2026-10-18T06:39:24Z; deployment hostname redirects 302 to SSO and reaches Vercel login with 200. These observations do not prove provider-side unbinding or complete containment.",
+    "current_http_observation": {
+      "evidence_id": "E-VERCEL-ALIAS-20261019",
+      "observed_at": "2026-10-19T00:27:38Z",
+      "response_bodies": "DISCARDED",
+      "deployment_hostname": {
+        "GET_initial_status": 302,
+        "GET_redirect_class": "Vercel SSO/login",
+        "GET_final_status": 200,
+        "GET_final_content_class": "Vercel login",
+        "HEAD_status": 302
+      },
+      "aliases": [
+        {"hostname": "harnessdesk-preview.vercel.app", "GET_status": 404, "HEAD_status": 404},
+        {"hostname": "harnessdesk-preview-koosha-paridehpours-projects.vercel.app", "GET_status": 404, "HEAD_status": 404},
+        {"hostname": "harnessdesk-preview-git-preview-koosha-paridehpours-projects.vercel.app", "GET_status": 404, "HEAD_status": 404}
+      ]
+    },
+    "provider_alias_attachment": "UNRESOLVED_SAVED_DEPLOYMENT_METADATA_VS_EMPTY_CURRENT_LISTS",
+    "edge_http_state": "At 2026-10-19T00:27:38Z three alias hosts returned GET/HEAD 404; deployment hostname GET redirected 302 to Vercel SSO/login and reached a 200 login response, while HEAD returned 302. Bodies were discarded. This is edge-response evidence only and does not prove global provider-side unbinding or complete containment.",
     "client_id_interpretation": "The Preview-only variable was created after the production-target deployment. Since the application bundle is inaccessible behind SSO, build-time client-ID omission is the most plausible explanation for the reported missing-client-ID UI, but emitted-bundle absence is unverified.",
     "historical_note_conflict": "Earlier docket text attributed a fixed client ID to e73cffeb-d4e5-4944-959f-38ccc3291625. The auth-exposure refresh places this identifier in historical Cloudflare Pages context; direct Vercel lookup returned not_found. Preserve as an unverified historical attribution only; do not assert a provider identity or equate it with dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG.",
     "cause_analysis": {
@@ -1252,7 +1325,7 @@
       [
         "Native source: Apps/macOS and Apps/iOS share HarnessDesk Core; a Rust bridge provides authenticated host-control and ACP relay. Current CPU-only app exists under ~/.local/state/harnessdesk-heartbeat/qualification/macos-fbecca1/HarnessDesk.app. It was not launched or accepted; strict signing fails and excluded shade r path is not terminal runtime proof. Earlier simulator process survival qualifies only its historical build/fixture.",
         "Host CLI/config, pairing and private bridge routes exist in source; no current installed persistent bridge/Tunnel or reboot/wake/update journey is claimed. Cached AC Pst dio provides direct initialization/list-empty proof, not browser/host/native UI proof. Existing-session load recipe and actual live actor identity remain gates.",
-        "Web: the supplied page reports AuthKit unavailable and host disconnected; real host history remains unqualified. Fresh deployment dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG built source 7c08db0e57d9adc064785220bbb341251166cf09 from Git ref preview but Vercel target production at 2026-10-15T03:43:31Z. VITE_WORKOS_CLIENT_ID metadata is Preview-only for branch preview and was added 2026-10-17T04:37:08Z. Because the bundle is inaccessible behind SSO, missing build-time substitution is the most plausible cause of the missing-client-ID page, not a proven bundle fact. The older e73cffeb-d4e5-4944-959f-38ccc3291625 attribution remains a distinct, unverified deployment identity.",
+        "Web: the supplied page reports AuthKit unavailable and host disconnected; real host history remains unqualified. Fresh deployment dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG built source 7c08db0e57d9adc064785220bbb341251166cf09 from Git ref preview but Vercel target production at 2026-10-15T03:43:31Z. VITE_WORKOS_CLIENT_ID metadata is Preview-only for branch preview and was added 2026-10-17T04:37:08Z. Because the bundle is inaccessible behind SSO, missing build-time substitution is plausible, not a proven bundle fact. At 2026-10-19T00:27:38Z the deployment host still redirected GET through SSO to Vercel login (302 then 200; HEAD 302), so the deployed application itself was not observed. The older e73cffeb-d4e5-4944-959f-38ccc3291625 attribution remains an unverified historical claim.",
         "Representative next script: pin app/bridge/adapter; isolate owned host/workspace/data; pair unique client; initialize/list; select returned exact existing ID; load passive history; verify ordered updates; close/reopen same identity with no control restoration or duplicate actor. Inject invalid token/revocation/unreachable route and verify no data plus precise error. Record logs/durable output/process identities without captures. Operator textual usability feedback is separately required."
       ]
     ],
@@ -1387,7 +1460,7 @@
       [
         "Each evidence row gives exact bytes of source/report read, subject binding, date and claim limits. SOURCE_REPORT means reported/source fact, not accepted executed product proof. Raw logs not distributed stay explicit private custody references. New build artifact hashes identify exact bytes but not runtime value.",
         "Portable publication must retain actual source commit, manifest and immutable URLs. Local absolute paths are evidence custody locations and may not exist for another reader; this limitation is explicit. Schema/structural validator success does not authenticate observations or semantic review.",
-        "Vercel alias state is intentionally split: deployment-detail GET /v13/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG reported three names in deployment.alias at 2026-10-18T06:52:31Z, while dedicated GET /v2/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG/aliases returned aliases=[] at the same time. The three names separately returned GET and HEAD 404 at 2026-10-18T06:39:24Z. Provider-side attachment is unresolved; edge 404 is observed, but complete containment or unbinding is not established.",
+        "Vercel alias observations remain append-only and endpoint-specific: deployment-detail GET /v13/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG retained three names in deployment.alias at 2026-10-18T06:52:31Z, while dedicated GET /v2/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG/aliases returned aliases=[] then. In the 2026-10-19T00:12:00Z–00:27:00Z window, explicit-domain Vercel CLI GET /v4/aliases queries for each of the three names returned empty lists, as did the deployment /aliases endpoint. Latest GET/HEAD probes at 2026-10-19T00:27:38Z returned 404 for each alias; the deployment hostname GET was 302 to SSO then 200 Vercel login and HEAD was 302. Bodies were discarded. Current list endpoints and HTTP responses do not establish whether saved deployment metadata is stale, nor do they prove all provider routing is removed or complete containment.",
         "The deployment bundle remained behind Vercel SSO; the Preview-only VITE_WORKOS_CLIENT_ID setting postdates the Production-target deployment, so build-time omission is the leading explanation for the missing-client-ID page, not a verified bundle inspection. The prior e73cffeb-d4e5-4944-959f-38ccc3291625 attribution is preserved as a separate unverified identity; its read-only lookup returned not_found.",
         "Research links: https://agentclientprotocol.com/protocol/v1/session-list ; https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/WebSocket ; https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components . Existingprojectcontractand PR3researchreferencesprovidehistoricalcontext; no exhaustive competitive market claim."
       ]

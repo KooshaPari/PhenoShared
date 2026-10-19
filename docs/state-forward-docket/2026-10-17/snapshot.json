@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "record_class": "OPERATIONAL",
-  "snapshot_id": "HD-SFD-20261018-T065231Z",
-  "previous_snapshot_id": "HD-SFD-20261017-T100000Z",
+  "snapshot_id": "HD-SFD-20261019-T002738Z",
+  "previous_snapshot_id": "HD-SFD-20261018-T065231Z",
   "product_id": "HarnessDesk",
   "subject_id": "HD-SUBJECT-743543c",
   "baseline_id": "HD-KNOWN-INTENT-v1",
-  "as_of": "2026-10-18T06:52:31Z",
+  "as_of": "2026-10-19T00:27:38Z",
   "evidence": [
     {
       "id": "E-INTENT",
@@ -115,6 +115,15 @@
       "valid_until": null,
       "locator": "/Users/kooshapari/.local/state/harnessdesk-heartbeat/audit/auth-exposure-refresh-20261017.md",
       "sha256": "94b22131b9e51bb717c8fa579e6f41dff27718a370545a48191891b90206c706"
+    },
+    {
+      "id": "E-VERCEL-ALIAS-20261019",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-19T00:27:38Z",
+      "valid_until": null,
+      "locator": "raw/vercel-alias-observation-20261019.json",
+      "sha256": "69c7b470b020ca85e97021dd059f6b09939add5932402e5c75ab17b16c9e2514"
     }
   ],
   "leaves": [
@@ -458,8 +467,9 @@
     "PDF is a reading projection, not additional evidence; hashes do not authenticate claims.",
     "Known goal membership explicitly restated14 ->15 for normative create/resume; all IDs/weights proposed, not accepted full-history denominator.",
     "AgilePlus local specification created and confirmed; no completed work-package/governance/remote-engine durability receipt; Tracera registration NOT_RUN.",
-    "Vercel deployment-detail responses retain three alias names while the dedicated deployment-alias endpoint and the 2026-10-17 current project alias inventory return no matching active assignment; preserve these endpoint/time-specific observations and leave provider binding unresolved. Three HTTP GET/HEAD 404s at 2026-10-18T06:39:24Z are edge-response evidence, not proof of unbinding or complete containment.",
+    "Historical deployment-detail responses retain three alias names, while the 2026-10-18 dedicated deployment-alias endpoint and 2026-10-19 explicit-domain Vercel CLI /v4/aliases and deployment /aliases queries return empty lists. Preserve each endpoint and observation time separately; effective provider alias attachment remains unresolved. At 2026-10-19T00:27:38Z all three alias GET/HEAD responses were 404; the deployment hostname returned GET 302 to SSO/login then 200 login and HEAD 302. Bodies were discarded. These edge responses do not prove global unbinding or complete containment.",
     "The user-provided UI shows a missing-client-ID fallback and source 7c08db0e57d9adc064785220bbb341251166cf09 contains an AuthKit panel and disconnected-host shell. Deployment dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG targeted Production from ref preview. Project metadata separately shows VITE_WORKOS_CLIENT_ID scoped to Preview/branch preview and added after that deployment was created. Effective environment linkage and emitted bundle were not inspected behind SSO; Preview-scope omission is plausible, not proven. Alternatives and a falsifier are recorded under vercel_observation.cause_analysis.",
-    "The earlier e73cffeb-d4e5-4944-959f-38ccc3291625 client-ID attribution remains an unverified historical claim. The 2026-10-17 refresh places this identifier in historical Cloudflare Pages context, while direct Vercel lookup returns not_found; do not rewrite this attribution as confirmed fact."
+    "The earlier e73cffeb-d4e5-4944-959f-38ccc3291625 client-ID attribution remains an unverified historical claim. The 2026-10-17 refresh places this identifier in historical Cloudflare Pages context, while direct Vercel lookup returns not_found; do not rewrite this attribution as confirmed fact.",
+    "Fresh Vercel/API and HTTP responses in this delta were supplied as read-only observations. HTTP bodies were discarded; no settings, deployment, or alias mutation was performed."
   ]
 }

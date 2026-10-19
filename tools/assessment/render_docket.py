@@ -17,7 +17,7 @@ from reportlab.lib.enums import TA_LEFT
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether
 from reportlab.graphics.shapes import Drawing, Rect, String, Line
 
-VERSION = '1.0.2'
+VERSION = '1.0.3'
 
 def linkify(text):
     """Escape text and link only URL bytes, leaving prose punctuation outside."""
@@ -120,10 +120,11 @@ def main():
         if num=='18':
             for e in r['evidence']:table(['Evidence','Identity / limits'],[[e['id'],e['kind']+' | '+e['summary']],['Locator',e['locator']],['SHA256',e['sha256']],['Freshness',e['freshness_rule']]], [150,330])
             text('Historical WorkOS origins (not a fresh API read): '+', '.join(r['origins']))
+            text('Historical baseline HTTP observations; the current Vercel probe appears separately below.')
             table(['Hostname','First HTTP','Final HTTP'],[[h['hostname'],str(h['first']),h['final']]for h in r['http']], [300,60,120])
             v=r.get('vercel_observation')
             if v:
-                text('Fresh Vercel deployment observation; provider-side alias attachment remains unresolved.')
+                text('Append-only Vercel observations; provider-side alias attachment remains unresolved.')
                 d=v['deployment']; env=v['environment_variable_metadata']
                 table(['Deployment / environment metadata','Observed value'],[
                     ['Deployment identity',d['id']+' | '+d['hostname']],
@@ -134,13 +135,25 @@ def main():
                 ],[155,325])
                 api_rows=[]
                 for observation in v['observations']:
-                    api_rows.append([observation['observed_at'],observation['provider_api_endpoint']+' | '+observation['provider_field'],', '.join(observation['aliases_listed']) or 'aliases=[]'])
+                    when=observation.get('observed_at')
+                    if not when:
+                        window=observation['observed_at_window']
+                        when=window['start']+' – '+window['end']
+                    endpoint=observation['provider_api_endpoint']+' | '+observation['provider_field']
+                    if observation.get('domain_filter'):
+                        endpoint+=' | domain='+observation['domain_filter']
+                    api_rows.append([when,endpoint,', '.join(observation['aliases_listed']) or 'aliases=[]'])
                 table(['Observed UTC','API endpoint / response field','Reported value'],api_rows,[83,177,220])
                 names=v['observations'][0]['aliases_listed']
                 http=v['observations'][0]['http_endpoint_observation']
                 http_rows=[[d['hostname'],f"GET {http['deployment_hostname_initial_status']} -> {http['deployment_hostname_redirect_class']} -> {http['deployment_hostname_final_status']} {http['deployment_hostname_final_content_class']}"]]
                 http_rows.extend([[name,'GET 404; HEAD 404 (observed 2026-10-18T06:39:24Z)'] for name in names])
                 table(['Hostname','HTTP edge observation'],http_rows,[275,205])
+                latest=v.get('current_http_observation')
+                if latest:
+                    latest_rows=[[d['hostname'],f"GET {latest['deployment_hostname']['GET_initial_status']} -> {latest['deployment_hostname']['GET_redirect_class']} -> {latest['deployment_hostname']['GET_final_status']} {latest['deployment_hostname']['GET_final_content_class']}; HEAD {latest['deployment_hostname']['HEAD_status']}"]]
+                    latest_rows.extend([[entry['hostname'],f"GET {entry['GET_status']}; HEAD {entry['HEAD_status']} (bodies discarded)"] for entry in latest['aliases']])
+                    table(['Latest HTTP observation '+latest['observed_at'],'Status'],latest_rows,[275,205])
                 analysis=v['cause_analysis']
                 table(['Client-ID page analysis','Evidence / closure oracle'],[
                     ['Leading hypothesis / confidence',analysis['leading_hypothesis']+' | '+analysis['confidence']],

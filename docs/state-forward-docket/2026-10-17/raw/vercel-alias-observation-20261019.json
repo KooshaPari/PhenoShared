@@ -1,0 +1,70 @@
+{
+  "evidence_class": "USER_SUPPLIED_SOURCE_REPORT",
+  "source": "Fresh read-only Vercel CLI/API and HTTP observations supplied in the active conversation; response bodies discarded.",
+  "observation_window": {
+    "start": "2026-10-19T00:12:00Z",
+    "end": "2026-10-19T00:27:38Z"
+  },
+  "deployment": {
+    "id": "dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG",
+    "hostname": "harnessdesk-preview-6m8zcktb8-koosha-paridehpours-projects.vercel.app"
+  },
+  "api_observations": [
+    {
+      "endpoint": "Vercel CLI GET /v4/aliases",
+      "scope": "explicit domain filter",
+      "domain": "harnessdesk-preview.vercel.app",
+      "result_aliases": []
+    },
+    {
+      "endpoint": "Vercel CLI GET /v4/aliases",
+      "scope": "explicit domain filter",
+      "domain": "harnessdesk-preview-koosha-paridehpours-projects.vercel.app",
+      "result_aliases": []
+    },
+    {
+      "endpoint": "Vercel CLI GET /v4/aliases",
+      "scope": "explicit domain filter",
+      "domain": "harnessdesk-preview-git-preview-koosha-paridehpours-projects.vercel.app",
+      "result_aliases": []
+    },
+    {
+      "endpoint": "GET /v2/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG/aliases",
+      "scope": "deployment ID",
+      "result_aliases": []
+    }
+  ],
+  "http_observation": {
+    "observed_at": "2026-10-19T00:27:38Z",
+    "response_bodies": "DISCARDED",
+    "deployment_hostname": {
+      "GET_initial_status": 302,
+      "GET_redirect_class": "Vercel SSO/login",
+      "GET_final_status": 200,
+      "GET_final_content_class": "Vercel login",
+      "HEAD_status": 302
+    },
+    "aliases": [
+      {
+        "hostname": "harnessdesk-preview.vercel.app",
+        "GET_status": 404,
+        "HEAD_status": 404
+      },
+      {
+        "hostname": "harnessdesk-preview-koosha-paridehpours-projects.vercel.app",
+        "GET_status": 404,
+        "HEAD_status": 404
+      },
+      {
+        "hostname": "harnessdesk-preview-git-preview-koosha-paridehpours-projects.vercel.app",
+        "GET_status": 404,
+        "HEAD_status": 404
+      }
+    ]
+  },
+  "limits": [
+    "These are user-supplied read-only observations; exact API response bodies and per-query timestamps within the window were not retained.",
+    "New current-list endpoints returned empty results while the older deployment-detail record retains saved alias names. Preserve both observations; the provider's effective alias binding is not inferred from a saved field alone.",
+    "HTTP 404/SSO responses are edge evidence. They do not establish that aliases were removed from all provider routing or that all access paths are contained."
+  ]
+}
