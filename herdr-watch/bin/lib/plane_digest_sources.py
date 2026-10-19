@@ -336,13 +336,31 @@ def boot_tasks(cfg):
             task, cen["tasks"].get(task), cen["boot_dt"], cen["boot_offset"], cen["boot_time"]
         )
         cell, ev, src = scored["cell"], scored["evidence"], scored["source"]
+        # The parser's reason token names WHICH branch fired (no_state_field,
+        # runtime_status_only, run_in_flight). It is carried through so the
+        # renderer can emit a distinguishable one-line slug instead of
+        # collapsing every `?` into the single ambiguous `unknown`.
+        reason = scored.get("reason")
 
         # An operator-verified dead duplicate is a measured FAIL regardless of
         # how the desk currently reports the task's configured state.
         if entry.get("dead_duplicate"):
+            measured_opposite = cell == "PASS"
             cell = "FAIL"
             ev = "%s | KNOWN DEAD DUPLICATE per operator audit (never ran; superseded)" % ev
             src = "%s | %s" % (src, entry.get("dead_reason", "duplicate"))
+            if measured_opposite:
+                # CONFLICT, never resolved by softening. The acknowledgement is
+                # the operator's to change; the cell still shows MEASURED
+                # reality, and the disagreement is stated outright so a reader
+                # cannot mistake an accepted marker for a current fact.
+                ev = (
+                    "%s | CONFIG CONFLICT: config marks this task a dead_duplicate "
+                    "(never ran) but the desk MEASURED it as a successful post-boot "
+                    "run. The cell follows the MEASUREMENT; the acknowledgement is "
+                    "stale and is the operator's to update." % ev
+                )
+                reason = "ack_conflicts_with_measurement"
 
         # Append the Mac-side fact so "disabled on BOTH ends" stays visible: a
         # task disabled on the Mac AND dead on the desk is a whole-plane fact
@@ -356,7 +374,7 @@ def boot_tasks(cfg):
         # when the cell itself is FAIL/UNKNOWN. A FAIL cell is a measured
         # failure, not an unmeasurable source, and the two must not collapse.
         rows.append({"task": task, "cell": cell, "evidence": ev, "source": src,
-                     "desk_reachable": True, "acknowledged": ack})
+                     "desk_reachable": True, "acknowledged": ack, "reason": reason})
 
     return rows
 

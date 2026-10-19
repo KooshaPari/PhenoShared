@@ -254,20 +254,52 @@ def failed_sources(states, boots, repos):
     return sorted(out - set(unmeasured_sources(states)))
 
 
-def boot_blockers(boots):
-    """Acknowledged FAIL cells, so the aggregate never hides them.
+# Blocker labels for the boot classes returned by boot_blockers. The
+# `accepted_fail` label is the established, externally-asserted one; the
+# `boot_state_conflict` label is new. Kept in one place so the two consumers
+# cannot drift apart again.
+_BOOT_BLOCKER_LABEL = {
+    "accepted_fail": "boot_task_dead_accepted",
+    "boot_state_conflict": "boot_task_state_conflict",
+}
 
-    These are the tasks the operator accepted as-is. They are reported as
-    `accepted_fail:<task>` in `degraded_reasons` -- which is why a line reading
-    `degraded=false ... boot=cloudflared-tunnel-boot=FAIL@...` is explicable
-    from the line alone: the FAIL is visible, it is named, and it is declared
-    accepted rather than silently dropped.
+
+def boot_blockers(boots):
+    """Acknowledged boot cells -> the TASKS to name, and the ones in conflict.
+
+    Returns a list of `(task, class)` pairs where class is one of:
+
+      * `accepted_fail` -- a FAIL cell the operator acknowledged
+        (`dead_duplicate`). Both `degraded_reasons` and `blockers` must name
+        it, which is why a line reading
+        `degraded=false ... cloudflared-tunnel-boot=FAIL@...` is explicable from
+        the line alone: the FAIL is visible, named, and declared accepted
+        rather than silently dropped.
+      * `boot_state_conflict` -- the acknowledgement and the desk's MEASUREMENT
+        disagree. This MUST appear as a BLOCKER, not only in evidence prose: a
+        live run that a stale `dead_duplicate` marker still calls "never ran" is
+        a configuration fact awaiting an operator decision, and a blocker entry
+        is the only thing that keeps it on the line rather than buried in a
+        full_payload field.
+
+    The TASK NAME is returned bare on purpose. Each consumer applies its own
+    label (`accepted_fail:` vs `boot_task_dead_accepted:`), and a previous
+    revision returned pre-labelled strings that both consumers then prefixed
+    again, emitting `accepted_fail:accepted_fail:cloudflared-tunnel-boot`. The
+    label lives with the consumer that owns the vocabulary.
+
+    Only `cell == "FAIL"` qualifies for `accepted_fail`; a bare `?` is an
+    unmeasurable source reported through `degraded_reasons` instead, so the two
+    never double-count.
     """
-    return sorted(
-        b.get("task") or UNKNOWN
-        for b in boots
-        if b.get("cell") == "FAIL" and b.get("acknowledged")
-    )
+    out = []
+    for b in boots:
+        task = b.get("task") or UNKNOWN
+        if b.get("cell") == "FAIL" and b.get("acknowledged"):
+            out.append((task, "accepted_fail"))
+        if b.get("reason") == "ack_conflicts_with_measurement":
+            out.append((task, "boot_state_conflict"))
+    return out
 
 
 # ---------------------------------------------------------------------- stale
@@ -317,7 +349,6 @@ def stale_and_degraded(cen, states=None, boots=None, repos=None):
     states = states or {}
     unmeasured = unmeasured_sources(states)
     failed = failed_sources(states, boots or [], repos or [])
-    accepted = boot_blockers(boots or [])
 
     reasons = []
     if cen["lanes_total"] == UNKNOWN:
@@ -344,8 +375,9 @@ def stale_and_degraded(cen, states=None, boots=None, repos=None):
         d_reasons.append(f"source_failed:{name}")
     for name in unmeasured:
         d_reasons.append(f"source_unmeasured:{name}")
-    for task in accepted:
-        d_reasons.append(f"accepted_fail:{task}")
+    for task, cls in boot_blockers(boots):
+        if cls == "accepted_fail":
+            d_reasons.append(f"accepted_fail:{task}")
     if failed or unmeasured:
         degraded = True
 
@@ -405,9 +437,15 @@ def main():
         # Acknowledged boot FAILs are appended here too. They are accepted, so
         # they do not drive `degraded`, but they MUST stay visible in `blockers=`
         # or an accepted state would quietly stop being reported at all.
+        #
+        # `_BOOT_BLOCKER_LABEL` is the established vocabulary of THIS field and
+        # is asserted by validate_degraded_on_unmeasurable.sh, so the label is
+        # not renamed: `boot_task_dead_accepted:<task>` stays as-is. Only the
+        # genuinely NEW class gets a new label.
         "blockers_kv": sources.blocker_kv(
             blockers + Counter(
-                {"boot_task_dead_accepted:%s" % t: 1 for t in boot_blockers(boots)}
+                {"%s:%s" % (_BOOT_BLOCKER_LABEL.get(cls, "boot_task_" + cls), task): 1
+                 for task, cls in boot_blockers(boots)}
             )
         ),
         "repos": repos,

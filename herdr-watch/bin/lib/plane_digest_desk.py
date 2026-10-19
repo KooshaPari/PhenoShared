@@ -41,6 +41,34 @@ Field semantics verified against the live desk (2026-10-18), not assumed:
     CONFIGURED state, not a running one, and is never sufficient for PASS.
   * `Last Result` 0 means the last execution succeeded.
 
+Field semantics, CORRECTED against the live desk (2026-10-19T02:17Z)
+---------------------------------------------------------------------
+An earlier version of this module's notes claimed the three plane boot tasks do
+NOT emit `Scheduled Task State` and therefore always parsed as empty. That was
+WRONG and has been re-verified twice against the desk:
+
+  * `schtasks /query /fo LIST /v` returned 706 task records and EVERY one of
+    them carries BOTH `Scheduled Task State:` and `Status:`. The three plane
+    tasks are no exception: both read `Scheduled Task State: Enabled`,
+    `Status: Ready` (and `Status: Running` for cloudflared-tunnel-boot).
+
+  * The two labels are NOT adjacent, which is the trap. In each record the
+    order is `TaskName, Next Run Time, Status, Logon Mode, Last Run Time,
+    Last Result, Author, Task To Run, Start In, Comment, Scheduled Task State,
+    ...`. `Status` appears ~9 lines BEFORE `Scheduled Task State`, and each
+    task is emitted TWICE (once per Schedule Type: "At system start up" and
+    "At logon time") with identical field values in both copies.
+
+So `Status` is kept as a documented FALLBACK rather than a replacement, for two
+reasons: both labels are emitted by real Windows builds, and a parser that
+silently stops reading one of them can lose the state of a task whose build
+omits it. Provenance is always cited so which label decided the cell is never a
+guess.
+
+MEASURED at 2026-10-19T02:17Z: tracera-origin-boot and imbridge-boot both last
+ran 10/18/2026 7:04:25 PM, 5358s AFTER the 17:35:07 boot, Last Result 0. They
+are reboot-proven PASS.
+
 Evidence discipline (binding)
 -----------------------------
   * PASS requires POST-BOOT EXECUTION PROOF: the task is Enabled, its last run
@@ -67,7 +95,31 @@ UNKNOWN = "?"
 # schtasks LIST output repeats the whole record once per host it knows about;
 # the fields we read are identical in each copy, so the parser takes the FIRST
 # occurrence of each key and ignores the rest.
-_FIELDS = ("Last Run Time", "Last Result", "Scheduled Task State", "TaskName")
+#
+# `Status` is captured alongside `Scheduled Task State` because both labels are
+# emitted by Windows builds in the field (verified on the desk 2026-10-19:
+# 706/706 records carry BOTH). They are NOT synonyms on every build, so neither
+# is allowed to silently overwrite the other and precedence is explicit below in
+# `_state_field`:
+#   1. `Scheduled Task State`  -- Enabled/Disabled, the CONFIGURED state.
+#   2. `Status`                -- Ready/Running/Disabled/Queued, the RUNTIME
+#                                state. Used only when (1) is absent.
+_FIELDS = ("Last Run Time", "Last Result", "Scheduled Task State", "Status", "TaskName")
+
+# `Status` vocabulary differs from `Scheduled Task State`: it is the scheduler's
+# runtime phase, not a configuration bit. All words are normalised to lower case.
+_STATUS_READY = "ready"      # scheduled, nothing running right now
+_STATUS_RUNNING = "running"  # an instance is executing right now
+_STATUS_QUEUED = "queued"    # pending start
+_STATUS_DISABLED = "disabled"
+
+# Statuses that mean "this task exists and is scheduled on this machine". Only
+# these may accompany a PASS from a Status-only record; `running` is excluded
+# (an in-flight run has not exited, so it is not a completed proof) and
+# `disabled` is a measured FAIL upstream. An UNRECOGNISED word is in neither set
+# and therefore never reads as proof.
+_STATUS_NONTERMINAL = frozenset({_STATUS_READY, _STATUS_QUEUED})
+_STATUS_RECOGNISED = _STATUS_NONTERMINAL | frozenset({_STATUS_RUNNING, _STATUS_DISABLED})
 
 # Windows reports "has not run since install" as this sentinel timestamp with
 # exit code 0x41303 (SCHED_S_TASK_HAS_NOT_RUN). Verified on the live desk for
@@ -77,7 +129,17 @@ _NEVER_RUN_SENTINELS = frozenset({
     "11/30/1999 12:00:00 AM",
     "1/1/1970 12:00:00 AM",
 })
-_TASK_NEVER_RUN_RESULT = "267011"  # 0x41303
+_TASK_NEVER_RUN_RESULT = "267011"  # 0x41303 SCHED_S_TASK_HAS_NOT_RUN
+# 0x41301 SCHED_S_TASK_RUNNING. Windows writes this into `Last Result` for a task
+# whose CURRENTLY RUNNING instance has not exited yet, so the run is IN FLIGHT:
+# it has not failed. Reading it as a non-zero exit code turned the desk's live
+# cloudflared-tunnel-boot into `FAIL post-boot_nonzero`, which is a cell that
+# softens-to-look-bad rather than an honest "still running". It is evidence of
+# activity, not of failure, and it is NOT a completed post-boot proof either, so
+# it renders UNKNOWN with the reason stated.
+_TASK_RUNNING_RESULT = "267009"  # 0x41301
+# 0x41300 SCHED_S_TASK_READY: scheduled and ready to run, nothing running.
+_TASK_READY_RESULT = "267008"  # 0x41300
 
 _RUN_FMT = "%m/%d/%Y %I:%M:%S %p"
 _BOOT_FMT = "%Y-%m-%d %H:%M:%S"
@@ -195,6 +257,31 @@ def _parse_task_blocks(stdout, task_names):
         if label in _FIELDS and label not in blocks[current]:
             blocks[current][label] = value
     return blocks
+
+
+def _state_field(fields):
+    """-> (state_word, source_label). The task's state, with its provenance.
+
+    Precedence is explicit and additive, never a replacement:
+
+      1. `Scheduled Task State`  (Enabled / Disabled) -- the CONFIGURED state.
+      2. `Status`                (Ready / Running / Disabled / Queued) -- the
+                                   scheduler's RUNTIME phase, used ONLY when the
+                                   configured field is absent from the record.
+
+    Returns source_label = None when NEITHER field is present, which is a
+    PARSER-SIDE unknown ("my build did not hand me a state") and is reported
+    under a distinct reason token from an unreachable desk ("the machine is
+    dark"). Collapsing the two is what made a `?@ssh_desk/unknown` line
+    ambiguous to an operator.
+    """
+    st = (fields.get("Scheduled Task State") or "").strip()
+    if st:
+        return st, "Scheduled Task State"
+    rt = (fields.get("Status") or "").strip()
+    if rt:
+        return rt, "Status"
+    return "", None
 
 
 def _parse_run_time(value, offset):
@@ -323,6 +410,28 @@ def census(cfg):
     }
 
 
+def _proves_boot_survival(state_l, ran_dt, boot_dt, result_raw):
+    """Does the RUNTIME record alone prove the task survived THIS boot?
+
+    True only on the same evidence the PASS rule already requires -- a run
+    STRICTLY after boot that returned 0 -- and only for a `Status` word in the
+    recognised, non-terminal vocabulary. Two deliberate exclusions:
+
+      * `running` is excluded. A task mid-run has not exited yet, so it has
+        neither succeeded nor failed; treating an in-flight run as a completed
+        proof would claim a completion the desk has not reported.
+      * `disabled` never reaches here (it is a measured FAIL upstream), and an
+        UNRECOGNISED word is excluded so a status this parser has never seen can
+        never be read as proof. Unrecognised renders `?` with its own reason,
+        which is the whole contract of the reason vocabulary.
+    """
+    if ran_dt is None or boot_dt is None:
+        return False
+    if state_l not in _STATUS_NONTERMINAL:
+        return False
+    return ran_dt > boot_dt and result_raw == "0"
+
+
 def score(name, fields, boot_dt, offset, boot_time, mac_signal=None):
     """Render ONE task as an evidence cell + evidence + source.
 
@@ -354,31 +463,135 @@ def score(name, fields, boot_dt, offset, boot_time, mac_signal=None):
             "source": "ssh desk: schtasks /query /tn %s" % name,
         }
 
-    state = (fields.get("Scheduled Task State") or "").strip()
+    state, state_src = _state_field(fields)
+    state_l = state.lower()
     result_raw = (fields.get("Last Result") or "").strip()
     run_raw = (fields.get("Last Run Time") or "").strip()
     ran_dt = _parse_run_time(run_raw, offset)
-    enabled = state.lower().startswith("enabled")
+    enabled = state_l.startswith("enabled")
+    # A `Status`-sourced word is a RUNTIME phase, not a configuration bit, so it
+    # can never grant PASS on its own. It only ever proves an explicit Disabled
+    # or downgrades to a named UNKNOWN.
+    from_status = state_src == "Status"
+
+    # A task the desk ANSWERED for, whose record carried NEITHER state field.
+    # This is the PARSER-SIDE unknown and must not read like a dark desk, so it
+    # carries its own reason and its own one-line slug.
+    if state_src is None:
+        return {
+            "cell": UNKNOWN,
+            "evidence": (
+                "desk ANSWERED and task %s exists, but its record carried NEITHER "
+                "'Scheduled Task State' NOR 'Status' (fields present: %s); the "
+                "state is UNPARSED: not Enabled, not Disabled, NOT PASS. This is a "
+                "PARSER-SIDE unknown, distinct from an unreachable desk."
+                % (name, ", ".join(sorted(fields)) or "none")
+            ),
+            "source": "ssh desk: schtasks /tn %s (no_state_field)" % name,
+            "reason": "no_state_field",
+        }
 
     # A disabled task is a measured FAIL -- but only once the MAC side has had
     # its say too (mac_signal), because a task legitimately disabled on the
     # Mac while healthy on the desk must not be double-penalised. The caller
     # decides which side wins; here we surface the desk state.
-    if state.lower().startswith("disabled"):
+    if state_l.startswith("disabled") or state_l == _STATUS_DISABLED:
         return {
             "cell": "FAIL",
-            "evidence": "task DISABLED on the desk; no reboot-survival proof",
-            "source": "ssh desk: schtasks /tn %s (Scheduled Task State=Disabled)" % name,
+            "evidence": "task DISABLED on the desk (%s=%s); no reboot-survival proof" % (
+                state_src, state,
+            ),
+            "source": "ssh desk: schtasks /tn %s (%s=Disabled)" % (name, state_src),
         }
 
     if not enabled:
+        # A `Status`-sourced word is a RUNTIME phase, so it never counts as the
+        # CONFIGURED "Enabled" bit. But it must not swallow a real execution
+        # proof either: a `Last Run Time` strictly after boot with `Last Result 0`
+        # IS a reboot-survival proof whatever the phase label reads, and the
+        # evidence below cites that the CONFIGURED state was unmeasured so the
+        # reader can see exactly which half of the claim was verified.
+        #
+        # This is the whole point of normalising the Status vocabulary: without
+        # it a Status-only record would be indistinguishable from an unreadable
+        # one, and a genuinely healthy task would sit at `?` forever.
+        if from_status and _proves_boot_survival(state_l, ran_dt, boot_dt, result_raw):
+            delta = int((ran_dt - boot_dt).total_seconds())
+            return {
+                "cell": "PASS",
+                "evidence": (
+                    "reboot-proven on the RUNTIME record: Status=%s (no 'Scheduled Task "
+                    "State' field, so the CONFIGURED bit is unmeasured), ran %ds AFTER "
+                    "boot %s with Last Result 0"
+                    % (state, delta, ran_dt.strftime("%Y-%m-%d %H:%M:%S"))
+                ),
+                "source": (
+                    "ssh desk: schtasks /tn %s (Status=%s, last run %s > boot)"
+                    % (name, state.lower(), run_raw)
+                ),
+            }
+        if from_status:
+            # A runtime phase with no post-boot proof: name the phase and stay
+            # UNKNOWN. `Running` is activity, not a completed post-boot proof.
+            #
+            # An UNRECOGNISED word gets its OWN token rather than being folded
+            # into `runtime_status_only`. The difference is exactly the one an
+            # operator needs: `runtime_status_only` says "the desk told me a
+            # phase I understand, but it is not proof", whereas
+            # `unrecognised_status` says "the desk told me something this parser
+            # has never seen" -- which is a parser-side maintenance signal, not a
+            # statement about the task's health. Guessing either way is forbidden.
+            unrecognised = state_l not in _STATUS_RECOGNISED
+            if unrecognised:
+                return {
+                    "cell": UNKNOWN,
+                    "evidence": (
+                        "desk reports Status=%r for %s, which is NOT in this parser's "
+                        "known Status vocabulary (ready / queued / running / disabled). "
+                        "The state is UNRECOGNISED, so it is read as `?` and never "
+                        "guessed; boot-survival UNVERIFIED, not PASS"
+                        % (state, name)
+                    ),
+                    "source": "ssh desk: schtasks /tn %s (Status=%s unrecognised)" % (
+                        name, state.lower(),
+                    ),
+                    "reason": "unrecognised_status",
+                }
+            return {
+                "cell": UNKNOWN,
+                "evidence": (
+                    "desk reports Status=%s for %s (no 'Scheduled Task State' field, "
+                    "so the CONFIGURED state is unmeasured); a runtime phase is not "
+                    "a post-boot execution proof, boot-survival UNVERIFIED, not PASS"
+                    % (state, name)
+                ),
+                "source": "ssh desk: schtasks /tn %s (Status=%s)" % (name, state.lower()),
+                "reason": "runtime_status_only",
+            }
         return {
             "cell": UNKNOWN,
             "evidence": (
-                "task state %r is neither Enabled nor Disabled; boot-survival UNVERIFIED"
-                % (state or "absent")
+                "task state %r (from %s) is neither Enabled nor Disabled; "
+                "boot-survival UNVERIFIED" % (state or "absent", state_src)
             ),
             "source": "ssh desk: schtasks /tn %s" % name,
+        }
+
+    if result_raw == _TASK_RUNNING_RESULT:
+        # 0x41301 SCHED_S_TASK_RUNNING: the instance is STILL RUNNING. That is a
+        # run in flight, NOT a non-zero exit. FAIL would invent a failure the
+        # desk never reported; PASS would claim a completed proof we do not
+        # have. UNKNOWN, named.
+        return {
+            "cell": UNKNOWN,
+            "evidence": (
+                "Enabled and desk reports Last Result 267009 (0x41301 == "
+                "SCHED_S_TASK_RUNNING): the run is STILL IN FLIGHT, so it has "
+                "neither succeeded nor failed yet, not a failure, and not a "
+                "completed post-boot proof. boot=%s" % boot_time
+            ),
+            "source": "ssh desk: schtasks /tn %s (0x41301 running)" % name,
+            "reason": "run_in_flight",
         }
 
     if ran_dt is None:

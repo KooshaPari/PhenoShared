@@ -182,7 +182,19 @@ def _boot_src(b):
         ssh_desk/post_boot_result_0   ran after boot, returned 0
         ssh_desk/never_ran            exists + Enabled but never executed
         ssh_desk/disabled_both_ends   dead on the desk AND disabled on the Mac
+        ssh_desk/no_state_field       desk ANSWERED, task found, state field missing
+        ssh_desk/runtime_status_only  only a Status phase, no configured state
+        ssh_desk/run_in_flight        0x41301: the run is still running
+        ssh_desk/pre_boot_run         Enabled, but last run predates boot
         ssh_desk/unknown              measured but no post-boot proof
+
+    A `?` MUST say WHY it is unknown. Before this mapping existed, the same
+    `ssh_desk/unknown` slug was emitted for two completely different faults --
+    (a) the desk could not be consulted at all, and (b) the desk answered and
+    the task was found but its state could not be read. An operator reading one
+    log line could not tell "the machine is dark" from "my parser is wrong".
+    Each now has its own slug, and an UNREACHABLE desk keeps the plain
+    `unknown` slug, so the two remain separable.
 
     The slug is derived from the SAME cell + evidence + source the state JSON
     carries in full, so the one-line field can never disagree with the payload.
@@ -190,8 +202,14 @@ def _boot_src(b):
     src = (b.get("source") or "?").replace("\n", " ")
     ev = (b.get("evidence") or "").replace("\n", " ")
     cell = b.get("cell", "?")
+    reason = b.get("reason") or ""
     marker = "ssh_desk" if src.startswith("ssh desk") else "mac"
-    if "DISABLED ON BOTH ENDS" in ev:
+    # Reason tokens are the authoritative signal when the parser attached one:
+    # they name the specific branch rather than re-deriving it from prose.
+    if reason in ("no_state_field", "runtime_status_only", "run_in_flight",
+                  "unrecognised_status"):
+        tail = reason
+    elif "DISABLED ON BOTH ENDS" in ev:
         tail = "disabled_both_ends"
     elif "HAS_NOT_RUN" in ev:
         tail = "never_ran"
@@ -199,6 +217,8 @@ def _boot_src(b):
         tail = "post_boot_result_0"
     elif cell == "FAIL":
         tail = "post_boot_nonzero"
+    elif "PREDATES boot" in ev:
+        tail = "pre_boot_run"
     else:
         tail = "unknown"
     return "%s/%s" % (marker, tail)
