@@ -1,0 +1,66 @@
+{
+  "evidence_class": "USER_SUPPLIED_SOURCE_REPORT",
+  "source": "Operator-supplied fresh post-deployment HTTP and alias API observations in the active conversation; response bodies were not supplied or inspected.",
+  "observed_at": "2026-10-19T22:43:46Z",
+  "deployment_hosts": [
+    {
+      "hostname": "harnessdesk-preview-6m8zcktb8-koosha-paridehpours-projects.vercel.app",
+      "GET_status": 302,
+      "HEAD_status": 302,
+      "location_host": "vercel.com"
+    },
+    {
+      "hostname": "harnessdesk-preview-rg8qqmcmh-koosha-paridehpours-projects.vercel.app",
+      "GET_status": 302,
+      "HEAD_status": 302,
+      "location_host": "vercel.com"
+    }
+  ],
+  "historic_alias_hosts": [
+    {
+      "hostname": "harnessdesk-preview.vercel.app",
+      "GET_status": 404,
+      "HEAD_status": 404
+    },
+    {
+      "hostname": "harnessdesk-preview-koosha-paridehpours-projects.vercel.app",
+      "GET_status": 404,
+      "HEAD_status": 404
+    },
+    {
+      "hostname": "harnessdesk-preview-git-preview-koosha-paridehpours-projects.vercel.app",
+      "GET_status": 404,
+      "HEAD_status": 404
+    }
+  ],
+  "alias_api": {
+    "historic_alias_queries": [
+      {
+        "hostname": "harnessdesk-preview.vercel.app",
+        "result": "aliases=[]",
+        "count": 0
+      },
+      {
+        "hostname": "harnessdesk-preview-koosha-paridehpours-projects.vercel.app",
+        "result": "aliases=[]",
+        "count": 0
+      },
+      {
+        "hostname": "harnessdesk-preview-git-preview-koosha-paridehpours-projects.vercel.app",
+        "result": "aliases=[]",
+        "count": 0
+      }
+    ],
+    "new_deployment_endpoint": {
+      "deployment_id": "dpl_4RmwBfUxKqTvLrPHzuHG51b6grSb",
+      "result": "aliases=[]",
+      "count": 0,
+      "endpoint": "deployment alias endpoint; exact path/method not retained in supplied report"
+    }
+  },
+  "limits": [
+    "HTTP response bodies were not accessed; 302 Location host and status results do not establish that application content was reached.",
+    "These endpoint responses are dated observations only and do not establish global provider routing state, alias deletion, or complete containment.",
+    "No additional app source or configuration change is represented by this observation."
+  ]
+}

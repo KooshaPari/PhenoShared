@@ -11,7 +11,7 @@
   "verdict": "UNKNOWN",
   "evidence_state": "MISSING",
   "review_status": "PROPOSED",
-  "observed_at": "2026-10-19T00:27:38Z",
+  "observed_at": "2026-10-19T22:59:48Z",
   "expires_at": null,
   "evidence_ids": [],
   "qualification_ids": [],
@@ -23,5 +23,5 @@
     "modality": "DYNAMIC"
   },
   "supersedes": [],
-  "assignment_digest": "sha256:1d89fdec8585826ac2c12a68ca9c28b1f3cee2e565cf1f2de6baa1ca364498b5"
+  "assignment_digest": "sha256:9f2be94afce5f8d88dff817d2135fccde6478b65b46cb969b53a4b98c6a412d7"
 }

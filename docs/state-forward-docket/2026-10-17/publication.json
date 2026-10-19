@@ -19,5 +19,28 @@
     "merged": false
   },
   "registry_remote": "PENDING_REGISTRY_OWNER",
-  "note": "No screen capture. OS-open exit0 does not establish visible page/user reading."
+  "note": "No screen capture. OS-open exit0 does not establish visible page/user reading.",
+  "latest_edition": {
+    "observed_at": "2026-10-19T23:05:37Z",
+    "pdf_path": "output/pdf/harnessdesk-state-forward-docket-20261019.pdf",
+    "pdf_sha256": "562aba980fd522ecb010f1df0e5adbb2b264faac660d25a953c7a4e3d6c8707c",
+    "pdf_pages": 40,
+    "pdf_geometry": "612x792 pts, letter",
+    "Safari": {
+      "command": "open -a Safari /Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/vercel-deployment-evidence-20261018/output/pdf/harnessdesk-state-forward-docket-20261019.pdf",
+      "exit_code": 0,
+      "state": "OPEN_REQUEST_SUCCEEDED",
+      "user_viewed": "UNKNOWN",
+      "user_acceptance": "NOT_OBSERVED",
+      "screenshots": "PROHIBITED_NOT_TAKEN"
+    },
+    "validation": {
+      "master_kit_pinned_commit": "1d438f62aaec12742be454786f63f95528cdcf8e",
+      "lock_docket": "PASS;5 snapshot/root schemas,4 results,4 bindings",
+      "renderer": "PASS",
+      "pdf_text_geometry": "PASS;40 pages, letter geometry, extracted report facts and page text lengths checked",
+      "sfd_semantic_validator": "NOT_RUN; executable checkout not available",
+      "link_annotation_validation": "PASS; 9 PDF link annotations parsed via pdftohtml XML, 7 distinct destinations and all are HTTP(S). Six HTTPS HEAD-follow checks returned HTTP 200; the three HarnessDesk origins resolved to Cloudflare Access login (content not accessed). The localhost origin was syntax-checked only."
+    }
+  }
 }

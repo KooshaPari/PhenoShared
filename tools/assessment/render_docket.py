@@ -154,6 +154,26 @@ def main():
                     latest_rows=[[d['hostname'],f"GET {latest['deployment_hostname']['GET_initial_status']} -> {latest['deployment_hostname']['GET_redirect_class']} -> {latest['deployment_hostname']['GET_final_status']} {latest['deployment_hostname']['GET_final_content_class']}; HEAD {latest['deployment_hostname']['HEAD_status']}"]]
                     latest_rows.extend([[entry['hostname'],f"GET {entry['GET_status']}; HEAD {entry['HEAD_status']} (bodies discarded)"] for entry in latest['aliases']])
                     table(['Latest HTTP observation '+latest['observed_at'],'Status'],latest_rows,[275,205])
+                preview=v.get('preview_deployment_update')
+                if preview:
+                    attempt=preview['deployment_attempt']; workos=preview['workos_application']; metadata=preview['environment_variable_metadata']
+                    table(['2026-10-19 Preview report (user-supplied)','Observed value / limit'],[
+                        ['Environment metadata',metadata['name']+' | target '+metadata['target']+' | branch '+metadata['git_branch']+' | metadata verified='+str(metadata['metadata_verified'])+' | decrypted='+str(metadata['value_decrypted'])+' | value recorded='+str(metadata['value_recorded'])],
+                        ['WorkOS Preview app',workos['name']+' | '+workos['app_id']+' | allowed origin '+workos['allowed_origin']],
+                        ['Deployment attempt',attempt['deployment_id']+' | project target '+attempt['project_target']+' | readyState '+attempt['ready_state']+' | build '+attempt['build_state']],
+                        ['Source identity','Remote preview-branch checkout '+attempt['remote_preview_branch_checkout_revision']+'; deployment inspection returned gitSource SHA='+str(attempt['git_source_sha_returned_by_deployment_inspection'])+'. No deployment/source identity is asserted.'],
+                        ['HTTP',f"GET {attempt['http']['GET_status']}; HEAD {attempt['http']['HEAD_status']} -> {attempt['http']['redirect_class']}"],
+                        ['Aliases / cancellation','Alias inventory '+attempt['alias_inventory']['state']+' (MCP '+attempt['alias_inventory']['MCP']+'; CLI '+attempt['alias_inventory']['CLI']+'); remote cancellation '+attempt['remote_cancellation_state']+' after local command '+attempt['command_runtime']+'.'],
+                        ['Scope','No retry, production operation, alias mutation, auth bypass, environment value read, screenshot, or app source-code change.']
+                    ],[145,335])
+                post=v.get('post_deployment_http_observation')
+                if post:
+                    hosts=[[entry['hostname'],f"GET {entry['GET_status']}; HEAD {entry['HEAD_status']}; Location host {entry['location_host']}"] for entry in post['deployment_hosts']]
+                    hosts.extend([[entry['hostname'],f"GET {entry['GET_status']}; HEAD {entry['HEAD_status']}"] for entry in post['historic_alias_hosts']])
+                    table(['Post-deployment report '+post['observed_at'],'HTTP edge response'],hosts,[275,205])
+                    api=post['alias_api']
+                    table(['Alias API report','Reported result'],[[entry['hostname'],entry['result']+'; count='+str(entry['count'])]for entry in api['historic_alias_queries']]+[[api['new_deployment_endpoint']['deployment_id'],api['new_deployment_endpoint']['result']+'; count='+str(api['new_deployment_endpoint']['count'])+'; '+api['new_deployment_endpoint']['endpoint']]], [275,205])
+                    text('Limit: Response bodies were not examined. These endpoint-specific responses do not establish application-content reachability, global provider routing state, alias deletion, or complete containment.')
                 analysis=v['cause_analysis']
                 table(['Client-ID page analysis','Evidence / closure oracle'],[
                     ['Leading hypothesis / confidence',analysis['leading_hypothesis']+' | '+analysis['confidence']],
