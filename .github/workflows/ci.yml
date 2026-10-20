@@ -4,7 +4,7 @@
 # Detects languages from repo structure, only runs what applies.
 # All steps are fail-tolerant: missing config → step skipped, not build broken.
 # Optimized for: Rust, Python, Go, TypeScript
-# Runners: Blacksmith (fast) → GitHub-hosted fallback
+# Runners: GitHub-hosted only
 # =============================================================================
 
 name: CI
@@ -38,7 +38,7 @@ jobs:
       python: ${{ steps.detect.outputs.python }}
       go: ${{ steps.detect.outputs.go }}
       typescript: ${{ steps.detect.outputs.typescript }}
-      has_ci_lint: ${{ steps.detect.outputs.rust_ci || steps.detect.outputs.python_ci || steps.detect.outputs.go_ci || steps.detect.outputs.ts_ci }}
+      has_ci_lint: ${{ steps.detect.outputs.has_ci_lint }}
     steps:
       - uses: actions/checkout@v4
       - id: detect
@@ -83,7 +83,7 @@ jobs:
     name: Rust
     needs: detect
     if: needs.detect.outputs.rust == 'true'
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -117,7 +117,7 @@ jobs:
     name: Python
     needs: detect
     if: needs.detect.outputs.python == 'true'
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -151,7 +151,7 @@ jobs:
     name: Go
     needs: detect
     if: needs.detect.outputs.go == 'true'
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -169,7 +169,7 @@ jobs:
     name: TS/JS
     needs: detect
     if: needs.detect.outputs.typescript == 'true'
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
