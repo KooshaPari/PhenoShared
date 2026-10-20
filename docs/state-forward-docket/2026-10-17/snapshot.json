@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "record_class": "OPERATIONAL",
-  "snapshot_id": "HD-SFD-20261019-T225948Z",
-  "previous_snapshot_id": "HD-SFD-20261018-T065231Z",
+  "snapshot_id": "HD-SFD-20261020-T014500Z",
+  "previous_snapshot_id": "HD-SFD-20261019-T225948Z",
   "product_id": "HarnessDesk",
   "subject_id": "HD-SUBJECT-743543c",
   "baseline_id": "HD-KNOWN-INTENT-v1",
-  "as_of": "2026-10-19T22:59:48Z",
+  "as_of": "2026-10-20T01:45:00Z",
   "evidence": [
     {
       "id": "E-INTENT",
@@ -142,6 +142,15 @@
       "valid_until": null,
       "locator": "raw/vercel-post-deploy-http-observation-20261019.json",
       "sha256": "1cdfc6a7379681446282dc8c994e53e1d84a4819654e8330b97efa6efd86386a"
+    },
+    {
+      "id": "E-VERCEL-REFRESH-20261020",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-20T01:45:00Z",
+      "valid_until": null,
+      "locator": "raw/vercel-cli-refresh-20261020.json",
+      "sha256": "a513938d67fc30cd166fd75a053950f4a2b5a3c1f415097ffd4588c4d237d72c"
     }
   ],
   "leaves": [

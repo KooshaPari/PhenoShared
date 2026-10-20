@@ -2,7 +2,7 @@
   "renderer_version": "1.0.3",
   "python": "3.9.6",
   "reportlab": "5.0.1",
-  "source_records_sha256": "a4be8a59c517760e9e84af03d0edb96d55643a8c3d7902bde21ef76f6e41b78e",
+  "source_records_sha256": "f1ea7674c9a35bd4cde7d0d6299e0f10bbc3a397f5b4c310f6589511ac9fba56",
   "subject": {
     "id": "HD-SUBJECT-743543c",
     "repository": "https://github.com/KooshaPari/HarnessDesk",
@@ -125,6 +125,10 @@
       "sha256": "69c7b470b020ca85e97021dd059f6b09939add5932402e5c75ab17b16c9e2514"
     },
     {
+      "path": "raw/vercel-cli-refresh-20261020.json",
+      "sha256": "a513938d67fc30cd166fd75a053950f4a2b5a3c1f415097ffd4588c4d237d72c"
+    },
+    {
       "path": "raw/vercel-deployment-observation-20261018.json",
       "sha256": "4688bb5e9ecf5f99f63801ef135d05d978a3fa4271d8b64b8a79e38ff1d2f95b"
     },
@@ -138,7 +142,7 @@
     },
     {
       "path": "records.json",
-      "sha256": "a4be8a59c517760e9e84af03d0edb96d55643a8c3d7902bde21ef76f6e41b78e"
+      "sha256": "f1ea7674c9a35bd4cde7d0d6299e0f10bbc3a397f5b4c310f6589511ac9fba56"
     },
     {
       "path": "results/HD-R01.json",
@@ -182,7 +186,7 @@
     },
     {
       "path": "snapshot.json",
-      "sha256": "6cfa5861ae0bcbd26b2c87721c1b5d2af2aafcf1ea414ba06dca7ce0305ad01d"
+      "sha256": "3d3470bf9ded15f8dd1d58584aa39581709f28f94505ef6d403d3f127d407edc"
     },
     {
       "path": "subject.json",
@@ -200,18 +204,18 @@
   "output_files": [
     {
       "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/vercel-deployment-evidence-20261018/docs/state-forward-docket/2026-10-17/DOCKET.md",
-      "sha256": "5b3502f91d66a3987f7f84178f40142a270284b2219949d2c0fb7b6b9341250c",
-      "bytes": 84218
+      "sha256": "095e6665e0b4651c5fd5e1728840db51ddc38e4f47f4c2b6abd9246d65816044",
+      "bytes": 86190
     },
     {
       "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/vercel-deployment-evidence-20261018/docs/state-forward-docket/2026-10-17/DOCKET.html",
-      "sha256": "c80950c09114fe4c6f56c80aaf72e8c6e7274aaa700a98a1dc5a7a1e1e26ccf9",
-      "bytes": 94887
+      "sha256": "c47267368583ba70660fc77f39cd18af4fde0fb6217c711584999e93c2dfdf9a",
+      "bytes": 97181
     },
     {
-      "path": "output/pdf/harnessdesk-state-forward-docket-20261019.pdf",
-      "sha256": "562aba980fd522ecb010f1df0e5adbb2b264faac660d25a953c7a4e3d6c8707c",
-      "bytes": 93064
+      "path": "output/pdf/harnessdesk-state-forward-docket-20261020.pdf",
+      "sha256": "8698ad276c99b8e5f32ce4c31fc1d30c3bc2ebb446a65dd722d22c921b82ab5f",
+      "bytes": 95356
     }
   ],
   "note": "Manifest excludes own bytes; publication receipts append separately. Input JSON canonical; reading projections generated. PDF invariant metadata timestamp is deterministic; actual observation time is records.as_of."

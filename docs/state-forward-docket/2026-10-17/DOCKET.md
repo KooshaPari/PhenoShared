@@ -1,6 +1,6 @@
 # HarnessDesk State & Forward Docket
 
-Snapshot: HD-SFD-20261019-T225948Z | As of: 2026-10-19T22:59:48Z
+Snapshot: HD-SFD-20261020-T014500Z | As of: 2026-10-20T01:45:00Z
 
 Evidence class: owner-held operational assessment with PROPOSED observations; no product acceptance.
 
@@ -48,6 +48,8 @@ HD-EV-003 | QUALIFICATION_TOOLING | PR19 0b5bd6b8b1c47be033399f5e845a99fbe6bee2c
 HD-EV-004 | PREVIEW_DEPLOYMENT_OBSERVATION | User-supplied Preview target metadata, WorkOS Preview app/origin, and one explicit Preview deployment attempt dpl_4RmwBfUxKqTvLrPHzuHG51b6grSb; readyState BLOCKED/build READY; GET and HEAD 302 to auth. | Earned: Configuration/deployment observations recorded as SOURCE_REPORT only; no product journey or acceptance credit. | Lost: No prior evidence invalidated; exact deployed gitSource SHA, alias inventory, and remote cancellation remain UNKNOWN.
 
 HD-EV-005 | POST_DEPLOYMENT_EDGE_OBSERVATION | User-supplied post-deploy probe: old/new unique hosts GET/HEAD 302 with Location host vercel.com; three historic aliases GET/HEAD 404; listed alias API queries return empty arrays/count zero. | Earned: Fresh endpoint-specific response observations recorded as SOURCE_REPORT only; app content and product outcome remain unverified. | Lost: No earlier claim changed; no global provider routing or complete containment conclusion follows.
+
+HD-EV-006 | VERCEL_PROVIDER_REFRESH | Same-scope CLI inspect reported dpl_4RmwBfUxKqTvLrPHzuHG51b6grSb target preview, status UNKNOWN, URL https://harnessdesk-preview-rg8qqmcmh-koosha-paridehpours-projects.vercel.app. Connector GET returned 403. Scoped alias page returned 100 entries with no match for that deployment ID on the returned page. | Earned: One dated, scope-limited SOURCE_REPORT only; no deployment readiness, reachability, alias absence, or product acceptance credit. | Lost: No prior evidence invalidated. A zero-match page result does not establish no aliases globally; status and global inventory remain UNKNOWN.
 
 ## 02 / Intent, authority and definition of done
 
@@ -587,6 +589,8 @@ New 2026-10-19 user-supplied Preview report E-VERCEL-PREVIEW-20261019 records Pr
 
 A separate 2026-10-19T22:43:46Z user-supplied post-deployment report E-VERCEL-POSTDEPLOY-20261019 records old and new unique hostnames returning GET/HEAD 302 with Location host vercel.com, historic aliases returning GET/HEAD 404, and empty alias API results. Response bodies were not examined. These endpoint-specific results do not establish app-content reachability, global routing state, or complete containment.
 
+Latest read-only Vercel refresh E-VERCEL-REFRESH-20261020 at 2026-10-20T01:45:00Z: connector GET returned 403 for the named team scope; same-scope CLI inspect succeeded and reported the preview deployment target, status UNKNOWN, and URL harnessdesk-preview-rg8qqmcmh-koosha-paridehpours-projects.vercel.app. The scoped alias page contained 100 entries with no match for this deployment ID on that returned page. This does not establish a global alias inventory, deployment readiness, reachability, or product acceptance.
+
 | Evidence | Identity / limits |
 | --- | --- |
 | E-INTENT | SOURCE_REPORT / Pinned shared contract v0.1 proposal; accepted intent also requires actual user instruction history. |
@@ -691,6 +695,13 @@ A separate 2026-10-19T22:43:46Z user-supplied post-deployment report E-VERCEL-PO
 | Locator | raw/vercel-post-deploy-http-observation-20261019.json |
 | SHA256 | 1cdfc6a7379681446282dc8c994e53e1d84a4819654e8330b97efa6efd86386a |
 | Freshness | Dated user-supplied edge and alias API report; re-observe before relying on provider routing or containment. |
+
+| Evidence | Identity / limits |
+| --- | --- |
+| E-VERCEL-REFRESH-20261020 | SOURCE_REPORT / Read-only same-scope Vercel refresh: connector GET returned 403; CLI inspect reported deployment dpl_4RmwBfUxKqTvLrPHzuHG51b6grSb target preview, status UNKNOWN, URL https://harnessdesk-preview-rg8qqmcmh-koosha-paridehpours-projects.vercel.app; scoped alias page returned 100 entries with zero deployment-ID matches on that page only. Global alias inventory and reachability remain UNKNOWN. |
+| Locator | raw/vercel-cli-refresh-20261020.json |
+| SHA256 | a513938d67fc30cd166fd75a053950f4a2b5a3c1f415097ffd4588c4d237d72c |
+| Freshness | Dated team-scoped read-only Vercel snapshot; re-read before any routing, deployment-status, or containment conclusion. A 100-entry page with no ID match is not a global alias inventory. |
 
 Historical WorkOS origins (not a fresh API read): https://preview.harnessdesk.pheno.studio, https://harnessdesk-preview.pages.dev, http://localhost:5173, https://vercel-preview.pheno.studio
 
