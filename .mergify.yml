@@ -1,0 +1,12 @@
+# Queue explicitly only after posting a validation receipt and checking all results.
+# No automatic merge rules: maintainers enqueue or squash-merge after review.
+# GitHub branch protection remains enforced by Mergify.
+queue_rules:
+- name: default
+  merge_method: squash
+  queue_conditions:
+  - check-success=ci / lint
+  - check-success=ci / test
+  - -check-failure~=.*
+  - -check-cancelled~=.*
+pull_request_rules: []
