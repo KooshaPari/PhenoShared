@@ -139,10 +139,10 @@ D6 Browser Use ordinary Agent no capture
   +-- Assurance: P [D6:A]
 
 D7 Skyvern supported no capture
-  +-- Implementation: ?
-  +-- Usability: ?
+  +-- Implementation: ? [D7:I]
+  +-- Usability: ? [D7:U]
   +-- Validation: - [D7:V]
-  +-- Assurance: ?
+  +-- Assurance: ? [D7:A]
 
 A1 Exact existing implementation destination
   +-- Implementation: B [A1:I]
@@ -174,15 +174,18 @@ A2 New realistic task authority
 - D4:I: reports/master-closeout-validation-20261017.json - Record consistency only; product instrument qualification pending
 - D4:U: reports/master-closeout-validation-20261017.json - Record consistency only; product instrument qualification pending
 - D4:V: reports/master-closeout-validation-20261017.json - Record consistency only; product instrument qualification pending
-- D5:I: reports/master-validation-20261017.json - Actual check-package rejection: missing qualification/unit-tests.log; not fabricated
-- D5:U: reports/master-validation-20261017.json - Actual check-package rejection: missing qualification/unit-tests.log; not fabricated
-- D5:V: reports/master-validation-20261017.json - Actual check-package rejection: missing qualification/unit-tests.log; not fabricated
-- D5:A: reports/master-validation-20261017.json - Actual check-package rejection: missing qualification/unit-tests.log; not fabricated
+- D5:I: reports/master-validation-20261017.json - Tracked registry distribution at fb3e425 rejects its own manifest: qualification/unit-tests.log is absent from git because .gitignore excludes *.log. The artifact as published is incomplete.
+- D5:U: reports/master-validation-20261017.json - A consumer of the tracked distribution cannot run check-package: the manifest-required log is missing, so the kit does not install-and-verify as published.
+- D5:V: reports/master-validation-20261017.json - Both package checks fail on the tracked archive (core exit 2 missing qualification/unit-tests.log; parent exit 2 missing core-v1.0/qualification/unit-tests.log).
+- D5:A: reports/master-validation-20261017.json; dist-archive-proof receipts (clean-archive + tamper control) - The check is discriminating, not a rubber stamp: tampering yields core exit 2 manifest size mismatch and parent exit 2 package digest mismatch. Restoring the byte-exact log flips core to exit 0 PASS (183 files) and parent to exit 0 CONSISTENT (567 files).
 - D6:I: reports/state-forward-v1/primary-research-20261017.json - Static source policy rejection; runtime excluded from this review
 - D6:U: reports/state-forward-v1/primary-research-20261017.json - Static source policy rejection; runtime excluded from this review
 - D6:V: reports/state-forward-v1/primary-research-20261017.json - Static source policy rejection; runtime excluded from this review
 - D6:A: reports/state-forward-v1/primary-research-20261017.json - Static source policy rejection; runtime excluded from this review
-- D7:V: reports/state-forward-v1/primary-research-20261017.json - Internal flag insufficient to qualify full supported agent; no driver run
+- D7:I: reports/state-forward-v1/primary-research-20261017.json - Subject Skyvern supported whole agent no capture; verdict UNKNOWN. Basis: the archived kit's public_suite/worker.py:108-127 builds Skyvern.local(...) with settings BROWSER_TYPE/BROWSER_REMOTE_DEBUGGING_URL/MAX_STEPS_PER_RUN/DOWNLOAD_PATH only. The kit never sets take_screenshots or record_video in any form, so it neither disables capture nor establishes a supported no-capture whole-agent configuration; kit/README.md:17 and kit/VALIDATION.md:13 both state the Skyvern autonomous worker is not implemented.
+- D7:U: reports/state-forward-v1/primary-research-20261017.json - The archived kit provides a Skyvern candidate entry (config.example.json:26-33, pinned 1.0.55, 'embedded local autonomous agent') and an adapter stub kit/adapters/skyvern_bridge.py that only sets BRIDGE_COMMAND_ENV and execs command_bridge.py. No capture-disabling configuration exists to make the no-capture journey usable; the Skyvern worker implementation is explicitly not provided.
+- D7:V: reports/state-forward-v1/primary-research-20261017.json - NOT_RUN: no driver run was performed against a supported Skyvern whole-agent configuration. Static review of the archived kit only; runtime evidence explicitly excluded. Skyvern 1.0.55 pin and local model endpoint are unverified on this host.
+- D7:A: reports/state-forward-v1/primary-research-20261017.json - No independent instrument qualification receipt exists for Skyvern. The only evidence is static source in the archived kit (browser-computer-use-continuation.zip, kit/SHA256SUMS.json declares public_suite/worker.py 97f2ddf2, verifier.py 9b3f15df, broker.py 33e2ebf2). The kit's own README.md:17 disclaims the Skyvern worker, so the source cannot be traced to a qualified non-collapsed source.
 - A1:I: reports/state-forward-v1/dossier.json#sections/13 - Operator selected existing repo; exact owner/name pending. Audit home not platform adoption.
 - A1:U: reports/state-forward-v1/dossier.json#sections/13 - Operator selected existing repo; exact owner/name pending. Audit home not platform adoption.
 - A1:V: reports/state-forward-v1/dossier.json#sections/13 - Operator selected existing repo; exact owner/name pending. Audit home not platform adoption.

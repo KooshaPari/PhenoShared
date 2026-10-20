@@ -609,10 +609,10 @@ D6 Browser Use ordinary Agent no capture
   +-- Assurance: P [D6:A]
 
 D7 Skyvern supported no capture
-  +-- Implementation: ?
-  +-- Usability: ?
+  +-- Implementation: ? [D7:I]
+  +-- Usability: ? [D7:U]
   +-- Validation: - [D7:V]
-  +-- Assurance: ?
+  +-- Assurance: ? [D7:A]
 
 A1 Exact existing implementation destination
   +-- Implementation: B [A1:I]
@@ -662,8 +662,8 @@ A2: exact task/verifier and fresh runtime authority
 | D2:I/U/V/A | reports/housekeeping-20261017.json | Recorded process/systemd observation only; not later runtime health |
 | D3:I/U/V/A | qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json | Three renderer argv path fields; raw52 unchanged; published40 hashes. Old private history retained. |
 | D4:I/U/V/A | reports/master-closeout-validation-20261017.json | Record consistency only; product instrument qualification pending |
-| D5:I/U/V/A | reports/master-validation-20261017.json | Actual check-package rejection: missing qualification/unit-tests.log; not fabricated |
+| D5:I/U/V/A | reports/master-validation-20261017.json; reports/master-validation-20261017.json; dist-archive-proof receipts (clean-archive + tamper control) | Tracked registry distribution at fb3e425 rejects its own manifest: qualification/unit-tests.log is absent from git because .gitignore excludes *.log. The artifact as published is incomplete. |
 | D6:I/U/V/A | reports/state-forward-v1/primary-research-20261017.json | Static source policy rejection; runtime excluded from this review |
-| D7:I/U/V/A | reports/state-forward-v1/primary-research-20261017.json | Internal flag insufficient to qualify full supported agent; no driver run |
+| D7:I/U/V/A | reports/state-forward-v1/primary-research-20261017.json | Subject Skyvern supported whole agent no capture; verdict UNKNOWN. Basis: the archived kit's public_suite/worker.py:108-127 builds Skyvern.local(...) with settings BROWSER_TYPE/BROWSER_REMOTE_DEBUGGING_URL/MAX_STEPS_PER_RUN/DOWNLOAD_PATH only. The kit never sets take_screenshots or record_video in any form, so it neither disables capture nor establishes a supported no-capture whole-agent configuration; kit/README.md:17 and kit/VALIDATION.md:13 both state the Skyvern autonomous worker is not implemented. |
 | A1:I/U/V/A | reports/state-forward-v1/dossier.json#sections/13 | Operator selected existing repo; exact owner/name pending. Audit home not platform adoption. |
 | A2:I/U/V/A | reports/state-forward-v1/dossier.json#sections/13 | Prior single-invocation grants consumed; no new browser/site/account authority |
