@@ -6155,22 +6155,22 @@
           "Implementation": {
             "verdict": "PASS",
             "source": "reports/master-validation-20261017.json",
-            "note": "Actual check-package rejection: missing qualification/unit-tests.log; not fabricated"
+            "note": "Tracked registry distribution at fb3e425 rejects its own manifest: qualification/unit-tests.log is absent from git because .gitignore excludes *.log. The artifact as published is incomplete."
           },
           "Usability": {
             "verdict": "FAIL",
             "source": "reports/master-validation-20261017.json",
-            "note": "Actual check-package rejection: missing qualification/unit-tests.log; not fabricated"
+            "note": "A consumer of the tracked distribution cannot run check-package: the manifest-required log is missing, so the kit does not install-and-verify as published."
           },
           "Validation": {
             "verdict": "FAIL",
             "source": "reports/master-validation-20261017.json",
-            "note": "Actual check-package rejection: missing qualification/unit-tests.log; not fabricated"
+            "note": "Both package checks fail on the tracked archive (core exit 2 missing qualification/unit-tests.log; parent exit 2 missing core-v1.0/qualification/unit-tests.log)."
           },
           "Assurance": {
             "verdict": "PASS",
-            "source": "reports/master-validation-20261017.json",
-            "note": "Actual check-package rejection: missing qualification/unit-tests.log; not fabricated"
+            "source": "reports/master-validation-20261017.json; dist-archive-proof receipts (clean-archive + tamper control)",
+            "note": "The check is discriminating, not a rubber stamp: tampering yields core exit 2 manifest size mismatch and parent exit 2 package digest mismatch. Restoring the byte-exact log flips core to exit 0 PASS (183 files) and parent to exit 0 CONSISTENT (567 files)."
           }
         }
       },
@@ -6208,23 +6208,23 @@
         "cells": {
           "Implementation": {
             "verdict": "UNKNOWN",
-            "source": null,
-            "note": "Internal flag insufficient to qualify full supported agent; no driver run"
+            "source": "reports/state-forward-v1/primary-research-20261017.json",
+            "note": "Subject Skyvern supported whole agent no capture; verdict UNKNOWN. Basis: the archived kit's public_suite/worker.py:108-127 builds Skyvern.local(...) with settings BROWSER_TYPE/BROWSER_REMOTE_DEBUGGING_URL/MAX_STEPS_PER_RUN/DOWNLOAD_PATH only. The kit never sets take_screenshots or record_video in any form, so it neither disables capture nor establishes a supported no-capture whole-agent configuration; kit/README.md:17 and kit/VALIDATION.md:13 both state the Skyvern autonomous worker is not implemented."
           },
           "Usability": {
             "verdict": "UNKNOWN",
-            "source": null,
-            "note": "Internal flag insufficient to qualify full supported agent; no driver run"
+            "source": "reports/state-forward-v1/primary-research-20261017.json",
+            "note": "The archived kit provides a Skyvern candidate entry (config.example.json:26-33, pinned 1.0.55, 'embedded local autonomous agent') and an adapter stub kit/adapters/skyvern_bridge.py that only sets BRIDGE_COMMAND_ENV and execs command_bridge.py. No capture-disabling configuration exists to make the no-capture journey usable; the Skyvern worker implementation is explicitly not provided."
           },
           "Validation": {
             "verdict": "NOT_RUN",
             "source": "reports/state-forward-v1/primary-research-20261017.json",
-            "note": "Internal flag insufficient to qualify full supported agent; no driver run"
+            "note": "NOT_RUN: no driver run was performed against a supported Skyvern whole-agent configuration. Static review of the archived kit only; runtime evidence explicitly excluded. Skyvern 1.0.55 pin and local model endpoint are unverified on this host."
           },
           "Assurance": {
             "verdict": "UNKNOWN",
-            "source": null,
-            "note": "Internal flag insufficient to qualify full supported agent; no driver run"
+            "source": "reports/state-forward-v1/primary-research-20261017.json",
+            "note": "No independent instrument qualification receipt exists for Skyvern. The only evidence is static source in the archived kit (browser-computer-use-continuation.zip, kit/SHA256SUMS.json declares public_suite/worker.py 97f2ddf2, verifier.py 9b3f15df, broker.py 33e2ebf2). The kit's own README.md:17 disclaims the Skyvern worker, so the source cannot be traced to a qualified non-collapsed source."
           }
         }
       },
