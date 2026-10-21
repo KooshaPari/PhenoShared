@@ -24,34 +24,61 @@
 # healthy host). Publishing to the parent-shell global removes the entire
 # cross-process side-channel class; the only writer is the caller itself.
 paperclip_reachable() {
-  local code="" code2=""
+  local code="" ms="" code2="" ms2=""
   # Attempt 1. On curl failure `%{http_code}` still prints "000" to stdout
   # BEFORE curl exits non-zero; if we used `|| echo "000"` we'd capture both
   # ("000000"). Use `|| code="000"` so we keep only the sentinel on failure.
-  code=$(curl -sS -m 3 -o /dev/null -w "%{http_code}" \
-    "$PAPERCLIP_BASE/api/health" 2>/dev/null) || code="000"
+  #
+  # LATENCY (added 2026-10-21). We also capture %{time_total} because "answered
+  # too slowly" and "not there" both surface as 000 and were indistinguishable.
+  # D-22 showed failing ticks correlate with tick duration (clean median 12s vs
+  # failing median 252s), so a DOWN verdict during an I/O stall is a latency
+  # artifact, not an outage. Recording the timing makes that diagnosable next
+  # time instead of re-derived. This does NOT change the -m 3 timeout, which is
+  # directive-governed; it only observes what already happened.
+  #
+  # The `|| raw="000 0"` fallback must NOT fire on timeout. curl exits 28 when
+  # -m trips but STILL writes the -w string ("000 1.003756" verified), so a
+  # blanket `||` would discard the one number this whole change exists to
+  # capture. We therefore accept ANY non-empty output and only fall back when
+  # curl produced nothing at all.
+  local raw=""
+  raw=$(curl -sS -m 3 -o /dev/null -w "%{http_code} %{time_total}" \
+    "$PAPERCLIP_BASE/api/health" 2>/dev/null)
+  [ -z "$raw" ] && raw="000 0"
+  code="${raw%% *}"
+  ms=$(printf '%s' "${raw#* }" | awk '{printf "%d", ($1*1000)}')
   case "$code" in
     2*|3*)
       PAPERCLIP_LAST_HTTP="$code"
+      PAPERCLIP_LAST_MS="$ms"
+      log "paperclip_health_probe verdict=up http=$code ms=$ms"
       return 0
       ;;
   esac
   # Inconclusive. Confirm with a second, independent probe before claiming down.
-  code2=$(curl -sS -m 3 -o /dev/null -w "%{http_code}" \
-    "$PAPERCLIP_BASE/api/health" 2>/dev/null) || code2="000"
+  raw=$(curl -sS -m 3 -o /dev/null -w "%{http_code} %{time_total}" \
+    "$PAPERCLIP_BASE/api/health" 2>/dev/null)
+  [ -z "$raw" ] && raw="000 0"
+  code2="${raw%% *}"
+  ms2=$(printf '%s' "${raw#* }" | awk '{printf "%d", ($1*1000)}')
   case "$code2" in
     2*|3*)
       # The retry answered: Paperclip IS up. Publish the code we really got,
       # NOT the first probe's inconclusive sentinel.
       PAPERCLIP_LAST_HTTP="$code2"
-      log "paperclip_health_probe retry_after_inconclusive first=$code retry=$code2 verdict=up"
+      PAPERCLIP_LAST_MS="$ms2"
+      log "paperclip_health_probe retry_after_inconclusive first=$code($ms ms) retry=$code2($ms2 ms) verdict=up"
       return 0
       ;;
   esac
   # Two consecutive inconclusive probes. This is the only path that may assert
   # unreachability, and it publishes the sentinel so the summary records 000.
+  # Both attempts burning their full 3000ms budget is the signature of a SLOW
+  # dependency rather than a refused connection; log it distinctly.
   PAPERCLIP_LAST_HTTP="000"
-  log "paperclip_health_probe confirmed_unreachable attempts=$code,$code2 verdict=down"
+  PAPERCLIP_LAST_MS="$ms2"
+  log "paperclip_health_probe confirmed_unreachable attempts=$code($ms ms),$code2($ms2 ms) verdict=down timeout_budget_ms=3000"
   return 1
 }
 
