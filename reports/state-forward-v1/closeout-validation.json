@@ -1,11 +1,12 @@
 {
-  "observed_at": "2026-10-17T22:47:46.683669+00:00",
+  "observed_at": "2026-10-21T01:53:00+00:00",
   "snapshot_id": "browser-sfd-20261017T2237Z",
-  "source_sha256": "100cb8c3e521516a082ab11bb90f105c5b80df10f2208df31fafc3dc800e3646",
+  "source_sha256": "3f5c12e8bdf5287fd1a91de74aa01827f1c25ad91a9b6e1ac8edb059a520b774",
   "checks": [
     {
       "name": "actual_sfd_validate",
-      "status": "PASS"
+      "status": "PASS",
+      "note": "Structural/rollup validation recorded in sfd-validation.json; not independent semantic acceptance."
     },
     {
       "name": "dangling_evidence_ref",
@@ -16,6 +17,21 @@
       "name": "source_report_cannot_be_accepted_productpass",
       "status": "EXPECTED_REJECTION",
       "reason": "Accepted operational results need bound executed-product evidence"
+    },
+    {
+      "name": "packaging_repair_is_not_product_completion",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance"
+    },
+    {
+      "name": "packaging_repair_ci_evaluation",
+      "status": "EXTERNALLY_BLOCKED",
+      "reason": "GitHub Actions refused to start the jobs for account billing / spending limit; the PR content was never evaluated by CI"
+    },
+    {
+      "name": "packaging_repair_merge_effect",
+      "status": "NOT_RUN",
+      "reason": "PR 694 is OPEN and not merged; main remains defective and the repair is not yet effective for consumers"
     }
   ],
   "crosswalk_rows": 15,
@@ -23,8 +39,15 @@
   "claims": 26,
   "formal_leaves": 25,
   "all_formal_leaf_refs_resolve": true,
-  "all_formal_reviews": "PROPOSED",
+  "unresolved_leaf_refs": [],
+  "claim_leaf_ids_match_formal_leaves": true,
+  "formal_leaves_absent_from_claims": [],
+  "claim_leaves_absent_from_formal": [],
+  "all_formal_reviews": [
+    "PROPOSED"
+  ],
   "accepted_credit": 0,
   "leaf_denominator_changed": false,
-  "scope_limit": "Knowninspectedfrontier only; doesnotclaimexhaustivechat/repository/behaviorcoverage"
+  "scope_limit": "Knowninspectedfrontier only; doesnotclaimexhaustivechat/repository/behaviorcoverage",
+  "refresh_note": "Refreshed after the packaging-repair update. source_sha256 previously bound 100cb8c3e521516a082ab11bb90f105c5b80df10f2208df31fafc3dc800e3646 while the canonical dossier at the preceding HEAD was 491fa55a742eaf35140bd3fdf100c75d7f3488e77b40d55282daf8c2bb764328, so this receipt was already stale before the packaging-repair edit; it is now rebound to the current source. Three new checks record what the repair does not establish."
 }

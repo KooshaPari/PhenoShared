@@ -46,9 +46,16 @@ def render_cockpit(dossier, base):
                          'diagram': '\n\n'.join('\n'.join(b) for b in blocks)})
     citations = []
     for row in view['rows']:
-        sources = sorted({c['source'] for c in row['cells'].values() if c['source']})
-        if sources:
-            citations.append([row['id'] + ':I/U/V/A', '; '.join(sources), next(c['note'] for c in row['cells'].values() if c['source'])])
+        # A row's cells may cite overlapping source sets. The citation column
+        # lists the union, so a path cited by several cells appears once.
+        tokens = []
+        for cell in row['cells'].values():
+            for token in (cell['source'] or '').split(';'):
+                token = token.strip()
+                if token and token not in tokens:
+                    tokens.append(token)
+        if tokens:
+            citations.append([row['id'] + ':I/U/V/A', '; '.join(sorted(tokens)), next(c['note'] for c in row['cells'].values() if c['source'])])
     sections.append({'id': '23', 'title': '23 / Owner tree counts, witnesses and authority',
                      'paragraphs': ['Generated from dossier.json owner_cockpit at ' + view['generated_at_utc'],
                                     'Every cited cell points to its row source below; UNKNOWN cells grant no credit. Counts are observations, never completion percentages.'] +

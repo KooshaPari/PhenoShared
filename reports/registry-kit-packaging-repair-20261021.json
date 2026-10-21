@@ -1,0 +1,192 @@
+{
+  "observed_at": "2026-10-21T01:45:00+00:00",
+  "check": "registry-kit-self-contained-packaging-repair",
+  "scope": "Distribution packaging of the agent-lab assessment kit as tracked in PhenoRegistry. This is a packaging-integrity witness only. It is not product completion, not offline qualification, not user acceptance, and not independent authenticity.",
+
+  "claim_limit": "Presence and digest consistency of declared files relative to an UNSIGNED manifest, plus a discriminating tamper control. No signed root, no independent authentication, no executed browser product.",
+
+  "target_repository": {
+    "owner": "KooshaPari",
+    "name": "PhenoRegistry",
+    "is_fork": false,
+    "upstream": null
+  },
+
+  "defect": {
+    "state": "PROVEN_AND_REPAIRED_ON_BRANCH",
+    "summary": "The published kit was not self-contained: its own manifest declared a file that version control excluded.",
+    "root_cause": ".gitignore line 47 glob '*.log' excluded exactly one of the 567 parent-manifest declarations",
+    "ignored_path": "handbook/specs/assessment/agent-lab-dossiers-v1.1/core-v1.0/qualification/unit-tests.log",
+    "parent_manifest_declared_files": 567,
+    "parent_manifest_declarations_excluded_by_git": 1,
+    "log_files_under_kit_tree": 1,
+    "also_declared_by_core_manifest": true,
+    "manifest_entry": {
+      "path": "core-v1.0/qualification/unit-tests.log",
+      "bytes": 7405,
+      "digest": "sha256:3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1"
+    },
+    "manifest_authenticity": "UNSIGNED; no independently authenticated root or signing identity provided.",
+    "manifest_excludes": ["MANIFEST.json", "__pycache__", ".local-runs"],
+    "manifest_format": "DOSSIER_UNSIGNED_FILE_MANIFEST_V1",
+    "manifest_release": "1.1.0"
+  },
+
+  "citation_stability": {
+    "dossier_d5_cited_commit": "fb3e42503936734be6b2af7ab471698085184f29",
+    "dossier_d5_cited_commit_subject": "fix(audits): published VERDICT-TREE.md now embeds the matching source digest",
+    "dossier_d5_cited_commit_date": "2026-10-19T14:09:56-07:00",
+    "cited_commit_is_ancestor_of_main": false,
+    "cited_commit_contained_in_branch": "docs/khostty-docket-delta-20261018",
+    "current_main_head": "07305d66417e12b7760d43c3e1f3fb2237b87128",
+    "kit_subtree_identical_at_both_commits": true,
+    "kit_subtree_tree_object": "e9055bc0785ead28e3e9086dc1d390a31466869b",
+    "gitignore_line_47_at_both_commits": "*.log",
+    "note": "The D5 finding remains valid at current main: the kit subtree is byte-identical between the cited commit and current main, and the '*.log' rule is present at both. The cited commit is not an ancestor of main, so the citation is a branch commit rather than a main-line commit; this receipt re-verifies the finding against current main rather than relying on that citation."
+  },
+
+  "repair": {
+    "state": "ON_BRANCH_NOT_MERGED",
+    "branch": "fix/kit-self-contained-pkg-20261021",
+    "base_commit": "07305d66417e12b7760d43c3e1f3fb2237b87128",
+    "fix_commit": "eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0",
+    "remote_ref_matches_local_head": true,
+    "files_changed": 2,
+    "additions": 79,
+    "deletions": 0,
+    "changes": [
+      ".gitignore (+6): path-precise negation for exactly the one manifest-required log; the broad '*.log' rule is left intact for every other log",
+      "handbook/specs/assessment/agent-lab-dossiers-v1.1/core-v1.0/qualification/unit-tests.log (+73): the log itself, byte-identical to the manifest declaration"
+    ],
+    "scope_control": {
+      "manifest_content_modified": false,
+      "source_manifests_rewritten_to_fit": false,
+      "rust_python_source_modified": false,
+      "same_worktree_ab_control": {
+        "files_that_stopped_being_ignored": 1,
+        "files_that_became_ignored": 0
+      },
+      "git_normalization": "file is LF-only; the staged Git blob is 7405 bytes with the expected digest, so normalization leaves it byte-identical"
+    },
+    "pr": {
+      "url": "https://github.com/KooshaPari/PhenoRegistry/pull/694",
+      "number": 694,
+      "state": "OPEN",
+      "mergeable": "MERGEABLE",
+      "merge_state_status": "UNSTABLE",
+      "base": "main",
+      "head": "fix/kit-self-contained-pkg-20261021",
+      "head_sha": "eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0",
+      "files_changed": 2,
+      "target_repo_verified": "explicit --repo KooshaPari/PhenoRegistry; repository is not a fork and has no upstream"
+    }
+  },
+
+  "checks": [
+    {
+      "name": "pre_fix_core_check_package_on_clean_archive_of_main",
+      "method": "git archive of origin/main @ 07305d6",
+      "exit_code": 2,
+      "result": "{\"status\": \"ERROR\", \"message\": \"missing regular file: qualification/unit-tests.log\"}"
+    },
+    {
+      "name": "pre_fix_parent_check_package_on_clean_archive_of_main",
+      "method": "git archive of origin/main @ 07305d6",
+      "exit_code": 2,
+      "result": "{\"status\": \"ERROR\", \"message\": \"missing regular file: core-v1.0/qualification/unit-tests.log\"}"
+    },
+    {
+      "name": "post_fix_core_check_package_on_clean_archive_of_pushed_commit",
+      "method": "git archive of origin/fix/kit-self-contained-pkg-20261021 @ eaa8d9c09, extracted to scratch (7466 files)",
+      "exit_code": 0,
+      "result": {"status": "PASS", "files_verified": 183, "meaning": "Integrity relative to this unsigned manifest; no independent authenticity claim."}
+    },
+    {
+      "name": "post_fix_parent_check_package_on_clean_archive_of_pushed_commit",
+      "method": "git archive of origin/fix/kit-self-contained-pkg-20261021 @ eaa8d9c09",
+      "exit_code": 0,
+      "result": {"status": "CONSISTENT", "files_checked": 567, "signature_status": "UNSIGNED"}
+    },
+    {
+      "name": "archive_contains_declared_log",
+      "bytes": 7405,
+      "sha256": "3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1",
+      "matches_manifest_entry": true
+    },
+    {
+      "name": "tamper_control_core",
+      "method": "append one byte to the log in an extracted copy, re-run core check-package",
+      "exit_code": 2,
+      "result": "{\"status\": \"ERROR\", \"message\": \"manifest size mismatch: qualification/unit-tests.log\"}",
+      "discriminating": true
+    },
+    {
+      "name": "tamper_control_parent",
+      "method": "append one byte to the log in an extracted copy, re-run parent check-package",
+      "exit_code": 2,
+      "result": "{\"status\": \"ERROR\", \"message\": \"package digest mismatch: core-v1.0/qualification/unit-tests.log\"}",
+      "discriminating": true
+    },
+    {
+      "name": "restore_after_tamper",
+      "method": "restore the byte-exact log, re-run core check-package",
+      "exit_code": 0,
+      "result": {"status": "PASS", "files_verified": 183}
+    },
+    {
+      "name": "registry_repository_quality_gate",
+      "method": "just grade, pre-push hook, with a self-consistent macOS toolchain",
+      "result": "17/17 PASS",
+      "hook_bypassed": false
+    },
+    {
+      "name": "main_still_lacks_the_file",
+      "method": "git ls-tree -r origin/main --name-only | grep unit-tests.log",
+      "result": "0 matches",
+      "meaning": "The defect is still present on main because PR 694 is not merged. The repair is not yet in effect for consumers."
+    }
+  ],
+
+  "remote_ci": {
+    "state": "EXTERNALLY_BLOCKED",
+    "cause": "GitHub Actions account billing / spending limit",
+    "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "observation": "31 of 43 check runs on the pushed commit report failure, each completing in approximately 2-3 seconds with the billing annotation, so the jobs never started",
+    "same_signature_predates_this_pr": "main HEAD check runs from 2026-10-19 show the same failure class",
+    "checks_that_did_execute_and_pass": ["GitGuardian Security Checks", "Socket Security: Project Report", "Socket Security: Pull Request Alerts", "CodeRabbit"],
+    "checks_not_evaluated": ["ci / test", "ci / lint", "ci / coverage", "Coverage ratchet", "Lint & Format", "Pre-commit Checks", "gate", "conventions-lint", "cargo audit", "Dependency audit", "Gitleaks secret scan", "docs:build", "links", "dedup"]
+  },
+
+  "diagnosis_of_unrelated_push_blocker": {
+    "state": "DIAGNOSED_ENVIRONMENTAL_NOT_CHANGE_CAUSED",
+    "symptom": "pre-push 'just grade' intermittently failed coverage, bench and sometimes test-unit with macOS linker errors",
+    "root_cause": "host toolchain mismatch: the active linker is Xcode ld-1221.4 (2025-08-13) while the active SDK resolves to Command Line Tools MacOSX27.0.sdk, whose .tbd files declare arm64e.x1-macos, an architecture ld-1221.4 cannot parse",
+    "error_text": "tapi error: malformed file / unknown architecture arm64e.x1-macos (libSystem.B.tbd:4:20)",
+    "why_intermittent": "cargo caches successful link artifacts, so only fresh links hit the broken pairing; the failing check set moves between runs",
+    "trigger": "Command Line Tools update on 2026-09-17 repointed MacOSX.sdk to MacOSX27.0.sdk",
+    "decisive_control": "the exact 96-line fix diff applied to a pristine origin/main worktree gave 17/17 PASS on 3 consecutive runs",
+    "pairing_matrix": [
+      {"linker": "Xcode ld-1221.4", "sdk": "CLT MacOSX27.0.sdk", "result": "FAIL"},
+      {"linker": "CLT ld-27037.1", "sdk": "CLT MacOSX27.0.sdk", "result": "PASS"},
+      {"linker": "Xcode ld-1221.4", "sdk": "Xcode MacOSX26.0.sdk", "result": "PASS"},
+      {"linker": "Xcode ld-1221.4", "sdk": "CLT MacOSX26.5.sdk", "result": "PASS"}
+    ],
+    "workaround_used": "DEVELOPER_DIR=/Library/Developer/CommandLineTools (per-command env var; no repo toolchain config changed)",
+    "host_defect_state": "OPEN - worked around per command, not durably fixed"
+  },
+
+  "non_claims": [
+    "Package integrity is not independent authenticity: the manifest is UNSIGNED and both validators report signature_status UNSIGNED.",
+    "Package integrity is not product completion and not user acceptance.",
+    "A local 'just grade' PASS is not a substitute for CI; CI was blocked externally, not satisfied locally.",
+    "An open PR is not a merge, a merge approval, or operator acceptance.",
+    "The repair is on a branch; main remains defective until the PR is merged.",
+    "This receipt does not assert the packaging change caused or did not cause any CI failure; the CI jobs never ran."
+  ],
+
+  "authority_gated": [
+    "PR 694 merge decision",
+    "GitHub Actions billing / spending limit resolution",
+    "durable host toolchain repair (update Xcode, or repoint the CLT SDK symlink)"
+  ]
+}

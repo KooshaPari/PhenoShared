@@ -26,9 +26,43 @@ python3.12 KIT/tools/dossier.py verify reports/master-dossier-20261017
 python3.12 KIT/core-v1.0/tools/pep.py summarize reports/master-dossier-20261017
 ```
 
-`master-validation-20261017.json` preserves actual PASS and failure receipts. Both `check-package` commands were attempted and fail on missing tracked-distribution `qualification/unit-tests.log`; source manifests were not edited and logs were not fabricated. Retained `pep.py self-test` ran 68 passing kernel tests. Owner-package negatives reject raw evidence tampering, assignment editing without digest rebinding and symlink evidence. These establish the record checks' behavior; they do not qualify the mature browser product.
+`master-validation-20261017.json` preserves actual PASS and failure receipts. Both `check-package` commands were attempted and fail on missing tracked-distribution `qualification/unit-tests.log`; source manifests were not edited and logs were not fabricated. That defect is later repaired on pushed branch `fix/kit-self-contained-pkg-20261021` at `eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0` (PR 694 OPEN, not merged): on that branch a clean `git archive` passes the core check (exit 0, PASS over 183 files) and the parent check (exit 0, CONSISTENT over 567 files, `signature_status` UNSIGNED), with the tamper controls still rejecting a one-byte change. `main` still lacks the file, so the checks still fail there until an authority-gated merge; see `reports/registry-kit-packaging-repair-20261021.json`. Retained `pep.py self-test` ran 68 passing kernel tests. Owner-package negatives reject raw evidence tampering, assignment editing without digest rebinding and symlink evidence. These establish the record checks' behavior; they do not qualify the mature browser product.
 
 The one-time `init_master_dossier.py --kit KIT` initializer refuses to overwrite an existing owner folder. The owner records become canonical after initialization; the actual kit renderer generates only its declared reading views. The SFD source JSON independently owns its narrative and progress decomposition, with exact cross-reference rather than a competing editable scorecard.
+
+## Derived validation receipts
+
+Four receipts in `reports/state-forward-v1/` are derived artifacts and are never hand-edited. `scripts/refresh_validation_receipts.py` regenerates all of them from the current sources:
+
+```sh
+python3 scripts/refresh_validation_receipts.py
+```
+
+| Receipt | What it proves |
+|---|---|
+| `owner-tree-validation.json` | one entry per owner-tree cell, and that every non-UNKNOWN cell cites a source file that exists and an anchor that resolves |
+| `link-validation.json` | the actual HTML hrefs, internal anchors and PDF URI annotations of the generated reading edition |
+| `closeout-validation.json` | claim, formal-leaf and obligation closure, plus the checks the canonical dossier declares in `closeout_checks` |
+| `source-lock-validation.json` | that every strictly pinned input in `source-lock.json` still matches its digest |
+
+The closeout checks are read from `dossier.json` rather than hardcoded in the script, so the receipt cannot drift from the narrative that states what the evidence does and does not establish.
+
+`source-lock.json` carries a `lock_class` per entry, and the class decides whether a digest mismatch is a defect or an expected observation:
+
+- `STRICT` (default) — the digest is an invariant. A mismatch means a pinned input changed and the lock must be refreshed before the docket can be trusted.
+- `GENERATED_ARTIFACT` — derived from `dossier.json`. Must be re-pinned after any dossier edit.
+- `OBSERVED_EVIDENCE_RECEIPT` — a point-in-time receipt, re-pinned when re-observed.
+- `LIVE_STATE_EXPECTED_TO_DRIFT` — mutated by a running loop. Recorded as an observation, never validated as an invariant.
+
+The generator exits non-zero when a strict entry drifts or is missing, so lock rot fails loudly instead of passing unnoticed.
+
+The observation timestamp defaults to a pinned constant, so re-running with no arguments reproduces byte-identical receipts. A future source edit passes a new timestamp explicitly:
+
+```sh
+python3 scripts/refresh_validation_receipts.py --now 2026-10-22T01:53:00+00:00
+```
+
+Order matters. `build_docket.py` writes the reading views and PDF; `refresh_validation_receipts.py` then derives the receipts and rewrites `SHA256SUMS.txt`. Running the generator first leaves the receipts describing the previous build.
 
 ## Closeout traceability and active links
 

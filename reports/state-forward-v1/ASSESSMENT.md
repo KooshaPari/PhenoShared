@@ -384,7 +384,7 @@ The original six Markdown audit files remain immutable historical records at bas
 
 Publication receipts (branch, full SHA, remote match, private status, PR/default branch state), page inspection and Safari opening belong in build/publication receipts after actual execution. A local document, pushed branch, open PR, merged default branch, installed artifact and accepted product are distinct. No such state is inferred from generation alone.
 
-This is an owner-held supplemental SFD docket, not a claim of full retained-core Master Assessment Kit qualification. SFD validate/rollup results are recorded. The subsequent actual Master Kit owner package has subject/assignment/assessment/dossier,26 selected criteria,26 unqualified bindings/results and4 portable evidence references, with all product results UNKNOWN. Actual dossier render/verify, retained core 68 self-tests and three owner-package tamper controls passed. Both distribution check-package commands fail on missing qualification/unit-tests.log in the immutable tracked distribution; no logs or manifests were fabricated. Instrument qualification and AgilePlus/Tracera ingestion remain pending. We preserve the existing kit instead of inventing compatible receipts. PDF has semantic text but is not tagged; accessible HTML is the primary structured reading equivalent.
+This is an owner-held supplemental SFD docket, not a claim of full retained-core Master Assessment Kit qualification. SFD validate/rollup results are recorded. The subsequent actual Master Kit owner package has subject/assignment/assessment/dossier,26 selected criteria,26 unqualified bindings/results and4 portable evidence references, with all product results UNKNOWN. Actual dossier render/verify, retained core 68 self-tests and three owner-package tamper controls passed. Both distribution check-package commands still fail on missing qualification/unit-tests.log in the tracked distribution at main; no logs or manifests were fabricated. The packaging defect has since been repaired on pushed branch fix/kit-self-contained-pkg-20261021 at eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 with PR 694 OPEN, and on that branch both validators pass on a clean archive (core exit 0 PASS 183 files, parent exit 0 CONSISTENT 567 files, signature_status UNSIGNED) with the tamper controls still discriminating. main is unchanged and still defective pending an authority-gated merge; remote CI never evaluated the repair because GitHub Actions refused to start the jobs for account billing / spending limit. Instrument qualification and AgilePlus/Tracera ingestion remain pending. We preserve the existing kit instead of inventing compatible receipts. PDF has semantic text but is not tagged; accessible HTML is the primary structured reading equivalent.
 
 publication.json is now an actual generated receipt. It binds the last remotely verified input/source commit0b2722180d79cdbe293e2b8b843ac47da3bb865b, current output digests and refreshed registryPR 664 OPEN/head 29b3db6996a70d9221d83e120825f9936be84c00/mergedAt null. The output-bearing future publication commit cannot identify itself; an external append-only finalreceipt binds the later verified remotecommit. Source/buildparent, localgeneratedoutput, pushedbranch, PR and defaultbranchmerge remain separate.
 
@@ -394,12 +394,16 @@ publication.json is now an actual generated receipt. It binds the last remotely 
 | snapshot.json | Generated SFD operational baseline | 25 applicable leaves; no fabricated accepted credit |
 | ASSESSMENT.md / HTML / PDF | Generated | Git reading view / semantic accessible browser view / paginated reading |
 | build.json / source-lock.json | Generated identity receipts | Input/output hashes and exact source revisions |
-| publication.json / inspection.json | Executed receipt after validation | Remote state, all-page review and Safari outcome |
+| publication.json / inspection.json / safari-open.json | Executed receipt after validation | Remote state; all-page review of the current 32-page PDF; Safari open request against the 2026-10-17 PDF digest |
 | records.jsonl | Portable observations, pending ingestion | No Tracera or AgilePlus ingestion claim |
 
 [Current generated publication receipt](https://github.com/KooshaPari/phenoreg-browser-audit/blob/main/reports/state-forward-v1/publication.json)
 
 [Registry publication PR664 (OPEN at observation)](https://github.com/KooshaPari/PhenoRegistry/pull/664)
+
+[Registry packaging repair PR 694 (OPEN, not merged at observation)](https://github.com/KooshaPari/PhenoRegistry/pull/694)
+
+[Registry kit packaging repair evidence receipt (this audit)](https://github.com/KooshaPari/phenoreg-browser-audit/blob/main/reports/registry-kit-packaging-repair-20261021.json)
 
 # 17 / Closeout and next actual usable result
 
@@ -635,7 +639,7 @@ A2 New realistic task authority
 
 # 23 / Owner tree counts, witnesses and authority
 
-Generated from dossier.json owner_cockpit at 2026-10-17T22:37:55.578749+00:00
+Generated from dossier.json owner_cockpit at 2026-10-21T01:45:00+00:00
 
 Every cited cell points to its row source below; UNKNOWN cells grant no credit. Counts are observations, never completion percentages.
 
@@ -662,7 +666,7 @@ A2: exact task/verifier and fresh runtime authority
 | D2:I/U/V/A | reports/housekeeping-20261017.json | Recorded process/systemd observation only; not later runtime health |
 | D3:I/U/V/A | qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json | Three renderer argv path fields; raw52 unchanged; published40 hashes. Old private history retained. |
 | D4:I/U/V/A | reports/master-closeout-validation-20261017.json | Record consistency only; product instrument qualification pending |
-| D5:I/U/V/A | reports/master-validation-20261017.json; reports/master-validation-20261017.json; dist-archive-proof receipts (clean-archive + tamper control) | Tracked registry distribution at fb3e425 rejects its own manifest: qualification/unit-tests.log is absent from git because .gitignore excludes *.log. The artifact as published is incomplete. |
+| D5:I/U/V/A | dist-archive-proof receipts (clean-archive + tamper control); reports/master-validation-20261017.json; reports/registry-kit-packaging-repair-20261021.json | Repair implemented and verified on pushed branch fix/kit-self-contained-pkg-20261021 at eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 (remote ref matches local HEAD). Two files only: .gitignore gains a path-precise negation for exactly the one manifest-required log, and the log itself is added byte-identical to its manifest declaration (7405 bytes, sha256 3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1). No manifest was edited and no source manifest was rewritten to fit. An A/B control in one worktree shows exactly 1 file stopped being ignored and 0 files became ignored. Scope of this cell is the repair existing on the branch; it does not assert the defect is fixed for consumers. |
 | D6:I/U/V/A | reports/state-forward-v1/primary-research-20261017.json | Static source policy rejection; runtime excluded from this review |
 | D7:I/U/V/A | reports/state-forward-v1/primary-research-20261017.json | Subject Skyvern supported whole agent no capture; verdict UNKNOWN. Basis: the archived kit's public_suite/worker.py:108-127 builds Skyvern.local(...) with settings BROWSER_TYPE/BROWSER_REMOTE_DEBUGGING_URL/MAX_STEPS_PER_RUN/DOWNLOAD_PATH only. The kit never sets take_screenshots or record_video in any form, so it neither disables capture nor establishes a supported no-capture whole-agent configuration; kit/README.md:17 and kit/VALIDATION.md:13 both state the Skyvern autonomous worker is not implemented. |
 | A1:I/U/V/A | reports/state-forward-v1/dossier.json#sections/13 | Operator selected existing repo; exact owner/name pending. Audit home not platform adoption. |

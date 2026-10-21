@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-10-21T01:53:00+00:00",
+  "source_lock_sha256": "7b08f397c5737346839fa4ae2754d6ffefa1654a98d753181d0163bb66fa8702",
+  "locked_entries": 59,
+  "strict_drift_count": 0,
+  "strict_drift": [],
+  "expected_drift_count": 1,
+  "expected_drift": [
+    {
+      "path": "/Users/kooshapari/.loop/projects/wbs2-browser-review/state.json",
+      "lock_class": "LIVE_STATE_EXPECTED_TO_DRIFT",
+      "locked_sha256": "5391007c1376144e3fdf4407caa1bf47ccdb18ee2e3bee3c7c9cd8d73d1a475d",
+      "present": true,
+      "excluded_from_strict_validation": true,
+      "note": "Live heartbeat state. Byte content changes on every loop tick, so this entry is recorded as an observation, not an invariant. Not part of strict validation."
+    }
+  ],
+  "missing_count": 0,
+  "missing": [],
+  "strict_lock_holds": true,
+  "note": "Entries whose lock_class is LIVE_STATE_EXPECTED_TO_DRIFT are recorded as observations of a running loop. Their current digest is deliberately not pinned here, because the file is rewritten on every tick and pinning it would make this receipt change on every run for no evidentiary gain. Every other entry must match its pinned digest exactly; a mismatch means a pinned input changed and the lock must be refreshed before the docket can be trusted."
+}

@@ -1100,7 +1100,7 @@
         "Canonical owner source for this reading edition is reports/state-forward-v1/dossier.json. scripts/build_docket.py generates ASSESSMENT.md, ASSESSMENT.html and output/pdf/browser-state-forward-docket.pdf from it. build.json binds generator version, source/output hashes and evaluator versions. Snapshot JSON is an SFD supplemental view; authored owner records preserve raw implementation and validation dimensions.",
         "The original six Markdown audit files remain immutable historical records at base192ccd6fad026ca3799648313beb3eb2a35295fd. Their stale PENDING statements must be read as historical snapshots superseded by this edition, not current commands. The mature source implementation still lives in preserved qualification archives/local kit and is not silently adopted by this report.",
         "Publication receipts (branch, full SHA, remote match, private status, PR/default branch state), page inspection and Safari opening belong in build/publication receipts after actual execution. A local document, pushed branch, open PR, merged default branch, installed artifact and accepted product are distinct. No such state is inferred from generation alone.",
-        "This is an owner-held supplemental SFD docket, not a claim of full retained-core Master Assessment Kit qualification. SFD validate/rollup results are recorded. The subsequent actual Master Kit owner package has subject/assignment/assessment/dossier,26 selected criteria,26 unqualified bindings/results and4 portable evidence references, with all product results UNKNOWN. Actual dossier render/verify, retained core 68 self-tests and three owner-package tamper controls passed. Both distribution check-package commands fail on missing qualification/unit-tests.log in the immutable tracked distribution; no logs or manifests were fabricated. Instrument qualification and AgilePlus/Tracera ingestion remain pending. We preserve the existing kit instead of inventing compatible receipts. PDF has semantic text but is not tagged; accessible HTML is the primary structured reading equivalent.",
+        "This is an owner-held supplemental SFD docket, not a claim of full retained-core Master Assessment Kit qualification. SFD validate/rollup results are recorded. The subsequent actual Master Kit owner package has subject/assignment/assessment/dossier,26 selected criteria,26 unqualified bindings/results and4 portable evidence references, with all product results UNKNOWN. Actual dossier render/verify, retained core 68 self-tests and three owner-package tamper controls passed. Both distribution check-package commands still fail on missing qualification/unit-tests.log in the tracked distribution at main; no logs or manifests were fabricated. The packaging defect has since been repaired on pushed branch fix/kit-self-contained-pkg-20261021 at eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 with PR 694 OPEN, and on that branch both validators pass on a clean archive (core exit 0 PASS 183 files, parent exit 0 CONSISTENT 567 files, signature_status UNSIGNED) with the tamper controls still discriminating. main is unchanged and still defective pending an authority-gated merge; remote CI never evaluated the repair because GitHub Actions refused to start the jobs for account billing / spending limit. Instrument qualification and AgilePlus/Tracera ingestion remain pending. We preserve the existing kit instead of inventing compatible receipts. PDF has semantic text but is not tagged; accessible HTML is the primary structured reading equivalent.",
         "publication.json is now an actual generated receipt. It binds the last remotely verified input/source commit0b2722180d79cdbe293e2b8b843ac47da3bb865b, current output digests and refreshed registryPR 664 OPEN/head 29b3db6996a70d9221d83e120825f9936be84c00/mergedAt null. The output-bearing future publication commit cannot identify itself; an external append-only finalreceipt binds the later verified remotecommit. Source/buildparent, localgeneratedoutput, pushedbranch, PR and defaultbranchmerge remain separate."
       ],
       "tables": [
@@ -1132,9 +1132,9 @@
               "Input/output hashes and exact source revisions"
             ],
             [
-              "publication.json / inspection.json",
+              "publication.json / inspection.json / safari-open.json",
               "Executed receipt after validation",
-              "Remote state, all-page review and Safari outcome"
+              "Remote state; all-page review of the current 32-page PDF; Safari open request against the 2026-10-17 PDF digest"
             ],
             [
               "records.jsonl",
@@ -1152,6 +1152,14 @@
         {
           "label": "Registry publication PR664 (OPEN at observation)",
           "url": "https://github.com/KooshaPari/PhenoRegistry/pull/664"
+        },
+        {
+          "label": "Registry packaging repair PR 694 (OPEN, not merged at observation)",
+          "url": "https://github.com/KooshaPari/PhenoRegistry/pull/694"
+        },
+        {
+          "label": "Registry kit packaging repair evidence receipt (this audit)",
+          "url": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/main/reports/registry-kit-packaging-repair-20261021.json"
         }
       ]
     },
@@ -2211,6 +2219,20 @@
         "accepted_credit_earned": 0,
         "accepted_credit_lost": 0,
         "new_trial": false
+      },
+      "tracking_ingestion": "PENDING_NOT_SENT"
+    },
+    {
+      "event_id": "browser-sfd-20261021T0145Z-E8",
+      "ingested_at": "2026-10-21T01:45:00+00:00",
+      "observation": {
+        "id": "E8",
+        "kind": "SOURCE_REPORT",
+        "subject_id": "browser-local-qualification-and-mature-intent",
+        "observed_at": "2026-10-21T01:45:00+00:00",
+        "valid_until": null,
+        "locator": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/reports/registry-kit-packaging-repair-20261021.json",
+        "sha256": "1a41c501f8bfef9e6d67a22e1617cb035f6a074519890fc00917b354d05a0d0a"
       },
       "tracking_ingestion": "PENDING_NOT_SENT"
     }
@@ -3529,9 +3551,9 @@
         "definition_revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
         "implementation_location": null,
         "implementation_revision": null,
-        "frontier": "Named archives and published candidate inspected; no selected canonical platform repo. Null location/revision means not localized in this bounded inspection, not proof code is absent elsewhere."
+        "frontier": "Named archives and published candidate inspected; no selected canonical platform repo. Null location/revision means not localized in this bounded inspection, not proof code is absent elsewhere. Packaging repair additionally inspected in KooshaPari/PhenoRegistry at eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 (branch, PR 694 OPEN); the packaged artifact still has no installed browser-product entrypoint."
       },
-      "present_behavior": "Offline evidenceCLI runs fromcheckout; no installed browser-product entrypoint.",
+      "present_behavior": "Offline evidenceCLI runs fromcheckout; no installed browser-product entrypoint. The kit distribution defect (one manifest-required log excluded by .gitignore) is repaired on pushed branch fix/kit-self-contained-pkg-20261021 at eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 with PR 694 OPEN; main remains defective until merge.",
       "user_consequence": "Operator needs researcher context instead of one reliable command/API.",
       "closure_oracle": {
         "positive": "Clean install frompinned artifact; validated config, stabletask/result/cancel contract and actionable diagnostics.",
@@ -3633,7 +3655,7 @@
         "implementation_revision": null,
         "frontier": "Named archives and published candidate inspected; no selected canonical platform repo. Null location/revision means not localized in this bounded inspection, not proof code is absent elsewhere."
       },
-      "present_behavior": "AgilePlus refused/CLIabsent atinspection; Tracera notinspected; dossierrecords portable only.",
+      "present_behavior": "AgilePlus refused/CLIabsent atinspection; Tracera notinspected; dossierrecords portable only. Remote receipt lineage for the packaging repair is recorded in this audit, but GitHub Actions CI on the repair was externally blocked by account billing / spending limit, so no CI snapshot exists for it.",
       "user_consequence": "Task status and acceptance can drift without receipts.",
       "closure_oracle": {
         "positive": "Actualsupported trackingcontract ingestion/release/handoff receipts with exactsourcebuildidentity.",
@@ -4515,6 +4537,38 @@
       "publication_projection_commit": "9b4e452f0b9564ef683ecff8513451f821a85d15"
     }
   ],
+  "closeout_checks": [
+    {
+      "name": "actual_sfd_validate",
+      "status": "PASS",
+      "note": "Structural/rollup validation recorded in sfd-validation.json; not independent semantic acceptance."
+    },
+    {
+      "name": "dangling_evidence_ref",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Missing evidence reference"
+    },
+    {
+      "name": "source_report_cannot_be_accepted_productpass",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Accepted operational results need bound executed-product evidence"
+    },
+    {
+      "name": "packaging_repair_is_not_product_completion",
+      "status": "EXPECTED_REJECTION",
+      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance"
+    },
+    {
+      "name": "packaging_repair_ci_evaluation",
+      "status": "EXTERNALLY_BLOCKED",
+      "reason": "GitHub Actions refused to start the jobs for account billing / spending limit; the PR content was never evaluated by CI"
+    },
+    {
+      "name": "packaging_repair_merge_effect",
+      "status": "NOT_RUN",
+      "reason": "PR 694 is OPEN and not merged; main remains defective and the repair is not yet effective for consumers"
+    }
+  ],
   "forecast_components": [
     {
       "horizon": "30min",
@@ -4650,6 +4704,14 @@
     {
       "label": "Skyvern separate video configuration",
       "url": "https://github.com/Skyvern-AI/skyvern/blob/2d274fcf0c1066314bb620e419ffb11f18477efb/skyvern/webeye/browser_factory.py#L788-L834"
+    },
+    {
+      "label": "Registry kit packaging repair PR 694 (OPEN, not merged at observation)",
+      "url": "https://github.com/KooshaPari/PhenoRegistry/pull/694"
+    },
+    {
+      "label": "Registry packaging repair branch commit eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0",
+      "url": "https://github.com/KooshaPari/PhenoRegistry/commit/eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0"
     }
   ],
   "master_criterion_mapping": {
@@ -5572,7 +5634,7 @@
     },
     "source_runtime_unchanged": true
   },
-  "generated_at_utc": "2026-10-17T22:37:55.578749+00:00",
+  "generated_at_utc": "2026-10-21T01:45:00+00:00",
   "primary_research": {
     "generated_at_utc": "2026-10-17T22:37:55.578749+00:00",
     "method": "Official pinned primary source read; no package or browser execution",
@@ -5598,7 +5660,7 @@
   },
   "owner_cockpit": {
     "schema_version": "1.0.0-owner-four-dimension",
-    "generated_at_utc": "2026-10-17T22:37:55.578749+00:00",
+    "generated_at_utc": "2026-10-21T01:45:00+00:00",
     "formal_sfd_schema_unchanged": true,
     "dimensions": [
       "Implementation",
@@ -6154,23 +6216,23 @@
         "cells": {
           "Implementation": {
             "verdict": "PASS",
-            "source": "reports/master-validation-20261017.json",
-            "note": "Tracked registry distribution at fb3e425 rejects its own manifest: qualification/unit-tests.log is absent from git because .gitignore excludes *.log. The artifact as published is incomplete."
+            "source": "reports/registry-kit-packaging-repair-20261021.json; reports/master-validation-20261017.json",
+            "note": "Repair implemented and verified on pushed branch fix/kit-self-contained-pkg-20261021 at eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 (remote ref matches local HEAD). Two files only: .gitignore gains a path-precise negation for exactly the one manifest-required log, and the log itself is added byte-identical to its manifest declaration (7405 bytes, sha256 3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1). No manifest was edited and no source manifest was rewritten to fit. An A/B control in one worktree shows exactly 1 file stopped being ignored and 0 files became ignored. Scope of this cell is the repair existing on the branch; it does not assert the defect is fixed for consumers."
           },
           "Usability": {
             "verdict": "FAIL",
-            "source": "reports/master-validation-20261017.json",
-            "note": "A consumer of the tracked distribution cannot run check-package: the manifest-required log is missing, so the kit does not install-and-verify as published."
+            "source": "reports/registry-kit-packaging-repair-20261021.json",
+            "note": "Still FAIL for a consumer today: main remains defective because PR 694 is OPEN and not merged, so origin/main still has zero tracked unit-tests.log and both check-package commands still exit 2 (core: missing regular file qualification/unit-tests.log; parent: missing regular file core-v1.0/qualification/unit-tests.log). A consumer of the published distribution today still cannot run check-package. Usability improves only at merge, which is authority-gated."
           },
           "Validation": {
             "verdict": "FAIL",
-            "source": "reports/master-validation-20261017.json",
-            "note": "Both package checks fail on the tracked archive (core exit 2 missing qualification/unit-tests.log; parent exit 2 missing core-v1.0/qualification/unit-tests.log)."
+            "source": "reports/registry-kit-packaging-repair-20261021.json",
+            "note": "Still FAIL against the shipped artifact: the defect is proven against current main (07305d66417e12b7760d43c3e1f3fb2237b87128) by running both validators on a clean git archive of origin/main, each exiting 2 on the missing log. Remote CI did not evaluate the repair at all: 31 of 43 check runs on the pushed commit report failure solely because GitHub Actions refused to start them for account billing / spending limit (\"The job was not started because recent account payments have failed or your spending limit needs to be increased\"), each completing in 2-3 seconds; the same failure class predates this PR on main. This is EXTERNALLY_BLOCKED, not a PR-content failure and not a CI pass."
           },
           "Assurance": {
             "verdict": "PASS",
-            "source": "reports/master-validation-20261017.json; dist-archive-proof receipts (clean-archive + tamper control)",
-            "note": "The check is discriminating, not a rubber stamp: tampering yields core exit 2 manifest size mismatch and parent exit 2 package digest mismatch. Restoring the byte-exact log flips core to exit 0 PASS (183 files) and parent to exit 0 CONSISTENT (567 files)."
+            "source": "reports/registry-kit-packaging-repair-20261021.json; reports/master-validation-20261017.json; dist-archive-proof receipts (clean-archive + tamper control)",
+            "note": "The check is discriminating, not a rubber stamp. On a clean archive of the pushed commit the core validator exits 0 PASS over 183 files and the parent validator exits 0 CONSISTENT over 567 files. Tamper controls still reject modification: appending one byte yields core exit 2 \"manifest size mismatch: qualification/unit-tests.log\" and parent exit 2 \"package digest mismatch: core-v1.0/qualification/unit-tests.log\"; restoring the byte-exact log returns core to exit 0 PASS. The registry quality gate passed 17/17 with no hook bypass. Assurance is limited to integrity relative to an UNSIGNED manifest (signature_status UNSIGNED): this is not independent authenticity, not product completion, and not user acceptance."
           }
         }
       },

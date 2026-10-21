@@ -1,37 +1,43 @@
 {
-  "generated_at_utc": "2026-10-17T22:47:47.580301+00:00",
+  "generated_at_utc": "2026-10-21T01:53:00+00:00",
   "row_count": 25,
   "mature_intents": 16,
   "bounded_or_authority_rows": 9,
   "unique_row_ids": true,
   "all_nonunknown_sources_exist": true,
+  "nonunknown_cells_without_source": [],
+  "cited_source_paths_missing_on_disk": [],
+  "cited_source_anchors_unresolved": [],
   "rendered_hashes_match": true,
   "counts": {
     "Implementation": {
-      "UNKNOWN": 18,
-      "PASS": 5,
+      "BLOCKED": 1,
       "FAIL": 1,
-      "BLOCKED": 1
+      "PASS": 5,
+      "UNKNOWN": 18
     },
     "Usability": {
-      "UNKNOWN": 17,
-      "PASS": 4,
+      "BLOCKED": 2,
       "FAIL": 1,
       "NOT_APPLICABLE": 1,
-      "BLOCKED": 2
+      "PASS": 4,
+      "UNKNOWN": 17
     },
     "Validation": {
-      "UNKNOWN": 16,
-      "PASS": 5,
+      "BLOCKED": 2,
       "FAIL": 1,
       "NOT_RUN": 1,
-      "BLOCKED": 2
+      "PASS": 5,
+      "UNKNOWN": 16
     },
     "Assurance": {
-      "UNKNOWN": 20,
+      "BLOCKED": 1,
       "PASS": 4,
-      "BLOCKED": 1
+      "UNKNOWN": 20
     }
   },
-  "formal_sfd_unchanged": true
+  "formal_sfd_unchanged": true,
+  "refresh_note": "Refreshed after recording the registry kit packaging repair in the canonical source. No verdict changed: all 100 cells and all four dimension counts are identical to the prior receipt. D5.Implementation and D5.Assurance notes were rewritten to cite the repair receipt and to separate branch-level repair from main-line effect. The source sha256 field below binds the dossier that produced this receipt.",
+  "source_sha256": "3f5c12e8bdf5287fd1a91de74aa01827f1c25ad91a9b6e1ac8edb059a520b774",
+  "rendered_counts_match": true
 }

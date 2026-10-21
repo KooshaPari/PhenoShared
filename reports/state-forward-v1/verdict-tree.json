@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0-owner-four-dimension",
-  "generated_at_utc": "2026-10-17T22:37:55.578749+00:00",
+  "generated_at_utc": "2026-10-21T01:45:00+00:00",
   "formal_sfd_schema_unchanged": true,
   "dimensions": [
     "Implementation",
@@ -556,23 +556,23 @@
       "cells": {
         "Implementation": {
           "verdict": "PASS",
-          "source": "reports/master-validation-20261017.json",
-          "note": "Tracked registry distribution at fb3e425 rejects its own manifest: qualification/unit-tests.log is absent from git because .gitignore excludes *.log. The artifact as published is incomplete."
+          "source": "reports/registry-kit-packaging-repair-20261021.json; reports/master-validation-20261017.json",
+          "note": "Repair implemented and verified on pushed branch fix/kit-self-contained-pkg-20261021 at eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 (remote ref matches local HEAD). Two files only: .gitignore gains a path-precise negation for exactly the one manifest-required log, and the log itself is added byte-identical to its manifest declaration (7405 bytes, sha256 3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1). No manifest was edited and no source manifest was rewritten to fit. An A/B control in one worktree shows exactly 1 file stopped being ignored and 0 files became ignored. Scope of this cell is the repair existing on the branch; it does not assert the defect is fixed for consumers."
         },
         "Usability": {
           "verdict": "FAIL",
-          "source": "reports/master-validation-20261017.json",
-          "note": "A consumer of the tracked distribution cannot run check-package: the manifest-required log is missing, so the kit does not install-and-verify as published."
+          "source": "reports/registry-kit-packaging-repair-20261021.json",
+          "note": "Still FAIL for a consumer today: main remains defective because PR 694 is OPEN and not merged, so origin/main still has zero tracked unit-tests.log and both check-package commands still exit 2 (core: missing regular file qualification/unit-tests.log; parent: missing regular file core-v1.0/qualification/unit-tests.log). A consumer of the published distribution today still cannot run check-package. Usability improves only at merge, which is authority-gated."
         },
         "Validation": {
           "verdict": "FAIL",
-          "source": "reports/master-validation-20261017.json",
-          "note": "Both package checks fail on the tracked archive (core exit 2 missing qualification/unit-tests.log; parent exit 2 missing core-v1.0/qualification/unit-tests.log)."
+          "source": "reports/registry-kit-packaging-repair-20261021.json",
+          "note": "Still FAIL against the shipped artifact: the defect is proven against current main (07305d66417e12b7760d43c3e1f3fb2237b87128) by running both validators on a clean git archive of origin/main, each exiting 2 on the missing log. Remote CI did not evaluate the repair at all: 31 of 43 check runs on the pushed commit report failure solely because GitHub Actions refused to start them for account billing / spending limit (\"The job was not started because recent account payments have failed or your spending limit needs to be increased\"), each completing in 2-3 seconds; the same failure class predates this PR on main. This is EXTERNALLY_BLOCKED, not a PR-content failure and not a CI pass."
         },
         "Assurance": {
           "verdict": "PASS",
-          "source": "reports/master-validation-20261017.json; dist-archive-proof receipts (clean-archive + tamper control)",
-          "note": "The check is discriminating, not a rubber stamp: tampering yields core exit 2 manifest size mismatch and parent exit 2 package digest mismatch. Restoring the byte-exact log flips core to exit 0 PASS (183 files) and parent to exit 0 CONSISTENT (567 files)."
+          "source": "reports/registry-kit-packaging-repair-20261021.json; reports/master-validation-20261017.json; dist-archive-proof receipts (clean-archive + tamper control)",
+          "note": "The check is discriminating, not a rubber stamp. On a clean archive of the pushed commit the core validator exits 0 PASS over 183 files and the parent validator exits 0 CONSISTENT over 567 files. Tamper controls still reject modification: appending one byte yields core exit 2 \"manifest size mismatch: qualification/unit-tests.log\" and parent exit 2 \"package digest mismatch: core-v1.0/qualification/unit-tests.log\"; restoring the byte-exact log returns core to exit 0 PASS. The registry quality gate passed 17/17 with no hook bypass. Assurance is limited to integrity relative to an UNSIGNED manifest (signature_status UNSIGNED): this is not independent authenticity, not product completion, and not user acceptance."
         }
       }
     },
