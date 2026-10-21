@@ -25,6 +25,8 @@ pinned to the timestamp of the current receipt set, so re-running with no
 arguments reproduces byte-identical output. A future source edit passes a new
 --now explicitly.
 """
+import argparse
+import datetime
 import hashlib
 import json
 import pathlib
@@ -37,9 +39,33 @@ DOSSIER = BASE / 'dossier.json'
 # Pinned observation time of this receipt set. Re-running with no arguments must
 # reproduce byte-identical receipts, so the timestamp is a constant rather than
 # a wall-clock read. A future source edit passes a new --now explicitly.
-NOW = '2026-10-21T01:53:00+00:00'
-if '--now' in sys.argv:
-    NOW = sys.argv[sys.argv.index('--now') + 1]
+DEFAULT_NOW = '2026-10-21T01:53:00+00:00'
+
+
+def parse_now(argv):
+    """Resolve the observation timestamp for this receipt set.
+
+    The default is a pinned constant so that re-running with no arguments reproduces
+    byte-identical receipts. A new observation time must be passed explicitly and
+    must be a parseable ISO-8601 timestamp; anything else is a hard error rather
+    than a silently accepted value.
+    """
+    parser = argparse.ArgumentParser(
+        description='Regenerate the state-forward-v1 validation receipts and SHA256SUMS.txt.')
+    parser.add_argument(
+        '--now',
+        default=DEFAULT_NOW,
+        help='ISO-8601 observation timestamp recorded in the receipts. '
+             f'Default (pinned): {DEFAULT_NOW}')
+    args = parser.parse_args(argv)
+    try:
+        datetime.datetime.fromisoformat(args.now)
+    except ValueError:
+        parser.error(f'--now is not a valid ISO-8601 timestamp: {args.now!r}')
+    return args.now
+
+
+NOW = parse_now(sys.argv[1:])
 
 
 def sha(path):

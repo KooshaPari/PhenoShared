@@ -62,6 +62,8 @@ The observation timestamp defaults to a pinned constant, so re-running with no a
 python3 scripts/refresh_validation_receipts.py --now 2026-10-22T01:53:00+00:00
 ```
 
+`--now` must be a parseable ISO-8601 timestamp. A malformed or missing value is rejected with a usage error and a non-zero exit, rather than being written into the receipts unchecked.
+
 Order matters. `build_docket.py` writes the reading views and PDF; `refresh_validation_receipts.py` then derives the receipts and rewrites `SHA256SUMS.txt`. Running the generator first leaves the receipts describing the previous build.
 
 ## Closeout traceability and active links
