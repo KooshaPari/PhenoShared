@@ -66,6 +66,21 @@ python3 scripts/refresh_validation_receipts.py --now 2026-10-22T01:53:00+00:00
 
 Order matters. `build_docket.py` writes the reading views and PDF; `refresh_validation_receipts.py` then derives the receipts and rewrites `SHA256SUMS.txt`. Running the generator first leaves the receipts describing the previous build.
 
+## Re-pinning the source lock
+
+`scripts/relock_source_lock.py` re-pins selected source-lock entries after an intentional source change:
+
+```sh
+python3 scripts/relock_source_lock.py --path <path> [--path <path> ...]
+python3 scripts/relock_source_lock.py --all-repinable [--dry-run]
+```
+
+It refuses to re-pin a `LIVE_STATE_EXPECTED_TO_DRIFT` entry, and there is no override flag. That entry exists to hold a *stale* digest as the record that the live file was observed to drift; refreshing it would convert an observation into a fake invariant and silently erase the evidence of drift. The guard is an invariant of the tool, not a default, so it holds under every invocation.
+
+Only `STRICT`, `GENERATED_ARTIFACT` and `OBSERVED_EVIDENCE_RECEIPT` entries are re-pinnable. Every other entry keeps its committed digest byte for byte. `--dry-run` reports what would change without writing. After a re-pin, re-run `scripts/refresh_validation_receipts.py` to regenerate the derived receipts.
+
+The tool exists because an ad-hoc re-pin loop once re-pinned a live-drift entry and inverted the recorded drift count from 1 to 0. `tests/test_relock_source_lock.py` pins that behavior so the mistake cannot recur.
+
 ## Closeout traceability and active links
 
 The canonical JSON now owns requirement_crosswalk, unfinished_obligations, claims, master_criterion_mapping, forecast_components, links and publication_source. The renderer derives the separate JSON reading exports and actual publication.json; there is no hand-edited parallel inventory. `sync_master_traceability.py --kit KIT` updates only the existing PhaseA owner mapping/context and rebinds assignment digests in proposed results; actual kit render/verify remains required. It never locks scope or awards accepted product credit.
