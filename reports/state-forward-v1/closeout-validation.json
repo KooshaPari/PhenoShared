@@ -1,7 +1,7 @@
 {
   "observed_at": "2026-10-21T01:53:00+00:00",
   "snapshot_id": "browser-sfd-20261017T2237Z",
-  "source_sha256": "3f5c12e8bdf5287fd1a91de74aa01827f1c25ad91a9b6e1ac8edb059a520b774",
+  "source_sha256": "765ef0bca2293532c29f430cdce71023f159feeba2eadb83b11332f179999d1c",
   "checks": [
     {
       "name": "actual_sfd_validate",
@@ -32,6 +32,11 @@
       "name": "packaging_repair_merge_effect",
       "status": "NOT_RUN",
       "reason": "PR 694 is OPEN and not merged; main remains defective and the repair is not yet effective for consumers"
+    },
+    {
+      "name": "registry_acceptance_path_reproduced",
+      "status": "PASS",
+      "note": "The repair's acceptance path was re-executed against the real public interfaces of KooshaPari/PhenoRegistry (core and parent check-package validators, core self-test, and the repository's own 'just grade' gate) at branch scope and at origin/main as control. All ten checks recorded in registry-kit-packaging-repair-20261021.json reproduced their recorded exit codes and messages exactly, with no discrepancy. This is branch-scope behaviour only: PR 694 remains OPEN and unmerged and origin/main remains defective."
     }
   ],
   "crosswalk_rows": 15,

@@ -38,6 +38,6 @@
   },
   "formal_sfd_unchanged": true,
   "refresh_note": "Refreshed after recording the registry kit packaging repair in the canonical source. No verdict changed: all 100 cells and all four dimension counts are identical to the prior receipt. D5.Implementation and D5.Assurance notes were rewritten to cite the repair receipt and to separate branch-level repair from main-line effect. The source sha256 field below binds the dossier that produced this receipt.",
-  "source_sha256": "3f5c12e8bdf5287fd1a91de74aa01827f1c25ad91a9b6e1ac8edb059a520b774",
+  "source_sha256": "765ef0bca2293532c29f430cdce71023f159feeba2eadb83b11332f179999d1c",
   "rendered_counts_match": true
 }

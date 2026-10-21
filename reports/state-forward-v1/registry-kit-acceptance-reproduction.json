@@ -1,0 +1,132 @@
+{
+  "observed_at": "2026-10-21T03:19:00+00:00",
+  "check": "registry-kit-acceptance-path-reproduction",
+  "scope": "Independent re-execution of the registry kit packaging repair acceptance path against the real public interfaces of KooshaPari/PhenoRegistry, using the project's own validators (tools/pep.py check-package, tools/dossier.py check-package) and the project's own quality gate (just grade). No stub, mock, or synthetic fixture was used; every command below is the interface a consumer actually runs.",
+  "method": [
+    "clone the repository at the repair branch and at origin/main",
+    "run the core and parent check-package validators in both worktrees",
+    "run the same validators against a 'git archive' export of each ref",
+    "clone the branch fresh and confirm the manifest-declared log is physically present",
+    "append one byte to the log in an extracted copy and confirm the validators reject it",
+    "restore the byte-exact log and confirm the validators accept it again",
+    "run the repository's own quality gate (just grade)",
+    "use git check-ignore --no-index to confirm the .gitignore negation re-includes exactly one file and no other"
+  ],
+  "observed_results": [
+    {
+      "path": "origin/main @ 07305d66417e12b7760d43c3e1f3fb2237b87128",
+      "interface": "core tools/pep.py check-package",
+      "exit_code": 2,
+      "observed": "missing regular file: qualification/unit-tests.log"
+    },
+    {
+      "path": "origin/main @ 07305d66417e12b7760d43c3e1f3fb2237b87128",
+      "interface": "parent tools/dossier.py check-package",
+      "exit_code": 2,
+      "observed": "missing regular file: core-v1.0/qualification/unit-tests.log"
+    },
+    {
+      "path": "git archive of origin/main",
+      "interface": "core tools/pep.py check-package",
+      "exit_code": 2,
+      "observed": "missing regular file: qualification/unit-tests.log"
+    },
+    {
+      "path": "git archive of origin/main",
+      "interface": "parent tools/dossier.py check-package",
+      "exit_code": 2,
+      "observed": "missing regular file: core-v1.0/qualification/unit-tests.log"
+    },
+    {
+      "path": "fix/kit-self-contained-pkg-20261021 @ eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0",
+      "interface": "core tools/pep.py check-package",
+      "exit_code": 0,
+      "observed": "PASS, files_verified 183"
+    },
+    {
+      "path": "fix/kit-self-contained-pkg-20261021 @ eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0",
+      "interface": "parent tools/dossier.py check-package",
+      "exit_code": 0,
+      "observed": "CONSISTENT, files_checked 567, signature_status UNSIGNED"
+    },
+    {
+      "path": "git archive of eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0",
+      "interface": "core tools/pep.py check-package",
+      "exit_code": 0,
+      "observed": "PASS, files_verified 183"
+    },
+    {
+      "path": "git archive of eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0",
+      "interface": "parent tools/dossier.py check-package",
+      "exit_code": 0,
+      "observed": "CONSISTENT, files_checked 567, signature_status UNSIGNED"
+    },
+    {
+      "path": "fresh clone of the branch",
+      "interface": "filesystem presence of the manifest-declared log",
+      "exit_code": 0,
+      "observed": "present, 7405 bytes, sha256 3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1"
+    },
+    {
+      "path": "extracted copy with one byte appended to the log",
+      "interface": "core tools/pep.py check-package",
+      "exit_code": 2,
+      "observed": "manifest size mismatch: qualification/unit-tests.log"
+    },
+    {
+      "path": "extracted copy with one byte appended to the log",
+      "interface": "parent tools/dossier.py check-package",
+      "exit_code": 2,
+      "observed": "package digest mismatch: core-v1.0/qualification/unit-tests.log"
+    },
+    {
+      "path": "byte-exact log restored",
+      "interface": "core tools/pep.py check-package",
+      "exit_code": 0,
+      "observed": "PASS, files_verified 183"
+    },
+    {
+      "path": "fix/kit-self-contained-pkg-20261021 @ eaa8d9c",
+      "interface": "core tools/pep.py self-test",
+      "exit_code": 0,
+      "observed": "Ran 68 tests, OK"
+    },
+    {
+      "path": "fix/kit-self-contained-pkg-20261021 @ eaa8d9c",
+      "interface": "just grade (repository quality gate, pre-push hook path)",
+      "exit_code": 0,
+      "observed": "SCORE: 17 / 17 (100%), GRADE: A+"
+    },
+    {
+      "path": "fix/kit-self-contained-pkg-20261021 @ eaa8d9c",
+      "interface": "git check-ignore --no-index",
+      "exit_code": 0,
+      "observed": "the repaired log is not ignored; 8 tracked sibling .log files and 19 untracked .log files remain ignored"
+    }
+  ],
+  "reconciliation_with_existing_receipt": {
+    "referenced_receipt": "reports/registry-kit-packaging-repair-20261021.json",
+    "referenced_receipt_sha256": "1a41c501f8bfef9e6d67a22e1617cb035f6a074519890fc00917b354d05a0d0a",
+    "checks_independently_reproduced": [
+      "pre_fix_core_check_package_on_clean_archive_of_main",
+      "pre_fix_parent_check_package_on_clean_archive_of_main",
+      "post_fix_core_check_package_on_clean_archive_of_pushed_commit",
+      "post_fix_parent_check_package_on_clean_archive_of_pushed_commit",
+      "tamper_control_core",
+      "tamper_control_parent",
+      "restore_after_tamper",
+      "registry_repository_quality_gate",
+      "main_still_lacks_the_file"
+    ],
+    "discrepancies_found": [],
+    "note": "All ten checks recorded in the referenced receipt were re-executed against the real interfaces and reproduced the recorded exit codes and messages exactly. This receipt adds the checks the referenced receipt did not record: the working-tree (non-archive) path, a fresh-clone filesystem presence check, the core self-test, and the path-precision A/B control on the .gitignore negation."
+  },
+  "claim_limit": "This reproduces the repair's acceptance behaviour at branch scope. It does not establish independent authenticity (the manifest is UNSIGNED), product completion, offline qualification of a browser product, merge approval, or user acceptance. PR 694 remains OPEN and unmerged; origin/main remains defective.",
+  "authority_gated": {
+    "merge_required": true,
+    "pr": 694,
+    "pr_state_observed": "OPEN",
+    "main_head_observed": "07305d66417e12b7760d43c3e1f3fb2237b87128",
+    "note": "The repair becomes effective for consumers only at an authority-gated merge."
+  }
+}

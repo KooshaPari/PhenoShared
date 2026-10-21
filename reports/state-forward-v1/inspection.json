@@ -1,7 +1,7 @@
 {
-  "observed_at": "2026-10-21T02:35:00+00:00",
+  "observed_at": "2026-10-21T03:20:30+00:00",
   "snapshot_id": "browser-sfd-20261017T2237Z",
-  "pdf_sha256": "1d37939471a2f442db01d83f087d38a7d10aba52c543d60561b86fca9de716c6",
+  "pdf_sha256": "cbd0c1b00fc48d7398f4a78fe355ea019e4504bf6bc4a3995f8deaedda70a309",
   "page_count": 32,
   "rendering": "Poppler static PDF file rasterization; no screen/browser capture",
   "render_scale": "pdftoppm -scale-to 1250 -png (raster width 1250 px)",
@@ -72,7 +72,9 @@
     "p-28.png": "49778ab0c50538a52bca1775c856232ca805c426d22ab805a8038b293e129e95",
     "p-29.png": "5c193fb785018f29cc461959e6beb75aab3aa784c288bd19a3175d8713486a5b",
     "p-30.png": "a86b1592cd68a64c254425b1d1da64558831fa8a0672b16dd4e9bc0b8133cc8e",
-    "p-31.png": "d5ae8fb5643ec54c080c4912812f0fe88aab572ea9afb146e7f801f54267311c",
+    "p-31.png": "1fb452944c87a37d48cd90871f308d7be81b3cfd9b1cde57120cc92c398a061a",
     "p-32.png": "4c7cfcc894665b566d19a50e6ef695cabc610ef197270fa488a2e89ef27118c7"
-  }
+  },
+  "pdf_bytes": 96420,
+  "refresh_note": "Refreshed after the registry acceptance-path reproduction receipt was added and cited from the D5 cells. The PDF changed because the D5 citation column and the owner-cockpit section now reference the new receipt; the previous PDF digest was 1d37939471a2f442db01d83f087d38a7d10aba52c543d60561b86fca9de716c6 at 32 pages. Page count is unchanged at 32. The rendered page hashes were recomputed from the current PDF with the same pdftoppm -scale-to 1250 -png rasterization."
 }
