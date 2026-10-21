@@ -1,0 +1,68 @@
+{
+  "version": "0.7.1-rc.5",
+  "date": "2026-10-03",
+  "sourceRevision": "7704be864c47a69eea0e1ff1fa9c94eef6fa7516",
+  "wbs": [
+    "W05.9",
+    "W12.3"
+  ],
+  "checks": [
+    {
+      "level": "L1",
+      "suite": "core safety and TPS",
+      "passed": 30
+    },
+    {
+      "level": "L2",
+      "suite": "worker, scheduler, storage integration",
+      "passed": 12
+    },
+    {
+      "level": "L1",
+      "suite": "registration geometry",
+      "passed": 20
+    },
+    {
+      "level": "L0",
+      "suite": "release identity",
+      "passed": 26
+    },
+    {
+      "level": "L0",
+      "suite": "runtime wiring",
+      "status": "passed"
+    }
+  ],
+  "deployment": {
+    "status": "success",
+    "provider": "Vercel Git integration",
+    "sourceRevision": "0bbc88c0f503dfd5be251f4abb1c492e701769e4",
+    "deploymentId": "8LrR14yNQdcstGY98e55jEHNEyaP",
+    "liveVersion": "0.7.1-rc.5",
+    "origin": "https://pose-roulette-v48-vercel.vercel.app/"
+  },
+  "actualModelInference": "not newly executed",
+  "targetPhoneEvidence": "not newly executed",
+  "spend": 0,
+  "liveBrowser": {
+    "level": "L2",
+    "fixtures": "synthetic reference and original",
+    "passed": [
+      "reference add and terminal usable-guide warning",
+      "spin and selected pose",
+      "original attachment and no-overlay review",
+      "recap MP4 DOM metadata",
+      "template pack presents seven ordered files"
+    ],
+    "recap": {
+      "durationSeconds": 8.309042,
+      "width": 720,
+      "height": 1280,
+      "readyState": 4
+    },
+    "download": {
+      "status": "unverified",
+      "reason": "both supported browser download mechanisms timed out on the original blob link"
+    }
+  }
+}

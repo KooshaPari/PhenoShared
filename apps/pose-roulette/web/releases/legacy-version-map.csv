@@ -1,0 +1,42 @@
+historical_label,new_label_or_lookup,status,note
+,0.7.1-rc.20,Web release candidate,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.19,Web release candidate,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.18,Web release candidate,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.17,Web release candidate; deployed to existing Vercel site,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.16,Web release candidate; deployed to existing Vercel site,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.15,Web release candidate; deployed to existing Vercel site,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.14,Web release candidate; deployed to existing Vercel site,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.13,Web release candidate; deployed to existing Vercel site,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.12,Web release candidate; deployment evidence recorded separately,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.11,Web release candidate; deployment evidence recorded separately,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.10,Web release candidate; deployment evidence recorded separately,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.9,Web release candidate; deployment evidence recorded separately,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.8,Web release candidate; deployment evidence recorded separately,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.7,Web release candidate; deployment evidence recorded separately,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.6,Web release candidate; deployment evidence recorded separately,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.5,Web release candidate; deployment pending,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.4,Web release candidate; phone acceptance pending,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.3,Web release candidate; phone acceptance pending,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.2,Web release candidate; phone acceptance pending,New migration package; v5.0 contents remain archived under old filename.
+,0.7.1-rc.1,Source candidate; not deployed or device-qualified,New migration package; v5.0 contents remain archived under old filename.
+,0.7.0,Web package,New migration package; v5.0 contents remain archived under old filename.
+,0.6.0,Web package,New migration package; v5.0 contents remain archived under old filename.
+,0.5.2,Web package,New migration package; v5.0 contents remain archived under old filename.
+,0.5.1,Web package,New migration package; v5.0 contents remain archived under old filename.
+"v5.0, 5.0.0",0.5.0,Web package,New migration package; v5.0 contents remain archived under old filename.
+v4.9,0.4.9,Web package,Lookup alias only; not an originally published SemVer tag.
+v4.8,0.4.8,Web package,Lookup alias only; not an originally published SemVer tag.
+v4.7,0.4.7,Web package,Lookup alias only; not an originally published SemVer tag.
+v4.6,0.4.6,Source checkpoint,Lookup alias only; not an originally published SemVer tag.
+v4.5,0.4.5,Web package,Lookup alias only; not an originally published SemVer tag.
+v4.4,0.4.4,Web package,Lookup alias only; not an originally published SemVer tag.
+v4.3,0.4.3,Web package,Lookup alias only; not an originally published SemVer tag.
+v4.2,0.4.2,Web package,Lookup alias only; not an originally published SemVer tag.
+v4.1,0.4.1,Web package,Lookup alias only; not an originally published SemVer tag.
+v4.0,0.4.0,Source checkpoint,Lookup alias only; not an originally published SemVer tag.
+v3.0.1,retain original legacy label,Web package · camera-era branch,"Ambiguous/early numbering preserved, not compressed into a fabricated SemVer."
+"camera v1.3, 1.3.0",retain original legacy label,Web package · camera-era branch,"Ambiguous/early numbering preserved, not compressed into a fabricated SemVer."
+"camera v1.2, 1.2.0, v2 camera test lineage",retain original legacy label,Source checkpoint · camera prototype,"Ambiguous/early numbering preserved, not compressed into a fabricated SemVer."
+"v1.0.2, pose-roulette-drop.zip",retain original legacy label,Web package,"Ambiguous/early numbering preserved, not compressed into a fabricated SemVer."
+"pose-roulette-fixed.zip, unversioned startup fixes",retain original legacy label,Web artifact,"Ambiguous/early numbering preserved, not compressed into a fabricated SemVer."
+"initial release, v1.0, pose-roulette.zip",retain original legacy label,Web package,"Ambiguous/early numbering preserved, not compressed into a fabricated SemVer."

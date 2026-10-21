@@ -1,0 +1,17 @@
+{
+  "level": "L1",
+  "passed": 3,
+  "solver": "bundled thin-plate-spline 0.1.0",
+  "unsafeExample": {
+    "valid": false,
+    "reason": "mesh-inversion",
+    "maxDisplacement": 0.5020554843787005,
+    "minAreaRatio": -0.49799877722348074,
+    "maxAreaRatio": 2.1533701672945855,
+    "foldovers": 24,
+    "bendingEnergy": 23.683410723532596,
+    "anchorResidual": 4.174438572590589e-16,
+    "canonicalMismatch": 0.06275,
+    "adaptedResidual": 4.174438572590589e-16
+  }
+}

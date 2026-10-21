@@ -1,0 +1,8 @@
+{
+  "level": "L2",
+  "environment": "Node VM, real save function, mocked IndexedDB",
+  "passed": 1,
+  "tests": [
+    "stalled write aborts; queued next write completes; save count releases"
+  ]
+}

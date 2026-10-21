@@ -1,0 +1,24 @@
+{
+  "version": "0.7.1-rc.13",
+  "source_baseline": "6fd553b984327883dc33e993ba593eb9c8d66d29",
+  "change": "Normalize independently available anatomical term weights; no invented torso evidence",
+  "qualification": "L1/L2 regression only; no model or phone acceptance",
+  "validation": {
+    "core_named_cases": 29,
+    "reliability_test_files": 11,
+    "registration_named_cases": 23,
+    "release_identity_checks": 26,
+    "public_asset_checksums": 38,
+    "release_browser_tests": "not run: playwright unavailable; both scripts syntax validated with version-derived current assertions; explicit historical migration assertions retained",
+    "camera_diff": "version substitutions only"
+  },
+  "evidence": [
+    "tests-reliability/core.test.cjs",
+    "evidence-reliability/core.json"
+  ],
+  "counterexamples": [
+    "unsupported wrist stays below no-landmark score",
+    "low visibility/presence and off-image wrist neutral",
+    "measured unsupported torso still zero and penalized"
+  ]
+}

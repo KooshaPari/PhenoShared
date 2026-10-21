@@ -1,0 +1,9 @@
+{
+  "level": "L2",
+  "passed": 2,
+  "tests": [
+    "strong reference skips rotation passes",
+    "weak reference rescues and maps landmarks back without inventing world-space rotation"
+  ],
+  "model": "injected fake detector"
+}

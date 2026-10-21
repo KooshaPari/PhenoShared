@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-04",
+  "release": "0.7.1-rc.11",
+  "registration": {"level": "L1", "passed": 23, "command": "node tests-v48/registration.test.cjs", "environment": "Actual numerical registration and Lock code with synthetic masks and landmarks", "newRegression": "Late, nonfinite and duplicate negative observations preserve newer lock; fresh miss clears; older hit cannot reacquire; three fresh frames reacquire"},
+  "fullSuite": {"command": "node --test tests-reliability/*.test.cjs", "filesPassed": 11, "levels": ["L0", "L1", "L2"], "note": "File count is not product acceptance case count."},
+  "releaseIdentityChecksPassed": 26,
+  "publicAssetChecksumsVerified": 38,
+  "deploymentVerified": false,
+  "actualModelInferenceNewlyVerified": false,
+  "physicalTargetPhoneNewlyVerified": false
+}

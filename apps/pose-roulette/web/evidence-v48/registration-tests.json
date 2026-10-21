@@ -1,0 +1,30 @@
+{
+  "level": "L1",
+  "kind": "real numerical algorithm on synthetic masks; no model inference",
+  "passed": 23,
+  "tests": [
+    "empty mask has no shape lock",
+    "all-foreground mask rejected",
+    "invalid dimensions and NaN do not become foreground",
+    "two comparable disconnected people are ambiguous",
+    "describe does not mutate accepted reference",
+    "recover coarse translation",
+    "recover coarse rotation",
+    "recover coarse landscape",
+    "similarity transform does not normalize away changed legs",
+    "unrelated circle is not a pose match",
+    "manual mirror is represented in matrix, never silently invented",
+    "core joint registration is exact across aspect ratios",
+    "missing core joints do not fabricate fit",
+    "wider limbs remain an error after torso alignment",
+    "round trip coordinate transform",
+    "shape lock needs three independent consistent observations",
+    "bounded mask deformation improves a near silhouette without changing canonical evidence",
+    "bounded mask deformation never chases a large family change",
+    "bounded TPS anchors move part-way toward a near live pose",
+    "bounded TPS anchors reject a materially different family",
+    "nonfinite or out-of-range torso confidence cannot produce a BODY transform",
+    "mirrored body registration uses visible paired joints rather than same-index visibility",
+    "late negative observations cannot erase a newer acquired shape lock"
+  ]
+}

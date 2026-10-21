@@ -1,0 +1,19 @@
+{
+  "version": "0.7.1-rc.14",
+  "change": "Flag broad continuous foreground contact with an image edge for an enhanced retry and manual review",
+  "source_observation": {
+    "model_execution": "RC12 actual browser model completed on two difficult private references; this RC14 candidate did not rerun inference",
+    "case_1": "A person mask visibly included pavement below the boots despite a shape score near 1 before this fix; its saved binary mask reaches the bottom edge across 76.4% of width, with a 62.9% continuous run",
+    "case_2": "The second saved binary mask had no image-edge contact",
+    "offline_rc14_scoring": [
+      {"case": 1, "score": 0.58, "bottom_run_fraction_on_scoring_grid": 0.625, "border_spill_risk": true},
+      {"case": 2, "score": 1.0, "border_spill_risk": false}
+    ]
+  },
+  "qualification": {
+    "core_named_cases": 31,
+    "adversarial_cases": ["connected foreground extending broadly to the image bottom triggers retry and review", "narrow valid frame-edge contact stays unflagged"],
+    "limitations": ["A cropped but valid torso may trigger review", "An attached false foreground away from all edges remains undetected", "RC14 enhanced model retry and phone acceptance unobserved", "No annotated ground truth or segmentation IoU", "Existing cached guides require reprocessing for the new signal"]
+  },
+  "privacy": "No source images, masks, deck exports or image-derived fingerprints are included in this repository evidence file"
+}

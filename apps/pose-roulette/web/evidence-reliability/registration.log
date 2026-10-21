@@ -1,0 +1,20 @@
+PASS empty mask has no shape lock
+PASS all-foreground mask rejected
+PASS invalid dimensions and NaN do not become foreground
+PASS two comparable disconnected people are ambiguous
+PASS describe does not mutate accepted reference
+PASS recover coarse translation
+PASS recover coarse rotation
+PASS recover coarse landscape
+PASS similarity transform does not normalize away changed legs
+PASS unrelated circle is not a pose match
+PASS manual mirror is represented in matrix, never silently invented
+PASS core joint registration is exact across aspect ratios
+PASS missing core joints do not fabricate fit
+PASS wider limbs remain an error after torso alignment
+PASS round trip coordinate transform
+PASS shape lock needs three independent consistent observations
+PASS bounded mask deformation improves a near silhouette without changing canonical evidence
+PASS bounded mask deformation never chases a large family change
+PASS bounded TPS anchors move part-way toward a near live pose
+PASS bounded TPS anchors reject a materially different family

@@ -1,0 +1,26 @@
+PASS Product version is strict SemVer
+PASS Migration version is not a floating-point conversion
+PASS Current manifest/history/VERSION agree
+PASS Page metadata uses current version
+PASS Help version uses current version
+PASS Startup notice uses current version
+PASS Camera diagnostic version uses current version
+PASS App-shell service worker uses current version
+PASS Manifest version uses current version
+PASS Public release identity matches source identity
+PASS What is new link exists only once
+PASS Change history opens separately
+PASS No storage/cache invalidation from mere rename
+PASS Deck format and schema retained
+PASS Independent technical and user notes
+PASS No duplicate release ids
+PASS New baseline is latest and initial release survives
+PASS Unconfirmed v4.0 and v4.6 are not marked shipped
+PASS Known 34/72 stall retained in history
+PASS No native binary falsely declared delivered
+PASS No phantom old v2.x release
+PASS Public history is self-contained
+PASS All note assets are cached together
+PASS App-shell precache paths exist
+PASS Readable notes share one reviewed history generator
+25 release-identity checks passed
