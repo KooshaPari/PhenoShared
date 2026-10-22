@@ -1,0 +1,243 @@
+{
+  "observed_at": "2026-10-22T07:26:00+00:00",
+  "check": "publication-index-pdf-pointer-resolution",
+  "scope": "Resolution of the dangling pointer on 01-INDEX.md line 15, which named `browser-project-audit-20261017.pdf` as a formatted combined reading copy. This receipt records what the preserved evidence actually shows, the text change applied to 01-INDEX.md, and the limits of that change. It is additive: no prior receipt, the six Markdown audit files, the docket, the source lock, or any generated manifest was modified, retracted, or restated. No artifact was reconstructed, regenerated, or committed.",
+  "supersedes": null,
+  "superseded_by": null,
+  "relation_to_prior_receipts": {
+    "reports/registry-kit-packaging-merge-20261021.json": "Retained unchanged. Its observations concern PhenoRegistry PR 694 and are unaffected by this receipt.",
+    "reports/master-closeout-validation-20261017.json": "Retained unchanged. It concerns the Master Kit owner package and makes no claim about any PDF reading copy.",
+    "reports/state-forward-v1/**": "Retained unchanged. The docket, its build.json, publication.json and source lock were read only. See escalations_to_coordinator for the changes this receipt implies but does not make.",
+    "no_prior_receipt_was_rewritten": true
+  },
+  "target_repository": {
+    "repository": "KooshaPari/phenoreg-browser-audit",
+    "default_branch": "main",
+    "commit_at_observation": "52d2e46a195c92dc4efbc31ee265c8820308bf57",
+    "head_of_01_index_md_when_observed": "52d2e46a195c92dc4efbc31ee265c8820308bf57"
+  },
+  "outcome": {
+    "selected": "(a) fix-the-pointer, with the artifact located and verified outside the repository",
+    "outcome_b_rebuild_was_not_available": true,
+    "why": "Outcome (b) in the task was conditioned on the preserved tmp/pdfs page renders being the pages of the named PDF. They are not. They positively depict a different document. Nothing was rebuilt, because no faithful reconstruction was possible or permitted. The named PDF was then located intact outside the repository and verified by digest, so the pointer fix records a located artifact rather than an assumed loss."
+  },
+  "findings": {
+    "pointer_was_dangling_with_respect_to_this_repository": {
+      "named_file": "browser-project-audit-20261017.pdf",
+      "tracked_in_repo": false,
+      "present_on_disk_in_repo": false,
+      "ever_tracked_on_any_branch": false,
+      "git_history_evidence": "`git log --all --diff-filter=A -- '*browser-project-audit*'` returned no commits; `git log --all --diff-filter=A --name-only -- '*.pdf'` returned exactly one added PDF across all branches, output/pdf/browser-state-forward-docket.pdf at dbd2d35.",
+      "built_by_any_script_here": false,
+      "builder_evidence": "scripts/build_docket.py line 61 is the only PDF output path in the repository and writes output/pdf/browser-state-forward-docket.pdf. No file under scripts/, tests/, or tools/ contains the string 'browser-project-audit'.",
+      "pinned_by_repo_sha256sums": false,
+      "repo_sha256sums_evidence": "SHA256SUMS.txt lists exactly six entries, all Markdown files 01-06. It contains no PDF entry.",
+      "only_reference_in_repo": "01-INDEX.md line 15 (before this change). A repository-wide grep for 'browser-project-audit' and for 'reading copy', excluding tmp/, returned that single line and nothing else."
+    },
+    "pointer_is_pre_existing": {
+      "01_index_md_has_exactly_one_commit": true,
+      "introducing_commit": "192ccd6fad026ca3799648313beb3eb2a35295fd",
+      "introducing_commit_subject": "docs(audit): publish browser project audit set",
+      "introducing_commit_date": "2026-10-16T22:22:58-07:00",
+      "note": "The commits that produced the current docket never touched 01-INDEX.md. The dangling pointer was written at initial publish and has never been edited since."
+    },
+    "tmp_pdfs_evidence_depicts_a_different_document": {
+      "conclusion": "The 231 preserved files under tmp/pdfs/ are page renders and extractions of the state-forward docket, NOT of the named combined reading copy. They are therefore not usable as source pages for outcome (b).",
+      "document_title_recorded_in_bbox_html": "Browser Project State and Forward Docket",
+      "producer_recorded_in_bbox_html": "ReportLab PDF Library - (opensource)",
+      "author_recorded_in_bbox_html": "KooshaPari / Codex",
+      "header_slugs_observed_in_extracted_text": [
+        "browser-sfd-20261017T0933Z (bbox.html)",
+        "browser-sfd-20261017T1953Z (final-text.txt, closeout-text.txt)",
+        "browser-sfd-20261017T2212Z (accuracy-text.txt)",
+        "browser-sfd-20261017T2237Z (final2245-01.png, visually confirmed)"
+      ],
+      "page_set_counts": {
+        "accuracy-page": 25,
+        "accuracy-final-page": 25,
+        "compact-page": 25,
+        "clean-page": 26,
+        "closeout-page": 26,
+        "final-page": 26,
+        "final2237": 30,
+        "final2245": 30,
+        "inspect2237": 5,
+        "final-changed": 1,
+        "total_png": 219
+      },
+      "non_png_inventory": {
+        "txt": ["accuracy-text.txt", "accuracy-urls.txt", "closeout-text.txt", "closeout-urls.txt", "final-text.txt", "final-urls.txt"],
+        "html": ["bbox.html", "accuracy-bbox.html", "closeout-bbox.html", "final-bbox.html"],
+        "json": ["final-changed-list.json", "reviewed-precompact-png-hashes.json"],
+        "total_files_under_tmp_pdfs": 231
+      },
+      "final_changed_list_json_contents": [1, 28, 29, 30],
+      "reviewed_precompact_png_hashes_json": "sha256 map for clean-page-01..26, used to review page renders before compaction",
+      "negative_test_against_the_six_markdown_files": {
+        "method": "Counted fixed-string occurrences of the six files' distinctive markers in the three extracted text files.",
+        "markers_tested": ["Reading order", "Browser/computer-use audit bundle", "FULL-STATE", "GOALS-AND-REQUIREMENTS", "GAPS-AND-TIMING", "FORWARD-PATH-AND-ACCEPTANCE", "EVIDENCE-AND-SOURCE"],
+        "result": "0 occurrences of 'Reading order' and of the bundle title in all three text files; 0 occurrences of four of the five Markdown filenames. The single 'FULL-STATE' hit is a source-pointer mention inside the docket, not the prose of 02-FULL-STATE.md. The docket renders W01/R01 identifiers of its own, which are not the prose of 03-GOALS-AND-REQUIREMENTS.md.",
+        "conclusion": "The rendered pages do not carry the combined reading copy's content."
+      },
+      "url_annotation_files_are_not_a_source_url": {
+        "finding": "The three *-urls.txt files list per-page Annotation URLs. Every entry is a github.com link (audit repository blobs, qualification candidates, PhenoRegistry PR 664, the agent-browser source tree). None is a rendered web page URL, so these files record hyperlink targets inside a locally generated PDF, not a fetch of a live HTML document.",
+        "representative_entries": [
+          "https://github.com/KooshaPari/PhenoRegistry/pull/664",
+          "https://github.com/KooshaPari/PhenoRegistry/blob/05e163820f1a207f2f827a5485ce6ca04084107f/handbook/specs/assessment/state-forward-docket-v1/CONTRACT.md",
+          "https://github.com/KooshaPari/phenoreg-browser-audit/blob/main/reports/state-forward-v1/publication.json"
+        ]
+      },
+      "first_page_visually_confirmed": {
+        "file": "tmp/pdfs/final2245-01.png",
+        "observed_heading": "00 / Two-minute cockpit",
+        "observed_slug": "browser-sfd-20261017T2237Z | 2026-10-17T22:37:55.578749+00:00",
+        "observed_footer": "Browser / Computer Use | evidence-bound project docket"
+      }
+    },
+    "comparison_against_the_repos_own_pdf": {
+      "repo_artifact": "output/pdf/browser-state-forward-docket.pdf",
+      "sha256": "dbc551018920cfc9de561ff5ce7f85d3fca553568dd1c035024964b5831bee2b",
+      "bytes": 97764,
+      "pages": 32,
+      "title": "Browser Project State and Forward Docket",
+      "producer": "ReportLab PDF Library - (opensource)",
+      "author": "KooshaPari / Codex",
+      "header_slug_on_page_1": "browser-sfd-20261017T2237Z | 2026-10-17T22:37:55.578749+00:00",
+      "relation_to_tmp_renders": "Same document family and same 2237Z slug as the largest tmp/pdfs render set, but the committed artifact is 32 pages while the largest preserved render set is 30 pages. The renders are an earlier or partial rendering of the docket, not a byte-faithful copy of the committed artifact.",
+      "this_is_a_different_document_from_the_named_pdf": true
+    },
+    "located_artifact": {
+      "found": true,
+      "path_outside_repository": "/Users/kooshapari/Downloads/browser-project-audit-20261017/browser-project-audit-20261017.pdf",
+      "enclosing_directory": "/Users/kooshapari/Downloads/browser-project-audit-20261017",
+      "bytes": 33802,
+      "sha256": "89253c524a1a119bee2bfffac65835ddddba99fc8a33d8cdb35d8cec38a1a906",
+      "pages": 12,
+      "page_size": "792 x 612 pts (letter, landscape)",
+      "title": "Browser and Computer-Use Project Audit",
+      "subject": "Full state, requirements, gaps, forward path, and evidence",
+      "author": "Project Audit",
+      "producer": "ReportLab PDF Library - (opensource)",
+      "creation_date": "2026-10-16T21:54:22-07:00",
+      "digest_corroborated_by": {
+        "manifest": "/Users/kooshapari/Downloads/browser-project-audit-20261017/SHA256SUMS.txt",
+        "manifest_sha256": "cb311404e731f578d1ec5a437966d6f9a94af33a10f163896929908cbfbe5594",
+        "manifest_entry": "89253c524a1a119bee2bfffac65835ddddba99fc8a33d8cdb35d8cec38a1a906  browser-project-audit-20261017.pdf",
+        "note": "The artifact's digest matches an entry in the deliverable directory's own contemporaneous manifest. This binds the located bytes to that directory. It is not an independent attestation and not a signature."
+      },
+      "section_mapping_verified_against_tracked_markdown": [
+        {"pdf_page": 1, "pdf_first_line": "Browser/computer-use audit bundle", "markdown_file": "01-INDEX.md", "markdown_h1": "# Browser/computer-use audit bundle", "match": true},
+        {"pdf_page": 2, "pdf_first_line": "Browser/computer-use: full state and forward path", "markdown_file": "02-FULL-STATE.md", "markdown_h1": "# Browser/computer-use: full state and forward path", "match": true},
+        {"pdf_page": 5, "pdf_first_line": "Goals, work packages, and requirements", "markdown_file": "03-GOALS-AND-REQUIREMENTS.md", "markdown_h1": "# Goals, work packages, and requirements", "match": true},
+        {"pdf_page": 7, "pdf_first_line": "Gaps, controls, and estimates", "markdown_file": "04-GAPS-AND-TIMING.md", "markdown_h1": "# Gaps, controls, and estimates", "match": true},
+        {"pdf_page": 9, "pdf_first_line": "Forward path and acceptance", "markdown_file": "05-FORWARD-PATH-AND-ACCEPTANCE.md", "markdown_h1": "# Forward path and acceptance", "match": true},
+        {"pdf_page": 11, "pdf_first_line": "Evidence and source record", "markdown_file": "06-EVIDENCE-AND-SOURCE.md", "markdown_h1": "# Evidence and source record", "match": true}
+      ],
+      "page_1_reproduces_01_index_md_body": {
+        "observed": "Extracted page-1 text reproduces the title, the snapshot-basis paragraph, the trial-boundary paragraph, the Reading order heading with all five numbered entries, and the exact prior pointer sentence 'The Markdown files are the navigable source set. browser-project-audit-20261017.pdf is a formatted combined reading copy.'",
+        "significance": "The located PDF contains the very sentence this receipt qualifies. Its page 1 is a rendering of the pre-change 01-INDEX.md, so the located artifact and the repository's committed index are consistent with each other."
+      },
+      "source_set_byte_identical_to_tracked_files": {
+        "method": "sha256 of each of the six Markdown files in the located deliverable directory compared against the same files as tracked in this repository.",
+        "01-INDEX.md": "f982b418c753a066704b59ad74aff39ceb127c6a09165fa777c90ee73740197a",
+        "02-FULL-STATE.md": "cf17ba00e2b7249c827123a9ab5badb8ce5d913a5ef93ca49b4cecf7172802be",
+        "03-GOALS-AND-REQUIREMENTS.md": "472342a4dfd4783f7bea2deb423b43285b349d9d75cfad0a708a429015a6cbf8",
+        "04-GAPS-AND-TIMING.md": "bb3eb78c3968e2e48162d7cf88165dbd352c0a45e64cc1f25032531cca844099",
+        "05-FORWARD-PATH-AND-ACCEPTANCE.md": "3c0eaf6bd984e1e97a88e8558f5573fe262ee87818d71a95c0d7764194783469",
+        "06-EVIDENCE-AND-SOURCE.md": "f134b9fbdebe188ed7f1f4ca95e6ceaa2f14a052a81f0f7bd330e536bd22e71d",
+        "result": "All six are byte-identical between the located deliverable directory and this repository's tracked copies. The first six digests are exactly the six entries in this repository's SHA256SUMS.txt.",
+        "note": "The located manifest additionally lists the PDF and an upstream source file; the repository's SHA256SUMS.txt lists only the six Markdown files."
+      },
+      "not_committed_to_this_repository": true,
+      "why_not_committed": "Committing the located PDF would create a new binary in the repository that is covered by no manifest. The repository's only PDF namespace is output/pdf/, whose contents are digested in reports/state-forward-v1/build.json and reports/state-forward-v1/publication.json and governed by the source lock. Adding to that namespace implies changes to files owned by another worker and outside this task's ownership, so the decision to commit and pin is escalated rather than taken here."
+    },
+    "search_scope_that_located_the_artifact": {
+      "why_recorded": "So the strength of 'a copy was located outside the repository' is not overstated. The following scope was actually searched; it is not an exhaustive search of the machine.",
+      "searched_read_only": [
+        "ls of /Users/kooshapari/Downloads (directory listing)",
+        "ls of /Users/kooshapari/Downloads/browser-project-audit-20261017",
+        "a bounded name-only find over /Users/kooshapari/Downloads, /Users/kooshapari/Documents, /Users/kooshapari/Desktop and /Users/kooshapari/CodeProjects at -maxdepth 3 for the name 'browser-project-audit*'"
+      ],
+      "not_searched": [
+        "the remainder of the filesystem",
+        "cloud storage, mail archives, chat or issue exports",
+        "any remote host or backup"
+      ],
+      "claim_limit": "The artifact is known to exist at the recorded path with the recorded digest at the observation time. No claim is made that this is the only surviving copy, nor that other copies are absent."
+    }
+  },
+  "applied_change": {
+    "file": "01-INDEX.md",
+    "line": 15,
+    "prior_sentence": "The Markdown files are the navigable source set. `browser-project-audit-20261017.pdf` is a formatted combined reading copy.",
+    "new_sentence": "The Markdown files are the navigable source set and are the only reading set present in this repository. `browser-project-audit-20261017.pdf` was a local-only formatted combined reading copy of this index and files 02-06, produced 2026-10-16. It was never committed here, no script in this repository builds it, and `SHA256SUMS.txt` does not pin it, so the name is a historical pointer rather than an available artifact. A copy was located outside the repository; `reports/pdf-pointer-resolution-20261022.json` records its digest, the scope of the search that found it, and the supporting evidence.",
+    "file_sha256_before": "f982b418c753a066704b59ad74aff39ceb127c6a09165fa777c90ee73740197a",
+    "file_sha256_after": "c2e421b5ece006890c54bebe6d4da8b8befe16d37832763d8f3b2d0a8541c031",
+    "file_bytes_after": 1892,
+    "history_preserved": "The prior sentence's factual content is retained and made explicit rather than erased: the file name is kept, the combined-reading-copy role is kept, the 2026-10-16 production date is stated, and the reason it is unavailable here is stated. No replacement document was created.",
+    "other_files_modified": "none"
+  },
+  "not_claimed": [
+    "Not claimed: that the named PDF was ever committed to this repository. It was never tracked on any branch.",
+    "Not claimed: that the located PDF is verified against a canonical upstream source. Its digest is corroborated only by the deliverable directory's own manifest.",
+    "Not claimed: that any user reviewed or accepted the located PDF, or that the pointer fix is user-accepted. No acceptance evidence was collected.",
+    "Not claimed: that the located PDF's rendering is authoritative, reproducible, or regenerable. Its generating script was not located and the PDF cannot be rebuilt from this repository.",
+    "Not claimed: that the located PDF's text is byte-identical to the Markdown source. It is a formatted rendering; only page-1 text reproduction and section-title mapping were verified.",
+    "Not claimed: that the tmp/pdfs renders show the named PDF's pages. They show the docket and are explicitly not a usable source for the named PDF.",
+    "Not claimed: that the tmp/pdfs renders are a byte-faithful copy of the committed docket PDF. The committed artifact is 32 pages and the largest preserved render set is 30.",
+    "Not claimed: that the located artifact is the only surviving copy, or that a broader search found no others.",
+    "Not claimed: that the located PDF is complete, current, or supersedes the committed Markdown set. It was produced 2026-10-16 and the six Markdown files are byte-identical to its sources.",
+    "Not claimed: that this receipt changes the source lock, build.json, publication.json, or SHA256SUMS.txt. It changes none of them.",
+    "Not claimed: that the tmp/pdfs evidence was modified, staged, or committed. It remains untracked and unmodified at 231 files."
+  ],
+  "escalations_to_coordinator": [
+    {
+      "item": "Whether to commit the located PDF into this repository",
+      "status": "NOT_DONE_OUT_OF_SCOPE",
+      "reason": "Requires adding a binary to the output/pdf/ namespace whose contents are digested in reports/state-forward-v1/build.json and reports/state-forward-v1/publication.json and governed by the source lock. Those files are owned by another worker and are explicitly outside this task's ownership.",
+      "suggested_path_if_approved": "output/pdf/browser-project-audit-20261017.pdf",
+      "expected_digest": "89253c524a1a119bee2bfffac65835ddddba99fc8a33d8cdb35d8cec38a1a906",
+      "expected_bytes": 33802,
+      "command_if_approved": "cp /Users/kooshapari/Downloads/browser-project-audit-20261017/browser-project-audit-20261017.pdf output/pdf/browser-project-audit-20261017.pdf && shasum -a 256 output/pdf/browser-project-audit-20261017.pdf",
+      "follow_on_required": "If that copy is approved, the build and publication receipts must be regenerated or amended so the new output is digested, and the source lock must be re-pinned. This receipt does not perform any of that."
+    },
+    {
+      "item": "Whether to add the located PDF's digest to the repository's SHA256SUMS.txt",
+      "status": "NOT_DONE_OUT_OF_SCOPE",
+      "reason": "SHA256SUMS.txt is explicitly outside this task's ownership.",
+      "expected_entry": "89253c524a1a119bee2bfffac65835ddddba99fc8a33d8cdb35d8cec38a1a906  browser-project-audit-20261017.pdf",
+      "command_if_approved": "python3 scripts/relock_source_lock.py --add --path <path-to-the-copied-pdf>",
+      "note": "The exact --add invocation should be confirmed against scripts/relock_source_lock.py's current usage before running. The script was read but not executed in any mode."
+    },
+    {
+      "item": "01-INDEX.md now no longer matches the repository SHA256SUMS.txt entry",
+      "status": "REQUIRES_COORDINATOR_ACTION",
+      "reason": "SHA256SUMS.txt pins 01-INDEX.md at f982b418c753a066704b59ad74aff39ceb127c6a09165fa777c90ee73740197a. This task changed 01-INDEX.md to c2e421b5ece006890c54bebe6d4da8b8befe16d37832763d8f3b2d0a8541c031. SHA256SUMS.txt is outside this task's ownership and was deliberately left untouched, so it is now stale for that one entry.",
+      "required_action": "The coordinator should re-pin the 01-INDEX.md entry, or accept that the six Markdown entries describe the 2026-10-16 published set rather than the current working tree. Note that the new 01-INDEX.md hash deliberately differs from the digest recorded in the located 2026-10-16 deliverable manifest, which continues to describe the pre-change file."
+    }
+  ],
+  "verification": {
+    "test_command": "python3 -m pytest tests/ -q",
+    "baseline_before_change": "60 passed",
+    "result_after_change": "69 passed",
+    "added_test": "tests/test_publication_index.py",
+    "added_test_count": 9,
+    "mutation_check": {
+      "performed": true,
+      "method": "temporarily reinstated the pre-fix sentence on 01-INDEX.md line 15, reran tests/test_publication_index.py, then restored the file",
+      "failures_observed_on_regression": 4,
+      "failing_tests": [
+        "test_index_does_not_assert_the_named_artifact_is_available_here",
+        "test_mention_of_the_named_artifact_is_qualified_not_asserted",
+        "test_index_defers_to_the_receipt_for_the_evidence",
+        "test_receipt_sentences_agree_with_the_file_on_disk"
+      ],
+      "result_after_restore": "9 passed",
+      "file_hash_after_restore": "c2e421b5ece006890c54bebe6d4da8b8befe16d37832763d8f3b2d0a8541c031",
+      "file_hash_matches_recorded_value": true,
+      "why_it_matters": "The added tests were confirmed to fail on the exact regression they guard against, rather than passing vacuously."
+    },
+    "added_test_dependencies": "Reads only tracked files in this repository: 01-INDEX.md, the five Reading order Markdown files, and this receipt. It does not read tmp/, which is untracked and deliberately not committed, and it makes no assertion about the located PDF's content or continued existence on disk."
+  },
+  "claim_limit": "This receipt establishes where the named PDF came from, what it contained, and why this repository cannot serve it. It does not qualify the audit's subject matter, the docket, the Master Kit, or any browser result, and it accepts nothing."
+}

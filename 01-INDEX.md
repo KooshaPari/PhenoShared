@@ -12,4 +12,4 @@ The current trial did not establish a successful CDP binding, navigation, site t
 4. `05-FORWARD-PATH-AND-ACCEPTANCE.md` - finite DAG, authorization boundaries, finish criteria.
 5. `06-EVIDENCE-AND-SOURCE.md` - source provenance, hashes, and exact runtime-state caveat.
 
-The Markdown files are the navigable source set. `browser-project-audit-20261017.pdf` is a formatted combined reading copy.
+The Markdown files are the navigable source set and are the only reading set present in this repository. `browser-project-audit-20261017.pdf` was a local-only formatted combined reading copy of this index and files 02-06, produced 2026-10-16. It was never committed here, no script in this repository builds it, and `SHA256SUMS.txt` does not pin it, so the name is a historical pointer rather than an available artifact. A copy was located outside the repository; `reports/pdf-pointer-resolution-20261022.json` records its digest, the scope of the search that found it, and the supporting evidence.
