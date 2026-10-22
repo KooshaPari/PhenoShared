@@ -1,0 +1,212 @@
+{
+  "observed_at": "2026-10-22T03:00:00+00:00",
+  "check": "registry-kit-packaging-post-merge-verification",
+  "scope": "Point-in-time verification of the packaging repair AFTER it merged to PhenoRegistry main. This receipt is ADDITIVE: it does not modify, retract, or supersede the point-in-time observations recorded in reports/registry-kit-packaging-repair-20261021.json (PR 694 OPEN, main defective) or reports/state-forward-v1/registry-kit-acceptance-reproduction.json (branch-scope reproduction). Those receipts remain accurate for their observation times and are preserved unchanged.",
+  "supersedes": null,
+  "superseded_by": null,
+  "relation_to_prior_receipts": {
+    "reports/registry-kit-packaging-repair-20261021.json": "Retained unchanged as the pre-merge observation. Its claim_limit and non_claims are still accurate as of 2026-10-21T01:53:00+00:00 and are not restated as current.",
+    "reports/state-forward-v1/registry-kit-acceptance-reproduction.json": "Retained unchanged as the branch-scope reproduction. Its authority_gated block recorded the merge as still outstanding; that is now discharged by this receipt.",
+    "no_prior_receipt_was_rewritten": true
+  },
+  "target_repository": {
+    "repository": "KooshaPari/PhenoRegistry",
+    "default_branch": "main",
+    "pr": 694,
+    "pr_state_observed": "MERGED",
+    "merged_at": "2026-10-21T23:10:57Z",
+    "merged_by": "KooshaPari",
+    "merge_commit": "9c0015c4af274479c5e863a34f83f64a4e80d7ff",
+    "merge_commit_parent_count": 1,
+    "merge_commit_signature": {
+      "carries_pgp_signature": true,
+      "github_api_verification": {
+        "verified": true,
+        "reason": "valid",
+        "verified_at": "2026-10-21T23:10:57Z",
+        "source": "GitHub commits API commit.verification for 9c0015c4af274479c5e863a34f83f64a4e80d7ff"
+      },
+      "local_keyring_verification": {
+        "gpg_status": "E",
+        "reason": "NO_PUBKEY for key id B5690EEEBB952194",
+        "note": "The local GPG keyring does not hold the signer's public key, so a local git verify-commit cannot reproduce the verdict. This is a local keyring gap, not a signature defect; GitHub's own verification reports the signature valid."
+      },
+      "scope_limit": "Commit signature validity binds the commit to a signing key and an author account. It does not attest to the authenticity of the kit MANIFEST.json, which remains UNSIGNED, and it is not independent product qualification."
+    },
+    "pre_merge_main_head": "07305d66417e12b7760d43c3e1f3fb2237b87128",
+    "repair_branch": "fix/kit-self-contained-pkg-20261021",
+    "repair_branch_head": "eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0",
+    "merged_tree_equals_graded_branch_head": {
+      "repair_branch_head_tree": "f3733f909680d2fc370628fb831e5479e40e8c4d",
+      "merge_commit_tree": "f3733f909680d2fc370628fb831e5479e40e8c4d",
+      "git_diff_stat": "empty",
+      "note": "The merge is a squash whose tree is byte-identical to the branch head that passed the pre-merge gates. The pre-merge gate results therefore apply to the merged tree."
+    },
+    "merge_diff": {
+      "files_changed": 2,
+      "insertions": 79,
+      "deletions": 0,
+      "files": [
+        ".gitignore",
+        "handbook/specs/assessment/agent-lab-dossiers-v1.1/core-v1.0/qualification/unit-tests.log"
+      ]
+    }
+  },
+  "method": [
+    "clone the repository fresh at the merged main and confirm the local HEAD and origin/main both resolve to the merge commit",
+    "run the project's own core packaging validator (core-v1.0/tools/pep.py check-package) from the fresh clone",
+    "run the project's own parent packaging validator (handbook/specs/assessment/agent-lab-dossiers-v1.1/tools/dossier.py check-package) from the fresh clone",
+    "export origin/main with git archive and run both validators against the exported tree, which is the shipped-distribution shape rather than a working tree",
+    "confirm the manifest-declared log is physically present AND tracked (git ls-files --error-unmatch), and record its sha256 and byte size",
+    "confirm the .gitignore still carries the broad '*.log' rule AND a path-precise negation that re-includes exactly one file",
+    "append one byte to the log in a copy of the merged archive and confirm both validators reject it",
+    "export the latest published release tag and run both validators against it as a positive control for the defect",
+    "enumerate every published tag and GitHub release to determine whether any published artifact contains the repair",
+    "read the merged commit's hosted check runs to determine whether CI evaluated the repair",
+    "run the repository's own 'just grade' gate (./grade.sh, full mode) against the fresh clone of merged main"
+  ],
+  "observed_results": [
+    {
+      "path": "fresh clone of origin/main @ 9c0015c4af274479c5e863a34f83f64a4e80d7ff",
+      "interface": "core-v1.0/tools/pep.py check-package",
+      "exit_code": 0,
+      "observed": "status PASS, files_verified 183"
+    },
+    {
+      "path": "fresh clone of origin/main @ 9c0015c4af274479c5e863a34f83f64a4e80d7ff",
+      "interface": "handbook/specs/assessment/agent-lab-dossiers-v1.1/tools/dossier.py check-package",
+      "exit_code": 0,
+      "observed": "status CONSISTENT, files_checked 567, signature_status UNSIGNED"
+    },
+    {
+      "path": "git archive of origin/main @ 9c0015c4af274479c5e863a34f83f64a4e80d7ff",
+      "interface": "core-v1.0/tools/pep.py check-package",
+      "exit_code": 0,
+      "observed": "status PASS, files_verified 183"
+    },
+    {
+      "path": "git archive of origin/main @ 9c0015c4af274479c5e863a34f83f64a4e80d7ff",
+      "interface": "handbook/specs/assessment/agent-lab-dossiers-v1.1/tools/dossier.py check-package",
+      "exit_code": 0,
+      "observed": "status CONSISTENT, files_checked 567, signature_status UNSIGNED"
+    },
+    {
+      "path": "fresh clone of origin/main",
+      "interface": "git ls-files --error-unmatch handbook/specs/assessment/agent-lab-dossiers-v1.1/core-v1.0/qualification/unit-tests.log",
+      "exit_code": 0,
+      "observed": "the manifest-declared log is tracked in the merged main"
+    },
+    {
+      "path": "fresh clone of origin/main",
+      "interface": "sha256 and byte size of the tracked log",
+      "exit_code": 0,
+      "observed": "sha256 3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1, 7405 bytes, byte-identical to the manifest declaration"
+    },
+    {
+      "path": "fresh clone of origin/main",
+      "interface": "git check-ignore -q on the repaired log",
+      "exit_code": 1,
+      "observed": "not ignored; the negation at .gitignore line 53 re-includes exactly this one path while the broad '*.log' rule at line 47 remains in force for every other log"
+    },
+    {
+      "path": "git archive of origin/main with one byte appended to qualification/unit-tests.log",
+      "interface": "core-v1.0/tools/pep.py check-package",
+      "exit_code": 2,
+      "observed": "manifest size mismatch: qualification/unit-tests.log"
+    },
+    {
+      "path": "git archive of origin/main with one byte appended to qualification/unit-tests.log",
+      "interface": "handbook/specs/assessment/agent-lab-dossiers-v1.1/tools/dossier.py check-package",
+      "exit_code": 2,
+      "observed": "package digest mismatch: core-v1.0/qualification/unit-tests.log"
+    },
+    {
+      "path": "git archive of published release v1.2.8 @ 1a49e92c3c75e40ec5eb12e4da887dfc03ee6f9b (published 2026-10-04T22:06:48Z)",
+      "interface": "core-v1.0/tools/pep.py check-package",
+      "exit_code": 2,
+      "observed": "missing regular file: qualification/unit-tests.log"
+    },
+    {
+      "path": "git archive of published release v1.2.8 @ 1a49e92c3c75e40ec5eb12e4da887dfc03ee6f9b",
+      "interface": "handbook/specs/assessment/agent-lab-dossiers-v1.1/tools/dossier.py check-package",
+      "exit_code": 2,
+      "observed": "missing regular file: core-v1.0/qualification/unit-tests.log"
+    },
+    {
+      "path": "published release v1.2.8 tree",
+      "interface": "manifest inspection of core-v1.0/MANIFEST.json",
+      "exit_code": 0,
+      "observed": "the manifest declares files[120] path qualification/unit-tests.log, bytes 7405, digest sha256:3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1, while the file is absent from that release tree; the same declaration is present on merged main where the file IS present"
+    },
+    {
+      "path": "published release v1.2.8 tree",
+      "interface": ".gitignore inspection",
+      "exit_code": 0,
+      "observed": "the broad '*.log' rule is present and no path-precise negation exists; the repair is absent from every published release"
+    },
+    {
+      "path": "KooshaPari/PhenoRegistry published tags and releases",
+      "interface": "git tag and gh release list enumeration",
+      "exit_code": 0,
+      "observed": "newest published release is v1.2.8 dated 2026-10-04T22:06:48Z, which precedes the 2026-10-21T23:10:57Z merge by 17 days; no published tag or release contains the merge commit; the newest release has no downloadable assets, so the release itself ships no kit artifact"
+    },
+    {
+      "path": "fresh clone of origin/main @ 9c0015c4af274479c5e863a34f83f64a4e80d7ff",
+      "interface": "the repository's own 'just grade' gate (./grade.sh, full mode, rust stack)",
+      "exit_code": 0,
+      "observed": "GRADE: A+, exit 0, with all 11 gate stages PASS: build, test-unit, fmt, clippy, deny, doc, test-snapshot, test-fuzz, coverage, audit, bench"
+    },
+    {
+      "path": "merged commit 9c0015c4af274479c5e863a34f83f64a4e80d7ff",
+      "interface": "hosted check runs via the GitHub API",
+      "exit_code": 0,
+      "observed": "30 check runs: 24 conclusion failure, 5 skipped, 1 success. Every failing job recorded 0 executed steps, including ci / test, ci / lint and ci / coverage, each running 2026-10-21T23:11:02Z to between 23:11:40Z and 23:12:59Z. The jobs never started. This is the same externally blocked billing/spending-limit signature already recorded pre-merge, not a code failure and not a CI pass."
+    }
+  ],
+  "distribution_channel_finding": {
+    "question": "Is the merged main tree the channel a consumer actually receives, or is a separately published artifact the consumer-facing distribution?",
+    "observed": "The kit ships as an in-tree file set. The kit's own documents (parent README.md, MASTER-ASSESSMENT-KIT.md, core-v1.0/README.md, START-HERE.md) name no download URL, no release asset, no package registry and no clone instruction; they instruct the reader to run the validators 'from this extracted directory'. The kit path is not published through the GitHub Pages site, whose workflow triggers on docs/** and handbook/** but whose Vitepress site does not include handbook/specs. The GitHub release workflow releases Rust crates and the Python SDK to PyPI; neither carries the kit. The newest published release v1.2.8 has no assets at all.",
+    "conclusion": "For the kit, the distributed tree IS the repository tree at a given ref. There is no separate published artifact channel that could carry a stale copy of the kit.",
+    "consequence": "The defect is closed for a consumer who obtains the kit from the repository at main. The published RELEASE v1.2.8 remains defective, and that is a separate, still-open fact about a pre-existing published ref, not about the merged repair. The repair is not present in any published tag or release.",
+    "not_claimed": "No claim is made that a new release was cut, that consumers were notified, that any downstream vendored copy was refreshed, or that the operator accepts this repair."
+  },
+  "remote_ci": {
+    "state": "EXTERNALLY_BLOCKED",
+    "cause": "GitHub Actions account billing / spending limit",
+    "observation": "On the merged commit 9c0015c4af274479c5e863a34f83f64a4e80d7ff, 24 of 30 check runs report failure with 0 executed steps; the ci / test, ci / lint and ci / coverage jobs each started and ended within 38 to 117 seconds without executing a step. The workflow run concluded failure at 2026-10-21T23:13:00Z. The Pages workflow run on the same commit likewise concluded failure with no executed steps.",
+    "same_signature_as_pre_merge": "The pre-merge receipt recorded the same billing annotation and the same failure class on the pushed branch and on main before the PR. The block is not caused by the PR content and is not a code failure.",
+    "checks_that_did_execute_and_pass": [
+      "Socket Security: Project Report"
+    ],
+    "checks_not_evaluated": [
+      "ci / test",
+      "ci / lint",
+      "ci / coverage",
+      "Coverage ratchet",
+      "gate",
+      "conventions-lint",
+      "cargo audit",
+      "Gitleaks secret scan",
+      "dedup",
+      "build",
+      "release-please",
+      "Scorecard analysis",
+      "secret-guard",
+      "validate",
+      "Immutable Action References",
+      "SonarCloud Code Analysis"
+    ]
+  },
+  "non_claims": [
+    "Package integrity is not independent authenticity: the manifest is UNSIGNED and both validators report signature_status UNSIGNED.",
+    "Package integrity is not product completion and not user acceptance.",
+    "A local gate PASS is not a substitute for CI; hosted CI never evaluated this repair because it is externally blocked.",
+    "The merge is not independent acceptance of the repair by any authority other than the repository owner, and the merge does not itself attest to manifest authenticity.",
+    "The repair being merged does not retroactively fix the published release v1.2.8, which remains defective and would still fail both validators.",
+    "No new release was cut, so no newly published consumer artifact is claimed to contain the repair.",
+    "This receipt does not assert the packaging change caused or did not cause any CI failure; the CI jobs never ran.",
+    "No downstream vendored, mirrored, or forked copy of the kit was inspected; only KooshaPari/PhenoRegistry was.",
+    "This receipt says nothing about product instrument qualification, offline qualification of a browser product, or AgilePlus/Tracera ingestion, all of which remain pending."
+  ],
+  "claim_limit": "Presence and digest consistency of the declared log relative to an UNSIGNED manifest, plus a discriminating tamper control, plus the observed merge and hosted-CI state. No signed root, no independent authentication, no executed browser product, no user acceptance."
+}

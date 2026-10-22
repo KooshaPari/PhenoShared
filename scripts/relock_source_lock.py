@@ -26,9 +26,19 @@ Usage:
     python3 scripts/relock_source_lock.py --path <path> [--path <path> ...]
     python3 scripts/relock_source_lock.py --all-repinable
     python3 scripts/relock_source_lock.py --dry-run --all-repinable
+    python3 scripts/relock_source_lock.py --add <path> --lock-class <CLASS> \
+        --lock-note <TEXT> [--source-revision <REV>]
 
 Only the named entries are rewritten. Every other entry, including the
 LIVE_STATE_EXPECTED_TO_DRIFT ones, keeps its committed digest byte for byte.
+
+--add registers a NEW entry. It is the only way a path enters the lock, so it
+carries the same guard as the re-pin path: a LIVE_STATE_EXPECTED_TO_DRIFT
+class cannot be introduced, because that class exists to record an observed
+drift of a file a running loop already rewrites, and inventing one would
+fabricate drift evidence rather than record it. --add also refuses a path that
+is already locked (use --path to re-pin it) and requires a lock note, so every
+entry states why it is pinned.
 
 Exit codes:
     0  the lock was updated (or would be, with --dry-run)
@@ -86,12 +96,79 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help='re-pin every entry whose class is re-pinnable')
     parser.add_argument('--dry-run', action='store_true',
                         help='report the changes without writing')
+    parser.add_argument('--add', metavar='PATH',
+                        help='register a new lock entry for PATH; the file must '
+                             'exist on disk and must not already be locked')
+    parser.add_argument('--lock-class', metavar='CLASS',
+                        help='lock_class for an --add entry; one of '
+                             + ', '.join(REPINABLE_CLASSES))
+    parser.add_argument('--lock-note', metavar='TEXT',
+                        help='why this entry is pinned, stored on the entry')
+    parser.add_argument('--source-revision', metavar='REV',
+                        help='source_revision recorded on an --add entry')
     args = parser.parse_args(argv)
-    if not args.path and not args.all_repinable:
-        parser.error('name at least one --path, or pass --all-repinable')
+    if not args.path and not args.all_repinable and not args.add:
+        parser.error('name at least one --path, --all-repinable, or --add')
     if args.path and args.all_repinable:
         parser.error('--path and --all-repinable are mutually exclusive')
+    if args.add and (args.path or args.all_repinable):
+        parser.error('--add cannot be combined with --path or --all-repinable')
+    if args.add:
+        if not args.lock_class:
+            parser.error('--add requires --lock-class')
+        if args.lock_class not in REPINABLE_CLASSES:
+            parser.error(
+                '--lock-class must be one of ' + ', '.join(REPINABLE_CLASSES)
+                + '; ' + LIVE_DRIFT_CLASS + ' cannot be introduced')
+        if not args.lock_note:
+            parser.error('--add requires --lock-note')
+    else:
+        if args.lock_class or args.lock_note or args.source_revision:
+            parser.error('--lock-class, --lock-note and --source-revision '
+                         'are only valid with --add')
     return args
+
+
+def add_entry(lock: dict, args: argparse.Namespace) -> int:
+    """Register a new lock entry for a file that exists on disk.
+
+    The entry's digest is computed from the file, never copied from anywhere
+    else, so the lock records what the bytes actually are at registration
+    time. The LIVE_STATE_EXPECTED_TO_DRIFT class cannot be introduced: that
+    class exists to record an observed drift of a file a running loop already
+    rewrites, and creating one here would assert drift that was never
+    observed.
+    """
+    path = args.add
+    for entry in lock['files']:
+        if entry['path'] == path:
+            print(f'error: {path!r} is already locked; use --path to re-pin it',
+                  file=sys.stderr)
+            return 2
+    on_disk = resolve(path)
+    if on_disk is None:
+        print(f'error: path does not exist on disk: {path}', file=sys.stderr)
+        return 3
+    entry = {
+        'path': path,
+        'sha256': sha(on_disk),
+        'bytes': on_disk.stat().st_size,
+        'source_revision': args.source_revision,
+        'lock_class': args.lock_class,
+        'lock_note': args.lock_note,
+    }
+    if args.dry_run:
+        print(f'would add  {path}  [{args.lock_class}]  '
+              f'{entry["sha256"][:12]}  {entry["bytes"]} bytes')
+        print('dry run: nothing written')
+        return 0
+    lock['files'].append(entry)
+    LOCK.write_text(json.dumps(lock, indent=2) + '\n')
+    print(f'added {path}: [{args.lock_class}] sha256 {entry["sha256"]} '
+          f'({entry["bytes"]} bytes)')
+    print('re-run scripts/refresh_validation_receipts.py to regenerate the '
+          'derived receipts')
+    return 0
 
 
 def main(argv: list[str]) -> int:
@@ -100,6 +177,9 @@ def main(argv: list[str]) -> int:
     lock = json.loads(LOCK.read_text())
     entries = lock['files']
     by_path = {f['path']: f for f in entries}
+
+    if args.add:
+        return add_entry(lock, args)
 
     if args.all_repinable:
         selected = [f for f in entries

@@ -159,6 +159,79 @@ class RelockSourceLockTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(self.lock_path.read_bytes(), before)
 
+    # ---------------------------------------------------------------- --add
+
+    def test_add_registers_a_new_entry_with_the_on_disk_digest(self):
+        """--add pins the file's actual bytes rather than a copied digest."""
+        new_file = self.root / "receipt.json"
+        new_file.write_text('{"ok": true}')
+        result = self.run_tool(
+            "--add", "receipt.json",
+            "--lock-class", "OBSERVED_EVIDENCE_RECEIPT",
+            "--lock-note", "why it is pinned",
+        )
+        self.assertEqual(result.returncode, 0)
+        entry = self.entry("receipt.json")
+        self.assertEqual(entry["sha256"], module.sha(new_file))
+        self.assertEqual(entry["bytes"], new_file.stat().st_size)
+        self.assertEqual(entry["lock_class"], "OBSERVED_EVIDENCE_RECEIPT")
+        self.assertEqual(entry["lock_note"], "why it is pinned")
+
+    def test_add_refuses_to_introduce_the_live_drift_class(self):
+        """A live-drift class records observed drift; it cannot be invented."""
+        new_file = self.root / "receipt.json"
+        new_file.write_text("x")
+        result = self.run_tool(
+            "--add", "receipt.json",
+            "--lock-class", "LIVE_STATE_EXPECTED_TO_DRIFT",
+            "--lock-note", "nope",
+        )
+        self.assertEqual(result.returncode, 2)
+        with self.assertRaises(AssertionError):
+            self.entry("receipt.json")
+
+    def test_add_refuses_a_path_that_is_already_locked(self):
+        """A locked path is re-pinned, not duplicated."""
+        result = self.run_tool(
+            "--add", "strict.txt",
+            "--lock-class", "STRICT",
+            "--lock-note", "nope",
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(self.entry("strict.txt")["sha256"], STALE_STRICT)
+
+    def test_add_requires_a_lock_note(self):
+        """Every entry must state why it is pinned."""
+        result = self.run_tool(
+            "--add", "new.txt",
+            "--lock-class", "STRICT",
+        )
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_add_dry_run_writes_nothing(self):
+        """A dry run reports the addition without touching the lock."""
+        before = self.lock_path.read_bytes()
+        new_file = self.root / "receipt.json"
+        new_file.write_text("x")
+        result = self.run_tool(
+            "--add", "receipt.json",
+            "--lock-class", "STRICT",
+            "--lock-note", "n",
+            "--dry-run",
+        )
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(self.lock_path.read_bytes(), before)
+
+    def test_add_cannot_be_combined_with_a_repin_selection(self):
+        """--add and the re-pin selections are mutually exclusive."""
+        result = self.run_tool(
+            "--add", "receipt.json",
+            "--lock-class", "STRICT",
+            "--lock-note", "n",
+            "--all-repinable",
+        )
+        self.assertNotEqual(result.returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1100,7 +1100,7 @@
         "Canonical owner source for this reading edition is reports/state-forward-v1/dossier.json. scripts/build_docket.py generates ASSESSMENT.md, ASSESSMENT.html and output/pdf/browser-state-forward-docket.pdf from it. build.json binds generator version, source/output hashes and evaluator versions. Snapshot JSON is an SFD supplemental view; authored owner records preserve raw implementation and validation dimensions.",
         "The original six Markdown audit files remain immutable historical records at base192ccd6fad026ca3799648313beb3eb2a35295fd. Their stale PENDING statements must be read as historical snapshots superseded by this edition, not current commands. The mature source implementation still lives in preserved qualification archives/local kit and is not silently adopted by this report.",
         "Publication receipts (branch, full SHA, remote match, private status, PR/default branch state), page inspection and Safari opening belong in build/publication receipts after actual execution. A local document, pushed branch, open PR, merged default branch, installed artifact and accepted product are distinct. No such state is inferred from generation alone.",
-        "This is an owner-held supplemental SFD docket, not a claim of full retained-core Master Assessment Kit qualification. SFD validate/rollup results are recorded. The subsequent actual Master Kit owner package has subject/assignment/assessment/dossier,26 selected criteria,26 unqualified bindings/results and4 portable evidence references, with all product results UNKNOWN. Actual dossier render/verify, retained core 68 self-tests and three owner-package tamper controls passed. Both distribution check-package commands still fail on missing qualification/unit-tests.log in the tracked distribution at main; no logs or manifests were fabricated. The packaging defect has since been repaired on pushed branch fix/kit-self-contained-pkg-20261021 at eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 with PR 694 OPEN, and on that branch both validators pass on a clean archive (core exit 0 PASS 183 files, parent exit 0 CONSISTENT 567 files, signature_status UNSIGNED) with the tamper controls still discriminating. main is unchanged and still defective pending an authority-gated merge; remote CI never evaluated the repair because GitHub Actions refused to start the jobs for account billing / spending limit. Instrument qualification and AgilePlus/Tracera ingestion remain pending. We preserve the existing kit instead of inventing compatible receipts. PDF has semantic text but is not tagged; accessible HTML is the primary structured reading equivalent.",
+        "This is an owner-held supplemental SFD docket, not a claim of full retained-core Master Assessment Kit qualification. SFD validate/rollup results are recorded. The subsequent actual Master Kit owner package has subject/assignment/assessment/dossier,26 selected criteria,26 unqualified bindings/results and4 portable evidence references, with all product results UNKNOWN. Actual dossier render/verify, retained core 68 self-tests and three owner-package tamper controls passed. At the pre-merge observation both distribution check-package commands failed on missing qualification/unit-tests.log in the tracked distribution at main; after the merge they pass on main and on a clean archive of main. No logs or manifests were fabricated. The packaging defect has been repaired and the repair is MERGED: PR 694 was squash-merged into PhenoRegistry main at 2026-10-21T23:10:57Z as commit 9c0015c4af274479c5e863a34f83f64a4e80d7ff, whose tree is byte-identical to the graded branch head eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0. Re-verified after the merge from a fresh clone of main and from a clean git archive of main: core validator exit 0 PASS 183 files, parent validator exit 0 CONSISTENT 567 files, signature_status UNSIGNED, with the tamper controls still discriminating (one byte appended yields core exit 2 manifest size mismatch and parent exit 2 package digest mismatch). The manifest-declared log is now tracked at 7405 bytes with sha256 3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1. The defect is therefore closed for a consumer who obtains the kit from the repository at main. The latest PUBLISHED RELEASE v1.2.8 (2026-10-04T22:06:48Z) remains defective on both validators (exit 2, missing regular file), and no published tag or release contains the repair, because no new release was cut. Remote CI still never evaluated the repair: on the merged commit 24 of 30 check runs report failure with 0 executed steps, including ci / test, ci / lint and ci / coverage, because GitHub Actions refused to start the jobs for account billing / spending limit. That block is external, not a code failure and not a CI pass. Instrument qualification and AgilePlus/Tracera ingestion remain pending. We preserve the existing kit instead of inventing compatible receipts. PDF has semantic text but is not tagged; accessible HTML is the primary structured reading equivalent.",
         "publication.json is now an actual generated receipt. It binds the last remotely verified input/source commit0b2722180d79cdbe293e2b8b843ac47da3bb865b, current output digests and refreshed registryPR 664 OPEN/head 29b3db6996a70d9221d83e120825f9936be84c00/mergedAt null. The output-bearing future publication commit cannot identify itself; an external append-only finalreceipt binds the later verified remotecommit. Source/buildparent, localgeneratedoutput, pushedbranch, PR and defaultbranchmerge remain separate."
       ],
       "tables": [
@@ -1154,12 +1154,16 @@
           "url": "https://github.com/KooshaPari/PhenoRegistry/pull/664"
         },
         {
-          "label": "Registry packaging repair PR 694 (OPEN, not merged at observation)",
+          "label": "Registry packaging repair PR 694 (MERGED at observation)",
           "url": "https://github.com/KooshaPari/PhenoRegistry/pull/694"
         },
         {
           "label": "Registry kit packaging repair evidence receipt (this audit)",
           "url": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/main/reports/registry-kit-packaging-repair-20261021.json"
+        },
+        {
+          "label": "Registry packaging post-merge verification receipt (this audit)",
+          "url": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/main/reports/registry-kit-packaging-merge-20261021.json"
         }
       ]
     },
@@ -2233,6 +2237,20 @@
         "valid_until": null,
         "locator": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/reports/registry-kit-packaging-repair-20261021.json",
         "sha256": "1a41c501f8bfef9e6d67a22e1617cb035f6a074519890fc00917b354d05a0d0a"
+      },
+      "tracking_ingestion": "PENDING_NOT_SENT"
+    },
+    {
+      "event_id": "browser-sfd-20261022T0305Z-E9",
+      "ingested_at": "2026-10-22T03:05:00+00:00",
+      "observation": {
+        "id": "E9",
+        "kind": "SOURCE_REPORT",
+        "subject_id": "browser-local-qualification-and-mature-intent",
+        "observed_at": "2026-10-22T03:05:00+00:00",
+        "valid_until": null,
+        "locator": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/reports/registry-kit-packaging-merge-20261021.json",
+        "sha256": "2f569ac78a1b6f62525eb352df0ed5e823189d9f0fdb961dd1cb1acf2e3149c7"
       },
       "tracking_ingestion": "PENDING_NOT_SENT"
     }
@@ -3551,9 +3569,9 @@
         "definition_revision": "192ccd6fad026ca3799648313beb3eb2a35295fd",
         "implementation_location": null,
         "implementation_revision": null,
-        "frontier": "Named archives and published candidate inspected; no selected canonical platform repo. Null location/revision means not localized in this bounded inspection, not proof code is absent elsewhere. Packaging repair additionally inspected in KooshaPari/PhenoRegistry at eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 (branch, PR 694 OPEN); the packaged artifact still has no installed browser-product entrypoint."
+        "frontier": "Named archives and published candidate inspected; no selected canonical platform repo. Null location/revision means not localized in this bounded inspection, not proof code is absent elsewhere. Packaging repair additionally inspected in KooshaPari/PhenoRegistry; the repair merged to main as 9c0015c4af274479c5e863a34f83f64a4e80d7ff at 2026-10-21T23:10:57Z and both package validators pass on main and on a clean archive of main. The packaged artifact still has no installed browser-product entrypoint."
       },
-      "present_behavior": "Offline evidenceCLI runs fromcheckout; no installed browser-product entrypoint. The kit distribution defect (one manifest-required log excluded by .gitignore) is repaired on pushed branch fix/kit-self-contained-pkg-20261021 at eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 with PR 694 OPEN; main remains defective until merge.",
+      "present_behavior": "Offline evidenceCLI runs fromcheckout; no installed browser-product entrypoint. The kit distribution defect (one manifest-required log excluded by .gitignore) is repaired and merged: PR 694 landed on main as 9c0015c4af274479c5e863a34f83f64a4e80d7ff at 2026-10-21T23:10:57Z and both package validators pass on main and on a clean archive of main. The published release v1.2.8 remains defective and no new release was cut, so a consumer must take the kit from the repository at main.",
       "user_consequence": "Operator needs researcher context instead of one reliable command/API.",
       "closure_oracle": {
         "positive": "Clean install frompinned artifact; validated config, stabletask/result/cancel contract and actionable diagnostics.",
@@ -3655,7 +3673,7 @@
         "implementation_revision": null,
         "frontier": "Named archives and published candidate inspected; no selected canonical platform repo. Null location/revision means not localized in this bounded inspection, not proof code is absent elsewhere."
       },
-      "present_behavior": "AgilePlus refused/CLIabsent atinspection; Tracera notinspected; dossierrecords portable only. Remote receipt lineage for the packaging repair is recorded in this audit, but GitHub Actions CI on the repair was externally blocked by account billing / spending limit, so no CI snapshot exists for it.",
+      "present_behavior": "AgilePlus refused/CLIabsent atinspection; Tracera notinspected; dossierrecords portable only. Remote receipt lineage for the packaging repair is recorded in this audit, including a post-merge receipt for the merged main tree, but GitHub Actions CI on the repair was externally blocked by account billing / spending limit both before and after the merge, so no CI snapshot exists for it.",
       "user_consequence": "Task status and acceptance can drift without receipts.",
       "closure_oracle": {
         "positive": "Actualsupported trackingcontract ingestion/release/handoff receipts with exactsourcebuildidentity.",
@@ -4556,22 +4574,22 @@
     {
       "name": "packaging_repair_is_not_product_completion",
       "status": "EXPECTED_REJECTION",
-      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance"
+      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance; the merge does not change that, and the published release v1.2.8 remains defective"
     },
     {
       "name": "packaging_repair_ci_evaluation",
       "status": "EXTERNALLY_BLOCKED",
-      "reason": "GitHub Actions refused to start the jobs for account billing / spending limit; the PR content was never evaluated by CI"
+      "reason": "On the merged commit 9c0015c4af274479c5e863a34f83f64a4e80d7ff, 24 of 30 check runs report failure with 0 executed steps, including ci / test, ci / lint and ci / coverage; GitHub Actions refused to start the jobs for account billing / spending limit. The jobs never ran, so the repair was never evaluated by CI. This is not a code failure and not a CI pass. The same signature was recorded pre-merge, so the block is not caused by the repair."
     },
     {
       "name": "packaging_repair_merge_effect",
-      "status": "NOT_RUN",
-      "reason": "PR 694 is OPEN and not merged; main remains defective and the repair is not yet effective for consumers"
+      "status": "PASS",
+      "note": "PR 694 was squash-merged into PhenoRegistry main at 2026-10-21T23:10:57Z as 9c0015c4af274479c5e863a34f83f64a4e80d7ff, whose tree is byte-identical to the graded branch head. Re-verified after the merge from a fresh clone of main and from a clean git archive of main: core check-package exit 0 PASS 183 files, parent check-package exit 0 CONSISTENT 567 files, signature_status UNSIGNED; the manifest-declared log is tracked at 7405 bytes with the declared sha256; the tamper control still rejects a one-byte change with core exit 2 and parent exit 2; and the repository's own 'just grade' gate returns GRADE: A+ with exit 0 and all 11 stages PASS. Recorded in reports/registry-kit-packaging-merge-20261021.json. This closes the merge effect only. It is not a CI pass, not manifest authenticity (the manifest is UNSIGNED), not product completion and not user acceptance."
     },
     {
       "name": "registry_acceptance_path_reproduced",
       "status": "PASS",
-      "note": "The repair's acceptance path was re-executed against the real public interfaces of KooshaPari/PhenoRegistry (core and parent check-package validators, core self-test, and the repository's own 'just grade' gate) at branch scope and at origin/main as control. All ten checks recorded in registry-kit-packaging-repair-20261021.json reproduced their recorded exit codes and messages exactly, with no discrepancy. This is branch-scope behaviour only: PR 694 remains OPEN and unmerged and origin/main remains defective."
+      "note": "The repair's acceptance path was re-executed against the real public interfaces of KooshaPari/PhenoRegistry (core and parent check-package validators, core self-test, and the repository's own 'just grade' gate) at branch scope and at origin/main as control, and then again after the merge at main scope in reports/registry-kit-packaging-merge-20261021.json. All ten checks recorded in registry-kit-packaging-repair-20261021.json reproduced their recorded exit codes and messages exactly, with no discrepancy. The branch-scope limitation recorded pre-merge no longer applies: PR 694 is merged and origin/main now passes both validators."
     }
   ],
   "forecast_components": [
@@ -4711,12 +4729,16 @@
       "url": "https://github.com/Skyvern-AI/skyvern/blob/2d274fcf0c1066314bb620e419ffb11f18477efb/skyvern/webeye/browser_factory.py#L788-L834"
     },
     {
-      "label": "Registry kit packaging repair PR 694 (OPEN, not merged at observation)",
+      "label": "Registry kit packaging repair PR 694 (MERGED at observation)",
       "url": "https://github.com/KooshaPari/PhenoRegistry/pull/694"
     },
     {
-      "label": "Registry packaging repair branch commit eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0",
-      "url": "https://github.com/KooshaPari/PhenoRegistry/commit/eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0"
+      "label": "Registry packaging repair merge commit 9c0015c4af274479c5e863a34f83f64a4e80d7ff",
+      "url": "https://github.com/KooshaPari/PhenoRegistry/commit/9c0015c4af274479c5e863a34f83f64a4e80d7ff"
+    },
+    {
+      "label": "Registry packaging post-merge verification receipt",
+      "url": "https://github.com/KooshaPari/phenoreg-browser-audit/blob/main/reports/registry-kit-packaging-merge-20261021.json"
     }
   ],
   "master_criterion_mapping": {
@@ -5557,7 +5579,7 @@
       "head": "29b3db6996a70d9221d83e120825f9936be84c00",
       "merged_at": null,
       "url": "https://github.com/KooshaPari/PhenoRegistry/pull/664",
-      "scope": "Registrypointer/SDKgates only; not browseracceptance"
+      "scope": "Registrypointer/SDKgates only; not browseracceptance. This entry records PR 664 only and is unaffected by the PR 694 packaging merge."
     },
     "future_output_publication_commit": null,
     "self_reference_rule": "No selfhash: sourceparent is priorverifiedcommit; generatedoutputhashes omitpublicationreceipt; externalfinalreceipt binds laterremotecommit",
@@ -5639,7 +5661,7 @@
     },
     "source_runtime_unchanged": true
   },
-  "generated_at_utc": "2026-10-21T01:45:00+00:00",
+  "generated_at_utc": "2026-10-22T03:05:00+00:00",
   "primary_research": {
     "generated_at_utc": "2026-10-17T22:37:55.578749+00:00",
     "method": "Official pinned primary source read; no package or browser execution",
@@ -5665,7 +5687,7 @@
   },
   "owner_cockpit": {
     "schema_version": "1.0.0-owner-four-dimension",
-    "generated_at_utc": "2026-10-21T01:45:00+00:00",
+    "generated_at_utc": "2026-10-22T03:05:00+00:00",
     "formal_sfd_schema_unchanged": true,
     "dimensions": [
       "Implementation",
@@ -6221,23 +6243,23 @@
         "cells": {
           "Implementation": {
             "verdict": "PASS",
-            "source": "reports/registry-kit-packaging-repair-20261021.json; reports/master-validation-20261017.json; reports/state-forward-v1/registry-kit-acceptance-reproduction.json",
-            "note": "Repair implemented and verified on pushed branch fix/kit-self-contained-pkg-20261021 at eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 (remote ref matches local HEAD). Two files only: .gitignore gains a path-precise negation for exactly the one manifest-required log, and the log itself is added byte-identical to its manifest declaration (7405 bytes, sha256 3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1). No manifest was edited and no source manifest was rewritten to fit. An A/B control in one worktree shows exactly 1 file stopped being ignored and 0 files became ignored. Scope of this cell is the repair existing on the branch; it does not assert the defect is fixed for consumers."
+            "source": "reports/registry-kit-packaging-merge-20261021.json; reports/state-forward-v1/registry-kit-acceptance-reproduction.json; reports/master-validation-20261017.json",
+            "note": "The repair is implemented and merged: PR 694 was squash-merged into PhenoRegistry main at 2026-10-21T23:10:57Z as 9c0015c4af274479c5e863a34f83f64a4e80d7ff, whose tree is byte-identical to the graded branch head eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0. Two files only: .gitignore gains a path-precise negation for exactly the one manifest-required log, and the log itself is added byte-identical to its manifest declaration (7405 bytes, sha256 3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1). No manifest was edited and no source manifest was rewritten to fit. The log is tracked on main and the broad *.log rule still applies to every other log. Scope of this cell is the repair existing on main; it does not assert manifest authenticity, product completion, or user acceptance."
           },
           "Usability": {
             "verdict": "FAIL",
-            "source": "reports/registry-kit-packaging-repair-20261021.json; reports/state-forward-v1/registry-kit-acceptance-reproduction.json",
-            "note": "Still FAIL for a consumer today: main remains defective because PR 694 is OPEN and not merged, so origin/main still has zero tracked unit-tests.log and both check-package commands still exit 2 (core: missing regular file qualification/unit-tests.log; parent: missing regular file core-v1.0/qualification/unit-tests.log). A consumer of the published distribution today still cannot run check-package. Usability improves only at merge, which is authority-gated."
+            "source": "reports/registry-kit-packaging-merge-20261021.json; reports/registry-kit-packaging-repair-20261021.json; reports/state-forward-v1/registry-kit-acceptance-reproduction.json",
+            "note": "FAIL, but for a different reason than before the merge, and the failure has MOVED. For a consumer who obtains the kit from the repository at main, the defect is closed: both check-package validators exit 0 on a fresh clone of main and on a clean git archive of main. The remaining FAIL is that the LATEST PUBLISHED RELEASE v1.2.8 (published 2026-10-04T22:06:48Z, tag 1a49e92c3c75e40ec5eb12e4da887dfc03ee6f9b) is still defective, so both validators exit 2 against it (core: missing regular file qualification/unit-tests.log; parent: missing regular file core-v1.0/qualification/unit-tests.log). No published tag or release contains the repair, because no new release was cut after the merge. This cell does not claim the kit is unusable at main; it records that the published artifact a consumer can still reach by release is the defective one, and cutting a release that carries the repair is an outstanding operator action."
           },
           "Validation": {
-            "verdict": "FAIL",
-            "source": "reports/registry-kit-packaging-repair-20261021.json; reports/state-forward-v1/registry-kit-acceptance-reproduction.json",
-            "note": "Still FAIL against the shipped artifact: the defect is proven against current main (07305d66417e12b7760d43c3e1f3fb2237b87128) by running both validators on a clean git archive of origin/main, each exiting 2 on the missing log. Remote CI did not evaluate the repair at all: 31 of 43 check runs on the pushed commit report failure solely because GitHub Actions refused to start them for account billing / spending limit (\"The job was not started because recent account payments have failed or your spending limit needs to be increased\"), each completing in 2-3 seconds; the same failure class predates this PR on main. This is EXTERNALLY_BLOCKED, not a PR-content failure and not a CI pass."
+            "verdict": "PASS",
+            "source": "reports/registry-kit-packaging-merge-20261021.json; reports/state-forward-v1/registry-kit-acceptance-reproduction.json",
+            "note": "PASS for the bounded validation witness, and only for that witness. After the merge, both real validators were re-executed against the merged tree from a fresh clone of origin/main and against a clean git archive of origin/main: core check-package exit 0 PASS 183 files, parent check-package exit 0 CONSISTENT 567 files, signature_status UNSIGNED. The manifest-declared log is tracked and byte-identical to its declaration (7405 bytes, sha256 3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1), and a one-byte tamper on the merged archive is still rejected (core exit 2 manifest size mismatch, parent exit 2 package digest mismatch). The repository's own 'just grade' gate on the same fresh clone returns GRADE: A+ with exit 0 and all 11 stages PASS (build, test-unit, fmt, clippy, deny, doc, test-snapshot, test-fuzz, coverage, audit, bench), so the merged tree is not broken. Hosted CI remains EXTERNALLY_BLOCKED and did not evaluate the repair: on the merged commit 24 of 30 check runs report failure with 0 executed steps, including ci / test, ci / lint and ci / coverage, because GitHub Actions refused to start the jobs for account billing / spending limit. That is an external block, not a code failure and not a CI pass. This PASS asserts the bounded packaging witness only; it is not product qualification, not manifest authenticity, not offline qualification of a browser product, and not user acceptance."
           },
           "Assurance": {
             "verdict": "PASS",
-            "source": "reports/registry-kit-packaging-repair-20261021.json; reports/master-validation-20261017.json; dist-archive-proof receipts (clean-archive + tamper control); reports/state-forward-v1/registry-kit-acceptance-reproduction.json",
-            "note": "The check is discriminating, not a rubber stamp. On a clean archive of the pushed commit the core validator exits 0 PASS over 183 files and the parent validator exits 0 CONSISTENT over 567 files. Tamper controls still reject modification: appending one byte yields core exit 2 \"manifest size mismatch: qualification/unit-tests.log\" and parent exit 2 \"package digest mismatch: core-v1.0/qualification/unit-tests.log\"; restoring the byte-exact log returns core to exit 0 PASS. The registry quality gate passed 17/17 with no hook bypass. Assurance is limited to integrity relative to an UNSIGNED manifest (signature_status UNSIGNED): this is not independent authenticity, not product completion, and not user acceptance."
+            "source": "reports/registry-kit-packaging-merge-20261021.json; reports/master-validation-20261017.json; dist-archive-proof receipts (clean-archive + tamper control); reports/state-forward-v1/registry-kit-acceptance-reproduction.json",
+            "note": "The check is discriminating, not a rubber stamp, and it still discriminates on the MERGED tree. On a clean archive of merged main the core validator exits 0 PASS over 183 files and the parent validator exits 0 CONSISTENT over 567 files; appending one byte to the declared log yields core exit 2 \"manifest size mismatch: qualification/unit-tests.log\" and parent exit 2 \"package digest mismatch: core-v1.0/qualification/unit-tests.log\". The same validators against the defective published release v1.2.8 exit 2, so the check is not passing indiscriminately. The merge commit carries a PGP signature that GitHub reports as verified/valid, though the local GPG keyring lacks the signer key so that verdict cannot be reproduced locally. Assurance is limited to integrity relative to an UNSIGNED manifest (signature_status UNSIGNED): this is not independent authenticity, not product completion, and not user acceptance."
           }
         }
       },

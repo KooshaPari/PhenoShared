@@ -1,7 +1,7 @@
 {
-  "observed_at": "2026-10-21T01:53:00+00:00",
+  "observed_at": "2026-10-22T03:30:00+00:00",
   "snapshot_id": "browser-sfd-20261017T2237Z",
-  "source_sha256": "765ef0bca2293532c29f430cdce71023f159feeba2eadb83b11332f179999d1c",
+  "source_sha256": "2b57a53095c5632d6be8ce4593bf84b8fe9a13ab7aa2ec561748cd814a217555",
   "checks": [
     {
       "name": "actual_sfd_validate",
@@ -21,22 +21,22 @@
     {
       "name": "packaging_repair_is_not_product_completion",
       "status": "EXPECTED_REJECTION",
-      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance"
+      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance; the merge does not change that, and the published release v1.2.8 remains defective"
     },
     {
       "name": "packaging_repair_ci_evaluation",
       "status": "EXTERNALLY_BLOCKED",
-      "reason": "GitHub Actions refused to start the jobs for account billing / spending limit; the PR content was never evaluated by CI"
+      "reason": "On the merged commit 9c0015c4af274479c5e863a34f83f64a4e80d7ff, 24 of 30 check runs report failure with 0 executed steps, including ci / test, ci / lint and ci / coverage; GitHub Actions refused to start the jobs for account billing / spending limit. The jobs never ran, so the repair was never evaluated by CI. This is not a code failure and not a CI pass. The same signature was recorded pre-merge, so the block is not caused by the repair."
     },
     {
       "name": "packaging_repair_merge_effect",
-      "status": "NOT_RUN",
-      "reason": "PR 694 is OPEN and not merged; main remains defective and the repair is not yet effective for consumers"
+      "status": "PASS",
+      "note": "PR 694 was squash-merged into PhenoRegistry main at 2026-10-21T23:10:57Z as 9c0015c4af274479c5e863a34f83f64a4e80d7ff, whose tree is byte-identical to the graded branch head. Re-verified after the merge from a fresh clone of main and from a clean git archive of main: core check-package exit 0 PASS 183 files, parent check-package exit 0 CONSISTENT 567 files, signature_status UNSIGNED; the manifest-declared log is tracked at 7405 bytes with the declared sha256; the tamper control still rejects a one-byte change with core exit 2 and parent exit 2; and the repository's own 'just grade' gate returns GRADE: A+ with exit 0 and all 11 stages PASS. Recorded in reports/registry-kit-packaging-merge-20261021.json. This closes the merge effect only. It is not a CI pass, not manifest authenticity (the manifest is UNSIGNED), not product completion and not user acceptance."
     },
     {
       "name": "registry_acceptance_path_reproduced",
       "status": "PASS",
-      "note": "The repair's acceptance path was re-executed against the real public interfaces of KooshaPari/PhenoRegistry (core and parent check-package validators, core self-test, and the repository's own 'just grade' gate) at branch scope and at origin/main as control. All ten checks recorded in registry-kit-packaging-repair-20261021.json reproduced their recorded exit codes and messages exactly, with no discrepancy. This is branch-scope behaviour only: PR 694 remains OPEN and unmerged and origin/main remains defective."
+      "note": "The repair's acceptance path was re-executed against the real public interfaces of KooshaPari/PhenoRegistry (core and parent check-package validators, core self-test, and the repository's own 'just grade' gate) at branch scope and at origin/main as control, and then again after the merge at main scope in reports/registry-kit-packaging-merge-20261021.json. All ten checks recorded in registry-kit-packaging-repair-20261021.json reproduced their recorded exit codes and messages exactly, with no discrepancy. The branch-scope limitation recorded pre-merge no longer applies: PR 694 is merged and origin/main now passes both validators."
     }
   ],
   "crosswalk_rows": 15,
