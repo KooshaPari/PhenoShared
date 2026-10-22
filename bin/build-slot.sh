@@ -38,7 +38,7 @@
 #
 # ENVIRONMENT
 #   JCODE_BUILD_SLOTS   max concurrent builds (default 4 — see rationale below)
-#   JCODE_BUILD_WAIT    seconds to wait for a slot (default 900, 0 = fail fast)
+#   JCODE_BUILD_WAIT    seconds to wait for a slot (default 7200, 0 = fail fast)
 #   JCODE_SCRATCH_DIR   scratch root (default ~/.jcode/scratch)
 #
 # WHY DEFAULT 4
@@ -48,12 +48,33 @@
 # 2.5x, but 4 was measured to keep disk throughput well inside the box's
 # sustained rate while still letting several lanes progress. Raise it only if
 # you have measured headroom; lowering it is always safe.
+#
+# WHY DEFAULT 7200 FOR THE WAIT
+# ------------------------------
+# The wait must exceed the LONGEST job the fleet runs, or the gate breaks the
+# job it was meant to protect. Measured on this host 2026-10-22: the Civis
+# manifest-regeneration gate is ~70 minutes (4200s), and observed heartbeat ticks
+# have run up to 11898s. The original default of 900s was 4.7x shorter than the
+# 70-minute gate, so a queued build would have been failed with EX_TEMPFAIL
+# while a slot was about to free — the gate would have protected the host by
+# breaking the work.
+#
+# 7200s (2h) clears the observed 4200s gate with margin. It is a WAIT, not a
+# hold: a slot is still released the moment the build finishes, so a long wait
+# costs nothing when slots are free. Set JCODE_BUILD_WAIT=0 for fail-fast
+# callers that would rather retry than block.
+#
+# IMPORTANT: waiting is not free in itself. A process blocked on a slot is
+# still a process, and under the 2026-10-19 I/O collapse the fleet had ~1000
+# processes. The slot limit bounds CONCURRENT BUILDS, not the number of
+# waiters. If many lanes queue, use rbuild (off-host) rather than a longer
+# wait.
 
 set -uo pipefail
 
 SLOTS_DIR="${JCODE_SCRATCH_DIR:-$HOME/.jcode/scratch}/build-slots"
 MAX_SLOTS="${JCODE_BUILD_SLOTS:-4}"
-MAX_WAIT="${JCODE_BUILD_WAIT:-900}"
+MAX_WAIT="${JCODE_BUILD_WAIT:-7200}"
 TICK=2
 
 mkdir -p "$SLOTS_DIR" 2>/dev/null || true

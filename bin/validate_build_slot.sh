@@ -96,6 +96,31 @@ wait $holder 2>/dev/null
 [ "$rc" = "75" ] && ok "T6 saturation fails fast with EX_TEMPFAIL (75)" \
                  || bad "T6 saturation returned $rc, expected 75"
 
+# --- T7: the default wait must cover the longest real gate ------------------
+# The Civis manifest-regeneration gate runs ~70 minutes (4200s). The default
+# wait must exceed it, or the gate breaks the very work it protects. The
+# original 900s default would have failed that build with EX_TEMPFAIL while a
+# slot was about to free.
+default_wait=$(grep -oE 'MAX_WAIT="\$\{JCODE_BUILD_WAIT:-[0-9]+\}"' "$SCRIPT" | grep -oE '[0-9]+\}' | tr -d '}')
+if [ -n "$default_wait" ] && [ "$default_wait" -ge 4200 ]; then
+  ok "T7 default wait (${default_wait}s) covers the observed 4200s gate"
+else
+  bad "T7 default wait is ${default_wait:-unknown}s, must be >= 4200s to cover the 70-min gate"
+fi
+
+# And a caller that is genuinely waiting must be able to wait it out rather
+# than fail: hold the only slot briefly with a 30s wait budget and confirm the
+# second caller succeeds once the first releases.
+JCODE_BUILD_SLOTS=1 JCODE_BUILD_WAIT=30 bs reap >/dev/null
+JCODE_BUILD_SLOTS=1 JCODE_BUILD_WAIT=30 bs run /bin/sh -c 'sleep 4' >/dev/null 2>&1 &
+holder=$!
+sleep 1
+JCODE_BUILD_SLOTS=1 JCODE_BUILD_WAIT=30 bs run /bin/echo "waited-and-ran" >/dev/null 2>&1
+rc=$?
+wait $holder 2>/dev/null
+[ "$rc" = "0" ] && ok "T7 a queued caller waited for the slot and then ran (not failed)" \
+                 || bad "T7 a queued caller failed with $rc instead of waiting for the slot"
+
 echo
 echo "validate_build_slot: $pass passed, $fail failed"
 [ "$fail" = "0" ] || exit 1
