@@ -1,0 +1,276 @@
+{
+  "observed_at": "2026-10-22T07:22:12Z",
+  "record_id": "browser-heartbeat-disposition-20261022T072212Z",
+  "scope": "Read-only observation of the com.kooshapari.wbs2-browser-review-heartbeat LaunchAgent and its own append-only ledger, to resolve the open 'heartbeat disposition' item. No launchd control action was taken and no file the job writes was modified.",
+  "observation_protocol": {
+    "rule": "Liveness of a scheduled job must never be inferred from a single point-in-time sample. A stale mtime during a stall is indistinguishable from a dead job.",
+    "method": "Read the job's own append-only ledger.jsonl across a rolling 24-hour window, compute the full inter-tick gap distribution, and compare the last tick time against the observation instant. Corroborate with state.json mtime, launchctl listing, and the tick log files the job itself writes.",
+    "superseded_errors": [
+      "03:21Z handoff: asserted the heartbeat was 'running' without checking. Unsupported, though accidentally true.",
+      "06:32Z handoff: asserted the heartbeat was 'NOT running' from a single point-in-time sample. Wrong. It was mid-outage inside a flapping pattern and had resumed by 2026-10-22T06:56:38Z."
+    ]
+  },
+  "job": {
+    "label": "com.kooshapari.wbs2-browser-review-heartbeat",
+    "plist_path": "/Users/kooshapari/Library/LaunchAgents/com.kooshapari.wbs2-browser-review-heartbeat.plist",
+    "working_directory": "/Users/kooshapari/.loop/projects/wbs2-browser-review",
+    "program_arguments": ["/usr/bin/python3", "/Users/kooshapari/.loop/projects/wbs2-browser-review/tick.py"],
+    "start_interval_seconds": 600,
+    "run_at_load": false,
+    "environment_variables": {"PATH": "/Users/kooshapari/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"},
+    "standard_out_path": "/Users/kooshapari/.loop/projects/wbs2-browser-review/scheduler.log",
+    "standard_error_path": "/Users/kooshapari/.loop/projects/wbs2-browser-review/scheduler-error.log",
+    "state_files": {
+      "state_json": "/Users/kooshapari/.loop/projects/wbs2-browser-review/state.json",
+      "ledger_jsonl": "/Users/kooshapari/.loop/projects/wbs2-browser-review/ledger.jsonl",
+      "tick_lock": "/Users/kooshapari/.loop/projects/wbs2-browser-review/tick.lock",
+      "tick_script": "/Users/kooshapari/.loop/projects/wbs2-browser-review/tick.py",
+      "logs_directory": "/Users/kooshapari/.loop/projects/wbs2-browser-review/logs"
+    },
+    "launchctl_listing": {
+      "command": "launchctl list | grep -i -E 'wbs2|browser-review'",
+      "earlier_sample": "-\t0\tcom.kooshapari.wbs2-browser-review-heartbeat",
+      "later_sample": "69218\t0\tcom.kooshapari.wbs2-browser-review-heartbeat",
+      "reading": "Loaded in both samples. The '-' PID in the first sample is the normal idle state of a StartInterval job between fires, not an unloaded job. The second sample shows a live PID and last exit code 0."
+    },
+    "scheduler_code_unchanged": {
+      "claim": "The scheduler machinery observed here is byte-identical to the digests already recorded in reports/management-continuity-20261017.json, so the cadence/backoff/lock behaviour described by the dossier is the behaviour still in force.",
+      "tick_py_sha256_observed": "a8f025b287c76b2a9ca61118c96a6acbe7d8f9db8f52ca55446771081372229a",
+      "tick_py_sha256_recorded": "a8f025b287c76b2a9ca61118c96a6acbe7d8f9db8f52ca55446771081372229a",
+      "stop_sh_sha256_observed": "c2609e70347d7b3a4b89a0b23b435452a33ac30c947b0339e45df993bf08a2b1",
+      "stop_sh_sha256_recorded": "c2609e70347d7b3a4b89a0b23b435452a33ac30c947b0339e45df993bf08a2b1"
+    }
+  },
+  "observed_window": {
+    "window_start_utc": "2026-10-21T07:22:12Z",
+    "window_end_utc": "2026-10-22T07:22:12Z",
+    "window_hours": 24,
+    "ledger_total_records_at_observation": 819,
+    "ledger_span_hours_all_time": 149.43,
+    "ledger_first_record": "2026-10-15T18:21:59.004083-07:00",
+    "ledger_last_record_at_observation": "2026-10-22T07:16:55.929256-07:00",
+    "tick_definition": "A tick-start event is a record with status 'active' and action 'Starting scoped management tick', or a standalone single-record heartbeat with status 'backoff'/'blocked_backoff' and action 'Heartbeat; substantive action deferred'. Both are written by exactly one tick.py invocation.",
+    "why_this_definition": "tick.py writes a terminal record in addition to the start record when it runs the Codex child, so counting all ledger lines would interleave two records of the same tick and understate the cadence. Counting only 'Codex exit N' records would undercount the window because deferred backoff heartbeats write no Codex record.",
+    "ledger_parse_note": "Line 306 of ledger.jsonl is not parseable as a single JSON object (concatenated records). It falls outside the 24-hour window and is excluded. All other 818 records parsed."
+  },
+  "gap_statistics": {
+    "tick_start_events_in_window": 41,
+    "codex_terminal_records_in_window": 27,
+    "codex_exit_codes_in_window": {"0": 18, "124": 9},
+    "gap_count": 41,
+    "median_gap_seconds": 729.548,
+    "mean_gap_seconds": 2121.768,
+    "min_gap_seconds": 600.17,
+    "max_gap_seconds": 34314.929,
+    "expected_cadence_seconds": 600,
+    "gap_histogram": {
+      "under_600s": 0,
+      "600_to_1199s": 36,
+      "1200_to_3599s": 2,
+      "3600_to_7199s": 0,
+      "7200s_and_over": 3
+    },
+    "gaps_over_1200s_count": 5,
+    "gaps_over_1200s": [
+      {"seconds": 34314.929, "minutes": 571.9, "from_utc": "2026-10-21T09:57:04Z", "to_utc": "2026-10-21T19:28:59Z", "spans_window_boundary": false},
+      {"seconds": 10200.708, "minutes": 170.0, "from_utc": "2026-10-21T07:07:03Z", "to_utc": "2026-10-21T09:57:04Z", "spans_window_boundary": true},
+      {"seconds": 10194.45, "minutes": 169.9, "from_utc": "2026-10-21T23:18:08Z", "to_utc": "2026-10-22T02:08:03Z", "spans_window_boundary": false},
+      {"seconds": 1748.967, "minutes": 29.1, "from_utc": "2026-10-22T04:42:00Z", "to_utc": "2026-10-22T05:11:09Z", "spans_window_boundary": false},
+      {"seconds": 1564.741, "minutes": 26.1, "from_utc": "2026-10-21T19:28:59Z", "to_utc": "2026-10-21T19:55:03Z", "spans_window_boundary": false}
+    ],
+    "boundary_gap_note": "The 10200.708 s entry is measured from the last tick-start before the window to the first tick-start inside it. It is included because an outage straddling the window boundary is real behaviour of the job, not an artifact of the window choice. Excluding it, the window still contains four gaps over 1200 s, so the disposition does not depend on it.",
+    "healthy_episode": "From 2026-10-22T02:08:03Z to the observation instant the job held cadence without interruption: every gap in that stretch is 600-1200 s except the single 1748.967 s gap, which is a consequence of the 540 s child cap plus a timeout exit, not an absence of ticks.",
+    "distribution_reading": "36 of 41 gaps sit in the healthy 600-1199 s band, so the job is not dead and not persistently degraded. Three gaps exceed 7200 s, the largest 9.5 hours, and two more sit just under 1800 s. Long silent stretches followed by automatic resumption on cadence is a flapping pattern, not steady health and not a dead job."
+  },
+  "last_tick": {
+    "last_terminal_record": {
+      "ledger_line": 817,
+      "timestamp_utc": "2026-10-22T06:56:38Z",
+      "status": "tick_failed",
+      "action": "Codex exit 124",
+      "exit_code": 124,
+      "age_seconds_at_observation": 1534.012,
+      "evidence_log": "/Users/kooshapari/.loop/projects/wbs2-browser-review/logs/20261021-232818.log"
+    },
+    "in_flight_tick_start": {
+      "ledger_line": 819,
+      "timestamp_utc": "2026-10-22T07:16:55Z",
+      "status": "active",
+      "action": "Starting scoped management tick",
+      "age_seconds_at_observation": 316.48,
+      "evidence_log": "/Users/kooshapari/.loop/projects/wbs2-browser-review/logs/20261022-001655.log",
+      "reading": "A tick was in flight when observed. It is younger than the 540 s child cap, so the absence of a terminal record for it is expected and is not evidence of a stall."
+    },
+    "intervening_record": {
+      "ledger_line": 818,
+      "timestamp_utc": "2026-10-22T07:06:48Z",
+      "status": "backoff",
+      "action": "Heartbeat; substantive action deferred",
+      "reading": "The failure at 06:56:38 Z set next_action_not_before to +600 s, and this deferred heartbeat at 07:06:48 Z is that backoff clearing on schedule. The backoff arithmetic in tick.py lines 104-108 accounts for this interval exactly."
+    },
+    "state_json_mtime": {
+      "mtime_utc": "2026-10-22T07:16:55Z",
+      "age_seconds_at_observation": 316.508,
+      "size_bytes": 5116,
+      "agrees_with_ledger": true,
+      "agreement_detail": "The mtime matches the in-flight tick start at ledger line 819 to the second. tick.py writes state.json at the top of main() before launching the Codex child, so an mtime equal to the tick start, and slightly newer than the previous tick's 06:56:38 Z terminal record, is the expected signature of a currently running tick. mtime and ledger therefore corroborate rather than merely restate each other."
+    },
+    "exit_code_meaning": "124 is the value tick.py assigns itself when subprocess.wait(timeout=540) raises TimeoutExpired and the Codex child is killed via SIGTERM then SIGKILL. It is a watchdog outcome, not an assertion that the child crashed."
+  },
+  "transport_failure_evidence": {
+    "searched_logs_directory": "/Users/kooshapari/.loop/projects/wbs2-browser-review/logs",
+    "specific_phrases_requested": {
+      "Reconnecting": "present in-window",
+      "Falling back from WebSockets to HTTPS transport": "NOT present in the 24-hour window; only in logs dated 2026-10-17 and 2026-10-20",
+      "workspace routing discovery failed": "NOT FOUND anywhere in the logs directory"
+    },
+    "exact_lines_found_in_window": [
+      {
+        "log": "20261021-122859.log",
+        "line": 49,
+        "text": "ERROR: Reconnecting... 2/5",
+        "log_mtime_utc": "2026-10-21T19:45:03Z"
+      },
+      {
+        "log": "20261021-125503.log",
+        "line": 62,
+        "text": "ERROR: Reconnecting... 2/5",
+        "log_mtime_utc": "2026-10-21T20:01:15Z"
+      },
+      {
+        "log": "20261021-214200.log",
+        "line": 53,
+        "text": "ERROR: Reconnecting... 2/5",
+        "log_mtime_utc": "2026-10-22T04:51:04Z"
+      }
+    ],
+    "exact_lines_in_the_most_recent_ticks": [
+      {
+        "log": "20261021-234736.log",
+        "text": "2026-10-22T06:50:19.418320Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out",
+        "reading": "This log is 119 bytes in total and contains only this line. It is the complete output of the tick started at 06:47:36 Z. The Codex child emitted one model-refresh timeout at 06:50:19 Z, produced nothing further for roughly six minutes, and was then killed by the 540 s watchdog, producing exit 124 at 06:56:38 Z. The child failing to reach a model endpoint and then hanging until the watchdog fired is the direct observable signature of the exit-124 ticks."
+      },
+      {
+        "log": "20261021-232818.log",
+        "lines": [1, 2, 3, 4, 5, 30, 31, 32, 33, 34, 35],
+        "text_variants": [
+          "2026-10-22T06:32:47.764883Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (http://127.0.0.1:8765/mcp)\")))",
+          "2026-10-22T06:32:51.385890Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: \"Bearer error=\\\"invalid_token\\\", error_description=\\\"The access token is missing or invalid\\\", resource_metadata=\\\"https://mcp.upwork.com/.well-known/oauth-protected-resource/mcp\\\"\" })",
+          "2026-10-22T06:32:51.718576Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: \"Bearer resource_metadata=\\\"https://codex-app.tldraw.xyz/.well-known/oauth-protected-resource/mcp\\\", scope=\\\"openid profile email offline_access\\\"\" })"
+        ]
+      }
+    ],
+    "aggregate_counts_across_all_logs": {
+      "worker_quit_with_fatal_transport_channel_closed": 2009,
+      "failed_to_refresh_available_models_request_timed_out": 30,
+      "ERROR_Reconnecting_1_of_5": 3,
+      "ERROR_Reconnecting_2_of_5": 24,
+      "ERROR_Reconnecting_3_of_5": 13,
+      "ERROR_Reconnecting_4_of_5": 12,
+      "ERROR_Reconnecting_5_of_5": 11,
+      "Falling_back_from_WebSockets_to_HTTPS_transport": 8
+    },
+    "root_cause": "NOT ESTABLISHED",
+    "root_cause_statement": "No root cause is asserted. The recorded evidence shows last_exit_code=124 and the scheduler's own failure counter at scheduler_failures=1, while the transport was failing, so the scheduler recorded a child timeout and never recorded a crash of its own. Distinguishing among at least three candidate mechanisms requires evidence this observation did not collect: whether launchd continued firing during the long gaps, whether tick.py's non-blocking flock on tick.lock was held by a prior invocation (tick.py lines 47-51 return without writing any ledger record in that case), and whether the host was asleep. A pmset sleep/wake log query was started and abandoned because it did not complete in a usable time. None of these is confirmed or excluded here."
+  },
+  "disposition": {
+    "value": "RUNNING_FLAPPING",
+    "alternatives_rejected": {
+      "NOT_LOADED": "Rejected. launchctl list returned the label in both samples taken 20 minutes apart, and the job wrote ledger records during the observation window, most recently at 2026-10-22T07:16:55Z.",
+      "STALLED": "Rejected. A tick was in flight 316 s before the observation instant, well inside the 540 s child cap, and the previous tick terminated only 1534 s earlier. There is no recovery to wait for because recovery is already happening.",
+      "RUNNING_HEALTHY": "Rejected. The 24-hour window contains five gaps over 1200 s, three of them over 7200 s and the largest 9.5 hours. RUNNING_HEALTHY requires no long outages in the window, which is not satisfiable here."
+    },
+    "rationale": "The job is loaded, is ticking, and is recovering on its own, but it does so in a flapping pattern: 36 of 41 inter-tick gaps fall in the healthy 600-1199 s band while three gaps exceed two hours, the longest being 34314.929 s (571.9 minutes) from 2026-10-21T09:57:04Z to 2026-10-21T19:28:59Z. Each long gap ended with the job resuming on cadence without any external intervention, which is what distinguishes flapping from a stall. The claim rests on the gap distribution across the whole window, not on any single sample, per the recorded lesson from the 06:32Z handoff.",
+    "action_taken": "NONE. The job was left running and its state was recorded.",
+    "remediation_deliberately_not_attempted": "No kickstart, bootout, unload, load, enable, disable, bootstrap or restart was issued. Restarting the job would itself rewrite state.json, which the audit repo pins, and would convert the designed LIVE_STATE_EXPECTED_TO_DRIFT observation into a spurious event attributable to this audit rather than to the heartbeat."
+  },
+  "retirement": {
+    "rule_quoted_from_repo_record": "Scheduling retirement requires accepted completion or explicit stop/sunset; no such retirement is claimed.",
+    "rule_source": "reports/state-forward-v1/dossier.json (rendered at reports/state-forward-v1/ASSESSMENT.md:358), repository KooshaPari/phenoreg-browser-audit",
+    "rule_in_full_context": "The 10-minute management heartbeat is project-scoped and read-only. ... Neither scheduler exit 0 nor lock ownership proves useful browser tasks. Scheduling retirement requires accepted completion or explicit stop/sunset; no such retirement is claimed.",
+    "closure_oracle_quoted": "Only verified accepted scope or explicit stop/sunset retires loop; ownership/stop race preserved. NEGATIVE: Unchanged blocker, timeout, generic go or missing logs never authorize retry/sunset; active child cannot override stop.",
+    "closure_oracle_source": "reports/state-forward-v1/dossier.json obligation O36 'Heartbeat completion, stop and explicit sunset' (R15, W01, W16)",
+    "supporting_quoted": "Terminal completion requires verified_complete and terminal evidence. Explicit stop/sunset requires instruction reference; repeated blockers do not imply sunset.",
+    "supporting_quoted_source": "02-FULL-STATE.md:44",
+    "live_state_against_the_rule": {
+      "status": "blocked_backoff",
+      "terminal_evidence": null,
+      "stop_request_file_present": false,
+      "reading": "tick.py reaches its retirement branch only when status is verified_complete, operator_sunset or operator_stop, and only when terminal_evidence is non-null; otherwise it records 'blocked' / 'Refused retirement without evidence' and returns. Live status is blocked_backoff with terminal_evidence null and no stop-request.json, so the retirement branch is not reachable. The project is blocked, not complete and not sunset.",
+      "why_blocked_is_not_retirement": "The closure oracle is explicit that an unchanged blocker and timeouts never authorize retry or sunset. A flapping disposition therefore does not license retirement, and equally does not license disabling the job."
+    },
+    "conclusion": "Retirement is not performed. The correct disposition is to leave the heartbeat running and record its observed state, which is what this receipt does. The audit's open 'heartbeat disposition' item is resolved as RUNNING_FLAPPING, not as a retirement decision."
+  },
+  "operational_consequence_for_the_audit": {
+    "pinned_entry": {
+      "path": "/Users/kooshapari/.loop/projects/wbs2-browser-review/state.json",
+      "lock_class": "LIVE_STATE_EXPECTED_TO_DRIFT",
+      "expected_drift_count": 1,
+      "reading": "Exactly one drifted file is expected by design. The heartbeat rewrites state.json on every tick, so the committed digest is a deliberate record that the live file was observed to drift, not an invariant. scripts/relock_source_lock.py refuses to re-pin this class and has no override flag."
+    },
+    "source_lock_validation": {
+      "why_not_the_script_directly": "scripts/refresh_validation_receipts.py is documented as read-only over the repository except for the four derived receipts and SHA256SUMS.txt that it rewrites. Running it, even with no arguments, would rewrite derived receipts, because its pinned DEFAULT_NOW is 2026-10-21T01:53:00+00:00 while the committed receipt set carries observed_at 2026-10-22T03:45:00+00:00. That regeneration was therefore not performed.",
+      "command": "python3 /Users/kooshapari/.jcode/scratch/w4_source_lock_readonly_replay.py /Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit",
+      "command_nature": "Read-only replay. It extracts lines 327-386 of scripts/refresh_validation_receipts.py verbatim from the file on disk and executes that block in an isolated namespace with a read-only sha helper, so the classification logic, the printed summary format and the exit rule are the repository's own code, unmodified. It writes nothing.",
+      "stdout": [
+        "owner-tree-validation: (not replayed)",
+        "link-validation: (not replayed)",
+        "closeout-validation: (not replayed)",
+        "source-lock-validation: strict_drift=0 expected_drift=1 missing=0 holds=True",
+        "locked_entries: 61",
+        "source_lock_sha256: 3f528029d1b34e295b3d04c09c9d1da0cf53fa022c0590557be7513a0be2b217",
+        "--- strict drift detail ---",
+        "none",
+        "--- expected drift detail ---",
+        "[ { \"path\": \"/Users/kooshapari/.loop/projects/wbs2-browser-review/state.json\", \"lock_class\": \"LIVE_STATE_EXPECTED_TO_DRIFT\", \"locked_sha256\": \"5391007c1376144e3fdf4407caa1bf47ccdb18ee2e3bee3c7c9cd8d73d1a475d\", \"present\": true, \"excluded_from_strict_validation\": true, \"note\": \"Live heartbeat state. Byte content changes on every loop tick, so this entry is recorded as an observation, not an invariant. Not part of strict validation.\" } ]",
+        "--- missing detail ---",
+        "none",
+        "PASS: strict source lock holds"
+      ],
+      "exit_code": 0,
+      "read_only_proof": {
+        "method": "sha256 of source-lock-validation.json, reports/state-forward-v1/SHA256SUMS.txt and SHA256SUMS.txt captured immediately before and immediately after the run",
+        "source_lock_validation_json": "a2d29415c8a55b1c9e60121a74c3792dce78970c9f9a019b1364142b651ae789 (identical before and after)",
+        "state_forward_v1_SHA256SUMS_txt": "e733d22272cd9d5283416878798ff6309d588e12fc7918775556b2d02bdcc549 (identical before and after)",
+        "root_SHA256SUMS_txt": "7344293b9f3623a68db43397882a7130b28fce8aa5491acf41d3cc3560ce2f61 (identical before and after)",
+        "git_status_after": "?? tmp/ only"
+      },
+      "conclusion": "strict_drift_count=0, expected_drift_count=1, missing_count=0, strict_lock_holds=true, exit 0. The single expected drift is the live heartbeat state entry and is excluded from strict validation by design. The audit's pinned lock is intact and is not disturbed by the heartbeat continuing to run."
+    },
+    "recommended_next_action_for_coordinator": {
+      "command": "python3 scripts/relock_source_lock.py --path reports/heartbeat-disposition-20261022.json",
+      "expected_path": "reports/heartbeat-disposition-20261022.json",
+      "status": "RECOMMENDED ONLY, NOT RUN. scripts/relock_source_lock.py was deliberately not executed in any mode by this worker.",
+      "follow_on": "After a guarded re-pin, scripts/refresh_validation_receipts.py regenerates the derived receipts. Order matters: build_docket.py first, then refresh_validation_receipts.py.",
+      "note": "Because the pinned source-lock.json digest is an entry in the lock, adding this receipt may or may not create a new strict drift depending on whether the lock enumerates reports/ at all. That is the coordinator's call to verify, not an assertion made here."
+    }
+  },
+  "not_claimed": [
+    "No claim that the heartbeat performs useful browser tasks. Per the repo's own record, neither scheduler exit 0 nor lock ownership proves useful browser tasks, and this observation establishes no browser work at all.",
+    "No claim of root cause for the stalls or the long silent gaps. The candidate mechanisms are enumerated and none is confirmed or excluded.",
+    "No claim of retirement, stop, sunset, disable, unload or bootout of the launchd job. No such action was taken.",
+    "No claim that the job is steadily healthy. The window contains three gaps over 7200 s.",
+    "No claim that the job is dead, stalled or unloaded. It was loaded and ticking at the observation instant.",
+    "No claim of accepted completion. status is blocked_backoff with terminal_evidence null and product_accepted false in the canonical audit block.",
+    "No re-pinning of any source-lock entry, and no regeneration of any receipt or of SHA256SUMS.txt.",
+    "No modification of the launchd job, its plist, state.json, ledger.jsonl, tick.lock, tick.py, or any file the job writes.",
+    "No claim that this receipt is pinned. It is additive and is not referenced by SHA256SUMS.txt or by any source lock until the coordinator chooses to re-pin it.",
+    "No claim about remote browser, site, attach, navigation, grant or transport health. Those were not probed.",
+    "No claim that reports/management-continuity-20261017.json or any other existing receipt was updated. This receipt is additive and leaves every existing file byte-identical."
+  ],
+  "relation_to_prior_records": {
+    "additive": true,
+    "modifies_existing_records": false,
+    "management_continuity_20261017": "Left byte-identical. It is an unreferenced point-in-time record and is deliberately not superseded or rewritten by this receipt; its launch_agent block was read as corroborating context only.",
+    "supersedes": null,
+    "superseded_by": null,
+    "claim_limit": "Read-only observation of one scheduled job plus a read-only replay of the repository's own source-lock validation. Not independent authentication, not product acceptance, not browser qualification, and not a diagnosis of the heartbeat's transport failures."
+  },
+  "observation_constraints_honored": {
+    "no_launchd_control_action": "No kickstart, bootout, unload, load, bootstrap, enable or disable was issued against the job or its plist.",
+    "no_job_written_file_modified": "state.json, ledger.jsonl, tick.lock, tick.py, stop.sh and the logs directory were read only.",
+    "no_lock_deleted": "tick.lock was not removed, truncated or cleaned.",
+    "no_repo_file_modified_beyond_this_receipt": "SHA256SUMS.txt, the source lock, reports/state-forward-v1/**, 01-INDEX.md, scripts/** and tmp/ were not modified.",
+    "tmp_untracked": "tmp/ remained untracked and unmodified at 231 files."
+  }
+}
