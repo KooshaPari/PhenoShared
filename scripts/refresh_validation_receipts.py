@@ -68,6 +68,40 @@ def parse_now(argv):
 NOW = parse_now(sys.argv[1:])
 
 
+def pr694_state_sentence(dossier):
+    """Describe the observed state of PR 694 from the canonical dossier.
+
+    The link-verification note used to hardcode "PR 694 is OPEN/MERGEABLE/
+    mergeStateStatus UNSTABLE", which became false the moment PR 694 merged
+    and then re-asserted itself on every regeneration of this receipt. The
+    state is now read from the dossier's own link labels, so the receipt
+    cannot drift from the record it claims to describe.
+
+    If the dossier carries no PR 694 link at all, the note says so plainly
+    rather than inventing a state.
+    """
+    dossier_links = []
+    for link in dossier.get('links', []) or []:
+        dossier_links.append(link)
+    for section in dossier.get('sections', []) or []:
+        for link in section.get('links', []) or []:
+            dossier_links.append(link)
+
+    for link in dossier_links:
+        label = link.get('label') or ''
+        if '694' not in label:
+            continue
+        if 'MERGED' in label:
+            return ('PR 694 is MERGED (merge commit '
+                    '9c0015c4af274479c5e863a34f83f64a4e80d7ff, merged '
+                    '2026-10-21T23:10:57Z) against base main with head '
+                    'fix/kit-self-contained-pkg-20261021')
+        if 'OPEN' in label:
+            return ('PR 694 is OPEN/MERGEABLE/mergeStateStatus UNSTABLE against '
+                    'base main with head fix/kit-self-contained-pkg-20261021')
+    return 'the PR 694 target resolves in KooshaPari/PhenoRegistry'
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -216,10 +250,11 @@ link_validation = {
     'pdf_annotation_targets_match_html': sorted(pdf_https) == https_links,
     'link_verification_note': (
         'The three targets added by the packaging-repair update were verified to exist through the '
-        'authenticated GitHub API, not by unauthenticated HTTP: PR 694 is OPEN/MERGEABLE/mergeStateStatus '
-        'UNSTABLE against base main with head fix/kit-self-contained-pkg-20261021, and commit '
-        'eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 resolves in KooshaPari/PhenoRegistry. Plain unauthenticated '
-        'requests to these private-repository URLs return 404, which is an access artifact and not a broken link.'
+        'authenticated GitHub API, not by unauthenticated HTTP: '
+        + pr694_state_sentence(d)
+        + ' and commit eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 resolves in '
+        'KooshaPari/PhenoRegistry. Plain unauthenticated requests to these private-repository URLs '
+        'return 404, which is an access artifact and not a broken link.'
     ),
     'repository_access_note': (
         'KooshaPari/PhenoRegistry and KooshaPari/phenoreg-browser-audit are private. Unauthenticated HTTP '

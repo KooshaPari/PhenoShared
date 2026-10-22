@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-10-22T03:30:00+00:00",
+  "generated_at_utc": "2026-10-22T03:45:00+00:00",
   "snapshot_id": "browser-sfd-20261017T2237Z",
   "html_hrefs": 50,
   "expected_active_https_links": 17,
@@ -28,6 +28,6 @@
   ],
   "pdf_https_annotations": 17,
   "pdf_annotation_targets_match_html": true,
-  "link_verification_note": "The three targets added by the packaging-repair update were verified to exist through the authenticated GitHub API, not by unauthenticated HTTP: PR 694 is OPEN/MERGEABLE/mergeStateStatus UNSTABLE against base main with head fix/kit-self-contained-pkg-20261021, and commit eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 resolves in KooshaPari/PhenoRegistry. Plain unauthenticated requests to these private-repository URLs return 404, which is an access artifact and not a broken link.",
+  "link_verification_note": "The three targets added by the packaging-repair update were verified to exist through the authenticated GitHub API, not by unauthenticated HTTP: PR 694 is MERGED (merge commit 9c0015c4af274479c5e863a34f83f64a4e80d7ff, merged 2026-10-21T23:10:57Z) against base main with head fix/kit-self-contained-pkg-20261021 and commit eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 resolves in KooshaPari/PhenoRegistry. Plain unauthenticated requests to these private-repository URLs return 404, which is an access artifact and not a broken link.",
   "repository_access_note": "KooshaPari/PhenoRegistry and KooshaPari/phenoreg-browser-audit are private. Unauthenticated HTTP cannot distinguish a live URL from a dead one for them; prior receipts in this repository record the same scope limit."
 }

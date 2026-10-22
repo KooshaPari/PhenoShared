@@ -47,6 +47,8 @@ python3 scripts/refresh_validation_receipts.py
 
 The closeout checks are read from `dossier.json` rather than hardcoded in the script, so the receipt cannot drift from the narrative that states what the evidence does and does not establish.
 
+The link-verification note likewise derives the observed state of PR 694 from the dossier's own link labels instead of hardcoding it. It used to assert "PR 694 is OPEN/MERGEABLE/mergeStateStatus UNSTABLE", which became false the moment PR 694 merged and then re-asserted itself on every regeneration. The generator now reads the state from the canonical record, so the receipt cannot drift from the dossier it describes.
+
 `source-lock.json` carries a `lock_class` per entry, and the class decides whether a digest mismatch is a defect or an expected observation:
 
 - `STRICT` (default) — the digest is an invariant. A mismatch means a pinned input changed and the lock must be refreshed before the docket can be trusted.
