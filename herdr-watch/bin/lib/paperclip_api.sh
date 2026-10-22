@@ -117,9 +117,27 @@ prime_pane_binding_probe() {
   local body=""
   PANE_BIND_PROBE_BODY=""
   PANE_BIND_PROBE_FETCH="fetch_failed"
-  # Layered bounded timeout. One call per tick (not one per pane), so a
-  # generous -m 20 is ~80x the measured 1.85s floor and tolerates the ~25s
-  # stall seen under load, without any per-pane multiplication.
+  # Layered bounded timeout. ONE call per tick (not one per pane), so a generous
+  # -m 20 is ~80x the measured 1.85s floor and tolerates the ~25s stall seen
+  # under load, without any per-pane multiplication.
+  #
+  # THE "one call per tick" GUARANTEE USED TO BE FALSE ON THE FAILURE PATH.
+  # When this fetch FAILED, PANE_BIND_PROBE_BODY stayed empty and
+  # PANE_BIND_PROBE_FETCH became "fetch_failed", and the caller's guard
+  # (`if [ -z "$PANE_BIND_PROBE_BODY" ] && [ "$FETCH" != "fetch_failed" ]`)
+  # therefore RE-PRIMED ON EVERY PANE — 38 panes x a 5s timed-out fetch = the
+  # 29-43s per-pane cost that made a tick take 2294s. A failed probe is
+  # "we could not reach the dependency"; retrying it 38 times cannot change
+  # that answer, it can only multiply the cost.
+  #
+  # So a failed prime is now STICKY for the tick: prime() must not attempt the
+  # fetch again once it has failed, and the caller's guard must not re-enter
+  # it on the fetch_failed path. A successful prime is still re-primable so a
+  # standalone caller outside run_tick still works.
+  if [ "${PANE_BIND_PROBE_PRIMED:-0}" = "1" ] && [ "$PANE_BIND_PROBE_FETCH" != "ok" ]; then
+    return 0
+  fi
+  PANE_BIND_PROBE_PRIMED=1
   body=$(timeout 25 curl -sS -m 20 -H "X-Paperclip-Local: trusted" \
     "$PAPERCLIP_BASE/api/companies/$COMPANY_ID/agents" 2>/dev/null) || return 0
   if [ -z "$body" ]; then
@@ -154,6 +172,12 @@ resolve_pane_owner_via_pane_binding() {
   if [ -z "$PANE_BIND_PROBE_BODY" ] && [ "$PANE_BIND_PROBE_FETCH" != "fetch_failed" ]; then
     prime_pane_binding_probe
   fi
+  # NOTE: the guard above deliberately does NOT re-enter prime() on the
+  # fetch_failed path. A failed probe means "we could not reach the
+  # dependency"; retrying it once per pane cannot change that answer, it can
+  # only multiply the cost (see prime_pane_binding_probe for the measurement
+  # that motivated this). prime() also refuses to run twice after a failure,
+  # so this is belt-and-braces rather than the only defence.
   if [ "$PANE_BIND_PROBE_FETCH" != "ok" ] || [ -z "$PANE_BIND_PROBE_BODY" ]; then
     # FETCH layer failed (timeout / empty / unreachable). Report api_error so
     # the caller marks the probe FAILED. Do NOT assert a schema finding.
