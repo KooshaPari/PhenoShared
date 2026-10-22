@@ -238,10 +238,13 @@
       "conclusion": "strict_drift_count=0, expected_drift_count=1, missing_count=0, strict_lock_holds=true, exit 0. The single expected drift is the live heartbeat state entry and is excluded from strict validation by design. The audit's pinned lock is intact and is not disturbed by the heartbeat continuing to run."
     },
     "recommended_next_action_for_coordinator": {
-      "command": "python3 scripts/relock_source_lock.py --path reports/heartbeat-disposition-20261022.json",
+      "command": "python3 scripts/relock_source_lock.py --add reports/heartbeat-disposition-20261022.json --lock-class OBSERVED_EVIDENCE_RECEIPT --lock-note \"24h ledger-window disposition receipt for the wbs2 browser-review heartbeat (read-only observation)\" --source-revision df315a8c846367d6ed2d78c75a131d3e3d7b8326",
       "expected_path": "reports/heartbeat-disposition-20261022.json",
       "status": "RECOMMENDED ONLY, NOT RUN. scripts/relock_source_lock.py was deliberately not executed in any mode by this worker.",
-      "follow_on": "After a guarded re-pin, scripts/refresh_validation_receipts.py regenerates the derived receipts. Order matters: build_docket.py first, then refresh_validation_receipts.py.",
+      "why_add_not_path": "This receipt is not yet a lock entry, so --add is the correct mode. --path re-pins an ALREADY-locked path and --add refuses a path that is already locked. The receipt path was confirmed absent from reports/state-forward-v1/source-lock.json (61 entries, no match) at 2026-10-22T07:42:48Z. --add additionally requires --lock-class and --lock-note, both supplied above.",
+      "lock_class_rationale": "OBSERVED_EVIDENCE_RECEIPT is the class already used by the two sibling receipts in the lock (reports/registry-kit-packaging-repair-20261021.json and reports/registry-kit-packaging-merge-20261021.json). LIVE_STATE_EXPECTED_TO_DRIFT cannot be introduced by --add and was not introduced.",
+      "command_verification": "The command above was verified read-only against the repo's own tool using --dry-run, which writes nothing: 'would add  reports/heartbeat-disposition-20261022.json  [OBSERVED_EVIDENCE_RECEIPT]  8bd472bc7750  24965 bytes' then 'dry run: nothing written', exit 0. The digest and byte count reported by the dry run match this receipt's own recorded values, which independently corroborates the observation.",
+      "follow_on": "After the guarded --add, scripts/refresh_validation_receipts.py regenerates the derived receipts. Order matters: build_docket.py first, then refresh_validation_receipts.py.",
       "note": "Because the pinned source-lock.json digest is an entry in the lock, adding this receipt may or may not create a new strict drift depending on whether the lock enumerates reports/ at all. That is the coordinator's call to verify, not an assertion made here."
     }
   },
