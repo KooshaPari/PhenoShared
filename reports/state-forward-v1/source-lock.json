@@ -6,8 +6,8 @@
   "files": [
     {
       "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/01-INDEX.md",
-      "sha256": "f982b418c753a066704b59ad74aff39ceb127c6a09165fa777c90ee73740197a",
-      "bytes": 1417
+      "sha256": "c2e421b5ece006890c54bebe6d4da8b8befe16d37832763d8f3b2d0a8541c031",
+      "bytes": 1892
     },
     {
       "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit/02-FULL-STATE.md",
@@ -362,6 +362,22 @@
       "source_revision": "9c0015c4af274479c5e863a34f83f64a4e80d7ff",
       "lock_class": "OBSERVED_EVIDENCE_RECEIPT",
       "lock_note": "Owner-recorded post-merge evidence receipt for the registry kit packaging repair, observed against PhenoRegistry main at 9c0015c4af274479c5e863a34f83f64a4e80d7ff after PR 694 merged at 2026-10-21T23:10:57Z. It records that the merged main passes both distribution validators, that the published release v1.2.8 remains defective, and that hosted CI was externally blocked and never evaluated the repair. It is not a claim of independent authenticity, product completion, qualification, or user acceptance."
+    },
+    {
+      "path": "reports/pdf-pointer-resolution-20261022.json",
+      "sha256": "ce4ce88430f9409cc124489e90842d91dca5d197b04406132c427f734a6ee16a",
+      "bytes": 22009,
+      "source_revision": "2f6f3736fd645ab4b8f9f92dca0d42ff74ee651e",
+      "lock_class": "OBSERVED_EVIDENCE_RECEIPT",
+      "lock_note": "W3 PDF pointer disposition receipt: dangling pointer qualified; external copy located outside repo with digest recorded; not committed to output/pdf because that path is governed by the source lock"
+    },
+    {
+      "path": "reports/heartbeat-disposition-20261022.json",
+      "sha256": "1c1cb4eae4e3e981ff1266d9353797be777997673b75e557e33843515c814cc7",
+      "bytes": 26330,
+      "source_revision": "6c63cb4177a57a85e40044c215787a6bb89bcb9b",
+      "lock_class": "OBSERVED_EVIDENCE_RECEIPT",
+      "lock_note": "W4 heartbeat disposition receipt: RUNNING_FLAPPING over the 24h ledger window (41 tick-start events, median gap 729.548s, 3 gaps >=7200s); launchd NOT modified, observation only"
     }
   ],
   "repo_input_commit": "0b2722180d79cdbe293e2b8b843ac47da3bb865b",
