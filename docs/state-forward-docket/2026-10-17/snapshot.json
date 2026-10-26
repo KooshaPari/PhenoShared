@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "record_class": "OPERATIONAL",
-  "snapshot_id": "HD-SFD-20261020-T014500Z",
-  "previous_snapshot_id": "HD-SFD-20261019-T225948Z",
+  "snapshot_id": "HD-SFD-20261025-T180804Z",
+  "previous_snapshot_id": "HD-SFD-20261020-T014500Z",
   "product_id": "HarnessDesk",
   "subject_id": "HD-SUBJECT-743543c",
   "baseline_id": "HD-KNOWN-INTENT-v1",
-  "as_of": "2026-10-20T01:45:00Z",
+  "as_of": "2026-10-25T18:08:04Z",
   "evidence": [
     {
       "id": "E-INTENT",
@@ -151,6 +151,15 @@
       "valid_until": null,
       "locator": "raw/vercel-cli-refresh-20261020.json",
       "sha256": "a513938d67fc30cd166fd75a053950f4a2b5a3c1f415097ffd4588c4d237d72c"
+    },
+    {
+      "id": "E-KCODE-ACP-INITIALIZE-20261025",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-25T18:08:04Z",
+      "valid_until": null,
+      "locator": "raw/kcode-acp-initialize-receipt-20261025.json",
+      "sha256": "43c98108a6d38d4a38ccb8004af7ce53e5609e058f6a5c4157a91a2da72c1209"
     }
   ],
   "leaves": [
@@ -499,6 +508,7 @@
     "The earlier e73cffeb-d4e5-4944-959f-38ccc3291625 client-ID attribution remains an unverified historical claim. The 2026-10-17 refresh places this identifier in historical Cloudflare Pages context, while direct Vercel lookup returns not_found; do not rewrite this attribution as confirmed fact.",
     "Fresh Vercel/API and HTTP responses in this delta were supplied as read-only observations. HTTP bodies were discarded; no settings, deployment, or alias mutation was performed.",
     "2026-10-19 Preview deployment attempt details, WorkOS Preview app/origin, and VITE_WORKOS_CLIENT_ID metadata are supplied as a user report. Deployment inspection did not return gitSource SHA; alias inventory is UNKNOWN (MCP 403, CLI read incomplete); remote cancellation is UNKNOWN after local interruption at 15 minutes. No deployment retry or alias mutation.",
-    "A user-supplied 2026-10-19T22:43:46Z post-deployment probe reports the old and new unique hosts returning GET/HEAD 302 with Location host vercel.com, three historic aliases returning GET/HEAD 404, and explicit alias API queries returning aliases=[]/count=0. Bodies were not inspected; application content was not verified; this does not prove global unbinding or complete containment."
+    "A user-supplied 2026-10-19T22:43:46Z post-deployment probe reports the old and new unique hosts returning GET/HEAD 302 with Location host vercel.com, three historic aliases returning GET/HEAD 404, and explicit alias API queries returning aliases=[]/count=0. Bodies were not inspected; application content was not verified; this does not prove global unbinding or complete containment.",
+    "KCode ACP receipt is one initialize-only response with no session/new or prompt and zero provider requests. No UI/screenshots; it does not establish prior failure causality or full interaction acceptance. Binary hash changed across launch; cause UNKNOWN. Receipt file mtime is used as report observation time because the receipt contains no separate timestamp."
   ]
 }

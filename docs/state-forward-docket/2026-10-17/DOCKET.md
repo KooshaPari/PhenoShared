@@ -1,6 +1,6 @@
 # HarnessDesk State & Forward Docket
 
-Snapshot: HD-SFD-20261020-T014500Z | As of: 2026-10-20T01:45:00Z
+Snapshot: HD-SFD-20261025-T180804Z | As of: 2026-10-25T18:08:04Z
 
 Evidence class: owner-held operational assessment with PROPOSED observations; no product acceptance.
 
@@ -703,6 +703,13 @@ Latest read-only Vercel refresh E-VERCEL-REFRESH-20261020 at 2026-10-20T01:45:00
 | SHA256 | a513938d67fc30cd166fd75a053950f4a2b5a3c1f415097ffd4588c4d237d72c |
 | Freshness | Dated team-scoped read-only Vercel snapshot; re-read before any routing, deployment-status, or containment conclusion. A 100-entry page with no ID match is not a global alias inventory. |
 
+| Evidence | Identity / limits |
+| --- | --- |
+| E-KCODE-ACP-INITIALIZE-20261025 | SOURCE_REPORT / One KCode ACP initialize response only (protocolVersion 1; agent jcode 0.93.0-k0.1.0); no session/new or prompt; 0 provider requests; loopback port 63005. Source PR #123 head 587ba412fcb56b00906c0cef2ab141a19fefeb14. Binary pre-launch SHA-256 6faee180e948648e3a9ba01fec7d3654737e04b60fc13f47702774ef98fde6ee; post-launch SHA-256 f35f412b7f2c73d69e3f7069f95c52cfacdef2f36725bf22e1f48ab14082d01c. Profile SHA-256 c2d1996f4d65c6e1943d9c27ba1c569de2803a90963428192357652dd4eea40f; Mach names exactly com.apple.system.notification_center and com.apple.system.opendirectoryd.libinfo. KCode stderr reports quarantine-xattr missing and signature replacement; cause of binary hash change UNKNOWN. No screenshots/UI evidence. This does not establish prior failure causality or full interaction acceptance. |
+| Locator | raw/kcode-acp-initialize-receipt-20261025.json |
+| SHA256 | 43c98108a6d38d4a38ccb8004af7ce53e5609e058f6a5c4157a91a2da72c1209 |
+| Freshness | Single dated initialize-only receipt; hash identifies the report bytes, not author or semantics. Does not establish prior failure causality or full interaction acceptance. |
+
 Historical WorkOS origins (not a fresh API read): https://preview.harnessdesk.pheno.studio, https://harnessdesk-preview.pages.dev, http://localhost:5173, https://vercel-preview.pheno.studio
 
 Historical baseline HTTP observations; the current Vercel probe appears separately below.
@@ -812,3 +819,5 @@ Limitation: Fresh Vercel/API and HTTP responses in this delta were supplied as r
 Limitation: 2026-10-19 Preview deployment attempt details, WorkOS Preview app/origin, and VITE_WORKOS_CLIENT_ID metadata are supplied as a user report. Deployment inspection did not return gitSource SHA; alias inventory is UNKNOWN (MCP 403, CLI read incomplete); remote cancellation is UNKNOWN after local interruption at 15 minutes. No deployment retry or alias mutation.
 
 Limitation: A user-supplied 2026-10-19T22:43:46Z post-deployment probe reports the old and new unique hosts returning GET/HEAD 302 with Location host vercel.com, three historic aliases returning GET/HEAD 404, and explicit alias API queries returning aliases=[]/count=0. Bodies were not inspected; application content was not verified; this does not prove global unbinding or complete containment.
+
+Limitation: KCode ACP receipt is one initialize-only response with no session/new or prompt and zero provider requests. No UI/screenshots; it does not establish prior failure causality or full interaction acceptance. Binary hash changed across launch; cause UNKNOWN. Receipt file mtime is used as report observation time because the receipt contains no separate timestamp.
