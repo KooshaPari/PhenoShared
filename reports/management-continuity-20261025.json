@@ -1,0 +1,113 @@
+{
+  "record_id": "browser-management-continuity-20261025T0146Z",
+  "observed_at": "2026-10-25T01:47:12.939557+00:00",
+  "supersedes": "reports/management-continuity-20261017.json",
+  "superseded_by": null,
+  "supersession_note": "This receipt records a later observation of the same project. The 2026-10-17 receipt remains accurate for its own observation instant and is retained unchanged. No field of the prior receipt was edited.",
+  "project": "browser-computer-use / existingWBS2heartbeat",
+  "scope": "Project-specific prompt/state/append-ledger only. No harness or global config changes, no upstream mutations, no external messages, no process kills, no new recurring jobs or installs, no browser, CDP, SSH, navigation, site or account actions, and no grant creation, renewal, consumption or dispatch.",
+  "actions_taken_by_this_receipt": "READ ONLY. This receipt reads the live heartbeat files and writes one new file under reports/. It did not modify prompt.md, state.json, tick.py, stop.sh, the launchd job, any attempt record, any lock, the backoff machinery, or the stop-request intent.",
+  "canonical_docket": {
+    "repository": "private KooshaPari/phenoreg-browser-audit",
+    "dossier_snapshot_at_this_observation": "The audit repository main carries the state-forward-v1 dossier with owner_cockpit generated_at_utc 2026-10-25T01:45:00+00:00. The exact snapshot id is quoted from the file rather than asserted here.",
+    "docket_not_regenerated_by_this_receipt": true,
+    "note": "The prompt still names the older snapshot browser-sfd-20261017T2237Z. The prompt was NOT updated by this receipt; updating it is a coordinator action and is recorded below as outstanding."
+  },
+  "heartbeat_job": {
+    "label": "com.kooshapari.wbs2-browser-review-heartbeat",
+    "launchctl_rows": [
+      "-\t0\tcom.kooshapari.wbs2-browser-review-heartbeat"
+    ],
+    "launchctl_row_interpretation": "A \"-\" in the PID column with exit status 0 means the job is registered and its last run exited 0; the job is idle between ticks. That is normal cadence behaviour and is not product completion and not proof of a live child process.",
+    "plist_path": "/Users/kooshapari/Library/LaunchAgents/com.kooshapari.wbs2-browser-review-heartbeat.plist",
+    "plist_mtime": "2026-10-16T01:21:58.501224+00:00",
+    "plist_unchanged": "The plist mtime is 2026-10-15T18:21, which precedes this observation. launchd was not reconfigured. No kickstart, bootout, load or unload was issued against the job.",
+    "start_interval_seconds": 600,
+    "meaning": "The 10-minute registration is retained. A successful scheduler exit proves cadence only; it does not prove product progress."
+  },
+  "scheduler_code_unchanged": {
+    "tick.py": "a8f025b287c76b2a9ca61118c96a6acbe7d8f9db8f52ca55446771081372229a",
+    "stop.sh": "c2609e70347d7b3a4b89a0b23b435452a33ac30c947b0339e45df993bf08a2b1",
+    "matches_prior_receipt": true,
+    "note": "Both digests are byte-identical to the values recorded by the 2026-10-17 continuity receipt, so the scheduler was not modified between the two observations."
+  },
+  "prompt_state": {
+    "path": "/Users/kooshapari/.loop/projects/wbs2-browser-review/prompt.md",
+    "sha256_at_this_observation": "ed20994b30c994d70cabc3bce1971e6c870dd12d12a38a7bc7bdb8617005c89d",
+    "mtime": "2026-10-17T22:46:40.970156+00:00",
+    "differs_from_prior_receipt_value": true,
+    "prior_receipt_prompt_sha256": "23338d7ffa49a9573d0d68fd50b2f34f8a832c42687624ae8bc70f62b1418285",
+    "explanation": "The prompt digest is NOT the value the 2026-10-17 receipt recorded, and this receipt did not cause that. The prompt file mtime is 2026-10-17T22:46Z, which is AFTER the prior receipt was written at 2026-10-17T10:39Z. The ledger shows a management tick that started at 2026-10-17T15:37:38-07:00 and terminated as tick_failed with \"Codex exit 124\" at 2026-10-17T15:46:40-07:00, the same minute as the prompt mtime. The prompt therefore was rewritten by that heartbeat tick, which updated the canonical snapshot reference from browser-sfd-20261017T0933Z to browser-sfd-20261017T2237Z, and the tick then timed out. This is attributed by TIMESTAMP CORRELATION to the heartbeat tick; the tick log file for that run is zero bytes, so the edit is not proven by a captured log body.",
+    "prompt_modified_by_this_receipt": false
+  },
+  "live_state": {
+    "path": "/Users/kooshapari/.loop/projects/wbs2-browser-review/state.json",
+    "sha256_at_this_observation": "d21d1b26d66aa50888965c7181cf6f08dee96f0025929ac743da13192b728104",
+    "bytes": 5245,
+    "lock_class": "LIVE_STATE_EXPECTED_TO_DRIFT",
+    "note": "This file is rewritten on every loop tick, so its digest is an observation of one instant and is deliberately NOT pinned as an invariant in the audit source lock.",
+    "drift_from_source_lock_observation": "The audit source lock recorded sha256 5391007c1376144e3fdf4407caa1bf47ccdb18ee2e3bee3c7c9cd8d73d1a475d at 5115 bytes. The current file is d21d1b26d66aa50888965c7181cf6f08dee96f0025929ac743da13192b728104 at 5245 bytes. The difference is EXPECTED for this lock class and is not a regression."
+  },
+  "ledger_window": {
+    "path": "/Users/kooshapari/.loop/projects/wbs2-browser-review/ledger.jsonl",
+    "total_events_parsed": 1118,
+    "status_counts_all_time": {
+      "active": 452,
+      "tick_failed": 64,
+      "backoff": 149,
+      "tick_finished": 379,
+      "progress": 2,
+      "blocked": 2,
+      "blocked_backoff": 34,
+      "guard_repair_verified": 1,
+      "probe_finished": 1,
+      "blocked_decision": 1,
+      "null": 2,
+      "failed_pre_attach": 1,
+      "reserved_pending_independent_delta_review": 1,
+      "attach_failed": 1,
+      "evidence_exhausted": 1,
+      "management_continuity_updated": 1,
+      "NO_NEW_OBSERVATION": 25,
+      "DOCKET_PUBLICATION_RECEIPT_VERIFIED_PRODUCT_PENDING": 1
+    },
+    "window_definition": "The 24 hours ending at the most recent \"active\" tick-start record.",
+    "window_start": "2026-10-23T18:39:15.639471-07:00",
+    "window_end": "2026-10-24T18:39:15.639471-07:00",
+    "active_tick_starts_in_window": 56,
+    "gap_count": 55,
+    "median_gap_seconds": 656.904,
+    "max_gap_seconds": 38742.373,
+    "gaps_at_or_above_7200_seconds": 1,
+    "seconds_since_last_active_tick_at_observation": 477.3,
+    "interpretation": "The heartbeat is LIVE and ticking. The gap distribution still shows the same flapping pattern recorded by reports/heartbeat-disposition-20261022.json: a median well under the 600 s registration interval together with occasional very long gaps. This is a continuity observation of the cadence only. It is NOT a health PASS, and it is not product progress."
+  },
+  "authority": "Read-only local management receipts only. No SSH, no browser, no grant creation, renewal, consumption, inference or dispatch, no duplicate workers, and no invented accepted credit. New exact runtime work belongs only to a coordinator-assigned owner under its separately recorded authority.",
+  "not_claimed": [
+    "Not product completion. No accepted product result is recorded.",
+    "Not user acceptance. No user, operator or reviewer acceptance is recorded.",
+    "Not offline qualification of a browser product. No browser product was executed, installed or launched.",
+    "Not manifest authenticity. The kit manifest remains UNSIGNED.",
+    "Not a hosted CI pass. GitHub Actions remains externally blocked by the account billing limit.",
+    "Not an approval of any pull request. The open pull requests are left for operator review.",
+    "Not a health PASS for the heartbeat. The cadence is live and intermittently stalls; the disposition remains RUNNING_FLAPPING."
+  ],
+  "relation_to_prior_records": {
+    "reports/management-continuity-20261017.json": "Retained unchanged as the 2026-10-17 observation. Its scheduler-code digests still hold exactly; its prompt digest no longer matches the file on disk, and the reason is recorded above.",
+    "raw local receipt": {
+      "path": "/Users/kooshapari/.loop/projects/wbs2-browser-review/logs/management-continuity-20261017T103912Z.json",
+      "sha256_at_this_observation": "08a5d8498f29a23413f63734c11db5aaaf530d21fd0c27293ae41509c70fd45a",
+      "matches_prior_receipt_value": true,
+      "prompt_before_sha256": "704fc914b7d31e87e8c115f61ac04931f3cbe1231bdc80c2141035ffdcea5ad3",
+      "prompt_after_sha256": "23338d7ffa49a9573d0d68fd50b2f34f8a832c42687624ae8bc70f62b1418285"
+    },
+    "reports/heartbeat-disposition-20261022.json": "Retained unchanged. Its RUNNING_FLAPPING disposition is consistent with the gap distribution observed here; this receipt does not replace it and does not re-adjudicate it.",
+    "no_prior_receipt_was_rewritten": true
+  },
+  "outstanding_operator_actions": [
+    "Review and merge, or reject, the open pull requests: KooshaPari/PhenoRegistry#699 (signed manifest support) and KooshaPari/phenoreg-browser-audit#2 (publication correction). Both are left open deliberately.",
+    "Decide whether the heartbeat prompt should be refreshed to name the current canonical snapshot. This receipt did not change it.",
+    "Renew the opencode-go provider key to restore cross-provider fleet diversity. All five keys in the cycling pool return HTTP 401, so key-cycling cannot rescue it.",
+    "Repair or repoint the host SDK. The CommandLineTools SDK 27.0 declares arm64e.x1-macos in libSystem.B.tbd, which the linker on this host cannot parse, so ANY link fails with \"ld: tapi error: malformed file\". A trivial eight-byte C file fails the same way and succeeds only when SDKROOT points at a clean SDK. This is a host defect, not a code defect."
+  ]
+}
