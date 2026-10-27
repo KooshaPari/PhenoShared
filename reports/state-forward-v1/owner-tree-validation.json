@@ -1,6 +1,8 @@
 {
-  "generated_at_utc": "2026-10-22T07:51:16+00:00",
+  "generated_at_utc": "2026-10-22T08:37:06+00:00",
   "row_count": 25,
+  "cell_count": 100,
+  "dimension_count": 4,
   "mature_intents": 16,
   "bounded_or_authority_rows": 9,
   "unique_row_ids": true,
@@ -9,6 +11,31 @@
   "cited_source_paths_missing_on_disk": [],
   "cited_source_anchors_unresolved": [],
   "rendered_hashes_match": true,
+  "rendered_digest_detail": {
+    "artifacts_checked": [
+      "reports/state-forward-v1/verdict-tree.json",
+      "reports/state-forward-v1/verdict-tree.json"
+    ],
+    "comparisons_computable": 2,
+    "per_artifact": [
+      {
+        "artifact": "reports/state-forward-v1/verdict-tree.json",
+        "actual_sha256": "d6859103b6521e4c7220cccbdb929523e1fb7b11942184982509b237eb33de35",
+        "expected_sha256": "d6859103b6521e4c7220cccbdb929523e1fb7b11942184982509b237eb33de35",
+        "expected_from": "source-lock.json GENERATED_ARTIFACT pin",
+        "comparable": true,
+        "matches": true
+      },
+      {
+        "artifact": "reports/state-forward-v1/verdict-tree.json",
+        "actual_sha256": "d6859103b6521e4c7220cccbdb929523e1fb7b11942184982509b237eb33de35",
+        "expected_sha256": "d6859103b6521e4c7220cccbdb929523e1fb7b11942184982509b237eb33de35",
+        "expected_from": "reports/state-forward-v1/SHA256SUMS.txt recorded digest",
+        "comparable": true,
+        "matches": true
+      }
+    ]
+  },
   "counts": {
     "Implementation": {
       "BLOCKED": 1,
@@ -35,8 +62,12 @@
       "UNKNOWN": 20
     }
   },
+  "verdict_counts_identical_to_prior_receipt": false,
+  "dimensions_differing_from_prior_receipt": [
+    "Implementation"
+  ],
   "formal_sfd_unchanged": true,
-  "refresh_note": "Refreshed after recording the registry kit packaging repair in the canonical source. No verdict changed: all 100 cells and all four dimension counts are identical to the prior receipt. D5.Implementation and D5.Assurance notes were rewritten to cite the repair receipt and to separate branch-level repair from main-line effect. The source sha256 field below binds the dossier that produced this receipt.",
-  "source_sha256": "2b57a53095c5632d6be8ce4593bf84b8fe9a13ab7aa2ec561748cd814a217555",
+  "refresh_note": "This run derived 100 cells across 4 dimensions; the per-dimension verdict counts DIFFER from the prior receipt in these dimensions: Implementation. The source sha256 field below binds the dossier that produced this receipt. rendered_hashes_match compares the on-disk digest of verdict-tree.json against the source-lock GENERATED_ARTIFACT pin and against the digest this receipt set recorded for it; it is null when neither expectation is available.",
+  "source_sha256": "4a4776df37bad3cffa1e9c3a61e612a10aba73405c2ddffe416cced8331a9708",
   "rendered_counts_match": true
 }

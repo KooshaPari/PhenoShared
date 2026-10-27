@@ -1,12 +1,13 @@
 {
-  "generated_at_utc": "2026-10-22T07:51:16+00:00",
+  "generated_at_utc": "2026-10-22T08:37:06+00:00",
   "snapshot_id": "browser-sfd-20261017T2237Z",
   "html_hrefs": 50,
   "expected_active_https_links": 17,
   "all_expected_html_and_pdf_targets_present": true,
+  "all_expected_html_and_pdf_targets_present_scope": "Derived, not asserted: True means every PDF URI annotation is also an HTML href AND every internal anchor resolves. Remote reachability is not probed by this generator, so this field makes no claim about whether any https target is currently live.",
   "internal_anchors_resolve": true,
   "unresolved_internal_anchors": [],
-  "scope": "Actual static href and PDF annotation checks; pinned external source read via official URLs; private GitHub links require authentication",
+  "scope": "Actual static href and PDF annotation checks over the local artifacts; external targets are cited by URL and are not fetched by this generator.",
   "targets": [
     "https://github.com/KooshaPari/PhenoRegistry/blob/05e163820f1a207f2f827a5485ce6ca04084107f/handbook/specs/assessment/state-forward-docket-v1/CONTRACT.md",
     "https://github.com/KooshaPari/PhenoRegistry/pull/664",
@@ -28,6 +29,21 @@
   ],
   "pdf_https_annotations": 17,
   "pdf_annotation_targets_match_html": true,
-  "link_verification_note": "The three targets added by the packaging-repair update were verified to exist through the authenticated GitHub API, not by unauthenticated HTTP: PR 694 is MERGED (merge commit 9c0015c4af274479c5e863a34f83f64a4e80d7ff, merged 2026-10-21T23:10:57Z) against base main with head fix/kit-self-contained-pkg-20261021 and commit eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 resolves in KooshaPari/PhenoRegistry. Plain unauthenticated requests to these private-repository URLs return 404, which is an access artifact and not a broken link.",
-  "repository_access_note": "KooshaPari/PhenoRegistry and KooshaPari/phenoreg-browser-audit are private. Unauthenticated HTTP cannot distinguish a live URL from a dead one for them; prior receipts in this repository record the same scope limit."
+  "pr694_merge_facts": {
+    "pr": 694,
+    "merge_commit": "9c0015c4af274479c5e863a34f83f64a4e80d7ff",
+    "merged_at": "2026-10-21T23:10:57Z",
+    "head_branch": "fix/kit-self-contained-pkg-20261021",
+    "base_branch": "main",
+    "recorded_state": "MERGED",
+    "source": "reports/registry-kit-packaging-merge-20261021.json"
+  },
+  "link_verification_note": "The three targets added by the packaging-repair update were verified to exist through the authenticated GitHub API, as recorded in the named receipts, not by an unauthenticated HTTP request issued by this generator. PR 694 is MERGED (merge commit 9c0015c4af274479c5e863a34f83f64a4e80d7ff, merged 2026-10-21T23:10:57Z) against base main with head fix/kit-self-contained-pkg-20261021; the graded branch head cited by those receipts is commit 9c0015c4af274479c5e863a34f83f64a4e80d7ff. This generator performs no network request, so it asserts neither an HTTP status code nor an authentication outcome for any target.",
+  "repository_access_observation": {
+    "repository": "KooshaPari/phenoreg-browser-audit",
+    "recorded_project_private": true,
+    "observed_at": "2026-10-17T22:16:14.167949+00:00",
+    "classification": "Dated observation of a mutable repository setting, transcribed from dossier.json publication_source. Not re-probed by this generator and not asserted as a standing property."
+  },
+  "repository_access_note": "At 2026-10-17T22:16:14.167949+00:00 the canonical dossier recorded project_private=True for KooshaPari/phenoreg-browser-audit. Repository visibility is a mutable owner setting, so this is reported as an observation bound to that timestamp rather than as a standing property. This generator performs no network probe and therefore re-asserts neither the private nor the public state."
 }

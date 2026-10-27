@@ -4574,7 +4574,7 @@
     {
       "name": "packaging_repair_is_not_product_completion",
       "status": "EXPECTED_REJECTION",
-      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance; the merge does not change that, and the published release v1.2.8 remains defective"
+      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance; the merge does not change that. This check makes no claim about the status of any published release: published-release status is a live external fact that changes when an owner cuts a release, so it belongs in a separately dated observation rather than in a current-facing check. See reports/registry-kit-packaging-merge-20261021.json for what was observed at its recorded observation time."
     },
     {
       "name": "packaging_repair_ci_evaluation",

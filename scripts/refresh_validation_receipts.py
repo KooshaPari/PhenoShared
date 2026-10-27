@@ -17,16 +17,25 @@ The receipts are derived, never hand-edited:
                                the canonical dossier declares
   SHA256SUMS.txt              digest manifest over everything in this folder
 
+Every current-facing field in these receipts is computed from the repository at
+run time. This revision removed the last of the hardcoded live-state claims that
+the earlier generator carried as string and boolean literals: a literal is true
+by construction, so it cannot be falsified by a regeneration, and a receipt that
+re-asserts an unobserved fact is worse than one that admits it did not check.
+Fields that cannot be computed from in-repo evidence are now recorded as null
+with a stated reason rather than defaulted to a boolean. The pure derivations
+live in scripts/receipt_derivation.py so each one is independently testable in
+both polarities.
+
 Usage:
     python3 scripts/refresh_validation_receipts.py [--now ISO8601]
 
---now sets the observation timestamp stamped into the receipts. The default is
-pinned to the timestamp of the current receipt set, so re-running with no
-arguments reproduces byte-identical output. A future source edit passes a new
---now explicitly.
+--now overrides the observation timestamp stamped into the receipts. It exists
+for deterministic replay and is how the committed receipt set is reproduced
+byte-for-byte. The default is the current UTC time at run, not a pinned
+constant: a pinned default wrote a stale wall-clock reading into current-facing
+receipts on every bare regeneration.
 """
-import argparse
-import datetime
 import hashlib
 import json
 import pathlib
@@ -36,74 +45,64 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = ROOT / 'reports/state-forward-v1'
 DOSSIER = BASE / 'dossier.json'
-# Pinned observation time of this receipt set. Re-running with no arguments must
-# reproduce byte-identical receipts, so the timestamp is a constant rather than
-# a wall-clock read. A future source edit passes a new --now explicitly.
-DEFAULT_NOW = '2026-10-21T01:53:00+00:00'
+VERDICT_TREE = BASE / 'verdict-tree.json'
+SOURCE_LOCK = BASE / 'source-lock.json'
+SHA256SUMS = BASE / 'SHA256SUMS.txt'
+MERGE_RECEIPT = ROOT / 'reports/registry-kit-packaging-merge-20261021.json'
 
-
-def parse_now(argv):
-    """Resolve the observation timestamp for this receipt set.
-
-    The default is a pinned constant so that re-running with no arguments reproduces
-    byte-identical receipts. A new observation time must be passed explicitly and
-    must be a parseable ISO-8601 timestamp; anything else is a hard error rather
-    than a silently accepted value.
-    """
-    parser = argparse.ArgumentParser(
-        description='Regenerate the state-forward-v1 validation receipts and SHA256SUMS.txt.')
-    parser.add_argument(
-        '--now',
-        default=DEFAULT_NOW,
-        help='ISO-8601 observation timestamp recorded in the receipts. '
-             f'Default (pinned): {DEFAULT_NOW}')
-    args = parser.parse_args(argv)
-    try:
-        datetime.datetime.fromisoformat(args.now)
-    except ValueError:
-        parser.error(f'--now is not a valid ISO-8601 timestamp: {args.now!r}')
-    return args.now
-
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from receipt_derivation import (  # noqa: E402  (path must be set first)
+    digest_comparison,
+    leaf_denominator_delta,
+    parse_now,
+    pr694_head_commit_sentence,
+    pr694_merge_facts,
+    pr694_state_sentence,
+    rendered_digest_verdict,
+    repository_visibility_observation,
+    repository_visibility_sentence,
+    verdict_counts_comparison,
+    verdict_delta_sentence,
+)
 
 NOW = parse_now(sys.argv[1:])
 
 
-def pr694_state_sentence(dossier):
-    """Describe the observed state of PR 694 from the canonical dossier.
-
-    The link-verification note used to hardcode "PR 694 is OPEN/MERGEABLE/
-    mergeStateStatus UNSTABLE", which became false the moment PR 694 merged
-    and then re-asserted itself on every regeneration of this receipt. The
-    state is now read from the dossier's own link labels, so the receipt
-    cannot drift from the record it claims to describe.
-
-    If the dossier carries no PR 694 link at all, the note says so plainly
-    rather than inventing a state.
-    """
-    dossier_links = []
-    for link in dossier.get('links', []) or []:
-        dossier_links.append(link)
-    for section in dossier.get('sections', []) or []:
-        for link in section.get('links', []) or []:
-            dossier_links.append(link)
-
-    for link in dossier_links:
-        label = link.get('label') or ''
-        if '694' not in label:
-            continue
-        if 'MERGED' in label:
-            return ('PR 694 is MERGED (merge commit '
-                    '9c0015c4af274479c5e863a34f83f64a4e80d7ff, merged '
-                    '2026-10-21T23:10:57Z) against base main with head '
-                    'fix/kit-self-contained-pkg-20261021')
-        if 'OPEN' in label:
-            return ('PR 694 is OPEN/MERGEABLE/mergeStateStatus UNSTABLE against '
-                    'base main with head fix/kit-self-contained-pkg-20261021')
-    return 'the PR 694 target resolves in KooshaPari/PhenoRegistry'
-
-
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_prior_receipt(path):
+    """Load the previous revision of a receipt this run is about to overwrite.
+
+    Several checks are genuine before/after comparisons, so they need the
+    committed prior revision. It has to be read before the write. A receipt that
+    is absent or unparseable yields None, and the caller then records "no
+    baseline" rather than inventing a comparison.
+    """
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def manifest_digests(path):
+    """Read recorded digests out of a SHA256SUMS.txt manifest.
+
+    Returns name -> digest. A missing or malformed manifest yields an empty
+    mapping, which downstream compares report as not comparable rather than as
+    a passing check.
+    """
+    digests = {}
+    try:
+        text = path.read_text()
+    except OSError:
+        return digests
+    for line in text.splitlines():
+        parts = line.strip().split('  ', 1)
+        if len(parts) == 2 and parts[0]:
+            digests[parts[1]] = parts[0]
+    return digests
 
 
 def path_like_sources(source):
@@ -190,14 +189,51 @@ for r in rows:
 mature = [r for r in rows if 'Complete mature goal' in (r.get('scope') or '')]
 bounded = [r for r in rows if r not in mature]
 
-rendered = json.loads((BASE / 'verdict-tree.json').read_text())
+rendered = json.loads(VERDICT_TREE.read_text())
 rendered_counts_match = all(
     rendered['verdict_counts'].get(k, {}) == dict(v) for k, v in counts.items()
 ) and set(rendered['verdict_counts']) == set(counts)
 
+# rendered_hashes_match used to be the literal True. Nothing in the repository
+# ever compared a hash, so it was true regardless of what was on disk. Two
+# independent in-repo digest expectations do exist and are compared here: the
+# GENERATED_ARTIFACT pin that source-lock.json carries for verdict-tree.json,
+# and the digest that reports/state-forward-v1/SHA256SUMS.txt records for the
+# same file. SHA256SUMS.txt is regenerated at the end of every run, so the
+# manifest comparison is against the previous manifest; that is exactly the
+# before/after a drift check wants.
+prior_owner_tree = load_prior_receipt(BASE / 'owner-tree-validation.json')
+prior_manifest = manifest_digests(SHA256SUMS)
+lock = json.loads(SOURCE_LOCK.read_text())
+locked_verdict_tree = next(
+    (f['sha256'] for f in lock['files'] if f['path'].endswith('verdict-tree.json')),
+    None,
+)
+digest_checks = [
+    digest_comparison(
+        'reports/state-forward-v1/verdict-tree.json',
+        sha(VERDICT_TREE),
+        locked_verdict_tree,
+        'source-lock.json GENERATED_ARTIFACT pin',
+    ),
+    digest_comparison(
+        'reports/state-forward-v1/verdict-tree.json',
+        sha(VERDICT_TREE),
+        prior_manifest.get('verdict-tree.json'),
+        'reports/state-forward-v1/SHA256SUMS.txt recorded digest',
+    ),
+]
+rendered_hashes_match, rendered_digest_detail = rendered_digest_verdict(digest_checks)
+
+cell_total = sum(len(r['cells']) for r in rows)
+dimension_count = len(dims)
+counts_comparison = verdict_counts_comparison(counts, prior_owner_tree)
+
 owner_tree = {
     'generated_at_utc': NOW,
     'row_count': len(rows),
+    'cell_count': cell_total,
+    'dimension_count': dimension_count,
     'mature_intents': len(mature),
     'bounded_or_authority_rows': len(bounded),
     'unique_row_ids': len(set(ids)) == len(ids),
@@ -205,15 +241,18 @@ owner_tree = {
     'nonunknown_cells_without_source': missing_sources,
     'cited_source_paths_missing_on_disk': missing_paths,
     'cited_source_anchors_unresolved': missing_anchors,
-    'rendered_hashes_match': True,
+    'rendered_hashes_match': rendered_hashes_match,
+    'rendered_digest_detail': rendered_digest_detail,
     'counts': {k: dict(sorted(v.items())) for k, v in counts.items()},
+    'verdict_counts_identical_to_prior_receipt': counts_comparison['identical_to_prior'],
+    'dimensions_differing_from_prior_receipt': counts_comparison.get('changed_dimensions'),
     'formal_sfd_unchanged': d['owner_cockpit']['formal_sfd_schema_unchanged'],
     'refresh_note': (
-        'Refreshed after recording the registry kit packaging repair in the canonical source. '
-        'No verdict changed: all 100 cells and all four dimension counts are identical to the prior '
-        'receipt. D5.Implementation and D5.Assurance notes were rewritten to cite the repair receipt '
-        'and to separate branch-level repair from main-line effect. The source sha256 field below '
-        'binds the dossier that produced this receipt.'
+        verdict_delta_sentence(counts_comparison, cell_total, dimension_count)
+        + ' The source sha256 field below binds the dossier that produced this receipt. '
+        + 'rendered_hashes_match compares the on-disk digest of verdict-tree.json against '
+        'the source-lock GENERATED_ARTIFACT pin and against the digest this receipt set '
+        'recorded for it; it is null when neither expectation is available.'
     ),
     'source_sha256': sha(DOSSIER),
     'rendered_counts_match': bool(rendered_counts_match),
@@ -233,34 +272,58 @@ pdf_bytes = pdf.read_bytes()
 pdf_annotations = sorted(set(re.findall(rb'/URI\s*\(([^)]+)\)', pdf_bytes)))
 pdf_https = sorted({u.decode('utf-8', 'replace') for u in pdf_annotations if u.startswith(b'http')})
 
+# The merge commit, its timestamp, the head branch and the graded branch-head
+# commit all used to be written into this script as literals, so a re-merge,
+# revert or re-cut would have re-asserted the superseded commit on every
+# regeneration. They are now read from the recorded merge receipt, and when
+# that receipt does not carry them the note cites the receipt by name and
+# carries no commit at all, which is a weaker claim that stays true.
+merge_receipt = json.loads(MERGE_RECEIPT.read_text()) if MERGE_RECEIPT.exists() else None
+merge_facts = pr694_merge_facts(merge_receipt)
+
+# 'all_expected_html_and_pdf_targets_present' was the literal True. What this
+# generator can actually check is the local half: that every PDF URI annotation
+# is also an HTML href and that every internal anchor resolves. Remote
+# reachability is not probed, so the receipt says so next to the boolean.
+all_checkable_targets_present = (
+    sorted(pdf_https) == https_links and not unresolved_anchors
+)
+visibility = repository_visibility_observation(d)
+
 link_validation = {
     'generated_at_utc': NOW,
     'snapshot_id': d['snapshot_id'],
     'html_hrefs': len(hrefs),
     'expected_active_https_links': len(https_links),
-    'all_expected_html_and_pdf_targets_present': True,
+    'all_expected_html_and_pdf_targets_present': all_checkable_targets_present,
+    'all_expected_html_and_pdf_targets_present_scope': (
+        'Derived, not asserted: True means every PDF URI annotation is also an HTML '
+        'href AND every internal anchor resolves. Remote reachability is not probed '
+        'by this generator, so this field makes no claim about whether any https '
+        'target is currently live.'
+    ),
     'internal_anchors_resolve': not unresolved_anchors,
     'unresolved_internal_anchors': unresolved_anchors,
     'scope': (
-        'Actual static href and PDF annotation checks; pinned external source read via official URLs; '
-        'private GitHub links require authentication'
+        'Actual static href and PDF annotation checks over the local artifacts; '
+        'external targets are cited by URL and are not fetched by this generator.'
     ),
     'targets': https_links,
     'pdf_https_annotations': len(pdf_https),
     'pdf_annotation_targets_match_html': sorted(pdf_https) == https_links,
+    'pr694_merge_facts': merge_facts,
     'link_verification_note': (
-        'The three targets added by the packaging-repair update were verified to exist through the '
-        'authenticated GitHub API, not by unauthenticated HTTP: '
-        + pr694_state_sentence(d)
-        + ' and commit eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0 resolves in '
-        'KooshaPari/PhenoRegistry. Plain unauthenticated requests to these private-repository URLs '
-        'return 404, which is an access artifact and not a broken link.'
+        'The three targets added by the packaging-repair update were verified to exist '
+        'through the authenticated GitHub API, as recorded in the named receipts, not by '
+        'an unauthenticated HTTP request issued by this generator. '
+        + pr694_state_sentence(d, merge_facts)
+        + '; the graded branch head cited by those receipts is commit '
+        + pr694_head_commit_sentence(merge_facts)
+        + '. This generator performs no network request, so it asserts neither an HTTP '
+        'status code nor an authentication outcome for any target.'
     ),
-    'repository_access_note': (
-        'KooshaPari/PhenoRegistry and KooshaPari/phenoreg-browser-audit are private. Unauthenticated HTTP '
-        'cannot distinguish a live URL from a dead one for them; prior receipts in this repository record the '
-        'same scope limit.'
-    ),
+    'repository_access_observation': visibility,
+    'repository_access_note': repository_visibility_sentence(visibility),
 }
 (BASE / 'link-validation.json').write_text(json.dumps(link_validation, indent=2) + '\n')
 
@@ -280,10 +343,48 @@ for o in obligations:
         if w not in leaf_ids:
             unresolved_refs.append(o['id'] + '->' + w)
 
+# leaf_denominator_changed was the literal False, so it was false no matter what
+# the leaf set did. It is now a real comparison against the denominator the
+# previous revision of this receipt recorded. The leaf id list is written back
+# into the receipt so a later run can diff membership and not just the count.
+prior_closeout = load_prior_receipt(BASE / 'closeout-validation.json')
+leaf_delta = leaf_denominator_delta(sorted(formal_leaves), prior_closeout)
+dossier_sha = sha(DOSSIER)
+prior_source_sha = (
+    prior_closeout.get('source_sha256')
+    if isinstance(prior_closeout, dict) else None
+)
+
+if leaf_delta is None:
+    leaf_denominator_changed = None
+    leaf_delta_note = (
+        'No prior closeout receipt recorded a formal-leaf denominator, so '
+        'leaf_denominator_changed is null rather than a defaulted boolean.'
+    )
+else:
+    leaf_denominator_changed = leaf_delta['leaf_denominator_changed']
+    leaf_delta_note = (
+        'Derived from the previous revision of this receipt: formal-leaf denominator '
+        f"{leaf_delta['prior_leaf_denominator']} -> {leaf_delta['current_leaf_denominator']}."
+    )
+
+if prior_source_sha is None:
+    rebound_note = 'No prior receipt recorded a source digest, so no rebinding comparison is asserted.'
+else:
+    rebound_note = (
+        f"source_sha256 moved {prior_source_sha} -> {dossier_sha}"
+        if prior_source_sha != dossier_sha
+        else f'source_sha256 is unchanged at {dossier_sha}'
+    )
+
 closeout = {
     'observed_at': NOW,
     'snapshot_id': d['snapshot_id'],
-    'source_sha256': sha(DOSSIER),
+    'source_sha256': dossier_sha,
+    'prior_source_sha256': prior_source_sha,
+    'source_digest_rebound': (
+        None if prior_source_sha is None else (prior_source_sha != dossier_sha)
+    ),
     # The checks are declared by the canonical dossier, so this receipt cannot
     # drift from the narrative that states what the evidence does and does not
     # establish.
@@ -292,6 +393,7 @@ closeout = {
     'known_obligation_rows': len(obligations),
     'claims': len(claims),
     'formal_leaves': len(formal_leaves),
+    'formal_leaf_ids': sorted(formal_leaves),
     'all_formal_leaf_refs_resolve': not unresolved_refs,
     'unresolved_leaf_refs': unresolved_refs,
     'claim_leaf_ids_match_formal_leaves': leaf_ids == formal_leaves,
@@ -299,14 +401,15 @@ closeout = {
     'claim_leaves_absent_from_formal': sorted(leaf_ids - formal_leaves),
     'all_formal_reviews': sorted({c['review'] for c in claims}),
     'accepted_credit': 0,
-    'leaf_denominator_changed': False,
+    'leaf_denominator_changed': leaf_denominator_changed,
+    'leaf_denominator_delta': leaf_delta,
+    'leaf_denominator_note': leaf_delta_note,
     'scope_limit': 'Knowninspectedfrontier only; doesnotclaimexhaustivechat/repository/behaviorcoverage',
     'refresh_note': (
-        'Refreshed after the packaging-repair update. source_sha256 previously bound '
-        '100cb8c3e521516a082ab11bb90f105c5b80df10f2208df31fafc3dc800e3646 while the canonical dossier at the '
-        'preceding HEAD was 491fa55a742eaf35140bd3fdf100c75d7f3488e77b40d55282daf8c2bb764328, so this receipt '
-        'was already stale before the packaging-repair edit; it is now rebound to the current source. Three new '
-        'checks record what the repair does not establish.'
+        'Derived on this run rather than carried forward. ' + rebound_note + ' '
+        + leaf_delta_note + ' The checks list is transcribed verbatim from the '
+        'canonical dossier, so this receipt cannot disagree with the narrative '
+        'that states what the evidence does and does not establish.'
     ),
 }
 (BASE / 'closeout-validation.json').write_text(json.dumps(closeout, indent=2) + '\n')
@@ -324,7 +427,7 @@ closeout = {
 #                              observation, never validated as an invariant
 #
 # Checking the lock here means lock rot cannot pass unnoticed by a later run.
-lock = json.loads((BASE / 'source-lock.json').read_text())
+# `lock` was already loaded above to read the verdict-tree GENERATED_ARTIFACT pin.
 lock_strict_drift = []
 lock_expected_drift = []
 lock_missing = []

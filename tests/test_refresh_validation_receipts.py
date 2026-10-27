@@ -11,32 +11,38 @@ canonical dossier, so it cannot drift from the record it describes.
 import importlib.util
 import json
 from pathlib import Path
+import sys
 import unittest
 
-SCRIPT = Path(__file__).parents[1] / "scripts/refresh_validation_receipts.py"
-DOSSIER = Path(__file__).parents[1] / "reports/state-forward-v1/dossier.json"
+ROOT = Path(__file__).parents[1]
+SCRIPT = ROOT / "scripts/refresh_validation_receipts.py"
+DOSSIER = ROOT / "reports/state-forward-v1/dossier.json"
 
 
-def load_pr694_state_sentence():
-    """Load the generator module without executing its CLI entry point.
+def _load_module(path, name):
+    """Import a script as a module without executing its pipeline.
 
-    The script runs its whole pipeline at import time, so the helper is
-    extracted and executed against a synthetic dossier instead of importing
-    the module for real.
+    The generator runs its whole body at import time, so it cannot simply be
+    imported. The derivation helpers were extracted into a side-effect-free
+    module precisely so they can be imported and tested directly.
     """
-    source = SCRIPT.read_text()
-    start = source.index("def pr694_state_sentence(")
-    end = source.index("\ndef sha(", start)
-    namespace = {}
-    exec(compile(source[start:end], str(SCRIPT), "exec"), namespace)
-    return namespace["pr694_state_sentence"]
+    if str(path.parent) not in sys.path:
+        sys.path.insert(0, str(path.parent))
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_derivation = _load_module(ROOT / "scripts/receipt_derivation.py", "receipt_derivation")
+pr694_state_sentence = _derivation.pr694_state_sentence
 
 
 class Pr694StateSentenceTests(unittest.TestCase):
     """The link-verification note must reflect the dossier, not a literal."""
 
     def setUp(self):
-        self.pr694_state_sentence = load_pr694_state_sentence()
+        self.pr694_state_sentence = pr694_state_sentence
 
     def test_merged_label_yields_merged_sentence(self):
         dossier = {
@@ -46,8 +52,29 @@ class Pr694StateSentenceTests(unittest.TestCase):
         }
         sentence = self.pr694_state_sentence(dossier)
         self.assertIn("MERGED", sentence)
-        self.assertIn("9c0015c4af274479c5e863a34f83f64a4e80d7ff", sentence)
         self.assertNotIn("OPEN", sentence)
+
+    def test_merge_commit_appears_only_when_a_merge_record_supplies_it(self):
+        """A label is a state, not a commit.
+
+        The generator used to embed the merge commit as an inline constant, so
+        the commit appeared in the sentence whether or not anything recorded it.
+        It must now come from the merge receipt and be absent when there is none.
+        """
+        dossier = {
+            "links": [
+                {"label": "Registry kit packaging repair PR 694 (MERGED at observation)"}
+            ]
+        }
+        merge_receipt = json.loads(
+            (Path(__file__).parents[1] / "reports/registry-kit-packaging-merge-20261021.json").read_text()
+        )
+        without = self.pr694_state_sentence(dossier)
+        with_record = self.pr694_state_sentence(
+            dossier, _derivation.pr694_merge_facts(merge_receipt)
+        )
+        self.assertNotIn("9c0015c4af274479c5e863a34f83f64a4e80d7ff", without)
+        self.assertIn("9c0015c4af274479c5e863a34f83f64a4e80d7ff", with_record)
 
     def test_open_label_yields_open_sentence(self):
         dossier = {

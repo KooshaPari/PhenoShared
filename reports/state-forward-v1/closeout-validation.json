@@ -1,7 +1,9 @@
 {
-  "observed_at": "2026-10-22T07:51:16+00:00",
+  "observed_at": "2026-10-22T08:37:06+00:00",
   "snapshot_id": "browser-sfd-20261017T2237Z",
-  "source_sha256": "2b57a53095c5632d6be8ce4593bf84b8fe9a13ab7aa2ec561748cd814a217555",
+  "source_sha256": "4a4776df37bad3cffa1e9c3a61e612a10aba73405c2ddffe416cced8331a9708",
+  "prior_source_sha256": "6f9fb08160234d7ea7ed62e3ad7334f19e9ba53e3d1f0c95231bbb4b88a8225b",
+  "source_digest_rebound": true,
   "checks": [
     {
       "name": "actual_sfd_validate",
@@ -21,7 +23,7 @@
     {
       "name": "packaging_repair_is_not_product_completion",
       "status": "EXPECTED_REJECTION",
-      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance; the merge does not change that, and the published release v1.2.8 remains defective"
+      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance; the merge does not change that. This check makes no claim about the status of any published release: published-release status is a live external fact that changes when an owner cuts a release, so it belongs in a separately dated observation rather than in a current-facing check. See reports/registry-kit-packaging-merge-20261021.json for what was observed at its recorded observation time."
     },
     {
       "name": "packaging_repair_ci_evaluation",
@@ -43,6 +45,33 @@
   "known_obligation_rows": 36,
   "claims": 26,
   "formal_leaves": 25,
+  "formal_leaf_ids": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "W08",
+    "W09",
+    "W10",
+    "W11",
+    "W12",
+    "W13",
+    "W14",
+    "W15",
+    "W16"
+  ],
   "all_formal_leaf_refs_resolve": true,
   "unresolved_leaf_refs": [],
   "claim_leaf_ids_match_formal_leaves": true,
@@ -53,6 +82,15 @@
   ],
   "accepted_credit": 0,
   "leaf_denominator_changed": false,
+  "leaf_denominator_delta": {
+    "leaf_denominator_changed": false,
+    "prior_leaf_denominator": 25,
+    "current_leaf_denominator": 25,
+    "baseline": "the previous revision of reports/state-forward-v1/closeout-validation.json",
+    "leaf_membership_changed": [],
+    "leaf_ids_comparable": true
+  },
+  "leaf_denominator_note": "Derived from the previous revision of this receipt: formal-leaf denominator 25 -> 25.",
   "scope_limit": "Knowninspectedfrontier only; doesnotclaimexhaustivechat/repository/behaviorcoverage",
-  "refresh_note": "Refreshed after the packaging-repair update. source_sha256 previously bound 100cb8c3e521516a082ab11bb90f105c5b80df10f2208df31fafc3dc800e3646 while the canonical dossier at the preceding HEAD was 491fa55a742eaf35140bd3fdf100c75d7f3488e77b40d55282daf8c2bb764328, so this receipt was already stale before the packaging-repair edit; it is now rebound to the current source. Three new checks record what the repair does not establish."
+  "refresh_note": "Derived on this run rather than carried forward. source_sha256 moved 6f9fb08160234d7ea7ed62e3ad7334f19e9ba53e3d1f0c95231bbb4b88a8225b -> 4a4776df37bad3cffa1e9c3a61e612a10aba73405c2ddffe416cced8331a9708 Derived from the previous revision of this receipt: formal-leaf denominator 25 -> 25. The checks list is transcribed verbatim from the canonical dossier, so this receipt cannot disagree with the narrative that states what the evidence does and does not establish."
 }
