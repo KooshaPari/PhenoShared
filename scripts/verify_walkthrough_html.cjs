@@ -15,7 +15,7 @@
  *   - clicking the detail panel restores its placeholder
  *   - no fabricated DONE / ACTIVE / GATED horizon verdict is present
  *
- * Usage: node scripts/verify_walkthrough_html.js [path-to-html]
+ * Usage: node scripts/verify_walkthrough_html.cjs [path-to-html]
  * Exits non-zero on any failed assertion.
  */
 'use strict';
