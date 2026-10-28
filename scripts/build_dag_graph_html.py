@@ -1,261 +1,29 @@
 #!/usr/bin/env python3
-"""Interactive o-o style node graph for the browser-qualification walkthrough.
+"""Interactive node graph renderer for the browser-qualification walkthrough.
 
 Emits a self-contained SVG + tiny inline JS. Nodes are draggable, edges
 follow them, clicking a node opens its detail panel. No external libraries.
 
-The graph has three layers:
-  * the 7 forward-DAG horizons as a left-to-right spine
-  * the 25 owner-tree rows grouped by kind (D witnesses, A authority, W goals)
-  * the live herdr pane matrix as a side cluster
-
-Everything is derived from the canonical audit records, so the graph cannot
-drift from the dossier.
+The node/edge content lives in dag_graph_model.py, which builds it from
+committed artifacts. This module only renders.
 """
 import json
 import pathlib
-import subprocess
-import sys
 from datetime import datetime, timezone
 
-REPO = pathlib.Path('/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit')
-SPACE_ID = 'wA'
-MY_PANE = 'wA:p8'
+from dag_graph_model import build_graph
 
-VERDICT_COLOR = {
-    'PASS': '#2e7d32', 'FAIL': '#c62828', 'NOT_RUN': '#8e24aa',
-    'UNKNOWN': '#546e7a', 'STALE': '#f57c00', 'BLOCKED': '#e65100',
-    'NOT_APPLICABLE': '#78909c', '?': '#546e7a',
-}
-STATE_COLOR = {
-    'DONE': '#2e7d32', 'GATED': '#e65100', 'ACTIVE': '#1565c0',
-    'BLOCKED': '#c62828', 'PENDING': '#546e7a',
-    # Grey, deliberately: an absent measurement must never read as green.
-    'UNKNOWN': '#546e7a',
-}
-
-HORIZON_ORDER = ['30min:', '1hour:', '4hours:', '24hours:', 'CVP:', 'MVP:',
-                  'Maturefullintent:']
-HORIZON_STATE = {
-    # The dossier records NO per-horizon state or gate field: only
-    # `estimate_class`, which is identical for all seven horizons. Any
-    # DONE / ACTIVE / GATED colour here would be an authored opinion wearing
-    # an evidence badge, so every horizon renders UNKNOWN until a gate record
-    # actually exists. Do not reintroduce per-horizon verdicts without a
-    # cited field to read them from.
-    '30min:': 'UNKNOWN', '1hour:': 'UNKNOWN', '4hours:': 'UNKNOWN',
-    '24hours:': 'UNKNOWN', 'CVP:': 'UNKNOWN', 'MVP:': 'UNKNOWN',
-    'Maturefullintent:': 'UNKNOWN',
-}
-
-
-def read_json(rel):
-    return json.loads((REPO / rel).read_text())
-
-
-def esc(s):
-    return (str(s).replace('&', '&amp;').replace('<', '&lt;')
-            .replace('>', '&gt;').replace('"', '&quot;'))
-
-
-def parse_horizons(dossier):
-    out = []
-    for section in dossier['sections']:
-        for table in section.get('tables', []):
-            for row in table.get('rows', []):
-                if not (isinstance(row, list) and row):
-                    continue
-                head = str(row[0])
-                for tag in HORIZON_ORDER:
-                    if head.startswith(tag) and tag not in [o['key'] for o in out]:
-                        out.append({
-                            'key': tag,
-                            'label': head.split(':', 1)[0],
-                            'name': head.split(':', 1)[1].strip(),
-                            'eng': str(row[1]) if len(row) > 1 else '',
-                            'par': str(row[2]) if len(row) > 2 else '',
-                            'risk': str(row[3]) if len(row) > 3 else '',
-                        })
-    return out
-
-
-def herdr_cells():
-    labels = {}
-    try:
-        raw = subprocess.run(['herdr', 'pane', 'list'], capture_output=True,
-                             text=True, timeout=60).stdout
-        for p in json.loads(raw)['result']['panes']:
-            if p.get('workspace_id') == SPACE_ID:
-                labels[p['pane_id']] = p
-    except Exception:
-        pass
-    try:
-        raw = subprocess.run(['herdr', 'api', 'snapshot'], capture_output=True,
-                             text=True, timeout=60).stdout
-        snap = json.loads(raw)['result']['snapshot']
-    except Exception:
-        return []
-    layout = None
-    for L in snap.get('layouts', []):
-        if any(p.get('pane_id', '').startswith(SPACE_ID + ':') for p in L.get('panes', [])):
-            layout = L
-            break
-    if layout is None:
-        return []
-    xs = sorted({p['rect']['x'] for p in layout['panes']} |
-                {p['rect']['x'] + p['rect']['width'] for p in layout['panes']})
-    ys = sorted({p['rect']['y'] for p in layout['panes']} |
-                {p['rect']['y'] + p['rect']['height'] for p in layout['panes']})
-    cells = []
-    for p in layout['panes']:
-        r = p['rect']
-        meta = labels.get(p.get('pane_id'), {})
-        cells.append({
-            'pane': p.get('pane_id'),
-            'row': ys.index(r['y']), 'col': xs.index(r['x']),
-            'label': meta.get('label') or '(unlabeled)',
-            'title': (meta.get('terminal_title') or '').strip(),
-            'status': meta.get('agent_status') or 'unknown',
-            'mine': p.get('pane_id') == MY_PANE,
-        })
-    return cells
-
-
-def build_graph():
-    tree = read_json('reports/state-forward-v1/verdict-tree.json')
-    dossier = read_json('reports/state-forward-v1/dossier.json')
-    horizons = parse_horizons(dossier)
-    dims = tree['dimensions']
-
-    nodes, edges = [], []
-
-    # ---- horizon spine (x from 60, step 190) ----
-    hx = 70
-    for i, tag in enumerate(HORIZON_ORDER):
-        h = next((x for x in horizons if x['key'] == tag), None)
-        if h is None:
-            continue
-        nid = 'H%d' % i
-        st = HORIZON_STATE[tag]
-        nodes.append({
-            'id': nid, 'kind': 'horizon', 'x': hx, 'y': 90,
-            'r': 34, 'label': h['label'], 'sub': h['name'][:38],
-            'color': STATE_COLOR[st], 'state': st,
-            'detail': 'ENGINEERING: %s\n\nPARALLEL: %s\n\nRISK/BLOCKING: %s' % (
-                h['eng'], h['par'], h['risk']),
-        })
-        if i:
-            edges.append({'from': 'H%d' % (i - 1), 'to': nid,
-                           'kind': 'flow', 'label': ''})
-        hx += 190
-
-    # ---- owner tree rows (three columns by kind) ----
-    groups = [('A', 'Authority gates', 470), ('D', 'Bounded witnesses', 700),
-              ('W', 'Mature goals', 930)]
-    for prefix, gname, gx in groups:
-        rows = [r for r in tree['rows'] if r['id'].startswith(prefix)]
-        if not rows:
-            continue
-        nodes.append({
-            'id': 'G_' + prefix, 'kind': 'group', 'x': gx, 'y': 44,
-            'r': 13, 'label': gname, 'sub': '', 'color': '#30363d',
-            'state': '', 'detail': '%s: %d rows' % (gname, len(rows)),
-        })
-        for j, r in enumerate(rows):
-            verdicts = [r['cells'][d]['verdict'] for d in dims]
-            counts = {}
-            for v in verdicts:
-                counts[v] = counts.get(v, 0) + 1
-            if counts.get('PASS', 0) == 4:
-                colour, state = VERDICT_COLOR['PASS'], 'ALL PASS'
-            elif counts.get('FAIL', 0):
-                colour, state = VERDICT_COLOR['FAIL'], 'FAIL'
-            elif counts.get('BLOCKED', 0):
-                colour, state = VERDICT_COLOR['BLOCKED'], 'BLOCKED'
-            elif counts.get('NOT_RUN', 0):
-                colour, state = VERDICT_COLOR['NOT_RUN'], 'NOT RUN'
-            else:
-                colour, state = VERDICT_COLOR['UNKNOWN'], 'UNKNOWN'
-            nid = 'N_' + r['id']
-            nodes.append({
-                'id': nid, 'kind': 'row', 'x': gx, 'y': 96 + j * 34,
-                'r': 13, 'label': r['id'], 'sub': r['intent'][:34],
-                'color': colour, 'state': state,
-                'detail': '%s -- %s\n\n%s' % (
-                    r['id'], r['intent'],
-                    '\n'.join('  %-14s %-10s %s' % (
-                        d, r['cells'][d]['verdict'],
-                        (r['cells'][d].get('note') or '')[:230])
-                        for d in dims)),
-            })
-            edges.append({'from': 'G_' + prefix, 'to': nid,
-                           'kind': 'containment', 'label': ''})
-
-    # ---- herdr pane cluster ----
-    cells = herdr_cells()
-    if cells:
-        rows_n = max(c['row'] for c in cells) + 1
-        cols_n = max(c['col'] for c in cells) + 1
-        base_x = 1240
-        base_y = 90
-        gx = base_x + (cols_n - 1) * 62
-        nodes.append({
-            'id': 'G_pane', 'kind': 'group', 'x': gx, 'y': 44,
-            'r': 13, 'label': 'Local-chats', 'sub': '', 'color': '#30363d',
-            'state': '', 'detail': 'herdr workspace wA: %d panes' % len(cells),
-        })
-        for c in cells:
-            nid = 'P_' + c['pane'].replace(':', '_')
-            nodes.append({
-                'id': nid, 'kind': 'pane', 'x': base_x + c['col'] * 62,
-                'y': base_y + c['row'] * 46, 'r': 11,
-                'label': c['label'][:20], 'sub': c['title'][:26],
-                'color': '#ff5252' if c['mine'] else '#3fb950',
-                'state': ('ME' if c['mine'] else c['status'].upper()),
-                'detail': 'pane %s\nlabel: %s\nstatus: %s\nterminal: %s' % (
-                    c['pane'], c['label'], c['status'], c['title']),
-            })
-            edges.append({'from': 'G_pane', 'to': nid,
-                           'kind': 'containment', 'label': ''})
-
-    # ---- association edges from the spine into owner groups ----
-    # These are NOT dependencies. The dossier states which horizon an owner
-    # row belongs to, not that the horizon must finish before the row starts.
-    # They are drawn as dotted association links so nobody reads a schedule
-    # constraint that no artifact asserts.
-    for tag, gid in (('4hours:', 'G_W'), ('24hours:', 'G_W'),
-                      ('CVP:', 'G_D')):
-        idx = HORIZON_ORDER.index(tag)
-        if any(n['id'] == gid for n in nodes):
-            edges.append({'from': 'H%d' % idx, 'to': gid,
-                           'kind': 'association', 'label': 'association'})
-
-    # ---- the two authority gates feed the tree ----
-    for h in ('1hour:', '4hours:'):
-        idx = HORIZON_ORDER.index(h)
-        for gid in ('G_A',):
-            if any(n['id'] == gid for n in nodes):
-                edges.append({'from': 'H%d' % idx, 'to': gid,
-                               'kind': 'association', 'label': 'association'})
-
-    return nodes, edges
+WIDTH, HEIGHT = 1700, 800
 
 
 def render():
-    nodes, edges = build_graph()
-    W, H = 1620, 900
+    nodes, edges, my_pane, panes = build_graph()
     now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-
-    node_json = json.dumps(nodes, separators=(',', ':'))
-    edge_json = json.dumps(edges, separators=(',', ':'))
-
-    # The template contains literal JS braces, so str.format cannot be used.
-    # Plain token replacement is used instead.
     out = GRAPH_HTML
-    for token, value in (('__W__', str(W)), ('__H__', str(H)),
-                         ('__NOW__', now),
-                         ('__NODES_JSON__', node_json),
-                         ('__EDGES_JSON__', edge_json)):
+    for token, value in (
+            ('__W__', str(WIDTH)), ('__H__', str(HEIGHT)), ('__NOW__', now),
+            ('__NODES_JSON__', json.dumps(nodes, separators=(',', ':'))),
+            ('__EDGES_JSON__', json.dumps(edges, separators=(',', ':')))):
         out = out.replace(token, value)
     return out
 
@@ -275,26 +43,27 @@ GRAPH_HTML = r"""<div class="graph-wrap">
   <div class="gedgelegend">
     <span class="gl-item"><svg class="gl-sw" viewBox="0 0 34 10"><line x1="1" y1="5"
       x2="33" y2="5" stroke="#6b7280" stroke-width="1.8"/></svg>
-      <b>flow</b> &mdash; ordering the dossier spine asserts</span>
+      <b>flow</b> &mdash; ordering the dossier's section-12 diagram asserts</span>
     <span class="gl-item"><svg class="gl-sw" viewBox="0 0 34 10"><line x1="1" y1="5"
       x2="33" y2="5" stroke="#7a5c1e" stroke-width="1.6"
       stroke-dasharray="1 4"/></svg>
-      <b>association</b> &mdash; horizon/owner grouping only, <i>not</i> a dependency</span>
+      <b>derived</b> &mdash; the recorded R&rarr;work-package crosswalk, which the
+      dossier marks <i>DERIVED_ASSESSMENT_MAPPING_NOT_ACCEPTED_DESIGN</i></span>
     <span class="gl-item"><svg class="gl-sw" viewBox="0 0 34 10"><line x1="1" y1="5"
       x2="33" y2="5" stroke="#2b3440" stroke-width="1"
       stroke-dasharray="3 3"/></svg>
       <b>containment</b> &mdash; group membership, <i>not</i> a dependency</span>
   </div>
-  <svg id="dag" viewBox="0 0 __W__ __H__" width="100%" height="640"
+  <svg id="dag" viewBox="0 0 __W__ __H__" width="100%" height="660"
        preserveAspectRatio="xMidYMin meet">
     <defs>
       <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5"
               markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b5563"/>
-      </marker>
-      <marker id="arh" viewBox="0 0 10 10" refX="9" refY="5"
-              markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
+      </marker>
+      <marker id="ard" viewBox="0 0 10 10" refX="9" refY="5"
+              markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#7a5c1e"/>
       </marker>
     </defs>
     <g id="viewport">
@@ -310,7 +79,6 @@ GRAPH_HTML = r"""<div class="graph-wrap">
   var NODES = __NODES_JSON__;
   var EDGES = __EDGES_JSON__;
   // Home coordinates, captured before any drag can mutate n.x / n.y.
-  // "reset layout" restores these instead of reloading the page.
   var NODE_HOME = {};
   NODES.forEach(function (n) { NODE_HOME[n.id] = { x: n.x, y: n.y }; });
   var HOME_ZOOM = 80;
@@ -327,70 +95,101 @@ GRAPH_HTML = r"""<div class="graph-wrap">
     for (var k in attrs) e.setAttribute(k, attrs[k]);
     return e;
   }
-
-  // index nodes by id
   var byId = {};
   NODES.forEach(function (n) { byId[n.id] = n; });
 
-  var edgeEls = [], nodeEls = {}, gEls = {};
+  var edgeEls = [], nodeEls = {};
 
   EDGES.forEach(function (e) {
     var a = byId[e.from], b = byId[e.to];
     if (!a || !b) return;
+    var flow = e.kind === 'flow', derived = e.kind === 'derived';
     var path = el('path', {
       fill: 'none',
-      // flow        = a real ordering asserted by the dossier spine
-      // association = grouping only, NOT a schedule constraint
-      // containment = parent/child membership, NOT a dependency
-      stroke: e.kind === 'flow' ? '#6b7280'
-            : (e.kind === 'association' ? '#7a5c1e' : '#2b3440'),
-      'stroke-width': e.kind === 'flow' ? 1.8 : 1,
-      'stroke-dasharray': e.kind === 'flow' ? ''
-            : (e.kind === 'association' ? '1 4' : '3 3'),
-      'marker-end': e.kind === 'flow' ? 'url(#ar)' : ''
+      stroke: flow ? '#6b7280' : (derived ? '#7a5c1e' : '#2b3440'),
+      'stroke-width': flow ? 1.8 : (derived ? 1.2 : 1),
+      'stroke-dasharray': flow ? '' : (derived ? '1 4' : '3 3'),
+      'marker-end': flow ? 'url(#ar)' : (derived ? 'url(#ard)' : '')
     });
     gE.appendChild(path);
     edgeEls.push({ p: path, a: a, b: b });
   });
 
+  function text(x, y, str, size, fill, weight, anchor) {
+    var t = el('text', {
+      x: x, y: y, fill: fill, 'font-size': size, 'pointer-events': 'none',
+      'text-anchor': anchor || 'start'
+    });
+    if (weight) t.setAttribute('font-weight', weight);
+    t.textContent = str;
+    return t;
+  }
+
   NODES.forEach(function (n) {
     var g = el('g', { class: 'gnode', style: 'cursor:grab' });
-    var circle = el('circle', {
-      r: n.r, fill: n.color, stroke: '#0e1116', 'stroke-width': 2
-    });
-    g.appendChild(circle);
-    if (n.kind === 'horizon' || n.kind === 'group') {
-      circle.setAttribute('stroke', '#e6edf3');
-      circle.setAttribute('stroke-width', n.kind === 'group' ? 1.5 : 2.5);
-    }
-    if (n.mine) { circle.setAttribute('stroke', '#ff8a80'); circle.setAttribute('stroke-width', 3); }
-    var t1 = el('text', {
-      x: 0, y: n.kind === 'horizon' ? 5 : 4, 'text-anchor': 'middle',
-      fill: '#fff', 'font-size': n.kind === 'horizon' ? 13 : 11,
-      'font-weight': 700, 'pointer-events': 'none'
-    });
-    t1.textContent = n.label;
-    g.appendChild(t1);
-    if (n.sub) {
-      var t2 = el('text', {
-        x: 0, y: n.kind === 'horizon' ? 19 : 25, 'text-anchor': 'middle',
-        fill: '#8b949e', 'font-size': n.kind === 'horizon' ? 9.5 : 8.5,
-        'pointer-events': 'none'
+
+    if (n.kind === 'stage') {
+      var srect = el('rect', {
+        x: -n.w / 2, y: -n.h / 2, width: n.w, height: n.h, rx: 7,
+        fill: '#151b23', stroke: n.color, 'stroke-width': 2
       });
-      t2.textContent = n.sub;
-      g.appendChild(t2);
-    }
-    if (n.state) {
-      var t3 = el('text', {
-        x: n.r + 5, y: 4, fill: '#8b949e', 'font-size': 8.5,
-        'pointer-events': 'none'
+      g.appendChild(srect);
+      g.appendChild(text(-n.w / 2 + 9, -n.h / 2 + 15, n.label, 12, n.color, 700));
+      var ly = -n.h / 2 + 29;
+      (n.lines || []).forEach(function (ln) {
+        g.appendChild(text(-n.w / 2 + 9, ly, ln, 9.5, '#c9d1d9'));
+        ly += 11;
       });
-      t3.textContent = n.state;
-      g.appendChild(t3);
+    } else if (n.kind === 'row' || n.kind === 'req') {
+      var rrect = el('rect', {
+        x: 0, y: 0, width: n.w, height: n.h, rx: 5,
+        fill: '#1c2430', stroke: '#2b3440', 'stroke-width': 1
+      });
+      g.appendChild(rrect);
+      if (n.cells && n.cells.length) {
+        n.cells.forEach(function (c, i) {
+          g.appendChild(el('rect', {
+            x: 7 + i * 15, y: (n.h - 12) / 2, width: 12, height: 12, rx: 2,
+            fill: c.color
+          }));
+        });
+        g.appendChild(text(74, n.h / 2 + 4, n.label, 11.5, '#58a6ff', 700));
+        if (n.lines && n.lines[0]) {
+          g.appendChild(text(74 + 32, n.h / 2 + 4, n.lines[0], 9.5, '#8b949e'));
+        }
+      } else {
+        g.appendChild(text(8, n.h / 2 + 4, n.label, 11.5, '#58a6ff', 700));
+        if (n.lines && n.lines[0]) {
+          g.appendChild(text(46, n.h / 2 + 4, n.lines[0], 9.5, '#8b949e'));
+        }
+      }
+    } else if (n.kind === 'pane') {
+      g.appendChild(el('rect', {
+        x: 0, y: 0, width: n.w, height: n.h, rx: 3,
+        fill: n.color, 'fill-opacity': 0.26, stroke: n.color, 'stroke-width': 1.4
+      }));
+      if (n.w > 44) {
+        g.appendChild(text(4, 12, n.label, 8.5, '#e6edf3', 700));
+      }
+      if (n.h > 22 && n.lines && n.lines[0]) {
+        g.appendChild(text(4, 22, n.lines[0], 7, '#8b949e'));
+      }
+    } else {
+      g.appendChild(el('circle', {
+        cx: 0, cy: 0, r: n.r || 8, fill: n.color, stroke: '#0e1116',
+        'stroke-width': 1.5
+      }));
+      if (n.label) {
+        g.appendChild(text(0, 4, n.label, 9.5, '#e6edf3', 700, 'middle'));
+      }
+    }
+
+    if (n.state && n.kind !== 'row' && n.kind !== 'req') {
+      g.appendChild(text(n.kind === 'stage' ? n.w / 2 - 8 : n.w + 6,
+        n.kind === 'stage' ? -n.h / 2 + 15 : 4, n.state, 8.5, '#8b949e'));
     }
     gN.appendChild(g);
     nodeEls[n.id] = g;
-    gEls[n.id] = g;
 
     g.addEventListener('mousedown', function (ev) { startDrag(ev, n, g); });
     g.addEventListener('touchstart', function (ev) { startDrag(ev, n, g); }, { passive: false });
@@ -401,16 +200,15 @@ GRAPH_HTML = r"""<div class="graph-wrap">
   });
 
   function showDetail(n) {
-    var color = n.color;
     det.innerHTML = '';
     var h = document.createElement('div');
     h.className = 'dtitle';
-    h.style.color = color;
-    h.textContent = n.label + (n.sub ? '  --  ' + n.sub : '');
+    h.style.color = n.color;
+    h.textContent = n.label + (n.lines && n.lines[0] ? '  --  ' + n.lines[0] : '');
     det.appendChild(h);
     var st = document.createElement('span');
     st.className = 'dstate';
-    st.style.background = color;
+    st.style.background = n.color;
     st.textContent = n.state || n.kind.toUpperCase();
     det.appendChild(st);
     var pre = document.createElement('pre');
@@ -421,18 +219,35 @@ GRAPH_HTML = r"""<div class="graph-wrap">
     det.innerHTML = '<span class="ph">Click any node for its detail.</span>';
   });
 
+  function nodeEdges(e) {
+    // Anchors are computed from the node box, so an edge leaves and enters
+    // on the correct side for rows and stages.
+    var a = e.a, b = e.b;
+    var ac = a.kind === 'row' || a.kind === 'req'
+      ? { x: a.x + a.w, y: a.y + a.h / 2 }
+      : { x: a.x, y: a.y };
+    var bc = b.kind === 'row' || b.kind === 'req'
+      ? { x: b.x, y: b.y + b.h / 2 }
+      : { x: b.x, y: b.y };
+    return [ac, bc];
+  }
+
   function draw() {
     NODES.forEach(function (n) {
       var g = nodeEls[n.id];
-      if (g) g.setAttribute('transform', 'translate(' + n.x + ',' + n.y + ')');
+      if (!g) return;
+      g.setAttribute('transform', 'translate(' + n.x + ',' + n.y + ')');
     });
     edgeEls.forEach(function (e) {
-      var a = e.a, b = e.b;
+      var p = nodeEdges(e);
+      var a = p[0], b = p[1];
       var dx = b.x - a.x, dy = b.y - a.y;
       var d = Math.hypot(dx, dy) || 1;
       var ux = dx / d, uy = dy / d;
-      var x1 = a.x + ux * (a.r + 2), y1 = a.y + uy * (a.r + 2);
-      var x2 = b.x - ux * (b.r + 8), y2 = b.y - uy * (b.r + 8);
+      var pad = e.a.kind === 'row' || e.a.kind === 'req' ? 2 : 36;
+      var pad2 = e.b.kind === 'row' || e.b.kind === 'req' ? 2 : 38;
+      var x1 = a.x + ux * pad, y1 = a.y + uy * pad;
+      var x2 = b.x - ux * pad2, y2 = b.y - uy * pad2;
       var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
       e.p.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' Q ' + mx + ' ' + my + ' ' + x2 + ' ' + y2);
     });

@@ -7,13 +7,18 @@
  * so this file stubs the handful of DOM surfaces the script touches and then
  * drives the real handlers. It asserts the things a reader would notice:
  *
- *   - the graph actually renders 43 nodes and 43 edges
+ *   - the graph renders exactly the nodes and edges it declares
+ *   - the flow spine is a single S1 -> S7 chain with no invented edges
  *   - clicking a node fills the detail panel
  *   - dragging a node moves it and the edges follow
  *   - the zoom slider changes the viewport transform
  *   - "reset layout" restores home positions (it must NOT reload the page)
  *   - clicking the detail panel restores its placeholder
  *   - no fabricated DONE / ACTIVE / GATED horizon verdict is present
+ *   - the honesty claims the page makes are actually rendered
+ *
+ * A second, real-browser test lives in verify_walkthrough_dom.cjs; this file
+ * stays hermetic so it can run anywhere with no browser.
  *
  * Usage: node scripts/verify_walkthrough_html.cjs [path-to-html]
  * Exits non-zero on any failed assertion.
@@ -33,6 +38,19 @@ if (!m) {
   process.exit(1);
 }
 const src = m[1];
+
+function extractJson(name) {
+  const re = new RegExp('var ' + name + ' = (\\[[\\s\\S]*?\\]);');
+  const mm = src.match(re);
+  if (!mm) return null;
+  try { return JSON.parse(mm[1]); } catch (e) { return null; }
+}
+const NODES = extractJson('NODES');
+const EDGES = extractJson('EDGES');
+if (!NODES || !EDGES) {
+  console.error('FAIL could not extract NODES / EDGES JSON from the page');
+  process.exit(1);
+}
 
 const created = {};
 const els = {};
@@ -103,7 +121,7 @@ function winFire(t, ev) {
 const results = [];
 function check(name, ok, note) {
   results.push({ name, ok: !!ok, note: note || '' });
-  console.log('%s %s%s', ok ? 'PASS' : 'FAIL', name.padEnd(34), note || '');
+  console.log('%s %s%s', ok ? 'PASS' : 'FAIL', name.padEnd(38), note || '');
 }
 
 // ---- render ----
@@ -111,9 +129,26 @@ const nodeGroups = created.g.filter(
   (g) => String(g.attrs.transform || '').startsWith('translate('));
 const edgePaths = created.path.filter(
   (p) => String(p.attrs.d || '').startsWith('M '));
-check('render node groups = 43', nodeGroups.length === 43, 'got ' + nodeGroups.length);
-check('render edge paths = 43', edgePaths.length === 43, 'got ' + edgePaths.length);
+check('render node count matches data', nodeGroups.length === NODES.length,
+  nodeGroups.length + ' rendered / ' + NODES.length + ' declared');
+check('render edge count matches data', edgePaths.length === EDGES.length,
+  edgePaths.length + ' rendered / ' + EDGES.length + ' declared');
 check('handlers bound', handlerBinds > 0, handlerBinds + ' binds');
+
+// ---- graph structure: the spine is a chain, nothing invented ----
+const flow = EDGES.filter((e) => e.kind === 'flow');
+const chain = flow.map((e) => e.from + '->' + e.to).join(' ');
+check('flow spine is exactly S1..S7', chain ===
+  'S1->S2 S2->S3 S3->S4 S4->S5 S5->S6 S6->S7', chain);
+check('no fabricated association edges', !EDGES.some((e) => e.kind === 'association'),
+  EDGES.map((e) => e.kind).filter((v, i, a) => a.indexOf(v) === i).join('/'));
+check('every flow edge is a stage edge',
+  flow.every((e) => /^S[1-7]$/.test(e.from) && /^S[1-7]$/.test(e.to)));
+check('stage nodes present', NODES.filter((n) => n.kind === 'stage').length === 7,
+  NODES.filter((n) => n.kind === 'stage').length + ' stages');
+check('derived edges carry the dossier stamp',
+  EDGES.filter((e) => e.kind === 'derived')
+    .every((e) => (e.authority || '').indexOf('DERIVED') === 0));
 
 // ---- click -> detail ----
 const node = nodeGroups.find((g) => g._h.click);
@@ -176,6 +211,54 @@ check('UNKNOWN horizon state present', html.includes('UNKNOWN'));
 // ---- honesty block present ----
 check('caveat block present', html.includes('does <i>not</i> establish'));
 check('edge-kind legend present', html.includes('gedgelegend'));
+
+// ---- the specific claims the page makes must be rendered ----
+check('authorization uncertainty stated',
+  /Authorization compliance is UNCLEAR/i.test(html));
+check('single-browser limit stated',
+  /Exactly one browser across the run["”]? is not established/i.test(html));
+check('3/3 with one shutdown unconfirmed stated',
+  /3\/3 strict-verified and 3\/3 UI-verified form successes, with one\s+graceful shutdown unconfirmed/i.test(html));
+check('pane attribution marked probable',
+  html.includes('PROBABLE') && html.includes('probable'));
+check('timeline section rendered', /class="tl-row"/.test(html));
+check('trial table rendered', /Graceful browser shutdown/.test(html));
+check('grant table rendered', /Authorization chain/.test(html));
+check('to-scale pane map rendered', /class="scale"/.test(html) && /class="sp /.test(html));
+const paneBoxes = (html.match(/class="sp(?: mine| prob)?"/g) || []).length;
+const paneRows = (html.match(/<td class="mono">w[A-Za-z0-9]+:p[A-Za-z0-9]+<\/td>/g) || []).length;
+check('pane boxes match pane rows', paneBoxes === paneRows,
+  paneBoxes + ' boxes / ' + paneRows + ' rows');
+check('no hardcoded "my pane" claim',
+  !/this session's pane <b>wA:p8<\/b>/.test(html));
+
+// ---- operator prompt timeline ----
+// The prompt record is only trustworthy if it says where it came from and how
+// each file was selected, so those are contract, not decoration.
+check('prompt timeline section rendered',
+  /Operator prompt timeline/.test(html));
+const promptRows = (html.match(/class="tl-row"/g) || []).length;
+check('prompt timeline has rows', promptRows > 0, promptRows + ' rows');
+check('prompt kinds are labelled',
+  />OPERATOR</.test(html) && />CONTINUATION</.test(html) && />HARNESS</.test(html));
+check('prompt provenance states each source',
+  /Where these rows come from/.test(html));
+check('prompt provenance declares whole vs filtered',
+  /whole record/.test(html) && /keyword-filtered/.test(html));
+check('filtered rows are individually tagged',
+  /FILTERED<\/span>/.test(html));
+check('prompt record states how far it reaches',
+  /Newest prompt in the record:/.test(html));
+check('prompt timeline lists no invented session',
+  /session_[a-z]+_\d+_[0-9a-f]+/.test(html));
+
+// ---- derived herdr sheet shape ----
+check('derived sheet shape is stated',
+  /derived sheet/.test(html) && /\d+x\d+/.test(html));
+check('every pane carries a cell name',
+  /(top|middle|bottom) (left|middle|right)/.test(html));
+check('pane identity discrepancy is surfaced, not hidden',
+  /Three readings of/.test(html) || /reports <b>wA:p\d+<\/b>/.test(html));
 
 const failed = results.filter((r) => !r.ok);
 console.log('\n%s  %d/%d checks passed',
