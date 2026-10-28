@@ -16,23 +16,23 @@
       "cells": {
         "Implementation": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W01"
+          "source": "reports/state-forward-v1/recon/20261028-w01-w02-inventory.md",
+          "note": "Partial. A reproducible component inventory of the qualification harness now exists (every digest with a reproduce command and an observed value). It establishes the CURRENT state and names the gaps, but it does not produce the immutable input manifest that O01's positive oracle requires, so the goal stays UNKNOWN. Gaps found: the kit's SHA256SUMS.json and MANIFEST.sha256.json both record run.py, worker.py and verifier.py at their 2026-10-09 canonical-archive digests while the live files are the 2026-10-13 hardened versions; the kit has no VCS metadata or changelog, so those edits cannot be attributed; the installed browser is Chrome for Testing 145.0.7632.6 while the qualification record claims 155.0.8059.39, and every sha256 field in chrome-versions.json is null, so the browser is pinned only transitively by byte-equivalence to Playwright 1.58.0's chromium-1208 (305/305 identical files); six kit files including config.json are covered by neither manifest. Next action: produce the immutable input manifest and resolve the browser-version discrepancy with a recorded digest."
         },
         "Usability": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W01"
+          "source": "reports/state-forward-v1/recon/20261028-w01-w02-inventory.md",
+          "note": "Partial. A reproducible component inventory of the qualification harness now exists (every digest with a reproduce command and an observed value). It establishes the CURRENT state and names the gaps, but it does not produce the immutable input manifest that O01's positive oracle requires, so the goal stays UNKNOWN. Gaps found: the kit's SHA256SUMS.json and MANIFEST.sha256.json both record run.py, worker.py and verifier.py at their 2026-10-09 canonical-archive digests while the live files are the 2026-10-13 hardened versions; the kit has no VCS metadata or changelog, so those edits cannot be attributed; the installed browser is Chrome for Testing 145.0.7632.6 while the qualification record claims 155.0.8059.39, and every sha256 field in chrome-versions.json is null, so the browser is pinned only transitively by byte-equivalence to Playwright 1.58.0's chromium-1208 (305/305 identical files); six kit files including config.json are covered by neither manifest. Next action: produce the immutable input manifest and resolve the browser-version discrepancy with a recorded digest."
         },
         "Validation": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W01"
+          "source": "reports/state-forward-v1/recon/20261028-w01-w02-inventory.md",
+          "note": "Partial. A reproducible component inventory of the qualification harness now exists (every digest with a reproduce command and an observed value). It establishes the CURRENT state and names the gaps, but it does not produce the immutable input manifest that O01's positive oracle requires, so the goal stays UNKNOWN. Gaps found: the kit's SHA256SUMS.json and MANIFEST.sha256.json both record run.py, worker.py and verifier.py at their 2026-10-09 canonical-archive digests while the live files are the 2026-10-13 hardened versions; the kit has no VCS metadata or changelog, so those edits cannot be attributed; the installed browser is Chrome for Testing 145.0.7632.6 while the qualification record claims 155.0.8059.39, and every sha256 field in chrome-versions.json is null, so the browser is pinned only transitively by byte-equivalence to Playwright 1.58.0's chromium-1208 (305/305 identical files); six kit files including config.json are covered by neither manifest. Next action: produce the immutable input manifest and resolve the browser-version discrepancy with a recorded digest."
         },
         "Assurance": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W01"
+          "source": "reports/state-forward-v1/recon/20261028-w01-w02-inventory.md",
+          "note": "Partial. A reproducible component inventory of the qualification harness now exists (every digest with a reproduce command and an observed value). It establishes the CURRENT state and names the gaps, but it does not produce the immutable input manifest that O01's positive oracle requires, so the goal stays UNKNOWN. Gaps found: the kit's SHA256SUMS.json and MANIFEST.sha256.json both record run.py, worker.py and verifier.py at their 2026-10-09 canonical-archive digests while the live files are the 2026-10-13 hardened versions; the kit has no VCS metadata or changelog, so those edits cannot be attributed; the installed browser is Chrome for Testing 145.0.7632.6 while the qualification record claims 155.0.8059.39, and every sha256 field in chrome-versions.json is null, so the browser is pinned only transitively by byte-equivalence to Playwright 1.58.0's chromium-1208 (305/305 identical files); six kit files including config.json are covered by neither manifest. Next action: produce the immutable input manifest and resolve the browser-version discrepancy with a recorded digest."
         }
       }
     },
@@ -43,23 +43,23 @@
       "cells": {
         "Implementation": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W02"
+          "source": "reports/state-forward-v1/recon/20261028-w01-w02-inventory.md",
+          "note": "Partial. A reproducible component inventory of the qualification harness now exists (every digest with a reproduce command and an observed value). It establishes the CURRENT state and names the gaps, but it does not produce the immutable input manifest that O01's positive oracle requires, so the goal stays UNKNOWN. Gaps found: the kit's SHA256SUMS.json and MANIFEST.sha256.json both record run.py, worker.py and verifier.py at their 2026-10-09 canonical-archive digests while the live files are the 2026-10-13 hardened versions; the kit has no VCS metadata or changelog, so those edits cannot be attributed; the installed browser is Chrome for Testing 145.0.7632.6 while the qualification record claims 155.0.8059.39, and every sha256 field in chrome-versions.json is null, so the browser is pinned only transitively by byte-equivalence to Playwright 1.58.0's chromium-1208 (305/305 identical files); six kit files including config.json are covered by neither manifest. Next action: produce the immutable input manifest and resolve the browser-version discrepancy with a recorded digest."
         },
         "Usability": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W02"
+          "source": "reports/state-forward-v1/recon/20261028-w01-w02-inventory.md",
+          "note": "Partial. A reproducible component inventory of the qualification harness now exists (every digest with a reproduce command and an observed value). It establishes the CURRENT state and names the gaps, but it does not produce the immutable input manifest that O01's positive oracle requires, so the goal stays UNKNOWN. Gaps found: the kit's SHA256SUMS.json and MANIFEST.sha256.json both record run.py, worker.py and verifier.py at their 2026-10-09 canonical-archive digests while the live files are the 2026-10-13 hardened versions; the kit has no VCS metadata or changelog, so those edits cannot be attributed; the installed browser is Chrome for Testing 145.0.7632.6 while the qualification record claims 155.0.8059.39, and every sha256 field in chrome-versions.json is null, so the browser is pinned only transitively by byte-equivalence to Playwright 1.58.0's chromium-1208 (305/305 identical files); six kit files including config.json are covered by neither manifest. Next action: produce the immutable input manifest and resolve the browser-version discrepancy with a recorded digest."
         },
         "Validation": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W02"
+          "source": "reports/state-forward-v1/recon/20261028-w01-w02-inventory.md",
+          "note": "Partial. A reproducible component inventory of the qualification harness now exists (every digest with a reproduce command and an observed value). It establishes the CURRENT state and names the gaps, but it does not produce the immutable input manifest that O01's positive oracle requires, so the goal stays UNKNOWN. Gaps found: the kit's SHA256SUMS.json and MANIFEST.sha256.json both record run.py, worker.py and verifier.py at their 2026-10-09 canonical-archive digests while the live files are the 2026-10-13 hardened versions; the kit has no VCS metadata or changelog, so those edits cannot be attributed; the installed browser is Chrome for Testing 145.0.7632.6 while the qualification record claims 155.0.8059.39, and every sha256 field in chrome-versions.json is null, so the browser is pinned only transitively by byte-equivalence to Playwright 1.58.0's chromium-1208 (305/305 identical files); six kit files including config.json are covered by neither manifest. Next action: produce the immutable input manifest and resolve the browser-version discrepancy with a recorded digest."
         },
         "Assurance": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W02"
+          "source": "reports/state-forward-v1/recon/20261028-w01-w02-inventory.md",
+          "note": "Partial. A reproducible component inventory of the qualification harness now exists (every digest with a reproduce command and an observed value). It establishes the CURRENT state and names the gaps, but it does not produce the immutable input manifest that O01's positive oracle requires, so the goal stays UNKNOWN. Gaps found: the kit's SHA256SUMS.json and MANIFEST.sha256.json both record run.py, worker.py and verifier.py at their 2026-10-09 canonical-archive digests while the live files are the 2026-10-13 hardened versions; the kit has no VCS metadata or changelog, so those edits cannot be attributed; the installed browser is Chrome for Testing 145.0.7632.6 while the qualification record claims 155.0.8059.39, and every sha256 field in chrome-versions.json is null, so the browser is pinned only transitively by byte-equivalence to Playwright 1.58.0's chromium-1208 (305/305 identical files); six kit files including config.json are covered by neither manifest. Next action: produce the immutable input manifest and resolve the browser-version discrepancy with a recorded digest."
         }
       }
     },

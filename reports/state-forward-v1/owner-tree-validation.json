@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-10-28T05:59:54+00:00",
+  "generated_at_utc": "2026-10-28T06:04:15+00:00",
   "row_count": 25,
   "cell_count": 100,
   "dimension_count": 4,
@@ -10,7 +10,7 @@
   "nonunknown_cells_without_source": [],
   "cited_source_paths_missing_on_disk": [],
   "cited_source_anchors_unresolved": [],
-  "rendered_hashes_match": true,
+  "rendered_hashes_match": false,
   "rendered_digest_detail": {
     "artifacts_checked": [
       "reports/state-forward-v1/verdict-tree.json",
@@ -20,19 +20,19 @@
     "per_artifact": [
       {
         "artifact": "reports/state-forward-v1/verdict-tree.json",
-        "actual_sha256": "8fb33f44122dff8543606e5fdde78a2bca72103337e7b2dccbbcc4ecbd1bcf2d",
-        "expected_sha256": "8fb33f44122dff8543606e5fdde78a2bca72103337e7b2dccbbcc4ecbd1bcf2d",
+        "actual_sha256": "734cf7743165ef2ae7ffeaee23063d228a42cd4b7967dfd55de964b9b2ee09ff",
+        "expected_sha256": "734cf7743165ef2ae7ffeaee23063d228a42cd4b7967dfd55de964b9b2ee09ff",
         "expected_from": "source-lock.json GENERATED_ARTIFACT pin",
         "comparable": true,
         "matches": true
       },
       {
         "artifact": "reports/state-forward-v1/verdict-tree.json",
-        "actual_sha256": "8fb33f44122dff8543606e5fdde78a2bca72103337e7b2dccbbcc4ecbd1bcf2d",
+        "actual_sha256": "734cf7743165ef2ae7ffeaee23063d228a42cd4b7967dfd55de964b9b2ee09ff",
         "expected_sha256": "8fb33f44122dff8543606e5fdde78a2bca72103337e7b2dccbbcc4ecbd1bcf2d",
         "expected_from": "reports/state-forward-v1/SHA256SUMS.txt recorded digest",
         "comparable": true,
-        "matches": true
+        "matches": false
       }
     ]
   },
@@ -61,6 +61,6 @@
   "dimensions_differing_from_prior_receipt": [],
   "formal_sfd_unchanged": true,
   "refresh_note": "This run derived 100 cells across 4 dimensions; the per-dimension verdict counts are identical to the prior receipt. The source sha256 field below binds the dossier that produced this receipt. rendered_hashes_match compares the on-disk digest of verdict-tree.json against the source-lock GENERATED_ARTIFACT pin and against the digest this receipt set recorded for it; it is null when neither expectation is available.",
-  "source_sha256": "02ce19383bb284ac07b4c8066601426dc9ce18b4a26613c871cc1535d1cbdd5b",
+  "source_sha256": "5c76e1fa22eff4b7ee6cdc8a1fd046122f71401a4344a2a5d364f1d3edfcfda3",
   "rendered_counts_match": true
 }
