@@ -99,6 +99,41 @@ timed out. That is a real (if benign) difference between the three runs,
 and it is the kind of thing that would be invisible if only the summary
 CSV were read.
 
+## Which browser actually did the work
+
+The attach evidence contains two different lifecycle readings, and they must
+not be conflated. Both were checked on all three repeats.
+
+`attach-preflight.json` records the **attach probe** -- the bare
+`agent-browser --pin-tab --json open` that the worker issues to establish
+the target binding. With no URL to navigate, that probe has no page to
+attach to, so agent-browser starts its own browser and reports
+`launched: true, relaunched: true, reused: false`. That is what the probe
+does on every run, including the 2026-10-17 attach-only run's own probe.
+
+The **task action** is a different invocation: `open https://httpbin.org/forms/post`,
+issued by `cli_steps`. Its lifecycle is:
+
+| Run | task open | target id | same as worker runtime | chrome starts in worker log |
+|---|---|---|---|---|
+| `98dee188c26c4377b9ff51d1e8b3c554` | launched=false relaunched=false **reused=true** | `EF67DAD6C964062B858B659DCB7DB43F` | true | 1 |
+| `cfbbe67a91ca4957a0601466687867b0` | launched=false relaunched=false **reused=true** | `710A3E19B54957E835F10A2B7BAE763E` | true | 1 |
+| `dafad6718b60439fbfefaf4482db5108` | launched=false relaunched=false **reused=true** | `6822D73E94F459A2CA36FEB1041BC015` | true | 1 |
+
+So the task really did run in the **worker's own retained browser** against
+the **original pinned target**: the same target id the worker's `runtime.json`
+records, `reused: true` (no second launch), and exactly **one** `DevTools
+listening` line in the worker's own `chrome.log`. The 2026-10-17
+attach-only run's probe was likewise `launched: false, relaunched: false,
+reused: true` against its own binding.
+
+The relaunching attach probe is a **wasted browser start** -- it launches a
+browser only to establish the target binding, and that browser is not the
+one that does the work. It is not a correctness defect: the verified result
+came from the worker's retained browser. It is a **cost and cleanliness
+defect**: one extra browser launch per run, and the probe's own lifecycle
+reading would mislead any reader who took it for the task's own.
+
 ## Housekeeping on the remote
 
 Sixteen orphaned chrome processes were found on the remote after the suite.

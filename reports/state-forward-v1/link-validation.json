@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-10-28T06:04:15+00:00",
+  "generated_at_utc": "2026-10-28T06:24:08+00:00",
   "snapshot_id": "browser-sfd-20261017T2237Z",
-  "html_hrefs": 50,
-  "expected_active_https_links": 17,
+  "html_hrefs": 51,
+  "expected_active_https_links": 18,
   "all_expected_html_and_pdf_targets_present": true,
   "all_expected_html_and_pdf_targets_present_scope": "Derived, not asserted: True means every PDF URI annotation is also an HTML href AND every internal anchor resolves. Remote reachability is not probed by this generator, so this field makes no claim about whether any https target is currently live.",
   "internal_anchors_resolve": true,
@@ -25,9 +25,10 @@
     "https://github.com/Skyvern-AI/skyvern/blob/2d274fcf0c1066314bb620e419ffb11f18477efb/skyvern/webeye/browser_factory.py#L788-L834",
     "https://github.com/Skyvern-AI/skyvern/blob/2d274fcf0c1066314bb620e419ffb11f18477efb/skyvern/webeye/scraper/scraper.py#L672-L744",
     "https://github.com/browser-use/browser-use/blob/aa093a843da5edbf323c0b4145c9b6a0db3ecde8/browser_use/agent/service.py#L1095-L1101",
-    "https://github.com/vercel-labs/agent-browser/tree/39a74c70d7759d5a6de7a22c04570bb626bbd081"
+    "https://github.com/vercel-labs/agent-browser/tree/39a74c70d7759d5a6de7a22c04570bb626bbd081",
+    "https://httpbin.org/post"
   ],
-  "pdf_https_annotations": 17,
+  "pdf_https_annotations": 18,
   "pdf_annotation_targets_match_html": true,
   "pr694_merge_facts": {
     "pr": 694,

@@ -70,23 +70,23 @@
       "cells": {
         "Implementation": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W03"
+          "source": "reports/state-forward-v1/recon/20261028-repeatability-receipt.md",
+          "note": "Partial; the goal stays UNKNOWN because it is a complete goal and O03's NEGATIVE oracle is unmet. The POSITIVE oracle is now evidenced: 3 of 3 repeats performed the exact allowed task against the worker's own retained browser and the original pinned target, with lifecycle launched=false relaunched=false reused=true, the CLI's target id equal to the worker's runtime.json target_id, and exactly one DevTools listening line in the worker's own chrome.log per run. The attach PROBE (a bare 'open' with no URL) does start a second browser, so the probe's lifecycle reading (launched=true relaunched=true reused=false) must not be read as the task's own; that is a cost and cleanliness defect, not a correctness defect. NOT evidenced: the negative oracle - no test exercises rejection of a wrong target, a second launch, changed contract bytes, or a missing binding, and the fault suite (crash, expired lease, profile fork) was not run. Next action: run the fault suite and add the four rejection controls."
         },
         "Usability": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W03"
+          "source": "reports/state-forward-v1/recon/20261028-repeatability-receipt.md",
+          "note": "Partial; the goal stays UNKNOWN because it is a complete goal and O03's NEGATIVE oracle is unmet. The POSITIVE oracle is now evidenced: 3 of 3 repeats performed the exact allowed task against the worker's own retained browser and the original pinned target, with lifecycle launched=false relaunched=false reused=true, the CLI's target id equal to the worker's runtime.json target_id, and exactly one DevTools listening line in the worker's own chrome.log per run. The attach PROBE (a bare 'open' with no URL) does start a second browser, so the probe's lifecycle reading (launched=true relaunched=true reused=false) must not be read as the task's own; that is a cost and cleanliness defect, not a correctness defect. NOT evidenced: the negative oracle - no test exercises rejection of a wrong target, a second launch, changed contract bytes, or a missing binding, and the fault suite (crash, expired lease, profile fork) was not run. Next action: run the fault suite and add the four rejection controls."
         },
         "Validation": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W03"
+          "source": "reports/state-forward-v1/recon/20261028-repeatability-receipt.md",
+          "note": "Partial; the goal stays UNKNOWN because it is a complete goal and O03's NEGATIVE oracle is unmet. The POSITIVE oracle is now evidenced: 3 of 3 repeats performed the exact allowed task against the worker's own retained browser and the original pinned target, with lifecycle launched=false relaunched=false reused=true, the CLI's target id equal to the worker's runtime.json target_id, and exactly one DevTools listening line in the worker's own chrome.log per run. The attach PROBE (a bare 'open' with no URL) does start a second browser, so the probe's lifecycle reading (launched=true relaunched=true reused=false) must not be read as the task's own; that is a cost and cleanliness defect, not a correctness defect. NOT evidenced: the negative oracle - no test exercises rejection of a wrong target, a second launch, changed contract bytes, or a missing binding, and the fault suite (crash, expired lease, profile fork) was not run. Next action: run the fault suite and add the four rejection controls."
         },
         "Assurance": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W03"
+          "source": "reports/state-forward-v1/recon/20261028-repeatability-receipt.md",
+          "note": "Partial; the goal stays UNKNOWN because it is a complete goal and O03's NEGATIVE oracle is unmet. The POSITIVE oracle is now evidenced: 3 of 3 repeats performed the exact allowed task against the worker's own retained browser and the original pinned target, with lifecycle launched=false relaunched=false reused=true, the CLI's target id equal to the worker's runtime.json target_id, and exactly one DevTools listening line in the worker's own chrome.log per run. The attach PROBE (a bare 'open' with no URL) does start a second browser, so the probe's lifecycle reading (launched=true relaunched=true reused=false) must not be read as the task's own; that is a cost and cleanliness defect, not a correctness defect. NOT evidenced: the negative oracle - no test exercises rejection of a wrong target, a second launch, changed contract bytes, or a missing binding, and the fault suite (crash, expired lease, profile fork) was not run. Next action: run the fault suite and add the four rejection controls."
         }
       }
     },
@@ -259,23 +259,23 @@
       "cells": {
         "Implementation": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W10"
+          "source": "reports/state-forward-v1/recon/20261028-repeatability-receipt.md",
+          "note": "Partial; the goal stays UNKNOWN because it is a complete goal and O17's NEGATIVE oracle is unmet. The independent-verification half is now evidenced three times over: a separate process outside the worker's cgroup read the live site at https://httpbin.org/post and matched every expected field exactly, in three separate sessions with three distinct pinned targets, and it never read a worker success flag. The task is also repeatable: 3 attempts, 3/3 strict verified, 3/3 UI verified, 0 failed / 0 unmet / 0 blocked, median wall 56.9s, RAM qualified on all three. NOT evidenced: the independent NEGATIVE controls - wrong result, wrong fixture, wrong account, wrong target, forged success, and no-op task were not exercised - and only the form task was run, while todos, login, dynamic and file_iframe remain unrun and unqualified. Next action: run the verifier's negative controls and qualify at least one further task."
         },
         "Usability": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W10"
+          "source": "reports/state-forward-v1/recon/20261028-repeatability-receipt.md",
+          "note": "Partial; the goal stays UNKNOWN because it is a complete goal and O17's NEGATIVE oracle is unmet. The independent-verification half is now evidenced three times over: a separate process outside the worker's cgroup read the live site at https://httpbin.org/post and matched every expected field exactly, in three separate sessions with three distinct pinned targets, and it never read a worker success flag. The task is also repeatable: 3 attempts, 3/3 strict verified, 3/3 UI verified, 0 failed / 0 unmet / 0 blocked, median wall 56.9s, RAM qualified on all three. NOT evidenced: the independent NEGATIVE controls - wrong result, wrong fixture, wrong account, wrong target, forged success, and no-op task were not exercised - and only the form task was run, while todos, login, dynamic and file_iframe remain unrun and unqualified. Next action: run the verifier's negative controls and qualify at least one further task."
         },
         "Validation": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W10"
+          "source": "reports/state-forward-v1/recon/20261028-repeatability-receipt.md",
+          "note": "Partial; the goal stays UNKNOWN because it is a complete goal and O17's NEGATIVE oracle is unmet. The independent-verification half is now evidenced three times over: a separate process outside the worker's cgroup read the live site at https://httpbin.org/post and matched every expected field exactly, in three separate sessions with three distinct pinned targets, and it never read a worker success flag. The task is also repeatable: 3 attempts, 3/3 strict verified, 3/3 UI verified, 0 failed / 0 unmet / 0 blocked, median wall 56.9s, RAM qualified on all three. NOT evidenced: the independent NEGATIVE controls - wrong result, wrong fixture, wrong account, wrong target, forged success, and no-op task were not exercised - and only the form task was run, while todos, login, dynamic and file_iframe remain unrun and unqualified. Next action: run the verifier's negative controls and qualify at least one further task."
         },
         "Assurance": {
           "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Complete predicate unestablished; see claims.json#CLAIM-W10"
+          "source": "reports/state-forward-v1/recon/20261028-repeatability-receipt.md",
+          "note": "Partial; the goal stays UNKNOWN because it is a complete goal and O17's NEGATIVE oracle is unmet. The independent-verification half is now evidenced three times over: a separate process outside the worker's cgroup read the live site at https://httpbin.org/post and matched every expected field exactly, in three separate sessions with three distinct pinned targets, and it never read a worker success flag. The task is also repeatable: 3 attempts, 3/3 strict verified, 3/3 UI verified, 0 failed / 0 unmet / 0 blocked, median wall 56.9s, RAM qualified on all three. NOT evidenced: the independent NEGATIVE controls - wrong result, wrong fixture, wrong account, wrong target, forged success, and no-op task were not exercised - and only the form task was run, while todos, login, dynamic and file_iframe remain unrun and unqualified. Next action: run the verifier's negative controls and qualify at least one further task."
         }
       }
     },

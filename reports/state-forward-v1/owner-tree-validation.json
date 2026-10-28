@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-10-28T06:04:15+00:00",
+  "generated_at_utc": "2026-10-28T06:24:08+00:00",
   "row_count": 25,
   "cell_count": 100,
   "dimension_count": 4,
@@ -20,16 +20,16 @@
     "per_artifact": [
       {
         "artifact": "reports/state-forward-v1/verdict-tree.json",
-        "actual_sha256": "734cf7743165ef2ae7ffeaee23063d228a42cd4b7967dfd55de964b9b2ee09ff",
-        "expected_sha256": "734cf7743165ef2ae7ffeaee23063d228a42cd4b7967dfd55de964b9b2ee09ff",
+        "actual_sha256": "e2b89dbd0c17e69aba8d35add173b039b581ef67f9d8d51c7b24064dd12f5508",
+        "expected_sha256": "e2b89dbd0c17e69aba8d35add173b039b581ef67f9d8d51c7b24064dd12f5508",
         "expected_from": "source-lock.json GENERATED_ARTIFACT pin",
         "comparable": true,
         "matches": true
       },
       {
         "artifact": "reports/state-forward-v1/verdict-tree.json",
-        "actual_sha256": "734cf7743165ef2ae7ffeaee23063d228a42cd4b7967dfd55de964b9b2ee09ff",
-        "expected_sha256": "8fb33f44122dff8543606e5fdde78a2bca72103337e7b2dccbbcc4ecbd1bcf2d",
+        "actual_sha256": "e2b89dbd0c17e69aba8d35add173b039b581ef67f9d8d51c7b24064dd12f5508",
+        "expected_sha256": "734cf7743165ef2ae7ffeaee23063d228a42cd4b7967dfd55de964b9b2ee09ff",
         "expected_from": "reports/state-forward-v1/SHA256SUMS.txt recorded digest",
         "comparable": true,
         "matches": false
@@ -61,6 +61,6 @@
   "dimensions_differing_from_prior_receipt": [],
   "formal_sfd_unchanged": true,
   "refresh_note": "This run derived 100 cells across 4 dimensions; the per-dimension verdict counts are identical to the prior receipt. The source sha256 field below binds the dossier that produced this receipt. rendered_hashes_match compares the on-disk digest of verdict-tree.json against the source-lock GENERATED_ARTIFACT pin and against the digest this receipt set recorded for it; it is null when neither expectation is available.",
-  "source_sha256": "5c76e1fa22eff4b7ee6cdc8a1fd046122f71401a4344a2a5d364f1d3edfcfda3",
+  "source_sha256": "617e314e1d2ce598377f18159f23fc2aa2a582f4c7b5c27ffe67e0b1f12b0201",
   "rendered_counts_match": true
 }

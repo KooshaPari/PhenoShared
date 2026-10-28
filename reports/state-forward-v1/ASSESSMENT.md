@@ -483,10 +483,10 @@ W02 Pins / licenses
   +-- Assurance: ? [W02:A]
 
 W03 Supported startup
-  +-- Implementation: ?
-  +-- Usability: ?
-  +-- Validation: ?
-  +-- Assurance: ?
+  +-- Implementation: ? [W03:I]
+  +-- Usability: ? [W03:U]
+  +-- Validation: ? [W03:V]
+  +-- Assurance: ? [W03:A]
 
 W04 Containment / resources
   +-- Implementation: ?
@@ -531,10 +531,10 @@ W09 Controlled comparison
   +-- Assurance: ?
 
 W10 Useful public tasks
-  +-- Implementation: ?
-  +-- Usability: ?
-  +-- Validation: ?
-  +-- Assurance: ?
+  +-- Implementation: ? [W10:I]
+  +-- Usability: ? [W10:U]
+  +-- Validation: ? [W10:V]
+  +-- Assurance: ? [W10:A]
 
 W11 Capacity / soak
   +-- Implementation: ?
@@ -662,6 +662,8 @@ Cheapest unknown W01.Implementation: Owner defines complete checkpoint inventory
 | --- | --- | --- |
 | W01:I/U/V/A | reports/state-forward-v1/recon/20261028-w01-w02-inventory.md | Partial. A reproducible component inventory of the qualification harness now exists (every digest with a reproduce command and an observed value). It establishes the CURRENT state and names the gaps, but it does not produce the immutable input manifest that O01's positive oracle requires, so the goal stays UNKNOWN. Gaps found: the kit's SHA256SUMS.json and MANIFEST.sha256.json both record run.py, worker.py and verifier.py at their 2026-10-09 canonical-archive digests while the live files are the 2026-10-13 hardened versions; the kit has no VCS metadata or changelog, so those edits cannot be attributed; the installed browser is Chrome for Testing 145.0.7632.6 while the qualification record claims 155.0.8059.39, and every sha256 field in chrome-versions.json is null, so the browser is pinned only transitively by byte-equivalence to Playwright 1.58.0's chromium-1208 (305/305 identical files); six kit files including config.json are covered by neither manifest. Next action: produce the immutable input manifest and resolve the browser-version discrepancy with a recorded digest. |
 | W02:I/U/V/A | reports/state-forward-v1/recon/20261028-w01-w02-inventory.md | Partial. A reproducible component inventory of the qualification harness now exists (every digest with a reproduce command and an observed value). It establishes the CURRENT state and names the gaps, but it does not produce the immutable input manifest that O01's positive oracle requires, so the goal stays UNKNOWN. Gaps found: the kit's SHA256SUMS.json and MANIFEST.sha256.json both record run.py, worker.py and verifier.py at their 2026-10-09 canonical-archive digests while the live files are the 2026-10-13 hardened versions; the kit has no VCS metadata or changelog, so those edits cannot be attributed; the installed browser is Chrome for Testing 145.0.7632.6 while the qualification record claims 155.0.8059.39, and every sha256 field in chrome-versions.json is null, so the browser is pinned only transitively by byte-equivalence to Playwright 1.58.0's chromium-1208 (305/305 identical files); six kit files including config.json are covered by neither manifest. Next action: produce the immutable input manifest and resolve the browser-version discrepancy with a recorded digest. |
+| W03:I/U/V/A | reports/state-forward-v1/recon/20261028-repeatability-receipt.md | Partial; the goal stays UNKNOWN because it is a complete goal and O03's NEGATIVE oracle is unmet. The POSITIVE oracle is now evidenced: 3 of 3 repeats performed the exact allowed task against the worker's own retained browser and the original pinned target, with lifecycle launched=false relaunched=false reused=true, the CLI's target id equal to the worker's runtime.json target_id, and exactly one DevTools listening line in the worker's own chrome.log per run. The attach PROBE (a bare 'open' with no URL) does start a second browser, so the probe's lifecycle reading (launched=true relaunched=true reused=false) must not be read as the task's own; that is a cost and cleanliness defect, not a correctness defect. NOT evidenced: the negative oracle - no test exercises rejection of a wrong target, a second launch, changed contract bytes, or a missing binding, and the fault suite (crash, expired lease, profile fork) was not run. Next action: run the fault suite and add the four rejection controls. |
+| W10:I/U/V/A | reports/state-forward-v1/recon/20261028-repeatability-receipt.md | Partial; the goal stays UNKNOWN because it is a complete goal and O17's NEGATIVE oracle is unmet. The independent-verification half is now evidenced three times over: a separate process outside the worker's cgroup read the live site at https://httpbin.org/post and matched every expected field exactly, in three separate sessions with three distinct pinned targets, and it never read a worker success flag. The task is also repeatable: 3 attempts, 3/3 strict verified, 3/3 UI verified, 0 failed / 0 unmet / 0 blocked, median wall 56.9s, RAM qualified on all three. NOT evidenced: the independent NEGATIVE controls - wrong result, wrong fixture, wrong account, wrong target, forged success, and no-op task were not exercised - and only the form task was run, while todos, login, dynamic and file_iframe remain unrun and unqualified. Next action: run the verifier's negative controls and qualify at least one further task. |
 | D1:I/U/V/A | qualification/candidates/20261017-eb50f9eeec9a/evidence/target-correlation.json | One11:09:46-11:10:18UTC diagnostic only; lockFD/CLI/daemon PID/raw terminal cgroup proof missing; independent-postrun-review.json |
 | D2:I/U/V/A | reports/housekeeping-20261017.json | Recorded process/systemd observation only; not later runtime health |
 | D3:I/U/V/A | qualification/candidates/20261017-eb50f9eeec9a/publication-redaction-20261017.json | Three renderer argv path fields; raw52 unchanged; published40 hashes. Old private history retained. |
