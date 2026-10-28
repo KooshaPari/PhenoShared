@@ -1,0 +1,23 @@
+{
+  "expected_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/public-bench-98dee188c26c4377b9ff51d1e8b3c554.service",
+  "unit": "public-bench-98dee188c26c4377b9ff51d1e8b3c554.service",
+  "service_state": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "MainPID": "407162",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/public-bench-98dee188c26c4377b9ff51d1e8b3c554.service"
+  },
+  "pids": {
+    "worker": {
+      "pid": 407162,
+      "cgroup_text": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/public-bench-98dee188c26c4377b9ff51d1e8b3c554.service\n",
+      "error": null
+    },
+    "chrome": {
+      "pid": 407204,
+      "cgroup_text": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/public-bench-98dee188c26c4377b9ff51d1e8b3c554.service\n",
+      "error": null
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "verified": true,
+  "strict_verified": true,
+  "stage": "setup",
+  "observation": {
+    "setup": true
+  },
+  "error": null,
+  "unmet_requirements": [],
+  "verification_wall_s": 11.188020092999068
+}

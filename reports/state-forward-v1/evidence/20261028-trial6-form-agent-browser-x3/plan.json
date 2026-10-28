@@ -1,0 +1,18 @@
+{
+  "repeats": 3,
+  "tasks": [
+    "form"
+  ],
+  "candidates": [
+    {
+      "id": "agent-browser",
+      "enabled": true,
+      "python": "/home/kooshapari/browser-qualification/20261011-0143-agent-browser/browser-computer-use-continuation/kit/.venv-runner/bin/python",
+      "version": "0.38.2",
+      "binary": "/home/kooshapari/browser-qualification/20261011-0143-agent-browser/browser-computer-use-continuation/kit/.tools/agent-browser-linux-x64",
+      "execution_mode": "deterministic CLI replay"
+    }
+  ],
+  "baseline_runs": 3,
+  "fault_scenarios": 0
+}

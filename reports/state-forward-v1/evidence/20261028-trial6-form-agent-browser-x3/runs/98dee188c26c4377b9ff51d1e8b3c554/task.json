@@ -1,0 +1,30 @@
+{
+  "id": "form",
+  "site": "https://httpbin.org/forms/post",
+  "profile": "public-blank",
+  "mode": "write",
+  "timeout_s": 240,
+  "stages": [
+    {
+      "id": "echo",
+      "goal": "Open https://httpbin.org/forms/post. Fill Customer name = Benchmark User, Telephone = 5550101234, E-mail = bench@example.test, size Medium, check only Extra Cheese and Mushroom, delivery time 18:30, instructions = Public benchmark only. Submit order once and leave the echoed JSON result page open."
+    }
+  ],
+  "expected": {
+    "custname": "Benchmark User",
+    "custtel": "5550101234",
+    "custemail": "bench@example.test",
+    "size": "medium",
+    "topping": [
+      "cheese",
+      "mushroom"
+    ],
+    "delivery": "18:30",
+    "comments": "Public benchmark only"
+  },
+  "enabled": true,
+  "verifier": {
+    "type": "controller_live_cdp",
+    "module": "public_suite/verifier.py"
+  }
+}

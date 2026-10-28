@@ -1,0 +1,11 @@
+{
+  "cdp_url": "http://127.0.0.1:45599",
+  "ws_url": "ws://127.0.0.1:45599/devtools/browser/f6b92265-fc84-4da9-b591-12736719c047",
+  "worker_pid": 409817,
+  "chrome_pid": 409854,
+  "browser_version": "Chrome/145.0.7632.6",
+  "sandbox_disabled": false,
+  "browser_executable": "/home/kooshapari/browser-qualification/20261011-0143-agent-browser/browser/chrome-linux64/chrome",
+  "target_id": "710A3E19B54957E835F10A2B7BAE763E",
+  "cli_socket_dir": "/run/user/1000/bq-cfbbe67a91ca4957a0601466687867b0"
+}

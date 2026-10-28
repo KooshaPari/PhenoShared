@@ -1,0 +1,20 @@
+{
+  "schema": "one-new-public-task-grant/v1",
+  "authorization_source": "operator 'go' 2026-10-28T06:08:50Z, accepting the recommendation given 2026-10-28T04:03Z and the follow-up choice at 2026-10-28T06:05Z: (a) establish repeatability with the 3-repeat suite for the form task, and (b) stand up a local model endpoint to unlock the autonomous adapters. THIS GRANT covers track (a) only: 3 repeats of the form task with agent-browser. Scope is identical to the verified 2026-10-28T05:51Z trial (one task, one host, navigate/fill/check/click/wait/focus/press with digit keys 1,8,3,0 only; no account, no login, no other origins, no capture, no DOM mutation, no eval).",
+  "created_at": "2026-10-28T06:10:14.764221Z",
+  "expiry": "2026-10-28T06:50:14.765405Z",
+  "nonce": "09f8a979ac62418526900aa047089af8",
+  "remote_root": "/home/kooshapari/browser-qualification/20261028-enabled-kit",
+  "limit": 3,
+  "consumed": true,
+  "status": "consumed_before_dispatch",
+  "manifest_sha256": "d85e14cb66c2ccef22aed20583d91f828e6bd1ce4652bfaf2fba274ca6b25582",
+  "controller_sha256": "0cb7aedf9eea44aba07e1dead7a3e28e4d893f5ff35b6d2b701f897771662a20",
+  "worker_sha256": "d85e14cb66c2ccef22aed20583d91f828e6bd1ce4652bfaf2fba274ca6b25582",
+  "verifier_sha256": "c61dba7d61419c8a2fb88e61b6ee0fdf13bc2cd1177de663ac0d6c5603b8be99",
+  "historical_grants_reused": false,
+  "supersedes": "grant 69c4a8e4291acdf2e32cdb05abb1d1cb (consumed 2026-10-28T05:51:35Z, one verified trial of the form task)",
+  "scope": "THREE repeats of ONE task: form @ httpbin.org/forms/post with agent-browser 0.38.2; site actions ALLOWED (navigate/fill/check/click/wait/focus/press with the single digit keys 1,8,3,0 only); no login, no account, no other origins, no capture of third-party data, no download of user data, no DOM mutation and no eval; owned sole browser profile; cleanup and stop confirmed; worker scope guard enforce_authorized_scope() positively restricts task id, host, command verb and press key",
+  "owner_pid": 406853,
+  "consumed_at": "2026-10-28T06:10:27.351323+00:00"
+}

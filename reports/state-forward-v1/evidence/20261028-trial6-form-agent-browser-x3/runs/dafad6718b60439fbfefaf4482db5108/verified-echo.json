@@ -1,0 +1,56 @@
+{
+  "verified": true,
+  "strict_verified": true,
+  "stage": "echo",
+  "observation": {
+    "url": "https://httpbin.org/post",
+    "title": "",
+    "ready_state": "complete",
+    "body_text": "{\n  \"args\": {},\n  \"headers\": {\n    \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7\",\n    \"Accept-Encoding\": \"gzip, deflate, br, zstd\",\n    \"Accept-Language\": \"en-US,en;q=0.9\",\n    \"Cache-Control\": \"max-age=0\",\n    \"Content-Length\": \"165\",\n    \"Content-Type\": \"application/x-www-form-urlencoded\",\n    \"Host\": \"httpbin.org\",\n    \"Origin\": \"https://httpbin.org\",\n    \"Priority\": \"u=0, i\",\n    \"Referer\": \"https://httpbin.org/forms/post\",\n    \"Sec-Ch-Ua\": \"\\\"Chromium\\\";v=\\\"145\\\", \\\"Not:A-Brand\\\";v=\\\"99\\\"\",\n    \"Sec-Ch-Ua-Mobile\": \"?0\",\n    \"Sec-Ch-Ua-Platform\": \"\\\"Linux\\\"\",\n    \"Sec-Fetch-Dest\": \"document\",\n    \"Sec-Fetch-Mode\": \"navigate\",\n    \"Sec-Fetch-Site\": \"same-origin\",\n    \"Sec-Fetch-User\": \"?1\",\n    \"Upgrade-Insecure-Requests\": \"1\",\n    \"User-Agent\": \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.0.0 Safari/537.36\"\n  },\n  \"method\": \"POST\",\n  \"origin\": \"76.172.89.243\",\n  \"url\": \"https://httpbin.org/post\",\n  \"data\": \"\",\n  \"files\": {},\n  \"form\": {\n    \"comments\": \"Public benchmark only\",\n    \"custemail\": \"bench@example.test\",\n    \"custname\": \"Benchmark User\",\n    \"custtel\": \"5550101234\",\n    \"delivery\": \"18:30\",\n    \"size\": \"medium\",\n    \"topping\": [\n      \"cheese\",\n      \"mushroom\"\n    ]\n  },\n  \"json\": null\n}\n",
+    "echo": {
+      "args": {},
+      "headers": {
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+        "Accept-Encoding": "gzip, deflate, br, zstd",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Cache-Control": "max-age=0",
+        "Content-Length": "165",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Host": "httpbin.org",
+        "Origin": "https://httpbin.org",
+        "Priority": "u=0, i",
+        "Referer": "https://httpbin.org/forms/post",
+        "Sec-Ch-Ua": "\"Chromium\";v=\"145\", \"Not:A-Brand\";v=\"99\"",
+        "Sec-Ch-Ua-Mobile": "?0",
+        "Sec-Ch-Ua-Platform": "\"Linux\"",
+        "Sec-Fetch-Dest": "document",
+        "Sec-Fetch-Mode": "navigate",
+        "Sec-Fetch-Site": "same-origin",
+        "Sec-Fetch-User": "?1",
+        "Upgrade-Insecure-Requests": "1",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.0.0 Safari/537.36"
+      },
+      "method": "POST",
+      "origin": "76.172.89.243",
+      "url": "https://httpbin.org/post",
+      "data": "",
+      "files": {},
+      "form": {
+        "comments": "Public benchmark only",
+        "custemail": "bench@example.test",
+        "custname": "Benchmark User",
+        "custtel": "5550101234",
+        "delivery": "18:30",
+        "size": "medium",
+        "topping": [
+          "cheese",
+          "mushroom"
+        ]
+      },
+      "json": null
+    }
+  },
+  "error": null,
+  "unmet_requirements": [],
+  "verification_wall_s": 0.7092838409989781
+}

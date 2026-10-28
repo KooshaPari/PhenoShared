@@ -1,0 +1,4 @@
+candidate,execution_mode,task,replicate,status,verified,ui_verified,wall_s,memory_qualified,ram_p95_mib,ram_peak_mib,cleanup_confirmed,error
+agent-browser,deterministic CLI replay,form,3,verified,True,True,54.24299916200107,True,234.00390625,322.04296875,True,
+agent-browser,deterministic CLI replay,form,2,verified,True,True,56.93403250300253,True,300.37890625,430.21875,True,
+agent-browser,deterministic CLI replay,form,1,verified,True,True,65.6525947170012,True,308.6484375,408.41796875,True,
