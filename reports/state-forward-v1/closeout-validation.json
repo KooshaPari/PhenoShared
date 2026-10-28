@@ -1,9 +1,9 @@
 {
-  "observed_at": "2026-10-28T00:51:21+00:00",
+  "observed_at": "2026-10-28T05:59:54+00:00",
   "snapshot_id": "browser-sfd-20261017T2237Z",
-  "source_sha256": "326c12102b7432c135a0c20b5b174c8f34881b69a5162b025f8461583ecd0803",
-  "prior_source_sha256": "1ccde51cd520e168f33ce07091648884fdd69535cad0aaa80aab13d7a170ccb0",
-  "source_digest_rebound": true,
+  "source_sha256": "02ce19383bb284ac07b4c8066601426dc9ce18b4a26613c871cc1535d1cbdd5b",
+  "prior_source_sha256": "02ce19383bb284ac07b4c8066601426dc9ce18b4a26613c871cc1535d1cbdd5b",
+  "source_digest_rebound": false,
   "checks": [
     {
       "name": "actual_sfd_validate",
@@ -92,5 +92,5 @@
   },
   "leaf_denominator_note": "Derived from the previous revision of this receipt: formal-leaf denominator 25 -> 25.",
   "scope_limit": "Knowninspectedfrontier only; doesnotclaimexhaustivechat/repository/behaviorcoverage",
-  "refresh_note": "Derived on this run rather than carried forward. source_sha256 moved 1ccde51cd520e168f33ce07091648884fdd69535cad0aaa80aab13d7a170ccb0 -> 326c12102b7432c135a0c20b5b174c8f34881b69a5162b025f8461583ecd0803 Derived from the previous revision of this receipt: formal-leaf denominator 25 -> 25. The checks list is transcribed verbatim from the canonical dossier, so this receipt cannot disagree with the narrative that states what the evidence does and does not establish."
+  "refresh_note": "Derived on this run rather than carried forward. source_sha256 is unchanged at 02ce19383bb284ac07b4c8066601426dc9ce18b4a26613c871cc1535d1cbdd5b Derived from the previous revision of this receipt: formal-leaf denominator 25 -> 25. The checks list is transcribed verbatim from the canonical dossier, so this receipt cannot disagree with the narrative that states what the evidence does and does not establish."
 }

@@ -1,0 +1,23 @@
+[286156:286178:1027/225147.690513:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/user/1000/bq-c78c35c6b34941828e0b39610363e855/no-bus: No such file or directory
+WARNING: dzn is not a conformant Vulkan implementation, testing use only.
+[286156:286178:1027/225149.152672:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/user/1000/bq-c78c35c6b34941828e0b39610363e855/no-bus: No such file or directory
+[286156:286178:1027/225149.168755:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/user/1000/bq-c78c35c6b34941828e0b39610363e855/no-bus: No such file or directory
+
+DevTools listening on ws://127.0.0.1:33777/devtools/browser/39d4bfd0-d5ba-47d5-8fc8-5936895c87b1
+[286156:286156:1027/225151.526095:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[286156:286178:1027/225151.526226:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/user/1000/bq-c78c35c6b34941828e0b39610363e855/no-bus: No such file or directory
+[286156:286156:1027/225151.527115:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[286156:286156:1027/225151.531693:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[286156:286156:1027/225151.533024:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[286156:286178:1027/225152.313501:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/user/1000/bq-c78c35c6b34941828e0b39610363e855/no-bus: No such file or directory
+[286156:286156:1027/225153.151335:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[286156:286178:1027/225153.171434:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/user/1000/bq-c78c35c6b34941828e0b39610363e855/no-bus: No such file or directory
+[286156:286156:1027/225153.204165:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[286156:286178:1027/225153.204332:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/user/1000/bq-c78c35c6b34941828e0b39610363e855/no-bus: No such file or directory
+[286156:286156:1027/225153.207033:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[286156:286178:1027/225153.207198:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/user/1000/bq-c78c35c6b34941828e0b39610363e855/no-bus: No such file or directory
+[286411:7:1027/225153.208582:ERROR:gpu/ipc/client/command_buffer_proxy_impl.cc:287] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+[286156:286156:1027/225153.210688:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[286156:286178:1027/225153.210830:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/user/1000/bq-c78c35c6b34941828e0b39610363e855/no-bus: No such file or directory
+[286156:286156:1027/225153.219009:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[286156:286178:1027/225213.328899:ERROR:google_apis/gcm/engine/registration_request.cc:290] Registration response error message: DEPRECATED_ENDPOINT

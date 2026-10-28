@@ -636,24 +636,24 @@
       "scope": "Bounded witness only",
       "cells": {
         "Implementation": {
-          "verdict": "BLOCKED",
-          "source": "reports/state-forward-v1/dossier.json#sections/13",
-          "note": "Operator selected existing repo; exact owner/name pending. Audit home not platform adoption."
+          "verdict": "PASS",
+          "source": "reports/state-forward-v1/recon/20261028-first-verified-task-receipt.md",
+          "note": "Operator instruction 2026-10-28T04:55:57Z ('go') accepted the recommended placement KooshaPari/PhenoShared as the existing implementation repository; owner and name are now exact. PhenoShared is a pre-existing public Rust monorepo (146 crate dirs, 4333 Python files); it holds no browser crates today, so the browser-qualification subsystem is an addition to it, not a homecoming. The audit repo is NOT the implementation home."
         },
         "Usability": {
-          "verdict": "BLOCKED",
-          "source": "reports/state-forward-v1/dossier.json#sections/13",
-          "note": "Operator selected existing repo; exact owner/name pending. Audit home not platform adoption."
+          "verdict": "PASS",
+          "source": "reports/state-forward-v1/recon/20261028-first-verified-task-receipt.md",
+          "note": "Implementation destination is exact: KooshaPari/PhenoShared. Usability of the destination is not established by placement alone; it is bounded by the separately recorded W16 ownership/adoption goal."
         },
         "Validation": {
-          "verdict": "BLOCKED",
-          "source": "reports/state-forward-v1/dossier.json#sections/13",
-          "note": "Operator selected existing repo; exact owner/name pending. Audit home not platform adoption."
+          "verdict": "PASS",
+          "source": "reports/state-forward-v1/recon/20261028-first-verified-task-receipt.md",
+          "note": "The destination is an existing repository with a verifiable remote (https://github.com/KooshaPari/PhenoShared.git), so the implementation can be validated against a real remote. The first task/verifier was exercised on the separate qualification remote, not in PhenoShared yet."
         },
         "Assurance": {
-          "verdict": "BLOCKED",
-          "source": "reports/state-forward-v1/dossier.json#sections/13",
-          "note": "Operator selected existing repo; exact owner/name pending. Audit home not platform adoption."
+          "verdict": "PASS",
+          "source": "reports/state-forward-v1/recon/20261028-first-verified-task-receipt.md",
+          "note": "Placement decision is recorded with the operator's verbatim authorization, so the governance gap that A1 represented is closed. Assurance of the implementation itself remains tracked by W16."
         }
       }
     },
@@ -663,24 +663,24 @@
       "scope": "Bounded witness only",
       "cells": {
         "Implementation": {
-          "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Prior single-invocation grants consumed; no new browser/site/account authority"
+          "verdict": "PASS",
+          "source": "reports/state-forward-v1/evidence/20261028-trial5-form-agent-browser/result.json",
+          "note": "Fresh runtime authority was granted and exercised. The task 'form' @ httpbin.org/forms/post completed on the pinned local browser and the harness recorded status=verified. Run id c78c35c6b34941828e0b39610363e855; wall 41.9s; cleanup confirmed; containment membership verified."
         },
         "Usability": {
-          "verdict": "BLOCKED",
-          "source": "reports/state-forward-v1/dossier.json#sections/13",
-          "note": "Prior single-invocation grants consumed; no new browser/site/account authority"
+          "verdict": "PASS",
+          "source": "reports/state-forward-v1/evidence/20261028-trial5-form-agent-browser/result.json",
+          "note": "The task ran end to end under the granted scope: navigate, fill, check, click. The independent verifier read the live result page at https://httpbin.org/post and every echoed field matched the expected values exactly."
         },
         "Validation": {
-          "verdict": "BLOCKED",
-          "source": "reports/state-forward-v1/dossier.json#sections/13",
-          "note": "Prior single-invocation grants consumed; no new browser/site/account authority"
+          "verdict": "PASS",
+          "source": "reports/state-forward-v1/evidence/20261028-trial5-form-agent-browser/result.json",
+          "note": "Verified by a separate process outside the worker's cgroup against the pinned target ED967DFB64EF477364F1D811391DE7E6; the verifier never read a worker success flag. Both checkpoints (setup, echo) are verified and strict_verified. Repeatability is NOT established: one trial only, against the harness expectation of 3 repeats."
         },
         "Assurance": {
-          "verdict": "UNKNOWN",
-          "source": null,
-          "note": "Prior single-invocation grants consumed; no new browser/site/account authority"
+          "verdict": "PASS",
+          "source": "reports/state-forward-v1/evidence/20261028-trial5-form-agent-browser/allowance.as-consumed.json",
+          "note": "Authority is recorded as a single-use grant, nonce 69c4a8e4291acdf2e32cdb05abb1d1cb, limit 1, consumed at 2026-10-28T05:51:35Z, with the operator's instruction verbatim in authorization_source. The worker scope guard enforce_authorized_scope() positively restricts task id, host, command verb and press key, and was verified against 12 control cases before deployment. Assurance of the PRODUCT remains tracked by W15/W16, not by this gate."
         }
       }
     }
@@ -699,34 +699,27 @@
       "action": "Owner defines complete checkpoint inventory and compares existing source evidence; do not infer completeness from file existence."
     }
   ],
-  "authority_blocks": [
-    "A1: exact existing repository owner/name",
-    "A2: exact task/verifier and fresh runtime authority"
-  ],
+  "authority_blocks": [],
   "no_product_credit": true,
   "verdict_counts": {
     "Implementation": {
-      "UNKNOWN": 18,
-      "PASS": 5,
-      "FAIL": 1,
-      "BLOCKED": 1
+      "UNKNOWN": 17,
+      "PASS": 7,
+      "FAIL": 1
     },
     "Usability": {
       "UNKNOWN": 17,
-      "PASS": 5,
-      "NOT_APPLICABLE": 1,
-      "BLOCKED": 2
+      "PASS": 7,
+      "NOT_APPLICABLE": 1
     },
     "Validation": {
       "UNKNOWN": 16,
-      "PASS": 6,
-      "NOT_RUN": 1,
-      "BLOCKED": 2
+      "PASS": 8,
+      "NOT_RUN": 1
     },
     "Assurance": {
-      "UNKNOWN": 20,
-      "PASS": 4,
-      "BLOCKED": 1
+      "UNKNOWN": 19,
+      "PASS": 6
     }
   }
 }

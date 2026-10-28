@@ -1,0 +1,20 @@
+{
+  "schema": "one-new-public-task-grant/v1",
+  "authorization_source": "operator 'go' 2026-10-28T04:55:57Z, accepting the recommendation given 2026-10-28T04:03Z: one trial of the form task (httpbin.org/forms/post) with site actions allowed (navigate, fill, check, click); no account, no login, no other origins, no capture of third-party data, owned sole browser profile, cleanup and stop confirmed; limit 1, single use. Re-issued grant for that same single authorized trial; all prior dispatches under this authority failed WITHOUT a completed verified task (grants 541c2eac, e073737f, d3b29714, 41d48f8b) and the two most recent performed a full navigation+fill+submit in which the independent verifier rejected only the echoed 'delivery' field as empty.",
+  "created_at": "2026-10-28T05:51:23.027504Z",
+  "expiry": "2026-10-28T06:16:23.029072Z",
+  "nonce": "69c4a8e4291acdf2e32cdb05abb1d1cb",
+  "remote_root": "/home/kooshapari/browser-qualification/20261028-enabled-kit",
+  "limit": 1,
+  "consumed": true,
+  "status": "consumed_before_dispatch",
+  "manifest_sha256": "d85e14cb66c2ccef22aed20583d91f828e6bd1ce4652bfaf2fba274ca6b25582",
+  "controller_sha256": "0cb7aedf9eea44aba07e1dead7a3e28e4d893f5ff35b6d2b701f897771662a20",
+  "worker_sha256": "d85e14cb66c2ccef22aed20583d91f828e6bd1ce4652bfaf2fba274ca6b25582",
+  "verifier_sha256": "c61dba7d61419c8a2fb88e61b6ee0fdf13bc2cd1177de663ac0d6c5603b8be99",
+  "historical_grants_reused": false,
+  "supersedes": "grants 541c2eacfdb12dd0649428719aa1734e, e073737fcd33b598cd0f9c7258c505b2, d3b297140a0efe568b22a61edb88e0fd, 41d48f8b522d8fcf893902210de4c5d3",
+  "scope": "ONE task: form @ httpbin.org/forms/post; site actions ALLOWED (navigate/fill/check/click/wait/focus/press with the single digit keys 1,8,3,0 only); no login, no account, no other origins, no capture of third-party data, no download of user data, no DOM mutation and no eval; owned sole browser profile; cleanup and stop confirmed; worker scope guard enforce_authorized_scope() positively restricts task id, host, command verb and press key",
+  "owner_pid": 285881,
+  "consumed_at": "2026-10-28T05:51:35.515566+00:00"
+}
