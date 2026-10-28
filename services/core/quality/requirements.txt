@@ -1,0 +1,4 @@
+# Additive candidate QA tools, separate from protected requirements-local.txt.
+schemathesis==4.29.4
+alumnium==0.23.1
+hypothesis==6.168.5

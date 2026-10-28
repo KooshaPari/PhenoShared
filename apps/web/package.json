@@ -1,0 +1,20 @@
+{
+  "name": "shopping-home-authenticated-client",
+  "version": "0.1.0-candidate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/source-browser.mjs && node tests/wallet-browser.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.57.0"
+  }
+}

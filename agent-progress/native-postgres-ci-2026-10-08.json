@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-08",
+  "status": "PASS_NATIVE_SMOKE",
+  "candidate_commit": "d58d78d3b1177c3c6250bcc754fde37133d9e57c",
+  "run_id": 37759028510,
+  "job_id": 113250631640,
+  "run_url": "https://github.com/KooshaPari/shopping-home/actions/runs/37759028510",
+  "environment": {
+    "runner": "ubuntu-24.04",
+    "postgresql": "16",
+    "node": "22.23.3",
+    "database": "fresh disposable loopback database",
+    "runtime": "separate LOGIN role without superuser, BYPASSRLS, CREATEDB or CREATEROLE",
+    "production_credentials": false,
+    "neon_credentials": false
+  },
+  "result": {
+    "lane": "native PostgreSQL connections and concurrency",
+    "status": "PASS",
+    "qualification": "native smoke only; process crash/restore and production qualification are separate",
+    "distinct_native_connections": true,
+    "parallel_statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "assertions": [
+      "separate role-login connections",
+      "same-key parallel HTTP one audited commit",
+      "stale-version conflict",
+      "SQL error rollback",
+      "RLS other-owner denial",
+      "revoked token denial"
+    ]
+  },
+  "retained_failed_runs": [
+    {
+      "id": 37758672365,
+      "reason": "PostgreSQL startup failed before application tests"
+    },
+    {
+      "id": 37758839011,
+      "reason": "Native AssertionError after distinct connections; replay comparison then corrected to structural equality"
+    }
+  ],
+  "changes": [
+    "Runner-owned PostgreSQL socket directory and startup diagnostics",
+    "Structural deep equality for receipt replay; object property order has no JSON meaning",
+    "Redacted native failure stage and HTTP statuses"
+  ],
+  "budget": {
+    "observed_actions_budget_usd": 0,
+    "stop_usage": true,
+    "changed_budget": false
+  },
+  "cloud": {
+    "neon_branch": "br-dry-boat-a4disc4j",
+    "qa_compute_state": "idle",
+    "native_neon_status": "BLOCKED_WORKSPACE_DNS_EAI_AGAIN",
+    "neon_migrations_applied": false
+  },
+  "protected": {
+    "doctor_protected_drift": [],
+    "trace_requirements": 228,
+    "trace_status": "PASS"
+  },
+  "limits": [
+    "Not Neon PostgreSQL 17 provider qualification",
+    "Not process crash, backup or restore qualification",
+    "Not full protected CI adoption or independent review",
+    "Not authenticated browser UI, Apple device or Alumnium qualification",
+    "Not release or production deployment"
+  ],
+  "remaining_contract_gates": [
+    "CR003",
+    "CD-001",
+    "CD-002"
+  ]
+}

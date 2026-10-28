@@ -1,0 +1,78 @@
+{
+  "candidate": "aee26773ea079f832b11a9709fd143747fe6737a",
+  "branch": "work/core-account-isolation",
+  "pr": "https://github.com/KooshaPari/shopping-home/pull/1",
+  "scope": [
+    "explicit qualified source binding -> owner-scoped Watch HTTP -> client",
+    "region provenance and receipt-ordering qualification",
+    "context-isolated alert baselines and floors",
+    "controlled capture redirect/manual provenance",
+    "real subprocess/native fault acceptance driver"
+  ],
+  "local": {
+    "core": {
+      "pass": 82,
+      "fail": 0,
+      "skip": 0
+    },
+    "worker": {
+      "pass": 34,
+      "fail": 0,
+      "skip": 0
+    },
+    "client": {
+      "pass": 12,
+      "fail": 0,
+      "skip": 0
+    },
+    "nativeConfigurationGuards": {
+      "pass": 2,
+      "fail": 0
+    },
+    "protectedTrace": {
+      "status": "PASS",
+      "requirements": 228,
+      "protectedDrift": []
+    },
+    "founderAlpha": {
+      "pass": 46,
+      "fail": 0,
+      "blocked": 8,
+      "total": 54,
+      "receipt": "agent-progress/context-alpha-final-2026-10-08/result.json"
+    }
+  },
+  "ci": {
+    "client": {
+      "run": 37857479829,
+      "job": 113585036489,
+      "conclusion": "success",
+      "browserPass": 14,
+      "receipt": "agent-progress/context-client-ci-2026-10-08.json"
+    },
+    "native": {
+      "run": 37857479782,
+      "status": "pending"
+    },
+    "protectedOrigin": {
+      "run": 37857479922,
+      "status": "pending"
+    }
+  },
+  "preservedFailures": [
+    "context-alpha-2026-10-08 captured baseline-clear defect and changing-input invalidation",
+    "context-alpha-stable-2026-10-08 captured one real baseline-clear mismatch",
+    "context-alpha-corrected-2026-10-08 captured changing-input invalidation; final stable run has no failed cases"
+  ],
+  "limits": [
+    "All source/provider data in these executions is synthetic and isolated",
+    "No production authentication provider, live merchant source or real email delivery",
+    "Account purge and restore exclusion unbuilt; native resource restore is separate evidence",
+    "Wallet title contract, sales applicability/digest and outbound routing unbuilt",
+    "CR003/CR004 and CD001/CD002 remain unresolved; Safari/macOS/iOS not qualified",
+    "Alumnium previous exact candidate AI first action passed then120s SDK timeout failed; no unchanged retry",
+    "Local full/fast toolchain unavailable; CI provisions prerequisites"
+  ],
+  "rollback": "Disable candidate entry points/revert code; preserve customer data and historical evidence; additive migrations require reviewed forward rollback",
+  "spendUSD": 0
+}

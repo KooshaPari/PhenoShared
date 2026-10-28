@@ -1,0 +1,364 @@
+{
+  "date": "2026-10-08",
+  "status": "PARTIAL_QUALIFICATION",
+  "native_recovery": {
+    "candidate_commit": "7d2c4fda42352ed4efe902cbe6fb1ced0ecba67d",
+    "run_id": 37760054946,
+    "job_id": 113253996129,
+    "status": "PASS",
+    "assertions": [
+      "SIGKILL before commit rolls back write, receipt and audit",
+      "lost response after committed write replays without a second audit",
+      "immediate PostgreSQL shutdown and WAL recovery preserve committed receipt",
+      "pg_dump/pg_restore retain deletion hiding, blocked operation, revoked session and owner isolation"
+    ],
+    "latest_confirmed": {
+      "candidate_commit": "a16e8fe914f3602678794680060075e78794de99",
+      "run_id": 37846650076,
+      "status": "PASS"
+    }
+  },
+  "protected_preview": {
+    "candidate_commit": "ea2c15b56b1f09ef5e4e02165ddf294b845d1891",
+    "run_id": 37760179194,
+    "status": "BLOCKED",
+    "report": {
+      "schema_version": "SH-RUN-1",
+      "harness": "AG-1.0.0",
+      "kit": "SH-KIT-2026.10.05.2",
+      "run_id": "20261008T095754Z-7e17789c",
+      "started_at": "2026-10-08T09:57:54.401199+00:00",
+      "ended_at": "2026-10-08T09:59:19.753918+00:00",
+      "result": "BLOCKED",
+      "tier": "origin",
+      "selection": "origin",
+      "requirements_selected": [],
+      "input_digest": "7079027ae75778e687021a01dc5e08823ea86ae9899589826e898d8ad03fb197",
+      "locks": {
+        "behavior/oracle.lock.json": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5",
+        "agent/baseline.lock.json": "5dd9519c794511731fc84bd03447771b639f153e72a18c7f35a7f7eecd52188d"
+      },
+      "environment": {
+        "os": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+        "python": "3.12.14",
+        "node": "/usr/local/bin/node",
+        "tsc": "/home/runner/work/_temp/shopping-home-tools/node_modules/.bin/tsc",
+        "runtime_versions": {
+          "node": "v22.23.3",
+          "tsc": "Version 5.8.3"
+        }
+      },
+      "trace": {
+        "status": "PASS",
+        "requirements": 228,
+        "verification_plans": 61,
+        "source_requirements": 39,
+        "test_catalog_entries": 687,
+        "execution_packets": 13,
+        "errors": [],
+        "scope": "Trace integrity, not behavioral or production proof"
+      },
+      "plan_only_requirements_in_selection": 178,
+      "unbound_new_client_roots": [],
+      "suite_results": [
+        {
+          "id": "compile",
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 1.743,
+          "scope": "new temporary build, not the shipped Drop"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.815,
+          "id": "handoff-self",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python",
+            "tests_handoff/run.py"
+          ],
+          "working_directory": ".",
+          "case_count": 56,
+          "passed": 56,
+          "deferred": 0,
+          "receipt_sha256": "df98bde29df1e0d8c4f1a83885d17f2ebfcfcb8589732d140531c159c04d687a"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.265,
+          "id": "domain",
+          "command": [
+            "node",
+            "tests/domain.test.cjs"
+          ],
+          "working_directory": "prototype",
+          "case_count": 72,
+          "passed": 72,
+          "deferred": 0,
+          "receipt_sha256": "ea2c836fbd0a8638fe47efcaebb6514c7c040ef6b218f7e8728bf9e38493ef89"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.214,
+          "id": "parity",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python",
+            "tests/parity.py"
+          ],
+          "working_directory": "prototype",
+          "case_count": 28,
+          "passed": 28,
+          "deferred": 0,
+          "receipt_sha256": "793cc8b25965364063824bdec460ef19f0ad6d6eadf21e6fe6a9ed3640dca826"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.766,
+          "id": "replay",
+          "command": [
+            "node",
+            "tests/replay.test.cjs"
+          ],
+          "working_directory": "prototype",
+          "case_count": 4,
+          "passed": 4,
+          "deferred": 0,
+          "receipt_sha256": "7c996374551c31ea9d3549c107bb479c9ca5d747c1af0c913dc92f06fb05122a"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.115,
+          "id": "acceptance",
+          "command": [
+            "node",
+            "grader/acceptance.cjs"
+          ],
+          "working_directory": ".",
+          "case_count": 35,
+          "passed": 31,
+          "deferred": 4,
+          "receipt_sha256": "110fc543a063e958bfa5a9a2df38c27550877cdc8afb3fa508df4bd7fc6fe318"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.065,
+          "id": "grader-self",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python",
+            "grader/self_test.py"
+          ],
+          "working_directory": ".",
+          "case_count": 19,
+          "passed": 19,
+          "deferred": 0,
+          "receipt_sha256": "064bd9840f90a190815198792db3dc46b1e48e4e6db01539c137aa5dced164d3"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.064,
+          "id": "package",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python",
+            "grader/package_boundaries.py"
+          ],
+          "working_directory": ".",
+          "case_count": 12,
+          "passed": 12,
+          "deferred": 0,
+          "receipt_sha256": "37d3015f9a02ae29d9c3234ed5b7d058b5e63e85c77b4dcf6cabce270da9d779"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 0.214,
+          "id": "http",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python",
+            "grader/http_defaults.py"
+          ],
+          "working_directory": ".",
+          "case_count": 8,
+          "passed": 8,
+          "deferred": 0,
+          "receipt_sha256": "2cbff8c259c283e4c934bde9a8f2946dc22815d6dd10f07368a6c5090aa401fd"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 56.375,
+          "id": "browser-dom",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python",
+            "tests/browser.py"
+          ],
+          "working_directory": "prototype",
+          "case_count": 23,
+          "passed": 23,
+          "deferred": 0,
+          "receipt_sha256": "7d70fdb0abbd048fc0da3792f634a1c159abec6d39ff49804de7596c014748d6"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 1.417,
+          "id": "specification",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python",
+            "-m",
+            "pytest",
+            "-q",
+            "--junitxml=/home/runner/work/shopping-home/shopping-home/agent-progress/ci-preview/specification.junit.xml"
+          ],
+          "working_directory": "specification",
+          "case_count": 310
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 1.576,
+          "id": "type-interfaces",
+          "command": [
+            "/home/runner/work/_temp/shopping-home-tools/node_modules/.bin/tsc",
+            "--noEmit",
+            "--strict",
+            "--target",
+            "ES2022",
+            "--lib",
+            "ES2022,DOM",
+            "contracts/adapter.interface.ts",
+            "contracts/v1/adapter.interface.ts"
+          ],
+          "working_directory": "specification"
+        },
+        {
+          "status": "PASS",
+          "exit_code": 0,
+          "seconds": 8.607,
+          "id": "browser-origin",
+          "command": [
+            "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python",
+            "tests/browser_origin.py"
+          ],
+          "working_directory": "prototype",
+          "case_count": 21,
+          "passed": 21,
+          "deferred": 0,
+          "receipt_sha256": "b855e11e89e0d8263f0a8b40ddcc939a450a54192e5a9d6277009b537af63b4f"
+        },
+        {
+          "status": "BLOCKED",
+          "exit_code": 2,
+          "seconds": 12.938,
+          "id": "alpha",
+          "passed": 12,
+          "case_count": 54,
+          "mode": "real_services",
+          "receipt_sha256": "42f595652786e5afdf15581fc3e079714715ae53e81da7795a96d8b408f6dc0e",
+          "reason": "REAL_SERVICE_INTEGRATION_NOT_ESTABLISHED"
+        }
+      ],
+      "behavioral_status": "PARTIAL_LOCAL_EVIDENCE_ONLY",
+      "merge_status": "INDEPENDENT_REVIEW_AND_APPLICABLE_EXTERNAL_GATES_REQUIRED",
+      "release_status": "BLOCKED",
+      "release_reason": "This command never grants consumer-beta, hosting, signing, payment, rights or independent approval. See inherited grader profiles.",
+      "trust_boundary": "Executed code is trusted by the local operator only. No cryptographic independent attestation is created."
+    },
+    "artifact_id": 11542061295,
+    "latest_confirmed": {
+      "candidate_commit": "a16e8fe914f3602678794680060075e78794de99",
+      "run_id": 37846650041,
+      "job_id": 113549072044,
+      "status": "BLOCKED",
+      "browser_dom_passed": 23,
+      "browser_origin_passed": 21,
+      "alpha_passed": 12,
+      "alpha_total": 54
+    }
+  },
+  "neon": {
+    "branch": "br-dry-boat-a4disc4j",
+    "database": "shopping_home_qa_20261008",
+    "postgresql": "17.11",
+    "migration_status": "APPLIED_ATOMICALLY",
+    "runtime_role": "basket_qa_runtime_restricted_20261008",
+    "runtime_privileges": {
+      "superuser": false,
+      "bypassrls": false,
+      "createdb": false,
+      "createrole": false,
+      "api_role": true,
+      "schema_create": false,
+      "sensitive_read": false,
+      "table_owner": false
+    },
+    "native_runtime_http_status": "PASS",
+    "owner_credential_available_to_ci": false,
+    "compute_suspend_requested": true,
+    "compute_state": "idle",
+    "environment": {
+      "name": "shopping-home-qa",
+      "allowed_branch": "work/core-account-isolation",
+      "secret_present": true
+    },
+    "provider_initial_run": {
+      "run_id": 37761334065,
+      "job_id": 113258189110,
+      "status": "BLOCKED",
+      "reason": "Approved restricted QA fixture secret is unavailable"
+    },
+    "provider_native_result": {
+      "run_id": 37846650087,
+      "job_id": 113549072292,
+      "candidate_commit": "a16e8fe914f3602678794680060075e78794de99",
+      "status": "PASS",
+      "parallel_requests": 8,
+      "assertions": [
+        "restricted native login and separate backend connections",
+        "eight same-key HTTP requests, one audit",
+        "stale-version conflict",
+        "other-owner denial",
+        "SQL rollback",
+        "revocation"
+      ]
+    },
+    "runtime_login_disabled": true,
+    "runtime_login_disabled_verified": true,
+    "reuse": "Requires a fresh synthetic fixture and explicit QA login enablement; completed fixture is revoked."
+  },
+  "alumnium": {
+    "first_run": 37760763593,
+    "status": "FAIL",
+    "first_failure": "Invalid ALUMNIUM_OLLAMA_URL; runtime never reached an action",
+    "model": "qwen3.5:0.8b",
+    "cloud_credentials": false,
+    "second_run": {
+      "run_id": 37761218897,
+      "job_id": 113257813328,
+      "status": "FAIL",
+      "reason": "ALUMNIUM_RETRIES=0 skipped actions; independent persistence assertion failed",
+      "artifact_id": 11542571631
+    },
+    "current_attempt": {
+      "run_id": 37761984112,
+      "candidate_commit": "e2ff110220d5a83ce20f74012797c328132f93fc",
+      "configuration": "Both retry counts set to 1 total attempt; 480 second deadline",
+      "status": "FAIL",
+      "job_id": 113260365238,
+      "artifact_id": 11542687737,
+      "reason": "Independent persistence assertion failed after configured local inference; not qualified."
+    }
+  },
+  "limits": [
+    "42 of 54 protected service scenarios remain blocked",
+    "Authenticated consumer UI integration is unbuilt",
+    "Apple device/Safari evidence is unavailable",
+    "CR003, CD-001 and CD-002 require independent review",
+    "No merge, deploy or production release"
+  ]
+}

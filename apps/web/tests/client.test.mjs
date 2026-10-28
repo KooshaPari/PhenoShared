@@ -1,0 +1,31 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createClient,publicCapture,priceLabel} from '../src/client.mjs';
+import {createWebServer} from '../scripts/serve.mjs';
+import {request as httpRequest} from 'node:http';
+const token='a'.repeat(43);const json=(status,body)=>({status,ok:status<400,json:async()=>body});
+test('CLIENT-01: unsafe provenance rejected; selected parameters remain',()=>{for(const url of ['javascript:alert(1)','https://u:p@merchant.test/item','invalid'])assert.throws(()=>publicCapture(url,'name','','','retailer'));assert.equal(publicCapture('https://merchant.test/item?size=M&creator=abc','name','M','','shopmy').source_url,'https://merchant.test/item?size=M&creator=abc');assert.throws(()=>publicCapture('https://merchant.test/item','x'.repeat(257),'','','retailer'));});
+test('CLIENT-02: unknown price never becomes zero or free',()=>assert.equal(priceLabel({last_price:null}),'Price unknown'));
+test('CLIENT-03: uncertain same-intent retries retain exact idempotency key',async()=>{const requests=[];const client=createClient(async(p,r)=>{requests.push(r);if(requests.length===1)throw Error('offline');return json(201,{id:'saved'});},()=> 'fixed-key');client.connect(token);await assert.rejects(client.request('POST','/watches',{capture_id:'one'}),/could not be confirmed/);await client.request('POST','/watches',{capture_id:'one'});assert.equal(requests[0].headers['Idempotency-Key'],requests[1].headers['Idempotency-Key']);assert.equal(requests[0].body,requests[1].body);});
+test('CLIENT-04: revocation forgets memory token',async()=>{let n=0;const client=createClient(async()=>{n++;return json(401,{code:'unauthenticated'});});client.connect(token);await assert.rejects(client.request('GET','/watches'),/session ended/);await assert.rejects(client.request('GET','/watches'),/session ended/);assert.equal(n,1);});
+test('CLIENT-05: old in-flight session response cannot cross reconnect boundary',async()=>{let complete;const client=createClient(()=>new Promise(r=>complete=r));client.connect(token);const old=client.request('GET','/watches');client.connect('b'.repeat(43));complete(json(200,{items:['old-owner']}));await assert.rejects(old,/session ended/);});
+test('CLIENT-06: stale edit and unavailable item retain distinct errors',async()=>{for(const [status,regex] of [[409,/changed/],[404,/unavailable/],[503,/unavailable/]]){const client=createClient(async()=>json(status,{code:status===503?'release_disabled':'other'}));client.connect(token);await assert.rejects(client.request('PATCH','/watches/id',{expected_version:1,notes:'draft'}),regex);}});
+test('CLIENT-07: gateway refuses non-loopback service origins',()=>{for(const origin of ['https://example.test','http://localhost:80','http://127.0.0.1/secret','http://u:p@127.0.0.1'])assert.throws(()=>createWebServer(origin));});
+test('CLIENT-08: gateway denies cross-origin mutation and rebinding Host',async()=>{const server=createWebServer('http://127.0.0.1:1');await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const origin='http://127.0.0.1:'+server.address().port;assert.equal((await fetch(origin+'/api/watches',{method:'POST',headers:{Origin:'https://evil.test'},body:'{}'})).status,403);assert.equal(await new Promise((resolve,reject)=>{const r=httpRequest(origin+'/',{headers:{Host:'evil.test'}},response=>{response.resume();resolve(response.statusCode);});r.on('error',reject);r.end();}),403);assert.equal((await fetch(origin+'/api/account/delete')).status,404);}finally{await new Promise(r=>server.close(r));}});
+test('CLIENT-09: streamed body completing after account switch cannot return prior-owner data',async()=>{
+ let controller,startReading;const reading=new Promise(r=>startReading=r);
+ const response=new Response(new ReadableStream({start(c){controller=c;}}),{status:200,headers:{'Content-Type':'application/json'}});
+ const parse=response.json.bind(response);response.json=()=>{startReading();return parse();};
+ const client=createClient(async(_path,options)=>options.headers.Authorization==='Bearer '+token?response:json(200,{items:['Bob private workspace']}));
+ client.connect(token);const pending=client.request('GET','/watches');await reading;
+ client.connect('b'.repeat(43));controller.enqueue(new TextEncoder().encode(JSON.stringify({items:['Alice private workspace']})));controller.close();
+ await assert.rejects(pending,e=>e.code==='session_changed');assert.deepEqual(await client.request('GET','/watches'),{items:['Bob private workspace']});
+});
+test('CLIENT-10: prior-session streamed 401 cannot revoke newly connected account',async()=>{
+ let controller,startReading;const reading=new Promise(r=>startReading=r);
+ const response=new Response(new ReadableStream({start(c){controller=c;}}),{status:401,headers:{'Content-Type':'application/json'}});
+ const parse=response.json.bind(response);response.json=()=>{startReading();return parse();};
+ const client=createClient(async(_path,options)=>options.headers.Authorization==='Bearer '+token?response:json(200,{items:['Bob private workspace']}));
+ client.connect(token);const pending=client.request('GET','/watches');await reading;
+ client.connect('b'.repeat(43));controller.enqueue(new TextEncoder().encode(JSON.stringify({code:'unauthenticated'})));controller.close();
+ await assert.rejects(pending,e=>e.code==='session_changed');assert.deepEqual(await client.request('GET','/watches'),{items:['Bob private workspace']});
+});

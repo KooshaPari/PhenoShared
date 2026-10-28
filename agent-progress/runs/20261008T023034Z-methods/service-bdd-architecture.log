@@ -1,0 +1,59 @@
+✔ architecture fitness: inward dependencies, no core SQL, no production test imports and no cycles (190.13755ms)
+✖ /workspace/scratch/2c775482359f/shopping-home/services/core/tests/behavior.test.mjs (15704.052632ms)
+✖ /workspace/scratch/2c775482359f/shopping-home/services/core/tests/capture-wallet.test.mjs (13448.590915ms)
+▶ P05 adversarial HTTP and database boundaries
+  ✔ service refuses a privileged database connection (10.061682ms)
+  ✔ runtime role cannot read sessions or operator tables; absent tenant sees no watches (22.124928ms)
+  ✔ RLS rejects forged ownership, raw cross-owner UPDATE and TRUNCATE (19.922557ms)
+  ✔ revoked and expired tokens fail; cookies alone do not authenticate (115.325137ms)
+  ✔ same-key simultaneous requests have one audited write; reordered JSON replays (252.697861ms)
+  ✔ key namespaces cannot replay another owner; stale writes cannot overwrite (55.933365ms)
+  ✔ Unicode long-note boundary is held without truncation or mutation (77.930883ms)
+  ✔ partial transactional write and receipt roll back on SQL error (32.853966ms)
+  ✔ watch creation uses owned captures and never trusts a supplied variant (126.472593ms)
+  ✔ bounded pagination is owner-scoped and refuses malformed cursors (67.098133ms)
+  ✔ oversized and malformed requests fail with no private diagnostics or test routes (55.849474ms)
+✔ P05 adversarial HTTP and database boundaries (18756.433547ms)
+▶ versioned deletion intent, containment and truthful blocked purge
+  ✔ foreign owner, missing version and stale version cannot create a tombstone or job (86.695598ms)
+  ✔ watch delete immediately hides/stops the watch and cancels pending sends without inventing recall of accepted or unknown delivery (141.89308ms)
+  ✔ Wallet delete hides/mutes metadata while retaining encrypted code until the purge worker is qualified (41.049182ms)
+  ✔ the same user key on a different watch has an independent operation namespace (38.319378ms)
+  ✔ function cannot spoof another owner; no direct job/tombstone/deletion grants exist (31.123407ms)
+  ✔ later SQL error rolls back containment, operation, job and tombstone together (28.061135ms)
+✔ versioned deletion intent, containment and truthful blocked purge (20471.943828ms)
+▶ operation status reports stored state without inventing deletion or leaking internal references
+  ✔ export blocked (103.965465ms)
+  ✔ delete_watch running (35.270484ms)
+  ✔ delete_wallet succeeded (53.427384ms)
+  ✔ export outcome_unknown (30.305393ms)
+✔ operation status reports stored state without inventing deletion or leaking internal references (19885.314845ms)
+▶ owned persistent preferences with optimistic versions and receipts
+  ✔ read reflects only the authenticated account and missing records have no fabricated defaults (206.988353ms)
+  ✔ timezone and sorting edits persist, replay once, and stale/different commands cannot overwrite them (181.549683ms)
+  ✔ invalid values and owner injection produce no write; false and null survive merge (190.875214ms)
+  ✔ runtime RLS rejects foreign writes and later errors roll back changes (44.596417ms)
+✔ owned persistent preferences with optimistic versions and receipts (19974.321319ms)
+▶ retailer catalogue with owned declarations and bounded stable pages
+  ✔ public catalogue joins only the authenticated account declarations (106.905311ms)
+  ✔ cursor pages are complete, stable and do not repeat the boundary retailer (126.773714ms)
+  ✔ reads never claim qualification, create sends or enable the unresolved follow write (66.215208ms)
+✔ retailer catalogue with owned declarations and bounded stable pages (20295.141092ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 34
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22199.024645
+
+✖ failing tests:
+
+test at services/core/tests/behavior.test.mjs:1:1
+✖ /workspace/scratch/2c775482359f/shopping-home/services/core/tests/behavior.test.mjs (15704.052632ms)
+  'test failed'
+
+test at services/core/tests/capture-wallet.test.mjs:1:1
+✖ /workspace/scratch/2c775482359f/shopping-home/services/core/tests/capture-wallet.test.mjs (13448.590915ms)
+  'test failed'

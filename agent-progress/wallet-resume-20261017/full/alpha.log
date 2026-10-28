@@ -1,0 +1,8 @@
+{
+  "result": "FAIL",
+  "passed": 49,
+  "failed": 1,
+  "blocked": 5,
+  "out": "/workspace/scratch/bd86dadaaf08/shopping-home/agent-progress/wallet-resume-20261017/full/alpha-integration/result.json",
+  "release": "BLOCKED"
+}

@@ -1,0 +1,158 @@
+{
+  "schema_version": "SH-RUN-1",
+  "harness": "AG-1.0.0",
+  "kit": "SH-KIT-2026.10.05.2",
+  "run_id": "20261008T010430Z-d725830e",
+  "started_at": "2026-10-08T01:04:30.551137+00:00",
+  "ended_at": "2026-10-08T01:04:41.718677+00:00",
+  "result": "PASS_LOCAL_FEEDBACK",
+  "tier": "fast",
+  "selection": "all local fast suites",
+  "requirements_selected": [],
+  "input_digest": "cb0547de482664ed387e4d14cf5631d3e07ae093184a443afa4ae20f94916e5d",
+  "locks": {
+    "behavior/oracle.lock.json": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5",
+    "agent/baseline.lock.json": "5dd9519c794511731fc84bd03447771b639f153e72a18c7f35a7f7eecd52188d"
+  },
+  "environment": {
+    "os": "Linux-6.18.44-x86_64-with-glibc2.39",
+    "python": "3.12.14",
+    "node": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "tsc": "/workspace/scratch/2c775482359f/toolchain/node_modules/.bin/tsc",
+    "runtime_versions": {
+      "node": "v24.19.0",
+      "tsc": "Version 5.8.3"
+    }
+  },
+  "trace": {
+    "status": "PASS",
+    "requirements": 228,
+    "verification_plans": 61,
+    "source_requirements": 39,
+    "test_catalog_entries": 687,
+    "execution_packets": 13,
+    "errors": [],
+    "scope": "Trace integrity, not behavioral or production proof"
+  },
+  "plan_only_requirements_in_selection": 178,
+  "unbound_new_client_roots": [],
+  "suite_results": [
+    {
+      "id": "compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 6.955,
+      "scope": "new temporary build, not the shipped Drop"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.961,
+      "id": "handoff-self",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/venv/bin/python",
+        "tests_handoff/run.py"
+      ],
+      "working_directory": ".",
+      "case_count": 56,
+      "passed": 56,
+      "deferred": 0,
+      "receipt_sha256": "7f7f34ceb73a6189af03eb9e09b3b99463be2f324178097af69ea0e3bfb61d4a"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.401,
+      "id": "domain",
+      "command": [
+        "node",
+        "tests/domain.test.cjs"
+      ],
+      "working_directory": "prototype",
+      "case_count": 72,
+      "passed": 72,
+      "deferred": 0,
+      "receipt_sha256": "3a98ebd62e97c02c26646544d32878fbe61545cbcdf800fa98b02b0f5b3c0679"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.386,
+      "id": "parity",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/venv/bin/python",
+        "tests/parity.py"
+      ],
+      "working_directory": "prototype",
+      "case_count": 28,
+      "passed": 28,
+      "deferred": 0,
+      "receipt_sha256": "25b629d205465825056414033997a6e7d641fae32b30d5175b6f7f23cebf8a8d"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.535,
+      "id": "replay",
+      "command": [
+        "node",
+        "tests/replay.test.cjs"
+      ],
+      "working_directory": "prototype",
+      "case_count": 4,
+      "passed": 4,
+      "deferred": 0,
+      "receipt_sha256": "db1ac771d44def80c137b58882ffdcfece36b0698c37a34487b13021475c093e"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.237,
+      "id": "acceptance",
+      "command": [
+        "node",
+        "grader/acceptance.cjs"
+      ],
+      "working_directory": ".",
+      "case_count": 35,
+      "passed": 31,
+      "deferred": 4,
+      "receipt_sha256": "fb292d700a18d3dcddd52f79c89c6a2d2bca8741b58ca42c1f20b44b6e18a6cd"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.169,
+      "id": "grader-self",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/venv/bin/python",
+        "grader/self_test.py"
+      ],
+      "working_directory": ".",
+      "case_count": 19,
+      "passed": 19,
+      "deferred": 0,
+      "receipt_sha256": "afcf3d5459d9b94d9e2c5f46ffe62b8181404e12e467d925ad8445439f075e26"
+    },
+    {
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.165,
+      "id": "package",
+      "command": [
+        "/workspace/scratch/2c775482359f/toolchain/venv/bin/python",
+        "grader/package_boundaries.py"
+      ],
+      "working_directory": ".",
+      "case_count": 12,
+      "passed": 12,
+      "deferred": 0,
+      "receipt_sha256": "8f6aa6c0fc8fe65e3ff414587cc32177741ae2411a3b2842d3e8327c6c59d51b"
+    }
+  ],
+  "behavioral_status": "PARTIAL_LOCAL_EVIDENCE_ONLY",
+  "merge_status": "FULL_UNFILTERED_SUITE_REQUIRED",
+  "release_status": "BLOCKED",
+  "release_reason": "This command never grants consumer-beta, hosting, signing, payment, rights or independent approval. See inherited grader profiles.",
+  "trust_boundary": "Executed code is trusted by the local operator only. No cryptographic independent attestation is created."
+}

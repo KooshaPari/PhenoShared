@@ -1,0 +1,410 @@
+{
+  "candidate": "338a8bc02ff4be050c09ff04858e5a2843a714d6",
+  "run": 37858155353,
+  "job": 113587241054,
+  "conclusion": "success",
+  "reports": [
+    {
+      "lane": "native PostgreSQL connections and concurrency",
+      "status": "PASS",
+      "qualification": "native smoke only; process crash/restore and production qualification are separate",
+      "distinct_native_connections": true,
+      "parallel_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "assertions": [
+        "separate role-login connections",
+        "same-key parallel HTTP one audited commit",
+        "stale-version conflict",
+        "SQL error rollback",
+        "RLS other-owner denial",
+        "revoked token denial"
+      ]
+    },
+    {
+      "lane": "disposable native crash and restore",
+      "status": "PASS",
+      "assertions": [
+        "SIGKILL before commit rolls back write, receipt and audit",
+        "lost response after committed write replays without a second audit",
+        "immediate PostgreSQL shutdown and WAL recovery preserve committed receipt",
+        "pg_dump/pg_restore retain deletion hiding, blocked operation, revoked session and owner isolation"
+      ],
+      "qualification": "synthetic local PostgreSQL only; no provider recovery or production release"
+    },
+    {
+      "lane": "native PostgreSQL restricted worker integration",
+      "status": "PASS",
+      "qualification": "synthetic native worker evidence; no live source, external provider, device, crash recovery or release approval",
+      "separate_native_connections": true,
+      "worker_login_excludes_shopper_role": true,
+      "assertions": [
+        "non-superuser non-bypass distinct worker connections without shopper membership",
+        "eight concurrent observation retries produce one episode and outbox",
+        "eight concurrent dispatchers submit once to controlled provider",
+        "SQL callback failure rolls back observation episode outbox and floor",
+        "native DST calendar scheduling and concurrent window uniqueness",
+        "concurrent Wallet generation and delivery once",
+        "other-owner Wallet denial and vault table denial"
+      ]
+    },
+    {
+      "result": "PASS_SCOPED_DRIVER",
+      "passed": 3,
+      "failed": 0,
+      "blocked": 0,
+      "out": "/home/runner/work/shopping-home/shopping-home/agent-progress/native-context-alpha-ci/result.json",
+      "release": "BLOCKED"
+    },
+    {
+      "schema_version": "SH-RUN-1",
+      "suite": "alpha",
+      "profile": "founder-alpha",
+      "acceptance_inputs": {
+        "agent/alpha_scenarios.json": "e809fb60d27b0908e1cbacd2267010294d8efe220a0abe2ce3baed0b6b07b984",
+        "agent/baseline.lock.json": "5dd9519c794511731fc84bd03447771b639f153e72a18c7f35a7f7eecd52188d",
+        "behavior/oracle.lock.json": "5500e66f641384972295a67ec34026c6a08c78987ce1ef671fd20b53e3322fa5",
+        "tools/alpha_acceptance.py": "7b1c0c08e6a3db6704ad9df0a771f82b4eeb972bda262b614794e73ac5f7b5cf",
+        "tools/agentlib/core.py": "20bfded6c15d0a6f0d19ce4e015763af309241ab759bb0825fb15668554e689f",
+        "tools/agentlib/protocol.py": "96fdbf3f5bcfe3c3168a9d862173fbaf4e972ce1989abc896953528cf510cf69",
+        "agent/fixtures/alpha_base.json": "4fadac52d897a48d684af5b0e11eb3f7ca3eafe3cf5b68edd908bfd44522624d"
+      },
+      "implementation_files": {
+        "db/migrations/002_core_access.sql": "78a383c0650f4e02cb888c7576d571f75bbb406f026e0695b70162fb93a8263e",
+        "db/migrations/003_wallet_capture_access.sql": "6635e78ba17ab1158db4277fa9e9a3c57775049c34434fe3faadf1e0de224b7f",
+        "db/migrations/004_deletion_requests.sql": "5d1ed242d212f7dbce3f2dd00e011e42b154244c49bbd94609d8fc9a2ee706d5",
+        "db/migrations/005_preferences_access.sql": "dc3f13d4b1bc6b5e80f3c6c655b7cd052ccdf71cf2dfcdaf0b5995bd3ebb0cbb",
+        "db/migrations/006_retailer_catalogue.sql": "72c9cfb0b891e0211b04ec956c8fb4ee4f4b7c307a870556d89c81fa02585123",
+        "db/migrations/007_source_worker.sql": "b6054f4d0179d436c716cb2977b4af43aa5f2c432446bad95b2e00bd34023939",
+        "db/migrations/008_alert_worker.sql": "4268c38bf91bfa76773d4ec380a8bd491e89739b50b8f110deefb508c8761d35",
+        "db/migrations/009_wallet_worker.sql": "2e1415c0989cea1961ba1a695be754c926bfc3c177cac10c0b9bea7aa53a7b15",
+        "db/migrations/010_wallet_vault.sql": "0934c43c7c437b36a8df6017fe8ddeae93c7150ce17038ee6bac23e00ca3bd0a",
+        "db/migrations/011_watch_source_projection.sql": "4d343bfce01caf9b7ebf81f4004d39dce83a0ff9e377fb368930aade4cc2678c",
+        "db/migrations/012_alert_context_state.sql": "6aacb106e1007b4614825d6cb32b231ca81869e260c461f6a2b7428ea5ba4db2",
+        "services/core/package-lock.json": "cd2c5e362ef4ef6481793bd42b7126a96cd0efd994428718bc134d02bcf36296",
+        "services/core/package.json": "af73ba445198c53287eb4b66cdb9149ef372ec80e82f0cc4de26746cde45ef7f",
+        "services/core/quality/driver-native.mjs": "2214cf8c658fca7bdc8282bef8031d10565536849b7cd8792432bcbf144135f7",
+        "services/core/quality/native-alpha-environment.mjs": "181eb710c60b929429088b02b12509760de246e11e62e91817a1f01e18076a8c",
+        "services/core/quality/native-resilience-child.mjs": "704729cdb759600c84a28909673cc7bb417bd3cb85efd5ad64e185a27a4d06b5",
+        "services/core/quality/native-resilience.mjs": "1a0c74c1400a809b16bf2b9c149bc0850242e1bf81305ace8c79a70de5a508e7",
+        "services/core/src/adapters/encryption.mjs": "32ad1ed7e7c1ed60bcfc5bbcffd0d8fa3db5974b9625eb4692a2338f4752f511",
+        "services/core/src/adapters/postgres-repository.mjs": "d4bd88b091302590c3be714667618fbddf135f8ade88ea086cf1baa2742f4a20",
+        "services/core/src/application.mjs": "361611a442e52d242d8b6e2d7b725efd806d84e985ba58790c1a71ad573c97f9",
+        "services/core/src/contracts.mjs": "3ac9fdc235102dc17633360bfdf1cdf7d712e57a40850188fe5459c65642fdb6",
+        "services/core/src/database.mjs": "48090ae93d7afd3962c681ce3e31d523cd90791dc5102faf147be3eaca10600a",
+        "services/core/src/domain/capture-resolution.mjs": "f4b7af4ac0a47ed76be15b22bf5a44572e63e727ba84fc818afb74e4326ca7fd",
+        "services/core/src/domain/operation.mjs": "c1d476cff4b99d75d745e0e76ec506f1342e3404182747903ad3b7f893939f39",
+        "services/core/src/domain/preferences.mjs": "d73bf1bc70df4fb6a9010f416882216a23d3a55955d6abfeabad56e02f2287cc",
+        "services/core/src/domain/retailer.mjs": "23df22a2da43a104dd5404b4b268a0e45676f788021e92c01113d248d6615d87",
+        "services/core/src/domain/wallet.mjs": "d4527418c27cec97feb57fd31709aa350f26d3b9418dd5f5de82b473b0d7879f",
+        "services/core/src/domain/watch.mjs": "7684fc679bea38216dfd8fe676d72d539981a642a491926d4dad46b0df5fa6c0",
+        "services/core/src/main.mjs": "a89a077bcf5abb1283d3642a72469ff5c0a027b3c783e7d7ff08b4ca34fdd4cb",
+        "services/core/src/result.mjs": "64c0d832b06bdf41aab1ce202e526e086137dfab41f8a5ccab00ae0e442c68f0",
+        "services/core/src/service.mjs": "bf76eabc9e3452ab2b46a16c0de53c49711d28980f795390f64c9575e2470440",
+        "services/core/tests/architecture.test.mjs": "e4bc78dad177e695a41d071adfdf6f8d49d5587834dddd460161fe6a7d7991a1",
+        "services/core/tests/behavior.test.mjs": "754065cb7a28c7f0b674b446ea55ec9968ad7d7d39e00c509250c1e1f9a0eb58",
+        "services/core/tests/capture-resolution.test.mjs": "c21c5d7c181b63871cd04747f5cf8bec487bcba3f4bd5afafa9eb2fc97da0fff",
+        "services/core/tests/capture-wallet.test.mjs": "fd797b4086e3e56d4cb8ec317954ace76066c4a6e01eaf20731b8b0977f68421",
+        "services/core/tests/core.test.mjs": "a0eb2e7949d557c41f0864635f579be7bbbaa6e86badb0e4f3e3c7dc1356fa64",
+        "services/core/tests/deletion.test.mjs": "41c31e13f5a3d4d09cb1264669d20dbf0e9f99eca2c6736655555d79498bc060",
+        "services/core/tests/driver-alerts.mjs": "0d39b041aad301ce22b963f3034ed5f76bf7bfc191f0438563522be39896d66e",
+        "services/core/tests/driver-capture.mjs": "ce54d84baddb89cb76cc09ebfd45d5970105c9b81b7be236c23d59f3f16a3883",
+        "services/core/tests/driver-source.mjs": "26f65a81cc8cb5b9b0f6964800de7c0e6daf3dd80a67c34aa742ef97f20d5a68",
+        "services/core/tests/driver-wallet.mjs": "4e95981a55318f21209fc20badbdf79b21f67dba7b919945235c76a24f12b022",
+        "services/core/tests/driver.mjs": "4229f6b54459693ddc2437669748260184e9fe65e59608c7bc72fa1c9f16489b",
+        "services/core/tests/operations.test.mjs": "b5aab3da3a96590c5c020ef4c14658bcc7e6173b0dce98c20fd2eb1c1ca2e563",
+        "services/core/tests/preferences.test.mjs": "538d8e7bdc890eee5f42b4f8dd4ad4992362a77bf361f8e04114cddb3483dbbe",
+        "services/core/tests/retailers.test.mjs": "7f1dd42b7742feff1fedfecb771f29e7e6023c5a24c68b888694be7fa90ac9e4",
+        "services/core/tests/schema-server.mjs": "91f05f76be8e0bd852113de55d33758599ee7fc172ef6790c33c15946366dd77",
+        "services/core/tests/support.mjs": "ee9b169c84b58aa2451b881ac4b01fd6390a6dcb708b06272b53a9c5100eec8e",
+        "services/core/tests/transport-receipts.test.mjs": "2caafc45d0e7954cc2d3f89f129bc29ae6362f3bdeaa4db15365efea36439cf5",
+        "services/core/tests/wallet-vault.test.mjs": "2448e9f7f6365e214e3d5e66cbd7394acb51348074e4529ff95b1989a94f6255",
+        "services/core/tests/watch-source-projection.test.mjs": "9b85b9b1c1c4660dd19cfe886270cb6b84eb6840b95bc439c7c8c6e4a2ebaa0c",
+        "services/core/tests/worker-boundary.test.mjs": "1e68bd0f572196c88659443e4b7cf3e0a978ce93e3aad6146e987103c63cc15b",
+        "services/worker/alerts.mjs": "a5ff15f242cc5cb74c548a92ce12aaf0ba7832e675e657e637d9083080647115",
+        "services/worker/database.mjs": "5d96cea482d289fa9f88fe30181030e8208d1a43176bf06fde796ee3275c62bf",
+        "services/worker/source.mjs": "50f58c7eccaf93c6b8f23f83e0d73b0fe6f389f83a29e569ff7b07ec9b1bf4f7",
+        "services/worker/wallet.mjs": "4533fed9a8afdddafc6aa255950491d6961896f79c4fb6b986539ae8447ae733",
+        "specification/contracts/v1/Alert.schema.json": "85be95f66a3f4409487af80ae576b0fd7fbca015af7173ec6915b859cc87a4d2",
+        "specification/contracts/v1/AlertPage.schema.json": "bbdd66daa29acac65707f752f6b5c87bbf3608c7f38b28793e3cd8d77196c0bd",
+        "specification/contracts/v1/AlertSuppressionRequest.schema.json": "e1b3b1208701b69bcc50eadfbd302afa8fee79858de6d47fec11567b9c1a6149",
+        "specification/contracts/v1/Capture.schema.json": "8fe8c3ed8326bca1093abca706bbaa302dd1b2573b582bb16055b2e39a3d6136",
+        "specification/contracts/v1/CaptureRequest.schema.json": "123ca72e6c679191ccdeb3232d4577eac1a0a13bdfe44060d6bb3e09b74cd26c",
+        "specification/contracts/v1/DeleteRequest.schema.json": "2326cf926b1a18696110268074d429a2bbc5e35d4573bc2506bd191d623dcb9e",
+        "specification/contracts/v1/Error.schema.json": "bb61c3b93805ae6555704acc7d5c023fcd89e375f042b054efb77cbb5b16b79b",
+        "specification/contracts/v1/ExportStatus.schema.json": "72dc14798daed8e5df371c9e1ccf1cc1ab683cf97cae4b3b9eb6a3221ab34d0e",
+        "specification/contracts/v1/FollowRequest.schema.json": "db914625b44bbfc5a1527f8e72b79421cecb43f1c570f7abf6810d08b7a0b6af",
+        "specification/contracts/v1/Money.schema.json": "35578ea27016208b683b69fabfb7b8f61c9565408d6e9d78fde1f6b293fd3e19",
+        "specification/contracts/v1/Observation.schema.json": "173f7f0da11b97961b242a9569212c93a58868ad465603ef902e4bccd2056b70",
+        "specification/contracts/v1/ObservationCorrectionRequest.schema.json": "680c3fb1a6dfa08c96cde5bebff92dfd48debf43ddac68e872e835e85ac9d6bd",
+        "specification/contracts/v1/ObservationPage.schema.json": "f881578fc4c8b1d9da20eaf91628852baea3d9306e62916778441ab19508a6b6",
+        "specification/contracts/v1/Operation.schema.json": "122425586718c86153c0c7957e224cd5addc5f087203acdcb0402ae6a6525515",
+        "specification/contracts/v1/OperatorReviewCase.schema.json": "f609e4161ff64f59cac3ed2da6eec3dc76a7a233869c5b7eedabd9fd28e0925d",
+        "specification/contracts/v1/OperatorReviewPage.schema.json": "08f43e2ad6a0a863a00fc476801d845ebb7a6ec9506f2e31eeaf310371aefe63",
+        "specification/contracts/v1/OperatorSourceHealth.schema.json": "8682df038dbd748a841a8d9bc0fc50ef3073a167295e98d02a40df7eb5d13d1f",
+        "specification/contracts/v1/OperatorSourceHealthPage.schema.json": "3c53b2feadeb9e6bb69b03a4f39ba8cc697134371b1a153cc159806f40b540bf",
+        "specification/contracts/v1/OutboundRequest.schema.json": "25a17ca536115d98a598c2638a3e78e00bd240477a1028aab854b01c67a5904b",
+        "specification/contracts/v1/OutboundRoute.schema.json": "d7229d53ed59e90ebdb9e128b7366cb9da8f2d8121ba2a6692e2dc3f9d4d20cc",
+        "specification/contracts/v1/Outcome.schema.json": "7e9a43526bce371856e87ef26bc3c7a230da8cb4e8156905ee7cb61dc9ef0084",
+        "specification/contracts/v1/OutcomeRequest.schema.json": "5d89936fda6af05c0cf8451ca00f48f06cdd622ae3e69a1d0b4f737416830cd5",
+        "specification/contracts/v1/Preferences.schema.json": "e5154aba610f6a5c29c0cc38469222ea923ffdba61d6c86e1197ffac8b0b5995",
+        "specification/contracts/v1/PreferencesPatch.schema.json": "391ef3591d3365caccfc24694d83683c3370c3cf2ee2ca5934c0ff59ca5064a3",
+        "specification/contracts/v1/Retailer.schema.json": "91fe611168ebaf2ccd0cbea339f4bfc1e29ec4d2ed7386abaeb2926613c8072e",
+        "specification/contracts/v1/RetailerOffer.schema.json": "015ab209dca9f6670d1b9673e12f33e9c84a17e151e8fa50ddf33c833c971455",
+        "specification/contracts/v1/RetailerOfferPage.schema.json": "e4b8b9f8251e0fb0a5d9e5c0bc6664894f2ea4681f18b3560b2122ee10f1d5fd",
+        "specification/contracts/v1/RetailerPage.schema.json": "764fae5b71b0b23ee0bc694e422fa30725e9fdf3b828201fccf8b7493b4fda00",
+        "specification/contracts/v1/RevealRequest.schema.json": "aa3d4e0f3a3d9e6edb6b113b73752863cc2563ad98a3d6ebd3068f16fd3cea48",
+        "specification/contracts/v1/RevealedSecret.schema.json": "5becb299c4b5a7261f132db2ec8c51df085164dacbf0522942835034cbb50350",
+        "specification/contracts/v1/SourceControlRequest.schema.json": "953b63ffe1fd49634928b03c28ac32dea6d447ad2d8536a6724379514d7a00d6",
+        "specification/contracts/v1/VariantSelection.schema.json": "ff94a43e540e6a4b4c26808f44ed1de9e852c194dc5924abcc7fa4ebeb5dc280",
+        "specification/contracts/v1/Wallet.schema.json": "30dac06c0fb5e0510b0eef84d3340648f6b498a9a62d0eacfcacae3e16de12a8",
+        "specification/contracts/v1/WalletCreate.schema.json": "3fc893932951def141d2815b4abd5d660f5f542f5c3ed21694d840eb809ac55a",
+        "specification/contracts/v1/WalletExpiry.schema.json": "887a7700a7e1aac6b4a556eb3d43a741e030fcb75bcafc20acf140c912dd4da5",
+        "specification/contracts/v1/WalletPage.schema.json": "879df28cfdbed474e3a43f4464e9cafbf09a0c53feb0ad70f07f8fee58c5e3a4",
+        "specification/contracts/v1/WalletPatch.schema.json": "848290731b596c61cb7fdf1d0d83350c24bd906a9715c565ab685b06bee46424",
+        "specification/contracts/v1/WalletTerms.schema.json": "be7b0943118137cfc986d332fa30f26dd27f87b0b05a23bf2ba83877b575c3e4",
+        "specification/contracts/v1/Watch.schema.json": "fbba28459f030a79c6668a51528c1696a8eb956d16bfdeb13ecefbef5a831086",
+        "specification/contracts/v1/WatchCreate.schema.json": "722eadb0b8000d393dcc01f08c76d874e6b7cd892a5402db6a35515f25f88c93",
+        "specification/contracts/v1/WatchPage.schema.json": "9476070e4b5fe5c49e779f91fe6a5c8534dd1d68c85aeb05ad7ab50378341aed",
+        "specification/contracts/v1/WatchPatch.schema.json": "5393f6375c7a15b00afa9ee0bd749bf51b569bf24c37b94480845289151f6052",
+        "specification/contracts/v1/WatchRule.schema.json": "011cbf913592a463c85e09779226d09551294acae60e792bcc06024213b8adfe",
+        "specification/db/v1/001_foundation.reference.sql": "05303ecbde72b7be0fca015aae649c989eb49e862da32f3dcaf4d7eaed22aad2"
+      },
+      "started_at": "2026-10-08T23:15:26.475253+00:00",
+      "ended_at": "2026-10-08T23:15:30.852855+00:00",
+      "result": "PASS_SCOPED_DRIVER",
+      "mode": "real_services",
+      "driver_config_sha256": "190d11f18f30790f040ff0dd781c92b4dd1d9f9409a1a83d7ecc226dc6963ecf",
+      "scenario_sha256": "e809fb60d27b0908e1cbacd2267010294d8efe220a0abe2ce3baed0b6b07b984",
+      "fixture_sha256": "4fadac52d897a48d684af5b0e11eb3f7ca3eafe3cf5b68edd908bfd44522624d",
+      "passed": 3,
+      "failed": 0,
+      "blocked": 0,
+      "total": 3,
+      "results": [
+        {
+          "id": "FA-DATA-04",
+          "requirements": [
+            "SH-DAT-005"
+          ],
+          "status": "PASS",
+          "reason": null,
+          "steps": [
+            {
+              "step": 1,
+              "action": "arm_fault",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "07d74696f8e8600aaf185d554e3d720d43630ecc7cfb0f46161d2f52af369a63"
+            },
+            {
+              "step": 2,
+              "action": "command",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "9694442a92a8e4b477fbbb28edfbc9cbb8f2c70e6e38232924389e74ddf8db0a"
+            },
+            {
+              "step": 3,
+              "action": "restart",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "d6aedff522e3e6755d631331f5145339f0106f09708f98f92c263d09145017e8"
+            },
+            {
+              "step": 4,
+              "action": "inspect",
+              "status": "PASS",
+              "assertions": [
+                {
+                  "path": "/watch-a/notes",
+                  "op": "eq",
+                  "passed": true
+                },
+                {
+                  "path": "/watch-a/version",
+                  "op": "eq",
+                  "passed": true
+                }
+              ],
+              "result_sha256": "a422357140b171e71239e2b3e77ca9a1cfa1d86da98498694cefa16fa64fb3fa"
+            }
+          ]
+        },
+        {
+          "id": "FA-ALERT-07",
+          "requirements": [
+            "SH-WAT-007",
+            "OP-04"
+          ],
+          "status": "PASS",
+          "reason": null,
+          "steps": [
+            {
+              "step": 1,
+              "action": "arm_fault",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "07d74696f8e8600aaf185d554e3d720d43630ecc7cfb0f46161d2f52af369a63"
+            },
+            {
+              "step": 2,
+              "action": "observe",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "6b6b54f6c3ea7b4b44b4514f5d7e3b28afa7fcbecaf183e57ad689127f7215b2"
+            },
+            {
+              "step": 3,
+              "action": "restart",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "3244ad5834ada910f2fc660365da34457cc284759cba338c8db37342bb15ea5e"
+            },
+            {
+              "step": 4,
+              "action": "run_jobs",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "dbf004c39595970948a6bd547c01b5d12bd82a1998cf5c9ef526242697dc1807"
+            },
+            {
+              "step": 5,
+              "action": "inspect",
+              "status": "PASS",
+              "assertions": [
+                {
+                  "path": "/orphan_episode_count",
+                  "op": "eq",
+                  "passed": true
+                },
+                {
+                  "path": "/orphan_outbox_count",
+                  "op": "eq",
+                  "passed": true
+                }
+              ],
+              "result_sha256": "343520516a8688192a12c70dfa073fa048bf6cd9970c5732a82310460ab66601"
+            }
+          ]
+        },
+        {
+          "id": "FA-ALERT-08",
+          "requirements": [
+            "BK-ALT-003",
+            "OP-04"
+          ],
+          "status": "PASS",
+          "reason": null,
+          "steps": [
+            {
+              "step": 1,
+              "action": "provider_mode",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "21ec0a0fd3cdd5a2645883ddb2b125578d15f9799ec12f98175191195526c4b5"
+            },
+            {
+              "step": 2,
+              "action": "observe",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "22c673ba57a686a185467e2ef7130942a461fb4eb37167e4cbaa3135f8f8debe"
+            },
+            {
+              "step": 3,
+              "action": "run_jobs",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "7e988ece64bc87b0d9ed85c3e685277b25ce6db82789c7cb468c9e4273b5111c"
+            },
+            {
+              "step": 4,
+              "action": "restart",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "20a2aa859686730a375dfd024b84a385d62378b98ba2839b7a2facd8fbf6a8ff"
+            },
+            {
+              "step": 5,
+              "action": "run_jobs",
+              "status": "PASS",
+              "assertions": [],
+              "result_sha256": "657c91b9dfb8cff9c7138fd1ceab84dea7fd22e619865f73d7b60091e4abfb52"
+            },
+            {
+              "step": 6,
+              "action": "inspect",
+              "status": "PASS",
+              "assertions": [
+                {
+                  "path": "/provider_submit_count",
+                  "op": "eq",
+                  "passed": true
+                },
+                {
+                  "path": "/latest_delivery_state",
+                  "op": "eq",
+                  "passed": true
+                }
+              ],
+              "result_sha256": "f1bf798b54a82b73e58ec6837cdd1a054fdfbddd98fb87dbe998feaeee1a04ec"
+            }
+          ]
+        }
+      ],
+      "release_status": "BLOCKED",
+      "qualification_limit": "Self-declared driver mode is not proof. Real-service receipts require independent database/provider, actual-host, rights and device evidence. This is not release approval.",
+      "privacy": "No complete driver responses are echoed; synthetic result hashes and assertion locations retained. Review stderr before sharing."
+    }
+  ],
+  "processDiagnostics": [
+    {
+      "lane": "native-alpha-resilience",
+      "boundary": "before-watch-commit",
+      "pid": 3069,
+      "signal": "SIGKILL"
+    },
+    {
+      "lane": "native-alpha-resilience",
+      "event": "restart",
+      "previous_pid": 3069,
+      "pid": 3082
+    },
+    {
+      "lane": "native-alpha-resilience",
+      "boundary": "before-episode-outbox-commit",
+      "pid": 3099,
+      "signal": "SIGKILL"
+    },
+    {
+      "lane": "native-alpha-resilience",
+      "event": "restart",
+      "previous_pid": 3099,
+      "pid": 3112
+    },
+    {
+      "lane": "native-alpha-resilience",
+      "boundary": "after-provider-acceptance",
+      "pid": 3130,
+      "signal": "SIGKILL"
+    },
+    {
+      "lane": "native-alpha-resilience",
+      "event": "restart",
+      "previous_pid": 3130,
+      "pid": 3144
+    }
+  ],
+  "artifact": {
+    "id": 11585296030,
+    "sha256": "1cc378e86d9dd8ed90bfb6bd89f6d541de2d08966c992eb90ea52bf148ed6a4a"
+  }
+}

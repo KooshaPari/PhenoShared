@@ -1,0 +1,42 @@
+{
+  "sourceHash": "33e0331040314fb315e050944d84c7ac975604f8a971c575e4dbdeba4cf534e8",
+  "layer": "Actual local Node HTTP handler/static server checks, not browser origin or hosted Vercel routing",
+  "runAt": "2026-10-08T02:30:57.886756+00:00",
+  "passed": 8,
+  "failed": 0,
+  "total": 8,
+  "results": [
+    {
+      "id": "HTTP01-root",
+      "status": "PASS"
+    },
+    {
+      "id": "HTTP02-no-project",
+      "status": "PASS"
+    },
+    {
+      "id": "HTTP03-headers",
+      "status": "PASS"
+    },
+    {
+      "id": "HTTP04-source-off",
+      "status": "PASS"
+    },
+    {
+      "id": "HTTP05-resolve-off",
+      "status": "PASS"
+    },
+    {
+      "id": "HTTP06-capabilities",
+      "status": "PASS"
+    },
+    {
+      "id": "HTTP07-manifest",
+      "status": "PASS"
+    },
+    {
+      "id": "HTTP08-private-lib",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+name: Native PostgreSQL QA
+on:
+  push:
+    branches: [work/core-account-isolation]
+    paths:
+      - '.github/workflows/core-native-qa.yml'
+      - 'services/core/**'
+      - 'services/worker/**'
+      - 'db/migrations/**'
+permissions:
+  contents: read
+concurrency:
+  group: shopping-home-native-qa
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install locked dependencies without lifecycle scripts
+        working-directory: services/core
+        run: |
+          node --version
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run isolated core and worker SQL suites
+        run: |
+          set -euo pipefail
+          npm --prefix services/core test
+          node --test --test-concurrency=1 services/worker/*.test.mjs
+          node --test --test-concurrency=1 services/core/quality/*.test.mjs
+      - name: Provision disposable loopback PostgreSQL
+        id: provision
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql
+          pg_bin="$(find /usr/lib/postgresql -path '*/bin/initdb' | sort -V | tail -1)"
+          pg_bin="$(dirname "$pg_bin")"
+          echo "PG_QA_BIN=$pg_bin" >> "$GITHUB_ENV"
+          echo "PG_QA_DATA=$RUNNER_TEMP/shopping-home-pg" >> "$GITHUB_ENV"
+          "$pg_bin/initdb" -D "$RUNNER_TEMP/shopping-home-pg" -A trust -U postgres
+          "$pg_bin/pg_ctl" -D "$RUNNER_TEMP/shopping-home-pg" -l "$RUNNER_TEMP/shopping-home-pg.log" -o "-h 127.0.0.1 -p 55432 -k $RUNNER_TEMP" start || { cat "$RUNNER_TEMP/shopping-home-pg.log"; exit 1; }
+          "$pg_bin/psql" -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE shopping_home_qa_ci'
+          "$pg_bin/psql" -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'CREATE ROLE basket_qa_runtime_ci LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION'
+      - name: Exercise native HTTP and database boundaries
+        working-directory: services/core
+        env:
+          CORE_QA_ADMIN_DATABASE_URL: postgres://postgres@127.0.0.1:55432/shopping_home_qa_ci
+          CORE_QA_RUNTIME_DATABASE_URL: postgres://basket_qa_runtime_ci@127.0.0.1:55432/shopping_home_qa_ci
+        run: |
+          set -euo pipefail
+          node quality/native.mjs | tee native-qa-result.json
+      - name: Exercise process crash, WAL recovery and backup restore
+        working-directory: services/core
+        env:
+          CORE_QA_ADMIN_DATABASE_URL: postgres://postgres@127.0.0.1:55432/shopping_home_qa_ci
+          CORE_QA_RUNTIME_DATABASE_URL: postgres://basket_qa_runtime_ci@127.0.0.1:55432/shopping_home_qa_ci
+        run: |
+          set -euo pipefail
+          node quality/recovery.mjs | tee recovery-qa-result.json
+      - name: Exercise native worker concurrency and restricted roles
+        working-directory: services/core
+        env:
+          CORE_QA_ADMIN_DATABASE_URL: postgres://postgres@127.0.0.1:55432/shopping_home_qa_ci
+          CORE_QA_RUNTIME_DATABASE_URL: postgres://basket_qa_runtime_ci@127.0.0.1:55432/shopping_home_qa_ci
+        run: |
+          set -euo pipefail
+          node quality/workers-native.mjs | tee workers-native-qa-result.json
+      - name: Exercise native source lease crash recovery
+        run: node services/core/quality/native-source-leases.mjs --qa-control-url=postgres://postgres@127.0.0.1:55432/shopping_home_qa_ci
+      - name: Exercise protected native fault and restart scenarios
+        if: ${{ !cancelled() && steps.provision.outcome == 'success' }}
+        env:
+          CORE_QA_ADMIN_DATABASE_URL: postgres://postgres@127.0.0.1:55432/shopping_home_qa_ci
+        run: |
+          set -euo pipefail
+          set +e
+          python3 tools/alpha_acceptance.py --driver services/core/quality/driver-native.json --case FA-DATA-04 --case FA-DATA-07 --case FA-ALERT-07 --case FA-ALERT-08 --timeout 120 --out agent-progress/native-context-alpha-ci
+          native_result=$?
+          set -e
+          cat agent-progress/native-context-alpha-ci/result.json
+          cat agent-progress/native-context-alpha-ci/driver.stderr.log
+          exit "$native_result"
+      - name: Retain native scenario evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-context-alpha
+          path: agent-progress/native-context-alpha-ci/
+          retention-days: 7
+      - name: Stop disposable PostgreSQL
+        if: always()
+        run: |
+          if [ -n "${PG_QA_BIN:-}" ] && [ -f "$RUNNER_TEMP/shopping-home-pg/postmaster.pid" ]; then
+            "$PG_QA_BIN/pg_ctl" -D "$RUNNER_TEMP/shopping-home-pg" -m fast stop
+          fi
+

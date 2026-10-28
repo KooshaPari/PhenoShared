@@ -1,0 +1,17 @@
+[
+  {
+    "mutant": "omit-secret-persistence",
+    "killed_by_assertion": true,
+    "exit_code": 1
+  },
+  {
+    "mutant": "unkeyed-code-receipt",
+    "killed_by_assertion": true,
+    "exit_code": 1
+  },
+  {
+    "mutant": "missing-sql-owner-guard",
+    "killed_by_assertion": true,
+    "exit_code": 1
+  }
+]

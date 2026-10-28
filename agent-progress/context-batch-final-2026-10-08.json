@@ -1,0 +1,161 @@
+{
+  "candidate": "aee26773ea079f832b11a9709fd143747fe6737a",
+  "branch": "work/core-account-isolation",
+  "pr": "https://github.com/KooshaPari/shopping-home/pull/1",
+  "scope": [
+    "explicit qualified source binding -> owner-scoped Watch HTTP -> client",
+    "region provenance and receipt-ordering qualification",
+    "context-isolated alert baselines and floors",
+    "controlled capture redirect/manual provenance",
+    "real subprocess/native fault acceptance driver"
+  ],
+  "local": {
+    "core": {
+      "pass": 82,
+      "fail": 0,
+      "skip": 0
+    },
+    "worker": {
+      "pass": 34,
+      "fail": 0,
+      "skip": 0
+    },
+    "client": {
+      "pass": 12,
+      "fail": 0,
+      "skip": 0
+    },
+    "nativeConfigurationGuards": {
+      "pass": 3,
+      "fail": 0
+    },
+    "protectedTrace": {
+      "status": "PASS",
+      "requirements": 228,
+      "protectedDrift": []
+    },
+    "founderAlpha": {
+      "pass": 46,
+      "fail": 0,
+      "blocked": 8,
+      "total": 54,
+      "receipt": "agent-progress/context-alpha-final-2026-10-08/result.json"
+    }
+  },
+  "ci": {
+    "client": {
+      "run": 37858155477,
+      "job": 113587241526,
+      "conclusion": "success",
+      "browserPass": 14,
+      "receipt": "agent-progress/context-client-final-ci-2026-10-08.json"
+    },
+    "native": {
+      "run": 37857842008,
+      "status": "pending",
+      "previous": {
+        "run": 37857479782,
+        "job": 113585036216,
+        "conclusion": "failure",
+        "reports": [
+          {
+            "lane": "native PostgreSQL connections and concurrency",
+            "status": "PASS",
+            "qualification": "native smoke only; process crash/restore and production qualification are separate",
+            "distinct_native_connections": true,
+            "parallel_statuses": [
+              200,
+              200,
+              200,
+              200,
+              200,
+              200,
+              200,
+              200
+            ],
+            "assertions": [
+              "separate role-login connections",
+              "same-key parallel HTTP one audited commit",
+              "stale-version conflict",
+              "SQL error rollback",
+              "RLS other-owner denial",
+              "revoked token denial"
+            ]
+          },
+          {
+            "lane": "disposable native crash and restore",
+            "status": "PASS",
+            "assertions": [
+              "SIGKILL before commit rolls back write, receipt and audit",
+              "lost response after committed write replays without a second audit",
+              "immediate PostgreSQL shutdown and WAL recovery preserve committed receipt",
+              "pg_dump/pg_restore retain deletion hiding, blocked operation, revoked session and owner isolation"
+            ],
+            "qualification": "synthetic local PostgreSQL only; no provider recovery or production release"
+          },
+          {
+            "lane": "native PostgreSQL restricted worker integration",
+            "status": "FAIL",
+            "qualification": "synthetic native worker evidence; no live source, external provider, device, crash recovery or release approval",
+            "separate_native_connections": true,
+            "worker_login_excludes_shopper_role": true,
+            "failure_stage": "transaction_rollback",
+            "failure_type": "AssertionError"
+          }
+        ]
+      },
+      "repair": "Native rollback now checks complete authoritative context state and unchanged outbox; independent fault lane runs after successful provisioning even if another native assertion fails.",
+      "latest": {
+        "run": 37858155353,
+        "job": 113587241054,
+        "conclusion": "success",
+        "nativeFaultCases": {
+          "pass": 3,
+          "fail": 0,
+          "blocked": 0
+        },
+        "receipt": "agent-progress/context-native-final-ci-2026-10-08.json"
+      },
+      "configurationRepair": {
+        "candidate": "338a8bc02ff4be050c09ff04858e5a2843a714d6",
+        "previousRun": 37857842008,
+        "diagnosis": "Protected transport strips ambient configuration. Manifest explicitly declares validated secretless loopback control URL; no environment fallback, no grader edits."
+      }
+    },
+    "protectedOrigin": {
+      "run": 37858155337,
+      "job": 113587242776,
+      "workflow": "failure",
+      "result": "BLOCKED",
+      "browserDOM": 23,
+      "browserOrigin": 21,
+      "specification": 310,
+      "alpha": {
+        "pass": 46,
+        "fail": 0,
+        "blocked": 8
+      },
+      "newClientBinding": "BLOCKED",
+      "receipt": "agent-progress/context-protected-final-ci-2026-10-08.json"
+    }
+  },
+  "preservedFailures": [
+    "context-alpha-2026-10-08 captured baseline-clear defect and changing-input invalidation",
+    "context-alpha-stable-2026-10-08 captured one real baseline-clear mismatch",
+    "context-alpha-corrected-2026-10-08 captured changing-input invalidation; final stable run has no failed cases"
+  ],
+  "limits": [
+    "All source/provider data in these executions is synthetic and isolated",
+    "No production authentication provider, live merchant source or real email delivery",
+    "Account purge and restore exclusion unbuilt; native resource restore is separate evidence",
+    "Wallet title contract, sales applicability/digest and outbound routing unbuilt",
+    "CR003/CR004 and CD001/CD002 remain unresolved; Safari/macOS/iOS not qualified",
+    "Alumnium previous exact candidate AI first action passed then120s SDK timeout failed; no unchanged retry",
+    "Local full/fast toolchain unavailable; CI provisions prerequisites"
+  ],
+  "rollback": "Disable candidate entry points/revert code; preserve customer data and historical evidence; additive migrations require reviewed forward rollback",
+  "spendUSD": 0,
+  "followupCandidate": "3198ecbd08555d1e65d186345f784e0d722e6de3",
+  "finalCodeCandidate": "338a8bc02ff4be050c09ff04858e5a2843a714d6",
+  "qualificationCounting": "Embedded46/54 and native3/3 are distinct actual runs; no fabricated49/54 aggregate run."
+}

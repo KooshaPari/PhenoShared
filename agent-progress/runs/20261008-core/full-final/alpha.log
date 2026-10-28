@@ -1,0 +1,8 @@
+{
+  "result": "FAIL",
+  "passed": 10,
+  "failed": 2,
+  "blocked": 42,
+  "out": "/workspace/scratch/2c775482359f/shopping-home/.agent-runs/20261008T001818Z-c920b2d4/alpha-integration/result.json",
+  "release": "BLOCKED"
+}

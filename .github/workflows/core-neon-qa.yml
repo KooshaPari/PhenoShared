@@ -1,0 +1,27 @@
+name: Restricted Neon QA
+on:
+  push:
+    branches: [work/core-account-isolation]
+    paths: ['.github/workflows/core-neon-qa.yml', 'services/core/quality/provider.mjs']
+permissions:
+  contents: read
+concurrency:
+  group: shopping-home-neon-qa
+  cancel-in-progress: false
+jobs:
+  provider:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: shopping-home-qa
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install dependencies without QA credentials
+        working-directory: services/core
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exercise restricted Neon QA runtime only
+        working-directory: services/core
+        env:
+          CORE_QA_PROVIDER_FIXTURE: ${{ secrets.CORE_QA_PROVIDER_FIXTURE }}
+        run: node quality/provider.mjs

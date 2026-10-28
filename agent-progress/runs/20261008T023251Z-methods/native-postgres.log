@@ -1,0 +1,6 @@
+{
+  "lane": "native PostgreSQL connections and concurrency",
+  "status": "BLOCKED",
+  "qualification": "native smoke only; process crash/restore and production qualification are separate",
+  "reason": "Two explicitly provisioned isolated native QA connections are unavailable"
+}

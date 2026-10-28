@@ -1,0 +1,30 @@
+{
+  "baseline": "PASS",
+  "mutants": [
+    {
+      "name": "optimistic-version-bypass",
+      "status": "KILLED",
+      "target_case": "when an old view submits"
+    },
+    {
+      "name": "receipt-replay-bypass",
+      "status": "KILLED",
+      "target_case": "when a client retries after losing its reply"
+    },
+    {
+      "name": "wallet-metadata-reschedules",
+      "status": "KILLED",
+      "target_case": "Wallet metadata writes validate the merged record"
+    },
+    {
+      "name": "deletion-owner-context-bypass",
+      "status": "KILLED",
+      "target_case": "function cannot spoof another owner"
+    },
+    {
+      "name": "operation-invents-pending-deletion",
+      "status": "KILLED",
+      "target_case": "no unverified resource-containment or purge assertion"
+    }
+  ]
+}

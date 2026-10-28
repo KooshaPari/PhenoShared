@@ -1,0 +1,51 @@
+name: Protected preview browser QA
+on:
+  push:
+    branches: [work/core-account-isolation]
+    paths:
+      - '.github/workflows/core-preview-qa.yml'
+      - 'prototype/**'
+      - 'services/core/**'
+      - 'services/worker/**'
+      - 'db/migrations/**'
+      - 'tools/**'
+permissions:
+  contents: read
+concurrency:
+  group: shopping-home-preview-qa
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install protected verification prerequisites
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-local.txt
+          python -m playwright install --with-deps chromium
+          npm --prefix "$RUNNER_TEMP/shopping-home-tools" install --ignore-scripts --no-audit --no-fund typescript@5.8.3
+          echo "$RUNNER_TEMP/shopping-home-tools/node_modules/.bin" >> "$GITHUB_PATH"
+          npm ci --prefix services/core --ignore-scripts --no-audit --no-fund
+      - name: Run unfiltered protected full and actual-origin preview checks
+        run: |
+          set +e
+          python tools/agent_check.py run --tier origin --service-driver services/core/tests/driver.json --out agent-progress/ci-preview --timeout 180
+          code=$?
+          cat agent-progress/ci-preview/result.json
+          exit "$code"
+      - name: Preserve private evidence including failed and blocked cases
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: protected-preview-evidence
+          path: agent-progress/ci-preview
+          retention-days: 7
+          if-no-files-found: error
+

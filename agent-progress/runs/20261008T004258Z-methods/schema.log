@@ -1,0 +1,91 @@
+{
+  "schema": "specification/contracts/v1/openapi.json",
+  "scope": "implemented watch API shapes; not whole-API qualification",
+  "seed": 20261008,
+  "operations": [
+    {
+      "path": "/watches",
+      "method": "GET",
+      "generation": "positive",
+      "status": "PASS",
+      "responses": {
+        "200": 12,
+        "400": 13
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches",
+      "method": "GET",
+      "generation": "negative",
+      "status": "PASS",
+      "responses": {
+        "400": 21,
+        "200": 4
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches",
+      "method": "POST",
+      "generation": "positive",
+      "status": "PASS",
+      "responses": {
+        "404": 25
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches",
+      "method": "POST",
+      "generation": "negative",
+      "status": "PASS",
+      "responses": {
+        "404": 13,
+        "400": 12
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches/{id}",
+      "method": "GET",
+      "generation": "positive",
+      "status": "PASS",
+      "responses": {
+        "404": 25
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches/{id}",
+      "method": "GET",
+      "generation": "negative",
+      "status": "PASS",
+      "responses": {
+        "404": 25
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches/{id}",
+      "method": "PATCH",
+      "generation": "positive",
+      "status": "PASS",
+      "responses": {
+        "404": 25
+      },
+      "failure_types": []
+    },
+    {
+      "path": "/watches/{id}",
+      "method": "PATCH",
+      "generation": "negative",
+      "status": "PASS",
+      "responses": {
+        "404": 25
+      },
+      "failure_types": []
+    }
+  ],
+  "status": "PASS"
+}

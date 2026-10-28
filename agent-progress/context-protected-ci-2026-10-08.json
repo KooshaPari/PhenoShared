@@ -1,0 +1,77 @@
+{
+  "candidate": "aee26773ea079f832b11a9709fd143747fe6737a",
+  "run": 37857479922,
+  "job": 113585037117,
+  "workflow": "failure",
+  "semanticResult": "BLOCKED",
+  "reports": [
+    {
+      "result": "BLOCKED",
+      "tier": "origin",
+      "suites": [
+        [
+          "compile",
+          "PASS"
+        ],
+        [
+          "handoff-self",
+          "PASS"
+        ],
+        [
+          "domain",
+          "PASS"
+        ],
+        [
+          "parity",
+          "PASS"
+        ],
+        [
+          "replay",
+          "PASS"
+        ],
+        [
+          "acceptance",
+          "PASS"
+        ],
+        [
+          "grader-self",
+          "PASS"
+        ],
+        [
+          "package",
+          "PASS"
+        ],
+        [
+          "http",
+          "PASS"
+        ],
+        [
+          "browser-dom",
+          "PASS"
+        ],
+        [
+          "specification",
+          "PASS"
+        ],
+        [
+          "type-interfaces",
+          "PASS"
+        ],
+        [
+          "browser-origin",
+          "PASS"
+        ],
+        [
+          "alpha",
+          "BLOCKED"
+        ],
+        [
+          "new-client-binding",
+          "BLOCKED"
+        ]
+      ],
+      "out": "/home/runner/work/shopping-home/shopping-home/agent-progress/ci-preview/result.json",
+      "release": "BLOCKED"
+    }
+  ]
+}

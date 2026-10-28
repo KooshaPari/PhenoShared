@@ -1,0 +1,52 @@
+✔ architecture fitness: inward dependencies, no core SQL, no production test imports and no cycles (22.639421ms)
+▶ BDD: ownership, retry and stale editing journeys
+  ✔ Given malformed pagination, when empty cursor or limit is submitted, then validation rejects it without a database error (86.736624ms)
+  ✔ Given Alice saved an item, when Bob opens its identifier, then neither data nor a write is available (69.464258ms)
+  ✔ Given a committed note, when a client retries after losing its reply, then the same response and one audit event remain (69.364232ms)
+  ✔ Given another edit already committed, when an old view submits, then it receives a conflict and preserves the committed note (47.057971ms)
+✔ BDD: ownership, retry and stale editing journeys (7859.307649ms)
+▶ capture encryption and private Wallet metadata through actual HTTP
+  ✔ Wallet DTOs validate and never contain plaintext, ciphertext, envelope or another account data (132.960754ms)
+  ✔ runtime cannot read vault, mutate metadata without a tenant or list another tenant (99.804567ms)
+  ✔ Wallet metadata writes validate the merged record, replay atomically, preserve schedule on value edits and reject stale versions (194.384366ms)
+  ✔ Wallet creation persists declared value with unverified balance; code creation stays disabled (76.017414ms)
+  ✔ manual capture encrypts original provenance and atomically replays without fetching or inventing a variant/price (49.390368ms)
+  ✔ encrypted capture can create only an owned manual watch; forged ownership and unsafe URLs are rejected (66.23251ms)
+  ✔ missing key keeps capture disabled rather than storing plaintext (13.961991ms)
+✔ capture encryption and private Wallet metadata through actual HTTP (8925.81827ms)
+✔ AES-GCM rejects altered data, wrong keys and resource substitution; nonce varies (2.247903ms)
+▶ P05 adversarial HTTP and database boundaries
+  ✔ service refuses a privileged database connection (16.853288ms)
+  ✔ runtime role cannot read sessions or operator tables; absent tenant sees no watches (23.568959ms)
+  ✔ RLS rejects forged ownership, raw cross-owner UPDATE and TRUNCATE (20.143359ms)
+  ✔ revoked and expired tokens fail; cookies alone do not authenticate (92.798528ms)
+  ✔ same-key simultaneous requests have one audited write; reordered JSON replays (160.991042ms)
+  ✔ key namespaces cannot replay another owner; stale writes cannot overwrite (71.306924ms)
+  ✔ Unicode long-note boundary is held without truncation or mutation (46.683471ms)
+  ✔ partial transactional write and receipt roll back on SQL error (21.167099ms)
+  ✔ watch creation uses owned captures and never trusts a supplied variant (71.379563ms)
+  ✔ bounded pagination is owner-scoped and refuses malformed cursors (47.385521ms)
+  ✔ oversized and malformed requests fail with no private diagnostics or test routes (26.069412ms)
+✔ P05 adversarial HTTP and database boundaries (8838.546246ms)
+▶ versioned deletion intent, containment and truthful blocked purge
+  ✔ foreign owner, missing version and stale version cannot create a tombstone or job (134.995177ms)
+  ✔ watch delete immediately hides/stops the watch and cancels pending sends without inventing recall of accepted or unknown delivery (164.962874ms)
+  ✔ Wallet delete hides/mutes metadata while retaining encrypted code until the purge worker is qualified (45.284851ms)
+  ✔ the same user key on a different watch has an independent operation namespace (42.682996ms)
+  ✔ function cannot spoof another owner; no direct job/tombstone/deletion grants exist (33.204366ms)
+  ✔ later SQL error rolls back containment, operation, job and tombstone together (18.459635ms)
+✔ versioned deletion intent, containment and truthful blocked purge (8091.37611ms)
+▶ operation status reports stored state without inventing deletion or leaking internal references
+  ✔ export blocked (94.069273ms)
+  ✔ delete_watch running (32.058506ms)
+  ✔ delete_wallet succeeded (28.515793ms)
+  ✔ export outcome_unknown (36.051481ms)
+✔ operation status reports stored state without inventing deletion or leaking internal references (7415.221676ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9682.417758

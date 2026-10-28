@@ -1,0 +1,21 @@
+▶ P05 adversarial HTTP and database boundaries
+  ✔ service refuses a privileged database connection (10.725665ms)
+  ✔ runtime role cannot read sessions or operator tables; absent tenant sees no watches (13.055305ms)
+  ✔ RLS rejects forged ownership, raw cross-owner UPDATE and TRUNCATE (13.804006ms)
+  ✔ revoked and expired tokens fail; cookies alone do not authenticate (61.958631ms)
+  ✔ same-key simultaneous requests have one audited write; reordered JSON replays (131.769544ms)
+  ✔ key namespaces cannot replay another owner; stale writes cannot overwrite (42.065585ms)
+  ✔ Unicode long-note boundary is held without truncation or mutation (36.168508ms)
+  ✔ partial transactional write and receipt roll back on SQL error (11.614444ms)
+  ✔ watch creation uses owned captures and never trusts a supplied variant (79.213416ms)
+  ✔ bounded pagination is owner-scoped and refuses malformed cursors (31.055466ms)
+  ✔ oversized and malformed requests fail with no private diagnostics or test routes (20.768667ms)
+✔ P05 adversarial HTTP and database boundaries (4623.910051ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5031.032931
