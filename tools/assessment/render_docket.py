@@ -17,7 +17,7 @@ from reportlab.lib.enums import TA_LEFT
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether
 from reportlab.graphics.shapes import Drawing, Rect, String, Line
 
-VERSION = '1.0.3'
+VERSION = '1.0.4'
 
 def linkify(text):
     """Escape text and link only URL bytes, leaving prose punctuation outside."""
@@ -66,7 +66,7 @@ def diagram(kind, rows):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--records',type=Path,default=Path('docs/state-forward-docket/2026-10-17/records.json'))
-    parser.add_argument('--pdf',type=Path,default=Path('output/pdf/harnessdesk-state-forward-docket-20261017.pdf'))
+    parser.add_argument('--pdf',type=Path,default=Path('output/pdf/harnessdesk-state-forward-docket-20261025.pdf'))
     args=parser.parse_args(); src=args.records.resolve(); root=src.parent; r=json.loads(src.read_text())
     for name,source in r.get('diagrams',{}).items():
         (root/(name+'.mmd')).write_text(source)
@@ -174,6 +174,15 @@ def main():
                     api=post['alias_api']
                     table(['Alias API report','Reported result'],[[entry['hostname'],entry['result']+'; count='+str(entry['count'])]for entry in api['historic_alias_queries']]+[[api['new_deployment_endpoint']['deployment_id'],api['new_deployment_endpoint']['result']+'; count='+str(api['new_deployment_endpoint']['count'])+'; '+api['new_deployment_endpoint']['endpoint']]], [275,205])
                     text('Limit: Response bodies were not examined. These endpoint-specific responses do not establish application-content reachability, global provider routing state, alias deletion, or complete containment.')
+                refresh=v.get('latest_provider_refresh')
+                if refresh:
+                    cli=refresh['cli_inspect']; aliases=refresh['scoped_alias_list']
+                    table(['Latest provider refresh '+refresh['observed_at'],'Reported result / claim boundary'],[
+                        ['Connector read','HTTP '+str(refresh['connector_get']['status'])],
+                        ['CLI inspect',cli['result']+'; '+cli['deployment_id']+'; target '+cli['target']+'; status '+cli['status']+'; '+cli['url']],
+                        ['Scoped alias page',str(aliases['returned_entry_count'])+' entries; '+str(aliases['deployment_id_match_count_on_returned_page'])+' deployment-ID matches on this page; global inventory '+aliases['global_inventory']],
+                        ['Claim boundary',refresh['claim_boundary']]
+                    ],[145,335])
                 analysis=v['cause_analysis']
                 table(['Client-ID page analysis','Evidence / closure oracle'],[
                     ['Leading hypothesis / confidence',analysis['leading_hypothesis']+' | '+analysis['confidence']],
@@ -181,6 +190,14 @@ def main():
                     ['Falsifier',analysis['falsifier']],
                     ['Alias attachment',v['provider_alias_attachment']+'; HTTP 404s do not prove provider unbinding or complete containment.'],
                     ['Historical e73 attribution',v['historical_note_conflict']]
+                ],[145,335])
+            freeze=r.get('locked_role_refresh')
+            if freeze:
+                table(['Locked-role refresh boundary','State'],[
+                    ['Status',freeze['status']],
+                    ['Frozen snapshot',freeze['frozen_snapshot_id']+' / '+freeze['frozen_as_of']],
+                    ['Reason',freeze['reason']],
+                    ['Next action',freeze['next_action']]
                 ],[145,335])
             for s in r['limitations']:text('Limitation: '+s)
         web.append('</section>')
@@ -192,7 +209,8 @@ def main():
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     outputs=[root/'DOCKET.md',root/'DOCKET.html',args.pdf]
     inputs=[p for p in root.rglob('*') if p.is_file() and p.name not in ['BUILD-MANIFEST.json','publication.json','DOCKET.md','DOCKET.html','README.md']]+list(Path(__file__).parent.glob('*.py'))
-    manifest={'renderer_version':VERSION,'python':platform.python_version(),'reportlab':reportlab.Version,'source_records_sha256':sha(src),'subject':r['subject'],'candidate_update':r['candidate_update'],'input_files':[{'path':str(p.relative_to(root))if p.is_relative_to(root)else str(p),'sha256':sha(p)}for p in sorted(inputs)],'output_files':[{'path':str(p),'sha256':sha(p),'bytes':p.stat().st_size}for p in outputs],'note':'Manifest excludes own bytes; publication receipts append separately. Input JSON canonical; reading projections generated. PDF invariant metadata timestamp is deterministic; actual observation time is records.as_of.'}
+    repo_root=Path(__file__).resolve().parents[2]
+    manifest={'renderer_version':VERSION,'python':platform.python_version(),'reportlab':reportlab.Version,'source_records_sha256':sha(src),'subject':r['subject'],'candidate_update':r['candidate_update'],'input_files':[{'path':str(p.relative_to(root))if p.is_relative_to(root)else str(p),'sha256':sha(p)}for p in sorted(inputs)],'output_files':[{'path':str(p.resolve().relative_to(repo_root))if p.resolve().is_relative_to(repo_root)else str(p),'sha256':sha(p),'bytes':p.stat().st_size}for p in outputs],'note':'Manifest excludes own bytes; publication receipts append separately. Input JSON canonical; reading projections generated. PDF invariant metadata timestamp is deterministic; actual observation time is records.as_of.'}
     dump(root/'BUILD-MANIFEST.json',manifest)
     print(json.dumps({'pdf':str(args.pdf.resolve()),'sha256':sha(args.pdf),'records':sha(src),'generated':['DOCKET.md','DOCKET.html','BUILD-MANIFEST.json']}))
 if __name__=='__main__':main()

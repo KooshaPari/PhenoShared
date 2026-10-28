@@ -784,6 +784,13 @@ Append-only Vercel observations; provider-side alias attachment remains unresolv
 
 Limit: Response bodies were not examined. These endpoint-specific responses do not establish application-content reachability, global provider routing state, alias deletion, or complete containment.
 
+| Latest provider refresh 2026-10-20T01:45:00Z | Reported result / claim boundary |
+| --- | --- |
+| Connector read | HTTP 403 |
+| CLI inspect | succeeded; dpl_4RmwBfUxKqTvLrPHzuHG51b6grSb; target preview; status UNKNOWN; https://harnessdesk-preview-rg8qqmcmh-koosha-paridehpours-projects.vercel.app |
+| Scoped alias page | 100 entries; 0 deployment-ID matches on this page; global inventory NOT_ESTABLISHED |
+| Claim boundary | No readiness, reachability, or global alias absence is inferred. |
+
 | Client-ID page analysis | Evidence / closure oracle |
 | --- | --- |
 | Leading hypothesis / confidence | The production-target deployment may not have received the later Preview-only VITE_WORKOS_CLIENT_ID setting at build time. / PLAUSIBLE_NOT_PROVEN; exact deployment-to-environment/build linkage NOT_OBSERVED. |
@@ -791,6 +798,13 @@ Limit: Response bodies were not examined. These endpoint-specific responses do n
 | Falsifier | With authorized SSO, map the failing URL to its immutable deployment and inspect that deployment's build-time environment snapshot and emitted JavaScript without exposing the client ID. If the exact bundle contains the expected public client ID, Preview-scope omission is falsified; if absent, the omission hypothesis gains support but still requires build-input linkage. |
 | Alias attachment | UNRESOLVED_SAVED_DEPLOYMENT_METADATA_VS_EMPTY_CURRENT_LISTS; HTTP 404s do not prove provider unbinding or complete containment. |
 | Historical e73 attribution | Earlier docket text attributed a fixed client ID to e73cffeb-d4e5-4944-959f-38ccc3291625. The auth-exposure refresh places this identifier in historical Cloudflare Pages context; direct Vercel lookup returned not_found. Preserve as an unverified historical attribution only; do not assert a provider identity or equate it with dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG. |
+
+| Locked-role refresh boundary | State |
+| --- | --- |
+| Status | BLOCKED_NOT_RUN |
+| Frozen snapshot | HD-SFD-20261019-T225948Z / 2026-10-19T22:59:48Z |
+| Reason | The exact pinned Master Assessment Kit and SFD reference checkouts required by tools/assessment/lock_docket.py were unavailable in this build environment. Locked role projections and schemas were not regenerated. Existing generated roles remain frozen at the prior snapshot; reproducibility from the current records.json is not claimed. |
+| Next action | Regenerate with the exact pinned Master Assessment Kit and SFD checkouts; then refresh generated role digests and rerun their validators. |
 
 Limitation: Raw original operator history not exhaustively reread; memory/auditor summaries are routing evidence.
 

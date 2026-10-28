@@ -1,8 +1,8 @@
 {
-  "renderer_version": "1.0.3",
+  "renderer_version": "1.0.4",
   "python": "3.9.6",
   "reportlab": "5.0.1",
-  "source_records_sha256": "305c40cf2accabea4ba63908862fbb56f9f40325a960391b524a26c6b7fe679b",
+  "source_records_sha256": "f69f3fabb5a51d03351b9be26b11e204ca4c0b71e1417620caf321c547a532b6",
   "subject": {
     "id": "HD-SUBJECT-743543c",
     "repository": "https://github.com/KooshaPari/HarnessDesk",
@@ -146,7 +146,7 @@
     },
     {
       "path": "records.json",
-      "sha256": "305c40cf2accabea4ba63908862fbb56f9f40325a960391b524a26c6b7fe679b"
+      "sha256": "f69f3fabb5a51d03351b9be26b11e204ca4c0b71e1417620caf321c547a532b6"
     },
     {
       "path": "results/HD-R01.json",
@@ -197,29 +197,29 @@
       "sha256": "bc718ea8bcc261740c073adebaa4e415e1acaae8bcdc6a969b83382e35286acf"
     },
     {
-      "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/vercel-deployment-evidence-20261018/tools/assessment/lock_docket.py",
+      "path": "/private/tmp/hdesk-pr28-review-20261028/tools/assessment/lock_docket.py",
       "sha256": "9c8f399e902a35cc157980f58da370a1614e8941dbea4a62514301eae880c8b5"
     },
     {
-      "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/vercel-deployment-evidence-20261018/tools/assessment/render_docket.py",
-      "sha256": "23f20d5c470798938236ce10fd16bdbcae50796f0439a6a7f45bd51318199bd3"
+      "path": "/private/tmp/hdesk-pr28-review-20261028/tools/assessment/render_docket.py",
+      "sha256": "10aea0099031869699ac7994e65c58f24512347da5dc2bc2db18d1e923c71e02"
     }
   ],
   "output_files": [
     {
-      "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/vercel-deployment-evidence-20261018/docs/state-forward-docket/2026-10-17/DOCKET.md",
-      "sha256": "f2367b1879b03f3b68d9c519afb0957db567844b536f90faf5f04d4791a7a827",
-      "bytes": 87789
+      "path": "docs/state-forward-docket/2026-10-17/DOCKET.md",
+      "sha256": "93b681b640aadbf0c2db4e46326cf15334dbbc8f7c87d5e27618fe96aaf03e19",
+      "bytes": 88946
     },
     {
-      "path": "/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/vercel-deployment-evidence-20261018/docs/state-forward-docket/2026-10-17/DOCKET.html",
-      "sha256": "dbc6394acc71f8aced1d50c6aca8d3d3d70153afb49e54180edab426a9d5f951",
-      "bytes": 98912
+      "path": "docs/state-forward-docket/2026-10-17/DOCKET.html",
+      "sha256": "296bc19fb7035f49ffdcc598d4b319007d4e092dc2735d32f7d18e7dabf7f889",
+      "bytes": 100413
     },
     {
-      "path": "output/pdf/harnessdesk-state-forward-docket-20261017.pdf",
-      "sha256": "361cac0e97367500c1d1a533aa90d49404f1a7dbd38ba1f4a540b008c5a69491",
-      "bytes": 97575
+      "path": "output/pdf/harnessdesk-state-forward-docket-20261025.pdf",
+      "sha256": "293dd0c103ade7dda55d417ac02d7a6eb9959c177a24ad70e581444f0b558930",
+      "bytes": 99419
     }
   ],
   "note": "Manifest excludes own bytes; publication receipts append separately. Input JSON canonical; reading projections generated. PDF invariant metadata timestamp is deterministic; actual observation time is records.as_of."

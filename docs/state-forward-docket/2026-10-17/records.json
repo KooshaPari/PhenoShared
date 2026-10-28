@@ -194,12 +194,13 @@
       "id": "E-VERCEL-PREVIEW-20261019",
       "kind": "SOURCE_REPORT",
       "subject_id": "HD-SUBJECT-743543c",
-      "observed_at": "2026-10-19",
+      "observed_at": "2026-10-19T22:48:00Z",
       "valid_until": null,
       "locator": "raw/vercel-preview-deployment-observation-20261019.json",
       "sha256": "dc695493c25f00e39a4c038baeab0c793ffa56e2621dbc0efdfde1a7af0740f5",
       "freshness_rule": "User-supplied dated report; provider state may change and must be freshly read before any future deployment or alias conclusion.",
-      "summary": "User-supplied Preview env metadata and WorkOS app origin plus one Preview deployment attempt; blocked before usable deployment, no source SHA, alias inventory or cancellation confirmation."
+      "summary": "User-supplied Preview env metadata and WorkOS app origin plus one Preview deployment attempt; blocked before usable deployment, no source SHA, alias inventory or cancellation confirmation.",
+      "original_custody_locator": "Operator-supplied Vercel Preview report in the active conversation, 2026-10-19; retained copy raw/vercel-preview-deployment-observation-20261019.json (sha256: dc695493c25f00e39a4c038baeab0c793ffa56e2621dbc0efdfde1a7af0740f5)."
     },
     {
       "id": "E-VERCEL-POSTDEPLOY-20261019",
@@ -210,7 +211,8 @@
       "locator": "raw/vercel-post-deploy-http-observation-20261019.json",
       "sha256": "1cdfc6a7379681446282dc8c994e53e1d84a4819654e8330b97efa6efd86386a",
       "freshness_rule": "Dated user-supplied edge and alias API report; re-observe before relying on provider routing or containment.",
-      "summary": "Post-deployment responses: old and new unique hosts returned GET/HEAD 302 to vercel.com; three historic aliases returned GET/HEAD 404; explicit alias queries were empty. No app-content reachability or global containment conclusion."
+      "summary": "Post-deployment responses: old and new unique hosts returned GET/HEAD 302 to vercel.com; three historic aliases returned GET/HEAD 404; explicit alias queries were empty. No app-content reachability or global containment conclusion.",
+      "original_custody_locator": "Operator-supplied post-deployment HTTP and alias observation in the active conversation at 2026-10-19T22:43:46Z; retained copy raw/vercel-post-deploy-http-observation-20261019.json (sha256: 1cdfc6a7379681446282dc8c994e53e1d84a4819654e8330b97efa6efd86386a)."
     },
     {
       "id": "E-VERCEL-REFRESH-20261020",
@@ -1707,7 +1709,7 @@
       [
         "Each evidence row gives exact bytes of source/report read, subject binding, date and claim limits. SOURCE_REPORT means reported/source fact, not accepted executed product proof. Raw logs not distributed stay explicit private custody references. New build artifact hashes identify exact bytes but not runtime value.",
         "Portable publication must retain actual source commit, manifest and immutable URLs. Local absolute paths are evidence custody locations and may not exist for another reader; this limitation is explicit. Schema/structural validator success does not authenticate observations or semantic review.",
-        "Vercel alias observations remain append-only and endpoint-specific: deployment-detail GET /v13/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG retained three names in deployment.alias at 2026-10-18T06:52:31Z, while dedicated GET /v2/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG/aliases returned aliases=[] then. In the 2026-10-19T00:12:00Z–00:27:00Z window, explicit-domain Vercel CLI GET /v4/aliases queries for each of the three names returned empty lists, as did the deployment /aliases endpoint. Latest GET/HEAD probes at 2026-10-19T00:27:38Z returned 404 for each alias; the deployment hostname GET was 302 to SSO then 200 Vercel login and HEAD was 302. Bodies were discarded. Current list endpoints and HTTP responses do not establish whether saved deployment metadata is stale, nor do they prove all provider routing is removed or complete containment.",
+        "Vercel alias observations remain append-only and endpoint-specific: deployment-detail GET /v13/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG retained three names in deployment.alias at 2026-10-18T06:52:31Z, while dedicated GET /v2/deployments/dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG/aliases returned aliases=[] then. In the 2026-10-19T00:12:00Z\u201300:27:00Z window, explicit-domain Vercel CLI GET /v4/aliases queries for each of the three names returned empty lists, as did the deployment /aliases endpoint. Latest GET/HEAD probes at 2026-10-19T00:27:38Z returned 404 for each alias; the deployment hostname GET was 302 to SSO then 200 Vercel login and HEAD was 302. Bodies were discarded. Current list endpoints and HTTP responses do not establish whether saved deployment metadata is stale, nor do they prove all provider routing is removed or complete containment.",
         "The deployment bundle remained behind Vercel SSO; the Preview-only VITE_WORKOS_CLIENT_ID setting postdates the Production-target deployment, so build-time omission is the leading explanation for the missing-client-ID page, not a verified bundle inspection. The prior e73cffeb-d4e5-4944-959f-38ccc3291625 attribution is preserved as a separate unverified identity; its read-only lookup returned not_found.",
         "Research links: https://agentclientprotocol.com/protocol/v1/session-list ; https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/WebSocket ; https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components . Existingprojectcontractand PR3researchreferencesprovidehistoricalcontext; no exhaustive competitive market claim.",
         "New 2026-10-19 user-supplied Preview report E-VERCEL-PREVIEW-20261019 records Preview-only VITE_WORKOS_CLIENT_ID metadata (verified without decrypting or recording its value), WorkOS app HarnessDesk Preview app_01M4S8XJ7YSVGWP4EG20P1MY41 with allowed origin https://vercel-preview.pheno.studio, and one explicit Preview deployment attempt. It reached readyState BLOCKED/build READY and GET/HEAD 302 authentication responses. The deployment inspection returned no gitSource SHA; alias inventory is UNKNOWN (MCP 403 and no completed CLI read); local command interruption after 15 minutes leaves remote cancellation UNKNOWN. These facts establish no alias cleanup, cancellation, or product acceptance.",
@@ -1985,5 +1987,13 @@
   "diagrams": {
     "architecture": "flowchart LR\n A[Native Mac and iPhone] --> B[Private authenticated bridge]\n B --> C[Native ACP adapter]\n C --> D[Host owned session]\n E[Browser] -. admission not implemented .-> B\n F[WorkOS + Access + paired device] -. independent grants .-> E\n",
     "critical_path": "flowchart LR\n A[Attributable existing session profile] --> B[Launchable exact Mac app]\n B --> C[Pair and passive list/load]\n C --> D[History live and close/reopen]\n D --> E[Real operator feedback]\n B --> F[Host hardening]\n C --> G[Browser admission and client]\n G --> H[Both hosting providers]\n E --> I[Native phone and release acceptance]\n"
+  },
+  "locked_role_refresh": {
+    "status": "BLOCKED_NOT_RUN",
+    "frozen_snapshot_id": "HD-SFD-20261019-T225948Z",
+    "frozen_as_of": "2026-10-19T22:59:48Z",
+    "requested_snapshot_id": "HD-SFD-20261025-T180804Z",
+    "reason": "The exact pinned Master Assessment Kit and SFD reference checkouts required by tools/assessment/lock_docket.py were unavailable in this build environment. Locked role projections and schemas were not regenerated. Existing generated roles remain frozen at the prior snapshot; reproducibility from the current records.json is not claimed.",
+    "next_action": "Regenerate with the exact pinned Master Assessment Kit and SFD checkouts; then refresh generated role digests and rerun their validators."
   }
 }
