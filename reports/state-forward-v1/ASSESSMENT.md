@@ -622,7 +622,7 @@ D7 Skyvern supported no capture
 
 A1 Exact existing implementation destination
   +-- Implementation: P [A1:I]
-  +-- Usability: P [A1:U]
+  +-- Usability: ? [A1:U]
   +-- Validation: P [A1:V]
   +-- Assurance: P [A1:A]
 ```
@@ -636,7 +636,7 @@ A2 New realistic task authority
   +-- Implementation: P [A2:I]
   +-- Usability: P [A2:U]
   +-- Validation: P [A2:V]
-  +-- Assurance: P [A2:A]
+  +-- Assurance: ? [A2:A]
 ```
 
 # 23 / Owner tree counts, witnesses and authority
@@ -654,9 +654,9 @@ Cheapest unknown W01.Implementation: Owner defines complete checkpoint inventory
 | Dimension | Verdict counts |
 | --- | --- |
 | Implementation | {"FAIL": 1, "PASS": 7, "UNKNOWN": 17} |
-| Usability | {"NOT_APPLICABLE": 1, "PASS": 7, "UNKNOWN": 17} |
+| Usability | {"NOT_APPLICABLE": 1, "PASS": 6, "UNKNOWN": 18} |
 | Validation | {"NOT_RUN": 1, "PASS": 8, "UNKNOWN": 16} |
-| Assurance | {"PASS": 6, "UNKNOWN": 19} |
+| Assurance | {"PASS": 5, "UNKNOWN": 20} |
 
 | Cell keys | Source | Scope / limit |
 | --- | --- | --- |
