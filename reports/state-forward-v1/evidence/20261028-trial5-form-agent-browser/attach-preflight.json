@@ -1,0 +1,5 @@
+{
+  "returncode": 0,
+  "stdout": "{\"success\":true,\"data\":{\"launched\":true,\"lifecycle\":{\"effectiveLaunch\":{\"browserLaunched\":true,\"engine\":\"chrome\",\"launchHash\":7735538664384276288},\"launched\":true,\"relaunchedBrowser\":true,\"restartedBackground\":false,\"restoreStatus\":\"not_configured\",\"reused\":false,\"saveStatus\":\"not_configured\"},\"relaunchedBrowser\":true},\"error\":null}\n",
+  "stderr": ""
+}

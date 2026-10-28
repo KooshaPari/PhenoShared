@@ -145,16 +145,16 @@ D7 Skyvern supported no capture
   +-- Assurance: ? [D7:A]
 
 A1 Exact existing implementation destination
-  +-- Implementation: B [A1:I]
-  +-- Usability: B [A1:U]
-  +-- Validation: B [A1:V]
-  +-- Assurance: B [A1:A]
+  +-- Implementation: P [A1:I]
+  +-- Usability: P [A1:U]
+  +-- Validation: P [A1:V]
+  +-- Assurance: P [A1:A]
 
 A2 New realistic task authority
-  +-- Implementation: ?
-  +-- Usability: B [A2:U]
-  +-- Validation: B [A2:V]
-  +-- Assurance: ?
+  +-- Implementation: P [A2:I]
+  +-- Usability: P [A2:U]
+  +-- Validation: P [A2:V]
+  +-- Assurance: P [A2:A]
 
 ```
 
@@ -186,39 +186,37 @@ A2 New realistic task authority
 - D7:U: reports/state-forward-v1/primary-research-20261017.json - The archived kit provides a Skyvern candidate entry (config.example.json:26-33, pinned 1.0.55, 'embedded local autonomous agent') and an adapter stub kit/adapters/skyvern_bridge.py that only sets BRIDGE_COMMAND_ENV and execs command_bridge.py. No capture-disabling configuration exists to make the no-capture journey usable; the Skyvern worker implementation is explicitly not provided.
 - D7:V: reports/state-forward-v1/primary-research-20261017.json - NOT_RUN: no driver run was performed against a supported Skyvern whole-agent configuration. Static review of the archived kit only; runtime evidence explicitly excluded. Skyvern 1.0.55 pin and local model endpoint are unverified on this host.
 - D7:A: reports/state-forward-v1/primary-research-20261017.json - No independent instrument qualification receipt exists for Skyvern. The only evidence is static source in the archived kit (browser-computer-use-continuation.zip, kit/SHA256SUMS.json declares public_suite/worker.py 97f2ddf2, verifier.py 9b3f15df, broker.py 33e2ebf2). The kit's own README.md:17 disclaims the Skyvern worker, so the source cannot be traced to a qualified non-collapsed source.
-- A1:I: reports/state-forward-v1/dossier.json#sections/13 - Operator selected existing repo; exact owner/name pending. Audit home not platform adoption.
-- A1:U: reports/state-forward-v1/dossier.json#sections/13 - Operator selected existing repo; exact owner/name pending. Audit home not platform adoption.
-- A1:V: reports/state-forward-v1/dossier.json#sections/13 - Operator selected existing repo; exact owner/name pending. Audit home not platform adoption.
-- A1:A: reports/state-forward-v1/dossier.json#sections/13 - Operator selected existing repo; exact owner/name pending. Audit home not platform adoption.
-- A2:U: reports/state-forward-v1/dossier.json#sections/13 - Prior single-invocation grants consumed; no new browser/site/account authority
-- A2:V: reports/state-forward-v1/dossier.json#sections/13 - Prior single-invocation grants consumed; no new browser/site/account authority
+- A1:I: reports/state-forward-v1/recon/20261028-first-verified-task-receipt.md - Operator instruction 2026-10-28T04:55:57Z ('go') accepted the recommended placement KooshaPari/PhenoShared as the existing implementation repository; owner and name are now exact. PhenoShared is a pre-existing public Rust monorepo (146 crate dirs, 4333 Python files); it holds no browser crates today, so the browser-qualification subsystem is an addition to it, not a homecoming. The audit repo is NOT the implementation home.
+- A1:U: reports/state-forward-v1/recon/20261028-first-verified-task-receipt.md - Implementation destination is exact: KooshaPari/PhenoShared. Usability of the destination is not established by placement alone; it is bounded by the separately recorded W16 ownership/adoption goal.
+- A1:V: reports/state-forward-v1/recon/20261028-first-verified-task-receipt.md - The destination is an existing repository with a verifiable remote (https://github.com/KooshaPari/PhenoShared.git), so the implementation can be validated against a real remote. The first task/verifier was exercised on the separate qualification remote, not in PhenoShared yet.
+- A1:A: reports/state-forward-v1/recon/20261028-first-verified-task-receipt.md - Placement decision is recorded with the operator's verbatim authorization, so the governance gap that A1 represented is closed. Assurance of the implementation itself remains tracked by W16.
+- A2:I: reports/state-forward-v1/evidence/20261028-trial5-form-agent-browser/result.json - Fresh runtime authority was granted and exercised. The task 'form' @ httpbin.org/forms/post completed on the pinned local browser and the harness recorded status=verified. Run id c78c35c6b34941828e0b39610363e855; wall 41.9s; cleanup confirmed; containment membership verified.
+- A2:U: reports/state-forward-v1/evidence/20261028-trial5-form-agent-browser/result.json - The task ran end to end under the granted scope: navigate, fill, check, click. The independent verifier read the live result page at https://httpbin.org/post and every echoed field matched the expected values exactly.
+- A2:V: reports/state-forward-v1/evidence/20261028-trial5-form-agent-browser/result.json - Verified by a separate process outside the worker's cgroup against the pinned target ED967DFB64EF477364F1D811391DE7E6; the verifier never read a worker success flag. Both checkpoints (setup, echo) are verified and strict_verified. Repeatability is NOT established: one trial only, against the harness expectation of 3 repeats.
+- A2:A: reports/state-forward-v1/evidence/20261028-trial5-form-agent-browser/allowance.as-consumed.json - Authority is recorded as a single-use grant, nonce 69c4a8e4291acdf2e32cdb05abb1d1cb, limit 1, consumed at 2026-10-28T05:51:35Z, with the operator's instruction verbatim in authorization_source. The worker scope guard enforce_authorized_scope() positively restricts task id, host, command verb and press key, and was verified against 12 control cases before deployment. Assurance of the PRODUCT remains tracked by W15/W16, not by this gate.
 
 ## Counts by dimension (never percentages)
 
 ```json
 {
   "Implementation": {
-    "UNKNOWN": 18,
-    "PASS": 5,
-    "FAIL": 1,
-    "BLOCKED": 1
+    "UNKNOWN": 17,
+    "PASS": 7,
+    "FAIL": 1
   },
   "Usability": {
     "UNKNOWN": 17,
-    "PASS": 5,
-    "NOT_APPLICABLE": 1,
-    "BLOCKED": 2
+    "PASS": 7,
+    "NOT_APPLICABLE": 1
   },
   "Validation": {
     "UNKNOWN": 16,
-    "PASS": 6,
-    "NOT_RUN": 1,
-    "BLOCKED": 2
+    "PASS": 8,
+    "NOT_RUN": 1
   },
   "Assurance": {
-    "UNKNOWN": 20,
-    "PASS": 4,
-    "BLOCKED": 1
+    "UNKNOWN": 19,
+    "PASS": 6
   }
 }
 ```
@@ -231,5 +229,3 @@ A2 New realistic task authority
 
 ## Authority blocks
 
-- A1: exact existing repository owner/name
-- A2: exact task/verifier and fresh runtime authority

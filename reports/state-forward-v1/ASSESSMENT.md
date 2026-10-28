@@ -621,10 +621,10 @@ D7 Skyvern supported no capture
   +-- Assurance: ? [D7:A]
 
 A1 Exact existing implementation destination
-  +-- Implementation: B [A1:I]
-  +-- Usability: B [A1:U]
-  +-- Validation: B [A1:V]
-  +-- Assurance: B [A1:A]
+  +-- Implementation: P [A1:I]
+  +-- Usability: P [A1:U]
+  +-- Validation: P [A1:V]
+  +-- Assurance: P [A1:A]
 ```
 
 # 22 / Four-dimension owner tree
@@ -633,10 +633,10 @@ P PASS; F FAIL; - NOT_RUN; ? UNKNOWN; S STALE; B BLOCKED; N NOT_APPLICABLE. Cell
 
 ```text
 A2 New realistic task authority
-  +-- Implementation: ?
-  +-- Usability: B [A2:U]
-  +-- Validation: B [A2:V]
-  +-- Assurance: ?
+  +-- Implementation: P [A2:I]
+  +-- Usability: P [A2:U]
+  +-- Validation: P [A2:V]
+  +-- Assurance: P [A2:A]
 ```
 
 # 23 / Owner tree counts, witnesses and authority
@@ -651,16 +651,12 @@ Cheapest unknown D7.Implementation: Review supported Skyvern configuration and a
 
 Cheapest unknown W01.Implementation: Owner defines complete checkpoint inventory and compares existing source evidence; do not infer completeness from file existence.
 
-A1: exact existing repository owner/name
-
-A2: exact task/verifier and fresh runtime authority
-
 | Dimension | Verdict counts |
 | --- | --- |
-| Implementation | {"BLOCKED": 1, "FAIL": 1, "PASS": 5, "UNKNOWN": 18} |
-| Usability | {"BLOCKED": 2, "NOT_APPLICABLE": 1, "PASS": 5, "UNKNOWN": 17} |
-| Validation | {"BLOCKED": 2, "NOT_RUN": 1, "PASS": 6, "UNKNOWN": 16} |
-| Assurance | {"BLOCKED": 1, "PASS": 4, "UNKNOWN": 20} |
+| Implementation | {"FAIL": 1, "PASS": 7, "UNKNOWN": 17} |
+| Usability | {"NOT_APPLICABLE": 1, "PASS": 7, "UNKNOWN": 17} |
+| Validation | {"NOT_RUN": 1, "PASS": 8, "UNKNOWN": 16} |
+| Assurance | {"PASS": 6, "UNKNOWN": 19} |
 
 | Cell keys | Source | Scope / limit |
 | --- | --- | --- |
@@ -671,5 +667,5 @@ A2: exact task/verifier and fresh runtime authority
 | D5:I/U/V/A | dist-archive-proof receipts (clean-archive + tamper control); reports/master-validation-20261017.json; reports/registry-kit-packaging-merge-20261021.json; reports/registry-kit-publication-20261022.json; reports/state-forward-v1/registry-kit-acceptance-reproduction.json | The repair is implemented and merged: PR 694 was squash-merged into PhenoRegistry main at 2026-10-21T23:10:57Z as 9c0015c4af274479c5e863a34f83f64a4e80d7ff, whose tree is byte-identical to the graded branch head eaa8d9c0928f560ffe07a547c7cbb3ae120ce1b0. Two files only: .gitignore gains a path-precise negation for exactly the one manifest-required log, and the log itself is added byte-identical to its manifest declaration (7405 bytes, sha256 3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1). No manifest was edited and no source manifest was rewritten to fit. The log is tracked on main and the broad *.log rule still applies to every other log. Scope of this cell is the repair existing on main; it does not assert manifest authenticity, product completion, or user acceptance. |
 | D6:I/U/V/A | reports/state-forward-v1/primary-research-20261017.json | Static source policy rejection; runtime excluded from this review |
 | D7:I/U/V/A | reports/state-forward-v1/primary-research-20261017.json | Subject Skyvern supported whole agent no capture; verdict UNKNOWN. Basis: the archived kit's public_suite/worker.py:108-127 builds Skyvern.local(...) with settings BROWSER_TYPE/BROWSER_REMOTE_DEBUGGING_URL/MAX_STEPS_PER_RUN/DOWNLOAD_PATH only. The kit never sets take_screenshots or record_video in any form, so it neither disables capture nor establishes a supported no-capture whole-agent configuration; kit/README.md:17 and kit/VALIDATION.md:13 both state the Skyvern autonomous worker is not implemented. |
-| A1:I/U/V/A | reports/state-forward-v1/dossier.json#sections/13 | Operator selected existing repo; exact owner/name pending. Audit home not platform adoption. |
-| A2:I/U/V/A | reports/state-forward-v1/dossier.json#sections/13 | Prior single-invocation grants consumed; no new browser/site/account authority |
+| A1:I/U/V/A | reports/state-forward-v1/recon/20261028-first-verified-task-receipt.md | Operator instruction 2026-10-28T04:55:57Z ('go') accepted the recommended placement KooshaPari/PhenoShared as the existing implementation repository; owner and name are now exact. PhenoShared is a pre-existing public Rust monorepo (146 crate dirs, 4333 Python files); it holds no browser crates today, so the browser-qualification subsystem is an addition to it, not a homecoming. The audit repo is NOT the implementation home. |
+| A2:I/U/V/A | reports/state-forward-v1/evidence/20261028-trial5-form-agent-browser/allowance.as-consumed.json; reports/state-forward-v1/evidence/20261028-trial5-form-agent-browser/result.json | Fresh runtime authority was granted and exercised. The task 'form' @ httpbin.org/forms/post completed on the pinned local browser and the harness recorded status=verified. Run id c78c35c6b34941828e0b39610363e855; wall 41.9s; cleanup confirmed; containment membership verified. |

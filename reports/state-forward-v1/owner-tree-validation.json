@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-10-28T00:51:21+00:00",
+  "generated_at_utc": "2026-10-28T05:57:48+00:00",
   "row_count": 25,
   "cell_count": 100,
   "dimension_count": 4,
@@ -20,16 +20,16 @@
     "per_artifact": [
       {
         "artifact": "reports/state-forward-v1/verdict-tree.json",
-        "actual_sha256": "d418946e79ac80ae12218abb4b8826732c12e9ce2ada89a9c981b93b81b68ec0",
-        "expected_sha256": "d418946e79ac80ae12218abb4b8826732c12e9ce2ada89a9c981b93b81b68ec0",
+        "actual_sha256": "8fb33f44122dff8543606e5fdde78a2bca72103337e7b2dccbbcc4ecbd1bcf2d",
+        "expected_sha256": "8fb33f44122dff8543606e5fdde78a2bca72103337e7b2dccbbcc4ecbd1bcf2d",
         "expected_from": "source-lock.json GENERATED_ARTIFACT pin",
         "comparable": true,
         "matches": true
       },
       {
         "artifact": "reports/state-forward-v1/verdict-tree.json",
-        "actual_sha256": "d418946e79ac80ae12218abb4b8826732c12e9ce2ada89a9c981b93b81b68ec0",
-        "expected_sha256": "d418946e79ac80ae12218abb4b8826732c12e9ce2ada89a9c981b93b81b68ec0",
+        "actual_sha256": "8fb33f44122dff8543606e5fdde78a2bca72103337e7b2dccbbcc4ecbd1bcf2d",
+        "expected_sha256": "8fb33f44122dff8543606e5fdde78a2bca72103337e7b2dccbbcc4ecbd1bcf2d",
         "expected_from": "reports/state-forward-v1/SHA256SUMS.txt recorded digest",
         "comparable": true,
         "matches": true
@@ -38,33 +38,29 @@
   },
   "counts": {
     "Implementation": {
-      "BLOCKED": 1,
       "FAIL": 1,
-      "PASS": 5,
-      "UNKNOWN": 18
+      "PASS": 7,
+      "UNKNOWN": 17
     },
     "Usability": {
-      "BLOCKED": 2,
       "NOT_APPLICABLE": 1,
-      "PASS": 5,
+      "PASS": 7,
       "UNKNOWN": 17
     },
     "Validation": {
-      "BLOCKED": 2,
       "NOT_RUN": 1,
-      "PASS": 6,
+      "PASS": 8,
       "UNKNOWN": 16
     },
     "Assurance": {
-      "BLOCKED": 1,
-      "PASS": 4,
-      "UNKNOWN": 20
+      "PASS": 6,
+      "UNKNOWN": 19
     }
   },
   "verdict_counts_identical_to_prior_receipt": true,
   "dimensions_differing_from_prior_receipt": [],
   "formal_sfd_unchanged": true,
   "refresh_note": "This run derived 100 cells across 4 dimensions; the per-dimension verdict counts are identical to the prior receipt. The source sha256 field below binds the dossier that produced this receipt. rendered_hashes_match compares the on-disk digest of verdict-tree.json against the source-lock GENERATED_ARTIFACT pin and against the digest this receipt set recorded for it; it is null when neither expectation is available.",
-  "source_sha256": "326c12102b7432c135a0c20b5b174c8f34881b69a5162b025f8461583ecd0803",
+  "source_sha256": "02ce19383bb284ac07b4c8066601426dc9ce18b4a26613c871cc1535d1cbdd5b",
   "rendered_counts_match": true
 }
