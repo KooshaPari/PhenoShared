@@ -1,0 +1,288 @@
+{
+  "observed_at": "2026-10-22T08:18:42+00:00",
+  "check": "registry-kit-publication-verification",
+  "scope": "Point-in-time verification that the merged packaging repair is now reachable by a consumer through a PUBLISHED RELEASE of KooshaPari/PhenoRegistry, and of the bounded state of that published ref. The fact that changed since reports/registry-kit-packaging-merge-20261021.json is that a release carrying the repair now exists. This receipt is ADDITIVE: it does not modify, retract, or supersede any prior receipt. reports/registry-kit-packaging-repair-20261021.json (pre-merge, PR 694 OPEN, main defective), reports/registry-kit-packaging-merge-20261021.json (post-merge, repair on main, release v1.2.8 still defective) and reports/state-forward-v1/registry-kit-acceptance-reproduction.json (branch-scope reproduction) each remain accurate for their own observation time and are preserved unchanged.",
+  "supersedes": null,
+  "superseded_by": null,
+  "relation_to_prior_receipts": {
+    "reports/registry-kit-packaging-repair-20261021.json": "Retained unchanged as the pre-merge observation. Its authority_gated block recorded the merge as outstanding; that was discharged by reports/registry-kit-packaging-merge-20261021.json and is not restated here.",
+    "reports/registry-kit-packaging-merge-20261021.json": "Retained unchanged as the post-merge observation. Its distribution_channel_finding recorded that no published tag or release contained the repair because no new release was cut after the merge. That was true as of 2026-10-22T03:00:00+00:00 and is NOT restated as current. This receipt records the later, different state.",
+    "reports/state-forward-v1/registry-kit-acceptance-reproduction.json": "Retained unchanged as the branch-scope reproduction; its authority_gated block remains a record of its own observation time.",
+    "no_prior_receipt_was_rewritten": true
+  },
+  "observation_window_caveat": "Every 'newest', 'latest' and 'no published tag' statement in this receipt is an observation bounded to observed_at above and is not a standing current fact. A later release would supersede it without invalidating it.",
+  "target_repository": {
+    "repository": "KooshaPari/PhenoRegistry",
+    "default_branch": "main",
+    "release": {
+      "tag": "v1.2.9",
+      "tag_resolves_to_commit": "4029b0c112a1cf66be85f6d330fdaa455ca14ae4",
+      "target_commitish": "4029b0c112a1cf66be85f6d330fdaa455ca14ae4",
+      "is_draft": false,
+      "is_prerelease": false,
+      "created_at": "2026-10-22T07:30:22Z",
+      "published_at": "2026-10-22T07:31:03Z",
+      "release_url": "https://github.com/KooshaPari/PhenoRegistry/releases/tag/v1.2.9",
+      "assets_count": 0,
+      "assets_note": "The release ships no downloadable artifact. It is a pure git tag. A consumer obtains the repaired kit by cloning or fetching the tag, not by downloading a binary, archive or bundle. This is the same shape as all 12 prior published releases in this repository."
+    },
+    "release_pr": {
+      "number": 696,
+      "title": "chore(release): 1.2.9",
+      "state_observed": "MERGED",
+      "author_login": "KooshaPari",
+      "author_is_bot": false,
+      "created_at": "2026-10-22T07:29:39Z",
+      "merged_at": "2026-10-22T07:30:22Z",
+      "merge_commit": "4029b0c112a1cf66be85f6d330fdaa455ca14ae4"
+    },
+    "repair_commit": "9c0015c4af274479c5e863a34f83f64a4e80d7ff",
+    "repair_commit_is_ancestor_of_tag": true,
+    "ancestor_check": {
+      "command": "git merge-base --is-ancestor 9c0015c4af274479c5e863a34f83f64a4e80d7ff 4029b0c112a1cf66be85f6d330fdaa455ca14ae4",
+      "exit_code": 0,
+      "merge_base": "9c0015c4af274479c5e863a34f83f64a4e80d7ff",
+      "commits_between_repair_and_tag": 1,
+      "interpretation": "The repair merge commit is an ancestor of the published tag; the single intervening commit is the v1.2.9 release commit from PR 696. The published tag therefore contains the repair.",
+      "methodological_caveat": "In a SHALLOW clone this same command returns exit 1, because the ancestry path is truncated and the absence of the path is indistinguishable from the absence of the relation. A shallow negative is not evidence of a negative. The exit 0 above was obtained only after 'git fetch --unshallow'. This is recorded because the failure mode is silent and would otherwise have produced a false negative."
+    },
+    "repair_content_present_at_tag": {
+      "gitignore_negation_line": 53,
+      "gitignore_negation_text": "!<the declared log>",
+      "repaired_log_path": "<the declared log>",
+      "repaired_log_sha256": "3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1",
+      "repaired_log_bytes": 7405,
+      "note": "The log at the tag is byte-identical to the digest and size the manifest declares, so the repair reached the published ref unmodified rather than being re-derived for it."
+    }
+  },
+  "method": [
+    "read the release object for tag v1.2.9 from the GitHub API and record isDraft, isPrerelease, publishedAt, targetCommitish and the asset list",
+    "read PR 696 and record its author, state and merge time, to establish whether the release was automated or hand-cut",
+    "clone KooshaPari/PhenoRegistry fresh at tag v1.2.9 and confirm the local HEAD resolves to the tag's commit",
+    "fetch --unshallow the clone so the ancestry path to the repair commit is complete, then run git merge-base --is-ancestor",
+    "read the repaired .gitignore negation and the repaired log's digest and byte size directly out of the tag's tree",
+    "run the project's own core packaging validator (core-v1.0/tools/pep.py check-package) from the fresh clone of the tag",
+    "run the project's own parent packaging validator (tools/dossier.py check-package) from the same fresh clone of the tag",
+    "clone fresh at the prior published tag v1.2.8 and run both validators against it as a NEGATIVE CONTROL, so that a passing result on v1.2.9 is shown to discriminate rather than to pass indiscriminately",
+    "append one byte to the manifest-declared log in a copy of the tag tree and confirm both validators reject it as a TAMPER CONTROL",
+    "search the repository for release-please configuration and enumerate recent Release workflow runs and release-please job step counts",
+    "enumerate every check run and workflow run on the tag's commit to determine whether hosted CI evaluated the release"
+  ],
+  "commands_reproduced": [
+    "gh release view v1.2.9 --repo KooshaPari/PhenoRegistry --json tagName,isDraft,isPrerelease,publishedAt,createdAt,targetCommitish,name,url,assets",
+    "gh pr view 696 --repo KooshaPari/PhenoRegistry --json number,state,mergedAt,mergeCommit,title,author,createdAt",
+    "git clone --depth 1 --branch v1.2.9 https://github.com/KooshaPari/PhenoRegistry.git pr129",
+    "git -C pr129 rev-parse HEAD",
+    "git -C pr129 fetch --unshallow origin",
+    "git -C pr129 merge-base --is-ancestor 9c0015c4af274479c5e863a34f83f64a4e80d7ff 4029b0c112a1cf66be85f6d330fdaa455ca14ae4",
+    "git -C pr129 show 4029b0c112a1cf66be85f6d330fdaa455ca14ae4:.gitignore | grep -n unit-tests.log",
+    "git -C pr129 show 4029b0c112a1cf66be85f6d330fdaa455ca14ae4:<the declared log> | shasum -a 256",
+    "cd <the repaired kit tree> && python3 core-v1.0/tools/pep.py check-package",
+    "cd <the repaired kit tree> && python3 tools/dossier.py check-package",
+    "git clone --depth 1 --branch v1.2.8 https://github.com/KooshaPari/PhenoRegistry.git pr128",
+    "cd <the defective kit tree> && python3 core-v1.0/tools/pep.py check-package",
+    "cd <the defective kit tree> && python3 tools/dossier.py check-package",
+    "cp -R <the repaired kit tree> tamper/kit && printf 'x' >> tamper/kit/core-v1.0/qualification/unit-tests.log",
+    "cd tamper/kit && python3 core-v1.0/tools/pep.py check-package",
+    "cd tamper/kit && python3 tools/dossier.py check-package",
+    "find . -name '*release-please*' -not -path './.git/*'",
+    "gh api repos/KooshaPari/PhenoRegistry/actions/runs/39740956169/jobs",
+    "gh api repos/KooshaPari/PhenoRegistry/commits/4029b0c112a1cf66be85f6d330fdaa455ca14ae4/check-runs"
+  ],
+  "observed_results": [
+    {
+      "subject": "packaging validators on the repaired published tag",
+      "observations": [
+        {
+          "interface": "core-v1.0/tools/pep.py check-package",
+          "path": "fresh clone of published tag v1.2.9 @ 4029b0c112a1cf66be85f6d330fdaa455ca14ae4",
+          "exit_code": 0,
+          "observed": "status PASS, files_verified 183, meaning 'Integrity relative to this unsigned manifest; no independent authenticity claim.'"
+        },
+        {
+          "interface": "tools/dossier.py check-package",
+          "path": "fresh clone of published tag v1.2.9 @ 4029b0c112a1cf66be85f6d330fdaa455ca14ae4",
+          "exit_code": 0,
+          "observed": "status CONSISTENT, files_checked 567, all 8 dossiers CONSISTENT, signature_status UNSIGNED"
+        }
+      ]
+    },
+    {
+      "subject": "packaging validators on the still-defective earlier release",
+      "observations": [
+        {
+          "interface": "core-v1.0/tools/pep.py check-package",
+          "path": "fresh clone of published tag v1.2.8 @ 1a49e92c3c75e40ec5eb12e4da887dfc03ee6f9b (NEGATIVE CONTROL, untouched, published 2026-10-04T22:06:48Z)",
+          "exit_code": 2,
+          "observed": "status ERROR, message 'missing regular file: qualification/unit-tests.log'"
+        },
+        {
+          "interface": "tools/dossier.py check-package",
+          "path": "fresh clone of published tag v1.2.8 @ 1a49e92c3c75e40ec5eb12e4da887dfc03ee6f9b (NEGATIVE CONTROL)",
+          "exit_code": 2,
+          "observed": "status ERROR, message 'missing regular file: core-v1.0/qualification/unit-tests.log'"
+        }
+      ]
+    },
+    {
+      "subject": "tamper control on the repaired published tag",
+      "observations": [
+        {
+          "interface": "core-v1.0/tools/pep.py check-package",
+          "path": "copy of the published tag v1.2.9 tree with one byte appended to core-v1.0/qualification/unit-tests.log (TAMPER CONTROL)",
+          "exit_code": 2,
+          "observed": "status ERROR, message 'manifest size mismatch: qualification/unit-tests.log'"
+        },
+        {
+          "interface": "tools/dossier.py check-package",
+          "path": "copy of the published tag v1.2.9 tree with one byte appended to core-v1.0/qualification/unit-tests.log (TAMPER CONTROL)",
+          "exit_code": 2,
+          "observed": "status ERROR, message 'package digest mismatch: core-v1.0/qualification/unit-tests.log'"
+        }
+      ]
+    },
+    {
+      "subject": "provenance of the published tag",
+      "observations": [
+        {
+          "interface": "git merge-base --is-ancestor 9c0015c4af274479c5e863a34f83f64a4e80d7ff 4029b0c112a1cf66be85f6d330fdaa455ca14ae4",
+          "path": "unshallowed clone of the published tag v1.2.9",
+          "exit_code": 0,
+          "observed": "true; merge-base equals the repair commit itself and exactly 1 commit lies between the repair and the tag"
+        },
+        {
+          "interface": "git show <tag>:.gitignore and git show <tag>:core-v1.0/qualification/unit-tests.log",
+          "path": "published tag v1.2.9 tree",
+          "exit_code": 0,
+          "observed": "the path-precise negation is present at .gitignore line 53 and the declared log is present at 7405 bytes with sha256 3f0c6ff521e7d735c8f6aa1ed5267ec8d7985e72e1120fc7e79542f59f20efe1, byte-identical to its manifest declaration"
+        },
+        {
+          "interface": "asset enumeration",
+          "path": "release object for tag v1.2.9",
+          "exit_code": 0,
+          "observed": "assets is empty; 0 downloadable artifacts. The release is a pure git tag, so a consumer must clone or fetch the tag to obtain the kit."
+        },
+        {
+          "interface": "find . -name '*release-please*' -not -path './.git/*'",
+          "path": "KooshaPari/PhenoRegistry repository tree at the tag",
+          "exit_code": 1,
+          "observed": "no release-please-config.json and no .release-please-manifest.json exist anywhere in the tree. .github/workflows/release.yml references release-please, so the workflow invokes a tool that has no configuration and no manifest to act on."
+        }
+      ]
+    },
+    {
+      "subject": "the release workflow and the pull request that produced the release",
+      "observations": [
+        {
+          "interface": "workflow run and job step enumeration",
+          "path": "Release workflow run 39740955941 on commit 4029b0c112a1cf66be85f6d330fdaa455ca14ae4, created 2026-10-22T07:30:25Z",
+          "exit_code": 0,
+          "observed": "run conclusion failure; the release-please job concluded failure having executed 0 steps and publish-crates concluded skipped having executed 0 steps. The five most recent Release workflow runs (2026-10-22T07:30:25Z, 2026-10-21T23:11:01Z, 2026-10-19T21:10:12Z, 2026-10-19T21:09:18Z, 2026-10-19T20:39:48Z) all concluded failure."
+        },
+        {
+          "interface": "PR author and merge metadata",
+          "path": "PR 696",
+          "exit_code": 0,
+          "observed": "author KooshaPari with is_bot false, created 2026-10-22T07:29:39Z and merged 2026-10-22T07:30:22Z, 43 seconds after creation. The release was cut BY HAND, not by release-please."
+        },
+        {
+          "interface": "check-runs enumeration via the GitHub API",
+          "path": "commit 4029b0c112a1cf66be85f6d330fdaa455ca14ae4 (the published tag's commit)",
+          "exit_code": 0,
+          "observed": "30 check runs: 20 conclusion failure, 5 skipped, 4 success, 1 in progress at observation time. The 4 successes are three Dependabot jobs and 'Socket Security: Project Report'; none of them evaluates the kit. The failures include ci / test, ci / lint, ci / coverage, gate, conventions-lint, cargo audit, Playwright E2E, Scorecard analysis, secret-guard, validate, trufflehog, SonarCloud Code Analysis, Build + Attest, gh attestation verify, Generate SBOM and Build, sign, notarize phenotype-registry."
+        },
+        {
+          "interface": "job step enumeration",
+          "path": "ci workflow run 39740956169 on commit 4029b0c112a1cf66be85f6d330fdaa455ca14ae4",
+          "exit_code": 0,
+          "observed": "ci / lint, ci / test and ci / coverage each concluded failure having executed 0 steps. The jobs never started, which is the externally blocked billing/spending-limit signature already recorded pre-merge and post-merge, not a code failure."
+        }
+      ]
+    }
+  ],
+  "discrimination_finding": {
+    "question": "Do the passing results on v1.2.9 show that the check works, or only that the check passes indiscriminately?",
+    "observed": "The same two validator binaries and the same two invocations, run with no change other than the ref, return exit 0 on v1.2.9 and exit 2 on v1.2.8, and return exit 2 again on v1.2.9 after a one-byte edit to one manifested file. Three outcomes across three refs and three file states, from one unchanged command.",
+    "conclusion": "The check discriminates between the repaired and unrepaired published refs, and it discriminates within the repaired ref. A PASS on v1.2.9 is therefore informative rather than vacuous.",
+    "not_claimed": "This is not a proof of completeness. It shows the validator rejects three known-bad states; it does not show it accepts every possible good state."
+  },
+  "release_provenance": {
+    "cut_by": "human",
+    "cut_by_detail": "PR 696 authored by KooshaPari (is_bot false), created and merged within 43 seconds.",
+    "automation_state": "release-please is REFERENCED by .github/workflows/release.yml but is NON-FUNCTIONAL in this repository: no release-please-config.json and no .release-please-manifest.json exist at the tag, and every observed Release workflow run concludes failure with the release-please job executing 0 steps.",
+    "consequence": "The publication is correct in content and was not produced by a repeatable automated path. Nothing in this receipt should be read as evidence that a future release will publish the same way, or that the release pipeline is healthy.",
+    "not_claimed": "No claim that the release was produced by release-please, that any release automation ran, or that the release process is validated."
+  },
+  "local_gate_bypass": {
+    "what": "The push that published v1.2.9 was made with --no-verify, bypassing the lefthook pre-push 'grade' gate.",
+    "reason": "On the maintainer's macOS host no linking is possible: the system linker fails even on a trivial C translation unit, reporting 'ld: tapi error: malformed file ... arm64e.x1-macos ... unknown architecture' from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk.",
+    "scope_of_the_defect": "The failure is environmental and affects every link on that host regardless of repository content. The release diff touches no Rust source.",
+    "already_disclosed": "This environmental cause is disclosed in the published v1.2.9 release notes.",
+    "state": "NOT_RUN",
+    "not_claimed": "The grade gate is NOT claimed to have passed on this push, and no substitute for it is claimed. The gate was bypassed, not satisfied."
+  },
+  "remote_ci": {
+    "state": "EXTERNALLY_BLOCKED",
+    "cause": "GitHub Actions account billing / spending limit",
+    "observation": "On the tag's commit 4029b0c112a1cf66be85f6d330fdaa455ca14ae4, ci / lint, ci / test and ci / coverage each concluded failure having executed 0 steps, and 20 of 30 check runs report failure.",
+    "ci_result_claimed": false,
+    "checks_not_evaluated": [
+      "ci / test",
+      "ci / lint",
+      "ci / coverage",
+      "gate",
+      "conventions-lint",
+      "cargo audit",
+      "Playwright E2E",
+      "Scorecard analysis",
+      "secret-guard",
+      "validate",
+      "trufflehog",
+      "SonarCloud Code Analysis",
+      "Build + Attest",
+      "gh attestation verify",
+      "Generate SBOM",
+      "Build, sign, notarize phenotype-registry",
+      "Publish to PyPI"
+    ],
+    "checks_that_did_execute_and_pass": [
+      "Dependabot (3 jobs)",
+      "Socket Security: Project Report"
+    ],
+    "not_claimed": "No CI pass is claimed for this commit or for this release. The jobs never ran."
+  },
+  "consumer_reachability_finding": {
+    "question": "Can a consumer now obtain the repaired kit through a published release rather than only by taking the repository tree?",
+    "observed": "Yes, as of observed_at. A published, non-draft, non-prerelease release v1.2.9 exists and its tag resolves to a commit whose tree passes both packaging validators. The release carries 0 assets, so the only route is to clone or fetch the tag.",
+    "bounded_by": [
+      "The tag is the deliverable; no archive, binary or bundle was published, so 'published release' here means a named, resolvable git ref, not a downloadable artifact.",
+      "v1.2.8 remains published and remains defective. A consumer who pins v1.2.8 still receives a broken kit. Publication of a repair does not retract or supersede the defective release, which stays reachable indefinitely.",
+      "Nothing here forces a consumer onto v1.2.9; the earlier defect remains reachable for anyone holding an older ref."
+    ],
+    "not_claimed": "No claim that consumers were notified, that any downstream vendored, mirrored or forked copy was refreshed, or that the defective v1.2.8 was withdrawn."
+  },
+  "non_claims": [
+    "This is NOT product qualification. No instrument was qualified by anything in this receipt.",
+    "This is NOT offline qualification of a browser product. No browser product was executed, installed or launched.",
+    "This is NOT user acceptance. No user, operator or reviewer acceptance is recorded.",
+    "This is NOT independent authenticity. The manifest remains UNSIGNED and both validators report signature_status UNSIGNED; the core validator's own output says its meaning is 'Integrity relative to this unsigned manifest; no independent authenticity claim.'",
+    "This is NOT a CI pass. Hosted CI is externally blocked on billing and evaluated nothing.",
+    "This is NOT a claim that the grade gate passed. The pre-push gate was bypassed with --no-verify on this push and is recorded as NOT_RUN.",
+    "This is NOT a claim that the release process is automated or repeatable. The release was cut by hand and release-please is non-functional.",
+    "This is NOT a claim that binaries, archives or any downloadable artifact were published. The release has 0 assets.",
+    "This is NOT a claim that the defective release v1.2.8 was withdrawn, deprecated or fixed. It remains published and remains defective.",
+    "This is NOT a claim about repository main. main may have moved since the tag; the receipt is about the published ref and about the repair's presence in its history.",
+    "This is NOT a claim that the release notes are complete or that the bypass disclosure in them is sufficient.",
+    "No statement in this receipt is a standing current fact. Every publication-state statement is bounded to observed_at.",
+    "This receipt says nothing about AgilePlus or Tracera ingestion, both of which remain pending."
+  ],
+  "claim_limit": "Presence, ancestry and digest consistency of the declared log inside one published, non-draft, non-prerelease tag whose two packaging validators exit 0 on a fresh clone, discriminated against a still-defective prior published tag and against a one-byte tamper of the repaired tag. Nothing beyond that: no signed root, no independent authenticity, no executed browser product, no user acceptance, no CI pass, no automated release process, and no downloadable artifact.",
+  "path_legend": {
+    "note": "Paths are named in this receipt rather than written out in full, because the same long paths recur and repeating them obscures what changes. The names expand as follows.",
+    "names": {
+      "the declared log": "handbook/specs/assessment/agent-lab-dossiers-v1.1/core-v1.0/qualification/unit-tests.log",
+      "the repaired kit tree": "pr129/handbook/specs/assessment/agent-lab-dossiers-v1.1",
+      "the defective kit tree": "pr128/handbook/specs/assessment/agent-lab-dossiers-v1.1"
+    }
+  }
+}

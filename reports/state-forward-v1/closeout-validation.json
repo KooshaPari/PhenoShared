@@ -1,8 +1,8 @@
 {
-  "observed_at": "2026-10-22T08:37:06+00:00",
+  "observed_at": "2026-10-28T00:51:21+00:00",
   "snapshot_id": "browser-sfd-20261017T2237Z",
-  "source_sha256": "4a4776df37bad3cffa1e9c3a61e612a10aba73405c2ddffe416cced8331a9708",
-  "prior_source_sha256": "6f9fb08160234d7ea7ed62e3ad7334f19e9ba53e3d1f0c95231bbb4b88a8225b",
+  "source_sha256": "326c12102b7432c135a0c20b5b174c8f34881b69a5162b025f8461583ecd0803",
+  "prior_source_sha256": "1ccde51cd520e168f33ce07091648884fdd69535cad0aaa80aab13d7a170ccb0",
   "source_digest_rebound": true,
   "checks": [
     {
@@ -23,7 +23,7 @@
     {
       "name": "packaging_repair_is_not_product_completion",
       "status": "EXPECTED_REJECTION",
-      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance; the merge does not change that. This check makes no claim about the status of any published release: published-release status is a live external fact that changes when an owner cuts a release, so it belongs in a separately dated observation rather than in a current-facing check. See reports/registry-kit-packaging-merge-20261021.json for what was observed at its recorded observation time."
+      "reason": "Package integrity relative to an UNSIGNED manifest is not independent authenticity, product completion, or user acceptance; neither the merge nor the publication changes that. This check makes no claim about the status of any published release: published-release status is a live external fact that changes when an owner cuts a release, so it belongs in a separately dated observation rather than in a current-facing check. See reports/registry-kit-publication-20261022.json for what was observed at its recorded observation time."
     },
     {
       "name": "packaging_repair_ci_evaluation",
@@ -92,5 +92,5 @@
   },
   "leaf_denominator_note": "Derived from the previous revision of this receipt: formal-leaf denominator 25 -> 25.",
   "scope_limit": "Knowninspectedfrontier only; doesnotclaimexhaustivechat/repository/behaviorcoverage",
-  "refresh_note": "Derived on this run rather than carried forward. source_sha256 moved 6f9fb08160234d7ea7ed62e3ad7334f19e9ba53e3d1f0c95231bbb4b88a8225b -> 4a4776df37bad3cffa1e9c3a61e612a10aba73405c2ddffe416cced8331a9708 Derived from the previous revision of this receipt: formal-leaf denominator 25 -> 25. The checks list is transcribed verbatim from the canonical dossier, so this receipt cannot disagree with the narrative that states what the evidence does and does not establish."
+  "refresh_note": "Derived on this run rather than carried forward. source_sha256 moved 1ccde51cd520e168f33ce07091648884fdd69535cad0aaa80aab13d7a170ccb0 -> 326c12102b7432c135a0c20b5b174c8f34881b69a5162b025f8461583ecd0803 Derived from the previous revision of this receipt: formal-leaf denominator 25 -> 25. The checks list is transcribed verbatim from the canonical dossier, so this receipt cannot disagree with the narrative that states what the evidence does and does not establish."
 }
