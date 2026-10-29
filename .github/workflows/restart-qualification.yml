@@ -1,0 +1,33 @@
+name: Manual client restart qualification
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restart:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'qualify-restart'
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Synthetic host and two native client processes
+        timeout-minutes: 10
+        run: |
+          export HARNESSDESK_RESTART_ROOT="$RUNNER_TEMP/restart-fixture"
+          python3 tools/qualification/restart_host.py "$HARNESSDESK_RESTART_ROOT" &
+          fixture_pid=$!
+          trap 'kill "$fixture_pid" 2>/dev/null || true' EXIT
+          sleep 1
+          if HARNESSDESK_RESTART_PHASE=before swift test --package-path Packages/HarnessDeskCore --jobs 2 --filter RestartFixtureTests; then
+            echo 'Expected owned client process to be killed' >&2
+            exit 1
+          fi
+          test -f "$HARNESSDESK_RESTART_ROOT/killed-client"
+          sleep 2
+          cat "$HARNESSDESK_RESTART_ROOT/host.json"
+          HARNESSDESK_RESTART_PHASE=after swift test --package-path Packages/HarnessDeskCore --skip-build --filter RestartFixtureTests
+          swift test --package-path Packages/HarnessDeskCore --skip-build --filter ACPCheckpointTests

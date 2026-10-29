@@ -1,0 +1,31 @@
+[package]
+name = "harnessdesk-bridge"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+futures-util = "0.3"
+hex = "0.4"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+hyper-util = { version = "0.1", features = ["server-auto", "service", "tokio"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-pemfile = "2"
+rustix = { version = "1", features = ["fs", "process"] }
+
+portable-pty = "0.8.1"
+ring = "0.17"
+
+[dev-dependencies]
+tokio-tungstenite = "0.29"
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+rsa = { version = "0.9.10", features = ["sha2"] }

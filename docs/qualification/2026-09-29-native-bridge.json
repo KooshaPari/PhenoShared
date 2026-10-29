@@ -1,0 +1,186 @@
+{
+  "date": "2026-09-29",
+  "sourceCommit": "4eff3ba",
+  "localReceipts": [
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-resume-swift3.log",
+      "sha256": "81b1c44670b85f42cfde437a764fe4443f52c5ee726be242d44e553c09cdc3f0"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-pty-test.log",
+      "sha256": "506de233b3147efea454740cae0d1dab7d1e604151aa6e0f731f4155e59c54da"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-resume-bridge-build2.log",
+      "sha256": "ba9a64fe2565b082e9e1c99c739b3192a5aa97d01d72be421a516c5eb5cf335a"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-resume-mac.log",
+      "sha256": "e549d90eef512e400330c7f016570fd7127472427bbbf2cedd8b4f928a857825"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-resume-ios2.log",
+      "sha256": "119bef581a4d5154ce991b62fa88bd026ceb626a4f8c6a7822a4f4aceae1a222"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-adapter-witness.log",
+      "sha256": "b8d98886fb62ca42d2ec0808b1f0e798f05620ed489b72b1cee9d4ebaf8e92f6"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-forge-bridge-actor2.log",
+      "sha256": "5f7285a1b79b57a44582b9443196d567dd0552e2bac9647ff5a3bb9ade128733"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/receipt.json",
+      "sha256": "89fdbcab0cb5601dcb49f742820807092cc7249566c5171da76796adc1f5dcb9"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-sign-mac.log",
+      "sha256": "6f2aea7cb0f2a368e7f045f7bb92a4cb9bb91a1b74e5a688eacb561fd081c4de"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-signed-mac-install.json",
+      "sha256": "5f1de74f6b271e86cbf0e0f820de232c3d04892860b08058a787c317787ce34f"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-signed-runtime-system.log",
+      "sha256": "e3c33d08eb91629fb9f0f81a784c26bb5c03f844780a7eb7813b22f190497d06"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-kcode-bridge-actor2.log",
+      "sha256": "d4f054afcf77576b29af38ad4fdeb9bd651c5b9c056efe97a1428ea191559171"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/kcode-actor-receipt.json",
+      "sha256": "0d23bbb6c0fcb37d9f846c28a47b84ca4addd37972dc2ce75469a8d6c3b0bbaf"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-mac-development-provision.log",
+      "sha256": "a4d8b8a2e18e95452a8f5178dc719744467db006940838e39d6611d92356dfbb"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-native-actor-test2.log",
+      "sha256": "2c5fb6743b2149556b2ce45acbbe160bf032ef08d485c5c0601b22b0410ef82c"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-no-push-control.log",
+      "sha256": "6a92b7c3404dc75fc8638a52cbf0b7f005d405ae2d4a1599cd34b259e9a01c64"
+    },
+    {
+      "file": ".qualification/receipts/2026-09-29/harnessdesk-attachment-tests2.log",
+      "sha256": "70a5fe0a7c86ed20ae8aeb8a18492d4a0533c21dc16919b17840f7deca2d4b65"
+    }
+  ],
+  "gates": {
+    "swiftPackage": {
+      "status": "passed",
+      "tests": 6
+    },
+    "nativeMacBuild": {
+      "status": "passed",
+      "signed": false
+    },
+    "nativeIOSSimulatorBuild": {
+      "status": "passed",
+      "signed": false
+    },
+    "nativeMacUnsignedLaunch": {
+      "status": "passed",
+      "secondsAlive": 4,
+      "uiAcceptance": false
+    },
+    "nativeMacDeveloperIDSignature": {
+      "status": "passed",
+      "timestamp": true,
+      "hardenedRuntime": true
+    },
+    "nativeMacSignedInstallLaunch": {
+      "status": "failed",
+      "exitSignal": 9,
+      "observedCause": "AMFI no matching profile for restricted entitlements"
+    },
+    "forgeOriginalToolBridge": {
+      "status": "passed",
+      "artifactSource": "0d4146b55da305e7ac0d275b109f17dea9c8ee14",
+      "artifactBinarySha256": "5add631add7d1134e3af8bd09cd58d6240f098356c0e72e6c546a6d57d3f47ef",
+      "checks": [
+        "same actor and runtime with explicit control",
+        "pending original question survives WebSocket detach",
+        "answer reaches original tool result",
+        "allow executes once",
+        "reject prevents execution",
+        "cancel prevents execution",
+        "duplicate original response fails closed"
+      ],
+      "excluded": [
+        "completed-command retry after journal eviction",
+        "native UI interaction",
+        "physical device"
+      ]
+    },
+    "kcodeOriginalToolBridge": {
+      "status": "passed",
+      "artifactSource": "5ad1daf749c87f51682834c211fa2b62a3810664",
+      "artifactBinarySha256": "d649bc210a4dbcc29d6e501208d683d45e4a6191ba8a0bc58a2df32e8f89cb5a",
+      "runtimeGeneration": "not exposed; unknown",
+      "checks": [
+        "same persistent session explicit control",
+        "pending original question survives WebSocket detach",
+        "answer reaches original tool result",
+        "reject and cancel prevent execution",
+        "allow executes marker",
+        "duplicate original response fails closed"
+      ],
+      "excluded": [
+        "pending session reload or control reacquisition",
+        "cleanup race",
+        "native UI",
+        "physical device"
+      ]
+    },
+    "simulatorInstallLaunch": {
+      "status": "pending",
+      "observation": "install command timed out after 120 seconds; inventory followup pending"
+    },
+    "nativeMacProvisioning": {
+      "status": "not qualified",
+      "observed": "Xcode automatic provisioning has no account/profile for selected existing Development identity team; Developer ID static signing succeeds but restricted APNs profile is absent"
+    },
+    "nativeSwiftForgeOriginalQuestion": {
+      "status": "passed",
+      "test": "AdapterInteractionTests.nativeModelResolvesOriginalActorQuestion",
+      "testFileSha256": "36b203dcddd9fb494fb363ef81a3a67671ea2a6fc2e3a807f72c8855c904d874",
+      "artifactSource": "0d4146b55da305e7ac0d275b109f17dea9c8ee14",
+      "testsPassed": 1,
+      "seconds": 8.749,
+      "uiAcceptance": false,
+      "checks": [
+        "Foundation WebSocket client",
+        "passive attach then explicit control",
+        "native form validation",
+        "original request response",
+        "turn completion"
+      ]
+    },
+    "signedMacWithoutPushNegativeControl": {
+      "status": "passed",
+      "secondsAlive": 5,
+      "qualifiesProductionAPNsBuild": false,
+      "difference": "restricted APNs entitlement removed only from isolated control copy"
+    },
+    "attachments": {
+      "status": "passed local negative controls",
+      "testDate": "2026-09-29",
+      "testsPassed": 5,
+      "checks": [
+        "selected UTF8 and binary embedding",
+        "256 KiB accepted; one extra byte rejected",
+        "unsupported content rejected",
+        "invalid image rejected",
+        "8192-pixel boundary accepted; 8193 rejected",
+        "selection count rejected before file I/O"
+      ],
+      "nativePickerWorkflow": "not qualified"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+name: Manual bridge qualification
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bridge-qualification-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  bridge:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'qualify-bridge'
+    name: Bridge tests (standard Ubuntu)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - name: Checkout exact requested revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Record source and toolchain
+        run: |
+          git rev-parse HEAD
+          rustc --version
+          cargo --version
+          /usr/bin/python3 --version
+          /usr/bin/openssl version
+      - name: Run bridge tests
+        run: cargo test --manifest-path bridge/Cargo.toml --locked --jobs 2
+      - name: Record scope
+        if: always()
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          Only bridge tests run here. SwiftUI/AppKit package tests and unsigned
+          macOS/iOS simulator builds require an Apple runner and remain pending.
+          No adapter fixtures, signing, APNs, installs, screenshots or device gates.
+          Standard Ubuntu usage is metered; billed standard runners are authorized.
+          EOF

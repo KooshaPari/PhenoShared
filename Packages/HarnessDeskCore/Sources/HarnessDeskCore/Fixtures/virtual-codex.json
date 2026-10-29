@@ -1,0 +1,126 @@
+[
+  {
+    "manifest": {
+      "sessionId": "2a338f49-c885-5404-8726-9e0a41871dce",
+      "label": "Jcode [virtual Codex]",
+      "harness": "Jcode",
+      "parserSource": "codex",
+      "synthetic": true,
+      "actionsEnabled": false,
+      "schemaCommit": "32f578485143354d1c321840a3e990aabdbaca9c",
+      "hostId": "synthetic-host",
+      "paneId": "synthetic-jcode-pane",
+      "nativeSessionId": "synthetic-demo",
+      "origin": "harnessdesk-synthetic-fixture"
+    },
+    "rows": [
+      {
+        "timestamp": "2026-09-27T00:00:00.000Z",
+        "type": "session_meta",
+        "payload": {
+          "id": "2a338f49-c885-5404-8726-9e0a41871dce",
+          "session_id": "2a338f49-c885-5404-8726-9e0a41871dce",
+          "timestamp": "2026-09-27T00:00:00.000Z",
+          "cwd": "/synthetic/harnessdesk",
+          "originator": "harnessdesk_virtual_fixture",
+          "cli_version": "experimental",
+          "source": "cli",
+          "model_provider": "synthetic",
+          "base_instructions": {
+            "text": "Jcode [virtual Codex]"
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-27T00:00:00.000Z",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Synthetic fixture: say hello."
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "2026-09-27T00:00:00.000Z",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "Jcode [virtual Codex]: Hello from the synthetic transcript."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "manifest": {
+      "sessionId": "1aeea93b-3bc7-5779-ac47-49c0f3de5278",
+      "label": "Forge [virtual Codex]",
+      "harness": "Forge",
+      "parserSource": "codex",
+      "synthetic": true,
+      "actionsEnabled": false,
+      "schemaCommit": "32f578485143354d1c321840a3e990aabdbaca9c",
+      "hostId": "synthetic-host",
+      "paneId": "synthetic-forge-pane",
+      "nativeSessionId": "synthetic-demo",
+      "origin": "harnessdesk-synthetic-fixture"
+    },
+    "rows": [
+      {
+        "timestamp": "2026-09-27T00:00:00.000Z",
+        "type": "session_meta",
+        "payload": {
+          "id": "1aeea93b-3bc7-5779-ac47-49c0f3de5278",
+          "session_id": "1aeea93b-3bc7-5779-ac47-49c0f3de5278",
+          "timestamp": "2026-09-27T00:00:00.000Z",
+          "cwd": "/synthetic/harnessdesk",
+          "originator": "harnessdesk_virtual_fixture",
+          "cli_version": "experimental",
+          "source": "cli",
+          "model_provider": "synthetic",
+          "base_instructions": {
+            "text": "Forge [virtual Codex]"
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-27T00:00:00.000Z",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Synthetic fixture: say hello."
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "2026-09-27T00:00:00.000Z",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "Forge [virtual Codex]: Hello from the synthetic transcript."
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

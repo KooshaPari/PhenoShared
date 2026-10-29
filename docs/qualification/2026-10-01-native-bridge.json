@@ -1,0 +1,131 @@
+{
+  "date": "2026-10-01",
+  "productCommit": "40d3d9a",
+  "bridgeSourceUnchangedSince": "4eff3ba",
+  "artifacts": {
+    "forge": {
+      "source": "61efe6e0aaadddce4490b9ea521dbd6f40c45c25",
+      "zipSha256": "e472d7bc24db05368ba72992ffddfeca675e50ef983ea92714abddf90852301a",
+      "binarySha256": "d21713f6b7779babd6425a2c2882dbfcfc2043ee773d18786e420ea75e8806cc",
+      "binaryBytes": 215291576,
+      "postWitnessBinarySha256": "d21713f6b7779babd6425a2c2882dbfcfc2043ee773d18786e420ea75e8806cc"
+    },
+    "kcode": {
+      "zipSha256": "607dcd961aeda6c297cf27cb62c3a3780832e54a524d492eb6c9d1977d9fd891",
+      "pristineBinarySha256": "361c9c97cb5018b6c1937d6e86587ae115c6f1fd81e5ccf96bebe240a6ddb6c2",
+      "buildCheckout": "507fea85d002b1d7d7cf7dc2c93eafd530806706",
+      "branchSource": "6afaaff2aaee77775d7e925f6579a04941d68d92",
+      "equalSourceTree": "cdf93dbf5a84aec329061df45173ad2169f9de0f",
+      "runCopyBeforeOct1Sha256": "ca081bbc566128d9a7190c8f5ab088f7880419873416a9ea0435c61e62b503c4",
+      "selfSignsOnLaunch": true,
+      "runCopyAfterOct1WitnessSha256": "ca081bbc566128d9a7190c8f5ab088f7880419873416a9ea0435c61e62b503c4",
+      "pristineStorage": "verified artifact.zip entry jcode; extracted duplicate removed"
+    }
+  },
+  "gates": {
+    "forgeOriginalCallbacks": {
+      "status": "passed",
+      "runtimeIdentityMatched": true,
+      "checks": [
+        "held original question survives WebSocket detach",
+        "native actor original answer",
+        "allow once",
+        "reject",
+        "cancel",
+        "duplicate original response fails closed"
+      ]
+    },
+    "forgeEvictedCommandRetry": {
+      "status": "passed",
+      "floodEvents": 2100,
+      "freshACPAttachment": true,
+      "errorCode": -32602,
+      "errorName": "command_result_expired",
+      "actorSequenceBefore": 2143,
+      "actorSequenceAfter": 2143,
+      "reexecuted": false
+    },
+    "nativeFinalArtifacts": {
+      "status": "both isolated native model witnesses passed; combined fixture failure unresolved",
+      "firstCombinedAttempt": {
+        "status": "failed",
+        "adapter": "forge",
+        "passiveLoad": "expected runtime attached; no control requested",
+        "controlLoadError": {
+          "code": -32602,
+          "message": "runtime startup failed: exit status: 1"
+        },
+        "ownerSnapshotAfterFailure": "same runtime reachable",
+        "kcodeReached": false,
+        "rootCause": "UNKNOWN; retained separately from the later isolated pass"
+      },
+      "next": "native UI/device and remaining acceptance gates; signed APNs profile required",
+      "forgeIsolated": {
+        "status": "passed",
+        "testsPassed": 1,
+        "seconds": 56.326,
+        "build": "cached --skip-build",
+        "actorSource": "61efe6e0aaadddce4490b9ea521dbd6f40c45c25",
+        "uiAcceptance": false
+      },
+      "kcodeIsolated": {
+        "status": "passed",
+        "testsPassed": 1,
+        "seconds": 19.198,
+        "build": "cached --skip-build",
+        "actorSource": "6afaaff2aaee77775d7e925f6579a04941d68d92",
+        "binaryBuildCheckout": "507fea85d002b1d7d7cf7dc2c93eafd530806706",
+        "runtimeGeneration": "not exposed; unknown",
+        "uiAcceptance": false
+      }
+    },
+    "signedMacAPNsRuntime": {
+      "status": "not qualified",
+      "required": "matching APNs provisioning profile or current private Apple credential route"
+    },
+    "simulatorRuntime": {
+      "status": "not qualified",
+      "observed": "unsigned and ad-hoc signed install/launch commands timed out; own simulator cleanup command also timed out"
+    }
+  },
+  "localReceipts": [
+    {
+      "file": ".qualification/receipts/2026-10-01/forge-original-callbacks.json",
+      "sha256": "3505e12a5b9d8d5506680e571f49ae9f166805938d4ac47cb706a6e4ab527342"
+    },
+    {
+      "file": ".qualification/receipts/2026-10-01/forge-eviction.json",
+      "sha256": "6575b39d6e5344fb0625096132af5388245222b0fc2cb5d6be7fa438c3047ac3"
+    },
+    {
+      "file": ".qualification/receipts/2026-10-01/forge-original-callbacks.log",
+      "sha256": "281e1ad5740557643bcef159257fde58180abd5758c658e5be183cf1d1b14aed"
+    },
+    {
+      "file": ".qualification/receipts/2026-10-01/forge-eviction.log",
+      "sha256": "7907299513d6d93e6cd1c12e8c8459f522fdc6f19b40edff3fcda7b81f0e08ef"
+    },
+    {
+      "file": ".qualification/receipts/2026-10-01/native-combined-attempt.log",
+      "sha256": "04a560eb0ec374ed398c1881374168768d9fc82d5125bc2284c5457957f3f5fc"
+    },
+    {
+      "file": ".qualification/receipts/2026-10-01/native-combined-wire.frames",
+      "sha256": "2c2aed7032f2f00c5ae65abb4f6d71d7feee552fd73cb63672743fd10dec3773"
+    },
+    {
+      "file": ".qualification/receipts/2026-10-01/native-forge-isolated.log",
+      "sha256": "52f522d437ad6fd54eb95e0d80d400b64f9b125afaf1a722e8969edc02b0efe0"
+    },
+    {
+      "file": ".qualification/receipts/2026-10-01/native-kcode-isolated.log",
+      "sha256": "1a3e9b09766d6d3ea0a644310953adf9c588c4e66aef381fdce3b6f4d66751b2"
+    }
+  ],
+  "limitations": [
+    "native model is distinct from native UI",
+    "physical device not exercised",
+    "no screenshots or recordings",
+    "no new build or installation in this cached stage"
+  ]
+}

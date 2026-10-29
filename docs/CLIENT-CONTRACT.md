@@ -28,14 +28,33 @@ An adapter that cannot keep a permission request pending until the user's decisi
 
 Host control is distinct from ACP and owns host-local functions that ACP does not provide: pairing/health, Herdr pane/session lookup, raw PTY attach/input/resize, scoped file transfer, diff/preview access, background session supervision, and push registration/routing. It uses JSON-RPC 2.0 messages over a transport-neutral codec. Initial transports are a local Unix-domain socket for same-host macOS use and an authenticated TLS WebSocket bound to the private/tailnet interface for remote devices. Public binding is disabled by default.
 
-Each client performs `bridge/initialize` before feature calls. The result includes the negotiated protocol version, bridge instance identity, host identity, available harness adapters, and explicit capability names with versions. Unknown capabilities are ignored. A client may call only negotiated capabilities. Breaking wire changes require a new protocol version; additive optional fields/capabilities are permitted within a version.
+Each client performs `bridge/initialize` before feature calls. The request supplies the client's supported protocol range, build identity, device identity, and supported host features. The result includes the selected protocol version, bridge instance identity, host identity, available harness adapters, and explicit capability names with versions. Unknown capabilities are ignored. A client may call only negotiated capabilities. Breaking wire changes require a new protocol version; additive optional fields/capabilities are permitted within a version.
+
+HarnessDesk host control may open an ACP connection for an installed adapter, but does not replace or extend ACP methods. `acp/open` returns an authenticated custom-transport WebSocket endpoint for one adapter connection; each text frame carries one unchanged UTF-8 ACP JSON-RPC message. The adapter may internally proxy ACP stdio to its process and mediate live-session IPC. The endpoint must preserve ACP request IDs, notifications, session lifecycle, ordering, cancellation, errors, and pending request state. This follows ACP's documented custom-transport rule; Streamable HTTP remains draft in ACP v1. A capability adapter can therefore be tested or replaced independently from raw host-control features.
+
+Session interaction ownership is opt-in when an adapter supports it. Passive browsing/history must not take ownership of a running TUI or cause duplicate runtime creation. A newly created client-owned session may be interactive by default when that adapter contract says so. An existing session becomes interactive only after an explicit takeover action, the adapter advertises and grants its ownership mechanism, and the UI displays the result. For KCode, the current adapter proposal uses `_meta: {"jcode.interactionController": true}` on `session/load`/`session/resume`; the agent advertises this under `agentCapabilities._meta`. An explicit `JCODE_ACP_CONTROL=1` process mode is another adapter-owned route. Generic clients that do not send this extension remain passive. Lease loss or contention disables prompt, cancel, and decisions until ownership is reacquired. No app may claim control merely because it can send a terminal key.
+
+Initial host-control request shapes:
+
+```json
+{"jsonrpc":"2.0","id":"init-1","method":"bridge/initialize","params":{"protocolVersions":["1"],"client":{"name":"HarnessDesk","version":"0.1"},"deviceId":"<paired-device-id>","capabilities":{"eventReplay":true,"notifications":true}}}
+```
+
+The successful result includes `protocolVersion`, `bridgeInstanceId`, `hostId`, `hostName`, and `adapters`. Each adapter has `harnessId`, `displayName`, `adapterVersion`, an `acp` object (`available`, `transport`), and host-control capability names/versions. The ACP endpoint is opaque to the client until `acp/open`; no shell command or arbitrary executable path is accepted from the client.
+
+```json
+{"jsonrpc":"2.0","id":"open-1","method":"acp/open","params":{"harnessId":"<negotiated-harness-id>","mode":"browse"}}
+```
+
+`acp/open` returns `connectionId`, `endpoint`, `transportVersion`, and optional known `sessionId`, `runtimeId`, and `paneId`. `mode` is `browse`, `new`, or `resume`; resume requires a persistent `sessionId`. `browse` opens a control connection without creating or loading a session. The client then sends ACP `initialize` over that endpoint, checks the agent's capabilities, and uses standard `session/list`/`session/load` methods if advertised. `acp/close` closes the client connection; it does not stop the host-owned session unless an explicit, separate session-close operation is requested.
 
 Initial method families (exact wire schemas belong to the first implementation PR):
 
 | Family | Responsibility |
 |---|---|
 | `bridge/initialize`, `bridge/health` | Version negotiation, host identity, adapter readiness, capability discovery |
-| `sessions/list`, `sessions/subscribe`, `sessions/resume` | Host-wide list, live metadata, resume through an adapter; ACP session pagination remains agent-owned |
+| `acp/open`, `acp/close` | Open a negotiated adapter's raw ACP JSON-RPC custom-transport channel; do not synthesize ACP methods |
+| `sessions/locate`, `sessions/subscribe` | Associate an ACP persistent session with host runtime/Herdr pane metadata; never replace agent-owned ACP session listing |
 | `terminal/attach`, `terminal/input`, `terminal/resize`, `terminal/detach` | PTY byte stream and input bound to a Herdr pane/session |
 | `events/subscribe`, `events/ack` | Sequenced replay/live bridge events with explicit gap signaling |
 | `files/list`, `files/read`, `files/write`, `files/diff`, `files/preview` | Workspace-root-scoped file features, negotiated individually |
@@ -107,4 +126,21 @@ The first client slice is limited to a real buildable app shell, host pairing/he
 - ACP v1 tool calls and permission requests: <https://agentclientprotocol.com/protocol/v1/tool-calls>
 - ACP v1 elicitation and privacy requirements: <https://agentclientprotocol.com/protocol/v1/elicitation>
 - ACP v1 cancellation: <https://agentclientprotocol.com/protocol/v1/cancellation>
+- ACP v1 transport rules: <https://agentclientprotocol.com/protocol/v1/transports>
 - SwiftTerm upstream project and MIT license: <https://github.com/migueldeicaza/SwiftTerm>.
+
+## Native restart checkpoint implementation
+
+Native ACP transport commits its applied text/tool transcript projection and
+received-frame cursor as one private atomic checkpoint bound to the exact ACP
+endpoint/connection. It never advances the resume cursor before that commit.
+Logical connection UUID is persisted before `acp/open`. Snapshot restoration and
+live subscription registration are one actor operation, preventing a gap between
+them. A successfully loaded session can restore its projection without sending
+a new load/prompt. Incomplete history loads require a fresh authoritative load.
+
+Restoration never restores interaction ownership or executable pending decisions.
+Control requires a new negotiated grant. Prompt requests are never resent by
+transport recovery. Invalid identity/checkpoint or retention limits fail closed.
+This implementation concerns structured text/tool projection; raw terminal replay,
+full device suspend semantics and power-loss durability remain separate gates.

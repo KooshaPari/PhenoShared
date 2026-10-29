@@ -1,0 +1,90 @@
+name: HarnessDesk
+options:
+  bundleIdPrefix: dev.kooshapari.harnessdesk
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+packages:
+  HarnessDeskCore:
+    path: Packages/HarnessDeskCore
+targets:
+  HarnessDeskIOS:
+    type: application
+    platform: iOS
+    entitlements:
+      path: Apps/iOS/HarnessDesk.entitlements
+      properties:
+        aps-environment: $(APNS_ENTITLEMENT_ENVIRONMENT)
+    sources:
+      - path: Apps/iOS
+    dependencies:
+      - package: HarnessDeskCore
+        product: HarnessDeskCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.kooshapari.harnessdesk.ios
+        PRODUCT_NAME: HarnessDesk
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_HarnessDeskPushEnvironment: $(APNS_ENVIRONMENT)
+        APNS_ENVIRONMENT: sandbox
+        APNS_ENTITLEMENT_ENVIRONMENT: development
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Record audio for an editable on-device voice draft.
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: Transcribe speech locally into an editable draft.
+        INFOPLIST_KEY_CFBundleDisplayName: HarnessDesk
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        CODE_SIGN_STYLE: Automatic
+      configs:
+        Release:
+          APNS_ENVIRONMENT: production
+          APNS_ENTITLEMENT_ENVIRONMENT: production
+  HarnessDeskMac:
+    type: application
+    platform: macOS
+    entitlements:
+      path: Apps/macOS/HarnessDesk.entitlements
+      properties:
+        com.apple.developer.aps-environment: $(APNS_ENTITLEMENT_ENVIRONMENT)
+    sources:
+      - path: Apps/macOS
+    dependencies:
+      - package: HarnessDeskCore
+        product: HarnessDeskCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.kooshapari.harnessdesk.macos
+        PRODUCT_NAME: HarnessDesk
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_HarnessDeskPushEnvironment: $(APNS_ENVIRONMENT)
+        APNS_ENVIRONMENT: sandbox
+        APNS_ENTITLEMENT_ENVIRONMENT: development
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Record audio for an editable on-device voice draft.
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: Transcribe speech locally into an editable draft.
+        INFOPLIST_KEY_CFBundleDisplayName: HarnessDesk
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        CODE_SIGN_STYLE: Automatic
+      configs:
+        Release:
+          APNS_ENVIRONMENT: production
+          APNS_ENTITLEMENT_ENVIRONMENT: production
+schemes:
+  HarnessDeskIOS:
+    build:
+      targets:
+        HarnessDeskIOS: all
+    run:
+      config: Debug
+  HarnessDeskMac:
+    build:
+      targets:
+        HarnessDeskMac: all
+    run:
+      config: Debug

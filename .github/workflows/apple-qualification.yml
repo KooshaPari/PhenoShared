@@ -1,0 +1,57 @@
+name: Manual Apple qualification
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple-qualification-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apple:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'qualify-apple'
+    name: Swift tests and unsigned Apple builds
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - name: Checkout requested revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Record source and toolchain
+        run: |
+          git rev-parse HEAD
+          xcodebuild -version
+          swift --version
+          xcrun --sdk iphonesimulator --show-sdk-version
+      - name: Swift package tests
+        run: swift test --package-path Packages/HarnessDeskCore --jobs 2
+      - name: Unsigned macOS build
+        run: |
+          xcodebuild -project HarnessDesk.xcodeproj -scheme HarnessDeskMac \
+            -configuration Debug -destination 'generic/platform=macOS' \
+            -derivedDataPath "$RUNNER_TEMP/mac-build" -jobs 2 \
+            -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO \
+            EXCLUDED_SOURCE_FILE_NAMES=Shaders.metal build
+      - name: Unsigned iOS simulator build
+        run: |
+          xcodebuild -project HarnessDesk.xcodeproj -scheme HarnessDeskIOS \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/ios-build" -jobs 2 \
+            -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO \
+            EXCLUDED_SOURCE_FILE_NAMES=Shaders.metal build
+      - name: Record scope
+        if: always()
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          Standard macos-26 runner; 40 minute job cap. Swift package/model tests
+          exclude opt-in real-actor fixtures without HARNESSDESK_ACTOR_MANIFEST.
+          Builds are unsigned CPU SwiftTerm; plugin exemption applies to the
+          pinned SwiftTerm dependency. No APNs, signing, install/device/UI,
+          simulator launch, microphone, screenshots, artifacts or caches.
+          EOF
