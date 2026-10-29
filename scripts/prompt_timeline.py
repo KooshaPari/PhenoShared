@@ -15,8 +15,12 @@ order. It is deliberately strict about provenance:
   Tool results share the ``user`` role, so a naive role filter reports
   thousands of fake "prompts" that are really command output.
 * Harness-generated nudges ("[auto] ...", "You have N incomplete todos ...",
-  swarm completion notices) are tagged ``auto`` and are never counted as
-  operator intent.
+  swarm completion notices, context-check notices, background-task stall
+  reports) are tagged ``auto`` and are never counted as operator intent.
+* Operator intent that reaches the session THROUGH ANOTHER LANE (a standing
+  order relayed by a fleet lane) is tagged ``relayed``: the operator really
+  did give that instruction, but did not type it here, so calling it
+  "the operator typed this" would be false.
 * A bare "." or "go" is tagged ``nudge``: it is a continuation, not a new
   instruction, and must not be read as approval of a specific action.
 * Nothing is inferred. If the session file cannot be read, the caller gets an
@@ -56,6 +60,18 @@ AUTO_PATTERNS = (
     'You have ', 'Continue working, or update the todo tool',
     '[auto]', 'Swarm await', 'New MCP tools are available',
     'Session Context', 'DM from ',
+    # Observed in this lane's record: the harness posts a compaction prompt
+    # and a background-task stall report into the user channel. Both are
+    # tooling's voice, not the operator's.
+    'Context check:', 'Background task stalled',
+)
+
+# Operator intent that arrived through another lane rather than being typed
+# here. It is a real instruction, so it is not "harness noise", but the
+# operator did not type it into this session either.
+RELAY_PATTERNS = (
+    'Standing order from the user',
+    'relayed by the',
 )
 
 NUDGE_WORDS = {'.', 'go', 'ok', 'continue', 'k', 'y', 'yes', 'next', 'and?', '?'}
@@ -86,6 +102,8 @@ def classify(text):
     """Tag a prompt by who produced it and what it does."""
     if any(p in text for p in AUTO_PATTERNS):
         return 'auto'
+    if any(p in text for p in RELAY_PATTERNS):
+        return 'relayed'
     if text.strip().lower() in NUDGE_WORDS:
         return 'nudge'
     return 'operator'
@@ -220,7 +238,7 @@ def operator_prompts(window_hours=None, limit=None, explicit=None,
 
 def counts(prompts):
     """Prompt counts by kind, for the at-a-glance strip."""
-    c = {'operator': 0, 'nudge': 0, 'auto': 0}
+    c = {'operator': 0, 'nudge': 0, 'auto': 0, 'relayed': 0}
     for p in prompts:
         c[p['kind']] = c.get(p['kind'], 0) + 1
     return c
