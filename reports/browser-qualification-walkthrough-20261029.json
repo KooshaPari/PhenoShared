@@ -1,0 +1,76 @@
+{
+  "record_id": "browser-qualification-walkthrough-20261029T0450Z",
+  "observed_at": "2026-10-29T04:50:17Z",
+  "check": "browser-qualification-walkthrough-build-and-verification",
+  "scope": "Build and verify one self-contained HTML walkthrough at ~/Exports/browser-qualification-walkthrough.html from the repo's evidence sources. Verification is file-level and headless-browser-level only. No live-desktop screenshot was taken, no site was visited, no account, grant, or product action was performed, and no browser was launched against anything other than the local artifact.",
+  "artifact": {
+    "path": "~/Exports/browser-qualification-walkthrough.html",
+    "bytes_at_verification": 278313,
+    "sha256_at_verification": "cb090c90e64ad6db543d70c8d41e3f75dbde80be4599434441c75dc7752decfb",
+    "generator": "scripts/build_session_walkthrough_html.py",
+    "single_maintained_html": true,
+    "sha_note": "The artifact embeds a live snapshot of pane and session-record state, so the digest changes when that state changes. The digest above identifies the exact bytes that passed the checks below, not an invariant of the generator."
+  },
+  "verification": {
+    "pytest": {
+      "command": "python3 -m pytest -q",
+      "result": "PASS",
+      "passed": 129
+    },
+    "contract_verifier": {
+      "command": "node scripts/verify_walkthrough_html.cjs",
+      "result": "PASS",
+      "checks_passed": 39,
+      "checks_total": 39
+    },
+    "dom_interaction_verifier": {
+      "command": "node scripts/verify_walkthrough_dom.cjs",
+      "result": "PASS",
+      "checks_passed": 15,
+      "checks_total": 15,
+      "covers": "Automated Chrome interaction against the local file: node click, node drag, and edge updates. No live-desktop screenshot was taken."
+    }
+  },
+  "content_snapshot_at_verification": {
+    "graph_nodes": 58,
+    "graph_edges": 70,
+    "edge_kinds": ["derived", "containment", "flow"],
+    "flow_spine": "S1->S7",
+    "prompt_timeline_entries": 60,
+    "trial_runs": 4,
+    "grants": 5,
+    "panes": 5,
+    "this_pane": "wA:pH"
+  },
+  "prompt_provenance_correction": {
+    "defect": "The prompt timeline labelled rows as 'the operator typed this' while the session record itself marks several of them as injected or as another lane's traffic.",
+    "fix": "Read the record's own display_role marker (system | background_task) before any wording heuristic, and extend the tooling-template blocklist with the templates observed in these two records (second compaction notice, file-activity notice, seed continuation, duplex status line, fleet lane-status dump, another lane's self-report).",
+    "after_correction": {
+      "OPERATOR": 20,
+      "HARNESS": 64,
+      "CONTINUATION": 18,
+      "RELAYED": 2
+    },
+    "honesty_statement_added": "The legend now states the basis: OPERATOR means a user-role message the harness did not mark as injected and that matches no known tooling template. The record carries no operator-authorship marker, so the page says so explicitly, including that an unknown tooling template would still read as an operator row.",
+    "commit": "c7cb7b3"
+  },
+  "claims_not_made": [
+    "Authorization compliance is UNCLEAR, not satisfied. Not every action in the record is claimed as authorized.",
+    "Exactly one browser across the run is NOT established. The attach lifecycle does not prove a second browser never existed.",
+    "The form-verifier result is 3/3 successes with one graceful Browser.close shutdown unconfirmed. It is a bounded result, not a reliability claim.",
+    "The stage-to-horizon pairing is POSITIONAL only: the source lists seven horizons in the same order as seven stages but records no field that joins them. It is not a dependency and not a schedule claim.",
+    "The 'Browser Auto / wA:p8' attribution is PROBABLE, not confirmed, and the pane identity discrepancy is surfaced rather than hidden.",
+    "No per-stage gate verdict is invented; unknown verdict dimensions remain UNKNOWN."
+  ],
+  "workspace_facts": {
+    "real_geometry": "Pane rectangles and the pane map are drawn from the actual workspace geometry, not from a schematic.",
+    "pane_identity_discrepancy": "Multiple disagreeing pane identity readings exist across sources; the page shows them side by side rather than picking one silently."
+  },
+  "supersedes": null,
+  "superseded_by": null,
+  "relation_to_prior_records": {
+    "reports/heartbeat-stall-repair-20261027.json": "Retained unchanged. It observed the management heartbeat; it makes no claim about this walkthrough artifact.",
+    "no_prior_receipt_was_rewritten": true
+  },
+  "tooling_note": "The native swarm tool was not exposed in this session's tool schema. No swarm CLI subcommand exists in the installed jcode 0.99.1 or kcode builds, and no swarm MCP server is configured in ~/.jcode/mcp.json, ~/.kcode/mcp.json, or ~/.forge/mcp.json. This receipt is therefore the report of record for this work, alongside the ledger commit."
+}
