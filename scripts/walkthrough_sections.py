@@ -93,7 +93,9 @@ def render_prompt_timeline(prompts, meta, max_rows=400):
     legend = (
         '<div class="legend">'
         '<span class="lg"><span class="tl-tag conf">OPERATOR</span> '
-        'the operator typed this</span>'
+        'read as the operator&rsquo;s own instruction: a user-role message in '
+        'the record that the harness did not mark as injected and that matches '
+        'no known tooling template</span>'
         '<span class="lg"><span class="tl-tag unc">CONTINUATION</span> '
         'a bare &ldquo;.&rdquo; or &ldquo;go&rdquo;, not a new instruction</span>'
         '<span class="lg"><span class="tl-tag na">HARNESS</span> '
@@ -101,7 +103,18 @@ def render_prompt_timeline(prompts, meta, max_rows=400):
         '<span class="lg"><span class="tl-tag unc">RELAYED</span> '
         'an operator instruction that reached this session through another '
         'lane, not typed here</span>'
-        '</div>')
+        '</div>'
+        '<div class="note">How the labels are derived. The session record marks '
+        'injected traffic itself (<code>display_role</code> = <code>system</code> '
+        'or <code>background_task</code>), and every such message is tagged '
+        '<span class="tl-tag na">HARNESS</span> on that marker alone. The rest '
+        'are separated by a blocklist of tooling templates observed in these two '
+        'records &mdash; a heuristic, not a proof. The record carries no '
+        '<em>operator</em> authorship marker, so <span class="tl-tag conf">'
+        'OPERATOR</span> means &ldquo;nothing marks this as tooling&rdquo;, '
+        'not &ldquo;the operator&rsquo;s keystrokes are proven here&rdquo;. A '
+        'tooling template this list does not know would be read as an operator '
+        'row.</div>')
 
     rows = ['<div class="matrix-wrap"><div class="tl">']
     shown = prompts[-max_rows:]

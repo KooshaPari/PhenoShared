@@ -64,6 +64,26 @@ AUTO_PATTERNS = (
     # and a background-task stall report into the user channel. Both are
     # tooling's voice, not the operator's.
     'Context check:', 'Background task stalled',
+    # Also observed: the second compaction notice, a file-activity notice,
+    # a seed-continuation instruction, a duplex status line, and a fleet
+    # lane-status dump. Each of these arrives as plain text in the user
+    # channel and would otherwise read as something the operator typed.
+    'Status check:', 'File activity:', 'Continue from the seed above.',
+    'DUPLEX STATUS ', '10m DIED',
+)
+
+# A fleet lane-status dump: "2.1 Lane A -- ... 10m DIED ...". Machine
+# written, so it is harness traffic even though it arrives as plain text
+# with no display_role marker.
+LANE_REPORT_RE = re.compile(r'^\d+\.\d+\s+Lane\s+[A-Z]')
+
+# Another lane's self-report, delivered into this channel. These are
+# written in an agent's own voice ("SESSION B ... IS DONE", "CORRECTION to
+# my SESSION B summary"), so calling them operator instructions would
+# attribute a machine statement to the operator.
+LANE_SELF_REPORT_RES = (
+    re.compile(r'^SESSION\s+[A-Z]\b'),
+    re.compile(r'^CORRECTION to my\b'),
 )
 
 # Operator intent that arrived through another lane rather than being typed
@@ -98,9 +118,21 @@ def _blocks_text(content):
     return ' '.join(parts), all_text
 
 
-def classify(text):
-    """Tag a prompt by who produced it and what it does."""
+def classify(text, display_role=None):
+    """Tag a prompt by who produced it and what it does.
+
+    ``display_role`` is the record's own marker for injected traffic
+    (``system``, ``background_task``). It is a structural fact, so it is
+    read before any wording heuristic: a message the harness marks as
+    injected is never the operator's.
+    """
+    if display_role:
+        return 'auto'
     if any(p in text for p in AUTO_PATTERNS):
+        return 'auto'
+    if LANE_REPORT_RE.match(text.strip()):
+        return 'auto'
+    if any(rx.match(text.strip()) for rx in LANE_SELF_REPORT_RES):
         return 'auto'
     if any(p in text for p in RELAY_PATTERNS):
         return 'relayed'
@@ -121,7 +153,8 @@ def _prompts_in(doc):
         s = ' '.join(text.split())
         if not s:
             continue
-        out.append({'at': (m.get('timestamp') or '')[:19], 'text': s})
+        out.append({'at': (m.get('timestamp') or '')[:19], 'text': s,
+                    'display_role': m.get('display_role')})
     return out
 
 
@@ -202,7 +235,7 @@ def operator_prompts(window_hours=None, limit=None, explicit=None,
             kept += 1
             merged[(p['at'], p['text'])] = {
                 'at': p['at'], 'text': p['text'],
-                'kind': classify(p['text']),
+                'kind': classify(p['text'], p.get('display_role')),
                 'chars': len(p['text']), 'session': sid,
                 'filtered': not is_whole,
             }
