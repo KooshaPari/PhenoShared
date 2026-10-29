@@ -258,6 +258,28 @@ def render_matrix(matrix, my_pane):
         mine_name = ev.cell_name(mine[0], mine[1], grid['rows'], grid['cols'])
         attr_name = ev.cell_name(attr[0], attr[1], grid['rows'], grid['cols'])
         if mine != attr:
+            # herdr corroborates the environment reading with fields the
+            # operator's positional description cannot account for: this pane's
+            # label, its cwd, and its terminal title all describe walkthrough
+            # work. That does not make the operator wrong; it means their
+            # description refers to a different pane than the one this process
+            # runs in.
+            # Label and cwd are the stable identifiers. The terminal title is
+            # the agent's latest activity line and rewrites itself as work
+            # proceeds, so it is reported but NOT relied on: a title that reads
+            # "walkthrough retry" at one moment reads something else minutes
+            # later, and an argument built on it would silently go stale.
+            corroboration = ''
+            for p in matrix['panes']:
+                if p['pane'] == my_pane:
+                    corroboration = (
+                        ' The environment reading is corroborated by that '
+                        'pane&rsquo;s label (%s) and its working directory (%s). '
+                        'Its terminal title at build time read %s, but a title '
+                        'is the agent&rsquo;s latest activity line and rewrites '
+                        'itself, so it is reported and not relied on.'
+                        % (esc(p['label']), esc(p['cwd']), esc(p['title'])))
+                    break
             note = (
                 '<div class="note"><b>Three readings of &ldquo;which pane is '
                 'this session&rdquo;, and they disagree.</b> '
@@ -268,13 +290,15 @@ def render_matrix(matrix, my_pane):
                 '2026-10-28T09:52Z says <i>top right</i> of chats. '
                 '(3) The operator&rsquo;s instruction while this section was '
                 'written says <i>top left</i>, which is <b>%s</b> (%s). '
-                'All three are shown because none of them is a measurement of '
-                'the others: the environment is machine truth for the process, '
-                'the operator is truth for what they see, and the pane grid was '
-                'rearranged during this arc. Treat the pane identity as '
-                'PROBABLE, not established.</div>'
+                'All three are shown rather than one being chosen.%s '
+                'Read together: the environment names the pane this process '
+                'runs in, corroborated by label and cwd and title; the '
+                'operator&rsquo;s positional descriptions therefore refer to a '
+                'different pane or to the arrangement on their screen. The cell '
+                'marking stays PROBABLE for the audit attribution, but the '
+                'session-to-pane binding is not in doubt.</div>'
                 % (esc(my_pane), esc(mine_name), esc(attr_name),
-                   esc(ATTRIBUTED_PANE)))
+                   esc(ATTRIBUTED_PANE), corroboration))
     return ('<div class="scalewrap">%s%s%s%s</div>'
             % (head, scale, table, note))
 

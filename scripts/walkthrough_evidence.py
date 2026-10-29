@@ -504,6 +504,10 @@ def herdr_matrix():
             'x': r['x'], 'y': r['y'], 'w': r['width'], 'h': r['height'],
             'label': meta.get('label') or '(unlabeled)',
             'title': (meta.get('terminal_title') or '').strip(),
+            # cwd is what lets a reader tell two similarly-labelled panes
+            # apart, so it is carried through rather than dropped.
+            'cwd': (meta.get('foreground_cwd') or meta.get('cwd')
+                    or '(not reported)'),
             'status': meta.get('agent_status') or 'unknown',
             'agent': meta.get('agent') or '-',
             'mine': pid == MY_PANE,
