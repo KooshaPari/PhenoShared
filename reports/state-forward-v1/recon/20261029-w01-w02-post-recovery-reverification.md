@@ -261,3 +261,59 @@ One thing this makes cheaper to verify later: the guard takes `(task, argv)` and
 raises, with no browser, no network and no filesystem dependency, so the
 live-negative test can reuse these same forbidden inputs rather than inventing
 new ones.
+
+---
+
+# Addendum 4: the kit survived the SECOND outage, and the verifier is now guarded in CI
+
+At 08:42Z the host failed again, with a different symptom: process creation
+raising `getpwuid(1000) failed 5` and `fopen(/etc/default/locale) failed 5`.
+The cause was the same vhdx growth that caused the morning outage - `D:` down to
+8.5 MB free with `ext4.vhdx` at 610.8 GB.
+
+Once the host returned (D: back to 2.6 GB free, enough to start), the manifest
+was re-run against the live kit:
+
+```
+manifest files : 1120
+tree files     : 1120
+missing        : 0
+size mismatch  : 0
+digest mismatch: 0
+kind mismatch  : 0
+unrecorded     : 0
+MATCH
+```
+
+and the browser binary still hashes to
+`481fea1516a1f2b76454664272f12cd9dd1f20117b21e1f1498e08bc7f872c00`.
+
+So the kit is byte-identical after **two** separate host failures in one day.
+That is the strongest statement the evidence supports, and it is still narrow:
+it covers the 1,120 recorded entries, not the correctness of what those bytes do.
+
+## The verifier now has its own tests
+
+Proving an instrument by hand once is a one-time observation: the next edit can
+weaken it and nothing notices. `tests/test_verify_kit_manifest.py` adds 14 tests
+that run on synthetic trees in a tmp dir - no kit, no network, no host - so they
+run in CI:
+
+- clean tree matches
+- bytecode caches ignored on both sides
+- corrupted digest, size change, deleted file, extra file each detected
+- `--allow-extra` permits an extra file
+- changed symlink target detected
+- a regular file replaced by a symlink detected as a KIND mismatch
+- malformed manifest is fatal rc 2, not drift rc 1, because a broken instrument
+  must not be reported as a broken subject
+- missing manifest and missing kit root are fatal rc 2
+- a manifest line that escapes the root is rejected
+- a short sha is rejected
+
+Each negative test asserts the specific counter rather than "nonzero exit", so a
+test still passes if the right check fires for the wrong reason - it does not.
+
+One test failed on first run and the failure was mine, not the tool's: the report
+pads its column labels (`size mismatch  : 1`) and my assertion had a single
+space. Assertions now read counters through a padding-insensitive pattern.
