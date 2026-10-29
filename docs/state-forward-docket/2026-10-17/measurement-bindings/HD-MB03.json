@@ -1,0 +1,28 @@
+{
+  "kind": "measurement-binding",
+  "schema_version": "1.0.0",
+  "id": "HD-MB03",
+  "record_status": "OPERATIONAL",
+  "created_at": "2026-10-17T11:20:00Z",
+  "criterion_id": "PEP-03-03-06",
+  "instance_id": "HD-I03",
+  "subject_scope": "Restart preserves required history and identity",
+  "modality": "DYNAMIC",
+  "method": "Execute exact app/bridge/adapter isolated journey; method proposed and NOT_RUN for this assessment.",
+  "expected_behavior": "Restart preserves required history and identity",
+  "units_or_anchors": "Whole consumer outcome with identity and durable output",
+  "environment_ref": "subject.json",
+  "fixtures": [],
+  "positive_control": "Known legitimate paired session completes exact selected journey.",
+  "negative_control": "Invalid credentials, identity mismatch or interrupted connection fail closed without duplicate mutation.",
+  "qualification_refs": [],
+  "resource_limit": "No paid model prompts, no capture, isolated owned data, max2buildjobs.",
+  "side_effects": [
+    "Future execution may create isolated qualification output; no product effect executed by this binding generator."
+  ],
+  "authority_ref": "records.json authority.direct_user",
+  "freshness_rule": "Relevant source/artifact/config change requires impact revalidation.",
+  "evidence_requirements": [
+    "Exact source, artifact, adapter and environment identity; positive+negative raw receipts and independent review."
+  ]
+}

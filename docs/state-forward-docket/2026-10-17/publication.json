@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-10-17T11:27:22.583135+00:00",
+  "Safari": {
+    "command": "open -a Safari /Users/kooshapari/.codex/worktrees/harnessdesk-docket-20261017/output/pdf/harnessdesk-state-forward-docket-20261017.pdf",
+    "exit_code": 0,
+    "state": "OPEN_REQUEST_SUCCEEDED",
+    "user_viewed": "UNKNOWN",
+    "user_acceptance": "NOT_OBSERVED",
+    "stderr": ""
+  },
+  "pdf_sha256": "cf4f3169af1c00cc79ca572a3c3fd7045fedfcd5f973be6e4b9e21377b6d9656",
+  "owner_remote": {
+    "branch": "codex/state-forward-docket-20261017",
+    "source_docset_commit": "f285fb4c4d1b2ba0de1a9e19f105bab56c290504",
+    "pr": "https://github.com/KooshaPari/HarnessDesk/pull/20",
+    "state": "OPEN; remote verified separately after receipt commit",
+    "default_branch": "main",
+    "default_sha": "4cda9fc62d8fece1f28946ca89e2332a531104d2",
+    "merged": false
+  },
+  "registry_remote": "PENDING_REGISTRY_OWNER",
+  "note": "No screen capture. OS-open exit0 does not establish visible page/user reading."
+}

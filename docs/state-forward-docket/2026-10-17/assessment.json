@@ -1,0 +1,31 @@
+{
+  "kind": "assessment",
+  "schema_version": "1.0.0",
+  "id": "HD-ASSESSMENT-20261017",
+  "record_status": "OPERATIONAL",
+  "assignment_id": "HD-A-20261017",
+  "epoch_id": "HD-EPOCH-KNOWN-v1",
+  "subject_digest": "sha256:a8dc3150d5c8ab65bc5db36c237287ea0768970b630135d9cf719f33c890df77",
+  "catalog_digest": "sha256:1d6e8a8f14423a541573c0c95b4921979b6da8ba01596a8268b93f6650002e58",
+  "as_of": "2026-10-17T11:20:00Z",
+  "result_ids": [
+    "HD-R01",
+    "HD-R02",
+    "HD-R03",
+    "HD-R04"
+  ],
+  "evidence_ids": [],
+  "qualification_ids": [],
+  "coverage_limitations": [
+    "Raw original operator history not exhaustively reread; memory/auditor summaries are routing evidence.",
+    "Current source15goal branches/20findings are known frontier, not an exhaustive full-history guarantee.",
+    "Independent reviewer inspected15a3e2f, older than current source743543c; explicit Forge profile correction applied.",
+    "No app launch, actual current UI/device session, real user validation or complete85%coverage receipt.",
+    "Most run facts here are worker/source reports; raw logs remain private and are not falsely promoted to accepted executed evidence.",
+    "PDF is a reading projection, not additional evidence; hashes do not authenticate claims.",
+    "Known goal membership explicitly restated14 ->15 for normative create/resume; all IDs/weights proposed, not accepted full-history denominator.",
+    "AgilePlus local specification created and confirmed; no completed work-package/governance/remote-engine durability receipt; Tracera registration NOT_RUN."
+  ],
+  "registration_state": "PENDING",
+  "assignment_digest": "sha256:8491ccbe52db9bd90b9db0d5dabb2e5ad4172cf6765acb76be6e33066230d296"
+}

@@ -1,0 +1,243 @@
+{
+  "kind": "dossier",
+  "schema_version": "1.1.0",
+  "id": "HD-DOSSIER-20261017",
+  "record_status": "OPERATIONAL",
+  "example_class": "REAL_ASSESSMENT",
+  "title": "HarnessDesk known intent and forward docket",
+  "subtitle": "Source/build progress with unaccepted current consumer journeys",
+  "purpose": "Private dependable native and read-only hosted view of owned harness sessions",
+  "boundary": "Known15goal branches,6deliverysurfaces; full historical frontier unresolved",
+  "beneficiary": "Operator on Mac and iPhone; browser passive readers after independent auth gates",
+  "authorship": "MIXED",
+  "intent_status": "Known contract mapping; proposed assessment scope awaits review",
+  "genesis_rationale": "Original Apple-first client after historical existing-client research; not an upstream fork",
+  "alternatives": [
+    "Implement the capability in an existing owner",
+    "Use a suitable existing dependency",
+    "Run a narrower experiment",
+    "Do not build"
+  ],
+  "authority": "Current user instructions in conversation; no inferred production/delete/security-bypass authority",
+  "non_goals": [
+    "Invent acceptance",
+    "Replace AgilePlus/Tracera authority",
+    "Discard historical stronger reports"
+  ],
+  "subject_identity": {
+    "source_revision": "743543cddcdd11e1236d95c30ce639b3e51ed4c6",
+    "identity_method": "PEP value digest of subject descriptor plus exact source/build digests",
+    "limitation": "Different built and integration commit identities explicitly mapped; no launch/currentuserproof"
+  },
+  "inventory": [
+    {
+      "id": "HD-G01",
+      "item": "Install/open separate native Mac and iPhone apps",
+      "declared": "Install/open separate native Mac and iPhone apps",
+      "observed_or_assumed": "Source and historical builds/process receipts; current signed launch, physical-device install and user feedback UNKNOWN",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G02",
+      "item": "Pair owned host; connect/revoke/recover truthfully",
+      "declared": "Pair owned host; connect/revoke/recover truthfully",
+      "observed_or_assumed": "Source registry/Keychain/negotiation; actual current native onboarding and negative-state usability UNKNOWN",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G03",
+      "item": "Discover and select exact existing real session passively",
+      "declared": "Discover and select exact existing real session passively",
+      "observed_or_assumed": "Cached HeliosLite native ACP profile initialize/list[] observed; no existing session/history witness. Global installed Forge profiles reject ACP. PR18 truthful discovery diagnostics source/test/build delivered; usable selection unaccepted.",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G04",
+      "item": "Read ordered history/live status with identity/provenance",
+      "declared": "Read ordered history/live status with identity/provenance",
+      "observed_or_assumed": "Source and historical model/restart fixtures; actual Mac/iPhone readability, live ordering and long-history usability unaccepted",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G05",
+      "item": "Explicit control; prompt/cancel and same-operation questions/permissions",
+      "declared": "Explicit control; prompt/cancel and same-operation questions/permissions",
+      "observed_or_assumed": "Source and isolated historical adapter/model witnesses; current app+adapter runtime and full negative-control journey unaccepted",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G06",
+      "item": "Client exit/suspend/kill/reopen preserves host task and ordered replay",
+      "declared": "Client exit/suspend/kill/reopen preserves host task and ordered replay",
+      "observed_or_assumed": "Synthetic process checkpoint evidence; actual current app/adapter/device recovery, ambiguous mutation reconciliation unaccepted",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G07",
+      "item": "Raw terminal attached to exact host pane with explicit input",
+      "declared": "Raw terminal attached to exact host pane with explicit input",
+      "observed_or_assumed": "Source/SwiftTerm/PTY; actual terminal rendering, keyboard/IME/resize/reconnect/clipboard usability unaccepted",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G08",
+      "item": "Scoped files, attachments, diff and preview",
+      "declared": "Scoped files, attachments, diff and preview",
+      "observed_or_assumed": "Source and containment/revision negatives; actual picker/conflict/save/denial/device journey unaccepted. Existing preview is text; richer rendering is unresolved scope, not automatically required",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G09",
+      "item": "Local editable voice draft with explicit send",
+      "declared": "Local editable voice draft with explicit send",
+      "observed_or_assumed": "SpeechAnalyzer source; OS26 compatibility/runtime/denial/interruption/locale/user acceptance UNKNOWN; lower app minimum does not promise voice everywhere",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G10",
+      "item": "Minimal notifications route to correct host/session",
+      "declared": "Minimal notifications route to correct host/session",
+      "observed_or_assumed": "Source; real signed APNs/device/deep-link/revoke/offline acceptance UNKNOWN",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G11",
+      "item": "Protected read-only browser on Pages and Vercel",
+      "declared": "Protected read-only browser on Pages and Vercel",
+      "observed_or_assumed": "Auth shell and immutable read-only bridge policy; functional browser transport/list/history/reconnect absent in inspected source",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G12",
+      "item": "Independent app/network/host-device authorization",
+      "declared": "Independent app/network/host-device authorization",
+      "observed_or_assumed": "Contract and Access/auth shell pieces; real three-layer login/expiry/revocation/denial unaccepted",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G13",
+      "item": "Persistent private Mac daemon/Tunnel; safe service lifecycle",
+      "declared": "Persistent private Mac daemon/Tunnel; safe service lifecycle",
+      "observed_or_assumed": "Packaging/lifecycle source and previous audit; current install/ingress/reboot/wake/update/task continuity UNKNOWN",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G14",
+      "item": "Release-quality signed install/update/rollback and documented acceptance",
+      "declared": "Release-quality signed install/update/rollback and documented acceptance",
+      "observed_or_assumed": "No complete cross-platform/harness coverage denominator, 85% proof, independent-negative matrix or signed distribution acceptance established",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT, E-AUDIT"
+    },
+    {
+      "id": "HD-G15",
+      "item": "Create/resume supported harness sessions without duplicate actors",
+      "declared": "Create/resume supported harness sessions without duplicate actors",
+      "observed_or_assumed": "Normative CLIENT-CONTRACT creation/resume intent; bridge browse-only. Capability-dependent full-product obligation, not excluded by passive CVP.",
+      "gap": "Whole current user journey unaccepted",
+      "evidence_basis": "E-INTENT"
+    }
+  ],
+  "maturity": {
+    "scenario_or_scoped_label": "Operational source assessment; no product acceptance",
+    "claim_limit": "Known inspected scope, not exhaustive history",
+    "axes": [
+      {
+        "axis": "USER_USABLE",
+        "status": "NOT_ACCEPTED",
+        "basis": "0/6 accepted surface receipts observed"
+      }
+    ],
+    "value_evidence": "No actual current user feedback receipt inspected"
+  },
+  "finding_ids": [
+    "HD-F01",
+    "HD-F02",
+    "HD-F03",
+    "HD-F04",
+    "HD-F05",
+    "HD-F06",
+    "HD-F07",
+    "HD-F08",
+    "HD-F09",
+    "HD-F10",
+    "HD-F11",
+    "HD-F12",
+    "HD-F13",
+    "HD-F14",
+    "HD-F15",
+    "HD-F16",
+    "HD-F17",
+    "HD-F18",
+    "HD-F19",
+    "HD-F20"
+  ],
+  "decision_ids": [],
+  "semantic_reviews": [
+    {
+      "topic": "Does broad source imply useful current product?",
+      "assessment": "No; exact app+adapter+consumer journey needed",
+      "support": "CPU build and focused tests demonstrate bounded implementation",
+      "countercase": "Existing client may satisfy outcome sooner; historical artifacts may not match current release",
+      "discriminator": "Isolated real existing-session history/reopen through exact Mac app",
+      "confidence_basis": "Bounded source/report audit; no invented user session"
+    }
+  ],
+  "next_action": "Qualify isolated actual adapter/profile and launchable exact Mac app, then passive history/reopen",
+  "stop_condition": "No actor creation retry without ID; no signing/auth bypass; no production changes without authority",
+  "restart_packet": {
+    "accepted_baseline": "No full product accepted; proposedknownintentv1",
+    "failed_hypotheses": [
+      "Build success equals usable app",
+      "Empty list establishes history",
+      "Report success establishes product progress"
+    ],
+    "next_reproduction": "Isolated paired exact-session passive history/reopen",
+    "budget_and_permissions": "No paid model prompts; captures forbidden; routine Git authorized"
+  },
+  "lineage": {
+    "previous_dossier_id": null,
+    "change_class": "FIRST_OPERATIONAL_DOCKET",
+    "description": "Adds supplemental Docket without replacing PR15/Registry658 historical report"
+  },
+  "provenance_notice": "Source reports and whole predicates remain UNKNOWN/PROPOSED. No instrument qualification or user acceptance invented. Actual local AgilePlus specification is separate from completion.",
+  "row_notes": [
+    {
+      "instance_id": "HD-I01",
+      "title": "Representative journey",
+      "interpretation": "Whole current predicate not executed",
+      "next_action": "Collect exact positive/negative consumer evidence"
+    },
+    {
+      "instance_id": "HD-I02",
+      "title": "Credentials denied",
+      "interpretation": "Whole current predicate not executed",
+      "next_action": "Collect exact positive/negative consumer evidence"
+    },
+    {
+      "instance_id": "HD-I03",
+      "title": "Restart preservation",
+      "interpretation": "Whole current predicate not executed",
+      "next_action": "Collect exact positive/negative consumer evidence"
+    },
+    {
+      "instance_id": "HD-I04",
+      "title": "Artifact identity",
+      "interpretation": "Whole current predicate not executed",
+      "next_action": "Collect exact positive/negative consumer evidence"
+    }
+  ]
+}

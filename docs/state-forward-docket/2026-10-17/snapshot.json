@@ -1,0 +1,444 @@
+{
+  "schema_version": "1.0.0",
+  "record_class": "OPERATIONAL",
+  "snapshot_id": "HD-SFD-20261017-T100000Z",
+  "previous_snapshot_id": null,
+  "product_id": "HarnessDesk",
+  "subject_id": "HD-SUBJECT-743543c",
+  "baseline_id": "HD-KNOWN-INTENT-v1",
+  "as_of": "2026-10-17T11:20:00Z",
+  "evidence": [
+    {
+      "id": "E-INTENT",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-17T11:12:00Z",
+      "valid_until": null,
+      "locator": "raw/CLIENT-CONTRACT.md",
+      "sha256": "ffa53982b257c4ef72268d165f537a1a4d7d98816e56bab7703586acecf5d7b3"
+    },
+    {
+      "id": "E-WEB",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-17T11:12:00Z",
+      "valid_until": null,
+      "locator": "raw/WEB-CLIENT-CONTRACT.md",
+      "sha256": "36ec2bc2ee714f4171348fa3b80022224cc1b9101d106d6a42cac1741fe60d06"
+    },
+    {
+      "id": "E-BUILD",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-17T11:12:00Z",
+      "valid_until": null,
+      "locator": "raw/current-candidate-macos-20261017.md",
+      "sha256": "1b0945c9ae2f800a111d4698ee41ac4fa7ac80dd8b2b5593830de0dc35f95a1c"
+    },
+    {
+      "id": "E-FORGE",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-17T11:12:00Z",
+      "valid_until": null,
+      "locator": "raw/2026-10-17-forge-profile.json",
+      "sha256": "3c67867294f11e295fc00b72ea11a978852495fa9eace76c3bb497850386ebc9"
+    },
+    {
+      "id": "E-CREATE",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-17T11:12:00Z",
+      "valid_until": null,
+      "locator": "raw/2026-10-17-forge-create-probe.json",
+      "sha256": "83a7e459dc92d58dcf81f0f99e7bc155a6794b5cb206ad1b8b530e3530121057"
+    },
+    {
+      "id": "E-AUDIT",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-17T11:12:00Z",
+      "valid_until": null,
+      "locator": "raw/intent-baseline-20261017.md",
+      "sha256": "849c2b2228a95fc0fe1812efeccf60304aff147604507d78a991536809e02294"
+    },
+    {
+      "id": "E-OLD",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-17T11:12:00Z",
+      "valid_until": null,
+      "locator": "raw/03-unfinished-inventory.md",
+      "sha256": "ecc701ac08d829dbd3c5644fdcd52ba84b8f3e12925250025c642c5cdeff5368"
+    },
+    {
+      "id": "E-ESTIMATE",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-17T11:12:00Z",
+      "valid_until": null,
+      "locator": "raw/estimate-reconciliation.md",
+      "sha256": "1d044e980e3e930d020747e113fd1f5c4884202e16e2788d4c0af01891f0fc54"
+    },
+    {
+      "id": "E-CONTRACT",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-17T11:12:00Z",
+      "valid_until": null,
+      "locator": "raw/CONTRACT.md",
+      "sha256": "ff61a6386e16d29bc094940c2f63f0ba5003bc53ae0f2f727702574b37352a84"
+    },
+    {
+      "id": "E-MASTER",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-17T11:12:00Z",
+      "valid_until": null,
+      "locator": "raw/MASTER-ASSESSMENT-KIT.md",
+      "sha256": "c72c7173d0824cb0f4d175c07b0b4a7722ab9244b4d0facc9eb48e4da3b5cd84"
+    }
+  ],
+  "leaves": [
+    {
+      "id": "HD-G01-engineering",
+      "title": "Install/open separate native Mac and iPhone apps",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G02-engineering",
+      "title": "Pair owned host; connect/revoke/recover truthfully",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G03-engineering",
+      "title": "Discover and select exact existing real session passively",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G04-engineering",
+      "title": "Read ordered history/live status with identity/provenance",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G05-engineering",
+      "title": "Explicit control; prompt/cancel and same-operation questions/permissions",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G06-engineering",
+      "title": "Client exit/suspend/kill/reopen preserves host task and ordered replay",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G07-engineering",
+      "title": "Raw terminal attached to exact host pane with explicit input",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G08-engineering",
+      "title": "Scoped files, attachments, diff and preview",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G09-engineering",
+      "title": "Local editable voice draft with explicit send",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G10-engineering",
+      "title": "Minimal notifications route to correct host/session",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G11-engineering",
+      "title": "Protected read-only browser on Pages and Vercel",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G12-engineering",
+      "title": "Independent app/network/host-device authorization",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G13-engineering",
+      "title": "Persistent private Mac daemon/Tunnel; safe service lifecycle",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G14-engineering",
+      "title": "Release-quality signed install/update/rollback and documented acceptance",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-G15-engineering",
+      "title": "Create/resume supported harness sessions without duplicate actors",
+      "axis": "engineering",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "UNKNOWN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": [
+        "E-INTENT"
+      ]
+    },
+    {
+      "id": "HD-J01-usable",
+      "title": "native macOS",
+      "axis": "usable",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "NOT_RUN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "HD-J02-usable",
+      "title": "native physical iPhone",
+      "axis": "usable",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "NOT_RUN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "HD-J03-usable",
+      "title": "protected Cloudflare Pages",
+      "axis": "usable",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "NOT_RUN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "HD-J04-usable",
+      "title": "protected Vercel",
+      "axis": "usable",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "NOT_RUN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "HD-J05-usable",
+      "title": "WorkOS / Access / device authorization",
+      "axis": "usable",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "NOT_RUN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "HD-J06-usable",
+      "title": "private Mac daemon / Tunnel",
+      "axis": "usable",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "NOT_RUN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "HD-I01-assurance",
+      "title": "Representative Mac existing-session journey",
+      "axis": "assurance",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "NOT_RUN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "HD-I02-assurance",
+      "title": "Invalid credentials deny data",
+      "axis": "assurance",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "NOT_RUN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "HD-I03-assurance",
+      "title": "Restart preserves required history and identity",
+      "axis": "assurance",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "NOT_RUN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "HD-I04-assurance",
+      "title": "Deployed artifact matches intended source",
+      "axis": "assurance",
+      "weight": 1,
+      "applicability": "APPLICABLE",
+      "exclusion_authority": null,
+      "status": "NOT_RUN",
+      "review": "PROPOSED",
+      "critical": true,
+      "evidence_ids": []
+    }
+  ],
+  "limitations": [
+    "Raw original operator history not exhaustively reread; memory/auditor summaries are routing evidence.",
+    "Current source15goal branches/20findings are known frontier, not an exhaustive full-history guarantee.",
+    "Independent reviewer inspected15a3e2f, older than current source743543c; explicit Forge profile correction applied.",
+    "No app launch, actual current UI/device session, real user validation or complete85%coverage receipt.",
+    "Most run facts here are worker/source reports; raw logs remain private and are not falsely promoted to accepted executed evidence.",
+    "PDF is a reading projection, not additional evidence; hashes do not authenticate claims.",
+    "Known goal membership explicitly restated14 ->15 for normative create/resume; all IDs/weights proposed, not accepted full-history denominator.",
+    "AgilePlus local specification created and confirmed; no completed work-package/governance/remote-engine durability receipt; Tracera registration NOT_RUN."
+  ]
+}

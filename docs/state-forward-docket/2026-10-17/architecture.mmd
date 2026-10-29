@@ -1,0 +1,6 @@
+flowchart LR
+ A[Native Mac and iPhone] --> B[Private authenticated bridge]
+ B --> C[Native ACP adapter]
+ C --> D[Host owned session]
+ E[Browser] -. admission not implemented .-> B
+ F[WorkOS + Access + paired device] -. independent grants .-> E

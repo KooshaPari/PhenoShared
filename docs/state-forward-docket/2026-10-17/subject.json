@@ -1,0 +1,21 @@
+{
+  "id": "HD-SUBJECT-743543c",
+  "repository": "https://github.com/KooshaPari/HarnessDesk",
+  "source_revision": "743543cddcdd11e1236d95c30ce639b3e51ed4c6",
+  "documentation_revision": "ab2eaa23a2fff0197738f6e7227db109fb876906",
+  "worktree": "HarnessDesk-wtrees/safe-integrated-candidate-20261016",
+  "worktree_condition": "clean at worker qualification; subsequent diagnostics repair isolated separately",
+  "product_lineage": "ORIGINAL_PROJECT",
+  "artifact": {
+    "kind": "CPU-only unsigned macOS Debug arm64",
+    "manifest_sha256": "36782fbee07fd2f433f0732bf975c5e96751bbe3414eb08d85561d65e6d9e863",
+    "debug_dylib_sha256": "1d54000248679e15ca4d2f6a0e0f1297ebb9e6f125ba6bce14d686c4f2bd21e4",
+    "location": "~/.local/state/harnessdesk-heartbeat/qualification/macos-743543c/HarnessDesk.app",
+    "installed": false,
+    "launched": false,
+    "signing": "strict verification failed; no accepted signed release"
+  },
+  "web_source_revision": "7c08db0e57d9adc064785220bbb341251166cf09",
+  "environment": "macOS workstation; Xcode26.0 build17B5050g; SDK26;16GB RAM; local max2buildjobs",
+  "observed_at": "2026-10-17T10:00:00Z"
+}

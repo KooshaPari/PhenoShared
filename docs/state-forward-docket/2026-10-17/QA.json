@@ -1,0 +1,262 @@
+{
+  "pdf": "output/pdf/harnessdesk-state-forward-docket-20261017.pdf",
+  "pdf_sha256": "cf4f3169af1c00cc79ca572a3c3fd7045fedfcd5f973be6e4b9e21377b6d9656",
+  "pages": 35,
+  "page_checks": [
+    {
+      "page": 1,
+      "words": 273,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 2,
+      "words": 327,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 3,
+      "words": 238,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 4,
+      "words": 186,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 5,
+      "words": 324,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 6,
+      "words": 281,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 7,
+      "words": 289,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 8,
+      "words": 279,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 9,
+      "words": 272,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 10,
+      "words": 278,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 11,
+      "words": 266,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 12,
+      "words": 259,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 13,
+      "words": 276,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 14,
+      "words": 281,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 15,
+      "words": 285,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 16,
+      "words": 277,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 17,
+      "words": 262,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 18,
+      "words": 273,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 19,
+      "words": 246,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 20,
+      "words": 131,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 21,
+      "words": 219,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 22,
+      "words": 194,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 23,
+      "words": 211,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 24,
+      "words": 124,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 25,
+      "words": 423,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 26,
+      "words": 102,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 27,
+      "words": 166,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 28,
+      "words": 173,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 29,
+      "words": 206,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 30,
+      "words": 220,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 31,
+      "words": 131,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 32,
+      "words": 241,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 33,
+      "words": 178,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 34,
+      "words": 186,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    },
+    {
+      "page": 35,
+      "words": 77,
+      "bounds": "PASS",
+      "render": "PASS",
+      "visual": "INSPECTED"
+    }
+  ],
+  "positive": "MasterKit core summarize and SFD validate pass with no acceptance credit",
+  "negative": "Mutated result subject_digest rejected by retained core kernel",
+  "negative_returncode": 2,
+  "visual_inspection": "Author inspected final document-rendered contact sheets covering all35pages; finding tables/headings kept together; no clipping or overlap observed. Bounds checked separately for every page.",
+  "accessibility": "Semantic HTML and editable source provide text equivalent; PDF is not tagged/PDF-UA and is not claimed certified accessible",
+  "links": "HTML local targets inspected; PDF primary external URLs clickable, not authenticated endpoint acceptance",
+  "tools": {
+    "pdftoppm": "pdftoppm version 26.02.0",
+    "pdftotext": "pdftotext version 26.02.0"
+  }
+}

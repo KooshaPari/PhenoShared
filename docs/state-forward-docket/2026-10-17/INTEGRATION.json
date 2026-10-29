@@ -1,0 +1,32 @@
+{
+  "AgilePlus": {
+    "state": "SPECIFIED_LOCAL",
+    "engine_ids": {
+      "tool": "agileplus0.2.4",
+      "slug": "harnessdesk-state-forward-docket-20261017",
+      "local_id": 1,
+      "state": "specified",
+      "observed_at": "2026-10-17T11:17:56Z",
+      "scope": "isolated HarnessDesk worktree localengine",
+      "spec_path": "docs/agileplus/harnessdesk-state-forward-docket-20261017/spec.md",
+      "verification": "specify exit0 and list --json confirms; no completed/governance claim",
+      "Tracera": "REGISTRATION_NOT_RUN"
+    },
+    "reason": "Actual local CLI specify/list receipt; not completed/governance/remote-engine acceptance."
+  },
+  "Tracera": {
+    "state": "PENDING",
+    "trace_ids": null
+  },
+  "identity_locks": {
+    "subject_value_digest": "sha256:a8dc3150d5c8ab65bc5db36c237287ea0768970b630135d9cf719f33c890df77",
+    "assignment_file_digest": "sha256:8491ccbe52db9bd90b9db0d5dabb2e5ad4172cf6765acb76be6e33066230d296",
+    "catalog_file_digest": "sha256:1d6e8a8f14423a541573c0c95b4921979b6da8ba01596a8268b93f6650002e58"
+  },
+  "qualifications": {
+    "state": "NONE_CLAIMED",
+    "ids": []
+  },
+  "source_roles": "records.json canonical owner explanation; subject/assignment/assessment/results/snapshot are generated locked roles, not independently edited truth.",
+  "kernel": "Run retained pep.py summarize on this folder with exact catalog to verify core consistency."
+}
