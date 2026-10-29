@@ -169,3 +169,46 @@ reading it:
   digest-pinned in addition to the version lock. The licence gap is unchanged.
 - Still not established: no rebuild-from-manifest has been attempted, so
   reproducibility is unproven; and nothing runtime was exercised.
+
+---
+
+# Addendum 2: the kit's own unit suite, run without contaminating it
+
+The kit venv contains exactly five distributions and **no pytest**, so the
+suite had never been executed in place. Installing pytest into that venv would
+have changed the very environment the manifest above pins, so a throwaway venv
+was built at `/tmp/testenv-kit` and the suite run with `PYTHONPATH` pointed at
+the kit.
+
+```
+15 passed, 5 subtests passed in 1.92s
+PYTEST_RC=0
+```
+
+Kit venv after the run, unchanged:
+
+```
+greenlet==3.5.6  playwright==1.58.0  pyee==13.0.1
+typing_extensions==4.16.0  websocket-client==1.8.0
+```
+
+The suite is `tests/test_public_suite.py` (12 tests) and `tests/test_kit.py`
+(3 tests). The 12 are the "control cases" referred to when the worker scope
+guard was described as verified before deployment. Their subjects, by name,
+cover exclusive account writing, fork isolation, an expired writer still
+blocking until cleanup, and a synthetic end-to-end that must NOT yield a false
+verification.
+
+## What this does and does not prove
+
+- **Does:** the guards behave as specified at unit level, from a clean run, on
+  the recorded tree.
+- **Does NOT:** close `O03`'s negative oracle. That oracle requires a live
+  attempt to attach to the wrong target, or to launch a second browser, and to
+  observe the refusal. A unit test proves the decision function; it does not
+  prove the running worker reaches it. `W03` and `O03` stay **UNKNOWN**.
+- **Worth noting:** `enforce_authorized_scope` is defined at
+  `public_suite/worker.py:99` and referenced nowhere else in the kit, so no test
+  calls it by name. The guard's behaviour is therefore covered only indirectly,
+  through the public-suite tests, not by a direct unit test of that function.
+  That is a concrete, closable gap for the next pass.
