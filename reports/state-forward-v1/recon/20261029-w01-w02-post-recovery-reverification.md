@@ -212,3 +212,52 @@ verification.
   calls it by name. The guard's behaviour is therefore covered only indirectly,
   through the public-suite tests, not by a direct unit test of that function.
   That is a concrete, closable gap for the next pass.
+
+---
+
+# Addendum 3: the scope guard is now directly tested, and proven to fail when weakened
+
+Addendum 2 found that `enforce_authorized_scope` was referenced nowhere else in
+the kit, so no test called it. `tests/test_authorized_scope.py` closes that.
+
+It lives in the AUDIT repository, not the kit, on purpose: adding it to the kit
+would change the tree pinned by the manifest above. An instrument must be able
+to measure its subject without altering it. It skips cleanly when no kit is
+importable, so it costs CI nothing and never claims a pass it did not measure.
+
+## Results
+
+| Run | Result |
+|---|---|
+| real guard, real kit | **25 passed**, rc 0 |
+| guard mutated to a no-op | **15 failed, 10 passed**, rc 1 |
+
+The mutation control is the point. With the guard replaced by `return None`, all
+15 rejection tests fail while the 10 acceptance tests still pass. So the suite
+detects a guard that accepts everything, and it equally detects one that refuses
+everything, because every rejection is paired with an acceptance.
+
+Coverage of the contract as written at `public_suite/worker.py:99`:
+
+- unknown task id refused
+- `task['site']` host outside the granted map refused
+- verb outside the per-task allowlist refused
+- `open` target host outside the granted map refused (including `127.0.0.1`,
+  an SSRF-shaped input)
+- every `press` key outside `{1,8,3,0}` refused, with `Enter` called out
+  explicitly because a bare Enter would submit the form early
+- `get`, `screenshot`, `capture` refused as capture
+- good verb with bad target, and bad verb with good target, both still refused
+
+## What this still does not prove
+
+It proves the decision function. It does not prove the running worker reaches
+it, because nothing was dispatched. `O03`'s negative oracle requires a live
+attempt to attach to the wrong target or launch a second browser and observing
+the refusal - that needs a grant and a runtime, and remains unproven. `W03` and
+`O03` stay **UNKNOWN**.
+
+One thing this makes cheaper to verify later: the guard takes `(task, argv)` and
+raises, with no browser, no network and no filesystem dependency, so the
+live-negative test can reuse these same forbidden inputs rather than inventing
+new ones.
