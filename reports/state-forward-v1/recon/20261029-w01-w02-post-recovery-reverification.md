@@ -98,11 +98,74 @@ real redistribution gap and it is unchanged by this check.
 
 ## What this does NOT establish
 
-- No immutable input manifest for all 1,115 kit files. Only the browser binary
-  and the file count were compared. `O01`'s positive oracle stays unmet.
+- No manifest covering **every** kit file was produced at first; only the
+  browser binary and the file count were compared. That is now closed - see the
+  input manifest section below - so this line is retained only to show what the
+  first pass did not do.
 - No resolution of the 155.0.8059.39 claim.
 - No hashes in the dependency lock.
 - No browser-use or skyvern venv exists, so neither adapter environment is
   covered.
 - Nothing about runtime behaviour: this is a static re-verification only, and no
   task was run. `W01` and `W02` remain **UNKNOWN** as complete goals.
+
+---
+
+# Addendum: immutable input manifest (same day, later)
+
+The first pass above compared one binary and a file count. That was the weaker
+half of `O01`'s positive oracle. An immutable input manifest now exists:
+
+    recon/kit-input-manifest-20261029.tsv
+    1,120 entries = 1,115 regular files + 5 symlinks
+    total recorded regular-file bytes: 161,077,906
+    manifest sha256: 4e2e07907e7243c59e234ddb1f7c18582228a537621b263b2dea62b7121c44d3
+
+Generated on the host, not restated: paths and digests came from
+`find`/`sha256sum`/`stat` inside the kit. The file was then transferred and its
+digest recomputed locally, matching byte-for-byte, so the manifest itself has a
+verified provenance.
+
+Symlinks are recorded with their targets (`LINK:<target>`) rather than ignored.
+They are part of the input: `.venv-runner/bin/python` points at `python3`,
+`lib64` points at `lib`, and one interpreter alias is named `𝜋thon`. A swapped
+link target changes behaviour without changing any file content, so dropping
+symlinks would have hidden a real failure mode.
+
+## The verifier is proven to discriminate
+
+`scripts/verify_kit_manifest.py` makes the manifest usable. A verifier that
+always passes is worthless, so six controls were run against the live kit:
+
+| Control | Expected | Observed |
+|---|---|---|
+| real kit vs real manifest | MATCH, rc 0 | MATCH, rc 0, all counters 0 |
+| one digest corrupted | DRIFT, rc 1 | DRIFT, digest mismatch 1, rc 1 |
+| one symlink target altered | DRIFT, rc 1 | DRIFT, digest mismatch 1, rc 1 |
+| a nonexistent path recorded | DRIFT, rc 1 | DRIFT, missing 1, rc 1 |
+| malformed manifest line | FATAL, rc 2 | FATAL, rc 2 |
+| manifest file absent | FATAL, rc 2 | FATAL, rc 2 |
+
+Two defects in the first attempt were found by running it rather than by
+reading it:
+
+1. The manifest was built with `find -type f` while the verifier counted
+   symlinks as files, so the first run reported DRIFT against the very tree it
+   was built from. Fixed by recording symlinks explicitly on both sides.
+2. The first control harness piped output through `tail`, so `rc` was `tail`'s
+   exit code and reported 0 on a DRIFT run. Re-measured without pipes. This is
+   the same `PIPESTATUS` mistake recorded earlier in this project; measuring an
+   exit status through a pipe measures the wrong process.
+
+## What this changes, precisely
+
+- `O01` positive oracle: an immutable input manifest now exists and is
+  verifiable. The goal is still **UNKNOWN** because O01 also requires
+  historical provenance the kit cannot supply: its own `SHA256SUMS.json` records
+  `run.py`, `worker.py` and `verifier.py` at 2026-10-09 digests while the live
+  files are the 2026-10-13 hardened versions, and the kit carries no VCS
+  metadata, so those edits remain unattributable.
+- `W02`: the venv is now covered by the manifest, so the environment is
+  digest-pinned in addition to the version lock. The licence gap is unchanged.
+- Still not established: no rebuild-from-manifest has been attempted, so
+  reproducibility is unproven; and nothing runtime was exercised.
