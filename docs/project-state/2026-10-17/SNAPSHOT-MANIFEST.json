@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "project": "HarnessDesk",
+  "snapshot_date": "2026-10-17",
+  "source_freeze": "cd7d7023506e26cc5b2cd4eda90faa5503b8d03d",
+  "docs_branch": "docs/project-state-20261017",
+  "scope": "authoritative Markdown project-state snapshot; no product acceptance",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "57c2fe6bd9db339ae09f09bc9fa08194bc05a2b95ea1bfd80adad76c958bbd97",
+      "bytes": 4014
+    },
+    {
+      "path": "01-intent-and-acceptance.md",
+      "sha256": "062060d428b5fba0638426a26da921855f808cc25d2dab58bb820b54ecb39311",
+      "bytes": 5394
+    },
+    {
+      "path": "02-current-usability.md",
+      "sha256": "5de35f4fbd5c12b0386cddee12dc9dceb06ecdb18cebaf784aa9b80e21b0fbd6",
+      "bytes": 9218
+    },
+    {
+      "path": "03-unfinished-inventory.md",
+      "sha256": "ecc701ac08d829dbd3c5644fdcd52ba84b8f3e12925250025c642c5cdeff5368",
+      "bytes": 11616
+    },
+    {
+      "path": "04-work-breakdown-and-critical-path.md",
+      "sha256": "0387a49aa8ce20f96fe7a34535488948d31ecb0e6c92113681d9de06b9478502",
+      "bytes": 6252
+    },
+    {
+      "path": "05-timing-assumptions.md",
+      "sha256": "0eaa6cf2b9886928b494fb19e301d3de8dbd8eda2b6f0aa51c0e9c86c121d75d",
+      "bytes": 4058
+    },
+    {
+      "path": "06-evidence-ledger.md",
+      "sha256": "a7e18f8a455f07d58cb033c3bf53d18ea69797b86e6417717374cb540fe9405e",
+      "bytes": 6577
+    },
+    {
+      "path": "07-foreseeable-intent-and-sunset.md",
+      "sha256": "5a234de61fc176a0b3240c354c1b1dab2c4dbd0fdf886506ef8adb0e1abd5b23",
+      "bytes": 4323
+    }
+  ],
+  "provenance": [
+    "Prior audit product/engineering/delivery/estimate/completion reports",
+    "Final integration owner receipt atcd7d702; focused6Swift/8Rust gates",
+    "Final preview owner receipt: configuredCFshell; VercelTEAM_ACCESS_REQUIREDblocked"
+  ],
+  "pdf": "output/pdf/project-state-2026-10-17.pdf; separate checksum/verification receipt avoids circular hash"
+}
