@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "artifact_path": "reports/state-forward-v1/closeout-validation.json",
+  "artifact_sha256": "3485fa1e154b1cbd8834cd1c1c3c656dd0701c4607735efbd72b5995be033d22",
+  "git_sha": "a6b5f18c988965297bf342fc864751ee0fa31e61",
+  "git_short": "a6b5f18",
+  "git_dirty": true,
+  "observed_at_utc": "2026-10-30T23:46:45.987919+00:00",
+  "git_sha_semantics": "HEAD at observation time, not the producing commit",
+  "note": "sidecar only - the artifact itself is untouched. Re-run --verify to detect drift."
+}

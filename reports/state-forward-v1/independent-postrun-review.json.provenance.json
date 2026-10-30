@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "artifact_path": "reports/state-forward-v1/independent-postrun-review.json",
+  "artifact_sha256": "2e6b8800cbaed58f954fb825195b9d554bca2acc3d63b0749843a46de7fb8d92",
+  "git_sha": "a6b5f18c988965297bf342fc864751ee0fa31e61",
+  "git_short": "a6b5f18",
+  "git_dirty": true,
+  "observed_at_utc": "2026-10-30T23:46:46.534568+00:00",
+  "git_sha_semantics": "HEAD at observation time, not the producing commit",
+  "note": "sidecar only - the artifact itself is untouched. Re-run --verify to detect drift."
+}
