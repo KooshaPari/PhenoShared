@@ -1,10 +1,8 @@
 import { AuthKitProvider, useAuth } from "@workos-inc/authkit-react";
-import { useEffect, useState } from "react";
-import {
-  openBridgeConnection,
-  readBridgeSettings,
-  type BridgeState,
-} from "./bridge";
+import { useEffect, useRef, useState } from "react";
+import { readHarnessPreference, readBridgeSettings, type BridgeState, type SessionsState } from "./bridge";
+import { openBridgeConnection } from "./bridgeConnection";
+import type { BridgeSession, SessionPage } from "./sessions";
 
 type AuthUser = {
   firstName: string | null;
@@ -106,7 +104,162 @@ const PILL_CLASS: Record<BridgeState["status"], string> = {
   failed: "status-error",
 };
 
-function BridgeDetails({ state }: { state: BridgeState }) {
+type ListSessions = (cursor?: string) => Promise<SessionPage>;
+
+const REFUSED_SESSIONS: ListSessions = () =>
+  Promise.reject(new Error("this view cannot page the host session list"));
+
+function SessionRow({ session }: { session: BridgeSession }) {
+  return (
+    <li className="session-row">
+      <p className="session-title">{session.title}</p>
+      <dl className="session-facts">
+        <dt>cwd</dt>
+        <dd className="mono">{session.cwd}</dd>
+        <dt>session</dt>
+        <dd className="mono">{session.sessionId}</dd>
+        <dt>updated</dt>
+        <dd className="mono">{session.updatedAt}</dd>
+      </dl>
+    </li>
+  );
+}
+
+function SessionList({
+  listing,
+  listSessions,
+}: {
+  listing: Extract<SessionsState, { status: "ready" }>;
+  listSessions: ListSessions;
+}) {
+  const [extra, setExtra] = useState<BridgeSession[]>([]);
+  const [cursor, setCursor] = useState<string | null>(listing.nextCursor);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  // A double click can land before React re-renders the disabled button, so the
+  // in-flight guard is state, not just the `disabled` attribute.
+  const inFlight = useRef(false);
+
+  useEffect(() => {
+    // A newly reported page replaces anything accumulated from a prior one.
+    setExtra([]);
+    setCursor(listing.nextCursor);
+    setError(null);
+    setPending(false);
+    inFlight.current = false;
+  }, [listing]);
+
+  const rows = [...listing.sessions, ...extra];
+  const loadMore = () => {
+    if (!cursor || inFlight.current) return;
+    inFlight.current = true;
+    setPending(true);
+    setError(null);
+    listSessions(cursor)
+      .then((page) => {
+        setExtra((current) => {
+          // Never render the same session twice if the adapter repeats a row.
+          const known = new Set(
+            [...listing.sessions, ...current].map((session) => session.sessionId),
+          );
+          return [...current, ...page.sessions.filter((session) => !known.has(session.sessionId))];
+        });
+        setCursor(page.nextCursor);
+      })
+      .catch((reason: unknown) => {
+        // Show the adapter's real error text, never an empty success.
+        setError(reason instanceof Error ? reason.message : "session listing failed");
+      })
+      .finally(() => {
+        inFlight.current = false;
+        setPending(false);
+      });
+  };
+
+  const adapter = listing.adapter;
+  const provenance = adapter
+    ? `${adapter.title ?? adapter.name}${adapter.version ? ` ${adapter.version}` : ""} (${listing.harnessId})`
+    : listing.harnessId;
+
+  return (
+    <div className="session-section">
+      <div className="session-heading">
+        <h4 className="host-subhead">Sessions</h4>
+        <span className="session-count">
+          {rows.length === 1 ? "1 session reported" : `${rows.length} sessions reported`}
+        </span>
+      </div>
+      <p className="muted session-source">Listed by {provenance} via session/list.</p>
+      {rows.length === 0 ? (
+        <p className="muted session-empty">No sessions reported by this adapter.</p>
+      ) : (
+        <ul className="session-list">
+          {rows.map((session) => (
+            <SessionRow key={session.sessionId} session={session} />
+          ))}
+        </ul>
+      )}
+      {error ? (
+        <p className="session-error" role="alert">
+          Could not load more sessions: {error}
+        </p>
+      ) : null}
+      {cursor ? (
+        <button
+          className="button button-secondary load-more"
+          type="button"
+          onClick={loadMore}
+          disabled={pending}
+        >
+          {pending ? "Loading more…" : "Load more"}
+        </button>
+      ) : (
+        <p className="muted session-empty">No further pages reported.</p>
+      )}
+    </div>
+  );
+}
+
+function SessionPanel({
+  sessions,
+  listSessions,
+}: {
+  sessions: SessionsState;
+  listSessions: ListSessions;
+}) {
+  if (sessions.status === "loading") {
+    return (
+      <div className="session-section" role="status" aria-live="polite" aria-busy="true">
+        <h4 className="host-subhead">Sessions</h4>
+        <p className="muted">Asking the negotiated adapter for its session list…</p>
+      </div>
+    );
+  }
+
+  if (sessions.status === "unavailable") {
+    return (
+      <div className="session-section">
+        <h4 className="host-subhead">Sessions</h4>
+        <p className="session-error" role="alert">
+          Sessions unavailable: {sessions.reason}
+        </p>
+        <p className="muted session-empty">
+          No session rows are shown, because none were returned by this host.
+        </p>
+      </div>
+    );
+  }
+
+  return <SessionList listing={sessions} listSessions={listSessions} />;
+}
+
+function BridgeDetails({
+  state,
+  listSessions = REFUSED_SESSIONS,
+}: {
+  state: BridgeState;
+  listSessions?: ListSessions;
+}) {
   if (state.status === "not-configured") {
     return (
       <div className="empty-state">
@@ -173,14 +326,21 @@ function BridgeDetails({ state }: { state: BridgeState }) {
         </ul>
       )}
       <p className="muted host-note">
-        Read-only view. Sessions are only shown when a host advertises a supported
-        session-list capability; none is negotiated here yet.
+        Read-only view. Session rows below come from this host's own session-list
+        response; nothing is cached, sampled, or invented.
       </p>
+      <SessionPanel sessions={state.sessions} listSessions={listSessions} />
     </div>
   );
 }
 
-export function BridgeStatus({ state }: { state: BridgeState }) {
+export function BridgeStatus({
+  state,
+  listSessions,
+}: {
+  state: BridgeState;
+  listSessions?: ListSessions;
+}) {
   return (
     <section className="panel bridge-panel" aria-labelledby="bridge-title">
       <div className="panel-heading">
@@ -193,30 +353,45 @@ export function BridgeStatus({ state }: { state: BridgeState }) {
           {PILL_LABEL[state.status]}
         </span>
       </div>
-      <BridgeDetails state={state} />
+      <BridgeDetails state={state} listSessions={listSessions} />
     </section>
   );
 }
 
-function useBridgeState(): BridgeState {
+function useBridge(): { state: BridgeState; listSessions: ListSessions } {
   const [state, setState] = useState<BridgeState>(() => ({ status: "not-configured" }));
+  const connection = useRef<ReturnType<typeof openBridgeConnection> | null>(null);
 
   useEffect(() => {
-    const settings = readBridgeSettings(import.meta.env as unknown as Record<string, string>);
+    const env = import.meta.env as unknown as Record<string, string>;
+    const settings = readBridgeSettings(env);
     if (!settings.url) {
       // Not configured: do not open a socket at all.
       setState({ status: "not-configured" });
       return;
     }
-    const connection = openBridgeConnection(settings, setState);
-    return () => connection.dispose();
+    const live = openBridgeConnection(settings, setState, undefined, {
+      harnessId: readHarnessPreference(env) || undefined,
+    });
+    connection.current = live;
+    return () => {
+      connection.current = null;
+      live.dispose();
+    };
   }, []);
 
-  return state;
+  const listSessions = (cursor?: string) => {
+    const live = connection.current;
+    if (!live) return REFUSED_SESSIONS(cursor);
+    return live.listSessions(cursor);
+  };
+
+  return { state, listSessions };
 }
 
 function LiveBridgeStatus() {
-  return <BridgeStatus state={useBridgeState()} />;
+  const { state, listSessions } = useBridge();
+  return <BridgeStatus state={state} listSessions={listSessions} />;
 }
 
 export function App() {

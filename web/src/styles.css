@@ -246,6 +246,72 @@ h3 { margin: 2px 0 6px; font-size: 15px; font-weight: 600; }
 .adapter-state { color: #68766e; }
 .host-note { margin: 16px 0 0; font-size: 12px; }
 
+.session-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e8eeea;
+}
+.session-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.session-heading .host-subhead { margin: 0; }
+.session-count {
+  color: #54715e;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+.session-source, .session-empty { margin: 0 0 12px; font-size: 12px; }
+.session-error {
+  margin: 0 0 12px;
+  color: #8a3b32;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.session-list {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 14px;
+  padding: 0;
+  max-height: 460px;
+  overflow-y: auto;
+  list-style: none;
+}
+.session-row {
+  padding: 9px 11px;
+  border: 1px solid #e8eeea;
+  border-radius: 9px;
+  background: #fafcfa;
+}
+.session-title {
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.session-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.session-facts dt {
+  color: #809087;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.session-facts dd { margin: 0; overflow-wrap: anywhere; }
+.mono { font-family: "DM Mono", ui-monospace, monospace; font-size: 11px; }
+.load-more { margin-top: 2px; }
+
 .footer {
   display: flex;
   justify-content: space-between;

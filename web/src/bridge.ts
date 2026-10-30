@@ -5,10 +5,17 @@
  *
  * This module speaks JSON-RPC 2.0 over the host bridge's authenticated
  * WebSocket (`/control/v1`). It is deliberately tiny and deliberately
- * read-only: the only two methods it can ever emit are `bridge/initialize` and
- * `bridge/health`. There is no prompt submission, session creation, session
- * takeover, terminal input, file read/write, or ACP proxy call anywhere in this
- * file, and `send()` refuses any method outside the allowlist.
+ * read-only: the only methods it can ever emit over that socket are
+ * `bridge/initialize`, `bridge/health`, and `acp/open` in `browse` mode. There
+ * is no prompt submission, session creation, session takeover, terminal input,
+ * or file read/write anywhere in this file, and `send()` refuses any method
+ * outside the allowlist.
+ *
+ * Once a host is negotiated the client opens one browse ACP connection (see
+ * `sessions.ts`, which can only send `initialize` and `session/list`) and
+ * resolves the first page of sessions. A bridge that cannot list sessions
+ * reports that as an unsupported/failed sub-state; it never becomes an empty
+ * success.
  *
  * Nothing is fabricated. If the endpoint is not configured the client does not
  * connect at all. If the handshake fails, times out, or returns a payload that
@@ -16,13 +23,29 @@
  * it is never converted into a successful empty result.
  */
 
-/** Methods this client is permitted to send. Read-only by construction. */
-const READ_ONLY_METHODS = ["bridge/initialize", "bridge/health"] as const;
+import type { AcpAgentInfo, BridgeSession, SessionPage } from "./sessions";
 
-export type ReadOnlyMethod = (typeof READ_ONLY_METHODS)[number];
+/** Control-channel methods this client is permitted to send. */
+export const CONTROL_METHODS = ["bridge/initialize", "bridge/health", "acp/open"] as const;
+
+export type ControlMethod = (typeof CONTROL_METHODS)[number];
+
+/**
+ * Throws unless `method` is one of the three read-only control methods above.
+ * Exported so tests can prove the refusal directly.
+ */
+export function assertControlMethod(method: string): ControlMethod {
+  if (!(CONTROL_METHODS as readonly string[]).includes(method)) {
+    throw new Error(`refusing non read-only bridge method: ${method}`);
+  }
+  return method as ControlMethod;
+}
 
 export const DEFAULT_DEVICE_ID = "dev-local";
 export const DEFAULT_TIMEOUT_MS = 5_000;
+/** Bound for the ACP phase; a cold adapter spawn can take several seconds. */
+export const DEFAULT_SESSION_TIMEOUT_MS = 60_000;
+export const DEFAULT_HARNESS_ID = "jcode";
 
 export type BridgeAdapter = {
   harnessId: string;
@@ -52,10 +75,35 @@ export type BridgeHealth = {
   herdrTerminal: boolean;
 };
 
+/**
+ * State of the read-only session listing that follows bridge negotiation.
+ *
+ * `unavailable` is a real, reported condition: either the adapter does not
+ * advertise `session/list` or the request failed. None of these states is ever
+ * rendered as "no sessions" without the adapter having actually returned an
+ * empty page.
+ */
+export type SessionsState =
+  | { status: "loading" }
+  | { status: "unavailable"; reason: string }
+  | {
+      status: "ready";
+      sessions: BridgeSession[];
+      nextCursor: string | null;
+      harnessId: string;
+      adapter: AcpAgentInfo | null;
+    };
+
 export type BridgeState =
   | { status: "not-configured" }
   | { status: "connecting"; endpoint: string }
-  | { status: "connected"; endpoint: string; host: BridgeHost; health: BridgeHealth }
+  | {
+      status: "connected";
+      endpoint: string;
+      host: BridgeHost;
+      health: BridgeHealth;
+      sessions: SessionsState;
+    }
   | { status: "failed"; endpoint: string; reason: string };
 
 export type BridgeSettings = {
@@ -87,6 +135,28 @@ export function readBridgeSettings(env: EnvLike): BridgeSettings {
   };
 }
 
+/**
+ * Preferred adapter for session browsing (`VITE_BRIDGE_HARNESS_ID`).
+ *
+ * Empty means "use the negotiated default": the adapter named `jcode` when the
+ * host advertises one, otherwise the first adapter that reports ACP available.
+ */
+export function readHarnessPreference(env: EnvLike): string {
+  return readString(env, "VITE_BRIDGE_HARNESS_ID");
+}
+
+/**
+ * Chooses which negotiated adapter to browse, without inventing availability.
+ * Returns `null` when the host advertised no adapter with ACP available.
+ */
+export function selectHarness(adapters: BridgeAdapter[], preferred: string): string | null {
+  const available = adapters.filter((adapter) => adapter.acpAvailable);
+  if (available.length === 0) return null;
+  const wanted = preferred || DEFAULT_HARNESS_ID;
+  const exact = available.find((adapter) => adapter.harnessId === wanted);
+  return exact ? exact.harnessId : available[0].harnessId;
+}
+
 /** Minimal structural WebSocket surface, so tests can inject a fake socket. */
 export type BridgeSocket = {
   /** Present on browser WebSockets; `1` is OPEN. Absent on test doubles. */
@@ -103,15 +173,31 @@ export type BridgeSocketFactory = (url: string) => BridgeSocket;
 
 export type BridgeConnection = {
   readonly state: BridgeState;
+  /**
+   * Fetches the next page of sessions using the adapter's own opaque cursor.
+   * Rejects with the adapter's real error text when the listing is unavailable.
+   */
+  listSessions(cursor?: string): Promise<SessionPage>;
   /** Drops the socket. Never sends anything. */
   dispose(): void;
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export type OpenBridgeOptions = {
+  /** Adapter to browse (`VITE_BRIDGE_HARNESS_ID`); defaults to `jcode`. */
+  harnessId?: string;
+  /** Injectable ACP socket factory (tests). */
+  createAcpSocket?: BridgeSocketFactory;
+  /** Logical ACP connection id. Defaults to the persisted browser id. */
+  connectionId?: string;
+  /** Bound for the ACP phase, in milliseconds. */
+  sessionTimeoutMs?: number;
+};
+
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function asString(value: unknown): string | null {
+export function asString(value: unknown): string | null {
   return typeof value === "string" ? value : null;
 }
 
@@ -179,246 +265,5 @@ export function parseHealthResult(value: unknown): BridgeHealth | null {
     remoteTls: value.remoteTls === true,
     apns: value.apns === true,
     herdrTerminal: value.herdrTerminal === true,
-  };
-}
-
-type Pending = {
-  method: ReadOnlyMethod;
-  resolve: (value: unknown) => void;
-  reject: (error: Error) => void;
-};
-
-function describeRpcError(payload: Record<string, unknown>): string {
-  const error = payload.error;
-  if (!isRecord(error)) return "bridge returned an invalid JSON-RPC error";
-  const message = asString(error.message) ?? "unknown bridge error";
-  const code = typeof error.code === "number" ? error.code : null;
-  return code === null ? message : `${message} (code ${code})`;
-}
-
-/**
- * Opens the bridge socket and negotiates host identity and health.
- *
- * @param settings endpoint + token + device id (see `readBridgeSettings`)
- * @param onState called for each state transition, starting with a
- *   non-connected state. Never called after `dispose()`.
- * @param createSocket injectable socket factory (tests)
- */
-export function openBridgeConnection(
-  settings: BridgeSettings,
-  onState: (state: BridgeState) => void,
-  createSocket: BridgeSocketFactory = (url) => new WebSocket(url) as unknown as BridgeSocket,
-): BridgeConnection {
-  if (!settings.url) {
-    const state: BridgeState = { status: "not-configured" };
-    onState(state);
-    return { state, dispose() {} };
-  }
-
-  const endpoint = settings.url;
-  let state: BridgeState = { status: "connecting", endpoint };
-  let socket: BridgeSocket | null = null;
-  let settled = false;
-  let disposed = false;
-  let nextId = 1;
-  const pending = new Map<number, Pending>();
-  let timer: ReturnType<typeof setTimeout> | null = null;
-
-  const publish = (next: BridgeState) => {
-    if (disposed) return;
-    state = next;
-    onState(next);
-  };
-
-  const stopTimer = () => {
-    if (timer !== null) {
-      clearTimeout(timer);
-      timer = null;
-    }
-  };
-
-  const teardown = () => {
-    stopTimer();
-    if (socket) {
-      const current = socket;
-      socket = null;
-      current.onopen = null;
-      current.onmessage = null;
-      current.onerror = null;
-      current.onclose = null;
-      try {
-        current.close();
-      } catch {
-        // A close on an already-closed socket is not interesting.
-      }
-    }
-    for (const entry of pending.values()) {
-      entry.reject(new Error("bridge connection closed"));
-    }
-    pending.clear();
-  };
-
-  const fail = (reason: string) => {
-    if (settled) return;
-    settled = true;
-    teardown();
-    publish({ status: "failed", endpoint, reason });
-  };
-
-  const send = (method: ReadOnlyMethod, params: Record<string, unknown>) => {
-    if (!READ_ONLY_METHODS.includes(method)) {
-      // Unreachable by typing; this guard keeps the read-only property honest
-      // even if a caller widens the type at runtime.
-      throw new Error(`refusing non read-only bridge method: ${method}`);
-    }
-    if (!socket) throw new Error("bridge socket is not open");
-    const id = nextId++;
-    const response = new Promise<unknown>((resolve, reject) => {
-      pending.set(id, { method, resolve, reject });
-    });
-    socket.send(JSON.stringify({ jsonrpc: "2.0", id, method, params }));
-    return response;
-  };
-
-  const onResponse = (payload: unknown) => {
-    if (!isRecord(payload)) {
-      fail("bridge sent a malformed JSON-RPC payload");
-      return;
-    }
-    const id = typeof payload.id === "number" ? payload.id : null;
-    if (id === null) return;
-    const entry = pending.get(id);
-    if (!entry) return;
-    pending.delete(id);
-    if (payload.error !== undefined) {
-      entry.reject(new Error(describeRpcError(payload)));
-    } else {
-      entry.resolve(payload.result);
-    }
-  };
-
-  const negotiate = async (current: BridgeSocket) => {
-    let opened = false;
-    await new Promise<void>((resolve, reject) => {
-      current.onopen = () => {
-        opened = true;
-        resolve();
-      };
-      current.onerror = () => {
-        if (!opened) reject(new Error("the bridge endpoint refused the connection"));
-        else fail("the bridge connection reported an error");
-      };
-    });
-    if (settled) return;
-
-    const initializeResult = await send("bridge/initialize", {
-      protocolVersions: ["1"],
-      deviceId: settings.deviceId,
-      // The bridge only consumes this when the transport did not already
-      // authenticate the socket; over a header-authenticated transport it is
-      // ignored. Browsers cannot set upgrade headers, so the local dev server
-      // proxies the header instead (see vite.config.ts).
-      ...(settings.token ? { authToken: settings.token } : {}),
-    });
-    const host = parseInitializeResult(initializeResult);
-    if (!host) {
-      fail("bridge initialize returned an unexpected payload");
-      return;
-    }
-    if (host.protocolVersion !== "1") {
-      fail(`bridge negotiated unsupported protocol version ${host.protocolVersion}`);
-      return;
-    }
-
-    const healthResult = await send("bridge/health", {});
-    const health = parseHealthResult(healthResult);
-    if (!health) {
-      fail("bridge health returned an unexpected payload");
-      return;
-    }
-    if (health.hostId !== host.hostId) {
-      // Host identity must not be repaired by guessing.
-      fail("bridge reported conflicting host identity between initialize and health");
-      return;
-    }
-
-    if (settled || disposed) return;
-    settled = true;
-    stopTimer();
-    publish({ status: "connected", endpoint, host, health });
-    // Stay connected while the page is open; the bridge holds the socket.
-  };
-
-  publish(state);
-
-  try {
-    socket = createSocket(endpoint);
-  } catch (error) {
-    fail(error instanceof Error ? error.message : "could not open the bridge socket");
-    return { get state() { return state; }, dispose() {} };
-  }
-
-  const active = socket;
-  active.onmessage = (event) => {
-    let payload: unknown;
-    try {
-      payload = typeof event.data === "string" ? JSON.parse(event.data) : null;
-    } catch {
-      fail("bridge sent a payload that is not JSON");
-      return;
-    }
-    onResponse(payload);
-  };
-  active.onclose = () => {
-    if (!settled) fail("the bridge connection closed before negotiation completed");
-  };
-
-  timer = setTimeout(() => {
-    fail(`the bridge did not answer within ${settings.timeoutMs}ms`);
-  }, settings.timeoutMs);
-
-  negotiate(active).catch((error: unknown) => {
-    fail(error instanceof Error ? error.message : "bridge negotiation failed");
-  });
-
-  return {
-    get state() {
-      return state;
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      stopTimer();
-      for (const entry of pending.values()) {
-        entry.reject(new Error("bridge connection disposed"));
-      }
-      pending.clear();
-      const current = socket;
-      socket = null;
-      if (!current) return;
-      current.onmessage = null;
-      current.onclose = null;
-      current.onerror = null;
-      const close = () => {
-        try {
-          current.close();
-        } catch {
-          // Already closed.
-        }
-      };
-      if (current.readyState === undefined || current.readyState >= 1) {
-        close();
-        return;
-      }
-      // The handshake is still in flight (a React StrictMode re-mount does this
-      // on every dev page). Close it once it settles so the browser does not
-      // log an aborted connection.
-      const handshake = current.onopen;
-      current.onopen = (event) => {
-        handshake?.call(current, event);
-        close();
-      };
-      current.onerror = close;
-    },
   };
 }

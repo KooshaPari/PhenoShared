@@ -4,11 +4,12 @@ import { defineConfig } from "vitest/config";
 
 /**
  * The host bridge authenticates the WebSocket upgrade with an
- * `Authorization: Bearer <token>` HTTP header (see bridge/src/main.rs).
+ * `Authorization: Bearer <token>` HTTP header (see bridge/src/main.rs), and it
+ * does the same for the per-adapter ACP channel it hands out at `/acp/<uuid>`.
  * Browsers cannot set headers on a WebSocket handshake, so for local
- * development the dev server proxies `/control/v1` to the loopback bridge and
- * adds the header on the server side. The token never needs to reach the
- * browser for the request to be authorized.
+ * development the dev server proxies both `/control/v1` and `/acp` to the
+ * loopback bridge and adds the header on the server side. The token never needs
+ * to reach the browser for the request to be authorized.
  *
  * Point `VITE_BRIDGE_URL` at this same-origin proxy path when developing
  * against `npm run dev`, e.g.
@@ -19,6 +20,7 @@ import { defineConfig } from "vitest/config";
  * bound to loopback.
  */
 const BRIDGE_PROXY_PATH = "/control/v1";
+const ACP_PROXY_PATH = "/acp";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, ".", "");
@@ -30,14 +32,17 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     server: bridgeToken
       ? {
-          proxy: {
-            [BRIDGE_PROXY_PATH]: {
-              target: bridgeTarget,
-              ws: true,
-              changeOrigin: false,
-              headers: { Authorization: `Bearer ${bridgeToken}` },
-            },
-          },
+          proxy: Object.fromEntries(
+            [BRIDGE_PROXY_PATH, ACP_PROXY_PATH].map((path) => [
+              path,
+              {
+                target: bridgeTarget,
+                ws: true,
+                changeOrigin: false,
+                headers: { Authorization: `Bearer ${bridgeToken}` },
+              },
+            ]),
+          ),
         }
       : undefined,
     test: {
