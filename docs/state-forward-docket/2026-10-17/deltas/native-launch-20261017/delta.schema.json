@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HarnessDesk owner component DeltaTree 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "id",
+    "record_class",
+    "generated_at",
+    "observation_window",
+    "baseline",
+    "authority",
+    "subject",
+    "admission",
+    "scope",
+    "changes",
+    "claims",
+    "uncertainty",
+    "next",
+    "evidence",
+    "evaluator"
+  ],
+  "properties": {
+    "format": {
+      "const": "harnessdesk-owner-delta/1.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "record_class": {
+      "const": "OWNER_REPORTED_COMPONENT_DELTA"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "observation_window": {
+      "type": "object"
+    },
+    "baseline": {
+      "type": "object"
+    },
+    "authority": {
+      "type": "object"
+    },
+    "subject": {
+      "type": "object"
+    },
+    "admission": {
+      "type": "object",
+      "required": [
+        "sfd_native_snapshot",
+        "accepted_full_goal_credit",
+        "full_goal_verdict",
+        "user_value"
+      ],
+      "properties": {
+        "sfd_native_snapshot": {
+          "const": false
+        },
+        "accepted_full_goal_credit": {
+          "const": 0
+        },
+        "full_goal_verdict": {
+          "const": "UNKNOWN"
+        },
+        "user_value": {
+          "const": "NOT_OBSERVED"
+        }
+      }
+    },
+    "scope": {
+      "type": "object"
+    },
+    "changes": {
+      "type": "array"
+    },
+    "claims": {
+      "type": "array"
+    },
+    "uncertainty": {
+      "type": "object"
+    },
+    "next": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "array"
+    },
+    "evaluator": {
+      "type": "object"
+    }
+  }
+}

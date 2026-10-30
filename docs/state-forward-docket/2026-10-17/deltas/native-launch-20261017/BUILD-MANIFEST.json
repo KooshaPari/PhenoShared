@@ -1,0 +1,27 @@
+{
+  "renderer": "render_delta.py/1.0",
+  "python": "3.9.6",
+  "reportlab": "5.0.1",
+  "record_class": "OWNER_REPORTED_COMPONENT_DELTA",
+  "positive_checks": "schema, baseline hashes, membership, parents, witness source/artifact/hash and receipt assertions PASS",
+  "negative_checks_rejected": [
+    "fake acceptance",
+    "native SFD mislabel",
+    "wrong witness source",
+    "scope shrink"
+  ],
+  "inputs": {
+    "docs/state-forward-docket/2026-10-17/deltas/native-launch-20261017/delta.json": "211ed5c8d6735c5526100975925e7fd9b519a7b56d648790ad00cac6bd1ec7d4",
+    "docs/state-forward-docket/2026-10-17/deltas/native-launch-20261017/delta.schema.json": "3b208de8d330d708d4042a620f5047d86cb7ed9dd207bfa794e9f2f579b68776",
+    "tools/assessment/render_delta.py": "8be350fd5d97352d79194c9f3c1fc98dccfa60483689d720511dcbde36fefdae",
+    "docs/state-forward-docket/2026-10-17/deltas/native-launch-20261017/raw/ephemeral-candidate-integration-20261017.md": "853bb4d9fa633ab3aea070564beff3771dcf28c1494888bd91c8c2f5bae65e40",
+    "docs/state-forward-docket/2026-10-17/deltas/native-launch-20261017/raw/ephemeral-native-launch-20261017.json": "bbcf5075fac08c3e4dbea10ce66c1d7c44b1dd43fba2acbe4527660886a0debc",
+    "docs/state-forward-docket/2026-10-17/deltas/native-launch-20261017/raw/ephemeral-native-launch-20261017.md": "36c858a8a23bccff27dbd8e7c4e3711c5eb5e521fef3c0b83f67ba8620256668"
+  },
+  "outputs": {
+    "docs/state-forward-docket/2026-10-17/deltas/native-launch-20261017/DELTA.md": "ebb35b81fe631e1e46aff6c79c7719a8f8971a47968e2dd7fb2b6e66f2aac3b1",
+    "docs/state-forward-docket/2026-10-17/deltas/native-launch-20261017/DELTA.html": "a19c9258801712a23da4ff9ba4837bde478c7f4c8a813e22cf4aef94a92d42d7",
+    "output/pdf/harnessdesk-native-launch-delta-20261017.pdf": "bb257d8f62a3368c8b5ed35db8d1ad0720678459e376bd06fcca556e4ef6ec4c"
+  },
+  "limits": "Structural/integrity checks only; not independent execution or product acceptance. Manifest excludes itself and later publication/visual QA receipts."
+}
