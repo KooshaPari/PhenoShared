@@ -1,8 +1,8 @@
 import { AuthKitProvider, useAuth } from "@workos-inc/authkit-react";
 import { useEffect, useRef, useState } from "react";
-import { readHarnessPreference, readBridgeSettings, type BridgeState, type SessionsState } from "./bridge";
+import { readHarnessPreference, readBridgeSettings, type BridgeAdapter, type BridgeState, type SessionsState } from "./bridge";
 import { openBridgeConnection } from "./bridgeConnection";
-import type { BridgeSession, SessionPage } from "./sessions";
+import type { AcpAgentInfo, BridgeSession, SessionPage } from "./sessions";
 
 type AuthUser = {
   firstName: string | null;
@@ -125,11 +125,27 @@ function SessionRow({ session }: { session: BridgeSession }) {
   );
 }
 
+type ReadyListing = Extract<SessionsState, { status: "ready" }>;
+
+/** Human-readable provenance for the adapter that served the listing. */
+function describeProvenance(adapter: AcpAgentInfo | null, harnessId: string): string {
+  if (!adapter) return harnessId;
+  const label = adapter.title ?? adapter.name;
+  const version = adapter.version ? ` ${adapter.version}` : "";
+  return `${label}${version} (${harnessId})`;
+}
+
+/** Reports ACP availability exactly as advertised, never upgraded. */
+function describeAcpState(adapter: BridgeAdapter): string {
+  if (!adapter.acpAvailable) return "ACP unavailable";
+  return adapter.acpTransport ? `ACP available (${adapter.acpTransport})` : "ACP available";
+}
+
 function SessionList({
   listing,
   listSessions,
 }: {
-  listing: Extract<SessionsState, { status: "ready" }>;
+  listing: ReadyListing;
   listSessions: ListSessions;
 }) {
   const [extra, setExtra] = useState<BridgeSession[]>([]);
@@ -177,9 +193,7 @@ function SessionList({
   };
 
   const adapter = listing.adapter;
-  const provenance = adapter
-    ? `${adapter.title ?? adapter.name}${adapter.version ? ` ${adapter.version}` : ""} (${listing.harnessId})`
-    : listing.harnessId;
+  const provenance = describeProvenance(adapter, listing.harnessId);
 
   return (
     <div className="session-section">
@@ -316,11 +330,7 @@ function BridgeDetails({
           {host.adapters.map((adapter) => (
             <li key={adapter.harnessId}>
               <span className="adapter-name">{adapter.displayName}</span>
-              <span className="adapter-state">
-                {adapter.acpAvailable
-                  ? `ACP available${adapter.acpTransport ? ` (${adapter.acpTransport})` : ""}`
-                  : "ACP unavailable"}
-              </span>
+              <span className="adapter-state">{describeAcpState(adapter)}</span>
             </li>
           ))}
         </ul>
