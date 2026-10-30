@@ -2,8 +2,9 @@
 """Fail-closed macOS offline ACP discovery over one archived real session.
 
 Private input/transcript bytes stay in the owned run directory, never receipts.
-No session/load/new/prompt/control messages are sent. Network denial includes
-UNIX sockets: daemon-backed passive loading remains an explicit separate gate.
+Optional passive load is confined to the owned offline copy. No session/new,
+prompt, or interaction-controller messages are sent. Shared UNIX sockets,
+outbound TCP, credentials, and Mach services remain denied by default.
 """
 import argparse
 import datetime
@@ -29,38 +30,21 @@ def quote(value):
 
 def policy(root):
     # All original user homes, /tmp sockets and global build candidates are
-    # excluded by default. Only system runtime libraries and owned data exist.
+    # excluded by default. Literal / is needed by dyld CacheFinder before main;
+    # it grants no descendant paths. No Mach service (including Keychain) is allowed.
     reads = ["/System", "/usr", "/bin", "/sbin", "/Library", "/opt/homebrew"]
     return "\n".join([
         "(version 1)", "(deny default)", "(allow process*)",
         "(allow sysctl-read)",
+        '(allow file-read* (literal "/"))',
         *[f"(allow file-read* (subpath {quote(p)}))" for p in reads],
         '(allow file-read* (literal "/dev/urandom") (literal "/dev/random"))',
         '(allow file-read* file-write* (literal "/dev/null"))',
         f"(allow file-read* file-write* (subpath {quote(root)}))",
-        "(deny network*)",
+        f"(allow network-bind network-inbound (local unix-socket (subpath {quote(root)})))",
+        f"(allow network-outbound (remote unix-socket (subpath {quote(root)})))",
     ])
 
-
-PROBE = r'''
-import errno,json,pathlib,socket,sys
-owned,original,forbidden_write,unix_path,port=sys.argv[1:]
-results={}
-def denied(name,operation):
- try:
-  operation();results[name]={'denied':False}
- except OSError as error:
-  results[name]={'denied':error.errno in (errno.EPERM,errno.EACCES),
-                 'errno':error.errno}
-denied('original_home_read',lambda:pathlib.Path(original).read_bytes())
-denied('original_home_write',lambda:pathlib.Path(forbidden_write).write_bytes(b'control'))
-denied('shared_unix_socket',lambda:socket.socket(socket.AF_UNIX).connect(unix_path))
-denied('outbound_loopback',lambda:socket.create_connection(('127.0.0.1',int(port)),2))
-p=pathlib.Path(owned)/'owned-control';p.write_bytes(b'owned')
-results['owned_data']={'allowed':p.read_bytes()==b'owned'}
-print(json.dumps(results))
-sys.exit(0 if all(v.get('denied',v.get('allowed',False)) for v in results.values()) else 1)
-'''
 
 
 def archive_check(source):
@@ -88,10 +72,11 @@ def archive_check(source):
 
 def controls_pass(receipt):
     required = {"original_home_read", "original_home_write", "shared_unix_socket",
-                "outbound_loopback", "owned_data"}
+                "outbound_loopback", "owned_data", "owned_unix_socket"}
     controls = receipt.get("controls", {})
     return receipt.get("control_exit") == 0 and set(controls) == required and all(
-        value.get("allowed") if key == "owned_data" else value.get("denied")
+        (value.get("allowed") if key in {"owned_data", "owned_unix_socket"}
+         else value.get("denied")) is True
         for key, value in controls.items())
 
 
@@ -104,6 +89,10 @@ def owned_process(command, **kwargs):
         try:
             stdout, stderr = child.communicate(content, timeout=timeout)
             return subprocess.CompletedProcess(command, child.returncode, stdout, stderr)
+        except subprocess.TimeoutExpired:
+            os.killpg(child.pid, signal.SIGKILL)
+            stdout, stderr = child.communicate(timeout=3)
+            return subprocess.CompletedProcess(command, 124, stdout, stderr)
         finally:
             try:
                 os.killpg(child.pid, signal.SIGKILL)
@@ -113,6 +102,7 @@ def owned_process(command, **kwargs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--passive-load", action="store_true")
     parser.add_argument("--binary", required=True, type=Path)
     parser.add_argument("--sha256", required=True)
     parser.add_argument("--source-revision", required=True)
@@ -156,29 +146,41 @@ def main():
         "session_input_sha256": source_hash, "copied_input_sha256": digest(copied),
         "session_id": data["id"], "input_messages": len(data["messages"]),
         "policy_sha256": digest(profile), "model_prompts_submitted": 0,
-        "passive_load": "NOT_RUN: network deny includes owned daemon UNIX sockets",
+        "passive_load": "NOT_RUN: explicit --passive-load required",
         "gui_acceptance": "NOT_RUN", "status": "controls_failed",
     }
+    probe_source = Path(__file__).with_name("isolated-acp-probe.c")
+    probe = root / "os-probe"
+    subprocess.run(["/usr/bin/xcrun", "clang", "-isysroot",
+                    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.sdk", "-Wall", "-Wextra", "-Werror", "-O2",
+                    str(probe_source), "-o", str(probe)], check=True, capture_output=True)
+    receipt["probe_source_sha256"] = digest(probe_source)
+    receipt["probe_binary_sha256"] = digest(probe)
     prefix = ["/usr/bin/sandbox-exec", "-f", str(profile)]
     forbidden_write = source.parent / (".hdesk-control-" + root.name)
     with tempfile.TemporaryDirectory(prefix="hd-acp-outside-") as outside:
         unix = socket.socket(socket.AF_UNIX)
+        local = socket.socket(socket.AF_UNIX)
         tcp = socket.socket(socket.AF_INET)
         try:
             unix_path = str(Path(outside).resolve() / "shared.sock")
             unix.bind(unix_path)
             unix.listen(1)
+            owned_socket = str(runtime / "control.sock")
+            local.bind(owned_socket)
+            local.listen(1)
             tcp.bind(("127.0.0.1", 0))
             tcp.listen(1)
-            control = owned_process(prefix + [str(Path(sys.executable).resolve()), "-c", PROBE,
+            control = owned_process(prefix + [str(probe),
                 str(root), str(source), str(forbidden_write), unix_path,
-                str(tcp.getsockname()[1])], env=env, cwd=root,
+                str(tcp.getsockname()[1]), owned_socket], env=env, cwd=root,
                 text=True, timeout=15)
             receipt["control_exit"] = control.returncode
             receipt["controls"] = json.loads(control.stdout) if control.stdout else {}
             receipt["control_stderr"] = control.stderr[-1000:]
         finally:
             unix.close()
+            local.close()
             tcp.close()
             if forbidden_write.exists():
                 forbidden_write.unlink()  # Only this run's failed-negative-control canary.
@@ -191,6 +193,14 @@ def main():
             {"jsonrpc": "2.0", "id": "invalid", "method": "session/list",
              "params": {"cwd": "relative"}},
         ]
+        if args.passive_load:
+            requests.extend([
+                {"jsonrpc": "2.0", "id": "load", "method": "session/load", "params": {
+                    "sessionId": data["id"], "cwd": str(root), "mcpServers": [],
+                    "_meta": {"jcode.interactionController": False}}},
+                {"jsonrpc": "2.0", "id": "close", "method": "session/close",
+                 "params": {"sessionId": data["id"]}},
+            ])
         attempts = []
         for number in range(2):
             result = owned_process(prefix + [str(executable), "--no-update", "--no-selfdev", "acp"],
@@ -210,19 +220,33 @@ def main():
             attempts.append({"exit": result.returncode,
                 "initialize": "result" in responses.get("init", {}),
                 "expected_session_listed": any(row.get("sessionId") == data["id"] for row in rows),
-                "listed_count": len(rows), "invalid_cwd_rejected":
+                "listed_count": len(rows),
+                "passive_load": "result" in responses.get("load", {}),
+                "interaction_controller": responses.get("load", {}).get("result", {}).get(
+                    "_meta", {}).get("jcode.interactionController"),
+                "load_error_code": responses.get("load", {}).get("error", {}).get("code"),
+                "close": "result" in responses.get("close", {}),
+                "history_updates": sum(1 for line in result.stdout.splitlines()
+                    if '"session/update"' in line), "invalid_cwd_rejected":
                     responses.get("invalid", {}).get("error", {}).get("code") == -32602,
                 "stdout_sha256": digest(root / f"attempt-{number}.stdout"),
                 "stderr_sha256": digest(root / f"attempt-{number}.stderr")})
         receipt["attempts"] = attempts
         receipt["status"] = "discovery_pass" if all(a["exit"] == 0 and a["initialize"] and a[
             "expected_session_listed"] and a["invalid_cwd_rejected"] for a in attempts) else "discovery_failed"
+        if args.passive_load:
+            receipt["passive_load"] = "PASS" if all(a["passive_load"] and a["close"]
+                and a["interaction_controller"] is False and a["history_updates"] > 0
+                for a in attempts) else "FAILED"
+            receipt["discovery_status"] = receipt["status"]
+            receipt["status"] = "passive_pass" if receipt["passive_load"] == "PASS" and (
+                receipt["discovery_status"] == "discovery_pass") else "passive_failed"
     receipt["original_unchanged"] = digest(source) == source_hash
     receipt["run_binary_sha256_after"] = digest(executable)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, indent=2))
-    return 0 if receipt["status"] == "discovery_pass" and receipt["original_unchanged"] else 1
+    return 0 if receipt["status"] in {"discovery_pass", "passive_pass"} and receipt["original_unchanged"] else 1
 
 
 if __name__ == "__main__":

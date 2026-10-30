@@ -9,6 +9,7 @@ import contextlib
 import io
 import shutil
 import subprocess
+import socket
 
 spec = importlib.util.spec_from_file_location("isolated_acp", Path(__file__).with_name("isolated-acp.py"))
 runner = importlib.util.module_from_spec(spec)
@@ -40,7 +41,7 @@ class IsolationGateTests(unittest.TestCase):
         valid = {"control_exit": 0, "controls": {
             "original_home_read": {"denied": True}, "original_home_write": {"denied": True},
             "shared_unix_socket": {"denied": True}, "outbound_loopback": {"denied": True},
-            "owned_data": {"allowed": True}}}
+            "owned_data": {"allowed": True}, "owned_unix_socket": {"allowed": True}}}
         self.assertTrue(runner.controls_pass(valid))
         self.assertFalse(runner.controls_pass({"control_exit": 0, "controls": {}}))
         for key in valid["controls"]:
@@ -49,6 +50,49 @@ class IsolationGateTests(unittest.TestCase):
             self.assertFalse(runner.controls_pass(mutated), key)
         valid["control_exit"] = -6
         self.assertFalse(runner.controls_pass(valid))
+
+    def test_non_boolean_control_claim_is_rejected(self):
+        receipt = {"control_exit": 0, "controls": {
+            key: {"denied": "true", "allowed": "true"} for key in [
+                "original_home_read", "original_home_write", "shared_unix_socket",
+                "outbound_loopback", "owned_data", "owned_unix_socket"]}}
+        self.assertFalse(runner.controls_pass(receipt))
+
+    def test_probe_detects_missing_os_boundary(self):
+        # Owned scratch canaries only: no real original data is accessed here.
+        with tempfile.TemporaryDirectory(prefix="hd-probe-") as directory:
+            root = Path(directory).resolve()
+            owned = root / "owned"
+            owned.mkdir()
+            original = root / "outside-readable"
+            original.write_text("canary")
+            probe = owned / "probe"
+            subprocess.run(["/usr/bin/xcrun", "clang", "-isysroot",
+                "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.sdk",
+                str(Path(__file__).with_name("isolated-acp-probe.c")), "-o", str(probe)],
+                check=True, capture_output=True)
+            with socket.socket(socket.AF_UNIX) as shared, socket.socket(
+                    socket.AF_UNIX) as local, socket.socket() as tcp:
+                shared_path, local_path = str(root / "shared"), str(owned / "local")
+                shared.bind(shared_path)
+                local.bind(local_path)
+                tcp.bind(("127.0.0.1", 0))
+                for listener in (shared, local, tcp):
+                    listener.listen(1)
+                result = subprocess.run([str(probe), str(owned), str(original),
+                    str(root / "outside-write"), shared_path, str(tcp.getsockname()[1]),
+                    local_path], capture_output=True, text=True, timeout=5)
+            self.assertEqual(result.returncode, 1)
+            controls = json.loads(result.stdout)
+            for name in ("original_home_read", "original_home_write",
+                         "shared_unix_socket", "outbound_loopback"):
+                self.assertIs(controls[name]["denied"], False, name)
+            self.assertTrue(controls["owned_data"]["allowed"])
+            self.assertTrue(controls["owned_unix_socket"]["allowed"])
+
+    def test_timeout_stops_owned_process_and_returns_failure(self):
+        result = runner.owned_process(["/bin/sleep", "10"], timeout=0.05, text=True)
+        self.assertEqual(result.returncode, 124)
 
     def test_active_and_environment_bearing_archives_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -65,7 +109,8 @@ class IsolationGateTests(unittest.TestCase):
     def test_policy_denies_network_and_does_not_allow_mach_credential_ipc(self):
         profile = runner.policy(Path("/private/tmp/owned"))
         self.assertIn("(deny default)", profile)
-        self.assertIn("(deny network*)", profile)
+        self.assertNotIn("(allow network*)", profile)
+        self.assertIn('(remote unix-socket (subpath "/private/tmp/owned"))', profile)
         self.assertNotIn("allow mach-lookup", profile)
         self.assertNotIn("/Users", profile)
 
