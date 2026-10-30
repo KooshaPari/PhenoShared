@@ -82,8 +82,13 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
             })
             .collect();
         let mut capabilities = json!({"filesList":"1","filesRead":"1","filesWrite":"1","filesDiff":"1","filesPreview":"1"});
-        if app.config.herdr.is_some() && !app.config.terminals.is_empty() {
-            for key in ["terminalAttach", "terminalInput", "terminalResize"] {
+        if crate::terminal::focus_available(app) {
+            for key in [
+                "terminalAttach",
+                "terminalInput",
+                "terminalResize",
+                "terminalFocus",
+            ] {
                 capabilities[key] = json!("1");
             }
         }
@@ -122,7 +127,7 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
     let result = match method {
         "bridge/health" => Ok(json!({"ready":true,"hostId":app.config.host_id,
             "bridgeInstanceId":app.instance_id,"remoteTls":app.config.tls.is_some(),
-            "apns":app.notifications.is_some(),"herdrTerminal":false})),
+            "apns":app.notifications.is_some(),"herdrTerminal":crate::terminal::focus_available(app)})),
         "acp/open" => {
             let harness = params
                 .get("harnessId")
@@ -208,6 +213,8 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                 Err("connection unknown")
             }
         }
+        "terminal/focus" => crate::terminal::focus(app, device, &params)
+            .map_err(|_| "terminal focus denied or unavailable"),
         "terminal/attach" | "terminal/input" | "terminal/resize" | "terminal/detach" => {
             crate::terminal::handle(app, device, method, &params)
                 .map_err(|_| "terminal operation denied or unavailable")
