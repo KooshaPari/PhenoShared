@@ -1,0 +1,21 @@
+{
+  "schema": "harnessdesk.isolated-acp.v1",
+  "observed_at": "2026-10-17T10:50:42.852894+00:00",
+  "run_root": "/private/tmp/hd-acp-dojuwp72",
+  "binary_sha256": "d649bc210a4dbcc29d6e501208d683d45e4a6191ba8a0bc58a2df32e8f89cb5a",
+  "source_revision_claim": "5ad1daf749c87f51682834c211fa2b62a3810664",
+  "session_input_sha256": "db0e5b94d852f0538090ea429345dcf24c56ec7144d33c0ce465ff8cb0420563",
+  "copied_input_sha256": "db0e5b94d852f0538090ea429345dcf24c56ec7144d33c0ce465ff8cb0420563",
+  "session_id": "session_recovery_rec_1789692567168_7287633682949347726",
+  "input_messages": 4,
+  "policy_sha256": "275d76d08cacb94d39f659f4a81ed56528a8c97dc887b6080b48cfdb7e63b063",
+  "model_prompts_submitted": 0,
+  "passive_load": "NOT_RUN: network deny includes owned daemon UNIX sockets",
+  "gui_acceptance": "NOT_RUN",
+  "status": "controls_failed",
+  "control_exit": -6,
+  "controls": {},
+  "control_stderr": "",
+  "original_unchanged": true,
+  "run_binary_sha256_after": "d649bc210a4dbcc29d6e501208d683d45e4a6191ba8a0bc58a2df32e8f89cb5a"
+}
