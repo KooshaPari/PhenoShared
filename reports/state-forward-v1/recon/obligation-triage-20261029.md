@@ -25,6 +25,23 @@ So "blocked" here means genuinely blocked, not unattempted.
 | C | NEEDS_OPERATOR — requires a human decision or access we do not have | 3 |
 | | **total** | **36** |
 
+## Class A progress (updated 2026-10-30)
+
+All 7 class-A obligations now have a written receipt. **None is closed** — each
+receipt states what its evidence supports and where it stops.
+
+| id | receipt | outcome |
+|---|---|---|
+| O01 | `20261030-o01-provenance-and-rebuild.md` | Provenance proven (live kit matches all 1,120 entries, 0 drift; 4 discriminating controls on a copy incl. a same-length tamper; archive hash 78eb30… matches on both hosts and in the record). Rebuild **measured and structurally blocked**: the recorded archive reproduces 1 of 1,120 paths, 0 content-identical, because it is the upstream original and the kit is a transformed derivative. Needs a content-bearing kit archive that does not exist. |
+| O02 | `20261030-o02-lock-license-bom-receipt.md` | Lock is now hash-strict; offline install succeeds, one-nibble tamper rejected. BOM read from the wheels, not PyPI (which omits license for 3 of 5). Open: browser binaries outside the lock; redistribution unresolved. |
+| O17 | `20261030-o17-instrument-qualification.md` | Manifest verifier qualified for manifest integrity only. The task verifier O17 actually asks for does not exist; `example_placeholder` certifies nothing. |
+| O22 | `20261030-o22-coverage-statement.md` | Measured coverage: 162 tests, but 19 of 21 scripts untested, `relock_source_lock.py` 17% in-process. 85% floor not met repo-wide. |
+| O30 | `20261030-o30-clean-clone-smoke.md` | Clean clone at the then-HEAD: 152 passed, SHA256SUMS OK, source lock 62/62 no drift. Two controls: no path leakage, subject load-bearing (deleting the script fails all 14 tests). One OS only. |
+| O32 | `20261030-o32-wsl-runbook.md` | Owned-cleanup rules and recovery order recorded. Correlated logging, secret hygiene, verified recovery still unqualified. |
+| O33 | `20261030-o33-artifact-provenance.md` | 15 artifacts stamped with observed-bytes sidecars + drift check (10 tests, mutation-caught). **Producing commit still unknown for all 15** — the sidecar says so itself rather than inventing one. |
+
+Host note (2026-10-30): the D:→E: robocopy on `desk` finished (D: free 5.99 →
+
 Each obligation is in exactly one class. No obligation is counted twice; O01 is
 class A and its already-evidenced half is described under the A entry rather than
 being given a second class.
