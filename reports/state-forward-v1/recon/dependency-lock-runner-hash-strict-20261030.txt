@@ -1,0 +1,95 @@
+# Hash-strict dependency lock — qualification runner venv
+#
+# WHAT THIS IS
+# The strict form of `dependency-lock-runner-20261029.txt`. That file recorded
+# the live venv's resolved versions but carried NO per-artifact hashes, so it
+# fixed the version graph while leaving a tampered wheel at the same version
+# undetectable. This file pins each distribution to an exact artifact hash, so
+# `pip install --require-hashes` will refuse anything else.
+#
+# HOW IT WAS DERIVED (not remembered)
+#   1. Resolution, for the kit's target platform only:
+#        pip install --dry-run --ignore-installed --report report.json \
+#          --platform manylinux_2_17_x86_64 --platform manylinux2014_x86_64 \
+#          --platform manylinux_2_28_x86_64 \
+#          --python-version 3.14 --implementation cp \
+#          --abi cp314 --abi abi3 --abi none --only-binary=:all: \
+#          greenlet==3.5.6 playwright==1.58.0 pyee==13.0.1 \
+#          typing_extensions==4.16.0 websocket-client==1.8.0
+#   2. Each wheel downloaded at that resolution; its sha256 recomputed
+#      independently and compared to the resolver's reported hash. All 5 matched.
+#   3. Licenses read from the wheels' own dist-info METADATA and LICENSE files,
+#      NOT from PyPI's JSON summary (which omits license for 3 of these 5).
+#   4. Install proven in an isolated venv with --require-hashes, and a tampered
+#      hash proven to be rejected.
+#
+# PROVENANCE
+#   captured : 2026-10-30
+#   source   : versions from the live kit venv (2026-10-29, Python 3.14.3,
+#              desk -> WSL2 Fedora 44); hashes resolved independently against
+#              the same package set and target platform
+#   target   : CPython 3.14, linux x86_64, manylinux
+#   tool     : pip 26.0.1
+#
+# LIMITS - stated, not implied
+#   * Hashes bind the WHEEL. The greenlet hash is for the cp314 manylinux
+#     x86_64 wheel; a different interpreter or platform resolves to a different
+#     artifact and is not covered by this file.
+#   * Binary-only. --only-binary=:all: was used, so no sdist hashes are listed.
+#     A build that falls back to an sdist will fail closed rather than resolve.
+#   * Python-level only. The browser binary (Chrome for Testing 145.0.7632.6)
+#     and the agent-browser 0.38.2 binary are NOT covered here. Playwright's
+#     own bundled driver and its ThirdPartyNotices travel inside the pinned
+#     wheel, so they are covered transitively.
+#   * Runner venv only. The browser-use and skyvern venvs still do not exist
+#     (setup.sh never completed) and are not covered.
+#   * A hash-strict lock is not a license grant. See the LICENSE section below.
+
+greenlet==3.5.6 \
+    --hash=sha256:9a09d59bef1db94f384b5bcc2d523694d338f3df6b757aeeaf7baca5d0c0be88
+playwright==1.58.0 \
+    --hash=sha256:c95568ba1eda83812598c1dc9be60b4406dffd60b149bc1536180ad108723d6b
+pyee==13.0.1 \
+    --hash=sha256:af2f8fede4171ef667dfded53f96e2ed0d6e6bd7ee3bb46437f77e3b57689228
+typing_extensions==4.16.0 \
+    --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
+websocket-client==1.8.0 \
+    --hash=sha256:17b44cc997f5c498e809b22cdf2d9c7a9e71c02c8cc2b6c56e7c2d1239bfa526
+
+# ---------------------------------------------------------------- licenses
+# Read from each wheel's own METADATA / LICENSE files on 2026-10-30.
+#
+#   greenlet         MIT AND PSF-2.0      LICENSE, LICENSE.PSF
+#   playwright       Apache-2.0           LICENSE, driver/package/LICENSE,
+#                                        driver/package/NOTICE,
+#                                        driver/package/ThirdPartyNotices.txt
+#   pyee             MIT                  LICENSE
+#   typing_extensions PSF-2.0             LICENSE
+#   websocket-client Apache-2.0           LICENSE
+#
+# PyPI's JSON summary reports no license at all for greenlet, playwright and
+# typing_extensions. The wheels carry the authoritative declarations above, so
+# the licence gap is closed by artifact evidence rather than by a metadata field
+# that is absent.
+#
+# NO LOCAL LICENSE FILE WAS FOUND IN THE KIT TREE for any of these five. The
+# licenses above are established from the upstream artifacts. Whether the kit
+# must REDISTRIBUTE these notices is a distribution question, and it is
+# unresolved: see the O02 receipt.
+#
+# -------------------------------------------------- explicit configuration
+# Configuration that must be set explicitly rather than inherited from a cloud
+# default. A build that relies on a cloud default is rejected by the oracle.
+#
+#   PIP_NO_INDEX / artifact source : the operator must choose either the
+#       upstream index with --require-hashes, or an internal mirror that
+#       serves the SAME artifact bytes. A mirror serving different bytes fails
+#       the hash check, which is the intended behaviour.
+#   PLAYWRIGHT_BROWSERS_PATH       : must point at the kit's own browser
+#       directory. Left unset, playwright resolves a per-user default cache,
+#       which is exactly the undocumented local state the oracle rejects.
+#   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 : prevents an implicit download at
+#       install time. The browser binary is a separately pinned artifact, not
+#       something the wheel may fetch.
+#   No cloud-default credentials : the runner must not source an API key or
+#       endpoint from a cloud provider's ambient configuration.
