@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "record_class": "OPERATIONAL",
-  "snapshot_id": "HD-SFD-20261017-T100000Z",
-  "previous_snapshot_id": null,
+  "snapshot_id": "HD-SFD-20261025-T180804Z",
+  "previous_snapshot_id": "HD-SFD-20261020-T014500Z",
   "product_id": "HarnessDesk",
   "subject_id": "HD-SUBJECT-743543c",
   "baseline_id": "HD-KNOWN-INTENT-v1",
-  "as_of": "2026-10-17T11:20:00Z",
+  "as_of": "2026-10-25T18:08:04Z",
   "evidence": [
     {
       "id": "E-INTENT",
@@ -97,6 +97,69 @@
       "valid_until": null,
       "locator": "raw/MASTER-ASSESSMENT-KIT.md",
       "sha256": "c72c7173d0824cb0f4d175c07b0b4a7722ab9244b4d0facc9eb48e4da3b5cd84"
+    },
+    {
+      "id": "E-VERCEL-20261018",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-18T06:52:31Z",
+      "valid_until": null,
+      "locator": "raw/vercel-deployment-observation-20261018.json",
+      "sha256": "4688bb5e9ecf5f99f63801ef135d05d978a3fa4271d8b64b8a79e38ff1d2f95b"
+    },
+    {
+      "id": "E-AUTH-EXPOSURE-REFRESH-20261017",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-17T20:08:17.896808Z",
+      "valid_until": null,
+      "locator": "/Users/kooshapari/.local/state/harnessdesk-heartbeat/audit/auth-exposure-refresh-20261017.md",
+      "sha256": "94b22131b9e51bb717c8fa579e6f41dff27718a370545a48191891b90206c706"
+    },
+    {
+      "id": "E-VERCEL-ALIAS-20261019",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-19T00:27:38Z",
+      "valid_until": null,
+      "locator": "raw/vercel-alias-observation-20261019.json",
+      "sha256": "69c7b470b020ca85e97021dd059f6b09939add5932402e5c75ab17b16c9e2514"
+    },
+    {
+      "id": "E-VERCEL-PREVIEW-20261019",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-19",
+      "valid_until": null,
+      "locator": "raw/vercel-preview-deployment-observation-20261019.json",
+      "sha256": "dc695493c25f00e39a4c038baeab0c793ffa56e2621dbc0efdfde1a7af0740f5"
+    },
+    {
+      "id": "E-VERCEL-POSTDEPLOY-20261019",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-19T22:43:46Z",
+      "valid_until": null,
+      "locator": "raw/vercel-post-deploy-http-observation-20261019.json",
+      "sha256": "1cdfc6a7379681446282dc8c994e53e1d84a4819654e8330b97efa6efd86386a"
+    },
+    {
+      "id": "E-VERCEL-REFRESH-20261020",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-20T01:45:00Z",
+      "valid_until": null,
+      "locator": "raw/vercel-cli-refresh-20261020.json",
+      "sha256": "a513938d67fc30cd166fd75a053950f4a2b5a3c1f415097ffd4588c4d237d72c"
+    },
+    {
+      "id": "E-KCODE-ACP-INITIALIZE-20261025",
+      "kind": "SOURCE_REPORT",
+      "subject_id": "HD-SUBJECT-743543c",
+      "observed_at": "2026-10-25T18:08:04Z",
+      "valid_until": null,
+      "locator": "raw/kcode-acp-initialize-receipt-20261025.json",
+      "sha256": "43c98108a6d38d4a38ccb8004af7ce53e5609e058f6a5c4157a91a2da72c1209"
     }
   ],
   "leaves": [
@@ -439,6 +502,13 @@
     "Most run facts here are worker/source reports; raw logs remain private and are not falsely promoted to accepted executed evidence.",
     "PDF is a reading projection, not additional evidence; hashes do not authenticate claims.",
     "Known goal membership explicitly restated14 ->15 for normative create/resume; all IDs/weights proposed, not accepted full-history denominator.",
-    "AgilePlus local specification created and confirmed; no completed work-package/governance/remote-engine durability receipt; Tracera registration NOT_RUN."
+    "AgilePlus local specification created and confirmed; no completed work-package/governance/remote-engine durability receipt; Tracera registration NOT_RUN.",
+    "Historical deployment-detail responses retain three alias names, while the 2026-10-18 dedicated deployment-alias endpoint and 2026-10-19 explicit-domain Vercel CLI /v4/aliases and deployment /aliases queries return empty lists. Preserve each endpoint and observation time separately; effective provider alias attachment remains unresolved. At 2026-10-19T00:27:38Z all three alias GET/HEAD responses were 404; the deployment hostname returned GET 302 to SSO/login then 200 login and HEAD 302. Bodies were discarded. These edge responses do not prove global unbinding or complete containment.",
+    "The user-provided UI shows a missing-client-ID fallback and source 7c08db0e57d9adc064785220bbb341251166cf09 contains an AuthKit panel and disconnected-host shell. Deployment dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG targeted Production from ref preview. Project metadata separately shows VITE_WORKOS_CLIENT_ID scoped to Preview/branch preview and added after that deployment was created. Effective environment linkage and emitted bundle were not inspected behind SSO; Preview-scope omission is plausible, not proven. Alternatives and a falsifier are recorded under vercel_observation.cause_analysis.",
+    "The earlier e73cffeb-d4e5-4944-959f-38ccc3291625 client-ID attribution remains an unverified historical claim. The 2026-10-17 refresh places this identifier in historical Cloudflare Pages context, while direct Vercel lookup returns not_found; do not rewrite this attribution as confirmed fact.",
+    "Fresh Vercel/API and HTTP responses in this delta were supplied as read-only observations. HTTP bodies were discarded; no settings, deployment, or alias mutation was performed.",
+    "2026-10-19 Preview deployment attempt details, WorkOS Preview app/origin, and VITE_WORKOS_CLIENT_ID metadata are supplied as a user report. Deployment inspection did not return gitSource SHA; alias inventory is UNKNOWN (MCP 403, CLI read incomplete); remote cancellation is UNKNOWN after local interruption at 15 minutes. No deployment retry or alias mutation.",
+    "A user-supplied 2026-10-19T22:43:46Z post-deployment probe reports the old and new unique hosts returning GET/HEAD 302 with Location host vercel.com, three historic aliases returning GET/HEAD 404, and explicit alias API queries returning aliases=[]/count=0. Bodies were not inspected; application content was not verified; this does not prove global unbinding or complete containment.",
+    "KCode ACP receipt is one initialize-only response with no session/new or prompt and zero provider requests. No UI/screenshots; it does not establish prior failure causality or full interaction acceptance. Binary hash changed across launch; cause UNKNOWN. Receipt file mtime is used as report observation time because the receipt contains no separate timestamp."
   ]
 }

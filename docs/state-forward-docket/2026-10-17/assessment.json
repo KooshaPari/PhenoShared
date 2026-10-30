@@ -7,7 +7,7 @@
   "epoch_id": "HD-EPOCH-KNOWN-v1",
   "subject_digest": "sha256:a8dc3150d5c8ab65bc5db36c237287ea0768970b630135d9cf719f33c890df77",
   "catalog_digest": "sha256:1d6e8a8f14423a541573c0c95b4921979b6da8ba01596a8268b93f6650002e58",
-  "as_of": "2026-10-17T11:20:00Z",
+  "as_of": "2026-10-19T22:59:48Z",
   "result_ids": [
     "HD-R01",
     "HD-R02",
@@ -24,8 +24,14 @@
     "Most run facts here are worker/source reports; raw logs remain private and are not falsely promoted to accepted executed evidence.",
     "PDF is a reading projection, not additional evidence; hashes do not authenticate claims.",
     "Known goal membership explicitly restated14 ->15 for normative create/resume; all IDs/weights proposed, not accepted full-history denominator.",
-    "AgilePlus local specification created and confirmed; no completed work-package/governance/remote-engine durability receipt; Tracera registration NOT_RUN."
+    "AgilePlus local specification created and confirmed; no completed work-package/governance/remote-engine durability receipt; Tracera registration NOT_RUN.",
+    "Historical deployment-detail responses retain three alias names, while the 2026-10-18 dedicated deployment-alias endpoint and 2026-10-19 explicit-domain Vercel CLI /v4/aliases and deployment /aliases queries return empty lists. Preserve each endpoint and observation time separately; effective provider alias attachment remains unresolved. At 2026-10-19T00:27:38Z all three alias GET/HEAD responses were 404; the deployment hostname returned GET 302 to SSO/login then 200 login and HEAD 302. Bodies were discarded. These edge responses do not prove global unbinding or complete containment.",
+    "The user-provided UI shows a missing-client-ID fallback and source 7c08db0e57d9adc064785220bbb341251166cf09 contains an AuthKit panel and disconnected-host shell. Deployment dpl_GhYiucuiDPgRVH1UrM9xKah1k9jG targeted Production from ref preview. Project metadata separately shows VITE_WORKOS_CLIENT_ID scoped to Preview/branch preview and added after that deployment was created. Effective environment linkage and emitted bundle were not inspected behind SSO; Preview-scope omission is plausible, not proven. Alternatives and a falsifier are recorded under vercel_observation.cause_analysis.",
+    "The earlier e73cffeb-d4e5-4944-959f-38ccc3291625 client-ID attribution remains an unverified historical claim. The 2026-10-17 refresh places this identifier in historical Cloudflare Pages context, while direct Vercel lookup returns not_found; do not rewrite this attribution as confirmed fact.",
+    "Fresh Vercel/API and HTTP responses in this delta were supplied as read-only observations. HTTP bodies were discarded; no settings, deployment, or alias mutation was performed.",
+    "2026-10-19 Preview deployment attempt details, WorkOS Preview app/origin, and VITE_WORKOS_CLIENT_ID metadata are supplied as a user report. Deployment inspection did not return gitSource SHA; alias inventory is UNKNOWN (MCP 403, CLI read incomplete); remote cancellation is UNKNOWN after local interruption at 15 minutes. No deployment retry or alias mutation.",
+    "A user-supplied 2026-10-19T22:43:46Z post-deployment probe reports the old and new unique hosts returning GET/HEAD 302 with Location host vercel.com, three historic aliases returning GET/HEAD 404, and explicit alias API queries returning aliases=[]/count=0. Bodies were not inspected; application content was not verified; this does not prove global unbinding or complete containment."
   ],
   "registration_state": "PENDING",
-  "assignment_digest": "sha256:8491ccbe52db9bd90b9db0d5dabb2e5ad4172cf6765acb76be6e33066230d296"
+  "assignment_digest": "sha256:9f2be94afce5f8d88dff817d2135fccde6478b65b46cb969b53a4b98c6a412d7"
 }

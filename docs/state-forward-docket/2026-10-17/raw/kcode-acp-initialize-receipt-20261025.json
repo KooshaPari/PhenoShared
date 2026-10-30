@@ -1,0 +1,42 @@
+{
+  "source_sha": "587ba412fcb56b00906c0cef2ab141a19fefeb14",
+  "binary_path": "/private/tmp/kcode-pr123-target/selfdev/kcode",
+  "binary_sha256": "6faee180e948648e3a9ba01fec7d3654737e04b60fc13f47702774ef98fde6ee",
+  "profile_path": "/private/tmp/kcode-acp-one-shot-corrected-f92rwpb4/logs/attempt.sb",
+  "profile_sha256": "c2d1996f4d65c6e1943d9c27ba1c569de2803a90963428192357652dd4eea40f",
+  "profile": "(version 1)\n(allow default)\n(deny mach-lookup)\n(deny network*)\n(allow mach-lookup (global-name \"com.apple.system.notification_center\"))\n(allow mach-lookup (global-name \"com.apple.system.opendirectoryd.libinfo\"))\n(allow network-outbound (remote ip \"localhost:63005\"))\n",
+  "root": "/private/tmp/kcode-acp-one-shot-corrected-f92rwpb4",
+  "launch_pid": 10866,
+  "provider_pid": 10865,
+  "provider_port": 63005,
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-p",
+    "<profile>",
+    "/private/tmp/kcode-pr123-target/selfdev/kcode",
+    "--no-update",
+    "--no-selfdev",
+    "--provider",
+    "openai-compatible",
+    "--model",
+    "fake-model",
+    "acp"
+  ],
+  "kcode_launches": 1,
+  "sent_methods": [
+    "initialize"
+  ],
+  "response_arrived": true,
+  "stdout": "{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":{\"agentCapabilities\":{\"loadSession\":true,\"mcpCapabilities\":{\"http\":false,\"sse\":false},\"promptCapabilities\":{\"audio\":false,\"embeddedContext\":true,\"image\":true},\"sessionCapabilities\":{\"close\":{},\"resume\":{}}},\"agentInfo\":{\"name\":\"jcode\",\"title\":\"Jcode\",\"version\":\"0.93.0-k0.1.0\"},\"authMethods\":[],\"protocolVersion\":1}}\n",
+  "stderr": "xattr: /private/tmp/kcode-pr123-target/selfdev/kcode: No such xattr: com.apple.quarantine\n/private/tmp/kcode-pr123-target/selfdev/kcode: replacing existing signature\n",
+  "exit_code": -15,
+  "provider_request_count": 0,
+  "provider_log_sha256": null,
+  "stdout_sha256": "6d9313196a42a7bb71f8fda87ea1230ca9daa0cd4592f063236825b489767270",
+  "stderr_sha256": "958d5a567351fc0f531afa33bc9e796372c7335ce26afabd2382a1246d841dd3",
+  "provider_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "provider_exited": true,
+  "kcode_exited": true,
+  "cleanup": "provider and attempt process terminated; private evidence root retained",
+  "elapsed_seconds": 6.017
+}

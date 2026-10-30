@@ -1,0 +1,45 @@
+{
+  "evidence_class": "USER_SUPPLIED_SOURCE_REPORT",
+  "source": "Operator-supplied read-only observation in the active conversation; provider response bodies and raw receipts were not attached to this worktree.",
+  "report_date": "2026-10-19",
+  "environment_variable_metadata": {
+    "name": "VITE_WORKOS_CLIENT_ID",
+    "target": "Preview",
+    "git_branch": "preview",
+    "metadata_verified": true,
+    "value_decrypted": false,
+    "value_recorded": false
+  },
+  "workos_application": {
+    "name": "HarnessDesk Preview",
+    "app_id": "app_01M4S8XJ7YSVGWP4EG20P1MY41",
+    "allowed_origin": "https://vercel-preview.pheno.studio",
+    "source_class": "USER_SUPPLIED_SOURCE_REPORT"
+  },
+  "deployment_attempt": {
+    "deployment_id": "dpl_4RmwBfUxKqTvLrPHzuHG51b6grSb",
+    "project_target": "preview",
+    "ready_state": "BLOCKED",
+    "build_state": "READY",
+    "remote_preview_branch_checkout_revision": "7c08db0e57d9adc064785220bbb341251166cf09",
+    "git_source_sha_returned_by_deployment_inspection": false,
+    "http": {
+      "GET_status": 302,
+      "HEAD_status": 302,
+      "redirect_class": "authentication"
+    },
+    "alias_inventory": {
+      "state": "UNKNOWN",
+      "MCP": "HTTP 403",
+      "CLI": "read not completed"
+    },
+    "command_runtime": "interrupted after 15 minutes",
+    "remote_cancellation_state": "UNKNOWN"
+  },
+  "limits": [
+    "The supplied checkout revision identifies the remote preview branch checkout used for the explicit deployment attempt; deployment inspection did not return a gitSource SHA, so no deployment-to-source identity is asserted.",
+    "Alias inventory remains UNKNOWN: MCP returned 403 and the CLI read was not completed. Earlier alias observations are not substituted for this attempt.",
+    "The local command was interrupted after 15 minutes; remote cancellation was not observed and remains UNKNOWN.",
+    "No deployment retry, production operation, alias mutation, authentication bypass, environment value read, screenshot, or source application code change was performed."
+  ]
+}

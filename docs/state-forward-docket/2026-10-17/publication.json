@@ -1,14 +1,21 @@
 {
-  "observed_at": "2026-10-17T11:27:22.583135+00:00",
+  "observed_at": "2026-10-19T23:41:05Z",
   "Safari": {
-    "command": "open -a Safari /Users/kooshapari/.codex/worktrees/harnessdesk-docket-20261017/output/pdf/harnessdesk-state-forward-docket-20261017.pdf",
+    "command": "open -a Safari /Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/vercel-deployment-evidence-20261018/output/pdf/harnessdesk-state-forward-docket-20261019.pdf",
     "exit_code": 0,
     "state": "OPEN_REQUEST_SUCCEEDED",
+    "observed_at": "2026-10-19T23:41:05Z",
+    "safari_process_observed": true,
+    "safari_pid_observed": 719,
+    "file_sha256_before_open": "562aba980fd522ecb010f1df0e5adbb2b264faac660d25a953c7a4e3d6c8707c",
+    "file_sha256_after_open": "562aba980fd522ecb010f1df0e5adbb2b264faac660d25a953c7a4e3d6c8707c",
     "user_viewed": "UNKNOWN",
-    "user_acceptance": "NOT_OBSERVED",
+    "acceptance": "UNKNOWN",
+    "user_acceptance": "UNKNOWN",
+    "screenshots": "PROHIBITED_NOT_TAKEN",
     "stderr": ""
   },
-  "pdf_sha256": "cf4f3169af1c00cc79ca572a3c3fd7045fedfcd5f973be6e4b9e21377b6d9656",
+  "pdf_sha256": "562aba980fd522ecb010f1df0e5adbb2b264faac660d25a953c7a4e3d6c8707c",
   "owner_remote": {
     "branch": "codex/state-forward-docket-20261017",
     "source_docset_commit": "f285fb4c4d1b2ba0de1a9e19f105bab56c290504",
@@ -19,5 +26,30 @@
     "merged": false
   },
   "registry_remote": "PENDING_REGISTRY_OWNER",
-  "note": "No screen capture. OS-open exit0 does not establish visible page/user reading."
+  "note": "No screen capture. OS-open exit0 does not establish visible page/user reading.",
+  "latest_edition": {
+    "observed_at": "2026-10-28T01:33:54Z",
+    "pdf_path": "output/pdf/harnessdesk-state-forward-docket-20261025.pdf",
+    "pdf_sha256": "293dd0c103ade7dda55d417ac02d7a6eb9959c177a24ad70e581444f0b558930",
+    "pdf_pages": 43,
+    "pdf_geometry": "612x792 pts, letter",
+    "publication_status": "NOT_PUBLISHED",
+    "publication_note": "PDF was generated locally for this documentation revision; no external PDF publication or user viewing is claimed.",
+    "Safari": {
+      "state": "NOT_OPENED",
+      "observed_at": null,
+      "safari_process_observed": "NOT_CHECKED",
+      "user_viewed": "UNKNOWN",
+      "acceptance": "UNKNOWN",
+      "user_acceptance": "UNKNOWN",
+      "screenshots": "PROHIBITED_NOT_TAKEN"
+    },
+    "validation": {
+      "renderer": "PASS; renderer version 1.0.4",
+      "pdfinfo": "PASS; 43 pages, 612x792 pts letter, 99419 bytes",
+      "pdftotext": "PASS; latest provider refresh and lock refresh boundary are present in the PDF text projection",
+      "locked_role_refresh": "BLOCKED_NOT_RUN; pinned Master Assessment Kit and SFD checkouts unavailable",
+      "sfd_semantic_validator": "NOT_RUN; executable checkout not found in the bounded workspace search"
+    }
+  }
 }

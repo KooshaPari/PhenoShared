@@ -17,7 +17,7 @@ from reportlab.lib.enums import TA_LEFT
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether
 from reportlab.graphics.shapes import Drawing, Rect, String, Line
 
-VERSION = '1.0.1'
+VERSION = '1.0.4'
 
 def linkify(text):
     """Escape text and link only URL bytes, leaving prose punctuation outside."""
@@ -66,7 +66,7 @@ def diagram(kind, rows):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--records',type=Path,default=Path('docs/state-forward-docket/2026-10-17/records.json'))
-    parser.add_argument('--pdf',type=Path,default=Path('output/pdf/harnessdesk-state-forward-docket-20261017.pdf'))
+    parser.add_argument('--pdf',type=Path,default=Path('output/pdf/harnessdesk-state-forward-docket-20261025.pdf'))
     args=parser.parse_args(); src=args.records.resolve(); root=src.parent; r=json.loads(src.read_text())
     for name,source in r.get('diagrams',{}).items():
         (root/(name+'.mmd')).write_text(source)
@@ -118,9 +118,87 @@ def main():
         if num=='16':
             table(['Publication layer','State at input freeze'],[['Owner historical report','PR15 preserved at8e199a6e32f9d5062da98d5da89220b48e9afba1'],['Registry historical projection','PR658 preserved; new immutable projection independently handled'],['Current edition','Local generated; final remote verification is publication.json'],['Safari','Opening receipt separately recorded; no user-read claim']], [135,345])
         if num=='18':
-            for e in r['evidence']:table(['Evidence','Identity / limits'],[[e['id'],e['kind']+' | '+e['summary']],['Locator',e['locator']],['SHA256',e['sha256']],['Freshness',e['freshness_rule']]], [80,400])
+            for e in r['evidence']:table(['Evidence','Identity / limits'],[[e['id'],e['kind']+' | '+e['summary']],['Locator',e['locator']],['SHA256',e['sha256']],['Freshness',e['freshness_rule']]], [150,330])
             text('Historical WorkOS origins (not a fresh API read): '+', '.join(r['origins']))
+            text('Historical baseline HTTP observations; the current Vercel probe appears separately below.')
             table(['Hostname','First HTTP','Final HTTP'],[[h['hostname'],str(h['first']),h['final']]for h in r['http']], [300,60,120])
+            v=r.get('vercel_observation')
+            if v:
+                text('Append-only Vercel observations; provider-side alias attachment remains unresolved.')
+                d=v['deployment']; env=v['environment_variable_metadata']
+                table(['Deployment / environment metadata','Observed value'],[
+                    ['Deployment identity',d['id']+' | '+d['hostname']],
+                    ['Build identity / routing',d['source_revision']+' | Git ref '+d['git_ref']+' | target '+d['target']],
+                    ['Deployment created',d['created_at']],
+                    ['Variable metadata',env['name']+' | targets '+', '.join(env['targets'])+' | branch '+env['git_branch']+' | added '+env['created_at']],
+                    ['Build linkage','NOT_OBSERVED; the variable metadata is a separate project-level observation and no value or bundle was inspected.']
+                ],[155,325])
+                api_rows=[]
+                for observation in v['observations']:
+                    when=observation.get('observed_at')
+                    if not when:
+                        window=observation['observed_at_window']
+                        when=window['start']+' – '+window['end']
+                    endpoint=observation['provider_api_endpoint']+' | '+observation['provider_field']
+                    if observation.get('domain_filter'):
+                        endpoint+=' | domain='+observation['domain_filter']
+                    api_rows.append([when,endpoint,', '.join(observation['aliases_listed']) or 'aliases=[]'])
+                table(['Observed UTC','API endpoint / response field','Reported value'],api_rows,[83,177,220])
+                names=v['observations'][0]['aliases_listed']
+                http=v['observations'][0]['http_endpoint_observation']
+                http_rows=[[d['hostname'],f"GET {http['deployment_hostname_initial_status']} -> {http['deployment_hostname_redirect_class']} -> {http['deployment_hostname_final_status']} {http['deployment_hostname_final_content_class']}"]]
+                http_rows.extend([[name,'GET 404; HEAD 404 (observed 2026-10-18T06:39:24Z)'] for name in names])
+                table(['Hostname','HTTP edge observation'],http_rows,[275,205])
+                latest=v.get('current_http_observation')
+                if latest:
+                    latest_rows=[[d['hostname'],f"GET {latest['deployment_hostname']['GET_initial_status']} -> {latest['deployment_hostname']['GET_redirect_class']} -> {latest['deployment_hostname']['GET_final_status']} {latest['deployment_hostname']['GET_final_content_class']}; HEAD {latest['deployment_hostname']['HEAD_status']}"]]
+                    latest_rows.extend([[entry['hostname'],f"GET {entry['GET_status']}; HEAD {entry['HEAD_status']} (bodies discarded)"] for entry in latest['aliases']])
+                    table(['Latest HTTP observation '+latest['observed_at'],'Status'],latest_rows,[275,205])
+                preview=v.get('preview_deployment_update')
+                if preview:
+                    attempt=preview['deployment_attempt']; workos=preview['workos_application']; metadata=preview['environment_variable_metadata']
+                    table(['2026-10-19 Preview report (user-supplied)','Observed value / limit'],[
+                        ['Environment metadata',metadata['name']+' | target '+metadata['target']+' | branch '+metadata['git_branch']+' | metadata verified='+str(metadata['metadata_verified'])+' | decrypted='+str(metadata['value_decrypted'])+' | value recorded='+str(metadata['value_recorded'])],
+                        ['WorkOS Preview app',workos['name']+' | '+workos['app_id']+' | allowed origin '+workos['allowed_origin']],
+                        ['Deployment attempt',attempt['deployment_id']+' | project target '+attempt['project_target']+' | readyState '+attempt['ready_state']+' | build '+attempt['build_state']],
+                        ['Source identity','Remote preview-branch checkout '+attempt['remote_preview_branch_checkout_revision']+'; deployment inspection returned gitSource SHA='+str(attempt['git_source_sha_returned_by_deployment_inspection'])+'. No deployment/source identity is asserted.'],
+                        ['HTTP',f"GET {attempt['http']['GET_status']}; HEAD {attempt['http']['HEAD_status']} -> {attempt['http']['redirect_class']}"],
+                        ['Aliases / cancellation','Alias inventory '+attempt['alias_inventory']['state']+' (MCP '+attempt['alias_inventory']['MCP']+'; CLI '+attempt['alias_inventory']['CLI']+'); remote cancellation '+attempt['remote_cancellation_state']+' after local command '+attempt['command_runtime']+'.'],
+                        ['Scope','No retry, production operation, alias mutation, auth bypass, environment value read, screenshot, or app source-code change.']
+                    ],[145,335])
+                post=v.get('post_deployment_http_observation')
+                if post:
+                    hosts=[[entry['hostname'],f"GET {entry['GET_status']}; HEAD {entry['HEAD_status']}; Location host {entry['location_host']}"] for entry in post['deployment_hosts']]
+                    hosts.extend([[entry['hostname'],f"GET {entry['GET_status']}; HEAD {entry['HEAD_status']}"] for entry in post['historic_alias_hosts']])
+                    table(['Post-deployment report '+post['observed_at'],'HTTP edge response'],hosts,[275,205])
+                    api=post['alias_api']
+                    table(['Alias API report','Reported result'],[[entry['hostname'],entry['result']+'; count='+str(entry['count'])]for entry in api['historic_alias_queries']]+[[api['new_deployment_endpoint']['deployment_id'],api['new_deployment_endpoint']['result']+'; count='+str(api['new_deployment_endpoint']['count'])+'; '+api['new_deployment_endpoint']['endpoint']]], [275,205])
+                    text('Limit: Response bodies were not examined. These endpoint-specific responses do not establish application-content reachability, global provider routing state, alias deletion, or complete containment.')
+                refresh=v.get('latest_provider_refresh')
+                if refresh:
+                    cli=refresh['cli_inspect']; aliases=refresh['scoped_alias_list']
+                    table(['Latest provider refresh '+refresh['observed_at'],'Reported result / claim boundary'],[
+                        ['Connector read','HTTP '+str(refresh['connector_get']['status'])],
+                        ['CLI inspect',cli['result']+'; '+cli['deployment_id']+'; target '+cli['target']+'; status '+cli['status']+'; '+cli['url']],
+                        ['Scoped alias page',str(aliases['returned_entry_count'])+' entries; '+str(aliases['deployment_id_match_count_on_returned_page'])+' deployment-ID matches on this page; global inventory '+aliases['global_inventory']],
+                        ['Claim boundary',refresh['claim_boundary']]
+                    ],[145,335])
+                analysis=v['cause_analysis']
+                table(['Client-ID page analysis','Evidence / closure oracle'],[
+                    ['Leading hypothesis / confidence',analysis['leading_hypothesis']+' | '+analysis['confidence']],
+                    ['Alternatives','; '.join(analysis['alternatives'])],
+                    ['Falsifier',analysis['falsifier']],
+                    ['Alias attachment',v['provider_alias_attachment']+'; HTTP 404s do not prove provider unbinding or complete containment.'],
+                    ['Historical e73 attribution',v['historical_note_conflict']]
+                ],[145,335])
+            freeze=r.get('locked_role_refresh')
+            if freeze:
+                table(['Locked-role refresh boundary','State'],[
+                    ['Status',freeze['status']],
+                    ['Frozen snapshot',freeze['frozen_snapshot_id']+' / '+freeze['frozen_as_of']],
+                    ['Reason',freeze['reason']],
+                    ['Next action',freeze['next_action']]
+                ],[145,335])
             for s in r['limitations']:text('Limitation: '+s)
         web.append('</section>')
     web.append('</main></html>'); (root/'DOCKET.md').write_text('\n'.join(md));(root/'DOCKET.html').write_text('\n'.join(web))
@@ -131,7 +209,8 @@ def main():
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     outputs=[root/'DOCKET.md',root/'DOCKET.html',args.pdf]
     inputs=[p for p in root.rglob('*') if p.is_file() and p.name not in ['BUILD-MANIFEST.json','publication.json','DOCKET.md','DOCKET.html','README.md']]+list(Path(__file__).parent.glob('*.py'))
-    manifest={'renderer_version':VERSION,'python':platform.python_version(),'reportlab':reportlab.Version,'source_records_sha256':sha(src),'subject':r['subject'],'candidate_update':r['candidate_update'],'input_files':[{'path':str(p.relative_to(root))if p.is_relative_to(root)else str(p),'sha256':sha(p)}for p in sorted(inputs)],'output_files':[{'path':str(p),'sha256':sha(p),'bytes':p.stat().st_size}for p in outputs],'note':'Manifest excludes own bytes; publication receipts append separately. Input JSON canonical; reading projections generated. PDF invariant metadata timestamp is deterministic; actual observation time is records.as_of.'}
+    repo_root=Path(__file__).resolve().parents[2]
+    manifest={'renderer_version':VERSION,'python':platform.python_version(),'reportlab':reportlab.Version,'source_records_sha256':sha(src),'subject':r['subject'],'candidate_update':r['candidate_update'],'input_files':[{'path':str(p.relative_to(root))if p.is_relative_to(root)else str(p),'sha256':sha(p)}for p in sorted(inputs)],'output_files':[{'path':str(p.resolve().relative_to(repo_root))if p.resolve().is_relative_to(repo_root)else str(p),'sha256':sha(p),'bytes':p.stat().st_size}for p in outputs],'note':'Manifest excludes own bytes; publication receipts append separately. Input JSON canonical; reading projections generated. PDF invariant metadata timestamp is deterministic; actual observation time is records.as_of.'}
     dump(root/'BUILD-MANIFEST.json',manifest)
     print(json.dumps({'pdf':str(args.pdf.resolve()),'sha256':sha(args.pdf),'records':sha(src),'generated':['DOCKET.md','DOCKET.html','BUILD-MANIFEST.json']}))
 if __name__=='__main__':main()

@@ -1,0 +1,28 @@
+{
+  "evidence_class": "USER_SUPPLIED_SOURCE_REPORT",
+  "source": "Operator-supplied read-only Vercel refresh in the active conversation; raw provider responses and command receipts were not attached to this worktree.",
+  "observed_at_utc": "2026-10-20T01:45:00Z",
+  "scope": "Named Vercel team scope; identifier omitted.",
+  "connector_reads": {
+    "operation": "GET",
+    "result": "HTTP 403"
+  },
+  "cli_inspect": {
+    "result": "succeeded",
+    "deployment_id": "dpl_4RmwBfUxKqTvLrPHzuHG51b6grSb",
+    "target": "preview",
+    "status": "UNKNOWN",
+    "url": "https://harnessdesk-preview-rg8qqmcmh-koosha-paridehpours-projects.vercel.app"
+  },
+  "scoped_alias_list": {
+    "returned_entry_count": 100,
+    "deployment_id_match_count_on_returned_page": 0,
+    "pagination_or_global_inventory": "NOT_ESTABLISHED"
+  },
+  "limits": [
+    "The scoped alias result describes only the returned page of 100 entries; it does not establish absence of aliases globally.",
+    "Deployment status was reported UNKNOWN; no inference about readiness, reachability, or application content is made.",
+    "The connector 403 is recorded separately from the successful same-scope CLI inspect and alias-list report.",
+    "No deployment, promotion, alias mutation, authentication workaround, or screenshot was performed."
+  ]
+}
