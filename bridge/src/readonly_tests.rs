@@ -140,6 +140,7 @@ fn readonly_rpc_blocks_mutations_and_cannot_reuse_or_close_native_open() {
         "files/write",
         "files/read",
         "terminal/attach",
+        "terminal/focus",
         "terminal/input",
         "terminal/resize",
         "terminal/detach",
