@@ -89,6 +89,29 @@ def login_obs(**over):
     return obs
 
 
+def iframe_obs(live_text="Benchmark iframe body", candidate=None, **over):
+    """A file_iframe / iframe-stage observation.
+
+    `candidate` is the answer the worker returned (read from iframe-answer.json on
+    the real run). The verifier compares it against LIVE frame text, so the
+    default here is a candidate that agrees with the live text.
+    """
+    obs = {"url": "https://the-internet.herokuapp.com/iframe",
+           "frame_count": 1,
+           "iframe_text": live_text,
+           "candidate_read": candidate if candidate is not None else live_text}
+    obs.update(over)
+    return obs
+
+
+def download_obs(files=None, partial=None, **over):
+    obs = {"url": "https://the-internet.herokuapp.com/download",
+           "files": files if files is not None else [],
+           "partial_files": partial if partial is not None else []}
+    obs.update(over)
+    return obs
+
+
 def todos_obs(**over):
     obs = {"url": "https://todomvc.com/examples/react/dist/", "storage": {},
            "visible_titles": [], "dom_count": 0, "dom_completion": {},
@@ -263,6 +286,116 @@ def case_todos_rejects_wrong_app_url(v, tasks):
                       "Wrong app URL")
 
 
+def case_iframe_accepts_matching_read(v, tasks):
+    """The iframe oracle is LIVE frame text; the candidate must agree with it."""
+    assert v.check(tasks["file_iframe"], "iframe", iframe_obs()) is True
+
+
+def case_iframe_rejects_a_forged_read(v, tasks):
+    """A candidate answer that does not match the live frame must be rejected.
+
+    This is O17's positive oracle for the iframe stage: truth comes from the
+    live frame, not from the candidate's claim.
+    """
+    obs = iframe_obs(live_text="the real editor contents",
+                     candidate="something the worker made up entirely")
+    _expect_assertion(v, tasks["file_iframe"], "iframe", obs,
+                      "Candidate read does not match live iframe text")
+
+
+def case_iframe_rejects_empty_live_text(v, tasks):
+    obs = iframe_obs(live_text="   ", candidate="anything")
+    _expect_assertion(v, tasks["file_iframe"], "iframe", obs,
+                      "Embedded editor unavailable")
+
+
+def case_iframe_rejects_no_frame(v, tasks):
+    obs = iframe_obs(frame_count=0)
+    _expect_assertion(v, tasks["file_iframe"], "iframe", obs,
+                      "Embedded editor unavailable")
+
+
+def case_iframe_rejects_wrong_page(v, tasks):
+    obs = iframe_obs(url="https://the-internet.herokuapp.com/download")
+    _expect_assertion(v, tasks["file_iframe"], "iframe", obs, "Wrong iframe page")
+
+
+def case_iframe_rejects_wrong_host(v, tasks):
+    obs = iframe_obs(url="https://evil.example/iframe")
+    _expect_assertion(v, tasks["file_iframe"], "iframe", obs, "Wrong file/iframe host")
+
+
+def case_iframe_read_is_compared_whitespace_insensitively(v, tasks):
+    """normalized() collapses runs of whitespace, so reflowed text still matches."""
+    obs = iframe_obs(live_text="line one   line two",
+                     candidate="line one\nline two")
+    assert v.check(tasks["file_iframe"], "iframe", obs) is True
+
+
+def case_download_rejects_partial_files_present(v, tasks):
+    obs = download_obs(partial=["report.pdf.crdownload"])
+    _expect_assertion(v, tasks["file_iframe"], "download", obs,
+                      "Partial download remains")
+
+
+def case_download_rejects_the_wrong_page(v, tasks):
+    obs = download_obs(url="https://the-internet.herokuapp.com/iframe")
+    _expect_assertion(v, tasks["file_iframe"], "download", obs, "Wrong download page")
+
+
+def case_download_requires_the_locked_reference(v, tasks):
+    """KNOWN DEFECT: the task set defines no download_sha256/download_size.
+
+    verifier.check() reads task['download_sha256'] and task['download_size'] for
+    the download stage, but public_suite/tasks.json's file_iframe entry defines
+    neither (nor download_name, which its goal text leaves as an unsubstituted
+    {download_name} placeholder). So the download stage raises KeyError for every
+    observation, correct or not.
+
+    Why this is worth a test rather than a comment: main() catches broad
+    Exception and retries every 0.1 s until the stage timeout (300 s here), and
+    it writes the KeyError into the SAME `error` field it uses for transient
+    observation problems. A permanent configuration defect is therefore
+    indistinguishable in the receipt from a timing issue, and it burns the full
+    timeout discovering that.
+
+    This test asserts the defect is still present. When the task gains the
+    missing keys, this test WILL fail - which is the signal to delete it and
+    replace it with the positive control below.
+    """
+    obs = download_obs(files=[{"name": "x.txt", "size": 1, "sha256": "a" * 64}])
+    try:
+        v.check(tasks["file_iframe"], "download", obs)
+    except KeyError as exc:
+        assert "download_sha256" in str(exc) or "download_size" in str(exc), exc
+        return
+    except AssertionError:
+        # If check() starts raising the intended assertion instead, the defect is
+        # fixed in a different way; surface it rather than silently passing.
+        raise AssertionError(
+            "download stage now raises AssertionError - the missing-keys defect "
+            "appears fixed; replace this test with a positive control")
+    raise AssertionError(
+        "download stage did not raise - either the defect was fixed (delete this "
+        "test and add a positive control) or the check was weakened")
+
+
+def case_download_defect_is_not_an_assertion(v, tasks):
+    """Pin the failure CLASS: a data defect must not masquerade as a verdict.
+
+    AssertionError means 'the observed state is wrong'. KeyError means 'the
+    verifier cannot evaluate this'. Collapsing them in the receipt is the bug.
+    """
+    obs = download_obs(files=[{"name": "x.txt", "size": 1, "sha256": "a" * 64}])
+    try:
+        v.check(tasks["file_iframe"], "download", obs)
+    except AssertionError:
+        raise AssertionError("download raised AssertionError, not KeyError - defect state changed")
+    except KeyError:
+        return
+    raise AssertionError("download stage neither passed nor failed")
+
+
 # ------------------------------------------------------------------- plumbing
 
 def _expect_assertion(v, task, stage, obs, message_fragment):
@@ -308,6 +441,17 @@ CASES = [
     ("todos rejects duplicate titles", case_todos_rejects_duplicate_titles),
     ("todos rejects non-boolean completion", case_todos_rejects_non_boolean_completion),
     ("todos rejects wrong app url", case_todos_rejects_wrong_app_url),
+    ("iframe accepts matching read", case_iframe_accepts_matching_read),
+    ("iframe rejects a forged read", case_iframe_rejects_a_forged_read),
+    ("iframe rejects empty live text", case_iframe_rejects_empty_live_text),
+    ("iframe rejects no frame", case_iframe_rejects_no_frame),
+    ("iframe rejects wrong page", case_iframe_rejects_wrong_page),
+    ("iframe rejects wrong host", case_iframe_rejects_wrong_host),
+    ("iframe read is whitespace-insensitive", case_iframe_read_is_compared_whitespace_insensitively),
+    ("download rejects partial files present", case_download_rejects_partial_files_present),
+    ("download rejects the wrong page", case_download_rejects_the_wrong_page),
+    ("download missing-keys defect (tracked)", case_download_requires_the_locked_reference),
+    ("download defect is not an assertion", case_download_defect_is_not_an_assertion),
 ]
 
 
