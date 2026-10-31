@@ -1,8 +1,12 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "snapshot_id": "browser-sfd-20261017T2237Z",
+  "source_git_sha": "8c4989ceee7f1bdc40e8d016d1ee572103c60560",
+  "source_git_short": "8c4989c",
+  "source_git_dirty": true,
+  "generated_at_utc": "2026-10-31T01:21:27.522188+00:00",
   "source_sha256": "b945652d0f0a656f541166447e7d851d866dcc127b1f2cb9ee78d8b8173d2081",
-  "generator_sha256": "28eac32d88832b3d3437621c223fb7a57ddd6aacf31ab2bd151258ae2313a050",
+  "generator_sha256": "a904b63f4bf8e627203154c9b673aefdbd1f1e55489a0710b907d7faf90ee41b",
   "python_version": "3.9.6 (default, Aug 13 2025, 15:58:52) \n[Clang 17.0.0 (clang-1700.3.19.1)]",
   "reportlab_version": "5.0.1",
   "outputs": {
