@@ -423,8 +423,14 @@ def derived_grid(matrix):
     3x2 sheet. Cluster with a tolerance and count the clusters instead.
 
     Returns {'cols', 'rows', 'cells': {pane: (row, col)},
-             'shape': '3x2', 'origin': 'top left'}. Never guesses: if the
-    matrix has no panes the shape is None.
+             'shape': '<cols>x<rows>', 'origin': 'top left'}. Never guesses: if
+    the matrix has no panes the shape is None.
+
+    'shape' is COLUMNS x ROWS, matching the render in
+    build_session_walkthrough_html.py which prints it beside "(N cols x M rows)".
+    A 3-row by 2-column sheet is therefore '2x3'. The docstring previously
+    claimed '3x2' for that case, which contradicted both the code and the
+    rendered label; the code was right and the prose was wrong.
     """
     panes = matrix.get('panes') or []
     if not panes:
