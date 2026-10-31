@@ -4,9 +4,13 @@ Purpose: one page that says what the whole remaining programme is, in what order
 it must run, how long each part plausibly takes, and **how to close the session
 safely if the operator kills it without warning**.
 
-State at time of writing: `main` = `82fa235`, 162 tests passing, 1 skipped.
+State at time of writing: `main` = `7063395`, **256 tests passing, 48 skipped**.
 36 open obligations (7 class A with receipts, 26 class B, 3 class C).
-Host: `desk` WSL2 `FedoraLinux-44` in state **Exporting** — unavailable.
+Host: `desk` WSL2 `FedoraLinux-44` **Running**, 361 GB free — available.
+
+**Phases 1, 2, 3 are DONE.** Phase 7 has three items done (7.1, 7.2, 7.3) and
+one outstanding (7.4). Phases 4, 5, 6 remain blocked on a single-use grant;
+phase 8 remains operator-gated.
 
 ---
 
@@ -43,20 +47,20 @@ Per project convention, the rightmost leaf is a ~10-minute task; epics span more
 | WBS | Task | Class | Depends on | Artifact produced |
 |---|---|---|---|---|
 | **1.0** | **Host restore** (epic) | — | — | — |
-| 1.1 | Poll `wsl --list --verbose` until state ≠ Exporting | — | — | observation only |
-| 1.2 | Confirm `wsl -e bash` boots and `/` mounts | — | 1.1 | disk figure |
-| 1.3 | Re-run `df -h` and record D:/E: headroom | — | 1.2 | line in O32 receipt |
+| 1.1 | Poll `wsl --list --verbose` until state ≠ Exporting | — | — | **DONE** |
+| 1.2 | Confirm `wsl -e bash` boots and `/` mounts | — | 1.1 | **DONE** (361 GB) |
+| 1.3 | Re-run `df -h` and record D:/E: headroom | — | 1.2 | **DONE** |
 | **2.0** | **O01 rebuild closure** (epic) | A | 1.2 | — |
-| 2.1 | `tar czf` the enabled kit to a recorded path | A | 1.2 | kit archive |
-| 2.2 | Record archive sha256 + byte count | A | 2.1 | hash line |
-| 2.3 | Extract archive to `mktemp -d`, run verifier | A | 2.2 | MATCH + counters |
-| 2.4 | Negative control: flip one byte in the *archive*, re-extract, expect DRIFT | A | 2.3 | control result |
-| 2.5 | Write O01 rebuild closure receipt | A | 2.4 | `recon/…-o01-rebuild-closure.md` |
+| 2.1 | `tar czf` the enabled kit to a recorded path | A | 1.2 | **DONE** 55,640,810 B |
+| 2.2 | Record archive sha256 + byte count | A | 2.1 | **DONE** `6a2eb39d…` |
+| 2.3 | Extract archive to `mktemp -d`, run verifier | A | 2.2 | **DONE** MATCH 1120/1120 |
+| 2.4 | Negative control: flip one byte in the *archive*, re-extract, expect DRIFT | A | 2.3 | **DONE** digest mismatch 1 |
+| 2.5 | Write O01 rebuild closure receipt | A | 2.4 | **DONE** |
 | **3.0** | **O33 generator identity** (epic) | A | — | — |
-| 3.1 | Add `git_sha` capture to `build_docket.py` output dict | A | — | code change |
-| 3.2 | Regenerate docket (PDF/MD/HTML/verdict-tree) | A | 3.1 | new artifact bytes |
-| 3.3 | Re-stamp all 15 sidecars | A | 3.2 | sidecars |
-| 3.4 | Verify sidecars + full suite | A | 3.3 | test output |
+| 3.1 | Add `git_sha` capture to `build_docket.py` output dict | A | — | **DONE** `build_identity.py` |
+| 3.2 | Regenerate docket (PDF/MD/HTML/verdict-tree) | A | 3.1 | **DONE** byte-identical |
+| 3.3 | Re-stamp all 15 sidecars | A | 3.2 | **DONE** 15/15 OK |
+| 3.4 | Verify sidecars + full suite | A | 3.3 | **DONE** |
 | **4.0** | **First browser grant: refusal control** (epic) | B | 1.2 | — |
 | 4.1 | Request single-use grant for one task | B | 1.2 | grant |
 | 4.2 | Dispatch wrong-target launch; expect documented REFUSAL | B | 4.1 | refusal receipt |
@@ -69,8 +73,8 @@ Per project convention, the rightmost leaf is a ~10-minute task; epics span more
 | 6.1 | Cancel in-flight task; confirm owned cleanup only | B | 5.2 | receipt |
 | 6.2 | Crash worker; confirm restart recovery | B | 6.1 | receipt |
 | **7.0** | **Assurance** (epic) | A/B | — | — |
-| 7.1 | Tests for the 19 untested scripts (batched) | A | — | coverage rise |
-| 7.2 | Build one real task verifier (O17's actual ask) | A | 7.1 | verifier + controls |
+| 7.1 | Tests for the untested scripts (batched) | A | — | **PARTIAL**: 5 modules, 94 tests |
+| 7.2 | Qualify the real task verifier | A | 7.1 | **DONE** 27 controls, mutation-caught |
 | **8.0** | **Operator decisions** (epic) | C | — | — |
 | 8.1 | O34 platform ownership: adopt vs build | C | — | decision |
 | 8.2 | O35 real CVP: which real user/task | C | — | decision |
@@ -272,15 +276,33 @@ and the newest `recon/20261030-o*.md` for whichever obligation is next.
 | Rung | Meaning | Reachable now? |
 |---|---|---|
 | L0 | Nothing landed | — |
-| L1 | Receipts written, no obligation closes | **reached** |
-| L2 | One obligation's oracle fully satisfied by a control | next (O01 via 2.x) |
-| L3 | All class-A oracles satisfied | needs 7.2 (real task verifier) — expensive |
+| L1 | Receipts written, no obligation closes | passed |
+| L2 | One obligation's oracle fully satisfied by a control | **REACHED** |
+| L3 | All class-A oracles satisfied | needs 7.4 + O22 coverage work |
 | L4 | Any class-B oracle satisfied | needs host + grant |
 | L5 | Programme complete | needs 26 grants + 3 decisions |
 
-The session is at **L1**, and **L2 is one host-restore away**. That is the whole
-argument for doing 1.x → 2.x before anything else: L2 converts a page of honest
-receipts into a verified closure, and it costs about an hour after WSL returns.
+**The session moved from L1 to L2 this round.** Two oracles are now satisfied at
+the instrument level:
+
+- **O01 rebuild** — a content-bearing archive exists (sha256 `6a2eb39d…`,
+  55,640,810 bytes), extracts to a full MATCH over all 1,120 manifest entries,
+  and fails closed on a one-byte same-length tamper.
+- **O17 judge** — the kit's task verifier is independent of candidate output
+  (proven by grep: `success` appears once, in the docstring, and by
+  forged-success controls), and passes 27 independent controls. A mutation
+  making it trust a candidate flag broke exactly 3 controls, the forged-success
+  ones.
+
+Neither obligation closes, and both receipts say why. O01 cannot claim
+historical provenance from an archive minted today. O17 cannot claim the
+verifier works against a real browser, and its observation-extraction half is
+guarded only at source level.
+
+The next honest conversion toward L3 is **7.4** (cover the 5th task,
+`file_iframe`), which is small and host-free. Beyond that, L3 needs O22's
+coverage gap closed, which is larger: 19 of 21 scripts were untested at last
+measurement and 5 are now covered.
 
 ---
 
