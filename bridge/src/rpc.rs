@@ -68,6 +68,13 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
         if params.get("deviceId").and_then(Value::as_str) != Some(&device.device_id) {
             return error(id, -32002, "device mismatch");
         }
+        if app
+            .registry
+            .authenticate_token_hash(&device.token_hash)
+            .is_none()
+        {
+            return error(id, -32002, "device revoked");
+        }
         connection.initialized = true;
         let adapters: Vec<Value> = app
             .config
@@ -81,8 +88,10 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
                 })
             })
             .collect();
+        let terminals = crate::terminal::readiness(app, device);
+        let terminal_ready = terminals.iter().any(|t| t["focusAvailable"] == true);
         let mut capabilities = json!({"filesList":"1","filesRead":"1","filesWrite":"1","filesDiff":"1","filesPreview":"1"});
-        if crate::terminal::focus_available(app) {
+        if terminal_ready {
             for key in [
                 "terminalAttach",
                 "terminalInput",
@@ -103,7 +112,7 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
             "hostId":app.config.host_id,"hostName":app.config.host_name,
             "adapters":adapters,"capabilities":capabilities,
             "workspaces":device.workspaces,
-            "terminals":if connection.authorization == AuthorizationClass::Native && app.config.herdr.is_some(){app.config.terminals.iter().filter(|t|device.workspaces.contains(&t.workspace_id)).collect::<Vec<_>>()}else{vec![]}
+            "terminals":if connection.authorization == AuthorizationClass::Native{terminals}else{vec![]}
         }});
     }
     if !connection.initialized {
@@ -127,7 +136,8 @@ pub fn handle(app: &Arc<App>, connection: &mut Connection, req: Value) -> Value 
     let result = match method {
         "bridge/health" => Ok(json!({"ready":true,"hostId":app.config.host_id,
             "bridgeInstanceId":app.instance_id,"remoteTls":app.config.tls.is_some(),
-            "apns":app.notifications.is_some(),"herdrTerminal":crate::terminal::focus_available(app)})),
+            "apns":app.notifications.is_some(),
+            "herdrTerminal":crate::terminal::readiness(app, device).iter().any(|t|t["focusAvailable"] == true)})),
         "acp/open" => {
             let harness = params
                 .get("harnessId")

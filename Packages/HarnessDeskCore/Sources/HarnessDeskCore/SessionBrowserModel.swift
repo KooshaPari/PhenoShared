@@ -116,9 +116,7 @@ public final class SessionBrowserModel {
             fileCapabilities = Set((hello["capabilities"]?.objectValue ?? [:]).filter { $0.value == .string("1") }.map(\.key))
             workspaces = fileCapabilities.isSuperset(of: ["filesList", "filesRead"]) ? (hello["workspaces"]?.arrayValue ?? []).compactMap(\.stringValue) : []
             terminals = (hello["terminals"]?.arrayValue ?? []).compactMap {
-                guard let id = $0["terminalId"]?.stringValue, let session = $0["sessionId"]?.stringValue,
-                      let pane = $0["paneId"]?.stringValue, let herdr = $0["herdrSession"]?.stringValue else { return nil }
-                return RemoteTerminal(id: id, sessionID: session, paneID: pane, herdrSession: herdr)
+                RemoteTerminal.parse($0, capabilities: hello["capabilities"])
             }
             guard let definitions = hello["adapters"]?.arrayValue else {
                 throw BridgeClientError.invalidResponse("Host response omitted the adapter list.")
