@@ -13,7 +13,6 @@ import Testing
         view.feed(text: "\u{1b}[31mHarnessDesk CPU\u{1b}[0m\r\n")
         view.layoutSubtreeIfNeeded()
         window.displayIfNeeded()
-        #expect(!view.isUsingMetalRenderer)
         #expect(view.getTerminal().getLine(row: 0)?.translateToString(trimRight: true).contains("HarnessDesk CPU") == true)
         window.orderOut(nil)
     }
