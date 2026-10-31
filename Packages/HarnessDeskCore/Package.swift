@@ -6,7 +6,7 @@ let package = Package(
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [.library(name: "HarnessDeskCore", targets: ["HarnessDeskCore"])],
     dependencies: [
-        .package(url: "https://github.com/migueldeicaza/SwiftTerm.git", exact: "1.19.0")
+        .package(url: "https://github.com/migueldeicaza/SwiftTerm.git", exact: "1.11.2")
     ],
     targets: [
         .target(
