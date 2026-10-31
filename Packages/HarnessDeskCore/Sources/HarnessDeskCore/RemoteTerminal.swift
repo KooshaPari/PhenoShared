@@ -7,6 +7,14 @@ public struct RemoteTerminal: Identifiable, Sendable {
     public let sessionID: String
     public let paneID: String
     public let herdrSession: String
+    public var focusAvailable = false
+
+    static func parse(_ row: JSONValue, capabilities: JSONValue?) -> RemoteTerminal? {
+        guard let id = row["terminalId"]?.stringValue, let session = row["sessionId"]?.stringValue,
+              let pane = row["paneId"]?.stringValue, let herdr = row["herdrSession"]?.stringValue else { return nil }
+        return RemoteTerminal(id: id, sessionID: session, paneID: pane, herdrSession: herdr,
+                              focusAvailable: capabilities?["terminalFocus"] == .string("1") && row["focusAvailable"] == .bool(true))
+    }
 }
 
 public struct TerminalChunk: Identifiable {
@@ -28,6 +36,9 @@ public final class RemoteTerminalModel {
     public private(set) var connected = false
     public private(set) var inputEnabled = false
     public private(set) var status = "Not attached"
+    public private(set) var focusStatus = ""
+    public private(set) var isFocusing = false
+    public var canFocus: Bool { terminal.focusAvailable }
     private let control: JSONRPCClient
     private let origin: URL
     private let token: String
@@ -42,6 +53,29 @@ public final class RemoteTerminalModel {
         self.control = control
         self.origin = origin
         self.token = token
+    }
+
+    /// Focus is separate from terminal input and never attaches or takes control of ACP.
+    public func focus() async {
+        guard canFocus, !isFocusing else { return }
+        isFocusing = true
+        focusStatus = "Focusing host pane"
+        defer { isFocusing = false }
+        do {
+            let result = try await control.call("terminal/focus", params: .object([
+                "terminalId": .string(terminal.id)
+            ]), timeout: .seconds(5))
+            guard result["focused"] == .bool(true),
+                  result["terminalId"] == .string(terminal.id),
+                  result["sessionId"] == .string(terminal.sessionID),
+                  result["paneId"] == .string(terminal.paneID),
+                  result["verifiedPaneId"] == .string(terminal.paneID) else {
+                throw BridgeClientError.invalidResponse("Host did not confirm the requested pane identity.")
+            }
+            focusStatus = "Focused host pane \(terminal.paneID)"
+        } catch {
+            focusStatus = "Focus not confirmed: \(error.localizedDescription)"
+        }
     }
 
     public func connect(input: Bool = false) async {
@@ -170,6 +204,14 @@ public struct RemoteTerminalView: View {
         VStack(alignment: .leading) {
             Text("\(model.terminal.herdrSession) / \(model.terminal.paneID)").font(.caption)
             Text(model.status).font(.caption).foregroundStyle(.secondary)
+            if model.canFocus {
+                Button(model.isFocusing ? "Focusing host pane..." : "Focus host pane") {
+                    Task { await model.focus() }
+                }.disabled(model.isFocusing)
+                if !model.focusStatus.isEmpty {
+                    Text(model.focusStatus).font(.caption).foregroundStyle(.secondary)
+                }
+            }
             TerminalSurface(chunks: model.chunks, activate: keyboard, input: { bytes in Task { await model.send(Data(bytes)) } }, resize: { cols, rows in Task { await model.resize(cols: cols, rows: rows) } })
                 .id(model.generation)
                 .frame(minHeight: 320)

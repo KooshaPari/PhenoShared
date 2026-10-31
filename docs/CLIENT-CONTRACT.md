@@ -55,7 +55,7 @@ Initial method families (exact wire schemas belong to the first implementation P
 | `bridge/initialize`, `bridge/health` | Version negotiation, host identity, adapter readiness, capability discovery |
 | `acp/open`, `acp/close` | Open a negotiated adapter's raw ACP JSON-RPC custom-transport channel; do not synthesize ACP methods |
 | `sessions/locate`, `sessions/subscribe` | Associate an ACP persistent session with host runtime/Herdr pane metadata; never replace agent-owned ACP session listing |
-| `terminal/attach`, `terminal/input`, `terminal/resize`, `terminal/detach` | PTY byte stream and input bound to a Herdr pane/session |
+| `terminal/attach`, `terminal/input`, `terminal/resize`, `terminal/detach`, `terminal/focus` | PTY byte stream/input and explicit host pane focus, bound to a Herdr pane/session |
 | `events/subscribe`, `events/ack` | Sequenced replay/live bridge events with explicit gap signaling |
 | `files/list`, `files/read`, `files/write`, `files/diff`, `files/preview` | Workspace-root-scoped file features, negotiated individually |
 | `notifications/register`, `notifications/revoke` | Device registration and revocation; event payloads contain only minimum routing/status data |
@@ -89,6 +89,21 @@ A session load/resume must reuse the existing active actor if one exists. An ada
 Normalize only observed events: session created/resumed/exited, prompt accepted, assistant message content/deltas, tool-call lifecycle, plan/status/mode/usage where supplied, turn completion/error/cancel, session metadata updates, and user interaction requests. Preserve source IDs and ordering. Keep terminal byte output separate from transcript blocks.
 
 Capability discovery is granular, including session list, attach/resume, prompt, cancel, transcript replay, tool updates, elicitation forms/URL, permission decisions, terminal attach/input/resize, files, diff/preview, dictation, and notifications. Each value records protocol/source version and evidence state. Unsupported actions do not appear as tappable controls. A terminal-only fallback is called terminal-only; it must not be labeled transcript, agent status, question, or approval support.
+
+For terminal focus, `bridge/initialize` advertises `terminalFocus: "1"` only
+when a read-only identity probe matches an authorized terminal for this device.
+Each returned terminal has its own `focusAvailable` boolean; native focus controls
+require both values. Initialization and health probes share a three-second
+budget per request. Readiness is a snapshot, so focus revalidates its binding.
+
+`terminal/focus` takes `terminalId` and returns `focused: true`, `terminalId`,
+`sessionId`, `paneId`, and `verifiedPaneId` only after the focus command and layout
+confirmation agree on the exact pane. Native success requires all expected IDs;
+a denied, timed-out, mismatched, or uncertain response is not shown as confirmed
+focus and is not automatically retried. The verify/focus/layout subprocesses
+share a three-second deadline with 64KiB output limits. Focus raises a Herdr
+pane; it does not promise OS application foregrounding or wake from sleep, nor
+does it grant terminal input or ACP control.
 
 ## 5. Security and privacy
 
