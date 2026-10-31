@@ -46,7 +46,11 @@ def render_prompt_timeline(prompts, meta, max_rows=400):
     head = ['<div class="kpis">']
     kinds = {'operator': 0, 'nudge': 0, 'auto': 0, 'relayed': 0}
     for p in prompts:
-        kinds[p['kind']] = kinds.get(p['kind'], 0) + 1
+        # A row without a 'kind' must not take the whole walkthrough down. The
+        # upstream builder always sets it, but this renderer reads files an
+        # agent wrote, and one malformed row should cost one row, not the page.
+        kind = p.get('kind') or 'unknown'
+        kinds[kind] = kinds.get(kind, 0) + 1
     head.append(
         '<div class="kpi"><div class="kl">Operator prompts</div>'
         '<div><b>%d</b> written by the operator. %d bare continuations '
@@ -119,8 +123,9 @@ def render_prompt_timeline(prompts, meta, max_rows=400):
     rows = ['<div class="matrix-wrap"><div class="tl">']
     shown = prompts[-max_rows:]
     for p in shown:
-        cls, label = KIND_STYLE.get(p['kind'], ('na', p['kind'].upper()))
-        text = p['text']
+        kind = p.get('kind') or 'unknown'
+        cls, label = KIND_STYLE.get(kind, ('na', kind.upper()))
+        text = p.get('text') or ''
         # Long prompts keep their opening words; the full text is the title.
         if len(text) > 260:
             body = '<span>%s</span><span class="tl-detail">%s</span>' % (
@@ -136,7 +141,7 @@ def render_prompt_timeline(prompts, meta, max_rows=400):
             '<div class="tl-body"><div class="tl-title">%s'
             '<span class="tl-tag %s">%s</span>%s</div>'
             '<div class="tl-src">%d chars &middot; %s</div></div></div>'
-            % (esc(p['at']), body, cls, label, extra,
+            % (esc(p.get('at') or ''), body, cls, label, extra,
                p.get('chars') or len(text), esc(p.get('session', ''))))
     rows.append('</div></div>')
 
