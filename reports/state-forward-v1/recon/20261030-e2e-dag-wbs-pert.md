@@ -4,7 +4,7 @@ Purpose: one page that says what the whole remaining programme is, in what order
 it must run, how long each part plausibly takes, and **how to close the session
 safely if the operator kills it without warning**.
 
-State at time of writing: `main` = `7063395`, **256 tests passing, 48 skipped**.
+State at time of writing: `main` = `cb0653a`, **276 tests passing, 55 skipped (330 collected, 18 test files)**.
 36 open obligations (7 class A with receipts, 26 class B, 3 class C).
 Host: `desk` WSL2 `FedoraLinux-44` **Running**, 361 GB free — available.
 
@@ -292,7 +292,15 @@ the instrument level:
   (proven by grep: `success` appears once, in the docstring, and by
   forged-success controls), and passes 27 independent controls. A mutation
   making it trust a candidate flag broke exactly 3 controls, the forged-success
-  ones.
+  ones. Its observation-extraction half (`observe()`) is now guarded at source
+  level by 14 tests (commit `7063395`): authorized-host allowlist is a closed
+  set of exactly {httpbin.org, todomvc.com, the-internet.herokuapp.com}, with no
+  wildcard and no substring matching; partial-download extensions (.crdownload,
+  .part, .tmp) are classified; artifacts are digest-addressed; downloads are
+  run-scoped; target is pinned by CDP target id; observer is read-only (no
+  browser.close()); `check()` is sync and touches no browser/DOM/Playwright.
+  Mutation control verified: dropping `.crdownload` from the partial list fails
+  2 of 14 tests.
 
 Neither obligation closes, and both receipts say why. O01 cannot claim
 historical provenance from an archive minted today. O17 cannot claim the
