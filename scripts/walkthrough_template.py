@@ -439,6 +439,38 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <tbody>__OBL_ROWS__</tbody>
   </table>
 
+  <h2>Programme WBS &mdash; __WBS_COUNT__ nodes (from 20261030-e2e-dag-wbs-pert.md)</h2>
+  <table>
+    <thead><tr>
+      <th style="width:56px">WBS</th><th style="width:360px">Task</th>
+      <th style="width:90px">Class</th><th style="width:120px">Depends on</th>
+      <th>Artifact produced</th>
+    </tr></thead>
+    <tbody>__WBS_ROWS__</tbody>
+  </table>
+  <div class="note">
+    Source: <code>reports/state-forward-v1/recon/20261030-e2e-dag-wbs-pert.md</code>
+    section 2. Every row is parsed from that committed plan; no estimate or
+    dependency is restated here. <b>25 nodes</b> appear in the plan's mermaid
+    DAG (section 5); the table below lists all 34 rows including 8 epics.
+  </div>
+
+  <h2>Programme PERT &mdash; three-point estimates (from the same plan)</h2>
+  <table>
+    <thead><tr>
+      <th style="width:56px">WBS</th><th style="width:110px">Optimistic</th>
+      <th style="width:110px">Most likely</th><th style="width:110px">Pessimistic</th>
+      <th style="width:110px">E</th><th>Confidence</th>
+    </tr></thead>
+    <tbody>__PERT_ROWS__</tbody>
+  </table>
+  <div class="note">
+    <b>PERT</b> &mu; = (low + 4&middot;likely + high) / 6, &sigma; = (high&minus;low)/6.
+    Units are minutes/hours/days as the plan states them; the plan's own
+    <code>E</code> column is shown verbatim. Mature full intent is
+    <code>NOT_ESTIMABLE</code> and stays that way.
+  </div>
+
   <div class="foot">
     Generated from the canonical audit records in
     <code>reports/state-forward-v1/</code>. The timeline, the trial table, the

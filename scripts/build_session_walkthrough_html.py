@@ -30,6 +30,17 @@ from build_dag_graph_html import render as render_graph
 from dag_graph_model import parse_forward_dag
 from dag_graph_model import parse_horizons as parse_forecast_horizons
 from walkthrough_template import HTML_TEMPLATE, PAGE_CSS
+# ---- WBS / PERT programme plan (parsed from the committed plan doc) ----
+import wbs_pert_plan as _wbs  # noqa: E402
+
+
+def render_wbs_rows():
+    return _wbs.render_wbs_table()
+
+
+def render_pert_rows():
+    return _wbs.render_pert_table()
+
 
 REPO = pathlib.Path('/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit')
 OUT = pathlib.Path('/Users/kooshapari/Exports/browser-qualification-walkthrough.html')
@@ -488,6 +499,9 @@ def build():
             ('__TREE_ROWS__', ''.join(body_rows)),
             ('__HORIZON_ROWS__', ''.join(hz_rows)),
             ('__OBL_ROWS__', ''.join(ob)),
+            ('__WBS_ROWS__', render_wbs_rows()),
+            ('__PERT_ROWS__', render_pert_rows()),
+            ('__WBS_COUNT__', str(len(_wbs.parse_wbs(_wbs.read_plan())))),
             ('__A1A2__', a1a2_txt),
             ('__TOTAL_CELLS__', str(sum(len(r['cells']) for r in tree['rows']))),
             ('__OBS__', str(len(obligations))),
@@ -506,3 +520,5 @@ def build():
 if __name__ == '__main__':
     build()
     sys.exit(0)
+
+
