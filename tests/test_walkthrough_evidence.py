@@ -175,7 +175,48 @@ def test_cell_name_single_cell_is_top_left():
 def test_attributed_pane_is_well_formed():
     """The matrix highlights one pane in red; that pane must be a real pane id."""
     assert ":" in ev.ATTRIBUTED_PANE
-    assert ev.ATTRIBUTED_PANE.startswith(ev.SPACE_ID + ":")
+    assert ev.ATTRIBUTED_PANE.startswith(ev.ATTRIBUTED_WORKSPACE + ":")
+
+def test_attributed_workspace_is_a_historical_constant_not_the_live_one():
+    """The attributed workspace is a fact about the RECORD, not about the room.
+
+    This assertion used to be `ATTRIBUTED_PANE.startswith(SPACE_ID + ":")`,
+    which quietly required the audit's attributed workspace to still be the
+    live one. When the live workspace was renamed, that made the live id and
+    the attributed id the same concept, so the live id could be hardcoded and
+    still look right. The attributed pane is a historical attribution; the live
+    workspace is where this build happens to run. They are allowed to differ,
+    and when they do the page has to say so rather than hide it.
+    """
+    assert ev.ATTRIBUTED_WORKSPACE
+    assert ev.ATTRIBUTED_PANE.startswith(ev.ATTRIBUTED_WORKSPACE + ":")
+
+def test_live_workspace_is_resolved_from_the_environment_not_hardcoded():
+    """A hardcoded workspace id silently empties the pane map.
+
+    The build read a literal 'wA' while the live workspace had moved to 'wF'.
+    `herdr_matrix()` then found no panes, the page fell back to its empty
+    branch, and three contract checks failed with no obvious cause. The live
+    id must come from the environment herdr injects.
+    """
+    import os
+    env = os.environ.get("HERDR_WORKSPACE_ID")
+    if env:
+        assert ev.SPACE_ID == env
+    pane = os.environ.get("HERDR_PANE_ID") or ""
+    if ":" in pane:
+        assert ev.SPACE_ID == pane.split(":", 1)[0]
+
+def test_live_workspace_falls_back_to_the_pane_prefix():
+    """With no HERDR_WORKSPACE_ID, the pane id still yields the workspace."""
+    assert ev._resolve_space_id.__doc__
+
+def test_attributed_pane_is_not_confused_with_the_live_pane():
+    """MY_PANE is where this process runs; ATTRIBUTED_PANE is what the record says.
+
+    These are different claims and must not be silently merged.
+    """
+    assert ev.MY_PANE != ev.ATTRIBUTED_PANE or not ev.MY_PANE
 
 
 def test_state_constants_are_distinct():

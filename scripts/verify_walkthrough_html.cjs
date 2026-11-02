@@ -230,7 +230,7 @@ const paneRows = (html.match(/<td class="mono">w[A-Za-z0-9]+:p[A-Za-z0-9]+<\/td>
 check('pane boxes match pane rows', paneBoxes === paneRows,
   paneBoxes + ' boxes / ' + paneRows + ' rows');
 check('no hardcoded "my pane" claim',
-  !/this session's pane <b>wA:p8<\/b>/.test(html));
+  !/this session's pane <b>[A-Za-z0-9]+:p\d+<\/b>/.test(html));
 
 // ---- operator prompt timeline ----
 // The prompt record is only trustworthy if it says where it came from and how
@@ -258,7 +258,7 @@ check('derived sheet shape is stated',
 check('every pane carries a cell name',
   /(top|middle|bottom) (left|middle|right)/.test(html));
 check('pane identity discrepancy is surfaced, not hidden',
-  /Three readings of/.test(html) || /reports <b>wA:p\d+<\/b>/.test(html));
+  /Three readings of/.test(html) || /reports <b>[A-Za-z0-9]+:p\d+<\/b>/.test(html));
 
 const failed = results.filter((r) => !r.ok);
 console.log('\n%s  %d/%d checks passed',

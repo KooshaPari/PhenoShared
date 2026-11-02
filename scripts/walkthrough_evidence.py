@@ -25,7 +25,36 @@ import subprocess
 from datetime import datetime, timezone
 
 REPO = pathlib.Path('/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit')
-SPACE_ID = 'wA'
+
+# The workspace the QUALIFICATION RECORD attributes the work to. This is a
+# historical fact about the record, not a live fact: it stays fixed even if the
+# live workspace is renamed, moved or replaced, because changing it would
+# silently rewrite the attribution.
+ATTRIBUTED_WORKSPACE = 'wA'
+ATTRIBUTED_PANE = 'wA:p8'
+ATTRIBUTED_LABEL = 'Browser Auto'
+
+
+def _resolve_space_id():
+    """The live workspace this build is actually running in.
+
+    Resolved from the environment herdr injects into every pane it manages,
+    never hardcoded. A hardcoded 'wA' pointed at a workspace that no longer
+    existed: `herdr_matrix()` found no panes, the page silently fell back to
+    its empty "could not be read" branch, and three contract checks failed
+    without anyone noticing why. A stale literal is a claim about the world
+    that the world does not have to honour.
+    """
+    env = os.environ.get('HERDR_WORKSPACE_ID')
+    if env:
+        return env
+    pane = os.environ.get('HERDR_PANE_ID') or ''
+    if ':' in pane:
+        return pane.split(':', 1)[0]
+    return ATTRIBUTED_WORKSPACE
+
+
+SPACE_ID = _resolve_space_id()
 TRIAL5 = 'reports/state-forward-v1/evidence/20261028-trial5-form-agent-browser'
 TRIAL6 = 'reports/state-forward-v1/evidence/20261028-trial6-form-agent-browser-x3'
 

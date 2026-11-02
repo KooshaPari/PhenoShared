@@ -262,9 +262,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <li><b>The pane attribution is PROBABLE, not confirmed.</b> The audit
       record attributes the qualification work to the
       <span class="prob-key">Browser Auto</span> pane
-      (<code>wA:p8</code>). No artifact in the repository binds that pane id to
-      a specific run, so the page marks it probable and does not treat it as
-      established fact.</li>
+      (<code>__ATTRIBUTED_PANE__</code>). No artifact in the repository binds
+      that pane id to a specific run, so the page marks it probable and does
+      not treat it as established fact.</li>
     </ol>
   </div>
 

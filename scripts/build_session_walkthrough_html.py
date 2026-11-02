@@ -34,8 +34,14 @@ from walkthrough_template import HTML_TEMPLATE, PAGE_CSS
 REPO = pathlib.Path('/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit')
 OUT = pathlib.Path('/Users/kooshapari/Exports/browser-qualification-walkthrough.html')
 
-SPACE_ID = 'wA'
-ATTRIBUTED_PANE = 'wA:p8'
+# The live workspace, resolved from the environment by the evidence module.
+# This module used to carry its own hardcoded 'wA' copy, which drifted from
+# the one in walkthrough_evidence.py and pointed at a workspace that no longer
+# existed. One source of truth for the live id; the attributed (historical)
+# workspace and pane stay separate and fixed.
+from walkthrough_evidence import ATTRIBUTED_PANE as ATTRIBUTED_PANE  # noqa: E402
+from walkthrough_evidence import SPACE_ID as SPACE_ID  # noqa: E402
+
 SCALE = 6  # pixels per herdr grid unit
 
 VERDICT_COLOR = {
@@ -254,7 +260,40 @@ def render_matrix(matrix, my_pane):
     note = ''
     mine = grid['cells'].get(my_pane) if my_pane else None
     attr = grid['cells'].get(ATTRIBUTED_PANE)
-    if mine and attr:
+    if attr is None:
+        # The attributed pane is NOT in the live workspace. That is a real
+        # discrepancy and the page must say so out loud: the PROBABLE
+        # attribution points at a pane that no longer exists here, so no cell
+        # can be marked for it, and a reader who assumes the attribution was
+        # rendered would be misled. The attribution itself stays in the record
+        # (see the caveat block); what is missing is its rendering.
+        note = (
+            '<div class="note"><b>Three readings of &ldquo;which pane is '
+            'this session&rdquo;, and they disagree.</b> '
+            '(1) The process environment (<code>HERDR_PANE_ID</code>) '
+            'reports <b>%s</b>, which the live geometry places at '
+            '<b>%s</b>. '
+            '(2) The operator&rsquo;s recorded prompt of '
+            '2026-10-28T09:52Z says <i>top right</i> of chats. '
+            '(3) The operator&rsquo;s instruction while this section was '
+            'written says <i>top left</i>, which is <b>%s</b> (%s). '
+            'All three are shown rather than one being chosen. '
+            'The attributed pane <b>%s</b> is <b>not present in the live '
+            'workspace %s</b>, so no cell is marked for it here; the '
+            'attribution remains PROBABLE and is recorded in the caveat block '
+            'above, but it could not be drawn against this workspace&rsquo;s '
+            'geometry. The environment reading stands on its own: it names the '
+            'pane this process runs in, corroborated by that pane&rsquo;s '
+            'label and working directory, so the session-to-pane binding is '
+            'not in doubt.</div>'
+            % (esc(my_pane or '(not reported by herdr)'),
+               esc(ev.cell_name(mine[0], mine[1], grid['rows'], grid['cols'])
+                   if mine else '(not on this sheet)'),
+               esc(ATTRIBUTED_PANE),
+               esc(ev.cell_name(attr[0], attr[1], grid['rows'], grid['cols'])
+                   if attr else '(not on this sheet)'),
+               esc(ATTRIBUTED_PANE), esc(SPACE_ID)))
+    elif mine and attr:
         mine_name = ev.cell_name(mine[0], mine[1], grid['rows'], grid['cols'])
         attr_name = ev.cell_name(attr[0], attr[1], grid['rows'], grid['cols'])
         if mine != attr:
@@ -435,6 +474,7 @@ def build():
             ('__NOW__', now),
             ('__PROMPTS__', prompt_html),
             ('__SPACE_ID__', esc(SPACE_ID)),
+            ('__ATTRIBUTED_PANE__', esc(ATTRIBUTED_PANE)),
             ('__MY_PANE__', esc(my_pane or '(not reported by herdr)')),
             ('__TL_COUNT__', str(len(timeline))),
             ('__TIMELINE__', render_timeline(timeline)),

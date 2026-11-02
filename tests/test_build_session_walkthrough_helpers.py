@@ -67,3 +67,51 @@ def test_render_grants_produces_html():
               "status": "ok", "text": "t"}]
     out = bsw.render_grants(chain)
     assert isinstance(out, str) and "grant" in out
+
+# ------------------------------------------------- pane map discrepancy note
+
+def _matrix(panes, area=None):
+    return {"panes": panes, "area": area or {"x": 0, "y": 0, "width": 120, "height": 40},
+            "error": None}
+
+def _pane(pid, x, y, w=60, h=20, label="lbl", cwd="/tmp", title="t"):
+    return {"pane": pid, "x": x, "y": y, "w": w, "h": h, "label": label,
+            "title": title, "cwd": cwd, "status": "idle", "agent": "jcode",
+            "mine": False, "attributed": False}
+
+def test_render_matrix_renders_the_scale_and_the_pane_rows():
+    m = _matrix([_pane("wZ:p1", 0, 0), _pane("wZ:p2", 60, 0)])
+    out = bsw.render_matrix(m, "wZ:p1")
+    assert 'class="scale"' in out
+    assert out.count('class="sp') >= 2
+    assert "wZ:p1" in out and "wZ:p2" in out
+
+def test_render_matrix_states_the_derived_sheet_shape():
+    m = _matrix([_pane("wZ:p1", 0, 0), _pane("wZ:p2", 60, 0)])
+    out = bsw.render_matrix(m, "wZ:p1")
+    assert "derived sheet" in out
+    assert "2x1" in out
+
+def test_missing_attributed_pane_is_surfaced_not_hidden():
+    """The attributed pane absent from the live workspace must be stated.
+
+    Otherwise the reader sees a pane map with no PROBABLE cell and no
+    explanation, and assumes the attribution was simply rendered elsewhere.
+    """
+    m = _matrix([_pane("wZ:p1", 0, 0)])
+    out = bsw.render_matrix(m, "wZ:p1")
+    assert "Three readings of" in out
+    assert "not present in the live workspace" in out
+    assert bsw.ATTRIBUTED_PANE in out
+
+def test_present_attributed_pane_is_marked_probable():
+    m = _matrix([_pane("wZ:p1", 0, 0), _pane(bsw.ATTRIBUTED_PANE, 60, 0)])
+    out = bsw.render_matrix(m, "wZ:p1")
+    assert "PROBABLE" in out
+    assert "not present in the live workspace" not in out
+
+def test_unreadable_workspace_yields_an_explicit_empty_state():
+    out = bsw.render_matrix({"error": "layout not found", "panes": [], "area": None}, "wZ:p1")
+    assert "could not be read at build time" in out
+    assert "layout not found" in out
+    assert "deliberately left empty" in out
