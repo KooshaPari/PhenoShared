@@ -1,3 +1,9 @@
 
 # Local coverage data from ad-hoc coverage runs; not a tracked artifact.
 .coverage
+
+# Local scratch: kit copies, base64 transfers, PDF rasters and other working
+# files. These are host-specific artifacts, some of them multi-megabyte copies
+# of an external kit, and several earlier commits nearly swept them into the
+# record. Ignored so a routine `git add -A` cannot publish them.
+tmp/

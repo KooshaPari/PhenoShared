@@ -224,7 +224,14 @@ check('pane attribution marked probable',
 check('timeline section rendered', /class="tl-row"/.test(html));
 check('trial table rendered', /Graceful browser shutdown/.test(html));
 check('grant table rendered', /Authorization chain/.test(html));
-check('to-scale pane map rendered', /class="scale"/.test(html) && /class="sp /.test(html));
+// Matches a pane box however it is tagged. This check used to require
+// /class="sp / (a SPACE after "sp"), which only matched a box carrying a
+// modifier such as `sp mine`. When the session's own pane was not in the
+// drawn workspace, every box was bare `class="sp"`, no box matched, and a
+// rendered map of 6 panes was reported as missing. The check must test for
+// the pane map, not for which modifier happened to be present.
+check('to-scale pane map rendered',
+  /class="scale"/.test(html) && /class="sp["\s]/.test(html));
 const paneBoxes = (html.match(/class="sp(?: mine| prob)?"/g) || []).length;
 const paneRows = (html.match(/<td class="mono">w[A-Za-z0-9]+:p[A-Za-z0-9]+<\/td>/g) || []).length;
 check('pane boxes match pane rows', paneBoxes === paneRows,

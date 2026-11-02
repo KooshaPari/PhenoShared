@@ -502,6 +502,14 @@ def build():
             ('__WBS_ROWS__', render_wbs_rows()),
             ('__PERT_ROWS__', render_pert_rows()),
             ('__WBS_COUNT__', str(len(_wbs.parse_wbs(_wbs.read_plan())))),
+            # Node and epic counts are derived from the plan for the same
+            # reason the row count is: a typed number is a claim the plan can
+            # contradict, and it already did (25 / 34 / 8 were hardcoded in
+            # the template and would have gone stale on any plan edit).
+            ('__WBS_NODE_COUNT__', str(len(_wbs.wbs_nodes()[0]))),
+            ('__WBS_EPIC_COUNT__', str(sum(
+                1 for w in _wbs.parse_wbs(_wbs.read_plan())
+                if str(w['id']).endswith('.0')))),
             ('__A1A2__', a1a2_txt),
             ('__TOTAL_CELLS__', str(sum(len(r['cells']) for r in tree['rows']))),
             ('__OBS__', str(len(obligations))),
@@ -520,5 +528,4 @@ def build():
 if __name__ == '__main__':
     build()
     sys.exit(0)
-
 

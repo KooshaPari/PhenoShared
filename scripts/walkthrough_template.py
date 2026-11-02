@@ -439,7 +439,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <tbody>__OBL_ROWS__</tbody>
   </table>
 
-  <h2>Programme WBS &mdash; __WBS_COUNT__ nodes (from 20261030-e2e-dag-wbs-pert.md)</h2>
+  <h2>Programme WBS &mdash; __WBS_COUNT__ rows (from 20261030-e2e-dag-wbs-pert.md)</h2>
   <table>
     <thead><tr>
       <th style="width:56px">WBS</th><th style="width:360px">Task</th>
@@ -451,8 +451,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <div class="note">
     Source: <code>reports/state-forward-v1/recon/20261030-e2e-dag-wbs-pert.md</code>
     section 2. Every row is parsed from that committed plan; no estimate or
-    dependency is restated here. <b>25 nodes</b> appear in the plan's mermaid
-    DAG (section 5); the table below lists all 34 rows including 8 epics.
+    dependency is restated here. <b>__WBS_NODE_COUNT__ nodes</b> appear in the
+    plan&rsquo;s mermaid DAG (section 5); the table below lists all
+    <b>__WBS_COUNT__ rows</b> including <b>__WBS_EPIC_COUNT__ epics</b>. Those
+    three numbers are counted from the plan at build time, not typed here: a
+    typed count is a claim the plan can silently contradict.
   </div>
 
   <h2>Programme PERT &mdash; three-point estimates (from the same plan)</h2>

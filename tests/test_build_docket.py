@@ -11,6 +11,13 @@ import pytest
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 
+# build_docket imports reportlab at module scope, so importing it without
+# reportlab raises ModuleNotFoundError. That error happened during COLLECTION,
+# which aborts the entire pytest run rather than skipping this one file: one
+# missing optional dependency took the whole suite down. A missing optional
+# dependency must report "not measured here", never "the suite is broken".
+pytest.importorskip("reportlab", reason="reportlab is required to import build_docket")
+
 import build_docket as bd  # noqa: E402
 
 
