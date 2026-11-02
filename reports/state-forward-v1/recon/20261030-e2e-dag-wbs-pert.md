@@ -14,6 +14,18 @@ phase 8 remains operator-gated.
 
 ---
 
+**Correction (2026-11-02, read-only):** The 4.3 entry and the 7.5 row below
+claim the "second-launch half" and "O03 second-launch" are **DONE** with "8
+controls live on `desk`, mutation-caught". That overstates what was
+demonstrated. The controls were **isolated broker acquire tests** in a temp
+state root: in-process `ValueError` exceptions, no browser launched, no worker
+dispatched, no captured exit status, no operator attestation. The account-lock
+*decision logic* is proven; the actual browser/worker refusal is **not**.
+**O03 stays open.** See `recon/20261102-o03-refusal-control.md` § "Correction
+of prior overclaims". No host or site was touched and no grant was minted.
+
+---
+
 ## 1. The best path, in one paragraph
 
 The programme is **not** bottlenecked on analysis. Seven class-A receipts are

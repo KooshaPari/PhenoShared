@@ -38,7 +38,43 @@ after. The live trial-5 state root was also untouched: `state/`, `forks/` and
 `generations/` still carry their 2026-10-27 mtimes. All control state lived in
 a temp dir that was removed in a `finally` block.
 
-## Result: 8/8 controls passed, exit 0
+## Correction of prior overclaims (2026-11-02, read-only review)
+
+The earlier wording in this file and in `20261030-e2e-dag-wbs-pert.md` overstated
+what was demonstrated. The following corrections are binding and **O03 stays open**:
+
+- The "8/8 controls passed, exit 0" result came from **isolated broker acquire
+  tests** run in a `tempfile.mkdtemp()` state root against an imported copy of
+  `broker.py`. It is **not** an actual browser second-launch refusal and it is
+  **not** a launched worker reaching the guard. No browser was launched and no
+  worker process was dispatched, so no claim about a launched worker being
+  stopped at the boundary is supported.
+- The `PASS`/`FAIL` lines are **in-process Python exceptions** raised by the
+  broker (`ValueError`), not operator attestation. An exception text is not
+  attestation and does not record that a human confirmed termination.
+- **Exit statuses were not captured.** The harness recorded in-process pass/fail
+  and asserted a non-zero outcome for the mutant, but no subprocess/OS exit code
+  was captured or stored. Any reference to "exit 0" / "non-zero (asserted)"
+  describes the in-process control outcome, not a captured process exit status.
+- The mutation control mutated a *copy* of `broker.py` in scratch space; it did
+  not mutate the live broker, and it does not demonstrate that the live
+  (unmodified) broker would refuse a real second launch from a launched worker.
+
+What remains established (and only this): the account-lock decision logic in the
+live kit's `broker.py` refuses a second write acquire in an isolated temp state
+root, keeps refusing after lease expiry, requires an attested release to lift,
+and holds against an unattested one; the control set discriminates under mutation.
+
+What remains **not established** and **O03 remains open**: actual browser
+second-launch refusal; a launched worker reaching the guard; wrong-target
+refusal; any operator attestation; any captured exit status. These need a
+single-use grant and a live browser, which were **not** issued or used here.
+
+Grant evidence was reviewed **read-only** only (two `allowance.as-consumed.json`
+files under `reports/state-forward-v1/evidence/`). No browser was launched, no
+grant was minted, no host or site was touched.
+
+## Result: 8/8 isolated broker acquire controls passed (in-process; not a browser refusal)
 
 ```
 PASS first write launch is allowed        -- lease 500664b5
