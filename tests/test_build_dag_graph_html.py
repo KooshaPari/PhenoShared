@@ -26,11 +26,30 @@ def test_render_contains_svg_and_nodes():
     assert "dag" in out
 
 
-def test_render_is_deterministic_up_to_timestamp():
+def test_render_is_deterministic_for_the_same_graph(monkeypatch):
+    """Same graph in, same page out (modulo the build timestamp).
+
+    This used to call render() twice and compare the results. That asserted
+    determinism over LIVE data: build_graph() reads the current herdr
+    workspace, so panes appearing or vanishing between the two calls made the
+    outputs differ and the test flap. The assertion was about the world, not
+    about the renderer.
+
+    Pinning the graph makes it a real test of the substitution: given
+    identical nodes and edges, the only thing that may differ is __NOW__.
+    """
+    import re
+
+    nodes = [{"id": "S1", "kind": "stage", "x": 0, "y": 0, "w": 10, "h": 10,
+              "label": "S1", "lines": ["one"], "color": "#000", "state": "UNKNOWN",
+              "detail": "d"}]
+    edges = [{"from": "S1", "to": "S1", "kind": "flow"}]
+    monkeypatch.setattr(bdg, "build_graph",
+                        lambda: (nodes, edges, "wZ:p1", [{"pane": "wZ:p1"}]))
+
     a = bdg.render()
     b = bdg.render()
-    # timestamp differs by second; strip it
-    import re
-    a2 = re.sub(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", "TS", a)
-    b2 = re.sub(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", "TS", b)
-    assert a2 == b2
+    strip = lambda s: re.sub(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", "TS", s)
+    assert strip(a) == strip(b)
+    # And the pinned graph actually reached the output.
+    assert "S1" in a
