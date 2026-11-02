@@ -225,3 +225,33 @@ def test_sha_changes_when_a_single_byte_changes(tmp_path):
     before = wh.sha(f)
     f.write_bytes(b"payloae")
     assert wh.sha(f) != before
+
+# ------------------------------------------- heartbeat receipt: no import side effect
+
+def test_importing_the_receipt_writer_does_not_rewrite_the_receipt():
+    """Importing must not touch a tracked historical receipt.
+
+    `write_heartbeat_stall_receipt` used to write
+    `reports/heartbeat-stall-repair-20261027.json` at import time, so every
+    pytest run replaced a 2026-10-25 observation with today's timestamp. The
+    evidence moved and nothing recorded the move. This test imports the
+    module in a subprocess and asserts the receipt file is byte-identical
+    afterwards.
+    """
+    import subprocess
+    receipt = REPO / "reports/heartbeat-stall-repair-20261027.json"
+    before = receipt.read_bytes()
+    code = (
+        "import sys; sys.path.insert(0, %r); "
+        "import write_heartbeat_stall_receipt" % str(REPO / "scripts")
+    )
+    result = subprocess.run([sys.executable, "-c", code],
+                            capture_output=True, text=True, timeout=120)
+    assert result.returncode == 0, result.stderr
+    assert receipt.read_bytes() == before, \
+        "importing the receipt writer rewrote a tracked historical receipt"
+
+def test_receipt_writer_exposes_a_main_and_a_builder():
+    """The work must be callable, not performed on import."""
+    assert callable(wh.build_receipt)
+    assert callable(wh.main)
