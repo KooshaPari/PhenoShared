@@ -64,7 +64,7 @@ Per project convention, the rightmost leaf is a ~10-minute task; epics span more
 | **4.0** | **First browser grant: refusal control** (epic) | B | 1.2 | — |
 | 4.1 | Request single-use grant for one task | B | 1.2 | grant |
 | 4.2 | Dispatch wrong-target launch; expect documented REFUSAL | B | 4.1 | refusal receipt |
-| 4.3 | Dispatch second-launch; expect REFUSAL not duplicate | B | 4.2 | receipt |
+| 4.3 | Dispatch second-launch; expect REFUSAL not duplicate | B | 4.2 | **SECOND-LAUNCH HALF DONE WITHOUT A GRANT**: the live broker's account lock refuses a second write lease, keeps refusing after expiry, and requires an attested release to lift. 8/8 controls, mutation-caught (5/8 when the lock is deleted). See `recon/20261102-o03-refusal-control.md`. The *dispatch* half (a launched worker stopped at the boundary) still needs a grant |
 | 4.4 | Confirm no site write occurred during either | B | 4.3 | negative assertion |
 | **5.0** | **Artifact durability** (epic) | B | 4.2 | — |
 | 5.1 | Atomic durable task artifact write | B | 4.2 | artifact |
@@ -75,6 +75,7 @@ Per project convention, the rightmost leaf is a ~10-minute task; epics span more
 | **7.0** | **Assurance** (epic) | A/B | — | — |
 | 7.1 | Tests for the untested scripts (batched) | A | — | **PARTIAL**: 5 modules, 94 tests |
 | 7.2 | Qualify the real task verifier | A | 7.1 | **DONE** 27 controls, mutation-caught |
+| 7.5 | Qualify the broker account lock (O03 second-launch) | A | 7.1 | **DONE** 8 controls live on `desk`, mutation-caught |
 | **8.0** | **Operator decisions** (epic) | C | — | — |
 | 8.1 | O34 platform ownership: adopt vs build | C | — | decision |
 | 8.2 | O35 real CVP: which real user/task | C | — | decision |
