@@ -1,0 +1,25 @@
+{
+  "record": "dispatch_attempt",
+  "attempt": 1,
+  "attempted_at": "2026-11-03T04:42:37.078029+00:00",
+  "host": "desk (100.96.135.160)",
+  "outcome": "BLOCKED_BEFORE_DISPATCH",
+  "site_action_performed": false,
+  "grant_consumed": false,
+  "observed": {
+    "icmp": "3/3 replies, 0% loss, 6.8-18.4 ms",
+    "tcp_22": "timeout (closed/filtered)",
+    "tcp_2222": "closed",
+    "tcp_5985_5986": "closed",
+    "tcp_3389": "OPEN",
+    "herdr_machine_list": "kooshapari-desk 100.96.135.160 enabled"
+  },
+  "interpretation": "The host is reachable at the network layer (ICMP replies, RDP open) but no command transport is available: OpenSSH on port 22 times out and WinRM is closed. Per the O32 runbook an SSH handshake timeout is not evidence the host is down, so this is recorded as a TRANSPORT blocker, not a host failure. No browser was launched, no page opened, no site contacted, and the grant remains UNCONSUMED.",
+  "actions_not_taken": [
+    "no grant consumed",
+    "no browser launched",
+    "no site request made",
+    "no host files modified",
+    "no attempt to open RDP or otherwise reach around the missing transport"
+  ]
+}
