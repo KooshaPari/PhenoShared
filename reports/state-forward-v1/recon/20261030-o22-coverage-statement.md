@@ -65,6 +65,14 @@ overstated them twice over (wrong count, and a skip reported as a pass).
 | test_relock_source_lock.py | 17 | relock_source_lock.py | unit (subprocess) |
 | test_verify_kit_manifest.py | 14 | verify_kit_manifest.py | unit (subprocess) |
 
+Added 2026-11-03: `tests/test_verify_refactor_equivalence.py` (33 tests,
+pure, no kit) covers `scripts/verify_refactor_equivalence.py`. That script did
+not exist when this statement was written, so it is absent from the "no tests
+at all" list below rather than wrongly listed there. Writing those tests found
+three soundness defects in the comparator, including one that left **41% of
+the output tree's leaf values never compared**; see
+`recon/20261103-equivalence-checker-blind-spot.md`.
+
 ## Coverage of scripts (in-process, `coverage run -m pytest`)
 
 | Script | Stmts | Miss | Cover |

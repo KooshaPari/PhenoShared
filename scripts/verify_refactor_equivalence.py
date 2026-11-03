@@ -47,26 +47,64 @@ TS = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(\+00:00|Z)?")
 
 # Leaves that may differ, each for a stated reason. Anything else differing is
 # a behaviour change and fails the check.
+#
+# The match is on the leaf's KEY NAME, and the key of a leaf nested inside a
+# list ends in the index, e.g. "/instances/[3]/scope" or "/[0]". So these are
+# matched by suffix: "/subject_digest" also covers "/[0]/subject_digest".
 ALLOWED = {
-    "/subject_digest": "hashes a subject containing observed_at=now()",
-    "/assignment_digest": "derived from subject_digest",
-    "/evaluator_digest": "hashes the script's own bytes, which a refactor changes",
+    "subject_digest": "hashes a subject containing observed_at=now()",
+    "assignment_digest": "derived from subject_digest",
+    "evaluator_digest": "hashes the script's own bytes, which a refactor changes",
 }
+
+# A leaf is "allowed to differ" when its own key name is one of ALLOWED.
+# This is deliberately a NAME match, not a path match: a digest field can sit
+# at the top level of a file or nested inside a list element, and both are the
+# same field.
+ALLOWED_NAMES = frozenset(ALLOWED)
+
+
+def is_allowed(key):
+    """True when this leaf's own key name is one of the allowed digests."""
+    return key.rsplit("/", 1)[-1].strip("[]") in ALLOWED_NAMES
 
 
 def leaves(value, prefix=""):
+    """Flatten JSON to (path, leaf) pairs.
+
+    List elements are INDEXED, not collapsed. Collapsing them to a shared
+    "/[]" key is unsound: `dict(leaves(...))` then keeps only the LAST
+    element's value for that key, so every earlier element is dropped from
+    the comparison without ever being reported as a difference. On the real
+    dossier tree that hid 920 of 2242 leaf values (41%), including 25 of 26
+    measurement instances: a refactor could rewrite instance[0].scope and the
+    checker would still report "EQUIVALENT".
+
+    Indexing keeps every element addressable, so a change to any element
+    surfaces as a change to that element's path.
+    """
     if isinstance(value, dict):
         for k, v in value.items():
             yield from leaves(v, prefix + "/" + str(k))
     elif isinstance(value, list):
-        for v in value:
-            yield from leaves(v, prefix + "/[]")
+        for i, v in enumerate(value):
+            yield from leaves(v, prefix + "/[%d]" % i)
     else:
         yield prefix, value
 
 
 def load(path):
-    return json.loads(TS.sub("<TS>", path.read_text()))
+    """Load JSON, normalising timestamps.
+
+    Raises SystemExit (not a traceback) on a file that is not JSON: a
+    non-JSON artifact in the output tree is a difference to report, not a
+    crash of the instrument that is supposed to be measuring it.
+    """
+    text = path.read_text()
+    try:
+        return json.loads(TS.sub("<TS>", text))
+    except json.JSONDecodeError as exc:
+        raise SystemExit("not JSON: %s (%s)" % (path, exc))
 
 
 def run_script(script, kit, work):
@@ -121,8 +159,16 @@ def tree_diff(old_dir, new_dir):
     for rel in old_files:
         o, n = load(old_dir / rel), load(new_dir / rel)
         ol, nl = dict(leaves(o)), dict(leaves(n))
+        # Compare on the union of keys, and treat "absent" as distinct from
+        # "present and null". Using .get() for both sides makes a key that was
+        # deleted and a key that became null look identical, because both
+        # sides read None. A deleted field is a behaviour change and must be
+        # reported.
         for key in set(ol) | set(nl):
-            if ol.get(key) != nl.get(key):
+            in_old, in_new = key in ol, key in nl
+            if in_old != in_new:
+                differing.setdefault(key, []).append(str(rel))
+            elif ol[key] != nl[key]:
                 differing.setdefault(key, []).append(str(rel))
     return len(old_files), differing
 
@@ -161,12 +207,14 @@ def main():
         print("files compared:", files)
         print("control (same script twice) differing leaves:", sorted(control))
         print()
-        unexpected = {k: v for k, v in differing.items() if k not in ALLOWED}
+        unexpected = {k: v for k, v in differing.items() if not is_allowed(k)}
         for key, where in sorted(differing.items()):
-            reason = ALLOWED.get(key, "UNEXPLAINED")
+            name = key.rsplit("/", 1)[-1].strip("[]")
+            reason = ALLOWED.get(name, "UNEXPLAINED")
             print("  %-24s in %2d files -- %s" % (key, len(where), reason))
         print()
-        if "/subject_digest" in control:
+        if any(k.rsplit("/", 1)[-1].strip("[]") == "subject_digest"
+               for k in control):
             print("control confirms subject_digest is run-seeded, so its "
                   "difference is not caused by the refactor")
         else:
