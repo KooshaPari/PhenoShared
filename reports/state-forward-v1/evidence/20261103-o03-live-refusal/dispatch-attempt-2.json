@@ -1,0 +1,31 @@
+{
+  "record": "dispatch_attempt",
+  "attempt": 2,
+  "attempted_at": "2026-11-03T07:32:06.127356+00:00",
+  "host": "desk (100.96.135.160)",
+  "outcome": "BLOCKED_BEFORE_DISPATCH",
+  "site_action_performed": false,
+  "grant_consumed": false,
+  "retry_budget": "Q3=B permits up to 3; this is attempt 2 of 3",
+  "observed": {
+    "icmp": "2/2 replies, 0% loss, 10.3-241.0 ms (erratic, stddev 115 ms)",
+    "tailscale": "kooshapari-desk, windows, active; direct 192.168.1.159:41641",
+    "tcp_22": "closed / timeout",
+    "tcp_445_smb": "OPEN",
+    "tcp_139_netbios": "OPEN",
+    "tcp_3389_rdp": "OPEN",
+    "tcp_5985_winrm": "closed",
+    "herdr_machine": "error -- remote SSH connection failed, port 22 timed out"
+  },
+  "diagnosis": "The host is healthy and serving SMB and RDP, so this is not a dead machine and not a network path failure. SSH specifically is not listening: the Windows OpenSSH Server service is stopped or its listener is bound elsewhere. herdr's machine transport uses the same SSH path, so it fails identically -- there is no second transport to fall back on.",
+  "why_rdp_was_not_used": "Port 3389 is open, but using it would mean authenticating to the operator's interactive Windows desktop to run a qualification task. The 2026-11-03 authorization (Q1=A) covers a single browser task with the kit, not remote-desktop login, and driving a live desktop is exactly the kind of unreviewed action this audit forbids.",
+  "actions_not_taken": [
+    "no grant consumed",
+    "no browser launched",
+    "no site request made",
+    "no host files modified",
+    "no RDP login",
+    "no attempt to restart a remote service through SMB"
+  ],
+  "unblock": "Start the OpenSSH Server service on desk (elevated: 'Start-Service sshd' or re-enable the listener on port 22), or provide another host carrying the kit at the recorded path."
+}
