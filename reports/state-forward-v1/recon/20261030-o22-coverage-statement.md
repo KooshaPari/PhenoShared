@@ -16,7 +16,18 @@ retained as history. Current measured state:
 | no kit (plain CI) | 29 | 408 | 354 | 59 |
 | kit present | 29 | 460 | 406 | 56 |
 
-Both rows are real. The kit-dependent control wrappers collect their
+**Updated again 2026-11-03** (the walkthrough-contract lane). Measured on the
+current host with no kit present:
+
+| condition | test files | collected | passed | skipped | xfailed |
+|---|---|---|---|---|---|
+| no kit (plain CI) | 35 | 538 | 482 | 60 | 2 |
+
+The kit-present row is **not re-measured**: the kit is not on this host, so
+quoting a number for it here would be a guess. The 460/406/56 row above is the
+last real measurement of that condition and is left as it was.
+
+Both kinds of row are real. The kit-dependent control wrappers collect their
 parametrised cases only when the subject is present, so quoting one number
 would hide that the same repository measures less when the kit is absent. A
 skip is "not measured here", never a pass.
@@ -37,8 +48,30 @@ What is actually known about the gaps, without inventing a number:
 - **Tested but only in part:** the six `apply_*` scripts have their shared
   `sub()` unique-match guard covered (11 tests); the individual correction
   payloads are not asserted.
+- **Tested by a dedicated wrapper, mutation-controlled (added 2026-11-03):**
+  the two walkthrough contract verifiers. `verify_walkthrough_html.cjs` (20
+  tests) and `verify_walkthrough_dom.cjs` (7 tests) are covered by
+  `tests/test_verify_walkthrough_html.py` and
+  `tests/test_verify_walkthrough_dom.py`, over a shared fixture
+  (`tests/walkthrough_fixture.py`) that builds the subject with the
+  repository's OWN generator rather than a hand-written page, so the fixture
+  cannot silently disagree with the real page.
+  - The subject is a real page with a real inline `<script>`, built with the
+    three genuinely live inputs stubbed (herdr pane matrix, git/evidence
+    timeline, operator prompt record). Those three are host state, not
+    repository content; every claim the verifiers actually check comes from
+    committed repository content and is exercised for real.
+  - The hermetic verifier's 39 checks are each broken in the PAGE and the
+    **specific** check that owns the claim must fire. Ten such page
+    mutations, each caught by exactly the check that owns it.
+  - The DOM verifier's browser leg **skips** where there is no Chrome; the
+    no-browser preflight (missing file, missing browser, page with no graph)
+    runs everywhere and is not allowed to pass.
+  - The DOM verifier also had a real defect fixed: a stale `CHROME_BIN` used
+    to kill the process with an unhandled Node `'error'` event naming no
+    browser. It now refuses cleanly and names the binary.
 - **Not meaningfully testable here:** `walkthrough_template.py` is static
-  markup; `verify_walkthrough_dom.cjs` needs a real browser.
+  markup.
 - **Behaviour-equivalence of the two MasterKit refactors** is proven by
   sandboxed output comparison, not by unit coverage.
 
@@ -73,6 +106,14 @@ three soundness defects in the comparator, including one that left **41% of
 the output tree's leaf values never compared**; see
 `recon/20261103-equivalence-checker-blind-spot.md`.
 
+Added 2026-11-03: `tests/test_verify_walkthrough_html.py` (20 tests) and
+`tests/test_verify_walkthrough_dom.py` (7 tests) cover the two walkthrough
+contract verifiers. `verify_walkthrough_html.cjs` and
+`verify_walkthrough_dom.cjs` are therefore **removed from the "no tests at
+all" list below** -- they are no longer untested, and leaving them there
+would be a stale claim of exactly the kind this statement has already had to
+correct once.
+
 ## Coverage of scripts (in-process, `coverage run -m pytest`)
 
 | Script | Stmts | Miss | Cover |
@@ -92,8 +133,10 @@ apply_w01_w02_findings_20261028.py, build_dag_graph_html.py, build_docket.py,
 build_docket_cockpit.py, build_session_walkthrough_html.py, dag_graph_model.py,
 init_master_dossier.py, sync_master_traceability.py, walkthrough_evidence.py,
 walkthrough_sections.py, walkthrough_template.py,
-write_heartbeat_stall_receipt.py, write_management_continuity_20261025.py,
-verify_walkthrough_dom.cjs, verify_walkthrough_html.cjs.
+write_heartbeat_stall_receipt.py, write_management_continuity_20261025.py.
+
+(`verify_walkthrough_dom.cjs` and `verify_walkthrough_html.cjs` were on this
+list until 2026-11-03 and have been removed for the reason given above.)
 
 ## Negative controls present
 
@@ -105,6 +148,18 @@ verify_walkthrough_dom.cjs, verify_walkthrough_html.cjs.
 - `test_authorized_scope.py`: guard fails when weakened.
 - `test_receipt_derivation.py` (51 tests): derives PR state from dossier so a
   stale literal cannot re-assert itself.
+- `test_verify_walkthrough_html.py` (20 tests): each of the verifier's 39
+  honesty checks is broken in a real generated page and the **specific** check
+  that owns the claim must fire — a fabricated DONE badge, a broken S1..S7
+  spine, an invented association edge, an unstamped derived edge, a removed
+  caveat, a smoothed authorization verdict, missing prompt rows, a pane
+  map that disagrees with its own table, a hardcoded "my pane" claim, a
+  missing stage, a truncated render. Meta-controls then neuter the verifier
+  itself (empty its failure list) and an always-failing variant, and assert
+  the suite can tell them apart from the real one.
+- `test_verify_walkthrough_dom.py` (7 tests): the browser leg skips where
+  there is no Chrome; the no-browser preflight runs everywhere. A neutered
+  DOM verifier cannot report a pass.
 
 ## What is NOT evidenced
 
@@ -117,8 +172,12 @@ verify_walkthrough_dom.cjs, verify_walkthrough_html.cjs.
   assurance either. Two partial instruments do not compose into a product claim.
 - No integration or branch coverage has been measured; only line coverage on
   the three in-process-imported scripts.
-- No mutation testing has been run against these tests; a test that passes
-  for the wrong reason would not be caught.
+- Mutation testing has been run against **some** of these tests, not all:
+  the kit task verifier, observation extraction, the broker account lock, the
+  worker scope guard, atomic publish, the refactor-equivalence comparator and
+  now the two walkthrough contract verifiers are mutation-controlled. The
+  rest of the suite is not, so a test that passes for the wrong reason there
+  would not be caught.
 
 ## Verdict
 
