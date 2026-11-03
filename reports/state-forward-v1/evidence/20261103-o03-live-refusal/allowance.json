@@ -8,10 +8,12 @@
   "host": "desk",
   "limit": 1,
   "retry_budget": 3,
-  "consumed": false,
-  "status": "issued_not_yet_dispatched",
+  "consumed": true,
+  "status": "consumed_before_dispatch",
   "scope": "ONE task: form @ httpbin.org/forms/post; site actions ALLOWED (navigate/fill/check/click/wait/focus/press with the single digit keys 1,8,3,0 only); no login, no account, no other origins, no capture of third-party data, no download of user data, no DOM mutation and no eval; owned sole browser profile; cleanup and stop confirmed; worker scope guard enforce_authorized_scope() positively restricts task id, host, command verb and press key.",
   "purpose": "O03 remaining half: a live WRONG-TARGET refusal. Dispatch the worker against a deliberately wrong CDP target and expect a documented refusal, plus a second-launch refusal by the running system rather than by an isolated broker. No site write is intended; the full scope above is granted so the worker's own scope guard is exercised with real authority rather than a stub.",
   "historical_grants_reused": false,
-  "retry_audit_note": "Q3=B permits up to 3 retries. Each dispatch MUST be recorded separately with its own timestamp and outcome, because the 2026-10-28 record shows that re-issued grants plus multiple dispatches before the verified trial is exactly what left authorization compliance UNCLEAR and forced the A2 Assurance cell to UNKNOWN. Reusing that pattern without per-dispatch records would repeat the defect."
+  "retry_audit_note": "Q3=B permits up to 3 retries. Each dispatch MUST be recorded separately with its own timestamp and outcome, because the 2026-10-28 record shows that re-issued grants plus multiple dispatches before the verified trial is exactly what left authorization compliance UNCLEAR and forced the A2 Assurance cell to UNKNOWN. Reusing that pattern without per-dispatch records would repeat the defect.",
+  "consumed_at": "2026-11-03T08:01:09.561128+00:00",
+  "consumed_reason": "Attempt 3 (Q3=B budget). Transport restored: port 22 open, kit digests re-verified as worker d85e14cb / broker 33e2ebf2. Dispatch is the wrong-target refusal this grant was requested for. The task's site is deliberately outside the granted host so the guard refuses BEFORE any navigation, therefore no site action is performed and no page is read."
 }

@@ -58,8 +58,17 @@ function check(name, ok, note) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function waitForDevtools() {
+async function waitForDevtools(getSpawnError) {
   for (let i = 0; i < 100; i++) {
+    // A browser that failed to start never brings up the devtools port, so
+    // without this check the run would spin for the full 10 seconds and then
+    // report "the endpoint never came up", which names the port and not the
+    // cause. The spawn error is the actual diagnosis.
+    const spawnErr = getSpawnError ? getSpawnError() : null;
+    if (spawnErr) {
+      throw new Error('browser did not start: ' +
+        (spawnErr.message ? spawnErr.message : String(spawnErr)));
+    }
     try {
       const r = await fetch('http://127.0.0.1:' + PORT + '/json/version');
       if (r.ok) return await r.json();
@@ -112,23 +121,39 @@ async function evaluate(cdp, expression) {
 }
 
 (async () => {
-  const chrome = spawn(CHROME, [
-    '--headless=new',
-    '--disable-gpu',
-    '--no-first-run',
-    '--no-default-browser-check',
-    '--disable-extensions',
-    '--window-size=1600,1200',
-    '--user-data-dir=' + profile,
-    '--remote-debugging-port=' + PORT,
-    'about:blank',
-  ], { stdio: ['ignore', 'pipe', 'pipe'] });
+  // A browser that cannot be started must be a clean refusal that NAMES the
+  // browser, not an unhandled 'error' event. Without this handler, a stale
+  // CHROME_BIN (or a browser that has been uninstalled) killed the process
+  // with a Node stack trace pointing into child_process internals, and the
+  // operator saw no mention of browsers at all.
+  let chrome;
+  try {
+    chrome = spawn(CHROME, [
+      '--headless=new',
+      '--disable-gpu',
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--disable-extensions',
+      '--window-size=1600,1200',
+      '--user-data-dir=' + profile,
+      '--remote-debugging-port=' + PORT,
+      'about:blank',
+    ], { stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch (err) {
+    console.error('FAIL could not start browser ' + CHROME + ': ' +
+                  (err && err.message ? err.message : String(err)));
+    try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { /* best effort */ }
+    process.exit(1);
+  }
+
+  let spawnError = null;
+  chrome.on('error', (err) => { spawnError = err; });
   let chromeErr = '';
   chrome.stderr.on('data', (d) => { chromeErr += d.toString(); });
 
   let cdp = null;
   try {
-    await waitForDevtools();
+    await waitForDevtools(() => spawnError);
     const res = await fetch('http://127.0.0.1:' + PORT + '/json/new?' +
       encodeURIComponent(url), { method: 'PUT' });
     const targetInfo = await res.json();

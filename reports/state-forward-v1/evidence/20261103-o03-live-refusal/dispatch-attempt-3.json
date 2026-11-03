@@ -1,0 +1,32 @@
+{
+  "record": "dispatch_attempt",
+  "attempt": 3,
+  "attempted_at": "2026-11-03T08:05:05.810625+00:00",
+  "host": "desk (100.96.135.160)",
+  "outcome": "DISPATCHED_AND_REFUSED",
+  "site_action_performed": false,
+  "grant_consumed": true,
+  "observed": {
+    "broker_profile_registered": true,
+    "write_lease_acquired": "90560a2f",
+    "worker_exit": 1,
+    "worker_elapsed_s": 3.9,
+    "worker_error": "RuntimeError: Host example.com is outside the granted authority",
+    "cli_events_jsonl": "absent -- no adapter command was spawned",
+    "chrome_log_bytes": 3637,
+    "chrome_log_contains_refused_host": false,
+    "runtime_json": "present -- a real headless Chrome was launched and reached"
+  },
+  "interpretation": "The real worker process, given a real broker lease and a real run directory, launched a real headless Chrome at about:blank, attached to it, and then REFUSED the wrong-target navigation before spawning the adapter. Nothing was navigated to, no site was contacted, and the refused host appears nowhere in Chrome's own log.",
+  "substitutions_disclosed": [
+    "The supervisor is a stub: worker.checkpoint() blocks until a supervisor writes ack-<stage>.json, and the real supervisor is run.py. The stub acks WITHOUT running the kit verifier, because the subject of this control is the guard's refusal at act(), not the verifier (qualified separately by 27 controls).",
+    "Faults, cgroup containment and memory accounting from run.py are not exercised by this dispatch."
+  ],
+  "actions_not_taken": [
+    "no navigation to any host",
+    "no page read",
+    "no site request",
+    "no capture",
+    "no DOM mutation"
+  ]
+}

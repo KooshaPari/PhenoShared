@@ -185,3 +185,61 @@ verification -- remains undone. The operator's 2026-11-03 grant (Q1=A) is
 issued and still **unconsumed**, and the transport that blocked attempts 1 and
 2 has since been restored (port 22 is open; kit digests re-verified as
 `d85e14cb` worker / `33e2ebf2` broker).
+
+
+## The LIVE dispatch: a real browser, a real worker, a refused target
+
+The gap the earlier sections left was the browser. `scripts/o03_live_dispatch.py`
+closes it. On `desk`, against the live kit, **7/7**:
+
+```
+PASS profile registered in the real broker
+PASS a write lease was acquired  -- lease 90560a2f
+PASS the live worker exited non-zero  -- exit 1 in 3.9s:
+     RuntimeError: Host example.com is outside the granted authority
+PASS the refusal names the granted authority
+PASS no adapter command was spawned  -- cli-events.jsonl is absent
+PASS the refused host never appears in Chrome's own log  -- 3637 bytes
+PASS a real browser was actually launched  -- runtime.json present
+```
+
+What actually happened: a real profile was registered in the kit's real broker,
+a real write lease acquired, a real run directory written, and the kit's real
+`worker.py --run-dir` run as its own process. The worker launched a real
+headless Chrome at `about:blank`, reached CDP readiness, attached a pinned
+target, and then refused the wrong-target `open` **before spawning the adapter**.
+
+The absence of navigation is proved positively, not by silence: the worker
+appends to `cli-events.jsonl` for every adapter command it spawns, and that file
+is absent. Chrome's own log is 3637 bytes and contains no occurrence of the
+refused host.
+
+Two substitutions are disclosed rather than hidden:
+
+1. **The supervisor is a stub.** `worker.checkpoint()` blocks until a supervisor
+   writes `ack-<stage>.json`, and the real supervisor is `run.py`. The stub acks
+   **without running the kit verifier**, because the subject here is the guard's
+   refusal at `act()`, not the verifier (qualified separately by 27 controls).
+2. **`run.py`'s faults, cgroup containment and memory accounting are not
+   exercised** by this dispatch.
+
+A defect found on the way, worth recording because it is the same class as the
+others: the first two attempts died at `ValueError: Expected UUID hex run
+identity` because the run directory was named `run`. `bus_endpoint` requires the
+run name to be a UUID hex, so the run directory name is part of the worker's
+contract, not a free choice.
+
+## O03 status after this
+
+| half | state |
+|---|---|
+| second launch (account lock) | decision-level proven, 8 controls, mutation-caught |
+| wrong target (scope guard) | decision-level proven, 13 controls, mutation-caught |
+| worker reaches the guard | proven, 2 controls, real lease, stub adapter |
+| **live dispatch refuses** | **proven, 7 controls, real Chrome + real worker** |
+| changed contract bytes | **not measured** |
+| missing binding | **not measured** |
+
+O03 stays **open** on the last two named rejections. Everything about the
+wrong-target and second-launch refusals is now measured against the live kit,
+including a live browser.
