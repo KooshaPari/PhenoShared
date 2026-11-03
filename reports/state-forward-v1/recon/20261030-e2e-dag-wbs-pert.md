@@ -4,9 +4,31 @@ Purpose: one page that says what the whole remaining programme is, in what order
 it must run, how long each part plausibly takes, and **how to close the session
 safely if the operator kills it without warning**.
 
-State at time of writing: `main` = `cb0653a`, **276 tests passing, 55 skipped (330 collected, 18 test files)**.
+State at time of writing: `main` = `6fe0f76`, **29 test files**.
+
+The suite total depends on whether the kit is reachable, and quoting one number
+would hide that:
+
+| condition | collected | passed | skipped |
+|---|---|---|---|
+| no kit (plain CI) | 408 | 354 | 59 |
+| kit present | 460 | 406 | 56 |
+
+The difference is not noise. The kit-dependent control wrappers collect their
+parametrised cases only when the kit is there, so the same repository reports a
+smaller number when the subject is absent. A skip is "not measured here", never
+a pass.
+
+Instruments added since this plan was first written, each mutation-controlled:
+
+| instrument | proves | controls |
+|---|---|---|
+| `o03_refusal_control.py` | the broker account lock refuses a second launch | 8 |
+| `o03_wrong_target_control.py` | the worker scope guard refuses a wrong target | 13 |
+| `o15_atomic_artifact_control.py` | atomic publish survives a real SIGKILL | 8 |
+| `verify_refactor_equivalence.py` | a refactor did not change generated output | (tool) |
 36 open obligations (7 class A with receipts, 26 class B, 3 class C).
-Host: `desk` WSL2 `FedoraLinux-44` **Running**, 361 GB free — available.
+Host: `desk` (100.96.135.160) replies to ICMP at 6.8-18.4 ms, so it is powered on, but offers **no command transport** as of 2026-11-03: port 22 times out and 2222/5985/5986 are closed (3389 RDP is open). Per the O32 runbook an SSH handshake timeout is not evidence the host is down, so this is recorded as a TRANSPORT blocker. Every class-B step below needs it, and the 361 GB free figure above is from the last successful session, not a current measurement.
 
 **Phases 1, 2, 3 are DONE.** Phase 7 has three items done (7.1, 7.2, 7.3) and
 one outstanding (7.4). Phases 4, 5, 6 remain blocked on a single-use grant;
@@ -24,6 +46,19 @@ dispatched, no captured exit status, no operator attestation. The account-lock
 **O03 stays open.** See `recon/20261102-o03-refusal-control.md` § "Correction
 of prior overclaims". No host or site was touched and no grant was minted.
 
+**Update (2026-11-03):** O03's wrong-target half has now been measured, and the
+triage's filing of it under "needs a grant" was itself an error. The refusal is
+`worker.py::enforce_authorized_scope(task, argv)`, a pure function of the task
+and the argv: no browser, no page, no site. 13/13 controls against the real kit
+worker (`d85e14cb`, the digest the consumed 2026-10-28 allowance names), and a
+mutation deleting the wrong-target check fails exactly the 2 wrong-target cases.
+See `recon/20261103-o03-wrong-target-refusal.md`.
+
+So of O03's four named rejections: **second-launch** is proven at decision level
+(account lock), **wrong-target** is proven at decision level (scope guard),
+**changed contract bytes** and **missing binding** are not measured, and the
+live-dispatch gap remains open for all of them. O03 stays open.
+
 ---
 
 ## 1. The best path, in one paragraph
@@ -33,7 +68,9 @@ written and they have exhausted what static file inspection can prove. It is
 bottlenecked on two structural facts:
 
 1. **26 of 36 obligations need a live browser**, and the host that provides one
-   is currently mid-`wsl --export`. Nothing in class B can move until WSL boots.
+   currently has no command transport (port 22 times out; see the host line
+   above). This is no longer the `wsl --export` of 2026-10-30 — that finished —
+   but the effect on class B is the same: nothing that needs the host can move.
 2. **O01's rebuild half is blocked on a missing artifact that I can create.**
    The recorded archive reproduces 1 of 1,120 manifest paths because it is the
    upstream original, not the kit. A content-bearing archive *of the kit* does

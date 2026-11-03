@@ -193,3 +193,27 @@ reported as a skip rather than counted as a pass.
 
 The control is stdlib-only and host-portable: the same 8/8 runs on macOS
 against a digest-verified copy of `broker.py`.
+
+
+## Operator decision on the durability / retry questions (2026-11-03)
+
+Answering an explicit multiple-choice request at 2026-11-03T04:37:12Z the
+operator selected **AAbA, best of B/C**:
+
+- **Q1=A** — authorise a fresh single-use grant, same scope as the 2026-10-28
+  trials. Recorded at `evidence/20261103-o03-live-refusal/allowance.json`
+  (nonce `161c4bc4452c59dbb5b4d542782884a5`). **Never consumed**: `desk` had no
+  command transport, so no browser was launched and no site was contacted.
+- **Q2=A** — run on `desk`.
+- **Q3=B** — up to 3 dispatch retries inside the expiry window. Recorded, with
+  a standing requirement that each dispatch is logged separately, because the
+  2026-10-28 record shows re-issued grants plus multiple pre-trial dispatches
+  is precisely what left authorization compliance UNCLEAR and forced the A2
+  Assurance cell to UNKNOWN.
+- **Q4=A** — accept that power-loss durability is not testable here. O15
+  therefore stays open on its durability half, recorded as open-with-reason
+  rather than closed or quietly dropped.
+- **Q5** — best of extracting testable logic over running the scripts in place.
+
+The retry budget is an authorization fact, not evidence that retries occurred:
+exactly one dispatch attempt was made and it was blocked before dispatch.
