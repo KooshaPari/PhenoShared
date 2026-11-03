@@ -7,3 +7,9 @@
 # of an external kit, and several earlier commits nearly swept them into the
 # record. Ignored so a routine `git add -A` cannot publish them.
 tmp/
+
+# Python bytecode. Not tracked, not an artifact, and it appears in the tree
+# whenever anything imports a script, which makes `git status` noisy enough
+# that real changes are easy to miss.
+__pycache__/
+*.pyc

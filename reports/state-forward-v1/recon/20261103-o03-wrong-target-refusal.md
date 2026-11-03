@@ -138,3 +138,50 @@ authenticating to the operator's interactive desktop to run a qualification
 task, which is not what the authorization covers.
 
 The block is external and the useful result above did not depend on it.
+
+
+## Does the RUNNING worker reach the guard? (yes, measured)
+
+The section above proves a function refuses. It does not show that the
+worker's own execution path reaches it, or that a refusal stops the work before
+anything external runs. `scripts/o03_worker_reaches_guard.py` closes that with
+the kit's real `worker.act()` coroutine, a REAL broker lease and a real run
+directory, against a stub adapter binary that records its argv and opens no
+socket. No browser, no CDP, no HTTP.
+
+Measured on `desk` against the live kit, 2/2:
+
+```
+PASS the running worker refuses a wrong target
+     raised RuntimeError: Host example.com is outside the granted authority
+     adapter argv log: ''            <- nothing external was started
+PASS the same harness reaches the adapter for the granted target
+     adapter invoked with:
+     --session public-run --cdp ws://stub.invalid/devtools --pin-tab
+     --executable-path /bin/true --json open https://httpbin.org/forms/post
+```
+
+Both halves are load-bearing. Without the second, the first would also be
+satisfied by a worker that crashed on start.
+
+**A defect in the first version of this harness, recorded because it is the
+same class of error the audit keeps finding:** the stub writes to `$STUB_LOG`,
+and the harness never exported that variable. The log therefore stayed empty
+for BOTH cases, so the wrong-target control passed for the wrong reason --
+nothing was recorded because nothing was recorded, not because nothing ran.
+The second control caught it. The variable is now exported before the run, and
+the harness reports the actual argv it observed.
+
+## What this still is not
+
+The adapter is a **stub**. A real browser was never launched under this
+harness, so this does not show that a Chrome process is started, attached, or
+stopped. It shows that the worker's own code reaches the guard, that a refusal
+happens before the adapter is spawned, and that a permitted command does reach
+the spawn.
+
+The full live dispatch -- real Chrome, real `agent-browser` adapter, real
+verification -- remains undone. The operator's 2026-11-03 grant (Q1=A) is
+issued and still **unconsumed**, and the transport that blocked attempts 1 and
+2 has since been restored (port 22 is open; kit digests re-verified as
+`d85e14cb` worker / `33e2ebf2` broker).
