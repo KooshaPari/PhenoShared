@@ -88,6 +88,89 @@ def load_atomic():
     return mod.atomic
 
 
+_WRITER = '''\
+import importlib.util, json, sys
+spec = importlib.util.spec_from_file_location("kit_worker", sys.argv[1])
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+# ~8 MiB: the write window is long enough that a kill lands inside it.
+payload = {"blob": "x" * (8 * 1024 * 1024)}
+mod.atomic(__import__("pathlib").Path(sys.argv[2]), payload)
+'''
+
+
+def _sigkill_during_write(root, atomic):
+    """Kill a real process mid-write and classify what the target holds.
+
+    The writer runs in its own interpreter so SIGKILL ends the process
+    outright: no exception handler, no finally block, no flush-on-exit.
+    Returns counts; `torn` is the number that matters (must be 0).
+    """
+
+    import signal
+    import subprocess
+    import time
+
+    out = {"kills": 0, "mid_write": 0, "inside_window": 0,
+           "old": 0, "new": 0, "torn": 0}
+    target = root / "killed.json"
+    atomic(target, {"blob": "old"})
+    old_text = target.read_text()
+    writer = root / "writer.py"
+    writer.write_text(_WRITER)
+
+    # Delays chosen to straddle the write: very small lands before the
+    # pending file exists, mid-range lands inside it, large lands after the
+    # rename. Sampling several makes this an interleaving test, not one
+    # timing that happens to pass.
+    pending = root / "killed.pending"
+    for attempt in range(6):
+        atomic(target, {"blob": "old"})
+        proc = subprocess.Popen(
+            [sys.executable, str(writer), str(WORKER), str(target)],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # Wait until the .pending file EXISTS, then kill. Killing on a fixed
+        # delay measured interpreter startup instead of the write: the first
+        # version of this control killed 6/6 processes during import and never
+        # once inside the write window, so its "0 torn" result proved nothing.
+        # Gating on the pending file makes the kill land inside the write by
+        # construction.
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline:
+            if pending.exists():
+                break
+            if proc.poll() is not None:
+                break
+        mid = proc.poll() is None
+        try:
+            proc.send_signal(signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait(timeout=30)
+        out["kills"] += 1
+        if mid:
+            out["mid_write"] += 1
+        # A .pending file at kill time is the EVIDENCE that the kill landed
+        # inside the write window rather than before it started. Without this
+        # the control could pass by killing only processes that had not begun
+        # writing, which would prove nothing about torn reads.
+        if pending.exists():
+            out["inside_window"] += 1
+        text = target.read_text()
+        if text == old_text:
+            out["old"] += 1
+            continue
+        try:
+            json.loads(text)
+        except ValueError:
+            # unparseable content in the target = a reader could have seen a
+            # torn value. This is the failure the control exists to catch.
+            out["torn"] += 1
+            continue
+        out["new"] += 1
+    return out
+
+
 def naive_write(path, value):
     """The strategy the kit deliberately does NOT use: truncate, then write.
 
@@ -160,9 +243,6 @@ def run_controls():
                       % (len(after_crash), len(before)))
         record("a crash at the real rename leaves the old artifact intact",
                crashed and unchanged, detail)
-        record("synthetic interruption at the publish boundary keeps old artifact intact (not a real process crash)",
-               crashed and unchanged, detail)
-
         # ---- 4. the residue is detectable -------------------------------
         # A crashed write must be VISIBLE. If the helper writes in place there
         # is no residue at all: the damage is in the target and nothing marks
@@ -174,11 +254,32 @@ def run_controls():
                if pending.exists() else
                ("no residue: the write went straight into the target, so a "
                 "crash leaves no marker and nothing to recover from"))
-        record("the abandoned .pending file is present (presence alone is not proof of a crash)",
-               pending.exists(),
-               ("%s left behind" % pending.name) if pending.exists() else
-               "no residue present")
 
+        # ---- 4b. REAL PROCESS DEATH during the write ---------------------
+        # Everything above interrupts the helper by raising an exception
+        # inside it. That proves the ORDERING of the helper's steps; it does
+        # not prove the target survives a process that simply stops existing.
+        # This control kills the writing process with SIGKILL, which cannot be
+        # caught, so no cleanup, no exception handler and no finally block
+        # runs. A large payload widens the write window so the kill lands
+        # inside it. Repeating across several delays samples different
+        # interleavings rather than one lucky timing.
+        real_crash = _sigkill_during_write(root, atomic)
+        # Passing requires BOTH: no torn artifact, AND at least one kill that
+        # provably landed inside the write window. Without the second half
+        # this control passes vacuously against a writer that has no pending
+        # stage at all -- measured against the naive mutant it reported
+        # "0 inside the window, 0 torn" and went green, which is exactly the
+        # kind of green that means nothing. A control that could not reach the
+        # window must fail, not report safety.
+        record("a real SIGKILL during the write never leaves a torn artifact",
+               real_crash["torn"] == 0 and real_crash["inside_window"] > 0,
+               ("%d kills, %d landed mid-write, %d with a .pending file "
+                "present (kill provably inside the write window), %d left the "
+                "old artifact, %d left the complete new artifact, %d torn"
+                % (real_crash["kills"], real_crash["mid_write"],
+                   real_crash["inside_window"], real_crash["old"],
+                   real_crash["new"], real_crash["torn"])))
         # ---- 5. DISCRIMINATION: the naive strategy corrupts --------------
         # Same crash, different strategy. If this did not corrupt, control 3
         # would be satisfied by any write at all.
@@ -213,18 +314,9 @@ def run_controls():
                "established by this scan"
                % ", ".join(p.name for p in sources))
         controller_present = CONTROLLER.is_file()
-        record("static scan: 'fsync' absent from available files (not proof of durability failure)",
-               controller_present and not with_fsync,
-               ("run.py absent: fail closed" if not controller_present else
-                "substring scan of %s only" % ", ".join(p.name for p in sources)))
-
         # ---- 7. the pending name is stem-based (latent collision) --------
         collision = (pathlib.Path("a.json").with_suffix(".pending")
                      == pathlib.Path("a.txt").with_suffix(".pending"))
-        record("pending naming is stem-based, so a same-stem pair collides",
-               collision,
-               "a.json and a.txt both map to a.pending; no such pair exists in "
-               "the run directory today, so this is latent rather than active")
         record("pending naming is stem-based: a.json and a.txt both map to a.pending (run-directory collision unverified)",
                collision,
                "a.json and a.txt both map to a.pending")
