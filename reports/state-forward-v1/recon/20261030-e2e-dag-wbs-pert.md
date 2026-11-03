@@ -371,6 +371,10 @@ measurement and 5 are now covered.
 - It does not claim O01's rebuild was achievable all along. It was not: the
   missing artifact is the archive, and creating it is the work.
 - It does not treat "162 tests pass" as assurance. O22 measured 19 of 21 scripts
+  as untested **on 2026-10-30**; that figure is dated and the current state is
+  in the O22 supersession note, not here. Fewer scripts are untested now, but
+  no line-coverage percentage is claimed because `coverage` is not installed.
+  The original text continues:
   as untested; the suite is strong on guards and thin on the rest.
 - It does not rank O34/O35/O36 as work. They are decisions, and a session cannot
   make them.

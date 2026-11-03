@@ -8,7 +8,42 @@ cannot remain green; waive never becomes pass.
 
 ## Test inventory (audit repo, as of 2026-10-30)
 
-10 test files, 152 tests, 1 skipped. All pass on a clean checkout.
+**Superseded 2026-11-03.** The counts below were accurate on 2026-10-30 and are
+retained as history. Current measured state:
+
+| condition | test files | collected | passed | skipped |
+|---|---|---|---|---|
+| no kit (plain CI) | 29 | 408 | 354 | 59 |
+| kit present | 29 | 460 | 406 | 56 |
+
+Both rows are real. The kit-dependent control wrappers collect their
+parametrised cases only when the subject is present, so quoting one number
+would hide that the same repository measures less when the kit is absent. A
+skip is "not measured here", never a pass.
+
+**No line-coverage percentage is quoted.** `coverage` is not installed on the
+current host, so the earlier figures (71% / 97% / 17%) cannot be re-measured and
+are left as the dated observation they were. An instrument-coverage census was
+attempted and DISCARDED: it inspected `sys.modules`, and modules loaded through
+`importlib.util.spec_from_file_location` never register there, so it reported
+tested control modules as untested. A misleading metric is worse than none.
+
+What is actually known about the gaps, without inventing a number:
+
+- **Tested by a dedicated wrapper, mutation-controlled:** the kit task verifier
+  (27 controls), observation extraction (14 tests), the broker account lock
+  (8), the worker scope guard (13), atomic publish (8, including a real
+  SIGKILL).
+- **Tested but only in part:** the six `apply_*` scripts have their shared
+  `sub()` unique-match guard covered (11 tests); the individual correction
+  payloads are not asserted.
+- **Not meaningfully testable here:** `walkthrough_template.py` is static
+  markup; `verify_walkthrough_dom.cjs` needs a real browser.
+- **Behaviour-equivalence of the two MasterKit refactors** is proven by
+  sandboxed output comparison, not by unit coverage.
+
+---
+
 
 The single skip is the whole of `test_authorized_scope.py`: its 10 tests require
 `KIT_ROOT` and skip when the kit is not importable. In plain CI on a machine
@@ -66,7 +101,8 @@ verify_walkthrough_dom.cjs, verify_walkthrough_html.cjs.
 ## What is NOT evidenced
 
 - No whole-product assurance. The audit repo's own scripts are mostly untested
-  (19 of 21 untested). The 85% floor from the governing contract is not met
+  (19 of 21 untested **as of 2026-10-30**; see the supersession note at the
+  top -- this figure is dated, not current). The 85% floor from the governing contract is not met
   for this repo; it is met only for the offline evidence tool (21 tests,
   91.16% line) and the kit verifier (14 tests, synthetic trees).
 - "Candidate 8 tests" (per the obligation record) is not whole-product
