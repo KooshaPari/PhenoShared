@@ -42,6 +42,11 @@ DEFAULT_DOMAINS = ("kooshapari.com", "relay.kooshapari.com")
 # Local-parts to NEVER process (operator's own relay/forwarder is handled by `relay-forwarder` worker)
 DEFAULT_EXCLUDE_LOCAL_PARTS = ("relay",)
 STATE_FILE = Path.home() / ".config" / "agent-comms" / "agentcom-inbox-state.json"
+
+#: How many times one email may fail to file before the id is marked seen anyway.
+#: Bounded so a permanently-rejected message cannot become a retry storm; the
+#: give-up is logged at ERROR, and the message stays in Resend for manual replay.
+MAX_FILING_ATTEMPTS = 5
 LOG_FILE = Path.home() / ".config" / "agent-comms" / "agentcom-inbox.log"
 
 # --- Logging ----------------------------------------------------------------
@@ -255,9 +260,42 @@ def process_once(api_key, paperclip_base, company_id, paperclip_key, aliases, ca
             paperclip_base, company_id, paperclip_key,
             eid, agent_id, sender, to_list, subject, text, dry_run=dry_run,
         )
-        state["seen"][eid] = time.time()
+        # Mark seen ONLY after paperclip accepted the issue.
+        #
+        # This write used to be unconditional and sat before the status check, so a
+        # paperclip 5xx marked the email seen and it was never retried: the mail was
+        # silently lost. That is the opposite of what an email FALLBACK path is for.
+        # Leaving it unseen on failure means the next poll retries the same
+        # idempotency key, so a transient paperclip outage costs a duplicate POST,
+        # never a lost message.
+        #
+        # Retries are BOUNDED. Without a cap a permanently-rejected message (a
+        # malformed body paperclip answers 400 to forever) would be re-POSTed every
+        # interval indefinitely, which is a retry storm rather than a safety net.
+        # After the cap the id is marked seen and the give-up is logged at ERROR so
+        # it is visible; the message still exists in Resend for manual replay.
         if status in (200, 201):
+            state["seen"][eid] = time.time()
+            state.setdefault("failures", {}).pop(eid, None)
             filed += 1
+        else:
+            failures = state.setdefault("failures", {})
+            failures[eid] = failures.get(eid, 0) + 1
+            attempts = failures[eid]
+            if attempts >= MAX_FILING_ATTEMPTS:
+                state["seen"][eid] = time.time()
+                failures.pop(eid, None)
+                log(
+                    "ERROR",
+                    f"{eid}: paperclip HTTP {status} after {attempts} attempts; giving up "
+                    "and marking seen (message remains in Resend for manual replay)",
+                )
+            else:
+                log(
+                    "WARN",
+                    f"{eid}: paperclip HTTP {status} (attempt {attempts}/{MAX_FILING_ATTEMPTS}); "
+                    "left unseen so the next poll retries",
+                )
     return filed
 
 def load_env_file(path):
