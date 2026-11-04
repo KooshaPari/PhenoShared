@@ -76,6 +76,8 @@ The mouse issue remains unresolved. Monitoring is not left running indefinitely.
 
 The first direct `conhost` to Jcode launch did not leave a newly resumed client running, and console-control output appeared in the background task's pipe. The comparison was therefore not counted as started. The launcher was revised to use the previously exercised Windows `START` new-console path and an intermediate PowerShell shell that remains open if the client exits. This is a controlled retry of the launch mechanism, not a mouse fix, and no server debug-control interface was enabled.
 
+The corrected launch verified a visible `ConsoleWindowClass`, a newly created Jcode client with the intended resume ID, and its intermediate shell at approximately 12:44 AM local time on November 4. A liveness check at 12:56 AM found the same client, shell, and conhost still running, with only a `before-client` entry marker and no recorded client exit. Server attachment and display of the intended conversation have not been independently verified. The launch task remained marked running after printing its verification result, consistent with a descendant retaining an inherited task handle. It must not be cancelled blindly because its process tree includes the active comparison client.
+
 ## Next discriminating checks
 
 1. If clicks fail during capture tracing, preserve the timestamp and compare capture-start events against capture-end events. Check the process and window class responsible for any sustained capture.
