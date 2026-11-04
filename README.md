@@ -87,6 +87,22 @@ The corrected launch verified a visible `ConsoleWindowClass`, a newly created Jc
 3. If an overlay owns the blocking window or capture, disable only that implicated component for a controlled comparison and record how to re-enable it.
 4. If the trace remains normal during failure, inspect the input-routing layer, mouse device events, and shell hangs rather than assuming an overlay caused it.
 
+## Requirement-to-evidence review, November 4 at 1:06 AM local
+
+Interpretation assumptions: `cursor stops working` was interpreted as the Windows mouse pointer and global click/select failure, not the Cursor editor, because the user described movement without selection and Ctrl+Alt+Del recovery. `Full admin login` was interpreted as using the existing KooshaPari identity for authorized repository operations, not expanding token scopes or granting unrestricted account authority. `Immutable ledger` was interpreted as committed reversible file history, not permission for irreversible external actions. These assumptions remain unconfirmed by a separate user acceptance statement.
+
+| Requirement or changed output | Concrete acceptance observation | Remaining limit |
+| --- | --- | --- |
+| Use existing KooshaPari GitHub login | Fresh real `gh api user` returned KooshaPari at 1:06 AM | Other process environments can override authentication |
+| Stop credential chooser for agent Git reads | Fresh private HTTPS `git ls-remote` with prompts disabled returned HEAD successfully in about five seconds together with API checks | No unattended multi-hour recurrence test, push or every-repository acceptance result |
+| Repository administration access | Real private-repository API returned private=true, admin=true, push=true | Does not establish unrestricted account/org admin or authorize destructive remote writes |
+| Reversible tracked-file checkpoint | Diagnostics worktree clean and latest committed source/docs de0e214 before this review | Not a backup of untracked data, ignored logs, secrets or external state |
+| Run actual session outside Terminal | Guarded console-buffer read showed current-turn tools and unique intent in the live classic console | Other Terminal workloads still open, no isolation of global Terminal effects |
+| Restore reliable clicking | No incident reproduced during bounded 679-snapshot/80-event observation | Acceptance blocked by intermittent symptom not occurring. No click fix or improvement demonstrated. Synthetic trigger tests do not replace this acceptance path |
+| Keep changes safe and reversible | No driver/service/default-terminal changes, no app termination except one orphaned credential read, no remote mutations | Does not prove the cause or eliminate future failures |
+
+The Git read path is demonstrably usable now, unlike the earlier DNS-failed test and stranded credential request. This is scoped improvement, not proof all repeated prompts stopped. The mouse requirement remains unmet. Do not cancel or mark that requirement successful merely to clear an incomplete todo. No synthetic mouse injection or destructive push is justified solely to manufacture acceptance evidence.
+
 ## Ledger boundary
 
 A clean commit protects only content included in that repository and retained in accessible Git history. It does not back up ignored/untracked files, external databases, credentials, or remote administrative actions. Checkpoint applicable files and separately back up external state before destructive work. Do not interpret repository admin permissions as permission to force-push or delete repositories.
