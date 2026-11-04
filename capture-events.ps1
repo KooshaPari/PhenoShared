@@ -76,7 +76,7 @@ try {
    [ordered]@{time=$e.time;eventId=$e.eventId;event=(@{3='foreground';8='capture-start';9='capture-end'})[[int]$e.eventId];pid=$e.pid;process=$p.ProcessName;thread=$e.thread;window=$e.window;windowClass=$e.windowClass} | ConvertTo-Json -Compress | Add-Content -LiteralPath $log
    $total++
   }
-  if ((Get-Date) -ge $checkpoint) {Write-Output "JCODE_PROGRESS {`"current`":$total,`"message`":`"Foreground/capture events observed`"}"; $checkpoint=(Get-Date).AddSeconds(30)}
+  if ((Get-Date) -ge $checkpoint) {$elapsed=[int]($Seconds-($end-(Get-Date)).TotalSeconds); Write-Output "JCODE_PROGRESS {`"current`":$elapsed,`"total`":$Seconds,`"unit`":`"seconds`",`"message`":`"Input observer alive, $total events observed`"}"; $checkpoint=(Get-Date).AddSeconds(30)}
   Start-Sleep -Milliseconds 100
  }
 } finally {[CaptureEvents]::Stop()}
