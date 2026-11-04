@@ -40,11 +40,27 @@ Diagnostic scripts:
 
 - `input-state.ps1`: foreground-only button and capture sampling.
 - `window-input.ps1`: cross-window capture, hung-window, and pointer-owner sampling.
-- `capture-events.ps1`: event-driven mouse-capture transition logging. Default duration is ten minutes.
+- `capture-events.ps1`: event-driven mouse-capture, foreground, and desktop-switch logging, plus 100 ms foreground polling that records only transitions into or out of a null foreground. Default duration is ten minutes. Desktop transitions can include Ctrl+Alt+Del recovery, lock/unlock, and other desktop changes, so they are investigation markers, not proof of a freeze.
+- `watch-input-incident.ps1`: bounded read-only trigger watcher. Returns at the first desktop switch, capture lasting at least eight seconds, or null foreground lasting three seconds. Intentional drags and normal desktop transitions can trigger it. It never resets input or stops applications.
+- `tests/Test-IncidentWatcher.ps1`: six synthetic fixture checks for trigger logic. These do not reproduce or validate a fix for the Windows failure.
 - `investigate.ps1`: read-only Git, process, mouse-device, and application-event checks.
 - `Start-ClassicConsole.cmd`: opens a separate classic-console PowerShell window for a controlled comparison. Close that window to undo the launch. No persistent terminal setting is modified.
 
 All JSONL traces are local and excluded from version control. They contain process identities, window metadata, and timestamps. Do not upload them without review.
+
+## Expanded observation
+
+At approximately 10:35 PM local time on November 3, one-hour event tracing and five-second cross-window snapshots were started. The older duplicate event observer was stopped after the enhanced observer initialized and captured real events. A bounded watcher wakes this investigation at a suspicious state or desktop-switch marker rather than waiting for the entire hour.
+
+Explorer's non-Windows modules inspected at this point were Google Drive's shell extension and Adobe CoreSync. No accessible matching Explorer WER reports were found in the inspected report directories. Presence of a module does not establish fault, and neither extension was disabled.
+
+A first-hand Microsoft Q&A report describes closely matching global click failure, normal pointer movement, Ctrl+Alt+Del recovery, and capture on Terminal's InputSite window. That report remains a hypothesis lead, not local confirmation. The local Windows build differs from the report's build. Source references:
+
+```text
+https://learn.microsoft.com/en-us/questions/5917715/mouse-clicks-stop-working-system-wide-after-kb5094
+https://github.com/microsoft/terminal/issues/20706
+https://learn.microsoft.com/en-us/windows/win32/winauto/event-constants
+```
 
 ## Next discriminating checks
 

@@ -25,24 +25,37 @@ public static class CaptureEvents {
  [DllImport("user32.dll")] static extern bool PeekMessage(out MSG m,IntPtr h,uint min,uint max,uint remove);
  [DllImport("user32.dll")] static extern bool TranslateMessage(ref MSG m);
  [DllImport("user32.dll")] static extern IntPtr DispatchMessage(ref MSG m);
+ [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h,StringBuilder s,int max);
  static void OnEvent(IntPtr h,uint evt,IntPtr hwnd,int obj,int child,uint thread,uint ms) {
-  if(evt!=3 && evt!=8 && evt!=9) return;
-  uint pid; GetWindowThreadProcessId(hwnd,out pid);
+  if(evt!=3 && evt!=8 && evt!=9 && evt!=32) return;
+  RecordWindow(evt,hwnd,thread);
+ }
+ static void RecordWindow(uint evt,IntPtr hwnd,uint thread) {
+  uint pid; uint actualThread=GetWindowThreadProcessId(hwnd,out pid);
+  if(thread==0) thread=actualThread;
   var cls=new StringBuilder(256); GetClassName(hwnd,cls,256);
   records.Enqueue(new Record {time=DateTimeOffset.Now.ToString("o"),eventId=evt,pid=pid,thread=thread,window=hwnd.ToInt64(),windowClass=cls.ToString()});
  }
  static void Pump() {
   try {
-   hook=SetWinEventHook(3,9,IntPtr.Zero,callback,0,0,0);
+   hook=SetWinEventHook(3,32,IntPtr.Zero,callback,0,0,0);
    if(hook==IntPtr.Zero) throw new Exception("SetWinEventHook failed");
    Interlocked.Exchange(ref PumpTick,DateTime.UtcNow.Ticks);
    ready.Set();
+   IntPtr previousForeground=GetForegroundWindow();
+   long nextPoll=DateTime.UtcNow.Ticks;
    while(running) {
     MSG m;
     for(int i=0;i<128 && running && PeekMessage(out m,IntPtr.Zero,0,0,1);i++) {TranslateMessage(ref m);DispatchMessage(ref m);}
-    Interlocked.Exchange(ref PumpTick,DateTime.UtcNow.Ticks);
+    long now=DateTime.UtcNow.Ticks;
+    if(now>=nextPoll) {
+     IntPtr foreground=GetForegroundWindow();
+     if(foreground!=previousForeground && (foreground==IntPtr.Zero || previousForeground==IntPtr.Zero)) RecordWindow(256,foreground,0);
+     previousForeground=foreground; nextPoll=now+1000000;
+    }
+    Interlocked.Exchange(ref PumpTick,now);
     Thread.Sleep(20);
    }
   } catch(Exception e) {Error=e.Message; ready.Set();}
@@ -62,7 +75,7 @@ public static class CaptureEvents {
 }
 '@
 $log=Join-Path $PSScriptRoot ('capture-events-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'.jsonl')
-Write-Output "Observing foreground and mouse-capture transitions for $Seconds seconds. Log: $log. No keyboard input or window titles collected."
+Write-Output "Observing foreground, mouse-capture, and desktop-switch transitions for $Seconds seconds. Log: $log. No keyboard input or window titles collected."
 [CaptureEvents]::Start()
 $end=(Get-Date).AddSeconds($Seconds)
 $checkpoint=(Get-Date).AddSeconds(30)
@@ -73,7 +86,7 @@ try {
   if (([CaptureEvents]::Clock - [CaptureEvents]::PumpTick) -gt 100000000) {throw 'Observer message pump stalled. This trace is incomplete.'}
   foreach($e in [CaptureEvents]::Drain()) {
    $p=Get-Process -Id $e.pid -ErrorAction SilentlyContinue
-   [ordered]@{time=$e.time;eventId=$e.eventId;event=(@{3='foreground';8='capture-start';9='capture-end'})[[int]$e.eventId];pid=$e.pid;process=$p.ProcessName;thread=$e.thread;window=$e.window;windowClass=$e.windowClass} | ConvertTo-Json -Compress | Add-Content -LiteralPath $log
+   [ordered]@{time=$e.time;eventId=$e.eventId;event=(@{3='foreground';8='capture-start';9='capture-end';32='desktop-switch';256='foreground-null-transition'})[[int]$e.eventId];pid=$e.pid;process=$p.ProcessName;thread=$e.thread;window=$e.window;windowClass=$e.windowClass} | ConvertTo-Json -Compress | Add-Content -LiteralPath $log
    $total++
   }
   if ((Get-Date) -ge $checkpoint) {$elapsed=[int]($Seconds-($end-(Get-Date)).TotalSeconds); Write-Output "JCODE_PROGRESS {`"current`":$elapsed,`"total`":$Seconds,`"unit`":`"seconds`",`"message`":`"Input observer alive, $total events observed`"}"; $checkpoint=(Get-Date).AddSeconds(30)}
