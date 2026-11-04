@@ -62,6 +62,14 @@ https://github.com/microsoft/terminal/issues/20706
 https://learn.microsoft.com/en-us/windows/win32/winauto/event-constants
 ```
 
+## Completed one-hour observation
+
+All three monitors completed normally and stopped. The event trace recorded 80 events and the snapshot trace recorded 679 snapshots. There were 19 matched capture pairs, zero unmatched capture starts, and a longest observed capture of approximately 151 milliseconds. Four capture-bearing window records occurred in one Edge snapshot. No sampled windows were marked hung, no snapshot showed a null foreground, and the trigger watcher observed no desktop-switch recovery marker, capture lasting eight seconds, or null foreground lasting three seconds.
+
+A brief null-foreground polling transition resolved on the next sampled transition approximately 127 milliseconds later. Seven Parsec `MinFrameRate` windows appeared as foreground windows during an approximately 18-second interval near the beginning of the trace. These are leads about focus behavior, not a reproduction or diagnosis of the reported persistent click failure. No Parsec settings, remote-access services, overlays, or shell extensions were disabled.
+
+The mouse issue remains unresolved. Monitoring is not left running indefinitely. A useful next observation requires the same workload and conditions under which a real failure occurs, ideally compared against the already provided classic-console launcher.
+
 ## Next discriminating checks
 
 1. If clicks fail during capture tracing, preserve the timestamp and compare capture-start events against capture-end events. Check the process and window class responsible for any sustained capture.
