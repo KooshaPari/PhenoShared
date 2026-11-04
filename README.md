@@ -103,6 +103,17 @@ Interpretation assumptions: `cursor stops working` was interpreted as the Window
 
 The Git read path is demonstrably usable now, unlike the earlier DNS-failed test and stranded credential request. This is scoped improvement, not proof all repeated prompts stopped. The mouse requirement remains unmet. Do not cancel or mark that requirement successful merely to clear an incomplete todo. No synthetic mouse injection or destructive push is justified solely to manufacture acceptance evidence.
 
+## Follow-up acceptance review, November 4 at 3:09 PM local
+
+- Existing-identity requirement: real `gh api user` again returned KooshaPari at 3:08 PM. No token was displayed or changed.
+- Agent HTTPS credential path: real private Git HEAD read passed with prompting disabled. A separate public upstream HEAD read also passed at 3:09 PM. Global GitHub helper remained the empty reset plus the absolute gh helper, gh protocol was HTTPS, and this process had no matching token/config/askpass/GCM override names. These checks cover current-process routing and private/public transport, not every agent's environment, SSH remotes, writes or recurrence over time.
+- Repeated chooser requirement: no GCM process was present at the refresh. No longitudinal user acceptance observation exists, so recurrence elimination remains unverified.
+- Reliable-click requirement: a fresh ten-second run produced eight snapshots with no capture-owning or hung windows, identical foreground/pointer ownership, and no reproduced failure. The application-hang query returned no Explorer 1002 entries in its queried sixteen-hour window. This is negative incident evidence, not proof reliable clicking improved.
+- Classic-console comparison: earlier real current-session rendering remains verified. No observation establishes whether the user's failure recurred during actual classic-console use, and other Terminal workloads remain open. This prevents causal isolation.
+- Ledger requirement: the diagnostic worktree was clean before this review and findings are committed locally. No remote mutation or external-state rollback was tested. The bounded monitor has exited and its raw local JSONL stays ignored.
+
+The real Git read path continues to work without interactive prompting in this agent. The broader no-recurrence and mouse outcomes remain acceptance-blocked by missing incident/recovery observations. Repeating identical idle traces, fabricating a click acceptance test, or terminating unrelated workloads cannot legitimately close those gaps.
+
 ## Ledger boundary
 
 A clean commit protects only content included in that repository and retained in accessible Git history. It does not back up ignored/untracked files, external databases, credentials, or remote administrative actions. Checkpoint applicable files and separately back up external state before destructive work. Do not interpret repository admin permissions as permission to force-push or delete repositories.
