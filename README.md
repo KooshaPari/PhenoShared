@@ -45,6 +45,7 @@ Diagnostic scripts:
 - `tests/Test-IncidentWatcher.ps1`: six synthetic fixture checks for trigger logic. These do not reproduce or validate a fix for the Windows failure.
 - `investigate.ps1`: read-only Git, process, mouse-device, and application-event checks.
 - `Start-ClassicConsole.cmd`: opens a separate classic-console PowerShell window for a controlled comparison. Close that window to undo the launch. No persistent terminal setting is modified.
+- `Start-JcodeClassicComparison.ps1`: resumes an explicit existing session in a newly launched classic-console host after a configurable delay. `-PlanOnly` validates the launch plan without opening a client. Terminal-identifying variables are removed only from the child's environment, updates are skipped for the comparison, and the new process and visible console class are checked. This check does not itself confirm successful server attachment or symptom resolution. The old terminal window is not killed, although normal session takeover can detach its client.
 
 All JSONL traces are local and excluded from version control. They contain process identities, window metadata, and timestamps. Do not upload them without review.
 
