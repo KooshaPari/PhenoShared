@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.kooshapari.poll-resend-to-paperclip</string>
+
+    <!--
+      The email -> paperclip ingestion daemon.
+
+      Its absence is why email was not a working fallback: the script existed and
+      had a pidfile from 2026-10-20, but no launchd job was ever registered, so
+      nothing restarted it and nothing noticed it was gone. This plist is the
+      missing supervision, not a new feature.
+    -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/agent-comms/bin/poll-resend-to-paperclip.py</string>
+        <string>--interval</string>
+        <string>60</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/agent-comms</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!--
+      KeepAlive: true, deliberately NOT the SuccessfulExit=false pattern used by
+      com.kooshapari.agentcom-inbox.
+
+      That pattern parks a job after a clean exit 0. For this daemon that is the
+      wrong failure mode: its main loop runs until interrupted, so an exit 0
+      means "stopped", not "finished the work". Parking there would reproduce
+      exactly the silent death this plist exists to prevent, and email would go
+      back to being an unmonitored hole. ThrottleInterval still bounds respawns
+      so a crash loop cannot spin.
+    -->
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <!-- The script appends its own structured log to
+         ~/.config/agent-comms/agentcom-inbox.log. These two files capture only
+         interpreter-level noise (tracebacks, warnings) that never reaches log(). -->
+    <key>StandardOutPath</key>
+    <string>/Users/kooshapari/.config/agent-comms/poll-resend-stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/kooshapari/.config/agent-comms/poll-resend-stderr.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <!-- launchd starts jobs with a minimal PATH; keep python's own dir first
+             so a stdlib import can never be shadowed by a stray site copy. -->
+        <key>PATH</key>
+        <string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>LowPriorityIO</key>
+    <true/>
+</dict>
+</plist>
