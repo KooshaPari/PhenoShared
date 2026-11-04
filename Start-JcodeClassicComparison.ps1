@@ -10,8 +10,11 @@ $jcode=(Get-Command jcode.exe -CommandType Application -ErrorAction Stop | Selec
 if(-not (Test-Path -LiteralPath $hostPath -PathType Leaf)){throw 'Classic console host is unavailable.'}
 if(-not (Test-Path -LiteralPath $WorkingDirectory -PathType Container)){throw 'Working directory does not exist.'}
 $start=New-Object Diagnostics.ProcessStartInfo
-$start.FileName=$hostPath
-$start.Arguments='"'+$jcode+'" --no-update --resume '+$SessionId+' -C "'+$WorkingDirectory+'"'
+$entry=Join-Path $PSScriptRoot 'ClassicSessionEntry.ps1'
+$shell=Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+if(-not (Test-Path -LiteralPath $entry -PathType Leaf)){throw 'Classic-console entry script is missing.'}
+$start.FileName=$env:ComSpec
+$start.Arguments='/d /c start "Jcode classic-console comparison" /D "'+$WorkingDirectory+'" "'+$hostPath+'" "'+$shell+'" -NoLogo -NoProfile -NoExit -File "'+$entry+'" -SessionId '+$SessionId+' -JcodePath "'+$jcode+'" -WorkingDirectory "'+$WorkingDirectory+'"'
 $start.WorkingDirectory=$WorkingDirectory
 $start.UseShellExecute=$false
 $start.CreateNoWindow=$false
@@ -19,7 +22,7 @@ $removed=@()
 foreach($name in @('WT_SESSION','WT_PROFILE_ID','TERM_PROGRAM','TERM_PROGRAM_VERSION','WEZTERM_PANE','WEZTERM_EXECUTABLE','VSCODE_INJECTION')){
  if($start.EnvironmentVariables.ContainsKey($name)){$start.EnvironmentVariables.Remove($name);$removed+=$name}
 }
-$plan=[ordered]@{host=$start.FileName;arguments=$start.Arguments;workingDirectory=$start.WorkingDirectory;removedChildEnvironmentNames=$removed;delaySeconds=$DelaySeconds;planOnly=[bool]$PlanOnly}
+$plan=[ordered]@{host=$hostPath;bootstrap=$start.FileName;arguments=$start.Arguments;workingDirectory=$start.WorkingDirectory;removedChildEnvironmentNames=$removed;delaySeconds=$DelaySeconds;planOnly=[bool]$PlanOnly}
 $plan | ConvertTo-Json -Depth 4 -Compress | Write-Output
 if($PlanOnly){return}
 Write-Output "Waiting $DelaySeconds seconds so the current agent turn can finish before the client takeover. No existing process will be terminated."
@@ -27,9 +30,18 @@ Start-Sleep -Seconds $DelaySeconds
 $launchTime=Get-Date
 $hostProcess=[Diagnostics.Process]::Start($start)
 if(-not $hostProcess){throw 'The console launch returned no process.'}
-Start-Sleep -Seconds 5
-$clients=@(Get-CimInstance Win32_Process -Filter "Name='jcode.exe'" | Where-Object {$_.CreationDate -ge $launchTime.AddSeconds(-1) -and $_.CommandLine -match ('--resume\s+'+[regex]::Escape($SessionId)+'(?:\s|$)')})
-if(-not $clients.Count){throw 'No running Jcode client with the requested resume ID was found after launch. The existing session was not terminated.'}
+$clients=@()
+$newShells=@()
+$all=@()
+for($attempt=0;$attempt -lt 10;$attempt++){
+ Start-Sleep -Seconds 2
+ $all=@(Get-CimInstance Win32_Process)
+ $clients=@($all | Where-Object {$_.Name -eq 'jcode.exe' -and $_.CreationDate -ge $launchTime.AddSeconds(-1) -and $_.CommandLine -match ('--resume\s+'+[regex]::Escape($SessionId)+'(?:\s|$)')})
+ $newShells=@($all | Where-Object {$_.Name -eq 'powershell.exe' -and $_.CreationDate -ge $launchTime.AddSeconds(-1) -and $_.CommandLine -like ('*'+$entry+'*') -and $_.CommandLine -like ('*'+$SessionId+'*')})
+ if($clients.Count -and $newShells.Count){break}
+}
+if(-not $clients.Count){throw 'No new resumed Jcode client survived. The comparison shell should remain open with its startup error, and classic-entry JSONL records its exit status. The existing session was not terminated.'}
+$newHosts=@($all | Where-Object {$_.Name -eq 'conhost.exe' -and $_.ProcessId -in @($newShells.ParentProcessId)})
 Add-Type @'
 using System;
 using System.Text;
@@ -49,10 +61,10 @@ public static class ClassicHostCheck {
  }
 }
 '@
-$pids=@([uint32]$hostProcess.Id)+@($clients | ForEach-Object {[uint32]$_.ProcessId})
+$pids=@($newHosts | ForEach-Object {[uint32]$_.ProcessId})+@($newShells | ForEach-Object {[uint32]$_.ProcessId})+@($clients | ForEach-Object {[uint32]$_.ProcessId})
 $windows=@([ClassicHostCheck]::ForPids([uint32[]]$pids))
 $classic=@($windows | Where-Object {$_.windowClass -eq 'ConsoleWindowClass' -and $_.visible})
-$report=[ordered]@{time=(Get-Date -Format o);sessionId=$SessionId;conhostPid=$hostProcess.Id;clients=@($clients | Select-Object ProcessId,ParentProcessId,ExecutablePath);windows=$windows;visibleClassicConsoleVerified=($classic.Count -gt 0);serverAttachmentVerified=$false}
+$report=[ordered]@{time=(Get-Date -Format o);sessionId=$SessionId;bootstrapPid=$hostProcess.Id;conhostPids=@($newHosts.ProcessId);shellPids=@($newShells.ProcessId);clients=@($clients | Select-Object ProcessId,ParentProcessId,ExecutablePath);windows=$windows;visibleClassicConsoleVerified=($classic.Count -gt 0);serverAttachmentVerified=$false}
 $log=Join-Path $PSScriptRoot ('console-comparison-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'.jsonl')
 $report | ConvertTo-Json -Depth 6 -Compress | Set-Content -LiteralPath $log
 $report | ConvertTo-Json -Depth 6 -Compress | Write-Output

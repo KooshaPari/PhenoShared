@@ -45,7 +45,8 @@ Diagnostic scripts:
 - `tests/Test-IncidentWatcher.ps1`: six synthetic fixture checks for trigger logic. These do not reproduce or validate a fix for the Windows failure.
 - `investigate.ps1`: read-only Git, process, mouse-device, and application-event checks.
 - `Start-ClassicConsole.cmd`: opens a separate classic-console PowerShell window for a controlled comparison. Close that window to undo the launch. No persistent terminal setting is modified.
-- `Start-JcodeClassicComparison.ps1`: resumes an explicit existing session in a newly launched classic-console host after a configurable delay. `-PlanOnly` validates the launch plan without opening a client. Terminal-identifying variables are removed only from the child's environment, updates are skipped for the comparison, and the new process and visible console class are checked. This check does not itself confirm successful server attachment or symptom resolution. The old terminal window is not killed, although normal session takeover can detach its client.
+- `Start-JcodeClassicComparison.ps1`: attempts to resume an explicit existing session through Windows `START`, an explicit classic-console host, and a `-NoExit` shell after a configurable delay. `-PlanOnly` validates the launch plan without opening a client. Terminal-identifying variables are removed only from the child's environment, updates are skipped for the comparison, and newly created processes and the visible console class are checked. This check does not itself confirm successful server attachment or symptom resolution. The old terminal window is not killed, although normal session takeover can detach its client.
+- `ClassicSessionEntry.ps1`: runs the requested existing session inside the new console. Records only startup phase, process ID, session ID, and exit code in an ignored JSONL file. Leaves the shell open if Jcode returns, so a startup error remains visible instead of vanishing.
 
 All JSONL traces are local and excluded from version control. They contain process identities, window metadata, and timestamps. Do not upload them without review.
 
@@ -70,6 +71,10 @@ All three monitors completed normally and stopped. The event trace recorded 80 e
 A brief null-foreground polling transition resolved on the next sampled transition approximately 127 milliseconds later. Seven Parsec `MinFrameRate` windows appeared as foreground windows during an approximately 18-second interval near the beginning of the trace. These are leads about focus behavior, not a reproduction or diagnosis of the reported persistent click failure. No Parsec settings, remote-access services, overlays, or shell extensions were disabled.
 
 The mouse issue remains unresolved. Monitoring is not left running indefinitely. A useful next observation requires the same workload and conditions under which a real failure occurs, ideally compared against the already provided classic-console launcher.
+
+## Same-workload comparison attempt
+
+The first direct `conhost` to Jcode launch did not leave a newly resumed client running, and console-control output appeared in the background task's pipe. The comparison was therefore not counted as started. The launcher was revised to use the previously exercised Windows `START` new-console path and an intermediate PowerShell shell that remains open if the client exits. This is a controlled retry of the launch mechanism, not a mouse fix, and no server debug-control interface was enabled.
 
 ## Next discriminating checks
 
