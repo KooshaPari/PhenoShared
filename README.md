@@ -32,6 +32,8 @@ Observed environment:
 - Application event 1002 recorded Explorer hangs on November 3 at 3:55:33, 3:56:36, and 3:57:15 PM local time. Causation is not established.
 - The first three-minute cross-window observation produced 69 snapshots with no sampled stuck mouse buttons, mouse capture, or hung windows. The user-reported failure was not reproduced.
 - A longer read-only WinEvent trace observes foreground changes and mouse-capture start/end transitions, including window classes. It does not record keyboard input or window titles and does not intercept or modify mouse input.
+- The initial event observer stopped reporting heartbeats and was cancelled. Its partial trace is not a complete observation period. The observer was revised to use a dedicated message-pump thread, a thread-safe event queue, bounded pumping, and explicit stall detection. A 40-second timed run completed successfully, and a subsequent run captured real paired Edge mouse-capture events.
+- A separate classic-console comparison window was launched with `conhost.exe`. Existing sessions and the Windows default terminal were not changed. This verifies the comparison host launches, not that the click issue is fixed.
 
 Diagnostic scripts:
 
@@ -39,6 +41,7 @@ Diagnostic scripts:
 - `window-input.ps1`: cross-window capture, hung-window, and pointer-owner sampling.
 - `capture-events.ps1`: event-driven mouse-capture transition logging. Default duration is ten minutes.
 - `investigate.ps1`: read-only Git, process, mouse-device, and application-event checks.
+- `Start-ClassicConsole.cmd`: opens a separate classic-console PowerShell window for a controlled comparison. Close that window to undo the launch. No persistent terminal setting is modified.
 
 All JSONL traces are local and excluded from version control. They contain process identities, window metadata, and timestamps. Do not upload them without review.
 
