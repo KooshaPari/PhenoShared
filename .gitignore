@@ -1,0 +1,5 @@
+*.jsonl
+*.dmp
+*.output
+*.status.json
+backups/
