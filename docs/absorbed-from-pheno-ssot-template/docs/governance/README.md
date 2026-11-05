@@ -20,7 +20,7 @@ to every rendered project:
 
 | Artifact | Purpose |
 |---|---|
-| `CODEOWNERS` | Default owner (`@KooshaPari`) for every path |
+| `CODEOWNERS` | Default owner (`@<REDACTED>`) for every path |
 | `CONTRIBUTING.md` | Conventional commits, SSOT invariants, PR process |
 | `SECURITY.md` | Reporting channel, cargo-deny, CodeQL |
 | `deny.toml` | cargo-deny baseline (authkit conservative) |

@@ -17,6 +17,6 @@ Per ADR-008 (docs/adr/2026-06-15/ADR-008-dispatch-mcp-sole-mcp-server.md), the P
 - 2026-09-15: cheap-llm-mcp GitHub repo archived (read-only)
 
 ## Pointers
-- `dispatch-mcp` source: /Users/kooshapari/CodeProjects/Phenotype/repos/dispatch-mcp
-- `cheap-llm-mcp` source (to be archived): /Users/kooshapari/CodeProjects/Phenotype/repos/cheap-llm-mcp
-- V5 plan: /Users/kooshapari/CodeProjects/Phenotype/repos/plans/2026-06-15-CONSOLIDATED-DAG-V5.md
+- `dispatch-mcp` source: /Users/<REDACTED>/CodeProjects/Phenotype/repos/dispatch-mcp
+- `cheap-llm-mcp` source (to be archived): /Users/<REDACTED>/CodeProjects/Phenotype/repos/cheap-llm-mcp
+- V5 plan: /Users/<REDACTED>/CodeProjects/Phenotype/repos/plans/2026-06-15-CONSOLIDATED-DAG-V5.md

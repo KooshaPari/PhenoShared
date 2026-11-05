@@ -1,5 +1,5 @@
 {
-  "name": "@kooshapari/phinbox-mcp",
+  "name": "@<REDACTED>/phinbox-mcp",
   "version": "0.0.0-PLACEHOLDER",
   "description": "Native OS popup elicitation for autonomous agents — MCP server binary",
   "repository": {
@@ -18,10 +18,10 @@
     "postinstall": "node install.js"
   },
   "optionalDependencies": {
-    "@kooshapari/phinbox-mcp-darwin-arm64": "0.0.0-PLACEHOLDER",
-    "@kooshapari/phinbox-mcp-darwin-x64": "0.0.0-PLACEHOLDER",
-    "@kooshapari/phinbox-mcp-linux-x64": "0.0.0-PLACEHOLDER",
-    "@kooshapari/phinbox-mcp-linux-arm64": "0.0.0-PLACEHOLDER",
-    "@kooshapari/phinbox-mcp-win32-x64": "0.0.0-PLACEHOLDER"
+    "@<REDACTED>/phinbox-mcp-darwin-arm64": "0.0.0-PLACEHOLDER",
+    "@<REDACTED>/phinbox-mcp-darwin-x64": "0.0.0-PLACEHOLDER",
+    "@<REDACTED>/phinbox-mcp-linux-x64": "0.0.0-PLACEHOLDER",
+    "@<REDACTED>/phinbox-mcp-linux-arm64": "0.0.0-PLACEHOLDER",
+    "@<REDACTED>/phinbox-mcp-win32-x64": "0.0.0-PLACEHOLDER"
   }
 }

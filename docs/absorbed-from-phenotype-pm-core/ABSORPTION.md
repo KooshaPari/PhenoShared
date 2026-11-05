@@ -9,7 +9,7 @@ manifest.
 
 ## Source boundary
 
-- **Source:** `KooshaPari/phenotype-pm-core`
+- **Source:** `<REDACTED>/phenotype-pm-core`
 - **Source URL:** <https://github.com/KooshaPari/phenotype-pm-core>
 - **Default branch:** `master`
 - **Default tip at capture:** `d3277c4049c85eeafa12f7939d8fca90e92a969f`
@@ -36,7 +36,7 @@ Read-only source branch inventory captured with `git ls-remote --heads`:
 
 ## Target comparison
 
-- **Target:** `KooshaPari/phenotype-tooling`
+- **Target:** `<REDACTED>/phenotype-tooling`
 - **Target base:** `main` at `3b952d66267c06ec5a68e2c4b0a37ac6a59a4e47`
 - **Proposed target path:** `crates/pm-core/`
 - **Target path at base:** absent

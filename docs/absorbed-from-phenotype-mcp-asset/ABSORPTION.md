@@ -1,6 +1,6 @@
 # Absorbed from phenotype-mcp-asset
 
-**Source:** `KooshaPari/phenotype-mcp-asset`
+**Source:** `<REDACTED>/phenotype-mcp-asset`
 **Target:** `phenotype-tooling/docs/absorbed-from-phenotype-mcp-asset/`
 **Tracked file count:** 14
 

@@ -1,6 +1,6 @@
 # Absorbed from phenotype-ts-utils
 
-**Source:** `KooshaPari/phenotype-ts-utils`
+**Source:** `<REDACTED>/phenotype-ts-utils`
 **Target:** `phenotype-tooling/docs/absorbed-from-phenotype-ts-utils/`
 **Tracked file count:** 41
 

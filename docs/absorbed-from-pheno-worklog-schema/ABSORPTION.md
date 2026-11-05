@@ -1,6 +1,6 @@
 # Absorbed from pheno-worklog-schema
 
-**Source:** `KooshaPari/pheno-worklog-schema`
+**Source:** `<REDACTED>/pheno-worklog-schema`
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-worklog-schema/`
 **Tracked file count:** 41
 

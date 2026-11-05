@@ -337,7 +337,7 @@ No `.gitleaks.toml` at repo root.
 
 ### CODEOWNERS Coverage
 
-All major repos have CODEOWNERS. Single owner `@KooshaPari` for all paths.
+All major repos have CODEOWNERS. Single owner `@<REDACTED>` for all paths.
 **Gap:** No granular path ownership, no fallback/escalation owners.
 
 ---

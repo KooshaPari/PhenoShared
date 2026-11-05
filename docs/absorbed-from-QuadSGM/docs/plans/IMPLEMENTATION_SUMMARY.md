@@ -55,7 +55,7 @@ This document summarizes the complete design and implementation plan for native 
   - Performance characteristics vs Docker
   - Risk assessment and mitigation
   - Success criteria
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/docs/plans/4sgm-native-orchestration-design.md`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/docs/plans/4sgm-native-orchestration-design.md`
 
 #### `4sgm-native-orchestration-implementation.md`
 - **Purpose**: Step-by-step implementation guide
@@ -69,7 +69,7 @@ This document summarizes the complete design and implementation plan for native 
   - Deliverables checklist
   - Timeline and milestones
   - Success metrics
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/docs/plans/4sgm-native-orchestration-implementation.md`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/docs/plans/4sgm-native-orchestration-implementation.md`
 
 #### `LOCAL_DEVELOPMENT_GUIDE.md`
 - **Purpose**: Quick reference for daily development
@@ -85,7 +85,7 @@ This document summarizes the complete design and implementation plan for native 
   - IDE integration guides
   - Advanced topics
   - Useful links and resources
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/docs/plans/LOCAL_DEVELOPMENT_GUIDE.md`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/docs/plans/LOCAL_DEVELOPMENT_GUIDE.md`
 
 ### 2. Configuration Files (Completed)
 
@@ -100,7 +100,7 @@ This document summarizes the complete design and implementation plan for native 
   - Development tools (watchman, btop, lnav)
   - Optional GUI tools (pgAdmin4, Redis Pro)
   - process-compose orchestrator
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Brewfile`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Brewfile`
 - **Usage**: `brew bundle`
 
 #### `process-compose.yaml`
@@ -118,7 +118,7 @@ This document summarizes the complete design and implementation plan for native 
   - Restart policies (exponential backoff)
   - Logging configuration per service
   - Environment file integration
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/process-compose.yaml`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/process-compose.yaml`
 - **Usage**: `process-compose up`
 
 #### `Caddyfile`
@@ -141,7 +141,7 @@ This document summarizes the complete design and implementation plan for native 
   - Request/response compression
   - Connection pooling
   - Detailed logging
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Caddyfile`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Caddyfile`
 - **Usage**: `caddy run --config Caddyfile`
 
 #### `Makefile`
@@ -155,7 +155,7 @@ This document summarizes the complete design and implementation plan for native 
   - Documentation: `docs`, `docs-redoc`
   - Docker Fallback: `docker-start`, `docker-stop`
   - Utilities: `version`, `check-health`, `tail-logs`, `benchmark`, `profile`
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Makefile`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Makefile`
 - **Usage**: `make help`, `make start`, etc.
 
 ### 3. Automation Scripts (Completed)
@@ -172,7 +172,7 @@ This document summarizes the complete design and implementation plan for native 
   - Environment configuration
   - Verification of all components
   - Color-coded output with status indicators
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/scripts/setup-local-dev.sh`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/scripts/setup-local-dev.sh`
 - **Usage**: `bash scripts/setup-local-dev.sh` or `make setup`
 - **Runtime**: ~2-3 minutes
 
@@ -188,7 +188,7 @@ This document summarizes the complete design and implementation plan for native 
   - Summary statistics (passed/warned/failed)
   - Continuous monitoring mode (`-watch`)
   - Verbose output option
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/scripts/health-check.sh`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/scripts/health-check.sh`
 - **Usage**: `make health` or `./scripts/health-check.sh -watch 5`
 
 ---
@@ -405,7 +405,7 @@ make logs
 All deliverables are located in:
 
 ```
-/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/
 ├── Brewfile
 ├── process-compose.yaml
 ├── Caddyfile

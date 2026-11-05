@@ -1,6 +1,6 @@
 # Phenotype.Packs
 
-Generic content pack system with dependency resolution, schema validation, and conflict detection. Extracted from [DINOForge](https://github.com/kooshapari/Dino).
+Generic content pack system with dependency resolution, schema validation, and conflict detection. Extracted from [DINOForge](https://github.com/KooshaPari/Dino).
 
 ## Features
 
@@ -144,7 +144,7 @@ public class StrictManifestValidator : IManifestValidator<GamePackManifest>
 
 ## Extracted From DINOForge
 
-This library was extracted from [DINOForge](https://github.com/kooshapari/Dino), a mod platform for *Diplomacy is Not an Option*. The original code handled:
+This library was extracted from [DINOForge](https://github.com/KooshaPari/Dino), a mod platform for *Diplomacy is Not an Option*. The original code handled:
 
 - 200+ content packs
 - Complex dependency chains
@@ -160,6 +160,6 @@ MIT License - See [LICENSE](LICENSE) for details.
 
 ## Related
 
-- [DINOForge](https://github.com/kooshapari/Dino) - Original mod platform
+- [DINOForge](https://github.com/KooshaPari/Dino) - Original mod platform
 - [Phenotype.Validation](../phenotype-validation) - Schema validation component
 - [Phenotype.Registry](../phenotype-registry) - Typed registry component

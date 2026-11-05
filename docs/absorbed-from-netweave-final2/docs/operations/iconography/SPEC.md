@@ -1,7 +1,7 @@
 # Iconography Standard
 
 - **Status:** Active
-- **Repo:** KooshaPari/netweave-final2
+- **Repo:** <REDACTED>/netweave-final2
 - **Date:** 2026-05-02
 
 ## Style Guide
@@ -41,5 +41,5 @@ patterns.
 
 ## Related
 
-- [Phenotype iconography standard](https://github.com/kooshapari/phenotype-infra/blob/main/docs/governance/iconography-standard.md)
+- [Phenotype iconography standard](https://github.com/KooshaPari/phenotype-infra/blob/main/docs/governance/iconography-standard.md)
 - `docs/operations/journey-traceability.md`

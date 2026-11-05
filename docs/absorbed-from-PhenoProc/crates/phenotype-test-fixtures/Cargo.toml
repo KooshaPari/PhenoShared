@@ -9,7 +9,7 @@ description = "phenotype test fixtures — Phenotype infrastructure crate (Pheno
 documentation = "https://docs.rs/phenotype-test-fixtures"
 keywords = ["phenotype", "pheno-proc", "test"]
 categories = ["development-tools::testing"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [dependencies]
 serde = { workspace = true }

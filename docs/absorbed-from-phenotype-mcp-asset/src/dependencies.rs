@@ -1,6 +1,6 @@
 //! Dependency resolution — reads a pack's declared dependencies and marks them.
 //!
-//! In the source crate (`KooshaPari/McpKit/rust/phenotype-mcp-asset`), this module
+//! In the source crate (`<REDACTED>/McpKit/rust/phenotype-mcp-asset`), this module
 //! was declared but the source file was missing (the workspace sibling crate
 //! was apparently abandoned mid-development). This stub implements the minimum
 //! behavior that `AssetHandler::resolve_dependencies()` and its unit tests

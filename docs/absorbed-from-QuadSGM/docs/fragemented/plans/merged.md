@@ -239,7 +239,7 @@ version: "3.0"
 
 environment:
   - LOG_DIR=logs
-  - PYTHON_PATH=/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+  - PYTHON_PATH=/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 
 processes:
   postgres:
@@ -277,7 +277,7 @@ processes:
 
   mcp_server:
     command: python -m fastmcp run mcp_server.server:mcp
-    working_dir: /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+    working_dir: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
     env_file: .env
     depends_on:
       - postgres: running_ok
@@ -291,7 +291,7 @@ processes:
 
   fastapi:
     command: python -m uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
-    working_dir: /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+    working_dir: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
     env_file: .env
     depends_on:
       - mcp_server: running_ok
@@ -305,7 +305,7 @@ processes:
 
   frontend:
     command: npm run dev
-    working_dir: /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend
+    working_dir: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend
     depends_on:
       - fastapi: running_ok
     startup:
@@ -846,7 +846,7 @@ Keep existing `docker-compose.yml` for:
 
 ### Step 1: Create Brewfile
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Brewfile`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Brewfile`
 
 **Actions**:
 1. List all system dependencies
@@ -898,13 +898,13 @@ brew "F1bonacc1/process-compose/process-compose"
 
 **Installation Command**:
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 brew bundle
 ```
 
 ### Step 2: Environment Setup Script
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/scripts/setup-local-dev.sh`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/scripts/setup-local-dev.sh`
 
 **Actions**:
 1. Check for required tools
@@ -1011,7 +1011,7 @@ fi
 # Set up Python environment
 echo ""
 echo "🐍 Setting up Python environment..."
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 
 if [ ! -d ".venv" ]; then
     python3 -m venv .venv
@@ -1052,7 +1052,7 @@ echo "  3. Open: http://localhost:8000/docs"
 
 ### Step 3: Create process-compose.yaml
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/process-compose.yaml`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/process-compose.yaml`
 
 **Key Configuration**:
 
@@ -1062,7 +1062,7 @@ version: "3.0"
 environment:
   - LOG_DIR=logs
   - PYTHONUNBUFFERED=1
-  - PYTHONPATH=/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+  - PYTHONPATH=/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 
 processes:
   # ============================================
@@ -1141,7 +1141,7 @@ processes:
 
   mcp_server:
     command: python -m fastmcp run mcp_server.server:mcp
-    working_dir: /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+    working_dir: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
 
     env_file: ../.env
 
@@ -1174,7 +1174,7 @@ processes:
 
   fastapi:
     command: python -m uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
-    working_dir: /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+    working_dir: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
 
     env_file: ../.env
 
@@ -1216,7 +1216,7 @@ log_configuration:
 
 ### Step 4: Create Caddyfile
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Caddyfile`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Caddyfile`
 
 **Configuration**:
 
@@ -1289,7 +1289,7 @@ localhost:9001 {
 
 ### Step 5: Create Makefile
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Makefile`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Makefile`
 
 **Structure**:
 
@@ -1456,7 +1456,7 @@ docker-stop:
 
 ### Step 6: Create Health Check Script
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/scripts/health-check.sh`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/scripts/health-check.sh`
 
 ```bash
 #!/bin/bash
@@ -1508,7 +1508,7 @@ echo ""
 
 ### Step 7: Update .env.example
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/.env.example`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/.env.example`
 
 ```bash
 # Service Configuration
@@ -1608,14 +1608,14 @@ redis-cli SET test "Hello" && redis-cli GET test
 
 ### Test MCP Server
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
 python -m fastmcp run mcp_server.server:mcp
 # Should show: "Serving MCP on stdio" or similar
 ```
 
 ### Test FastAPI
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
 python -m uvicorn backend.app:app --port 8000
 # Should show: "Uvicorn running on http://0.0.0.0:8000"
 ```
@@ -1683,7 +1683,7 @@ echo $PYTHONPATH
 
 # Try manual startup
 cd 4sgm
-PYTHONPATH=/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm \
+PYTHONPATH=/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm \
   python -m fastmcp run mcp_server.server:mcp
 
 # Check tool definitions
@@ -1820,7 +1820,7 @@ This document summarizes the complete design and implementation plan for native 
   - Performance characteristics vs Docker
   - Risk assessment and mitigation
   - Success criteria
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/docs/plans/4sgm-native-orchestration-design.md`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/docs/plans/4sgm-native-orchestration-design.md`
 
 #### `4sgm-native-orchestration-implementation.md`
 - **Purpose**: Step-by-step implementation guide
@@ -1834,7 +1834,7 @@ This document summarizes the complete design and implementation plan for native 
   - Deliverables checklist
   - Timeline and milestones
   - Success metrics
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/docs/plans/4sgm-native-orchestration-implementation.md`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/docs/plans/4sgm-native-orchestration-implementation.md`
 
 #### `LOCAL_DEVELOPMENT_GUIDE.md`
 - **Purpose**: Quick reference for daily development
@@ -1850,7 +1850,7 @@ This document summarizes the complete design and implementation plan for native 
   - IDE integration guides
   - Advanced topics
   - Useful links and resources
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/docs/plans/LOCAL_DEVELOPMENT_GUIDE.md`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/docs/plans/LOCAL_DEVELOPMENT_GUIDE.md`
 
 ### 2. Configuration Files (Completed)
 
@@ -1865,7 +1865,7 @@ This document summarizes the complete design and implementation plan for native 
   - Development tools (watchman, btop, lnav)
   - Optional GUI tools (pgAdmin4, Redis Pro)
   - process-compose orchestrator
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Brewfile`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Brewfile`
 - **Usage**: `brew bundle`
 
 #### `process-compose.yaml`
@@ -1883,7 +1883,7 @@ This document summarizes the complete design and implementation plan for native 
   - Restart policies (exponential backoff)
   - Logging configuration per service
   - Environment file integration
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/process-compose.yaml`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/process-compose.yaml`
 - **Usage**: `process-compose up`
 
 #### `Caddyfile`
@@ -1906,7 +1906,7 @@ This document summarizes the complete design and implementation plan for native 
   - Request/response compression
   - Connection pooling
   - Detailed logging
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Caddyfile`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Caddyfile`
 - **Usage**: `caddy run --config Caddyfile`
 
 #### `Makefile`
@@ -1920,7 +1920,7 @@ This document summarizes the complete design and implementation plan for native 
   - Documentation: `docs`, `docs-redoc`
   - Docker Fallback: `docker-start`, `docker-stop`
   - Utilities: `version`, `check-health`, `tail-logs`, `benchmark`, `profile`
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Makefile`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Makefile`
 - **Usage**: `make help`, `make start`, etc.
 
 ### 3. Automation Scripts (Completed)
@@ -1937,7 +1937,7 @@ This document summarizes the complete design and implementation plan for native 
   - Environment configuration
   - Verification of all components
   - Color-coded output with status indicators
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/scripts/setup-local-dev.sh`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/scripts/setup-local-dev.sh`
 - **Usage**: `bash scripts/setup-local-dev.sh` or `make setup`
 - **Runtime**: ~2-3 minutes
 
@@ -1953,7 +1953,7 @@ This document summarizes the complete design and implementation plan for native 
   - Summary statistics (passed/warned/failed)
   - Continuous monitoring mode (`-watch`)
   - Verbose output option
-- **Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/scripts/health-check.sh`
+- **Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/scripts/health-check.sh`
 - **Usage**: `make health` or `./scripts/health-check.sh -watch 5`
 
 ---
@@ -2170,7 +2170,7 @@ make logs
 All deliverables are located in:
 
 ```
-/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/
+/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/
 ├── Brewfile
 ├── process-compose.yaml
 ├── Caddyfile
@@ -2318,7 +2318,7 @@ The next phase is testing and team adoption.
 
 ### 1. Initial Setup
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 
 # Install dependencies (one-time)
 make setup

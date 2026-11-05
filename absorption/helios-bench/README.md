@@ -1,8 +1,8 @@
 # HeliosBench — absorption stub
 
-> **Status:** MIGRATED (stub) — unblocks future archive of [`KooshaPari/heliosBench`](https://github.com/KooshaPari/heliosBench)
+> **Status:** MIGRATED (stub) — unblocks future archive of [`<REDACTED>/heliosBench`](https://github.com/KooshaPari/heliosBench)
 
-**Source:** `KooshaPari/heliosBench`  
+**Source:** `<REDACTED>/heliosBench`  
 **Date:** 2026-06-17  
 **Target owner:** `phenotype-tooling` (CLI benchmark harness boundary)
 

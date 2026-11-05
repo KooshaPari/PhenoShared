@@ -1,6 +1,6 @@
 # Absorbed from pheno-specs (post-deletion)
 
-**Source:** `KooshaPari/pheno-specs` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/pheno-specs` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-specs/`
 
 ## Status

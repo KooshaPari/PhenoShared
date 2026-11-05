@@ -1,6 +1,6 @@
 # Absorbed from Stashly (post-deletion)
 
-**Source:** `KooshaPari/Stashly` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/Stashly` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-Stashly/`
 
 ## Status

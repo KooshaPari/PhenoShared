@@ -9,7 +9,7 @@ description = "phenotype retry — Phenotype infrastructure crate (PhenoProc)"
 documentation = "https://docs.rs/phenotype-retry"
 keywords = ["phenotype", "pheno-proc"]
 categories = ["development-tools"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [dependencies]
 tokio = { workspace = true }

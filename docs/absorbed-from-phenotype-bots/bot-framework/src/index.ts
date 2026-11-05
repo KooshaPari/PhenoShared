@@ -1,7 +1,7 @@
 /**
  * @phenotype/bot-framework - Bot orchestration framework
  * 
- * Absorbed from KooshaPari/AtomsBot (decomposed 2026-06-18)
+ * Absorbed from <REDACTED>/AtomsBot (decomposed 2026-06-18)
  * Provides reusable bot lifecycle management, adapter registration, and message routing.
  */
 import type { Adapter, Bot, Message } from '@phenotype/sdk';

@@ -22,7 +22,7 @@ v2.1 adds one new column to the existing v2.0 10-column schema:
 |---|---|---|---|---|---|
 | 0 | `task_id` | string | yes | `V\d+-[A-Z0-9]+(?:[.\-][A-Z0-9]+)*` (regex) | E.g. `V7-3-1`, `V11-CC-5`, `L5-104-4` |
 | 1 | `date` | string | yes | ISO-8601 `YYYY-MM-DD` | |
-| 2 | `repo` | string | no | free-form | E.g. `KooshaPari/AgilePlus` |
+| 2 | `repo` | string | no | free-form | E.g. `<REDACTED>/AgilePlus` |
 | 3 | `category` | string | no | free-form | E.g. `L1-Stabilize`, `Side-A-lib`, `V12-crutch` |
 | 4 | `title` | string | no | free-form | Short PR title |
 | 5 | `commit_sha` | string | no | 7-40 char hex | Empty if not yet committed |

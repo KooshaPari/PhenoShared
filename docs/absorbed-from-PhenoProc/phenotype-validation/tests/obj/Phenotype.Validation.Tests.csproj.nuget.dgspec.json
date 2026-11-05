@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/tests/Phenotype.Validation.Tests.csproj": {}
+    "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/tests/Phenotype.Validation.Tests.csproj": {}
   },
   "projects": {
-    "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj": {
+    "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj": {
       "version": "0.1.0",
       "restore": {
-        "projectUniqueName": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj",
+        "projectUniqueName": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj",
         "projectName": "Phenotype.Validation",
-        "projectPath": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj",
-        "packagesPath": "/Users/kooshapari/.nuget/packages/",
-        "outputPath": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/",
+        "projectPath": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj",
+        "packagesPath": "/Users/<REDACTED>/.nuget/packages/",
+        "outputPath": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/kooshapari/.nuget/NuGet/NuGet.Config"
+          "/Users/<REDACTED>/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -77,17 +77,17 @@
         }
       }
     },
-    "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/tests/Phenotype.Validation.Tests.csproj": {
+    "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/tests/Phenotype.Validation.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/tests/Phenotype.Validation.Tests.csproj",
+        "projectUniqueName": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/tests/Phenotype.Validation.Tests.csproj",
         "projectName": "Phenotype.Validation.Tests",
-        "projectPath": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/tests/Phenotype.Validation.Tests.csproj",
-        "packagesPath": "/Users/kooshapari/.nuget/packages/",
-        "outputPath": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/tests/obj/",
+        "projectPath": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/tests/Phenotype.Validation.Tests.csproj",
+        "packagesPath": "/Users/<REDACTED>/.nuget/packages/",
+        "outputPath": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/tests/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/kooshapari/.nuget/NuGet/NuGet.Config"
+          "/Users/<REDACTED>/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -99,8 +99,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj": {
-                "projectPath": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj"
+              "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj": {
+                "projectPath": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj"
               }
             }
           }

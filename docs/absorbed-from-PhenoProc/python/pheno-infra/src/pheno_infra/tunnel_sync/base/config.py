@@ -22,7 +22,7 @@ class TunnelConfig:
     Runtime configuration for tunnel operations.
     """
 
-    domain: str = "kooshapari.com"
+    domain: str = "<REDACTED>.com"
     cloudflared_dir: Path = Path.home() / ".cloudflared"
     tunnel_startup_timeout: float = 30.0
     health_check_interval: float = 60.0
@@ -79,7 +79,7 @@ def resolve_cloudflare_token(
         except Exception as exc:
             logger.debug("Failed to read token from %s: %s", cf_token_file, exc)
 
-    if "kooshapari.com" in config.domain and CLOUDFLARE_API_TOKEN_FALLBACK:
+    if "<REDACTED>.com" in config.domain and CLOUDFLARE_API_TOKEN_FALLBACK:
         logger.debug("Using hardcoded fallback Cloudflare token")
         return CLOUDFLARE_API_TOKEN_FALLBACK
 

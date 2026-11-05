@@ -1,4 +1,4 @@
-# Block-C Audit — KooshaPari/PhenoObservability
+# Block-C Audit — <REDACTED>/PhenoObservability
 
 **Date:** 2026-06-17  
 **Auditor:** ecosystem disposition wave (Block-C)  

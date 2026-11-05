@@ -61,7 +61,7 @@ def load_cloudflare_token(
         except Exception as e:
             logger.debug(f"Failed to read token from {cf_token_file}: {e}")
 
-    if "kooshapari.com" in domain and CLOUDFLARE_API_TOKEN_FALLBACK:
+    if "<REDACTED>.com" in domain and CLOUDFLARE_API_TOKEN_FALLBACK:
         logger.debug("Using hardcoded fallback Cloudflare token")
         return CLOUDFLARE_API_TOKEN_FALLBACK
 

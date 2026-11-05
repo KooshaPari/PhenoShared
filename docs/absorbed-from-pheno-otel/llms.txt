@@ -42,7 +42,7 @@
 - [.github/workflows/release.yml](.github/workflows/release.yml): tag-triggered release pipeline.
 - [.github/workflows/lint.yml](.github/workflows/lint.yml): YAML lint (yamllint relaxed).
 - [.github/dependabot.yml](.github/dependabot.yml): daily cargo + weekly github-actions updates.
-- [.github/CODEOWNERS](.github/CODEOWNERS): ownership table (default @KooshaPari).
+- [.github/CODEOWNERS](.github/CODEOWNERS): ownership table (default @<REDACTED>).
 - [.github/ISSUE_TEMPLATE/bug.yml](.github/ISSUE_TEMPLATE/bug.yml): bug report template.
 - [.github/ISSUE_TEMPLATE/feature.yml](.github/ISSUE_TEMPLATE/feature.yml): feature request template.
 - [.github/ISSUE_TEMPLATE/config.yml](.github/ISSUE_TEMPLATE/config.yml): config / question template.

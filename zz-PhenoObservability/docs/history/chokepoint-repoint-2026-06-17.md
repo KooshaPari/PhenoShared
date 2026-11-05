@@ -6,7 +6,7 @@
 
 ## Objective
 
-Remove git dependencies on `KooshaPari/HexaKit` for cross-cutting infra crates so
+Remove git dependencies on `<REDACTED>/HexaKit` for cross-cutting infra crates so
 Traceon / ObservabilityKit archive is not blocked by HexaKit monorepo paths (v2
 charter repoint, not monorepo absorb).
 
@@ -15,8 +15,8 @@ charter repoint, not monorepo absorb).
 | Manifest | Before | After |
 | --- | --- | --- |
 | Root `Cargo.toml` | `phenotype-errors`, `phenotype-event-bus` → HexaKit git | Path deps under `vendor/` |
-| Root `Cargo.toml` | — | `phenotype-error-core` → `KooshaPari/phenoShared` git |
-| `rust/Cargo.toml` | `phenotype-error-core` → HexaKit git | `KooshaPari/phenoShared` git |
+| Root `Cargo.toml` | — | `phenotype-error-core` → `<REDACTED>/phenoShared` git |
+| `rust/Cargo.toml` | `phenotype-error-core` → HexaKit git | `<REDACTED>/phenoShared` git |
 | `crates/phenotype-mcp-server/Cargo.toml` | `phenotype-errors` → HexaKit git | Path to `vendor/phenotype-errors` |
 
 ## Vendored crates
@@ -41,7 +41,7 @@ is already the canonical home per [DOMAIN_ROLES](https://github.com/KooshaPari/p
 
 ```powershell
 cd PhenoObservability
-rg 'KooshaPari/HexaKit' Cargo.toml rust/Cargo.toml crates/**/Cargo.toml vendor/**
+rg '<REDACTED>/HexaKit' Cargo.toml rust/Cargo.toml crates/**/Cargo.toml vendor/**
 # expect: no matches on repointed deps
 cargo check --workspace
 ```

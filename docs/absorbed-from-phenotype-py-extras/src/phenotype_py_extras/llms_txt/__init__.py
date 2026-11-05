@@ -1,6 +1,6 @@
 """phenotype-py-extras/llms-txt: Generate llms.txt files for Phenotype repos.
 
-Absorbed from ``KooshaPari/pheno-llms-txt`` (2026-06-18, L5-111).
+Absorbed from ``<REDACTED>/pheno-llms-txt`` (2026-06-18, L5-111).
 
 See ``docs/llms-txt-spec.md`` for the full spec, ``docs/llms.txt`` for the
 dogfood artifact.

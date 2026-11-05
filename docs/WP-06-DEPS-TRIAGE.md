@@ -2,7 +2,7 @@
 
 **Branch:** `hygiene/phase3-wp06-deps-triage`
 **Date opened:** 2026-06-29
-**Owner:** @KooshaPari
+**Owner:** @<REDACTED>
 **Related ADR:** `ADR-042` (security audit cadence)
 **Phase:** 3 (Adoption)
 
@@ -17,13 +17,13 @@
 
 | Tier | Severity | Fix-by | Owner accountability | Default reviewer |
 |---|---|---|---|---|
-| **P0 — emergency** | critical | 24 h from alert creation | Direct owner | @KooshaPari |
-| **P1 — high** | high | 7 d from alert creation | Crate owner | @KooshaPari |
-| **P2 — moderate** | moderate | 30 d | Crate owner | @KooshaPari |
-| **P3 — low** | low | 90 d | Crate owner | @KooshaPari |
-| **P4 — definable-wontfix** | any | next minor release | Maintainer judgment | @KooshaPari |
+| **P0 — emergency** | critical | 24 h from alert creation | Direct owner | @<REDACTED> |
+| **P1 — high** | high | 7 d from alert creation | Crate owner | @<REDACTED> |
+| **P2 — moderate** | moderate | 30 d | Crate owner | @<REDACTED> |
+| **P3 — low** | low | 90 d | Crate owner | @<REDACTED> |
+| **P4 — definable-wontfix** | any | next minor release | Maintainer judgment | @<REDACTED> |
 
-SLA escalation rule: if an open P0 has not been touched in 12 h, it gets re-assigned to `@KooshaPari` automatically via workflow triage.
+SLA escalation rule: if an open P0 has not been touched in 12 h, it gets re-assigned to `@<REDACTED>` automatically via workflow triage.
 
 ## 3. Triage Process
 

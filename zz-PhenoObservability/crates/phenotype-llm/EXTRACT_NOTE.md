@@ -7,4 +7,4 @@ members per **NFR-OBS-010** (hexagonal architecture — no domain squatting).
 **Action required (user decision):** move this directory to its own
 Phenotype-org repo (e.g. `phenotype-llm`) and publish independently.
 
-Upstream reference: KooshaPari/PhenoObservability — refactor/remove-domain-squatters
+Upstream reference: <REDACTED>/PhenoObservability — refactor/remove-domain-squatters

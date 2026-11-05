@@ -161,8 +161,8 @@ import os
 import json
 from pathlib import Path
 
-REPOS_DIR = "/Users/kooshapari/CodeProjects/Phenotype/repos"
-REGISTRY_DIR = "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry"
+REPOS_DIR = "/Users/<REDACTED>/CodeProjects/Phenotype/repos"
+REGISTRY_DIR = "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-registry"
 
 def detect_language(repo_path):
     languages = []

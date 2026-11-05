@@ -24,7 +24,7 @@ Legend: ✅ covered on all required browsers · 🟡 partial · ❌ missing
 | `phenokits` | ✅ 3/3 | ✅ 3/3 | ✅ 3/3 | ✅ 3/1 | — |
 | `agileplus` | ✅ 3/3 | ✅ 3/3 | ✅ 3/3 | ✅ 3/1 | — |
 | `projects` | ✅ 3/3 | — | ✅ 3/3 | ✅ 3/1 | — |
-| `kooshapari` | ✅ 3/3 | — | ✅ 3/3 | ✅ 3/1 | — |
+| `<REDACTED>` | ✅ 3/3 | — | ✅ 3/3 | ✅ 3/1 | — |
 
 ## Gaps
 

@@ -10,12 +10,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 This is the **initial fleet-wide release** of `phenotype-mcp-asset` as a
 standalone library crate. Prior to 0.3.0, this code lived as a workspace
-member of [`KooshaPari/McpKit`](https://github.com/KooshaPari/McpKit)
+member of [`<REDACTED>/McpKit`](https://github.com/KooshaPari/McpKit)
 (`rust/phenotype-mcp-asset`, v0.2.0).
 
 - **Renamed**: same crate name (`phenotype-mcp-asset`) preserved for continuity
 - **Version bumped**: 0.2.0 → 0.3.0 (semver minor bump for the extraction event)
-- **Repository**: `KooshaPari/phenotype-mcp-asset` (new standalone repo)
+- **Repository**: `<REDACTED>/phenotype-mcp-asset` (new standalone repo)
 - **License**: dual-licensed `MIT OR Apache-2.0` (was `MIT` only in source)
 - **Substrate tier**: reclassified as `pheno-*-lib` per ADR-023
 - **Deps**: removed unused `phenotype-mcp-framework = { path = ... }` dep;
@@ -45,7 +45,7 @@ Full provenance: [`ORIGIN.md`](./ORIGIN.md)
 
 ## [0.2.0] — (pre-extraction, source: McpKit)
 
-Prior history lived in [`KooshaPari/McpKit`](https://github.com/KooshaPari/McpKit).
+Prior history lived in [`<REDACTED>/McpKit`](https://github.com/KooshaPari/McpKit).
 See the `CHANGELOG.md` in that repo for the 0.1.x → 0.2.0 evolution.
 
 [0.3.0]: https://github.com/KooshaPari/phenotype-mcp-asset/releases/tag/v0.3.0

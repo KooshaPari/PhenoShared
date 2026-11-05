@@ -6,7 +6,7 @@ Consolidates 14 commonly-copied helpers across 25+ TypeScript repos.
 ## Install
 
 ```bash
-npm install "phenotype-ts-utils @ github:KooshaPari/phenotype-ts-utils#v0.1.0"
+npm install "phenotype-ts-utils @ github:<REDACTED>/phenotype-ts-utils#v0.1.0"
 ```
 
 Or with `pnpm` / `yarn`, the equivalent syntax.

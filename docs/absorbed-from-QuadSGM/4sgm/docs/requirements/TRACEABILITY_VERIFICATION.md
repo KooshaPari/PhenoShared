@@ -179,7 +179,7 @@ Wave 2 Traceability work has been successfully completed. Complete requirement-t
 
 ## Traceability Matrix File
 
-**File**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/docs/requirements/traceability-matrix.md`
+**File**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/docs/requirements/traceability-matrix.md`
 
 **Contents**:
 - Overview with coverage metrics

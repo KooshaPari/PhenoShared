@@ -1,6 +1,6 @@
 # Provenance: `pheno-forge-scaffold` crate
 
-This crate was ported **verbatim** from `KooshaPari/phenoForge@2fccbc27`
+This crate was ported **verbatim** from `<REDACTED>/phenoForge@2fccbc27`
 on 2026-09-10 during the phenoForge-batch recovery-hold closure.
 
 ## Source of record (canonical)

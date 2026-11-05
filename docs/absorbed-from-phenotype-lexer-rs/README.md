@@ -2,7 +2,7 @@
 
 Hexagonal lexer/parser substrate for the Phenotype fleet.
 
-**Absorbed from:** `KooshaPari/NetScript` (deleted 2026-06-18 per ADR-001)
+**Absorbed from:** `<REDACTED>/NetScript` (deleted 2026-06-18 per ADR-001)
 **Original package:** `netscript` v0.1.0
 **Layout:** Hexagonal (domain/ports/adapters)
 **Status:** SOTA substrate

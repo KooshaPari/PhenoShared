@@ -60,15 +60,15 @@ SEVERITY_LABELS = {
 # is the single source of truth for SLO ownership.
 ALERT_OWNERS: Dict[str, Dict[str, str]] = {
     "PhenotypeCliSuccessRateFastBurn": {
-        "owner": "@KooshaPari",
+        "owner": "@<REDACTED>",
         "runbook": "docs/WP-09-OBSERVABILITY.md#fast-burn",
     },
     "PhenotypeCliSuccessRateSlowBurn": {
-        "owner": "@KooshaPari",
+        "owner": "@<REDACTED>",
         "runbook": "docs/WP-09-OBSERVABILITY.md#slow-burn",
     },
     "PhenotypeCliStartupLatencyP95": {
-        "owner": "@KooshaPari",
+        "owner": "@<REDACTED>",
         "runbook": "docs/WP-09-OBSERVABILITY.md#startup-latency",
     },
 }
@@ -151,7 +151,7 @@ def render_issue_body(alert: Dict[str, Any], fp: str) -> Dict[str, Any]:
     summary = annotations.get("summary", "SLO breach")
     description = annotations.get("description", "").strip()
 
-    owner_info = ALERT_OWNERS.get(alertname, {"owner": "@KooshaPari", "runbook": "docs/WP-09-OBSERVABILITY.md"})
+    owner_info = ALERT_OWNERS.get(alertname, {"owner": "@<REDACTED>", "runbook": "docs/WP-09-OBSERVABILITY.md"})
     prefix = SEVERITY_PREFIX.get(severity, "phase2:warn")
     title = f"{prefix} SLO breach: {alertname} [fp={fp}]"
 

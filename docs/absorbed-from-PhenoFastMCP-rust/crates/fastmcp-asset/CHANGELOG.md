@@ -10,12 +10,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 This is the **initial folded release** of `fastmcp-asset` as a
 `PhenoFastMCP-rust` workspace crate. Prior to folding, this code lived as a workspace
-member of [`KooshaPari/McpKit`](https://github.com/KooshaPari/McpKit)
+member of [`<REDACTED>/McpKit`](https://github.com/KooshaPari/McpKit)
 (`rust/phenotype-mcp-asset`, v0.2.0).
 
 - **Renamed**: crate name folded to `fastmcp-asset` for framework-lane consistency
 - **Version reset**: workspace crate starts at 0.1.0 after fold
-- **Repository**: `KooshaPari/PhenoFastMCP-rust` (`crates/fastmcp-asset`)
+- **Repository**: `<REDACTED>/PhenoFastMCP-rust` (`crates/fastmcp-asset`)
 - **License**: dual-licensed `MIT OR Apache-2.0` (was `MIT` only in source)
 - **Substrate tier**: reclassified as `pheno-*-lib` per ADR-023
 - **Deps**: removed unused `phenotype-mcp-framework = { path = ... }` dep;
@@ -45,7 +45,7 @@ Full provenance: [`ORIGIN.md`](./ORIGIN.md)
 
 ## [0.2.0] — (pre-extraction, source: McpKit)
 
-Prior history lived in [`KooshaPari/McpKit`](https://github.com/KooshaPari/McpKit).
+Prior history lived in [`<REDACTED>/McpKit`](https://github.com/KooshaPari/McpKit).
 See the `CHANGELOG.md` in that repo for the 0.1.x → 0.2.0 evolution.
 
 [0.3.0]: https://github.com/KooshaPari/phenotype-mcp-asset/releases/tag/v0.3.0

@@ -9,12 +9,12 @@
 
 ## TL;DR
 
-Both [`KooshaPari/Metron`](https://github.com/KooshaPari/Metron) and [`KooshaPari/Traceon`](https://github.com/KooshaPari/Traceon) are **already absorbed** as workspace members under `PhenoObservability/crates/`:
+Both [`<REDACTED>/Metron`](https://github.com/KooshaPari/Metron) and [`<REDACTED>/Traceon`](https://github.com/KooshaPari/Traceon) are **already absorbed** as workspace members under `PhenoObservability/crates/`:
 
 | Source repo | Crate name | Path in PhenoObservability | Source-lineage commit |
 |---|---|---|---|
-| `KooshaPari/Metron` | `metrickit` | `crates/metrickit/` | `1796711` (PR #157, merged 2026-06-17) |
-| `KooshaPari/Traceon` | `tracingkit` | `crates/tracingkit/` | `7cbcb22` (workspace registration); status `48260f8` (PR #161, merged 2026-06-17) |
+| `<REDACTED>/Metron` | `metrickit` | `crates/metrickit/` | `1796711` (PR #157, merged 2026-06-17) |
+| `<REDACTED>/Traceon` | `tracingkit` | `crates/tracingkit/` | `7cbcb22` (workspace registration); status `48260f8` (PR #161, merged 2026-06-17) |
 
 **This PR (L5-105) does not move code.** It records the completion of the P3 task in the docs, updates the README + CHANGELOG, and **leaves both source repos in place** for the human operator to review and confirm archive date.
 
@@ -60,8 +60,8 @@ Both already followed the same hexagonal crate layout that the rest of `phenoObs
 
 The 5 prior PRs collectively:
 
-- Created `crates/metrickit/` (cargo workspace member) and copied `src/`, `tests/`, `Cargo.toml`, `README.md` from `KooshaPari/Metron`.
-- Created `crates/tracingkit/` (cargo workspace member) and copied `src/`, `Cargo.toml`, `README.md` from `KooshaPari/Traceon` (no test files in source repo).
+- Created `crates/metrickit/` (cargo workspace member) and copied `src/`, `tests/`, `Cargo.toml`, `README.md` from `<REDACTED>/Metron`.
+- Created `crates/tracingkit/` (cargo workspace member) and copied `src/`, `Cargo.toml`, `README.md` from `<REDACTED>/Traceon` (no test files in source repo).
 - Removed the now-redundant `ObservabilityKit/` subtree (eliminated triple-copy with archived repo + `phenotype-python-sdk/packages/observability-kit`).
 - Workspace-aligned both `Cargo.toml` files to use `workspace = true` for shared deps (per ADR-022 / fleet pattern).
 
@@ -162,7 +162,7 @@ members = [
 
 ## 4. Post-absorption drift (acknowledged, not blocking)
 
-The `KooshaPari/Metron` source repo has **5 commits merged after the absorption PR #157** (2026-06-17 08:36 PDT):
+The `<REDACTED>/Metron` source repo has **5 commits merged after the absorption PR #157** (2026-06-17 08:36 PDT):
 
 | Commit (Metron) | Date | Subject | Relevance to absorbed crate |
 |---|---|---|---|
@@ -172,7 +172,7 @@ The `KooshaPari/Metron` source repo has **5 commits merged after the absorption 
 | `ab928c2` | 2026-06-12 | `chore(cliff): adopt shared template + wire adoption check` | repo-level (cliff.toml, AGENTS.md) — not applicable to crate |
 | `b39d5c2` | 2026-06-08 | `chore(Metron): tighten tokio features (full -> minimal subset)` | crate-level (Cargo.toml) — **suppressed**: absorbed `Cargo.toml` uses `tokio = { workspace = true }` which inherits the workspace's `features = ["full"]`; tightening to a minimal subset is **not desired** at the fleet level (other workspace crates depend on the full feature set transitively). **Decision: skip.** |
 
-`KooshaPari/Traceon` has 0 commits since the absorption (the repo is archived at 2026-05-31; no further activity).
+`<REDACTED>/Traceon` has 0 commits since the absorption (the repo is archived at 2026-05-31; no further activity).
 
 **Net drift absorbed in this PR: 0 files.** The 5 Metron commits are either (a) repo-level governance (which is deliberately **not** present in the absorbed crate — workspace members don't carry repo-level `justfile` / `Taskfile.yml` / `cliff.toml` / `.github/`), or (b) a change that the absorbed crate intentionally **overrides** by using workspace deps.
 
@@ -180,17 +180,17 @@ The `KooshaPari/Metron` source repo has **5 commits merged after the absorption 
 
 ## 5. Source-repo archive gate (HUMAN ACTION REQUIRED)
 
-Per the user's standing instruction on the 4-repo retirement wave (ADR-029, 2026-06-17): **do not auto-archive** source repos. Both `KooshaPari/Metron` and `KooshaPari/Traceon` are **left in place** for the human operator to review.
+Per the user's standing instruction on the 4-repo retirement wave (ADR-029, 2026-06-17): **do not auto-archive** source repos. Both `<REDACTED>/Metron` and `<REDACTED>/Traceon` are **left in place** for the human operator to review.
 
 | Repo | Current state | Recommended next step | Triggered by |
 |---|---|---|---|
-| `KooshaPari/Metron` | NOT archived (last push 2026-06-19) | Archive (read-only marker) after 7-day cooling period | Human approval |
-| `KooshaPari/Traceon` | ARCHIVED (since 2026-05-31) | Already done | n/a |
+| `<REDACTED>/Metron` | NOT archived (last push 2026-06-19) | Archive (read-only marker) after 7-day cooling period | Human approval |
+| `<REDACTED>/Traceon` | ARCHIVED (since 2026-05-31) | Already done | n/a |
 
 Archive is the only available action with the current `gh` token scopes (`delete_repo` is in scope, but the user explicitly requested archive-not-delete for the prior 18-repository wave — see AGENTS.md § "Stale / warnings"). If the human operator decides to delete after the cooling period, the `gh repo delete` command is:
 
 ```bash
-gh repo delete KooshaPari/Metron --yes
+gh repo delete <REDACTED>/Metron --yes
 ```
 
 90-day GitHub retention applies to the soft-delete tombstone.
@@ -212,7 +212,7 @@ One consumer:
 
 - `phenotype-otel` (per `docs/disposition/rfc001-traceon-wave2.md`): "Remains thin OTLP init; optional `tracingkit` dep". No code change required — `tracingkit` is at the same git URL it always was (the workspace was already there).
 
-### 6.3 Consumers of the **source repos** `KooshaPari/Metron` / `KooshaPari/Traceon`
+### 6.3 Consumers of the **source repos** `<REDACTED>/Metron` / `<REDACTED>/Traceon`
 
 Both source repos are `default-branch = main`, `archived = Traceon=true, Metron=false`. To migrate any consumer that depends on the source repos:
 
@@ -234,7 +234,7 @@ Crate names are unchanged (`metrickit`, `tracingkit`) so `use` statements and `C
 
 | Item | Owner | Trigger |
 |---|---|---|
-| Human review + archive of `KooshaPari/Metron` | Koosha | After 2026-06-25 (7-day cooling) |
+| Human review + archive of `<REDACTED>/Metron` | Koosha | After 2026-06-25 (7-day cooling) |
 | Confirm `tracingkit` cosmetic warning suppression (`#[allow(unexpected_cfgs)]` on `async_instrumented` macro sites) | phenotype-observably-macros owner | Next macros sweep |
 | Publish `metrickit` and `tracingkit` to crates.io | PhenoObservability release | After this PR merges + tag |
 | Update `phenotype-registry/ECOSYSTEM_MAP.md` to mark the P3 row as ✅ done | Registry owner | After this PR merges |

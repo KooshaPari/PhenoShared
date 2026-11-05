@@ -5,7 +5,7 @@ description = "Malicious dependency analysis and supply chain security guard"
 requires-python = ">=3.12"
 license = { text = "MIT OR Apache-2.0" }
 authors = [
-    { name = "Koosha Paridehpour", email = "koosha@example.com" },
+    { name = "Koosha Paridehpour", email = "<REDACTED>@example.com" },
 ]
 dependencies = [
     "click>=8.1.7",

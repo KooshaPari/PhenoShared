@@ -68,7 +68,7 @@ def _render_entry(entry: dict[str, str | None]) -> str:
 
 def _short_owner(obo: str | None) -> str:
     if not obo:
-        return "@KooshaPari"
+        return "@<REDACTED>"
     obo = obo.strip()
     return obo if obo.startswith("@") else f"@{obo}"
 
@@ -131,7 +131,7 @@ def collect_from_dependabot(token: str | None) -> list[dict[str, str | None]]:
     if not token:
         return []
 
-    repo = os.environ.get("GITHUB_REPOSITORY", "KooshaPari/phenotype-tooling")
+    repo = os.environ.get("GITHUB_REPOSITORY", "<REDACTED>/phenotype-tooling")
     url = f"https://api.github.com/repos/{repo}/dependabot/alerts?state=open&per_page=100"
 
     items: list[dict] = []

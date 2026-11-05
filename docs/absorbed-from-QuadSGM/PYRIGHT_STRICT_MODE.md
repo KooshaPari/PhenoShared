@@ -78,6 +78,6 @@ typeCheckingMode = "strict"
 
 ## Related Files
 
-- **Configuration**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/pyrightconfig.json`
+- **Configuration**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/pyrightconfig.json`
 - **Python Version**: Requires Python 3.10+ (from pyproject.toml)
 - **Dependencies**: `pip install basedpyright` (optional, preferred over pyright for performance)

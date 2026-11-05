@@ -23,7 +23,7 @@ targets = [
 installers = ["shell", "powershell", "npm"]
 
 # npm package config
-npm-scope = "@kooshapari"
+npm-scope = "@<REDACTED>"
 npm-package = "phinbox-mcp"
 
 # Archive format

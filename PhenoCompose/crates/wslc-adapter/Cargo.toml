@@ -9,7 +9,7 @@ repository = "https://github.com/KooshaPari/PhenoCompose"
 documentation = "https://docs.rs/phenocompose-wslc-adapter"
 keywords = ["phenotype", "pheno-compose", "adapter", "runtime", "wslc"]
 categories = ["development-tools"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [lib]
 path = "src/lib.rs"

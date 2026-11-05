@@ -283,7 +283,7 @@ python -m pytest 4sgm/backend/tests/ 4sgm/mcp_server/tests/ -v
 
 ## Files Referenced
 
-- Backend tests: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/backend/tests/`
-- MCP tests: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/mcp_server/tests/`
-- Coverage HTML: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/htmlcov/index.html`
-- Coverage JSON: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/coverage.json`
+- Backend tests: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/backend/tests/`
+- MCP tests: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/mcp_server/tests/`
+- Coverage HTML: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/htmlcov/index.html`
+- Coverage JSON: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/coverage.json`

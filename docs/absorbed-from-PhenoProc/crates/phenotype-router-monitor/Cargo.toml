@@ -8,7 +8,7 @@ description = "phenotype router monitor — Phenotype infrastructure crate (Phen
 documentation = "https://docs.rs/phenotype-router-monitor"
 keywords = ["phenotype", "pheno-proc", "router"]
 categories = ["network-programming", "development-tools::profiling"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [dependencies]
 serde = { workspace = true }

@@ -184,7 +184,7 @@ Repeated 3 times (runs 1, 2, 3)
 
 ```bash
 # Check YAML syntax
-github api repos/KooshaPari/phenotype-infrakit/actions/workflows
+github api repos/<REDACTED>/phenotype-infrakit/actions/workflows
 ```
 
 **Expected**: Workflow appears in the list without errors.

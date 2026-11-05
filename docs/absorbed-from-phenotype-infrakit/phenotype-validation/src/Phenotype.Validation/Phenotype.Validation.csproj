@@ -13,7 +13,7 @@
     <Authors>Phenotype Team</Authors>
     <Description>Generic schema validation engine for YAML/JSON content extracted from DINOForge</Description>
     <PackageTags>validation;schema;yaml;json;modding</PackageTags>
-    <RepositoryUrl>https://github.com/kooshapari/phenotype-validation</RepositoryUrl>
+    <RepositoryUrl>https://github.com/KooshaPari/phenotype-validation</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>

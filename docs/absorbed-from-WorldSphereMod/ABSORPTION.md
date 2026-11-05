@@ -1,6 +1,6 @@
 # Absorbed from WorldSphereMod
 
-**Source:** `KooshaPari/WorldSphereMod` (deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/WorldSphereMod` (deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-WorldSphereMod/`
 **Tracked file count:** 0
 **Local clone available:** false

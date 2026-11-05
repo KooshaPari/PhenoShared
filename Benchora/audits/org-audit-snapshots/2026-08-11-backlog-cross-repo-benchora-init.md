@@ -15,7 +15,7 @@ sub-directories described in `audits/README.md`.
 |---|---|
 | Audit date (UTC) | 2026-08-11 |
 | Auditor | `agent-droid-phenotype` (session-20260811) |
-| Repo | `KooshaPari/Benchora` (HEAD `c8e4f36`) |
+| Repo | `<REDACTED>/Benchora` (HEAD `c8e4f36`) |
 | Backlog ID | `BACKLOG-CROSSREPO-001` |
 | Source catalog | `_cockpit/XREPO_BACKLOG.json` `cross_repo_gaps_filtered[1]` |
 | Gap closed | "No audit/audits/ directory (no audit-trail artifacts)" |

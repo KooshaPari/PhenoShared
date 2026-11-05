@@ -7,7 +7,7 @@ name = "mcp-qa"
 version = "1.0.0"
 description = "Comprehensive testing framework for Model Context Protocol servers"
 authors = [
-    {name = "Koosha Pari", email = "koosha@example.com"}
+    {name = "Koosha Pari", email = "<REDACTED>@example.com"}
 ]
 readme = "README.md"
 requires-python = ">=3.10"
@@ -44,8 +44,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/kooshapari/mcp-qa"
-Repository = "https://github.com/kooshapari/mcp-qa"
+Homepage = "https://github.com/KooshaPari/mcp-qa"
+Repository = "https://github.com/KooshaPari/mcp-qa"
 Documentation = "https://mcp-qa.readthedocs.io"
 
 [tool.setuptools.packages.find]

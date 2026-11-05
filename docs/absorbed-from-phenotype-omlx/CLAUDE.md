@@ -76,6 +76,6 @@ This codebase is Apple Silicon exclusive. Do NOT add Linux/Windows-specific code
 
 ## Governance
 
-- Reference: `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`
+- Reference: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`
 - Specs: `AgilePlus/kitty-specs/<feature-id>/`
 - Worklog: `AgilePlus/.work-audit/worklog.md`

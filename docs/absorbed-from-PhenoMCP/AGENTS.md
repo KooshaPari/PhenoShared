@@ -4,7 +4,7 @@
 
 - **Name**: PhenoMCP
 - **Description**: Multi-language MCP (Model Context Protocol) SDK and runtime - Rust core with Go, Python, TypeScript, Mojo bindings
-- **Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMCP`
+- **Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoMCP`
 - **Language Stack**: Rust (core), Go, Python, TypeScript, Mojo, WASI
 - **Published**: Internal (Phenotype ecosystem)
 
@@ -12,7 +12,7 @@
 
 ```bash
 # Navigate to PhenoMCP
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMCP
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoMCP
 
 # Rust core
 cargo build

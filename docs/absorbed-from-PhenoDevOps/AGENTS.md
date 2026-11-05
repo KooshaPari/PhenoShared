@@ -46,7 +46,7 @@ directory). All shelf-level rules from there apply here.
 
 **Specific overrides / additions for `PhenoDevOps` work:**
 
-- The git remote for this repo is `git@github.com:KooshaPari/PhenoDevOps.git`.
+- The git remote for this repo is `git@github.com:<REDACTED>/PhenoDevOps.git`.
   The remote was previously mislabelled as `phenotype-infrakit` in
   `Cargo.toml:7`; that is being fixed as part of Stage 1.
 - Active work happens on branches named
@@ -66,10 +66,10 @@ directory). All shelf-level rules from there apply here.
 cd ../phenotype-ops
 git switch -c feat/absorb-pheno-devops-setups-2026-06-18
 # (copy + adjust) ../PhenoDevOps/agent-devops-setups/  ->  agent-devops-setups/
-# open PR: gh pr create --repo KooshaPari/phenotype-ops
+# open PR: gh pr create --repo <REDACTED>/phenotype-ops
 
 # Stage 2-4 PRs: crate drain to AgilePlus + HexaKit
-# Stage 5: gh repo archive KooshaPari/PhenoDevOps
+# Stage 5: gh repo archive <REDACTED>/PhenoDevOps
 ```
 
 ---

@@ -125,9 +125,9 @@ same PR.
 
 - **PR:** <https://github.com/KooshaPari/phenotype-gfx/pull/10>
 - **Branch:** `feat/port-sister-repos-2026-06-18` (in
-  `KooshaPari/phenotype-gfx`)
+  `<REDACTED>/phenotype-gfx`)
 - **Audits:** the 4 re-issued Block-C audits in this directory.
-- **Source SSOT (legacy):** `KooshaPari/phenotype-registry/docs/rationalization/block-c-consolidation.md`
+- **Source SSOT (legacy):** `<REDACTED>/phenotype-registry/docs/rationalization/block-c-consolidation.md`
 - **SSOT (current):** `phenotype-gfx/AGENTS.md` + the 4 audit docs in
   `phenotype-gfx/findings/`.
 

@@ -2,7 +2,7 @@
 
 This vendored copy of `phenotype-error-core` is deprecated as of 2026-09-01.
 
-**Canonical home:** `KooshaPari/HexaKit` → `crates/phenotype-error-core/`
+**Canonical home:** `<REDACTED>/HexaKit` → `crates/phenotype-error-core/`
 
 ## Migration
 
@@ -28,4 +28,4 @@ phenotype-error-core = { git = "https://github.com/KooshaPari/HexaKit" }
 ## Removal schedule
 
 This directory will be deleted after **2026-10-01** (30-day deprecation window).
-Track progress: `KooshaPari/phenotype-registry` → PR #541 + ecosystem-consolidation/dossier/TIER3-P2-ERROR-CORE.md
+Track progress: `<REDACTED>/phenotype-registry` → PR #541 + ecosystem-consolidation/dossier/TIER3-P2-ERROR-CORE.md

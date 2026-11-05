@@ -11,7 +11,7 @@ PhenoDevOps Deploy (Kubernetes & Helm Deployment System)
 The Phenotype Deploy system provides comprehensive Kubernetes and Helm deployment capabilities for the Phenotype ecosystem. It enables declarative, versioned, and reproducible application deployments across multiple environments with support for rollback and status monitoring.
 
 ### Location
-`/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoDevOps/deploy`
+`/Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoDevOps/deploy`
 
 ### Language Stack
 - **Go**: Primary implementation (k8s.go)
@@ -59,7 +59,7 @@ kubectl cluster-info
 
 ```bash
 # Navigate to deploy
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoDevOps/deploy
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoDevOps/deploy
 
 # Install Go dependencies
 cd .. && go mod download

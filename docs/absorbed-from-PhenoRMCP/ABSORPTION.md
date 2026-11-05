@@ -1,6 +1,6 @@
 # Absorbed from PhenoRMCP (post-deletion)
 
-**Source:** `KooshaPari/PhenoRMCP` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/PhenoRMCP` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-PhenoRMCP/`
 
 ## Status

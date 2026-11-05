@@ -45,7 +45,7 @@ Files that change together live together: SP1's data, schema, loader, and tests 
 
 ## Conventions for all tasks
 
-- **Repo root for every command:** `/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify` (set with the `cwd` parameter, never with `cd`).
+- **Repo root for every command:** `/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-tooling-mergify` (set with the `cwd` parameter, never with `cd`).
 - **Commit message format:** Conventional Commits — enforced by the repo's own `lefthook.yml` `commit-msg` hook.
 - **TDD:** for every Python change, write the failing test first (Task N.1 → N.2 red → N.3 green → N.4 commit).
 - **Branch:** all work lands on a fresh branch `cr-orchestration/p0-scaffolding` cut from `main`. Single PR at the end.

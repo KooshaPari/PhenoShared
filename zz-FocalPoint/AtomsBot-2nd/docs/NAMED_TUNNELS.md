@@ -1,7 +1,7 @@
 Named Tunnels: Quick Use in This Repo
 
 - Prereqs: `cloudflared` installed and logged in (`cloudflared tunnel login`).
-- Env: set `TUNNEL_ID` and `TUNNEL_DOMAIN` (e.g., `kooshapari.com`).
+- Env: set `TUNNEL_ID` and `TUNNEL_DOMAIN` (e.g., `<REDACTED>.com`).
 - Optional: `SRVC` for service slug; falls back to folder name or `local`.
 
 Add a route and start a background process
@@ -25,4 +25,4 @@ Notes
 Optional path-based routing
 - Set `TUNNEL_PATH_ROUTE=true` to also map `https://<TUNNEL_DOMAIN>/<segment>/*` to the same local port.
 - `TUNNEL_PATH_PREFIX` customizes the `<segment>` (defaults to `<service>`). It is normalized to DNS-safe lowercase.
-- Example: with `SRVC=atomsbot`, `TUNNEL_DOMAIN=kooshapari.com`, and `TUNNEL_PATH_PREFIX=bot`, the path route `https://kooshapari.com/bot/*` will be added.
+- Example: with `SRVC=atomsbot`, `TUNNEL_DOMAIN=<REDACTED>.com`, and `TUNNEL_PATH_PREFIX=bot`, the path route `https://<REDACTED>.com/bot/*` will be added.

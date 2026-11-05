@@ -5,7 +5,7 @@ edition = "2021"
 description = "PhenoCompose Windows SCM-registered service-mode scaffold — windows-rs 0.58 SCM registration for pheno-compose-driver. PILLAR-TAXONOMY-v2 L123/L130."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/KooshaPari/PhenoCompose"
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 publish = false
 
 [features]

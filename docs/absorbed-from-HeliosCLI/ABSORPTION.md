@@ -1,6 +1,6 @@
 # Absorbed from HeliosCLI
 
-**Source:** `KooshaPari/HeliosCLI` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/HeliosCLI` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-HeliosCLI/`
 **Tracked file count:** 241
 

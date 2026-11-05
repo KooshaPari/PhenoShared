@@ -39,7 +39,7 @@ each call into the sub-lib's first-available entrypoint in a fixed order:
 
 ## Reference
 
-- See `/Users/kooshapari/CodeProjects/Phenotype/repos/FLEET_100TASK_DAG_V4.md`
+- See `/Users/<REDACTED>/CodeProjects/Phenotype/repos/FLEET_100TASK_DAG_V4.md`
   §77 (V12 EXTENSION) and §78.3 (V13 EXTENSION).
 - See `pheno-agents-md`, `pheno-llms-txt`, `pheno-prompt-test`,
   `pheno-vibecoding-guard`, `pheno-worklog-schema` for the 5 sub-libs.

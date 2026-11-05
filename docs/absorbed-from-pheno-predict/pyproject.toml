@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
-    {name = "KooshaPari", email = "koosha@kooshapari.com"},
+    {name = "<REDACTED>", email = "<REDACTED>@<REDACTED>.com"},
 ]
 keywords = ["pheno", "predict", "dry", "jaccard", "shingle", "governance", "l72"]
 classifiers = [

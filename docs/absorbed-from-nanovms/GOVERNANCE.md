@@ -5,7 +5,7 @@
 NanoVMS is maintained by the Phenotype organization. The canonical
 maintainer is:
 
-- **@KooshaPari** — Project Lead, primary code owner, and release manager.
+- **@<REDACTED>** — Project Lead, primary code owner, and release manager.
 
 ## Decision-Making
 
@@ -17,7 +17,7 @@ This project follows a **lazy-consensus** model:
    (`docs/intent/`) before implementation. Consensus is reached when no
    maintainer has objected within 72 hours.
 3. **Breaking changes** require a dedicated ADR entry and at least one
-   approving review from @KooshaPari.
+   approving review from @<REDACTED>.
 
 ## Contribution Process
 

@@ -18,6 +18,6 @@
     </dependencies>
   </metadata>
   <files>
-    <file src="/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-packs/src/Phenotype.Packs/bin/Release/net9.0/Phenotype.Packs.pdb" target="lib/net9.0/Phenotype.Packs.pdb" />
+    <file src="/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-packs/src/Phenotype.Packs/bin/Release/net9.0/Phenotype.Packs.pdb" target="lib/net9.0/Phenotype.Packs.pdb" />
   </files>
 </package>

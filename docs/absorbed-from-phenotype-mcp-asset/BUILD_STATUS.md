@@ -15,7 +15,7 @@ added during extraction.
 
 ## Source state at extraction
 
-The source crate `KooshaPari/McpKit/rust/phenotype-mcp-asset` v0.2.0 had
+The source crate `<REDACTED>/McpKit/rust/phenotype-mcp-asset` v0.2.0 had
 **only 4 source files** (per `find ... -type f`):
 
 ```text
@@ -182,7 +182,7 @@ test result: ok. 33 passed; 0 failed; 0 ignored
 
 If you are picking up any of the future-feature backlog items:
 
-1. Open an issue on `KooshaPari/phenotype-mcp-asset` (after the repo is created — see `ORIGIN.md` for the GitHub-creation blocker)
+1. Open an issue on `<REDACTED>/phenotype-mcp-asset` (after the repo is created — see `ORIGIN.md` for the GitHub-creation blocker)
 2. Reference this `BUILD_STATUS.md` in the issue body
 3. Add a `PROVIDER_GUIDE.md` if the change introduces a new public API surface (per ADR-041 PROMOTION.md pattern)
 4. Maintain backwards compatibility with the existing `AssetHandler` public methods

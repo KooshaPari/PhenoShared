@@ -1,6 +1,6 @@
 # `phenotype-config` — DEPRECATED
 
-**This repository is DEPRECATED as of 2026-06-17. Please use [`KooshaPari/Configra`](https://github.com/KooshaPari/Configra) instead.**
+**This repository is DEPRECATED as of 2026-06-17. Please use [`<REDACTED>/Configra`](https://github.com/KooshaPari/Configra) instead.**
 
 ## Why deprecated
 
@@ -10,12 +10,12 @@ Per [ADR-031](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/
 
 | Concern | New location |
 |---|---|
-| Rust source (`crates/settly/`) | [`KooshaPari/Configra:feat/settly-crate-absorption`](https://github.com/KooshaPari/Configra/pull/44) |
+| Rust source (`crates/settly/`) | [`<REDACTED>/Configra:feat/settly-crate-absorption`](https://github.com/KooshaPari/Configra/pull/44) |
 | Hexagonal architecture | `Configra/crates/settly/` (domain/application/adapters/infrastructure) |
 | File-loading ports | `Configra/crates/settly/src/application/ports/` |
 | TOML/JSON adapters | `Configra/crates/settly/src/adapters/` |
 | ConfigError + ConfigKitError | `Configra/crates/settly/src/domain/error.rs` |
-| TS edge (was: this repo's sister, `Conft`) | [`KooshaPari/Conft`](https://github.com/KooshaPari/Conft) — **unaffected** (per ADR-022) |
+| TS edge (was: this repo's sister, `Conft`) | [`<REDACTED>/Conft`](https://github.com/KooshaPari/Conft) — **unaffected** (per ADR-022) |
 
 ## What stays here
 

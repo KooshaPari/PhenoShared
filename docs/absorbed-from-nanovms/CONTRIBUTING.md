@@ -330,7 +330,7 @@ Authors should:
 - **Self-review first** — read your own diff in the GitHub PR view.
 
 Review SLA: 1 business day for the first round. If a reviewer is
-unreachable, ping `@KooshaPari` to reassign.
+unreachable, ping `@<REDACTED>` to reassign.
 
 ## Reporting Issues
 
@@ -360,4 +360,4 @@ of downstream consumers). See [`LICENSE`](./LICENSE) for the full text.
 
 Questions? Open a discussion at
 https://github.com/KooshaPari/nanovms/discussions or reach out to
-@KooshaPari on the Phenotype Discord.
+@<REDACTED> on the Phenotype Discord.

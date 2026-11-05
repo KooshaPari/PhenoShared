@@ -9,7 +9,7 @@ description = "phenotype time — Phenotype infrastructure crate (PhenoProc)"
 documentation = "https://docs.rs/phenotype-time"
 keywords = ["phenotype", "pheno-proc", "time"]
 categories = ["date-and-time"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [dependencies]
 chrono = { workspace = true }

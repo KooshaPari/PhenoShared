@@ -4,7 +4,7 @@
 
 - **Name**: phenotype-sentinel
 - **Description**: Rust resilience library with rate limiting, circuit breaking, and bulkhead isolation
-- **Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-sentinel`
+- **Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-sentinel`
 - **Language Stack**: Rust (edition 2021)
 - **Type**: Library/Infrastructure
 

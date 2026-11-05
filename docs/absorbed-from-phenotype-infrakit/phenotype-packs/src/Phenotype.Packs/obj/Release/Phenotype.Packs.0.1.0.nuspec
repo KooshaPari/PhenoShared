@@ -18,8 +18,8 @@
     </dependencies>
   </metadata>
   <files>
-    <file src="/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-packs/src/Phenotype.Packs/bin/Release/net9.0/Phenotype.Packs.dll" target="lib/net9.0/Phenotype.Packs.dll" />
-    <file src="/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-packs/src/Phenotype.Packs/bin/Release/net9.0/Phenotype.Packs.xml" target="lib/net9.0/Phenotype.Packs.xml" />
-    <file src="/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-packs/README.md" target="/README.md" />
+    <file src="/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-packs/src/Phenotype.Packs/bin/Release/net9.0/Phenotype.Packs.dll" target="lib/net9.0/Phenotype.Packs.dll" />
+    <file src="/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-packs/src/Phenotype.Packs/bin/Release/net9.0/Phenotype.Packs.xml" target="lib/net9.0/Phenotype.Packs.xml" />
+    <file src="/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-packs/README.md" target="/README.md" />
   </files>
 </package>

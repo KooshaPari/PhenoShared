@@ -1,6 +1,6 @@
 # Absorbed from phenotype-actions (post-deletion)
 
-**Source:** `KooshaPari/phenotype-actions` (deleted from GitHub before local absorption)
+**Source:** `<REDACTED>/phenotype-actions` (deleted from GitHub before local absorption)
 **Target:** `phenotype-tooling/docs/absorbed-from-phenotype-actions/`
 **Tracked file count:** 24
 

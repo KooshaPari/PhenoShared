@@ -1,6 +1,6 @@
 # Absorbed from pheno-config (post-deletion)
 
-**Source:** `KooshaPari/pheno-config` (deleted from GitHub before local absorption)
+**Source:** `<REDACTED>/pheno-config` (deleted from GitHub before local absorption)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-config/`
 **Tracked file count:** 3
 

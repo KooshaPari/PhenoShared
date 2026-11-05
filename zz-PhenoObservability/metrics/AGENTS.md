@@ -4,7 +4,7 @@
 
 - **Name**: metrics (Metrics Collection & Analytics Platform)
 - **Description**: High-performance metrics collection and analytics platform with real-time aggregation and visualization
-- **Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/metrics`
+- **Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/metrics`
 - **Language Stack**: Rust (Edition 2024), ClickHouse, Grafana
 - **Published**: Private (Phenotype org)
 

@@ -7,7 +7,7 @@
 
 Phenotype ecosystem component.
 
-This was a component of the Phenotype ecosystem. The project has been deprecated and consolidated into KooshaPari/HexaKit.
+This was a component of the Phenotype ecosystem. The project has been deprecated and consolidated into <REDACTED>/HexaKit.
 
 **Status**: Archived - Preserved for historical reference only.
 

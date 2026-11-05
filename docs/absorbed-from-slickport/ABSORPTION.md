@@ -1,6 +1,6 @@
 # Absorbed from slickport
 
-**Source:** `KooshaPari/slickport` (deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/slickport` (deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-slickport/`
 **Tracked file count:** 0
 **Local clone available:** false

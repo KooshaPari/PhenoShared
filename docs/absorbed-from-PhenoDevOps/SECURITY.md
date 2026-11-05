@@ -21,7 +21,7 @@ While in drain, this repo is read-mostly: critical CVE fixes may be backported a
 
 ## Scope
 
-This policy covers the source trees that still ship from `KooshaPari/PhenoDevOps` itself. Specifically:
+This policy covers the source trees that still ship from `<REDACTED>/PhenoDevOps` itself. Specifically:
 
 - `agent-devops-setups/` — Python policy federation + shell scripts (Stage 1 → `phenotype-ops`)
 - Documentation under `docs/`
@@ -55,5 +55,5 @@ Dependency updates are managed by Dependabot (`.github/dependabot.yml`).
 ## Contact
 
 - GitHub Security Advisories: https://github.com/KooshaPari/PhenoDevOps/security/advisories/new
-- Maintainer: @KooshaPari
+- Maintainer: @<REDACTED>
 - Response SLA: 72 hours for acknowledgement, severity-driven remediation timeline thereafter

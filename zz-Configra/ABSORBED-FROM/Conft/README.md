@@ -10,9 +10,9 @@
 
 | Concern | Original location | New canonical Configra location |
 |---|---|---|
-| `config-schema` (TypeScript config schema definition) | `KooshaPari/Conft:typescript/config-schema/` | [`Configra:typescript/`](../../typescript/) (preserved) |
-| `config-ts` (TypeScript config loader) | `KooshaPari/Conft:typescript/config-ts/` | [`Configra:typescript/`](../../typescript/) (preserved) |
-| Documentation (AGENTS.md, charter.md, intent.md, SOTA.md, etc.) | `KooshaPari/Conft:{AGENTS.md,charter.md,intent.md,SOTA.md}` | preserved in Conft (ARCHIVED) |
+| `config-schema` (TypeScript config schema definition) | `<REDACTED>/Conft:typescript/config-schema/` | [`Configra:typescript/`](../../typescript/) (preserved) |
+| `config-ts` (TypeScript config loader) | `<REDACTED>/Conft:typescript/config-ts/` | [`Configra:typescript/`](../../typescript/) (preserved) |
+| Documentation (AGENTS.md, charter.md, intent.md, SOTA.md, etc.) | `<REDACTED>/Conft:{AGENTS.md,charter.md,intent.md,SOTA.md}` | preserved in Conft (ARCHIVED) |
 
 ## Migration status
 

@@ -16,7 +16,7 @@ _SUB_LIBRARY_SOURCES: dict[str, tuple[str, str]] = {
     "prompt_test": ("pheno_prompt_test", "pheno_prompt_test"),
     "vibecoding_guard": ("pheno_vibecoding_guard", "pheno_vibecoding_guard"),
     "worklog_schema": ("pheno_worklog_schema", "pheno_worklog_schema"),
-    # L72/L73/L74 absorbed 2026-06-19 from KooshaPari/pheno-{predict,framework-lint,drift-detector}.
+    # L72/L73/L74 absorbed 2026-06-19 from <REDACTED>/pheno-{predict,framework-lint,drift-detector}.
     "predict": ("pheno_scaffold_kit._predict", "pheno_scaffold_kit._predict"),
     "framework_lint": ("pheno_scaffold_kit._framework_lint", "pheno_scaffold_kit._framework_lint"),
     "drift_detector": ("pheno_scaffold_kit._drift_detector", "pheno_scaffold_kit._drift_detector"),

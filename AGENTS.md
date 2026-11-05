@@ -5,9 +5,9 @@ This repository is part of the Phenotype ecosystem.
 ## Quick Links
 
 - **Project governance:** See `CLAUDE.md` in this repository
-- **Phenotype org guidance:** `/Users/kooshapari/CodeProjects/Phenotype/repos/CLAUDE.md`
+- **Phenotype org guidance:** `/Users/<REDACTED>/CodeProjects/Phenotype/repos/CLAUDE.md`
 - **Global agent instructions:** `~/.claude/AGENTS.md`
-- **Work tracking:** AgilePlus at `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`
+- **Work tracking:** AgilePlus at `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`
 
 ## Operating Model
 
@@ -18,4 +18,4 @@ This repository is part of the Phenotype ecosystem.
 
 ---
 
-**Parent contract:** See `CLAUDE.md` and `/Users/kooshapari/CodeProjects/Phenotype/repos/AGENTS.md` for complete governance.
+**Parent contract:** See `CLAUDE.md` and `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AGENTS.md` for complete governance.

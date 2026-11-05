@@ -1,6 +1,6 @@
 # Absorbed from heliosApp
 
-**Source:** `KooshaPari/heliosApp` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/heliosApp` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-heliosApp/`
 **Tracked file count:** 1090
 

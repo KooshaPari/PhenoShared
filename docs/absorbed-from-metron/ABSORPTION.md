@@ -1,7 +1,7 @@
 # Absorbed from Metron — 2026-06-18
 
-**Source:** `KooshaPari/Metron` (deleted 2026-06-18)
-**Target:** `KooshaPari/phenotype-tooling/docs/absorbed-from-metron/`
+**Source:** `<REDACTED>/Metron` (deleted 2026-06-18)
+**Target:** `<REDACTED>/phenotype-tooling/docs/absorbed-from-metron/`
 
 ## What Was Here
 

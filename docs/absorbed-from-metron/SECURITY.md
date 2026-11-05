@@ -2,7 +2,7 @@
 
 ## Reporting
 Do not open public issues for security findings. Instead:
-- Email: security@kooshapari.com (or kooshapari@gmail.com until org mailbox exists)
+- Email: security@<REDACTED>.com (or <REDACTED>@gmail.com until org mailbox exists)
 - GitHub private vulnerability reporting: https://github.com/KooshaPari/Metron/security/advisories/new
 
 ## Scope

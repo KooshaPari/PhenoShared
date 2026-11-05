@@ -63,10 +63,10 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/kooshapari/kinfra"
+Homepage = "https://github.com/KooshaPari/kinfra"
 Documentation = "https://kinfra.dev/docs"
-"Bug Tracker" = "https://github.com/kooshapari/kinfra/issues"
-Source = "https://github.com/kooshapari/kinfra"
+"Bug Tracker" = "https://github.com/KooshaPari/kinfra/issues"
+Source = "https://github.com/KooshaPari/kinfra"
 
 [project.scripts]
 kinfra = "kinfra.cli:main"

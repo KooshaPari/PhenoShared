@@ -47,7 +47,7 @@ Project structure:
 
 ```bash
 # Start the dev server
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/Paginary
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/Paginary
 bun install
 bun run dev
 

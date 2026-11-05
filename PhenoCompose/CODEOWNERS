@@ -1,5 +1,5 @@
 # CODEOWNERS — PhenoCompose
-# Canonical reviewer: @KooshaPari
+# Canonical reviewer: @<REDACTED>
 #
 # GitHub CODEOWNERS location priority:
 #   1. .github/CODEOWNERS  (already present, more detailed)
@@ -9,41 +9,41 @@
 # See: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-code-owners
 
 # Default catch-all
-* @KooshaPari
+* @<REDACTED>
 
 # Per-language drill-down
-/*.rs @KooshaPari
-/*.go @KooshaPari
-/*.ts @KooshaPari
-/*.py @KooshaPari
-/*.c @KooshaPari
-/*.h @KooshaPari
+/*.rs @<REDACTED>
+/*.go @<REDACTED>
+/*.ts @<REDACTED>
+/*.py @<REDACTED>
+/*.c @<REDACTED>
+/*.h @<REDACTED>
 
 # Core source tree
-/src/ @KooshaPari
-/crates/ @KooshaPari
-/bindings/ @KooshaPari
-/cmd/ @KooshaPari
-/adapters/ @KooshaPari
-/tests/ @KooshaPari
-/docs/ @KooshaPari
-/examples/ @KooshaPari
+/src/ @<REDACTED>
+/crates/ @<REDACTED>
+/bindings/ @<REDACTED>
+/cmd/ @<REDACTED>
+/adapters/ @<REDACTED>
+/tests/ @<REDACTED>
+/docs/ @<REDACTED>
+/examples/ @<REDACTED>
 
 # Build / module config
-/Cargo.toml @KooshaPari
-/Cargo.lock @KooshaPari
-/package.json @KooshaPari
-/go.mod @KooshaPari
-/Taskfile.yml @KooshaPari
-/justfile @KooshaPari
+/Cargo.toml @<REDACTED>
+/Cargo.lock @<REDACTED>
+/package.json @<REDACTED>
+/go.mod @<REDACTED>
+/Taskfile.yml @<REDACTED>
+/justfile @<REDACTED>
 
 # Governance + CI
-/SECURITY.md @KooshaPari
-/CODEOWNERS @KooshaPari
-/CONTRIBUTING.md @KooshaPari
-/CHANGELOG.md @KooshaPari
-/LICENSE @KooshaPari
-/.github/ @KooshaPari
-/.github/workflows/ @KooshaPari
-/.github/dependabot.yml @KooshaPari
-/.github/FUNDING.yml @KooshaPari
+/SECURITY.md @<REDACTED>
+/CODEOWNERS @<REDACTED>
+/CONTRIBUTING.md @<REDACTED>
+/CHANGELOG.md @<REDACTED>
+/LICENSE @<REDACTED>
+/.github/ @<REDACTED>
+/.github/workflows/ @<REDACTED>
+/.github/dependabot.yml @<REDACTED>
+/.github/FUNDING.yml @<REDACTED>

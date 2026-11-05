@@ -1,6 +1,6 @@
 # Absorbed from pheno-ssot-template (post-deletion)
 
-**Source:** `KooshaPari/pheno-ssot-template` (deleted from GitHub before local absorption)
+**Source:** `<REDACTED>/pheno-ssot-template` (deleted from GitHub before local absorption)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-ssot-template/`
 **Tracked file count:** 18
 

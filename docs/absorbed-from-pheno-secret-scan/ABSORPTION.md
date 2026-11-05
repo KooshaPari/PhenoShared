@@ -1,6 +1,6 @@
 # Absorbed from pheno-secret-scan (post-deletion)
 
-**Source:** `KooshaPari/pheno-secret-scan` (deleted from GitHub before local absorption)
+**Source:** `<REDACTED>/pheno-secret-scan` (deleted from GitHub before local absorption)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-secret-scan/`
 **Tracked file count:** 16
 

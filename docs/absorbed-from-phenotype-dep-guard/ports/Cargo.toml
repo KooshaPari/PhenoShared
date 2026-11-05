@@ -8,7 +8,7 @@ repository = "https://github.com/KooshaPari/phenotype-dep-guard"
 documentation = "https://github.com/KooshaPari/phenotype-dep-guard#readme"
 keywords = ["supply-chain", "security", "dependency", "analysis", "policy"]
 categories = ["development-tools", "security"]
-authors = ["Koosha Paridehpour <koosha@example.com>"]
+authors = ["Koosha Paridehpour <<REDACTED>@example.com>"]
 
 [dependencies]
 async-trait = "0.1"

@@ -1,6 +1,6 @@
 # Absorbed from apikit
 
-**Source:** `KooshaPari/apikit` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/apikit` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-apikit/`
 **Tracked file count:** 107
 **Local clone available:** true
@@ -18,7 +18,7 @@
 ## Notes
 
 - "HTTP toolkit — REST, GraphQL, and WebSocket adapters (extracted from Apisync, apikit v0.1.0)"
-- Active successor `KooshaPari/apikit-httpora-final` was deleted 2026-06-18 (no longer exists)
+- Active successor `<REDACTED>/apikit-httpora-final` was deleted 2026-06-18 (no longer exists)
 - 107 tracked files locally — full content preserved
 - 9 gitlinks (submodules) preserved as `.GITLINK` placeholders
 

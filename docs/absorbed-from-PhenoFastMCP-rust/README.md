@@ -2,7 +2,7 @@
 
 FastMCP (Model Context Protocol) substrate for the Phenotype fleet.
 
-**Absorbed from:** `KooshaPari/McpKit/rust/` (deprecated 2026-06-17 per ADR-017)
+**Absorbed from:** `<REDACTED>/McpKit/rust/` (deprecated 2026-06-17 per ADR-017)
 **Status:** SOTA substrate
 
 ## Tenets

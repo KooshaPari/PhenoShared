@@ -1,6 +1,6 @@
 # Absorbed from PhenoFastMCP-go
 
-**Source:** `KooshaPari/PhenoFastMCP-go` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/PhenoFastMCP-go` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-PhenoFastMCP-go/`
 **Tracked file count:** 546
 

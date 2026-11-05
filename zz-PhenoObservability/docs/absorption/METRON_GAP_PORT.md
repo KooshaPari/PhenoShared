@@ -7,7 +7,7 @@
 
 | Source | Target | Status |
 |--------|--------|--------|
-| `KooshaPari/Metron` `src/` | `crates/metrickit/src/` | ✅ ported |
+| `<REDACTED>/Metron` `src/` | `crates/metrickit/src/` | ✅ ported |
 | `Metron/tests/` | `crates/metrickit/tests/` | ✅ ported |
 | `Metron/Cargo.toml` | `crates/metrickit/Cargo.toml` | ✅ workspace-aligned |
 | Workspace member | root `Cargo.toml` | ✅ `crates/metrickit` |
@@ -28,7 +28,7 @@
 
 ### Delete gate for archived ObservabilityKit
 
-Safe to delete `KooshaPari/ObservabilityKit` after this PR merges and python-sdk package is listed in SDK README kit table.
+Safe to delete `<REDACTED>/ObservabilityKit` after this PR merges and python-sdk package is listed in SDK README kit table.
 
 ## Verification
 

@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Decomposed `DetailView.swift` into `DetailView`, `DetailViewFields`, `DetailViewHelpers`.
 - Decomposed `inbox/notify/`, `tui/mod.rs`, `inbox/mod.rs`, `platform/macos/`, `installer/`, `views/html/`, `bin_app/`, `inbox/daemon/http/` into submodules.
 - Auto-fixed 164 clippy warnings (267 -> 103 remaining).
-- Fixed release pipeline: updated stale `Kooshapari/PhenoTooling` references to `phenotype-tooling`, corrected npm scope to `@kooshapari`.
+- Fixed release pipeline: updated stale `Kooshapari/PhenoTooling` references to `phenotype-tooling`, corrected npm scope to `@<REDACTED>`.
 - Added `tray-native` to `phinbox-app` required-features.
 
 ### Fixed

@@ -63,7 +63,7 @@ export async function createKinfraTunnelIfEnabled(port: number, opts?: { kinfraL
     if (!TunnelManager) throw new Error('TunnelManager export not found in KInfra module');
     const manager = new TunnelManager();
 
-    const domainEnv = process.env.TUNNEL_DOMAIN || 'kooshapari.com';
+    const domainEnv = process.env.TUNNEL_DOMAIN || '<REDACTED>.com';
     const srvc = process.env.SRVC || process.env.SERVICE_SLUG || process.env.SERVICE_NAME || 'local';
     const expectedHost = `${srvc}.${domainEnv}`;
     const name = process.env.TUNNEL_NAME ? ` name=${process.env.TUNNEL_NAME}` : '';
@@ -120,7 +120,7 @@ async function ensureDir(p: string) {
 }
 
 async function ensureNamedTunnelRoute(port: number): Promise<{ expectedHost: string; configPath: string; child?: ChildProcessWithoutNullStreams }> {
-  const domainEnv = (process.env.TUNNEL_DOMAIN || 'kooshapari.com').toLowerCase();
+  const domainEnv = (process.env.TUNNEL_DOMAIN || '<REDACTED>.com').toLowerCase();
   const rawSrvc = (process.env.SRVC || process.env.SERVICE_SLUG || process.env.SERVICE_NAME || 'local') + '';
   const srvc = dnsSafeSlug(rawSrvc);
   const prefix = dnsSafeSlug(((process.env.TUNNEL_PATH_PREFIX || srvc) + ''));
@@ -214,7 +214,7 @@ export async function startExpressOnFreePort(app: express.Express, options: Star
   if (options.enableTunnel) {
     if (process.env.TUNNEL_ID) {
       void (async () => {
-        const domainEnv = (process.env.TUNNEL_DOMAIN || 'kooshapari.com').toLowerCase();
+        const domainEnv = (process.env.TUNNEL_DOMAIN || '<REDACTED>.com').toLowerCase();
         const rawSrvc = (process.env.SRVC || process.env.SERVICE_SLUG || process.env.SERVICE_NAME || 'local') + '';
         const srvc = dnsSafeSlug(rawSrvc);
         const prefix = dnsSafeSlug(((process.env.TUNNEL_PATH_PREFIX || srvc) + ''));

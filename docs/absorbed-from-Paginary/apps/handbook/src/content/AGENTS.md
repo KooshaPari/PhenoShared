@@ -4,7 +4,7 @@
 
 - **Name**: PhenoHandbook (Engineering Handbook)
 - **Description**: Engineering handbook with guidelines, anti-patterns, and best practices for Phenotype ecosystem
-- **Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoHandbook`
+- **Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoHandbook`
 - **Language Stack**: Markdown, MkDocs, Python
 - **Published**: Public (GitHub Pages)
 
@@ -12,7 +12,7 @@
 
 ```bash
 # Navigate to project
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoHandbook
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoHandbook
 
 # Install dependencies
 pip install -r requirements.txt

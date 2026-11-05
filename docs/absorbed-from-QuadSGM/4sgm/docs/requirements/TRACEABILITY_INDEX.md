@@ -59,7 +59,7 @@ Quick navigation guide for the comprehensive requirement-to-code-to-test traceab
 ---
 
 ### 3. **Completion Summary**
-**File**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/WAVE_2_COMPLETION_SUMMARY.md`
+**File**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/WAVE_2_COMPLETION_SUMMARY.md`
 **Size**: 508 lines, 18 KB
 **Purpose**: High-level summary of Wave 2 completion
 

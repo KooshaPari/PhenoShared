@@ -35,6 +35,6 @@ just test       # pytest -v
 
 ## Reference
 
-- See `/Users/kooshapari/CodeProjects/Phenotype/repos/FLEET_100TASK_DAG_V4.md`
+- See `/Users/<REDACTED>/CodeProjects/Phenotype/repos/FLEET_100TASK_DAG_V4.md`
   §64 Side Y (Cost / Economics) and §78.6 (V13 grand-total).
 - See `pheno-worklog-schema` for the related fleet-wide tracking schema.

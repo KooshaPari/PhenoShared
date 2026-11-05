@@ -3,9 +3,9 @@
 <!-- Slop issues are expected and intentionally present as part of an HITL-less -->
 <!-- /minimized AI-DD metaproject of learning, refining, and building brute-force -->
 <!-- training for both agents and the human operator. -->
-![Downloads](https://img.shields.io/github/downloads/KooshaPari/phenotype-dep-guard/total?style=flat-square&label=downloads&color=blue)
-![GitHub release](https://img.shields.io/github/v/release/KooshaPari/phenotype-dep-guard?style=flat-square&label=release)
-![License](https://img.shields.io/github/license/KooshaPari/phenotype-dep-guard?style=flat-square)
+![Downloads](https://img.shields.io/github/downloads/<REDACTED>/phenotype-dep-guard/total?style=flat-square&label=downloads&color=blue)
+![GitHub release](https://img.shields.io/github/v/release/<REDACTED>/phenotype-dep-guard?style=flat-square&label=release)
+![License](https://img.shields.io/github/license/<REDACTED>/phenotype-dep-guard?style=flat-square)
 ![AI-Slop](https://img.shields.io/badge/AI--DD-Slop%20Expected-orange?style=flat-square)
 ![AI-Only-Maintained](https://img.shields.io/badge/Planned%20%26%20Maintained%20by-AI%20Agents%20Only-red?style=flat-square)
 ![HITL-less](https://img.shields.io/badge/HITL--less%20AI--DD-metaproject-yellow?style=flat-square)
@@ -67,7 +67,7 @@ cd packages/<kit>/python   # when applicable
 MIT — see [LICENSE](LICENSE).
 # phenotype-go-sdk
 
-Phenotype-org Go SDK — consolidates Go Kit/SDK packages from the KooshaPari org.
+Phenotype-org Go SDK — consolidates Go Kit/SDK packages from the <REDACTED> org.
 
 ## Packages
 
@@ -232,9 +232,9 @@ phenoUtils/
 MIT — see [LICENSE](./LICENSE).
 # phenotype-infra
 
-[![Build](https://img.shields.io/github/actions/workflow/status/KooshaPari/phenotype-infra/quality-gate.yml?branch=main&label=build)](https://github.com/KooshaPari/phenotype-infra/actions)
-[![Release](https://img.shields.io/github/v/release/KooshaPari/phenotype-infra?include_prereleases&sort=semver)](https://github.com/KooshaPari/phenotype-infra/releases)
-[![License](https://img.shields.io/github/license/KooshaPari/phenotype-infra)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/<REDACTED>/phenotype-infra/quality-gate.yml?branch=main&label=build)](https://github.com/KooshaPari/phenotype-infra/actions)
+[![Release](https://img.shields.io/github/v/release/<REDACTED>/phenotype-infra?include_prereleases&sort=semver)](https://github.com/KooshaPari/phenotype-infra/releases)
+[![License](https://img.shields.io/github/license/<REDACTED>/phenotype-infra)](LICENSE)
 [![Phenotype](https://img.shields.io/badge/Phenotype-org-blueviolet)](https://github.com/KooshaPari)
 [![AI Slop Inside](https://sladge.net/badge.svg)](https://sladge.net)
 
@@ -254,7 +254,7 @@ Canonical home for Phenotype-org infrastructure-as-code, architectural decision 
 
 ```bash
 # 1. Clone + read the topology
-git clone git@github.com:KooshaPari/phenotype-infra.git
+git clone git@github.com:<REDACTED>/phenotype-infra.git
 cd phenotype-infra
 cat docs/specs/compute-mesh-spec.md
 
@@ -270,8 +270,8 @@ cat docs/runbooks/day1-home-runner-setup.md
 
 ## Operational status (2026-04-24)
 
-- **Windows desktop heavy runner** — operational. Service `actions.runner.KooshaPari-phenotype-tooling.desktop-kooshapari-desk` registered and idle on the home Mac. Install procedure (with the gotchas that surfaced live: em-dash → ASCII, alphanumeric password, 48-char Description cap, unquoted `-OrgUrl`) is captured in `docs/runbooks/windows-desktop-runner.md`. Parsec coexistence verified: runner service stays in `Manual` start, only triggered on dispatch.
-- Credential for the local `runneruser` account is stored in Vaultwarden under `windows-runner/desktop-kooshapari-desk/runneruser`.
+- **Windows desktop heavy runner** — operational. Service `actions.runner.<REDACTED>-phenotype-tooling.desktop-<REDACTED>-desk` registered and idle on the home Mac. Install procedure (with the gotchas that surfaced live: em-dash → ASCII, alphanumeric password, 48-char Description cap, unquoted `-OrgUrl`) is captured in `docs/runbooks/windows-desktop-runner.md`. Parsec coexistence verified: runner service stays in `Manual` start, only triggered on dispatch.
+- Credential for the local `runneruser` account is stored in Vaultwarden under `windows-runner/desktop-<REDACTED>-desk/runneruser`.
 - See `docs/runbooks/windows-desktop-runner.md` for verification, tear-down, and replacement steps.
 
 ## Top ADRs
@@ -394,7 +394,7 @@ python tools/federate_policy.py \
 
 # Apply a policy payload into the repository path for local tooling
 bash tools/sync_policy.sh \
-  --repo-root /Users/kooshapari/CodeProjects/Phenotype/repos/thegent \
+  --repo-root /Users/<REDACTED>/CodeProjects/Phenotype/repos/thegent \
   --payload /tmp/effective-policy.json \
   --mode write
 
@@ -499,7 +499,7 @@ python tools/validate_policy_payload.py \
 # Track rotation across repos
 python tools/audit_policy_rotation.py \
   --repo-list thegent,template-commons,heliosCLI \
-  --repo-root /Users/kooshapari/CodeProjects/Phenotype/repos \
+  --repo-root /Users/<REDACTED>/CodeProjects/Phenotype/repos \
   --state /tmp/policy-rotation-state.json \
   --out /tmp/policy-rotation-report.json
 

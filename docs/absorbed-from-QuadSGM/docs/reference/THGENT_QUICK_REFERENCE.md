@@ -6,7 +6,7 @@ Unified agent orchestration CLI for Factory skills.
 
 ```bash
 # Option A: Install to PATH (recommended)
-export THEGENT_ROOT=${THEGENT_ROOT:-/Users/kooshapari/temp-PRODVERCEL/485/kush/thegent}
+export THEGENT_ROOT=${THEGENT_ROOT:-/Users/<REDACTED>/temp-PRODVERCEL/485/kush/thegent}
 uv tool install --editable "$THEGENT_ROOT"
 # Then:
 thegent run "prompt" gemini

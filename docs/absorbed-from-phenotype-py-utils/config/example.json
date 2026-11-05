@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/KooshaPari/phenotype-py-utils/main/config/schema.json",
+  "$schema": "https://raw.githubusercontent.com/<REDACTED>/phenotype-py-utils/main/config/schema.json",
   "description": "phenotype-py-utils example configuration (JSON format)",
 
   "log": {

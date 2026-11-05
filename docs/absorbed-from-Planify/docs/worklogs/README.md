@@ -1,7 +1,7 @@
 # Work Audit — Planify
 
 **Category:** GOVERNANCE
-**Index:** See `/Users/kooshapari/CodeProjects/Phenotype/repos/worklogs/README.md`
+**Index:** See `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worklogs/README.md`
 
 ## Purpose
 

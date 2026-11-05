@@ -1,7 +1,7 @@
-# Absorbed from KooshaPari/kwality — full retirement
+# Absorbed from <REDACTED>/kwality — full retirement
 
 This directory is the **complete archival absorption** of
-[`KooshaPari/kwality`](https://github.com/KooshaPari/kwality) (the LLM
+[`<REDACTED>/kwality`](https://github.com/KooshaPari/kwality) (the LLM
 Validation & Quality Assurance Platform) into the Phenotype tooling
 monorepo. Source repository status: **scheduled for archival + delete** per
 kilo audit #144 and the 2026-06-18 retirement decision.
@@ -85,14 +85,14 @@ included because they regenerate the GIFs via VHS.
 
 ### From PR #157 (commit 311bdd0, by `kilo-bot@koosha-pari.com`)
 
-10 files extracted from branch-only artifacts on `KooshaPari/kwality` topic
+10 files extracted from branch-only artifacts on `<REDACTED>/kwality` topic
 branches. These existed on topic branches but were never merged to
 `kwality/main`. See the in-tree `README.md` for the per-file origin branch
 mapping.
 
 ### From this PR (2026-06-18, retirement commit)
 
-83 additional files extracted from `KooshaPari/kwality` main branch at the
+83 additional files extracted from `<REDACTED>/kwality` main branch at the
 v0.x.x tag (HEAD commit hash preserved in `VERSION` and the commit log of
 the absorption PR). Includes:
 

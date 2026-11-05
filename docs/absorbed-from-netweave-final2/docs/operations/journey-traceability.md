@@ -1,7 +1,7 @@
 # Journey Traceability
 
 - **Status:** Active
-- **Repo:** KooshaPari/netweave-final2
+- **Repo:** <REDACTED>/netweave-final2
 - **Owner:** phenotype-org
 - **Date:** 2026-05-02
 
@@ -21,7 +21,7 @@ Each journey has a manifest JSON:
 ```json
 {
   "id": "netweave-<journey-name>",
-  "repo": "KooshaPari/netweave-final2",
+  "repo": "<REDACTED>/netweave-final2",
   "flow": "<flow-name>",
   "owner": "phenotype-org",
   "captured": "YYYY-MM-DD",
@@ -56,5 +56,5 @@ ls docs/journeys/manifests/*.json | while read f; do jq empty "$f" 2>/dev/null |
 
 ## Related
 
-- [Phenotype journey-traceability standard](https://github.com/kooshapari/phenotype-infra/blob/main/docs/governance/journey-traceability-standard.md)
+- [Phenotype journey-traceability standard](https://github.com/KooshaPari/phenotype-infra/blob/main/docs/governance/journey-traceability-standard.md)
 - `docs/operations/iconography/` — icon evidence

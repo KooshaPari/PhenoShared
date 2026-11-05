@@ -1,6 +1,6 @@
 # Phenotype Quality Platform
 
-Canonical homes for code quality, validation, and profiling across the KooshaPari org.
+Canonical homes for code quality, validation, and profiling across the <REDACTED> org.
 
 ## Architecture
 

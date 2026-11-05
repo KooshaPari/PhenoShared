@@ -188,7 +188,7 @@ make health
 
 ### 1. Initial Setup (One-time)
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 
 # Install dependencies
 make install-deps

@@ -105,7 +105,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -sSL https://raw.githubusercontent.com/KooshaPari/pheno-framework-lint/main/pheno_framework_lint.py | python3 check --path .
+          curl -sSL https://raw.githubusercontent.com/<REDACTED>/pheno-framework-lint/main/pheno_framework_lint.py | python3 check --path .
 ```
 
 ## Schema

@@ -10,7 +10,7 @@ Discovers, builds, validates, and resolves dependencies of **phenotype packs**
 ```text
 version: 0.3.0
 tier:    pheno-*-lib (per ADR-023)
-origin:  extracted from KooshaPari/McpKit v0.2.0 on 2026-06-18
+origin:  extracted from <REDACTED>/McpKit v0.2.0 on 2026-06-18
 ```
 
 ---
@@ -97,6 +97,6 @@ MIT OR Apache-2.0 (dual-licensed, matching the Phenotype fleet convention).
 
 ## See also
 
-- [`ORIGIN.md`](./ORIGIN.md) — full extraction provenance from `KooshaPari/McpKit` v0.2.0
+- [`ORIGIN.md`](./ORIGIN.md) — full extraction provenance from `<REDACTED>/McpKit` v0.2.0
 - [`BUILD_STATUS.md`](./BUILD_STATUS.md) — stub-module rationale and future-feature backlog
 - [`CHANGELOG.md`](./CHANGELOG.md) — version history

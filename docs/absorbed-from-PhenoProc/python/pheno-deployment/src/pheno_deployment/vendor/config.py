@@ -49,7 +49,7 @@ def candidate_pheno_sdk_paths(project_root: Path) -> list[Path]:
     return [
         project_root.parent / "pheno-sdk",
         Path.home() / "temp-PRODVERCEL/485/kush/pheno-sdk",
-        Path("/Users/kooshapari/temp-PRODVERCEL/485/kush/pheno-sdk"),
+        Path("/Users/<REDACTED>/temp-PRODVERCEL/485/kush/pheno-sdk"),
     ]
 
 

@@ -17,4 +17,4 @@ npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]
 npm error [-ws|--workspaces]
 npm error
 npm error Run "npm help sbom" for more info
-npm error A complete log of this run can be found in: /Users/kooshapari/.npm/_logs/2026-04-25T13_03_48_923Z-debug-0.log
+npm error A complete log of this run can be found in: /Users/<REDACTED>/.npm/_logs/2026-04-25T13_03_48_923Z-debug-0.log

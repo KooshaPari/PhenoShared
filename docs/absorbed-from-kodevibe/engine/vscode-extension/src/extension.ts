@@ -127,7 +127,7 @@ export class KodeVibeExtension {
 
     private async installKodeVibe() {
         vscode.window.showInformationMessage('Opening KodeVibe installation guide...');
-        vscode.env.openExternal(vscode.Uri.parse('https://github.com/kooshapari/kodevibe-go#installation'));
+        vscode.env.openExternal(vscode.Uri.parse('https://github.com/KooshaPari/kodevibe-go#installation'));
     }
 
     private async configureExecutablePath() {

@@ -1,6 +1,6 @@
 # SOTA dimensional research — Configra (absorbed)
 
-> **Absorbed from `KooshaPari/phenotype-config` per ADR-031 (L5-110).**
+> **Absorbed from `<REDACTED>/phenotype-config` per ADR-031 (L5-110).**
 > Original commit: `f86f8e9` on `main`, 2026-06-17.
 > These files are **SOTA dimensional research templates** with `{{TEMPLATE}}`
 > placeholders. They document the methodology and dimensions, not the

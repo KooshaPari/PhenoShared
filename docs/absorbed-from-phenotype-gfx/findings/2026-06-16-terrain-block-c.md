@@ -3,7 +3,7 @@
 **Audit date:** 2026-06-16 (original); 2026-06-18 (re-issued verdict)
 **Auditor:** Block-C chat (per-repo audit pass)
 **Tracker:** [phenotype-registry#75 (SSOT)](https://github.com/KooshaPari/phenotype-registry/pull/75) — strategic merge #1 (GFX SDK)
-**Verdict at a glance:** **SUPERSEDE → `KooshaPari/phenotype-gfx` via PR #10 (commit `61c1617`).** This repo is a net-donor of design ideas (hexagonal ports, `net48`/`$(WorldBoxManaged)` contract) but a net-sink of speculative surface area (mock ports, docstring bloat, hand-rolled Unity stub). The C# `terrain` core is ported to Rust and absorbed into `phenotype-gfx/src/terrain/` (per ADR-004, single Rust core + thin FFI edges). The source repo `KooshaPari/phenotype-terrain` is **to be archived** once PR #10 merges; no downgrade path to preserve.
+**Verdict at a glance:** **SUPERSEDE → `<REDACTED>/phenotype-gfx` via PR #10 (commit `61c1617`).** This repo is a net-donor of design ideas (hexagonal ports, `net48`/`$(WorldBoxManaged)` contract) but a net-sink of speculative surface area (mock ports, docstring bloat, hand-rolled Unity stub). The C# `terrain` core is ported to Rust and absorbed into `phenotype-gfx/src/terrain/` (per ADR-004, single Rust core + thin FFI edges). The source repo `<REDACTED>/phenotype-terrain` is **to be archived** once PR #10 merges; no downgrade path to preserve.
 **Long-term home:** <https://github.com/KooshaPari/phenotype-gfx> (PR #10)
 
 ---
@@ -15,7 +15,7 @@
 crate collection, preserving the C#-only Unity-consumer path documented in
 the README.
 
-**Re-issued verdict (2026-06-18, L5-113):** **SUPERSEDE → `KooshaPari/phenotype-gfx`
+**Re-issued verdict (2026-06-18, L5-113):** **SUPERSEDE → `<REDACTED>/phenotype-gfx`
 via PR #10 (commit `61c1617`).** The umbrella-sister layout is **replaced** by
 the **single Rust core + thin FFI edges** pattern mandated by ADR-004. The C#
 implementation is **ported to Rust** and absorbed into

@@ -3,7 +3,7 @@ import os
 
 def test_triage_malicious_pth():
     triage = TriageEngine()
-    sample_path = "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-dep-guard/tests/samples/malicious_pkg"
+    sample_path = "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-dep-guard/tests/samples/malicious_pkg"
     
     findings = triage.triage_dependency(sample_path)
     print(f"Found {len(findings)} findings in {sample_path}")

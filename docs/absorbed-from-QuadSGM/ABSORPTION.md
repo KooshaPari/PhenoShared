@@ -1,6 +1,6 @@
 # Absorbed from QuadSGM
 
-**Source:** `KooshaPari/QuadSGM` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/QuadSGM` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-QuadSGM/`
 **Tracked file count:** 708
 

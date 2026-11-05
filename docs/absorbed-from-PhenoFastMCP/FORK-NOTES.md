@@ -4,7 +4,7 @@ Last updated: 2026-06-17 (re-forked as proper GitHub fork)
 
 ## REQUIRED: GitHub fork relationship
 
-`KooshaPari/PhenoFastMCP` **must** remain `fork: true` with parent
+`<REDACTED>/PhenoFastMCP` **must** remain `fork: true` with parent
 `PrefectHQ/fastmcp`. This enables:
 
 - GitHub "Sync fork" / compare against upstream
@@ -51,7 +51,7 @@ git push origin 'refs/heads/*:refs/heads/*'
 git push origin 'refs/tags/*:refs/tags/*'
 ```
 
-Verified after proper re-fork: **140 branches** on `KooshaPari/PhenoFastMCP`.
+Verified after proper re-fork: **140 branches** on `<REDACTED>/PhenoFastMCP`.
 
 Pull-request heads are preserved **locally** in the mirror bare repo at
 `fastmcp.git` for cherry-pick / merge review. They cannot live on GitHub as refs.

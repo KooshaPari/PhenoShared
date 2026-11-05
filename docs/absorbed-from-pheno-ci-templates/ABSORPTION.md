@@ -1,6 +1,6 @@
 # Absorbed from pheno-ci-templates (post-deletion)
 
-**Source:** `KooshaPari/pheno-ci-templates` (deleted from GitHub before local absorption)
+**Source:** `<REDACTED>/pheno-ci-templates` (deleted from GitHub before local absorption)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-ci-templates/`
 **Tracked file count:** 3
 

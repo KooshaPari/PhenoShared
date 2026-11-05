@@ -10,7 +10,7 @@ Paginary is a federated documentation hub that brings together content from mult
 
 ### 1. PhenoHandbook → apps/handbook/
 
-**Source**: `/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoHandbook`
+**Source**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoHandbook`
 
 **Content Scope**:
 - Organizational playbooks and operational guides
@@ -29,7 +29,7 @@ Paginary is a federated documentation hub that brings together content from mult
 
 ### 2. PhenoSpecs → apps/specs/
 
-**Source**: `/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs`
+**Source**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoSpecs`
 
 **Content Scope**:
 - Feature specifications (PRDs, FRs)
@@ -48,7 +48,7 @@ Paginary is a federated documentation hub that brings together content from mult
 
 ### 3. phenoXdd → apps/xdd/
 
-**Source**: `/Users/kooshapari/CodeProjects/Phenotype/repos/phenoXdd` (or similar)
+**Source**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenoXdd` (or similar)
 
 **Content Scope**:
 - Test-Driven Development (TDD) patterns
@@ -67,7 +67,7 @@ Paginary is a federated documentation hub that brings together content from mult
 
 ### 4. phenotype-journeys → apps/journeys/
 
-**Source**: `/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-journeys`
+**Source**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-journeys`
 
 **Content Scope**:
 - User journey flows (feature, onboarding, integration, operational)

@@ -27,7 +27,7 @@ on:
   pull_request:
 jobs:
   gates:
-    uses: KooshaPari/phenotype-gates/.github/workflows/org-gates.yml@v0
+    uses: <REDACTED>/phenotype-gates/.github/workflows/org-gates.yml@v0
     with:
       msrv: "1.75.0"
       gate-action-ref: "<pinned-sha-of-phenotype-gates-action>"

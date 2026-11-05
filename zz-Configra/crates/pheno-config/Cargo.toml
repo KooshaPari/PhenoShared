@@ -11,8 +11,8 @@ categories = ["config", "rust-patterns"]
 # Absorbed into Configra per ADR-031 follow-up (L5-104.7). The crate
 # name and public API are preserved verbatim — consumers continue to
 # depend on `pheno-config` exactly as before. Only the source-of-
-# truth repo has moved from KooshaPari/phenotype-apps (where the
-# meta-repo's pheno-config/ subdir lived) to KooshaPari/Configra.
+# truth repo has moved from <REDACTED>/phenotype-apps (where the
+# meta-repo's pheno-config/ subdir lived) to <REDACTED>/Configra.
 publish = true
 rust-version = "1.82"
 

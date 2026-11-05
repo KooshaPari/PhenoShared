@@ -3,7 +3,7 @@
 ## Project Overview
 - **Name**: NanoVMS (Nano Virtual Machine Services)
 - **Description**: Go-based runtime and CLI for 3-tier isolation: WASM, gVisor, and Firecracker
-- **Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/nanovms`
+- **Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/nanovms`
 - **Language Stack**: Go 1.23+; Node.js only for VitePress docs tooling
 - **Published**: Private (Phenotype org)
 

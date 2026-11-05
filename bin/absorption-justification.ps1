@@ -6,7 +6,7 @@
 #
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File bin\absorption-justification.ps1 `
-#     -Repos "KooshaPari/foo,KooshaPari/bar" `
+#     -Repos "<REDACTED>/foo,<REDACTED>/bar" `
 #     [-RegistryRoot PATH] [-AuditsDir PATH] `
 #     [-Template PATH] [-Disposition PATH] `
 #     [-DryRun] [-Verbose]

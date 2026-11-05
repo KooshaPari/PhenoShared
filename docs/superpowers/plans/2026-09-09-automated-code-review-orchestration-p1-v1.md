@@ -1027,7 +1027,7 @@ raise SystemExit(main())
 
 Run:
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
 PYTHON=/tmp/cr-roster-venv/bin/python
 STATE_DIR=$(mktemp -d)
 PYTHONPATH=cr_roster:cr_router $PYTHON -m cr_router --state-root "$STATE_DIR" list
@@ -1062,7 +1062,7 @@ Expected output (all three commands exit 0):
 
 Run:
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
 PYTHON=/tmp/cr-roster-venv/bin/python
 STATE_DIR=$(mktemp -d)
 PYTHONPATH=cr_roster:cr_router $PYTHON -c "
@@ -1090,7 +1090,7 @@ pick 4: gemini-code
 
 Run:
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
 PYTHON=/tmp/cr-roster-venv/bin/python
 STATE_DIR=$(mktemp -d)
 PYTHONPATH=cr_roster:cr_router $PYTHON -m cr_router --state-root "$STATE_DIR" pick >/dev/null 2>&1
@@ -1227,7 +1227,7 @@ Expected: one commit on `cr-orchestration/p1-router`.
 
 Run:
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
 PYTHON=/tmp/cr-roster-venv/bin/python
 find cr_roster cr_router -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null
 PYTHONPATH=cr_roster:cr_router $PYTHON -m pytest cr_roster/tests/ cr_router/tests/ -v --no-header 2>&1 | tail -45
@@ -1255,7 +1255,7 @@ cr_router/tests/test_router.py::... 9 tests ... PASSED
 
 Run:
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
 PYTHON=/tmp/cr-roster-venv/bin/python
 STATE_DIR=$(mktemp -d)
 echo "=== pick 1 (real) ==="
@@ -1282,7 +1282,7 @@ Expected:
 
 Run:
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
 PYTHON=/tmp/cr-roster-venv/bin/python
 STATE_DIR=$(mktemp -d)
 # Force every provider into the "limited to 1 use, then exhausted" state by
@@ -1317,7 +1317,7 @@ Expected:
 
 Run:
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
 echo "=== files added on this branch ==="
 git diff --name-status origin/main..HEAD | grep -E "^A" | sort
 echo ""
@@ -1337,7 +1337,7 @@ Expected:
 
 Run:
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
 echo "=== all paths touched by branch (SP1 + SP2) ==="
 git diff --name-only origin/main..HEAD | sort
 echo ""
@@ -1353,7 +1353,7 @@ Expected:
 
 Run:
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
 git reflog | grep -iE "push" | head -5
 echo "(empty = no push in this session)"
 ```
@@ -1364,7 +1364,7 @@ Expected: empty. **P1 must not push to origin** (operator decision).
 
 Run:
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
 git status --porcelain
 echo "(empty = clean)"
 echo ""

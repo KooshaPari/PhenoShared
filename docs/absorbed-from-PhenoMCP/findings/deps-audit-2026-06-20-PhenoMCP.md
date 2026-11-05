@@ -2,7 +2,7 @@
 
 ## Scope
 
-- **Project**: PhenoMCP at `/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMCP`
+- **Project**: PhenoMCP at `/Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoMCP`
 - **Stacks**: Rust (primary), Python (bindings)
 - **Tools**: `cargo tree --workspace`, `cargo metadata`, `Cargo.lock` analysis
 

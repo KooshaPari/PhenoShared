@@ -25,38 +25,38 @@
 # ── catch-all owner ────────────────────────────────────────────────────────
 # Every PR must get approval from at least one of these reviewers unless
 # a more specific block below overrides.
-* @KooshaPari
+* @<REDACTED>
 
 # ── ownership split (example; uncomment + adapt) ──────────────────────────
 # Platform / infra owns CI and deployment surface.
-# /.github/        @KooshaPari/phenotype-platform
-# /infrastructure/ @KooshaPari/phenotype-platform
-# /Cargo.toml      @KooshaPari/phenotype-platform
-# /Taskfile.yml    @KooshaPari/phenotype-platform
-# /justfile        @KooshaPari/phenotype-platform
-# /lefthook.yml    @KooshaPari/phenotype-platform
-# /deny.toml       @KooshaPari/phenotype-platform
-# /renovate.json5  @KooshaPari/phenotype-platform
-# /.editorconfig   @KooshaPari/phenotype-platform
+# /.github/        @<REDACTED>/phenotype-platform
+# /infrastructure/ @<REDACTED>/phenotype-platform
+# /Cargo.toml      @<REDACTED>/phenotype-platform
+# /Taskfile.yml    @<REDACTED>/phenotype-platform
+# /justfile        @<REDACTED>/phenotype-platform
+# /lefthook.yml    @<REDACTED>/phenotype-platform
+# /deny.toml       @<REDACTED>/phenotype-platform
+# /renovate.json5  @<REDACTED>/phenotype-platform
+# /.editorconfig   @<REDACTED>/phenotype-platform
 #
 # Docs team owns documentation surface.
-# /docs/           @KooshaPari/phenotype-docs
-# /README.md       @KooshaPari/phenotype-docs
-# /CHANGELOG.md    @KooshaPari/phenotype-docs
-# /cliff.toml      @KooshaPari/phenotype-docs
-# /templates/      @KooshaPari/phenotype-docs
+# /docs/           @<REDACTED>/phenotype-docs
+# /README.md       @<REDACTED>/phenotype-docs
+# /CHANGELOG.md    @<REDACTED>/phenotype-docs
+# /cliff.toml      @<REDACTED>/phenotype-docs
+# /templates/      @<REDACTED>/phenotype-docs
 #
 # Security team owns secrets, signing, and audit configs.
-# /SECURITY.md     @KooshaPari/phenotype-security
-# /.github/workflows/reusable-self-merge-gate.yml @KooshaPari/phenotype-security
-# /.github/workflows/reusable-policy-gate.yml    @KooshaPari/phenotype-security
-# /trufflehog.yml  @KooshaPari/phenotype-security
+# /SECURITY.md     @<REDACTED>/phenotype-security
+# /.github/workflows/reusable-self-merge-gate.yml @<REDACTED>/phenotype-security
+# /.github/workflows/reusable-policy-gate.yml    @<REDACTED>/phenotype-security
+# /trufflehog.yml  @<REDACTED>/phenotype-security
 #
 # Rust crates — ownership of individual crates can be set per-crate.
-# /crates/quality-gate/    @KooshaPari/phenotype-quality
-# /crates/release-cut/     @KooshaPari/phenotype-release
-# /crates/fr-coverage/     @KooshaPari/phenotype-fr
-# /crates/agent-orchestrator/ @KooshaPari/phenotype-agents
+# /crates/quality-gate/    @<REDACTED>/phenotype-quality
+# /crates/release-cut/     @<REDACTED>/phenotype-release
+# /crates/fr-coverage/     @<REDACTED>/phenotype-fr
+# /crates/agent-orchestrator/ @<REDACTED>/phenotype-agents
 
 # ── path-based opt-out (example) ───────────────────────────────────────────
 # Uncomment to mark a path as "do-not-require-review"; useful for vendored

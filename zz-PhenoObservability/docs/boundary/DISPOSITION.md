@@ -2,7 +2,7 @@
 
 **Status:** Approved assessment  
 **Date:** 2026-06-17  
-**Repo:** `KooshaPari/PhenoObservability`  
+**Repo:** `<REDACTED>/PhenoObservability`  
 **Charter:** [`phenotype-registry/docs/rationalization/boundary-shaping.md`](https://github.com/KooshaPari/phenotype-registry/blob/main/docs/rationalization/boundary-shaping.md)  
 **Audit:** [`docs/audit/BLOCK-C-AUDIT.md`](../audit/BLOCK-C-AUDIT.md)  
 **Registry:** [`phenotype-registry/BOUNDARY_OWNERS.md`](https://github.com/KooshaPari/phenotype-registry/blob/main/BOUNDARY_OWNERS.md) — `observe` domain  

@@ -26,7 +26,7 @@ Examples of unacceptable behavior:
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the project maintainer at kooshapari@users.noreply.github.com.
+reported to the project maintainer at <REDACTED>@users.noreply.github.com.
 
 ## Attribution
 

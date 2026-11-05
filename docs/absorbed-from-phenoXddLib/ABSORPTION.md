@@ -1,6 +1,6 @@
 # Absorbed from phenoXddLib (post-deletion)
 
-**Source:** `KooshaPari/phenoXddLib` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/phenoXddLib` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-phenoXddLib/`
 
 ## Status

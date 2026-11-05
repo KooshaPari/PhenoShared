@@ -7,8 +7,8 @@
 
 ## Why
 
-`KooshaPari/Configra` (created 2026-03-25) is the original config framework intent.
-`KooshaPari/phenotype-config` (created 2026-06-17) was a duplicate per ADR-022 RFC 002.
+`<REDACTED>/Configra` (created 2026-03-25) is the original config framework intent.
+`<REDACTED>/phenotype-config` (created 2026-06-17) was a duplicate per ADR-022 RFC 002.
 **ADR-031 consolidates: `phenotype-config` → `Configra`.**
 
 ## Source
@@ -18,7 +18,7 @@ It contains ~64 LoC of file-loading ports + hexagonal architecture (domain/appli
 
 ## Target
 
-`KooshaPari/Configra` (rename), with `crates/settly/` as the canonical substrate.
+`<REDACTED>/Configra` (rename), with `crates/settly/` as the canonical substrate.
 
 ## Migration steps (T19)
 
@@ -48,8 +48,8 @@ It contains ~64 LoC of file-loading ports + hexagonal architecture (domain/appli
 ## Consequence
 
 After T19.5 lands:
-- `KooshaPari/Configra` is the **canonical** Rust config repo (with `settly` crate)
-- `KooshaPari/phenotype-config` is **deprecated** (README redirect to Configra)
-- `KooshaPari/Conft` (TS edge per ADR-022) is **unaffected**
+- `<REDACTED>/Configra` is the **canonical** Rust config repo (with `settly` crate)
+- `<REDACTED>/phenotype-config` is **deprecated** (README redirect to Configra)
+- `<REDACTED>/Conft` (TS edge per ADR-022) is **unaffected**
 
 L5-104.7 — T19 (Configra absorb)

@@ -121,7 +121,7 @@ Comprehensive performance analysis of 66,746 lines of Rust, 4,792 lines of Pytho
 
 ## Related Documentation
 
-- **Phenotype AgilePlus**: `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`
+- **Phenotype AgilePlus**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`
 - **Global CLAUDE Instructions**: `~/.claude/CLAUDE.md`
 - **Project Instructions**: `../CLAUDE.md`
 

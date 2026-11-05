@@ -3,9 +3,9 @@
 <!-- Slop issues are expected and intentionally present as part of an HITL-less -->
 <!-- /minimized AI-DD metaproject of learning, refining, and building brute-force -->
 <!-- training for both agents and the human operator. -->
-![Downloads](https://img.shields.io/github/downloads/KooshaPari/PhenoObservability/total?style=flat-square&label=downloads&color=blue)
-![GitHub release](https://img.shields.io/github/v/release/KooshaPari/PhenoObservability?style=flat-square&label=release)
-![License](https://img.shields.io/github/license/KooshaPari/PhenoObservability?style=flat-square)
+![Downloads](https://img.shields.io/github/downloads/<REDACTED>/PhenoObservability/total?style=flat-square&label=downloads&color=blue)
+![GitHub release](https://img.shields.io/github/v/release/<REDACTED>/PhenoObservability?style=flat-square&label=release)
+![License](https://img.shields.io/github/license/<REDACTED>/PhenoObservability?style=flat-square)
 ![AI-Slop](https://img.shields.io/badge/AI--DD-Slop%20Expected-orange?style=flat-square)
 ![AI-Only-Maintained](https://img.shields.io/badge/Planned%20%26%20Maintained%20by-AI%20Agents%20Only-red?style=flat-square)
 ![HITL-less](https://img.shields.io/badge/HITL--less%20AI--DD-metaproject-yellow?style=flat-square)
@@ -143,8 +143,8 @@ Two source repos have been absorbed as workspace members under `crates/`:
 
 | Crate | Path | Source repo | Absorption PR | Source parity |
 |---|---|---|---|---|
-| **`metrickit`** | `crates/metrickit/` | [`KooshaPari/Metron`](https://github.com/KooshaPari/Metron) | [#157](https://github.com/KooshaPari/PhenoObservability/pull/157) (merged 2026-06-17) | byte-identical `src/`, `tests/`, `README.md`; workspace-aligned `Cargo.toml` |
-| **`tracingkit`** | `crates/tracingkit/` | [`KooshaPari/Traceon`](https://github.com/KooshaPari/Traceon) | [#161](https://github.com/KooshaPari/PhenoObservability/pull/161) (merged 2026-06-17) | byte-identical `src/`, `README.md`; workspace-aligned `Cargo.toml` |
+| **`metrickit`** | `crates/metrickit/` | [`<REDACTED>/Metron`](https://github.com/KooshaPari/Metron) | [#157](https://github.com/KooshaPari/PhenoObservability/pull/157) (merged 2026-06-17) | byte-identical `src/`, `tests/`, `README.md`; workspace-aligned `Cargo.toml` |
+| **`tracingkit`** | `crates/tracingkit/` | [`<REDACTED>/Traceon`](https://github.com/KooshaPari/Traceon) | [#161](https://github.com/KooshaPari/PhenoObservability/pull/161) (merged 2026-06-17) | byte-identical `src/`, `README.md`; workspace-aligned `Cargo.toml` |
 
 See [`docs/migrations/metron-traceon-merge-2026-06-18.md`](docs/migrations/metron-traceon-merge-2026-06-18.md) for the full P3 completion record (validation evidence, source-archive gate, downstream-consumer impact, post-absorption drift analysis).
 

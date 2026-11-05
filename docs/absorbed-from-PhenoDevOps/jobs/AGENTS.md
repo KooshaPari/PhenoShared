@@ -4,7 +4,7 @@
 
 - **Name**: jobs (Job Board & Recruitment Platform)
 - **Description**: Job posting and candidate matching platform with AI-powered recommendations
-- **Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/jobs`
+- **Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/jobs`
 - **Language Stack**: TypeScript, Next.js, Node.js 20+, PostgreSQL
 - **Published**: Private (Phenotype org)
 
@@ -12,7 +12,7 @@
 
 ```bash
 # Navigate to project
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/jobs
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/jobs
 
 # Install dependencies
 npm install

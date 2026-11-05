@@ -46,7 +46,7 @@ Specs: [HexaKit docs/genesis/STANDARD.md](https://github.com/KooshaPari/HexaKit/
 
 | Action | Authority |
 |--------|-----------|
-| Merge to `main` | KooshaPari + 1 reviewer |
+| Merge to `main` | <REDACTED> + 1 reviewer |
 | Agent-authored PR | Allowed per [review.md](review.md) |
 | Scope expansion | Charter amendment + intent synthesis update |
 | New absorbed repo subtree | Absorption proof + registry update |

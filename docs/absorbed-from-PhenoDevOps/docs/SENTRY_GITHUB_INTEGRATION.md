@@ -5,7 +5,7 @@ Complete walkthrough for integrating Sentry with GitHub for automatic issue crea
 ## Prerequisites
 
 - Sentry account with projects created for AgilePlus, phenotype-infrakit, and heliosCLI
-- Admin access to KooshaPari GitHub organization
+- Admin access to <REDACTED> GitHub organization
 - Admin access to Sentry organization
 
 ## Step-by-Step Setup
@@ -65,12 +65,12 @@ Complete walkthrough for integrating Sentry with GitHub for automatic issue crea
 
 3. **Enable Issue Creation:**
    - Toggle "Create GitHub issues"
-   - Select repository: `KooshaPari/AgilePlus`
+   - Select repository: `<REDACTED>/AgilePlus`
    - Click "Save"
 
 4. **Repeat for:**
-   - phenotype-infrakit project → `KooshaPari/phenotype-infrakit`
-   - heliosCLI project → `KooshaPari/heliosCLI`
+   - phenotype-infrakit project → `<REDACTED>/phenotype-infrakit`
+   - heliosCLI project → `<REDACTED>/heliosCLI`
 
 ### Phase 3: Configure Alert Rules
 
@@ -111,7 +111,7 @@ Actions:
 
 1. **In AgilePlus:**
    ```bash
-   cd /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus
+   cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus
    SENTRY_DSN="your-dsn-here" cargo test --lib sentry_config -- --nocapture
    ```
 

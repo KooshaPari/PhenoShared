@@ -10,8 +10,8 @@
 
 | Concern | Original location | New canonical Configra location |
 |---|---|---|
-| Universal config management (layered configs, validation, environment-aware settings) | `KooshaPari:Settly:src/`, `benches/`, `fuzz/` | superseded by [`Configra:crates/settly/`](../../crates/settly/) (the canonical hexagonal `settly` crate) |
-| Documentation (ADR.md, AGENTS.md, charter.md, intent.md, FUNCTIONAL_REQUIREMENTS.md, PRD.md, SPEC.md, etc.) | `KooshaPari/Settly:{ADR.md,AGENTS.md,charter.md,intent.md,FUNCTIONAL_REQUIREMENTS.md,PRD.md,SPEC.md,...}` | preserved in Settly (ARCHIVED) |
+| Universal config management (layered configs, validation, environment-aware settings) | `<REDACTED>:Settly:src/`, `benches/`, `fuzz/` | superseded by [`Configra:crates/settly/`](../../crates/settly/) (the canonical hexagonal `settly` crate) |
+| Documentation (ADR.md, AGENTS.md, charter.md, intent.md, FUNCTIONAL_REQUIREMENTS.md, PRD.md, SPEC.md, etc.) | `<REDACTED>/Settly:{ADR.md,AGENTS.md,charter.md,intent.md,FUNCTIONAL_REQUIREMENTS.md,PRD.md,SPEC.md,...}` | preserved in Settly (ARCHIVED) |
 
 ## Migration status
 
@@ -23,7 +23,7 @@
 
 - Settly was the original "universal configuration management" framework with layered configs and validation.
 - Per ADR-031, the canonical substrate is `Configra:crates/settly/` (hexagonal architecture: domain/application/adapters/infrastructure).
-- The 4 settly-* repos mentioned in ADR-032 ("settle-adapter deprecation — 4 settly-* repos archived") do not exist as separate GitHub repos on KooshaPari; they were either sub-crates within Settly (and superseded by `Configra:crates/settly/`) or planned but never created.
+- The 4 settly-* repos mentioned in ADR-032 ("settle-adapter deprecation — 4 settly-* repos archived") do not exist as separate GitHub repos on <REDACTED>; they were either sub-crates within Settly (and superseded by `Configra:crates/settly/`) or planned but never created.
 
 ## L5-110 implementation log
 

@@ -1,6 +1,6 @@
 # Absorbed from pheno-cost-card
 
-**Source:** `KooshaPari/pheno-cost-card`
+**Source:** `<REDACTED>/pheno-cost-card`
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-cost-card/`
 **Tracked file count:** 32
 

@@ -1,6 +1,6 @@
 # Absorbed from vibeproxy
 
-**Source:** `KooshaPari/vibeproxy` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/vibeproxy` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-vibeproxy/`
 **Tracked file count:** 207
 

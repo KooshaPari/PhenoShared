@@ -514,9 +514,9 @@ Audit of GitHub-hosted external dependencies beyond crates.io.
 | Dependency | Type | Usage | Assessment |
 |------------|------|-------|------------|
 | `AgilePlus/agileplus` | Self | Workspace reference | OK |
-| `KooshaPari/agileplus-plugin-core` | Plugin | Optional dependency | Review |
-| `KooshaPari/agileplus-plugin-git` | Plugin | Optional dependency | Review |
-| `KooshaPari/agileplus-plugin-sqlite` | Plugin | Optional dependency | Review |
+| `<REDACTED>/agileplus-plugin-core` | Plugin | Optional dependency | Review |
+| `<REDACTED>/agileplus-plugin-git` | Plugin | Optional dependency | Review |
+| `<REDACTED>/agileplus-plugin-sqlite` | Plugin | Optional dependency | Review |
 | `phenotype/agileplus-proto` | Proto | Go package path | OK |
 
 ### Plugin Dependencies
@@ -1553,7 +1553,7 @@ Comprehensive audit identified unused dependencies and version inconsistencies i
 | `parking_lot` | 0.12 | workspace | NONE (0 crates) | **UNUSED** | 🔴 CRITICAL |
 | `moka` | 0.12 | workspace | NONE (0 crates) | **UNUSED** | 🔴 CRITICAL |
 
-**Action:** Remove from `/Users/kooshapari/CodeProjects/Phenotype/repos/Cargo.toml` lines 24-26.
+**Action:** Remove from `/Users/<REDACTED>/CodeProjects/Phenotype/repos/Cargo.toml` lines 24-26.
 
 ### Version Drift (Update Required)
 

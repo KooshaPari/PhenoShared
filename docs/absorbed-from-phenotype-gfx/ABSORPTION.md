@@ -1,6 +1,6 @@
 # Absorbed from phenotype-gfx
 
-**Source:** `KooshaPari/phenotype-gfx`
+**Source:** `<REDACTED>/phenotype-gfx`
 **Target:** `phenotype-tooling/docs/absorbed-from-phenotype-gfx/`
 **Tracked file count:** 257
 

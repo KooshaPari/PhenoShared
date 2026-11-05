@@ -1,7 +1,7 @@
 # Migration: `Conft` (TS edge) — relationship to `Configra`
 
 **Date:** 2026-06-18
-**ADR:** [ADR-031 — `KooshaPari/Configra` is the canonical config substrate](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/ADR-031-configra-absorb.md)
+**ADR:** [ADR-031 — `<REDACTED>/Configra` is the canonical config substrate](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/ADR-031-configra-absorb.md)
 **Companion ADR:** [ADR-022 — config consolidation (Rust/TS edge split)](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-15/ADR-022-config-consolidation.md)
 
 ---
@@ -21,8 +21,8 @@ The split itself remains in force:
 
 | Language | Canonical repo                        | Role                              |
 |----------|---------------------------------------|-----------------------------------|
-| Rust     | [`KooshaPari/Configra`](https://github.com/KooshaPari/Configra) | Core config substrate             |
-| TypeScript | [`KooshaPari/Conft`](https://github.com/KooshaPari/Conft)    | TS edge layer (Zod-validated bindings) |
+| Rust     | [`<REDACTED>/Configra`](https://github.com/KooshaPari/Configra) | Core config substrate             |
+| TypeScript | [`<REDACTED>/Conft`](https://github.com/KooshaPari/Conft)    | TS edge layer (Zod-validated bindings) |
 
 So: `Conft` does **not** migrate *into* `Configra`. It sits **alongside**
 `Configra` as the polyglot counterpart.

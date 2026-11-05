@@ -266,6 +266,6 @@ If `grep` returns nothing for all 6 letters, your file is valid.
 - **Template version:** 1.0
 - **Author:** Phenotype Org holistic audit, 2026-06-16
 - **Audit that produced it:** `FLEET-AUDIT-30-PILLAR.md` (S7 P0)
-- **Instantiated for:** `PhenoMCP` (KooshaPari/PhenoMCP), 2026-06-16
+- **Instantiated for:** `PhenoMCP` (<REDACTED>/PhenoMCP), 2026-06-16
 - **Lifts:** S7 from 0 (absent) to 2 (wired). Components covered: 12 / 12.
 - **License:** Same as the parent repo (MIT OR Apache-2.0)

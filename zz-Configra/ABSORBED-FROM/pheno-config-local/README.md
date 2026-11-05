@@ -1,7 +1,7 @@
 # ABSORBED-FROM: `pheno-config` (local-only)
 
 **Original location:** `repos/pheno-config/` (local-only directory in the monorepo)
-**Status:** N/A (not a GitHub repo; `gh api repos/KooshaPari/pheno-config` returns 404)
+**Status:** N/A (not a GitHub repo; `gh api repos/<REDACTED>/pheno-config` returns 404)
 **Absorbed into Configra:** [Configra PR #45](https://github.com/KooshaPari/Configra/pull/45) (byte-identical 645-LoC copy)
 
 ---
@@ -25,7 +25,7 @@
 
 ## Notes
 
-- `repos/pheno-config/` is a local-only workspace member with multiple stale remotes (pointing to Dmouse92/AgilePlus, KooshaPari/FocalPoint, KooshaPari/phenoShared, etc.). It is NOT a separate GitHub repo.
+- `repos/pheno-config/` is a local-only workspace member with multiple stale remotes (pointing to Dmouse92/AgilePlus, <REDACTED>/FocalPoint, <REDACTED>/phenoShared, etc.). It is NOT a separate GitHub repo.
 - The content of `repos/pheno-config/src/lib.rs` and `Configra:crates/pheno-config/src/lib.rs` are **byte-identical** (645 LoC, same line count, same content).
 - Future cleanup: the local `repos/pheno-config/` directory should be physically deleted after a fleet-wide announcement. NOT in L5-110 scope.
 

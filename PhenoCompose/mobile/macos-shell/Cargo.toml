@@ -5,7 +5,7 @@ edition = "2021"
 description = "PhenoCompose macOS shell-extension scaffold — swift-rs bridge to AppKit + launchd plist host. PILLAR-TAXONOMY-v2 L121/L130."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/KooshaPari/PhenoCompose"
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 publish = false
 
 [features]

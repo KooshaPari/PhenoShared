@@ -9,7 +9,7 @@ description = "Shared Python utility library for the Phenotype org: load_config,
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "KooshaPari", email = "koosha@example.com" }]
+authors = [{ name = "<REDACTED>", email = "<REDACTED>@example.com" }]
 keywords = ["utility", "config", "logging", "argparse", "datetime"]
 classifiers = [
     "Development Status :: 4 - Beta",

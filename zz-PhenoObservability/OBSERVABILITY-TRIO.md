@@ -1,10 +1,10 @@
 # Observability Trio (cross-reference)
 
-Three repos on KooshaPari cover observability / tracing / logging:
+Three repos on <REDACTED> cover observability / tracing / logging:
 
-  - KooshaPari/PhenoObservability  (Rust, 1606KB, 2026-09-09) — KEEP
-  - KooshaPari/pheno-tracing       (Rust, 287KB,  2026-09-09) — candidate submodule
-  - KooshaPari/Logify              (Rust, 174KB,  2026-09-10) — candidate absorb or move to phenoUtils
+  - <REDACTED>/PhenoObservability  (Rust, 1606KB, 2026-09-09) — KEEP
+  - <REDACTED>/pheno-tracing       (Rust, 287KB,  2026-09-09) — candidate submodule
+  - <REDACTED>/Logify              (Rust, 174KB,  2026-09-10) — candidate absorb or move to phenoUtils
 
 ## Dependency graph
 

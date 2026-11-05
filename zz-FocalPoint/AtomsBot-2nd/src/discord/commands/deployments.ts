@@ -29,8 +29,8 @@ const pexec = promisify(execFile);
 // - App (single project) default points to the deploy subdirectory
 // - Group default points to the repo root
 // NOTE: corrected to use 'clean/deploy/atoms.tech' for app, and 'clean/deploy' for group
-const DEFAULT_REPO_PATH_APP = '/Users/kooshapari/temp-PRODVERCEL/485/clean/deploy/atoms.tech';
-const DEFAULT_REPO_PATH_GROUP = '/Users/kooshapari/temp-PRODVERCEL/485/clean/deploy';
+const DEFAULT_REPO_PATH_APP = '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/deploy/atoms.tech';
+const DEFAULT_REPO_PATH_GROUP = '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/deploy';
 
 export const data = {
   name: 'deployments',

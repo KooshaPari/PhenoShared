@@ -23,7 +23,7 @@ async function ensureDir(p: string) {
 async function main() {
   const [,, nameArg, portArg] = process.argv;
   const tunnelId = process.env.TUNNEL_ID || process.env.TUNNEL_ID?.trim();
-  const domain = (process.env.TUNNEL_DOMAIN || 'kooshapari.com').toLowerCase();
+  const domain = (process.env.TUNNEL_DOMAIN || '<REDACTED>.com').toLowerCase();
   const name = dnsSafeSlug(nameArg || process.env.SRVC || 'local');
   const port = parseInt(portArg || process.env.PORT || '3000', 10);
 

@@ -21,9 +21,9 @@ Use `go build` to confirm the repo compiles, then `go test` to verify the curren
 <!-- /minimized AI-DD metaproject of learning, refining, and building brute-force -->
 <!-- training for both agents and the human operator. -->
 
-![Downloads](https://img.shields.io/github/downloads/KooshaPari/PhenoCompose/total?style=flat-square&label=downloads&color=blue) [![AI slop inside](https://sladge.net/badge.svg)](https://sladge.net)
-![GitHub release](https://img.shields.io/github/v/release/KooshaPari/PhenoCompose?style=flat-square&label=release)
-![License](https://img.shields.io/github/license/KooshaPari/PhenoCompose?style=flat-square)
+![Downloads](https://img.shields.io/github/downloads/<REDACTED>/PhenoCompose/total?style=flat-square&label=downloads&color=blue) [![AI slop inside](https://sladge.net/badge.svg)](https://sladge.net)
+![GitHub release](https://img.shields.io/github/v/release/<REDACTED>/PhenoCompose?style=flat-square&label=release)
+![License](https://img.shields.io/github/license/<REDACTED>/PhenoCompose?style=flat-square)
 ![AI-Slop](https://img.shields.io/badge/AI--DD-Slop%20Expected-orange?style=flat-square)
 ![AI-Only-Maintained](https://img.shields.io/badge/Planned%20%26%20Maintained%20by-AI%20Agents%20Only-red?style=flat-square)
 ![HITL-less](https://img.shields.io/badge/HITL--less%20AI--DD-metaproject-yellow?style=flat-square)
@@ -52,16 +52,16 @@ Progress: █████░░░░░ 50%
 
 # NVMS - NanoVM Service (Unified)
 
-[![Build](https://img.shields.io/github/actions/workflow/status/KooshaPari/PhenoCompose/rust-ci.yml?branch=main&label=build)](https://github.com/KooshaPari/PhenoCompose/actions/workflows/rust-ci.yml)
-[![Release](https://img.shields.io/github/v/release/KooshaPari/PhenoCompose?include_prereleases&sort=semver)](https://github.com/KooshaPari/PhenoCompose/releases)
-[![License](https://img.shields.io/github/license/KooshaPari/PhenoCompose)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/<REDACTED>/PhenoCompose/rust-ci.yml?branch=main&label=build)](https://github.com/KooshaPari/PhenoCompose/actions/workflows/rust-ci.yml)
+[![Release](https://img.shields.io/github/v/release/<REDACTED>/PhenoCompose?include_prereleases&sort=semver)](https://github.com/KooshaPari/PhenoCompose/releases)
+[![License](https://img.shields.io/github/license/<REDACTED>/PhenoCompose)](LICENSE)
 [![Phenotype](https://img.shields.io/badge/Phenotype-org-blueviolet)](https://github.com/KooshaPari)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![CI](https://github.com/KooshaPari/PhenoCompose/actions/workflows/ci.yml/badge.svg)](https://github.com/KooshaPari/PhenoCompose/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/badge/go-1.21%2B-00ADD8.svg)](https://go.dev)
 
-> **Merged Implementation**: KooshaPari/nanovms + BytePort/nvms + PhenoCompose Driver
+> **Merged Implementation**: <REDACTED>/nanovms + BytePort/nvms + PhenoCompose Driver
 
 > **Consolidated**: As of 2026-06-14, all polyglot bindings (Rust, Go, Mojo, Zig) have been migrated. See thegent/nvms and nanovms/sdk/rust for the canonical implementations.
 
@@ -118,7 +118,7 @@ NVMS provides **3-tier isolation** for secure, efficient application deployment:
 
 | Component                 | Source             | Status     | Contribution                 |
 | ------------------------- | ------------------ | ---------- | ---------------------------- |
-| **Core 3-tier isolation** | KooshaPari/nanovms | ✅ Complete | WASM/gVisor/Firecracker      |
+| **Core 3-tier isolation** | <REDACTED>/nanovms | ✅ Complete | WASM/gVisor/Firecracker      |
 | **AWS deployment**        | BytePort/nvms      | ✅ Merged   | Firecracker orchestration    |
 | **Unified interface**     | PhenoCompose       | ✅ New      | Rust driver, standardization |
 

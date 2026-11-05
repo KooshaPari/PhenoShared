@@ -26,7 +26,7 @@ This project is registered in the Phenotype registry system. The local
 registry entry lives at `projects/phenotype-gates.json` (consumed by the
 Phenotype build tooling) and is mirrored upstream in:
 
-- **Registry index:** [KooshaPari/phenotype-registry](https://github.com/KooshaPari/phenotype-registry)
+- **Registry index:** [<REDACTED>/phenotype-registry](https://github.com/KooshaPari/phenotype-registry)
 - **Master index file:** `registry.json`
 - **Project entry (upstream):** `projects/phenotype-gates.json`
 

@@ -9,6 +9,6 @@ description = "phenotype http client core — Phenotype infrastructure crate (Ph
 documentation = "https://docs.rs/phenotype-http-client-core"
 keywords = ["phenotype", "pheno-proc", "core"]
 categories = ["data-structures", "network-programming", "command-line-utilities"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [dependencies]

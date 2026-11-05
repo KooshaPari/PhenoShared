@@ -1,8 +1,8 @@
 # HeliosApp Codeowners
 # Primary maintainer
-* @KooshaPari
+* @<REDACTED>
 
 # App ownership
-/src/ @KooshaPari
-/public/ @KooshaPari
-/.github/workflows/ @KooshaPari
+/src/ @<REDACTED>
+/public/ @<REDACTED>
+/.github/workflows/ @<REDACTED>

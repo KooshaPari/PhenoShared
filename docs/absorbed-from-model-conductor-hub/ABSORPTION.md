@@ -1,6 +1,6 @@
 # Absorbed from model-conductor-hub (post-deletion)
 
-**Source:** `KooshaPari/model-conductor-hub` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/model-conductor-hub` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-model-conductor-hub/`
 
 ## Status

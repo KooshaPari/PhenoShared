@@ -1,6 +1,6 @@
 # Profila (migrated)
 
-Runtime CPU/memory/I/O/code-complexity profiler toolkit absorbed from archived `KooshaPari/Profila` (2026-06-16).
+Runtime CPU/memory/I/O/code-complexity profiler toolkit absorbed from archived `<REDACTED>/Profila` (2026-06-16).
 
 ```bash
 cd profiling

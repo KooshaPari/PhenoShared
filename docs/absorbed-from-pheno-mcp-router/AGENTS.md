@@ -49,6 +49,6 @@ router.serve()
 
 ## Reference
 
-- See `/Users/kooshapari/CodeProjects/Phenotype/repos/FLEET_100TASK_DAG_V4.md`
+- See `/Users/<REDACTED>/CodeProjects/Phenotype/repos/FLEET_100TASK_DAG_V4.md`
   §63.1 (V10 L10 Security) and §78.6 (V13 grand-total).
 - See `dispatch-mcp` and `cheap-llm-mcp` for the existing 2 consumers.

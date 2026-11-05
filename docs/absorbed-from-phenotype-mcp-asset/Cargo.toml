@@ -54,6 +54,6 @@ name = "phenotype_mcp_asset"
 path = "src/lib.rs"
 
 # Standalone crate — opt out of any parent workspace.
-# This crate is destined to be `KooshaPari/phenotype-mcp-asset` (a separate
+# This crate is destined to be `<REDACTED>/phenotype-mcp-asset` (a separate
 # GitHub repo), so it must build independently of any parent workspace.
 [workspace]

@@ -95,7 +95,7 @@ USER nonroot:nonroot
 
 services:
   cli:
-    image: ghcr.io/kooshapari/phenotype-tooling/cli:${CLI_TAG}
+    image: ghcr.io/<REDACTED>/phenotype-tooling/cli:${CLI_TAG}
     deploy:
       replicas: 4
       update_config:
@@ -116,7 +116,7 @@ services:
       - "8080:8080"
 
   core:
-    image: ghcr.io/kooshapari/phenotype-tooling/core:${CORE_TAG}
+    image: ghcr.io/<REDACTED>/phenotype-tooling/core:${CORE_TAG}
     deploy:
       replicas: 2
     healthcheck:
@@ -125,7 +125,7 @@ services:
       - PT_STREAM_CHANNEL=${CORE_CHANNEL}
 
   ops:
-    image: ghcr.io/kooshapari/phenotype-tooling/ops:${OPS_TAG}
+    image: ghcr.io/<REDACTED>/phenotype-tooling/ops:${OPS_TAG}
     deploy:
       replicas: 1
     healthcheck:
@@ -352,7 +352,7 @@ jobs:
         run: |
           docker build \
             --target runtime-${{ inputs.stream }} \
-            --tag ghcr.io/kooshapari/phenotype-tooling/${{ inputs.stream }}:${{ inputs.tag }} \
+            --tag ghcr.io/<REDACTED>/phenotype-tooling/${{ inputs.stream }}:${{ inputs.tag }} \
             --build-arg STREAM=${{ inputs.stream }} \
             .
 
@@ -360,7 +360,7 @@ jobs:
         if: ${{ !inputs.dry_run }}
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-          docker push ghcr.io/kooshapari/phenotype-tooling/${{ inputs.stream }}:${{ inputs.tag }}
+          docker push ghcr.io/<REDACTED>/phenotype-tooling/${{ inputs.stream }}:${{ inputs.tag }}
 
       - name: Run pt deploy
         if: ${{ !inputs.dry_run }}
@@ -421,13 +421,13 @@ jobs:
         run: |
           docker build \
             --target runtime-${{ matrix.stream }} \
-            --tag ghcr.io/kooshapari/phenotype-tooling/${{ matrix.stream }}:${{ steps.manifest.outputs.tag }}-canary \
+            --tag ghcr.io/<REDACTED>/phenotype-tooling/${{ matrix.stream }}:${{ steps.manifest.outputs.tag }}-canary \
             .
 
       - name: Push canary image
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-          docker push ghcr.io/kooshapari/phenotype-tooling/${{ matrix.stream }}:${{ steps.manifest.outputs.tag }}-canary
+          docker push ghcr.io/<REDACTED>/phenotype-tooling/${{ matrix.stream }}:${{ steps.manifest.outputs.tag }}-canary
 
       - name: Deploy canary + observe
         run: |

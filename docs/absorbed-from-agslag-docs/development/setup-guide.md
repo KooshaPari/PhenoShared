@@ -12,7 +12,7 @@ This guide will help you set up the MCP Platform components for local developmen
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/kooshapari/agslag.git
+git clone https://github.com/KooshaPari/agslag.git
 cd agslag
 ```
 

@@ -9,9 +9,9 @@
 
 | Repo | Role |
 |------|------|
-| **KooshaPari/PhenoFastMCP-rust** | Tier-0 framework fork; parent **`Dicklesworthstone/fastmcp_rust`** |
+| **<REDACTED>/PhenoFastMCP-rust** | Tier-0 framework fork; parent **`Dicklesworthstone/fastmcp_rust`** |
 | **JSBtechnologies/FastRMCP** | Cherry-pick reference only (this doc) |
-| **KooshaPari/PhenoRMCP** | Official `rmcp` spec SDK — separate lane |
+| **<REDACTED>/PhenoRMCP** | Official `rmcp` spec SDK — separate lane |
 
 FastRMCP must **never** become the PhenoFastMCP-rust parent or wholesale merge source.
 

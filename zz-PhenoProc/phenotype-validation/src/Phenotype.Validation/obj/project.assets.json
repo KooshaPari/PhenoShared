@@ -2208,19 +2208,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/kooshapari/.nuget/packages/": {}
+    "/Users/<REDACTED>/.nuget/packages/": {}
   },
   "project": {
     "version": "0.1.0",
     "restore": {
-      "projectUniqueName": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj",
+      "projectUniqueName": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj",
       "projectName": "Phenotype.Validation",
-      "projectPath": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj",
-      "packagesPath": "/Users/kooshapari/.nuget/packages/",
-      "outputPath": "/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/",
+      "projectPath": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/Phenotype.Validation.csproj",
+      "packagesPath": "/Users/<REDACTED>/.nuget/packages/",
+      "outputPath": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/kooshapari/.nuget/NuGet/NuGet.Config"
+        "/Users/<REDACTED>/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net9.0"

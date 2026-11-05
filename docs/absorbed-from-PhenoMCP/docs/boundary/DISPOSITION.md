@@ -2,7 +2,7 @@
 
 **Status:** Approved assessment  
 **Date:** 2026-06-17  
-**Repo:** `KooshaPari/PhenoMCP`  
+**Repo:** `<REDACTED>/PhenoMCP`  
 **Charter:** [`phenotype-registry/docs/rationalization/boundary-shaping.md`](https://github.com/KooshaPari/phenotype-registry/blob/main/docs/rationalization/boundary-shaping.md)  
 **Audit:** [`docs/audit/BLOCK-C-AUDIT.md`](../audit/BLOCK-C-AUDIT.md)  
 **Authority:** [ADR-017](https://github.com/KooshaPari/PhenoSpecs/blob/main/adrs/017-mcp-polyrepo-boundaries.md), [ADR-019](https://github.com/KooshaPari/PhenoSpecs/blob/main/adrs/019-mcp-runtime-implementation-deps.md)  

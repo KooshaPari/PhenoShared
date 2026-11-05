@@ -8,7 +8,7 @@ repository = "https://github.com/KooshaPari/PhenoProc"
 documentation = "https://docs.rs/phenotype-errors"
 keywords = ["phenotype", "pheno-proc", "error"]
 categories = ["rust-patterns"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [dependencies]
 phenotype-error-core = { workspace = true }

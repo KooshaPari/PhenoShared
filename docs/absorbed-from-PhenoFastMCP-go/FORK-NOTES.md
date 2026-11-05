@@ -31,6 +31,6 @@ Track merges into `phenotype/superset` (create from latest release tag):
 
 ## Related
 
-- Python: KooshaPari/PhenoFastMCP
-- Rust: KooshaPari/PhenoFastMCP-rust (fastmcp_rust), KooshaPari/PhenoRMCP (rmcp)
-- Servers: KooshaPari/PhenoMCPServers
+- Python: <REDACTED>/PhenoFastMCP
+- Rust: <REDACTED>/PhenoFastMCP-rust (fastmcp_rust), <REDACTED>/PhenoRMCP (rmcp)
+- Servers: <REDACTED>/PhenoMCPServers

@@ -9,4 +9,4 @@ Phenotype-org repo (e.g. `phenotype-mcp` / `PhenoMCP`) and publish independently
 The current `phenotype-observably-macros` dependency should become a proper
 published crate dependency rather than a workspace path-dep.
 
-Upstream reference: KooshaPari/PhenoObservability — refactor/remove-domain-squatters
+Upstream reference: <REDACTED>/PhenoObservability — refactor/remove-domain-squatters

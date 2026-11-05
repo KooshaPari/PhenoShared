@@ -11,7 +11,7 @@
 133 |          "test-forum-1": "channel-123",
 
   Plugin: vite:esbuild
-  File: /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumManager.test.ts
+  File: /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumManager.test.ts
 
 ⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
 Error: Terminating worker thread

@@ -1,6 +1,6 @@
 # Traceon migration
 
-`KooshaPari/Traceon` (`tracingkit`, archived) proposed a hexagonal distributed tracing framework.
+`<REDACTED>/Traceon` (`tracingkit`, archived) proposed a hexagonal distributed tracing framework.
 
 ## Absorption status
 

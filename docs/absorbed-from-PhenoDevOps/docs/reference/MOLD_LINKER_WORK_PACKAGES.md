@@ -241,7 +241,7 @@ Recommended for CI/CD integration: YES / NO
 **Time**: 10 minutes
 **Description**: Verify mold rustflags are present and correct
 
-**File**: `/Users/kooshapari/CodeProjects/Phenotype/repos/.cargo/config.toml`
+**File**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/.cargo/config.toml`
 
 Expected current state:
 ```toml
@@ -395,7 +395,7 @@ RUSTFLAGS="" cargo build --release
 **Time**: 10 minutes
 **Description**: Review the newly added mold-benchmark job
 
-**File**: `/Users/kooshapari/CodeProjects/Phenotype/repos/.github/workflows/benchmark.yml`
+**File**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/.github/workflows/benchmark.yml`
 
 **Verification**:
 ```bash

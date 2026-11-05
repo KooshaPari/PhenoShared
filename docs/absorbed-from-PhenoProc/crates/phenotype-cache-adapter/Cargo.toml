@@ -8,7 +8,7 @@ description = "phenotype cache adapter — Phenotype infrastructure crate (Pheno
 documentation = "https://docs.rs/phenotype-cache-adapter"
 keywords = ["phenotype", "pheno-proc", "cache"]
 categories = ["caching"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [lib]
 path = "src/lib.rs"

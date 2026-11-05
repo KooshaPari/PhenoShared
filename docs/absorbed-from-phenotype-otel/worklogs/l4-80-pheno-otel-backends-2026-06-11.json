@@ -1,19 +1,19 @@
 {
   "status": "imported",
   "task_id": "L4-80",
-  "title": "phenotype-otel-backends — extensible observability backend registry imported to KooshaPari/phenotype-otel (2026-06-17 wrap-up)",
+  "title": "phenotype-otel-backends — extensible observability backend registry imported to <REDACTED>/phenotype-otel (2026-06-17 wrap-up)",
   "date": "2026-06-17",
   "agent_id": "forge",
   "branch": "import/l4-80-pheno-otel-backends-2026-06-17",
   "source": {
-    "repo": "KooshaPari/repos",
+    "repo": "<REDACTED>/repos",
     "branch": "chore/l4-80-pheno-otel-backends-2026-06-11",
     "feat_commit": "5b84a2837d",
     "worklog_commit": "69fe8cddee",
     "worktree": "/private/tmp/l4-80-wt"
   },
   "destination": {
-    "repo": "KooshaPari/phenotype-otel",
+    "repo": "<REDACTED>/phenotype-otel",
     "branch": "import/l4-80-pheno-otel-backends-2026-06-17",
     "pr_number": null,
     "pr_url": null
@@ -65,11 +65,11 @@
     "rust_msrv": "1.75 (per phenotype-otel-backends/Cargo.toml)"
   },
   "constraints_respected": [
-    "Branch is local-only and pushed via gh PR to KooshaPari/phenotype-otel under the import/l4-80-... branch name.",
-    "Auth: gh active as KooshaPari (Dmouse92 inactive in keyring).",
+    "Branch is local-only and pushed via gh PR to <REDACTED>/phenotype-otel under the import/l4-80-... branch name.",
+    "Auth: gh active as <REDACTED> (Dmouse92 inactive in keyring).",
     "No touch of other crates in the workspace beyond adding the [workspace] section to root Cargo.toml.",
     "CI workflows unchanged.",
     "Did NOT push to Dmouse92/* remotes.",
-    "Did NOT create a new KooshaPari repo (phenotype-otel already exists; per graduation policy, pheno-otel-backends belongs as a sub-crate of the existing phenotype-otel repo, not as a standalone repo)."
+    "Did NOT create a new <REDACTED> repo (phenotype-otel already exists; per graduation policy, pheno-otel-backends belongs as a sub-crate of the existing phenotype-otel repo, not as a standalone repo)."
   ]
 }

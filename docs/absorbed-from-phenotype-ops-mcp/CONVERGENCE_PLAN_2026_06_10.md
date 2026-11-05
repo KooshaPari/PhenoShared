@@ -70,9 +70,9 @@ phenotype-ops-mcp/                   # Go host (canonical)
 - [ ] Identify which provider CLI/HTTP surface is canonical (cheap_llm vs dispatch)
 
 ### Phase 2 — Build Go bridge
-- [ ] `go mod init github.com/kooshapari/phenotype-ops-mcp` (if not done)
+- [ ] `go mod init github.com/KooshaPari/phenotype-ops-mcp` (if not done)
 - [ ] Add `providers/cheap_llm/provider.go` calling cheap-llm-mcp via subprocess
-- [ ] Add `tools/dispatch/dispatch.go` consuming `github.com/kooshapari/thegent-dispatch`
+- [ ] Add `tools/dispatch/dispatch.go` consuming `github.com/KooshaPari/thegent-dispatch`
 - [ ] Wire into main MCP server
 - [ ] Add tests
 

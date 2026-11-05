@@ -190,7 +190,7 @@ Tip: If you see “Forum channel ID not configured”, map it with `/setup forum
   - Or via setup: `/setup forums set forum_id:deployments channel:#deployments`
 - Start a deployment post:
   - `/deployments start [env]` → fills a modal with:
-    - Repo path (defaults to `/Users/kooshapari/temp-PRODVERCEL/485/clean/atoms.tech`)
+    - Repo path (defaults to `/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atoms.tech`)
     - Branch (optional; default `production`)
     - Deployment notes (optional)
 

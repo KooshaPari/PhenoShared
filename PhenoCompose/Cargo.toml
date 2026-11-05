@@ -51,7 +51,7 @@ rust-version = "1.75"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/KooshaPari/PhenoCompose"
 description = "PhenoCompose - Phenotype deployment composition (NVMS driver + Rust FFI bindings)"
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 publish = false
 
 [workspace.dependencies]

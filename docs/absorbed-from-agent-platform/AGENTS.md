@@ -1,4 +1,4 @@
-# AGENTS.md — KooshaPari/agent-platform
+# AGENTS.md — <REDACTED>/agent-platform
 
 **Status:** ACTIVE substrate — interface domain only.
 **Governance:** [ADR-023 (agent-effort governance)](../../../../../../docs/adr/2026-06-15/ADR-023-agent-effort-governance.md) at the monorepo root.
@@ -49,7 +49,7 @@ ports/                          <-- the entire surface area of this repo
 | Modality | Trait | Production adapter | Backend |
 |---|---|---|---|
 | **Mobile** (Android + iOS) | `DeviceStage` | `MobileDeviceAdapter` (`ports/adapters/mobile.ts`) | ADB (Android) + `mobile-mcp` MCP server (iOS) |
-| **Desktop** (macOS + Linux + Windows) | `DesktopStage` (sub-trait of `DeviceStage`) | `DesktopStageAdapter` (`ports/adapters/desktop.ts`) | `EidolonStage` → `KooshaPari/Eidolon eidolon-desktop` (Core Graphics / xdotool) |
+| **Desktop** (macOS + Linux + Windows) | `DesktopStage` (sub-trait of `DeviceStage`) | `DesktopStageAdapter` (`ports/adapters/desktop.ts`) | `EidolonStage` → `<REDACTED>/Eidolon eidolon-desktop` (Core Graphics / xdotool) |
 | **Sandbox** (VM, Docker, Firecracker, gVisor) | `DeviceStage` | `SandboxAdapter` (`ports/adapters/sandbox.ts`) | `EidolonSandboxTransport` → Eidolon MCP |
 | **Browser** (Chromium, Firefox, WebKit) | `DeviceStage` | `BrowserAdapter` (`ports/adapters/browser.ts`) | `PlaywrightMcpTransport` → Playwright MCP server |
 
@@ -128,7 +128,7 @@ agent-runtime side: `ForgeRuntime`, `CodexRuntime`, `ClaudeRuntime`
 
 - Agent runtime business logic → lives in `phenotype-hub` /
   `phenotype-bus` / per-app domain crates.
-- Native device control → lives in `KooshaPari/Eidolon` (Rust).
-- MCP server implementations → live in `KooshaPari/mobile-mcp` etc.
+- Native device control → lives in `<REDACTED>/Eidolon` (Rust).
+- MCP server implementations → live in `<REDACTED>/mobile-mcp` etc.
 - Device-specific UI / rendering → lives in app-level repos
   (e.g. `Civis` is the only ACTIVE app consumer of `DeviceStage`).

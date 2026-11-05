@@ -1,6 +1,6 @@
 # Absorbed from phenotype-e2e-base
 
-**Source:** `KooshaPari/phenotype-e2e-base`
+**Source:** `<REDACTED>/phenotype-e2e-base`
 **Target:** `phenotype-tooling/docs/absorbed-from-phenotype-e2e-base/`
 **Tracked file count:** 26
 
@@ -33,7 +33,7 @@ All tracked source files from `git ls-files` are preserved here, plus this manif
     playwright.config.ts
     tests/agileplus.spec.ts
     tests/byteport.spec.ts
-    tests/kooshapari.spec.ts
+    tests/<REDACTED>.spec.ts
     tests/phenokits.spec.ts
     tests/phenotype-ts-utils.spec.ts
     tests/projects.spec.ts

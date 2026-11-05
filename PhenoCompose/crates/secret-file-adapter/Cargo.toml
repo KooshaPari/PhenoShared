@@ -11,7 +11,7 @@ repository = "https://github.com/KooshaPari/PhenoCompose"
 documentation = "https://docs.rs/phenocompose-secret-file-adapter"
 keywords = ["phenotype", "pheno-compose", "adapter", "secret", "file"]
 categories = ["development-tools", "filesystem"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [lib]
 path = "src/lib.rs"

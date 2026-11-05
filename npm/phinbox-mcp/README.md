@@ -1,13 +1,13 @@
-# @kooshapari/phinbox-mcp
+# @<REDACTED>/phinbox-mcp
 
 Native OS popup elicitation for autonomous agents — prebuilt MCP server binary.
 
 ## Install
 
 ```sh
-npm install -g @kooshapari/phinbox-mcp
+npm install -g @<REDACTED>/phinbox-mcp
 # or
-bun add -g @kooshapari/phinbox-mcp
+bun add -g @<REDACTED>/phinbox-mcp
 ```
 
 ## Usage

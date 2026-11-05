@@ -1,6 +1,6 @@
 # Absorbed from phenoXdd
 
-**Source:** `KooshaPari/phenoXdd` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/phenoXdd` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-phenoXdd/`
 **Tracked file count:** 72
 

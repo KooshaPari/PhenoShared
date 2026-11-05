@@ -10,12 +10,12 @@
 
 | Server | Repo | Lang | Framework | Transport | Status | Tool prefix |
 |---|---|---|---|---|---|---|
-| dispatch-mcp | KooshaPari/dispatch-mcp | Python | FastMCP 3.x | stdio | Alive | `dispatch_*` |
-| cheap-llm-mcp | KooshaPari/cheap-llm-mcp | Python | FastMCP 2.x | stdio | **Graduated → PhenoMCP** | (unprefixed) |
-| KaskMan (MCP) | KooshaPari/KaskMan | Node/TS | `@modelcontextprotocol/sdk` 1.x | stdio | Alive | `rd-platform-*` |
-| kmobile (MCP) | KooshaPari/kmobile | Rust | hand-rolled JSON-RPC | stdio | Alive | `device_*`,`simulator_*`,`project_*`,`test_*`,`mobile_*` |
-| MCPForge | KooshaPari/MCPForge | Go | `mark3labs/mcp-go` 0.25 | stdio | Alive | LSP semantic tools (get-definition, references, rename, diagnostics) |
-| PhenoMCP | KooshaPari/PhenoMCP | Polyglot (Rust core + Python bridge) | FastMCP bridge over Rust core | stdio (+ streamable-HTTP planned) | Partial — Python FastMCP bridge works; root Rust binary has no transport/registry yet | `agent_*`,`governance_*`,`knowledge_*`,`policy_*`,`session_*`,`workflow_*` |
+| dispatch-mcp | <REDACTED>/dispatch-mcp | Python | FastMCP 3.x | stdio | Alive | `dispatch_*` |
+| cheap-llm-mcp | <REDACTED>/cheap-llm-mcp | Python | FastMCP 2.x | stdio | **Graduated → PhenoMCP** | (unprefixed) |
+| KaskMan (MCP) | <REDACTED>/KaskMan | Node/TS | `@modelcontextprotocol/sdk` 1.x | stdio | Alive | `rd-platform-*` |
+| kmobile (MCP) | <REDACTED>/kmobile | Rust | hand-rolled JSON-RPC | stdio | Alive | `device_*`,`simulator_*`,`project_*`,`test_*`,`mobile_*` |
+| MCPForge | <REDACTED>/MCPForge | Go | `mark3labs/mcp-go` 0.25 | stdio | Alive | LSP semantic tools (get-definition, references, rename, diagnostics) |
+| PhenoMCP | <REDACTED>/PhenoMCP | Polyglot (Rust core + Python bridge) | FastMCP bridge over Rust core | stdio (+ streamable-HTTP planned) | Partial — Python FastMCP bridge works; root Rust binary has no transport/registry yet | `agent_*`,`governance_*`,`knowledge_*`,`policy_*`,`session_*`,`workflow_*` |
 
 ## Tool surfaces
 

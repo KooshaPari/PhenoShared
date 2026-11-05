@@ -1,7 +1,7 @@
 # Absorbed from helios-router — 2026-06-18
 
-**Source:** `KooshaPari/helios-router` (deleted 2026-06-18)
-**Target:** `KooshaPari/phenotype-tooling/docs/absorbed-from-helios-router/`
+**Source:** `<REDACTED>/helios-router` (deleted 2026-06-18)
+**Target:** `<REDACTED>/phenotype-tooling/docs/absorbed-from-helios-router/`
 
 ## What Was Here
 

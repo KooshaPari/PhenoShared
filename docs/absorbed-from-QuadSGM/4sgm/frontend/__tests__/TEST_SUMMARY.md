@@ -195,13 +195,13 @@ describe('SessionPanel', () => {
 
 ## Files Included
 
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/lib/session-api.test.ts`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/lib/ai-client.test.ts`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/hooks/use-advanced-chat.test.ts`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/types/session.test.ts`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/types/sse.test.ts`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/components/session-panel.test.tsx`
-- `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/components/home-page-client.test.tsx`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/lib/session-api.test.ts`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/lib/ai-client.test.ts`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/hooks/use-advanced-chat.test.ts`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/types/session.test.ts`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/types/sse.test.ts`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/components/session-panel.test.tsx`
+- `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend/__tests__/components/home-page-client.test.tsx`
 
 ## Running Tests
 

@@ -10,11 +10,11 @@
 
 | Concern | Original location | New canonical Configra location |
 |---|---|---|
-| `settly` domain (`Config`, `ConfigError`, `ConfigKitError`, `ConfigValue`, `ConfigSource`, `ConfigFormat`, etc.) | `KooshaPari/phenotype-config:crates/settly/src/domain/` | [`Configra:crates/settly/src/domain/`](../../crates/settly/src/domain/) |
-| `settly` application (use cases, ports — `Loader` port, `ConfigPort`, `SecretPort`, etc.) | `KooshaPari/phenotype-config:crates/settly/src/application/` | [`Configra:crates/settly/src/application/`](../../crates/settly/src/application/) |
-| `settly` adapters (file sources, env sources, TOML/JSON adapters) | `KooshaPari/phenotype-config:crates/settly/src/adapters/` | [`Configra:crates/settly/src/adapters/`](../../crates/settly/src/adapters/) |
-| `settly` infrastructure (logging, secret gating, caching) | `KooshaPari/phenotype-config:crates/settly/src/infrastructure/` | [`Configra:crates/settly/src/infrastructure/`](../../crates/settly/src/infrastructure/) |
-| `CANONICAL_FROM_PHENO_SHARED_CONFIG.md` (stale, re-pointed) | `KooshaPari/phenotype-config:crates/settly/CANONICAL_FROM_PHENO_SHARED_CONFIG.md` | superseded by [Configra:crates/settly/CANONICAL.md](../../crates/settly/CANONICAL.md) |
+| `settly` domain (`Config`, `ConfigError`, `ConfigKitError`, `ConfigValue`, `ConfigSource`, `ConfigFormat`, etc.) | `<REDACTED>/phenotype-config:crates/settly/src/domain/` | [`Configra:crates/settly/src/domain/`](../../crates/settly/src/domain/) |
+| `settly` application (use cases, ports — `Loader` port, `ConfigPort`, `SecretPort`, etc.) | `<REDACTED>/phenotype-config:crates/settly/src/application/` | [`Configra:crates/settly/src/application/`](../../crates/settly/src/application/) |
+| `settly` adapters (file sources, env sources, TOML/JSON adapters) | `<REDACTED>/phenotype-config:crates/settly/src/adapters/` | [`Configra:crates/settly/src/adapters/`](../../crates/settly/src/adapters/) |
+| `settly` infrastructure (logging, secret gating, caching) | `<REDACTED>/phenotype-config:crates/settly/src/infrastructure/` | [`Configra:crates/settly/src/infrastructure/`](../../crates/settly/src/infrastructure/) |
+| `CANONICAL_FROM_PHENO_SHARED_CONFIG.md` (stale, re-pointed) | `<REDACTED>/phenotype-config:crates/settly/CANONICAL_FROM_PHENO_SHARED_CONFIG.md` | superseded by [Configra:crates/settly/CANONICAL.md](../../crates/settly/CANONICAL.md) |
 
 ## Migration status
 
@@ -25,7 +25,7 @@
 ## Notes
 
 - The `settly` hexagonal crate is the canonical config framework per ADR-022 (preserved in ADR-031).
-- The `settly` source code is now duplicated in two places: `KooshaPari/phenotype-config:crates/settly/` (preserved, DEPRECATED repo) and `Configra:crates/settly/` (canonical). The duplication is intentional during the 28-day archive grace period (2026-07-15).
+- The `settly` source code is now duplicated in two places: `<REDACTED>/phenotype-config:crates/settly/` (preserved, DEPRECATED repo) and `Configra:crates/settly/` (canonical). The duplication is intentional during the 28-day archive grace period (2026-07-15).
 - The `phenotype-config` repo will be archived on 2026-07-15; the `phenotype-config:crates/settly/` copy will be effectively historical after that date.
 
 ## L5-110 implementation log

@@ -12,7 +12,7 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # Configuration
-PROJECT_ROOT="/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm"
+PROJECT_ROOT="/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm"
 PG_DATA_DIR="${HOME}/Library/PostgreSQL/15/data"
 PG_USER="user"
 PG_PASSWORD="password"

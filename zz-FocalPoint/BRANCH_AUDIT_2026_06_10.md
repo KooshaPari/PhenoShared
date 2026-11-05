@@ -1,12 +1,12 @@
 # Branch Audit - 2026-06-10
 
-Scope: local repository at /Users/kooshapari/CodeProjects/Phenotype/repos, including local branches and all remote-tracking branches from git branch -a / git for-each-ref.
+Scope: local repository at /Users/<REDACTED>/CodeProjects/Phenotype/repos, including local branches and all remote-tracking branches from git branch -a / git for-each-ref.
 
 Sources used:
 - git branch -a / git for-each-ref refs/heads refs/remotes for branch inventory.
 - git for-each-ref --merged=origin/main for merged-into-main classification.
 - git log --all for local PR-number evidence.
-- gh pr list --repo KooshaPari/FocalPoint --state all --limit 300 --json ... was attempted, but GitHub API access failed with: error connecting to api.github.com. Closed-PR remnant values below are inferred from local branch/log evidence, not live GitHub state.
+- gh pr list --repo <REDACTED>/FocalPoint --state all --limit 300 --json ... was attempted, but GitHub API access failed with: error connecting to api.github.com. Closed-PR remnant values below are inferred from local branch/log evidence, not live GitHub state.
 
 Total refs audited: 167
 

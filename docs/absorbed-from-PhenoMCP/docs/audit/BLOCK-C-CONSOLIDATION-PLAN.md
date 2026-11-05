@@ -1,4 +1,4 @@
-# Block-C Consolidation Plan — KooshaPari/PhenoMCP
+# Block-C Consolidation Plan — <REDACTED>/PhenoMCP
 
 **Date:** 2026-06-17  
 **Status:** Approved for execution  
@@ -80,7 +80,7 @@ Execute high-value items from PR #157 ponytail table (see audit §Ponytail lens)
 | ID | Task | Acceptance |
 |----|------|------------|
 | C4.1 | Close/supersede open chore PRs (#154–#162) with disposition link | No conflicting merges |
-| C4.2 | GitHub archive `KooshaPari/PhenoMCP` | `isArchived: true` |
+| C4.2 | GitHub archive `<REDACTED>/PhenoMCP` | `isArchived: true` |
 | C4.3 | phenotype-registry `sd-retire-05` audit close references disposition PR | Lane complete |
 | C4.4 | phenodag `sd-retire-03` PhenoMCP row → **ARCHIVED** | DAG green |
 

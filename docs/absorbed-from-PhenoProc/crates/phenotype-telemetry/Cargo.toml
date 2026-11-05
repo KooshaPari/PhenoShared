@@ -9,7 +9,7 @@ description = "phenotype telemetry — Phenotype infrastructure crate (PhenoProc
 documentation = "https://docs.rs/phenotype-telemetry"
 keywords = ["phenotype", "pheno-proc", "telemetry"]
 categories = ["development-tools::profiling"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [dependencies]
 serde = { workspace = true }

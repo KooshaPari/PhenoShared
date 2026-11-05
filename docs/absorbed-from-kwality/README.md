@@ -1,7 +1,7 @@
-# Absorbed from KooshaPari/kwality — archival reference
+# Absorbed from <REDACTED>/kwality — archival reference
 
 This directory was extracted from branch-only artifacts in the
-[KooshaPari/kwality](https://github.com/KooshaPari/kwality) repository.
+[<REDACTED>/kwality](https://github.com/KooshaPari/kwality) repository.
 These files exist on kwality topic branches but were never merged to
 `kwality/main`. They are preserved here for historical / audit reference.
 
@@ -21,7 +21,7 @@ These files exist on kwality topic branches but were never merged to
 
 ## Duplicate evidence note
 
-KooshaPari/phenotype-tooling **already contains** equivalent artifacts:
+<REDACTED>/phenotype-tooling **already contains** equivalent artifacts:
 
 - [`docs/slsa.md`](../slsa.md) — SLSA documentation
 - [`.github/workflows/release-attestation.yml`](../../.github/workflows/release-attestation.yml) — release attestation workflow

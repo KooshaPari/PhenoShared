@@ -5,7 +5,7 @@ Criterion-based benchmarks for the most-trafficked value types.
 ## Running benchmarks
 
 ```bash
-cargo bench --manifest-path /Users/kooshapari/CodeProjects/PhenoCompose-clean/Cargo.toml -p phenocompose-benches
+cargo bench --manifest-path /Users/<REDACTED>/CodeProjects/PhenoCompose-clean/Cargo.toml -p phenocompose-benches
 ```
 
 ## Current benchmarks (L6)

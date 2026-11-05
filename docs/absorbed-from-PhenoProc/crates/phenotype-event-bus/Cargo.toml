@@ -9,6 +9,6 @@ description = "phenotype event bus — Phenotype infrastructure crate (PhenoProc
 documentation = "https://docs.rs/phenotype-event-bus"
 keywords = ["phenotype", "pheno-proc", "event-bus"]
 categories = ["asynchronous"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [dependencies]

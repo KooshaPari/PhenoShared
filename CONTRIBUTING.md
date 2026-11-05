@@ -9,7 +9,7 @@ Standardized Phenotype enterprise contribution guidelines.
   and `cargo test --workspace` pass locally before opening a PR.
 - Document user-facing changes in `CHANGELOG.md` under the `[Unreleased]` section.
 - AgilePlus spec references are required for non-trivial work; see
-  `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`.
+  `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`.
 
 ## Commit Style
 

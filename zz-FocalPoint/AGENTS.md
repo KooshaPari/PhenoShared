@@ -7,7 +7,7 @@
 
 ## Project Overview
 
-The `repos/` directory is a **monorepo of sub-repos** for the Phenotype organization (`KooshaPari` on GitHub). It is the top-level coordination point for ~50+ Rust crates, Python packages, Go modules, and TypeScript packages, organized as either git submodules, worktree containers, or as worktrees of other repos.
+The `repos/` directory is a **monorepo of sub-repos** for the Phenotype organization (`<REDACTED>` on GitHub). It is the top-level coordination point for ~50+ Rust crates, Python packages, Go modules, and TypeScript packages, organized as either git submodules, worktree containers, or as worktrees of other repos.
 
 **It is NOT a single project.** It is a meta-repo that aggregates sibling repos. Each `pheno-*`, `phenotype-*`, `phenodocs-*`, etc. subdirectory is its own repository (or a worktree of one) with its own `Cargo.toml` / `pyproject.toml` / `go.mod` / `package.json` and its own release cadence.
 

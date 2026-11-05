@@ -1,6 +1,6 @@
 # Journey Traceability
 
-Implements the [phenotype-infra journey-traceability standard](https://github.com/kooshapari/phenotype-infra/blob/main/docs/governance/journey-traceability-standard.md).
+Implements the [phenotype-infra journey-traceability standard](https://github.com/KooshaPari/phenotype-infra/blob/main/docs/governance/journey-traceability-standard.md).
 
 A *journey* is a recorded user-facing flow: a sequence of input/output steps (text,
 clicks, screenshots, OCR-ground-truth assertions) that documents how a feature is
@@ -53,8 +53,8 @@ phenotype-journey verify --manifest docs/journeys/manifests/<spec-id>/manifest.j
 
 The same journey CLI is consumed by:
 
-- [`hwLedger`](https://github.com/kooshapari/hwLedger) — TUI flows
-- [`AgilePlus`](https://github.com/kooshapari/AgilePlus) — CLI flows
-- [`thegent`](https://github.com/kooshapari/thegent) — agent session flows
+- [`hwLedger`](https://github.com/KooshaPari/hwLedger) — TUI flows
+- [`AgilePlus`](https://github.com/KooshaPari/AgilePlus) — CLI flows
+- [`thegent`](https://github.com/KooshaPari/thegent) — agent session flows
 
 Each consumer pins to the same `manifest.schema.json` version.

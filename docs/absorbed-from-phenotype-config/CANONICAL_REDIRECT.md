@@ -7,16 +7,16 @@
 ---
 
 This file is a **canonical redirect marker**. Any tooling, CI, or consumer
-that previously pointed at this repository (`KooshaPari/phenotype-config`)
+that previously pointed at this repository (`<REDACTED>/phenotype-config`)
 **MUST** now point at the canonical replacement.
 
 ## Canonical replacement
 
 | Concern | Old repo | New canonical repo |
 |---|---|---|
-| Rust config (canonical) | `KooshaPari/phenotype-config` | [`KooshaPari/Configra`](https://github.com/KooshaPari/Configra) |
-| Rust config (this crate, `settly/`) | `KooshaPari/phenotype-config` (was: `crates/settly/`) | [`KooshaPari/Configra:feat/settly-crate-absorption`](https://github.com/KooshaPari/Configra/pull/44) (will be: `crates/settly/`) |
-| TS edge bindings | `KooshaPari/Conft` | `KooshaPari/Conft` (unaffected per ADR-022) |
+| Rust config (canonical) | `<REDACTED>/phenotype-config` | [`<REDACTED>/Configra`](https://github.com/KooshaPari/Configra) |
+| Rust config (this crate, `settly/`) | `<REDACTED>/phenotype-config` (was: `crates/settly/`) | [`<REDACTED>/Configra:feat/settly-crate-absorption`](https://github.com/KooshaPari/Configra/pull/44) (will be: `crates/settly/`) |
+| TS edge bindings | `<REDACTED>/Conft` | `<REDACTED>/Conft` (unaffected per ADR-022) |
 
 ## Consumers that must update
 

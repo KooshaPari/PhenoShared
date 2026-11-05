@@ -1,4 +1,4 @@
-# Block-C Consolidation Plan — KooshaPari/PhenoObservability
+# Block-C Consolidation Plan — <REDACTED>/PhenoObservability
 
 **Date:** 2026-06-17  
 **Status:** Approved for execution  

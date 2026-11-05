@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
-    { name = "Koosha Pari", email = "kooshapari@kooshapari.com" }
+    { name = "Koosha Pari", email = "<REDACTED>@<REDACTED>.com" }
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",

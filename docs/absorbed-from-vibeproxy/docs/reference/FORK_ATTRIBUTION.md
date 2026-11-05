@@ -16,8 +16,8 @@ This is a maintained fork of [VibeProxy](https://github.com/automazeio/vibeproxy
 ## Fork Maintainer
 
 **Koosha Paridehpour**
-- **GitHub**: https://github.com/kooshapari
-- **Fork Repository**: https://github.com/kooshapari/vibeproxy
+- **GitHub**: https://github.com/KooshaPari
+- **Fork Repository**: https://github.com/KooshaPari/vibeproxy
 
 ## Key Enhancements
 

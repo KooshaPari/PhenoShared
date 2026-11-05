@@ -9,7 +9,7 @@ repository = "https://github.com/KooshaPari/PhenoProc"
 documentation = "https://docs.rs/phenotype-error-macros"
 keywords = ["phenotype", "pheno-proc", "error"]
 categories = ["rust-patterns", "development-tools::procedural-macro-helpers"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [lib]
 proc-macro = true

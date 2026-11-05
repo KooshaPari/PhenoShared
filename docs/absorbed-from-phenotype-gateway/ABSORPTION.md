@@ -1,6 +1,6 @@
 # Absorbed from phenotype-gateway
 
-**Source:** `KooshaPari/phenotype-gateway`
+**Source:** `<REDACTED>/phenotype-gateway`
 **Target:** `phenotype-tooling/docs/absorbed-from-phenotype-gateway/`
 **Tracked file count:** 93
 

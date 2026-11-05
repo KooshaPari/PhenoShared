@@ -3,7 +3,7 @@
 ## Repository Structure
 
 This repository is a **polyglot collection monorepo** under the
-[KooshaPari](https://github.com/KooshaPari) organization.
+[<REDACTED>](https://github.com/KooshaPari) organization.
 
 | Area            | Language | Location                |
 |-----------------|----------|-------------------------|

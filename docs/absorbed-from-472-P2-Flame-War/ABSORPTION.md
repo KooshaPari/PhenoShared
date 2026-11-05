@@ -1,6 +1,6 @@
 # Absorbed from 472-P2-Flame-War (post-deletion)
 
-**Source:** `KooshaPari/472-P2-Flame-War` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/472-P2-Flame-War` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-472-P2-Flame-War/`
 
 ## Status

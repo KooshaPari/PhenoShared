@@ -66,8 +66,8 @@ location**. Three common configurations:
 | Symlink to central cache | `import "/Users/.../phenotype.just"` (host-specific, not recommended) |
 
 The recommended deployment is **git submodule** at the org level:
-`just/` is a submodule of `KooshaPari/phenotype-tooling` pointing to
-`KooshaPari/phenotype-just`. See `/Users/kooshapari/CodeProjects/Phenotype/repos/FLEET_100TASK_DAG_V4.md` §5 for the rollout plan.
+`just/` is a submodule of `<REDACTED>/phenotype-tooling` pointing to
+`<REDACTED>/phenotype-just`. See `/Users/<REDACTED>/CodeProjects/Phenotype/repos/FLEET_100TASK_DAG_V4.md` §5 for the rollout plan.
 
 ## Versioning
 

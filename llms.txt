@@ -1,6 +1,6 @@
 # phenotype-tooling
 
-> Phenotype org internal tooling: usage-poll, agent-forecast, temporal-grounding. Part of the Phenotype-org fleet canonical substrate registry (see KooshaPari/phenotype-registry).
+> Phenotype org internal tooling: usage-poll, agent-forecast, temporal-grounding. Part of the Phenotype-org fleet canonical substrate registry (see <REDACTED>/phenotype-registry).
 
 ## Docs
 - [README.md](README.md): entry point and project overview
@@ -16,5 +16,5 @@
 - Language/runtime: svelte
 - Tier: 2
 - Test coverage: 55%
-- Registry entry: KooshaPari/phenotype-registry/registry/components.lock
-- Maintained by: KooshaPari
+- Registry entry: <REDACTED>/phenotype-registry/registry/components.lock
+- Maintained by: <REDACTED>

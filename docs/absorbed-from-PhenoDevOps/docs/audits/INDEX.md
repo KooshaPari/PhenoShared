@@ -112,7 +112,7 @@
 ## Files Location
 
 ```
-/Users/kooshapari/CodeProjects/Phenotype/repos/docs/audits/
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/docs/audits/
 
 CARGO_WORKSPACE_AUDIT_2026-03-30.md      (Primary report)
 CARGO_AUDIT_QUICK_REFERENCE.md           (Quick summary)

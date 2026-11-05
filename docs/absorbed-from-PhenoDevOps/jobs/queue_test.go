@@ -84,7 +84,7 @@ func TestQueue_Retry(t *testing.T) {
 func TestNewEmailJob(t *testing.T) {
 	payload := EmailPayload{
 		To:      "test@example.com",
-		From:    "noreply@kooshapari.com",
+		From:    "noreply@<REDACTED>.com",
 		Subject: "Test Email",
 		Body:    "Hello World",
 	}

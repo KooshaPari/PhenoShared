@@ -1,6 +1,6 @@
 # Top-level governance files (absorbed)
 
-> **Absorbed from `KooshaPari/phenotype-config` per ADR-031 (L5-110).**
+> **Absorbed from `<REDACTED>/phenotype-config` per ADR-031 (L5-110).**
 > Original commit: `f86f8e9` on `main`, 2026-06-17.
 > Per ADR-031, all `phenotype-config` content migrates to Configra.
 > These 4 top-level governance files (SOTA, charter, intent, review) were

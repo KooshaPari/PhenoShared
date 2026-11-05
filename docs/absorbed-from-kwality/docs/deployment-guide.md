@@ -116,7 +116,7 @@ curl -X POST http://localhost:8080/api/v1/validate/codebase \
 
 ```bash
 # Download and start services
-curl -sSL https://raw.githubusercontent.com/KooshaPari/kwality/main/docker-compose.kwality.yml -o docker-compose.yml
+curl -sSL https://raw.githubusercontent.com/<REDACTED>/kwality/main/docker-compose.kwality.yml -o docker-compose.yml
 
 # Configure environment
 cp .env.example .env
@@ -137,7 +137,7 @@ version: '3.8'
 
 services:
   kwality-orchestrator:
-    image: ghcr.io/kooshapari/kwality/orchestrator:latest
+    image: ghcr.io/<REDACTED>/kwality/orchestrator:latest
     restart: unless-stopped
     environment:
       - KWALITY_ENV=production
@@ -153,7 +153,7 @@ services:
       retries: 3
 
   kwality-runtime-validator:
-    image: ghcr.io/kooshapari/kwality/runtime-validator:latest
+    image: ghcr.io/<REDACTED>/kwality/runtime-validator:latest
     restart: unless-stopped
     privileged: true
     volumes:
@@ -213,26 +213,26 @@ services:
 
   # Multiple orchestrator instances
   kwality-orchestrator-1:
-    image: ghcr.io/kooshapari/kwality/orchestrator:latest
+    image: ghcr.io/<REDACTED>/kwality/orchestrator:latest
     environment:
       - INSTANCE_ID=1
       - CLUSTER_MODE=true
 
   kwality-orchestrator-2:
-    image: ghcr.io/kooshapari/kwality/orchestrator:latest
+    image: ghcr.io/<REDACTED>/kwality/orchestrator:latest
     environment:
       - INSTANCE_ID=2
       - CLUSTER_MODE=true
 
   kwality-orchestrator-3:
-    image: ghcr.io/kooshapari/kwality/orchestrator:latest
+    image: ghcr.io/<REDACTED>/kwality/orchestrator:latest
     environment:
       - INSTANCE_ID=3
       - CLUSTER_MODE=true
 
   # Multiple worker instances
   kwality-worker-pool:
-    image: ghcr.io/kooshapari/kwality/runtime-validator:latest
+    image: ghcr.io/<REDACTED>/kwality/runtime-validator:latest
     deploy:
       replicas: 5
       resources:
@@ -278,7 +278,7 @@ helm install kwality kwality/kwality \
 orchestrator:
   replicas: 3
   image:
-    repository: ghcr.io/kooshapari/kwality/orchestrator
+    repository: ghcr.io/<REDACTED>/kwality/orchestrator
     tag: "latest"
   resources:
     requests:
@@ -291,7 +291,7 @@ orchestrator:
 runtimeValidator:
   replicas: 5
   image:
-    repository: ghcr.io/kooshapari/kwality/runtime-validator
+    repository: ghcr.io/<REDACTED>/kwality/runtime-validator
     tag: "latest"
   resources:
     requests:
@@ -446,7 +446,7 @@ aws ecs create-service \
   "containerDefinitions": [
     {
       "name": "orchestrator",
-      "image": "ghcr.io/kooshapari/kwality/orchestrator:latest",
+      "image": "ghcr.io/<REDACTED>/kwality/orchestrator:latest",
       "portMappings": [
         {
           "containerPort": 8080,
@@ -514,7 +514,7 @@ az group create --name kwality-rg --location eastus
 az container create \
   --resource-group kwality-rg \
   --name kwality-orchestrator \
-  --image ghcr.io/kooshapari/kwality/orchestrator:latest \
+  --image ghcr.io/<REDACTED>/kwality/orchestrator:latest \
   --cpu 2 \
   --memory 4 \
   --ports 8080 \
@@ -969,8 +969,8 @@ spec:
 
 ```bash
 # Scan images before deployment
-trivy image ghcr.io/kooshapari/kwality/orchestrator:latest
-trivy image ghcr.io/kooshapari/kwality/runtime-validator:latest
+trivy image ghcr.io/<REDACTED>/kwality/orchestrator:latest
+trivy image ghcr.io/<REDACTED>/kwality/runtime-validator:latest
 
 # Set up admission controller for image scanning
 kubectl apply -f - <<EOF

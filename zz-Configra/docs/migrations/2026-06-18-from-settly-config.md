@@ -2,7 +2,7 @@
 
 **Date:** 2026-06-18
 **ADRs:**
-- [ADR-031 — `KooshaPari/Configra` is the canonical config substrate](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/ADR-031-configra-absorb.md)
+- [ADR-031 — `<REDACTED>/Configra` is the canonical config substrate](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/ADR-031-configra-absorb.md)
 - [ADR-017 — `settly-*` full deprecation (V6 Track 5 closure)](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-15/ADR-017-settly-archive.md)
 
 **Source absorb PR:** [Configra PR #44](https://github.com/KooshaPari/Configra/pull/44)
@@ -13,26 +13,26 @@
 ## What moved
 
 `settly-config` was the federated Rust config service published as the
-`settly` crate from `KooshaPari/Settly`. The package-name `settly` is
+`settly` crate from `<REDACTED>/Settly`. The package-name `settly` is
 unchanged; only the source-of-truth repository moved.
 
 | Was                                                       | Is now                                                                              |
 |-----------------------------------------------------------|-------------------------------------------------------------------------------------|
-| `KooshaPari/Settly` (Rust crate `settly` 0.1.0, hexagonal) | [`KooshaPari/Configra`](https://github.com/KooshaPari/Configra) → `crates/settly/` |
-| `KooshaPari/Settly/src/{adapters,application,domain,infrastructure,lib.rs}` | `KooshaPari/Configra/crates/settly/src/...` (verbatim)                              |
-| `KooshaPari/Settly/benches/perf.rs`                        | `KooshaPari/Configra/crates/settly/benches/perf.rs`                                 |
-| `KooshaPari/Settly/fuzz/`                                  | `KooshaPari/Configra/crates/settly/fuzz/`                                           |
-| `KooshaPari/Settly/docs/{research,journeys,stories,traceability}/` | `KooshaPari/Configra/crates/settly/docs/{research,journeys,stories,traceability}/` |
-| `KooshaPari/Settly/Cargo.toml` (package `settly`, deps)    | `KooshaPari/Configra/crates/settly/Cargo.toml` (workspace member)                   |
+| `<REDACTED>/Settly` (Rust crate `settly` 0.1.0, hexagonal) | [`<REDACTED>/Configra`](https://github.com/KooshaPari/Configra) → `crates/settly/` |
+| `<REDACTED>/Settly/src/{adapters,application,domain,infrastructure,lib.rs}` | `<REDACTED>/Configra/crates/settly/src/...` (verbatim)                              |
+| `<REDACTED>/Settly/benches/perf.rs`                        | `<REDACTED>/Configra/crates/settly/benches/perf.rs`                                 |
+| `<REDACTED>/Settly/fuzz/`                                  | `<REDACTED>/Configra/crates/settly/fuzz/`                                           |
+| `<REDACTED>/Settly/docs/{research,journeys,stories,traceability}/` | `<REDACTED>/Configra/crates/settly/docs/{research,journeys,stories,traceability}/` |
+| `<REDACTED>/Settly/Cargo.toml` (package `settly`, deps)    | `<REDACTED>/Configra/crates/settly/Cargo.toml` (workspace member)                   |
 
 Public API (`Settings`, `SettingsRepository`, validator derives,
 `PostgresAdapter`, `RedisCache`, `Combine`, etc.) is preserved verbatim.
 
 ## Where the canonical code lives now
 
-- **Canonical repo**: [`KooshaPari/Configra`](https://github.com/KooshaPari/Configra)
+- **Canonical repo**: [`<REDACTED>/Configra`](https://github.com/KooshaPari/Configra)
 - **Crate path**: `crates/settly/`
-- **Workspace member**: listed in `KooshaPari/Configra/Cargo.toml` as `crates/settly`
+- **Workspace member**: listed in `<REDACTED>/Configra/Cargo.toml` as `crates/settly`
 - **Default branch**: `main`
 - **Absorb PR**: [#44](https://github.com/KooshaPari/Configra/pull/44)
 
@@ -103,7 +103,7 @@ mismatches at compile time, not runtime).
 
 | Date          | Event                                                                 |
 |---------------|-----------------------------------------------------------------------|
-| ~2025 (pre-ADR) | `KooshaPari/Settly` created as federated config service.            |
+| ~2025 (pre-ADR) | `<REDACTED>/Settly` created as federated config service.            |
 | 2026-06-15    | ADR-017 accepted — `settly-*` full deprecation (V6 Track 5 closure). |
 | 2026-06-17    | ADR-031 accepted — Configra named canonical absorb target.           |
 | 2026-06-17    | Configra PR #44 opened.                                               |

@@ -2,7 +2,7 @@
 
 **Version:** 1.1.0
 **Stack:** Documentation / Governance (language-agnostic)
-**Repo:** `KooshaPari/phenotype-xdd`
+**Repo:** `<REDACTED>/phenotype-xdd`
 **Classification:** Special-purpose governance reference hub
 
 ---

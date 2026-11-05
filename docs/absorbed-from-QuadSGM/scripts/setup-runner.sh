@@ -5,7 +5,7 @@
 
 set -euo pipefail
 
-REPO="KooshaPari/4sgm"
+REPO="<REDACTED>/4sgm"
 RUNNER_DIR="${HOME}/.4sgm-runner"
 GH_TOKEN="${GH_RUNNER_TOKEN:-$(gh auth token)}"
 

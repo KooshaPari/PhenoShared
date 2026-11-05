@@ -6,7 +6,7 @@ This crate was extracted from McpKit into a temporary standalone repo, then fold
 
 | Field | Value |
 |---|---|
-| **Source repo** | [`KooshaPari/McpKit`](https://github.com/KooshaPari/McpKit) |
+| **Source repo** | [`<REDACTED>/McpKit`](https://github.com/KooshaPari/McpKit) |
 | **Source status (as of extraction)** | **ARCHIVED** (read-only on GitHub) |
 | **Source path** | `rust/phenotype-mcp-asset/` |
 | **Source version** | **v0.2.0** |
@@ -19,8 +19,8 @@ This crate was extracted from McpKit into a temporary standalone repo, then fold
 
 | Field | Value |
 |---|---|
-| **Temporary destination repo** | `KooshaPari/phenotype-mcp-asset` |
-| **Final folded home** | `KooshaPari/PhenoFastMCP-rust` `crates/fastmcp-asset` |
+| **Temporary destination repo** | `<REDACTED>/phenotype-mcp-asset` |
+| **Final folded home** | `<REDACTED>/PhenoFastMCP-rust` `crates/fastmcp-asset` |
 | **Folded version** | `fastmcp-asset` v0.1.0 inside the Rust FastMCP workspace |
 | **Substrate tier** | `pheno-*-lib` per ADR-023 |
 
@@ -32,12 +32,12 @@ scope for `repo` create + push operations even if it can't authenticate for
 status checks.
 
 ```text
-$ gh repo create KooshaPari/phenotype-mcp-asset --public \
+$ gh repo create <REDACTED>/phenotype-mcp-asset --public \
     --description "Phenotype-pack asset handler for MCP servers (extracted from McpKit)" \
     --source . --remote origin --push
 
 https://github.com/KooshaPari/phenotype-mcp-asset
-To github.com:KooshaPari/phenotype-mcp-asset.git
+To github.com:<REDACTED>/phenotype-mcp-asset.git
  * [new branch]      HEAD -> main
 branch 'main' set up to track 'origin/main'.
 ```
@@ -93,7 +93,7 @@ point at it.
 ## Chain of custody
 
 ```text
-KooshaPari/McpKit                    (source repo, ARCHIVED 2026-06-17)
+<REDACTED>/McpKit                    (source repo, ARCHIVED 2026-06-17)
 └── rust/
     └── phenotype-mcp-asset/         (source path, v0.2.0)
         ├── Cargo.toml               ─┐
@@ -103,7 +103,7 @@ KooshaPari/McpKit                    (source repo, ARCHIVED 2026-06-17)
         └── tests/                    │ (empty in source)
                                      ─┘
                                      ↓
-KooshaPari/PhenoFastMCP-rust/crates/fastmcp-asset (folded destination, v0.1.0)
+<REDACTED>/PhenoFastMCP-rust/crates/fastmcp-asset (folded destination, v0.1.0)
 ├── Cargo.toml                       (deps: workspace → explicit versions;
 │                                     removed unused phenotype-mcp-framework)
 ├── README.md                        (new)

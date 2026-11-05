@@ -1,6 +1,6 @@
 # Absorbed from phenotype-gates
 
-**Source:** `KooshaPari/phenotype-gates`
+**Source:** `<REDACTED>/phenotype-gates`
 **Target:** `phenotype-tooling/docs/absorbed-from-phenotype-gates/`
 **Tracked file count:** 19
 

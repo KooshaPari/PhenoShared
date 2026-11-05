@@ -49,7 +49,7 @@ services:
 
   # Optional: OmniRoute backend (if running standalone)
   # omnirute:
-  #   image: ghcr.io/kooshapari/omniroute:latest
+  #   image: ghcr.io/<REDACTED>/omniroute:latest
   #   environment:
   #     - OMNIROUTE_PORT=20128
   #   ports:

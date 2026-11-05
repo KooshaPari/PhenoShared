@@ -4,7 +4,7 @@
 
 - **Name**: PhenoSpecs (Specifications & Standards)
 - **Description**: Technical specifications, standards, and API definitions for Phenotype ecosystem
-- **Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs`
+- **Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoSpecs`
 - **Language Stack**: OpenAPI, AsyncAPI, Markdown
 - **Published**: Private (Phenotype org)
 
@@ -12,7 +12,7 @@
 
 ```bash
 # Navigate to project
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoSpecs
 
 # Validate specs
 make validate

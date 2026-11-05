@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kooshapari/phenocompose/internal/domain"
+	"github.com/KooshaPari/phenocompose/internal/domain"
 )
 
 func TestAdapter_Create(t *testing.T) {

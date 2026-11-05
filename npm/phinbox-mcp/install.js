@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * postinstall for @kooshapari/phinbox-mcp
+ * postinstall for @<REDACTED>/phinbox-mcp
  *
  * Tries the platform-specific optionalDependency first.
  * Falls back to downloading from GitHub Releases.
@@ -13,11 +13,11 @@ const { execSync } = require("child_process");
 
 const BIN_DIR = path.join(__dirname, "bin");
 const PLATFORMS = {
-  "darwin-arm64": { pkg: "@kooshapari/phinbox-mcp-darwin-arm64", target: "aarch64-apple-darwin" },
-  "darwin-x64": { pkg: "@kooshapari/phinbox-mcp-darwin-x64", target: "x86_64-apple-darwin" },
-  "linux-x64": { pkg: "@kooshapari/phinbox-mcp-linux-x64", target: "x86_64-unknown-linux-gnu" },
-  "linux-arm64": { pkg: "@kooshapari/phinbox-mcp-linux-arm64", target: "aarch64-unknown-linux-gnu" },
-  "win32-x64": { pkg: "@kooshapari/phinbox-mcp-win32-x64", target: "x86_64-pc-windows-msvc" },
+  "darwin-arm64": { pkg: "@<REDACTED>/phinbox-mcp-darwin-arm64", target: "aarch64-apple-darwin" },
+  "darwin-x64": { pkg: "@<REDACTED>/phinbox-mcp-darwin-x64", target: "x86_64-apple-darwin" },
+  "linux-x64": { pkg: "@<REDACTED>/phinbox-mcp-linux-x64", target: "x86_64-unknown-linux-gnu" },
+  "linux-arm64": { pkg: "@<REDACTED>/phinbox-mcp-linux-arm64", target: "aarch64-unknown-linux-gnu" },
+  "win32-x64": { pkg: "@<REDACTED>/phinbox-mcp-win32-x64", target: "x86_64-pc-windows-msvc" },
 };
 
 function getPlatformKey() { return `${process.platform}-${process.arch}`; }

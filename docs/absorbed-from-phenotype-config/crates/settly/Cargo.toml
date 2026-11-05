@@ -9,7 +9,7 @@ keywords = ["settings", "config", "validation", "migration"]
 categories = ["config", "validation"]
 rust-version.workspace = true
 license = "MIT OR Apache-2.0"
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [dependencies]
 # Async runtime

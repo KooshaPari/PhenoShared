@@ -17,7 +17,7 @@ a single namespace, giving downstream applications a single, stable import
 path that survives the per-package versioning churn.
 
 The canonical substrate home for these packages is
-``KooshaPari/phenotype-python-sdk`` (see the ``packages/auth-kit/``
+``<REDACTED>/phenotype-python-sdk`` (see the ``packages/auth-kit/``
 directory).  This aggregator exists for backwards compatibility with code
 that still imports from ``authkit.*``.
 

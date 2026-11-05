@@ -1,4 +1,4 @@
-# KooshaPari App Inventory
+# <REDACTED> App Inventory
 
 Generated 2026-05-31. Source: `gh repo list` (136 active repos, excludes archived + blocklist P2/472-P2/KVirtualStage/KlipDot/KodeVibeGo/kwality).
 

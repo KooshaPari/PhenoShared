@@ -14,7 +14,7 @@ counterpart to the auto-generated `COVERAGE_REPORT.md` matrix.
 ## 1. Why a coverage model at all?
 
 `phenotype-e2e-base` is a Playwright E2E harness for **5 landing pages**
-(`byteport`, `phenokits`, `agileplus`, `projects`, `kooshapari`),
+(`byteport`, `phenokits`, `agileplus`, `projects`, `<REDACTED>`),
 running against **3 browser engines** (chromium, firefox, webkit).
 
 Without an explicit model:

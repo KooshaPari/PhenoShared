@@ -59,22 +59,22 @@
     "format": "png",
     "quality": 90,
     "fullPage": false,
-    "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/Kwality/screenshots"
+    "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/Kwality/screenshots"
   },
   "downloads": {
     "enabled": true,
-    "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/Kwality/downloads"
+    "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/Kwality/downloads"
   },
   "traces": {
     "enabled": false,
-    "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/Kwality/traces",
+    "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/Kwality/traces",
     "screenshots": true,
     "snapshots": true,
     "sources": true
   },
   "videos": {
     "enabled": false,
-    "path": "/Users/kooshapari/temp-PRODVERCEL/485/kush/Kwality/videos",
+    "path": "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/Kwality/videos",
     "size": {
       "width": 1280,
       "height": 720

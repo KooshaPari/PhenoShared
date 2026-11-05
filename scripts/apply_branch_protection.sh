@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO="${REPO:-KooshaPari/phenotype-tooling}"
+REPO="${REPO:-<REDACTED>/phenotype-tooling}"
 BRANCH="${BRANCH:-main}"
 PAYLOAD_FILE="${PAYLOAD_FILE:-.github/branch-protection/main.json}"
 

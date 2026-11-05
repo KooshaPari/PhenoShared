@@ -1,6 +1,6 @@
 # Absorbed from PhenoDevOps
 
-**Source:** `KooshaPari/PhenoDevOps` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/PhenoDevOps` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-PhenoDevOps/`
 **Tracked file count:** 3312
 
@@ -2853,11 +2853,11 @@ All tracked source files from `git ls-files` are preserved here, plus this manif
     kitty-specs/eco-005-xdd-quality/spec.md
     kitty-specs/eco-006-governance-sync/spec.md
     kitty-specs/infrakit-gitignore-hygiene/spec.md
-    kitty-specs/kooshapari-stale-repo-triage/contracts/governance-v1.json
-    kitty-specs/kooshapari-stale-repo-triage/plan.md
-    kitty-specs/kooshapari-stale-repo-triage/research.md
-    kitty-specs/kooshapari-stale-repo-triage/spec.md
-    kitty-specs/kooshapari-stale-repo-triage/tasks/WP01-initial-implementation.md
+    kitty-specs/<REDACTED>-stale-repo-triage/contracts/governance-v1.json
+    kitty-specs/<REDACTED>-stale-repo-triage/plan.md
+    kitty-specs/<REDACTED>-stale-repo-triage/research.md
+    kitty-specs/<REDACTED>-stale-repo-triage/spec.md
+    kitty-specs/<REDACTED>-stale-repo-triage/tasks/WP01-initial-implementation.md
     kitty-specs/phenosdk-decompose-core/contracts/governance-v1.json
     kitty-specs/phenosdk-decompose-core/plan.md
     kitty-specs/phenosdk-decompose-core/research.md
@@ -2884,10 +2884,10 @@ All tracked source files from `git ls-files` are preserved here, plus this manif
     kitty-specs/phenosdk-wave-a-contracts/plan.md
     kitty-specs/phenosdk-wave-a-contracts/spec.md
     kitty-specs/phenosdk-wave-a-contracts/tasks/WP01-initial-implementation.md
-    kitty-specs/portfolio-audit-kooshapari-2026/contracts/governance-v1.json
-    kitty-specs/portfolio-audit-kooshapari-2026/plan.md
-    kitty-specs/portfolio-audit-kooshapari-2026/spec.md
-    kitty-specs/portfolio-audit-kooshapari-2026/tasks/WP01-initial-implementation.md
+    kitty-specs/portfolio-audit-<REDACTED>-2026/contracts/governance-v1.json
+    kitty-specs/portfolio-audit-<REDACTED>-2026/plan.md
+    kitty-specs/portfolio-audit-<REDACTED>-2026/spec.md
+    kitty-specs/portfolio-audit-<REDACTED>-2026/tasks/WP01-initial-implementation.md
     kitty-specs/thegent-dotfiles-consolidation/spec.md
     lefthook.yml
     liblib.rlib

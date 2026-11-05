@@ -1,7 +1,7 @@
 /**
  * @phenotype/sdk - Core types and interfaces for the Phenotype fleet
  * 
- * Absorbed from KooshaPari/AtomsBot (decomposed 2026-06-18)
+ * Absorbed from <REDACTED>/AtomsBot (decomposed 2026-06-18)
  * See: https://github.com/KooshaPari/AtomsBot
  */
 export * from './types.js';

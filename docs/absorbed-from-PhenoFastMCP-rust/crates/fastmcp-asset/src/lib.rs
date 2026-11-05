@@ -9,7 +9,7 @@
 //!
 //! ## Origin
 //!
-//! Folded from the standalone `KooshaPari/phenotype-mcp-asset` extraction into
+//! Folded from the standalone `<REDACTED>/phenotype-mcp-asset` extraction into
 //! `PhenoFastMCP-rust/crates/fastmcp-asset` after the McpKit absorption audit.
 //! This crate owns Phenotype-pack asset handling inside the Rust FastMCP framework lane.
 //!

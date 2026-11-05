@@ -1,6 +1,6 @@
 # Absorbed from KommandLineAutomation
 
-**Source:** `KooshaPari/KommandLineAutomation` (deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/KommandLineAutomation` (deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-KommandLineAutomation/`
 **Tracked file count:** 0
 **Local clone available:** false

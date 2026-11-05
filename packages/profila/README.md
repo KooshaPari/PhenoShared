@@ -1,6 +1,6 @@
 # Profila (migrated)
 
-Migrated from archived `KooshaPari/Profila` (2026-06-16).
+Migrated from archived `<REDACTED>/Profila` (2026-06-16).
 
 CPU/memory/I/O profiling toolkit for the Phenotype agent ecosystem.
 

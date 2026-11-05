@@ -7,7 +7,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 license = "MIT OR Apache-2.0"
-authors = ["KooshaPari"]
+authors = ["<REDACTED>"]
 
 [workspace.dependencies]
 tokio = { version = "1", features = ["full"] }

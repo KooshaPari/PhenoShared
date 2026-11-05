@@ -1,7 +1,7 @@
 # Migration: `phenotype-config` → `Configra`
 
 **Date:** 2026-06-18
-**ADR:** [ADR-031 — `KooshaPari/Configra` is the canonical config substrate](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/ADR-031-configra-absorb.md)
+**ADR:** [ADR-031 — `<REDACTED>/Configra` is the canonical config substrate](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/ADR-031-configra-absorb.md)
 **Source absorb PR:** [Configra PR #44](https://github.com/KooshaPari/Configra/pull/44) (`feat(Configra): absorb phenotype-config/crates/settly (ADR-031)`)
 **Companion migration files:** `phenotype-config/MIGRATE_TO_CONFIGRA.md` (short-form) · `phenotype-config/CANONICAL_REDIRECT.md` (consumer redirect table)
 
@@ -11,11 +11,11 @@
 
 | Was                                                                  | Is now                                                                              |
 |----------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| `phenotype-config/crates/settly/` (hexagonal Rust, ~64 LoC + adapters) | [`KooshaPari/Configra`](https://github.com/KooshaPari/Configra) → `crates/settly/`  |
-| `phenotype-config/crates/settly/docs/*` (research, journeys, stories) | `KooshaPari/Configra/crates/settly/docs/*` (verbatim)                                |
-| `phenotype-config/crates/settly/Cargo.toml` (workspace member)       | `KooshaPari/Configra/Cargo.toml` (workspace member `crates/settly`)                  |
-| `phenotype-config/crates/settly/AGENTS.md`, `WORKLOG.md`, etc.       | `KooshaPari/Configra/crates/settly/` (verbatim)                                      |
-| `phenotype-config/crates/settly/.github/workflows/*`                  | `KooshaPari/Configra/crates/settly/.github/workflows/*` (verbatim)                  |
+| `phenotype-config/crates/settly/` (hexagonal Rust, ~64 LoC + adapters) | [`<REDACTED>/Configra`](https://github.com/KooshaPari/Configra) → `crates/settly/`  |
+| `phenotype-config/crates/settly/docs/*` (research, journeys, stories) | `<REDACTED>/Configra/crates/settly/docs/*` (verbatim)                                |
+| `phenotype-config/crates/settly/Cargo.toml` (workspace member)       | `<REDACTED>/Configra/Cargo.toml` (workspace member `crates/settly`)                  |
+| `phenotype-config/crates/settly/AGENTS.md`, `WORKLOG.md`, etc.       | `<REDACTED>/Configra/crates/settly/` (verbatim)                                      |
+| `phenotype-config/crates/settly/.github/workflows/*`                  | `<REDACTED>/Configra/crates/settly/.github/workflows/*` (verbatim)                  |
 
 The `settly` crate's public API (`Settings`, `SettingsRepository`,
 `PostgresAdapter`, `RedisCache`, validator derives, etc.) is **preserved
@@ -24,9 +24,9 @@ they depended on `phenotype_config::settly::...`.
 
 ## Where the canonical code lives now
 
-- **Canonical repo**: [`KooshaPari/Configra`](https://github.com/KooshaPari/Configra)
+- **Canonical repo**: [`<REDACTED>/Configra`](https://github.com/KooshaPari/Configra)
 - **Crate path**: `crates/settly/`
-- **Workspace member**: listed in `KooshaPari/Configra/Cargo.toml` as `crates/settly`
+- **Workspace member**: listed in `<REDACTED>/Configra/Cargo.toml` as `crates/settly`
 - **Default branch**: `main`
 - **Absorb PR**: [#44](https://github.com/KooshaPari/Configra/pull/44)
 
@@ -83,7 +83,7 @@ registry key move.
 
 | Date          | Event                                                                                |
 |---------------|--------------------------------------------------------------------------------------|
-| 2026-03-25    | `KooshaPari/Configra` created (original config framework intent).                    |
+| 2026-03-25    | `<REDACTED>/Configra` created (original config framework intent).                    |
 | 2026-06-15    | ADR-022 accepted (Rust/TS split: `phenotype-config` + `Conft`).                       |
 | 2026-06-17    | ADR-031 accepted (rename + absorb: `phenotype-config` → `Configra`).                  |
 | 2026-06-17    | Configra PR #44 opened.                                                              |

@@ -1,6 +1,6 @@
 # Absorbed from PhenoProc
 
-**Source:** `KooshaPari/PhenoProc` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/PhenoProc` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-PhenoProc/`
 **Tracked file count:** 2139
 

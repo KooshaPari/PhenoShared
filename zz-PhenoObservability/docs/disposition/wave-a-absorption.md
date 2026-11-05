@@ -2,8 +2,8 @@
 
 **Date:** 2026-06-17  
 **Lane:** Wave A observability (`feat/wave-a-obs-stubs`)  
-**Source repo:** [KooshaPari/HexaKit](https://github.com/KooshaPari/HexaKit)  
-**Canonical owner:** [KooshaPari/PhenoObservability](https://github.com/KooshaPari/PhenoObservability)  
+**Source repo:** [<REDACTED>/HexaKit](https://github.com/KooshaPari/HexaKit)  
+**Canonical owner:** [<REDACTED>/PhenoObservability](https://github.com/KooshaPari/PhenoObservability)  
 **Authority:** [HexaKit DISPOSITION §3](https://github.com/KooshaPari/HexaKit/blob/main/docs/boundary/DISPOSITION.md) rows #22, #26, #35, #39, #48, #49
 
 This document records where HexaKit observability modules land inside PhenoObservability. Wave A step 6 adds `MIGRATED.md` redirect stubs in HexaKit; source trees remain until downstream repoint completes.

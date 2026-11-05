@@ -1,7 +1,7 @@
 # cheap-llm-mcp
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/KooshaPari/cheap-llm-mcp/ci.yml?branch=main)](https://github.com/KooshaPari/cheap-llm-mcp/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/<REDACTED>/cheap-llm-mcp/ci.yml?branch=main)](https://github.com/KooshaPari/cheap-llm-mcp/actions)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python)](https://www.python.org/)
 [![AI Slop Inside](https://sladge.net/badge.svg)](https://sladge.net)
 

@@ -20,10 +20,10 @@ WP-23 makes coverage a **required** branch-protection check. After this WP:
 
 | # | Criterion | Verification |
 |---|---|---|
-| 1 | `.github/workflows/coverage.yml` is listed as required check on `main` | `gh api repos/KooshaPari/phenotype-tooling/branches/main/protection/required_status_checks` returns `coverage` in `contexts[]` |
+| 1 | `.github/workflows/coverage.yml` is listed as required check on `main` | `gh api repos/<REDACTED>/phenotype-tooling/branches/main/protection/required_status_checks` returns `coverage` in `contexts[]` |
 | 2 | PR with deliberate coverage regression fails to merge | Open a PR that deletes `#[cfg(test)] mod tests {...}` in one crate; merge button is greyed out |
 | 3 | Coverage delta vs main posted on every PR | PR shows comment `coverage-delta: lines -3.2%` from `forge-ci[bot]` |
-| 4 | Admin override produces audit entry | `gh api repos/KooshaPari/phenotype-tooling/branches/main/protection/required_status_checks/.../dismissals` shows the bypass with actor + reason |
+| 4 | Admin override produces audit entry | `gh api repos/<REDACTED>/phenotype-tooling/branches/main/protection/required_status_checks/.../dismissals` shows the bypass with actor + reason |
 
 ## Configuration
 
@@ -130,7 +130,7 @@ When a PR legitimately needs to merge with low coverage (new crate with no tests
 The audit log is queryable via:
 
 ```bash
-gh api repos/KooshaPari/phenotype-tooling/branches/main/protection/required_status_checks/contexts/coverage
+gh api repos/<REDACTED>/phenotype-tooling/branches/main/protection/required_status_checks/contexts/coverage
 ```
 
 ## Migration

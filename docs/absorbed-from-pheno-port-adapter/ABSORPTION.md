@@ -1,6 +1,6 @@
 # Absorbed from pheno-port-adapter (post-deletion)
 
-**Source:** `KooshaPari/pheno-port-adapter` (deleted from GitHub before local absorption)
+**Source:** `<REDACTED>/pheno-port-adapter` (deleted from GitHub before local absorption)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-port-adapter/`
 **Tracked file count:** 40
 

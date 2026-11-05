@@ -1,22 +1,22 @@
 # Absorbed from smart-mcp-go (post-deletion, NO_MERIT_WITH_INTENT)
 
-**Source:** `KooshaPari/smart-mcp-go` (archived and deleted from GitHub; local clone removed 2026-06-23)
+**Source:** `<REDACTED>/smart-mcp-go` (archived and deleted from GitHub; local clone removed 2026-06-23)
 **Target:** `phenotype-tooling/docs/absorbed-from-smart-mcp-go/`
 **Gate Tooling Reference:** `bin/repo-delete-gate.sh` and `bin/repo-delete-gate.ps1` at `phenotype-tooling/bin/`. The gate was *not* run for the original deletion because no manifest existed at the time; the local clone was removed in the Phase 0 closeout (F2, 2026-06-23). This retroactive manifest closes the gap and ensures the gate is the default path for any future deletion.
 
 ## Source
 
-- **Repo:** `KooshaPari/smart-mcp-go`
+- **Repo:** `<REDACTED>/smart-mcp-go`
 - **GitHub URL:** `https://github.com/KooshaPari/smart-mcp-go`
 - **Archived at:** unknown (pre-2026-06-17)
 - **Default branch at archive time:** `main`
 - **Last commit SHA on default branch:** unknown — not preserved
 - **Visibility at archive time:** unknown
-- **Tombstone verification (2026-06-23):** `gh api /repos/KooshaPari/smart-mcp-go` returns 404. The 90-day retention window has closed (or the repo was never in active retention); no tombstone available.
+- **Tombstone verification (2026-06-23):** `gh api /repos/<REDACTED>/smart-mcp-go` returns 404. The 90-day retention window has closed (or the repo was never in active retention); no tombstone available.
 
 ## Target
 
-- **Receiving repo:** `KooshaPari/phenotype-tooling` (this repo)
+- **Receiving repo:** `<REDACTED>/phenotype-tooling` (this repo)
 - **Receiving path:** `docs/absorbed-from-smart-mcp-go/`
 - **Local mirror path:** `C:\Users\koosh\Dev\smart-mcp-go` (empty placeholder; **removed 2026-06-23** as part of Phase 0 F2 closeout)
 - **Bundle file:** none — no source content to bundle
@@ -71,11 +71,11 @@ There is **no target parity to demonstrate** because there was no source content
 
 | # | Exception | Why accepted | Owner | Review date |
 |---|-----------|--------------|-------|-------------|
-| 1 | No source content to recover | The repo had no source content at the time of removal. The aspiration is owned by `phenotype-go-sdk` and `PhenoFastMCP-go`; any future Go MCP work will land there. | @kooshapari | 2026-09-19 |
+| 1 | No source content to recover | The repo had no source content at the time of removal. The aspiration is owned by `phenotype-go-sdk` and `PhenoFastMCP-go`; any future Go MCP work will land there. | @<REDACTED> | 2026-09-19 |
 
 ## Final Recommendation
 
-The source `KooshaPari/smart-mcp-go` had **no source content of any kind** at the time of removal. Absorption is complete by the absence of content: the local clone (0 files) was removed on 2026-06-23 as part of Phase 0 F2 closeout, and the remote is 404. The aspirational intent is now owned by `phenotype-go-sdk` and `PhenoFastMCP-go`. The deletion from GitHub is not a recommended action — it is a past event that this manifest now documents for traceability. Future deletions must use `bin/repo-delete-gate.sh` or `bin/repo-delete-gate.ps1` to ensure the manifest is in place **before** the deletion, not after.
+The source `<REDACTED>/smart-mcp-go` had **no source content of any kind** at the time of removal. Absorption is complete by the absence of content: the local clone (0 files) was removed on 2026-06-23 as part of Phase 0 F2 closeout, and the remote is 404. The aspirational intent is now owned by `phenotype-go-sdk` and `PhenoFastMCP-go`. The deletion from GitHub is not a recommended action — it is a past event that this manifest now documents for traceability. Future deletions must use `bin/repo-delete-gate.sh` or `bin/repo-delete-gate.ps1` to ensure the manifest is in place **before** the deletion, not after.
 
 ## Restore Command
 
@@ -84,10 +84,10 @@ Restore is **not possible** because no source content ever existed locally, the 
 ```bash
 # No-op: source content never existed; the aspiration is owned elsewhere.
 # Use the canonical Go MCP home:
-gh repo clone KooshaPari/phenotype-go-sdk
+gh repo clone <REDACTED>/phenotype-go-sdk
 # or, per ADR-017:
-gh repo clone KooshaPari/PhenoFastMCP-go
+gh repo clone <REDACTED>/PhenoFastMCP-go
 ```
 
-**Restore prerequisites:** GitHub access to `KooshaPari/phenotype-go-sdk` (or `KooshaPari/PhenoFastMCP-go`)
+**Restore prerequisites:** GitHub access to `<REDACTED>/phenotype-go-sdk` (or `<REDACTED>/PhenoFastMCP-go`)
 **Restore verified by:** N/A (no original content to verify; canonical Go MCP home is the authoritative replacement)

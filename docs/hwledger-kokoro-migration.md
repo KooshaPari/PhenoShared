@@ -3,7 +3,7 @@
 **Status:** Draft (not yet opened as PR)
 **Author:** Phenotype voice-stack audit (audit #238)
 **Date:** 2026-04-24
-**Target repo:** `KooshaPari/hwLedger`
+**Target repo:** `<REDACTED>/hwLedger`
 **Related ADR:** `hwLedger/docs-site/architecture/adrs/0010-tts-backend-piper.md` (v2, five-tier chain)
 
 ---

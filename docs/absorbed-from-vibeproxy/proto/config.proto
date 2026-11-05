@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package vibeproxy;
 
-option go_package = "github.com/kooshapari/vibeproxy/proto";
+option go_package = "github.com/KooshaPari/vibeproxy/proto";
 
 // Backend configuration
 message BackendConfig {

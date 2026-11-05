@@ -1,7 +1,7 @@
 # Migration: `pheno-config` → `Configra`
 
 **Date:** 2026-06-18
-**ADR:** [ADR-031 — `KooshaPari/Configra` is the canonical config substrate](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/ADR-031-configra-absorb.md)
+**ADR:** [ADR-031 — `<REDACTED>/Configra` is the canonical config substrate](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/ADR-031-configra-absorb.md)
 **Source absorb PR:** [Configra PR #45](https://github.com/KooshaPari/Configra/pull/45) (`feat(config): absorb pheno-config (Rust crate) into Configra canonical (L5-104.7)`)
 
 ---
@@ -10,8 +10,8 @@
 
 | Was                                       | Is now                                                                              |
 |-------------------------------------------|-------------------------------------------------------------------------------------|
-| `pheno-config` Rust crate (12-factor config: env + JSON + TOML + `combine()` overlay) | [`KooshaPari/Configra`](https://github.com/KooshaPari/Configra) → `crates/pheno-config/` |
-| Package name on crates.io: `pheno-config` | **Unchanged** — `pheno-config` package continues to exist; only the source-of-truth repo moved from the meta-repo `repos/pheno-config/` subdir to `KooshaPari/Configra/crates/pheno-config/` |
+| `pheno-config` Rust crate (12-factor config: env + JSON + TOML + `combine()` overlay) | [`<REDACTED>/Configra`](https://github.com/KooshaPari/Configra) → `crates/pheno-config/` |
+| Package name on crates.io: `pheno-config` | **Unchanged** — `pheno-config` package continues to exist; only the source-of-truth repo moved from the meta-repo `repos/pheno-config/` subdir to `<REDACTED>/Configra/crates/pheno-config/` |
 | Public API (`Config`, `ConfigBuilder`, `combine()`) | **Unchanged verbatim** — consumers continue to depend on `pheno-config` exactly as before |
 
 The crate was already a leaf library; nothing in its public surface changed.
@@ -19,9 +19,9 @@ Only the source-of-truth repo changed.
 
 ## Where the canonical code lives now
 
-- **Canonical repo**: [`KooshaPari/Configra`](https://github.com/KooshaPari/Configra)
+- **Canonical repo**: [`<REDACTED>/Configra`](https://github.com/KooshaPari/Configra)
 - **Crate path**: `crates/pheno-config/`
-- **Workspace member**: listed in `KooshaPari/Configra/Cargo.toml` as `crates/pheno-config` (alongside `crates/settly`)
+- **Workspace member**: listed in `<REDACTED>/Configra/Cargo.toml` as `crates/pheno-config` (alongside `crates/settly`)
 - **Default branch**: `main`
 - **Absorb PR**: [#45](https://github.com/KooshaPari/Configra/pull/45)
 
@@ -54,7 +54,7 @@ unchanged. Only the source repo that publishes the crate has moved.
 ```
 
 The crate continues to publish to crates.io. The source-of-truth moved to
-`KooshaPari/Configra`, but the published artifact is bit-for-bit identical for
+`<REDACTED>/Configra`, but the published artifact is bit-for-bit identical for
 the 0.2.x line.
 
 ### Imports

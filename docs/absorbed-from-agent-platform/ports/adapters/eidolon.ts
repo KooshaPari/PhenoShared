@@ -1,7 +1,7 @@
 /**
  * T16.4 adapter: EidolonStage.
  *
- * Delegates to KooshaPari/Eidolon via MCP stdio transport (recommended) or
+ * Delegates to <REDACTED>/Eidolon via MCP stdio transport (recommended) or
  * HTTP/SSE. The agent runtime never sees the transport — only the trait
  * surface. This is the canonical adapter per findings/2026-06-17-eidolon-absorption.md.
  *

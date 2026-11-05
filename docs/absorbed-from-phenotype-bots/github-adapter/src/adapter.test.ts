@@ -10,10 +10,10 @@ describe('GitHubAdapter', () => {
 
   it('initializes with config', async () => {
     const adapter = new GitHubAdapter();
-    await adapter.init({ token: 'ghp_test', owner: 'KooshaPari', repo: 'phenotype' });
+    await adapter.init({ token: 'ghp_test', owner: '<REDACTED>', repo: 'phenotype' });
     const state = adapter.getState();
     expect(state.ready).toBe(true);
-    expect(state.config?.owner).toBe('KooshaPari');
+    expect(state.config?.owner).toBe('<REDACTED>');
   });
 
   it('translates GitHub events to Phenotype format', () => {
@@ -24,7 +24,7 @@ describe('GitHubAdapter', () => {
       deliveryId: 'd1',
       payload: {
         sender: { login: 'alice' },
-        repository: { full_name: 'KooshaPari/phenotype' },
+        repository: { full_name: '<REDACTED>/phenotype' },
         issue: { number: 42, title: 'Bug' },
       },
       timestamp: 1000,

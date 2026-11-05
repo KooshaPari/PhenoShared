@@ -1,6 +1,6 @@
 $ vitest run "--reporter=verbose"
 
- RUN  v3.2.4 /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot
+ RUN  v3.2.4 /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot
 
 🚀 Global Integration Test Setup Starting...
 📁 Test directories created
@@ -16,17 +16,17 @@ $ vitest run "--reporter=verbose"
  × src/__tests__/security.test.ts > Security Test Suite > Authentication and Authorization > should validate Discord bot token format 13ms
    → Cannot find module '../security/securityUtils'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
  × src/__tests__/security.test.ts > Security Test Suite > Authentication and Authorization > should validate GitHub token formats 2ms
    → Cannot find module '../security/securityUtils'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
  ✓ src/__tests__/security.test.ts > Security Test Suite > Authentication and Authorization > should prevent privilege escalation attempts 2ms
  ✓ src/__tests__/security.test.ts > Security Test Suite > Authentication and Authorization > should implement secure session management 2ms
  × src/__tests__/security.test.ts > Security Test Suite > Data Exposure Prevention > should redact sensitive information in logs 3ms
    → Cannot find module '../security/securityUtils'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
  ✓ src/__tests__/security.test.ts > Security Test Suite > Data Exposure Prevention > should prevent information disclosure through error messages 3ms
  ✓ src/__tests__/security.test.ts > Security Test Suite > Data Exposure Prevention > should implement secure data serialization 6ms
  ✓ src/__tests__/security.test.ts > Security Test Suite > Rate Limiting and DoS Prevention > should implement effective rate limiting 1ms
@@ -3555,7 +3555,7 @@ Number of calls: [1m0[22m
  × src/discord/framework/__tests__/validate.test.ts > Framework Validation > Mock Discord.js Integration > should handle mock component builders 7ms
    → Cannot find module '../validate'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/validate.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/validate.test.ts
  × src/discord/framework/__tests__/validate.test.ts > Framework Validation > Mock Discord.js Integration > should use mock Discord.js components correctly 8ms
    → process.exit called
  × src/discord/__tests__/buttonHandlers.enhanced.test.ts > Button Handlers > Reopen Button Handler > should reopen all platforms successfully 40ms
@@ -4904,7 +4904,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./test.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -4926,7 +4926,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "postgresql://user:pass@localhost:5432/testdb",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -4967,7 +4967,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "postgresql://localhost:5432/envdb",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -4990,7 +4990,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./data/bot.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -5013,7 +5013,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./config.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/config.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/config.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -5035,7 +5035,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./test.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/config.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/config.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -5137,7 +5137,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./data/bot.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/test.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/test.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -5163,7 +5163,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./test.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/test.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/test.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -5188,7 +5188,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./data/production.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -5211,7 +5211,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "postgresql://user:password@localhost:5432/mydb?schema=public",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -5234,7 +5234,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "mysql://user:password@localhost:3306/mydb",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -6652,7 +6652,7 @@ Number of calls: [1m0[22m
  × src/discord/components/tests/ForumConfig.test.ts > ForumConfig > Edge Cases > should handle environment variables with special values 9ms
    → Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  ✓ src/discord/components/tests/ForumConfig.test.ts > ForumConfig > Configuration Integrity > should maintain referential integrity between forums and teams 18ms
  ✓ src/discord/components/tests/ForumConfig.test.ts > ForumConfig > Configuration Integrity > should have consistent priority ordering 18ms
  ✓ src/discord/components/tests/ForumConfig.test.ts > ForumConfig > Configuration Integrity > should have consistent categorization 18ms
@@ -6660,7 +6660,7 @@ Require stack:
  × src/discord/components/tests/ForumConfig.test.ts > ForumConfig > Edge Cases > should handle malformed environment variables gracefully 18ms
    → Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  ✓ src/discord/components/tests/ForumConfig.test.ts > ForumConfig > Configuration Integrity > should have proper auto-assignment consistency 4ms
  ✓ src/discord/components/tests/ForumConfig.test.ts > ForumConfig > Type Definitions > ForumTag > should have correct structure for ForumTag 3ms
  ✓ src/discord/components/tests/ForumConfig.test.ts > ForumConfig > Type Definitions > ForumTag > should accept any string values 3ms
@@ -6691,26 +6691,26 @@ Require stack:
  × src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > FORUM_CHANNEL_IDS > should use environment variables when set 8ms
    → Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  × src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > FORUM_CHANNEL_IDS > should handle all forum channel ID environment variables 8ms
    → Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  × src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > ROLE_MAPPINGS > should use environment variables when set 6ms
    → Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  ✓ src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > AUTO_ASSIGNMENT > should have proper auto assignment configuration 5ms
  ✓ src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > FORUM_CREATION > should have proper forum creation configuration 4ms
  ✓ src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > FORUM_CREATION > should have proper default permissions 4ms
  × src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > FORUM_CREATION > should use environment variable for auto create setting 4ms
    → Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  × src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > FORUM_CREATION > should default to false when environment variable is not set 4ms
    → Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  × src/discord/commands/__tests__/forumReport.test.ts > Forum Report Command > Command Structure > should have correct command structure 24ms
    → expected undefined to be 'forum-report' // Object.is equality
  × src/discord/commands/__tests__/forumReport.test.ts > Forum Report Command > Command Structure > should have all required subcommands 24ms
@@ -9109,7 +9109,7 @@ Number of calls: [1m1[22m
 133 |          "test-forum-1": "channel-123",
 
   Plugin: vite:esbuild
-  File: /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumManager.test.ts
+  File: /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumManager.test.ts
  × src/discord/components/tests/ForumManager.test.ts > ForumManager > Constructor > should initialize from configuration 9ms
    → Cannot set property ENVIRONMENT_CONFIG of [object Module] which has only a getter
    → Cannot read properties of undefined (reading 'log')
@@ -10559,7 +10559,7 @@ If this is a long-running hook, pass a timeout value as the last argument or con
  ✓ src/__tests__/store.comprehensive.test.ts > Store (Legacy JSON Store) - Comprehensive Test Suite > Statistics and Validation > validateIntegrity method > should handle multiple validation issues 8ms
  × src/__tests__/store.comprehensive.test.ts > Store (Legacy JSON Store) - Comprehensive Test Suite > Link Management - JIRA Links > setJiraLink method > should add JIRA link successfully 10ms
    → expected undefined to be 'TEST-123' // Object.is equality
-file:///Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/node_modules/vitest/dist/chunks/execute.B7h3T_Hc.js:525
+file:///Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/node_modules/vitest/dist/chunks/execute.B7h3T_Hc.js:525
 		throw new Error(`process.exit unexpectedly called with "${code}"`);
 		^
 
@@ -10588,9 +10588,9 @@ Caused by: ReferenceError: Cannot access 'mockLogger' before initialization
 
  FAIL  src/__tests__/logger.test.ts [ src/__tests__/logger.test.ts ]
 Error: Transform failed with 1 error:
-/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/logger.test.ts:102:32: ERROR: "await" can only be used inside an "async" function
+/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/logger.test.ts:102:32: ERROR: "await" can only be used inside an "async" function
   Plugin: vite:esbuild
-  File: /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/logger.test.ts:102:32
+  File: /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/logger.test.ts:102:32
   
   "await" can only be used inside an "async" function
   100|  
@@ -10610,14 +10610,14 @@ Error: Transform failed with 1 error:
 
  FAIL  tests/examples/modalFormManager.test.ts [ tests/examples/modalFormManager.test.ts ]
 Error: Transform failed with 7 errors:
-/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:549:2: ERROR: Multiple exports with the same name "InteractionBuilder"
-/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:550:2: ERROR: Multiple exports with the same name "GitHubRequestBuilder"
-/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:551:2: ERROR: Multiple exports with the same name "ErrorTester"
-/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:552:2: ERROR: Multiple exports with the same name "AsyncTestUtils"
-/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:553:2: ERROR: Multiple exports with the same name "MockUtils"
+/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:549:2: ERROR: Multiple exports with the same name "InteractionBuilder"
+/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:550:2: ERROR: Multiple exports with the same name "GitHubRequestBuilder"
+/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:551:2: ERROR: Multiple exports with the same name "ErrorTester"
+/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:552:2: ERROR: Multiple exports with the same name "AsyncTestUtils"
+/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:553:2: ERROR: Multiple exports with the same name "MockUtils"
 ...
   Plugin: vite:esbuild
-  File: /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:549:2
+  File: /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/tests/utils/testUtils.ts:549:2
   
   Multiple exports with the same name "InteractionBuilder"
   547 |  // Export all utilities
@@ -10797,7 +10797,7 @@ vi[33m.[39m[34mmock[39m([35mimport[39m([32m"discord.js"[39m)[33m,[39m 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/1931]⎯
 
  FAIL  src/cache/__tests__/redis.test.ts [ src/cache/__tests__/redis.test.ts ]
-Error: Cannot find module '../../tests/mocks/redis' imported from '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/cache/__tests__/redis.test.ts'
+Error: Cannot find module '../../tests/mocks/redis' imported from '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/cache/__tests__/redis.test.ts'
  ❯ src/cache/__tests__/redis.test.ts:17:1
      15| import { describe, it, expect, beforeEach, afterEach, vi } from 'vites…
      16| import { RedisCache } from '../redis';
@@ -10808,16 +10808,16 @@ Error: Cannot find module '../../tests/mocks/redis' imported from '/Users/koosha
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
-Caused by: Error: Failed to load url ../../tests/mocks/redis (resolved id: ../../tests/mocks/redis) in /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/cache/__tests__/redis.test.ts. Does the file exist?
+Caused by: Error: Failed to load url ../../tests/mocks/redis (resolved id: ../../tests/mocks/redis) in /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/cache/__tests__/redis.test.ts. Does the file exist?
  ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-Bj7gA1-0.js:26300:33
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/1931]⎯
 
  FAIL  src/github/__tests__/githubHandlers.comprehensive.test.ts [ src/github/__tests__/githubHandlers.comprehensive.test.ts ]
 Error: Transform failed with 1 error:
-/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/github/__tests__/githubHandlers.comprehensive.test.ts:971:77: ERROR: Expected ";" but found "injection"
+/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/github/__tests__/githubHandlers.comprehensive.test.ts:971:77: ERROR: Expected ";" but found "injection"
   Plugin: vite:esbuild
-  File: /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/github/__tests__/githubHandlers.comprehensive.test.ts:971:77
+  File: /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/github/__tests__/githubHandlers.comprehensive.test.ts:971:77
   
   Expected ";" but found "injection"
   969 |      it('should handle special characters in issue data', async () => {
@@ -10850,7 +10850,7 @@ ReferenceError: Cannot access 'mockRESTInstance' before initialization
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/1931]⎯
 
  FAIL  src/discord/tests/buttonHandlers.test.ts [ src/discord/tests/buttonHandlers.test.ts ]
-Error: Cannot find module '../store' imported from '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/tests/buttonHandlers.test.ts'
+Error: Cannot find module '../store' imported from '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/tests/buttonHandlers.test.ts'
  ❯ src/discord/tests/buttonHandlers.test.ts:28:1
      26| // Import after mocking
      27| import { handleButtonInteraction } from "../buttonHandlers";
@@ -10861,7 +10861,7 @@ Error: Cannot find module '../store' imported from '/Users/kooshapari/temp-PRODV
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
-Caused by: Error: Failed to load url ../store (resolved id: ../store) in /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/tests/buttonHandlers.test.ts. Does the file exist?
+Caused by: Error: Failed to load url ../store (resolved id: ../store) in /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/tests/buttonHandlers.test.ts. Does the file exist?
  ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-Bj7gA1-0.js:26300:33
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/1931]⎯
@@ -10882,7 +10882,7 @@ Caused by: ReferenceError: Cannot access 'mockConfig' before initialization
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/1931]⎯
 
  FAIL  src/discord/advanced/__tests__/AdvancedFeaturesIntegration.test.ts [ src/discord/advanced/__tests__/AdvancedFeaturesIntegration.test.ts ]
-Error: Cannot find module '../framework/ActionButtonManager' imported from '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/advanced/__tests__/AdvancedFeaturesIntegration.test.ts'
+Error: Cannot find module '../framework/ActionButtonManager' imported from '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/advanced/__tests__/AdvancedFeaturesIntegration.test.ts'
  ❯ src/discord/advanced/__tests__/AdvancedFeaturesIntegration.test.ts:80:1
      78| import { workflowAutomation } from '../WorkflowAutomation';
      79| import { realTimeCollaboration } from '../RealTimeCollaboration';
@@ -10893,7 +10893,7 @@ Error: Cannot find module '../framework/ActionButtonManager' imported from '/Use
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
-Caused by: Error: Failed to load url ../framework/ActionButtonManager (resolved id: ../framework/ActionButtonManager) in /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/advanced/__tests__/AdvancedFeaturesIntegration.test.ts. Does the file exist?
+Caused by: Error: Failed to load url ../framework/ActionButtonManager (resolved id: ../framework/ActionButtonManager) in /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/advanced/__tests__/AdvancedFeaturesIntegration.test.ts. Does the file exist?
  ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-Bj7gA1-0.js:26300:33
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/1931]⎯
@@ -11080,7 +11080,7 @@ TypeError: Cannot read properties of undefined (reading 'valid')
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/1931]⎯
 
  FAIL  src/discord/components/tests/UnifiedIssueManager.test.ts [ src/discord/components/tests/UnifiedIssueManager.test.ts ]
-Error: Cannot find module '../framework/SmartEmbedBuilder' imported from '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/UnifiedIssueManager.test.ts'
+Error: Cannot find module '../framework/SmartEmbedBuilder' imported from '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/UnifiedIssueManager.test.ts'
  ❯ src/discord/components/tests/UnifiedIssueManager.test.ts:25:1
      23|   CreatedIssue,
      24| } from "../UnifiedIssueManager";
@@ -11091,13 +11091,13 @@ Error: Cannot find module '../framework/SmartEmbedBuilder' imported from '/Users
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
-Caused by: Error: Failed to load url ../framework/SmartEmbedBuilder (resolved id: ../framework/SmartEmbedBuilder) in /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/FeatureRequestWorkflow.test.ts. Does the file exist?
+Caused by: Error: Failed to load url ../framework/SmartEmbedBuilder (resolved id: ../framework/SmartEmbedBuilder) in /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/FeatureRequestWorkflow.test.ts. Does the file exist?
  ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-Bj7gA1-0.js:26300:33
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/1931]⎯
 
  FAIL  src/discord/components/__tests__/UnifiedIssueManager.test.ts [ src/discord/components/__tests__/UnifiedIssueManager.test.ts ]
-Error: Cannot find module '../../github/githubActions' imported from '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/__tests__/UnifiedIssueManager.test.ts'
+Error: Cannot find module '../../github/githubActions' imported from '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/__tests__/UnifiedIssueManager.test.ts'
  ❯ src/discord/components/__tests__/UnifiedIssueManager.test.ts:5:1
       3| import { UnifiedIssueManager, IssueData } from '../UnifiedIssueManager…
       4| import { ForumChannel, ThreadChannel } from 'discord.js';
@@ -11108,16 +11108,16 @@ Error: Cannot find module '../../github/githubActions' imported from '/Users/koo
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
-Caused by: Error: Failed to load url ../../github/githubActions (resolved id: ../../github/githubActions) in /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/UnifiedIssueManager.test.ts. Does the file exist?
+Caused by: Error: Failed to load url ../../github/githubActions (resolved id: ../../github/githubActions) in /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/UnifiedIssueManager.test.ts. Does the file exist?
  ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-Bj7gA1-0.js:26300:33
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/1931]⎯
 
  FAIL  src/discord/framework/__tests__/ComponentRegistry.test.ts [ src/discord/framework/__tests__/ComponentRegistry.test.ts ]
 Error: Transform failed with 1 error:
-/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/ComponentRegistry.test.ts:658:121: ERROR: Expected "]" but found "("
+/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/ComponentRegistry.test.ts:658:121: ERROR: Expected "]" but found "("
   Plugin: vite:esbuild
-  File: /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/ComponentRegistry.test.ts:658:121
+  File: /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/ComponentRegistry.test.ts:658:121
   
   Expected "]" but found "("
   656 |          
@@ -11137,9 +11137,9 @@ Error: Transform failed with 1 error:
 
  FAIL  src/discord/framework/tests/ActionButtonManager.test.ts [ src/discord/framework/tests/ActionButtonManager.test.ts ]
 Error: Transform failed with 1 error:
-/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ActionButtonManager.test.ts:1001:80: ERROR: Expected ")" but found "as"
+/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ActionButtonManager.test.ts:1001:80: ERROR: Expected ")" but found "as"
   Plugin: vite:esbuild
-  File: /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ActionButtonManager.test.ts:1001:80
+  File: /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ActionButtonManager.test.ts:1001:80
   
   Expected ")" but found "as"
   999 |        };
@@ -11159,9 +11159,9 @@ Error: Transform failed with 1 error:
 
  FAIL  src/discord/framework/tests/ComponentRegistry.test.ts [ src/discord/framework/tests/ComponentRegistry.test.ts ]
 Error: Transform failed with 1 error:
-/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ComponentRegistry.test.ts:379:80: ERROR: Expected ")" but found "as"
+/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ComponentRegistry.test.ts:379:80: ERROR: Expected ")" but found "as"
   Plugin: vite:esbuild
-  File: /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ComponentRegistry.test.ts:379:80
+  File: /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ComponentRegistry.test.ts:379:80
   
   Expected ")" but found "as"
   377 |        registry.registerTemplate(errorTemplate);
@@ -11181,9 +11181,9 @@ Error: Transform failed with 1 error:
 
  FAIL  src/discord/framework/tests/ModalFormManager.test.ts [ src/discord/framework/tests/ModalFormManager.test.ts ]
 Error: Transform failed with 1 error:
-/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ModalFormManager.test.ts:1337:79: ERROR: Expected ")" but found "as"
+/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ModalFormManager.test.ts:1337:79: ERROR: Expected ")" but found "as"
   Plugin: vite:esbuild
-  File: /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ModalFormManager.test.ts:1337:79
+  File: /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/tests/ModalFormManager.test.ts:1337:79
   
   Expected ")" but found "as"
   1335 |          .mockReturnValue("Test Value");
@@ -11631,7 +11631,7 @@ AssertionError: expected "spy" to be called 1 times, but got 0 times
  FAIL  src/__tests__/security.test.ts > Security Test Suite > Authentication and Authorization > should validate Discord bot token format
 Error: Cannot find module '../security/securityUtils'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
  ❯ src/__tests__/security.test.ts:480:40
     478|       ];
     479| 
@@ -11641,13 +11641,13 @@ Require stack:
     482|       tokenTests.forEach(({ token, valid }, index) => {
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts' ] }
+Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts' ] }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/1931]⎯
 
  FAIL  src/__tests__/security.test.ts > Security Test Suite > Authentication and Authorization > should validate GitHub token formats
 Error: Cannot find module '../security/securityUtils'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
  ❯ src/__tests__/security.test.ts:511:39
     509|       ];
     510| 
@@ -11657,13 +11657,13 @@ Require stack:
     513|       githubTokenTests.forEach(({ token, valid }, index) => {
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts' ] }
+Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts' ] }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/1931]⎯
 
  FAIL  src/__tests__/security.test.ts > Security Test Suite > Data Exposure Prevention > should redact sensitive information in logs
 Error: Cannot find module '../security/securityUtils'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts
  ❯ src/__tests__/security.test.ts:688:39
     686|       ];
     687| 
@@ -11673,7 +11673,7 @@ Require stack:
     690|       sensitiveData.forEach(({ input, expected }, index) => {
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts' ] }
+Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/__tests__/security.test.ts' ] }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/1931]⎯
 
  FAIL  src/__tests__/security.test.ts > Security Test Suite > Advanced Security Attacks > should prevent cryptographic vulnerabilities
@@ -14318,7 +14318,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./test.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -14350,7 +14350,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "postgresql://user:pass@localhost:5432/testdb",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -14401,7 +14401,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "postgresql://localhost:5432/envdb",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -14434,7 +14434,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./data/bot.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/bot.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -14467,7 +14467,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./config.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/config.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/config.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -14499,7 +14499,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./test.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/config.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/config.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -14931,7 +14931,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./data/bot.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/test.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/test.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -14964,7 +14964,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./test.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/test.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/test.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -14997,7 +14997,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "file:./data/production.db",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -15030,7 +15030,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "postgresql://user:password@localhost:5432/mydb?schema=public",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -15063,7 +15063,7 @@ Received:
 [2m      "datasources": {[22m
 [2m        "db": {[22m
 [32m-         "url": "mysql://user:password@localhost:3306/mydb",[90m
-[31m+         "url": "file:/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
+[31m+         "url": "file:/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/data/production.db",[90m
 [2m        },[22m
 [2m      },[22m
 [2m      "log": [[22m
@@ -31704,7 +31704,7 @@ Number of calls: [1m0[22m
  FAIL  src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > FORUM_CHANNEL_IDS > should use environment variables when set
 Error: Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  ❯ src/discord/components/tests/ForumConfig.test.ts:513:55
     511|         // Re-import to get updated environment config
     512|         vi.resetModules();
@@ -31714,13 +31714,13 @@ Require stack:
     515|         expect(updatedConfig.FORUM_CHANNEL_IDS["platform-bugs"]).toBe(…
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
+Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1213/1931]⎯
 
  FAIL  src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > FORUM_CHANNEL_IDS > should handle all forum channel ID environment variables
 Error: Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  ❯ src/discord/components/tests/ForumConfig.test.ts:535:55
     533| 
     534|         vi.resetModules();
@@ -31730,13 +31730,13 @@ Require stack:
     537|         expect(updatedConfig.FORUM_CHANNEL_IDS["platform-bugs"]).toBe(…
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
+Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1214/1931]⎯
 
  FAIL  src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > ROLE_MAPPINGS > should use environment variables when set
 Error: Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  ❯ src/discord/components/tests/ForumConfig.test.ts:574:55
     572|         
     573|         vi.resetModules();
@@ -31746,13 +31746,13 @@ Require stack:
     576|         expect(updatedConfig.ROLE_MAPPINGS["platform-team"]).toBe("pla…
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
+Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1215/1931]⎯
 
  FAIL  src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > FORUM_CREATION > should use environment variable for auto create setting
 Error: Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  ❯ src/discord/components/tests/ForumConfig.test.ts:614:55
     612|         
     613|         vi.resetModules();
@@ -31762,13 +31762,13 @@ Require stack:
     616|         expect(updatedConfig.FORUM_CREATION.autoCreateForums).toBe(tru…
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
+Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1216/1931]⎯
 
  FAIL  src/discord/components/tests/ForumConfig.test.ts > ForumConfig > ENVIRONMENT_CONFIG > FORUM_CREATION > should default to false when environment variable is not set
 Error: Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  ❯ src/discord/components/tests/ForumConfig.test.ts:623:55
     621|         
     622|         vi.resetModules();
@@ -31778,13 +31778,13 @@ Require stack:
     625|         expect(updatedConfig.FORUM_CREATION.autoCreateForums).toBe(fal…
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
+Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1217/1931]⎯
 
  FAIL  src/discord/components/tests/ForumConfig.test.ts > ForumConfig > Edge Cases > should handle environment variables with special values
 Error: Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  ❯ src/discord/components/tests/ForumConfig.test.ts:904:53
     902| 
     903|       vi.resetModules();
@@ -31794,13 +31794,13 @@ Require stack:
     906|       expect(updatedConfig.FORUM_CHANNEL_IDS["platform-bugs"]).toBe("0…
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
+Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1218/1931]⎯
 
  FAIL  src/discord/components/tests/ForumConfig.test.ts > ForumConfig > Edge Cases > should handle malformed environment variables gracefully
 Error: Cannot find module '../ForumConfig'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts
  ❯ src/discord/components/tests/ForumConfig.test.ts:918:53
     916| 
     917|       vi.resetModules();
@@ -31810,7 +31810,7 @@ Require stack:
     920|       expect(updatedConfig.FORUM_CREATION.autoCreateForums).toBe(false…
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
+Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/components/tests/ForumConfig.test.ts' ] }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1219/1931]⎯
 
  FAIL  src/discord/components/tests/ForumManager.test.ts > ForumManager > Constructor > should initialize from configuration
@@ -36007,7 +36007,7 @@ Error: process.exit called
  FAIL  src/discord/framework/__tests__/validate.test.ts > Framework Validation > Mock Discord.js Integration > should handle mock component builders
 Error: Cannot find module '../validate'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/validate.test.ts
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/validate.test.ts
  ❯ src/discord/framework/__tests__/validate.test.ts:487:29
     485| 
     486|     it("should handle mock component builders", () => {
@@ -36017,7 +36017,7 @@ Require stack:
     489|       // Test that mock objects exist and function properly
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/validate.test.ts' ] }
+Serialized Error: { code: 'MODULE_NOT_FOUND', requireStack: [ '/Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/validate.test.ts' ] }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1461/1931]⎯
 
  FAIL  src/discord/framework/__tests__/validate.test.ts > Framework Validation > Error Recovery and Resilience > should recover from partial component failures
@@ -36178,7 +36178,7 @@ undefined
 [31m+ Received:[39m 
 "Error: Cannot find module '../validate'
 Require stack:
-- /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/validate.test.ts"
+- /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/src/discord/framework/__tests__/validate.test.ts"
 
  ❯ src/discord/framework/__tests__/validate.test.ts:742:48
     740|     it("should be callable as a module", async () => {

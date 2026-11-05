@@ -1,6 +1,6 @@
 """phenotype-py-utils/extras/llms-txt: Generate llms.txt files for Phenotype repos.
 
-Absorbed from ``KooshaPari/pheno-llms-txt`` (2026-06-18) via ``phenotype-py-extras``.
+Absorbed from ``<REDACTED>/pheno-llms-txt`` (2026-06-18) via ``phenotype-py-extras``.
 """
 
 from __future__ import annotations

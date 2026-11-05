@@ -9,7 +9,7 @@ description = "phenotype health — Phenotype infrastructure crate (PhenoProc)"
 documentation = "https://docs.rs/phenotype-health"
 keywords = ["phenotype", "pheno-proc", "health"]
 categories = ["development-tools::profiling"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [dependencies]
 serde = { workspace = true }

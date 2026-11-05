@@ -16,7 +16,7 @@ boundary. rmcp was incorrectly forked here initially (2026-06-17); repo was dele
 ## Create (canonical)
 
 ```bash
-gh repo delete KooshaPari/PhenoFastMCP-rust --yes   # only when re-parenting
+gh repo delete <REDACTED>/PhenoFastMCP-rust --yes   # only when re-parenting
 gh repo fork Dicklesworthstone/fastmcp_rust --fork-name PhenoFastMCP-rust
 ```
 
@@ -44,7 +44,7 @@ Track merges into `phenotype/superset` (create from latest upstream tag):
 
 ## Related
 
-- Python: KooshaPari/PhenoFastMCP
-- Go: KooshaPari/PhenoFastMCP-go
-- Spec SDK: KooshaPari/PhenoRMCP
-- Servers: KooshaPari/PhenoMCPServers
+- Python: <REDACTED>/PhenoFastMCP
+- Go: <REDACTED>/PhenoFastMCP-go
+- Spec SDK: <REDACTED>/PhenoRMCP
+- Servers: <REDACTED>/PhenoMCPServers

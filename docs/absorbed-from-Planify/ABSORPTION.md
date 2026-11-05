@@ -1,6 +1,6 @@
 # Absorbed from Planify
 
-**Source:** `KooshaPari/Planify` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/Planify` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-Planify/`
 **Tracked file count:** 5007
 

@@ -1,8 +1,8 @@
 # BytePort — absorption stub
 
-> **Status:** MIGRATED (stub) — unblocks future archive of [`KooshaPari/BytePort`](https://github.com/KooshaPari/BytePort)
+> **Status:** MIGRATED (stub) — unblocks future archive of [`<REDACTED>/BytePort`](https://github.com/KooshaPari/BytePort)
 
-**Source:** `KooshaPari/BytePort`  
+**Source:** `<REDACTED>/BytePort`  
 **Date:** 2026-06-17  
 **Target owner:** `phenotype-tooling` (byteport CLI / landing boundary)
 

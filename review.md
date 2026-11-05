@@ -4,7 +4,7 @@
 
 - **standard_id:** `kilo-code-stand@1`
 - **applies_to:** all PRs; agent-authored commits
-- **owner:** KooshaPari
+- **owner:** <REDACTED>
 - **charter:** [charter.md](charter.md)
 - **sota:** [SOTA.md](SOTA.md)
 
@@ -38,7 +38,7 @@
 ## Org blocklist (always Block)
 
 - Force-push to `main` / `master`
-- Push to remotes outside `KooshaPari/*` without explicit user approval
+- Push to remotes outside `<REDACTED>/*` without explicit user approval
 - `git commit --amend` on pushed commits without user request
 - New Bash scripts replacing Rust tooling without ADR
 - Domain SDK crates added to this workspace

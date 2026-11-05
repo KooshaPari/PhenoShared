@@ -1,6 +1,6 @@
 # Absorbed from DINOForge-UnityDoorstop
 
-**Source:** `KooshaPari/DINOForge-UnityDoorstop` (deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/DINOForge-UnityDoorstop` (deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-DINOForge-UnityDoorstop/`
 **Tracked file count:** 68
 **Local clone available:** true

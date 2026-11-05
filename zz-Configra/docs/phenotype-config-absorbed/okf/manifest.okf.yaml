@@ -1,5 +1,5 @@
 okf_version: "1.0"
-# Absorbed from KooshaPari/phenotype-config per ADR-031 (L5-110).
+# Absorbed from <REDACTED>/phenotype-config per ADR-031 (L5-110).
 # Original commit: f86f8e9 on main, 2026-06-17.
 # Preserved verbatim; the actual Configra OKF manifest will be regenerated
 # as part of the substrate audit (L5-110 / T16.1).

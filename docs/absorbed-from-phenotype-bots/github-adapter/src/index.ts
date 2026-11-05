@@ -1,7 +1,7 @@
 /**
  * @phenotype/github-adapter - GitHub adapter for @phenotype/bot-framework
  * 
- * Absorbed from KooshaPari/AtomsBot (decomposed 2026-06-18)
+ * Absorbed from <REDACTED>/AtomsBot (decomposed 2026-06-18)
  */
 import type { Adapter, Message } from '@phenotype/sdk';
 

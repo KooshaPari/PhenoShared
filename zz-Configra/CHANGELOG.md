@@ -45,13 +45,13 @@ follows [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 ## [0.3.0] — 2026-06-18
 
 ### Added
-- **crates/phenotype-config-loader** — Absorbed from `KooshaPari/phenotype-config`
+- **crates/phenotype-config-loader** — Absorbed from `<REDACTED>/phenotype-config`
   (L5-110, ADR-031). Generic, type-safe JSON and TOML file loaders
   (`load_json<T>`, `load_toml<T>`, `ConfigLoadError`). 67 LoC, 3 unit tests.
 - Workspace member `crates/phenotype-config-loader` registered in root `Cargo.toml`.
 
 ### Notes
-- Source: `KooshaPari/phenotype-config/crates/phenotype-config-loader/`
+- Source: `<REDACTED>/phenotype-config/crates/phenotype-config-loader/`
   (commit `f86f8e9` on `main`, 2026-06-17).
 - PR-#52: `feat(configra): absorb phenotype-config-loader crate (ADR-031, L5-110)`.
 - See `docs/migrations/2026-06-18-from-phenotype-config.md` for the migration matrix.

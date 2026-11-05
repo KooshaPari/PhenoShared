@@ -155,8 +155,8 @@ All notable changes to this project will be documented in this file.
 - Resolve TypeScript type errors blocking CI
 - *(desktop)* Restore solid-jsx syntax for ModelSelector and lane_event_handler (#291)
 - Resolve signals test failures and gate-bypass-detect issues (#297)
-- Stabilize runtime and desktop components @kooshapari (#303)
-- Unified stabilization for runtime and desktop @kooshapari (#304)
+- Stabilize runtime and desktop components @<REDACTED> (#303)
+- Unified stabilization for runtime and desktop @<REDACTED> (#304)
 - Consolidated stabilization for CI and runtime (#306)
 - Update deprecated trailingComma to trailingCommas in biome.json
 - Resolve conflict in apps/runtime/bun.lock

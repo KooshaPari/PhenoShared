@@ -1,6 +1,6 @@
 # Absorbed from Paginary
 
-**Source:** `KooshaPari/Paginary` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/Paginary` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-Paginary/`
 **Tracked file count:** 626
 

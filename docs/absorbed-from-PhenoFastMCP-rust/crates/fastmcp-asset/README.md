@@ -8,7 +8,7 @@ Discovers, builds, validates, and resolves dependencies of **phenotype packs**
 ```text
 version: 0.1.0
 tier:    PhenoFastMCP-rust workspace crate
-origin:  folded from KooshaPari/phenotype-mcp-asset after McpKit absorption
+origin:  folded from <REDACTED>/phenotype-mcp-asset after McpKit absorption
 ```
 
 ---

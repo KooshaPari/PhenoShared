@@ -4,7 +4,7 @@
 
 Do not open public issues for security vulnerabilities. Report them privately
 via [GitHub Security Advisories](https://github.com/KooshaPari/phenoXdd/security/advisories/new)
-or by emailing the maintainers at [kooshapari@gmail.com](mailto:kooshapari@gmail.com).
+or by emailing the maintainers at [<REDACTED>@gmail.com](mailto:<REDACTED>@gmail.com).
 
 Please include:
 

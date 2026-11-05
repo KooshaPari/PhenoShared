@@ -2,18 +2,18 @@
 
 **Date:** 2026-06-18
 **ADRs:**
-- [ADR-031 — `KooshaPari/Configra` is the canonical config substrate](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/ADR-031-configra-absorb.md)
+- [ADR-031 — `<REDACTED>/Configra` is the canonical config substrate](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/ADR-031-configra-absorb.md)
 - [ADR-017 — `settly-*` full deprecation (V6 Track 5 closure)](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-15/ADR-017-settly-archive.md)
 
 ---
 
 > **Status note:** `settly-config-py` was a **conceptual** per-language split of
-> the federated `settly-config` service (per ADR-031's table: "`KooshaPari/settly-config*`
-> DEPRECATED, per-lang, ADR-017"). No separate `KooshaPari/settly-config-py`
+> the federated `settly-config` service (per ADR-031's table: "`<REDACTED>/settly-config*`
+> DEPRECATED, per-lang, ADR-017"). No separate `<REDACTED>/settly-config-py`
 > repository exists on GitHub as of 2026-06-18. This document is the canonical
 > migration record for any consumer that *believed* they were depending on
 > `settly-config-py` (typically via a vendored copy or a path dependency on
-> a local `settly-py/` directory inside `KooshaPari/Settly` or one of the
+> a local `settly-py/` directory inside `<REDACTED>/Settly` or one of the
 > federated `settly-*` repos).
 
 ## What this doc covers
@@ -72,7 +72,7 @@ settings = Settings.load("feature-flags")
 ```
 
 This option is **not yet available**; it is the planned future work. Watch
-[`KooshaPari/Configra`](https://github.com/KooshaPari/Configra) issues for
+[`<REDACTED>/Configra`](https://github.com/KooshaPari/Configra) issues for
 progress.
 
 ### Option B: adopt `pydantic-settings` directly (recommended today)

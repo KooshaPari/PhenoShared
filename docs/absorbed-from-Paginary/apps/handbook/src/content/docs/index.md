@@ -72,7 +72,7 @@ All Phenotype components follow **Hexagonal Architecture** (Ports and Adapters):
 This handbook is **community-driven**. To add or update content:
 
 1. Check the [contribution guidelines](./guidelines/)
-2. Submit a PR to [KooshaPari/PhenoHandbook](https://github.com/KooshaPari/PhenoHandbook)
+2. Submit a PR to [<REDACTED>/PhenoHandbook](https://github.com/KooshaPari/PhenoHandbook)
 3. Link related specs from [PhenoSpecs](https://github.com/KooshaPari/PhenoSpecs)
 
 ---

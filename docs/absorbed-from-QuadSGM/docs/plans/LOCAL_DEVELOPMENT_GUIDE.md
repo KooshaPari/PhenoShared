@@ -8,7 +8,7 @@
 
 ### 1. Initial Setup
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 
 # Install dependencies (one-time)
 make setup

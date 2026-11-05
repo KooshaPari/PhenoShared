@@ -13,7 +13,7 @@ It has been consolidated into the canonical **phenoDesign** repository.
 ```json
 {
   "dependencies": {
-    "@phenotype/design": "github:KooshaPari/phenoDesign"
+    "@phenotype/design": "github:<REDACTED>/phenoDesign"
   }
 }
 ```

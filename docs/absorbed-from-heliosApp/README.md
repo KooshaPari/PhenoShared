@@ -3,9 +3,9 @@
 <!-- Slop issues are expected and intentionally present as part of an HITL-less -->
 <!-- /minimized AI-DD metaproject of learning, refining, and building brute-force -->
 <!-- training for both agents and the human operator. -->
-![Downloads](https://img.shields.io/github/downloads/KooshaPari/heliosApp/total?style=flat-square&label=downloads&color=blue)
-![GitHub release](https://img.shields.io/github/v/release/KooshaPari/heliosApp?style=flat-square&label=release)
-![License](https://img.shields.io/github/license/KooshaPari/heliosApp?style=flat-square)
+![Downloads](https://img.shields.io/github/downloads/<REDACTED>/heliosApp/total?style=flat-square&label=downloads&color=blue)
+![GitHub release](https://img.shields.io/github/v/release/<REDACTED>/heliosApp?style=flat-square&label=release)
+![License](https://img.shields.io/github/license/<REDACTED>/heliosApp?style=flat-square)
 ![AI-Slop](https://img.shields.io/badge/AI--DD-Slop%20Expected-orange?style=flat-square)
 ![AI-Only-Maintained](https://img.shields.io/badge/Planned%20%26%20Maintained%20by-AI%20Agents%20Only-red?style=flat-square)
 ![HITL-less](https://img.shields.io/badge/HITL--less%20AI--DD-metaproject-yellow?style=flat-square)
@@ -24,9 +24,9 @@
 > **Work state:** ACTIVE · **Progress:** `stable` · Updated 2026-06-08 (hygiene bundle).
 
 
-[![Build](https://img.shields.io/github/actions/workflow/status/KooshaPari/heliosApp/ci.yml?branch=main&label=build)](https://github.com/KooshaPari/heliosApp/actions)
-[![Release](https://img.shields.io/github/v/release/KooshaPari/heliosApp?include_prereleases&sort=semver)](https://github.com/KooshaPari/heliosApp/releases)
-[![License](https://img.shields.io/github/license/KooshaPari/heliosApp)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/<REDACTED>/heliosApp/ci.yml?branch=main&label=build)](https://github.com/KooshaPari/heliosApp/actions)
+[![Release](https://img.shields.io/github/v/release/<REDACTED>/heliosApp?include_prereleases&sort=semver)](https://github.com/KooshaPari/heliosApp/releases)
+[![License](https://img.shields.io/github/license/<REDACTED>/heliosApp)](LICENSE)
 [![Phenotype](https://img.shields.io/badge/Phenotype-org-blueviolet)](https://github.com/KooshaPari)
 [![AI Slop Inside](https://sladge.net/badge.svg)](https://sladge.net)
 

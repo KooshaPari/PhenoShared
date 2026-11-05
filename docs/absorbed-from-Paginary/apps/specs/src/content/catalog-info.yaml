@@ -5,7 +5,7 @@ metadata:
   title: PhenoSpecs
   description: Unified specification registry for the Phenotype ecosystem
   annotations:
-    github.com/project-slug: KooshaPari/PhenoSpecs
+    github.com/project-slug: <REDACTED>/PhenoSpecs
     backstage.io/techdocs-ref: dir:./
     phenotype.dev/registry-type: spec
     phenotype.dev/language: markdown

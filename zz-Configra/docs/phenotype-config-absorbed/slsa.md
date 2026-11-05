@@ -1,10 +1,10 @@
 # SLSA Build Attestation
 
-> **Absorbed from `KooshaPari/phenotype-config` per ADR-031 (L5-110).**
+> **Absorbed from `<REDACTED>/phenotype-config` per ADR-031 (L5-110).**
 > Original commit: `f86f8e9` on `main`, 2026-06-17.
 > This document is preserved verbatim as part of the L5-110 / T10.1 absorb
 > wave. The release pipeline referenced (`.github/workflows/release-attestation.yml`)
-> now lives at `KooshaPari/Configra/.github/workflows/release-attestation.yml`
+> now lives at `<REDACTED>/Configra/.github/workflows/release-attestation.yml`
 > (not yet present — to be added in a follow-up PR).
 
 This repository publishes build provenance for release artifacts in

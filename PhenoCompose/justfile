@@ -1,4 +1,4 @@
-# /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoCompose/justfile
+# /Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoCompose/justfile
 # PhenoCompose dev workflow — post-consolidation
 
 set shell := ["bash", "-uc"]

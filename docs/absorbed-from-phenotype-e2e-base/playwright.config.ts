@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 /**
  * Playwright config for the Phenotype fleet E2E suite.
  *
- * Targets the deployed landing pages at kooshapari.com subdomains.
+ * Targets the deployed landing pages at <REDACTED>.com subdomains.
  * Set BASE_URL env var to test against a local stack instead.
  */
 export default defineConfig({
@@ -16,7 +16,7 @@ export default defineConfig({
     ? [["html", { open: "never" }], ["list"]]
     : "list",
   use: {
-    baseURL: process.env.BASE_URL ?? "https://byteport.kooshapari.com",
+    baseURL: process.env.BASE_URL ?? "https://byteport.<REDACTED>.com",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "retain-on-failure",

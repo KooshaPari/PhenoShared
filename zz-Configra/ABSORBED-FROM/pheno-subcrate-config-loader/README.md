@@ -10,9 +10,9 @@
 
 | Concern | Original location | New canonical Configra location |
 |---|---|---|
-| Generic typed JSON/TOML loaders (`load_json<T: DeserializeOwned>`, `load_toml<T: DeserializeOwned>`, `ConfigLoadError`) | `KooshaPari/pheno:crates/phenotype-config-loader/src/lib.rs` (64 LoC) | NO direct replacement (generic `T` loading is intentionally not in the canonical substrate) |
-| Tests (`test_load_json`, `test_load_toml`, `test_load_not_found`) | `KooshaPari/pheno:crates/phenotype-config-loader/src/lib.rs` (inline `mod tests`) | preserved in pheno |
-| CANONICAL.md (re-pointed to Configra) | (none — new) | [`KooshaPari/pheno:crates/phenotype-config-loader/CANONICAL.md`](https://github.com/KooshaPari/pheno/blob/chore/l5-110-adr-031-configra-canonical-markers-2026-06-18/crates/phenotype-config-loader/CANONICAL.md) (added by [pheno PR #238](https://github.com/KooshaPari/pheno/pull/238)) |
+| Generic typed JSON/TOML loaders (`load_json<T: DeserializeOwned>`, `load_toml<T: DeserializeOwned>`, `ConfigLoadError`) | `<REDACTED>/pheno:crates/phenotype-config-loader/src/lib.rs` (64 LoC) | NO direct replacement (generic `T` loading is intentionally not in the canonical substrate) |
+| Tests (`test_load_json`, `test_load_toml`, `test_load_not_found`) | `<REDACTED>/pheno:crates/phenotype-config-loader/src/lib.rs` (inline `mod tests`) | preserved in pheno |
+| CANONICAL.md (re-pointed to Configra) | (none — new) | [`<REDACTED>/pheno:crates/phenotype-config-loader/CANONICAL.md`](https://github.com/KooshaPari/pheno/blob/chore/l5-110-adr-031-configra-canonical-markers-2026-06-18/crates/phenotype-config-loader/CANONICAL.md) (added by [pheno PR #238](https://github.com/KooshaPari/pheno/pull/238)) |
 
 ## Migration status
 

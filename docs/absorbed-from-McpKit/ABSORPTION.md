@@ -1,22 +1,22 @@
 # Absorbed from McpKit (post-deletion, tombstone window closed)
 
-**Source:** `KooshaPari/McpKit` (archived and deleted from GitHub; tombstone window has closed as of 2026-06-23)
+**Source:** `<REDACTED>/McpKit` (archived and deleted from GitHub; tombstone window has closed as of 2026-06-23)
 **Target:** `phenotype-tooling/docs/absorbed-from-McpKit/`
 **Gate Tooling Reference:** `bin/repo-delete-gate.sh` and `bin/repo-delete-gate.ps1` at `phenotype-tooling/bin/`. The gate was *not* run for the original deletion (2026-06-21) because the tombstone window has now closed. This retroactive manifest is the minimum recorded defense against the silent-deletion class of mistake.
 
 ## Source
 
-- **Repo:** `KooshaPari/McpKit`
+- **Repo:** `<REDACTED>/McpKit`
 - **GitHub URL:** `https://github.com/KooshaPari/McpKit`
 - **Archived at:** circa 2026-06-17 (per ADR-017 retired banner in source README)
 - **Default branch at archive time:** `main`
 - **Last commit SHA on default branch:** unknown — not preserved
 - **Visibility at archive time:** public
-- **Tombstone verification (2026-06-23):** `git clone --bare https://github.com/KooshaPari/McpKit.git` returns "Repository not found" (fatal). `gh api /repos/KooshaPari/McpKit` returns 404. The 90-day GitHub retention window has closed; source content is **not retrievable from GitHub**.
+- **Tombstone verification (2026-06-23):** `git clone --bare https://github.com/KooshaPari/McpKit.git` returns "Repository not found" (fatal). `gh api /repos/<REDACTED>/McpKit` returns 404. The 90-day GitHub retention window has closed; source content is **not retrievable from GitHub**.
 
 ## Target
 
-- **Receiving repo:** `KooshaPari/phenotype-tooling` (this repo)
+- **Receiving repo:** `<REDACTED>/phenotype-tooling` (this repo)
 - **Receiving path:** `docs/absorbed-from-McpKit/`
 - **Local mirror path:** none — no local clone was preserved
 - **Bundle file:** none — tombstone window closed before bundle could be created
@@ -78,7 +78,7 @@ Per the 2026-04-24 audit (`phenotype-registry/audits/phenotype-org-audits/audits
 
 ## Gaps and Exceptions
 
-1. **No source bundle.** The 90-day tombstone window has closed; the GitHub API returns 404 for `KooshaPari/McpKit` as of 2026-06-23. **Resolution:** the absorption-justification audit (`phenotype-registry/audits/absorption-justifications/McpKit-2026-06-23.md`) is the canonical record of what was lost. Any future surface that depends on unaccounted-for McpKit content is unsupported.
+1. **No source bundle.** The 90-day tombstone window has closed; the GitHub API returns 404 for `<REDACTED>/McpKit` as of 2026-06-23. **Resolution:** the absorption-justification audit (`phenotype-registry/audits/absorption-justifications/McpKit-2026-06-23.md`) is the canonical record of what was lost. Any future surface that depends on unaccounted-for McpKit content is unsupported.
 2. **No PR or issue history.** The source had 0 PRs and 0 issues at archive time (`_arch_mcpkit.json` confirms). **Resolution:** nothing to migrate.
 3. **TS flavor never implemented.** The McpKit TS surface was aspirational; no code was ever committed. **Resolution:** no gap; the TS target is `phenotype-zod-schemas` + `phenotype-ts-utils`, both of which carry the same intent.
 
@@ -86,11 +86,11 @@ Per the 2026-04-24 audit (`phenotype-registry/audits/phenotype-org-audits/audits
 
 | # | Exception | Why accepted | Owner | Review date |
 |---|-----------|--------------|-------|-------------|
-| 1 | No source bundle (tombstone window closed) | Retroactive audit pack + project card + absorption-justification grading (L4, 13/14) compensate. Live source content is not recoverable from any canonical store. | @kooshapari | 2026-09-19 (90-day post-deletion anniversary) |
+| 1 | No source bundle (tombstone window closed) | Retroactive audit pack + project card + absorption-justification grading (L4, 13/14) compensate. Live source content is not recoverable from any canonical store. | @<REDACTED> | 2026-09-19 (90-day post-deletion anniversary) |
 
 ## Final Recommendation
 
-The source `KooshaPari/McpKit` is irrecoverable from GitHub and was never preserved locally. The absorption is **complete by audit**, not by content preservation: every meaningful source surface is mirrored in receiver repos at parity-or-better, the retroactive manifest captures the deletion-justification gap, and the absorption-justification grading rubric rates the audit L4 (92.85%). The deletion from GitHub is not a recommended action — it is a past event that this manifest now documents. Future deletions must use `bin/repo-delete-gate.sh` or `bin/repo-delete-gate.ps1` to prevent recurrence of this class of silent-deletion mistake.
+The source `<REDACTED>/McpKit` is irrecoverable from GitHub and was never preserved locally. The absorption is **complete by audit**, not by content preservation: every meaningful source surface is mirrored in receiver repos at parity-or-better, the retroactive manifest captures the deletion-justification gap, and the absorption-justification grading rubric rates the audit L4 (92.85%). The deletion from GitHub is not a recommended action — it is a past event that this manifest now documents. Future deletions must use `bin/repo-delete-gate.sh` or `bin/repo-delete-gate.ps1` to prevent recurrence of this class of silent-deletion mistake.
 
 ## Restore Command
 

@@ -2,7 +2,7 @@
 
 # KodeVibe Installer
 # Version: 1.0.0
-# Author: KooshaPari
+# Author: <REDACTED>
 
 set -e
 
@@ -72,7 +72,7 @@ if [[ -f "./kodevibe" ]]; then
     cp "./kodevibe" "$INSTALL_DIR/kodevibe"
 else
     echo -e "${GREEN}📡 Downloading from GitHub...${NC}"
-    REPO_URL="https://raw.githubusercontent.com/KooshaPari/KodeVibe/main"
+    REPO_URL="https://raw.githubusercontent.com/<REDACTED>/KodeVibe/main"
     
     # Check if curl is available
     if command -v curl &> /dev/null; then

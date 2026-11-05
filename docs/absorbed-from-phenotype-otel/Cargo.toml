@@ -13,7 +13,7 @@ readme = "README.md"
 keywords = ["opentelemetry", "tracing", "otlp", "telemetry", "phenotype"]
 categories = ["api-bindings", "development-tools::profiling", "asynchronous"]
 documentation = "https://docs.rs/pheno-otel"
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [dependencies]
 opentelemetry = { version = "0.24", features = ["trace"] }

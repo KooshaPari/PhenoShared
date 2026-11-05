@@ -1,6 +1,6 @@
 # Absorbed from pheno-otel (post-deletion)
 
-**Source:** `KooshaPari/pheno-otel` (deleted from GitHub before local absorption)
+**Source:** `<REDACTED>/pheno-otel` (deleted from GitHub before local absorption)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-otel/`
 **Tracked file count:** 40
 

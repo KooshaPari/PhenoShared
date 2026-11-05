@@ -6,7 +6,7 @@
 
 - `../pheno/crates/phenotype-errors`
 
-The previous CI workflow also downloaded `KooshaPari/phenotype-bus`, but the
+The previous CI workflow also downloaded `<REDACTED>/phenotype-bus`, but the
 active workspace now resolves event-bus types through `vendor/phenotype-event-bus`.
 The `phenotype-event-bus` tarball was a stale integration-test fixture and is no
 longer required for the current `cargo test --workspace --lib` and coverage

@@ -1,7 +1,7 @@
 # phenotype-actions
 
 Reusable GitHub Actions workflows and composite actions for the
-[Phenotype](https://github.com/kooshapari) ecosystem.
+[Phenotype](https://github.com/KooshaPari) ecosystem.
 
 Centralising the CI gate definitions here means a single fix lands in
 every consumer repo at once, and every Phenotype crate is held to the
@@ -42,19 +42,19 @@ permissions:
 
 jobs:
   rust-ci:
-    uses: kooshapari/phenotype-actions/.github/workflows/rust-ci.yml@v0.1.0
+    uses: <REDACTED>/phenotype-actions/.github/workflows/rust-ci.yml@v0.1.0
     with:
       toolchain: "stable"
       cache-key-prefix: "myrepo-rust"
 
   cargo-deny:
-    uses: kooshapari/phenotype-actions/.github/workflows/cargo-deny.yml@v0.1.0
+    uses: <REDACTED>/phenotype-actions/.github/workflows/cargo-deny.yml@v0.1.0
 
   cargo-audit:
-    uses: kooshapari/phenotype-actions/.github/workflows/cargo-audit.yml@v0.1.0
+    uses: <REDACTED>/phenotype-actions/.github/workflows/cargo-audit.yml@v0.1.0
 
   coverage:
-    uses: kooshapari/phenotype-actions/.github/workflows/coverage.yml@v0.1.0
+    uses: <REDACTED>/phenotype-actions/.github/workflows/coverage.yml@v0.1.0
     with:
       min-coverage: 70
     secrets:

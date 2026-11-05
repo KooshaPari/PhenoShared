@@ -3,9 +3,9 @@
 <!-- Slop issues are expected and intentionally present as part of an HITL-less -->
 <!-- /minimized AI-DD metaproject of learning, refining, and building brute-force -->
 <!-- training for both agents and the human operator. -->
-![Downloads](https://img.shields.io/github/downloads/KooshaPari/nanovms/total?style=flat-square&label=downloads&color=blue)
-![GitHub release](https://img.shields.io/github/v/release/KooshaPari/nanovms?style=flat-square&label=release)
-![License](https://img.shields.io/github/license/KooshaPari/nanovms?style=flat-square)
+![Downloads](https://img.shields.io/github/downloads/<REDACTED>/nanovms/total?style=flat-square&label=downloads&color=blue)
+![GitHub release](https://img.shields.io/github/v/release/<REDACTED>/nanovms?style=flat-square&label=release)
+![License](https://img.shields.io/github/license/<REDACTED>/nanovms?style=flat-square)
 ![AI-Slop](https://img.shields.io/badge/AI--DD-Slop%20Expected-orange?style=flat-square)
 ![AI-Only-Maintained](https://img.shields.io/badge/Planned%20%26%20Maintained%20by-AI%20Agents%20Only-red?style=flat-square)
 ![HITL-less](https://img.shields.io/badge/HITL--less%20AI--DD-metaproject-yellow?style=flat-square)
@@ -23,7 +23,7 @@
 
 [![AI Slop Inside](https://sladge.net/badge.svg)](https://sladge.net)
 
-> **Merged Implementation**: KooshaPari/nanovms + BytePort/nvms + PhenoCompose Driver
+> **Merged Implementation**: <REDACTED>/nanovms + BytePort/nvms + PhenoCompose Driver
 
 NVMS provides **3-tier isolation** for secure, efficient application deployment:
 - **Tier 1 (WASM)**: ~1ms startup, fast tools, trusted code
@@ -75,7 +75,7 @@ pheno-compose deploy --runtime nvms --config nvms.yaml
 
 | Component | Source | Status | Contribution |
 |-----------|--------|--------|--------------|
-| **Core 3-tier isolation** | KooshaPari/nanovms | ✅ Complete | WASM/gVisor/Firecracker |
+| **Core 3-tier isolation** | <REDACTED>/nanovms | ✅ Complete | WASM/gVisor/Firecracker |
 | **AWS deployment** | BytePort/nvms | ✅ Merged | Firecracker orchestration |
 | **Unified interface** | PhenoCompose | ✅ New | Rust driver, standardization |
 

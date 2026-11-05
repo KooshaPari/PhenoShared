@@ -1,6 +1,6 @@
 //! Manifest validation — verifies a `phenotype.toml` file is well-formed.
 //!
-//! In the source crate (`KooshaPari/McpKit/rust/phenotype-mcp-asset`), this module
+//! In the source crate (`<REDACTED>/McpKit/rust/phenotype-mcp-asset`), this module
 //! was declared but the source file was missing (the workspace sibling crate
 //! was apparently abandoned mid-development). This stub implements the minimum
 //! behavior that `AssetHandler::validate()` and its unit tests require:

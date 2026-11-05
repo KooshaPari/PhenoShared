@@ -11,7 +11,7 @@ repository = "https://github.com/KooshaPari/PhenoCompose"
 documentation = "https://docs.rs/phenocompose-port-publisher"
 keywords = ["phenotype", "pheno-compose", "port"]
 categories = ["development-tools"]
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 
 [lib]
 path = "src/lib.rs"

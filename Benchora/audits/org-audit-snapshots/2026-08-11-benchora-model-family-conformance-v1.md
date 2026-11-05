@@ -15,7 +15,7 @@ require a V0→V1 promotion pass.
 |---|---|
 | Audit date (UTC) | 2026-08-11 |
 | Auditor | `agent-droid-phenotype` (session-20260811) |
-| Repo | `KooshaPari/Benchora` (`bd8b717` branch tip) |
+| Repo | `<REDACTED>/Benchora` (`bd8b717` branch tip) |
 | Backlog ID | `BACKLOG-OMLX-003` |
 | Source file | `phenotype-omlx/perf-core/eval-harness/conformance/README.md` (commit `f0e020dc`) |
 | Coverage | 22 model families (attention 9, MoE 5, recurrent 4, diffusion 2, quantized 1, speculative 1) |

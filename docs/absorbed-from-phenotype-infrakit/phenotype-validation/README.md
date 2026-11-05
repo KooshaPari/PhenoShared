@@ -1,6 +1,6 @@
 # Phenotype.Validation
 
-Generic schema validation engine for YAML/JSON content, extracted from [DINOForge](https://github.com/kooshapari/Dino).
+Generic schema validation engine for YAML/JSON content, extracted from [DINOForge](https://github.com/KooshaPari/Dino).
 
 ## Overview
 

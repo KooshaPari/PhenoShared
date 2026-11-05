@@ -14,7 +14,7 @@
  *   └─> EidolonStage.pointer(sessionId, { kind: "click", x, y })  // device_stage primitive
  *   └─> EidolonStage.call("pointer", ...)                          // transport-level escape hatch
  *   └─> EidolonTransport.call("pointer", ...)                      // stdio / http / custom
- *   └─> KooshaPari/Eidolon eidolon-desktop via MCP                 // native Core Graphics / xdotool
+ *   └─> <REDACTED>/Eidolon eidolon-desktop via MCP                 // native Core Graphics / xdotool
  *
  * Telemetry: every method call is wrapped in an OTLP span via
  * ports/telemetry.ts. Gracefully degrades to no-op when

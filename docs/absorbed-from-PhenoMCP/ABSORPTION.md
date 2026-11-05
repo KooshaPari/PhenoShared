@@ -1,6 +1,6 @@
 # Absorbed from PhenoMCP (post-deletion)
 
-**Source:** `KooshaPari/PhenoMCP` (deleted from GitHub before local absorption)
+**Source:** `<REDACTED>/PhenoMCP` (deleted from GitHub before local absorption)
 **Target:** `phenotype-tooling/docs/absorbed-from-PhenoMCP/`
 **Tracked file count:** 215
 

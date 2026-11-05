@@ -1,6 +1,6 @@
 # Absorbed from PhenoEvents (post-deletion)
 
-**Source:** `KooshaPari/PhenoEvents` (deleted from GitHub before local absorption)
+**Source:** `<REDACTED>/PhenoEvents` (deleted from GitHub before local absorption)
 **Target:** `phenotype-tooling/docs/absorbed-from-PhenoEvents/`
 **Tracked file count:** 39
 

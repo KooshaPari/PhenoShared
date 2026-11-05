@@ -7,14 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Absorbed into phenotype-gateway 2026-06-19 (L5-117)
 
-**Source:** `KooshaPari/pheno-capacity` v0.2.0 (created 2026-06-18, ~24h before absorb)
+**Source:** `<REDACTED>/pheno-capacity` v0.2.0 (created 2026-06-18, ~24h before absorb)
 **Pattern:** `phenotype-gfx` 4-repo absorb (L5-109..L5-112, 2026-06-18)
 **Decision doc:** [`findings/2026-06-19-L5-117-pheno-capacity-collection-merge.md`](https://github.com/KooshaPari/phenotype-apps/blob/main/findings/2026-06-19-L5-117-pheno-capacity-collection-merge.md)
 **ADR:** ADR-036 (pheno-capacity absorb into phenotype-gateway)
 
 This is the 9th absorb in the L5-109 wave and the **first `pheno-*-lib`**. The math lib is hosted as `spikes/rust/capacity/` (crate name `phenotype-capacity-spike`, mirroring the existing `phenotype-router-spike` precedent at `spikes/rust/router/`). The published `pheno-capacity = "0.2"` crates.io artifact remains as a stable shim (OQ-1).
 
-After this PR merges, `KooshaPari/pheno-capacity` will be archived (read-only) per the 4-repo retirement pattern (L5-109). 90-day GitHub retention before hard-delete is possible via the GitHub UI.
+After this PR merges, `<REDACTED>/pheno-capacity` will be archived (read-only) per the 4-repo retirement pattern (L5-109). 90-day GitHub retention before hard-delete is possible via the GitHub UI.
 
 ## [Unreleased]
 

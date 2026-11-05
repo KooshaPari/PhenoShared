@@ -8,6 +8,6 @@ Temporary path dependencies for crates migrating from HexaKit to phenoShared per
 | `phenotype-errors` | HexaKit `crates/phenotype-errors` | phenoShared (Wave E) |
 | `phenotype-event-bus` | HexaKit `crates/phenotype-event-bus` | phenoShared (Wave E) |
 
-`phenotype-error-core` is already consumed from `KooshaPari/phenoShared` git.
+`phenotype-error-core` is already consumed from `<REDACTED>/phenoShared` git.
 
 Remove this directory once phenoShared publishes both crates on `main`.

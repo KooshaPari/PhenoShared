@@ -1,7 +1,7 @@
 # Absorbed from phenotype-* packages — 2026-06-18
 
-**Sources (deleted):** `KooshaPari/phenotype-sdk`, `phenotype-bot-framework`, `phenotype-discord-adapter`, `phenotype-github-adapter`
-**Target:** `KooshaPari/phenotype-tooling/docs/absorbed-from-phenotype-bots/`
+**Sources (deleted):** `<REDACTED>/phenotype-sdk`, `phenotype-bot-framework`, `phenotype-discord-adapter`, `phenotype-github-adapter`
+**Target:** `<REDACTED>/phenotype-tooling/docs/absorbed-from-phenotype-bots/`
 
 These four packages were created 2026-06-18 as part of the AtomsBot decomposition (S14-S17) but were immediately superseded by the wave-3 consolidation directive. Their content is preserved here as a reference collection.
 

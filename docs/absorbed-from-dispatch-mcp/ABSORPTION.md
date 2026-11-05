@@ -1,7 +1,7 @@
 # Absorbed from dispatch-mcp — 2026-06-18
 
-**Source:** `KooshaPari/dispatch-mcp` (deleted 2026-06-18)
-**Target:** `KooshaPari/phenotype-tooling/docs/absorbed-from-dispatch-mcp/`
+**Source:** `<REDACTED>/dispatch-mcp` (deleted 2026-06-18)
+**Target:** `<REDACTED>/phenotype-tooling/docs/absorbed-from-dispatch-mcp/`
 
 ## What Was Here
 

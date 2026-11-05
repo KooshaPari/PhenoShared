@@ -172,7 +172,7 @@ cross-language run nightly and on release tags.
 5. **Pass CI**: fmt, clippy, all tier-1 tests, `cargo deny` (license +
    advisory), `cargo audit`, CodeQL, OpenSSF Scorecard check.
 6. **Request a review** from the CODEOWNERS — for PhenoCompose the
-   default reviewer is `@KooshaPari`. Add a domain reviewer (e.g.
+   default reviewer is `@<REDACTED>`. Add a domain reviewer (e.g.
    security, SDK) for cross-cutting changes.
 7. **Address review feedback** in additional commits; the maintainer
    will squash-merge once the conversation is resolved.

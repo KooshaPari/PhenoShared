@@ -1,6 +1,6 @@
 # Rust spike — capacity math (H14+ scaffold, L5-117)
 
-**Source:** Absorbed from [`KooshaPari/pheno-capacity`](https://github.com/KooshaPari/pheno-capacity) v0.2.0 (2026-06-19) per **L5-117** (collection-repo merge plan: `findings/2026-06-19-L5-117-pheno-capacity-collection-merge.md`).
+**Source:** Absorbed from [`<REDACTED>/pheno-capacity`](https://github.com/KooshaPari/pheno-capacity) v0.2.0 (2026-06-19) per **L5-117** (collection-repo merge plan: `findings/2026-06-19-L5-117-pheno-capacity-collection-merge.md`).
 
 **Pattern reference:** `phenotype-gfx` 4-repo absorb (L5-109..L5-112, 2026-06-18) — single Cargo package, multi-module, no parent workspace.
 

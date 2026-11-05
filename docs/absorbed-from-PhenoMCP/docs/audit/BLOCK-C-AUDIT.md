@@ -1,4 +1,4 @@
-# Block-C Audit — KooshaPari/PhenoMCP
+# Block-C Audit — <REDACTED>/PhenoMCP
 
 **Date:** 2026-06-17  
 **Auditor:** ecosystem disposition wave (Block-C)  

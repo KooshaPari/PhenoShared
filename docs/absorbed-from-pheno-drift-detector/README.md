@@ -78,7 +78,7 @@ Threshold: **1.5**. Hits above the threshold get:
     --root . --format gh-issues --out /tmp/drift-$(date +\%Y\%m\%d).md \
     && gh issue create --label drift-detector --body-file /tmp/drift-*.md \
        --title "Drift detection $(date +\%Y-\%m-\%d)" \
-       --repo KooshaPari/phenotype-org-audits
+       --repo <REDACTED>/phenotype-org-audits
 ```
 
 ## Exit codes

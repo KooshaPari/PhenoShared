@@ -3,7 +3,7 @@
   "displayName": "KodeVibe - Code Quality Analysis",
   "description": "Advanced code quality analysis with AI-powered insights and interactive reports",
   "version": "1.0.0",
-  "publisher": "kooshapari",
+  "publisher": "<REDACTED>",
   "engines": {
     "vscode": "^1.60.0"
   },
@@ -222,10 +222,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/kooshapari/kodevibe-go"
+    "url": "https://github.com/KooshaPari/kodevibe-go"
   },
   "bugs": {
-    "url": "https://github.com/kooshapari/kodevibe-go/issues"
+    "url": "https://github.com/KooshaPari/kodevibe-go/issues"
   },
-  "homepage": "https://github.com/kooshapari/kodevibe-go#readme"
+  "homepage": "https://github.com/KooshaPari/kodevibe-go#readme"
 }

@@ -12,7 +12,7 @@
 #   5. Appends an entry to the disposition-index.json rows array
 #
 # Usage
-#   python bin/absorption-justification.py --repos KooshaPari/foo,KooshaPari/bar
+#   python bin/absorption-justification.py --repos <REDACTED>/foo,<REDACTED>/bar
 #                                          [--registry-root PATH]
 #                                          [--audits-dir PATH]
 #                                          [--template PATH]
@@ -374,7 +374,7 @@ def run_refresh_inventory(args) -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Drive absorption-justification audits for a list of repos.")
-    p.add_argument("--repos", help="comma-separated repo full_names (KooshaPari/foo,KooshaPari/bar); not required when --refresh-inventory is set")
+    p.add_argument("--repos", help="comma-separated repo full_names (<REDACTED>/foo,<REDACTED>/bar); not required when --refresh-inventory is set")
     p.add_argument("--registry-root", default=".", help="path to phenotype-registry checkout")
     p.add_argument("--audits-dir", default=None, help="where to write audit markdown files (default: <registry-root>/audits/absorption-justifications)")
     p.add_argument("--template", default=None, help="path to ABSORPTION_TEMPLATE.md (default: <registry-root>/../phenotype-tooling/bin/ABSORPTION_TEMPLATE.md)")
@@ -383,8 +383,8 @@ def main() -> int:
     p.add_argument("--verbose", action="store_true")
     p.add_argument("--refresh-inventory", action="store_true",
                    help="call bin/branch_inventory.py to refresh audit_candidates.json from GitHub, then exit")
-    p.add_argument("--org", default="KooshaPari",
-                   help="GitHub org for --refresh-inventory (default: KooshaPari)")
+    p.add_argument("--org", default="<REDACTED>",
+                   help="GitHub org for --refresh-inventory (default: <REDACTED>)")
     p.add_argument("--no-cache", action="store_true",
                    help="with --refresh-inventory, skip the branch_inventory cache")
     p.add_argument("--cache-ttl", type=int, default=None,

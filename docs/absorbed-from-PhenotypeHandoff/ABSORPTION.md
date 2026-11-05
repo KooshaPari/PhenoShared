@@ -1,6 +1,6 @@
 # Absorbed from PhenotypeHandoff (post-deletion)
 
-**Source:** `KooshaPari/PhenotypeHandoff` (deleted from GitHub before local absorption)
+**Source:** `<REDACTED>/PhenotypeHandoff` (deleted from GitHub before local absorption)
 **Target:** `phenotype-tooling/docs/absorbed-from-PhenotypeHandoff/`
 
 ## Status

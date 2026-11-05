@@ -1,6 +1,6 @@
 # Tasken provenance record
 
-This file records a candidate placement for `KooshaPari/Tasken`. It does not
+This file records a candidate placement for `<REDACTED>/Tasken`. It does not
 claim that Tasken has been absorbed, copied, archived, renamed, or deleted.
 
 ## Disposition

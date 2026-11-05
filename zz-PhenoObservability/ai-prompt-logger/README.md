@@ -35,7 +35,7 @@ Unified logging and observability layer for AI agent prompts and interactions. C
 
 ```bash
 # Navigate to sub-crate
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoObservability/ai-prompt-logger
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoObservability/ai-prompt-logger
 
 # Install dependencies
 pip install -e ".[dev]"

@@ -3,9 +3,9 @@
 <!-- Slop issues are expected and intentionally present as part of an HITL-less -->
 <!-- /minimized AI-DD metaproject of learning, refining, and building brute-force -->
 <!-- training for both agents and the human operator. -->
-![Downloads](https://img.shields.io/github/downloads/KooshaPari/AuthKit/total?style=flat-square&label=downloads&color=blue)
-![GitHub release](https://img.shields.io/github/v/release/KooshaPari/AuthKit?style=flat-square&label=release)
-![License](https://img.shields.io/github/license/KooshaPari/AuthKit?style=flat-square)
+![Downloads](https://img.shields.io/github/downloads/<REDACTED>/AuthKit/total?style=flat-square&label=downloads&color=blue)
+![GitHub release](https://img.shields.io/github/v/release/<REDACTED>/AuthKit?style=flat-square&label=release)
+![License](https://img.shields.io/github/license/<REDACTED>/AuthKit?style=flat-square)
 ![AI-Slop](https://img.shields.io/badge/AI--DD-Slop%20Expected-orange?style=flat-square)
 ![AI-Only-Maintained](https://img.shields.io/badge/Planned%20%26%20Maintained%20by-AI%20Agents%20Only-red?style=flat-square)
 ![HITL-less](https://img.shields.io/badge/HITL--less%20AI--DD-metaproject-yellow?style=flat-square)
@@ -22,9 +22,9 @@
 
 # AuthKit
 
-[![Build](https://img.shields.io/github/actions/workflow/status/KooshaPari/AuthKit/ci.yml?branch=main&label=build)](https://github.com/KooshaPari/AuthKit/actions)
-[![Release](https://img.shields.io/github/v/release/KooshaPari/AuthKit?include_prereleases&sort=semver)](https://github.com/KooshaPari/AuthKit/releases)
-[![License](https://img.shields.io/github/license/KooshaPari/AuthKit)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/<REDACTED>/AuthKit/ci.yml?branch=main&label=build)](https://github.com/KooshaPari/AuthKit/actions)
+[![Release](https://img.shields.io/github/v/release/<REDACTED>/AuthKit?include_prereleases&sort=semver)](https://github.com/KooshaPari/AuthKit/releases)
+[![License](https://img.shields.io/github/license/<REDACTED>/AuthKit)](LICENSE)
 [![Phenotype](https://img.shields.io/badge/Phenotype-org-blueviolet)](https://github.com/KooshaPari)
 
 **The canonical authentication and authorization repository for the Phenotype ecosystem.**

@@ -1,6 +1,6 @@
 # Absorbed from vibeproxy-monitoring-unified
 
-**Source:** `KooshaPari/vibeproxy-monitoring-unified` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/vibeproxy-monitoring-unified` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-vibeproxy-monitoring-unified/`
 **Tracked file count:** 40
 

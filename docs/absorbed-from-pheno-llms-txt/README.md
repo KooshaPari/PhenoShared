@@ -24,7 +24,7 @@ pip install pheno-llms-txt
 # 1. Drop a config in your repo root (optional):
 cat > pheno-llms-txt.yaml <<'YAML'
 repo_name: thegent
-tagline: "Agent orchestration CLI for KooshaPari's thegent."
+tagline: "Agent orchestration CLI for <REDACTED>'s thegent."
 install:
   - pip install thegent
 usage:
@@ -60,7 +60,7 @@ A 30–80 line `llms.txt` (well under the 200-line cap from §77.2) with:
 ```
 # llms.txt — thegent
 
-> Agent orchestration CLI for KooshaPari's thegent.
+> Agent orchestration CLI for <REDACTED>'s thegent.
 
 ## Install
 ```

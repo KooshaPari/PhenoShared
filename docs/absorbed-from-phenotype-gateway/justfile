@@ -5,7 +5,7 @@
 
 # ── Meta ────────────────────────────────────────────────────
 repo  := "phenotype-gateway"
-org   := "KooshaPari"
+org   := "<REDACTED>"
 
 # ── Rust utils ──────────────────────────────────────────────
 rust_crates := "packages/router spikes/rust/capacity spikes/rust/router"

@@ -1,6 +1,6 @@
 # Absorbed from pheno-scaffold-kit
 
-**Source:** `KooshaPari/pheno-scaffold-kit`
+**Source:** `<REDACTED>/pheno-scaffold-kit`
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-scaffold-kit/`
 **Tracked file count:** 44
 

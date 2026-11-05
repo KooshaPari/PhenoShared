@@ -4,9 +4,9 @@ This directory holds patterns and source references copied (not forked) from
 sibling repositories so the `phenotype-journeys` Remotion pipeline can reuse
 established techniques rather than reinventing them.
 
-## dinoforge / `KooshaPari/dino`
+## dinoforge / `<REDACTED>/dino`
 
-**Source repo:** `/Users/kooshapari/CodeProjects/Phenotype/repos/dino`
+**Source repo:** `/Users/<REDACTED>/CodeProjects/Phenotype/repos/dino`
 **Commit probed:** HEAD at 2026-04-19 (read-only inspection)
 **License:** see upstream `LICENSE`
 

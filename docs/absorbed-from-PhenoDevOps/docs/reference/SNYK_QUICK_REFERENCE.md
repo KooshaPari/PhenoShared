@@ -17,7 +17,7 @@ snyk whoami
 ## Deploy Phase 1 (5 minutes)
 
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos
 
 # Scan Tier 1 repos
 ./scripts/snyk-deploy.sh "$SNYK_TOKEN"

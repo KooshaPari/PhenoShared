@@ -18,4 +18,4 @@
    - Status: complete.
    - Evidence: `git diff --check` and README/session badge search passed;
      `uv`-based lint/test entrypoints are blocked by sandbox denial opening
-     `/Users/kooshapari/.cache/uv/sdists-v9/.git`.
+     `/Users/<REDACTED>/.cache/uv/sdists-v9/.git`.

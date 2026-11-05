@@ -5,7 +5,7 @@
 📋 Integration logging configured
 🔥 Mock services prewarmed
 ✅ Global Integration Test Setup Completed Successfully
-JSON report written to /Users/kooshapari/temp-PRODVERCEL/485/clean/atomsbot/test-results/results.json
+JSON report written to /Users/<REDACTED>/temp-PRODVERCEL/485/clean/atomsbot/test-results/results.json
 🧹 Global Integration Test Teardown Starting...
 🧹 Test cleanup completed
 ✅ Global Integration Test Teardown Completed

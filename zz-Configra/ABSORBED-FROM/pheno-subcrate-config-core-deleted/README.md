@@ -10,8 +10,8 @@
 
 | Concern | Original location | Reason for deletion |
 |---|---|---|
-| `phenotype-config-core` (initial typed config core, 75 LoC) | `KooshaPari/pheno:crates/phenotype-config-core/src/lib.rs` | Superseded by `pheno-config` standalone + `phenotype-config-loader` sub-crate; the `pheno*` fleet converged on the canonical `Configra:crates/pheno-config/` substrate |
-| `phenotype-config-core/CANONICAL.md` (stale, pointed to `phenoShared`) | `KooshaPari/pheno:crates/phenotype-config-core/CANONICAL.md` | Stale redirect (per ADR-022 RFC 002, the canonical substrate moved from `phenoShared` to `phenotype-config`); the CANONICAL.md was a leftover artifact |
+| `phenotype-config-core` (initial typed config core, 75 LoC) | `<REDACTED>/pheno:crates/phenotype-config-core/src/lib.rs` | Superseded by `pheno-config` standalone + `phenotype-config-loader` sub-crate; the `pheno*` fleet converged on the canonical `Configra:crates/pheno-config/` substrate |
+| `phenotype-config-core/CANONICAL.md` (stale, pointed to `phenoShared`) | `<REDACTED>/pheno:crates/phenotype-config-core/CANONICAL.md` | Stale redirect (per ADR-022 RFC 002, the canonical substrate moved from `phenoShared` to `phenotype-config`); the CANONICAL.md was a leftover artifact |
 
 ## Migration status
 

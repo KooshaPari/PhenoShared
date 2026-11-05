@@ -21,8 +21,8 @@ Use one of the following channels (in order of preference):
 1. **GitHub Security Advisories (private):**
    <https://github.com/KooshaPari/nanovms/security/advisories/new>
 2. **Email:** `security@phenotype.dev` (PGP key on request). Fallback:
-   `kooshapari@gmail.com`.
-3. **DM:** @KooshaPari on the Phenotype Discord.
+   `<REDACTED>@gmail.com`.
+3. **DM:** @<REDACTED> on the Phenotype Discord.
 
 ### What to include
 

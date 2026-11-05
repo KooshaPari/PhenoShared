@@ -70,9 +70,9 @@ fn consumer_repo_loader_emits_span_with_function_ident() {
     let subscriber = tracing_subscriber::registry().with(recorder.clone());
 
     let result = tracing::subscriber::with_default(subscriber, || {
-        futures_lite::future::block_on(repo_loader::load("KooshaPari", "pheno-otel", "main"))
+        futures_lite::future::block_on(repo_loader::load("<REDACTED>", "pheno-otel", "main"))
     });
-    assert_eq!(result, "KooshaPari/pheno-otel@main");
+    assert_eq!(result, "<REDACTED>/pheno-otel@main");
     let names = recorder.take();
     assert!(
         names.iter().any(|n| n == "load"),

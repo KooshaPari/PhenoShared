@@ -887,7 +887,7 @@ Deployment configurations are specified in YAML format:
 
 ```yaml
 # Example deployment configuration
-apiVersion: deploy.kooshapari.com/v1
+apiVersion: deploy.<REDACTED>.com/v1
 kind: Deployment
 metadata:
   name: phenotype-api
@@ -948,7 +948,7 @@ spec:
       
   ingress:
     enabled: true
-    host: api.kooshapari.com
+    host: api.<REDACTED>.com
     tls: true
     annotations:
       cert-manager.io/cluster-issuer: letsencrypt

@@ -1,6 +1,6 @@
 # Mined patterns: kwality → Benchora
 
-**Source:** [KooshaPari/kwality](https://github.com/KooshaPari/kwality) (read-only mine, 2026-05-31)
+**Source:** [<REDACTED>/kwality](https://github.com/KooshaPari/kwality) (read-only mine, 2026-05-31)
 **Status:** kwality is an archived LLM validation experiment. These are **research patterns** for Benchora FR traceability and DeepEval-style benchmarking — not a code port.
 
 ## Why this doc exists

@@ -6,7 +6,7 @@
 
 ## Context
 
-The McpKit project (KooshaPari/McpKit) was a polyglot MCP framework effort
+The McpKit project (<REDACTED>/McpKit) was a polyglot MCP framework effort
 maintained alongside early PhenoFastMCP work. It shipped an extensive
 documentation set — most notably a full MCP specification draft and three
 architecture decision records covering transport choice, a YAML tool registry,

@@ -1778,7 +1778,7 @@ domain: auth
 status: implemented
 created: 2024-01-15
 updated: 2024-06-20
-author: @kooshapari
+author: @<REDACTED>
 contributors: [@alice, @bob]
 tags: [oauth, pkce, security, web]
 priority: P0
@@ -2017,10 +2017,10 @@ client_id=my-client
 
 | Date | Version | Changes | Author |
 |------|---------|---------|--------|
-| 2024-01-15 | 0.1.0 | Initial draft | @kooshapari |
+| 2024-01-15 | 0.1.0 | Initial draft | @<REDACTED> |
 | 2024-02-01 | 0.2.0 | Add PKCE requirements | @alice |
 | 2024-03-15 | 0.3.0 | Add refresh token rotation | @bob |
-| 2024-06-20 | 1.0.0 | Implemented, all tests pass | @kooshapari |
+| 2024-06-20 | 1.0.0 | Implemented, all tests pass | @<REDACTED> |
 ```
 
 ### F.2 Complete ADR Example: Database Selection

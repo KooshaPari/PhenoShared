@@ -5,7 +5,7 @@
 | Status   | DRAFT (AFK mode — awaiting operator review)    |
 | Date     | 2026-09-09                                     |
 | Author   | Forge / session `52a6ec6d-…-92e093a6d0c4`      |
-| Audience | Operator (KooshaPari)                          |
+| Audience | Operator (<REDACTED>)                          |
 | Spec of  | Resume of conversation `52a6ec6d-…-d0c4`        |
 
 ---

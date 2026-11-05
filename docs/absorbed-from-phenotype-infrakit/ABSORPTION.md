@@ -1,6 +1,6 @@
 # Absorbed from phenotype-infrakit
 
-**Source:** `KooshaPari/phenotype-infrakit` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/phenotype-infrakit` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-phenotype-infrakit/`
 **Tracked file count:** 744
 

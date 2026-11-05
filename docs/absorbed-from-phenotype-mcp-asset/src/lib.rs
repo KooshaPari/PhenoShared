@@ -9,7 +9,7 @@
 //!
 //! ## Origin
 //!
-//! Extracted from `KooshaPari/McpKit` `rust/phenotype-mcp-asset` v0.2.0 on 2026-06-18,
+//! Extracted from `<REDACTED>/McpKit` `rust/phenotype-mcp-asset` v0.2.0 on 2026-06-18,
 //! per the McpKit absorption audit (ADR-017 retire pattern, ADR-023 substrate placement).
 //! This crate is the only McpKit member with no equivalent in the PhenoFastMCP family
 //! (Phenotype-pack asset handling is intentionally omitted by `fastmcp_rust` upstream).

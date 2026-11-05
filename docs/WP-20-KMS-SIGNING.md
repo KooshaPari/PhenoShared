@@ -56,7 +56,7 @@ path uses a Sigstore KMS-signing key registered at
 
 3. **Store the KMS key ref** as a GitHub Actions **variable** (not secret — it's a URI not a key):
    ```
-   gh variable set PT_KMS_KEY --repo KooshaPari/phenotype-tooling \
+   gh variable set PT_KMS_KEY --repo <REDACTED>/phenotype-tooling \
      --body "gcp-kms://projects/phenotype-tooling/locations/global/keyRings/release/cryptoKeys/v1"
    ```
 

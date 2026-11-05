@@ -7,7 +7,7 @@
 # when --format csv is passed.
 #
 # Usage
-#   python bin/repo-status-scan.py --owner KooshaPari [--format md|csv] [--include-archived] [--include-private]
+#   python bin/repo-status-scan.py --owner <REDACTED> [--format md|csv] [--include-archived] [--include-private]
 #                                  [--out PATH] [--state open|closed|all] [--sort name|pushed|size]
 #
 # Exits 0 always; the script is a read-only observation tool.
@@ -99,7 +99,7 @@ def render_csv(repos: list[dict]) -> str:
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Scan an org's repositories and emit a status table.")
-    p.add_argument("--owner", required=True, help="GitHub owner/org to scan (e.g. KooshaPari)")
+    p.add_argument("--owner", required=True, help="GitHub owner/org to scan (e.g. <REDACTED>)")
     p.add_argument("--format", choices=("md", "csv"), default="md")
     p.add_argument("--include-archived", action="store_true", help="include archived repos in the output")
     p.add_argument("--include-private", action="store_true", help="include private repos in the output")

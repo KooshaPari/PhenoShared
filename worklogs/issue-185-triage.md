@@ -1,9 +1,9 @@
 # Issue triage note — 2026-06-23
 
 GitHub issue **#185** ("Mach-O binary paste reference aborts Forge turn")
-was filed against `KooshaPari/phenotype-tooling`, but it describes a bug
+was filed against `<REDACTED>/phenotype-tooling`, but it describes a bug
 in **Forge**, a separate Electron-based CLI / chat composer at
-`/Users/kooshapari/.local/bin/forge` (referenced as `contentscript.js:14083`,
+`/Users/<REDACTED>/.local/bin/forge` (referenced as `contentscript.js:14083`,
 `MiniMax-M3` / `OmniRoute` blend, `@file` paste guard, stop-hook chain).
 
 `phenotype-tooling` is a Rust workspace for internal org tools
@@ -32,6 +32,6 @@ The reproduction steps in #185 also reference a different branch
 
 **Action:** No code change is possible in this repository. The issue
 needs to be re-filed against the upstream `forge` source repo (likely
-`KooshaPari/forge` or whatever hosts the CLI bundle at
-`/Users/kooshapari/.local/bin/forge`). This file exists so future
+`<REDACTED>/forge` or whatever hosts the CLI bundle at
+`/Users/<REDACTED>/.local/bin/forge`). This file exists so future
 agents do not re-spend context searching for a non-existent bug here.

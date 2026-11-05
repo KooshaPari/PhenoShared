@@ -9,7 +9,7 @@ description = "Generate llms.txt files for Phenotype repos (LLM-friendly README)
 license = "MIT"
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [{name = "KooshaPari"}]
+authors = [{name = "<REDACTED>"}]
 keywords = ["phenotype", "llms-txt", "ai-dd", "crutch", "vibecoding"]
 classifiers = [
     "Development Status :: 3 - Alpha",

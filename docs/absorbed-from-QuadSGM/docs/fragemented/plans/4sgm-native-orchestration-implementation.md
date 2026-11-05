@@ -44,7 +44,7 @@
 
 ### Step 1: Create Brewfile
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Brewfile`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Brewfile`
 
 **Actions**:
 1. List all system dependencies
@@ -96,13 +96,13 @@ brew "F1bonacc1/process-compose/process-compose"
 
 **Installation Command**:
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 brew bundle
 ```
 
 ### Step 2: Environment Setup Script
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/scripts/setup-local-dev.sh`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/scripts/setup-local-dev.sh`
 
 **Actions**:
 1. Check for required tools
@@ -209,7 +209,7 @@ fi
 # Set up Python environment
 echo ""
 echo "🐍 Setting up Python environment..."
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 
 if [ ! -d ".venv" ]; then
     python3 -m venv .venv
@@ -250,7 +250,7 @@ echo "  3. Open: http://localhost:8000/docs"
 
 ### Step 3: Create process-compose.yaml
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/process-compose.yaml`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/process-compose.yaml`
 
 **Key Configuration**:
 
@@ -260,7 +260,7 @@ version: "3.0"
 environment:
   - LOG_DIR=logs
   - PYTHONUNBUFFERED=1
-  - PYTHONPATH=/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+  - PYTHONPATH=/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 
 processes:
   # ============================================
@@ -339,7 +339,7 @@ processes:
 
   mcp_server:
     command: python -m fastmcp run mcp_server.server:mcp
-    working_dir: /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+    working_dir: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
 
     env_file: ../.env
 
@@ -372,7 +372,7 @@ processes:
 
   fastapi:
     command: python -m uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
-    working_dir: /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+    working_dir: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
 
     env_file: ../.env
 
@@ -414,7 +414,7 @@ log_configuration:
 
 ### Step 4: Create Caddyfile
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Caddyfile`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Caddyfile`
 
 **Configuration**:
 
@@ -487,7 +487,7 @@ localhost:9001 {
 
 ### Step 5: Create Makefile
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/Makefile`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/Makefile`
 
 **Structure**:
 
@@ -654,7 +654,7 @@ docker-stop:
 
 ### Step 6: Create Health Check Script
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/scripts/health-check.sh`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/scripts/health-check.sh`
 
 ```bash
 #!/bin/bash
@@ -706,7 +706,7 @@ echo ""
 
 ### Step 7: Update .env.example
 
-**Location**: `/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/.env.example`
+**Location**: `/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/.env.example`
 
 ```bash
 # Service Configuration
@@ -806,14 +806,14 @@ redis-cli SET test "Hello" && redis-cli GET test
 
 ### Test MCP Server
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
 python -m fastmcp run mcp_server.server:mcp
 # Should show: "Serving MCP on stdio" or similar
 ```
 
 ### Test FastAPI
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
 python -m uvicorn backend.app:app --port 8000
 # Should show: "Uvicorn running on http://0.0.0.0:8000"
 ```
@@ -881,7 +881,7 @@ echo $PYTHONPATH
 
 # Try manual startup
 cd 4sgm
-PYTHONPATH=/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm \
+PYTHONPATH=/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm \
   python -m fastmcp run mcp_server.server:mcp
 
 # Check tool definitions

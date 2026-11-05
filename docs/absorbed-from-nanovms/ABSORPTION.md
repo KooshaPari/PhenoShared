@@ -1,6 +1,6 @@
 # Absorbed from nanovms
 
-**Source:** `KooshaPari/nanovms` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/nanovms` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-nanovms/`
 **Tracked file count:** 352
 

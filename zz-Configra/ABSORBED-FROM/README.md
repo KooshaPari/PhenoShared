@@ -3,7 +3,7 @@
 This directory contains a per-source-repo preservation manifest for the
 ADR-031 / L5-110 Configra canonical config migration.
 
-**Canonical home:** [`KooshaPari/Configra`](https://github.com/KooshaPari/Configra)
+**Canonical home:** [`<REDACTED>/Configra`](https://github.com/KooshaPari/Configra)
 **ADRs:** [ADR-031](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-17/ADR-031-configra-absorb.md) (Configra absorb), [ADR-022](https://github.com/KooshaPari/repos/blob/main/docs/adr/2026-06-15/ADR-022-config-consolidation-two-crate-split.md) (superseded)
 **Date:** 2026-06-18
 **L5-110 implementation log:** `findings/2026-06-18-L5-110-adr-035-impl.md`
@@ -32,22 +32,22 @@ from archived repos that couldn't be re-pointed in-place).
 
 | # | Source | Type | Original location | Absorbed via | Status |
 |---|---|---|---|---|---|
-| 1 | `KooshaPari/phenotype-config` | GitHub repo (now archived) | https://github.com/KooshaPari/phenotype-config | [Configra #44](https://github.com/KooshaPari/Configra/pull/44) (settly), [phenotype-config #1](https://github.com/KooshaPari/phenotype-config/pull/1) (CANONICAL markers) | MERGED |
-| 2 | `KooshaPari/Conft` | GitHub repo (archived) | https://github.com/KooshaPari/Conft | [Configra #47](https://github.com/KooshaPari/Configra/pull/47) (config-schema + config-ts drain) | MERGED |
-| 3 | `KooshaPari/Settly` | GitHub repo (archived) | https://github.com/KooshaPari/Settly | [Configra #44](https://github.com/KooshaPari/Configra/pull/44) (settly absorb, supersedes Settly standalone) | MERGED |
+| 1 | `<REDACTED>/phenotype-config` | GitHub repo (now archived) | https://github.com/KooshaPari/phenotype-config | [Configra #44](https://github.com/KooshaPari/Configra/pull/44) (settly), [phenotype-config #1](https://github.com/KooshaPari/phenotype-config/pull/1) (CANONICAL markers) | MERGED |
+| 2 | `<REDACTED>/Conft` | GitHub repo (archived) | https://github.com/KooshaPari/Conft | [Configra #47](https://github.com/KooshaPari/Configra/pull/47) (config-schema + config-ts drain) | MERGED |
+| 3 | `<REDACTED>/Settly` | GitHub repo (archived) | https://github.com/KooshaPari/Settly | [Configra #44](https://github.com/KooshaPari/Configra/pull/44) (settly absorb, supersedes Settly standalone) | MERGED |
 | 4 | `repos/pheno-config/` (local-only) | Local workspace member (no GitHub repo) | `repos/pheno-config/` | [Configra #45](https://github.com/KooshaPari/Configra/pull/45) (byte-identical 645-LoC copy) | MERGED |
-| 5 | `pheno/crates/phenotype-config-loader` (sub-crate) | Sub-crate in KooshaPari/pheno | https://github.com/KooshaPari/pheno/tree/main/crates/phenotype-config-loader | [phenotype-config #2](https://github.com/KooshaPari/phenotype-config/pull/2) (absorb into phenotype-config), [pheno #238](https://github.com/KooshaPari/pheno/pull/238) (CANONICAL.md marker) | MERGED + OPEN |
-| 6 | `pheno/crates/phenotype-shared-config` (sub-crate) | Sub-crate in KooshaPari/pheno | https://github.com/KooshaPari/pheno/tree/main/crates/phenotype-shared-config | [pheno #238](https://github.com/KooshaPari/pheno/pull/238) (CANONICAL.md marker) | OPEN |
-| 7 | `pheno/crates/phenotype-config-core` (sub-crate) | Sub-crate in KooshaPari/pheno (DELETED) | (deleted 2026-06-18) | [pheno #235](https://github.com/KooshaPari/pheno/pull/235) (deletion per ADR-022 §4) | MERGED |
-| 8 | `phenotype-config/crates/settly` (sub-crate) | Sub-crate in KooshaPari/phenotype-config | https://github.com/KooshaPari/phenotype-config/tree/main/crates/settly | [Configra #44](https://github.com/KooshaPari/Configra/pull/44) (settly absorb) | MERGED |
+| 5 | `pheno/crates/phenotype-config-loader` (sub-crate) | Sub-crate in <REDACTED>/pheno | https://github.com/KooshaPari/pheno/tree/main/crates/phenotype-config-loader | [phenotype-config #2](https://github.com/KooshaPari/phenotype-config/pull/2) (absorb into phenotype-config), [pheno #238](https://github.com/KooshaPari/pheno/pull/238) (CANONICAL.md marker) | MERGED + OPEN |
+| 6 | `pheno/crates/phenotype-shared-config` (sub-crate) | Sub-crate in <REDACTED>/pheno | https://github.com/KooshaPari/pheno/tree/main/crates/phenotype-shared-config | [pheno #238](https://github.com/KooshaPari/pheno/pull/238) (CANONICAL.md marker) | OPEN |
+| 7 | `pheno/crates/phenotype-config-core` (sub-crate) | Sub-crate in <REDACTED>/pheno (DELETED) | (deleted 2026-06-18) | [pheno #235](https://github.com/KooshaPari/pheno/pull/235) (deletion per ADR-022 §4) | MERGED |
+| 8 | `phenotype-config/crates/settly` (sub-crate) | Sub-crate in <REDACTED>/phenotype-config | https://github.com/KooshaPari/phenotype-config/tree/main/crates/settly | [Configra #44](https://github.com/KooshaPari/Configra/pull/44) (settly absorb) | MERGED |
 
 ---
 
 ## Per-source subdirectories
 
-- [`phenotype-config/`](./phenotype-config/) — `KooshaPari/phenotype-config` (DEPRECATED, archive 2026-07-15)
-- [`Conft/`](./Conft/) — `KooshaPari/Conft` (ARCHIVED, TS edge absorbed)
-- [`Settly/`](./Settly/) — `KooshaPari/Settly` (ARCHIVED, universal config absorbed)
+- [`phenotype-config/`](./phenotype-config/) — `<REDACTED>/phenotype-config` (DEPRECATED, archive 2026-07-15)
+- [`Conft/`](./Conft/) — `<REDACTED>/Conft` (ARCHIVED, TS edge absorbed)
+- [`Settly/`](./Settly/) — `<REDACTED>/Settly` (ARCHIVED, universal config absorbed)
 - [`pheno-config-local/`](./pheno-config-local/) — `repos/pheno-config/` (local-only, byte-identical copy in Configra)
 - [`pheno-subcrate-config-loader/`](./pheno-subcrate-config-loader/) — `pheno/crates/phenotype-config-loader/` (sub-crate, CANONICAL marker added)
 - [`pheno-subcrate-shared-config/`](./pheno-subcrate-shared-config/) — `pheno/crates/phenotype-shared-config/` (sub-crate, CANONICAL marker added)

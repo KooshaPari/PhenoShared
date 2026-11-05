@@ -150,7 +150,7 @@ apt-get install snyk
 ### Step 4: Execute Phase 1 Deployment (5 minutes)
 
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos
 
 # Set token
 export SNYK_TOKEN="your-token-here"

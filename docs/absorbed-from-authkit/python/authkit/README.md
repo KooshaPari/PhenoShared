@@ -1,7 +1,7 @@
 # authkit — AuthKit Python SDK aggregator
 
 > **Status:** Re-export aggregator. The canonical home for the underlying
-> implementation is **`KooshaPari/phenotype-python-sdk`** at
+> implementation is **`<REDACTED>/phenotype-python-sdk`** at
 > `packages/auth-kit/`.  This aggregator exists for backwards compatibility
 > with code that imports `from authkit import …` and to give a single,
 > stable import surface for downstream consumers.
@@ -58,7 +58,7 @@ minor release before being dropped from `__all__`.
 
 ## See also
 
-* `KooshaPari/phenotype-python-sdk` — canonical substrate
+* `<REDACTED>/phenotype-python-sdk` — canonical substrate
 * `AuthKit/python/pheno-auth/README.md` — auth package details
 * `AuthKit/python/pheno-credentials/README.md` — credentials details
 * `AuthKit/python/pheno-security/README.md` — security utilities details

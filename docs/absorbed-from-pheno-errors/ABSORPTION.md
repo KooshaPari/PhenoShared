@@ -1,6 +1,6 @@
 # Absorbed from pheno-errors
 
-**Source:** `KooshaPari/pheno-errors` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/pheno-errors` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-errors/`
 **Tracked file count:** 16
 

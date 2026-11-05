@@ -19,7 +19,7 @@
 # path requires org admin via the API.
 #
 # Usage
-#   bash bin/repo-archive-gate.sh --repo KooshaPari/<name> [--apply] [--force]
+#   bash bin/repo-archive-gate.sh --repo <REDACTED>/<name> [--apply] [--force]
 #                                 [--docs-root docs] [--tooling-root .]
 #
 # Exit codes (kept identical to the delete-gate version):

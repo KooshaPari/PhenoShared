@@ -2,7 +2,7 @@
 
 Date: 2026-06-21
 Decision: KEEP_COMPAT
-Canonical runtime bus owner: KooshaPari/phenoEvents
+Canonical runtime bus owner: <REDACTED>/phenoEvents
 
 ## Context
 

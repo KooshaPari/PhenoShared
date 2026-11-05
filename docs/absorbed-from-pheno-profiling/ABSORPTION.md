@@ -1,6 +1,6 @@
 # Absorbed from pheno-profiling (post-deletion)
 
-**Source:** `KooshaPari/pheno-profiling` (deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/pheno-profiling` (deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-profiling/`
 
 ## Status

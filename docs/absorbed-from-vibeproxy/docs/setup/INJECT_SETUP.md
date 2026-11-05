@@ -33,7 +33,7 @@ Download from: https://github.com/johnno1962/InjectionIII/releases
 
 ### 2. Run Development Build
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/vibeproxy/src
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/vibeproxy/src
 swift build -c debug
 ```
 

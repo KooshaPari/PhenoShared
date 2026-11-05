@@ -3,14 +3,14 @@
 ## Project Overview
 - **Name**: PhenoProc
 - **Description**: Phenotype processor workspace for AI agent infrastructure and tools
-- **Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoProc`
+- **Location**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoProc`
 - **Language Stack**: Go, Python
 - **Status**: Active development
 
 ## AgilePlus Mandate
 All work MUST be tracked in AgilePlus:
-- Reference: `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`
-- CLI: `cd /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus && agileplus <command>`
+- Reference: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`
+- CLI: `cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus && agileplus <command>`
 - No code without corresponding AgilePlus spec.
 
 ## Stack & Commands
@@ -36,5 +36,5 @@ From this repository root:
 - Never commit directly to `main`
 
 ## References
-- Parent workspace: `/Users/kooshapari/CodeProjects/Phenotype/repos/CLAUDE.md`
-- AgilePlus: `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`
+- Parent workspace: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/CLAUDE.md`
+- AgilePlus: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`

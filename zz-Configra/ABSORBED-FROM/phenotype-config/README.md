@@ -10,10 +10,10 @@
 
 | Concern | Original location | New canonical Configra location |
 |---|---|---|
-| Hexagonal config (`settly` domain/application/adapters/infrastructure) | `KooshaPari/phenotype-config:crates/settly/` | [`Configra:crates/settly/`](../../crates/settly/) |
-| `phenotype-config-loader` (typed JSON/TOML loader) | `KooshaPari/phenotype-config:crates/phenotype-config-loader/` | preserved in phenotype-config (DEPRECATED); canonical Configra has `Configra:crates/pheno-config/` (typed `Config`) |
-| TS edge bindings | `KooshaPari/phenotype-config:typescript/` | [`Configra:typescript/`](../../typescript/) |
-| Documentation (charter.md, intent.md, okf/, docs/, SOTA.md, review.md) | `KooshaPari/phenotype-config:{charter.md,intent.md,okf/,docs/,SOTA.md,review.md}` | preserved in `phenotype-config` (DEPRECATED) |
+| Hexagonal config (`settly` domain/application/adapters/infrastructure) | `<REDACTED>/phenotype-config:crates/settly/` | [`Configra:crates/settly/`](../../crates/settly/) |
+| `phenotype-config-loader` (typed JSON/TOML loader) | `<REDACTED>/phenotype-config:crates/phenotype-config-loader/` | preserved in phenotype-config (DEPRECATED); canonical Configra has `Configra:crates/pheno-config/` (typed `Config`) |
+| TS edge bindings | `<REDACTED>/phenotype-config:typescript/` | [`Configra:typescript/`](../../typescript/) |
+| Documentation (charter.md, intent.md, okf/, docs/, SOTA.md, review.md) | `<REDACTED>/phenotype-config:{charter.md,intent.md,okf/,docs/,SOTA.md,review.md}` | preserved in `phenotype-config` (DEPRECATED) |
 
 ## Migration status
 

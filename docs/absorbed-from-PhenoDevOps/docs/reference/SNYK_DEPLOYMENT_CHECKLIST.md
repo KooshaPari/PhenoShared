@@ -12,17 +12,17 @@
 
 - [ ] **Deployment script exists**: `/scripts/snyk-deploy.sh`
   ```bash
-  test -f /Users/kooshapari/CodeProjects/Phenotype/repos/scripts/snyk-deploy.sh && echo "✅"
+  test -f /Users/<REDACTED>/CodeProjects/Phenotype/repos/scripts/snyk-deploy.sh && echo "✅"
   ```
 
 - [ ] **Policy generator exists**: `/scripts/snyk-policy-generator.sh`
   ```bash
-  test -f /Users/kooshapari/CodeProjects/Phenotype/repos/scripts/snyk-policy-generator.sh && echo "✅"
+  test -f /Users/<REDACTED>/CodeProjects/Phenotype/repos/scripts/snyk-policy-generator.sh && echo "✅"
   ```
 
 - [ ] **GitHub workflow exists**: `/.github/workflows/snyk-scan.yml`
   ```bash
-  test -f /Users/kooshapari/CodeProjects/Phenotype/repos/.github/workflows/snyk-scan.yml && echo "✅"
+  test -f /Users/<REDACTED>/CodeProjects/Phenotype/repos/.github/workflows/snyk-scan.yml && echo "✅"
   ```
 
 - [ ] **Documentation exists**:
@@ -30,7 +30,7 @@
   - `docs/reference/SNYK_QUICK_REFERENCE.md`
   - `SNYK_AUTOMATION_READY.md`
   ```bash
-  test -f /Users/kooshapari/CodeProjects/Phenotype/repos/docs/reference/SNYK_SETUP_GUIDE.md && echo "✅"
+  test -f /Users/<REDACTED>/CodeProjects/Phenotype/repos/docs/reference/SNYK_SETUP_GUIDE.md && echo "✅"
   ```
 
 ### Local Environment
@@ -164,8 +164,8 @@ For each Tier 1 repo:
   - Should show your token (or *****)
 
 - [ ] **Working directory is correct**
-  - `pwd` → `/Users/kooshapari/CodeProjects/Phenotype/repos`
-  - If not: `cd /Users/kooshapari/CodeProjects/Phenotype/repos`
+  - `pwd` → `/Users/<REDACTED>/CodeProjects/Phenotype/repos`
+  - If not: `cd /Users/<REDACTED>/CodeProjects/Phenotype/repos`
 
 - [ ] **Target repos exist**
   ```bash

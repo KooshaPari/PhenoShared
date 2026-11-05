@@ -3,7 +3,7 @@
 **Project**: AtomsBot  
 **Document Version**: 1.0  
 **Last Updated**: 2026-04-04  
-**Research Lead**: KooshaPari  
+**Research Lead**: <REDACTED>  
 
 ---
 

@@ -11,8 +11,8 @@
 ## AgilePlus Mandate
 
 All work MUST be tracked in AgilePlus:
-- Reference: `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`
-- CLI: `cd /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus && agileplus <command>`
+- Reference: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`
+- CLI: `cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus && agileplus <command>`
 
 ## Work Requirements
 
@@ -33,7 +33,7 @@ All work MUST be tracked in AgilePlus:
 ### Key Commands
 
 ```bash
-# From repo root: /Users/kooshapari/CodeProjects/Phenotype/repos/Paginary
+# From repo root: /Users/<REDACTED>/CodeProjects/Phenotype/repos/Paginary
 
 bun install              # Install all dependencies
 bun run dev              # Start dev (hot reload, all apps)
@@ -91,7 +91,7 @@ Paginary is a **read-only federation** — content is copied (not moved) from so
 **Content Pull Workflow**:
 ```bash
 # Example: sync handbook
-cp -r /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoHandbook/docs/* \
+cp -r /Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoHandbook/docs/* \
   apps/handbook/
 ```
 
@@ -162,7 +162,7 @@ VITEPRESS_THEME=paginary-theme                     # Theme name
 
 ## Git & Versioning
 
-- **Repo Path**: `/Users/kooshapari/CodeProjects/Phenotype/repos/Paginary`
+- **Repo Path**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/Paginary`
 - **Main Branch**: `main`
 - **Version**: Semantic versioning (starts at 0.0.1)
 - **Changelog**: `CHANGELOG.md` (Keep a Changelog format)
@@ -203,11 +203,11 @@ git -c commit.gpgsign=false commit -m "feat(Paginary): <description>"
 
 ## Related Repositories
 
-- **PhenoHandbook**: `/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoHandbook`
-- **PhenoSpecs**: `/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs`
+- **PhenoHandbook**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoHandbook`
+- **PhenoSpecs**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoSpecs`
 - **phenoXdd**: (location TBD — may be in thegent or AgilePlus)
-- **phenotype-journeys**: `/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-journeys`
-- **Parent Workspace**: `/Users/kooshapari/CodeProjects/Phenotype/repos/CLAUDE.md`
+- **phenotype-journeys**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-journeys`
+- **Parent Workspace**: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/CLAUDE.md`
 
 ## Contact & Escalation
 

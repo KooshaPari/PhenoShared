@@ -1,6 +1,6 @@
 //! Manifest module — re-export shim for `PackManifest`.
 //!
-//! In the source crate (`KooshaPari/McpKit/rust/phenotype-mcp-asset`),
+//! In the source crate (`<REDACTED>/McpKit/rust/phenotype-mcp-asset`),
 //! `manifest.rs` was declared as a separate sibling module. In this standalone
 //! extraction, `PackManifest` and its related types live in [`crate::types`];
 //! this module is preserved as a re-export shim so downstream code referencing

@@ -21,7 +21,7 @@ export type SiteId =
 	| "phenokits"
 	| "agileplus"
 	| "projects"
-	| "kooshapari";
+	| "<REDACTED>";
 
 export type FlowId =
 	| "hero-cta"
@@ -32,11 +32,11 @@ export type FlowId =
 
 /** Sites under test — keys must match the `gotoLanding` fixture URLs. */
 export const sites: ReadonlyArray<{ id: SiteId; url: string }> = [
-	{ id: "byteport", url: "https://byteport.kooshapari.com" },
-	{ id: "phenokits", url: "https://phenokits.kooshapari.com" },
-	{ id: "agileplus", url: "https://agileplus.kooshapari.com" },
-	{ id: "projects", url: "https://projects.kooshapari.com" },
-	{ id: "kooshapari", url: "https://kooshapari.com" },
+	{ id: "byteport", url: "https://byteport.<REDACTED>.com" },
+	{ id: "phenokits", url: "https://phenokits.<REDACTED>.com" },
+	{ id: "agileplus", url: "https://agileplus.<REDACTED>.com" },
+	{ id: "projects", url: "https://projects.<REDACTED>.com" },
+	{ id: "<REDACTED>", url: "https://<REDACTED>.com" },
 ];
 
 /**
@@ -119,16 +119,16 @@ export const requiredMatrix: ReadonlyArray<{
 	{ site: "projects", flow: "nav-links", requiredProjects: ["chromium"] },
 
 	{
-		site: "kooshapari",
+		site: "<REDACTED>",
 		flow: "hero-cta",
 		requiredProjects: ["chromium", "firefox", "webkit"],
 	},
 	{
-		site: "kooshapari",
+		site: "<REDACTED>",
 		flow: "footer-year",
 		requiredProjects: ["chromium", "firefox", "webkit"],
 	},
-	{ site: "kooshapari", flow: "nav-links", requiredProjects: ["chromium"] },
+	{ site: "<REDACTED>", flow: "nav-links", requiredProjects: ["chromium"] },
 ];
 
 /** The Playwright project names that this harness actually runs. */

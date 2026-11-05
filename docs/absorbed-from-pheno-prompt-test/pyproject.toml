@@ -9,7 +9,7 @@ description = "Prompt regression test harness for LLM-based tools (pytest plugin
 license = "MIT"
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [{name = "KooshaPari"}]
+authors = [{name = "<REDACTED>"}]
 keywords = ["phenotype", "prompt-test", "ai-dd", "crutch", "vibecoding"]
 classifiers = [
     "Development Status :: 3 - Alpha",

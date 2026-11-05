@@ -1,6 +1,6 @@
 # Absorbed from agslag-docs
 
-**Source:** `KooshaPari/agslag-docs` (deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/agslag-docs` (deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-agslag-docs/`
 **Tracked file count:** 380
 

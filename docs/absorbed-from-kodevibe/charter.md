@@ -46,7 +46,7 @@ Specs: [HexaKit docs/genesis/STANDARD.md](https://github.com/KooshaPari/HexaKit/
 
 | Action | Authority |
 |--------|-----------|
-| Merge to `main` | KooshaPari + 1 reviewer |
+| Merge to `main` | <REDACTED> + 1 reviewer |
 | Agent-authored PR | Allowed per [review.md](review.md) |
 | Scope expansion into LLM validation | **Blocked** — kwality owns that boundary |
 | New language runtime without SOTA | **Blocked** — requires `docs/sota/technical.md` justification |

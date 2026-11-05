@@ -57,7 +57,7 @@ from typing import Any
 
 API = "https://api.github.com"
 UA = "phenotype-tooling/branch_inventory.py"
-DEFAULT_ORG = "KooshaPari"
+DEFAULT_ORG = "<REDACTED>"
 CACHE_FILE = ".branch-inventory-cache.json"
 CACHE_TTL = 3600
 

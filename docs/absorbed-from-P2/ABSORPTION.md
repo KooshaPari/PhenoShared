@@ -1,6 +1,6 @@
 # Absorbed from P2 (post-deletion)
 
-**Source:** `KooshaPari/P2` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/P2` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-P2/`
 
 ## Status

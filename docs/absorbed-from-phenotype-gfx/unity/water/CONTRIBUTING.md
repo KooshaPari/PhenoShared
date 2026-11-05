@@ -54,7 +54,7 @@ If a `commitlint.config.*` exists in the repo, it is enforced; otherwise the con
 - Ensure `dotnet build` and `dotnet test` are green before pushing.
 - Describe **what** changed and **why**. Link the AgilePlus spec, issue, or ADR.
 - Touched Unity surfaces: refresh screenshots in `README.md` and verify the test scene renders without warnings.
-- Expect review from `@KooshaPari` per `CODEOWNERS`; be responsive to feedback.
+- Expect review from `@<REDACTED>` per `CODEOWNERS`; be responsive to feedback.
 - Squash-merge is the default; the PR title becomes the commit subject.
 
 ## Quality gates

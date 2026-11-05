@@ -1,6 +1,6 @@
 # Absorbed from pheno-capacity (post-deletion)
 
-**Source:** `KooshaPari/pheno-capacity` (deleted from GitHub before local absorption)
+**Source:** `<REDACTED>/pheno-capacity` (deleted from GitHub before local absorption)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-capacity/`
 **Tracked file count:** 26
 

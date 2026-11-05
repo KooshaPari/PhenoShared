@@ -1,6 +1,6 @@
 # Iconography Standard
 
-Implements the [phenotype-infra iconography standard](https://github.com/kooshapari/phenotype-infra/blob/main/docs/governance/iconography-standard.md).
+Implements the [phenotype-infra iconography standard](https://github.com/KooshaPari/phenotype-infra/blob/main/docs/governance/iconography-standard.md).
 
 The Paginary docs UI ships icons in three visual styles, all converging on the
 same accessibility and color contract.
@@ -26,7 +26,7 @@ Every icon, regardless of style, must:
 ## Source
 
 Icons are NOT authored in this repo. The canonical source is
-[`phenotype-icons`](https://github.com/kooshapari/phenotype-icons) (a separate
+[`phenotype-icons`](https://github.com/KooshaPari/phenotype-icons) (a separate
 package). Paginary consumes it via:
 
 ```ts

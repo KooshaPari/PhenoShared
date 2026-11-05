@@ -50,7 +50,7 @@ def build_attestation(sbom_path: Path, tag: str) -> dict:
         ],
         "predicate": {
             "buildDefinition": {
-                "buildType": "https://github.com/kooshapari/phenotype-tooling/sbom-gen@v1",
+                "buildType": "https://github.com/KooshaPari/phenotype-tooling/sbom-gen@v1",
                 "externalParameters": {
                     "tag": tag,
                     "tool": "cargo run -p sbom-gen",

@@ -1,6 +1,6 @@
 # OKF manifest (absorbed)
 
-> **Absorbed from `KooshaPari/phenotype-config` per ADR-031 (L5-110).**
+> **Absorbed from `<REDACTED>/phenotype-config` per ADR-031 (L5-110).**
 > Original commit: `f86f8e9` on `main`, 2026-06-17.
 > The OKF (Ontology Knowledge Framework) manifest documents the project's
 > governance artifacts and intent provenance. Per ADR-031, this content

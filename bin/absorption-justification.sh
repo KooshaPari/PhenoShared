@@ -6,7 +6,7 @@
 #
 # Usage:
 #   bash bin/absorption-justification.sh \
-#     --repos KooshaPari/foo,KooshaPari/bar \
+#     --repos <REDACTED>/foo,<REDACTED>/bar \
 #     [--registry-root PATH] [--audits-dir PATH] \
 #     [--template PATH] [--disposition PATH] \
 #     [--dry-run] [--verbose]

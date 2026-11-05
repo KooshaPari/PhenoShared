@@ -1,6 +1,6 @@
 # Absorbed from phenotype-config
 
-**Source:** `KooshaPari/phenotype-config`
+**Source:** `<REDACTED>/phenotype-config`
 **Target:** `phenotype-tooling/docs/absorbed-from-phenotype-config/`
 **Tracked file count:** 118
 

@@ -29,7 +29,7 @@ pip install -e .
 
 ```bash
 pheno-cost-card repo /path/to/repo --month 2026-06
-pheno-cost-card fleet /Users/kooshapari/CodeProjects/Phenotype/repos --month 2026-06
+pheno-cost-card fleet /Users/<REDACTED>/CodeProjects/Phenotype/repos --month 2026-06
 ```
 
 ## Output

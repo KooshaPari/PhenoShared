@@ -84,7 +84,7 @@ gh secret list | grep SENTRY
 ```
 1. Go to: https://sentry.io/settings/phenotype/integrations/github/
 2. Click "Install" if not done
-3. Authorize KooshaPari GitHub organization
+3. Authorize <REDACTED> GitHub organization
 4. Grant necessary permissions
 5. Verify status shows "Installed"
 ```

@@ -1,6 +1,6 @@
 # Absorbed from Compound-Spheres-3D
 
-**Source:** `KooshaPari/Compound-Spheres-3D` (deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/Compound-Spheres-3D` (deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-Compound-Spheres-3D/`
 **Tracked file count:** 0
 **Local clone available:** false

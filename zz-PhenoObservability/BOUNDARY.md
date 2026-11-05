@@ -32,7 +32,7 @@
 
 This repo is the **canonical SSOT** per the [observability consolidation plan](../phenotype-org-audits/consolidation/observability-consolidation-plan.md)
 (merged #71). `tracely-core` and `tracely-sentinel` are the authoritative copies;
-the standalone `KooshaPari/Tracely` repo will be archived.
+the standalone `<REDACTED>/Tracely` repo will be archived.
 
 ## Consumer guidance
 

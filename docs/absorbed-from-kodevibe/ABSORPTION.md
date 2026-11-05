@@ -1,7 +1,7 @@
 # Absorbed from KodeVibe — 2026-06-18
 
-**Source:** `KooshaPari/KodeVibe` (private, archived 2026-06-18)
-**Target:** `KooshaPari/phenotype-tooling/docs/absorbed-from-kodevibe/`
+**Source:** `<REDACTED>/KodeVibe` (private, archived 2026-06-18)
+**Target:** `<REDACTED>/phenotype-tooling/docs/absorbed-from-kodevibe/`
 **Reason:** KodeVibe contained a Go static analysis engine + OKF manifest format + HexaKit-style templates; absorbed as a historical reference.
 
 ## Contents

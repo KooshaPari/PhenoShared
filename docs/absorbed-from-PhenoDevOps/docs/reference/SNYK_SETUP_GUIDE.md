@@ -25,7 +25,7 @@ Complete guide for deploying Snyk vulnerability scanning across the Phenotype ec
 export SNYK_TOKEN="your-token-here"
 
 # 2. Run deployment script for Tier 1 repos
-cd /Users/kooshapari/CodeProjects/Phenotype/repos
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos
 ./scripts/snyk-deploy.sh "$SNYK_TOKEN" AgilePlus phenotype-infrakit heliosCLI
 
 # 3. Review reports in .snyk-reports directory
@@ -191,7 +191,7 @@ Reports are generated in `.snyk-reports/`:
 ### Enable Snyk in GitHub Settings
 
 1. **For Organization** (all repos):
-   - Go: https://github.com/organizations/KooshaPari/settings/secrets
+   - Go: https://github.com/organizations/<REDACTED>/settings/secrets
    - Add `SNYK_TOKEN` secret
    - All repos inherit this secret
 
@@ -474,7 +474,7 @@ Workflow is pre-configured in `.github/workflows/snyk-scan.yml`.
 # For single repo
 cd /path/to/repo
 mkdir -p .github/workflows
-cp /Users/kooshapari/CodeProjects/Phenotype/repos/.github/workflows/snyk-scan.yml .github/workflows/
+cp /Users/<REDACTED>/CodeProjects/Phenotype/repos/.github/workflows/snyk-scan.yml .github/workflows/
 git add .github/workflows/snyk-scan.yml
 git commit -m "chore(ci): add Snyk security scan"
 git push

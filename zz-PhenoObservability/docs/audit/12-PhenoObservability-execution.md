@@ -40,7 +40,7 @@ the imports and calls without a complete compile gate.
 
 The baseline was preserved before editing:
 
-`/Users/kooshapari/CodeProjects/Phenotype/preservation-evidence/20260908T0726Z/PhenoObservability/PhenoObservability.bundle`
+`/Users/<REDACTED>/CodeProjects/Phenotype/preservation-evidence/20260908T0726Z/PhenoObservability/PhenoObservability.bundle`
 
 Bundle SHA-256:
 `6b0d196e6d5e86805a339e16ed4bbc94e5f5b77413bd5e73a4e9eae82c2d0c7e`

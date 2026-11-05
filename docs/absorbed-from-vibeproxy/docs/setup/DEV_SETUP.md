@@ -6,13 +6,13 @@ This guide sets up live reload for VibeProxy development, automatically rebuildi
 
 ### Option 1: Simple Live Reload (Recommended)
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/vibeproxy
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/vibeproxy
 ./simple-live-reload.sh
 ```
 
 ### Option 2: Full Live Reload with fswatch
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/vibeproxy
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/vibeproxy
 ./dev-live-reload.sh
 ```
 
@@ -181,7 +181,7 @@ cd vibeproxy
 ## Ready to Start?
 
 ```bash
-cd /Users/kooshapari/temp-PRODVERCEL/485/vibeproxy
+cd /Users/<REDACTED>/temp-PRODVERCEL/485/vibeproxy
 ./simple-live-reload.sh
 ```
 

@@ -1,6 +1,6 @@
 # Absorbed from pheno-prompt-test
 
-**Source:** `KooshaPari/pheno-prompt-test`
+**Source:** `<REDACTED>/pheno-prompt-test`
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-prompt-test/`
 **Tracked file count:** 31
 

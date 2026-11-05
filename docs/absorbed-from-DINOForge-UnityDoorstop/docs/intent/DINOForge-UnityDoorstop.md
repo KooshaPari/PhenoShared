@@ -1,5 +1,5 @@
 <!--
-propagated-from: KooshaPari/phenotype-registry @ chore/l7-010-taxonomy-rerender
+propagated-from: <REDACTED>/phenotype-registry @ chore/l7-010-taxonomy-rerender
 date: 2026-06-21
 source-commit: 2026-06-21-rerender
 do-not-edit-locally: regenerate via scripts/propagate-intent-to-repos.py

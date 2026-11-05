@@ -5,7 +5,7 @@ edition = "2021"
 description = "PhenoCompose Android deploy-monitor companion scaffold — JNI/ndk bridge + foreground-service hooks. PILLAR-TAXONOMY-v2 L125/L130."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/KooshaPari/PhenoCompose"
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 publish = false
 
 [features]

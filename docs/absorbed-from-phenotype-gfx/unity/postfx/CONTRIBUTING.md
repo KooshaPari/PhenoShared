@@ -62,7 +62,7 @@ Commit subjects follow the same prefix style:
 - Keep PRs focused and small; split unrelated changes.
 - Ensure the build, tests, lint, and format checks above pass locally before pushing.
 - Describe **what** changed and **why**. Link the AgilePlus spec, issue, or ADR.
-- Expect review from `@KooshaPari` per `CODEOWNERS`; be responsive to feedback.
+- Expect review from `@<REDACTED>` per `CODEOWNERS`; be responsive to feedback.
 - Squash-merge is the default; the PR title becomes the commit subject.
 
 ## Quality gates

@@ -29,8 +29,8 @@
 
 | Tier | Days to remediate | Owner fallback |
 |------|-------------------|----------------|
-| P0   | 7 days            | @KooshaPari (auto-assign) |
-| P1   | 14 days           | @KooshaPari |
+| P0   | 7 days            | @<REDACTED> (auto-assign) |
+| P1   | 14 days           | @<REDACTED> |
 | P2   | 30 days           | Triaged weekly |
 | P3   | 60 days           | Backlog |
 
@@ -45,7 +45,7 @@
       severity: medium
       reachable: false
       fix_version: 0.32.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -55,7 +55,7 @@
       severity: medium
       reachable: false
       fix_version: 1.6.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -65,7 +65,7 @@
       severity: medium
       reachable: false
       fix_version: 0.3.15
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -75,7 +75,7 @@
       severity: medium
       reachable: false
       fix_version: 4.1.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -85,7 +85,7 @@
       severity: high
       reachable: false
       fix_version: 5.0.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-29
@@ -95,7 +95,7 @@
       severity: medium
       reachable: false
       fix_version: 1.6.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -105,7 +105,7 @@
       severity: medium
       reachable: false
       fix_version: 3.7.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -115,7 +115,7 @@
       severity: medium
       reachable: false
       fix_version: 0.38.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -125,7 +125,7 @@
       severity: low
       reachable: false
       fix_version: 0.28.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -135,7 +135,7 @@
       severity: medium
       reachable: false
       fix_version: 24.0.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -145,7 +145,7 @@
       severity: medium
       reachable: false
       fix_version: 24.0.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -155,7 +155,7 @@
       severity: medium
       reachable: false
       fix_version: 24.0.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -165,7 +165,7 @@
       severity: medium
       reachable: false
       fix_version: 24.0.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -175,7 +175,7 @@
       severity: medium
       reachable: false
       fix_version: 24.0.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -185,7 +185,7 @@
       severity: medium
       reachable: false
       fix_version: 24.0.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -195,7 +195,7 @@
       severity: medium
       reachable: false
       fix_version: 24.0.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -205,7 +205,7 @@
       severity: low
       reachable: false
       fix_version: 24.0.5
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -215,7 +215,7 @@
       severity: low
       reachable: false
       fix_version: 24.0.4
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -225,7 +225,7 @@
       severity: low
       reachable: false
       fix_version: 24.0.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -235,7 +235,7 @@
       severity: low
       reachable: false
       fix_version: 21.0.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -245,7 +245,7 @@
       severity: medium
       reachable: false
       fix_version: 21.0.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -255,7 +255,7 @@
       severity: medium
       reachable: false
       fix_version: 6.4.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -265,7 +265,7 @@
       severity: high
       reachable: false
       fix_version: 6.4.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -275,7 +275,7 @@
       severity: medium
       reachable: false
       fix_version: 6.4.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -285,7 +285,7 @@
       severity: medium
       reachable: false
       fix_version: 0.25.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -295,7 +295,7 @@
       severity: medium
       reachable: false
       fix_version: 2.14.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -305,7 +305,7 @@
       severity: high
       reachable: false
       fix_version: 0.8.18
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -315,7 +315,7 @@
       severity: critical
       reachable: false
       fix_version: 2.20.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P0
       status: open
       opened_at: 2026-06-21
@@ -325,7 +325,7 @@
       severity: medium
       reachable: false
       fix_version: 1.3.9
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -335,7 +335,7 @@
       severity: medium
       reachable: false
       fix_version: 6.4.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -345,7 +345,7 @@
       severity: medium
       reachable: false
       fix_version: N/A
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -355,7 +355,7 @@
       severity: low
       reachable: false
       fix_version: 6.4.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -365,7 +365,7 @@
       severity: high
       reachable: false
       fix_version: 1.3.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -375,7 +375,7 @@
       severity: low
       reachable: false
       fix_version: 1.3.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -385,7 +385,7 @@
       severity: medium
       reachable: false
       fix_version: 6.5.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -395,7 +395,7 @@
       severity: high
       reachable: false
       fix_version: 0.0.30
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -405,7 +405,7 @@
       severity: low
       reachable: false
       fix_version: 0.0.31
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -415,7 +415,7 @@
       severity: low
       reachable: false
       fix_version: 0.0.30
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -425,7 +425,7 @@
       severity: low
       reachable: false
       fix_version: 0.0.30
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -435,7 +435,7 @@
       severity: high
       reachable: false
       fix_version: 6.5.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -445,7 +445,7 @@
       severity: high
       reachable: false
       fix_version: 6.5.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -455,7 +455,7 @@
       severity: high
       reachable: false
       fix_version: 1.1.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -465,7 +465,7 @@
       severity: medium
       reachable: false
       fix_version: 1.1.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -475,7 +475,7 @@
       severity: high
       reachable: false
       fix_version: 48.0.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -485,7 +485,7 @@
       severity: medium
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -495,7 +495,7 @@
       severity: low
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -505,7 +505,7 @@
       severity: low
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -515,7 +515,7 @@
       severity: medium
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -525,7 +525,7 @@
       severity: medium
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -535,7 +535,7 @@
       severity: medium
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -545,7 +545,7 @@
       severity: medium
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -555,7 +555,7 @@
       severity: low
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -565,7 +565,7 @@
       severity: low
       reachable: false
       fix_version: 3.14.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -575,7 +575,7 @@
       severity: medium
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -585,7 +585,7 @@
       severity: medium
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -595,7 +595,7 @@
       severity: high
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -605,7 +605,7 @@
       severity: medium
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -615,7 +615,7 @@
       severity: low
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -625,7 +625,7 @@
       severity: low
       reachable: false
       fix_version: 6.5.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -635,7 +635,7 @@
       severity: medium
       reachable: false
       fix_version: 1.7.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -645,7 +645,7 @@
       severity: medium
       reachable: false
       fix_version: 1.0.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -655,7 +655,7 @@
       severity: medium
       reachable: false
       fix_version: 3.14.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -665,7 +665,7 @@
       severity: medium
       reachable: false
       fix_version: 3.14.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -675,7 +675,7 @@
       severity: medium
       reachable: false
       fix_version: 3.15
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -685,7 +685,7 @@
       severity: medium
       reachable: false
       fix_version: 3.2.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -695,7 +695,7 @@
       severity: medium
       reachable: false
       fix_version: 3.2.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -705,7 +705,7 @@
       severity: high
       reachable: false
       fix_version: 0.8.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -715,7 +715,7 @@
       severity: medium
       reachable: false
       fix_version: 1.7.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -725,7 +725,7 @@
       severity: high
       reachable: false
       fix_version: 2.7.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -735,7 +735,7 @@
       severity: high
       reachable: false
       fix_version: 2.7.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -745,7 +745,7 @@
       severity: medium
       reachable: false
       fix_version: 3.2.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -755,7 +755,7 @@
       severity: medium
       reachable: false
       fix_version: 3.2.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -765,7 +765,7 @@
       severity: medium
       reachable: false
       fix_version: N/A
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -775,7 +775,7 @@
       severity: high
       reachable: false
       fix_version: 3.1.50
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -785,7 +785,7 @@
       severity: high
       reachable: false
       fix_version: 1.3.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -795,7 +795,7 @@
       severity: high
       reachable: false
       fix_version: 3.1.49
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -805,7 +805,7 @@
       severity: high
       reachable: false
       fix_version: 0.0.27
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -815,7 +815,7 @@
       severity: high
       reachable: false
       fix_version: 3.1.48
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -825,7 +825,7 @@
       severity: high
       reachable: false
       fix_version: 3.2.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -835,7 +835,7 @@
       severity: medium
       reachable: false
       fix_version: N/A
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -845,7 +845,7 @@
       severity: low
       reachable: false
       fix_version: 0.28.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -855,7 +855,7 @@
       severity: medium
       reachable: false
       fix_version: 8.5.10
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -865,7 +865,7 @@
       severity: medium
       reachable: false
       fix_version: 0.25.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -875,7 +875,7 @@
       severity: low
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -885,7 +885,7 @@
       severity: medium
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -895,7 +895,7 @@
       severity: high
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -905,7 +905,7 @@
       severity: high
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -915,7 +915,7 @@
       severity: low
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -925,7 +925,7 @@
       severity: high
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -935,7 +935,7 @@
       severity: medium
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -945,7 +945,7 @@
       severity: medium
       reachable: false
       fix_version: 14.2.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -955,7 +955,7 @@
       severity: high
       reachable: false
       fix_version: 4.0.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -965,7 +965,7 @@
       severity: low
       reachable: false
       fix_version: 7.29.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -975,7 +975,7 @@
       severity: high
       reachable: false
       fix_version: 0.2.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -985,7 +985,7 @@
       severity: medium
       reachable: false
       fix_version: 6.15.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -995,7 +995,7 @@
       severity: medium
       reachable: false
       fix_version: 5.0.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1005,7 +1005,7 @@
       severity: high
       reachable: false
       fix_version: 3.1.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1015,7 +1015,7 @@
       severity: high
       reachable: false
       fix_version: 3.1.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1025,7 +1025,7 @@
       severity: high
       reachable: false
       fix_version: 48.0.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1035,7 +1035,7 @@
       severity: medium
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1045,7 +1045,7 @@
       severity: medium
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1055,7 +1055,7 @@
       severity: high
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1065,7 +1065,7 @@
       severity: medium
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1075,7 +1075,7 @@
       severity: low
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1085,7 +1085,7 @@
       severity: medium
       reachable: false
       fix_version: 6.4.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1095,7 +1095,7 @@
       severity: high
       reachable: false
       fix_version: 6.4.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1105,7 +1105,7 @@
       severity: medium
       reachable: false
       fix_version: 6.4.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1115,7 +1115,7 @@
       severity: medium
       reachable: false
       fix_version: 0.25.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1125,7 +1125,7 @@
       severity: high
       reachable: false
       fix_version: N/A
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1135,7 +1135,7 @@
       severity: medium
       reachable: false
       fix_version: N/A
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1145,7 +1145,7 @@
       severity: high
       reachable: false
       fix_version: N/A
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1155,7 +1155,7 @@
       severity: high
       reachable: false
       fix_version: 29.3.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1165,7 +1165,7 @@
       severity: medium
       reachable: false
       fix_version: N/A
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1175,7 +1175,7 @@
       severity: medium
       reachable: false
       fix_version: 2.14.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1185,7 +1185,7 @@
       severity: medium
       reachable: false
       fix_version: 2.14.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1195,7 +1195,7 @@
       severity: low
       reachable: false
       fix_version: 0.16.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1205,7 +1205,7 @@
       severity: medium
       reachable: false
       fix_version: N/A
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-20
@@ -1215,7 +1215,7 @@
       severity: medium
       reachable: false
       fix_version: 6.4.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-15
@@ -1225,7 +1225,7 @@
       severity: high
       reachable: false
       fix_version: 6.4.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-15
@@ -1235,7 +1235,7 @@
       severity: medium
       reachable: false
       fix_version: 6.4.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-15
@@ -1245,7 +1245,7 @@
       severity: high
       reachable: false
       fix_version: 6.4.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-15
@@ -1255,7 +1255,7 @@
       severity: medium
       reachable: false
       fix_version: 0.59.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-03
@@ -1265,7 +1265,7 @@
       severity: high
       reachable: false
       fix_version: 0.2.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-05-30
@@ -1275,7 +1275,7 @@
       severity: medium
       reachable: false
       fix_version: 2.60.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-05-30
@@ -1285,7 +1285,7 @@
       severity: medium
       reachable: false
       fix_version: 5.55.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-05-30
@@ -1295,7 +1295,7 @@
       severity: medium
       reachable: false
       fix_version: 5.55.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-05-30
@@ -1305,7 +1305,7 @@
       severity: medium
       reachable: false
       fix_version: 5.55.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-05-30
@@ -1315,7 +1315,7 @@
       severity: low
       reachable: false
       fix_version: 0.8.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-05-30
@@ -1325,7 +1325,7 @@
       severity: medium
       reachable: false
       fix_version: 0.20.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-05-30
@@ -1356,7 +1356,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 0.32.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -1366,7 +1366,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 1.6.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -1376,7 +1376,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 0.3.15
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -1386,7 +1386,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 4.1.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -1396,7 +1396,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 5.0.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-29
@@ -1406,7 +1406,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 1.6.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -1416,7 +1416,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.7.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-29
@@ -1426,7 +1426,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 0.38.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1436,7 +1436,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 0.28.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1446,7 +1446,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 24.0.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1456,7 +1456,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 24.0.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1466,7 +1466,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 24.0.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1476,7 +1476,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 24.0.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1486,7 +1486,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 24.0.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1496,7 +1496,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 24.0.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1506,7 +1506,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 24.0.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1516,7 +1516,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 24.0.5
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1526,7 +1526,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 24.0.4
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1536,7 +1536,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 24.0.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1546,7 +1546,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 21.0.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1556,7 +1556,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 21.0.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1566,7 +1566,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 6.4.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1576,7 +1576,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 6.4.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1586,7 +1586,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 6.4.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1596,7 +1596,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 0.25.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1606,7 +1606,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 2.14.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1616,7 +1616,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 0.8.18
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1626,7 +1626,7 @@ Total open: 129
       severity: critical
       reachable: false
       fix_version: 2.20.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P0
       status: open
       opened_at: 2026-06-21
@@ -1636,7 +1636,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 1.3.9
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1646,7 +1646,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 6.4.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1656,7 +1656,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: N/A
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1666,7 +1666,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 6.4.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1676,7 +1676,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 1.3.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1686,7 +1686,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 1.3.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1696,7 +1696,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 6.5.7
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1706,7 +1706,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 0.0.30
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1716,7 +1716,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 0.0.31
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1726,7 +1726,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 0.0.30
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1736,7 +1736,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 0.0.30
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1746,7 +1746,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 6.5.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1756,7 +1756,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 6.5.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1766,7 +1766,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 1.1.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1776,7 +1776,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 1.1.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1786,7 +1786,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 48.0.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1796,7 +1796,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1806,7 +1806,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1816,7 +1816,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1826,7 +1826,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1836,7 +1836,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1846,7 +1846,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1856,7 +1856,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1866,7 +1866,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 3.14.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1876,7 +1876,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 3.14.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1886,7 +1886,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1896,7 +1896,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1906,7 +1906,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -1916,7 +1916,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1926,7 +1926,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1936,7 +1936,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 6.5.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -1946,7 +1946,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 1.7.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1956,7 +1956,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 1.0.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1966,7 +1966,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.14.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1976,7 +1976,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.14.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1986,7 +1986,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.15
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -1996,7 +1996,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.2.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2006,7 +2006,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.2.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2016,7 +2016,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 0.8.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2026,7 +2026,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 1.7.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2036,7 +2036,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 2.7.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2046,7 +2046,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 2.7.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2056,7 +2056,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.2.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2066,7 +2066,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 3.2.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2076,7 +2076,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: N/A
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2086,7 +2086,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 3.1.50
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2096,7 +2096,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 1.3.3
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2106,7 +2106,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 3.1.49
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2116,7 +2116,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 0.0.27
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2126,7 +2126,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 3.1.48
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2136,7 +2136,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 3.2.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2146,7 +2146,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: N/A
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2156,7 +2156,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 0.28.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -2166,7 +2166,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 8.5.10
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2176,7 +2176,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 0.25.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2186,7 +2186,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -2196,7 +2196,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2206,7 +2206,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2216,7 +2216,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2226,7 +2226,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -2236,7 +2236,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2246,7 +2246,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 7.28.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2256,7 +2256,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 14.2.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2266,7 +2266,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 4.0.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2276,7 +2276,7 @@ Total open: 129
       severity: low
       reachable: false
       fix_version: 7.29.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P3
       status: open
       opened_at: 2026-06-21
@@ -2286,7 +2286,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 0.2.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2296,7 +2296,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 6.15.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2306,7 +2306,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 5.0.6
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21
@@ -2316,7 +2316,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 3.1.2
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2326,7 +2326,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 3.1.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2336,7 +2336,7 @@ Total open: 129
       severity: high
       reachable: false
       fix_version: 48.0.1
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P1
       status: open
       opened_at: 2026-06-21
@@ -2346,7 +2346,7 @@ Total open: 129
       severity: medium
       reachable: false
       fix_version: 2.13.0
-      owner: @KooshaPari
+      owner: @<REDACTED>
       sla_tier: P2
       status: open
       opened_at: 2026-06-21

@@ -1,6 +1,6 @@
 # Absorbed from pheno-vibecoding-guard
 
-**Source:** `KooshaPari/pheno-vibecoding-guard` (archived and deleted from GitHub 2026-06-21)
+**Source:** `<REDACTED>/pheno-vibecoding-guard` (archived and deleted from GitHub 2026-06-21)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-vibecoding-guard/`
 **Tracked file count:** 21
 

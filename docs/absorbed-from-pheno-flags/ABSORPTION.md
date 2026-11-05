@@ -1,6 +1,6 @@
 # Absorbed from pheno-flags (post-deletion)
 
-**Source:** `KooshaPari/pheno-flags` (deleted from GitHub)
+**Source:** `<REDACTED>/pheno-flags` (deleted from GitHub)
 **Target:** `phenotype-tooling/docs/absorbed-from-pheno-flags/`
 
 ## Status

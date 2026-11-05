@@ -1,7 +1,7 @@
 # Journey Manifests
 
 - **Status:** Active
-- **Repo:** KooshaPari/netweave-final2
+- **Repo:** <REDACTED>/netweave-final2
 
 This directory contains journey manifests following the Phenotype journey traceability standard.
 

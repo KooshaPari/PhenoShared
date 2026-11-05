@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Supplemental sync: push upstream heads+tags into an EXISTING GitHub fork.
 #
-# PREREQUISITE: KooshaPari/PhenoFastMCP must already be a GitHub fork of
+# PREREQUISITE: <REDACTED>/PhenoFastMCP must already be a GitHub fork of
 # PrefectHQ/fastmcp (gh repo fork). Do NOT use this to bootstrap from an empty
 # repo — that breaks fork: true / parent tracking.
 #

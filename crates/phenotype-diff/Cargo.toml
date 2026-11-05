@@ -2,7 +2,7 @@
 name = "phenotype-diff"
 version.workspace = true
 edition.workspace = true
-description = "Line-level unified diff and patch-apply library (migrated from KooshaPari/Diffuse); wraps `similar`"
+description = "Line-level unified diff and patch-apply library (migrated from <REDACTED>/Diffuse); wraps `similar`"
 
 readme = "README.md"
 license = "Apache-2.0 OR MIT"

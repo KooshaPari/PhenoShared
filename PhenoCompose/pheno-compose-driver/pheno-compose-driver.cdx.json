@@ -14,13 +14,13 @@
     ],
     "authors": [
       {
-        "name": "kooshapari"
+        "name": "<REDACTED>"
       }
     ],
     "component": {
       "type": "library",
-      "bom-ref": "path+file:///Users/kooshapari/CodeProjects/Phenotype/repos/PhenoCompose/pheno-compose-driver#0.1.0",
-      "author": "kooshapari",
+      "bom-ref": "path+file:///Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoCompose/pheno-compose-driver#0.1.0",
+      "author": "<REDACTED>",
       "name": "pheno-compose-driver",
       "version": "0.1.0",
       "description": "PhenoCompose NVMS Driver - Rust interface to NVMS 3-tier isolation",
@@ -44,7 +44,7 @@
       "components": [
         {
           "type": "library",
-          "bom-ref": "path+file:///Users/kooshapari/CodeProjects/Phenotype/repos/PhenoCompose/pheno-compose-driver#0.1.0 bin-target-0",
+          "bom-ref": "path+file:///Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoCompose/pheno-compose-driver#0.1.0 bin-target-0",
           "name": "pheno_compose_driver",
           "version": "0.1.0",
           "purl": "pkg:cargo/pheno-compose-driver@0.1.0?download_url=file://.#src/lib.rs"
@@ -61,8 +61,8 @@
   "components": [
     {
       "type": "library",
-      "bom-ref": "path+file:///Users/kooshapari/CodeProjects/Phenotype/repos/PhenoCompose/bindings/rust-ffi#nvms-ffi@0.1.0",
-      "author": "kooshapari",
+      "bom-ref": "path+file:///Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoCompose/bindings/rust-ffi#nvms-ffi@0.1.0",
+      "author": "<REDACTED>",
       "name": "nvms-ffi",
       "version": "0.1.0",
       "description": "Rust FFI bindings to NVMS Go Core",
@@ -1067,15 +1067,15 @@
   ],
   "dependencies": [
     {
-      "ref": "path+file:///Users/kooshapari/CodeProjects/Phenotype/repos/PhenoCompose/bindings/rust-ffi#nvms-ffi@0.1.0",
+      "ref": "path+file:///Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoCompose/bindings/rust-ffi#nvms-ffi@0.1.0",
       "dependsOn": [
         "registry+https://github.com/rust-lang/crates.io-index#bindgen@0.68.1"
       ]
     },
     {
-      "ref": "path+file:///Users/kooshapari/CodeProjects/Phenotype/repos/PhenoCompose/pheno-compose-driver#0.1.0",
+      "ref": "path+file:///Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoCompose/pheno-compose-driver#0.1.0",
       "dependsOn": [
-        "path+file:///Users/kooshapari/CodeProjects/Phenotype/repos/PhenoCompose/bindings/rust-ffi#nvms-ffi@0.1.0"
+        "path+file:///Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoCompose/bindings/rust-ffi#nvms-ffi@0.1.0"
       ]
     },
     {

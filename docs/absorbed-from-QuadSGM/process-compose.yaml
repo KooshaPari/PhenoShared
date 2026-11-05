@@ -4,7 +4,7 @@ version: "3.0"
 environment:
   - LOG_DIR=logs
   - PYTHONUNBUFFERED=1
-  - PYTHONPATH=/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+  - PYTHONPATH=/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
   - PG_DATA_DIR=${HOME}/Library/PostgreSQL/15/data
 
 log_configuration:
@@ -98,12 +98,12 @@ processes:
   mcp_server:
     description: "FastMCP Server with 25+ Tools"
     command: "python -m fastmcp run mcp_server.server:mcp"
-    working_dir: "/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm"
+    working_dir: "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm"
 
     environment:
       - LOG_LEVEL=INFO
       - PYTHONUNBUFFERED=1
-      - PYTHONPATH=/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+      - PYTHONPATH=/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 
     env_file: "../.env"
 
@@ -139,12 +139,12 @@ processes:
   fastapi:
     description: "FastAPI Backend with LangGraph Agent"
     command: "python -m uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload"
-    working_dir: "/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm"
+    working_dir: "/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm"
 
     environment:
       - LOG_LEVEL=INFO
       - PYTHONUNBUFFERED=1
-      - PYTHONPATH=/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+      - PYTHONPATH=/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 
     env_file: "../.env"
 

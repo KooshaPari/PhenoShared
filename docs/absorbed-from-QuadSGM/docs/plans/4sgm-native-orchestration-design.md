@@ -235,7 +235,7 @@ version: "3.0"
 
 environment:
   - LOG_DIR=logs
-  - PYTHON_PATH=/Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm
+  - PYTHON_PATH=/Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm
 
 processes:
   postgres:
@@ -273,7 +273,7 @@ processes:
 
   mcp_server:
     command: python -m fastmcp run mcp_server.server:mcp
-    working_dir: /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+    working_dir: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
     env_file: .env
     depends_on:
       - postgres: running_ok
@@ -287,7 +287,7 @@ processes:
 
   fastapi:
     command: python -m uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
-    working_dir: /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm
+    working_dir: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm
     env_file: .env
     depends_on:
       - mcp_server: running_ok
@@ -301,7 +301,7 @@ processes:
 
   frontend:
     command: npm run dev
-    working_dir: /Users/kooshapari/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend
+    working_dir: /Users/<REDACTED>/temp-PRODVERCEL/485/kush/4sgm/4sgm/frontend
     depends_on:
       - fastapi: running_ok
     startup:

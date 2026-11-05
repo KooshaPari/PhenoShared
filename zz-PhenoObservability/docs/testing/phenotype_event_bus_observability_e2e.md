@@ -86,7 +86,7 @@ All tests include `Traces to: FR-OBS-E2E-001` comments linking to the functional
 ## Running the Tests
 
 ```bash
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoObservability
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoObservability
 cargo test --test phenotype_event_bus_observability_e2e -- --nocapture
 ```
 

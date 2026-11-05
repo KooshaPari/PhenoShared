@@ -2,7 +2,7 @@
 
 # KodeVibe - The Ultimate Code Quality Guardian
 # Version: 1.0.0
-# Author: KooshaPari
+# Author: <REDACTED>
 # License: MIT
 
 set -euo pipefail
@@ -1424,11 +1424,11 @@ update_command() {
     
     # Check for updates (GitHub releases)
     local latest_version
-    latest_version=$(curl -s "https://api.github.com/repos/kooshapari/kodevibe/releases/latest" | grep -o '"tag_name": "v[^"]*"' | cut -d'"' -f4 | sed 's/v//' || echo "")
+    latest_version=$(curl -s "https://api.github.com/repos/<REDACTED>/kodevibe/releases/latest" | grep -o '"tag_name": "v[^"]*"' | cut -d'"' -f4 | sed 's/v//' || echo "")
     
     if [[ -n "$latest_version" && "$latest_version" != "$KODEVIBE_VERSION" ]]; then
         echo -e "${YELLOW}New version available: $latest_version (current: $KODEVIBE_VERSION)${NC}"
-        echo "Visit https://github.com/kooshapari/kodevibe for update instructions"
+        echo "Visit https://github.com/KooshaPari/kodevibe for update instructions"
     else
         echo -e "${GREEN}✓ KodeVibe is up to date${NC}"
     fi
@@ -1437,7 +1437,7 @@ update_command() {
 version_command() {
     echo "KodeVibe v$KODEVIBE_VERSION"
     echo "The Ultimate Code Quality Guardian"
-    echo "https://github.com/kooshapari/kodevibe"
+    echo "https://github.com/KooshaPari/kodevibe"
 }
 
 help_command() {
@@ -1494,7 +1494,7 @@ VIBES:
     📦 DependencyVibe   - Dependency issues, vulnerabilities
     📚 DocumentationVibe - Missing docs, outdated documentation
 
-For more information, visit: https://github.com/kooshapari/kodevibe
+For more information, visit: https://github.com/KooshaPari/kodevibe
 EOF
 }
 

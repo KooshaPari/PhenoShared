@@ -15,10 +15,10 @@ export const test = base.extend<{
   gotoLanding: async ({ page }, use) => {
     await use(async (site = "byteport") => {
       const urls: Record<string, string> = {
-        byteport: "https://byteport.kooshapari.com",
-        phenokits: "https://phenokits.kooshapari.com",
-        agileplus: "https://agileplus.kooshapari.com",
-        projects: "https://projects.kooshapari.com",
+        byteport: "https://byteport.<REDACTED>.com",
+        phenokits: "https://phenokits.<REDACTED>.com",
+        agileplus: "https://agileplus.<REDACTED>.com",
+        projects: "https://projects.<REDACTED>.com",
       };
       await page.goto(urls[site] ?? urls.byteport!);
     });

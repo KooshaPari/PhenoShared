@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 ### Added
-- **P3, L5-105 (2026-06-18):** Absorption completion record for `Metron` + `Traceon` → `PhenoObservability`. Both repos are already absorbed as workspace members `crates/metrickit` (PR #157, 2026-06-17) and `crates/tracingkit` (PR #161, 2026-06-17). This changelog entry records the completion of P3 per `phenotype-registry/ECOSYSTEM_MAP.md §6`. See `docs/migrations/metron-traceon-merge-2026-06-18.md` for full validation evidence (69/69 tests pass, byte-identical source parity for `src/`, `tests/`, `README.md`; workspace-aligned `Cargo.toml` per ADR-022 fleet pattern). Source repos `KooshaPari/Metron` and `KooshaPari/Traceon` are left in place pending human archive confirmation (L5-105 §5).
+- **P3, L5-105 (2026-06-18):** Absorption completion record for `Metron` + `Traceon` → `PhenoObservability`. Both repos are already absorbed as workspace members `crates/metrickit` (PR #157, 2026-06-17) and `crates/tracingkit` (PR #161, 2026-06-17). This changelog entry records the completion of P3 per `phenotype-registry/ECOSYSTEM_MAP.md §6`. See `docs/migrations/metron-traceon-merge-2026-06-18.md` for full validation evidence (69/69 tests pass, byte-identical source parity for `src/`, `tests/`, `README.md`; workspace-aligned `Cargo.toml` per ADR-022 fleet pattern). Source repos `<REDACTED>/Metron` and `<REDACTED>/Traceon` are left in place pending human archive confirmation (L5-105 §5).
 
 ---
 
@@ -64,7 +64,7 @@ Verification (scoped):
 - `cargo test -p tracingkit --lib` — 2/2 passing.
 - `cargo clippy -p tracingkit --all-targets -- -D warnings` — clean.
 
-Co-authored-by: Forge <forge@kooshapari.com> (`789dd74`)
+Co-authored-by: Forge <forge@<REDACTED>.com> (`789dd74`)
 - Fix(tracely-sentinel): remove orphan empty [workspace] stanza (resolves nested-workspace-root error) (#3)
 
 The crate declared its own empty `[workspace]` block, making it a nested
@@ -77,7 +77,7 @@ as intended. Verified via `cargo check -p phenotype-sentinel` (passes).
 
 Precursor #1 to PhenoObs workspace dedupe (per audit ae0fe9a3).
 
-Co-authored-by: Forge <forge@kooshapari.com> (`05cf4f4`)
+Co-authored-by: Forge <forge@<REDACTED>.com> (`05cf4f4`)
 - Fix: add phenotype-surrealdb and fix workspace (`579669c`)
 - Fix: repair workspace configuration (`d8f30f9`)
 ## ✨ Features
@@ -127,7 +127,7 @@ Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com> (`2ea0cbc`)
 - Test(obs): 75+ unit tests + FR docs + CI workflow — address P1 coverage gap (`6e31e5f`)
 - Ci: add reusable phenotype workflows (#1)
 
-Co-authored-by: Forge <forge@kooshapari.com> (`ef1d88d`)
+Co-authored-by: Forge <forge@<REDACTED>.com> (`ef1d88d`)
 - Chore(tracely): annotate 5 dead_code suppressions with kept reasons (#2)
 
 All 5 suppressions in tracely-sentinel/src/validation.rs mark public
@@ -137,7 +137,7 @@ Added `// kept: ...` rationale above each.
 
 cargo build -p phenotype-sentinel: clean in 9s.
 
-Co-authored-by: Forge <forge@kooshapari.com>
+Co-authored-by: Forge <forge@<REDACTED>.com>
 Co-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com> (`a7667f5`)
 - Chore: aggressive adoption - edition 2024 and dependency updates (`c5d0336`)
 - Initial: PhenoObservability - health, logging, metrics, telemetry (`2539fa8`)

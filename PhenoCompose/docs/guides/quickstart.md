@@ -73,19 +73,19 @@ nanovms version
 
 ```bash
 # Pull image
-docker pull ghcr.io/kooshapari/nanovms:latest
+docker pull ghcr.io/<REDACTED>/nanovms:latest
 
 # Run with Docker
 docker run -it --rm \
   --privileged \
   -v /dev/kvm:/dev/kvm \
-  ghcr.io/kooshapari/nanovms:latest
+  ghcr.io/<REDACTED>/nanovms:latest
 
 # Or with Podman
 podman run -it --rm \
   --privileged \
   -v /dev/kvm:/dev/kvm \
-  ghcr.io/kooshapari/nanovms:latest
+  ghcr.io/<REDACTED>/nanovms:latest
 ```
 
 ## First Steps

@@ -31,5 +31,5 @@
 ## References
 
 - Phenotype Root: ~/.claude/CLAUDE.md
-- Workspace: /Users/kooshapari/CodeProjects/Phenotype/repos/CLAUDE.md
+- Workspace: /Users/<REDACTED>/CodeProjects/Phenotype/repos/CLAUDE.md
 - AgilePlus: cd AgilePlus && agileplus <command>

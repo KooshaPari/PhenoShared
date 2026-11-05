@@ -30,7 +30,7 @@ Lightweight, composable validation framework for process I/O and schema enforcem
 
 ```bash
 # Navigate to sub-crate
-cd /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoProc/phenotype-validation
+cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoProc/phenotype-validation
 
 # Build and test
 cargo build

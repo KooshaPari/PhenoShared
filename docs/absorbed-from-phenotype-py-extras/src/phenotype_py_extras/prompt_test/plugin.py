@@ -1,4 +1,4 @@
-# Migrated from KooshaPari/pheno-prompt-test on 2026-06-20 (L5-114)
+# Migrated from <REDACTED>/pheno-prompt-test on 2026-06-20 (L5-114)
 # Source repo deleted; code preserved in phenotype-py-extras.
 """pheno-prompt-test core: assertions + case discovery.
 
