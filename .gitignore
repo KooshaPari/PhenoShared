@@ -30,3 +30,9 @@ venv/
 .sandbox/
 apps/phinbox-app/branding/output/
 apps/phinbox-app/bin/
+
+# .NET build output (was previously committed under docs/absorbed-*)
+docs/absorbed-*/**/bin/
+docs/absorbed-*/**/obj/
+**/bin/Debug/
+**/obj/Debug/
