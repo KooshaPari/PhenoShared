@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  PREPARED, NOT INSTALLED.
+
+  Deliberately named .disabled so it cannot be loaded by accident. To enable:
+
+      cp com.kooshapari.paperclip-health.plist.disabled \
+         ~/Library/LaunchAgents/com.kooshapari.paperclip-health.plist
+      launchctl bootstrap gui/$(id -u) \
+         ~/Library/LaunchAgents/com.kooshapari.paperclip-health.plist
+
+  Read this before enabling. Paperclip is not a daemon that can be restarted
+  freely: on this host it takes roughly 115 seconds to listen again, and while
+  it is down, issue writes fail. A probe that restarts on a single slow sample
+  would therefore cause more outages than it prevents.
+
+  That is why the script's --restart is opt-in, and why this plist is not
+  loaded. A sensible way to use it is StartInterval-based probing WITHOUT
+  --restart first, to find out how often the latency threshold is crossed in
+  practice. Only add --restart once that number is known and low.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.kooshapari.paperclip-health</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/agent-comms/scripts/paperclip-health.sh</string>
+        <!-- No --restart here on purpose. -->
+    </array>
+
+    <!-- Probe every 5 minutes. Frequent enough to catch a multi-hour decay,
+         rare enough that one slow sample does not dominate the log. -->
+    <key>StartInterval</key>
+    <integer>300</integer>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- A probe, not a service: do not respawn it. -->
+    <key>KeepAlive</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/kooshapari/.config/agent-comms/paperclip-health.stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/kooshapari/.config/agent-comms/paperclip-health.stderr.log</string>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>LowPriorityIO</key>
+    <true/>
+</dict>
+</plist>
