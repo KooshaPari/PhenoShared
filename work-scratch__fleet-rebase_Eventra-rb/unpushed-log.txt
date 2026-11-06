@@ -1,0 +1,53 @@
+0d03630 Merge branch 'main' into work-79
+700e0dc chore(deps): bump anyhow from 1.0.103 to 1.0.104 (#80)
+a8446ec feat(metrics): add Prometheus-style metrics endpoint (#92)
+6ef9b4e chore(deps): bump uuid from 1.23.4 to 1.24.0 (#81)
+e1a04f1 chore(deps): bump ulid from 1.2.1 to 3.0.0 (#82)
+671e9a3 chore(deps): bump serde_json from 1.0.150 to 1.0.151 (#83)
+7797246 chore(deps): bump the github-actions group across 1 directory with 9 updates (#89)
+dc1bf6b feat(workflow): add basic workflow state machine (#91)
+2597b2c chore(deps): deprecate vendored phenotype-error-core (#94)
+d9f0140 docs(readme): add AI slop inside + downloads badges (#93)
+a2a581c ci: add Infisical integration workflow
+51a1ca7 ci: update workflow with stable lint/test gate names
+ae5ddd9 ci: update workflow with stable lint/test gate names
+a364e5a ci: update .pre-commit-config.yaml
+d3c1c75 ci: update renovate.json
+9cac35a ci: update trunk.yaml
+fd15355 ci: update .trunk/trunk.yaml
+38193c3 ci: update .circleci/config.yml
+3cf968d ci: update .github/stale.yml
+9bd37b2 ci: update .github/workflows/scorecard.yml
+1a8c304 ci: update .github/workflows/trunk-check.yml
+83ea2ae ci: update .github/workflows/ci.yml
+6d29b8d ci: update .mergify.yml
+d2a86bc ci: add .pre-commit-config.yaml
+c63e98e ci: add renovate.json
+392dec0 ci: add trunk.yaml
+9165d69 ci: add .trunk/trunk.yaml
+e7d743e ci: add .circleci/config.yml
+422288b ci: add .github/stale.yml
+3efb380 ci: add .github/workflows/scorecard.yml
+b58e408 ci: add .github/workflows/trunk-check.yml
+39216ae ci: add .github/workflows/ci.yml
+75cf1e7 ci: add .mergify.yml
+4a74c05 ci: add .pre-commit-config.yaml
+485d2eb ci: add renovate.json
+625de71 ci: add trunk.yaml
+8c2a32b ci: add .trunk/trunk.yaml
+846ce67 ci: add .circleci/config.yml
+d836b1a ci: add .github/stale.yml
+c72571b ci: add .github/workflows/scorecard.yml
+e52a00e ci: add .github/workflows/trunk-check.yml
+8a708d9 ci: add .github/workflows/ci.yml
+4604a98 ci: add .mergify.yml
+d638ac9 ci: update .pre-commit-config.yaml
+ff7f3ed ci: update renovate.json
+6251be3 ci: update .trunk/trunk.yaml
+021eb91 ci: update .github/stale.yml
+c170a76 ci: update .github/workflows/scorecard.yml
+cec4962 ci: update .github/workflows/trunk-check.yml
+d3315af ci: update .github/workflows/ci.yml
+0a1a7e8 ci: add CircleCI parallel pipeline
+ead9ed5 ci: add Trunk.io lint/format config
+968c908 ci: add Mergify auto-merge rules

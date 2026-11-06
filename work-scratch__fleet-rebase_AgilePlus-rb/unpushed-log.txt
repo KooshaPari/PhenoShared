@@ -1,0 +1,11 @@
+a2f8ff0 Merge branch 'main' into work-1065
+13972fb ci(fuzz): target native runner toolchain (#1066)
+ef23f07 ci(qe): run recoverable core harness (#1068)
+ff7826e chore(deps)(deps): bump the major group across 1 directory with 2 updates (#1080)
+1e27579 test(fixtures): align governance and audit schemas (#1067)
+08ce974 chore(deps)(deps): bump the minor-and-patch group across 1 directory with 2 updates (#1079)
+e64e737 fix(grpc): report persisted work package counts (#1069)
+ac1cb5e chore(deps)(deps): bump the minor-and-patch group with 6 updates (#1074)
+e97c3a3 chore(deps)(deps): bump the major group with 4 updates (#1075)
+82130ca feat(agileplus-mcp): ProjectScope per-session repo-root binding + repo-local artifact paths (#1077)
+7dd6e2d Update README.md (#1071)
