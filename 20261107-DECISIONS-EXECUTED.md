@@ -47,16 +47,31 @@ PR #739, squash `d324b83dd`.
 - `Broker::acquire` and `reap_expired` reap before granting.
 - The doubled `profiles/profiles/` layout is gone: `<root>/profiles/<principal>`.
 
-## 5C - minimax provider: ATTEMPTED, NOT SOLVED
+## 5C - minimax provider: SOLVED (my earlier conclusion was wrong)
 
-A `[providers.minimax]` block **already existed** from 2026-11-05 pointing at
-`api.minimax.io` with `MINIMAX_DIRECT_API_KEY`. It is ignored: `--provider minimax`
-still resolves to `api.minimaxi.com` and authenticates with `OPENAI_API_KEY`,
-which returns 401. Adding a second block changed nothing, so it was reverted.
+I first called this a harness defect. It was not: I was using the wrong flag.
 
-Conclusion: in this build the builtin `minimax` provider cannot be overridden by
-config. The working route is the `minimax-direct` profile or the opencode-go
-catalog. This is a harness defect, not a configuration gap.
+Working route, verified with a real tool loop (`wc -l /etc/hosts` returned 9,
+matching ground truth):
+
+```sh
+jcode run --provider-profile minimax-direct --model MiniMax-M3.1-Flash ...
+```
+
+Two things are required and both are easy to miss:
+
+1. `--provider-profile` selects the config-declared profile. The `--provider`
+   enum does not accept `minimax-direct`.
+2. The profile's `env_file` is not auto-loaded on this path, so
+   `MINIMAX_DIRECT_API_KEY` must be exported first, or the run fails with
+   "MINIMAX_DIRECT_API_KEY not found in environment".
+
+Wrapper installed at `~/bin/minimax-run`, which sources the env file, checks the
+key, and execs jcode with the profile. Verified.
+
+Still true: the builtin `--provider minimax` hits `api.minimaxi.com` with
+`OPENAI_API_KEY` and 401s. A `[providers.minimax]` config block is ignored for
+it, so that lever does nothing.
 
 ## 5B - keep the stash: DONE
 
