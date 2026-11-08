@@ -60,7 +60,7 @@ async def oauth_tokens(
     - 50x performance improvement
 
     Configuration (environment variables):
-        MCP_TEST_EMAIL: OAuth email (required; no default)
+        MCP_TEST_EMAIL: OAuth email (default: test@example.com)
         MCP_TEST_PASSWORD: OAuth password (required)
         MCP_ENDPOINT: MCP server endpoint
         MCP_OAUTH_PROVIDER: OAuth provider (default: authkit)
@@ -79,13 +79,13 @@ async def oauth_tokens(
         """
         Execute OAuth flow with TUI progress display.
         """
-        email = os.getenv("MCP_TEST_EMAIL")
+        email = os.getenv("MCP_TEST_EMAIL", "test@example.com")
         password = os.getenv("MCP_TEST_PASSWORD")
         endpoint = os.getenv("MCP_ENDPOINT", "http://localhost:8000/mcp")
 
-        if not email or not password:
+        if not password:
             raise RuntimeError(
-                "MCP_TEST_EMAIL and MCP_TEST_PASSWORD environment variables required for OAuth tests.\n"
+                "MCP_TEST_PASSWORD environment variable required for OAuth tests.\n"
                 "Set it with: export MCP_TEST_PASSWORD='your-password'"
             )
 
@@ -95,8 +95,6 @@ async def oauth_tokens(
         print("   Token caching: Enabled")
         print("   Status: Authenticating once per test session...\n")
 
-        if not email or not password:
-            raise RuntimeError("MCP_TEST_EMAIL and MCP_TEST_PASSWORD are required for OAuth")
         oauth_adapter = PlaywrightOAuthAdapter(email, password)
         client, auth_task = oauth_adapter.create_oauth_client(endpoint)
 
@@ -165,15 +163,13 @@ async def authenticated_mcp_client(
     if not HAS_FASTMCP:
         pytest.skip("fastmcp not installed - install with: pip install fastmcp")
 
-    email = os.getenv("MCP_TEST_EMAIL")
+    email = os.getenv("MCP_TEST_EMAIL", "test@example.com")
     password = os.getenv("MCP_TEST_PASSWORD")
     endpoint = os.getenv("MCP_ENDPOINT", "http://localhost:8000/mcp")
 
-    if not email or not password:
-        pytest.skip("MCP_TEST_EMAIL and MCP_TEST_PASSWORD environment variables required")
+    if not password:
+        pytest.skip("MCP_TEST_PASSWORD environment variable required")
 
-    if not email or not password:
-        raise RuntimeError("MCP_TEST_EMAIL and MCP_TEST_PASSWORD are required for OAuth")
     oauth_adapter = PlaywrightOAuthAdapter(email, password)
     client, auth_task = oauth_adapter.create_oauth_client(endpoint)
 
@@ -226,15 +222,13 @@ async def oauth_client_factory(
 
         async with session_token_manager.ensure_tokens(provider, perform_oauth):
             # Create client with tokens
-            email = os.getenv("MCP_TEST_EMAIL")
+            email = os.getenv("MCP_TEST_EMAIL", "test@example.com")
             password = os.getenv("MCP_TEST_PASSWORD")
             endpoint = os.getenv("MCP_ENDPOINT", "http://localhost:8000/mcp")
 
-            if not email or not password:
-                raise RuntimeError("MCP_TEST_EMAIL and MCP_TEST_PASSWORD required")
+            if not password:
+                raise RuntimeError("MCP_TEST_PASSWORD required")
 
-            if not email or not password:
-                raise RuntimeError("MCP_TEST_EMAIL and MCP_TEST_PASSWORD are required for OAuth")
             oauth_adapter = PlaywrightOAuthAdapter(email, password)
             client, auth_task = oauth_adapter.create_oauth_client(endpoint)
 

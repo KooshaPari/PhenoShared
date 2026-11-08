@@ -5,7 +5,6 @@ programmatic access to replace custom shell scripts.
 """
 
 import importlib.util
-import os
 import shutil
 import subprocess
 import sys
@@ -95,8 +94,9 @@ class PhenoVendor:
         else:
             # Try common locations
             candidates = [
-                Path(os.environ.get("PHENO_SDK_ROOT") or str(self.project_root.parent / "pheno-sdk")),
                 self.project_root.parent / "pheno-sdk",
+                Path.home() / "temp-PRODVERCEL/485/kush/pheno-sdk",
+                Path("/Users/kooshapari/temp-PRODVERCEL/485/kush/pheno-sdk"),
             ]
             for candidate in candidates:
                 if candidate.exists() and candidate.is_dir():

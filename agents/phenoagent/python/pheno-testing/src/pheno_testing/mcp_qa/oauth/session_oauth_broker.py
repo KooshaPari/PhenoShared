@@ -204,8 +204,6 @@ class SessionOAuthBroker:
             mfa_config = await credential_manager.setup_mfa_automation(provider)
 
             # Create OAuth adapter with MFA support
-            if not email or not password:
-                raise RuntimeError("ZEN_TEST_EMAIL and ZEN_TEST_PASSWORD are required for OAuth")
             oauth_adapter = PlaywrightOAuthAdapter(email, password)
 
             # Add MFA handler if available
@@ -288,14 +286,12 @@ class SessionOAuthBroker:
         print("   🔗 Creating session MCP client...")
         print(f"   🎫 Token: {tokens.access_token[:20]}... ({tokens.provider})")
 
-        email = os.getenv("ZEN_TEST_EMAIL")
+        email = os.getenv("ZEN_TEST_EMAIL", "kooshapari@gmail.com")
         password = os.getenv("ZEN_TEST_PASSWORD")
         endpoint = os.getenv("ZEN_MCP_ENDPOINT", "https://zen.kooshapari.com/mcp")
 
         # Create client with existing authentication
         # In production, you'd configure the client directly with tokens
-        if not email or not password:
-            raise RuntimeError("ZEN_TEST_EMAIL and ZEN_TEST_PASSWORD are required for OAuth")
         oauth_adapter = PlaywrightOAuthAdapter(email, password)
         client, auth_task = oauth_adapter.create_oauth_client(endpoint)
 
