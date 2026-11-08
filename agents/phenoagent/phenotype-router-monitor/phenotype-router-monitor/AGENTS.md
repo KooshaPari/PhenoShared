@@ -4,7 +4,7 @@
 
 - **Name**: phenotype-router-monitor
 - **Type**: Rust Library (Router Monitoring)
-- **Location**: `${HOME_ROOT}/CodeProjects/Phenotype/repos/phenotype-router-monitor`
+- **Location**: `/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-router-monitor`
 - **Stack**: Rust, Tokio, Reqwest
 
 ## Development Workflow

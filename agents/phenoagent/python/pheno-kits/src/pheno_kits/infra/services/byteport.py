@@ -118,7 +118,7 @@ def get_frontend_service(config: BytePortConfig) -> ServiceConfig:
     """
     Get frontend Next.js service configuration.
     """
-    frontend_dir = Path(os.environ.get("BYTEPORT_FRONTEND_DIR") or "frontend/web-next")
+    frontend_dir = Path("/Users/kooshapari/temp-PRODVERCEL/Rust/webApp/byte_port/frontend/web-next")
     env_file = frontend_dir / ".env.local"
 
     # Determine command based on mode
@@ -194,7 +194,7 @@ def get_byteport_services(
     services.append(api_service)
 
     # Add frontend service if directory exists
-    frontend_dir = Path(os.environ.get("BYTEPORT_FRONTEND_DIR") or "frontend/web-next")
+    frontend_dir = Path("/Users/kooshapari/temp-PRODVERCEL/Rust/webApp/byte_port/frontend/web-next")
     if frontend_dir.exists():
         frontend_service = get_frontend_service(config)
         services.append(frontend_service)

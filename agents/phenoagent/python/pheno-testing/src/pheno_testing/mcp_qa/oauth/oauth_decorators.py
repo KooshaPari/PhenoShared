@@ -142,15 +142,13 @@ async def oauth_session(
         """
         import os
 
-        email = os.getenv("ZEN_TEST_EMAIL")
+        email = os.getenv("ZEN_TEST_EMAIL", "kooshapari@gmail.com")
         password = os.getenv("ZEN_TEST_PASSWORD")
         endpoint_url = endpoint or os.getenv("ZEN_MCP_ENDPOINT", "https://zen.kooshapari.com/mcp")
 
-        if not email or not password:
-            raise RuntimeError("ZEN_TEST_EMAIL and ZEN_TEST_PASSWORD required for OAuth")
+        if not password:
+            raise RuntimeError("ZEN_TEST_PASSWORD required for OAuth")
 
-        if not email or not password:
-            raise RuntimeError("ZEN_TEST_EMAIL and ZEN_TEST_PASSWORD are required for OAuth")
         oauth_adapter = PlaywrightOAuthAdapter(email, password)
         client, auth_task = oauth_adapter.create_oauth_client(endpoint_url)
 
@@ -180,12 +178,10 @@ async def oauth_session(
 
         import os
 
-        email = os.getenv("ZEN_TEST_EMAIL")
+        email = os.getenv("ZEN_TEST_EMAIL", "kooshapari@gmail.com")
         password = os.getenv("ZEN_TEST_PASSWORD")
         endpoint_url = endpoint or os.getenv("ZEN_MCP_ENDPOINT", "https://zen.kooshapari.com/mcp")
 
-        if not email or not password:
-            raise RuntimeError("ZEN_TEST_EMAIL and ZEN_TEST_PASSWORD are required for OAuth")
         oauth_adapter = PlaywrightOAuthAdapter(email, password)
         client, auth_task = oauth_adapter.create_oauth_client(endpoint_url)
 
