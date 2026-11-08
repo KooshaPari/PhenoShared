@@ -6,7 +6,7 @@ replace the canonical Airlock server.
 
 ## Provenance and attribution
 
-The implementation is migrated from `KooshaPari/PhenoVCS`, crate
+The implementation is migrated from `<REDACTED>/PhenoVCS`, crate
 `crates/airlock-v2`, which in turn documents its Rust port of the historical
 `.airlock/bin/airlock-v2.py` engine. The source PhenoVCS repository remains
 unchanged and archive-only. Preserve this attribution when modifying or
@@ -65,7 +65,7 @@ target/release/airlock-v2 autocommit
 target/release/airlock-v2 cleanup --dry-run
 
 # Register a repo:
-target/release/airlock-v2 register /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoVCS
+target/release/airlock-v2 register /Users/<REDACTED>/CodeProjects/Phenotype/repos/PhenoVCS
 
 # Audit every registered repo:
 target/release/airlock-v2 audit

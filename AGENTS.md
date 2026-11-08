@@ -75,7 +75,7 @@ airlock/
 
 ## Cross-references
 
-- Parent context: `/Users/kooshapari/CodeProjects/Phenotype/repos/_cockpit/audit-airlock.json`
+- Parent context: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/_cockpit/audit-airlock.json`
 - Backlog: `X-DOCS-032` (closes "Missing AGENTS.md" gap from
   `_cockpit/XREPO_BACKLOG.json`).
-- Phenotype root: `/Users/kooshapari/CodeProjects/Phenotype/repos/CLAUDE.md`.
+- Phenotype root: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/CLAUDE.md`.
