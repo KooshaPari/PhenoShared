@@ -40,7 +40,7 @@ python3.pkgs.buildPythonApplication rec {
   doCheck = false;
   meta = with lib; {
     description = "Unified agent orchestration CLI for Factory skills, droids, and multi-agent workflows";
-    homepage = "https://github.com/<REDACTED>/thegent";
+    homepage = "https://github.com/KooshaPari/thegent";
     license = licenses.mit;
     mainProgram = "thegent";
   };

@@ -52,7 +52,7 @@ gh pr list --repo <owner>/<repo> --state merged --limit 5
 
 | PR                                                     | Title                                                     | Base   | Mergeable | CI                                                                                  |
 | ------------------------------------------------------ | --------------------------------------------------------- | ------ | --------- | ----------------------------------------------------------------------------------- |
-| [#549](https://github.com/<REDACTED>/thegent/pull/549) | Migrate thegent-cache to phenotype-infrakit cache-adapter | `main` | MERGEABLE | **Red** — multiple failing workflows (Build wheels, Lint & Test, Policy Gate, etc.) |
+| [#549](https://github.com/KooshaPari/thegent/pull/549) | Migrate thegent-cache to phenotype-infrakit cache-adapter | `main` | MERGEABLE | **Red** — multiple failing workflows (Build wheels, Lint & Test, Policy Gate, etc.) |
 
 **Action:** **Do not merge** until CI is green and review threads resolved (org **CI completeness** policy). Next turn should **fix-forward** on `feat/migrate-cache` or rebase and re-run checks.
 

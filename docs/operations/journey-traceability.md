@@ -14,7 +14,7 @@ journey evidence just like product repos do.
 
 The canonical org-wide standard lives in:
 
-- [phenotype-infra journey-traceability standard](https://github.com/<REDACTED>/phenotype-infra/blob/main/docs/governance/journey-traceability-standard.md)
+- [phenotype-infra journey-traceability standard](https://github.com/KooshaPari/phenotype-infra/blob/main/docs/governance/journey-traceability-standard.md)
 
 ## thegent-specific use
 

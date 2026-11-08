@@ -113,7 +113,7 @@ See [quality-gates/README.md](quality-gates/README.md) for configuration.
 
 - **[AGENTS.md](../AGENTS.md)** — thegent-specific agent rules
 - **[CLAUDE.md](../CLAUDE.md)** — thegent project instructions
-- **[PR #883](https://github.com/<REDACTED>/phenotype-infrakit/pull/883)** — Base consolidation work
+- **[PR #883](https://github.com/KooshaPari/phenotype-infrakit/pull/883)** — Base consolidation work
 
 ## Governance Principles
 

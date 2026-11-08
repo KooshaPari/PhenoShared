@@ -42,7 +42,7 @@ _PROXY_CHECK_TIMEOUT = 2  # seconds for each reachability HEAD
 
 _CLIPROXY_NOT_FOUND_MSG = (
     "cli-proxy-api-plus not found. Install from "
-    "https://github.com/<REDACTED>/cliproxyapi-plusplus/releases "
+    "https://github.com/KooshaPari/cliproxyapi-plusplus/releases "
     "(e.g. CLIProxyAPIPlus_*_darwin_arm64.tar.gz -> extract to ~/.local/bin). "
     "Or set THGENT_CLIPROXY_BINARY=/path/to/cli-proxy-api-plus"
 )

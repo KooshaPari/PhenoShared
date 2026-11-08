@@ -9,7 +9,7 @@ description = "Agent policy change approval system"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
-    { name = "Phenotype", email = "policy@phenotype.ai" },
+    { name = "Phenotype", email = "policy<REDACTED>@phenotype.ai" },
 ]
 dependencies = [
     "typer[all]>=0.9.0",

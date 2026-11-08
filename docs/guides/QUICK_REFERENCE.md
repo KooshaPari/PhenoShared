@@ -47,4 +47,4 @@ Top commands and common workflows for `thegent`.
 
 ---
 
-For more details, run `thegent --help` or see the [full documentation](https://github.com/<REDACTED>/thegent).
+For more details, run `thegent --help` or see the [full documentation](https://github.com/KooshaPari/thegent).

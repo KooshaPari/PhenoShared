@@ -1,6 +1,6 @@
 # thegent landing
 
-Production landing page at `thegent.<REDACTED>.com` for [<REDACTED>/thegent](https://github.com/<REDACTED>/thegent), the Python agent runtime and orchestration system in the Phenotype ecosystem.
+Production landing page at `thegent.<REDACTED>.com` for [<REDACTED>/thegent](https://github.com/KooshaPari/thegent), the Python agent runtime and orchestration system in the Phenotype ecosystem.
 
 ## Purpose
 
@@ -95,6 +95,6 @@ If a GitHub Pages mirror is kept, build with `GITHUB_PAGES=true`, which makes As
 
 ## Related
 
-- [theGent](https://github.com/<REDACTED>/thegent)
-- [projects.<REDACTED>.com](https://github.com/<REDACTED>/portfolio)
+- [theGent](https://github.com/KooshaPari/thegent)
+- [projects.<REDACTED>.com](https://github.com/KooshaPari/portfolio)
 - [Site infrastructure](docs/governance/site-infrastructure.md)

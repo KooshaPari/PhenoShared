@@ -2,7 +2,7 @@
 
 **Purpose:** One **numbered list of 50** items = **2** session-hygiene tasks + **Wave D** (`10_NEXT_WAVE_D.md`, 24 items) + **Wave E** (`11_NEXT_WAVE_E.md`, 24 items). Use as the default burn-down after Wave C runbooks (**`18_WAVE_C_SLICES_4_6.md`**). **Ship** rules: **`FULL_TURN_DELIVERY.md`**, **`04_QUEUE_CADENCE.md`**.
 
-**Tracked issues (carry-forward):** thegent **[#559](https://github.com/<REDACTED>/thegent/issues/559)** (cliproxy / umbrella), **[#560](https://github.com/<REDACTED>/thegent/issues/560)** (PTY/secrets reuse research).
+**Tracked issues (carry-forward):** thegent **[#559](https://github.com/KooshaPari/thegent/issues/559)** (cliproxy / umbrella), **[#560](https://github.com/KooshaPari/thegent/issues/560)** (PTY/secrets reuse research).
 
 **Execution status:** **`20_NEXT_50_EXECUTION.md`** — item-by-item **Done / Deferred / Blocked** notes.
 

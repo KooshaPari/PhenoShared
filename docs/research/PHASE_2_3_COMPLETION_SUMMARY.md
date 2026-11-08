@@ -38,7 +38,7 @@ Date: February 23, 2026
 - `https://github.com/ruvnet/ruvnet`
 - `https://github.com/cvs-health/mcbizmod`
 - `https://github.com/ChrisRoyse/Pheromind`
-- `https://github.com/<REDACTED>/Frostify`
+- `https://github.com/KooshaPari/Frostify`
 - `https://github.com/iai-group/nordlys`
 
 ## Decision

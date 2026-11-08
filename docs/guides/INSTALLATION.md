@@ -102,7 +102,7 @@ This runs: `install -t all`, `install-shims`, optional `install-shims --system` 
 If missing, setup now attempts to auto-install it from Go:
 
 ```bash
-go install github.com/<REDACTED>/cliproxyapi-plusplus/cmd/server@latest
+go install github.com/KooshaPari/cliproxyapi-plusplus/cmd/server@latest
 
 # If your environment cannot install this package from remote, setup also
 # auto-builds from a local `cliproxyapi-plusplus` checkout when available:
@@ -236,7 +236,7 @@ pip install thegent
 
 #### MSI Installer
 
-1. Download the latest `thegent-setup.exe` from the [GitHub Releases](https://github.com/<REDACTED>/thegent/releases) page.
+1. Download the latest `thegent-setup.exe` from the [GitHub Releases](https://github.com/KooshaPari/thegent/releases) page.
 2. Run the installer and follow the on-screen instructions.
 
 ---

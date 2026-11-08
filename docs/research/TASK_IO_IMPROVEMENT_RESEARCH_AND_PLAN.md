@@ -5239,7 +5239,7 @@ The links should:
 
 - Appear in the page footer
 - Point to the correct file in the GitHub repository
-- Use the pattern: `https://github.com/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/edit/main/docs/:path`
+- Use the pattern: `https://github.com/KooshaPari/temp-PRODVERCEL/485/kush/thegent/edit/main/docs/:path`
 
 ## Steps to Complete
 

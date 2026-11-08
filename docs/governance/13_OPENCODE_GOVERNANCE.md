@@ -70,7 +70,7 @@ When a harness invokes phenotype-native commands, the translation layer MUST:
 
 ```python
 # TODO: Implement wine→phenotype translation layer
-# See: https://github.com/<REDACTED>/thegent/issues/TODO
+# See: https://github.com/KooshaPari/thegent/issues/TODO
 ```
 
 ---

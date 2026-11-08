@@ -14,7 +14,7 @@ hero:
       link: /operations/
     - theme: alt
       text: View on GitHub
-      link: https://github.com/<REDACTED>/thegent
+      link: https://github.com/KooshaPari/thegent
 
 features:
   - icon: ⚡

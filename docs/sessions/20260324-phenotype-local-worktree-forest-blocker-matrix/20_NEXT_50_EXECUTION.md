@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-03-24. **Repo context:** `thegent` session docs + local verification commands. Cross-repo work (**heliosApp**, **heliosCLI**, staging) is **deferred** with pointers unless explicitly in scope.
 
-**Carry-forward issues:** [#559](https://github.com/<REDACTED>/thegent/issues/559), [#560](https://github.com/<REDACTED>/thegent/issues/560).
+**Carry-forward issues:** [#559](https://github.com/KooshaPari/thegent/issues/559), [#560](https://github.com/KooshaPari/thegent/issues/560).
 
 ---
 

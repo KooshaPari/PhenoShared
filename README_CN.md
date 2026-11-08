@@ -74,7 +74,7 @@ thegent run "分析当前目录结构" free
 
 ### 开发者安装 (源码构建)
 ```bash
-git clone https://github.com/<REDACTED>/thegent
+git clone https://github.com/KooshaPari/thegent
 cd thegent
 pip install -e .
 thegent install -t all --scope both --setup

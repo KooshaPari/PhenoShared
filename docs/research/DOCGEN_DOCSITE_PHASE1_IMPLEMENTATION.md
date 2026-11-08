@@ -135,7 +135,7 @@ $$
 **Status**: ✅ **ALREADY IMPLEMENTED**
 
 - Edit links configured in `config.ts`
-- Pattern: `https://github.com/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/edit/main/docs/:path`
+- Pattern: `https://github.com/KooshaPari/temp-PRODVERCEL/485/kush/thegent/edit/main/docs/:path`
 
 ### 2.3 Content Tabs Component
 

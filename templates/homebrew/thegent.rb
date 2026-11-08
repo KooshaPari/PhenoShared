@@ -2,8 +2,8 @@ class Thegent < Formula
   include Language::Python::Virtualenv
 
   desc "Unified agent orchestration CLI for Factory skills, droids, and multi-agent workflows"
-  homepage "https://github.com/<REDACTED>/thegent"
-  url "https://github.com/<REDACTED>/thegent/archive/refs/tags/v{{VERSION}}.tar.gz"
+  homepage "https://github.com/KooshaPari/thegent"
+  url "https://github.com/KooshaPari/thegent/archive/refs/tags/v{{VERSION}}.tar.gz"
   sha256 "{{SHA256}}"
   license "MIT"
 

@@ -40,7 +40,7 @@ cargo install --path crates/thegent-hooks --bin thegent-hooks
 
 ```bash
 # Download from releases
-curl -L https://github.com/<REDACTED>/thegent/releases/latest/download/thegent-hooks -o thegent-hooks
+curl -L https://github.com/KooshaPari/thegent/releases/latest/download/thegent-hooks -o thegent-hooks
 chmod +x thegent-hooks
 ```
 

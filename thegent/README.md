@@ -88,7 +88,7 @@ thegent run free "Analyze the current directory structure"
 
 ### For Developers (From Source)
 ```bash
-git clone https://github.com/<REDACTED>/thegent
+git clone https://github.com/KooshaPari/thegent
 cd thegent
 pip install -e .
 thegent install -t all --scope both --setup

@@ -11,14 +11,14 @@
 ## Source Inventory
 
 - Best README template: https://github.com/othneildrew/Best-README-Template
-- kwality: https://github.com/<REDACTED>/kwality
-- KodeVibe-Go: https://github.com/<REDACTED>/KodeVibe-Go
-- KodeVibe: https://github.com/<REDACTED>/KodeVibe
-- KWatch: https://github.com/<REDACTED>/KWatch
-- KlipDot: https://github.com/<REDACTED>/KlipDot
-- KommandLineAutomation: https://github.com/<REDACTED>/KommandLineAutomation
-- GDK: https://github.com/<REDACTED>/GDK
-- kLLM: https://github.com/<REDACTED>/kLLM
+- kwality: https://github.com/KooshaPari/kwality
+- KodeVibe-Go: https://github.com/KooshaPari/KodeVibe-Go
+- KodeVibe: https://github.com/KooshaPari/KodeVibe
+- KWatch: https://github.com/KooshaPari/KWatch
+- KlipDot: https://github.com/KooshaPari/KlipDot
+- KommandLineAutomation: https://github.com/KooshaPari/KommandLineAutomation
+- GDK: https://github.com/KooshaPari/GDK
+- kLLM: https://github.com/KooshaPari/kLLM
 - GitHub push protection docs: https://docs.github.com/code-security/secret-scanning/protecting-pushes-with-secret-scanning
 - GitHub CLI push-block handling: https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line
 - GitHub alert resolution: https://docs.github.com/en/code-security/secret-scanning/managing-alerts-from-secret-scanning/resolving-alerts

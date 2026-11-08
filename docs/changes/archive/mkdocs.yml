@@ -4,7 +4,7 @@ site_author: Pheno Team
 site_url: https://docs.pheno.dev
 
 repo_name: <REDACTED>/kush
-repo_url: https://github.com/<REDACTED>/kush
+repo_url: https://github.com/KooshaPari/kush
 edit_uri: edit/main/docs/
 
 theme:
@@ -261,7 +261,7 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/<REDACTED>
+      link: https://github.com/KooshaPari
     - icon: fontawesome/brands/twitter
       link: https://twitter.com/pheno_dev
     - icon: fontawesome/brands/discord

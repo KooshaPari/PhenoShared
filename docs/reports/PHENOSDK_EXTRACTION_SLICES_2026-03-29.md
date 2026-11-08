@@ -1,6 +1,6 @@
 # phenoSDK extraction slices (2026-03-29)
 
-**Source tree:** `repos/worktrees/phenoSDK/main` (clone of `github.com/<REDACTED>/phenoSDK`)  
+**Source tree:** `repos/worktrees/phenoSDK/main` (clone of `github.com/KooshaPari/phenoSDK`)  
 **Governance:** `docs/governance/23_ARCHITECTURAL_GOVERNANCE.md`
 
 ## Reality check

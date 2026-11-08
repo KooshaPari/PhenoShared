@@ -111,6 +111,6 @@ https://github.com/cvs-health/testaro,repo,residual,pilot,0.78,Accessibility lan
 https://github.com/cvs-health/mcbizmod,repo,residual,ignore,0.90,Not aligned with target stack,cvs-health,9,2025-08-15T14:57:00Z,Apache-2.0,false,14
 https://github.com/langchain-ai/deep-agents-ui,repo,residual,pilot,0.80,Agent UX pilot candidate,langchain-ai,1398,2026-02-22T13:15:20Z,MIT,false,84
 https://github.com/chunkhound/chunkhound,repo,residual,pilot,0.81,Code intelligence pilot candidate,chunkhound,1053,2026-02-23T07:26:56Z,MIT,false,84
-https://github.com/<REDACTED>/Frostify,repo,residual,reference,0.74,Personal project reference only,<REDACTED>,57,2026-02-22T17:59:39Z,,false,56
-https://github.com/<REDACTED>?tab=repositories&q=odin,repo_group,residual,ignore,0.91,Portfolio/learning repos not current stack inputs,,,,,,14
+https://github.com/KooshaPari/Frostify,repo,residual,reference,0.74,Personal project reference only,<REDACTED>,57,2026-02-22T17:59:39Z,,false,56
+https://github.com/KooshaPari?tab=repositories&q=odin,repo_group,residual,ignore,0.91,Portfolio/learning repos not current stack inputs,,,,,,14
 http://linkedin.com/in/<REDACTED>/,public_profile,residual,reference,0.50,Signal only not engineering evidence,,,,,,50

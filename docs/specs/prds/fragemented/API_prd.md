@@ -4196,12 +4196,12 @@ Pre-built Grafana dashboards
 
 ### FR-835: Issues
 
-[GitHub Issues](https://github.com/<REDACTED>/argisroute/issues)
+[GitHub Issues](https://github.com/KooshaPari/argisroute/issues)
 
 
 ### FR-836: Discussions
 
-[GitHub Discussions](https://github.com/<REDACTED>/argisroute/discussions)
+[GitHub Discussions](https://github.com/KooshaPari/argisroute/discussions)
 
 
 ### FR-837: Email
@@ -4214,7 +4214,7 @@ support@example.com
 - Core LLM gateway (upstream)
 
 
-### FR-839: [Cliproxy](https://github.com/<REDACTED>/cliproxy)
+### FR-839: [Cliproxy](https://github.com/KooshaPari/cliproxy)
 
 - CLI proxy abstraction
 
@@ -14347,12 +14347,12 @@ Pre-built Grafana dashboards
 
 ### 🟡 Issues
 
-[GitHub Issues](https://github.com/<REDACTED>/argisroute/issues)
+[GitHub Issues](https://github.com/KooshaPari/argisroute/issues)
 
 
 ### 🟡 Discussions
 
-[GitHub Discussions](https://github.com/<REDACTED>/argisroute/discussions)
+[GitHub Discussions](https://github.com/KooshaPari/argisroute/discussions)
 
 
 ### 🟡 Email
@@ -14365,7 +14365,7 @@ support@example.com
 - Core LLM gateway (upstream)
 
 
-### 🟡 [Cliproxy](https://github.com/<REDACTED>/cliproxy)
+### 🟡 [Cliproxy](https://github.com/KooshaPari/cliproxy)
 
 - CLI proxy abstraction
 

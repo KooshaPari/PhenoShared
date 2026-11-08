@@ -7,7 +7,7 @@ readme = "README.md"
 license = "MIT"
 authors = ["<REDACTED> <<REDACTED>@<REDACTED>.com>"]
 homepage = "https://<REDACTED>.com"
-repository = "https://github.com/<REDACTED>/thegent-plugin-host"
+repository = "https://github.com/KooshaPari/thegent-plugin-host"
 documentation = "https://docs.<REDACTED>.com/thegent-plugin-host"
 keywords = ["plugin", "host", "loader", "thegent", "agent"]
 

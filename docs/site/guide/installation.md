@@ -29,7 +29,7 @@ pip install thegent
 ### From Source
 
 ```bash
-git clone https://github.com/<REDACTED>/thegent
+git clone https://github.com/KooshaPari/thegent
 cd thegent
 pip install -e .
 thegent install --scope both

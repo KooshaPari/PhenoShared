@@ -54,7 +54,7 @@ FROM python:${PYTHON_VERSION}-slim AS runtime
 
 LABEL org.opencontainers.image.title="thegent" \
       org.opencontainers.image.description="Unified agent orchestration CLI" \
-      org.opencontainers.image.source="https://github.com/<REDACTED>/thegent" \
+      org.opencontainers.image.source="https://github.com/KooshaPari/thegent" \
       org.opencontainers.image.licenses="MIT"
 
 # Non-root user for the runtime — UID/GID 10001 to avoid collision with

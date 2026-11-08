@@ -1,4 +1,4 @@
-https://github.com/<REDACTED>/Frostify
+https://github.com/KooshaPari/Frostify
 https://github.com/bar181/agentic-professor
 https://github.com/sitbon/magg
 https://github.com/iai-group/nordlys

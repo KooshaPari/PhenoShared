@@ -27,13 +27,13 @@ The primary architectural documentation is:
 
 ### Routing
 
-- [routing/provider_types.py](https://github.com/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/blob/main/src/thegent/routing/provider_types.py) - Provider type definitions
-- [routing/harness_model_mapping.py](https://github.com/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/blob/main/src/thegent/routing/harness_model_mapping.py) - Model mappings
+- [routing/provider_types.py](https://github.com/KooshaPari/temp-PRODVERCEL/485/kush/thegent/blob/main/src/thegent/routing/provider_types.py) - Provider type definitions
+- [routing/harness_model_mapping.py](https://github.com/KooshaPari/temp-PRODVERCEL/485/kush/thegent/blob/main/src/thegent/routing/harness_model_mapping.py) - Model mappings
 
 ### Quality Gates
 
-- [governance/quality_matrix.py](https://github.com/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/blob/main/src/thegent/governance/quality_matrix.py) - Quality validation
-- [hooks/](https://github.com/<REDACTED>/temp-PRODVERCEL/485/kush/thegent/tree/main/hooks/) - Hook scripts
+- [governance/quality_matrix.py](https://github.com/KooshaPari/temp-PRODVERCEL/485/kush/thegent/blob/main/src/thegent/governance/quality_matrix.py) - Quality validation
+- [hooks/](https://github.com/KooshaPari/temp-PRODVERCEL/485/kush/thegent/tree/main/hooks/) - Hook scripts
 
 ### MCP Server
 

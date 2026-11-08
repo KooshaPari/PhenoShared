@@ -25,4 +25,4 @@ Scanned all `Cargo.toml` and `pyproject.toml` files under `archive-migration/the
 ## Follow-up
 
 If AuthKit/BytePort surface via generated imports or submodule paths later, repoint to
-Authvault / phenotype-tooling per [DOMAIN_ROLES](https://github.com/<REDACTED>/phenotype-registry/blob/main/docs/rationalization/DOMAIN_ROLES.md).
+Authvault / phenotype-tooling per [DOMAIN_ROLES](https://github.com/KooshaPari/phenotype-registry/blob/main/docs/rationalization/DOMAIN_ROLES.md).

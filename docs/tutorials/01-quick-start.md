@@ -19,7 +19,7 @@ curl -fsSL https://raw.githubusercontent.com/<REDACTED>/thegent/main/scripts/boo
 ### From Source
 
 ```bash
-git clone https://github.com/<REDACTED>/thegent
+git clone https://github.com/KooshaPari/thegent
 cd thegent
 pip install -e .
 ```

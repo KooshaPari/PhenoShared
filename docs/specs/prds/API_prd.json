@@ -6687,7 +6687,7 @@
     {
       "id": "API-feat-834",
       "title": "Issues",
-      "description": "[GitHub Issues](https://github.com/<REDACTED>/argisroute/issues)",
+      "description": "[GitHub Issues](https://github.com/KooshaPari/argisroute/issues)",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -6695,7 +6695,7 @@
     {
       "id": "API-feat-835",
       "title": "Discussions",
-      "description": "[GitHub Discussions](https://github.com/<REDACTED>/argisroute/discussions)",
+      "description": "[GitHub Discussions](https://github.com/KooshaPari/argisroute/discussions)",
       "priority": "medium",
       "acceptance_criteria": [],
       "dependencies": []
@@ -6718,7 +6718,7 @@
     },
     {
       "id": "API-feat-838",
-      "title": "[Cliproxy](https://github.com/<REDACTED>/cliproxy)",
+      "title": "[Cliproxy](https://github.com/KooshaPari/cliproxy)",
       "description": "- CLI proxy abstraction",
       "priority": "medium",
       "acceptance_criteria": [],
@@ -22934,7 +22934,7 @@
     {
       "id": "API-feat-834",
       "title": "Issues",
-      "description": "[GitHub Issues](https://github.com/<REDACTED>/argisroute/issues)",
+      "description": "[GitHub Issues](https://github.com/KooshaPari/argisroute/issues)",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -22942,7 +22942,7 @@
     {
       "id": "API-feat-835",
       "title": "Discussions",
-      "description": "[GitHub Discussions](https://github.com/<REDACTED>/argisroute/discussions)",
+      "description": "[GitHub Discussions](https://github.com/KooshaPari/argisroute/discussions)",
       "priority": "medium",
       "acceptance_criteria": [],
       "tags": []
@@ -22965,7 +22965,7 @@
     },
     {
       "id": "API-feat-838",
-      "title": "[Cliproxy](https://github.com/<REDACTED>/cliproxy)",
+      "title": "[Cliproxy](https://github.com/KooshaPari/cliproxy)",
       "description": "- CLI proxy abstraction",
       "priority": "medium",
       "acceptance_criteria": [],
