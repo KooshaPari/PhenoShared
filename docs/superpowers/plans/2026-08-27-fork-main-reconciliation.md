@@ -4,7 +4,7 @@ Date: 2026-08-27
 
 ## Scope
 
-This record explains the semantic reconciliation of `KooshaPari/main` at
+This record explains the semantic reconciliation of `<REDACTED>/main` at
 `e0cf74db19a790e63ec33c4e3ab233d28b8f6c47` with the current candidate at
 `dcb140615d722eef693851edf04127672e38677a`. The histories share merge base
 `7abee5b138159077f2b654f7ad04df3ed1203810`.

@@ -1,4 +1,4 @@
-# Fork Status — KooshaPari/no-mistakes
+# Fork Status — <REDACTED>/no-mistakes
 
 **Last updated:** 2026-09-03 (G3 forensic pass)
 **Authoritative:** see upstream [kunchenguid/no-mistakes](https://github.com/kunchenguid/no-mistakes) for the base project; this repo is the actively-diverged living gate.
@@ -45,4 +45,4 @@ Fork created from `kunchenguid/no-mistakes`. The divergence is intentional and g
 
 ## Contact
 
-For questions, open an issue or contact via the KooshaPari org.
+For questions, open an issue or contact via the <REDACTED> org.
