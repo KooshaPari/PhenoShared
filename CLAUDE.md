@@ -2,8 +2,8 @@
 
 Extends parent governance. See:
 - Global baseline: `~/.claude/CLAUDE.md`
-- Phenotype root: `/Users/kooshapari/CodeProjects/Phenotype/repos/CLAUDE.md`
-- AgilePlus: `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`
+- Phenotype root: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/CLAUDE.md`
+- AgilePlus: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`
 
 ## Project Overview
 
@@ -16,7 +16,7 @@ PRE-ALPHA — research and architecture planning.
 ## Key References
 
 - Wine Architecture: https://www.winehq.org/wiki/Architecture
-- nvms (Phenotype microVM layer): `/Users/kooshapari/CodeProjects/Phenotype/repos/nanovms`
+- nvms (Phenotype microVM layer): `/Users/<REDACTED>/CodeProjects/Phenotype/repos/nanovms`
 - Box86: https://github.com/ptitSeb/box86
 - Proton/WineGE: https://github.com/GloriousEggroll/wine-ge-custom
 
