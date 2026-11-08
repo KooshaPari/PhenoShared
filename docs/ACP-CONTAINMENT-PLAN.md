@@ -28,6 +28,28 @@ lever is `Cancel`, which aborts the entire prompt.
 
 ## What has to change
 
+> **CORRECTION (2026-11-08, read-only inspection).** The premise below is wrong in one
+> specific way, and it changes the effort estimate rather than the goal.
+>
+> The hold does **not** need a new wire variant. It already exists out-of-band inside the
+> daemon: `crates/jcode-app-core/src/tool/interaction.rs` holds the pending operation in a
+> process-local map with a `oneshot::Sender`, the tool path awaits that oneshot (so the tool
+> is genuinely not executed while held), and approval travels over a separate local Unix
+> socket, `<daemon socket>.interactions`, mode 0600, not over the ACP JSON-RPC channel.
+>
+> The `Request` enum is the daemon's own control channel; tool approval never needed to be on
+> it. Adding `ServerEvent::ToolPermissionRequest` / `Request::ToolPermissionResponse` as
+> described below would create a **second, parallel mechanism** rather than fill the missing
+> piece.
+>
+> The plan is still right that the ACP front end has no client-pushable policy, and right that
+> `map_event` is wired.
+>
+> **The real gap is different:** a client that never answers stalls for the 600 s interaction
+> timeout and then receives a tool error, not a clean denial. Fail-closed is preserved, but a
+> non-answering client costs ten minutes per held tool call instead of failing fast. That is
+> the thing to fix first.
+
 **Daemon** (`jcode-acp-native`)
 - `wire.rs`: add `ServerEvent::ToolPermissionRequest` (emitted between `ToolStart`
   and `ToolExec`) and `Request::ToolPermissionResponse { id, tool_id, allow }`.
@@ -60,10 +82,14 @@ in-flight prompt it is trying to protect.
 
 ## Effort and the riskiest assumption
 
-**~3-5 days.** The riskiest assumption is that the daemon can *hold* tool execution
-mid-prompt without corrupting its streaming/turn state machine. If it cannot be
-paused, the only front-end-reachable lever is a prompt-aborting `Cancel`, which is
-not per-tool approval and does not satisfy a read-only claim.
+**Revised: materially less than ~3-5 days**, because the hold mechanism already exists (see the
+correction above). The remaining work is front-end reach and fail-fast behaviour, not building a
+pause primitive.
+
+The original riskiest assumption — "the daemon can hold tool execution mid-prompt without
+corrupting its streaming/turn state" — is **already answered in the affirmative** by the existing
+`interaction.rs` oneshot path. The assumption that remains untested is narrower: whether a
+non-answering client can be failed fast instead of stalling 600 s.
 
 ## Why nothing was implemented
 
