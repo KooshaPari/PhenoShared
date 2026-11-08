@@ -9111,7 +9111,7 @@
       "domain": "github-prs",
       "title": "chore(agileplus): bootstrap .agileplus/specs, .phenotype, scorecard, FUNDING",
       "status": "historical",
-      "evidence": "KooshaPari/SessionLedger #522 | https://github.com/KooshaPari/SessionLedger/pull/522",
+      "evidence": "<REDACTED>/SessionLedger #522 | https://github.com/KooshaPari/SessionLedger/pull/522",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -9156,7 +9156,7 @@
       "domain": "github-prs",
       "title": "chore(agileplus): bootstrap .agileplus/specs, .phenotype, scorecard, governance",
       "status": "historical",
-      "evidence": "KooshaPari/pheno-harness #97 | https://github.com/KooshaPari/pheno-harness/pull/97",
+      "evidence": "<REDACTED>/pheno-harness #97 | https://github.com/KooshaPari/pheno-harness/pull/97",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -9426,7 +9426,7 @@
       "domain": "github-prs",
       "title": "docs: WP01 evidence gap closure + public-audit runner portability",
       "status": "historical",
-      "evidence": "KooshaPari/CivicSurvival-public #81 | https://github.com/KooshaPari/CivicSurvival-public/pull/81",
+      "evidence": "<REDACTED>/CivicSurvival-public #81 | https://github.com/KooshaPari/CivicSurvival-public/pull/81",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -9471,7 +9471,7 @@
       "domain": "github-prs",
       "title": "docs(governance): track HeliosCLI work externally in AgilePlus",
       "status": "historical",
-      "evidence": "KooshaPari/helios-cli #644 | https://github.com/KooshaPari/helios-cli/pull/644",
+      "evidence": "<REDACTED>/helios-cli #644 | https://github.com/KooshaPari/helios-cli/pull/644",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -9525,7 +9525,7 @@
       "domain": "github-commits",
       "title": "audit(v38): MelosViz C00-C11 scorecard mirror",
       "status": "historical",
-      "evidence": "KooshaPari/zz-archive-phenotype-org-audits b68f3270 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/b68f32708aaac30809a0004297e689742a5c1c5f",
+      "evidence": "<REDACTED>/zz-archive-phenotype-org-audits b68f3270 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/b68f32708aaac30809a0004297e689742a5c1c5f",
       "notes": "commits-audit-scorecard",
       "source": "github-commits"
     },
@@ -9570,7 +9570,7 @@
       "domain": "github-commits",
       "title": "audit(v38): sharecli C04 scorecard \u2014 Security (L31-L40) (#131)",
       "status": "historical",
-      "evidence": "KooshaPari/sharecli e5d447ce | https://github.com/KooshaPari/sharecli/commit/e5d447ce687ffbd92e25b8d78e45eab5b5994748",
+      "evidence": "<REDACTED>/sharecli e5d447ce | https://github.com/KooshaPari/sharecli/commit/e5d447ce687ffbd92e25b8d78e45eab5b5994748",
       "notes": "commits-audit-scorecard",
       "source": "github-commits"
     },
@@ -9615,7 +9615,7 @@
       "domain": "github-commits",
       "title": "audit(v38): sync SessionLedger C00-C11 + SCORECARD",
       "status": "historical",
-      "evidence": "KooshaPari/zz-archive-phenotype-org-audits 25944338 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/259443389792fee4698985c9670e9b2f6dd55802",
+      "evidence": "<REDACTED>/zz-archive-phenotype-org-audits 25944338 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/259443389792fee4698985c9670e9b2f6dd55802",
       "notes": "commits-audit-scorecard",
       "source": "github-commits"
     },
@@ -9696,7 +9696,7 @@
       "domain": "github-prs",
       "title": "feat: comprehensive audit scorecard with 155 pillars and full gap remediation",
       "status": "historical",
-      "evidence": "KooshaPari/Tracera #1001 | https://github.com/KooshaPari/Tracera/pull/1001",
+      "evidence": "<REDACTED>/Tracera #1001 | https://github.com/KooshaPari/Tracera/pull/1001",
       "notes": "pr-audit-scorecard",
       "source": "github-prs"
     },
@@ -9811,7 +9811,7 @@
     {
       "id": "G-0039",
       "domain": "git-history",
-      "title": "04255cdbe Merge pull request #144 from KooshaPari/feat/cross-repo-audit-wave2",
+      "title": "04255cdbe Merge pull request #144 from <REDACTED>/feat/cross-repo-audit-wave2",
       "status": "historical",
       "evidence": "phenotype-archive-2026-08-10-working",
       "notes": "",
@@ -9831,7 +9831,7 @@
       "domain": "github-prs",
       "title": "feat(civic): WP02-A binary round-trip gate (5th public-audit gate)",
       "status": "historical",
-      "evidence": "KooshaPari/CivicSurvival-public #88 | https://github.com/KooshaPari/CivicSurvival-public/pull/88",
+      "evidence": "<REDACTED>/CivicSurvival-public #88 | https://github.com/KooshaPari/CivicSurvival-public/pull/88",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -9876,7 +9876,7 @@
       "domain": "github-prs",
       "title": "feat(civic): WP02-A FlatBuffers schema contract gate + 4/4 public-audit gates",
       "status": "historical",
-      "evidence": "KooshaPari/CivicSurvival-public #87 | https://github.com/KooshaPari/CivicSurvival-public/pull/87",
+      "evidence": "<REDACTED>/CivicSurvival-public #87 | https://github.com/KooshaPari/CivicSurvival-public/pull/87",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -9921,7 +9921,7 @@
       "domain": "github-prs",
       "title": "feat(civic): WP02-B 6th public-audit gate \u2014 cross-language FlatBuffers validation",
       "status": "historical",
-      "evidence": "KooshaPari/CivicSurvival-public #89 | https://github.com/KooshaPari/CivicSurvival-public/pull/89",
+      "evidence": "<REDACTED>/CivicSurvival-public #89 | https://github.com/KooshaPari/CivicSurvival-public/pull/89",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -10146,7 +10146,7 @@
       "domain": "github-prs",
       "title": "feat(release): sign + notarize AgilePlus (v3)",
       "status": "historical",
-      "evidence": "KooshaPari/AgilePlus #1063 | https://github.com/KooshaPari/AgilePlus/pull/1063",
+      "evidence": "<REDACTED>/AgilePlus #1063 | https://github.com/KooshaPari/AgilePlus/pull/1063",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -10371,7 +10371,7 @@
       "domain": "github-prs",
       "title": "fix(agileplus): guard unavailable worklog command",
       "status": "historical",
-      "evidence": "KooshaPari/local-ops #5 | https://github.com/KooshaPari/local-ops/pull/5",
+      "evidence": "<REDACTED>/local-ops #5 | https://github.com/KooshaPari/local-ops/pull/5",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -11467,7 +11467,7 @@
     {
       "id": "G-0076",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/.claude/skills/agileplus/SKILL.md",
+      "title": "<REDACTED>/AgilePlus/.claude/skills/agileplus/SKILL.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11512,7 +11512,7 @@
     {
       "id": "G-0077",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-api/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-api/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11548,7 +11548,7 @@
     {
       "id": "G-0078",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-cache/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-cache/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11584,7 +11584,7 @@
     {
       "id": "G-0079",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-cli/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-cli/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11620,7 +11620,7 @@
     {
       "id": "G-0080",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-github/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-github/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11656,7 +11656,7 @@
     {
       "id": "G-0081",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-git/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-git/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11692,7 +11692,7 @@
     {
       "id": "G-0082",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-grpc/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-grpc/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11728,7 +11728,7 @@
     {
       "id": "G-0083",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-nats/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-nats/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11764,7 +11764,7 @@
     {
       "id": "G-0084",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-p2p/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-p2p/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11800,7 +11800,7 @@
     {
       "id": "G-0085",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-plane/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-plane/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11836,7 +11836,7 @@
     {
       "id": "G-0086",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-proto/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-proto/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11872,7 +11872,7 @@
     {
       "id": "G-0087",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/.deploy/install-agileplus.ps1",
+      "title": "<REDACTED>/AgilePlus/.deploy/install-agileplus.ps1",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11908,7 +11908,7 @@
     {
       "id": "G-0088",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/.deploy/launch-agileplus.bat",
+      "title": "<REDACTED>/AgilePlus/.deploy/launch-agileplus.bat",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11944,7 +11944,7 @@
     {
       "id": "G-0089",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/.deploy/launch-agileplus.sh",
+      "title": "<REDACTED>/AgilePlus/.deploy/launch-agileplus.sh",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11980,7 +11980,7 @@
     {
       "id": "G-0090",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/docs/boundary/AgilePlus.md",
+      "title": "<REDACTED>/AgilePlus/docs/boundary/AgilePlus.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -12016,7 +12016,7 @@
     {
       "id": "G-0091",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/docs/intent/AgilePlus.md",
+      "title": "<REDACTED>/AgilePlus/docs/intent/AgilePlus.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -12052,7 +12052,7 @@
     {
       "id": "G-0092",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/docs/plans/AGILEPLUS_SPEC.md",
+      "title": "<REDACTED>/AgilePlus/docs/plans/AGILEPLUS_SPEC.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -12088,7 +12088,7 @@
     {
       "id": "G-0093",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/docs/requirements/agileplus-frnfr.md",
+      "title": "<REDACTED>/AgilePlus/docs/requirements/agileplus-frnfr.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -12124,7 +12124,7 @@
     {
       "id": "G-0094",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/findings/w35/agileplus-code.md",
+      "title": "<REDACTED>/AgilePlus/findings/w35/agileplus-code.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -12160,7 +12160,7 @@
     {
       "id": "G-0095",
       "domain": "github",
-      "title": "KooshaPari/Benchora/docs/SCORECARD.md",
+      "title": "<REDACTED>/Benchora/docs/SCORECARD.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/Benchora",
       "notes": "GitHub: gh-audit_scorecard",
@@ -12196,7 +12196,7 @@
     {
       "id": "G-0096",
       "domain": "github",
-      "title": "KooshaPari/Benchora/SSOT.md",
+      "title": "<REDACTED>/Benchora/SSOT.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/Benchora",
       "notes": "GitHub: gh-audit_scorecard",
@@ -12232,7 +12232,7 @@
     {
       "id": "G-0097",
       "domain": "github",
-      "title": "KooshaPari/Civis/docs/agileplus/README.md",
+      "title": "<REDACTED>/Civis/docs/agileplus/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/Civis",
       "notes": "GitHub: gh-agileplus",
@@ -12268,7 +12268,7 @@
     {
       "id": "G-0098",
       "domain": "github",
-      "title": "KooshaPari/Configra/crates/settly/.agileplus/worklog.md",
+      "title": "<REDACTED>/Configra/crates/settly/.agileplus/worklog.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/Configra",
       "notes": "GitHub: gh-agileplus",
@@ -12304,7 +12304,7 @@
     {
       "id": "G-0099",
       "domain": "github",
-      "title": "KooshaPari/HexaKit/agileplus/docs/pilot/agilePlus.md",
+      "title": "<REDACTED>/HexaKit/agileplus/docs/pilot/agilePlus.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/HexaKit",
       "notes": "GitHub: gh-agileplus",
@@ -12340,7 +12340,7 @@
     {
       "id": "G-0100",
       "domain": "github",
-      "title": "KooshaPari/HexaKit/docs/pilot/agilePlus.md",
+      "title": "<REDACTED>/HexaKit/docs/pilot/agilePlus.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/HexaKit",
       "notes": "GitHub: gh-agileplus",
@@ -12376,7 +12376,7 @@
     {
       "id": "G-0101",
       "domain": "github",
-      "title": "KooshaPari/hwLedger/data/benchmarks/README.md",
+      "title": "<REDACTED>/hwLedger/data/benchmarks/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/hwLedger",
       "notes": "GitHub: gh-audit_scorecard",
@@ -12412,7 +12412,7 @@
     {
       "id": "G-0102",
       "domain": "github",
-      "title": "KooshaPari/hwLedger/data/README.md",
+      "title": "<REDACTED>/hwLedger/data/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/hwLedger",
       "notes": "GitHub: gh-audit_scorecard",
@@ -12448,7 +12448,7 @@
     {
       "id": "G-0103",
       "domain": "github",
-      "title": "KooshaPari/Melosviz/.github/workflows/agileplus-pillar-scorecard.yml",
+      "title": "<REDACTED>/Melosviz/.github/workflows/agileplus-pillar-scorecard.yml",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/Melosviz",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -12484,7 +12484,7 @@
     {
       "id": "G-0104",
       "domain": "github",
-      "title": "KooshaPari/nanovms/docs/31-pillar-scorecard.md",
+      "title": "<REDACTED>/nanovms/docs/31-pillar-scorecard.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/nanovms",
       "notes": "GitHub: gh-31-pillar",
@@ -12520,7 +12520,7 @@
     {
       "id": "G-0105",
       "domain": "github",
-      "title": "KooshaPari/nanovms/docs/AGILEPLUS-SETUP.md",
+      "title": "<REDACTED>/nanovms/docs/AGILEPLUS-SETUP.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/nanovms",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -12556,7 +12556,7 @@
     {
       "id": "G-0106",
       "domain": "github",
-      "title": "KooshaPari/phench/docs/AGILEPLUS_ABSORB.md",
+      "title": "<REDACTED>/phench/docs/AGILEPLUS_ABSORB.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phench",
       "notes": "GitHub: gh-agileplus",
@@ -12592,7 +12592,7 @@
     {
       "id": "G-0107",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/agile-plus/agileplus/README.md",
+      "title": "<REDACTED>/pheno/crates/agile-plus/agileplus/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -12628,7 +12628,7 @@
     {
       "id": "G-0108",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/agile-plus/docs/intent/AgilePlus.md",
+      "title": "<REDACTED>/pheno/crates/agile-plus/docs/intent/AgilePlus.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -12664,7 +12664,7 @@
     {
       "id": "G-0109",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/agileplus-p2p/README.md",
+      "title": "<REDACTED>/pheno/crates/agileplus-p2p/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -12693,14 +12693,14 @@
       "domain": "github-commits",
       "title": "docs(audits): Civis 71+/80-pillar scorecard 2026-07-08",
       "status": "historical",
-      "evidence": "KooshaPari/zz-archive-phenotype-org-audits 8d0fe67f | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/8d0fe67f642439d715269cc6d61444956ed0fc82",
+      "evidence": "<REDACTED>/zz-archive-phenotype-org-audits 8d0fe67f | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/8d0fe67f642439d715269cc6d61444956ed0fc82",
       "notes": "commits-audit-scorecard",
       "source": "github-commits"
     },
     {
       "id": "G-0110",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/agileplus-sqlite/README.md",
+      "title": "<REDACTED>/pheno/crates/agileplus-sqlite/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -12736,7 +12736,7 @@
     {
       "id": "G-0111",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/ADR.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/ADR.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -12772,7 +12772,7 @@
     {
       "id": "G-0112",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/AGENTS.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/AGENTS.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -12808,7 +12808,7 @@
     {
       "id": "G-0113",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/CLAUDE.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/CLAUDE.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -12844,7 +12844,7 @@
     {
       "id": "G-0114",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/COMPARISON.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/COMPARISON.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -12880,7 +12880,7 @@
     {
       "id": "G-0115",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus-mcp/README.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus-mcp/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -12916,7 +12916,7 @@
     {
       "id": "G-0116",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus-mcp/SPEC.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus-mcp/SPEC.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -12952,7 +12952,7 @@
     {
       "id": "G-0117",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/PRD.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/PRD.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -12988,7 +12988,7 @@
     {
       "id": "G-0118",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/README.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/README.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -13024,7 +13024,7 @@
     {
       "id": "G-0119",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/SPEC.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/SPEC.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -13060,7 +13060,7 @@
     {
       "id": "G-0120",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/docs/pilot/agilePlus.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/docs/pilot/agilePlus.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -13096,7 +13096,7 @@
     {
       "id": "G-0121",
       "domain": "github",
-      "title": "KooshaPari/pheno-harness/docs/integrations/agileplus-api.md",
+      "title": "<REDACTED>/pheno-harness/docs/integrations/agileplus-api.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/pheno-harness",
       "notes": "GitHub: gh-agileplus",
@@ -13132,7 +13132,7 @@
     {
       "id": "G-0122",
       "domain": "github",
-      "title": "KooshaPari/PhenoProc/crates/Cmdra/.agileplus/worklog.md",
+      "title": "<REDACTED>/PhenoProc/crates/Cmdra/.agileplus/worklog.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/PhenoProc",
       "notes": "GitHub: gh-agileplus",
@@ -13168,7 +13168,7 @@
     {
       "id": "G-0123",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-23-eval-bench-qa-v1.json",
+      "title": "<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-23-eval-bench-qa-v1.json",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13204,7 +13204,7 @@
     {
       "id": "G-0124",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-24-eval-bench-qa-v2.json",
+      "title": "<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-24-eval-bench-qa-v2.json",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13240,7 +13240,7 @@
     {
       "id": "G-0125",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-08.json",
+      "title": "<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-08.json",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13276,7 +13276,7 @@
     {
       "id": "G-0126",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-10.json",
+      "title": "<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-10.json",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13312,7 +13312,7 @@
     {
       "id": "G-0127",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/adrs/ADR-ECO-020-byteport-hygiene-security.md",
+      "title": "<REDACTED>/phenotype-registry/docs/adrs/ADR-ECO-020-byteport-hygiene-security.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13348,7 +13348,7 @@
     {
       "id": "G-0128",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/boundary/AgilePlus.md",
+      "title": "<REDACTED>/phenotype-registry/docs/boundary/AgilePlus.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-agileplus",
@@ -13384,7 +13384,7 @@
     {
       "id": "G-0129",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/boundary/BytePort.md",
+      "title": "<REDACTED>/phenotype-registry/docs/boundary/BytePort.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13420,7 +13420,7 @@
     {
       "id": "G-0130",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/boundary/nanovms.md",
+      "title": "<REDACTED>/phenotype-registry/docs/boundary/nanovms.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13456,7 +13456,7 @@
     {
       "id": "G-0131",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/boundary/PhenoCompose.md",
+      "title": "<REDACTED>/phenotype-registry/docs/boundary/PhenoCompose.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13492,7 +13492,7 @@
     {
       "id": "G-0132",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/boundary/phenotype-infra.md",
+      "title": "<REDACTED>/phenotype-registry/docs/boundary/phenotype-infra.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13528,7 +13528,7 @@
     {
       "id": "G-0133",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/compute-infra-subtree.md",
+      "title": "<REDACTED>/phenotype-registry/docs/compute-infra-subtree.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13564,7 +13564,7 @@
     {
       "id": "G-0134",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/intent/AgilePlus.md",
+      "title": "<REDACTED>/phenotype-registry/docs/intent/AgilePlus.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-agileplus",
@@ -13600,7 +13600,7 @@
     {
       "id": "G-0135",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/registry/audit-absorption-justification/_fill_audits.py",
+      "title": "<REDACTED>/phenotype-registry/registry/audit-absorption-justification/_fill_audits.py",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-rubric",
@@ -13636,7 +13636,7 @@
     {
       "id": "G-0136",
       "domain": "github",
-      "title": "KooshaPari/Planify2/CLAUDE.md",
+      "title": "<REDACTED>/Planify2/CLAUDE.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/Planify2",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13672,7 +13672,7 @@
     {
       "id": "G-0137",
       "domain": "github",
-      "title": "KooshaPari/Planify2/.github/workflows/agileplus-pillar-scorecard.yml",
+      "title": "<REDACTED>/Planify2/.github/workflows/agileplus-pillar-scorecard.yml",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/Planify2",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -13708,7 +13708,7 @@
     {
       "id": "G-0138",
       "domain": "github",
-      "title": "KooshaPari/sharecli/audit_scorecard.json",
+      "title": "<REDACTED>/sharecli/audit_scorecard.json",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/sharecli",
       "notes": "GitHub: gh-audit_scorecard",
@@ -13744,7 +13744,7 @@
     {
       "id": "G-0139",
       "domain": "github",
-      "title": "KooshaPari/sharecli/WAVE18_CLOSEOUT.md",
+      "title": "<REDACTED>/sharecli/WAVE18_CLOSEOUT.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/sharecli",
       "notes": "GitHub: gh-audit_scorecard",
@@ -13780,7 +13780,7 @@
     {
       "id": "G-0140",
       "domain": "github",
-      "title": "KooshaPari/thegent/docs/plans/AGILEPLUS_SPEC.md",
+      "title": "<REDACTED>/thegent/docs/plans/AGILEPLUS_SPEC.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/thegent",
       "notes": "GitHub: gh-agileplus",
@@ -13816,7 +13816,7 @@
     {
       "id": "G-0141",
       "domain": "github",
-      "title": "KooshaPari/thegent/docs/reference/api/agileplus_api.md",
+      "title": "<REDACTED>/thegent/docs/reference/api/agileplus_api.md",
       "status": "reference",
       "evidence": "https://github.com/KooshaPari/thegent",
       "notes": "GitHub: gh-agileplus",
@@ -14779,7 +14779,7 @@
     {
       "id": "G-0176",
       "domain": "git-history",
-      "title": "1a4711a Merge pull request #38 from KooshaPari/ci/add-cargo-audit-2026-04-27-batch2",
+      "title": "1a4711a Merge pull request #38 from <REDACTED>/ci/add-cargo-audit-2026-04-27-batch2",
       "status": "historical",
       "evidence": "PhenoVCS",
       "notes": "",
@@ -17902,7 +17902,7 @@
     {
       "id": "G-0384",
       "domain": "git-history",
-      "title": "3efb0d05 Merge pull request #272 from KooshaPari/audit/wave-32-reaudit",
+      "title": "3efb0d05 Merge pull request #272 from <REDACTED>/audit/wave-32-reaudit",
       "status": "historical",
       "evidence": "SessionLedger",
       "notes": "",
@@ -19558,7 +19558,7 @@
     {
       "id": "G-0568",
       "domain": "git-history",
-      "title": "5fdcebca5 Merge pull request #1156 from KooshaPari/chore/repoint-phenodesign-templates",
+      "title": "5fdcebca5 Merge pull request #1156 from <REDACTED>/chore/repoint-phenodesign-templates",
       "status": "historical",
       "evidence": "thegent",
       "notes": "",
@@ -19873,7 +19873,7 @@
     {
       "id": "G-0603",
       "domain": "git-history",
-      "title": "66120c121 Merge pull request #85 from KooshaPari/feat/cross-repo-audit-fixes",
+      "title": "66120c121 Merge pull request #85 from <REDACTED>/feat/cross-repo-audit-fixes",
       "status": "historical",
       "evidence": "phenotype-archive-2026-08-10-working",
       "notes": "",
@@ -20404,7 +20404,7 @@
     {
       "id": "G-0662",
       "domain": "git-history",
-      "title": "6dbe9e9 Merge pull request #68 from KooshaPari/codex/scorecard-workflow",
+      "title": "6dbe9e9 Merge pull request #68 from <REDACTED>/codex/scorecard-workflow",
       "status": "historical",
       "evidence": "PlayCua",
       "notes": "",
@@ -20620,7 +20620,7 @@
     {
       "id": "G-0686",
       "domain": "git-history",
-      "title": "7091705 Merge pull request #78 from KooshaPari/dependabot/github_actions/ossf/scorecard-action-13ec8c77e8a5dae7e0a0d47bde3e3004df15d34f",
+      "title": "7091705 Merge pull request #78 from <REDACTED>/dependabot/github_actions/ossf/scorecard-action-13ec8c77e8a5dae7e0a0d47bde3e3004df15d34f",
       "status": "historical",
       "evidence": "PlayCua",
       "notes": "",
@@ -20755,7 +20755,7 @@
     {
       "id": "G-0701",
       "domain": "git-history",
-      "title": "74f6c42e chore(deps): bump KooshaPari/phenoShared/.github/workflows/security-guard-hook-audit.yml (#490)",
+      "title": "74f6c42e chore(deps): bump <REDACTED>/phenoShared/.github/workflows/security-guard-hook-audit.yml (#490)",
       "status": "historical",
       "evidence": "HeliosLab",
       "notes": "",
@@ -21115,7 +21115,7 @@
     {
       "id": "G-0741",
       "domain": "git-history",
-      "title": "7ac99e5 chore(deps): bump KooshaPari/phenotype-shared/.github/workflows/reusable-scorecard.yml (#105)",
+      "title": "7ac99e5 chore(deps): bump <REDACTED>/phenotype-shared/.github/workflows/reusable-scorecard.yml (#105)",
       "status": "historical",
       "evidence": "PhenoPlugins",
       "notes": "",
@@ -25084,7 +25084,7 @@
     {
       "id": "G-1182",
       "domain": "git-history",
-      "title": "bbb99f4 Merge pull request #62 from KooshaPari/fix/scorecard-codeql-pin-retry-20260825",
+      "title": "bbb99f4 Merge pull request #62 from <REDACTED>/fix/scorecard-codeql-pin-retry-20260825",
       "status": "historical",
       "evidence": "ResearchLedger",
       "notes": "",
@@ -26587,7 +26587,7 @@
     {
       "id": "G-1349",
       "domain": "git-history",
-      "title": "d359433 Merge pull request #23 from KooshaPari/ci/add-cargo-audit-2026-04-27-batch4",
+      "title": "d359433 Merge pull request #23 from <REDACTED>/ci/add-cargo-audit-2026-04-27-batch4",
       "status": "historical",
       "evidence": "phenotype-journeys",
       "notes": "",
@@ -26596,7 +26596,7 @@
     {
       "id": "G-1350",
       "domain": "git-history",
-      "title": "d365f36 Merge pull request #67 from KooshaPari/codex/scorecard-action-permissions",
+      "title": "d365f36 Merge pull request #67 from <REDACTED>/codex/scorecard-action-permissions",
       "status": "historical",
       "evidence": "ResearchLedger",
       "notes": "",
@@ -26956,7 +26956,7 @@
     {
       "id": "G-1390",
       "domain": "git-history",
-      "title": "d9fca4b Merge pull request #65 from KooshaPari/codex/scorecard-workflow",
+      "title": "d9fca4b Merge pull request #65 from <REDACTED>/codex/scorecard-workflow",
       "status": "historical",
       "evidence": "hwLedger",
       "notes": "",
@@ -26965,7 +26965,7 @@
     {
       "id": "G-1391",
       "domain": "git-history",
-      "title": "da495cd Merge pull request #97 from KooshaPari/chore/agileplus-bootstrap",
+      "title": "da495cd Merge pull request #97 from <REDACTED>/chore/agileplus-bootstrap",
       "status": "historical",
       "evidence": "pheno-harness",
       "notes": "",
@@ -26974,7 +26974,7 @@
     {
       "id": "G-1392",
       "domain": "git-history",
-      "title": "da495cde Merge pull request #97 from KooshaPari/chore/agileplus-bootstrap",
+      "title": "da495cde Merge pull request #97 from <REDACTED>/chore/agileplus-bootstrap",
       "status": "historical",
       "evidence": "tgt",
       "notes": "",
@@ -29080,7 +29080,7 @@
     {
       "id": "G-1626",
       "domain": "git-history",
-      "title": "fb503b1 Merge pull request #57 from KooshaPari/ci/add-cargo-audit-2026-04-27-final",
+      "title": "fb503b1 Merge pull request #57 from <REDACTED>/ci/add-cargo-audit-2026-04-27-final",
       "status": "historical",
       "evidence": "hwLedger",
       "notes": "",
@@ -29676,7 +29676,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 agileplus-specs/ # submodule (not initialized locally)",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29694,7 +29694,7 @@
       "domain": "mac-local",
       "title": "| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29712,7 +29712,7 @@
       "domain": "mac-local",
       "title": "| Bonsai 27B is an MoE because it is unusually small on disk. | The pinned Bonsai AWQ config proves a dense `Qwen3_5` architecture, but neither Qwen3.5 nor Qwen3.6 base ancestry is proven by the audit",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29730,7 +29730,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 config/ # 20+ YAMLs (lanes, models, runners, pillars\u2026)",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29748,7 +29748,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 eval/ # TB2 leaderboard, route matrix, pillars, budget",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29766,7 +29766,7 @@
       "domain": "mac-local",
       "title": "| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29784,7 +29784,7 @@
       "domain": "mac-local",
       "title": "| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29802,7 +29802,7 @@
       "domain": "mac-local",
       "title": "| Family | Publisher artifacts and audited identity | Planning consequence |",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29820,7 +29820,7 @@
       "domain": "mac-local",
       "title": "- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29838,7 +29838,7 @@
       "domain": "mac-local",
       "title": "| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29856,7 +29856,7 @@
       "domain": "mac-local",
       "title": "| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29865,7 +29865,7 @@
       "domain": "mac-local",
       "title": "| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29874,7 +29874,7 @@
       "domain": "mac-local",
       "title": "| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29883,7 +29883,7 @@
       "domain": "mac-local",
       "title": "advanced from audited head `0cf7e3d21581b169b4df1de8bf01316000e2fbb7`",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29892,7 +29892,7 @@
       "domain": "mac-local",
       "title": "at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29901,7 +29901,7 @@
       "domain": "mac-local",
       "title": "authorship audit (see `IMPLEMENTATION_PLAN.md` \u00a76 + `EVAL_ARCHITECTURE.md`",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29910,7 +29910,7 @@
       "domain": "mac-local",
       "title": "formula: \"sum(pillar_score * weight) * motion_multiplier\"",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/config/eval_pillars.yaml",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/config/eval_pillars.yaml",
       "notes": "",
       "source": "mac-local"
     },
@@ -29919,7 +29919,7 @@
       "domain": "mac-local",
       "title": "Owner: ForgeCode audit (this repo)",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29928,7 +29928,7 @@
       "domain": "mac-local",
       "title": "primary sources and immutable revisions in this audit. The high-value review",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29937,7 +29937,7 @@
       "domain": "mac-local",
       "title": "same model revision, prompt template, parser, runtime, and evaluator are run by",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29946,7 +29946,7 @@
       "domain": "mac-local",
       "title": "signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29955,7 +29955,7 @@
       "domain": "mac-local",
       "title": "Status: v1 \u2014 research + audit only. No code changes yet.",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29964,7 +29964,7 @@
       "domain": "mac-local",
       "title": "This audit used creator model cards, official runtime documentation/releases,",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29973,7 +29973,7 @@
       "domain": "mac-local",
       "title": "This is the working file-by-file audit so future sections don't drift.",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -29982,7 +29982,7 @@
       "domain": "mac-local",
       "title": "when the audit captured all 40 hexadecimal characters; abbreviated card/API",
       "status": "reference",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },

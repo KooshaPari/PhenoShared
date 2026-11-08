@@ -4,9 +4,9 @@ Status: BLOCKED (desktop discovery could not be performed).
 
 ## Connectivity
 
-- **UNKNOWN/UNAVAILABLE:** approved read-only alias `desktop-kooshapari-desk`.
-- Command: `ssh -o BatchMode=yes -o ConnectTimeout=8 desktop-kooshapari-desk 'printf DESKTOP_OK'`
-- Result: `ssh: Could not resolve hostname desktop-kooshapari-desk: nodename nor servname provided, or not known`
+- **UNKNOWN/UNAVAILABLE:** approved read-only alias `desktop-<REDACTED>-desk`.
+- Command: `ssh -o BatchMode=yes -o ConnectTimeout=8 desktop-<REDACTED>-desk 'printf DESKTOP_OK'`
+- Result: `ssh: Could not resolve hostname desktop-<REDACTED>-desk: nodename nor servname provided, or not known`
 - No remote filesystem, Git metadata, README, manifest, HEAD, remote, or source-card
   paths were inspected.
 
@@ -14,10 +14,10 @@ Status: BLOCKED (desktop discovery could not be performed).
 
 Read-only local directory discovery found these candidate directories:
 
-- `/Users/kooshapari/CodeProjects/Phenotype/repos/pheno/Tracera`
-- `/Users/kooshapari/CodeProjects/Phenotype/repos/substrate`
-- `/Users/kooshapari/CodeProjects/Phenotype/repos/Tracera-wtrees`
-- `/Users/kooshapari/CodeProjects/Phenotype/repos/Tracera`
+- `/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno/Tracera`
+- `/Users/<REDACTED>/CodeProjects/Phenotype/repos/substrate`
+- `/Users/<REDACTED>/CodeProjects/Phenotype/repos/Tracera-wtrees`
+- `/Users/<REDACTED>/CodeProjects/Phenotype/repos/Tracera`
 
 These are only directory-name matches, not authoritative identity or source-card
 determinations. Their Git HEADs/remotes and README/manifest contents remain **UNKNOWN**.

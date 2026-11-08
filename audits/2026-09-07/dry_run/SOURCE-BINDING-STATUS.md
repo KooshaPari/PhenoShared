@@ -21,7 +21,7 @@ those reports named. Read-only inspection only; no equivalence is inferred.
 
 ### Substrate
 
-- **VERIFIED:** `/Users/kooshapari/CodeProjects/Phenotype/repos/substrate` exists,
+- **VERIFIED:** `/Users/<REDACTED>/CodeProjects/Phenotype/repos/substrate` exists,
   is a Git worktree, HEAD is `8ffb34f211f2ceba5c7e24530bf02c0b6600ff03`, and
   origin is `https://github.com/KooshaPari/substrate.git`.
 - **VERIFIED:** README identifies `substrate` as an AI dispatch gateway/TUI.
@@ -32,17 +32,17 @@ those reports named. Read-only inspection only; no equivalence is inferred.
 
 ### Tracera
 
-- **VERIFIED:** `/Users/kooshapari/CodeProjects/Phenotype/repos/pheno/Tracera`
-  exists as a worktree rooted at `/Users/kooshapari/CodeProjects/Phenotype/repos/pheno`.
+- **VERIFIED:** `/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno/Tracera`
+  exists as a worktree rooted at `/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno`.
 - **VERIFIED:** HEAD `f151ff6ae5a6ab67aeb59441226146933d922ba7`; origin
-  `git@github.com:KooshaPari/pheno.git`.
+  `git@github.com:<REDACTED>/pheno.git`.
 - **VERIFIED:** status is on branch `feat/pheno-macos-signing-infisical-20260902T0046Z`
   tracking its origin branch.
 - **UNKNOWN:** no bounded README/manifest or exact Tracera source-card path was found.
 
 ### Tracera-wtrees
 
-- **VERIFIED:** `/Users/kooshapari/CodeProjects/Phenotype/repos/Tracera-wtrees`
+- **VERIFIED:** `/Users/<REDACTED>/CodeProjects/Phenotype/repos/Tracera-wtrees`
   exists but is not itself a Git worktree.
 - **VERIFIED:** named worktree card candidates include
   `validation-b9a173b-20260905/audit/SCORECARD-FULL-2026-08-30.md` and

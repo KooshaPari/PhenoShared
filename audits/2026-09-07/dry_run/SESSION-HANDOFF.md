@@ -45,9 +45,9 @@ None of these constitute approval, readiness, or publication authorization.
 
 ### Phase B: Source binding investigation
 - Substrate: nearby worktree verified (`8ffb34f...`), origin `github.com/KooshaPari/substrate.git`, but snapshot-to-worktree binding UNKNOWN
-- Tracera: worktree found (`f151ff6...`), origin `git@github.com:KooshaPari/pheno.git`, but authoritative source binding UNKNOWN
+- Tracera: worktree found (`f151ff6...`), origin `git@github.com:<REDACTED>/pheno.git`, but authoritative source binding UNKNOWN
 - Tracera recorded path (`repos/Tracera/fix-contract-tests-20260901/audit/SCORECARD-FULL-2026-08-30.md`) does not exist locally
-- Desktop alias `desktop-kooshapari-desk` failed hostname resolution
+- Desktop alias `desktop-<REDACTED>-desk` failed hostname resolution
 - No remote writes or destructive actions attempted
 
 ### Phase C: Worker execution attempts
@@ -151,10 +151,10 @@ This is the cheapest, most discriminating experiment available right now.
 ## 7. Restart packet
 
 ### Mandatory references
-- Protocol: `/Users/kooshapari/Downloads/product-evaluation-protocol-v0.2/PRODUCT-EVALUATION-PROTOCOL-v0.2.md`
-- Start-here: `/Users/kooshapari/Downloads/product-evaluation-protocol-v0.2/START-HERE-AGENT.md`
-- Assignment template: `/Users/kooshapari/Downloads/product-evaluation-protocol-v0.2/bootstrap-assignment.template.yaml`
-- Design conversation: `/Users/kooshapari/Downloads/ChatGPT-Repository audit scorecard system-20260910-2345.md`
+- Protocol: `/Users/<REDACTED>/Downloads/product-evaluation-protocol-v0.2/PRODUCT-EVALUATION-PROTOCOL-v0.2.md`
+- Start-here: `/Users/<REDACTED>/Downloads/product-evaluation-protocol-v0.2/START-HERE-AGENT.md`
+- Assignment template: `/Users/<REDACTED>/Downloads/product-evaluation-protocol-v0.2/bootstrap-assignment.template.yaml`
+- Design conversation: `/Users/<REDACTED>/Downloads/ChatGPT-Repository audit scorecard system-20260910-2345.md`
 
 ### Implementation
 - `dry_run.py` — core dry-run contract validator (198 lines)
@@ -187,7 +187,7 @@ This is the cheapest, most discriminating experiment available right now.
 ### Failed hypotheses
 1. "Worker agents can run the vertical slice" — both `/root/local_vertical_slice` and `/root/slice_min` stalled. Diagnosis: likely context/prompt too complex for bounded worker execution. Fallback: direct command execution worked.
 
-2. "Desktop alias can resolve Substrate/Tracera paths" — `desktop-kooshapari-desk` failed hostname resolution. The Windows-path roots (`C:/Users/koosh`, `D:/codeprojects`, etc.) are from a different machine context.
+2. "Desktop alias can resolve Substrate/Tracera paths" — `desktop-<REDACTED>-desk` failed hostname resolution. The Windows-path roots (`C:/Users/koosh`, `D:/codeprojects`, etc.) are from a different machine context.
 
 3. "18 human approvals needed" — per protocol v0.2, agent-derived and agent-originated intent is first-class. Authorized agents can perform review. Missing historical bindings block affected claims, not the entire project.
 

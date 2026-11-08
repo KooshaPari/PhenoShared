@@ -199,7 +199,7 @@
   },
   {
     "message": "audit(v38): sharecli C04 scorecard \u2014 Security (L31-L40) (#131)\n\n* chore(release): update CHANGELOG for v0.2.0\n\n* audit(v38): sharecli C03 scorecard \u2014 Agent Readiness L30.1-L30.12\n\nAuthored by codex st",
-    "repo": "KooshaPari/sharecli",
+    "repo": "<REDACTED>/sharecli",
     "sha": "e5d447ce687ffbd92e25b8d78e45eab5b5994748",
     "url": "https://github.com/KooshaPari/sharecli/commit/e5d447ce687ffbd92e25b8d78e45eab5b5994748"
   },
@@ -217,7 +217,7 @@
   },
   {
     "message": "audit(v38): sync SessionLedger C00-C11 + SCORECARD\n\nSyncs audit-v38 scorecard output for SessionLedger: C00..C11 pillar files plus SCORECARD.md. 13 files added; no edits outside audit-v38/output/Sessi",
-    "repo": "KooshaPari/zz-archive-phenotype-org-audits",
+    "repo": "<REDACTED>/zz-archive-phenotype-org-audits",
     "sha": "259443389792fee4698985c9670e9b2f6dd55802",
     "url": "https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/259443389792fee4698985c9670e9b2f6dd55802"
   },
@@ -301,7 +301,7 @@
   },
   {
     "message": "audit(v38): MelosViz C00-C11 scorecard mirror\n\nMirrors the audit-v38 scorecard template to MelosViz output (C00..C11 + SCORECARD.md). All 12 files are new content; no edits outside the audit-v38/outpu",
-    "repo": "KooshaPari/zz-archive-phenotype-org-audits",
+    "repo": "<REDACTED>/zz-archive-phenotype-org-audits",
     "sha": "b68f32708aaac30809a0004297e689742a5c1c5f",
     "url": "https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/b68f32708aaac30809a0004297e689742a5c1c5f"
   },
@@ -517,7 +517,7 @@
   },
   {
     "message": "docs(audits): Civis 71+/80-pillar scorecard 2026-07-08\n\nSpine charter companion: pins the sharecli v38 scorecard with the 80-pillar audit cursor and corrections log.\n\n- scorecard: 71+/80 pillars score",
-    "repo": "KooshaPari/zz-archive-phenotype-org-audits",
+    "repo": "<REDACTED>/zz-archive-phenotype-org-audits",
     "sha": "8d0fe67f642439d715269cc6d61444956ed0fc82",
     "url": "https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/8d0fe67f642439d715269cc6d61444956ed0fc82"
   },

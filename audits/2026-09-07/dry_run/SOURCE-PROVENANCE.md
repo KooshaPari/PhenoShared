@@ -7,7 +7,7 @@ All source candidates remain UNREVIEWED; publication remains blocked.
 | Subject | Verified evidence | Remaining gap |
 |---|---|---|
 | Summary `substrate` | `scorecards/SUMMARY.json`: 253 scored rubric rows, 95.26%, grade A; no source_card | Source/conversion lineage missing, not evidence of repository absence |
-| Preserved Substrate card | `repos/substrate/audit_scorecard.json`: kooshapari/substrate, 2026-07-22, main @ fe7dc66; 140 pillars, 126 satisfied, 14 partial, 95.0% native | Candidate conversion differs from unified rows |
+| Preserved Substrate card | `repos/substrate/audit_scorecard.json`: <REDACTED>/substrate, 2026-07-22, main @ fe7dc66; 140 pillars, 126 satisfied, 14 partial, 95.0% native | Candidate conversion differs from unified rows |
 | Local Substrate repository | `repos/substrate`; origin https://github.com/KooshaPari/substrate.git; HEAD 393edad84a5d09dfb897d3bdfb43468816a27987 | Current HEAD is not the card's assessed commit |
 | Substrate meaning | Local README calls it a hexagonal AI dispatch gateway and TUI; card cites substrate-core, substrate-app, psub-gateway and driver-http | No verified equivalence to user-mentioned Substrate Genesis |
 | Tracera recorded path | `repos/Tracera/fix-contract-tests-20260901/audit/SCORECARD-FULL-2026-08-30.md` remains missing | Do not silently substitute another path |
@@ -45,12 +45,12 @@ Matching candidate subject/date/hash resolves file discovery only, not full conv
 Both preserved native-card hashes match `audits/2026-09-07/snapshot-evidence.json`.
 
 ## Desk scope and outcome
-Configured alias kooshapari-desk resolves to user koosh, private Tailscale 100.96.135.160:22, existing identity id-git and known host key.
+Configured alias <REDACTED>-desk resolves to user koosh, private Tailscale 100.96.135.160:22, existing identity id-git and known host key.
 Tailscale reported that peer online. StrictHostKeyChecking=yes and BatchMode=yes were used; no SSH configuration was changed.
 Attempt 1 authenticated but PowerShell quoting caused `Missing variable name after foreach`; no discovery result.
 The coordinator authorized one corrected attempt using EncodedCommand; attempt 2 exited 0.
 Search started at the user profile and C:/, D:/, E:/, followed selected project-directory names only, depth at most four and first 100 children per directory.
-Observed roots included C:/Users/koosh, C:/dev, D:/codeprojects, D:/Dev, D:/koosh and C:/Users/kooshapari.
+Observed roots included C:/Users/koosh, C:/dev, D:/codeprojects, D:/Dev, D:/koosh and C:/Users/<REDACTED>.
 Only matching name was D:/cargo-target-substrate282-memory-test-20260809c; none of the four queried source-card/manifest filenames was returned there.
 Final coordinator-authorized check used local `desk-discovery-static.ps1`: UTF-16LE/base64 round-trip cmp and local PowerShell parser both passed; SHA256 57f003125a54b40d047682efe6ebfaf35e27f13bc88719566201a7c1f05034f0.
 The private-IP SSH session used BatchMode/StrictHostKeyChecking, existing id-git, 8s connect and 30s total timeout; exited 0 with DISCOVERY_COMPLETE. Payload contains no PowerShell variables, preventing the earlier interpolation error.

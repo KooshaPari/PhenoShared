@@ -38,8 +38,8 @@ All paths below are relative to `research/audit-system`. Existence was checked; 
 | SUMMARY repo | Recorded source_card | Result |
 |---|---|---|
 | Tracera | `repos/Tracera/fix-contract-tests-20260901/audit/SCORECARD-FULL-2026-08-30.md` | Missing; inventory instead has Tracera-wtrees/fix-contract-tests-20260901 path |
-| Melosviz | `repos/Melosviz/audit/SCORECARD.md` | Exists; identifies KooshaPari/Melosviz, dated 2026-07-13 |
-| phenotype-registry | `repos/phenotype-registry/audits/org-audit-snapshots/audit-v38/output/MelosViz/SCORECARD.md` | Exists; also identifies KooshaPari/Melosviz, dated 2026-07-13 |
+| Melosviz | `repos/Melosviz/audit/SCORECARD.md` | Exists; identifies <REDACTED>/Melosviz, dated 2026-07-13 |
+| phenotype-registry | `repos/phenotype-registry/audits/org-audit-snapshots/audit-v38/output/MelosViz/SCORECARD.md` | Exists; also identifies <REDACTED>/Melosviz, dated 2026-07-13 |
 | substrate | No source_card supplied | UNKNOWN lineage |
 | SessionLedger | `repos/SessionLedger/SessionLedger/.claude/worktrees/mergify-configuration/audit/SCORECARD.md` | Exists; conversion lineage not reconstructed |
 | sharecli | `repos/sharecli/audit/SCORECARD-v38.md` | Exists; unified conversion is not native v38 scale |

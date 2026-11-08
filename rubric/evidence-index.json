@@ -5964,7 +5964,7 @@
     },
     {
       "id": "G-0023",
-      "evidence_raw": "KooshaPari/SessionLedger #522 | https://github.com/KooshaPari/SessionLedger/pull/522",
+      "evidence_raw": "<REDACTED>/SessionLedger #522 | https://github.com/KooshaPari/SessionLedger/pull/522",
       "resolved_path": "gh-pr-commits/pr-scorecard.json",
       "resolution": "auto"
     },
@@ -5994,7 +5994,7 @@
     },
     {
       "id": "G-0024",
-      "evidence_raw": "KooshaPari/pheno-harness #97 | https://github.com/KooshaPari/pheno-harness/pull/97",
+      "evidence_raw": "<REDACTED>/pheno-harness #97 | https://github.com/KooshaPari/pheno-harness/pull/97",
       "resolved_path": "gh-pr-commits/pr-scorecard.json",
       "resolution": "auto"
     },
@@ -6174,7 +6174,7 @@
     },
     {
       "id": "G-0030",
-      "evidence_raw": "KooshaPari/CivicSurvival-public #81 | https://github.com/KooshaPari/CivicSurvival-public/pull/81",
+      "evidence_raw": "<REDACTED>/CivicSurvival-public #81 | https://github.com/KooshaPari/CivicSurvival-public/pull/81",
       "resolved_path": "gh-pr-commits/pr-scorecard.json",
       "resolution": "auto"
     },
@@ -6204,7 +6204,7 @@
     },
     {
       "id": "G-0031",
-      "evidence_raw": "KooshaPari/helios-cli #644 | https://github.com/KooshaPari/helios-cli/pull/644",
+      "evidence_raw": "<REDACTED>/helios-cli #644 | https://github.com/KooshaPari/helios-cli/pull/644",
       "resolved_path": "gh-pr-commits/pr-scorecard.json",
       "resolution": "auto"
     },
@@ -6240,7 +6240,7 @@
     },
     {
       "id": "G-0032",
-      "evidence_raw": "KooshaPari/zz-archive-phenotype-org-audits b68f3270 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/b68f32708aaac30809a0004297e689742a5c1c5f",
+      "evidence_raw": "<REDACTED>/zz-archive-phenotype-org-audits b68f3270 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/b68f32708aaac30809a0004297e689742a5c1c5f",
       "resolved_path": "gh-pr-commits/commits-scorecard.json",
       "resolution": "auto"
     },
@@ -6270,7 +6270,7 @@
     },
     {
       "id": "G-0033",
-      "evidence_raw": "KooshaPari/sharecli e5d447ce | https://github.com/KooshaPari/sharecli/commit/e5d447ce687ffbd92e25b8d78e45eab5b5994748",
+      "evidence_raw": "<REDACTED>/sharecli e5d447ce | https://github.com/KooshaPari/sharecli/commit/e5d447ce687ffbd92e25b8d78e45eab5b5994748",
       "resolved_path": "gh-pr-commits/commits-scorecard.json",
       "resolution": "auto"
     },
@@ -6300,7 +6300,7 @@
     },
     {
       "id": "G-0034",
-      "evidence_raw": "KooshaPari/zz-archive-phenotype-org-audits 25944338 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/259443389792fee4698985c9670e9b2f6dd55802",
+      "evidence_raw": "<REDACTED>/zz-archive-phenotype-org-audits 25944338 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/259443389792fee4698985c9670e9b2f6dd55802",
       "resolved_path": "gh-pr-commits/commits-scorecard.json",
       "resolution": "auto"
     },
@@ -6354,7 +6354,7 @@
     },
     {
       "id": "G-0036",
-      "evidence_raw": "KooshaPari/Tracera #1001 | https://github.com/KooshaPari/Tracera/pull/1001",
+      "evidence_raw": "<REDACTED>/Tracera #1001 | https://github.com/KooshaPari/Tracera/pull/1001",
       "resolved_path": "gh-pr-commits/pr-scorecard.json",
       "resolution": "auto"
     },
@@ -6444,7 +6444,7 @@
     },
     {
       "id": "G-0039",
-      "evidence_raw": "KooshaPari/CivicSurvival-public #88 | https://github.com/KooshaPari/CivicSurvival-public/pull/88",
+      "evidence_raw": "<REDACTED>/CivicSurvival-public #88 | https://github.com/KooshaPari/CivicSurvival-public/pull/88",
       "resolved_path": "gh-pr-commits/pr-scorecard.json",
       "resolution": "auto"
     },
@@ -6474,7 +6474,7 @@
     },
     {
       "id": "G-0040",
-      "evidence_raw": "KooshaPari/CivicSurvival-public #87 | https://github.com/KooshaPari/CivicSurvival-public/pull/87",
+      "evidence_raw": "<REDACTED>/CivicSurvival-public #87 | https://github.com/KooshaPari/CivicSurvival-public/pull/87",
       "resolved_path": "gh-pr-commits/pr-scorecard.json",
       "resolution": "auto"
     },
@@ -6504,7 +6504,7 @@
     },
     {
       "id": "G-0041",
-      "evidence_raw": "KooshaPari/CivicSurvival-public #89 | https://github.com/KooshaPari/CivicSurvival-public/pull/89",
+      "evidence_raw": "<REDACTED>/CivicSurvival-public #89 | https://github.com/KooshaPari/CivicSurvival-public/pull/89",
       "resolved_path": "gh-pr-commits/pr-scorecard.json",
       "resolution": "auto"
     },
@@ -6654,7 +6654,7 @@
     },
     {
       "id": "G-0046",
-      "evidence_raw": "KooshaPari/AgilePlus #1063 | https://github.com/KooshaPari/AgilePlus/pull/1063",
+      "evidence_raw": "<REDACTED>/AgilePlus #1063 | https://github.com/KooshaPari/AgilePlus/pull/1063",
       "resolved_path": "gh-pr-commits/pr-scorecard.json",
       "resolution": "auto"
     },
@@ -6804,7 +6804,7 @@
     },
     {
       "id": "G-0051",
-      "evidence_raw": "KooshaPari/local-ops #5 | https://github.com/KooshaPari/local-ops/pull/5",
+      "evidence_raw": "<REDACTED>/local-ops #5 | https://github.com/KooshaPari/local-ops/pull/5",
       "resolved_path": "gh-pr-commits/pr-scorecard.json",
       "resolution": "auto"
     },
@@ -8352,7 +8352,7 @@
     },
     {
       "id": "G-0109",
-      "evidence_raw": "KooshaPari/zz-archive-phenotype-org-audits 8d0fe67f | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/8d0fe67f642439d715269cc6d61444956ed0fc82",
+      "evidence_raw": "<REDACTED>/zz-archive-phenotype-org-audits 8d0fe67f | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/8d0fe67f642439d715269cc6d61444956ed0fc82",
       "resolved_path": "gh-pr-commits/commits-scorecard.json",
       "resolution": "auto"
     },
@@ -19674,8 +19674,8 @@
     },
     {
       "id": "M-0001",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
@@ -19686,8 +19686,8 @@
     },
     {
       "id": "M-0002",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
@@ -19698,8 +19698,8 @@
     },
     {
       "id": "M-0003",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
@@ -19710,8 +19710,8 @@
     },
     {
       "id": "M-0004",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
@@ -19722,8 +19722,8 @@
     },
     {
       "id": "M-0005",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
@@ -19734,8 +19734,8 @@
     },
     {
       "id": "M-0006",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
@@ -19746,8 +19746,8 @@
     },
     {
       "id": "M-0007",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
@@ -19758,8 +19758,8 @@
     },
     {
       "id": "M-0008",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
@@ -19770,8 +19770,8 @@
     },
     {
       "id": "M-0009",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
@@ -19782,8 +19782,8 @@
     },
     {
       "id": "M-0010",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
@@ -19794,92 +19794,92 @@
     },
     {
       "id": "M-0011",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0012",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0013",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0014",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0015",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0016",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0017",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/config/eval_pillars.yaml",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/config/eval_pillars.yaml",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/config/eval_pillars.yaml",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/config/eval_pillars.yaml",
       "resolution": "auto"
     },
     {
       "id": "M-0018",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0019",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0020",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0021",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0022",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0023",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0024",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {
       "id": "M-0025",
-      "evidence_raw": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
-      "resolved_path": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence_raw": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "resolved_path": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "resolution": "auto"
     },
     {

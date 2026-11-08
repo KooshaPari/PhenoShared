@@ -1,7 +1,7 @@
 {
   "$schema": "https://phenotype.dev/schemas/scorecard-v2.json",
   "version": "v3.0",
-  "repo": "kooshapari/substrate",
+  "repo": "<REDACTED>/substrate",
   "audit_date": "2026-07-22",
   "auditor": "pheno-audit-ratchet v3 (autonomous)",
   "last_remediation": "2026-07-22 — scorecard evidence reconciliation through tracing, mutation, and install paths",

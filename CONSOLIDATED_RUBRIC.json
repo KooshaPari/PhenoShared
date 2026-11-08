@@ -9359,7 +9359,7 @@
     {
       "id": "GH-0010",
       "domain": "github",
-      "title": "KooshaPari/nanovms/docs/AGILEPLUS-SETUP.md",
+      "title": "<REDACTED>/nanovms/docs/AGILEPLUS-SETUP.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/nanovms",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9368,7 +9368,7 @@
     {
       "id": "GH-0011",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/boundary/BytePort.md",
+      "title": "<REDACTED>/phenotype-registry/docs/boundary/BytePort.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9377,7 +9377,7 @@
     {
       "id": "GH-0012",
       "domain": "github",
-      "title": "KooshaPari/Planify2/CLAUDE.md",
+      "title": "<REDACTED>/Planify2/CLAUDE.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/Planify2",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9386,7 +9386,7 @@
     {
       "id": "GH-0013",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/boundary/nanovms.md",
+      "title": "<REDACTED>/phenotype-registry/docs/boundary/nanovms.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9395,7 +9395,7 @@
     {
       "id": "GH-0014",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/boundary/phenotype-infra.md",
+      "title": "<REDACTED>/phenotype-registry/docs/boundary/phenotype-infra.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9404,7 +9404,7 @@
     {
       "id": "GH-0015",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/boundary/PhenoCompose.md",
+      "title": "<REDACTED>/phenotype-registry/docs/boundary/PhenoCompose.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9431,7 +9431,7 @@
     {
       "id": "GH-0018",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/compute-infra-subtree.md",
+      "title": "<REDACTED>/phenotype-registry/docs/compute-infra-subtree.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9467,7 +9467,7 @@
     {
       "id": "GH-0022",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/adrs/ADR-ECO-020-byteport-hygiene-security.md",
+      "title": "<REDACTED>/phenotype-registry/docs/adrs/ADR-ECO-020-byteport-hygiene-security.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9674,7 +9674,7 @@
     {
       "id": "GH-0045",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-10.json",
+      "title": "<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-10.json",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9683,7 +9683,7 @@
     {
       "id": "GH-0046",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-08.json",
+      "title": "<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-08.json",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9692,7 +9692,7 @@
     {
       "id": "GH-0047",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-23-eval-bench-qa-v1.json",
+      "title": "<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-23-eval-bench-qa-v1.json",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9701,7 +9701,7 @@
     {
       "id": "GH-0048",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-24-eval-bench-qa-v2.json",
+      "title": "<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-24-eval-bench-qa-v2.json",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9710,7 +9710,7 @@
     {
       "id": "GH-0049",
       "domain": "github",
-      "title": "KooshaPari/Planify2/.github/workflows/agileplus-pillar-scorecard.yml",
+      "title": "<REDACTED>/Planify2/.github/workflows/agileplus-pillar-scorecard.yml",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/Planify2",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -9719,7 +9719,7 @@
     {
       "id": "GH-0050",
       "domain": "github",
-      "title": "KooshaPari/Melosviz/.github/workflows/agileplus-pillar-scorecard.yml",
+      "title": "<REDACTED>/Melosviz/.github/workflows/agileplus-pillar-scorecard.yml",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/Melosviz",
       "notes": "GitHub: gh-pillar-scorecard",
@@ -10178,7 +10178,7 @@
     {
       "id": "GH-0101",
       "domain": "github",
-      "title": "KooshaPari/nanovms/docs/31-pillar-scorecard.md",
+      "title": "<REDACTED>/nanovms/docs/31-pillar-scorecard.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/nanovms",
       "notes": "GitHub: gh-31-pillar",
@@ -10196,7 +10196,7 @@
     {
       "id": "GH-0103",
       "domain": "github",
-      "title": "KooshaPari/nanovms/docs/AGILEPLUS-SETUP.md",
+      "title": "<REDACTED>/nanovms/docs/AGILEPLUS-SETUP.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/nanovms",
       "notes": "GitHub: gh-31-pillar",
@@ -10646,7 +10646,7 @@
     {
       "id": "GH-0153",
       "domain": "github",
-      "title": "KooshaPari/HexaKit/docs/pilot/agilePlus.md",
+      "title": "<REDACTED>/HexaKit/docs/pilot/agilePlus.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/HexaKit",
       "notes": "GitHub: gh-agileplus",
@@ -10655,7 +10655,7 @@
     {
       "id": "GH-0154",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/intent/AgilePlus.md",
+      "title": "<REDACTED>/phenotype-registry/docs/intent/AgilePlus.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-agileplus",
@@ -10664,7 +10664,7 @@
     {
       "id": "GH-0155",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/docs/intent/AgilePlus.md",
+      "title": "<REDACTED>/AgilePlus/docs/intent/AgilePlus.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -10673,7 +10673,7 @@
     {
       "id": "GH-0156",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/docs/boundary/AgilePlus.md",
+      "title": "<REDACTED>/phenotype-registry/docs/boundary/AgilePlus.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-agileplus",
@@ -10682,7 +10682,7 @@
     {
       "id": "GH-0157",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/docs/boundary/AgilePlus.md",
+      "title": "<REDACTED>/AgilePlus/docs/boundary/AgilePlus.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -10691,7 +10691,7 @@
     {
       "id": "GH-0158",
       "domain": "github",
-      "title": "KooshaPari/thegent/docs/plans/AGILEPLUS_SPEC.md",
+      "title": "<REDACTED>/thegent/docs/plans/AGILEPLUS_SPEC.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/thegent",
       "notes": "GitHub: gh-agileplus",
@@ -10700,7 +10700,7 @@
     {
       "id": "GH-0159",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/docs/plans/AGILEPLUS_SPEC.md",
+      "title": "<REDACTED>/AgilePlus/docs/plans/AGILEPLUS_SPEC.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -10709,7 +10709,7 @@
     {
       "id": "GH-0160",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/findings/w35/agileplus-code.md",
+      "title": "<REDACTED>/AgilePlus/findings/w35/agileplus-code.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -10718,7 +10718,7 @@
     {
       "id": "GH-0161",
       "domain": "github",
-      "title": "KooshaPari/HexaKit/agileplus/docs/pilot/agilePlus.md",
+      "title": "<REDACTED>/HexaKit/agileplus/docs/pilot/agilePlus.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/HexaKit",
       "notes": "GitHub: gh-agileplus",
@@ -10736,7 +10736,7 @@
     {
       "id": "GH-0163",
       "domain": "github",
-      "title": "KooshaPari/pheno-harness/docs/integrations/agileplus-api.md",
+      "title": "<REDACTED>/pheno-harness/docs/integrations/agileplus-api.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno-harness",
       "notes": "GitHub: gh-agileplus",
@@ -10745,7 +10745,7 @@
     {
       "id": "GH-0164",
       "domain": "github",
-      "title": "KooshaPari/thegent/docs/reference/api/agileplus_api.md",
+      "title": "<REDACTED>/thegent/docs/reference/api/agileplus_api.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/thegent",
       "notes": "GitHub: gh-agileplus",
@@ -10754,7 +10754,7 @@
     {
       "id": "GH-0165",
       "domain": "github",
-      "title": "KooshaPari/phench/docs/AGILEPLUS_ABSORB.md",
+      "title": "<REDACTED>/phench/docs/AGILEPLUS_ABSORB.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phench",
       "notes": "GitHub: gh-agileplus",
@@ -10763,7 +10763,7 @@
     {
       "id": "GH-0166",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/.deploy/launch-agileplus.sh",
+      "title": "<REDACTED>/AgilePlus/.deploy/launch-agileplus.sh",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -10772,7 +10772,7 @@
     {
       "id": "GH-0167",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/docs/pilot/agilePlus.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/docs/pilot/agilePlus.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10781,7 +10781,7 @@
     {
       "id": "GH-0168",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/.deploy/launch-agileplus.bat",
+      "title": "<REDACTED>/AgilePlus/.deploy/launch-agileplus.bat",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -10790,7 +10790,7 @@
     {
       "id": "GH-0169",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/.deploy/install-agileplus.ps1",
+      "title": "<REDACTED>/AgilePlus/.deploy/install-agileplus.ps1",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -10799,7 +10799,7 @@
     {
       "id": "GH-0170",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/agile-plus/docs/intent/AgilePlus.md",
+      "title": "<REDACTED>/pheno/crates/agile-plus/docs/intent/AgilePlus.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10835,7 +10835,7 @@
     {
       "id": "GH-0174",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/docs/requirements/agileplus-frnfr.md",
+      "title": "<REDACTED>/AgilePlus/docs/requirements/agileplus-frnfr.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -10844,7 +10844,7 @@
     {
       "id": "GH-0175",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/PRD.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/PRD.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10853,7 +10853,7 @@
     {
       "id": "GH-0176",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/SPEC.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/SPEC.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10862,7 +10862,7 @@
     {
       "id": "GH-0177",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/.claude/skills/agileplus/SKILL.md",
+      "title": "<REDACTED>/AgilePlus/.claude/skills/agileplus/SKILL.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -10871,7 +10871,7 @@
     {
       "id": "GH-0178",
       "domain": "github",
-      "title": "KooshaPari/PhenoProc/crates/Cmdra/.agileplus/worklog.md",
+      "title": "<REDACTED>/PhenoProc/crates/Cmdra/.agileplus/worklog.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/PhenoProc",
       "notes": "GitHub: gh-agileplus",
@@ -10880,7 +10880,7 @@
     {
       "id": "GH-0179",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/AGENTS.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/AGENTS.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10889,7 +10889,7 @@
     {
       "id": "GH-0180",
       "domain": "github",
-      "title": "KooshaPari/Configra/crates/settly/.agileplus/worklog.md",
+      "title": "<REDACTED>/Configra/crates/settly/.agileplus/worklog.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/Configra",
       "notes": "GitHub: gh-agileplus",
@@ -10898,7 +10898,7 @@
     {
       "id": "GH-0181",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/README.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10907,7 +10907,7 @@
     {
       "id": "GH-0182",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/CLAUDE.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/CLAUDE.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10916,7 +10916,7 @@
     {
       "id": "GH-0183",
       "domain": "github",
-      "title": "KooshaPari/Civis/docs/agileplus/README.md",
+      "title": "<REDACTED>/Civis/docs/agileplus/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/Civis",
       "notes": "GitHub: gh-agileplus",
@@ -10925,7 +10925,7 @@
     {
       "id": "GH-0184",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus-mcp/SPEC.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus-mcp/SPEC.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10934,7 +10934,7 @@
     {
       "id": "GH-0185",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/agile-plus/agileplus/README.md",
+      "title": "<REDACTED>/pheno/crates/agile-plus/agileplus/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10943,7 +10943,7 @@
     {
       "id": "GH-0186",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/ADR.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/ADR.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10952,7 +10952,7 @@
     {
       "id": "GH-0187",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus-mcp/README.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus-mcp/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10961,7 +10961,7 @@
     {
       "id": "GH-0188",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/hexa-kit/agileplus/COMPARISON.md",
+      "title": "<REDACTED>/pheno/crates/hexa-kit/agileplus/COMPARISON.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10970,7 +10970,7 @@
     {
       "id": "GH-0189",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-api/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-api/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -10979,7 +10979,7 @@
     {
       "id": "GH-0190",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-p2p/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-p2p/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -10988,7 +10988,7 @@
     {
       "id": "GH-0191",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/agileplus-p2p/README.md",
+      "title": "<REDACTED>/pheno/crates/agileplus-p2p/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -10997,7 +10997,7 @@
     {
       "id": "GH-0192",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-cli/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-cli/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11006,7 +11006,7 @@
     {
       "id": "GH-0193",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-git/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-git/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11015,7 +11015,7 @@
     {
       "id": "GH-0194",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-nats/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-nats/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11024,7 +11024,7 @@
     {
       "id": "GH-0195",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-grpc/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-grpc/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11033,7 +11033,7 @@
     {
       "id": "GH-0196",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-cache/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-cache/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11042,7 +11042,7 @@
     {
       "id": "GH-0197",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-plane/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-plane/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11051,7 +11051,7 @@
     {
       "id": "GH-0198",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-proto/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-proto/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11060,7 +11060,7 @@
     {
       "id": "GH-0199",
       "domain": "github",
-      "title": "KooshaPari/pheno/crates/agileplus-sqlite/README.md",
+      "title": "<REDACTED>/pheno/crates/agileplus-sqlite/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/pheno",
       "notes": "GitHub: gh-agileplus",
@@ -11069,7 +11069,7 @@
     {
       "id": "GH-0200",
       "domain": "github",
-      "title": "KooshaPari/AgilePlus/crates/agileplus-github/README.md",
+      "title": "<REDACTED>/AgilePlus/crates/agileplus-github/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/AgilePlus",
       "notes": "GitHub: gh-agileplus",
@@ -11267,7 +11267,7 @@
     {
       "id": "GH-0222",
       "domain": "github",
-      "title": "KooshaPari/phenotype-registry/registry/audit-absorption-justification/_fill_audits.py",
+      "title": "<REDACTED>/phenotype-registry/registry/audit-absorption-justification/_fill_audits.py",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/phenotype-registry",
       "notes": "GitHub: gh-pillar-rubric",
@@ -11591,7 +11591,7 @@
     {
       "id": "GH-0258",
       "domain": "github",
-      "title": "KooshaPari/sharecli/audit_scorecard.json",
+      "title": "<REDACTED>/sharecli/audit_scorecard.json",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/sharecli",
       "notes": "GitHub: gh-audit_scorecard",
@@ -11708,7 +11708,7 @@
     {
       "id": "GH-0271",
       "domain": "github",
-      "title": "KooshaPari/hwLedger/data/README.md",
+      "title": "<REDACTED>/hwLedger/data/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/hwLedger",
       "notes": "GitHub: gh-audit_scorecard",
@@ -11735,7 +11735,7 @@
     {
       "id": "GH-0274",
       "domain": "github",
-      "title": "KooshaPari/Benchora/SSOT.md",
+      "title": "<REDACTED>/Benchora/SSOT.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/Benchora",
       "notes": "GitHub: gh-audit_scorecard",
@@ -11753,7 +11753,7 @@
     {
       "id": "GH-0276",
       "domain": "github",
-      "title": "KooshaPari/Benchora/docs/SCORECARD.md",
+      "title": "<REDACTED>/Benchora/docs/SCORECARD.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/Benchora",
       "notes": "GitHub: gh-audit_scorecard",
@@ -11789,7 +11789,7 @@
     {
       "id": "GH-0280",
       "domain": "github",
-      "title": "KooshaPari/sharecli/WAVE18_CLOSEOUT.md",
+      "title": "<REDACTED>/sharecli/WAVE18_CLOSEOUT.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/sharecli",
       "notes": "GitHub: gh-audit_scorecard",
@@ -11843,7 +11843,7 @@
     {
       "id": "GH-0286",
       "domain": "github",
-      "title": "KooshaPari/hwLedger/data/benchmarks/README.md",
+      "title": "<REDACTED>/hwLedger/data/benchmarks/README.md",
       "status": "external",
       "evidence": "https://github.com/KooshaPari/hwLedger",
       "notes": "GitHub: gh-audit_scorecard",
@@ -11872,7 +11872,7 @@
       "domain": "mac-local",
       "title": "formula: \"sum(pillar_score * weight) * motion_multiplier\"",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/config/eval_pillars.yaml",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/config/eval_pillars.yaml",
       "notes": "",
       "source": "mac-local"
     },
@@ -11881,7 +11881,7 @@
       "domain": "mac-local",
       "title": "formula: \"sum(pillar_score * weight) * motion_multiplier\"",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/config/eval_pillars.yaml",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/config/eval_pillars.yaml",
       "notes": "",
       "source": "mac-local"
     },
@@ -11890,7 +11890,7 @@
       "domain": "mac-local",
       "title": "formula: \"sum(pillar_score * weight) * motion_multiplier\"",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/config/eval_pillars.yaml",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/config/eval_pillars.yaml",
       "notes": "",
       "source": "mac-local"
     },
@@ -11899,7 +11899,7 @@
       "domain": "mac-local",
       "title": "formula: \"sum(pillar_score * weight) * motion_multiplier\"",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/config/eval_pillars.yaml",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/config/eval_pillars.yaml",
       "notes": "",
       "source": "mac-local"
     },
@@ -11908,7 +11908,7 @@
       "domain": "mac-local",
       "title": "formula: \"sum(pillar_score * weight) * motion_multiplier\"",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/config/eval_pillars.yaml",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/config/eval_pillars.yaml",
       "notes": "",
       "source": "mac-local"
     },
@@ -11917,7 +11917,7 @@
       "domain": "mac-local",
       "title": "formula: \"sum(pillar_score * weight) * motion_multiplier\"",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/config/eval_pillars.yaml",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/config/eval_pillars.yaml",
       "notes": "",
       "source": "mac-local"
     },
@@ -11926,7 +11926,7 @@
       "domain": "mac-local",
       "title": "formula: \"sum(pillar_score * weight) * motion_multiplier\"",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/config/eval_pillars.yaml",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/config/eval_pillars.yaml",
       "notes": "",
       "source": "mac-local"
     },
@@ -11935,7 +11935,7 @@
       "domain": "mac-local",
       "title": "This audit used creator model cards, official runtime documentation/releases,",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -11944,7 +11944,7 @@
       "domain": "mac-local",
       "title": "advanced from audited head `0cf7e3d21581b169b4df1de8bf01316000e2fbb7`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -11953,7 +11953,7 @@
       "domain": "mac-local",
       "title": "when the audit captured all 40 hexadecimal characters; abbreviated card/API",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -11962,7 +11962,7 @@
       "domain": "mac-local",
       "title": "| Family | Publisher artifacts and audited identity | Planning consequence |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -11971,7 +11971,7 @@
       "domain": "mac-local",
       "title": "at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -11980,7 +11980,7 @@
       "domain": "mac-local",
       "title": "- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -11989,7 +11989,7 @@
       "domain": "mac-local",
       "title": "signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -11998,7 +11998,7 @@
       "domain": "mac-local",
       "title": "primary sources and immutable revisions in this audit. The high-value review",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12007,7 +12007,7 @@
       "domain": "mac-local",
       "title": "| Bonsai 27B is an MoE because it is unusually small on disk. | The pinned Bonsai AWQ config proves a dense `Qwen3_5` architecture, but neither Qwen3.5 nor Qwen3.6 base ancestry is proven by the audit",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12016,7 +12016,7 @@
       "domain": "mac-local",
       "title": "| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12025,7 +12025,7 @@
       "domain": "mac-local",
       "title": "| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12034,7 +12034,7 @@
       "domain": "mac-local",
       "title": "same model revision, prompt template, parser, runtime, and evaluator are run by",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12043,7 +12043,7 @@
       "domain": "mac-local",
       "title": "Owner: ForgeCode audit (this repo)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12052,7 +12052,7 @@
       "domain": "mac-local",
       "title": "Status: v1 \u2014 research + audit only. No code changes yet.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12061,7 +12061,7 @@
       "domain": "mac-local",
       "title": "| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12070,7 +12070,7 @@
       "domain": "mac-local",
       "title": "| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12079,7 +12079,7 @@
       "domain": "mac-local",
       "title": "| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12088,7 +12088,7 @@
       "domain": "mac-local",
       "title": "This is the working file-by-file audit so future sections don't drift.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12097,7 +12097,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 agileplus-specs/           # submodule (not initialized locally)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12106,7 +12106,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 config/                    # 20+ YAMLs (lanes, models, runners, pillars\u2026)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12115,7 +12115,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 eval/                      # TB2 leaderboard, route matrix, pillars, budget",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12124,7 +12124,7 @@
       "domain": "mac-local",
       "title": "| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12133,7 +12133,7 @@
       "domain": "mac-local",
       "title": "| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12142,7 +12142,7 @@
       "domain": "mac-local",
       "title": "authorship audit (see `IMPLEMENTATION_PLAN.md` \u00a76 + `EVAL_ARCHITECTURE.md`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12151,7 +12151,7 @@
       "domain": "mac-local",
       "title": "This audit used creator model cards, official runtime documentation/releases,",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12160,7 +12160,7 @@
       "domain": "mac-local",
       "title": "advanced from audited head `0cf7e3d21581b169b4df1de8bf01316000e2fbb7`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12169,7 +12169,7 @@
       "domain": "mac-local",
       "title": "when the audit captured all 40 hexadecimal characters; abbreviated card/API",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12178,7 +12178,7 @@
       "domain": "mac-local",
       "title": "| Family | Publisher artifacts and audited identity | Planning consequence |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12187,7 +12187,7 @@
       "domain": "mac-local",
       "title": "at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12196,7 +12196,7 @@
       "domain": "mac-local",
       "title": "- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12205,7 +12205,7 @@
       "domain": "mac-local",
       "title": "signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12214,7 +12214,7 @@
       "domain": "mac-local",
       "title": "primary sources and immutable revisions in this audit. The high-value review",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12223,7 +12223,7 @@
       "domain": "mac-local",
       "title": "| Bonsai 27B is an MoE because it is unusually small on disk. | The pinned Bonsai AWQ config proves a dense `Qwen3_5` architecture, but neither Qwen3.5 nor Qwen3.6 base ancestry is proven by the audit",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12232,7 +12232,7 @@
       "domain": "mac-local",
       "title": "| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12241,7 +12241,7 @@
       "domain": "mac-local",
       "title": "| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12250,7 +12250,7 @@
       "domain": "mac-local",
       "title": "same model revision, prompt template, parser, runtime, and evaluator are run by",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12259,7 +12259,7 @@
       "domain": "mac-local",
       "title": "Owner: ForgeCode audit (this repo)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12268,7 +12268,7 @@
       "domain": "mac-local",
       "title": "Status: v1 \u2014 research + audit only. No code changes yet.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12277,7 +12277,7 @@
       "domain": "mac-local",
       "title": "| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12286,7 +12286,7 @@
       "domain": "mac-local",
       "title": "| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12295,7 +12295,7 @@
       "domain": "mac-local",
       "title": "| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12304,7 +12304,7 @@
       "domain": "mac-local",
       "title": "This is the working file-by-file audit so future sections don't drift.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12313,7 +12313,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 agileplus-specs/           # submodule (not initialized locally)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12322,7 +12322,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 config/                    # 20+ YAMLs (lanes, models, runners, pillars\u2026)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12331,7 +12331,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 eval/                      # TB2 leaderboard, route matrix, pillars, budget",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12340,7 +12340,7 @@
       "domain": "mac-local",
       "title": "| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12349,7 +12349,7 @@
       "domain": "mac-local",
       "title": "| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12358,7 +12358,7 @@
       "domain": "mac-local",
       "title": "authorship audit (see `IMPLEMENTATION_PLAN.md` \u00a76 + `EVAL_ARCHITECTURE.md`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-evidence-truthfulness-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12367,7 +12367,7 @@
       "domain": "mac-local",
       "title": "This audit used creator model cards, official runtime documentation/releases,",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12376,7 +12376,7 @@
       "domain": "mac-local",
       "title": "advanced from audited head `0cf7e3d21581b169b4df1de8bf01316000e2fbb7`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12385,7 +12385,7 @@
       "domain": "mac-local",
       "title": "when the audit captured all 40 hexadecimal characters; abbreviated card/API",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12394,7 +12394,7 @@
       "domain": "mac-local",
       "title": "| Family | Publisher artifacts and audited identity | Planning consequence |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12403,7 +12403,7 @@
       "domain": "mac-local",
       "title": "at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12412,7 +12412,7 @@
       "domain": "mac-local",
       "title": "- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12421,7 +12421,7 @@
       "domain": "mac-local",
       "title": "signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12430,7 +12430,7 @@
       "domain": "mac-local",
       "title": "primary sources and immutable revisions in this audit. The high-value review",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12439,7 +12439,7 @@
       "domain": "mac-local",
       "title": "| Bonsai 27B is an MoE because it is unusually small on disk. | The pinned Bonsai AWQ config proves a dense `Qwen3_5` architecture, but neither Qwen3.5 nor Qwen3.6 base ancestry is proven by the audit",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12448,7 +12448,7 @@
       "domain": "mac-local",
       "title": "| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12457,7 +12457,7 @@
       "domain": "mac-local",
       "title": "| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12466,7 +12466,7 @@
       "domain": "mac-local",
       "title": "same model revision, prompt template, parser, runtime, and evaluator are run by",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12475,7 +12475,7 @@
       "domain": "mac-local",
       "title": "Owner: ForgeCode audit (this repo)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12484,7 +12484,7 @@
       "domain": "mac-local",
       "title": "Status: v1 \u2014 research + audit only. No code changes yet.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12493,7 +12493,7 @@
       "domain": "mac-local",
       "title": "| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12502,7 +12502,7 @@
       "domain": "mac-local",
       "title": "| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12511,7 +12511,7 @@
       "domain": "mac-local",
       "title": "| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12520,7 +12520,7 @@
       "domain": "mac-local",
       "title": "This is the working file-by-file audit so future sections don't drift.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12529,7 +12529,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 agileplus-specs/           # submodule (not initialized locally)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12538,7 +12538,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 config/                    # 20+ YAMLs (lanes, models, runners, pillars\u2026)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12547,7 +12547,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 eval/                      # TB2 leaderboard, route matrix, pillars, budget",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12556,7 +12556,7 @@
       "domain": "mac-local",
       "title": "| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12565,7 +12565,7 @@
       "domain": "mac-local",
       "title": "| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12574,7 +12574,7 @@
       "domain": "mac-local",
       "title": "authorship audit (see `IMPLEMENTATION_PLAN.md` \u00a76 + `EVAL_ARCHITECTURE.md`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/plan-desktop-safeguards-merge-train-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12583,7 +12583,7 @@
       "domain": "mac-local",
       "title": "This audit used creator model cards, official runtime documentation/releases,",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12592,7 +12592,7 @@
       "domain": "mac-local",
       "title": "advanced from audited head `0cf7e3d21581b169b4df1de8bf01316000e2fbb7`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12601,7 +12601,7 @@
       "domain": "mac-local",
       "title": "when the audit captured all 40 hexadecimal characters; abbreviated card/API",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12610,7 +12610,7 @@
       "domain": "mac-local",
       "title": "| Family | Publisher artifacts and audited identity | Planning consequence |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12619,7 +12619,7 @@
       "domain": "mac-local",
       "title": "at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12628,7 +12628,7 @@
       "domain": "mac-local",
       "title": "- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12637,7 +12637,7 @@
       "domain": "mac-local",
       "title": "signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12646,7 +12646,7 @@
       "domain": "mac-local",
       "title": "primary sources and immutable revisions in this audit. The high-value review",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12655,7 +12655,7 @@
       "domain": "mac-local",
       "title": "| Bonsai 27B is an MoE because it is unusually small on disk. | The pinned Bonsai AWQ config proves a dense `Qwen3_5` architecture, but neither Qwen3.5 nor Qwen3.6 base ancestry is proven by the audit",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12664,7 +12664,7 @@
       "domain": "mac-local",
       "title": "| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12673,7 +12673,7 @@
       "domain": "mac-local",
       "title": "| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12682,7 +12682,7 @@
       "domain": "mac-local",
       "title": "same model revision, prompt template, parser, runtime, and evaluator are run by",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12691,7 +12691,7 @@
       "domain": "mac-local",
       "title": "Owner: ForgeCode audit (this repo)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12700,7 +12700,7 @@
       "domain": "mac-local",
       "title": "Status: v1 \u2014 research + audit only. No code changes yet.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12709,7 +12709,7 @@
       "domain": "mac-local",
       "title": "| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12718,7 +12718,7 @@
       "domain": "mac-local",
       "title": "| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12727,7 +12727,7 @@
       "domain": "mac-local",
       "title": "| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12736,7 +12736,7 @@
       "domain": "mac-local",
       "title": "This is the working file-by-file audit so future sections don't drift.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12745,7 +12745,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 agileplus-specs/           # submodule (not initialized locally)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12754,7 +12754,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 config/                    # 20+ YAMLs (lanes, models, runners, pillars\u2026)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12763,7 +12763,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 eval/                      # TB2 leaderboard, route matrix, pillars, budget",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12772,7 +12772,7 @@
       "domain": "mac-local",
       "title": "| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12781,7 +12781,7 @@
       "domain": "mac-local",
       "title": "| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12790,7 +12790,7 @@
       "domain": "mac-local",
       "title": "authorship audit (see `IMPLEMENTATION_PLAN.md` \u00a76 + `EVAL_ARCHITECTURE.md`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-pr90-no-launch-ci-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12799,7 +12799,7 @@
       "domain": "mac-local",
       "title": "This audit used creator model cards, official runtime documentation/releases,",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12808,7 +12808,7 @@
       "domain": "mac-local",
       "title": "advanced from audited head `0cf7e3d21581b169b4df1de8bf01316000e2fbb7`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12817,7 +12817,7 @@
       "domain": "mac-local",
       "title": "when the audit captured all 40 hexadecimal characters; abbreviated card/API",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12826,7 +12826,7 @@
       "domain": "mac-local",
       "title": "| Family | Publisher artifacts and audited identity | Planning consequence |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12835,7 +12835,7 @@
       "domain": "mac-local",
       "title": "at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12844,7 +12844,7 @@
       "domain": "mac-local",
       "title": "- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12853,7 +12853,7 @@
       "domain": "mac-local",
       "title": "signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12862,7 +12862,7 @@
       "domain": "mac-local",
       "title": "primary sources and immutable revisions in this audit. The high-value review",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12871,7 +12871,7 @@
       "domain": "mac-local",
       "title": "| Bonsai 27B is an MoE because it is unusually small on disk. | The pinned Bonsai AWQ config proves a dense `Qwen3_5` architecture, but neither Qwen3.5 nor Qwen3.6 base ancestry is proven by the audit",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12880,7 +12880,7 @@
       "domain": "mac-local",
       "title": "| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12889,7 +12889,7 @@
       "domain": "mac-local",
       "title": "| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12898,7 +12898,7 @@
       "domain": "mac-local",
       "title": "same model revision, prompt template, parser, runtime, and evaluator are run by",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12907,7 +12907,7 @@
       "domain": "mac-local",
       "title": "Owner: ForgeCode audit (this repo)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12916,7 +12916,7 @@
       "domain": "mac-local",
       "title": "Status: v1 \u2014 research + audit only. No code changes yet.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12925,7 +12925,7 @@
       "domain": "mac-local",
       "title": "| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12934,7 +12934,7 @@
       "domain": "mac-local",
       "title": "| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12943,7 +12943,7 @@
       "domain": "mac-local",
       "title": "| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12952,7 +12952,7 @@
       "domain": "mac-local",
       "title": "This is the working file-by-file audit so future sections don't drift.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12961,7 +12961,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 agileplus-specs/           # submodule (not initialized locally)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12970,7 +12970,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 config/                    # 20+ YAMLs (lanes, models, runners, pillars\u2026)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12979,7 +12979,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 eval/                      # TB2 leaderboard, route matrix, pillars, budget",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12988,7 +12988,7 @@
       "domain": "mac-local",
       "title": "| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -12997,7 +12997,7 @@
       "domain": "mac-local",
       "title": "| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13006,7 +13006,7 @@
       "domain": "mac-local",
       "title": "authorship audit (see `IMPLEMENTATION_PLAN.md` \u00a76 + `EVAL_ARCHITECTURE.md`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-desktop-safeguards-current-main-20260821/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13015,7 +13015,7 @@
       "domain": "mac-local",
       "title": "This audit used creator model cards, official runtime documentation/releases,",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13024,7 +13024,7 @@
       "domain": "mac-local",
       "title": "when the audit captured all 40 hexadecimal characters; abbreviated card/API",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13033,7 +13033,7 @@
       "domain": "mac-local",
       "title": "| Family | Publisher artifacts and audited identity | Planning consequence |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13042,7 +13042,7 @@
       "domain": "mac-local",
       "title": "at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13051,7 +13051,7 @@
       "domain": "mac-local",
       "title": "- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13060,7 +13060,7 @@
       "domain": "mac-local",
       "title": "signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13069,7 +13069,7 @@
       "domain": "mac-local",
       "title": "primary sources and immutable revisions in this audit. The high-value review",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13078,7 +13078,7 @@
       "domain": "mac-local",
       "title": "| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13087,7 +13087,7 @@
       "domain": "mac-local",
       "title": "| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13096,7 +13096,7 @@
       "domain": "mac-local",
       "title": "same model revision, prompt template, parser, runtime, and evaluator are run by",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13105,7 +13105,7 @@
       "domain": "mac-local",
       "title": "Owner: ForgeCode audit (this repo)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13114,7 +13114,7 @@
       "domain": "mac-local",
       "title": "Status: v1 \u2014 research + audit only. No code changes yet.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13123,7 +13123,7 @@
       "domain": "mac-local",
       "title": "| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13132,7 +13132,7 @@
       "domain": "mac-local",
       "title": "| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13141,7 +13141,7 @@
       "domain": "mac-local",
       "title": "| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13150,7 +13150,7 @@
       "domain": "mac-local",
       "title": "This is the working file-by-file audit so future sections don't drift.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13159,7 +13159,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 agileplus-specs/           # submodule (not initialized locally)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13168,7 +13168,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 config/                    # 20+ YAMLs (lanes, models, runners, pillars\u2026)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13177,7 +13177,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 eval/                      # TB2 leaderboard, route matrix, pillars, budget",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13186,7 +13186,7 @@
       "domain": "mac-local",
       "title": "| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13195,7 +13195,7 @@
       "domain": "mac-local",
       "title": "| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13204,7 +13204,7 @@
       "domain": "mac-local",
       "title": "authorship audit (see `IMPLEMENTATION_PLAN.md` \u00a76 + `EVAL_ARCHITECTURE.md`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/beads-cockpit-render-recovery-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13213,7 +13213,7 @@
       "domain": "mac-local",
       "title": "This audit used creator model cards, official runtime documentation/releases,",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13222,7 +13222,7 @@
       "domain": "mac-local",
       "title": "when the audit captured all 40 hexadecimal characters; abbreviated card/API",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13231,7 +13231,7 @@
       "domain": "mac-local",
       "title": "| Family | Publisher artifacts and audited identity | Planning consequence |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13240,7 +13240,7 @@
       "domain": "mac-local",
       "title": "at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13249,7 +13249,7 @@
       "domain": "mac-local",
       "title": "- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13258,7 +13258,7 @@
       "domain": "mac-local",
       "title": "signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13267,7 +13267,7 @@
       "domain": "mac-local",
       "title": "primary sources and immutable revisions in this audit. The high-value review",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13276,7 +13276,7 @@
       "domain": "mac-local",
       "title": "| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13285,7 +13285,7 @@
       "domain": "mac-local",
       "title": "| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13294,7 +13294,7 @@
       "domain": "mac-local",
       "title": "same model revision, prompt template, parser, runtime, and evaluator are run by",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13303,7 +13303,7 @@
       "domain": "mac-local",
       "title": "Owner: ForgeCode audit (this repo)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13312,7 +13312,7 @@
       "domain": "mac-local",
       "title": "Status: v1 \u2014 research + audit only. No code changes yet.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13321,7 +13321,7 @@
       "domain": "mac-local",
       "title": "| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13330,7 +13330,7 @@
       "domain": "mac-local",
       "title": "| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13339,7 +13339,7 @@
       "domain": "mac-local",
       "title": "| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13348,7 +13348,7 @@
       "domain": "mac-local",
       "title": "This is the working file-by-file audit so future sections don't drift.",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13357,7 +13357,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 agileplus-specs/           # submodule (not initialized locally)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13366,7 +13366,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 config/                    # 20+ YAMLs (lanes, models, runners, pillars\u2026)",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13375,7 +13375,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 eval/                      # TB2 leaderboard, route matrix, pillars, budget",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13384,7 +13384,7 @@
       "domain": "mac-local",
       "title": "| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13393,7 +13393,7 @@
       "domain": "mac-local",
       "title": "| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13402,7 +13402,7 @@
       "domain": "mac-local",
       "title": "authorship audit (see `IMPLEMENTATION_PLAN.md` \u00a76 + `EVAL_ARCHITECTURE.md`",
       "status": "local",
-      "evidence": "/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/desktop-promotion-plan-and-contract-20260816/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13411,7 +13411,7 @@
       "domain": "mac-local",
       "title": "formula: \"sum(pillar_score * weight) * motion_multiplier\"",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/config/eval_pillars.yaml",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/config/eval_pillars.yaml",
       "notes": "",
       "source": "mac-local"
     },
@@ -13420,7 +13420,7 @@
       "domain": "mac-local",
       "title": "formula: \"sum(pillar_score * weight) * motion_multiplier\"",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/config/eval_pillars.yaml",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/config/eval_pillars.yaml",
       "notes": "",
       "source": "mac-local"
     },
@@ -13429,7 +13429,7 @@
       "domain": "mac-local",
       "title": "This audit used creator model cards, official runtime documentation/releases,",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13438,7 +13438,7 @@
       "domain": "mac-local",
       "title": "advanced from audited head `0cf7e3d21581b169b4df1de8bf01316000e2fbb7`",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13447,7 +13447,7 @@
       "domain": "mac-local",
       "title": "when the audit captured all 40 hexadecimal characters; abbreviated card/API",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13456,7 +13456,7 @@
       "domain": "mac-local",
       "title": "| Family | Publisher artifacts and audited identity | Planning consequence |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13465,7 +13465,7 @@
       "domain": "mac-local",
       "title": "at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13474,7 +13474,7 @@
       "domain": "mac-local",
       "title": "- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13483,7 +13483,7 @@
       "domain": "mac-local",
       "title": "signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13492,7 +13492,7 @@
       "domain": "mac-local",
       "title": "primary sources and immutable revisions in this audit. The high-value review",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13501,7 +13501,7 @@
       "domain": "mac-local",
       "title": "| Bonsai 27B is an MoE because it is unusually small on disk. | The pinned Bonsai AWQ config proves a dense `Qwen3_5` architecture, but neither Qwen3.5 nor Qwen3.6 base ancestry is proven by the audit",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13510,7 +13510,7 @@
       "domain": "mac-local",
       "title": "| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13519,7 +13519,7 @@
       "domain": "mac-local",
       "title": "| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13528,7 +13528,7 @@
       "domain": "mac-local",
       "title": "same model revision, prompt template, parser, runtime, and evaluator are run by",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13537,7 +13537,7 @@
       "domain": "mac-local",
       "title": "Owner: ForgeCode audit (this repo)",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13546,7 +13546,7 @@
       "domain": "mac-local",
       "title": "Status: v1 \u2014 research + audit only. No code changes yet.",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13555,7 +13555,7 @@
       "domain": "mac-local",
       "title": "| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13564,7 +13564,7 @@
       "domain": "mac-local",
       "title": "| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13573,7 +13573,7 @@
       "domain": "mac-local",
       "title": "| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13582,7 +13582,7 @@
       "domain": "mac-local",
       "title": "This is the working file-by-file audit so future sections don't drift.",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13591,7 +13591,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 agileplus-specs/           # submodule (not initialized locally)",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13600,7 +13600,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 config/                    # 20+ YAMLs (lanes, models, runners, pillars\u2026)",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13609,7 +13609,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 eval/                      # TB2 leaderboard, route matrix, pillars, budget",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13618,7 +13618,7 @@
       "domain": "mac-local",
       "title": "| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13627,7 +13627,7 @@
       "domain": "mac-local",
       "title": "| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13636,7 +13636,7 @@
       "domain": "mac-local",
       "title": "authorship audit (see `IMPLEMENTATION_PLAN.md` \u00a76 + `EVAL_ARCHITECTURE.md`",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-harness/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13645,7 +13645,7 @@
       "domain": "mac-local",
       "title": "This audit used creator model cards, official runtime documentation/releases,",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13654,7 +13654,7 @@
       "domain": "mac-local",
       "title": "advanced from audited head `0cf7e3d21581b169b4df1de8bf01316000e2fbb7`",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13663,7 +13663,7 @@
       "domain": "mac-local",
       "title": "when the audit captured all 40 hexadecimal characters; abbreviated card/API",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13672,7 +13672,7 @@
       "domain": "mac-local",
       "title": "| Family | Publisher artifacts and audited identity | Planning consequence |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13681,7 +13681,7 @@
       "domain": "mac-local",
       "title": "at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13690,7 +13690,7 @@
       "domain": "mac-local",
       "title": "- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13699,7 +13699,7 @@
       "domain": "mac-local",
       "title": "signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13708,7 +13708,7 @@
       "domain": "mac-local",
       "title": "primary sources and immutable revisions in this audit. The high-value review",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13717,7 +13717,7 @@
       "domain": "mac-local",
       "title": "| Bonsai 27B is an MoE because it is unusually small on disk. | The pinned Bonsai AWQ config proves a dense `Qwen3_5` architecture, but neither Qwen3.5 nor Qwen3.6 base ancestry is proven by the audit",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13726,7 +13726,7 @@
       "domain": "mac-local",
       "title": "| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13735,7 +13735,7 @@
       "domain": "mac-local",
       "title": "| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13744,7 +13744,7 @@
       "domain": "mac-local",
       "title": "same model revision, prompt template, parser, runtime, and evaluator are run by",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13753,7 +13753,7 @@
       "domain": "mac-local",
       "title": "Owner: ForgeCode audit (this repo)",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13762,7 +13762,7 @@
       "domain": "mac-local",
       "title": "Status: v1 \u2014 research + audit only. No code changes yet.",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13771,7 +13771,7 @@
       "domain": "mac-local",
       "title": "| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13780,7 +13780,7 @@
       "domain": "mac-local",
       "title": "| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13789,7 +13789,7 @@
       "domain": "mac-local",
       "title": "| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13798,7 +13798,7 @@
       "domain": "mac-local",
       "title": "This is the working file-by-file audit so future sections don't drift.",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13807,7 +13807,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 agileplus-specs/           # submodule (not initialized locally)",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13816,7 +13816,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 config/                    # 20+ YAMLs (lanes, models, runners, pillars\u2026)",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13825,7 +13825,7 @@
       "domain": "mac-local",
       "title": "\u251c\u2500\u2500 eval/                      # TB2 leaderboard, route matrix, pillars, budget",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13834,7 +13834,7 @@
       "domain": "mac-local",
       "title": "| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13843,7 +13843,7 @@
       "domain": "mac-local",
       "title": "| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -13852,7 +13852,7 @@
       "domain": "mac-local",
       "title": "authorship audit (see `IMPLEMENTATION_PLAN.md` \u00a76 + `EVAL_ARCHITECTURE.md`",
       "status": "local",
-      "evidence": "/Users/kooshapari/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
+      "evidence": "/Users/<REDACTED>/CodeProjects/Phenotype/repos/tgt/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md",
       "notes": "",
       "source": "mac-local"
     },
@@ -16739,7 +16739,7 @@
     {
       "id": "GIT-00321",
       "domain": "git-history",
-      "title": "da495cd Merge pull request #97 from KooshaPari/chore/agileplus-bootstrap",
+      "title": "da495cd Merge pull request #97 from <REDACTED>/chore/agileplus-bootstrap",
       "status": "historical-commit",
       "evidence": "pheno-harness",
       "notes": "",
@@ -17117,7 +17117,7 @@
     {
       "id": "GIT-00363",
       "domain": "git-history",
-      "title": "d9fca4b Merge pull request #65 from KooshaPari/codex/scorecard-workflow",
+      "title": "d9fca4b Merge pull request #65 from <REDACTED>/codex/scorecard-workflow",
       "status": "historical-commit",
       "evidence": "hwLedger",
       "notes": "",
@@ -17144,7 +17144,7 @@
     {
       "id": "GIT-00366",
       "domain": "git-history",
-      "title": "fb503b1 Merge pull request #57 from KooshaPari/ci/add-cargo-audit-2026-04-27-final",
+      "title": "fb503b1 Merge pull request #57 from <REDACTED>/ci/add-cargo-audit-2026-04-27-final",
       "status": "historical-commit",
       "evidence": "hwLedger",
       "notes": "",
@@ -19880,7 +19880,7 @@
     {
       "id": "GIT-00670",
       "domain": "git-history",
-      "title": "5fdcebca5 Merge pull request #1156 from KooshaPari/chore/repoint-phenodesign-templates",
+      "title": "5fdcebca5 Merge pull request #1156 from <REDACTED>/chore/repoint-phenodesign-templates",
       "status": "historical-commit",
       "evidence": "thegent",
       "notes": "",
@@ -21455,7 +21455,7 @@
     {
       "id": "GIT-00845",
       "domain": "git-history",
-      "title": "3efb0d05 Merge pull request #272 from KooshaPari/audit/wave-32-reaudit",
+      "title": "3efb0d05 Merge pull request #272 from <REDACTED>/audit/wave-32-reaudit",
       "status": "historical-commit",
       "evidence": "SessionLedger",
       "notes": "",
@@ -21752,7 +21752,7 @@
     {
       "id": "GIT-00878",
       "domain": "git-history",
-      "title": "74f6c42e chore(deps): bump KooshaPari/phenoShared/.github/workflows/security-guard-hook-audit.yml (#490)",
+      "title": "74f6c42e chore(deps): bump <REDACTED>/phenoShared/.github/workflows/security-guard-hook-audit.yml (#490)",
       "status": "historical-commit",
       "evidence": "HeliosLab",
       "notes": "",
@@ -22049,7 +22049,7 @@
     {
       "id": "GIT-00911",
       "domain": "git-history",
-      "title": "da495cde Merge pull request #97 from KooshaPari/chore/agileplus-bootstrap",
+      "title": "da495cde Merge pull request #97 from <REDACTED>/chore/agileplus-bootstrap",
       "status": "historical-commit",
       "evidence": "tgt",
       "notes": "",
@@ -25343,7 +25343,7 @@
     {
       "id": "GIT-01277",
       "domain": "git-history",
-      "title": "04255cdbe Merge pull request #144 from KooshaPari/feat/cross-repo-audit-wave2",
+      "title": "04255cdbe Merge pull request #144 from <REDACTED>/feat/cross-repo-audit-wave2",
       "status": "historical-commit",
       "evidence": "phenotype-archive-2026-08-10-working",
       "notes": "",
@@ -25352,7 +25352,7 @@
     {
       "id": "GIT-01278",
       "domain": "git-history",
-      "title": "66120c121 Merge pull request #85 from KooshaPari/feat/cross-repo-audit-fixes",
+      "title": "66120c121 Merge pull request #85 from <REDACTED>/feat/cross-repo-audit-fixes",
       "status": "historical-commit",
       "evidence": "phenotype-archive-2026-08-10-working",
       "notes": "",
@@ -28133,7 +28133,7 @@
     {
       "id": "GIT-01587",
       "domain": "git-history",
-      "title": "5fdcebca5 Merge pull request #1156 from KooshaPari/chore/repoint-phenodesign-templates",
+      "title": "5fdcebca5 Merge pull request #1156 from <REDACTED>/chore/repoint-phenodesign-templates",
       "status": "historical-commit",
       "evidence": "thegent-mergify",
       "notes": "",
@@ -29528,7 +29528,7 @@
     {
       "id": "GIT-01742",
       "domain": "git-history",
-      "title": "7091705 Merge pull request #78 from KooshaPari/dependabot/github_actions/ossf/scorecard-action-13ec8c77e8a5dae7e0a0d47bde3e3004df15d34f",
+      "title": "7091705 Merge pull request #78 from <REDACTED>/dependabot/github_actions/ossf/scorecard-action-13ec8c77e8a5dae7e0a0d47bde3e3004df15d34f",
       "status": "historical-commit",
       "evidence": "PlayCua",
       "notes": "",
@@ -29546,7 +29546,7 @@
     {
       "id": "GIT-01744",
       "domain": "git-history",
-      "title": "6dbe9e9 Merge pull request #68 from KooshaPari/codex/scorecard-workflow",
+      "title": "6dbe9e9 Merge pull request #68 from <REDACTED>/codex/scorecard-workflow",
       "status": "historical-commit",
       "evidence": "PlayCua",
       "notes": "",
@@ -29789,7 +29789,7 @@
     {
       "id": "GIT-01771",
       "domain": "git-history",
-      "title": "d359433 Merge pull request #23 from KooshaPari/ci/add-cargo-audit-2026-04-27-batch4",
+      "title": "d359433 Merge pull request #23 from <REDACTED>/ci/add-cargo-audit-2026-04-27-batch4",
       "status": "historical-commit",
       "evidence": "phenotype-journeys",
       "notes": "",
@@ -31283,7 +31283,7 @@
     {
       "id": "GIT-01937",
       "domain": "git-history",
-      "title": "7ac99e5 chore(deps): bump KooshaPari/phenotype-shared/.github/workflows/reusable-scorecard.yml (#105)",
+      "title": "7ac99e5 chore(deps): bump <REDACTED>/phenotype-shared/.github/workflows/reusable-scorecard.yml (#105)",
       "status": "historical-commit",
       "evidence": "PhenoPlugins",
       "notes": "",
@@ -33380,7 +33380,7 @@
     {
       "id": "GIT-02170",
       "domain": "git-history",
-      "title": "d365f36 Merge pull request #67 from KooshaPari/codex/scorecard-action-permissions",
+      "title": "d365f36 Merge pull request #67 from <REDACTED>/codex/scorecard-action-permissions",
       "status": "historical-commit",
       "evidence": "ResearchLedger",
       "notes": "",
@@ -33398,7 +33398,7 @@
     {
       "id": "GIT-02172",
       "domain": "git-history",
-      "title": "bbb99f4 Merge pull request #62 from KooshaPari/fix/scorecard-codeql-pin-retry-20260825",
+      "title": "bbb99f4 Merge pull request #62 from <REDACTED>/fix/scorecard-codeql-pin-retry-20260825",
       "status": "historical-commit",
       "evidence": "ResearchLedger",
       "notes": "",
@@ -33740,7 +33740,7 @@
     {
       "id": "GIT-02210",
       "domain": "git-history",
-      "title": "1a4711a Merge pull request #38 from KooshaPari/ci/add-cargo-audit-2026-04-27-batch2",
+      "title": "1a4711a Merge pull request #38 from <REDACTED>/ci/add-cargo-audit-2026-04-27-batch2",
       "status": "historical-commit",
       "evidence": "PhenoVCS",
       "notes": "",
@@ -35524,7 +35524,7 @@
       "domain": "github-prs",
       "title": "feat: comprehensive audit scorecard with 155 pillars and full gap remediation",
       "status": "pr",
-      "evidence": "KooshaPari/Tracera #1001 | https://github.com/KooshaPari/Tracera/pull/1001",
+      "evidence": "<REDACTED>/Tracera #1001 | https://github.com/KooshaPari/Tracera/pull/1001",
       "notes": "pr-audit-scorecard",
       "source": "github-prs"
     },
@@ -35659,7 +35659,7 @@
       "domain": "github-prs",
       "title": "chore(agileplus): bootstrap .agileplus/specs, .phenotype, scorecard, governance",
       "status": "pr",
-      "evidence": "KooshaPari/pheno-harness #97 | https://github.com/KooshaPari/pheno-harness/pull/97",
+      "evidence": "<REDACTED>/pheno-harness #97 | https://github.com/KooshaPari/pheno-harness/pull/97",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -35668,7 +35668,7 @@
       "domain": "github-prs",
       "title": "chore(agileplus): bootstrap .agileplus/specs, .phenotype, scorecard, FUNDING",
       "status": "pr",
-      "evidence": "KooshaPari/SessionLedger #522 | https://github.com/KooshaPari/SessionLedger/pull/522",
+      "evidence": "<REDACTED>/SessionLedger #522 | https://github.com/KooshaPari/SessionLedger/pull/522",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -35677,7 +35677,7 @@
       "domain": "github-prs",
       "title": "docs: WP01 evidence gap closure + public-audit runner portability",
       "status": "pr",
-      "evidence": "KooshaPari/CivicSurvival-public #81 | https://github.com/KooshaPari/CivicSurvival-public/pull/81",
+      "evidence": "<REDACTED>/CivicSurvival-public #81 | https://github.com/KooshaPari/CivicSurvival-public/pull/81",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -35686,7 +35686,7 @@
       "domain": "github-prs",
       "title": "feat(civic): WP02-A FlatBuffers schema contract gate + 4/4 public-audit gates",
       "status": "pr",
-      "evidence": "KooshaPari/CivicSurvival-public #87 | https://github.com/KooshaPari/CivicSurvival-public/pull/87",
+      "evidence": "<REDACTED>/CivicSurvival-public #87 | https://github.com/KooshaPari/CivicSurvival-public/pull/87",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -35695,7 +35695,7 @@
       "domain": "github-prs",
       "title": "docs(governance): track HeliosCLI work externally in AgilePlus",
       "status": "pr",
-      "evidence": "KooshaPari/helios-cli #644 | https://github.com/KooshaPari/helios-cli/pull/644",
+      "evidence": "<REDACTED>/helios-cli #644 | https://github.com/KooshaPari/helios-cli/pull/644",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -35704,7 +35704,7 @@
       "domain": "github-prs",
       "title": "feat(civic): WP02-B 6th public-audit gate \u2014 cross-language FlatBuffers validation",
       "status": "pr",
-      "evidence": "KooshaPari/CivicSurvival-public #89 | https://github.com/KooshaPari/CivicSurvival-public/pull/89",
+      "evidence": "<REDACTED>/CivicSurvival-public #89 | https://github.com/KooshaPari/CivicSurvival-public/pull/89",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -35713,7 +35713,7 @@
       "domain": "github-prs",
       "title": "fix(agileplus): guard unavailable worklog command",
       "status": "pr",
-      "evidence": "KooshaPari/local-ops #5 | https://github.com/KooshaPari/local-ops/pull/5",
+      "evidence": "<REDACTED>/local-ops #5 | https://github.com/KooshaPari/local-ops/pull/5",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -35722,7 +35722,7 @@
       "domain": "github-prs",
       "title": "fix(agileplus): guard unavailable worklog command",
       "status": "pr",
-      "evidence": "KooshaPari/local-ops #2 | https://github.com/KooshaPari/local-ops/pull/2",
+      "evidence": "<REDACTED>/local-ops #2 | https://github.com/KooshaPari/local-ops/pull/2",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -35731,7 +35731,7 @@
       "domain": "github-prs",
       "title": "feat(civic): WP02-A binary round-trip gate (5th public-audit gate)",
       "status": "pr",
-      "evidence": "KooshaPari/CivicSurvival-public #88 | https://github.com/KooshaPari/CivicSurvival-public/pull/88",
+      "evidence": "<REDACTED>/CivicSurvival-public #88 | https://github.com/KooshaPari/CivicSurvival-public/pull/88",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -35740,7 +35740,7 @@
       "domain": "github-prs",
       "title": "feat: comprehensive audit scorecard with 155 pillars and full gap remediation",
       "status": "pr",
-      "evidence": "KooshaPari/Tracera #1001 | https://github.com/KooshaPari/Tracera/pull/1001",
+      "evidence": "<REDACTED>/Tracera #1001 | https://github.com/KooshaPari/Tracera/pull/1001",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -35749,7 +35749,7 @@
       "domain": "github-prs",
       "title": "feat(release): sign + notarize AgilePlus (v3)",
       "status": "pr",
-      "evidence": "KooshaPari/AgilePlus #1063 | https://github.com/KooshaPari/AgilePlus/pull/1063",
+      "evidence": "<REDACTED>/AgilePlus #1063 | https://github.com/KooshaPari/AgilePlus/pull/1063",
       "notes": "pr-agileplus",
       "source": "github-prs"
     },
@@ -37945,7 +37945,7 @@
       "domain": "github-commits",
       "title": "audit(v38): sharecli C04 scorecard \u2014 Security (L31-L40) (#131)",
       "status": "commit",
-      "evidence": "KooshaPari/sharecli e5d447ce | https://github.com/KooshaPari/sharecli/commit/e5d447ce687ffbd92e25b8d78e45eab5b5994748",
+      "evidence": "<REDACTED>/sharecli e5d447ce | https://github.com/KooshaPari/sharecli/commit/e5d447ce687ffbd92e25b8d78e45eab5b5994748",
       "notes": "commits-audit-scorecard",
       "source": "github-commits"
     },
@@ -37972,7 +37972,7 @@
       "domain": "github-commits",
       "title": "audit(v38): sync SessionLedger C00-C11 + SCORECARD",
       "status": "commit",
-      "evidence": "KooshaPari/zz-archive-phenotype-org-audits 25944338 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/259443389792fee4698985c9670e9b2f6dd55802",
+      "evidence": "<REDACTED>/zz-archive-phenotype-org-audits 25944338 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/259443389792fee4698985c9670e9b2f6dd55802",
       "notes": "commits-audit-scorecard",
       "source": "github-commits"
     },
@@ -38098,7 +38098,7 @@
       "domain": "github-commits",
       "title": "audit(v38): MelosViz C00-C11 scorecard mirror",
       "status": "commit",
-      "evidence": "KooshaPari/zz-archive-phenotype-org-audits b68f3270 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/b68f32708aaac30809a0004297e689742a5c1c5f",
+      "evidence": "<REDACTED>/zz-archive-phenotype-org-audits b68f3270 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/b68f32708aaac30809a0004297e689742a5c1c5f",
       "notes": "commits-audit-scorecard",
       "source": "github-commits"
     },
@@ -38422,7 +38422,7 @@
       "domain": "github-commits",
       "title": "docs(audits): Civis 71+/80-pillar scorecard 2026-07-08",
       "status": "commit",
-      "evidence": "KooshaPari/zz-archive-phenotype-org-audits 8d0fe67f | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/8d0fe67f642439d715269cc6d61444956ed0fc82",
+      "evidence": "<REDACTED>/zz-archive-phenotype-org-audits 8d0fe67f | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/8d0fe67f642439d715269cc6d61444956ed0fc82",
       "notes": "commits-audit-scorecard",
       "source": "github-commits"
     },

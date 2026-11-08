@@ -107,7 +107,7 @@ def main():
         if not p.is_file() or not digest(p).startswith(expected):
             bad_manifest.append(rel)
     archive = ROOT / 'chats/codex/sessions/01a0606a-b33a-7e52-934a-7774d75843a2.jsonl'
-    original = Path('/Users/kooshapari/.codex/sessions/2026/09/01/rollout-2026-09-01T21-40-00-01a0606a-b33a-7e52-934a-7774d75843a2.jsonl')
+    original = Path('/Users/<REDACTED>/.codex/sessions/2026/09/01/rollout-2026-09-01T21-40-00-01a0606a-b33a-7e52-934a-7774d75843a2.jsonl')
     records = [json.loads(line) for line in archive.read_text().splitlines() if line.strip()]
     with zipfile.ZipFile(ROOT / 'windows/audit-collect.zip') as z:
         zip_check = {'entries': len(z.infolist()), 'first_bad_crc_entry': z.testzip()}

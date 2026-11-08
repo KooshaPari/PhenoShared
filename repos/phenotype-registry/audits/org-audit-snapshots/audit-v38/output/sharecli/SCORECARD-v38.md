@@ -1,6 +1,6 @@
 # audit-v38 Scorecard — sharecli
 
-**Repo:** KooshaPari/sharecli
+**Repo:** <REDACTED>/sharecli
 **Date:** 2026-07-12
 **Repo-type profile:** CLI+daemon
 **Auditor:** cursor-agent cluster-fleet (C00–C11); T-200 FR-002 + threat/release lifts

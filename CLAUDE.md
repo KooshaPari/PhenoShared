@@ -1,7 +1,7 @@
 # CLAUDE.md - Audit System Project
 
 ## Project Overview
-Agent-operated product evaluation system for the KooshaPari portfolio (146 repositories). Inventories repos, measures behavior against a 3,598-criteria rubric, discovers gaps, and produces auditable scorecards.
+Agent-operated product evaluation system for the <REDACTED> portfolio (146 repositories). Inventories repos, measures behavior against a 3,598-criteria rubric, discovers gaps, and produces auditable scorecards.
 
 ## Canonical Context
 **Read AGENTS.md first** - it contains the consolidated portfolio context, execution protocol, evaluation methodology, and quality gates.

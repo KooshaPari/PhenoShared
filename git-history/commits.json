@@ -1281,7 +1281,7 @@
   },
   {
     "repo": "pheno-harness",
-    "commit": "da495cd Merge pull request #97 from KooshaPari/chore/agileplus-bootstrap"
+    "commit": "da495cd Merge pull request #97 from <REDACTED>/chore/agileplus-bootstrap"
   },
   {
     "repo": "pheno-harness",
@@ -1449,7 +1449,7 @@
   },
   {
     "repo": "hwLedger",
-    "commit": "d9fca4b Merge pull request #65 from KooshaPari/codex/scorecard-workflow"
+    "commit": "d9fca4b Merge pull request #65 from <REDACTED>/codex/scorecard-workflow"
   },
   {
     "repo": "hwLedger",
@@ -1461,7 +1461,7 @@
   },
   {
     "repo": "hwLedger",
-    "commit": "fb503b1 Merge pull request #57 from KooshaPari/ci/add-cargo-audit-2026-04-27-final"
+    "commit": "fb503b1 Merge pull request #57 from <REDACTED>/ci/add-cargo-audit-2026-04-27-final"
   },
   {
     "repo": "hwLedger",
@@ -2677,7 +2677,7 @@
   },
   {
     "repo": "thegent",
-    "commit": "5fdcebca5 Merge pull request #1156 from KooshaPari/chore/repoint-phenodesign-templates"
+    "commit": "5fdcebca5 Merge pull request #1156 from <REDACTED>/chore/repoint-phenodesign-templates"
   },
   {
     "repo": "thegent",
@@ -3377,7 +3377,7 @@
   },
   {
     "repo": "SessionLedger",
-    "commit": "3efb0d05 Merge pull request #272 from KooshaPari/audit/wave-32-reaudit"
+    "commit": "3efb0d05 Merge pull request #272 from <REDACTED>/audit/wave-32-reaudit"
   },
   {
     "repo": "SessionLedger",
@@ -3509,7 +3509,7 @@
   },
   {
     "repo": "HeliosLab",
-    "commit": "74f6c42e chore(deps): bump KooshaPari/phenoShared/.github/workflows/security-guard-hook-audit.yml (#490)"
+    "commit": "74f6c42e chore(deps): bump <REDACTED>/phenoShared/.github/workflows/security-guard-hook-audit.yml (#490)"
   },
   {
     "repo": "HeliosLab",
@@ -3641,7 +3641,7 @@
   },
   {
     "repo": "tgt",
-    "commit": "da495cde Merge pull request #97 from KooshaPari/chore/agileplus-bootstrap"
+    "commit": "da495cde Merge pull request #97 from <REDACTED>/chore/agileplus-bootstrap"
   },
   {
     "repo": "tgt",
@@ -5105,11 +5105,11 @@
   },
   {
     "repo": "phenotype-archive-2026-08-10-working",
-    "commit": "04255cdbe Merge pull request #144 from KooshaPari/feat/cross-repo-audit-wave2"
+    "commit": "04255cdbe Merge pull request #144 from <REDACTED>/feat/cross-repo-audit-wave2"
   },
   {
     "repo": "phenotype-archive-2026-08-10-working",
-    "commit": "66120c121 Merge pull request #85 from KooshaPari/feat/cross-repo-audit-fixes"
+    "commit": "66120c121 Merge pull request #85 from <REDACTED>/feat/cross-repo-audit-fixes"
   },
   {
     "repo": "phenotype-archive-2026-08-10-working",
@@ -6345,7 +6345,7 @@
   },
   {
     "repo": "thegent-mergify",
-    "commit": "5fdcebca5 Merge pull request #1156 from KooshaPari/chore/repoint-phenodesign-templates"
+    "commit": "5fdcebca5 Merge pull request #1156 from <REDACTED>/chore/repoint-phenodesign-templates"
   },
   {
     "repo": "thegent-mergify",
@@ -6965,7 +6965,7 @@
   },
   {
     "repo": "PlayCua",
-    "commit": "7091705 Merge pull request #78 from KooshaPari/dependabot/github_actions/ossf/scorecard-action-13ec8c77e8a5dae7e0a0d47bde3e3004df15d34f"
+    "commit": "7091705 Merge pull request #78 from <REDACTED>/dependabot/github_actions/ossf/scorecard-action-13ec8c77e8a5dae7e0a0d47bde3e3004df15d34f"
   },
   {
     "repo": "PlayCua",
@@ -6973,7 +6973,7 @@
   },
   {
     "repo": "PlayCua",
-    "commit": "6dbe9e9 Merge pull request #68 from KooshaPari/codex/scorecard-workflow"
+    "commit": "6dbe9e9 Merge pull request #68 from <REDACTED>/codex/scorecard-workflow"
   },
   {
     "repo": "PlayCua",
@@ -7081,7 +7081,7 @@
   },
   {
     "repo": "phenotype-journeys",
-    "commit": "d359433 Merge pull request #23 from KooshaPari/ci/add-cargo-audit-2026-04-27-batch4"
+    "commit": "d359433 Merge pull request #23 from <REDACTED>/ci/add-cargo-audit-2026-04-27-batch4"
   },
   {
     "repo": "phenotype-journeys",
@@ -7745,7 +7745,7 @@
   },
   {
     "repo": "PhenoPlugins",
-    "commit": "7ac99e5 chore(deps): bump KooshaPari/phenotype-shared/.github/workflows/reusable-scorecard.yml (#105)"
+    "commit": "7ac99e5 chore(deps): bump <REDACTED>/phenotype-shared/.github/workflows/reusable-scorecard.yml (#105)"
   },
   {
     "repo": "PhenoPlugins",
@@ -8677,7 +8677,7 @@
   },
   {
     "repo": "ResearchLedger",
-    "commit": "d365f36 Merge pull request #67 from KooshaPari/codex/scorecard-action-permissions"
+    "commit": "d365f36 Merge pull request #67 from <REDACTED>/codex/scorecard-action-permissions"
   },
   {
     "repo": "ResearchLedger",
@@ -8685,7 +8685,7 @@
   },
   {
     "repo": "ResearchLedger",
-    "commit": "bbb99f4 Merge pull request #62 from KooshaPari/fix/scorecard-codeql-pin-retry-20260825"
+    "commit": "bbb99f4 Merge pull request #62 from <REDACTED>/fix/scorecard-codeql-pin-retry-20260825"
   },
   {
     "repo": "ResearchLedger",
@@ -8837,7 +8837,7 @@
   },
   {
     "repo": "PhenoVCS",
-    "commit": "1a4711a Merge pull request #38 from KooshaPari/ci/add-cargo-audit-2026-04-27-batch2"
+    "commit": "1a4711a Merge pull request #38 from <REDACTED>/ci/add-cargo-audit-2026-04-27-batch2"
   },
   {
     "repo": "PhenoVCS",

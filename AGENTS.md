@@ -9,7 +9,7 @@
 ## 1. Portfolio Model (Canonical)
 
 ### 1.1 Current State
-- **146 repositories** owned by KooshaPari on GitHub
+- **146 repositories** owned by <REDACTED> on GitHub
 - **78 actionable** agent-owned repositories (63 managed + 15 incubators)
 - **55 retired** after closure gates
 - **13 frozen** references/historical showcase
@@ -235,7 +235,7 @@ mandate + observations
 | Document | Location | Role |
 |----------|----------|------|
 | Portfolio Control v0.1 | phenotype-portfolio-control/ | Master control system, 146 inventory, family map |
-| Rationalization Master Plan | kooshapari_portfolio_rationalization/ | Disposition register, execution queue |
+| Rationalization Master Plan | <REDACTED>_portfolio_rationalization/ | Disposition register, execution queue |
 | Execution Correction | EXECUTION-CORRECTION.md | Outcomes, coordinator/worker responsibilities |
 | Evaluation Protocol v0.2 | product-evaluation-protocol-v0.2/ | Evaluation loop, methodology |
 

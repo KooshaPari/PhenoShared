@@ -1,6 +1,6 @@
 ﻿# audit-v38 Scorecard â€” sharecli
 
-**Repo:** KooshaPari/sharecli
+**Repo:** <REDACTED>/sharecli
 **Date:** 2026-08-31 (post-de8c2e2 Plan 805 Wave17 C09 L81.9 Undo/restore model merge)
 **Repo-type profile:** CLI+daemon
 **Auditor:** cursor-agent cluster-fleet (C00â€“C11); T-200 FR-002 + threat/release lifts

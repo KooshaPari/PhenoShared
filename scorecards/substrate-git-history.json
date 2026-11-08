@@ -7,7 +7,7 @@
     "total_commits": 15,
     "contributor_count": 1,
     "contributors": [
-      "KooshaPari <koosha@example.com>"
+      "<REDACTED> <<REDACTED>@example.com>"
     ],
     "repo_span_days": 1,
     "commits_per_day": 15.0,
@@ -2138,7 +2138,7 @@
     },
     {
       "id": "G-0568",
-      "title": "5fdcebca5 Merge pull request #1156 from KooshaPari/chore/repoint-phenodesign-templates",
+      "title": "5fdcebca5 Merge pull request #1156 from <REDACTED>/chore/repoint-phenodesign-templates",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -4553,7 +4553,7 @@
     },
     {
       "id": "G-1182",
-      "title": "bbb99f4 Merge pull request #62 from KooshaPari/fix/scorecard-codeql-pin-retry-20260825",
+      "title": "bbb99f4 Merge pull request #62 from <REDACTED>/fix/scorecard-codeql-pin-retry-20260825",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -4973,7 +4973,7 @@
     },
     {
       "id": "G-0662",
-      "title": "6dbe9e9 Merge pull request #68 from KooshaPari/codex/scorecard-workflow",
+      "title": "6dbe9e9 Merge pull request #68 from <REDACTED>/codex/scorecard-workflow",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -5568,7 +5568,7 @@
     },
     {
       "id": "G-0701",
-      "title": "74f6c42e chore(deps): bump KooshaPari/phenoShared/.github/workflows/security-guard-hook-audit.yml (#490)",
+      "title": "74f6c42e chore(deps): bump <REDACTED>/phenoShared/.github/workflows/security-guard-hook-audit.yml (#490)",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -7248,7 +7248,7 @@
     },
     {
       "id": "G-1349",
-      "title": "d359433 Merge pull request #23 from KooshaPari/ci/add-cargo-audit-2026-04-27-batch4",
+      "title": "d359433 Merge pull request #23 from <REDACTED>/ci/add-cargo-audit-2026-04-27-batch4",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -11728,7 +11728,7 @@
     },
     {
       "id": "G-1392",
-      "title": "da495cde Merge pull request #97 from KooshaPari/chore/agileplus-bootstrap",
+      "title": "da495cde Merge pull request #97 from <REDACTED>/chore/agileplus-bootstrap",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -17783,7 +17783,7 @@
     },
     {
       "id": "G-0686",
-      "title": "7091705 Merge pull request #78 from KooshaPari/dependabot/github_actions/ossf/scorecard-action-13ec8c77e8a5dae7e0a0d47bde3e3004df15d34f",
+      "title": "7091705 Merge pull request #78 from <REDACTED>/dependabot/github_actions/ossf/scorecard-action-13ec8c77e8a5dae7e0a0d47bde3e3004df15d34f",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -20968,7 +20968,7 @@
     },
     {
       "id": "G-0741",
-      "title": "7ac99e5 chore(deps): bump KooshaPari/phenotype-shared/.github/workflows/reusable-scorecard.yml (#105)",
+      "title": "7ac99e5 chore(deps): bump <REDACTED>/phenotype-shared/.github/workflows/reusable-scorecard.yml (#105)",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -28283,7 +28283,7 @@
     },
     {
       "id": "G-1626",
-      "title": "fb503b1 Merge pull request #57 from KooshaPari/ci/add-cargo-audit-2026-04-27-final",
+      "title": "fb503b1 Merge pull request #57 from <REDACTED>/ci/add-cargo-audit-2026-04-27-final",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -30943,7 +30943,7 @@
     },
     {
       "id": "G-0384",
-      "title": "3efb0d05 Merge pull request #272 from KooshaPari/audit/wave-32-reaudit",
+      "title": "3efb0d05 Merge pull request #272 from <REDACTED>/audit/wave-32-reaudit",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -32308,7 +32308,7 @@
     },
     {
       "id": "G-1391",
-      "title": "da495cd Merge pull request #97 from KooshaPari/chore/agileplus-bootstrap",
+      "title": "da495cd Merge pull request #97 from <REDACTED>/chore/agileplus-bootstrap",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -36683,7 +36683,7 @@
     },
     {
       "id": "G-0603",
-      "title": "66120c121 Merge pull request #85 from KooshaPari/feat/cross-repo-audit-fixes",
+      "title": "66120c121 Merge pull request #85 from <REDACTED>/feat/cross-repo-audit-fixes",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -37943,7 +37943,7 @@
     },
     {
       "id": "G-1350",
-      "title": "d365f36 Merge pull request #67 from KooshaPari/codex/scorecard-action-permissions",
+      "title": "d365f36 Merge pull request #67 from <REDACTED>/codex/scorecard-action-permissions",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [
@@ -46973,7 +46973,7 @@
     },
     {
       "id": "G-1390",
-      "title": "d9fca4b Merge pull request #65 from KooshaPari/codex/scorecard-workflow",
+      "title": "d9fca4b Merge pull request #65 from <REDACTED>/codex/scorecard-workflow",
       "domain": "git-history",
       "status": "missing",
       "applicable_products": [

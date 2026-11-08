@@ -954,12 +954,12 @@ G-0022,github-commits,audit: cold-start round 3 scorecard (#970),historical,autu
 G-0023,github,chinmay-farkya/report-and-poc-templates/README.md,reference,https://github.com/chinmay-farkya/report-and-poc-templates,GitHub: gh-audit-template,github
 G-0023,git-history,"0248fc16 feat(triage): add minhash, bloom, embeddings, hybrid_pipeline, ast_tokenize (audit recs #1-#5)",historical,PhenoObservability,,git-history
 G-0023,git-branches,remotes/agileplus-local/HEAD -> agileplus-local/fix/git-integration-contract-20260817,historical,phenotype-omlx,,git-branches
-G-0023,github-prs,"chore(agileplus): bootstrap .agileplus/specs, .phenotype, scorecard, FUNDING",historical,KooshaPari/SessionLedger #522 | https://github.com/KooshaPari/SessionLedger/pull/522,pr-agileplus,github-prs
+G-0023,github-prs,"chore(agileplus): bootstrap .agileplus/specs, .phenotype, scorecard, FUNDING",historical,<REDACTED>/SessionLedger #522 | https://github.com/KooshaPari/SessionLedger/pull/522,pr-agileplus,github-prs
 G-0023,github-commits,audit: daily dual-use audit scorecard,historical,preston-check/preston-check 64e22e55 | https://github.com/preston-check/preston-check/commit/64e22e55686a5348d30f7a7167ca8ee0ab3a3974,commits-audit-scorecard,github-commits
 G-0024,github,chorus-codes/chorus/planning/audit-mode.md,reference,https://github.com/chorus-codes/chorus,GitHub: gh-audit-template,github
 G-0024,git-history,"0248fc16e feat(triage): add minhash, bloom, embeddings, hybrid_pipeline, ast_tokenize (audit recs #1-#5)",historical,thegent,,git-history
 G-0024,git-branches,remotes/agileplus-local/HEAD -> agileplus-local/fix/lockfile-resolver-integrity-20260814,historical,portage,,git-branches
-G-0024,github-prs,"chore(agileplus): bootstrap .agileplus/specs, .phenotype, scorecard, governance",historical,KooshaPari/pheno-harness #97 | https://github.com/KooshaPari/pheno-harness/pull/97,pr-agileplus,github-prs
+G-0024,github-prs,"chore(agileplus): bootstrap .agileplus/specs, .phenotype, scorecard, governance",historical,<REDACTED>/pheno-harness #97 | https://github.com/KooshaPari/pheno-harness/pull/97,pr-agileplus,github-prs
 G-0024,github-commits,Audit fixes + new templates for the AI CV Builder (operator-only) (#53),historical,deepakbanarjee/printosky 1bb278a8 | https://github.com/deepakbanarjee/printosky/commit/1bb278a8c9f3461509feaa28416236da10fe619f,commits-audit-template,github-commits
 G-0025,github,CyanAutomation/motioninocean/scripts/audit-template.js,reference,https://github.com/CyanAutomation/motioninocean,GitHub: gh-audit-template,github
 G-0025,git-history,025c213d chore(workflows): standardize to ci/audit/deny/scorecard/release,historical,HeliosLab,,git-history
@@ -989,28 +989,28 @@ G-0029,github-commits,Audit Template Builder build 41: optional DOE Audit Templa
 G-0030,github,dr3d/prethinker/scripts/audit_source_surface_gaps.py,reference,https://github.com/dr3d/prethinker,GitHub: gh-audit_scorecard,github
 G-0030,git-history,0293876bc fix: update scorecard workflow to use current action versions,historical,pheno,,git-history
 G-0030,git-branches,remotes/agileplus-source/docs-preservation-fixes,historical,Planify2,,git-branches
-G-0030,github-prs,docs: WP01 evidence gap closure + public-audit runner portability,historical,KooshaPari/CivicSurvival-public #81 | https://github.com/KooshaPari/CivicSurvival-public/pull/81,pr-agileplus,github-prs
+G-0030,github-prs,docs: WP01 evidence gap closure + public-audit runner portability,historical,<REDACTED>/CivicSurvival-public #81 | https://github.com/KooshaPari/CivicSurvival-public/pull/81,pr-agileplus,github-prs
 G-0030,github-commits,Audit Template Builder: proposals no longer require the DOE audit-template uploads (#594),historical,nwood3764-sys/ees-platform 9fed9c4c | https://github.com/nwood3764-sys/ees-platform/commit/9fed9c4c701c36cad966095800d5233512983687,commits-audit-template,github-commits
 G-0031,github,drmoisan/TaskMaster/.claude/skills/policy-audit-template-usage/SKILL.md,reference,https://github.com/drmoisan/TaskMaster,GitHub: gh-audit-template,github
 G-0031,git-history,02b3767 feat(scorecard): lift nanovms 62 -> 75+ (R-A P2: update + release + deps + i18n + a11y + cross-compile) (#82),historical,nanovms,,git-history
 G-0031,git-branches,remotes/agileplus-source/docs/preservation-manifests-20260729,historical,Planify2,,git-branches
-G-0031,github-prs,docs(governance): track HeliosCLI work externally in AgilePlus,historical,KooshaPari/helios-cli #644 | https://github.com/KooshaPari/helios-cli/pull/644,pr-agileplus,github-prs
+G-0031,github-prs,docs(governance): track HeliosCLI work externally in AgilePlus,historical,<REDACTED>/helios-cli #644 | https://github.com/KooshaPari/helios-cli/pull/644,pr-agileplus,github-prs
 G-0031,github-commits,Audit templates auto-populate table-based requirements,historical,jacobevci-lab/Fornost-GRC 528064e4 | https://github.com/jacobevci-lab/Fornost-GRC/commit/528064e49e26640398218001511e9f4e8a3b9f46,commits-audit-template,github-commits
 G-0032,github,dzlab/deeplearning.ai/2026/08/BuildingAdaptiveAIAgents/L2/course_lab/paths.py,reference,https://github.com/dzlab/deeplearning.ai,GitHub: gh-audit_scorecard,github
 G-0032,git-history,02fb6566 chore(gitignore): adopt shared node template from phenotype-tooling,historical,HeliosLab,,git-history
 G-0032,git-branches,remotes/agileplus-source/docs/preservation-manifests-20260729-fix,historical,Planify2,,git-branches
 G-0032,github-prs,"docs(plans): G0 audit scorecards for Gate, Settings, Development, Gdpr, Search",historical,peterdrier/Humans #1181 | https://github.com/peterdrier/Humans/pull/1181,pr-audit-scorecard,github-prs
-G-0032,github-commits,audit(v38): MelosViz C00-C11 scorecard mirror,historical,KooshaPari/zz-archive-phenotype-org-audits b68f3270 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/b68f32708aaac30809a0004297e689742a5c1c5f,commits-audit-scorecard,github-commits
+G-0032,github-commits,audit(v38): MelosViz C00-C11 scorecard mirror,historical,<REDACTED>/zz-archive-phenotype-org-audits b68f3270 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/b68f32708aaac30809a0004297e689742a5c1c5f,commits-audit-scorecard,github-commits
 G-0033,github,dzlab/deeplearning.ai/2026/08/BuildingAdaptiveAIAgents/L4/course_lab/memory_audit.py,reference,https://github.com/dzlab/deeplearning.ai,GitHub: gh-audit_scorecard,github
 G-0033,git-history,03a8f26a ci: add .github/workflows/scorecard.yml,historical,PhenoObservability,,git-history
 G-0033,git-branches,remotes/agileplus-source/HEAD -> agileplus-source/main,historical,Planify2,,git-branches
 G-0033,github-prs,Enhance schema audit template,historical,marlyn1221/SupportTeam #1 | https://github.com/marlyn1221/SupportTeam/pull/1,pr-audit-template,github-prs
-G-0033,github-commits,audit(v38): sharecli C04 scorecard — Security (L31-L40) (#131),historical,KooshaPari/sharecli e5d447ce | https://github.com/KooshaPari/sharecli/commit/e5d447ce687ffbd92e25b8d78e45eab5b5994748,commits-audit-scorecard,github-commits
+G-0033,github-commits,audit(v38): sharecli C04 scorecard — Security (L31-L40) (#131),historical,<REDACTED>/sharecli e5d447ce | https://github.com/KooshaPari/sharecli/commit/e5d447ce687ffbd92e25b8d78e45eab5b5994748,commits-audit-scorecard,github-commits
 G-0034,github,dzlab/deeplearning.ai/2026/08/BuildingAdaptiveAIAgents/L4/course_lab/paths.py,reference,https://github.com/dzlab/deeplearning.ai,GitHub: gh-audit_scorecard,github
 G-0034,git-history,03beb25 chore(cliff): adopt shared template from phenotype-tooling (#118),historical,PlayCua,,git-history
 G-0034,git-branches,remotes/agileplus-source/main,historical,Planify2,,git-branches
 G-0034,github-prs,eSingularity: strengthen public outcome scorecard,historical,FOUNDUPS/Foundups-Agent #1618 | https://github.com/FOUNDUPS/Foundups-Agent/pull/1618,pr-scorecard,github-prs
-G-0034,github-commits,audit(v38): sync SessionLedger C00-C11 + SCORECARD,historical,KooshaPari/zz-archive-phenotype-org-audits 25944338 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/259443389792fee4698985c9670e9b2f6dd55802,commits-audit-scorecard,github-commits
+G-0034,github-commits,audit(v38): sync SessionLedger C00-C11 + SCORECARD,historical,<REDACTED>/zz-archive-phenotype-org-audits 25944338 | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/259443389792fee4698985c9670e9b2f6dd55802,commits-audit-scorecard,github-commits
 G-0035,github,dzlab/deeplearning.ai/2026/08/BuildingAdaptiveAIAgents/L4/helper.py,reference,https://github.com/dzlab/deeplearning.ai,GitHub: gh-audit_scorecard,github
 G-0035,git-history,03ce3b6 ci: update .github/workflows/scorecard.yml,historical,Tokn,,git-history
 G-0035,git-branches,remotes/agileplus-source/recoveries/AgilePlus-20260714-isolated,historical,Planify2,,git-branches
@@ -1019,7 +1019,7 @@ G-0035,github-commits,Brand Outreach D4-D7: brand page + audit template + CRM + 
 G-0036,github,dzlab/deeplearning.ai/2026/08/BuildingAdaptiveAIAgents/L5/course_lab/paths.py,reference,https://github.com/dzlab/deeplearning.ai,GitHub: gh-audit_scorecard,github
 G-0036,git-history,03d2a10 ci: update .github/workflows/scorecard.yml,historical,phenotype-journeys,,git-history
 G-0036,git-branches,remotes/agileplus-source/recoveries/AgilePlus-evidence-20260714,historical,Planify2,,git-branches
-G-0036,github-prs,feat: comprehensive audit scorecard with 155 pillars and full gap remediation,historical,KooshaPari/Tracera #1001 | https://github.com/KooshaPari/Tracera/pull/1001,pr-audit-scorecard,github-prs
+G-0036,github-prs,feat: comprehensive audit scorecard with 155 pillars and full gap remediation,historical,<REDACTED>/Tracera #1001 | https://github.com/KooshaPari/Tracera/pull/1001,pr-audit-scorecard,github-prs
 G-0036,github-commits,Build DentMemo Consent v2 clinic settings audit and templates,historical,thejusj90/Dent-memo-app beb5f3f2 | https://github.com/thejusj90/Dent-memo-app/commit/beb5f3f22f465e70a716297d30b1e8bbed743cbd,commits-audit-template,github-commits
 G-0037,github,easysoft/zentaopms/misc/check.php,reference,https://github.com/easysoft/zentaopms,GitHub: gh-agileplus,github
 G-0037,git-history,03e61daf docs(audits): v0.12 task 3 — launchd audit post-daemon updates,historical,tgt,,git-history
@@ -1032,19 +1032,19 @@ G-0038,git-branches,remotes/agileplus-source/wip/20260729T0152-18c69fba79c5b978,
 G-0038,github-prs,feat(ci): reusable workflows 加 Harden-Runner egress audit + scorecard,historical,Cloudbird-Software/CI-Workflows #2 | https://github.com/Cloudbird-Software/CI-Workflows/pull/2,pr-audit-scorecard,github-prs
 G-0038,github-commits,build(deps): Bump ossf/scorecard-action from 2.3.1 to 2.4.4,historical,Mostafa-SAID7/Motor-Oil-EG ee39556e | https://github.com/Mostafa-SAID7/Motor-Oil-EG/commit/ee39556efcb4303a58a0b29bd817fde88d35b60a,commits-scorecard,github-commits
 G-0039,github,easysoft/zentaopms/module/block/model.php,reference,https://github.com/easysoft/zentaopms,GitHub: gh-agileplus,github
-G-0039,git-history,04255cdbe Merge pull request #144 from KooshaPari/feat/cross-repo-audit-wave2,historical,phenotype-archive-2026-08-10-working,,git-history
+G-0039,git-history,04255cdbe Merge pull request #144 from <REDACTED>/feat/cross-repo-audit-wave2,historical,phenotype-archive-2026-08-10-working,,git-history
 G-0039,git-branches,remotes/agileplus-source/wip/20260729T0349-18c6a61e3d071788,historical,Planify2,,git-branches
-G-0039,github-prs,feat(civic): WP02-A binary round-trip gate (5th public-audit gate),historical,KooshaPari/CivicSurvival-public #88 | https://github.com/KooshaPari/CivicSurvival-public/pull/88,pr-agileplus,github-prs
+G-0039,github-prs,feat(civic): WP02-A binary round-trip gate (5th public-audit gate),historical,<REDACTED>/CivicSurvival-public #88 | https://github.com/KooshaPari/CivicSurvival-public/pull/88,pr-agileplus,github-prs
 G-0039,github-commits,build(deps): bump ossf/scorecard-action from 2.4.0 to 2.4.4,historical,step-security/docker-login-action 5dabd9e1 | https://github.com/step-security/docker-login-action/commit/5dabd9e15e414ff65e1c481fbefac600b0655240,commits-scorecard,github-commits
 G-0040,github,easysoft/zentaopms/module/dev/config.php,reference,https://github.com/easysoft/zentaopms,GitHub: gh-agileplus,github
 G-0040,git-history,"042cbe2cb feat(mcp,sota): SOTA audit pass 7 — MCP audit trail wiring + cockpit observability gauge + max_entries validation",historical,thegent,,git-history
 G-0040,git-branches,remotes/agileplus-source/wip/20260729T0736-18c6b28837cd5018,historical,Planify2,,git-branches
-G-0040,github-prs,feat(civic): WP02-A FlatBuffers schema contract gate + 4/4 public-audit gates,historical,KooshaPari/CivicSurvival-public #87 | https://github.com/KooshaPari/CivicSurvival-public/pull/87,pr-agileplus,github-prs
+G-0040,github-prs,feat(civic): WP02-A FlatBuffers schema contract gate + 4/4 public-audit gates,historical,<REDACTED>/CivicSurvival-public #87 | https://github.com/KooshaPari/CivicSurvival-public/pull/87,pr-agileplus,github-prs
 G-0040,github-commits,build(deps): bump ossf/scorecard-action from 2.4.0 to 2.4.4 (#12),historical,sebastienrousseau/oxml-mcp 84df24f3 | https://github.com/sebastienrousseau/oxml-mcp/commit/84df24f38946b12a42af6ad5aea373befd23aa0c,commits-scorecard,github-commits
 G-0041,github,easysoft/zentaopms/module/misc/zen.php,reference,https://github.com/easysoft/zentaopms,GitHub: gh-agileplus,github
 G-0041,git-history,0449bd77f feat(observability): AUDIT-N+13 dormant-core trend payload wire-up to observe_summary_impl outer contract,historical,thegent,,git-history
 G-0041,git-branches,remotes/agileplus-source/wip/20260729T0752-18c6b362923f8a68,historical,Planify2,,git-branches
-G-0041,github-prs,feat(civic): WP02-B 6th public-audit gate — cross-language FlatBuffers validation,historical,KooshaPari/CivicSurvival-public #89 | https://github.com/KooshaPari/CivicSurvival-public/pull/89,pr-agileplus,github-prs
+G-0041,github-prs,feat(civic): WP02-B 6th public-audit gate — cross-language FlatBuffers validation,historical,<REDACTED>/CivicSurvival-public #89 | https://github.com/KooshaPari/CivicSurvival-public/pull/89,pr-agileplus,github-prs
 G-0041,github-commits,build(deps): bump ossf/scorecard-action from 2.4.0 to 2.4.4 (#23),historical,sebastienrousseau/xmlschema d22ab1e5 | https://github.com/sebastienrousseau/xmlschema/commit/d22ab1e52712e512d17d641e45469af6ccf7cf9e,commits-scorecard,github-commits
 G-0042,github,eli-herman/hermos-public/docs/post-milestone-audit-template.md,reference,https://github.com/eli-herman/hermos-public,GitHub: gh-audit-template,github
 G-0042,git-history,04aa97b7 feat(beads): v0.12 task 22 — AgilePlusBeadStore skeleton,historical,tgt,,git-history
@@ -1069,7 +1069,7 @@ G-0045,github-commits,build(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.
 G-0046,github,ghanaforexfintechcryptoexpo-arch/urban/src/App.tsx,reference,https://github.com/ghanaforexfintechcryptoexpo-arch/urban,GitHub: gh-31-pillar,github
 G-0046,git-history,0509a52f docs(governance): SCORECARD post-#786 Pin 1c6756e (Wave17 Plan 795 final lock) (#788),historical,sharecli,,git-history
 G-0046,git-branches,remotes/agileplus-source/wip/20260731T0755-18c750b9a2bae078,historical,Planify2,,git-branches
-G-0046,github-prs,feat(release): sign + notarize AgilePlus (v3),historical,KooshaPari/AgilePlus #1063 | https://github.com/KooshaPari/AgilePlus/pull/1063,pr-agileplus,github-prs
+G-0046,github-prs,feat(release): sign + notarize AgilePlus (v3),historical,<REDACTED>/AgilePlus #1063 | https://github.com/KooshaPari/AgilePlus/pull/1063,pr-agileplus,github-prs
 G-0046,github-commits,build(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4 (#1217),historical,modelcontextprotocol/go-sdk 59185e69 | https://github.com/modelcontextprotocol/go-sdk/commit/59185e69690c99f383e3150f7cc9808d10e16571,commits-scorecard,github-commits
 G-0047,github,ghanaforexfintechcryptoexpo-arch/urban/src/components/BlueprintExporter.tsx,reference,https://github.com/ghanaforexfintechcryptoexpo-arch/urban,GitHub: gh-31-pillar,github
 G-0047,git-history,051d7bfb4 feat(observability): AUDIT-N+11 WL-125 signature + trend-scope canonicalization,historical,thegent,,git-history
@@ -1094,7 +1094,7 @@ G-0050,github-commits,Bump ossf/scorecard-action,historical,gui-ying233/MGPUsers
 G-0051,github,hashgraph-online/awesome-codex-plugins/plugins/indranilbanerjee/digital-marketing-pro/skills/seo-plan/SKILL.md,reference,https://github.com/hashgraph-online/awesome-codex-plugins,GitHub: gh-pillar-scorecard,github
 G-0051,git-history,067d4a2 chore(cliff): adopt shared template + wire adoption check,historical,phenoAI,,git-history
 G-0051,git-branches,remotes/agileplus-source/wip/20260801T0622-18c79a33f7004e48,historical,Planify2,,git-branches
-G-0051,github-prs,fix(agileplus): guard unavailable worklog command,historical,KooshaPari/local-ops #5 | https://github.com/KooshaPari/local-ops/pull/5,pr-agileplus,github-prs
+G-0051,github-prs,fix(agileplus): guard unavailable worklog command,historical,<REDACTED>/local-ops #5 | https://github.com/KooshaPari/local-ops/pull/5,pr-agileplus,github-prs
 G-0051,github-commits,Bump ossf/scorecard-action from 2.3.3 to 2.4.4 (#189),historical,Raizo-TCS/archive_r 2473c760 | https://github.com/Raizo-TCS/archive_r/commit/2473c760ee02ea990f08bb050347f270a1c2366c,commits-scorecard,github-commits
 G-0052,github,headmktlucca-ui/neuroads-lp/.agent/skills/seo-plan/SKILL.md,reference,https://github.com/headmktlucca-ui/neuroads-lp,GitHub: gh-pillar-scorecard,github
 G-0052,git-history,06edf17 Merge remote-tracking branch 'origin/main' into fix/civic-scorecard-markdown-parity-20260831,historical,CivicSurvival-public,,git-history
@@ -1216,268 +1216,268 @@ G-0075,git-history,0b0838f chore: expand README.md from stub to full content (pe
 G-0075,git-branches,remotes/origin/chore/scorecard-5-quick-wins-20260902,historical,substrate,,git-branches
 G-0075,github-prs,Version Packages (scorecard),historical,redhat-developer/rhdh-plugins #4224 | https://github.com/redhat-developer/rhdh-plugins/pull/4224,pr-scorecard,github-prs
 G-0075,github-commits,chore(deps): Bump ossf/scorecard-action from 2.4.0 to 2.4.4 in the github-actions group across 1 directory (#5),historical,u64a/developer-control-tower 8c0642c6 | https://github.com/u64a/developer-control-tower/commit/8c0642c6adb3c71b4408ae5d9663b76f634529b8,commits-scorecard,github-commits
-G-0076,github,KooshaPari/AgilePlus/.claude/skills/agileplus/SKILL.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0076,github,<REDACTED>/AgilePlus/.claude/skills/agileplus/SKILL.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0076,git-history,0b399dd63 feat(perf): reusable 3-regime profiling harness + scorecard (#196),historical,phenotype-tooling-mergify,,git-history
 G-0076,git-branches,remotes/origin/chore/scorecard-baseline-0.3.25,historical,CivicSurvival-public,,git-branches
 G-0076,github-prs,Weekly content audit 2026-08-30 + prompt tune v5 → v6 (fix format collapse),historical,neverpeakev/momfluence #211 | https://github.com/neverpeakev/momfluence/pull/211,pr-audit-scorecard,github-prs
 G-0076,github-commits,chore(deps): bump ossf/scorecard-action from 2.4.1 to 2.4.4 (#21),historical,niStee/ani-cli-sync db5667ed | https://github.com/niStee/ani-cli-sync/commit/db5667edcf0366aec90ca6e873c353e27c4bc43a,commits-scorecard,github-commits
-G-0077,github,KooshaPari/AgilePlus/crates/agileplus-api/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0077,github,<REDACTED>/AgilePlus/crates/agileplus-api/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0077,git-history,0b8e494 fix(docs): exclude templates/research/.generated from VitePress build (resolves Vue parse failures),historical,Tokn,,git-history
 G-0077,git-branches,remotes/origin/chore/scorecard-baseline-59-pr,historical,CivicSurvival-public,,git-branches
 G-0077,github-commits,chore(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4,historical,ducktors/carretto 4d1c262e | https://github.com/ducktors/carretto/commit/4d1c262ed9e3cccbf7bead414f419d11a2a08d1b,commits-scorecard,github-commits
-G-0078,github,KooshaPari/AgilePlus/crates/agileplus-cache/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0078,github,<REDACTED>/AgilePlus/crates/agileplus-cache/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0078,git-history,0c026f1 chore(quality): add 16 missing quality pillar files,historical,substrate,,git-history
 G-0078,git-branches,remotes/origin/chore/v12-71-pillar-p0-remediation-2026-06-20,historical,argis-extensions,,git-branches
 G-0078,github-commits,chore(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4 (#108),historical,nsphung/mcp-snowflake-server cdf5ee8b | https://github.com/nsphung/mcp-snowflake-server/commit/cdf5ee8b3eb38d2e46a39a39f71e5d47ceb1065c,commits-scorecard,github-commits
-G-0079,github,KooshaPari/AgilePlus/crates/agileplus-cli/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0079,github,<REDACTED>/AgilePlus/crates/agileplus-cli/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0079,git-history,0c5eb451d AUDIT-N+54/N+55: harden audit path/limit guards + SLORegulator (SOTA pass-38/39),historical,thegent,,git-history
 G-0079,git-branches,remotes/origin/chore/v12-71-pillar-p0-remediation-clean-2026-06-20,historical,argis-extensions,,git-branches
 G-0079,github-commits,chore(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4 (#140),historical,nulab/bee a6e10673 | https://github.com/nulab/bee/commit/a6e106730a1492b201fb1034acdc8851a6634535,commits-scorecard,github-commits
-G-0080,github,KooshaPari/AgilePlus/crates/agileplus-github/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0080,github,<REDACTED>/AgilePlus/crates/agileplus-github/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0080,git-history,0cabed1 docs(pillar-trend): weekly trend report 31995700098,historical,argis-extensions,,git-history
 G-0080,git-branches,remotes/origin/chore/v14-71-pillar-cycle-3-p0-2026-06-20,historical,argis-extensions,,git-branches
 G-0080,github-commits,chore(deps): Bump ossf/scorecard-action from 2.4.3 to 2.4.4 (#50),historical,SemRels/provider-gitlab 74f9616d | https://github.com/SemRels/provider-gitlab/commit/74f9616dff809265248a8ad150f607755e5e12a5,commits-scorecard,github-commits
-G-0081,github,KooshaPari/AgilePlus/crates/agileplus-git/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0081,github,<REDACTED>/AgilePlus/crates/agileplus-git/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0081,git-history,0ccaf9d89 ci: add .github/workflows/trunk-check.yml (org template),historical,ghostty,,git-history
 G-0081,git-branches,remotes/origin/chore/v14-71-pillar-cycle-4-p0-2026-06-20,historical,argis-extensions,,git-branches
 G-0081,github-commits,chore(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4 (#65),historical,microsoft/artifacts-keyring-nofuss f79d6a2e | https://github.com/microsoft/artifacts-keyring-nofuss/commit/f79d6a2edfd1e37a5e2d8c123ccf5311024020e3,commits-scorecard,github-commits
-G-0082,github,KooshaPari/AgilePlus/crates/agileplus-grpc/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0082,github,<REDACTED>/AgilePlus/crates/agileplus-grpc/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0082,git-history,"0d0c65f chore(wbs): add CHANGELOG, PR/issue templates, dependabot (#4)",historical,hfscope,,git-history
 G-0082,git-branches,remotes/origin/chore/v15-71-pillar-cycle-5-p0-2026-06-21,historical,argis-extensions,,git-branches
 G-0082,github-commits,chore(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4 (#7),historical,kirankotari/ossguard 7ab576f0 | https://github.com/kirankotari/ossguard/commit/7ab576f0c15d20685d26ab4f6ed3488b11b6cc24,commits-scorecard,github-commits
-G-0083,github,KooshaPari/AgilePlus/crates/agileplus-nats/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0083,github,<REDACTED>/AgilePlus/crates/agileplus-nats/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0083,git-history,"0d1487b chore(workflows): hwLedger safe audit normalization (parse-valid, no placeholder SHAs) (#97)",historical,hwLedger,,git-history
 G-0083,git-branches,remotes/origin/chore/v17-71-pillar-cycle-7-p0-2026-06-21,historical,argis-extensions,,git-branches
 G-0083,github-commits,chore(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4 (#74),historical,ZaparooProject/go-zapscript 3c7899b8 | https://github.com/ZaparooProject/go-zapscript/commit/3c7899b87b358f568e8cd1af6c40a842c74219e9,commits-scorecard,github-commits
-G-0084,github,KooshaPari/AgilePlus/crates/agileplus-p2p/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0084,github,<REDACTED>/AgilePlus/crates/agileplus-p2p/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0084,git-history,0d3e7e9 chore: add AgilePlus scaffolding,historical,vibeproxy,,git-history
 G-0084,git-branches,remotes/origin/chore/v20-71-pillar-cycle-10-p1-2026-06-22,historical,argis-extensions,,git-branches
 G-0084,github-commits,chore(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4 (#918),historical,web-auth/webauthn-framework 1c6c242e | https://github.com/web-auth/webauthn-framework/commit/1c6c242ee7f541df05abb8b73c792dccffb35cb6,commits-scorecard,github-commits
-G-0085,github,KooshaPari/AgilePlus/crates/agileplus-plane/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0085,github,<REDACTED>/AgilePlus/crates/agileplus-plane/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0085,git-history,0d5c7dac feat(dashboard): wire agileplus-governance + agileplus-plane deps,historical,AgilePlus-recovered-20260822,,git-history
 G-0085,git-branches,remotes/origin/chore/v22-71-pillar-cycle-12-p1-2026-06-22,historical,argis-extensions,,git-branches
 G-0085,github-commits,chore(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4 (#99),historical,lu1tr0n/nationid d0bbdc28 | https://github.com/lu1tr0n/nationid/commit/d0bbdc2853047f51d915ef3b724dd83af7cedfab,commits-scorecard,github-commits
-G-0086,github,KooshaPari/AgilePlus/crates/agileplus-proto/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0086,github,<REDACTED>/AgilePlus/crates/agileplus-proto/README.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0086,git-history,0d5c7dacb feat(dashboard): wire agileplus-governance + agileplus-plane deps,historical,pheno,,git-history
 G-0086,git-branches,remotes/origin/chore/v24-71-pillar-cycle-14-p1-2026-06-22,historical,argis-extensions,,git-branches
 G-0086,github-commits,chore(deps): update ossf/scorecard-action action to v2.4.4 (#954),historical,canonical/identity-platform-login-ui 4cfe6add | https://github.com/canonical/identity-platform-login-ui/commit/4cfe6add2e24d49630515b0342bb374f3178bc14,commits-scorecard,github-commits
-G-0087,github,KooshaPari/AgilePlus/.deploy/install-agileplus.ps1,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0087,github,<REDACTED>/AgilePlus/.deploy/install-agileplus.ps1,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0087,git-history,0db4c6f chore(governance): confirm shared CODEOWNERS template is in use,historical,phenoAI,,git-history
 G-0087,git-branches,remotes/origin/chore/v25-71-pillar-cycle-15-p1-2026-06-22,historical,argis-extensions,,git-branches
 G-0087,github-commits,chore(design): commit landing-audit scorecards and before/after evidence,historical,sass-maker/app-health db88da26 | https://github.com/sass-maker/app-health/commit/db88da26a38882dfeece6094e4d4b7b34f86ffdf,commits-audit-scorecard,github-commits
-G-0088,github,KooshaPari/AgilePlus/.deploy/launch-agileplus.bat,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0088,github,<REDACTED>/AgilePlus/.deploy/launch-agileplus.bat,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0088,git-history,0dccc48 chore: expand README.md from stub to full content (per audit #211) (#5),historical,phenoAI,,git-history
 G-0088,git-branches,remotes/origin/chore/v26-71-pillar-cycle-16-p1-2026-06-23,historical,argis-extensions,,git-branches
 G-0088,github-commits,chore(scorecards): refresh product scorecard stamp after audit remediation,historical,ZegJoker/CodeEditorView 74296f8c | https://github.com/ZegJoker/CodeEditorView/commit/74296f8cb69c20913563e684896f3982a65f751e,commits-audit-scorecard,github-commits
-G-0089,github,KooshaPari/AgilePlus/.deploy/launch-agileplus.sh,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0089,github,<REDACTED>/AgilePlus/.deploy/launch-agileplus.sh,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0089,git-history,0de67dd7 Chore(deps): Bump criterion from 0.7.0 to 0.8.2 (#219),historical,SessionLedger,,git-history
 G-0089,git-branches,remotes/origin/chore/v29-71-pillar-p1-lift-2026-06-26,historical,argis-extensions,,git-branches
 G-0089,github-commits,ci: bump ossf/scorecard-action from 2.4.0 to 2.4.4 (#1),historical,bartosz-kuc/skanfirmy-mcp 0e2a1195 | https://github.com/bartosz-kuc/skanfirmy-mcp/commit/0e2a1195b43db66bbc9d3ea01681105ae07e8900,commits-scorecard,github-commits
-G-0090,github,KooshaPari/AgilePlus/docs/boundary/AgilePlus.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0090,github,<REDACTED>/AgilePlus/docs/boundary/AgilePlus.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0090,git-history,0e1df78 build(deps): bump ossf/scorecard-action (#116),historical,hwLedger,,git-history
 G-0090,git-branches,remotes/origin/chore/v30-71-pillar-p2-lift-2026-06-25,historical,argis-extensions,,git-branches
 G-0090,github-commits,ci: bump ossf/scorecard-action from 2.4.3 to 2.4.4,historical,ZL154/AchievementBadges_for_Jellyfin e7c317fd | https://github.com/ZL154/AchievementBadges_for_Jellyfin/commit/e7c317fd0c8d005c042d087a903991f8eee01f3c,commits-scorecard,github-commits
-G-0091,github,KooshaPari/AgilePlus/docs/intent/AgilePlus.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0091,github,<REDACTED>/AgilePlus/docs/intent/AgilePlus.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0091,git-history,0e1e836 A4: Confirm nanovms archive state - audit findings,historical,nanovms,,git-history
 G-0091,git-branches,remotes/origin/codex/scorecard-action-permissions,historical,ResearchLedger,,git-branches
 G-0091,github-commits,ci: bump ossf/scorecard-action from 2.4.3 to 2.4.4 (#20),historical,rubicon/diviops-module-bridge dfc312bf | https://github.com/rubicon/diviops-module-bridge/commit/dfc312bfc3757a28addf8895916a358ab177da7b,commits-scorecard,github-commits
-G-0092,github,KooshaPari/AgilePlus/docs/plans/AGILEPLUS_SPEC.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0092,github,<REDACTED>/AgilePlus/docs/plans/AGILEPLUS_SPEC.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0092,git-history,0e2e94cd ci: checkout repositories for matrix auditors,historical,phenotype-registry,,git-history
 G-0092,git-branches,remotes/origin/docs/scorecard-cosmetic,historical,CivicSurvival-public,,git-branches
 G-0092,github-commits,ci(actions): bump ossf/scorecard-action from 2.4.3 to 2.4.4,historical,VBCreators/AI-RAG f2b7e0fc | https://github.com/VBCreators/AI-RAG/commit/f2b7e0fc42ff0cad2afc35ae606a6cb230f0802b,commits-scorecard,github-commits
-G-0093,github,KooshaPari/AgilePlus/docs/requirements/agileplus-frnfr.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0093,github,<REDACTED>/AgilePlus/docs/requirements/agileplus-frnfr.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0093,git-history,0e43dee ci: add .github/workflows/scorecard.yml,historical,RepoLedger,,git-history
 G-0093,git-branches,remotes/origin/docs/tutorial-help-portal-audit,historical,CivicSurvival-public,,git-branches
 G-0093,github-commits,ci(deps): bump ossf/scorecard-action,historical,thesadzzad/minimalityui 0ee1fae6 | https://github.com/thesadzzad/minimalityui/commit/0ee1fae61f5c829647907e9ece87385122fffcdf,commits-scorecard,github-commits
-G-0094,github,KooshaPari/AgilePlus/findings/w35/agileplus-code.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
+G-0094,github,<REDACTED>/AgilePlus/findings/w35/agileplus-code.md,reference,https://github.com/KooshaPari/AgilePlus,GitHub: gh-agileplus,github
 G-0094,git-history,0ef6a8c docs: record AgilePlus commit and focused gate,historical,.consolidation-work,,git-history
 G-0094,git-branches,remotes/origin/feat/agileplus-snapshot-18b231ee,historical,phenotype-omlx,,git-branches
 G-0094,github-commits,ci(deps): bump ossf/scorecard-action from 2.3.1 to 2.4.4,historical,Ch-SriCharan/vlovkkk 7378ea3f | https://github.com/Ch-SriCharan/vlovkkk/commit/7378ea3f2bce59f70148064133399e1be3915c06,commits-scorecard,github-commits
-G-0095,github,KooshaPari/Benchora/docs/SCORECARD.md,reference,https://github.com/KooshaPari/Benchora,GitHub: gh-audit_scorecard,github
+G-0095,github,<REDACTED>/Benchora/docs/SCORECARD.md,reference,https://github.com/KooshaPari/Benchora,GitHub: gh-audit_scorecard,github
 G-0095,git-history,0f7cd668 fix(ci): restore local security hook audit,historical,HeliosLab,,git-history
 G-0095,git-branches,remotes/origin/feat/audit-phase0,historical,substrate,,git-branches
 G-0095,github-commits,ci(deps): Bump ossf/scorecard-action from 2.4.0 to 2.4.4,historical,jooservices/dto 08b1b9dc | https://github.com/jooservices/dto/commit/08b1b9dc86f57d8b76a3a0d6d838592b309bdf28,commits-scorecard,github-commits
-G-0096,github,KooshaPari/Benchora/SSOT.md,reference,https://github.com/KooshaPari/Benchora,GitHub: gh-audit_scorecard,github
+G-0096,github,<REDACTED>/Benchora/SSOT.md,reference,https://github.com/KooshaPari/Benchora,GitHub: gh-audit_scorecard,github
 G-0096,git-history,0fa40e3 docs+test: tutorial help-portal audit + 6 missing key-stakes tooltips (#71),historical,CivicSurvival-public,,git-history
 G-0096,git-branches,remotes/origin/feat/audit-phase1,historical,substrate,,git-branches
 G-0096,github-commits,ci(scorecard): stop filing repository grades as code-scanning alerts (#178),historical,luckyPipewrench/agent-egress-bench 75719cca | https://github.com/luckyPipewrench/agent-egress-bench/commit/75719cca1eba90a0631a68b13542978d1da3bbf0,commits-scorecard,github-commits
-G-0097,github,KooshaPari/Civis/docs/agileplus/README.md,reference,https://github.com/KooshaPari/Civis,GitHub: gh-agileplus,github
+G-0097,github,<REDACTED>/Civis/docs/agileplus/README.md,reference,https://github.com/KooshaPari/Civis,GitHub: gh-agileplus,github
 G-0097,git-history,"0fa7dd8 docs(agents): v17 closure — Wave Plan section replaced (44 of 47 P0 pillars closed, v18 plan ready)",historical,argis-extensions,,git-history
 G-0097,git-branches,remotes/origin/feat/audit-phase1-temp,historical,substrate,,git-branches
 G-0097,github-commits,ci(security): resolve #2912 — add freshness gate for .cargo/audit.toml ignore list (#3006),historical,anchapin/fluxion 3adeb4c3 | https://github.com/anchapin/fluxion/commit/3adeb4c346bb4e12d7099828a85f925c96794f0a,commits-audit-scorecard,github-commits
-G-0098,github,KooshaPari/Configra/crates/settly/.agileplus/worklog.md,reference,https://github.com/KooshaPari/Configra,GitHub: gh-agileplus,github
+G-0098,github,<REDACTED>/Configra/crates/settly/.agileplus/worklog.md,reference,https://github.com/KooshaPari/Configra,GitHub: gh-agileplus,github
 G-0098,git-history,0fc519fd0 AUDIT-N+47/N+48: source-patch kill_switch + constitution hardening (SOTA pass-31/32),historical,thegent,,git-history
 G-0098,git-branches,remotes/origin/feat/dx-scorecard-criterion,historical,substrate,,git-branches
 G-0098,github-commits,Complete pattern metadata audit and normalize template header/footer classes.,historical,atakidevelopers/chairforce-2026 4e397bf7 | https://github.com/atakidevelopers/chairforce-2026/commit/4e397bf7f0b59381bc2dc0eeba9dc58af73d5bff,commits-audit-template,github-commits
-G-0099,github,KooshaPari/HexaKit/agileplus/docs/pilot/agilePlus.md,reference,https://github.com/KooshaPari/HexaKit,GitHub: gh-agileplus,github
+G-0099,github,<REDACTED>/HexaKit/agileplus/docs/pilot/agilePlus.md,reference,https://github.com/KooshaPari/HexaKit,GitHub: gh-agileplus,github
 G-0099,git-history,0fcdad12 Merge branch 'feature/agileplus-ai-dd-crutches-2026-06-13' into main,historical,PhenoObservability,,git-history
 G-0099,git-branches,remotes/origin/feat/scorecard-final-7-pillars-20260902,historical,substrate,,git-branches
 G-0099,github-commits,Complete risk/ and audit/ template batches + README fix,historical,xenprotocol/grc-templates 724d010c | https://github.com/xenprotocol/grc-templates/commit/724d010c8b2c33091d27ce57bf4d1164556a9d83,commits-audit-template,github-commits
-G-0100,github,KooshaPari/HexaKit/docs/pilot/agilePlus.md,reference,https://github.com/KooshaPari/HexaKit,GitHub: gh-agileplus,github
+G-0100,github,<REDACTED>/HexaKit/docs/pilot/agilePlus.md,reference,https://github.com/KooshaPari/HexaKit,GitHub: gh-agileplus,github
 G-0100,git-history,0fcdad12d Merge branch 'feature/agileplus-ai-dd-crutches-2026-06-13' into main,historical,thegent,,git-history
 G-0100,git-branches,remotes/origin/feat/v38-cluster-scorecards,historical,substrate,,git-branches
 G-0100,github-commits,Create Audit Evidence Request List template,historical,BAKROOT/it-general-controls-101 121ef7a7 | https://github.com/BAKROOT/it-general-controls-101/commit/121ef7a73798bda9837b24f9c04a5a4c8834cb33,commits-audit-template,github-commits
-G-0101,github,KooshaPari/hwLedger/data/benchmarks/README.md,reference,https://github.com/KooshaPari/hwLedger,GitHub: gh-audit_scorecard,github
+G-0101,github,<REDACTED>/hwLedger/data/benchmarks/README.md,reference,https://github.com/KooshaPari/hwLedger,GitHub: gh-audit_scorecard,github
 G-0101,git-history,10192740c ci: refresh cache and scorecard action pins,historical,forgecode,,git-history
 G-0101,git-branches,remotes/origin/fix/agileplus-worklog-guard-20260816,historical,local-ops-source,,git-branches
 G-0101,github-commits,Create audit report template for Open Omics ML,historical,open-omics-ml/student-repo-template b71257fc | https://github.com/open-omics-ml/student-repo-template/commit/b71257fc30bfb18aae6a5b857dd9e27682214ffd,commits-audit-template,github-commits
-G-0102,github,KooshaPari/hwLedger/data/README.md,reference,https://github.com/KooshaPari/hwLedger,GitHub: gh-audit_scorecard,github
+G-0102,github,<REDACTED>/hwLedger/data/README.md,reference,https://github.com/KooshaPari/hwLedger,GitHub: gh-audit_scorecard,github
 G-0102,git-history,101ca7d16 AUDIT-N+37: dual-compat SubAgentEvent/Request/Result ctors (historical + dormant),historical,thegent,,git-history
 G-0102,git-branches,remotes/origin/fix/audit-yml-trufflehog-no-update-2026-06-19,historical,argis-extensions,,git-branches
 G-0102,github-commits,Create AUDIT.md — initial repository audit template,historical,lavishj2025-ctrl/python-basics-25bcon1100 bef940dc | https://github.com/lavishj2025-ctrl/python-basics-25bcon1100/commit/bef940dcbf4bd541682c4138b481a123bb05b6ac,commits-audit-template,github-commits
-G-0103,github,KooshaPari/Melosviz/.github/workflows/agileplus-pillar-scorecard.yml,reference,https://github.com/KooshaPari/Melosviz,GitHub: gh-pillar-scorecard,github
+G-0103,github,<REDACTED>/Melosviz/.github/workflows/agileplus-pillar-scorecard.yml,reference,https://github.com/KooshaPari/Melosviz,GitHub: gh-pillar-scorecard,github
 G-0103,git-history,101cec9 ci(pinned-deps): add pip --require-hashes + npm integrity pinning (scorecard 5→10),historical,pheno-harness,,git-history
 G-0103,git-branches,remotes/origin/fix/owner-auto-merge-20260901-agileplus,historical,AgilePlus,,git-branches
 G-0103,github-commits,Create cybersecurity expert audit issue template,historical,WVGlobal/Planetary-Energy-Routing-Protocol 26085848 | https://github.com/WVGlobal/Planetary-Energy-Routing-Protocol/commit/26085848ce9635a4f4d3e32efd623c7445d9dd8a,commits-audit-template,github-commits
-G-0104,github,KooshaPari/nanovms/docs/31-pillar-scorecard.md,reference,https://github.com/KooshaPari/nanovms,GitHub: gh-31-pillar,github
+G-0104,github,<REDACTED>/nanovms/docs/31-pillar-scorecard.md,reference,https://github.com/KooshaPari/nanovms,GitHub: gh-31-pillar,github
 G-0104,git-history,1026003 fix(ci): grant Scorecard publish permissions,historical,ResearchLedger,,git-history
 G-0104,git-branches,remotes/origin/fix/scorecard-codeql-pin-20260822,historical,portage,,git-branches
 G-0104,github-commits,Deactivate the pre-existing Audit 2026 / Store Hygine templates,historical,dditsupport/workpulse 1c087861 | https://github.com/dditsupport/workpulse/commit/1c08786192099724a2af811a39c03dd4206ede40,commits-audit-template,github-commits
-G-0105,github,KooshaPari/nanovms/docs/AGILEPLUS-SETUP.md,reference,https://github.com/KooshaPari/nanovms,GitHub: gh-pillar-scorecard,github
+G-0105,github,<REDACTED>/nanovms/docs/AGILEPLUS-SETUP.md,reference,https://github.com/KooshaPari/nanovms,GitHub: gh-pillar-scorecard,github
 G-0105,git-history,10503e6f3 ci(alert-sync): adopt phenoShared reusable (6290-LOC org-wide consolidation per audit #182) (#344),historical,Grapheon,,git-history
 G-0105,git-branches,remotes/origin/fix/scorecard-codeql-pin-20260822-current,historical,portage,,git-branches
 G-0105,github-commits,Decouple control-plane reads and audit acceptance from scorecard refresh,historical,camodeny/new_dnd_testing_lol cfac5419 | https://github.com/camodeny/new_dnd_testing_lol/commit/cfac541902eddfa9564aba4d59bddedcd05184a6,commits-audit-scorecard,github-commits
-G-0106,github,KooshaPari/phench/docs/AGILEPLUS_ABSORB.md,reference,https://github.com/KooshaPari/phench,GitHub: gh-agileplus,github
+G-0106,github,<REDACTED>/phench/docs/AGILEPLUS_ABSORB.md,reference,https://github.com/KooshaPari/phench,GitHub: gh-agileplus,github
 G-0106,git-history,1051125 chore: add Taskfile.yml (build/test/lint/audit/ci/docs) (#28),historical,phenotype-journeys,,git-history
 G-0106,git-branches,remotes/origin/fix/scorecard-codeql-pin-20260824,historical,ResearchLedger,,git-branches
 G-0106,github-commits,"docs: add AUDIT.md — reality audit, interviewer Q&A, claim scorecard, safe resume",historical,kalel-commits/PipelineMax 3054fd72 | https://github.com/kalel-commits/PipelineMax/commit/3054fd72e9398ac936451fab28fbb5505251db9a,commits-audit-scorecard,github-commits
-G-0107,github,KooshaPari/pheno/crates/agile-plus/agileplus/README.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0107,github,<REDACTED>/pheno/crates/agile-plus/agileplus/README.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0107,git-history,106029b3 chore(security): add scorecard + renovate (L2 #35),historical,PhenoObservability,,git-history
 G-0107,git-branches,remotes/origin/fix/scorecard-codeql-pin-retry-20260825,historical,ResearchLedger,,git-branches
 G-0107,github-commits,docs: organize README audit and templates,historical,nerymurillohnd/codex-essentials 576b3cf2 | https://github.com/nerymurillohnd/codex-essentials/commit/576b3cf248db4ae5a5f93babcf423362d724af69,commits-audit-template,github-commits
-G-0108,github,KooshaPari/pheno/crates/agile-plus/docs/intent/AgilePlus.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0108,github,<REDACTED>/pheno/crates/agile-plus/docs/intent/AgilePlus.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0108,git-history,1064f284 test(trace-validator): add edge cases + codecov + issue templates,historical,PhenoObservability,,git-history
 G-0108,git-branches,remotes/origin/fix/scorecard-codeql-sha-20260902,historical,substrate,,git-branches
 G-0108,github-commits,docs: rename tool-audit.md → tool-audit-template.md,historical,aposner2/pi-tools 9bcc3d57 | https://github.com/aposner2/pi-tools/commit/9bcc3d57bf7a2b4bcd7eeeaffcf9be8e750315b4,commits-audit-template,github-commits
-G-0109,github,KooshaPari/pheno/crates/agileplus-p2p/README.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0109,github,<REDACTED>/pheno/crates/agileplus-p2p/README.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0109,git-history,1064f284d test(trace-validator): add edge cases + codecov + issue templates,historical,thegent,,git-history
 G-0109,git-branches,remotes/origin/fix/scorecard-least-privilege-20260901,historical,HeliosLab,,git-branches
-G-0109,github-commits,docs(audits): Civis 71+/80-pillar scorecard 2026-07-08,historical,KooshaPari/zz-archive-phenotype-org-audits 8d0fe67f | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/8d0fe67f642439d715269cc6d61444956ed0fc82,commits-audit-scorecard,github-commits
-G-0110,github,KooshaPari/pheno/crates/agileplus-sqlite/README.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0109,github-commits,docs(audits): Civis 71+/80-pillar scorecard 2026-07-08,historical,<REDACTED>/zz-archive-phenotype-org-audits 8d0fe67f | https://github.com/KooshaPari/zz-archive-phenotype-org-audits/commit/8d0fe67f642439d715269cc6d61444956ed0fc82,commits-audit-scorecard,github-commits
+G-0110,github,<REDACTED>/pheno/crates/agileplus-sqlite/README.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0110,git-history,107112b docs(audit): WIP branch backlog (post-Round-14),historical,pheno-harness,,git-history
 G-0110,git-branches,remotes/origin/fix/scorecard-update-20260902,historical,substrate,,git-branches
 G-0110,github-commits,"docs(reasoning): template-ladder mapping guide, audit refresh",historical,allanschramm/local-model-autotuning 61964f75 | https://github.com/allanschramm/local-model-autotuning/commit/61964f754c98b895279795fc3502aca9f6caf258,commits-audit-template,github-commits
-G-0111,github,KooshaPari/pheno/crates/hexa-kit/agileplus/ADR.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0111,github,<REDACTED>/pheno/crates/hexa-kit/agileplus/ADR.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0111,git-history,107112b9 docs(audit): WIP branch backlog (post-Round-14),historical,tgt,,git-history
 G-0111,git-branches,remotes/origin/fix/skip-cargo-audit-without-lock-20260827,historical,HeliosLab,,git-branches
 G-0111,github-commits,docs(research): add quality scorecard contract (#312),historical,Lateily/Alpha-Research b0253804 | https://github.com/Lateily/Alpha-Research/commit/b02538046b4ffe3057dc4dfbd71d5d1d1ce83b52,commits-scorecard,github-commits
-G-0112,github,KooshaPari/pheno/crates/hexa-kit/agileplus/AGENTS.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0112,github,<REDACTED>/pheno/crates/hexa-kit/agileplus/AGENTS.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0112,git-history,107c8611 chore: add feature request issue template (#126),historical,PhenoObservability,,git-history
 G-0112,git-branches,remotes/origin/pillar-trend-report-28360037111,historical,argis-extensions,,git-branches
 G-0112,github-commits,feat: add audit statement template (#4),historical,hbarcenas88/cfo-personal-v7 8e8008ca | https://github.com/hbarcenas88/cfo-personal-v7/commit/8e8008ca12e483f19cb471f279432d47c66f1169,commits-audit-template,github-commits
-G-0113,github,KooshaPari/pheno/crates/hexa-kit/agileplus/CLAUDE.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0113,github,<REDACTED>/pheno/crates/hexa-kit/agileplus/CLAUDE.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0113,git-history,10d4347e ci: add .github/workflows/scorecard.yml,historical,AgilePlus-recovered-20260822,,git-history
 G-0113,git-branches,remotes/origin/pillar-trend-report-28777302943,historical,argis-extensions,,git-branches
 G-0113,github-commits,feat: add comprehensive audit & assurance capabilities,historical,saileshkushwaha/AgenticWorld 462ac3b1 | https://github.com/saileshkushwaha/AgenticWorld/commit/462ac3b15a5d587ffa54a23b8e4f921e10f64e72,commits-audit-template,github-commits
-G-0114,github,KooshaPari/pheno/crates/hexa-kit/agileplus/COMPARISON.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0114,github,<REDACTED>/pheno/crates/hexa-kit/agileplus/COMPARISON.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0114,git-history,10d4347e2 ci: add .github/workflows/scorecard.yml,historical,pheno,,git-history
 G-0114,git-branches,remotes/origin/pillar-trend-report-29229920868,historical,argis-extensions,,git-branches
 G-0114,github-commits,feat: add configuration management and auditing tools for Flask projects,historical,yemibalogun/flask-production-mcp 19aa614c | https://github.com/yemibalogun/flask-production-mcp/commit/19aa614c51b1d799c88d063fe28cd41be0200740,commits-audit-template,github-commits
-G-0115,github,KooshaPari/pheno/crates/hexa-kit/agileplus-mcp/README.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0115,github,<REDACTED>/pheno/crates/hexa-kit/agileplus-mcp/README.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0115,git-history,10dcea7 test(server): probe wire-up emits trigger + failure audit events,historical,hwLedger,,git-history
 G-0115,git-branches,remotes/origin/pillar-trend-report-30794010967,historical,argis-extensions,,git-branches
 G-0115,github-commits,"feat: add nightly security audit, OSSF Scorecard, and package type checks",historical,lgriffin/ESI.ts 6a490f1d | https://github.com/lgriffin/ESI.ts/commit/6a490f1d600c59174f16d274ab3b53de62ffe6d9,commits-audit-scorecard,github-commits
-G-0116,github,KooshaPari/pheno/crates/hexa-kit/agileplus-mcp/SPEC.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0116,github,<REDACTED>/pheno/crates/hexa-kit/agileplus-mcp/SPEC.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0116,git-history,11a1111 ci: update .github/workflows/scorecard.yml,historical,PhenoPlugins,,git-history
 G-0116,git-branches,remotes/origin/pillar-trend-report-31359151338,historical,argis-extensions,,git-branches
 G-0116,github-commits,feat: Add standardized MD-to-PDF audit reporting template and exporter (#79) (#80),historical,wakqasahmed/ai-visibility-skills 289ccd4c | https://github.com/wakqasahmed/ai-visibility-skills/commit/289ccd4ca8e780256bdd445b948b4aaacc5f50c6,commits-audit-template,github-commits
-G-0117,github,KooshaPari/pheno/crates/hexa-kit/agileplus/PRD.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0117,github,<REDACTED>/pheno/crates/hexa-kit/agileplus/PRD.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0117,git-history,11df608 ci: pin Agentora audit to ubuntu-24.04 (#69),historical,Agentora,,git-history
 G-0117,git-branches,remotes/origin/pillar-trend-report-31995700098,historical,argis-extensions,,git-branches
 G-0117,github-commits,feat: dynamic BOM material template per product category,historical,mdatagas-dev/ac-system-dynamic baeacb52 | https://github.com/mdatagas-dev/ac-system-dynamic/commit/baeacb52276bcc336a51b85ca7226471bf3df620,commits-audit-template,github-commits
-G-0118,github,KooshaPari/pheno/crates/hexa-kit/agileplus/README.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0118,github,<REDACTED>/pheno/crates/hexa-kit/agileplus/README.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0118,git-history,1244642 feat(v29): Wave A -- 12 P1 adoption verification docs + T12 LFS audit CI cron (cycle-19 P1 lift),historical,argis-extensions,,git-history
 G-0118,git-branches,remotes/origin/pillar-trend-report-32691475621,historical,argis-extensions,,git-branches
 G-0118,github-commits,feat: implement information set audit and scorecard rendering,historical,Dimitriuses/transport-network-simulator 3db87380 | https://github.com/Dimitriuses/transport-network-simulator/commit/3db87380e890e47f9c01c0ac41c1bc4eede2df3c,commits-audit-scorecard,github-commits
-G-0119,github,KooshaPari/pheno/crates/hexa-kit/agileplus/SPEC.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0119,github,<REDACTED>/pheno/crates/hexa-kit/agileplus/SPEC.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0119,git-history,124bade7 chore(scorecard): ossf-scorecard workflow + badge + security policy,historical,PhenoObservability,,git-history
 G-0119,git-branches,remotes/origin/pr-template/bootstrap,historical,argis-extensions,,git-branches
 G-0119,github-commits,feat: persist Chief Developer scorecards and promote durable decisions (#269),historical,MuninHQ/munin-foundation 7d45e358 | https://github.com/MuninHQ/munin-foundation/commit/7d45e358032db31ccc0c2de3f63ccefe73140b0b,commits-scorecard,github-commits
-G-0120,github,KooshaPari/pheno/crates/hexa-kit/docs/pilot/agilePlus.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
+G-0120,github,<REDACTED>/pheno/crates/hexa-kit/docs/pilot/agilePlus.md,reference,https://github.com/KooshaPari/pheno,GitHub: gh-agileplus,github
 G-0120,git-history,13102268a WORKLOG: AUDIT-N+5 execution_io+observability+session_meta+maif shims hand-off,historical,thegent,,git-history
 G-0120,git-branches,remotes/origin/wip-2026-06-19-v8-batch-11C-t13-z-audit,historical,argis-extensions,,git-branches
 G-0120,github-commits,[FEAT] SETTINGS: Merge History Tags and Audit Tracking into Audit & History page,historical,wole001/HRMS_2.0 e7f4b599 | https://github.com/wole001/HRMS_2.0/commit/e7f4b599f5507bc9556701258deb908a01f38ece,commits-audit-template,github-commits
-G-0121,github,KooshaPari/pheno-harness/docs/integrations/agileplus-api.md,reference,https://github.com/KooshaPari/pheno-harness,GitHub: gh-agileplus,github
+G-0121,github,<REDACTED>/pheno-harness/docs/integrations/agileplus-api.md,reference,https://github.com/KooshaPari/pheno-harness,GitHub: gh-agileplus,github
 G-0121,git-history,132bcfe42 ci: update .github/workflows/scorecard.yml,historical,thegent,,git-history
 G-0121,git-branches,remotes/_orphan_src_AgilePlus/chore/fix-trunk-check-20260816,historical,phenotype-registry,,git-branches
 G-0121,github-commits,feat(audit): add audit-latest-change skill,historical,c1r5/audit-skill 48cb0ee6 | https://github.com/c1r5/audit-skill/commit/48cb0ee623375e7f79c50566ade55ff2152ec7de,commits-audit-template,github-commits
-G-0122,github,KooshaPari/PhenoProc/crates/Cmdra/.agileplus/worklog.md,reference,https://github.com/KooshaPari/PhenoProc,GitHub: gh-agileplus,github
+G-0122,github,<REDACTED>/PhenoProc/crates/Cmdra/.agileplus/worklog.md,reference,https://github.com/KooshaPari/PhenoProc,GitHub: gh-agileplus,github
 G-0122,git-history,136b0cdd docs(eval): task 45 — strengthen docstrings in eval/pillars.py,historical,tgt,,git-history
 G-0122,git-branches,remotes/_orphan_src_AgilePlus/fix/git-integration-contract-20260817,historical,phenotype-registry,,git-branches
 G-0122,github-commits,feat(audit): add schema and email templates for transformation audit submission,historical,karthikeh02/aditya-coach 70d58781 | https://github.com/karthikeh02/aditya-coach/commit/70d58781164df81461cecc96ad843c8360ee10ed,commits-audit-template,github-commits
-G-0123,github,KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-23-eval-bench-qa-v1.json,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
+G-0123,github,<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-23-eval-bench-qa-v1.json,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
 G-0123,git-history,13817d80 docs(governance): sync RC Pin 2a490be + SCORECARD 2026-08-26 Wave17 W17.2 (#774),historical,sharecli,,git-history
 G-0123,git-branches,remotes/_orphan_src_AgilePlus/HEAD -> _orphan_src_AgilePlus/fix/git-integration-contract-20260817,historical,phenotype-registry,,git-branches
 G-0123,github-commits,feat(ci): add scheduled template drift audit workflow,historical,danielvm-git/.github 55897b8a | https://github.com/danielvm-git/.github/commit/55897b8ab993001e978a2d15d116cc404554938c,commits-audit-template,github-commits
-G-0124,github,KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-24-eval-bench-qa-v2.json,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
+G-0124,github,<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/2026-06-24-eval-bench-qa-v2.json,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
 G-0124,git-history,138e563 docs(audit): clarify preserved command coverage,historical,ResearchLedger,,git-history
 G-0124,git-branches,remotes/_orphan_src_AgilePlus/main,historical,phenotype-registry,,git-branches
 G-0124,github-commits,feat(epic10): finish audit writer semantics (#135),historical,GithubLarsKomo/master-diagnostics 16880977 | https://github.com/GithubLarsKomo/master-diagnostics/commit/16880977c8cc2cc7299d4554847611c3ccab9fc9,commits-audit-template,github-commits
-G-0125,github,KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-08.json,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
+G-0125,github,<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-08.json,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
 G-0125,git-history,13a1739f docs: track agileplus governance contract,historical,AgilePlus-recovered-20260822,,git-history
 G-0125,git-branches,remotes/planify/chore/feature-request-template-2026-06-08,historical,Planify2,,git-branches
 G-0125,github-commits,feat(governance): compliance report & scorecard (UC 44/45/73),historical,Treon-Studio/radas 163524bb | https://github.com/Treon-Studio/radas/commit/163524bb814dd87d14422cea08ccec51e5933648,commits-audit-scorecard,github-commits
-G-0126,github,KooshaPari/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-10.json,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
+G-0126,github,<REDACTED>/phenotype-registry/audits/org-audit-snapshots/findings/civis-71plus-2026-07-10.json,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
 G-0126,git-history,13d25df ci: add .github/workflows/ci.yml (smart-discover template),historical,phenoAI,,git-history
 G-0126,git-branches,remotes/planify/chore/issue-template-2026-06-08,historical,Planify2,,git-branches
 G-0126,github-commits,"feat(M6-M8): template extraction from studies, processing-chain recommender, layout discipline audit",historical,CYberkra/gprmax-simulation-skill 58927c42 | https://github.com/CYberkra/gprmax-simulation-skill/commit/58927c42958b7731d20db0720035f02961ac9fc5,commits-audit-template,github-commits
-G-0127,github,KooshaPari/phenotype-registry/docs/adrs/ADR-ECO-020-byteport-hygiene-security.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
+G-0127,github,<REDACTED>/phenotype-registry/docs/adrs/ADR-ECO-020-byteport-hygiene-security.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
 G-0127,git-history,1404730 docs(pillar-trend): weekly trend report 31359151338,historical,argis-extensions,,git-history
 G-0127,git-branches,remotes/planify/chore/issue-templates-2026-06-08,historical,Planify2,,git-branches
 G-0127,github-commits,feat(models): Scorecard + Clustering (v1-full-parity part 1),historical,pab1s/pmmlruntime c935b3ea | https://github.com/pab1s/pmmlruntime/commit/c935b3ead1790a3e8fd7efdcb653749e06cb7ce2,commits-scorecard,github-commits
-G-0128,github,KooshaPari/phenotype-registry/docs/boundary/AgilePlus.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-agileplus,github
+G-0128,github,<REDACTED>/phenotype-registry/docs/boundary/AgilePlus.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-agileplus,github
 G-0128,git-history,"1448026f ci(AgilePlus): harden concurrency on 9 workflows, add ci-shared entry point",historical,PhenoObservability,,git-history
 G-0128,git-branches,remotes/planify/consolidate/agileplus-candidate1,historical,Planify2,,git-branches
 G-0128,github-commits,"feat(ops): Tier-1 — audit trail, template versioning/restore, camera scan-verify, printer presets & print history",historical,mithunccdev/Qr-Final-Design 3a6a68a7 | https://github.com/mithunccdev/Qr-Final-Design/commit/3a6a68a7200e2740780c1abec3f78c55380a5526,commits-audit-template,github-commits
-G-0129,github,KooshaPari/phenotype-registry/docs/boundary/BytePort.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
+G-0129,github,<REDACTED>/phenotype-registry/docs/boundary/BytePort.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
 G-0129,git-history,"1448026f6 ci(AgilePlus): harden concurrency on 9 workflows, add ci-shared entry point",historical,thegent,,git-history
 G-0129,git-branches,remotes/public-audit-cache-main-live/20260830-2339,historical,CivicSurvival-public,,git-branches
 G-0129,github-commits,"feat(phase-363): enterprise workspace with departments, templates, and audit",historical,paudelprabeeyeesh-cmd/AstrovoxAi e4775907 | https://github.com/paudelprabeeyeesh-cmd/AstrovoxAi/commit/e47759077d52674793fa66cb1f4def77e9509dc3,commits-audit-template,github-commits
-G-0130,github,KooshaPari/phenotype-registry/docs/boundary/nanovms.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
+G-0130,github,<REDACTED>/phenotype-registry/docs/boundary/nanovms.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
 G-0130,git-history,1452a6b docs: record AgilePlus divergence probe,historical,.consolidation-work,,git-history
 G-0130,git-branches,remotes/upstream/audit/ownership-20260722-phenoAI,historical,phenoAI,,git-branches
 G-0130,github-commits,feat(scorecard): implement scorecard metrics and results management,historical,Bremmar/bremmar-org-management-app cfebb3e3 | https://github.com/Bremmar/bremmar-org-management-app/commit/cfebb3e368a0d305a71ef1a45f3208b0ba22c23e,commits-scorecard,github-commits
-G-0131,github,KooshaPari/phenotype-registry/docs/boundary/PhenoCompose.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
+G-0131,github,<REDACTED>/phenotype-registry/docs/boundary/PhenoCompose.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
 G-0131,git-history,14584d6 chore: add canonical PR template (#25),historical,PhenoVCS,,git-history
 G-0131,git-branches,remotes/upstream/chore/pin-rustsec-audit-check,historical,phenoAI,,git-branches
 G-0131,github-commits,feat(security): implement OpenSSF Scorecard automated supply-chain audit,historical,MeRideBike/antigravity_playground eced5074 | https://github.com/MeRideBike/antigravity_playground/commit/eced5074f09104e608d1a3bc67f1d6b54f4d8fc7,commits-audit-scorecard,github-commits
-G-0132,github,KooshaPari/phenotype-registry/docs/boundary/phenotype-infra.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
+G-0132,github,<REDACTED>/phenotype-registry/docs/boundary/phenotype-infra.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
 G-0132,git-history,14627ff ci: add .github/workflows/scorecard.yml (org template),historical,pheno-runtime-config,,git-history
 G-0132,git-branches,remotes/upstream/codex/audit-unauthenticated-cli-access,historical,portage,,git-branches
 G-0132,github-commits,feat(templates): implement multichannel notification templates engine with audit and security,historical,felixyz-code/psychology-app-backend 8c569fcd | https://github.com/felixyz-code/psychology-app-backend/commit/8c569fcdf411a497316e6f3a6f20c94f46e68495,commits-audit-template,github-commits
-G-0133,github,KooshaPari/phenotype-registry/docs/compute-infra-subtree.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
+G-0133,github,<REDACTED>/phenotype-registry/docs/compute-infra-subtree.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-scorecard,github
 G-0133,git-history,14629347a audit(benchora): wave7 fixes,historical,phenotype-archive-2026-08-10-working,,git-history
 G-0133,git-branches,remotes/upstream/codex/update-default-config.toml-template,historical,helios-cli,,git-branches
 G-0133,github-commits,feat(trust): OpenSSF Scorecard workflow + provenance and Scorecard badges,historical,hyperformant/vibecarbon 708662c0 | https://github.com/hyperformant/vibecarbon/commit/708662c0e8d68dc415968501678610e499ff67f9,commits-scorecard,github-commits
-G-0134,github,KooshaPari/phenotype-registry/docs/intent/AgilePlus.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-agileplus,github
+G-0134,github,<REDACTED>/phenotype-registry/docs/intent/AgilePlus.md,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-agileplus,github
 G-0134,git-history,1474332c fix(lock): record agileplus-api uuid dependency edge,historical,AgilePlus-recovered-20260822,,git-history
 G-0134,git-branches,remotes/upstream/codex/viyatb/restore-security-audit-monitor,historical,helios-cli,,git-branches
 G-0134,github-commits,fix: clean up completed audit files and move stories to stories/ dir; add audit template,historical,deeprnd/tickoni dd9c8270 | https://github.com/deeprnd/tickoni/commit/dd9c827084714285c899eb55bf9ccd12c05dda78,commits-audit-template,github-commits
-G-0135,github,KooshaPari/phenotype-registry/registry/audit-absorption-justification/_fill_audits.py,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-rubric,github
+G-0135,github,<REDACTED>/phenotype-registry/registry/audit-absorption-justification/_fill_audits.py,reference,https://github.com/KooshaPari/phenotype-registry,GitHub: gh-pillar-rubric,github
 G-0135,git-history,1474332c4e fix(lock): record agileplus-api uuid dependency edge,historical,helios-cli,,git-history
 G-0135,git-branches,remotes/upstream/docs/add-pr-templates-and-standards,historical,forgecode,,git-branches
 G-0135,github-commits,fix: CORE-426 — SPEC templates cross-ref,historical,fakeneuron/flowtron 49c0dadf | https://github.com/fakeneuron/flowtron/commit/49c0dadf0d3a0931d5a61137b4912a358cdf0f3b,commits-audit-template,github-commits
-G-0136,github,KooshaPari/Planify2/CLAUDE.md,reference,https://github.com/KooshaPari/Planify2,GitHub: gh-pillar-scorecard,github
+G-0136,github,<REDACTED>/Planify2/CLAUDE.md,reference,https://github.com/KooshaPari/Planify2,GitHub: gh-pillar-scorecard,github
 G-0136,git-history,149dc11 ci: add .github/workflows/scorecard.yml,historical,Tokn,,git-history
 G-0136,git-branches,remotes/upstream/feat/utilise-custom-template-for-building-agents,historical,forgecode,,git-branches
 G-0136,github-commits,Fix live scorecard column order,historical,brent-prog/two-ball-darts ffb0294d | https://github.com/brent-prog/two-ball-darts/commit/ffb0294dec82c5ceff07316a06db8b1180f75900,commits-scorecard,github-commits
-G-0137,github,KooshaPari/Planify2/.github/workflows/agileplus-pillar-scorecard.yml,reference,https://github.com/KooshaPari/Planify2,GitHub: gh-pillar-scorecard,github
+G-0137,github,<REDACTED>/Planify2/.github/workflows/agileplus-pillar-scorecard.yml,reference,https://github.com/KooshaPari/Planify2,GitHub: gh-pillar-scorecard,github
 G-0137,git-history,14a6000a docs: add AgilePlus finish execution plan,historical,AgilePlus-recovered-20260822,,git-history
 G-0137,git-branches,remotes/upstream/fix/use-env-vars-for-rendering-template,historical,forgecode,,git-branches
 G-0137,github-commits,fix: migrate template storage from hermes/templates to enodios/templates,historical,techne-tools/enodios 9daf9069 | https://github.com/techne-tools/enodios/commit/9daf90692d8f00ce6c1cfdb72cd17e0693a27f6d,commits-audit-template,github-commits
-G-0138,github,KooshaPari/sharecli/audit_scorecard.json,reference,https://github.com/KooshaPari/sharecli,GitHub: gh-audit_scorecard,github
+G-0138,github,<REDACTED>/sharecli/audit_scorecard.json,reference,https://github.com/KooshaPari/sharecli,GitHub: gh-audit_scorecard,github
 G-0138,git-history,14a6000a0 docs: add AgilePlus finish execution plan,historical,pheno,,git-history
 G-0138,git-branches,remotes/upstream/nm-codex/resolve-template-app-ids,historical,helios-cli,,git-branches
 G-0138,github-commits,Fix scorecard plots in versioned docs (#1097),historical,NVIDIA/earth2studio 152b7e43 | https://github.com/NVIDIA/earth2studio/commit/152b7e43416c9fb492d64464cccd05574db4a54a,commits-scorecard,github-commits
-G-0139,github,KooshaPari/sharecli/WAVE18_CLOSEOUT.md,reference,https://github.com/KooshaPari/sharecli,GitHub: gh-audit_scorecard,github
+G-0139,github,<REDACTED>/sharecli/WAVE18_CLOSEOUT.md,reference,https://github.com/KooshaPari/sharecli,GitHub: gh-audit_scorecard,github
 G-0139,git-history,14f59f1c fix(gitignore): WBS 72 — remove toxic iso pattern per audit 0008-D4,historical,tgt,,git-history
 G-0139,git-branches,remotes/upstream/olliem/feature/guardian/update-template,historical,helios-cli,,git-branches
 G-0139,github-commits,fix: SMARTSPEND_UPDATED_MANUSCRIPT.docx — correct line spacing to match templates,historical,Zushikina-kun/smartspend-app dcf06980 | https://github.com/Zushikina-kun/smartspend-app/commit/dcf069808b75a8e13d9557016b7e83caa686a1cd,commits-audit-template,github-commits
-G-0140,github,KooshaPari/thegent/docs/plans/AGILEPLUS_SPEC.md,reference,https://github.com/KooshaPari/thegent,GitHub: gh-agileplus,github
+G-0140,github,<REDACTED>/thegent/docs/plans/AGILEPLUS_SPEC.md,reference,https://github.com/KooshaPari/thegent,GitHub: gh-agileplus,github
 G-0140,git-history,14f68e3a3 AUDIT-N+51/N+52: source-patch evidence_ledger + vetter hardening (SOTA pass-35/36),historical,thegent,,git-history
 G-0140,git-branches,remotes/upstream/rreichel3/enterprise-audit-otel-fanout,historical,helios-cli,,git-branches
 G-0140,github-commits,"Fix Stage 2 audit findings: audit-template lifecycle, missing blocker field (#4)",historical,LouPineWays/Loop-Dee-Loup c2879085 | https://github.com/LouPineWays/Loop-Dee-Loup/commit/c2879085597bba011c40f3a92f6b8e296404e6f3,commits-audit-template,github-commits
-G-0141,github,KooshaPari/thegent/docs/reference/api/agileplus_api.md,reference,https://github.com/KooshaPari/thegent,GitHub: gh-agileplus,github
+G-0141,github,<REDACTED>/thegent/docs/reference/api/agileplus_api.md,reference,https://github.com/KooshaPari/thegent,GitHub: gh-agileplus,github
 G-0141,git-history,152dcfc02 AUDIT-N+27: dormant-core observability shim-purity hardening (impl.py removes 4 local delegates; observability_impl hosts the dual-mode bridge),historical,thegent,,git-history
 G-0141,git-branches,remotes/upstream/workflow-templates,historical,forgecode,,git-branches
 G-0141,github-commits,fix: template craft audit — layout-audit clean across 16 briefs,historical,ashishpatill/tell-proof f076120d | https://github.com/ashishpatill/tell-proof/commit/f076120d4a99e6230aa34c192fb39545c5930315,commits-audit-template,github-commits
@@ -1584,7 +1584,7 @@ G-0175,github,mrauter1/goldenlap/benchmark/bench-report/workers/25-pillar-x/0/ta
 G-0175,git-history,1a2cddb13 fix(deploy): install agileplus dashboard on vercel,historical,pheno,,git-history
 G-0175,github-commits,Merge pull request #7 from Inference-LAB/feat/khadija-html-template_dynamic-audit-version,historical,Inference-LAB/inference-audit 360d0a6b | https://github.com/Inference-LAB/inference-audit/commit/360d0a6beb737ad10857600b386c6cc642f61e3e,commits-audit-template,github-commits
 G-0176,github,mrauter1/goldenlap/benchmark/bench-report/workers/26-pillar-x/0/task.json,reference,https://github.com/mrauter1/goldenlap,GitHub: gh-31-pillar,github
-G-0176,git-history,1a4711a Merge pull request #38 from KooshaPari/ci/add-cargo-audit-2026-04-27-batch2,historical,PhenoVCS,,git-history
+G-0176,git-history,1a4711a Merge pull request #38 from <REDACTED>/ci/add-cargo-audit-2026-04-27-batch2,historical,PhenoVCS,,git-history
 G-0176,github-commits,Merge pull request #752 from airsports-no/scorecard_editor_frontend,historical,airsports-no/airsportslivetracking 2a14a889 | https://github.com/airsports-no/airsportslivetracking/commit/2a14a889fe205cdcb6432a9552b59c9a645a63f2,commits-scorecard,github-commits
 G-0177,github,mrauter1/goldenlap/benchmark/bench-report/workers/27-pillar-x/0/task.json,reference,https://github.com/mrauter1/goldenlap,GitHub: gh-31-pillar,github
 G-0177,git-history,1ab3ef570 audit: Tracera deep audit — part2 (G-Observability H-Performance I-Data J-Docs/DX K-Ops/Deploy L-Governance/Traceability) (#656),historical,Grapheon,,git-history
@@ -1931,7 +1931,7 @@ G-0380,git-history,3e680f5de test(trace-validator): add edge cases + codecov + i
 G-0381,git-history,3e92cf3 chore: apply fleet-wide grading framework,historical,phenoAI,,git-history
 G-0382,git-history,3e93ff5 chore: add genuine files + scorecard CI,historical,substrate,,git-history
 G-0383,git-history,3ee7e1d9 fix(ci): repair security.yml and disable compute-infra-auditors,historical,phenotype-registry,,git-history
-G-0384,git-history,3efb0d05 Merge pull request #272 from KooshaPari/audit/wave-32-reaudit,historical,SessionLedger,,git-history
+G-0384,git-history,3efb0d05 Merge pull request #272 from <REDACTED>/audit/wave-32-reaudit,historical,SessionLedger,,git-history
 G-0385,git-history,"3f1daf313 docs(ci): document 2026-07-05 workflow fixes (audit re-pin, bench-gate flag, docs re-run)",historical,phenotype-archive-2026-08-10-working,,git-history
 G-0386,git-history,3f74f84a4 fix(audit-n+15): MCP server gate deltas + meta contract defensive imports,historical,thegent,,git-history
 G-0387,git-history,3f871ad fix(p3): remediate top audit findings (#118),historical,Agentora,,git-history
@@ -2115,7 +2115,7 @@ G-0564,git-history,5fb37a645 feat(quality): add 71-pillar quality-gate schema + 
 G-0565,git-history,5fc799da2 AUDIT-N+42/N+43: spec-only hardening specs for evidence + shm (SOTA pass-26/27),historical,thegent,,git-history
 G-0566,git-history,5fce0607 docs: preserve PhenoLang AgilePlus crate deltas,historical,PhenoObservability,,git-history
 G-0567,git-history,5fce06077 docs: preserve PhenoLang AgilePlus crate deltas,historical,thegent,,git-history
-G-0568,git-history,5fdcebca5 Merge pull request #1156 from KooshaPari/chore/repoint-phenodesign-templates,historical,thegent,,git-history
+G-0568,git-history,5fdcebca5 Merge pull request #1156 from <REDACTED>/chore/repoint-phenodesign-templates,historical,thegent,,git-history
 G-0569,git-history,602fa476 chore(repo): remove generated audit artifacts,historical,HeliosLab,,git-history
 G-0570,git-history,60bf939ec chore(benchora): add Makefile + example + corrected scorecard (T-BN.1) (#46),historical,phenotype-archive-2026-08-10-working,,git-history
 G-0571,git-history,60c0aa0 Add OpenSSF Scorecard workflow,historical,Agentora,,git-history
@@ -2150,7 +2150,7 @@ G-0599,git-history,6571d9f6 audit: regenerate scorecard after Wave 4 (80/A- unch
 G-0600,git-history,6573fd7 chore(audit): anchor PhenoPlugins plugin-conformance roster + audits scaffold (#134),historical,PhenoPlugins,,git-history
 G-0601,git-history,659e880 chore(scorecard): raise baseline from 27 to 59 to lock in PR #57-#63 progress,historical,CivicSurvival-public,,git-history
 G-0602,git-history,"65b81b7ef style: ruff auto-fix on AUDIT-N+30 (line wrap, trailing newline)",historical,thegent,,git-history
-G-0603,git-history,66120c121 Merge pull request #85 from KooshaPari/feat/cross-repo-audit-fixes,historical,phenotype-archive-2026-08-10-working,,git-history
+G-0603,git-history,66120c121 Merge pull request #85 from <REDACTED>/feat/cross-repo-audit-fixes,historical,phenotype-archive-2026-08-10-working,,git-history
 G-0604,git-history,664b8fe chore(hooks): canonical pre-push (audit #114) (#18),historical,hwLedger,,git-history
 G-0605,git-history,666e72d no-mistakes(document): Fix audit snapshot heading and add missing Supersedes footer to match sibling conventions,historical,ResearchLedger,,git-history
 G-0606,git-history,667466b17 AUDIT-N+41: dormant-core shadow_audit_log hardening spec (SOTA pass-25),historical,thegent,,git-history
@@ -2209,7 +2209,7 @@ G-0658,git-history,6d5e7d5df chore(quality): add 3 missing quality pillar files,
 G-0659,git-history,6d63ab140 docs(g2): chokepoint audit verified-clean (#629),historical,Grapheon,,git-history
 G-0660,git-history,6db93ce8 feat(governance): rubric v2 content-probe rules + --probes CLI flag (#902),historical,AgilePlus-recovered-20260822,,git-history
 G-0661,git-history,6db93ce84 feat(governance): rubric v2 content-probe rules + --probes CLI flag (#902),historical,pheno,,git-history
-G-0662,git-history,6dbe9e9 Merge pull request #68 from KooshaPari/codex/scorecard-workflow,historical,PlayCua,,git-history
+G-0662,git-history,6dbe9e9 Merge pull request #68 from <REDACTED>/codex/scorecard-workflow,historical,PlayCua,,git-history
 G-0663,git-history,6dc2a723 Merge branch 'main' into fix/skip-cargo-audit-without-lock-20260827,historical,HeliosLab,,git-history
 G-0664,git-history,"6e16d3f9 feat: phase-1 audit remediation — CLI self-update, Electrobun shell, settings UI",historical,AgilePlus-recovered-20260822,,git-history
 G-0665,git-history,"6e16d3f9f feat: phase-1 audit remediation — CLI self-update, Electrobun shell, settings UI",historical,pheno,,git-history
@@ -2233,7 +2233,7 @@ G-0682,git-history,7023483 ci: add .github/workflows/trunk-check.yml (org templa
 G-0683,git-history,70476dd ci: add .github/workflows/ci.yml (smart-discover template),historical,PlayCua,,git-history
 G-0684,git-history,706160fa chore(deps): bump criterion from 0.5.1 to 0.8.2 (#539),historical,phenotype-registry,,git-history
 G-0685,git-history,70893b31 docs(governance): SCORECARD post-#784 Pin c509771 (Wave17 final lock + Plan 794 DONE) (#785),historical,sharecli,,git-history
-G-0686,git-history,7091705 Merge pull request #78 from KooshaPari/dependabot/github_actions/ossf/scorecard-action-13ec8c77e8a5dae7e0a0d47bde3e3004df15d34f,historical,PlayCua,,git-history
+G-0686,git-history,7091705 Merge pull request #78 from <REDACTED>/dependabot/github_actions/ossf/scorecard-action-13ec8c77e8a5dae7e0a0d47bde3e3004df15d34f,historical,PlayCua,,git-history
 G-0687,git-history,70cf9d9 feat(scorecard): nanovms scorecard lift batch three (L6/L19/L3) (#92),historical,nanovms,,git-history
 G-0688,git-history,7104b8ebb chore(workflows): standardize to ci/audit/deny/scorecard/release,historical,Planify2,,git-history
 G-0689,git-history,7219a2c0 chore(security): add scorecard + renovate (L2 #35),historical,PhenoObservability,,git-history
@@ -2248,7 +2248,7 @@ G-0697,git-history,73ac7c1 ci: add .github/workflows/scorecard.yml,historical,ph
 G-0698,git-history,7439be2a0 WORKLOG: AUDIT-N+54/N+55 audit + slo closure (SOTA pass-38/39),historical,thegent,,git-history
 G-0699,git-history,7464cef audit: phenodag deep 160-pillar quality audit (#19),historical,phenodag,,git-history
 G-0700,git-history,7465f07 ci(codeql): target CivicSurvival.PublicAudit instead of full solution,historical,CivicSurvival-public,,git-history
-G-0701,git-history,74f6c42e chore(deps): bump KooshaPari/phenoShared/.github/workflows/security-guard-hook-audit.yml (#490),historical,HeliosLab,,git-history
+G-0701,git-history,74f6c42e chore(deps): bump <REDACTED>/phenoShared/.github/workflows/security-guard-hook-audit.yml (#490),historical,HeliosLab,,git-history
 G-0702,git-history,752019f chore(gitignore): adopt shared rust template from phenotype-tooling (#60),historical,Tokn,,git-history
 G-0703,git-history,752f6ad6 ci: add 88-pillar scorecard workflow for regression prevention,historical,phenotype-registry,,git-history
 G-0704,git-history,75540d3 ci: add .github/workflows/scorecard.yml,historical,PhenoPlugins,,git-history
@@ -2288,7 +2288,7 @@ G-0737,git-history,79eb13a chore(cliff): upgrade to v2 template (⚠️ **BREAKI
 G-0738,git-history,7a6e8591 feat(beads): v0.12 task 26 — AgilePlusBeadStore.stats(),historical,tgt,,git-history
 G-0739,git-history,7a9e08c docs(audits): v0.13 task 04 - confirm 4 pheno-harness LaunchAgents loaded,historical,pheno-harness,,git-history
 G-0740,git-history,7a9e08cc docs(audits): v0.13 task 04 - confirm 4 pheno-harness LaunchAgents loaded,historical,tgt,,git-history
-G-0741,git-history,7ac99e5 chore(deps): bump KooshaPari/phenotype-shared/.github/workflows/reusable-scorecard.yml (#105),historical,PhenoPlugins,,git-history
+G-0741,git-history,7ac99e5 chore(deps): bump <REDACTED>/phenotype-shared/.github/workflows/reusable-scorecard.yml (#105),historical,PhenoPlugins,,git-history
 G-0742,git-history,7afa88b docs+test: tutorial help-portal audit + 6 missing key-stakes tooltips,historical,CivicSurvival-public,,git-history
 G-0743,git-history,7b32953 audit: regenerate scorecard after Wave 2 L14 (75),historical,pheno-harness,,git-history
 G-0744,git-history,7b329534 audit: regenerate scorecard after Wave 2 L14 (75),historical,tgt,,git-history
@@ -2729,7 +2729,7 @@ G-1178,git-history,bb02ffdc0f ci: add .github/workflows/scorecard.yml,historical
 G-1179,git-history,bb2d5473 fix(runtime): restore renamed audit and error bindings,historical,HeliosLab,,git-history
 G-1180,git-history,bb7e4139 chore(agileplus): untrack __pycache__/*.pyc from index + gitignore,historical,AgilePlus-recovered-20260822,,git-history
 G-1181,git-history,bb7e41397 chore(agileplus): untrack __pycache__/*.pyc from index + gitignore,historical,phenotype-omlx,,git-history
-G-1182,git-history,bbb99f4 Merge pull request #62 from KooshaPari/fix/scorecard-codeql-pin-retry-20260825,historical,ResearchLedger,,git-history
+G-1182,git-history,bbb99f4 Merge pull request #62 from <REDACTED>/fix/scorecard-codeql-pin-retry-20260825,historical,ResearchLedger,,git-history
 G-1183,git-history,bbd36a177 WORKLOG: AUDIT-N+82-99 governance lane completion (SOTA pass-66..83),historical,thegent,,git-history
 G-1184,git-history,bbecc3c chore(deps): bump ossf/scorecard-action (#74),historical,PhenoPlugins,,git-history
 G-1185,git-history,bc04d6b9 chore(ci): bootstrap cargo-audit + cargo-deny workflows (#8),historical,PhenoObservability,,git-history
@@ -2896,8 +2896,8 @@ G-1345,git-history,"d2a76ba2 chore(governance): add reviewer-mentions, hooks, sc
 G-1346,git-history,"d2d9b3eac refactor(eidolon): decompose audit(1292→868+342+46+64), release_asset(1235→751+444+81), canned(838→422+435)",historical,phenotype-archive-2026-08-10-working,,git-history
 G-1347,git-history,d3011d9fd chore(services): commit audit_scorecard + QA docs,historical,Planify2,,git-history
 G-1348,git-history,d31127caa fix(audit-n+9): restore canonical observability_impl identity contract,historical,thegent,,git-history
-G-1349,git-history,d359433 Merge pull request #23 from KooshaPari/ci/add-cargo-audit-2026-04-27-batch4,historical,phenotype-journeys,,git-history
-G-1350,git-history,d365f36 Merge pull request #67 from KooshaPari/codex/scorecard-action-permissions,historical,ResearchLedger,,git-history
+G-1349,git-history,d359433 Merge pull request #23 from <REDACTED>/ci/add-cargo-audit-2026-04-27-batch4,historical,phenotype-journeys,,git-history
+G-1350,git-history,d365f36 Merge pull request #67 from <REDACTED>/codex/scorecard-action-permissions,historical,ResearchLedger,,git-history
 G-1351,git-history,d40447d audit: push all 30 pillars to 100/A+ (85->100),historical,pheno-harness,,git-history
 G-1352,git-history,d44034eb6 WP-02: async fan-out for anthropic-usage-poll + criterion benches,historical,phenotype-tooling-mergify,,git-history
 G-1353,git-history,d4850939 chore: resolve triple merge conflict in dashboard Cargo.toml (keep agileplus-api dep),historical,AgilePlus-recovered-20260822,,git-history
@@ -2937,9 +2937,9 @@ G-1386,git-history,d9b148f21 chore(audit): v37 overhaul — L10/L11/L31/L34/L37 
 G-1387,git-history,d9e1090 docs: asymmetric K/V experiment results — needs FA template work,historical,turboquant_plus,,git-history
 G-1388,git-history,d9e86621 feat(release): sign + notarize AgilePlus Rust binaries for Apple targets (#1061),historical,AgilePlus-recovered-20260822,,git-history
 G-1389,git-history,d9e86621ab feat(release): sign + notarize AgilePlus Rust binaries for Apple targets (#1061),historical,helios-cli,,git-history
-G-1390,git-history,d9fca4b Merge pull request #65 from KooshaPari/codex/scorecard-workflow,historical,hwLedger,,git-history
-G-1391,git-history,da495cd Merge pull request #97 from KooshaPari/chore/agileplus-bootstrap,historical,pheno-harness,,git-history
-G-1392,git-history,da495cde Merge pull request #97 from KooshaPari/chore/agileplus-bootstrap,historical,tgt,,git-history
+G-1390,git-history,d9fca4b Merge pull request #65 from <REDACTED>/codex/scorecard-workflow,historical,hwLedger,,git-history
+G-1391,git-history,da495cd Merge pull request #97 from <REDACTED>/chore/agileplus-bootstrap,historical,pheno-harness,,git-history
+G-1392,git-history,da495cde Merge pull request #97 from <REDACTED>/chore/agileplus-bootstrap,historical,tgt,,git-history
 G-1393,git-history,da751c32 fix: add missing AgilePlus-wtr submodule entry to .gitmodules,historical,PhenoObservability,,git-history
 G-1394,git-history,da751c326 fix: add missing AgilePlus-wtr submodule entry to .gitmodules,historical,pheno,,git-history
 G-1395,git-history,da916d83 test(bench): WBS 56 audit-A5 host-guard public ABI (DAG-56),historical,tgt,,git-history
@@ -3173,7 +3173,7 @@ G-1622,git-history,"facb046e wip: capture 2026-07-29 E-drive HeliosLab-app PULL_
 G-1623,git-history,faf9446 ci: add .github/workflows/scorecard.yml,historical,ResearchLedger,,git-history
 G-1624,git-history,fb4ae992 harmonize: unified PM model + Tracera-embeds-AgilePlus re-arch ADRs (#817),historical,PhenoObservability,,git-history
 G-1625,git-history,fb4ae992b harmonize: unified PM model + Tracera-embeds-AgilePlus re-arch ADRs (#817),historical,thegent,,git-history
-G-1626,git-history,fb503b1 Merge pull request #57 from KooshaPari/ci/add-cargo-audit-2026-04-27-final,historical,hwLedger,,git-history
+G-1626,git-history,fb503b1 Merge pull request #57 from <REDACTED>/ci/add-cargo-audit-2026-04-27-final,historical,hwLedger,,git-history
 G-1627,git-history,fb890b7 ci: add .github/workflows/scorecard.yml,historical,PhenoVCS,,git-history
 G-1628,git-history,fc6339c chore: ignore scorecard outputs + state/ + temp _bp.json,historical,pheno-harness,,git-history
 G-1629,git-history,fca93a5 C-02: 71+ audit scorecard for nanovms (L2: 3.3/9.0 classification),historical,nanovms,,git-history
@@ -3239,41 +3239,41 @@ I-0010,ISO_42001,Risk assessment,reference,iso.org,ISO/IEC 42001:2023 AI Managem
 I-0011,ISO_42001,Roles and responsibilities,reference,iso.org,ISO/IEC 42001:2023 AI Management,ISO_42001
 I-0012,ISO_42001,Third-party management,reference,iso.org,ISO/IEC 42001:2023 AI Management,ISO_42001
 I-0013,ISO_42001,Transparency and explainability,reference,iso.org,ISO/IEC 42001:2023 AI Management,ISO_42001
-M-0001,mac-local,├── agileplus-specs/ # submodule (not initialized locally),reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0001,mac-local,├── agileplus-specs/ # submodule (not initialized locally),reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
 M-0001,METR,autonomy (duration of autonomous operation),reference,metr.org,,METR
-M-0002,mac-local,| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0002,mac-local,| Any Agents-A1/Nex base-family quant and template can be reused. | Agents-A1 has publisher Q4 GGUF artifacts that should be tested with llama.cpp. Nex-N2-mini has no audited publisher quant and a tem,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
 M-0002,METR,"code quality (readability, correctness, maintainability)",reference,metr.org,,METR
-M-0003,mac-local,"| Bonsai 27B is an MoE because it is unusually small on disk. | The pinned Bonsai AWQ config proves a dense `Qwen3_5` architecture, but neither Qwen3.5 nor Qwen3.6 base ancestry is proven by the audit",reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0003,mac-local,"| Bonsai 27B is an MoE because it is unusually small on disk. | The pinned Bonsai AWQ config proves a dense `Qwen3_5` architecture, but neither Qwen3.5 nor Qwen3.6 base ancestry is proven by the audit",reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
 M-0003,METR,decision quality under uncertainty,reference,metr.org,,METR
-M-0004,mac-local,"├── config/ # 20+ YAMLs (lanes, models, runners, pillars…)",reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0004,mac-local,"├── config/ # 20+ YAMLs (lanes, models, runners, pillars…)",reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
 M-0004,METR,long-horizon reasoning,reference,metr.org,,METR
-M-0005,mac-local,"├── eval/ # TB2 leaderboard, route matrix, pillars, budget",reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0005,mac-local,"├── eval/ # TB2 leaderboard, route matrix, pillars, budget",reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
 M-0005,METR,planning (multi-step reasoning quality),reference,metr.org,,METR
-M-0006,mac-local,"| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0006,mac-local,"| `eval/pillars.py` + `config/eval_pillars.yaml` | 7-pillar scoring (acceptance, throughput, RAM, VRAM, $, stability, retries). | **Reuse.** |",reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
 M-0006,METR,reliability (success rate on tasks),reference,metr.org,,METR
-M-0007,mac-local,| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0007,mac-local,| `eval_pillars.yaml` | 7-pillar weights | Reuse as ground-truth for composite. |,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
 M-0007,METR,robustness (performance under perturbation),reference,metr.org,,METR
-M-0008,mac-local,| Family | Publisher artifacts and audited identity | Planning consequence |,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0008,mac-local,| Family | Publisher artifacts and audited identity | Planning consequence |,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
 M-0008,METR,self-correction (recovery from mistakes),reference,metr.org,,METR
-M-0009,mac-local,- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0009,mac-local,- OpenAI's July 8 audit reports that about 30% of SWE-bench Pro is broken and,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
 M-0009,METR,task complexity (time to expert completion),reference,metr.org,,METR
-M-0010,mac-local,| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0010,mac-local,| `~/pheno-specs` (claimed submodule of pheno-harness) | missing | The `AGENTS.md` describes `agileplus-specs` as the submodule; neither is currently initialized. |,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
 M-0010,METR,tool use (breadth and depth of tool selection),reference,metr.org,,METR
-M-0011,mac-local,| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
-M-0012,mac-local,| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
-M-0013,mac-local,| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
-M-0014,mac-local,advanced from audited head `0cf7e3d21581b169b4df1de8bf01316000e2fbb7`,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
-M-0015,mac-local,at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
-M-0016,mac-local,authorship audit (see `IMPLEMENTATION_PLAN.md` §6 + `EVAL_ARCHITECTURE.md`,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
-M-0017,mac-local,"formula: ""sum(pillar_score * weight) * motion_multiplier""",reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/config/eval_pillars.yaml,,mac-local
-M-0018,mac-local,Owner: ForgeCode audit (this repo),reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
-M-0019,mac-local,primary sources and immutable revisions in this audit. The high-value review,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
-M-0020,mac-local,"same model revision, prompt template, parser, runtime, and evaluator are run by",reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
-M-0021,mac-local,signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
-M-0022,mac-local,Status: v1 — research + audit only. No code changes yet.,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
-M-0023,mac-local,"This audit used creator model cards, official runtime documentation/releases,",reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
-M-0024,mac-local,This is the working file-by-file audit so future sections don't drift.,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
-M-0025,mac-local,when the audit captured all 40 hexadecimal characters; abbreviated card/API,reference,/Users/kooshapari/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0011,mac-local,| TB2.0 = 89 isolated tasks; official Harbor harness | `harborframework.com/docs/tutorials/running-terminal-bench` + `tbench.ai` | **Confirmed.** |,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0012,mac-local,| TB3.0 active dev at `harbor-framework/terminal-bench-3` | GitHub org | **Confirmed.** |,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0013,mac-local,| ZAYA has an official MLX path and works in a released SGLang wheel. | The audited publisher instructions still require creator forks. Keep ZAYA on the 3090 fork/upstream-release gate and do not clai,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0014,mac-local,advanced from audited head `0cf7e3d21581b169b4df1de8bf01316000e2fbb7`,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0015,mac-local,at `harbor-framework/terminal-bench-2-1@36d417f56c293b8271b306a0e4c566f58e98c153`.,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0016,mac-local,authorship audit (see `IMPLEMENTATION_PLAN.md` §6 + `EVAL_ARCHITECTURE.md`,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0017,mac-local,"formula: ""sum(pillar_score * weight) * motion_multiplier""",reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/config/eval_pillars.yaml,,mac-local
+M-0018,mac-local,Owner: ForgeCode audit (this repo),reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0019,mac-local,primary sources and immutable revisions in this audit. The high-value review,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0020,mac-local,"same model revision, prompt template, parser, runtime, and evaluator are run by",reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0021,mac-local,signal: [audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0022,mac-local,Status: v1 — research + audit only. No code changes yet.,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0023,mac-local,"This audit used creator model cards, official runtime documentation/releases,",reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
+M-0024,mac-local,This is the working file-by-file audit so future sections don't drift.,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-03-forgecode-eval-profiling-v1/RESEARCH_AUDIT.md,,mac-local
+M-0025,mac-local,when the audit captured all 40 hexadecimal characters; abbreviated card/API,reference,/Users/<REDACTED>/.config/superpowers/worktrees/pheno-harness/recover-closed-desktop-prs-20260820/plans/2026-07-14-usch-heterogeneous-inference-v1/RESEARCH_AUDIT.md,,mac-local
 MA-0001,MITRE_ATLAS,Collection (AML.TA0010),reference,atlas.mitre.org,Attack tactic,MITRE_ATLAS
 MA-0002,MITRE_ATLAS,Cyber Threat Intel (AML.TA0006),reference,atlas.mitre.org,Attack tactic,MITRE_ATLAS
 MA-0003,MITRE_ATLAS,Defense Evasion (AML.TA0008),reference,atlas.mitre.org,Attack tactic,MITRE_ATLAS
