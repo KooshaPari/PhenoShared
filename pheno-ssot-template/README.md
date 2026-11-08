@@ -249,7 +249,7 @@ invariants will be checked against your new project.
 | `justfile` | Task runner for template maintenance |
 | `docs/governance/README.md` | Governance policies and fleet references |
 | `deny.toml` | cargo-deny config matching the fleet baseline (see `DENY_TOML_DIVERGENCE_2026_06_10.md`) |
-| `CODEOWNERS` | Default owner `@KooshaPari` for every path |
+| `CODEOWNERS` | Default owner `@<REDACTED>` for every path |
 | `LICENSE` | MIT license (Copyright 2026 Koosha Pari) |
 | `SECURITY.md` | Reporting channel, supported versions, disclosure policy |
 | `CONTRIBUTING.md` | Conventional commits, PR process, governance references |

@@ -15,7 +15,7 @@ body:
         [private security advisory][adv] form, which keeps the report
         confidential during triage.
 
-        [adv]: https://github.com/KooshaPari/pheno-otel/security/advisories/new
+        [adv]: https://github.com/<REDACTED>/pheno-otel/security/advisories/new
 
         **Do not include exploit details or proof-of-concept code that could
         be harmful if disclosed prematurely.**

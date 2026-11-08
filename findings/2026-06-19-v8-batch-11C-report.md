@@ -4,7 +4,7 @@
 **Branch:** `wip-2026-06-19-v8-batch-11C-t13-z-audit`
 **Track:** T13.z (71-pillar audit on 8 pheno-* substrates not yet at Tier 0)
 **Subagent:** orch-v8-batch-11C-T13-z
-**Auth:** gh = KooshaPari (keyring)
+**Auth:** gh = <REDACTED> (keyring)
 
 ---
 
@@ -12,7 +12,7 @@
 
 1. **Per-repo 71-pillar audit (8 repos).** For each of pheno-llms-txt, pheno-mcp-router, pheno-scaffold-kit, pheno-vibecoding-guard, pheno-worklog-schema, pheno-profiling, pheno-secret-scan, pheno-ssot-template: scored all 9 domains, identified P0 gaps, top-5 missing pillars, recommended next action. See [findings/2026-06-19-T13-z-71-pillar-audit-8-more.md](findings/2026-06-19-T13-z-71-pillar-audit-8-more.md).
 2. **Fleet rollup (cycle 2).** Cross-cutting P0 gap list (top 10), combined cycle 1 + cycle 2 org view (15 repos, mean 1.47), top 3 remediation tracks (R-1/R-2/R-3), one-line tier-upgrade plan per repo. See [findings/71-pillar-2026-06-20-weekly-2.md](findings/71-pillar-2026-06-20-weekly-2.md).
-3. **Branch + commit + push.** Branch `wip-2026-06-19-v8-batch-11C-t13-z-audit` created; files committed; pushed to `origin` (KooshaPari/phenotype-apps) with `--no-recurse-submodules` per AGENTS.md §"Stale / warnings".
+3. **Branch + commit + push.** Branch `wip-2026-06-19-v8-batch-11C-t13-z-audit` created; files committed; pushed to `origin` (<REDACTED>/phenotype-apps) with `--no-recurse-submodules` per AGENTS.md §"Stale / warnings".
 
 ## Headline numbers
 

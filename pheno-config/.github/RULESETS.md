@@ -6,7 +6,7 @@ ruleset is managed via GitHub API (per ADR-046). To apply or re-apply:
 ```bash
 # Dry-run preview
 gh api --method POST -H "Accept: application/vnd.github+json" \
-  repos/KooshaPari/REPO/rulesets --input - <<'JSON'
+  repos/<REDACTED>/REPO/rulesets --input - <<'JSON'
 $(cat .github/ruleset.json)
 JSON
 ```

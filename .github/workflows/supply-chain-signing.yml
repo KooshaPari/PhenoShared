@@ -43,7 +43,7 @@ jobs:
           TARBALL=./dist/release.tar.gz
           test -f "${TARBALL}" || { echo "missing release.tar.gz"; exit 1; }
           # Fulcio issues a short-lived cert bound to the OIDC subject:
-          #   https://github.com/KooshaPari/.github/workflows/supply-chain-signing.yml@refs/tags/<tag>
+          #   https://github.com/<REDACTED>/.github/workflows/supply-chain-signing.yml@refs/tags/<tag>
           # No private key is generated or stored; signature is non-replayable
           # by virtue of the OIDC token expiry (~10 min).
           cosign sign-blob \
@@ -64,7 +64,7 @@ jobs:
           cosign verify-blob \
             --signature      release.sig \
             --certificate   release.pub \
-            --certificate-identity-regexp 'https://github.com/KooshaPari/.*@refs/tags/.*' \
+            --certificate-identity-regexp 'https://github.com/<REDACTED>/.*@refs/tags/.*' \
             --certificate-oidc-issuer     'https://token.actions.githubusercontent.com' \
             "${TARBALL}" \
           && echo "✓ cosign signature verified against ephemeral OIDC cert"

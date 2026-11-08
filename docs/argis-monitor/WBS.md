@@ -105,7 +105,7 @@
 ## Traceability hooks (machine-readable)
 
 - Each row above carries a PR link and a head commit SHA short
-- `gh api repos/KooshaPari/argis-extensions/pulls/{N}` returns canonical state
+- `gh api repos/<REDACTED>/argis-extensions/pulls/{N}` returns canonical state
 - A re-derivation script can re-derive this table from the API + git log;
   if this doc drifts from the API, the API wins (status: live-source-of-truth)
 

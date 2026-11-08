@@ -12,13 +12,13 @@
 | `AtomsBot-2nd` | **404 — repo does not exist** | N/A | Skipped |
 | `AtomsBot-wtrees` | **404 — repo does not exist** | N/A | Skipped |
 
-**Verification:** `gh api repos/KooshaPari/<repo>` + `--jq '.archived'` per repo, 2026-06-20.
+**Verification:** `gh api repos/<REDACTED>/<repo>` + `--jq '.archived'` per repo, 2026-06-20.
 **Script:** `scripts/batch_codeowners_prs.sh` updated to handle archived/404 repos gracefully.
 
 ## FU3 execution log
 
 ```
-$ gh pr view 140 --repo KooshaPari/FocalPoint --json title,state,url
+$ gh pr view 140 --repo <REDACTED>/FocalPoint --json title,state,url
 {
   "state": "OPEN",
   "title": "docs(governance): add ADR-023 PAUSED soft-block to CODEOWNERS (2026-06-20)",

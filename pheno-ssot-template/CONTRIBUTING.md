@@ -48,7 +48,7 @@ Allowed scopes: `errors`, `tracing`, `config`, `otel`, `schemas`, `cli`,
 
 ## Code Review
 
-All submissions require review. The default owner is `@KooshaPari`
+All submissions require review. The default owner is `@<REDACTED>`
 (see `CODEOWNERS`). Please ensure:
 
 - CI checks pass (`cargo test`, `cargo clippy`, `cargo fmt --check`,

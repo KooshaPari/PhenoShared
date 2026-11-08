@@ -7,17 +7,17 @@
 # See: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
 # Default: security/infra team reviews everything
-* @KooshaPari
+* @<REDACTED>
 
 # Workflows and CI config owned by the platform team
-.github/workflows/ @KooshaPari
+.github/workflows/ @<REDACTED>
 
 # Pre-commit hooks and allowlist — changes require security review
-.pre-commit-hooks.yaml @KooshaPari
-.trufflehog-allowlist.txt @KooshaPari
+.pre-commit-hooks.yaml @<REDACTED>
+.trufflehog-allowlist.txt @<REDACTED>
 
 # Governance and policy files owned by the fleet lead
-Justfile @KooshaPari
-deny.toml @KooshaPari
-.gitattributes @KooshaPari
-CODEOWNERS @KooshaPari
+Justfile @<REDACTED>
+deny.toml @<REDACTED>
+.gitattributes @<REDACTED>
+CODEOWNERS @<REDACTED>

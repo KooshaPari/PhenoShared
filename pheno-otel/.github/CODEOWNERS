@@ -5,29 +5,29 @@
 # change.
 
 # Default owner for everything in this repo
-*                               @KooshaPari
+*                               @<REDACTED>
 
 # Governance + meta-bundle
-/AGENTS.md                      @KooshaPari
-/CHANGELOG.md                   @KooshaPari
-/CONTRIBUTING.md                @KooshaPari
-/SECURITY.md                    @KooshaPari
-/CODE_OF_CONDUCT.md             @KooshaPari
-/LICENSE-MIT                    @KooshaPari
-/LICENSE-APACHE                 @KooshaPari
-/README.md                      @KooshaPari
+/AGENTS.md                      @<REDACTED>
+/CHANGELOG.md                   @<REDACTED>
+/CONTRIBUTING.md                @<REDACTED>
+/SECURITY.md                    @<REDACTED>
+/CODE_OF_CONDUCT.md             @<REDACTED>
+/LICENSE-MIT                    @<REDACTED>
+/LICENSE-APACHE                 @<REDACTED>
+/README.md                      @<REDACTED>
 
 # Repo config
-/Justfile                       @KooshaPari
-/.editorconfig                  @KooshaPari
-/.gitattributes                 @KooshaPari
-/.gitignore                     @KooshaPari
-/deny.toml                      @KooshaPari
+/Justfile                       @<REDACTED>
+/.editorconfig                  @<REDACTED>
+/.gitattributes                 @<REDACTED>
+/.gitignore                     @<REDACTED>
+/deny.toml                      @<REDACTED>
 
 # GitHub plumbing
-/.github/                       @KooshaPari
-/.github/workflows/             @KooshaPari
-/.github/ISSUE_TEMPLATE/        @KooshaPari
-/.github/PULL_REQUEST_TEMPLATE.md @KooshaPari
-/.github/CODEOWNERS             @KooshaPari
-/.github/dependabot.yml         @KooshaPari
+/.github/                       @<REDACTED>
+/.github/workflows/             @<REDACTED>
+/.github/ISSUE_TEMPLATE/        @<REDACTED>
+/.github/PULL_REQUEST_TEMPLATE.md @<REDACTED>
+/.github/CODEOWNERS             @<REDACTED>
+/.github/dependabot.yml         @<REDACTED>

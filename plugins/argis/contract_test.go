@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kooshapari/bifrost-extensions/plugins/argis"
+	"github.com/KooshaPari/bifrost-extensions/plugins/argis"
 	"github.com/maximhq/bifrost/core/schemas"
 )
 

@@ -8,7 +8,7 @@
 ## 1. Quickstart (5 lines)
 
 ```bash
-gh repo fork KooshaPari/phenotype-apps   # monorepo (this crate lives in pheno-port-adapter/)
+gh repo fork <REDACTED>/phenotype-apps   # monorepo (this crate lives in pheno-port-adapter/)
 cd phenotype-apps
 git checkout -b feat/<req-id>-<slug>-$(date +%Y-%m-%d)   # or chore/<req-id>-...
 git commit -m "feat(scope): description"                 # Conventional Commits

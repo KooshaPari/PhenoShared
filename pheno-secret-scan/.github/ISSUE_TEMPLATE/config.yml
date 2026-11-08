@@ -4,8 +4,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security Advisories
-    url: https://github.com/KooshaPari/pheno-secret-scan/security/advisories/new
+    url: https://github.com/<REDACTED>/pheno-secret-scan/security/advisories/new
     about: Please report security vulnerabilities privately. Do not open a public issue.
   - name: Discussions
-    url: https://github.com/KooshaPari/pheno-secret-scan/discussions
+    url: https://github.com/<REDACTED>/pheno-secret-scan/discussions
     about: For questions, ideas, and community support.

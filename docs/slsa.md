@@ -51,7 +51,7 @@ gh release view v0.1.0 --json assets --jq '.assets[].name'
 gh release download v0.1.0 --pattern 'phenorepos.*'
 
 # Preferred: use the GitHub Attestations API (verifies sigstore issuer)
-gh attestation download phenorepos.tar.gz --repo KooshaPari/phenotype-apps
+gh attestation download phenorepos.tar.gz --repo <REDACTED>/phenotype-apps
 ```
 
 ## Verification commands
@@ -73,7 +73,7 @@ slsa-verifier verify-artifact \
   phenorepos.tar.gz
 
 # GitHub-native attestation verify (no local tooling required)
-gh attestation verify phenorepos.tar.gz --repo KooshaPari/phenotype-apps
+gh attestation verify phenorepos.tar.gz --repo <REDACTED>/phenotype-apps
 ```
 
 ## Adoption status (L52 score per repo)

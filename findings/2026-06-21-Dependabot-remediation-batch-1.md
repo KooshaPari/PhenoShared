@@ -2,7 +2,7 @@
 
 ## Mission
 
-Close the **43 open Dependabot alerts** on the default branch of `KooshaPari/phenotype-apps` by opening one PR per fix cluster (group of CVEs closed by a single package version bump).
+Close the **43 open Dependabot alerts** on the default branch of `<REDACTED>/phenotype-apps` by opening one PR per fix cluster (group of CVEs closed by a single package version bump).
 
 ## Result summary
 
@@ -108,16 +108,16 @@ Stale alert: the lockfile already resolves `js-yaml` to 4.2.0 (verified via `jq`
 
 ```bash
 # Re-fetch alert list and confirm all 42 fixable CVEs have matching PR branches:
-gh api "repos/KooshaPari/phenotype-apps/dependabot/alerts?state=open&per_page=100" \
+gh api "repos/<REDACTED>/phenotype-apps/dependabot/alerts?state=open&per_page=100" \
   | jq '.[] | {number, package: .security_advisory.vulnerabilities[0].package.name, fix: .security_advisory.vulnerabilities[0].first_patched_version.identifier}'
 
 # List all opened dependabot PRs:
-gh pr list --repo KooshaPari/phenotype-apps --state open \
+gh pr list --repo <REDACTED>/phenotype-apps --state open \
   --json number,headRefName,title \
   | jq '.[] | select(.headRefName | startswith("fix/dependabot-"))'
 
 # Verify PR #74 (vite override) closed alert #4:
-gh pr view 74 --repo KooshaPari/phenotype-apps --json files,title,body
+gh pr view 74 --repo <REDACTED>/phenotype-apps --json files,title,body
 ```
 
 ## Constraint compliance

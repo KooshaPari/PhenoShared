@@ -35,7 +35,7 @@
   "pr_url": "https://github.com/KooshaPari/argis-extensions/pull/124",
   "pr_number": 124,
   "pr_state": "OPEN",
-  "repository": "KooshaPari/argis-extensions",
+  "repository": "<REDACTED>/argis-extensions",
   "base_branch": "main",
   "head_branch": "chore/v15-plan-authoring-2026-06-21",
   "summary": "Authors v15 plan for cycle-4 P0 fleet sweep. Selects 8 lowest-scoring pillars from cycle-4 sweep (findings/2026-06-20-71-pillar-cycle-4-summary.md) as v15 track candidates. Each track scoped to be MacBook-runnable in 1.5-6h, parallel-agent dispatchable, and lifts pillar score 1->3. Plan uses Theme/Date/Sponsor/Goal/Stretch header + Track T1-T8 sections + closing Cross-Cutting Concerns section per orchestrator's v15 plan schema.",

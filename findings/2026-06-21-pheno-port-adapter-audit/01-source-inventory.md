@@ -1,6 +1,6 @@
 # Phase 1A — Source Inventory: `pheno-port-adapter`
 
-**Scope:** `/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-port-adapter/`
+**Scope:** `/Users/<REDACTED>/CodeProjects/Phenotype/repos/pheno-port-adapter/`
 **Date:** 2026-06-21 (system date)
 **Branch (current):** `chore/v21-71-pillar-cycle-9-p0-2026-06-21` (per AGENTS.md "Wave Plan v19" supersedes header)
 **Head commit (resolved):** resolved via `git rev-parse HEAD` (per worklog context, this branch is the cycle-9 v21 P0 reduction track)
@@ -127,7 +127,7 @@ Tracked-file listing is from `git ls-files` (all 47 paths under `pheno-port-adap
 
 | Path | Role |
 |---|---|
-| `.github/CODEOWNERS` | Single owner `@KooshaPari`; default + `/.github/workflows/*` |
+| `.github/CODEOWNERS` | Single owner `@<REDACTED>`; default + `/.github/workflows/*` |
 | `.github/workflows/ci.yml` | CI: build, test, lint, coverage |
 | `.github/workflows/audit.yml` | Security audit: `cargo audit` + `cargo deny` (RUSTSEC + license) |
 | `.github/workflows/lint.yml` | Lint: `cargo fmt --check` + `cargo clippy --all-targets -- -D warnings` |
@@ -802,6 +802,6 @@ All claims in this inventory are sourced from:
 - `pheno-port-adapter/.devcontainer/devcontainer.json`, `.devcontainer/.gitignore` (read in this turn)
 - `pheno-port-adapter/scripts/coverage.sh`, `scripts/sbom-diff.py` (read in this turn)
 - `pheno-port-adapter/docs/architecture.md`, `docs/perf/flamegraph-howto.md` (read in this turn)
-- `/Users/kooshapari/CodeProjects/Phenotype/repos/AGENTS.md` (read in this session, many lines referenced)
+- `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AGENTS.md` (read in this session, many lines referenced)
 
 — end of Phase 1A inventory —

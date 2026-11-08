@@ -16,7 +16,7 @@ on:
 
 env:
   # === CUSTOMIZE ===
-  ALLOWED_NAMESPACE: "KooshaPari"       # Org or user namespace
+  ALLOWED_NAMESPACE: "<REDACTED>"       # Org or user namespace
   ALLOWED_BOTS: "dependabot[bot],github-actions[bot]"
   MAIN_BRANCHES: "main,master"
   # === /CUSTOMIZE ===

@@ -11,9 +11,9 @@
 
 The task brief specified two paths that did not match the actual V12 scaffold:
 
-- Brief: `/Users/kooshapari/CodeProjects/Phenotype/repos/spikes/go/phenotype-router/internal/router/plugin.go`
+- Brief: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/spikes/go/phenotype-router/internal/router/plugin.go`
   (target SDK file)
-- Actual: `/Users/kooshapari/CodeProjects/Phenotype/repos/spikes/go/phenotype-router/internal/sdk/sdk.go`
+- Actual: `/Users/<REDACTED>/CodeProjects/Phenotype/repos/spikes/go/phenotype-router/internal/sdk/sdk.go`
   (target SDK file — established by V12-T12)
 
 The V12-T15 finding from the same day already disclosed this discrepancy

@@ -11,7 +11,7 @@
 #
 # Matrix scope: only the Rust substrate crates that actually live in this
 # monorepo. The `pheno-flags` repo is a separate GitHub repository under
-# `KooshaPari/pheno-flags`, not a sub-directory of this monorepo — its
+# `<REDACTED>/pheno-flags`, not a sub-directory of this monorepo — its
 # proptest CI is owned by that repo. `pheno-context` currently has no
 # Cargo.toml and is therefore excluded until it is repaired.
 #

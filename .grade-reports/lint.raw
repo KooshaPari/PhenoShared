@@ -1,4 +1,4 @@
-infra/graceful/graceful.go:1: : # github.com/kooshapari/bifrost-extensions/infra/graceful [github.com/kooshapari/bifrost-extensions/infra/graceful.test]
+infra/graceful/graceful.go:1: : # github.com/<REDACTED>/bifrost-extensions/infra/graceful [github.com/<REDACTED>/bifrost-extensions/infra/graceful.test]
 infra/graceful/graceful_test.go:60:3: cannot use &mockPlugin{…} (value of type *mockPlugin) as schemas.Plugin value in array or slice literal: *mockPlugin does not implement schemas.Plugin (missing method Config)
 infra/graceful/graceful_test.go:61:3: cannot use &mockPlugin{…} (value of type *mockPlugin) as schemas.Plugin value in array or slice literal: *mockPlugin does not implement schemas.Plugin (missing method Config)
 infra/graceful/graceful_test.go:74:3: cannot use &mockPlugin{…} (value of type *mockPlugin) as schemas.Plugin value in array or slice literal: *mockPlugin does not implement schemas.Plugin (missing method Config)

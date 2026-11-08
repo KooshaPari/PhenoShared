@@ -4,7 +4,7 @@
 
 ## What this repo is
 
-`argis-extensions` is a repo in the KooshaPari/Phenotype fleet.
+`argis-extensions` is a repo in the <REDACTED>/Phenotype fleet.
 
 ## Build & run
 
