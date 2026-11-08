@@ -14,7 +14,7 @@ represent experimental results as proofs or prize-ready conclusions.
 
 ## Repository and Project
 
-- Repository: `KooshaPari/rule30-research`, private.
+- Repository: `<REDACTED>/rule30-research`, private.
 - GitHub Project: `Rule 30 Research`, private.
 - The project will track five lanes: shared infrastructure, literature and prior
   work, and one lane for each prize problem.
