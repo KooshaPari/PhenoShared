@@ -19,7 +19,7 @@ repos:
         args: ["--branch", "main", "--branch", "master"]
 
   # --- Shell linting (Gate 2) ---
-  - repo: https://github.com/pre-commit/mirrors-shellcheck
+  - repo: https://github.com/koalaman/shellcheck-precommit
     rev: v0.10.0
     hooks:
       - id: shellcheck
@@ -50,7 +50,7 @@ repos:
         types: [bash]
         stages: [pre-commit]
 
-# Local security and fast gate hooks for pre-commit and pre-push stages
+  # Local security and fast gate hooks for pre-commit and pre-push stages
   - repo: local
     hooks:
       - id: security-guard-pre-commit-pre-push

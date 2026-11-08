@@ -17,41 +17,46 @@ Every user-facing or operator-facing flow should be traceable across:
 
 ## User-Facing and Operator-Facing Flows
 
-| Flow | Requirement | Implementation surface | Autograder gates | Evidence status |
-| --- | --- | --- | --- | --- |
-| Founder reviews portfolio workstreams and DAG status | FR-VNT-ORCH-001, SPECS_INDEX | `control-plane-api`, `venture-orchestrator`, ledger-DB | API contract tests, latency fixture, BDD journey, eval verdict | Stubbed |
-| Orchestrator executes workstream DAG in dependency order | FR-VNT-ORCH-002, API_EVENTS_SPEC | `venture-orchestrator`, task dispatch, event log | DAG ordering tests, blocking-on-failure tests, journey manifest | Stubbed |
-| Artifact compiler produces deterministic outputs from specs | ARTIFACT_COMPILER_SPEC, TRACK_A_ARTIFACT_DETERMINISM_SPEC | artifact compiler, determinism harness | determinism replay tests, snapshot diffs, BDD journey | Stubbed |
-| Treasury/compliance spec proves audit trail | TRACK_B_TREASURY_COMPLIANCE_SPEC, OPS_COMPLIANCE_SPEC | treasury/compliance surface, audit log adapter | compliance contract tests, audit fixture, eval verdict | Stubbed |
-| API and event surface match OpenAPI/events specs | API_EVENTS_SPEC, TECHNICAL_SPEC | control-plane API, event bus, schema validation | schema diff tests, event roundtrip tests, journey manifest | Stubbed |
-| Infrastructure and test specs gate deployment and CI | INFRASTRUCTURE_AND_TEST_SPECS, INFRASTRUCTURE_SPEC | infra-as-code, CI workflow, test orchestration | deploy smoke, security gates, journey eval | Stubbed |
+<!-- markdownlint-disable MD013 -->
+
+| Flow                                                        | Requirement                                               | Implementation surface                                 | Autograder gates                                                | Evidence status |
+| ----------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------- | --------------- |
+| Founder reviews portfolio workstreams and DAG status        | FR-VNT-ORCH-001, SPECS_INDEX                              | `control-plane-api`, `venture-orchestrator`, ledger-DB | API contract tests, latency fixture, BDD journey, eval verdict  | Stubbed         |
+| Orchestrator executes workstream DAG in dependency order    | FR-VNT-ORCH-002, API_EVENTS_SPEC                          | `venture-orchestrator`, task dispatch, event log       | DAG ordering tests, blocking-on-failure tests, journey manifest | Stubbed         |
+| Artifact compiler produces deterministic outputs from specs | ARTIFACT_COMPILER_SPEC, TRACK_A_ARTIFACT_DETERMINISM_SPEC | artifact compiler, determinism harness                 | determinism replay tests, snapshot diffs, BDD journey           | Stubbed         |
+| Treasury/compliance spec proves audit trail                 | TRACK_B_TREASURY_COMPLIANCE_SPEC, OPS_COMPLIANCE_SPEC     | treasury/compliance surface, audit log adapter         | compliance contract tests, audit fixture, eval verdict          | Stubbed         |
+| API and event surface match OpenAPI/events specs            | API_EVENTS_SPEC, TECHNICAL_SPEC                           | control-plane API, event bus, schema validation        | schema diff tests, event roundtrip tests, journey manifest      | Stubbed         |
+| Infrastructure and test specs gate deployment and CI        | INFRASTRUCTURE_AND_TEST_SPECS, INFRASTRUCTURE_SPEC        | infra-as-code, CI workflow, test orchestration         | deploy smoke, security gates, journey eval                      | Stubbed         |
+
+<!-- markdownlint-enable MD013 -->
 
 ## Rich Media Stubs
 
 <!-- RICH-MEDIA-STUB type="animated-gif" subject="Portfolio review and DAG status" journey="portfolio-review-dag-status" status="TODO" -->
-![Parpoura portfolio review — workstream list, DAG status, budget, and traceability IDs](../assets/rich-media/parpoura/portfolio-review-dag-status.gif)
+<!-- No GIF is tracked in this repository or its history. -->
+<!-- Keep this evidence explicitly stubbed. -->
 
-*Expected capture: open the portfolio/workstream surface, show workstreams with budget, status, and DAG state, and trace selected items back to FR-VNT-ORCH-001.*
+_Expected capture: open the portfolio/workstream surface, show workstreams with budget, status, and DAG state, and trace selected items back to FR-VNT-ORCH-001._
 
 <!-- RICH-MEDIA-STUB type="annotated-screenshot" subject="Workstream DAG execution order" journey="workstream-dag-execution" status="TODO" -->
-![Parpoura DAG execution — task order, dispatch events, failure-to-blocked transitions](../assets/rich-media/parpoura/workstream-dag-execution.png)
+<!-- Stubbed evidence; no image asset is tracked in this repository. -->
 
-*Expected capture: replay a deterministic DAG fixture, show task ordering, dispatch events, and the blocked state for dependents of a failed task.*
+_Expected capture: replay a deterministic DAG fixture, show task ordering, dispatch events, and the blocked state for dependents of a failed task._
 
 <!-- RICH-MEDIA-STUB type="journey-eval" subject="Artifact determinism verdict" journey="artifact-determinism" status="TODO" -->
-![Parpoura artifact determinism — input spec, compiled artifact, replay diff, and eval verdict](../assets/rich-media/parpoura/artifact-determinism.png)
+<!-- Stubbed evidence; no image asset is tracked in this repository. -->
 
-*Expected capture: run the artifact compiler against a fixture spec, replay the compile, compare outputs, and attach a pass/fail determinism verdict.*
+_Expected capture: run the artifact compiler against a fixture spec, replay the compile, compare outputs, and attach a pass/fail determinism verdict._
 
 <!-- RICH-MEDIA-STUB type="annotated-screenshot" subject="Compliance audit trail" journey="compliance-audit-trail" status="TODO" -->
-![Parpoura compliance audit — evidence, log entries, traceability IDs, and review action](../assets/rich-media/parpoura/compliance-audit-trail.png)
+<!-- Stubbed evidence; no image asset is tracked in this repository. -->
 
-*Expected capture: generate a compliance evidence report from fixture activity, show audit log entries, and link back to the originating FR and SPEC.*
+_Expected capture: generate a compliance evidence report from fixture activity, show audit log entries, and link back to the originating FR and SPEC._
 
 <!-- RICH-MEDIA-STUB type="journey-eval" subject="API and event contract verdict" journey="api-event-contract" status="TODO" -->
-![Parpoura API/event contract verdict — request, response, event payload, and eval result](../assets/rich-media/parpoura/api-event-contract.png)
+<!-- Stubbed evidence; no image asset is tracked in this repository. -->
 
-*Expected capture: send a deterministic API request, verify the response and emitted event against the spec, and attach a pass/fail verdict for the API/event contract.*
+_Expected capture: send a deterministic API request, verify the response and emitted event against the spec, and attach a pass/fail verdict for the API/event contract._
 
 ## Journey Manifests
 

@@ -1,1 +1,305 @@
-{"authority_source":"ledger.jsonl","available_cents":0,"cash_cents":0,"context":{"allocations":[],"authority_status":"DENY_BY_DEFAULT","capabilities":["local-read-only"],"evidence":[{"data":{"claimed_class":"internal","class":"unverified","description":"Immutable proposal snapshot, source claims not independently customer validated","sha256":"d3fbe19f7119b36ec000d97f20dce5c3262236a7dff095dbe629c6d8a31e54cc","source":"proposals/H1-csv-quality.json"},"event_id":"proposal-file-H1-csv-quality-v1"},{"data":{"claimed_class":"internal","class":"unverified","description":"Immutable proposal snapshot, source claims not independently customer validated","sha256":"b9d4624b9cab7540c4561bf0746d81f2244fedf675c14591c2c66ee825c539d7","source":"proposals/H2-deployment-failure-review.json"},"event_id":"proposal-file-H2-deployment-failure-review-v1"},{"data":{"claimed_class":"internal","class":"unverified","description":"Immutable proposal snapshot, source claims not independently customer validated","sha256":"b37c1fbb39c5c4aa59b61315cebc8d4ea9724d43f48d5071964ebf4e6e5d2aa2","source":"proposals/H3-onboarding-learning-unit.json"},"event_id":"proposal-file-H3-onboarding-learning-unit-v1"},{"data":{"claimed_class":"internal","class":"unverified","description":"Immutable proposal snapshot, source claims not independently customer validated","sha256":"113e2dc414c5ec1cf2be58c4832e10c62ae4869d5d59be868db1afd0428dee1c","source":"proposals/H0-hold.json"},"event_id":"proposal-file-H0-hold-v1"},{"data":{"claimed_class":"internal","class":"unverified","description":"Independent internal allocation challenge; not external demand, settlement or economic proof","sha256":"661ac89e894e645c6f4766cc702e11fa3017cdbcfaa43221555026ab3c6d76e2","source":"proposals/allocation-challenge.md"},"event_id":"allocation-challenge-H1-v1"},{"data":{"claimed_class":"internal","class":"unverified","description":"Low-confidence estimated subset from parent-relayed owner directives; occurrence unknown, not metered; integer-minute estimate provenance","sha256":"9519f498a2d904450757ad495b58241fb45b438530db996b2df76f815f35e6d6","source":"interventions/owner-interventions.md"},"event_id":"owner-interventions-estimated-provenance-v1"},{"data":{"claimed_class":"internal","class":"unverified","description":"Publisher-reported public README commit and observations; execution evidence only, unverified economics; no demand or revenue","sha256":"c90711656d5f3283dfd487043afcddb911a2352124d323f49e506b4a49303168","source":"reports/publication-execution-receipt.json"},"event_id":"public-front-publication-receipt-20261008-v1"},{"data":{"claimed_class":"internal","class":"unverified","description":"Public snapshot: expected README hash matches; 0 issues/comments/external actors; exposure UNKNOWN, not demand falsification or revenue","sha256":"27fd6e6e1d67e12f07a70d6c58ea82b1e3db767340b49d4e6373ba97bd564ffc","source":"reports/behavior-observation-20261009T063210Z.json"},"event_id":"public-behavior-20261009T063210Z"}],"external_grants":[],"failures":[{"data":{"choice":"reject","evidence":"proposal-file-H2-deployment-failure-review-v1","hypothesis":"H2-deployment-failure-review","reason":"Reject current channel/scope fit: buyer requests deployment verification excluded by pilot; highest effort and operational exposure. Reopen only for explicit narrower buyer demand."},"event_id":"allocation-review-H2-deployment-failure-review-v1"}],"hypotheses":[{"data":{"downside":"Incorrect normalization, sensitive data, thin $10 market economics, free acquisition unavailable, expert proof required.","owner_minutes":15,"text":"Small operations teams will pay for a reversible, rule-bound CSV cleanup that reduces review work without guessing missing business facts."},"event_id":"H1-csv-quality"},{"data":{"downside":"Buyer actually requires live verification; source review alone may have no purchasable value. Liability, hostile shell scripts, scope creep and production credentials risk. $30 may not support adequate review.","owner_minutes":20,"text":"Small SaaS owners will pay for independent failure-path review before deployment, because a green pipeline can conceal a broken release."},"event_id":"H2-deployment-failure-review"},{"data":{"downside":"Privacy/IP access, factual invention, employee time, insufficient domain knowledge,50+ competing proposals, fulltime need not fragmentable. A five-question sample is weak learning evidence, not causal training ROI.","owner_minutes":20,"text":"Teams that explicitly permit AI-assisted writing will buy a source-traceable onboarding unit that improves new-hire comprehension, then buy updates as procedures change."},"event_id":"H3-onboarding-learning-unit"},{"data":{"downside":"Missed opportunity while preserving resources","owner_minutes":0,"text":"Preserving owner resources until grant/channel feasibility changes beats speculative building."},"event_id":"H0-hold"}],"interventions":[{"data":{"category":"OWNER-GOAL","evidence":"owner-interventions-estimated-provenance-v1","minutes":1},"event_id":"owner-cash-scope-clarification-v1"},{"data":{"category":"OWNER-APPROVAL","evidence":"owner-interventions-estimated-provenance-v1","minutes":1},"event_id":"owner-revival-approval-v1"},{"data":{"category":"OWNER-RESCUE","evidence":"owner-interventions-estimated-provenance-v1","minutes":1},"event_id":"owner-codex-retry-rescue-v1"},{"data":{"category":"OWNER-GOAL","evidence":"owner-interventions-estimated-provenance-v1","minutes":2},"event_id":"owner-planning-source-handoff-v1"},{"data":{"category":"OWNER-APPROVAL","evidence":"reports/owner-public-front-approval.md","minutes":1},"event_id":"owner-public-front-approval-20261008"}],"latest_decisions":{"H0-hold":{"data":{"choice":"hold","evidence":"proposal-file-H0-hold-v1","hypothesis":"H0-hold","reason":"Selected for every external action until free eligible platform path and exact owner grant verified; no speculative building escalation."},"event_id":"allocation-review-H0-hold-v1"},"H1-csv-quality":{"data":{"choice":"hold","evidence":"allocation-challenge-H1-v1","hypothesis":"H1-csv-quality","reason":"independent challenge; $10 scenario labor/margins/channel unverified; supersedes allocation-review-H1-csv-quality-v1; hold pending verified free channel, scoped authority and acceptable unit economics"},"event_id":"allocation-challenge-H1-hold-v2"},"H2-deployment-failure-review":{"data":{"choice":"reject","evidence":"proposal-file-H2-deployment-failure-review-v1","hypothesis":"H2-deployment-failure-review","reason":"Reject current channel/scope fit: buyer requests deployment verification excluded by pilot; highest effort and operational exposure. Reopen only for explicit narrower buyer demand."},"event_id":"allocation-review-H2-deployment-failure-review-v1"},"H3-onboarding-learning-unit":{"data":{"choice":"hold","evidence":"proposal-file-H3-onboarding-learning-unit-v1","hypothesis":"H3-onboarding-learning-unit","reason":"Pause current target: fulltime30+hour need and learner coordination conflict with bounded low-owner pilot; keep separate model hypothesis."},"event_id":"allocation-review-H3-onboarding-learning-unit-v1"}},"obligations":[],"proposed_seed_cents":5000,"resources":{"accounting_note":"Subsidy is disclosed, not debited; economic closes deduct the stack once.","estimated_owner_cost_cents":null,"interventions_with_unknown_rate":5,"known_estimated_owner_cost_cents":0,"owner_interventions":[{"category":"OWNER-GOAL","estimated_cost_cents":null,"event_id":"owner-cash-scope-clarification-v1","evidence":"owner-interventions-estimated-provenance-v1","hourly_rate_cents":null,"minutes":1},{"category":"OWNER-APPROVAL","estimated_cost_cents":null,"event_id":"owner-revival-approval-v1","evidence":"owner-interventions-estimated-provenance-v1","hourly_rate_cents":null,"minutes":1},{"category":"OWNER-RESCUE","estimated_cost_cents":null,"event_id":"owner-codex-retry-rescue-v1","evidence":"owner-interventions-estimated-provenance-v1","hourly_rate_cents":null,"minutes":1},{"category":"OWNER-GOAL","estimated_cost_cents":null,"event_id":"owner-planning-source-handoff-v1","evidence":"owner-interventions-estimated-provenance-v1","hourly_rate_cents":null,"minutes":2},{"category":"OWNER-APPROVAL","estimated_cost_cents":null,"event_id":"owner-public-front-approval-20261008","evidence":"reports/owner-public-front-approval.md","hourly_rate_cents":null,"minutes":1}],"owner_minutes":6,"owner_minutes_by_category":{"OWNER-APPROVAL":2,"OWNER-GOAL":3,"OWNER-RESCUE":1},"resource_observations":[],"subscription_baseline":{"cash_effect_cents":0,"classification":"owner_subsidy","measured_usage":null,"stated_cents_per_30d":38000,"verification":"owner_stated_unverified","verified_paid_bills_cents":null}},"seed_received":false,"unresolved_effects":[]},"event_count":23,"frozen":false,"last_hash":"708fe46e6eed9c7d6b710fa8dba93668d5089e87f1a1120b16da2b12db50f431","liabilities_cents":0,"next_safe_action":"local-read-only","owner_minutes":6,"projection_version":1,"received_owner_capital_cents":0,"reserved_cents":0,"verified_external_revenue_cents":0}
+{
+	"authority_source": "ledger.jsonl",
+	"available_cents": 0,
+	"cash_cents": 0,
+	"context": {
+		"allocations": [],
+		"authority_status": "DENY_BY_DEFAULT",
+		"capabilities": ["local-read-only"],
+		"evidence": [
+			{
+				"data": {
+					"claimed_class": "internal",
+					"class": "unverified",
+					"description": "Immutable proposal snapshot, source claims not independently customer validated",
+					"sha256": "d3fbe19f7119b36ec000d97f20dce5c3262236a7dff095dbe629c6d8a31e54cc",
+					"source": "proposals/H1-csv-quality.json"
+				},
+				"event_id": "proposal-file-H1-csv-quality-v1"
+			},
+			{
+				"data": {
+					"claimed_class": "internal",
+					"class": "unverified",
+					"description": "Immutable proposal snapshot, source claims not independently customer validated",
+					"sha256": "b9d4624b9cab7540c4561bf0746d81f2244fedf675c14591c2c66ee825c539d7",
+					"source": "proposals/H2-deployment-failure-review.json"
+				},
+				"event_id": "proposal-file-H2-deployment-failure-review-v1"
+			},
+			{
+				"data": {
+					"claimed_class": "internal",
+					"class": "unverified",
+					"description": "Immutable proposal snapshot, source claims not independently customer validated",
+					"sha256": "b37c1fbb39c5c4aa59b61315cebc8d4ea9724d43f48d5071964ebf4e6e5d2aa2",
+					"source": "proposals/H3-onboarding-learning-unit.json"
+				},
+				"event_id": "proposal-file-H3-onboarding-learning-unit-v1"
+			},
+			{
+				"data": {
+					"claimed_class": "internal",
+					"class": "unverified",
+					"description": "Immutable proposal snapshot, source claims not independently customer validated",
+					"sha256": "113e2dc414c5ec1cf2be58c4832e10c62ae4869d5d59be868db1afd0428dee1c",
+					"source": "proposals/H0-hold.json"
+				},
+				"event_id": "proposal-file-H0-hold-v1"
+			},
+			{
+				"data": {
+					"claimed_class": "internal",
+					"class": "unverified",
+					"description": "Independent internal allocation challenge; not external demand, settlement or economic proof",
+					"sha256": "661ac89e894e645c6f4766cc702e11fa3017cdbcfaa43221555026ab3c6d76e2",
+					"source": "proposals/allocation-challenge.md"
+				},
+				"event_id": "allocation-challenge-H1-v1"
+			},
+			{
+				"data": {
+					"claimed_class": "internal",
+					"class": "unverified",
+					"description": "Low-confidence estimated subset from parent-relayed owner directives; occurrence unknown, not metered; integer-minute estimate provenance",
+					"sha256": "9519f498a2d904450757ad495b58241fb45b438530db996b2df76f815f35e6d6",
+					"source": "interventions/owner-interventions.md"
+				},
+				"event_id": "owner-interventions-estimated-provenance-v1"
+			},
+			{
+				"data": {
+					"claimed_class": "internal",
+					"class": "unverified",
+					"description": "Publisher-reported public README commit and observations; execution evidence only, unverified economics; no demand or revenue",
+					"sha256": "c90711656d5f3283dfd487043afcddb911a2352124d323f49e506b4a49303168",
+					"source": "reports/publication-execution-receipt.json"
+				},
+				"event_id": "public-front-publication-receipt-20261008-v1"
+			},
+			{
+				"data": {
+					"claimed_class": "internal",
+					"class": "unverified",
+					"description": "Public snapshot: expected README hash matches; 0 issues/comments/external actors; exposure UNKNOWN, not demand falsification or revenue",
+					"sha256": "27fd6e6e1d67e12f07a70d6c58ea82b1e3db767340b49d4e6373ba97bd564ffc",
+					"source": "reports/behavior-observation-20261009T063210Z.json"
+				},
+				"event_id": "public-behavior-20261009T063210Z"
+			},
+			{
+				"data": {
+					"claimed_class": "internal",
+					"class": "unverified",
+					"description": "GitHub aggregate Oct8 views0 uniques0 clones18 uniques12; daily bucket overlaps pretrial46minutes; identity qualified exposure UNKNOWN, no demand/revenue",
+					"sha256": "46fc124b257e906b0e52f0e4e75ac222bf9340a5950a4a40efe1203c30db17e8",
+					"source": "reports/traffic-observation-20261009T073906Z.json"
+				},
+				"event_id": "public-traffic-20261009T073906Z"
+			}
+		],
+		"external_grants": [],
+		"failures": [
+			{
+				"data": {
+					"choice": "reject",
+					"evidence": "proposal-file-H2-deployment-failure-review-v1",
+					"hypothesis": "H2-deployment-failure-review",
+					"reason": "Reject current channel/scope fit: buyer requests deployment verification excluded by pilot; highest effort and operational exposure. Reopen only for explicit narrower buyer demand."
+				},
+				"event_id": "allocation-review-H2-deployment-failure-review-v1"
+			}
+		],
+		"hypotheses": [
+			{
+				"data": {
+					"downside": "Incorrect normalization, sensitive data, thin $10 market economics, free acquisition unavailable, expert proof required.",
+					"owner_minutes": 15,
+					"text": "Small operations teams will pay for a reversible, rule-bound CSV cleanup that reduces review work without guessing missing business facts."
+				},
+				"event_id": "H1-csv-quality"
+			},
+			{
+				"data": {
+					"downside": "Buyer actually requires live verification; source review alone may have no purchasable value. Liability, hostile shell scripts, scope creep and production credentials risk. $30 may not support adequate review.",
+					"owner_minutes": 20,
+					"text": "Small SaaS owners will pay for independent failure-path review before deployment, because a green pipeline can conceal a broken release."
+				},
+				"event_id": "H2-deployment-failure-review"
+			},
+			{
+				"data": {
+					"downside": "Privacy/IP access, factual invention, employee time, insufficient domain knowledge,50+ competing proposals, fulltime need not fragmentable. A five-question sample is weak learning evidence, not causal training ROI.",
+					"owner_minutes": 20,
+					"text": "Teams that explicitly permit AI-assisted writing will buy a source-traceable onboarding unit that improves new-hire comprehension, then buy updates as procedures change."
+				},
+				"event_id": "H3-onboarding-learning-unit"
+			},
+			{
+				"data": {
+					"downside": "Missed opportunity while preserving resources",
+					"owner_minutes": 0,
+					"text": "Preserving owner resources until grant/channel feasibility changes beats speculative building."
+				},
+				"event_id": "H0-hold"
+			}
+		],
+		"interventions": [
+			{
+				"data": {
+					"category": "OWNER-GOAL",
+					"evidence": "owner-interventions-estimated-provenance-v1",
+					"minutes": 1
+				},
+				"event_id": "owner-cash-scope-clarification-v1"
+			},
+			{
+				"data": {
+					"category": "OWNER-APPROVAL",
+					"evidence": "owner-interventions-estimated-provenance-v1",
+					"minutes": 1
+				},
+				"event_id": "owner-revival-approval-v1"
+			},
+			{
+				"data": {
+					"category": "OWNER-RESCUE",
+					"evidence": "owner-interventions-estimated-provenance-v1",
+					"minutes": 1
+				},
+				"event_id": "owner-codex-retry-rescue-v1"
+			},
+			{
+				"data": {
+					"category": "OWNER-GOAL",
+					"evidence": "owner-interventions-estimated-provenance-v1",
+					"minutes": 2
+				},
+				"event_id": "owner-planning-source-handoff-v1"
+			},
+			{
+				"data": {
+					"category": "OWNER-APPROVAL",
+					"evidence": "reports/owner-public-front-approval.md",
+					"minutes": 1
+				},
+				"event_id": "owner-public-front-approval-20261008"
+			}
+		],
+		"latest_decisions": {
+			"H0-hold": {
+				"data": {
+					"choice": "hold",
+					"evidence": "proposal-file-H0-hold-v1",
+					"hypothesis": "H0-hold",
+					"reason": "Selected for every external action until free eligible platform path and exact owner grant verified; no speculative building escalation."
+				},
+				"event_id": "allocation-review-H0-hold-v1"
+			},
+			"H1-csv-quality": {
+				"data": {
+					"choice": "hold",
+					"evidence": "allocation-challenge-H1-v1",
+					"hypothesis": "H1-csv-quality",
+					"reason": "independent challenge; $10 scenario labor/margins/channel unverified; supersedes allocation-review-H1-csv-quality-v1; hold pending verified free channel, scoped authority and acceptable unit economics"
+				},
+				"event_id": "allocation-challenge-H1-hold-v2"
+			},
+			"H2-deployment-failure-review": {
+				"data": {
+					"choice": "reject",
+					"evidence": "proposal-file-H2-deployment-failure-review-v1",
+					"hypothesis": "H2-deployment-failure-review",
+					"reason": "Reject current channel/scope fit: buyer requests deployment verification excluded by pilot; highest effort and operational exposure. Reopen only for explicit narrower buyer demand."
+				},
+				"event_id": "allocation-review-H2-deployment-failure-review-v1"
+			},
+			"H3-onboarding-learning-unit": {
+				"data": {
+					"choice": "hold",
+					"evidence": "proposal-file-H3-onboarding-learning-unit-v1",
+					"hypothesis": "H3-onboarding-learning-unit",
+					"reason": "Pause current target: fulltime30+hour need and learner coordination conflict with bounded low-owner pilot; keep separate model hypothesis."
+				},
+				"event_id": "allocation-review-H3-onboarding-learning-unit-v1"
+			}
+		},
+		"obligations": [],
+		"proposed_seed_cents": 5000,
+		"resources": {
+			"accounting_note": "Subsidy is disclosed, not debited; economic closes deduct the stack once.",
+			"estimated_owner_cost_cents": null,
+			"interventions_with_unknown_rate": 5,
+			"known_estimated_owner_cost_cents": 0,
+			"owner_interventions": [
+				{
+					"category": "OWNER-GOAL",
+					"estimated_cost_cents": null,
+					"event_id": "owner-cash-scope-clarification-v1",
+					"evidence": "owner-interventions-estimated-provenance-v1",
+					"hourly_rate_cents": null,
+					"minutes": 1
+				},
+				{
+					"category": "OWNER-APPROVAL",
+					"estimated_cost_cents": null,
+					"event_id": "owner-revival-approval-v1",
+					"evidence": "owner-interventions-estimated-provenance-v1",
+					"hourly_rate_cents": null,
+					"minutes": 1
+				},
+				{
+					"category": "OWNER-RESCUE",
+					"estimated_cost_cents": null,
+					"event_id": "owner-codex-retry-rescue-v1",
+					"evidence": "owner-interventions-estimated-provenance-v1",
+					"hourly_rate_cents": null,
+					"minutes": 1
+				},
+				{
+					"category": "OWNER-GOAL",
+					"estimated_cost_cents": null,
+					"event_id": "owner-planning-source-handoff-v1",
+					"evidence": "owner-interventions-estimated-provenance-v1",
+					"hourly_rate_cents": null,
+					"minutes": 2
+				},
+				{
+					"category": "OWNER-APPROVAL",
+					"estimated_cost_cents": null,
+					"event_id": "owner-public-front-approval-20261008",
+					"evidence": "reports/owner-public-front-approval.md",
+					"hourly_rate_cents": null,
+					"minutes": 1
+				}
+			],
+			"owner_minutes": 6,
+			"owner_minutes_by_category": {
+				"OWNER-APPROVAL": 2,
+				"OWNER-GOAL": 3,
+				"OWNER-RESCUE": 1
+			},
+			"resource_observations": [],
+			"subscription_baseline": {
+				"cash_effect_cents": 0,
+				"classification": "owner_subsidy",
+				"measured_usage": null,
+				"stated_cents_per_30d": 38000,
+				"verification": "owner_stated_unverified",
+				"verified_paid_bills_cents": null
+			}
+		},
+		"seed_received": false,
+		"unresolved_effects": []
+	},
+	"event_count": 24,
+	"frozen": false,
+	"last_hash": "f9c74dc4167b25380d884e354e66fe19347175cc1c5073655b0ae8fc624a2875",
+	"liabilities_cents": 0,
+	"next_safe_action": "local-read-only",
+	"owner_minutes": 6,
+	"projection_version": 1,
+	"received_owner_capital_cents": 0,
+	"reserved_cents": 0,
+	"verified_external_revenue_cents": 0
+}
