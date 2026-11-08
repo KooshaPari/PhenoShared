@@ -8,8 +8,8 @@ to be wrapped up and pushed to cloud so the directories could be cleared off dev
 
 | Path | What it is | Why it had to be kept |
 |---|---|---|
-| `git-bundles/Sidekick-rb.bundle` | cloneable bundle of `Sidekick-rb` | Only cloneable copy of the `pr-work` branch (`a861cfe3b`). Upstream `KooshaPari/Sidekick` is gone; the `Sidekick-archive-20261106` mirror does not contain that branch; the durable worktree tarball has 0 `.git` entries. |
-| `git-bundles/Tasken-rb.bundle` | cloneable bundle of `Tasken-rb` | Same situation for the `pr-99-work` branch (`fd22d2120`); upstream `KooshaPari/Tasken` is gone. |
+| `git-bundles/Sidekick-rb.git.tar.gz` | tarball of the repaired bare repo | Second copy of the `pr-work` branch. The primary copy is `KooshaPari/Sidekick-rb-archive-20261108`. Upstream `KooshaPari/Sidekick` is gone and the `Sidekick-archive-20261106` mirror does not contain that branch. |
+| `git-bundles/Tasken-rb.git.tar.gz` | tarball of the repaired bare repo | Second copy of the `pr-99-work` branch. The primary copy is `KooshaPari/Tasken-rb-archive-20261108`. Upstream `KooshaPari/Tasken` is gone. |
 | `git-bundles/Authvault-backup.bundle` | bare bundle | No source repo was identified for it, so no other durable copy exists. |
 | `stashes/` | stash patches from `stash-preserved-20261106` | Stash patches were never pushed anywhere by git. |
 | `forensics/` | bundle-repair verdicts, preservation manifests, desk triage | These are the documents that establish what the bundles are and why the 20251105 bundles do not clone. |
@@ -38,15 +38,26 @@ upload was confirmed by a byte-for-byte round trip.
 ## Restoring a bundle
 
 ```bash
-git clone https://github.com/KooshaPari/exports-temp-archive-20261108.git
-cd exports-temp-archive-20261108
-git clone git-bundles/Sidekick-rb.bundle Sidekick-rb
+git clone https://github.com/KooshaPari/Sidekick-rb-archive-20261108.git
+git clone https://github.com/KooshaPari/Tasken-rb-archive-20261108.git
 ```
+
+The tarballs in `git-bundles/` are an independent second copy of the same
+history, for the case where those repositories are not reachable.
+
+The rebuilt repositories have regenerated commit SHAs, because the
+unrecoverable shallow-boundary parent link was severed. The old -> new SHA map
+is in `forensics/shallow-rebuild-20261108.md`. The work-branch **tree** SHAs are
+unchanged, so content is identical.
 
 The 2025-11-05 bundles under `KooshaPari/work-archive-20251105` are a
 different set: all 12 pass `git bundle verify` but all 12 fail `git clone`
 with exit 128, because each source was a shallow clone missing exactly one
 shallow-boundary parent commit. See `forensics/bundle-recovery-verdict.md`.
+
+For the same reason there is no `.bundle` file in `git-bundles/`: a bundle of a
+shallow repo is not restorable, and one that verifies but will not clone is
+worse than no bundle at all.
 
 ## Provenance
 
