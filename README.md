@@ -59,3 +59,26 @@ regenerated** where the link was severed; tree content is unchanged. The
 missing boundary exports an empty diff and silently drops any file that existed
 only via that parent, which is how `.github/PULL_REQUEST_TEMPLATE.md` was lost
 on a first attempt at `Tasken-rb`.
+
+## Provenance of the mirrors
+
+Each bare mirror's own `remote.origin.url` points at a **local** working copy
+(`~/CodeProjects/Phenotype/repos/<name>`), not at GitHub. That is how they were
+taken: `git clone --mirror` of the working checkout. The local checkout's own
+origin is the GitHub repository of the same name, so `PhenoFastMCP.git` mirrors
+`KooshaPari/PhenoFastMCP`, and so on.
+
+`_full_PhenoVCS.git` is genuinely PhenoVCS: its origin is
+`https://github.com/KooshaPari/PhenoVCS.git`. It is the one that was shallow,
+which is why it appears here as a rebuilt branch rather than a straight push.
+
+## Verification performed 2026-11-08
+
+Each of the following was confirmed by a fresh clone **from GitHub**, not from
+the local copy:
+
+- `repaired-bundles/Quillr-rb.bundle` clones with 226 commits and all eight
+  `work-*` and `pr-*` branches
+- `mirrors/PhenoFastMCP/main` clones and resolves to its tip
+- `mirrors/_full_PhenoVCS/main` clones, confirming the shallow-boundary rebuild
+  produced a pushable, cloneable history
