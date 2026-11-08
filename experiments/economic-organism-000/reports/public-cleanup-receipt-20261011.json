@@ -1,0 +1,18 @@
+{
+	"repository": "https://github.com/KooshaPari/parpoura-experiment-0",
+	"window_start_utc": "2026-10-08T00:46:31Z",
+	"expiry_utc": "2026-10-10T00:46:31Z",
+	"cleanup_commit": "c265513c8667f6aca593ae6a3c11f89b7a8744c2",
+	"cleanup_parent": "1f8ebc61b35b9bfbfb743097a1e82f893d63c8d7",
+	"cleanup_commit_time_utc": "2026-10-11T01:09:14Z",
+	"raw_readme_fetched_at_utc": "2026-10-11T01:27:57Z",
+	"raw_readme_sha256": "b432e2d41dc8d88147768ba4dd767c9e5357cdc426f652d9d3fe8fe9dfa32805",
+	"verification": {
+		"marked_csv_cleanup_solicitation_present": false,
+		"archive_summary_preserved": true,
+		"audience_exposure": "UNKNOWN",
+		"qualified_demand_observed": false,
+		"revenue_observed": false
+	},
+	"interpretation": "Cleanup execution verified from the public commit and fetched README. Exposure is unknown; absence of a response does not establish demand falsification. No demand or revenue is claimed."
+}
