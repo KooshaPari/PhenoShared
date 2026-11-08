@@ -3,7 +3,7 @@
 
 Produces the JSON/Markdown report shape expected by
 `.github/workflows/legacy-tooling-gate.yml` without requiring the retired
-`kooshapari/phenotype` shared tooling checkout.
+`<REDACTED>/phenotype` shared tooling checkout.
 """
 
 from __future__ import annotations

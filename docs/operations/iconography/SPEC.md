@@ -1,7 +1,7 @@
 # Iconography Standard
 
 - **Status:** Active
-- **Repo:** KooshaPari/PhenoVCS
+- **Repo:** <REDACTED>/PhenoVCS
 - **Date:** 2026-05-02
 
 ## Style Guide
@@ -35,5 +35,5 @@ docs/operations/iconography/
 
 ## Related
 
-- [Phenotype iconography standard](https://github.com/kooshapari/phenotype-infra/blob/main/docs/governance/iconography-standard.md)
+- [Phenotype iconography standard](https://github.com/KooshaPari/phenotype-infra/blob/main/docs/governance/iconography-standard.md)
 - `docs/operations/journey-traceability.md`

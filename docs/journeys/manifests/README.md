@@ -1,7 +1,7 @@
 # Journey Manifests
 
 - **Status:** Active
-- **Repo:** KooshaPari/PhenoVCS
+- **Repo:** <REDACTED>/PhenoVCS
 
 This directory contains journey manifests following the Phenotype journey traceability standard.
 

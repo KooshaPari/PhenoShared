@@ -8,7 +8,7 @@ Standardized Phenotype-org contribution guidelines.
 - Run local quality gates (build, lint, test) before opening a PR.
 - Document user-facing changes in `CHANGELOG.md` under the `[Unreleased]` section.
 - AgilePlus spec references are required for non-trivial work; see
-  `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`.
+  `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`.
 - Reuse shared infrastructure from
   [`phenoShared`](https://github.com/KooshaPari/phenoShared) where applicable
   before hand-rolling utilities.

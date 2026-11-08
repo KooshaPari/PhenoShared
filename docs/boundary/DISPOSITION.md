@@ -1,9 +1,9 @@
 # Block-C Boundary Disposition — PhenoVCS
 
-**Repo:** `KooshaPari/PhenoVCS`
+**Repo:** `<REDACTED>/PhenoVCS`
 **Date:** 2026-06-16
 **Charter refs:** [`boundary-shaping.md`](https://github.com/KooshaPari/phenotype-registry/blob/docs/block-c-ssot-2026-06-16/docs/rationalization/boundary-shaping.md) · [`block-c-consolidation.md`](https://github.com/KooshaPari/phenotype-registry/blob/docs/block-c-ssot-2026-06-16/docs/rationalization/block-c-consolidation.md)
-**Repo status:** Active (`gh api repos/KooshaPari/PhenoVCS --jq .archived` → `false`)
+**Repo status:** Active (`gh api repos/<REDACTED>/PhenoVCS --jq .archived` → `false`)
 **Overall verdict:** Single-domain repo (VCS primitives / worktree lifecycle); no decomposition needed.
 
 ## Disposition table

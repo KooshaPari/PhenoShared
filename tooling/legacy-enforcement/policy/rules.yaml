@@ -1,5 +1,5 @@
 # WARN-mode legacy tooling policy (PhenoVCS in-repo copy).
-# Upstream shared host `kooshapari/phenotype` was retired; keep a minimal
+# Upstream shared host `<REDACTED>/phenotype` was retired; keep a minimal
 # local policy so CI can still run the gate without an external checkout.
 version: 1
 rules:
