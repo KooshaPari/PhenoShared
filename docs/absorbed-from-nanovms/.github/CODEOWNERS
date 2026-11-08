@@ -1,0 +1,15 @@
+# Default owner
+*       @<REDACTED>
+
+# Go code
+# .go files and Go module files
+*.go         @<REDACTED>
+go.mod       @<REDACTED>
+go.sum       @<REDACTED>
+
+# Docs
+docs/       @<REDACTED>
+
+# CI/CD
+.github/workflows/  @<REDACTED>
+.github/*.yml      @<REDACTED>

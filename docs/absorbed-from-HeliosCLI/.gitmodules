@@ -1,0 +1,12 @@
+[submodule "clones/helios-cli"]
+	path = clones/helios-cli
+	url = https://github.com/<REDACTED>/helios-cli.git
+[submodule "heliosBench"]
+	path = heliosBench
+	url = ../heliosBench
+[submodule "portage"]
+	path = portage
+	url = ../portage
+[submodule "vendor/phenodocs"]
+	path = vendor/phenodocs
+	url = https://github.com/<REDACTED>/phenodocs.git

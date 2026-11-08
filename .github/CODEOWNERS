@@ -1,0 +1,18 @@
+# CODEOWNERS — phenotype-tooling
+# Default fallback owner
+* @<REDACTED>
+
+# Code areas
+/src/ @<REDACTED>
+/tests/ @<REDACTED>
+/docs/ @<REDACTED>
+
+# Configuration
+/.github/ @<REDACTED>
+/Cargo.toml @<REDACTED>
+/package.json @<REDACTED>
+/go.mod @<REDACTED>
+
+# Sensitive
+/SECURITY.md @<REDACTED>
+/.github/workflows/ @<REDACTED>

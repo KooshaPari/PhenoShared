@@ -1,0 +1,21 @@
+# CODEOWNERS — Configra workspace
+# Phenotype-org governance; see CLAUDE.md for agent-only-maintenance note.
+
+# Default: repo owner reviews everything
+*                           @<REDACTED>
+
+# Workspace-level config and CI
+/Cargo.toml                 @<REDACTED>
+/Cargo.lock                 @<REDACTED>
+/deny.toml                  @<REDACTED>
+/.github/                   @<REDACTED>
+
+# Per-crate ownership mirrors sub-crate AGENTS.md files
+/crates/pheno-config/       @<REDACTED>
+/crates/settly/             @<REDACTED>
+/crates/config-schema/      @<REDACTED>
+/crates/phenotype-config-loader/ @<REDACTED>
+/crates/configra-ops/       @<REDACTED>
+
+# TypeScript edge layer
+/typescript/                @<REDACTED>

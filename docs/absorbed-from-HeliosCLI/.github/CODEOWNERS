@@ -1,0 +1,53 @@
+# CODEOWNERS — HeliosCLI
+# GitHub picks the most specific match; final fallback applies to all remaining files.
+# See: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything
+*                               @<REDACTED>
+
+# Tier-0 governance: workflows, templates, and CODEOWNERS itself
+/.github/                       @<REDACTED>
+/.github/CODEOWNERS             @<REDACTED>
+/CODE_OF_CONDUCT.md             @<REDACTED>
+/CONTRIBUTING.md                @<REDACTED>
+/SECURITY.md                    @<REDACTED>
+/CHANGELOG.md                   @<REDACTED>
+/justfile                       @<REDACTED>
+/Taskfile.yml                   @<REDACTED>
+/deny.toml                      @<REDACTED>
+/.editorconfig                  @<REDACTED>
+/.gitattributes                 @<REDACTED>
+/AGENTS.md                      @<REDACTED>
+/CLAUDE.md                      @<REDACTED>
+
+# Primary Rust workspace (top-level crates/)
+/crates/                        @<REDACTED>
+/Cargo.toml                     @<REDACTED>
+/Cargo.lock                     @<REDACTED>
+/rust-toolchain.toml            @<REDACTED>
+/clippy.toml                    @<REDACTED>
+/rustfmt.toml                   @<REDACTED>
+/nextest.toml                   @<REDACTED>
+
+# Vendored upstream workspaces (changes here should be reviewed before re-vendoring)
+/codex-rs/                      @<REDACTED>
+/helios-rs/                     @<REDACTED>
+/transport/                     @<REDACTED>
+
+# Python harness and benchmarks
+/heliosBench/                   @<REDACTED>
+/heliosBench/**/                @<REDACTED>
+
+# Bazel build configuration
+/MODULE.bazel                   @<REDACTED>
+/MODULE.bazel.lock              @<REDACTED>
+/BUILD.bazel                    @<REDACTED>
+/defs.bzl                       @<REDACTED>
+/rbe.bzl                        @<REDACTED>
+/flake.nix                      @<REDACTED>
+/flake.lock                     @<REDACTED>
+
+# Documentation and specs
+/docs/                          @<REDACTED>
+/docs/sessions/                 @<REDACTED>
+/docs/adr/                      @<REDACTED>

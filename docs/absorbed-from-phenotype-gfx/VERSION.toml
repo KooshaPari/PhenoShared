@@ -1,0 +1,9 @@
+# Phenotype GFX SDK — umbrella version manifest
+# Single source of truth for module versions in this monorepo.
+sdk = "0.1.0"
+
+[modules]
+voxel   = "0.1.0"   # rust/voxel  — upstream: <REDACTED>/phenotype-voxel
+terrain = "0.1.0"   # unity/terrain — upstream: <REDACTED>/phenotype-terrain
+water   = "0.1.0"   # unity/water  — upstream: <REDACTED>/phenotype-water
+postfx  = "0.1.0"   # unity/postfx — upstream: <REDACTED>/phenotype-postfx

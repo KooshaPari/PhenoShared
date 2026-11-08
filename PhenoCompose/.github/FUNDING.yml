@@ -1,0 +1,41 @@
+# These are supported funding model platforms for @<REDACTED> / PhenoCompose.
+#
+# Phenotype-org governance baseline — kept identical across all focus
+# repos. Enable additional platforms by uncommenting and filling in.
+# Documented at: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
+
+# Primary: GitHub Sponsors
+github: [<REDACTED>]
+
+# Optional: Patreon
+# patreon: <REDACTED>
+
+# Optional: Open Source Collective / Open Collective
+# open_collective: <REDACTED>
+
+# Optional: Ko-fi
+# ko_fi: <REDACTED>
+
+# Optional: Tidelift (for libraries / SDKs)
+# tidelift: cargo/phenocompose
+
+# Optional: Community Bridge (for larger projects, gated by Phenotype-org)
+# community_bridge: phenocompose
+
+# Optional: Liberapay
+# liberapay: <REDACTED>
+
+# Optional: IssueHunt
+# issuehunt: <REDACTED>
+
+# Optional: Polar (replaces legacy GitHub Sponsors-only flows)
+# polar: <REDACTED>
+
+# Optional: Buy Me a Coffee
+# buy_me_a_coffee: <REDACTED>
+
+# Optional: Thanks.dev (multi-platform splitter)
+# thanks_dev: <REDACTED>
+
+# Optional: Custom / direct URL (shown as a generic "Sponsor" link)
+# custom: https://phenotype.internal/sponsor

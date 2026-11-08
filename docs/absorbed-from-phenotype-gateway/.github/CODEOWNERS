@@ -1,0 +1,29 @@
+# ─────────────────────────────────────────────────────────────
+# CODEOWNERS — phenotype-gateway repository ownership
+# See: https://help.github.com/articles/about-codeowners/
+# ─────────────────────────────────────────────────────────────
+
+# Default owners for all files
+* @<REDACTED>
+
+# ── Rust crates ─────────────────────────────────────────────
+/packages/router/          @<REDACTED>
+/spikes/rust/              @<REDACTED>
+
+# ── Go packages ─────────────────────────────────────────────
+/packages/agentapi/        @<REDACTED>
+/packages/argis/           @<REDACTED>
+/packages/bifrost/         @<REDACTED>
+/packages/cliproxy/        @<REDACTED>
+
+# ── Workflows & config ──────────────────────────────────────
+/.github/                  @<REDACTED>
+/justfile                  @<REDACTED>
+/deny.toml                 @<REDACTED>
+/Taskfile.yml              @<REDACTED>
+
+# ── Docs ────────────────────────────────────────────────────
+/docs/                     @<REDACTED>
+
+# ── Third-party submodules ──────────────────────────────────
+/third_party/              @<REDACTED>

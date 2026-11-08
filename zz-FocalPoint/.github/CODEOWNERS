@@ -1,0 +1,19 @@
+# CODEOWNERS for this repository
+#
+# These owners will be the default owners for everything in
+# the repo. Unless a later match takes precedence,
+# they will be requested for review when someone opens a pull request.
+*       @<REDACTED>
+
+# Workflow files require explicit review
+.github/workflows/    @<REDACTED>
+.github/              @<REDACTED>
+
+# Dependency manifests
+Cargo.toml            @<REDACTED>
+Cargo.lock            @<REDACTED>
+deny.toml             @<REDACTED>
+package.json          @<REDACTED>
+# ADR-023 (2026-06-20): PAUSED. New work requires a bucket_change worklog entry.
+# See docs.adr.2026-06-15.ADR-023-agent-effort-governance.md Rule 2.
+* @<REDACTED>

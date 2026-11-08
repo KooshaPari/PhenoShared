@@ -1,0 +1,26 @@
+# Canonical author attribution
+# Maps bot/auto identities to a single operator identity.
+# Non-destructive: git will render the canonical name without rewriting history.
+<REDACTED> <<REDACTED>@gmail.com>
+<REDACTED> <<REDACTED>@phenotype.ai>
+<REDACTED> <<REDACTED>@phenotype.local>
+<REDACTED> <forge@phenotype.dev>
+<REDACTED> <forge@<REDACTED>.local>
+<REDACTED> <forge@phenotype.local>
+<REDACTED> <agent@phenotype.local>
+<REDACTED> <airlock@phenoforge.local>
+<REDACTED> <airlock@phenotype.local>
+<REDACTED> <airlock-v2-auto@MacBookPro.lan1.local>
+<REDACTED> <autocommit@<REDACTED>.dev>
+<REDACTED> <ci-fix@tracera.local>
+<REDACTED> <claude@anthropic.com>
+<REDACTED> <claude<REDACTED>@phenotype.ai>
+<REDACTED> <claude@phenotype.local>
+<REDACTED> <<REDACTED>@<REDACTED>.local>
+<REDACTED> <claude@<REDACTED>.local>
+<REDACTED> <codex-agent@phenotype.local>
+<REDACTED> <codex@openai.com>
+<REDACTED> <noreply@openai.com>
+<REDACTED> <cursoragent@cursor.com>
+<REDACTED> <Coral@gastown.local>
+<REDACTED> <anthropic-agent@anthropic.local>

@@ -1,0 +1,8 @@
+# CODEOWNERS — pheno-port-adapter ownership
+# Auto-generated template; update as team evolves.
+
+# Default: crate owner
+* @<REDACTED>
+
+# GitHub workflows
+/.github/workflows/* @<REDACTED>

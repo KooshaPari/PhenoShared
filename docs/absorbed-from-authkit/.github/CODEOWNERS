@@ -1,0 +1,15 @@
+# CODEOWNERS — auto-scaffolded 2026-04-27
+# Fallback owner for everything not matched below
+* @<REDACTED>
+
+# Governance / CI / docs
+/.github/ @<REDACTED>
+/docs/ @<REDACTED>
+
+/rust/ @<REDACTED>
+/python/ @<REDACTED>
+/go/ @<REDACTED>
+/typescript/ @<REDACTED>
+/tests/ @<REDACTED>
+pyproject.toml @<REDACTED>
+deny.toml @<REDACTED>

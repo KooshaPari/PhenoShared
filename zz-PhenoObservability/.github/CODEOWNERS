@@ -1,0 +1,21 @@
+# CODEOWNERS — auto-scaffolded 2026-04-27
+# Fallback owner for everything not matched below
+* @<REDACTED>
+
+# Governance / CI / docs
+/.github/ @<REDACTED>
+/docs/ @<REDACTED>
+
+/crates/ @<REDACTED>
+/rust/ @<REDACTED>
+/go/ @<REDACTED>
+/python/ @<REDACTED>
+/ts/ @<REDACTED>
+/zig/ @<REDACTED>
+/mojo/ @<REDACTED>
+/wasi/ @<REDACTED>
+/ffi/ @<REDACTED>
+/bindings/ @<REDACTED>
+Cargo.toml @<REDACTED>
+Cargo.lock @<REDACTED>
+deny.toml @<REDACTED>

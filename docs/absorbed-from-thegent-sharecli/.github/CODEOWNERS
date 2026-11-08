@@ -1,0 +1,27 @@
+# CODEOWNERS — GitHub auto-assigns reviewers from these rules.
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Order matters: the LAST matching rule wins. Default sponsor first,
+# then targeted owners for high-blast-radius paths.
+
+# ---- default sponsor (everything not otherwise matched) -----------------
+*                          @<REDACTED>
+
+# ---- release / supply-chain surfaces -----------------------------------
+/.github/workflows/        @<REDACTED>
+/.github/CODEOWNERS        @<REDACTED>
+/deny.toml                 @<REDACTED>
+/justfile                  @<REDACTED>
+/pyproject.toml            @<REDACTED>
+
+# ---- public API + CLI entry points -------------------------------------
+/src/thegent_cli_share/cli/          @<REDACTED>
+/src/thegent_cli_share/application/  @<REDACTED>
+/src/thegent_cli_share/domain/       @<REDACTED>
+
+# ---- docs / governance -------------------------------------------------
+/docs/                            @<REDACTED>
+/CHANGELOG.md                     @<REDACTED>
+/SECURITY.md                      @<REDACTED>
+/CODE_OF_CONDUCT.md               @<REDACTED>
+/CONTRIBUTING.md                  @<REDACTED>
