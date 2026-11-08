@@ -1,23 +1,23 @@
 > **Work state:** RELEASE-CANDIDATE · **Progress:** `████████░░ 80%`
-> The org-shared HTTP toolkit spanning **Rust + TypeScript** — rate limiting, retries, circuit breakers, interceptors, and mocking. TypeScript client published as `@kooshapari/quillts`. Rust middleware published as `httpora-core` crate. · updated 2026-06-26
+> The org-shared HTTP toolkit spanning **Rust + TypeScript** — rate limiting, retries, circuit breakers, interceptors, and mocking. TypeScript client published as `@<REDACTED>/quillts`. Rust middleware published as `httpora-core` crate. · updated 2026-06-26
 
 # Quillr
 
 Multi-language HTTP toolkit for the Phenotype ecosystem. Quillr provides composable HTTP primitives — rate limiting, retries, circuit breakers, interceptors, and mocking — as first-class citizens in both **TypeScript** and **Rust**.
 
-[![AI slop inside](https://sladge.net/badge.svg)](https://sladge.net) [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/KooshaPari/Quillr/total)](https://github.com/KooshaPari/Quillr/releases)
+[![AI slop inside](https://sladge.net/badge.svg)](https://sladge.net) [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/<REDACTED>/Quillr/total)](https://github.com/KooshaPari/Quillr/releases)
 
 ## State
 
 Progress: `[████████░░] 80%` — TypeScript client scaffold + Rust `httpora-core` middleware landed; CI green, release-candidate README polish in flight.
 
-**What Quillr does:** Quillr is the Phenotype org's shared HTTP toolkit spanning **Rust and TypeScript** — composable rate limiting, retries, circuit breakers, interceptors, and mocking as first-class citizens. The TypeScript package (`@kooshapari/quillts`) is a type-safe HTTP client with interceptors and built-in test utilities; the Rust crate (`httpora-core`) provides Tower-compatible middleware for production services.
+**What Quillr does:** Quillr is the Phenotype org's shared HTTP toolkit spanning **Rust and TypeScript** — composable rate limiting, retries, circuit breakers, interceptors, and mocking as first-class citizens. The TypeScript package (`@<REDACTED>/quillts`) is a type-safe HTTP client with interceptors and built-in test utilities; the Rust crate (`httpora-core`) provides Tower-compatible middleware for production services.
 
 ## Quick Try
 
 Spin up a live environment to test the TypeScript client instantly:
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/edit/github-kooshapari-quillr?embed=1&file=src/index.ts)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/edit/github-<REDACTED>-quillr?embed=1&file=src/index.ts)
 
 ## Rust Quick Start
 
@@ -58,11 +58,11 @@ cargo build --release && cargo test
 Install the published TypeScript client in your app:
 
 ```bash
-npm install @kooshapari/quillts
+npm install @<REDACTED>/quillts
 ```
 
 ```typescript
-import { createClient } from '@kooshapari/quillts';
+import { createClient } from '@<REDACTED>/quillts';
 
 const api = createClient({
   baseUrl: 'https://api.example.com',
@@ -76,10 +76,10 @@ const user = await api.get<User>('/users/123');
 
 | Package | Language | Description | Path |
 |---------|----------|-------------|------|
-| `@kooshapari/quillts` | TypeScript | Type-safe HTTP client with interceptors, retries, and mocking | `src/` |
+| `@<REDACTED>/quillts` | TypeScript | Type-safe HTTP client with interceptors, retries, and mocking | `src/` |
 | `httpora-core` | Rust | Tower-compatible middleware — rate limiter, retry, circuit breaker | `crates/httpora-core/` |
 
-## TypeScript Client (`@kooshapari/quillts`)
+## TypeScript Client (`@<REDACTED>/quillts`)
 
 Type-safe HTTP client for TypeScript with interceptors and retries.
 
@@ -93,13 +93,13 @@ Type-safe HTTP client for TypeScript with interceptors and retries.
 ### Installation
 
 ```bash
-npm install @kooshapari/quillts
+npm install @<REDACTED>/quillts
 ```
 
 ### Usage
 
 ```typescript
-import { createClient } from '@kooshapari/quillts';
+import { createClient } from '@<REDACTED>/quillts';
 
 const api = createClient({
   baseUrl: 'https://api.example.com',

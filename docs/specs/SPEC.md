@@ -1,6 +1,6 @@
 # Quillr Specification
 
-> Multi-language HTTP toolkit — TypeScript client (`@kooshapari/quillts`) and Rust middleware (`httpora-core`)
+> Multi-language HTTP toolkit — TypeScript client (`@<REDACTED>/quillts`) and Rust middleware (`httpora-core`)
 
 **Version**: 0.1.0 | **Status**: Draft | **Last Updated**: 2026-06-24
 
@@ -10,14 +10,14 @@ Quillr provides composable HTTP primitives — rate limiting, retries, circuit b
 
 | Package | Language | Path |
 |---------|----------|------|
-| `@kooshapari/quillts` | TypeScript | `src/` |
+| `@<REDACTED>/quillts` | TypeScript | `src/` |
 | `httpora-core` | Rust | `crates/httpora-core/` |
 
 ---
 
 ## Functional Requirements
 
-### TypeScript Client (`@kooshapari/quillts`)
+### TypeScript Client (`@<REDACTED>/quillts`)
 
 #### FR-1: Client Creation
 
@@ -143,7 +143,7 @@ The library MUST export mock utilities that allow tests to simulate HTTP respons
 
 The TypeScript public API MUST provide full static typing with zero `any` escape hatches in exported function signatures.
 
-- **Acceptance Criterion**: `tsc --noEmit` passes with `strict: true` on any project importing `@kooshapari/quillts`.
+- **Acceptance Criterion**: `tsc --noEmit` passes with `strict: true` on any project importing `@<REDACTED>/quillts`.
 - **Traceability**: `tsconfig.json:6` (`strict: true`)
 
 #### NFR-2: Thread Safety (Rust)

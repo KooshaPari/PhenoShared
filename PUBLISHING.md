@@ -1,4 +1,4 @@
-# Publishing `@kooshapari/quillts` to npm
+# Publishing `@<REDACTED>/quillts` to npm
 
 This document covers the full release flow for the TypeScript package.
 
@@ -79,11 +79,11 @@ secret.
 ### 5. Verify
 
 After publishing, confirm the new version appears on the
-[package page](https://www.npmjs.com/package/@kooshapari/quillts) and that
+[package page](https://www.npmjs.com/package/@<REDACTED>/quillts) and that
 installation works:
 
 ```bash
-npm info @kooshapari/quillts version
+npm info @<REDACTED>/quillts version
 # should print the version you just published
 ```
 
@@ -106,6 +106,6 @@ Trigger this on tag pushes (`v*`) or after a successful CI run on `main`.
 | Problem | Fix |
 |---------|-----|
 | `401 Unauthorized` | `NPM_TOKEN` is missing or expired — regenerate at npmjs.com |
-| `403 Forbidden` | You're not a maintainer of `@kooshapari/quillts` — add yourself via `npm owner add` |
+| `403 Forbidden` | You're not a maintainer of `@<REDACTED>/quillts` — add yourself via `npm owner add` |
 | `402 Payment Required` | Scoped packages require a paid npm plan for private access — use `"access": "public"` (already set) |
 | Tag already exists | `git tag -d v<version> && git push --delete origin v<version>`, then re-run `npm version` |

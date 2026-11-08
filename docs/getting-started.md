@@ -6,7 +6,7 @@ title: Getting Started
 
 Quillr ships HTTP primitives as two language-specific packages. Pick the one that matches your stack.
 
-## TypeScript — `@kooshapari/quillts`
+## TypeScript — `@<REDACTED>/quillts`
 
 A type-safe HTTP client with interceptors, retries, and built-in mocking utilities.
 
@@ -20,13 +20,13 @@ A type-safe HTTP client with interceptors, retries, and built-in mocking utiliti
 ### Installation
 
 ```bash
-npm install @kooshapari/quillts
+npm install @<REDACTED>/quillts
 ```
 
 ### Usage
 
 ```typescript
-import { createClient } from '@kooshapari/quillts';
+import { createClient } from '@<REDACTED>/quillts';
 
 const api = createClient({
   baseUrl: 'https://api.example.com',

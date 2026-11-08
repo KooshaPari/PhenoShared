@@ -46,7 +46,7 @@ export default defineConfig({
     socialLinks: [
       {
         icon: 'github',
-        link: 'https://github.com/KooshaPari/Quillr',
+        link: 'https://github.com/<REDACTED>/Quillr',
       },
     ],
     footer: {

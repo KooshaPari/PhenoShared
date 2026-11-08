@@ -15,7 +15,7 @@ hero:
 
 features:
   - title: TypeScript client
-    details: Type-safe HTTP client with interceptors, retries, and mocking. Published as @kooshapari/quillts.
+    details: Type-safe HTTP client with interceptors, retries, and mocking. Published as @<REDACTED>/quillts.
   - title: Rust middleware
     details: Tower-compatible middleware — rate limiter, retry, circuit breaker, CORS. Published as the httpora-core crate.
   - title: Composable primitives
@@ -30,7 +30,7 @@ Quillr is a multi-language HTTP toolkit for the [Phenotype](https://github.com/K
 
 | Package          | Language   | Description                                                       | Path                         |
 | ---------------- | ---------- | ----------------------------------------------------------------- | ---------------------------- |
-| `@kooshapari/quillts` | TypeScript | Type-safe HTTP client with interceptors, retries, and mocking     | `src/`                       |
+| `@<REDACTED>/quillts` | TypeScript | Type-safe HTTP client with interceptors, retries, and mocking     | `src/`                       |
 | `httpora-core`   | Rust       | Tower-compatible middleware — rate limiter, retry, circuit breaker | `crates/httpora-core/`       |
 
 ## License

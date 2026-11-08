@@ -102,7 +102,7 @@ or redirect remotes without repository-owner authorization.
 ## Baseline evidence
 
 - Git: clean `main` at `e2501987af10f661d35a89848cb877c6198030fb`; one worktree.
-- Remote: `KooshaPari/Quillr`, default `main`, archived, latest release `null`.
+- Remote: `<REDACTED>/Quillr`, default `main`, archived, latest release `null`.
 - TypeScript baseline: `27 passed / 27 executed = 100%`; 18 todo, so declared acceptance
   completion was `0/18 = 0%`.
 - Rust baseline: `50 passed / 50 executed = 100%`; 16 ignored acceptance tests and one ignored

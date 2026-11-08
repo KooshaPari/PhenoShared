@@ -5,7 +5,7 @@ Type-safe HTTP client for TypeScript with interceptors, retries, and built-in te
 ## Stack
 
 - Language: TypeScript (strict mode)
-- Package name: `@kooshapari/quillts`
+- Package name: `@<REDACTED>/quillts`
 - Build: `tsc` (TypeScript compiler)
 - Testing: vitest
 - Linting: eslint
@@ -46,4 +46,4 @@ npm run typecheck
 
 ## Spec Tracking
 
-Spec work is tracked via AgilePlus: `cd /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus && agileplus <command>`
+Spec work is tracked via AgilePlus: `cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus && agileplus <command>`
