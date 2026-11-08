@@ -15,7 +15,7 @@ Do **not** open public issues for security vulnerabilities in `phenotype-infra`
 (infrastructure configs, IaC, tunnel/DNS topology, runbooks, or any crate in
 this workspace). Report them privately:
 
-- **Email:** kooshapari@kooshapari.com
+- **Email:** <REDACTED>@<REDACTED>.com
 - **GitHub:** Open a private security advisory via the Security tab on this repository
 - **DO NOT** open a public issue, PR, or discussion for security vulnerabilities
 - **DO NOT** disclose the vulnerability publicly until we have issued a fix and an advisory

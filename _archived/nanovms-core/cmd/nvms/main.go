@@ -7,7 +7,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/kooshapari/nanovms/pkg/deploy"
+	"github.com/KooshaPari/nanovms/pkg/deploy"
 )
 
 func main() {

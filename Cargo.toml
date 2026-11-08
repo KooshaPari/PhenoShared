@@ -34,7 +34,7 @@ rust-version = "1.75"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/KooshaPari/phenotype-infra"
 description = "Phenotype Compute/Infra Consolidation Monorepo"
-authors = ["kooshapari"]
+authors = ["<REDACTED>"]
 publish = false
 
 [workspace.dependencies]

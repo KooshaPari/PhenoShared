@@ -4,37 +4,37 @@
 # See: https://docs.github.com/en/repositories/managing-your-repositorys-settings-features/customizing-your-repository/about-code-owners
 
 # Default catch-all
-* @KooshaPari
+* @<REDACTED>
 
 # Rust source and manifest
-*.rs @KooshaPari
-*.toml @KooshaPari
-*.lock @KooshaPari
+*.rs @<REDACTED>
+*.toml @<REDACTED>
+*.lock @<REDACTED>
 
 # Workspace crates
-/crates/ @KooshaPari
-/crates/nanovms-core/ @KooshaPari
-/crates/nvms-ffi/ @KooshaPari
-/crates/pheno-compose/ @KooshaPari
-/crates/pheno-config/ @KooshaPari
+/crates/ @<REDACTED>
+/crates/nanovms-core/ @<REDACTED>
+/crates/nvms-ffi/ @<REDACTED>
+/crates/pheno-compose/ @<REDACTED>
+/crates/pheno-config/ @<REDACTED>
 
 # Cross-crate integration tests
-/tests/ @KooshaPari
+/tests/ @<REDACTED>
 
 # Documentation and specs
-/docs/ @KooshaPari
+/docs/ @<REDACTED>
 
 # Scripts, tooling, IaC
-/scripts/ @KooshaPari
-/tools/ @KooshaPari
-/iac/ @KooshaPari
-/configs/ @KooshaPari
+/scripts/ @<REDACTED>
+/tools/ @<REDACTED>
+/iac/ @<REDACTED>
+/configs/ @<REDACTED>
 
 # Governance files
-/SECURITY.md @KooshaPari
-/CODE_OF_CONDUCT.md @KooshaPari
-/CONTRIBUTING.md @KooshaPari
+/SECURITY.md @<REDACTED>
+/CODE_OF_CONDUCT.md @<REDACTED>
+/CONTRIBUTING.md @<REDACTED>
 
 # CI and GitHub config
-/.github/ @KooshaPari
-/.github/workflows/ @KooshaPari
+/.github/ @<REDACTED>
+/.github/workflows/ @<REDACTED>
