@@ -60,7 +60,7 @@ Full documentation: <https://kunchenguid.github.io/no-mistakes/>
         clean PR, opened for you
 ```
 
-[![AI slop inside](https://sladge.net/badge.svg)](https://sladge.net) [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/KooshaPari/no-mistakes/total)](https://github.com/KooshaPari/no-mistakes/releases)
+[![AI slop inside](https://sladge.net/badge.svg)](https://sladge.net) [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/<REDACTED>/no-mistakes/total)](https://github.com/KooshaPari/no-mistakes/releases)
 
 Each step either passes on its own or stops with a **finding** for you to act on.
 Safe, mechanical fixes are applied automatically; anything that touches your intent is escalated for you to **approve**, **fix**, or **skip**.
