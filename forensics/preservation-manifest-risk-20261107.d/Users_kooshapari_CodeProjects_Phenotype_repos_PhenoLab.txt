@@ -1,0 +1,28 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab/.git
+branch: feat/stub-cleanup-1week-fwd
+head_sha: d9561c0304e5c8fc4c6a3c78be3d45978554424b
+upstream: docs-audit-2026-10-17-fwd
+upstream_sha: f5b7830bb03e6c5cb10bac6b8b986be83f53ea20
+ahead_live: 39  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+kernels/qwen3.5-0.8b/rust/mutants.out/caught.txt
+kernels/qwen3.5-0.8b/rust/mutants.out/debug.log
+kernels/qwen3.5-0.8b/rust/mutants.out/lock.json
+kernels/qwen3.5-0.8b/rust/mutants.out/log/baseline.log
+kernels/qwen3.5-0.8b/rust/mutants.out/missed.txt
+kernels/qwen3.5-0.8b/rust/mutants.out/mutants.json
+kernels/qwen3.5-0.8b/rust/mutants.out/timeout.txt
+kernels/qwen3.5-0.8b/rust/mutants.out/unviable.txt
+--- stash list (ref|sha|subject) ---
+stash@{0}|21ddc0c388878b3a93c51954fee0d51aefc0ce1e|On fix/rlvr-af-bugs: feature-branch-push-stash-phenolab

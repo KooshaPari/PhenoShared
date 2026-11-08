@@ -1,0 +1,26 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoForge
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoForge/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoForge/.git
+branch: main
+head_sha: a781a8c72b80a324f40c508370011f492aa8c401
+upstream: origin/main
+upstream_sha: a781a8c72b80a324f40c508370011f492aa8c401
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+ARCHIVED.md
+FUNDING.yml
+SECURITY.md
+cliff.toml
+docs/absorbed/schemaforge/AGENTS.md
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

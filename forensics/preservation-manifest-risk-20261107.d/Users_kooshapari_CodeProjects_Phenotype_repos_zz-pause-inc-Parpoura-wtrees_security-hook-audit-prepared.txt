@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/security-hook-audit-prepared
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura/.git/worktrees/security-hook-audit-prepared
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura/.git
+branch: 0b3ecb8
+head_sha: 0b3ecb8a11d74ada68ed85f7324f7ae06d6b4d60
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+Justfile
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

@@ -1,0 +1,52 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/pheno
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/pheno/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/pheno/.git
+branch: integrate-20261102
+head_sha: 385241668ff1e8e31a74beede827d811c853fb32
+upstream: origin/main
+upstream_sha: fe64b84d1e5ef99503f90cce48d998a287bdaf71
+ahead_live: 4  behind_live: 21
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+Cargo.lock
+crates/eidolon-core/src/input.rs
+crates/eidolon-desktop/src/linux/wayland_smoke.rs
+crates/eidolon-desktop/src/macos.rs
+crates/eidolon-mobile/src/android/mod.rs
+crates/eidolon-mobile/src/codes.rs
+crates/eidolon-sandbox/src/audit/store.rs
+crates/eidolon-sandbox/src/enforcement/namespaces/mod.rs
+crates/eidolon-sandbox/src/enforcement/seccomp_syscall_nr.rs
+crates/eidolon-sandbox/src/enforcement/wiring.rs
+crates/eidolon-sandbox/src/unikernel/pack/canned/extract.rs
+crates/eidolon-sandbox/src/unikernel/pack/canned/mod.rs
+crates/eidolon-sandbox/src/unikernel/pack/pack_strategy.rs
+crates/eidolon-sandbox/src/unikernel/pack/release_asset/fetch.rs
+crates/logkit/src/application/logger_builder.rs
+crates/pheno-compose-phenocompose-cli/src/lib.rs
+crates/pheno-compose-phenocompose-cli/src/service_graph.rs
+crates/pheno-compose-port-secret/src/lib.rs
+crates/pheno-compose-port-types/src/oci.rs
+crates/pheno-runtime-config/tests/integration_basic.rs
+crates/pheno-runtime-config/tests/integration_file.rs
+crates/phenotype-contracts/benches/verdict_serde.rs
+crates/phenotype-observably-macros/src/lib.rs
+crates/phenotype-port-interfaces/Cargo.toml
+crates/pine-syscall/src/windows.rs
+crates/sharecli-ffi/src/lib.rs
+--- untracked files (names only) ---
+crates/phenotype-port-interfaces/benches/verify_serde.rs
+--- stash list (ref|sha|subject) ---
+stash@{0}|c8bf9dc3697bfd57cdb9cd6efe0ee4a24622d699|WIP on main: 592c4ef9c docs: Phenotype Global Handbook — pinned rev 2026-09-16, consolidated from 13 source docsets
+stash@{1}|8c204da5ddfc99d7dbbc50e4053d1ce493840d0f|WIP on main: 592c4ef9c docs: Phenotype Global Handbook — pinned rev 2026-09-16, consolidated from 13 source docsets
+stash@{2}|3ce73f59f6305a43bd5487c5461e6d475ee5b5d8|WIP on (no branch): 23de63d9d docs: update all 27 product dossiers with verified GitHub evidence
+stash@{3}|b998175ee6c3f10138d356a39b36a0e207d139d6|WIP on main: 336732130 chore: absorb Substrate (model routing/agent execution)
+stash@{4}|15b94ba02a6460b8e275c72e83031eee05d157b4|WIP on (no branch): a793b1f80 docs: absorb phenotype-docset-v1.1 (docs-3) into pheno/docs
+stash@{5}|ff26ac8352b387df6e12a91ec09e138db553f8b4|WIP on (no branch): 336732130 chore: absorb Substrate (model routing/agent execution)
+stash@{6}|fc6bbe5e8bff18447e228719468a48dadf1bc85a|WIP on feat/pheno-macos-signing-infisical-20260902T0046Z: 60e3f2c24 fix(ci): resolve release-plz failure + merge cargo-deny workflows

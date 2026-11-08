@@ -1,0 +1,30 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode-patch
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode-patch/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode-patch/.git
+branch: fix/opencode-go-responses-api
+head_sha: 7bfc6b1240261892458f7c6067e2c00fae689335
+upstream: master
+upstream_sha: b823e26e14e24effa8e32db2105000a72b6aef4d
+ahead_live: 5  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: fork;origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+scripts/.last-run-snapshot.json
+scripts/agent-sync
+scripts/agent-sync-config.toml
+scripts/agent-sync-desk.sh
+scripts/agent-sync-recovery.sh
+scripts/agent-sync-verify.sh
+scripts/com.phenotype.agent-sync.plist
+scripts/fix-sshd-config.ps1
+scripts/install-agent-sync.sh
+scripts/scheduled-task.xml
+--- stash list (ref|sha|subject) ---
+

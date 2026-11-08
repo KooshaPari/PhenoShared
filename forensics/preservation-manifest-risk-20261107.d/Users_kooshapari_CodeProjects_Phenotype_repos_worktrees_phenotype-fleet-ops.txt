@@ -1,0 +1,39 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/phenotype-fleet-ops
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/phenotype-fleet-ops/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/phenotype-fleet-ops/.git
+branch: main
+head_sha: 34750e90190db89cdfda6b5272068d78022090fb
+upstream: origin/main
+upstream_sha: 34750e90190db89cdfda6b5272068d78022090fb
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin;upstream
+--- dirty files (names only) ---
+AGENTS.md
+CHANGELOG.md
+LICENSE
+README.md
+agent-devops-setups/llama-cpp/README.md
+agent-devops-setups/llama-cpp/docker-compose.yml
+agent-devops-setups/tailnet-control-plane/ABSORPTION.md
+governance/PRE-PUSH-MANIFEST.md
+renovate.json
+review-surface/config_loader.py
+review-surface/main.py
+review-surface/retroactive_scanner.py
+review-surface/smart_dispatcher.py
+review-surface/test_dispatcher_closure.py
+review-surface/test_dispatcher_integration.py
+sonar-project.properties
+tools/phenotype-pin/phenotype-pin.py
+tools/review-surface-boot/set-fleet-secrets.sh
+tools/review-surface-boot/validate-fleet.sh
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

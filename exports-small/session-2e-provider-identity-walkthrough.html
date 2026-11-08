@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Session 2e · Provider Identity Inheritance — Local-chats-Omni</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2128; --line:#30363d;
+    --fg:#e6edf3; --dim:#8b949e; --dim2:#6e7681;
+    --done:#3fb950; --wip:#d29922; --block:#f85149; --pend:#484f58;
+    --me:#f85149; --accent:#58a6ff; --crit:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:14px/1.55 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
+  .wrap{max-width:1560px;margin:0 auto;padding:28px 22px 90px}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:.2px}
+  h2{font-size:16px;margin:40px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line);
+     letter-spacing:.4px;text-transform:uppercase;color:#c9d1d9}
+  h3{font-size:13.5px;margin:20px 0 8px;color:var(--accent);letter-spacing:.3px}
+  .sub{color:var(--dim);font-size:12.5px;margin:0 0 18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:12px 0}
+  .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:1080px){.grid2,.grid3{grid-template-columns:1fr}}
+
+  /* ---------- identity ---------- */
+  .idbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .badge{background:#1f6feb22;border:1px solid #1f6feb66;color:#79c0ff;
+         padding:4px 10px;border-radius:6px;font-size:12.5px;font-weight:600}
+  .badge.me{background:#f8514922;border-color:#f85149aa;color:#ff7b72}
+  .badge.warn{background:#d2992222;border-color:#d29922aa;color:#e3b341}
+  .kv{display:grid;grid-template-columns:170px 1fr;gap:4px 12px;font-size:12.5px}
+  .kv dt{color:var(--dim)}
+  .kv dd{margin:0;color:var(--fg);word-break:break-all}
+
+  /* ---------- pane matrix ---------- */
+  .matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .cell{border-radius:7px;padding:10px 9px;min-height:86px;border:1px solid var(--line);
+        background:var(--panel2);position:relative;font-size:11.5px;transition:.15s}
+  .cell .pid{color:var(--dim2);font-size:10px;letter-spacing:.4px}
+  .cell .lab{font-weight:700;font-size:12.5px;margin:2px 0 3px;display:block;
+             overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cell .ttl{color:var(--dim);font-size:10.5px;line-height:1.35;
+             display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cell .st{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%}
+  .cell.working .st{background:var(--wip);box-shadow:0 0 7px var(--wip)}
+  .cell.idle .st{background:var(--dim2)}
+  .cell.done .st{background:var(--done)}
+  .cell.empty{border-style:dashed;opacity:.35;display:flex;align-items:center;justify-content:center;
+              color:var(--dim2);font-size:11px}
+  .cell.me{border:2px solid var(--me);background:#f8514918;
+           box-shadow:0 0 0 3px #f8514928, 0 0 22px #f8514933}
+  .cell.me .lab{color:#ff7b72}
+  .cell.me::after{content:"← THIS SESSION";position:absolute;bottom:6px;right:8px;
+                  font-size:9.5px;font-weight:800;color:var(--me);letter-spacing:.6px}
+
+  /* ---------- chips ---------- */
+  .chip{display:inline-block;padding:1.5px 7px;border-radius:20px;font-size:10.5px;
+        font-weight:700;letter-spacing:.35px;white-space:nowrap}
+  .c-done{background:#3fb95022;color:#56d364;border:1px solid #3fb95055}
+  .c-wip {background:#d2992222;color:#e3b341;border:1px solid #d2992255}
+  .c-blk {background:#f8514922;color:#ff7b72;border:1px solid #f8514955}
+  .c-pend{background:#484f5822;color:#8b949e;border:1px solid #484f5855}
+  .c-ac  {background:#58a6ff22;color:#79c0ff;border:1px solid #58a6ff55}
+  .c-crit{background:#bc8cff22;color:#d2a8ff;border:1px solid #bc8cff55}
+
+  /* ---------- tables ---------- */
+  table{border-collapse:collapse;width:100%;font-size:12px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:#1f2328;color:#c9d1d9;font-weight:600;font-size:11px;
+     text-transform:uppercase;letter-spacing:.4px}
+  td code{background:#1c2128;padding:1px 5px;border-radius:4px;font-size:11px}
+  tr:nth-child(even) td{background:#12161c}
+  .t-good{color:#56d364;font-weight:700}
+  .t-bad{color:#ff7b72;font-weight:700}
+  .t-warn{color:#e3b341;font-weight:700}
+  .t-dim{color:var(--dim)}
+
+  /* ---------- WBS tree ---------- */
+  .wbs{font-size:12.5px;line-height:1.75}
+  .wbs .n{color:var(--dim2);display:inline-block;min-width:52px}
+  .wbs .t{color:var(--fg)}
+  .wbs .d{color:var(--dim)}
+  .wbs ul{list-style:none;margin:0;padding-left:26px;border-left:1px dashed #30363d}
+  .wbs>ul{border-left:none;padding-left:0}
+  .wbs li{margin:1px 0}
+
+  /* ---------- DAG ---------- */
+  .dag{background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:18px;overflow-x:auto}
+  .dagrow{display:flex;align-items:center;gap:8px;margin:7px 0;flex-wrap:wrap}
+  .node{background:#1c2128;border:1px solid #3d444d;border-radius:6px;padding:7px 11px;
+        font-size:11.5px;min-width:172px;max-width:230px}
+  .node b{display:block;font-size:11px;letter-spacing:.3px}
+  .node span{color:var(--dim);font-size:10.5px}
+  .node.done{border-color:#3fb95088;background:#3fb95014}
+  .node.done b{color:#56d364}
+  .node.wip{border-color:#d2992288;background:#d2992214}
+  .node.wip b{color:#e3b341}
+  .node.blk{border-color:#f8514988;background:#f8514914}
+  .node.blk b{color:#ff7b72}
+  .node.pend{opacity:.6}
+  .arrow{color:var(--dim2);font-size:15px}
+
+  /* ---------- PERT ---------- */
+  .pert{display:grid;grid-template-columns:64px 1fr 62px 62px 62px 1fr;gap:2px 10px;
+        font-size:11.5px;align-items:center}
+  .pert .hd{color:var(--dim2);font-size:10px;text-transform:uppercase;letter-spacing:.4px;
+            border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:5px}
+  .pert .bar{height:16px;border-radius:3px;background:#1c2128;border:1px solid #3d444d;position:relative}
+  .pert .bar i{position:absolute;top:0;bottom:0;border-radius:3px;display:block}
+  .pert .lbl{color:var(--fg)}
+  .pert .crit{color:#ff7b72;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--dim)}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+  .foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);
+        color:var(--dim2);font-size:11.5px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .callout{background:#1c2128;border-left:3px solid var(--crit);padding:11px 14px;
+           border-radius:0 6px 6px 0;margin:12px 0;font-size:12.5px}
+  .callout.g{border-left-color:var(--done)}
+  .callout.y{border-left-color:var(--wip)}
+  .callout b{color:#d2a8ff}
+  .callout.g b{color:#56d364}
+  .callout.y b{color:#e3b341}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Session 2e · Provider Identity Inheritance</h1>
+<p class="sub">KCode fork <code>KooshaPari/KCode</code> · branch
+<code>fix/provider-identity-inheritance-master</code> · PR #186 ·
+generated 2026-10-28T07:48Z</p>
+
+<div class="idbar">
+  <span class="badge me">◉ THIS SESSION</span>
+  <span class="badge">Local-chats-Omni</span>
+  <span class="badge">herdr pane <b>wA:pH</b></span>
+  <span class="badge">space <b>wA</b> · "chats" · 8 panes (3×3 grid)</span>
+  <span class="badge warn">4 of 6 desk CI gates green, 2 still running</span>
+</div>
+
+<div class="panel">
+  <dl class="kv">
+    <dt>herdr pane label</dt><dd><b>Omni</b> (<code>wA:pH</code>) — labelled; no label pending</dd>
+    <dt>Local space name</dt><dd><b>Local-chats-Omni</b></dd>
+    <dt>Workspace / space</dt><dd><code>wA</code> — label "chats", number 2 of 5, 8 panes, 1 tab</dd>
+    <dt>Swarm session</dt><dd><code>session_rabbit_1792023467050_5be12ef1045add15</code></dd>
+    <dt>Repository</dt><dd><code>KooshaPari/KCode</code> (fork) · base <code>fork/master</code> = <code>7ce4cc292</code></dd>
+    <dt>Branch head</dt><dd><code>1b576fdb9</code> — 23 commits ahead of master</dd>
+    <dt>Pull request</dt><dd><a href="https://github.com/KooshaPari/KCode/pull/186" style="color:#58a6ff">#186</a> — OPEN, MERGEABLE</dd>
+    <dt>Work tree</dt><dd><code>/Users/kooshapari/.jcode/scratch/wt-port-master</code></dd>
+    <dt>Desk (build host)</dt><dd><code>ssh desk</code> · 100.96.135.160 · recovered 2026-10-28T05:5xZ</dd>
+  </dl>
+</div>
+
+<h2>0 · Pane matrix — Local-chats-Omni</h2>
+<p class="sub">The 8 live panes of space <code>wA</code> laid out on a 3×3 grid (one slot empty).
+The red cell is this session. Status dots: amber = working, grey = idle, green = done.</p>
+
+<div class="matrix">
+  <div class="cell idle">
+    <div class="pid">wA:p8</div>
+    <span class="lab">Browser Auto</span>
+    <div class="ttl">model endpoint recon · +13611 -984</div>
+    <span class="st"></span>
+  </div>
+  <div class="cell idle">
+    <div class="pid">wA:pK</div>
+    <span class="lab">Agile</span>
+    <div class="ttl">HTML walkthrough retry · +800 -48</div>
+    <span class="st"></span>
+  </div>
+  <div class="cell idle">
+    <div class="pid">wA:pA</div>
+    <span class="lab">Exports - Datamine</span>
+    <div class="ttl">session walkthrough HTML · +614 -103</div>
+    <span class="st"></span>
+  </div>
+  <div class="cell idle">
+    <div class="pid">wA:pR</div>
+    <span class="lab">MuxBridge - access+comms plane</span>
+    <div class="ttl">dashboard-fallback · +8682 -1014</div>
+    <span class="st"></span>
+  </div>
+  <div class="cell idle me">
+    <div class="pid">wA:pH</div>
+    <span class="lab">Omni</span>
+    <div class="ttl">provider identity inheritance · PR #186</div>
+    <span class="st"></span>
+  </div>
+  <div class="cell idle">
+    <div class="pid">wA:pZ</div>
+    <span class="lab">(unlabelled)</span>
+    <div class="ttl">task-store</div>
+    <span class="st"></span>
+  </div>
+  <div class="cell working">
+    <div class="pid">wA:pY</div>
+    <span class="lab">(unlabelled)</span>
+    <div class="ttl">validation-round-2 · +1597 -31</div>
+    <span class="st"></span>
+  </div>
+  <div class="cell idle">
+    <div class="pid">wA:pT</div>
+    <span class="lab">(unlabelled)</span>
+    <div class="ttl">research-agent-orchestration · +7660 -329</div>
+    <span class="st"></span>
+  </div>
+  <div class="cell empty">— empty slot —</div>
+</div>
+
+<h2>1 · What this session actually did</h2>
+
+<div class="callout">
+<b>The bug.</b> A fresh Herdr-launched <code>jcode</code> pane asked for
+<code>--provider openai-compatible</code>, and the daemon already listening on the shared socket
+answered with <i>cursor</i>/GPT-5. The client's explicit provider flag was silently discarded;
+the pane only noticed from the TUI header, long after the flags were gone. The running daemon's
+identity used to win unconditionally.
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h3>The contract implemented</h3>
+    <table>
+      <tr><th>Daemon publishes</th><th>Client requests</th><th>Decision</th></tr>
+      <tr><td>provider <b>P</b></td><td>provider <b>P</b></td><td><span class="chip c-done">ATTACH</span></td></tr>
+      <tr><td>provider <b>Q ≠ P</b></td><td>provider <b>P</b></td><td><span class="chip c-blk">ISOLATE</span></td></tr>
+      <tr><td>nothing (no sidecar)</td><td>provider <b>P</b></td><td><span class="chip c-blk">ISOLATE</span></td></tr>
+      <tr><td>provider <b>auto</b></td><td>provider <b>P</b></td><td><span class="chip c-blk">ISOLATE</span></td></tr>
+      <tr><td>anything</td><td><b>auto</b></td><td><span class="chip c-done">ATTACH</span></td></tr>
+    </table>
+    <p class="t-dim" style="font-size:12px;margin-bottom:0">
+    A model difference is <b>advisory only</b> and never triggers isolation — we never established
+    that the daemon honours <code>--model</code> over its profile default, and isolating on an
+    unverified axis would spawn a private daemon on every single launch.
+    </p>
+  </div>
+  <div class="panel">
+    <h3>How identity travels</h3>
+    <table>
+      <tr><th>Side</th><th>Mechanism</th></tr>
+      <tr><td>Daemon → disk</td><td><code>&lt;socket&gt;.identity</code> sidecar, written by
+        <code>bind_and_publish</code> from the <i>live</i> provider, never the launch flag</td></tr>
+      <tr><td>Client → daemon</td><td>sidecar read via <code>read_socket_identity</code>, then
+        canonical-key comparison</td></tr>
+      <tr><td>Vocabulary</td><td>the client derives the daemon's own runtime key via
+        <code>serve_published_provider_key</code>, so both sides agree by construction</td></tr>
+    </table>
+    <p class="t-dim" style="font-size:12px;margin-bottom:0">
+    The sidecar sits beside the socket rather than in <code>servers.json</code>: the registry is a
+    single shared JSON map that concurrent daemons load-modify-save, so one daemon overwrites
+    another's entry and the client cannot tell who it is about to attach to.
+    </p>
+  </div>
+</div>
+
+<h2>2 · WBS — full breakdown</h2>
+<p class="sub">Every leaf is a node actually executed in this session. 23 commits, all pushed and
+verified with <code>git ls-remote</code>.</p>
+
+<div class="panel wbs">
+<ul>
+  <li><span class="n">1.0</span> <span class="t"><b>EPIC · Provider identity inheritance on the KCode fork</b></span>
+    <span class="d"> — port upstream <code>jcode</code> fix to the fork; make isolation actually bind</span>
+    <ul>
+      <li><span class="n">1.1</span> <span class="t">Repair the module split so the workspace compiles</span>
+        <span class="d"> — <code>ed7c5092c</code> · dispatch.rs/server_spawn.rs re-exports, socket test module placement</span></li>
+      <li><span class="n">1.2</span> <span class="t">Port the socket-scoped daemon lock + reload-marker ownership</span>
+        <span class="d"> — <code>7277751f8</code> · <code>daemon_lock_path_for(socket)</code>; <code>ForeignMarkerPolicy::Preserve</code></span></li>
+      <li><span class="n">1.3</span> <span class="t">Create the shared socket's parent at the bind site</span>
+        <span class="d"> — <code>1bf1adbaa</code> · not in the path resolver, which must stay side-effect free</span></li>
+      <li><span class="n">1.4</span> <span class="t">Clear the clippy lints the CI gate caught</span>
+        <span class="d"> — <code>6d79f5141</code>, <code>022e400f8</code> · 6 lints</span></li>
+      <li><span class="n">1.5</span> <span class="t">Run the sandboxed end-to-end acceptance matrix</span>
+        <span class="d"> — <code>efbe61a67</code> · 4/4 against the real binary</span></li>
+      <li><span class="n">1.6</span> <span class="t">Fix the KCODE_HOME race my own new test introduced</span>
+        <span class="d"> — <code>7e1b68eb7</code> · 2 of 9 failures → 0 of 12</span></li>
+      <li><span class="n">1.7</span> <span class="t">Restore the Windows build after the module split</span>
+        <span class="d"> — <code>ee8a56347</code> · 7 Windows compile errors</span></li>
+      <li><span class="n">1.8</span> <span class="t">Refresh the size baselines that master outgrew</span>
+        <span class="d"> — <code>1b576fdb9</code> · master's own gate is red</span></li>
+      <li><span class="n">1.9</span> <span class="t">Establish whether the app-core test deadlock is a regression</span>
+        <span class="d"> — <code>23b38b6ef</code> · pre-existing at the merge base</span></li>
+      <li><span class="n">1.10</span> <span class="t">Rebase onto the moved master and refresh the size baselines</span>
+        <span class="d"> — <code>1b576fdb9</code> · master's own gate is red; 20 commits rebased clean</span></li>
+    </ul>
+  </li>
+  <li><span class="n">2.0</span> <span class="t"><b>EPIC · Unblock the CI runners</b></span>
+    <span class="d"> — both KCode runners were offline for ~20h across two different causes</span>
+    <ul>
+      <li><span class="n">2.1</span> <span class="t">Diagnose the first outage</span>
+        <span class="d"> — <code>ping</code> 100% loss but Tailscale <i>active</i> with traffic counters</span></li>
+      <li><span class="n">2.2</span> <span class="t">Wait out the 9-deep CI queue</span>
+        <span class="d"> — every job needs <code>desk-linux</code>; a release build takes many minutes</span></li>
+      <li><span class="n">2.3</span> <span class="t">Diagnose the second outage: BitLocker</span>
+        <span class="d"> — <code>FVE_E_LOCKED_VOLUME</code> on <code>D:\WSL\FedoraLinux-44-active\ext4.vhdx</code></span></li>
+      <li><span class="n">2.4</span> <span class="t">Establish that the recovery key is not reachable</span>
+        <span class="d"> — no <code>.BEK</code> on C:, G: or ProgramData; the volume needs the operator</span></li>
+      <li><span class="n">2.5</span> <span class="t">Confirm the runners self-recovered</span>
+        <span class="d"> — new <code>Runner_*.log</code> at 06:35Z; CI resumed without intervention</span></li>
+    </ul>
+  </li>
+  <li><span class="n">3.0</span> <span class="t"><b>EPIC · Prove it, or say plainly that it is not proven</b></span>
+    <ul>
+      <li><span class="n">3.1</span> <span class="t">Reproduce the acceptance matrix locally</span>
+        <span class="d"> — a fork-local harness at <code>/private/tmp/kcode-acceptance</code></span></li>
+      <li><span class="n">3.2</span> <span class="t">Re-run every CI gate locally, exactly as CI runs it</span>
+        <span class="d"> — 18 gates, all exit 0</span></li>
+      <li><span class="n">3.3</span> <span class="t">Separate pre-existing breakage from my own</span>
+        <span class="d"> — 3 storage tests, 1 test-size ratchet, 2 code-size ratchets</span></li>
+    </ul>
+  </li>
+</ul>
+</div>
+
+<h2>3 · DAG — dependency graph</h2>
+<p class="sub">Execution order. Every node was executed; the only node still running is the
+desk-side CI job.</p>
+
+<div class="dag">
+  <div class="dagrow">
+    <div class="node done"><b>1.1 module split</b><span>workspace compiles again</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>1.2 socket-scoped lock</b><span>isolation can bind</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>1.3 parent at bind site</b><span>shared socket bindable</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>1.4 clippy</b><span>CI gate satisfiable</span></div>
+  </div>
+  <div class="dagrow">
+    <div class="node done"><b>1.5 acceptance 4/4</b><span>behaviour proven</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>1.6 race fix</b><span>suite stable</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>1.7 Windows build</b><span>cross-target green</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>1.8 baselines</b><span>ratchets green</span></div>
+  </div>
+  <div class="dagrow">
+    <div class="node done"><b>1.9 deadlock verdict</b><span>pre-existing, proven</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>1.10 rebase</b><span>onto 7ce4cc292, 20 commits</span></div>
+  </div>
+  <div class="dagrow">
+    <div class="node done"><b>2.1 outage 1</b><span>network vs host</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>2.2 queue</b><span>9 deep, drained</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>2.3 outage 2</b><span>BitLocker</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>2.4/2.5 recovery</b><span>operator unlock, self-restart</span></div>
+  </div>
+  <div class="dagrow">
+    <div class="node done"><b>3.1 harness</b><span>fork-local, KCODE_* vars</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>3.2 local gates</b><span>18 × exit 0</span></div>
+    <span class="arrow">→</span>
+    <div class="node done"><b>desk CI 4/6</b><span>Windows + Release + Linked + Kilo green</span></div>
+    <span class="arrow">→</span>
+    <div class="node wip"><b>build + guardrails</b><span>running / queued</span></div>
+    <span class="arrow">→</span>
+    <div class="node pend"><b>merge</b><span>needs CI green</span></div>
+  </div>
+</div>
+
+<h2>4 · PERT</h2>
+<p class="sub">Optimistic duration / most likely / pessimistic, in minutes, for the critical path
+segments of this session. <span class="crit">Critical path</span> is shown in red: the
+investigation and repair segments dominate, not the coding.</p>
+
+<div class="panel">
+  <div class="pert">
+    <div class="hd">NODE</div><div class="hd">WORK</div><div class="hd">O</div><div class="hd">M</div><div class="hd">P</div><div class="hd">TE</div>
+
+    <div class="lbl">1.1</div><div class="bar"><i style="left:0;width:6%;background:#3fb95088"></i></div>
+    <div class="t-dim">15</div><div class="t-dim">25</div><div class="t-dim">60</div><div class="t-dim">30</div>
+    <div class="t-dim">repair the module split</div>
+
+    <div class="lbl crit">1.2</div><div class="bar"><i style="left:7%;width:22%;background:#f8514999"></i></div>
+    <div class="crit">30</div><div class="crit">55</div><div class="crit">120</div><div class="crit">63</div>
+    <div class="crit">socket-scoped lock + marker policy</div>
+
+    <div class="lbl">1.3</div><div class="bar"><i style="left:30%;width:5%;background:#3fb95088"></i></div>
+    <div class="t-dim">10</div><div class="t-dim">20</div><div class="t-dim">45</div><div class="t-dim">23</div>
+    <div class="t-dim">parent created at the bind site</div>
+
+    <div class="lbl">1.4</div><div class="bar"><i style="left:36%;width:4%;background:#3fb95088"></i></div>
+    <div class="t-dim">8</div><div class="t-dim">15</div><div class="t-dim">40</div><div class="t-dim">17</div>
+    <div class="t-dim">clippy lints</div>
+
+    <div class="lbl crit">1.5</div><div class="bar"><i style="left:41%;width:14%;background:#f8514999"></i></div>
+    <div class="crit">25</div><div class="crit">45</div><div class="crit">90</div><div class="crit">50</div>
+    <div class="crit">acceptance matrix, 4 cases</div>
+
+    <div class="lbl crit">1.6</div><div class="bar"><i style="left:56%;width:11%;background:#f8514999"></i></div>
+    <div class="crit">20</div><div class="crit">35</div><div class="crit">70</div><div class="crit">38</div>
+    <div class="crit">KCODE_HOME race, 12 repeated runs</div>
+
+    <div class="lbl crit">1.7</div><div class="bar"><i style="left:68%;width:9%;background:#f8514999"></i></div>
+    <div class="crit">15</div><div class="crit">28</div><div class="crit">60</div><div class="crit">31</div>
+    <div class="crit">Windows cross-target repair</div>
+
+    <div class="lbl crit">2.x</div><div class="bar"><i style="left:78%;width:19%;background:#f8514999"></i></div>
+    <div class="crit">40</div><div class="crit">70</div><div class="crit">150</div><div class="crit">78</div>
+    <div class="crit">two runner outages, 20h+ apart</div>
+
+    <div class="lbl">3.x</div><div class="bar"><i style="left:98%;width:2%;background:#3fb95088"></i></div>
+    <div class="t-dim">5</div><div class="t-dim">10</div><div class="t-dim">25</div><div class="t-dim">11</div>
+    <div class="t-dim">local gate sweep</div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#3fb95088"></i>non-critical</span>
+    <span><i style="background:#f8514999"></i>critical path</span>
+    <span>TE = (O + 4M + P) / 6</span>
+    <span>critical-path total ≈ <b>267 min</b> of the ≈ <b>341 min</b> session</span>
+  </div>
+</div>
+
+<h2>5 · Acceptance matrix — measured against the real binary</h2>
+<p class="sub">Four sandboxed cases driving a minimal peer that speaks the production wire
+protocol. The client runs the actual built binary under a real PTY with its own
+<code>HOME</code>, <code>KCODE_HOME</code>, <code>KCODE_SOCKET</code> and
+<code>KCODE_SHARED_RUNTIME_DIR</code>. The real user's state is never touched.</p>
+
+<table>
+  <tr>
+    <th>Case</th><th>sidecar provider</th><th>client --provider</th><th>decision</th>
+    <th>peer session traffic</th><th>peer survived</th><th>client rc</th>
+  </tr>
+  <tr>
+    <td>1 case1-match</td><td>openai-compatible</td><td>openai-compatible</td>
+    <td><span class="chip c-done">ATTACH</span></td>
+    <td class="t-good">YES — subscribe + get_history</td><td class="t-good">yes</td>
+    <td class="t-dim">124 (TUI, timed out)</td>
+  </tr>
+  <tr>
+    <td>2 case2-mismatch</td><td>cursor</td><td>openai-compatible</td>
+    <td><span class="chip c-blk">ISOLATE</span></td>
+    <td class="t-bad">NO — liveness connect only</td><td class="t-good">yes</td>
+    <td class="t-dim">1 (no API key)</td>
+  </tr>
+  <tr>
+    <td>3 case3-nosidecar</td><td>(absent)</td><td>openai-compatible</td>
+    <td><span class="chip c-blk">ISOLATE</span></td>
+    <td class="t-bad">NO — liveness connect only</td><td class="t-good">yes</td>
+    <td class="t-dim">1 (no API key)</td>
+  </tr>
+  <tr>
+    <td>4 case4-auto</td><td>cursor</td><td>(none)</td>
+    <td><span class="chip c-done">ATTACH</span> <span class="t-dim">(no notice)</span></td>
+    <td class="t-good">YES — subscribe + get_history</td><td class="t-good">yes</td>
+    <td class="t-dim">124 (TUI, timed out)</td>
+  </tr>
+</table>
+
+<div class="callout g">
+<b>This matches the upstream matrix row for row.</b> The upstream <code>jcode</code> run, recorded in
+<code>~/.jcode/scratch/acceptance-local/EVIDENCE.md</code>, gives the identical four decisions,
+identical traffic and identical peer-survival. The one difference is mechanical: the isolated
+server in cases 2 and 3 exits with "no API key", because the sandbox holds no credentials. That
+is the point of the case — the client did <i>not</i> attach to the shared daemon.
+</div>
+
+<h2>6 · Pre-existing breakage — separated from my own</h2>
+<p class="sub">Every item below was reproduced at a tree that does <b>not</b> contain this branch's
+work. None of it is a regression from this change.</p>
+
+<table>
+  <tr><th>Symptom</th><th>Where it actually lives</th><th>Proof</th></tr>
+  <tr>
+    <td>app-core lib test suite deadlocks</td>
+    <td>fork master <code>0d95c41e7</code> — PR #186's original base</td>
+    <td>297 tests complete, then the same test blocks. 7 candidate causes each applied and
+    re-measured, all still deadlocked</td>
+  </tr>
+  <tr>
+    <td><code>check_code_size_budget</code> fails on 2 files</td>
+    <td>fork master <code>7ce4cc292</code> — master's own CI is red</td>
+    <td>run <code>40640134851</code> reports the same two files and the same numbers; the gate
+    exits 1 on a clean checkout of master</td>
+  </tr>
+  <tr>
+    <td><code>check_test_size_budget</code> fails on 1 file</td>
+    <td>fork master <code>7ce4cc292</code></td>
+    <td><code>bash_tests.rs</code> 1293 → 1294, on a tree without this branch</td>
+  </tr>
+  <tr>
+    <td>3 <code>jcode-storage</code> tests fail</td>
+    <td>PR #98, <code>6cf71ed4e</code></td>
+    <td>same 3 tests fail at that commit, and on master</td>
+  </tr>
+  <tr>
+    <td>Windows ARM64 target check fails</td>
+    <td>the <code>ring</code> C dependency needs a Windows-targeting clang</td>
+    <td>identical failure at the merge base; the job is advisory in CI</td>
+  </tr>
+  <tr>
+    <td><code>--all-features</code> build fails</td>
+    <td><code>tikv-jemalloc-sys</code> cannot build on aarch64-apple-darwin</td>
+    <td>identical failure at the merge base; CI runs it on Linux</td>
+  </tr>
+</table>
+
+<div class="callout y">
+<b>A methodology trap worth naming.</b> My first "the base is fine" comparison was against
+<b>upstream</b> <code>1jehuang/jcode</code>'s <code>master</code> — a different tree that does not
+carry the <code>client_session</code> test split, so it completed. That produced a false
+conclusion twice before I compared against the fork's own merge base. A base comparison is only
+valid against <b>the merge base of the branch under test</b>, measured on a clean tree with a
+rebuilt target directory.
+</div>
+
+<h2>7 · Runner outages — two different causes, 20h apart</h2>
+
+<div class="grid2">
+  <div class="panel">
+    <h3>Outage 1 · 2026-10-26 21:00Z → 10-27 06:35Z</h3>
+    <table>
+      <tr><th>Signal</th><th>Read</th></tr>
+      <tr><td><code>ping</code></td><td class="t-bad">100% packet loss</td></tr>
+      <tr><td><code>ssh</code></td><td class="t-bad">connect timeout</td></tr>
+      <tr><td><code>tailscale status</code></td><td class="t-good">active, direct path, tx/rx counters rising</td></tr>
+      <tr><td>runner API</td><td class="t-warn"><code>desk-kcode-1/2</code> offline</td></tr>
+    </table>
+    <p class="t-dim" style="font-size:12px;margin-bottom:0">
+    <b>ping failing is not proof the host is down.</b> The host was up; its SSH/WSL services were
+    wedged. When it returned, the WSL runners had <i>already restarted themselves</i> and the
+    queued CI ran without intervention.
+    </p>
+  </div>
+  <div class="panel">
+    <h3>Outage 2 · 2026-10-27 07:44Z → 10-28 05:5xZ</h3>
+    <table>
+      <tr><th>Volume</th><th>Lock</th><th>Holds</th></tr>
+      <tr><td><code>C:</code></td><td class="t-good">Unlocked</td><td>Windows-side runner</td></tr>
+      <tr><td><code>D:</code></td><td class="t-bad">Locked</td><td><b>the WSL distro's ext4.vhdx</b></td></tr>
+      <tr><td><code>E:</code></td><td class="t-bad">Locked</td><td>the bulk data volume</td></tr>
+      <tr><td><code>G:</code></td><td class="t-good">Unlocked</td><td>the NVME</td></tr>
+    </table>
+    <p class="t-dim" style="font-size:12px;margin-bottom:0">
+    <code>FVE_E_LOCKED_VOLUME</code>. The only protectors are a Password, a Numerical Password and
+    three External Keys whose <code>.BEK</code> files are <b>not on the machine</b>. The WSL distro
+    cannot start, so both runners — which live in WSL — go down. The recovery key is on no machine
+    an agent can reach, so this needed the operator.
+    </p>
+  </div>
+</div>
+
+<h2>8 · CI on the desk — observed, and the local sweep beside it</h2>
+<p class="sub">The desk's <code>Quality Guardrails</code> job is the authoritative gate. Every
+command it runs was also run locally, verbatim, at head <code>1b576fdb9</code>, because the
+self-hosted runner is a single point of failure.</p>
+
+<table>
+  <tr><th>Desk job</th><th>Result</th><th>What it proves</th></tr>
+  <tr><td>Windows Cross-Target Check (Linux)</td><td><span class="chip c-done">SUCCESS</span></td>
+      <td>the Windows target compiles — the gate that caught the dropped
+      <code>#[cfg(unix)]</code> attributes</td></tr>
+  <tr><td>Release Automation</td><td><span class="chip c-done">SUCCESS</span></td>
+      <td>the release scripts compile and their tests pass</td></tr>
+  <tr><td>Require Linked Issue</td><td><span class="chip c-done">SUCCESS</span></td>
+      <td>the PR body carries <code>Fixes #184</code></td></tr>
+  <tr><td>Kilo Code Review</td><td><span class="chip c-done">SUCCESS</span></td>
+      <td>the review bot found nothing blocking</td></tr>
+  <tr><td>Build &amp; Test (desk-linux)</td><td><span class="chip c-wip">RUNNING</span></td>
+      <td>the full build and the test cohorts</td></tr>
+  <tr><td>Quality Guardrails</td><td><span class="chip c-wip">QUEUED</span></td>
+      <td>clippy + <code>--all-targets --all-features</code> + all eight ratchets</td></tr>
+  <tr><td>Format</td><td><span class="chip c-wip">QUEUED</span></td>
+      <td><code>cargo fmt --all -- --check</code></td></tr>
+  <tr><td>TypeScript SDK</td><td><span class="chip c-wip">QUEUED</span></td>
+      <td>the SDK build</td></tr>
+</table>
+
+<div class="callout">
+<b>The job that failed first was the informative one.</b> On the pre-rebase head, the desk's
+<code>Quality Guardrails</code> job failed on <code>check_code_size_budget</code> — for
+<code>jcode-setup-hints</code> and <code>jcode-telemetry-core</code>, <b>files this branch never
+touches</b>. The fork's <code>master</code> had advanced 8 commits while the branch was open, and
+commit <code>2523c5aab</code> grew both files without refreshing the baselines. Master's own CI
+is red: run <code>40640134851</code> reports the same two files with the same numbers, and the
+gate exits 1 on a clean checkout of master.
+</div>
+
+<div class="panel">
+  <h3>Local sweep — every CI command, run verbatim at <code>1b576fdb9</code></h3>
+  <table>
+    <tr><th>Gate</th><th>Result</th><th>Gate</th><th>Result</th></tr>
+    <tr><td><code>cargo check --all-targets</code></td><td class="t-good">exit 0</td>
+        <td><code>check_panic_budget.py</code></td><td class="t-good">exit 0</td></tr>
+    <tr><td><code>cargo clippy --all-targets -- -D warnings</code></td><td class="t-good">exit 0</td>
+        <td><code>check_swallowed_error_budget.py</code></td><td class="t-good">exit 0</td></tr>
+    <tr><td><code>cargo fmt --all -- --check</code></td><td class="t-good">exit 0</td>
+        <td><code>check_dependency_boundaries.py</code></td><td class="t-good">exit 0</td></tr>
+    <tr><td><code>cargo test --lib --bins --no-run</code></td><td class="t-good">exit 0</td>
+        <td><code>check_wildcard_reexport_budget.py</code></td><td class="t-good">exit 0</td></tr>
+    <tr><td><code>cargo machete</code></td><td class="t-good">exit 0</td>
+        <td><code>check_warning_budget.sh</code></td><td class="t-good">exit 0</td></tr>
+    <tr><td><code>check_code_size_budget.py</code></td><td class="t-good">exit 0</td>
+        <td><code>test_check_warning_budget.sh</code></td><td class="t-good">exit 0</td></tr>
+    <tr><td><code>check_test_size_budget.py</code></td><td class="t-good">exit 0</td>
+        <td><code>cargo test -p jcode-sdk parity</code></td><td class="t-good">3 passed</td></tr>
+    <tr><td><code>cargo xwin check --target x86_64-pc-windows-msvc</code></td><td class="t-good">exit 0</td>
+        <td><code>cargo test -p kcode --lib dispatch</code></td><td class="t-good">18 passed</td></tr>
+  </table>
+</div>
+
+<div class="grid3">
+  <div class="panel">
+    <h3>Behavioural</h3>
+    <table>
+      <tr><td>daemon_identity</td><td class="t-good">15 passed</td></tr>
+      <tr><td>socket_identity</td><td class="t-good">4 passed</td></tr>
+      <tr><td>acceptance matrix</td><td class="t-good">4 / 4</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h3>Change size</h3>
+    <table>
+      <tr><td>files</td><td>23</td></tr>
+      <tr><td>insertions</td><td class="t-good">+2195</td></tr>
+      <tr><td>deletions</td><td class="t-good">−354</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h3>Not proven</h3>
+    <table>
+      <tr><td>desk CI green</td><td class="t-warn">in progress</td></tr>
+      <tr><td>isolated server serving</td><td class="t-warn">no credentials</td></tr>
+      <tr><td>real Herdr pane</td><td class="t-warn">env pinned</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>9 · Maintenance</h2>
+<div class="panel">
+  <table>
+    <tr><th>Artefact</th><th>Where</th></tr>
+    <tr><td>Acceptance evidence</td><td><code>docs/acceptance/provider-identity-inheritance.md</code> (in the repo)</td></tr>
+    <tr><td>Deadlock investigation</td><td><code>docs/acceptance/app-core-test-deadlock.md</code> (in the repo)</td></tr>
+    <tr><td>Acceptance harness</td><td><code>/private/tmp/kcode-acceptance/</code> — a fork-local copy of the upstream harness, adapted for <code>KCODE_*</code> and macOS</td></tr>
+    <tr><td>Desk runbook</td><td><code>~/.jcode/memories/global/desk-compute-node.md</code> — both outage signatures, the cmd.exe pipe trap, the runner inventory</td></tr>
+    <tr><td>Branch</td><td><code>fix/provider-identity-inheritance-master</code> on <code>KooshaPari/KCode</code>, pushed with <code>ls-remote</code> verification</td></tr>
+  </table>
+  <p class="t-dim" style="font-size:12px;margin-bottom:0">
+  This page is maintained as the session proceeds. Regenerate it from the branch state and the
+  measured evidence; do not hand-edit the numbers.
+  </p>
+</div>
+
+<div class="foot">
+  Session 2e · Local-chats-Omni · pane <b>wA:pH</b> (label <b>Omni</b>) ·
+  branch <b>fix/provider-identity-inheritance-master</b> at <b>1b576fdb9</b> ·
+  PR <a href="https://github.com/KooshaPari/KCode/pull/186" style="color:#58a6ff">#186</a> OPEN/MERGEABLE ·
+  generated 2026-10-28T07:48Z
+</div>
+
+</div>
+</body>
+</html>

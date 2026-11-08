@@ -1,0 +1,45 @@
+=== ~/Exports contents
+/Users/kooshapari/Exports:
+total 744
+drwxr-xr-x@   5 kooshapari  staff     160 Nov  2 02:07 .
+drwxr-x---+ 294 kooshapari  staff    9408 Nov  2 02:29 ..
+-rw-r--r--@   1 kooshapari  staff    6148 Nov  2 01:32 .DS_Store
+drwxr-xr-x@   6 kooshapari  staff     192 Nov  2 02:04 analysis
+-rw-r--r--@   1 kooshapari  staff  370625 Nov  2 02:08 browser-qualification-walkthrough.html
+
+/Users/kooshapari/Exports/analysis:
+total 16
+drwxr-xr-x@  6 kooshapari  staff   192 Nov  2 02:04 .
+drwxr-xr-x@  5 kooshapari  staff   160 Nov  2 02:07 ..
+-rw-r--r--@  1 kooshapari  staff  6148 Nov  2 01:32 .DS_Store
+drwxr-xr-x@ 30 kooshapari  staff   960 Nov  2 02:36 disk-inventory-2026-11-02
+drwxr-xr-x@ 62 kooshapari  staff  1984 Nov  2 02:35 disk-inventory-20261102
+drwxr-xr-x@  9 kooshapari  staff   288 Nov  2 02:04 phinbox-audit-20261102
+=== ~/Library depth1
+25315260	/Users/kooshapari/Library/Application Support
+18878480	/Users/kooshapari/Library/Caches
+6408592	/Users/kooshapari/Library/Developer
+5789548	/Users/kooshapari/Library/Containers
+3962720	/Users/kooshapari/Library/Messages
+2617304	/Users/kooshapari/Library/Group Containers
+2601272	/Users/kooshapari/Library/pnpm
+1652572	/Users/kooshapari/Library/Python
+1164812	/Users/kooshapari/Library/Biome
+1156956	/Users/kooshapari/Library/Metadata
+1151168	/Users/kooshapari/Library/Preferences
+1105936	/Users/kooshapari/Library/Daemon Containers
+1046264	/Users/kooshapari/Library/Photos
+367868	/Users/kooshapari/Library/Logs
+341716	/Users/kooshapari/Library/Java
+300948	/Users/kooshapari/Library/IdentityServices
+277484	/Users/kooshapari/Library/DuetExpertCenter
+243632	/Users/kooshapari/Library/IntelligencePlatform
+221020	/Users/kooshapari/Library/Mobile Documents
+199936	/Users/kooshapari/Library/HTTPStorages
+185452	/Users/kooshapari/Library/Safari
+161656	/Users/kooshapari/Library/Mail
+=== measure-gap: names in ls -1A not in merged
+       1
+--- gap list:
+agent-ws
+=== done2

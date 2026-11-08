@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-fabric
+bucket: CLEAN-PUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-fabric/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-fabric/.git
+branch: main
+head_sha: 59316a51bb713d004a1cd88477f7e8afb25fd88f
+upstream: origin/main
+upstream_sha: 782d9171fe32805a0bdf301c973e1be1b6c0efc3
+ahead_live: 0  behind_live: 1
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

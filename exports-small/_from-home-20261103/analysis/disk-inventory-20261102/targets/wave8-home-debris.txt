@@ -1,0 +1,5 @@
+/Users/kooshapari/.pr948-work.FD5cn1
+/Users/kooshapari/.airlock
+/Users/kooshapari/.forge.pre-migrate.bak
+/Users/kooshapari/.fleet-rebase
+/Users/kooshapari/.preservation-work

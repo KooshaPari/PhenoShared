@@ -1,0 +1,28 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode/.git
+branch: fix/acp-resume-mcp-registration
+head_sha: 2136560688f8f1b7ed943c5b81b28c4790dc7f07
+upstream: master
+upstream_sha: 57d6779560c4f0d41084251b4a1a046efc2ad887
+ahead_live: 1  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin;upstream
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+crates/jcode-base/.kcode/cache/models_dev_pricing.bak
+crates/jcode-base/.kcode/cache/models_dev_pricing.json
+crates/jcode-base/.kcode/copilot_usage.bak
+crates/jcode-base/.kcode/copilot_usage.json
+crates/jcode-base/.kcode/provider_activity.bak
+crates/jcode-base/.kcode/provider_activity.json
+--- stash list (ref|sha|subject) ---
+stash@{0}|8ce6bc5187ab06fd05f13865a4ea66551c8fc2ab|On fix/code-size-ratchet-loc-neutral: temp stash
+stash@{1}|40462ad13dba10611bb4dfb0289d773aea994004|On refactor/import-core-decompose-2026-10-17: skunk-lane-lifecycle-leakage
+stash@{2}|11dba42df1dd075bff670bb1ad371534e602700a|WIP on chore/xirp-custom-harness-discovery-20261014: ceba3e297 fix(portal): robust port reading in bridge test script

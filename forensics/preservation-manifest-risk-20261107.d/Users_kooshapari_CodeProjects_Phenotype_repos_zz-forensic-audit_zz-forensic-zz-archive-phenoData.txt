@@ -1,0 +1,112 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-archive-phenoData
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-archive-phenoData/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-archive-phenoData/.git
+branch: main
+head_sha: 7a7e8b55d4f91b81b29f77714d94cea3fdc6932d
+upstream: origin/main
+upstream_sha: 7a7e8b55d4f91b81b29f77714d94cea3fdc6932d
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.circleci/config.yml
+.devcontainer/devcontainer.json
+.editorconfig
+.gitattributes
+.github/CODEOWNERS
+.github/FUNDING.yml
+.github/ISSUE_TEMPLATE/bug.md
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature.md
+.github/PULL_REQUEST_TEMPLATE.md
+.github/dependabot.yml
+.github/stale.yml
+.github/workflows/cargo-audit.yml
+.github/workflows/cargo-deny.yml
+.github/workflows/cargo-machete.yml
+.github/workflows/cargo-semver-checks.yml
+.github/workflows/ci.yml
+.github/workflows/codeql.yml
+.github/workflows/coverage.yml
+.github/workflows/doc-links.yml
+.github/workflows/fr-coverage.yml
+.github/workflows/gitleaks.yml
+.github/workflows/infisical.yml
+.github/workflows/pages.yml
+.github/workflows/quality-gate.yml
+.github/workflows/sbom-refresh.yml
+.github/workflows/scorecard.yml
+.github/workflows/trufflehog.yml
+.github/workflows/trunk-check.yml
+.github/workflows/windows-surreal.yml
+.gitignore
+.mergify.yml
+.pre-commit-config.yaml
+.trunk/trunk.yaml
+AGENTS.md
+CHANGELOG.md
+CITATION.cff
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+Cargo.lock
+Cargo.toml
+FUNDING.yml
+LICENSE
+LICENSE-APACHE
+LICENSE-MIT
+README.md
+SECURITY.md
+Taskfile.yml
+bun.lock
+cliff.toml
+clippy.toml
+crates/core/Cargo.toml
+crates/core/src/lib.rs
+crates/core/tests/dataset.rs
+crates/pg-bridge/Cargo.toml
+crates/pg-bridge/src/lib.rs
+crates/pg-bridge/tests/dataset.rs
+crates/pheno-query/Cargo.toml
+crates/pheno-query/src/lib.rs
+crates/pheno-query/tests/dispatch.rs
+crates/smoke-tests/Cargo.toml
+crates/smoke-tests/src/lib.rs
+crates/smoke-tests/tests/smoke.rs
+crates/surreal-bridge/Cargo.toml
+crates/surreal-bridge/src/lib.rs
+crates/surreal-bridge/tests/dataset.rs
+deny.toml
+docs/.vitepress/config.mts
+docs/adr/0001-record-architecture-decisions.md
+docs/crates.md
+docs/guide.md
+docs/index.md
+docs/journeys/manifests/README.md
+docs/operations.md
+docs/operations/iconography/SPEC.md
+docs/operations/journey-traceability.md
+docs/sessions/20260608-tier1-hex-t1-18/00_SESSION_OVERVIEW.md
+docs/sessions/20260608-tier1-hex-t1-18/01_RESEARCH.md
+justfile
+package.json
+renovate.json
+renovate.json5
+rust-toolchain.toml
+rustfmt.toml
+scripts/check-cliff-template.sh
+tarpaulin.toml
+trace-gate.toml
+trufflehog.yml
+trunk.yaml
+worklogs/README.md
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

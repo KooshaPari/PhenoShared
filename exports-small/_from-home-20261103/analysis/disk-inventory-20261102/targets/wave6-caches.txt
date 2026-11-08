@@ -1,0 +1,14 @@
+/Users/kooshapari/.bun/install
+/Users/kooshapari/.npm
+/Users/kooshapari/.colima
+/Users/kooshapari/.forge/cache
+/Users/kooshapari/.cache/uv
+/Users/kooshapari/.cache/codex-runtimes
+/Users/kooshapari/.cache/cargo-xwin
+/Users/kooshapari/.cache/puppeteer
+/Users/kooshapari/.cache/huggingface
+/Users/kooshapari/.cache/pre-commit
+/Users/kooshapari/Library/pnpm
+/Users/kooshapari/Library/Developer/CoreSimulator
+/Users/kooshapari/.cargo/git
+/Users/kooshapari/.cargo/registry

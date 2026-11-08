@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/.git
+branch: fix/validate-degraded-hermetic-20261019
+head_sha: fc42e68258e7d07deec780a8cb0228eb4d7ad95c
+upstream: origin/fix/validate-degraded-hermetic-20261019
+upstream_sha: fc42e68258e7d07deec780a8cb0228eb4d7ad95c
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+agent-comms/docs/RESPONSE_CONVENTIONS.md
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

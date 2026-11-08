@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMCPServers
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMCPServers/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMCPServers/.git
+branch: fix/ci-checkout-and-pythonpath-contract-20260816
+head_sha: 468d96fbff437aea915ed8343522d01f128c59a5
+upstream: origin/fix/ci-checkout-and-pythonpath-contract-20260816
+upstream_sha: 3d5e40d911a8c04e62185a60ce38eb48804cd451
+ahead_live: 6  behind_live: 4
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|e1195dc4cbdc896c8bd91735707c8e45ebf178d0|On main: stray edits from 5-day deadlocked rebase session (2026-11-03)

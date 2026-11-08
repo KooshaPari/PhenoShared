@@ -1,0 +1,65 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/research/audit-system
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/research/audit-system/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/research/audit-system/.git
+branch: main
+head_sha: bef1697a01109f1fca3961dc178c311cd2c482ed
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+AGENTS.md
+CLAUDE.md
+CONSOLIDATED_RUBRIC.json
+audits/2026-09-07/AUDIT-HANDOFF.md
+audits/2026-09-07/RECONCILIATION.md
+audits/2026-09-07/dry_run/DESKTOP-SOURCE-DISCOVERY-RETRY.md
+audits/2026-09-07/dry_run/DESKTOP-SOURCE-DISCOVERY.md
+audits/2026-09-07/dry_run/LIVE-SUBSTRATE-STATE.md
+audits/2026-09-07/dry_run/PATH-REGISTRY.md
+audits/2026-09-07/dry_run/SESSION-HANDOFF.md
+audits/2026-09-07/dry_run/SOURCE-BINDING-LOCAL-RECHECK.md
+audits/2026-09-07/dry_run/SOURCE-BINDING-STATUS.md
+audits/2026-09-07/dry_run/SOURCE-PROVENANCE.md
+audits/2026-09-07/dry_run/desk-discovery-static.ps1
+audits/2026-09-07/dry_run/manifest-drafts/lineage-draft.json
+audits/2026-09-07/inspect_snapshot.py
+audits/2026-09-07/snapshot-evidence.json
+gh-pr-commits/commits-audit-scorecard.json
+gh-pr-commits/pr-agileplus.json
+gh-pr-commits/pr-audit-scorecard.json
+git-history/commits.json
+github-audit/gh-31-pillar.json
+github-audit/gh-agileplus.json
+github-audit/gh-audit_scorecard.json
+github-audit/gh-pillar-rubric.json
+github-audit/gh-pillar-scorecard.json
+repos/Melosviz/audit/SCORECARD.md
+repos/phenotype-registry/audits/org-audit-snapshots/audit-v38/output/MelosViz/SCORECARD.md
+repos/phenotype-registry/audits/org-audit-snapshots/audit-v38/output/SessionLedger/SCORECARD.md
+repos/phenotype-registry/audits/org-audit-snapshots/audit-v38/output/sharecli/SCORECARD-v38.md
+repos/portage/docs/sessions/20260303-portage-runtime-followup/artifacts/packet-q-escalation-rubric.md
+repos/sharecli/audit/SCORECARD-v38.md
+repos/substrate/audit_scorecard.json
+repos/thegent/src/thegent/integrations/__pycache__/rollout_scorecard.cpython-313.pyc
+repos/thegent/src/thegent/integrations/__pycache__/rollout_scorecard.cpython-314.pyc
+repos/thegent/tests/integrations/__pycache__/test_wl320_rollout_scorecard.cpython-313-pytest-9.0.3.pyc
+repos/thegent/tests/integrations/__pycache__/test_wl320_rollout_scorecard.cpython-313-pytest-9.1.1.pyc
+repos/thegent/tests/integrations/__pycache__/test_wl320_rollout_scorecard.cpython-314-pytest-9.0.3.pyc
+rubric/criteria.csv
+rubric/evidence-index.json
+rubric/rubric-v1.json
+scorecards/domain-expansion-git-history.json
+scorecards/domain-expansion-github.json
+scorecards/pheno-git-history.json
+scorecards/substrate-git-history.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

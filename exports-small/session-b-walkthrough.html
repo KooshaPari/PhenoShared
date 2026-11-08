@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk Workers 2 / top-left · Session B walkthrough · WBS, DAG, PERT, evidence</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a30; --panel2:#172242; --ink:#e8edf9; --dim:#9fb0d0; --faint:#6f7f9e;
+    --line:#2b3a5e; --pass:#2fbf71; --warn:#e0a52b; --fail:#ef4d5a; --info:#4aa3ff;
+    --violet:#a875ff; --unk:#8794ad; --crit:#ff5d6c; --accent:#25d0c0; --self:#ff5d6c;
+  }
+  @media (prefers-color-scheme: light){
+    :root{--bg:#f5f7fc;--panel:#fff;--panel2:#eef3fb;--ink:#152036;--dim:#4c5d7a;--faint:#6b7a94;--line:#c9d5e8;--unk:#7a879c;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:1220px;margin:0 auto;padding:26px 18px 90px}
+  header.hero{border:1px solid var(--line);background:linear-gradient(135deg,var(--panel2),var(--panel));border-radius:16px;padding:20px 22px}
+  h1{font-size:clamp(21px,3vw,32px);line-height:1.15;margin:0 0 6px}
+  h2{font-size:clamp(18px,2.2vw,24px);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:7px}
+  h3{font-size:16.5px;margin:20px 0 8px}
+  p{margin:8px 0}
+  .sub,.dim{color:var(--dim)}
+  .faint{color:var(--faint)}
+  .cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:13px 15px}
+  .kv{display:grid;grid-template-columns:158px 1fr;gap:5px 12px;margin:0;font-size:14.5px}
+  .kv dt{color:var(--dim)} .kv dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+  .badge,.p{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:650;border:1px solid transparent;white-space:nowrap}
+  .p.pass{background:rgba(47,191,113,.15);color:var(--pass);border-color:rgba(47,191,113,.45)}
+  .p.warn{background:rgba(224,165,43,.15);color:var(--warn);border-color:rgba(224,165,43,.45)}
+  .p.fail{background:rgba(239,77,90,.15);color:var(--fail);border-color:rgba(239,77,90,.5)}
+  .p.est{background:rgba(168,117,255,.14);color:var(--violet);border-color:rgba(168,117,255,.45)}
+  .p.meas{background:rgba(37,208,192,.14);color:var(--accent);border-color:rgba(37,208,192,.45)}
+  .p.unk{background:rgba(135,148,173,.15);color:var(--unk);border-color:rgba(135,148,173,.45)}
+  .badge.self{background:rgba(255,93,108,.22);color:#fff;border-color:var(--self)}
+  .badge{border-color:var(--line);color:var(--dim)}
+  .legend{display:flex;flex-wrap:wrap;gap:7px 13px;align-items:center;margin:10px 0 0;font-size:13px;color:var(--dim)}
+  .toc{display:flex;flex-wrap:wrap;gap:6px 13px;font-size:14px;margin-top:12px}
+  .toc a{text-decoration:none;border-bottom:1px dashed var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:13.8px;margin:10px 0 4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  caption{caption-side:top;text-align:left;color:var(--dim);font-size:12.8px;padding:6px 2px}
+  th,td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}
+  th{background:var(--panel2);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+  tr:last-child td{border-bottom:none}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wbs td:first-child{font-family:ui-monospace,Menlo,monospace;white-space:nowrap;color:var(--dim)}
+  .indent td:nth-child(2){padding-left:22px}
+  .kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .k{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:10px 12px}
+  .k .l{display:block;color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .k .n{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+  .k.g .n{color:var(--pass)} .k.y .n{color:var(--warn)} .k.r .n{color:var(--fail)} .k.b .n{color:var(--info)} .k.p .n{color:var(--violet)}
+  .tl{list-style:none;margin:12px 0;padding:0;border-left:2px solid var(--line)}
+  .tl li{position:relative;padding:0 0 15px 20px}
+  .tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
+  .tl li.fail::before{background:var(--fail)} .tl li.warn::before{background:var(--warn)} .tl li.violet::before{background:var(--violet)}
+  .tl time{display:block;color:var(--dim);font-size:12.5px}
+  .note{border-left:4px solid var(--info);background:rgba(74,163,255,.08);padding:11px 15px;border-radius:0 10px 10px 0;margin:13px 0}
+  .note.good{border-left-color:var(--pass);background:rgba(47,191,113,.08)}
+  .note.bad{border-left-color:var(--fail);background:rgba(239,77,90,.09)}
+  .note.warn{border-left-color:var(--warn);background:rgba(224,165,43,.09)}
+  .note.violet{border-left-color:var(--violet);background:rgba(168,117,255,.09)}
+  .chart{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px;overflow:auto}
+  svg{display:block;width:100%;height:auto}
+  .svg-label{font:600 3.1px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--ink)}
+  .svg-meta{font:400 2.3px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--dim)}
+  .dag-label{font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--ink)}
+  .dag-sub{font:400 11.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--dim)}
+  .d{stroke:var(--line);stroke-width:2.4;fill:none}
+  .d.crit{stroke:var(--crit);stroke-width:4}
+  .d.slack{stroke-dasharray:6 5}
+  .node rect{stroke-width:2}
+  .node.ok rect{fill:rgba(47,191,113,.14);stroke:var(--pass)}
+  .node.bad rect{fill:rgba(239,77,90,.16);stroke:var(--fail)}
+  .node.pend rect{fill:rgba(168,117,255,.16);stroke:var(--violet)}
+  .node.unk rect{fill:rgba(135,148,173,.14);stroke:var(--unk)}
+  .lane{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px}
+  .lnodes{display:flex;flex-wrap:wrap;gap:8px}
+  .ltag{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px;color:var(--dim);background:var(--panel2)}
+  .vt{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .ev{border-left:3px solid var(--unk);padding-left:10px;margin:7px 0}
+  .ev.good{border-left-color:var(--pass)} .ev.warn{border-left-color:var(--warn)} .ev.bad{border-left-color:var(--fail)}
+  ul.tight,ol.tight{margin:7px 0;padding-left:20px} ul.tight li,ol.tight li{margin:4px 0}
+  footer{margin-top:44px;color:var(--dim);font-size:12.8px;border-top:1px solid var(--line);padding-top:14px}
+  details{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 13px;margin:10px 0}
+  summary{cursor:pointer;font-weight:650}
+  @media print{:root{--bg:#fff;--panel:#fff;--panel2:#f0f0f0;--ink:#000;--dim:#444;--line:#bbb}body{font-size:11pt}table,.chart{break-inside:avoid}a{color:#000;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="sub">Living walkthrough · merged design · Session B state-evaluation audit</p>
+  <h1><span style="color:var(--self)">Desk Workers 2</span> / top-left · how this session got here, and what is actually done</h1>
+  <p class="sub">One maintained file. Identity is measured, not asserted. Green means an artifact exists. <span class="p est">EST</span> marks estimates. <span class="p unk">INFERRED</span> marks anything not directly observed. Peer work is attributed and never adopted.</p>
+  <div class="toc">
+    <a href="#identity">0 Identity</a><a href="#matrix">Space</a><a href="#kpi">Outcome</a><a href="#timeline">1 Timeline</a>
+    <a href="#wbs">2 WBS</a><a href="#dag">3 DAG</a><a href="#pert">4 PERT</a><a href="#evidence">5 Evidence ledger</a>
+    <a href="#verdict">6 Verdict tree</a><a href="#corrections">7 Corrections</a><a href="#state">8 Current state</a>
+    <a href="#prompts">9 Prompt timeline</a><a href="#limits">Limits</a><a href="#changelog">Changelog</a>
+  </div>
+</header>
+
+<h2 id="identity">0 · Where this ran, and a corrected identity</h2>
+<div class="cols">
+  <section class="card">
+    <h3 style="margin-top:0">Authoritative identity</h3>
+    <dl class="kv">
+      <dt>Space (3×2 sheet)</dt><dd><strong>Desk Workers 2</strong> · Herdr <code>wF</code></dd>
+      <dt>Position</dt><dd><strong style="color:var(--self)">top-left</strong> (<code>x 0, y 0</code>)</dd>
+      <dt>Pane label</dt><dd><strong style="color:var(--self)">Fleet 6.1 Eval - GPT6.1</strong></dd>
+      <dt>Pane ID</dt><dd><code>wF:p5</code> · agent <code>jcode</code> · working</dd>
+      <dt>Working dir</dt><dd><code>…/Phenotype/repos/phenotype-registry</code></dd>
+      <dt>Session</dt><dd class="mono" style="font-size:12.5px">session_hibiscus_1792287772227_3b57091c11fcfd6d</dd>
+    </dl>
+  </section>
+  <section class="card">
+    <h3 style="margin-top:0">Audit handoff facts</h3>
+    <dl class="kv">
+      <dt>Branch</dt><dd class="mono">audit/session-b-full-command-ledger</dd>
+      <dt>Branch tip</dt><dd class="mono">d8b4c702c7bc (local = remote)</dd>
+      <dt>Report</dt><dd><code>audits/session-b-gpt61-state-eval-20261017/STATE-EVALUATION.md</code> · 1,388,067 B</dd>
+      <dt>PR #698</dt><dd><span class="p unk">OPEN</span> <span class="p warn">UNSTABLE</span> · unmerged</dd>
+      <dt>Merged by me</dt><dd>0</dd>
+      <dt>Commits by me</dt><dd>0 (integration owner holds publication)</dd>
+    </dl>
+  </section>
+</div>
+
+<div class="note bad">
+  <strong>Two corrections of my own, kept visible.</strong>
+  <ul class="tight">
+    <li><strong>Identity:</strong> earlier revisions of this page said <em>Local-chats / Omni / wA:pH</em>. That came from stale injected environment variables. Measured again: <code>wA</code> is now a different workspace whose <code>wA:pH</code> is labelled <em>Kcode</em>. The pane you are reading is <code>wF:p5</code> in <em>Desk Workers 2</em>, top-left, and this page now uses that.</li>
+    <li><strong>Self-delivery:</strong> I sent a coordination message to pane <code>wF:p5</code>. That pane is me. No peer received it, so the worktree hazard below was reported only to myself, and it was re-sent to <code>wF:p3</code> and <code>wF:p7</code> at 10:30Z.</li>
+    <li><strong>Identity collision, unresolved.</strong> The Civis lane signs as <code>wA:pH</code> and reports that the operator addressed it as <em>top right, Desk workers 2</em> at 10:20Z, while this pane was addressed as <em>top left, Desk workers 2</em>. Critically, the environment variable injected into <em>this</em> session also reads <code>wA:pH</code>. Two sessions therefore report the same pane id, so the injected variable is not a unique key and cannot disambiguate. Both workspaces named in this report are measured 3×2 sheets: <code>wF</code> is labelled <em>Desk Workers 2</em> and <code>wA</code> is labelled <em>chats</em>. Keying on pane id alone, on the label alone, or on the injected variable alone is unsafe. This page is therefore keyed three ways: pane <code>wF:p5</code>, label <em>Fleet 6.1 Eval - GPT6.1</em>, and working directory <code>phenotype-registry</code>.</li>
+    <li><strong>Stale pane ids are systemic, not a one-off.</strong> Measured at 00:07Z: workspace <code>w8</code> contains exactly 5 panes, and neither <code>w8:pN</code>, the id the Portage lane signs with, nor <code>w8:p2D</code>, the id it could not reach, appears in that list. At least three lanes in this environment are therefore quoting pane ids that the multiplexer does not currently contain, including this one. Labels drift too: <code>w8:p22</code> read <em>Porta</em> at 10:28Z and <em>Portal</em> at 00:07Z. Conclusion: in this environment a pane id is a stale pointer and a label is a mutable string, so neither is an identity. Identity must be anchored to a stable artifact, here the working directory plus the deliverable path, with the operator's designation as the tie-breaker.</li>
+    <li><strong>The tool disagrees with the operator.</strong> At 10:52Z <code>herdr pane current --current</code> resolved to <code>wA:pH</code>, label <em>Kcode</em>, working directory <code>Exports</code>. The operator designates this lane as top-left of <em>Desk Workers 2</em>. Both readings are recorded and neither is presented as settled. The operator's designation is treated as primary because the tool's own resolution is demonstrably non-unique across sessions, and no pane was touched while checking.</li>
+  </ul>
+</div>
+
+<h2 id="matrix">Space · the 3×2 sheet, drawn from measured rectangles</h2>
+<p>Area <strong>155×50</strong>, <strong>6 panes</strong> in two rows of three. The red cell is this pane. Focus was on it at read time (<code>2026-10-28T10:01:22Z</code>).</p>
+<div class="chart" role="img" aria-label="Desk Workers 2 layout: six panes in two rows of three. The top-left pane wF:p5 is this session, highlighted red.">
+<svg viewBox="0 0 155 50" preserveAspectRatio="xMidYMid meet">
+  <rect x="0" y="0" width="155" height="50" fill="none" stroke="var(--line)" stroke-width=".35"/>
+  <g aria-label="wF:p5 this session">
+    <rect x=".5" y=".5" width="45" height="22" fill="rgba(255,93,108,.26)" stroke="#ff5d6c" stroke-width=".7"/>
+    <text x="3" y="5" class="svg-label" style="fill:#fff">Fleet 6.1 Eval</text>
+    <text x="3" y="8" class="svg-label" style="fill:#fff">GPT6.1</text>
+    <text x="3" y="11" class="svg-meta" style="fill:#ffd7dc">wF:p5 · THIS PANE</text>
+  </g>
+  <g aria-label="wF:p1 codex unlabeled">
+    <rect x="46.5" y=".5" width="44" height="22" fill="var(--panel2)" stroke="var(--line)" stroke-width=".3"/>
+    <text x="49" y="5" class="svg-label">unlabeled · codex</text>
+    <text x="49" y="8" class="svg-meta">wF:p1 · working</text>
+  </g>
+  <g aria-label="wF:p3 Fleet Eval MiniMax">
+    <rect x="91.5" y=".5" width="63" height="22" fill="var(--panel2)" stroke="var(--line)" stroke-width=".3"/>
+    <text x="94" y="5" class="svg-label">Fleet Eval (MiniMax M3.1)</text>
+    <text x="94" y="8" class="svg-meta">wF:p3 · working</text>
+  </g>
+  <g aria-label="wF:p6 unlabeled">
+    <rect x=".5" y="23.5" width="52" height="26" fill="var(--panel2)" stroke="var(--line)" stroke-width=".3"/>
+    <text x="3" y="28" class="svg-label">unlabeled</text>
+    <text x="3" y="31" class="svg-meta">wF:p6 · working</text>
+  </g>
+  <g aria-label="wF:p7 CI Recovery">
+    <rect x="53.5" y="23.5" width="51" height="26" fill="var(--panel2)" stroke="var(--line)" stroke-width=".3"/>
+    <text x="56" y="28" class="svg-label">CI Recov · ?</text>
+    <text x="56" y="31" class="svg-meta">wF:p7 · working</text>
+  </g>
+  <g aria-label="wF:p8 ResearchLedger Omni Snap herdr">
+    <rect x="105.5" y="23.5" width="49" height="26" fill="var(--panel2)" stroke="var(--line)" stroke-width=".3"/>
+    <text x="108" y="28" class="svg-label">ResearchLeder, Omni</text>
+    <text x="108" y="31" class="svg-label">Snap? herdr?</text>
+    <text x="108" y="34" class="svg-meta">wF:p8 · working</text>
+  </g>
+</svg>
+</div>
+<p class="faint">Every pane in this sheet reports <code>working</code>. Herdr status is lifecycle state, not proof of progress. I moved no focus, split nothing, closed nothing.</p>
+
+<h2 id="kpi">Outcome at a glance</h2>
+<div class="kpi">
+  <div class="k"><span class="l">Products covered</span><span class="n">13 / 13</span></div>
+  <div class="k b"><span class="l">Named PRs read live</span><span class="n">10 / 10</span></div>
+  <div class="k p"><span class="l">Claim rows</span><span class="n">232</span></div>
+  <div class="k g"><span class="l">Verified rows</span><span class="n">128</span></div>
+  <div class="k r"><span class="l">Contradicted rows</span><span class="n">18</span></div>
+  <div class="k y"><span class="l">Ledger content retained</span><span class="n">33.75%</span></div>
+  <div class="k r"><span class="l">Failing ledger fields</span><span class="n">146+5</span></div>
+  <div class="k g"><span class="l">Private IPv4 remaining</span><span class="n">0</span></div>
+  <div class="k y"><span class="l">Recoverable, clean</span><span class="n">+439,791</span></div>
+  <div class="k"><span class="l">Records present</span><span class="n">478</span></div>
+  <div class="k r"><span class="l">Full-brief acceptance</span><span class="n">FAIL</span></div>
+</div>
+<p class="faint">Each figure is cited below. Nothing here is derived from a test count, a merge SHA or a grade gate.</p>
+
+<h2 id="timeline">1 · Timeline · what actually happened, in order</h2>
+<ol class="tl">
+  <li><time>2026-10-18 · Intake</time><strong>Read the self-contained brief.</strong> Evaluate real versus claimed state across 13 products, desk and Mac infrastructure, 10 named PRs, agent lanes and risks. Read-only: no commit, no push, no cockpit internals, do not touch the KCode sibling audit directory.</li>
+  <li><time>2026-10-18 · Fan-out</time><strong>Parallel evidence collection.</strong> Single-purpose workers each took one scope. Live corrections landed immediately: ShareCLI #944 <em>did</em> include the libappindicator backend the digest said was missing, Civis carried an unresolved merge conflict, and <code>phenoAI</code> is a stale clone distinct from the real <code>PhenoShared</code>.</li>
+  <li><time>2026-10-18 · Assembly</time><strong>Report integrated.</strong> 232 claim-table rows and a 17-criterion terminal matrix. <span class="p pass">128 verified</span> <span class="p warn">40 partial</span> <span class="p fail">18 contradicted</span> <span class="p unk">33 unverified</span> <span class="p unk">4 stale</span> <span class="p unk">9 N/A</span>.</li>
+  <li class="fail"><time>2026-10-18/19 · Honest failure</time><strong>Whole-brief gate returned FAIL.</strong> Missing required risk categories, truncated command evidence and historical read-only violations. The missing risks and the literal opening were repaired. The two compliance failures were kept as failures.</li>
+  <li class="fail"><time>2026-10-22 · Ledger retraction</time><strong>478 records were present but lossy.</strong> The integrated ledger reproduced a capped intermediate that silently truncates results at 1,800 characters. Against no-cap source: <strong>146 output and 5 command fields fail equality</strong>.</li>
+  <li class="warn"><time>2026-10-25 · Adversarial correction</time><strong>The owning lane refuted three of its own claims</strong> and corrected them inline rather than silently. #698 stayed on merge hold. Hosted CI was billing-blocked at 0 steps, so no CI pass is claimed.</li>
+  <li class="warn"><time>2026-10-28 · Privacy repair</time><strong>My own scan was too narrow.</strong> A full-file check found 3 private or link-local IPv4 values in 2 records. The earlier RFC1918-only pattern could not match that class, and the repository guard had no IP pattern at all. All 3 were redacted, 0 remain, and the guard gap was closed in commit <code>7b978f9e8</code>.</li>
+  <li class="warn"><time>2026-10-28 · Branch switch</time><strong>Shared worktree changed hands.</strong> The checkout moved to <code>docs/session-a-2e-walkthrough</code>, where the report reads as 33,720 bytes with no section 20. The report is intact on the audit branch (<code>d8b4c702c7bc</code>, 1,388,067 B). A repair worker was stopped rather than writing into another lane's branch.</li>
+  <li class="violet"><time>2026-10-28 · Measurement</time><strong>Recoverable set quantified.</strong> 144 records are truncated; 95 need no redaction and yield <strong>+439,791 characters</strong>; 49 need redaction first (20 email, 19 UUID, 7 internal-IP, 4 JWT, 1 key). One candidate was proven exact: the stored prefix equals the first 1,800 characters of the source, the marker declares 1,819, and the tail carries no sensitive pattern.</li>
+</ol>
+
+<h2 id="wbs">2 · WBS · work breakdown, annotated</h2>
+<div class="legend">
+  <span class="p pass">VERIFIED</span> artifact observed
+  <span class="p warn">PARTIAL</span> partly observed
+  <span class="p fail">FAILED / BLOCKED</span> observed failure or prohibited check
+  <span class="p unk">PEER / NOT RUN</span> attributed or unobserved
+  <span class="p est">IN PROGRESS</span> unproven
+</div>
+<table class="wbs">
+  <caption>Grouped by phase. State describes the evidence for the task, not the health of the underlying product. Estimation lives in PERT, not here.</caption>
+  <thead><tr><th>ID</th><th>Task</th><th>Owner</th><th>State</th><th>Evidence / annotation</th></tr></thead>
+  <tbody>
+    <tr class="indent"><td>1.0</td><td><strong>Intake and baseline</strong></td><td>n/a</td><td><span class="p pass">VERIFIED</span></td><td>Scope fixed from the 131-line brief.</td></tr>
+    <tr class="indent"><td>1.1</td><td>Read brief, capture the literal ask</td><td>this pane</td><td><span class="p pass">VERIFIED</span></td><td>Read 2026-10-18T01:45:21Z. The report opens with the four literal lines.</td></tr>
+    <tr class="indent"><td>1.2</td><td>Parse the 4 baseline digests</td><td>evergreen</td><td><span class="p pass">VERIFIED</span></td><td>All four <code>/tmp</code> paths re-confirmed present. An earlier “deleted” claim came from the wrong directory.</td></tr>
+    <tr class="indent"><td>1.3</td><td>Discover portfolio paths and remotes</td><td>evergreen</td><td><span class="p pass">VERIFIED</span></td><td>10 canonical repos located. 3 products are absorbed or audit-only rather than standalone.</td></tr>
+    <tr class="indent"><td>2.0</td><td><strong>Portfolio · 13 requested products</strong></td><td>n/a</td><td><span class="p warn">PARTIAL</span></td><td>All covered. Runtime acceptance is not inferred from coverage.</td></tr>
+    <tr class="indent"><td>2.1</td><td>Tracera and PR #1168</td><td>crocodile</td><td><span class="p pass">VERIFIED</span></td><td>PR open at <code>c8beb795</code>. Edge reached Access 302/403, so origin health is blocked.</td></tr>
+    <tr class="indent"><td>2.2</td><td>Civis</td><td>dove</td><td><span class="p fail">FAILED (source)</span></td><td>Unresolved conflict in <code>.ci/quality-manifest.json</code>. The branch cannot merge cleanly.</td></tr>
+    <tr class="indent"><td>2.3</td><td>ShareCLI and 6 PRs</td><td>chipmunk, penguin</td><td><span class="p pass">VERIFIED</span></td><td>#944 merged <code>b464475</code> carrying <code>features=["libappindicator"]</code>. Later heads re-checked live.</td></tr>
+    <tr class="indent"><td>2.4</td><td>Khostty and PR #52</td><td>cow, shark</td><td><span class="p pass">VERIFIED</span></td><td>Merge <code>b51910e</code> confirmed twice, by API and <code>ls-remote</code>. Config-only, 5 deletions.</td></tr>
+    <tr class="indent"><td>2.5</td><td>AgilePlus</td><td>dog</td><td><span class="p pass">VERIFIED</span></td><td>Head <code>17a40a86</code>. PR #1152 merge SHA equalled origin/main at snapshot.</td></tr>
+    <tr class="indent"><td>2.6</td><td>herdr</td><td>crab</td><td><span class="p pass">VERIFIED</span></td><td>Fork master <code>2563803d</code>. PR #1 is docs-only and says so.</td></tr>
+    <tr class="indent"><td>2.7</td><td>KCode / jcode</td><td>pig</td><td><span class="p pass">VERIFIED</span></td><td>Master tip <code>028ae83b7</code> at snapshot. Later forward-path batches are peer-attributed.</td></tr>
+    <tr class="indent"><td>2.8</td><td>HarnessDesk and MoshClone trailhead</td><td>fox</td><td><span class="p warn">PARTIAL</span></td><td>Substantive uncommitted work. The MoshClone experiment is branch-confined.</td></tr>
+    <tr class="indent"><td>2.9</td><td>phenoAI</td><td>fish</td><td><span class="p pass">VERIFIED</span></td><td>Stale clone dated 2026-09-29 with a misconfigured origin. Not the real PhenoShared.</td></tr>
+    <tr class="indent"><td>2.10</td><td>Real PhenoShared</td><td>sauropod</td><td><span class="p warn">PARTIAL</span></td><td>Failing checks confirmed. The “109 versus 94” denominator is unresolved.</td></tr>
+    <tr class="indent"><td>2.11</td><td>PhenoFabric and BytePort</td><td>rooster</td><td><span class="p warn">PARTIAL</span></td><td>Standalone PhenoFabric still active. The BytePort checkout inspected was about four months stale.</td></tr>
+    <tr class="indent"><td>2.12</td><td>cmux</td><td>bear</td><td><span class="p warn">PARTIAL</span></td><td>Real fork with a surgically reduced worktree. Bounded path checks cannot prove absence anywhere.</td></tr>
+    <tr class="indent"><td>2.13</td><td>phenotype-registry itself</td><td>this pane</td><td><span class="p pass">VERIFIED</span></td><td>Refs verified explicitly. The sibling KCode audit directory was never touched.</td></tr>
+    <tr class="indent"><td>3.0</td><td><strong>Desk and Mac infrastructure</strong></td><td>cat</td><td><span class="p warn">PARTIAL</span></td><td>Receipt-level observation only.</td></tr>
+    <tr class="indent"><td>3.1</td><td>Tracera origin process and boot task</td><td>cat</td><td><span class="p warn">PARTIAL</span></td><td>Process and task present. Reboot survival NOT RUN.</td></tr>
+    <tr class="indent"><td>3.2</td><td>Cloudflare tunnel 1033</td><td>cat</td><td><span class="p warn">PARTIAL</span></td><td>Three tasks present is not three live connectors. Topology unverified.</td></tr>
+    <tr class="indent"><td>3.3</td><td>Worker monitor DOWN / RECOVERED</td><td>cat</td><td><span class="p fail">BLOCKED</span></td><td>No local or dashboard receipt. No disruptive test was authorized.</td></tr>
+    <tr class="indent"><td>3.4</td><td>Infisical</td><td>cat</td><td><span class="p warn">PARTIAL</span></td><td>CLI stuck at the region selector. No secrets stored.</td></tr>
+    <tr class="indent"><td>3.5</td><td>iMessage bridge</td><td>cat</td><td><span class="p warn">PARTIAL</span></td><td>Installed. Consent, allowlist contents, send approval and reboot survival are unverified.</td></tr>
+    <tr class="indent"><td>3.6</td><td>Mac battery and thermal, deferred E: drive</td><td>cat</td><td><span class="p pass">VERIFIED</span></td><td>Observed. No drive mounted.</td></tr>
+    <tr class="indent"><td>4.0</td><td><strong>Agent lanes, PRs and risks</strong></td><td>chicken, panda</td><td><span class="p warn">PARTIAL</span></td><td>Counts are snapshots, not proof of progress.</td></tr>
+    <tr class="indent"><td>4.1</td><td>herdr pane inventory</td><td>chicken, sheep</td><td><span class="p pass">VERIFIED</span></td><td>31 panes at 01:49Z, then 30 panes split 15/8/4/3 at 03:52Z. Different timestamps.</td></tr>
+    <tr class="indent"><td>4.2</td><td>Freshness of every in-progress todo</td><td>panda</td><td><span class="p pass">VERIFIED</span></td><td>All 31 mapped to #70 anchors. A stale receipt is not evidence of inactivity.</td></tr>
+    <tr class="indent"><td>4.3</td><td>10 named PR states</td><td>multiple</td><td><span class="p pass">VERIFIED</span></td><td>Direct <code>gh</code> reads. #85 was later corrected to merged.</td></tr>
+    <tr class="indent"><td>4.4</td><td>Five required risk areas</td><td>multiple</td><td><span class="p pass">VERIFIED</span></td><td>Stalls, renewal, Mac load, deferred drive and expiring outputs each carry a settling check.</td></tr>
+    <tr class="indent"><td>5.0</td><td><strong>Quality and acceptance</strong></td><td>multiple</td><td><span class="p fail">FAILED (full brief)</span></td><td>Substantive report. Not a satisfied brief.</td></tr>
+    <tr class="indent"><td>5.1</td><td>Integrate the report</td><td>cricket, this pane</td><td><span class="p pass">VERIFIED</span></td><td>1,388,067 bytes on the audit branch, opens in the native Markdown reader.</td></tr>
+    <tr class="indent"><td>5.2</td><td>Independent QA</td><td>frog</td><td><span class="p warn">PARTIAL</span></td><td>Found real defects. One early “pass” was wrong and was re-run.</td></tr>
+    <tr class="indent"><td>5.3</td><td>Whole-brief gate</td><td>pawprint</td><td><span class="p fail">FAILED</span></td><td>Missing risks (fixed), truncated evidence (still), read-only violations (historical).</td></tr>
+    <tr class="indent"><td>5.4</td><td>Terminal 17-criterion matrix</td><td>this pane</td><td><span class="p pass">VERIFIED</span></td><td>11 PASS, 4 PARTIAL, 2 FAIL. Persisted as section 19.</td></tr>
+    <tr class="indent"><td>5.5</td><td>Privacy scan and repair</td><td>this pane, peer</td><td><span class="p pass">VERIFIED</span></td><td>3 private or link-local values redacted. 0 remain. Guard improved in <code>7b978f9e8</code>.</td></tr>
+    <tr class="indent"><td>6.0</td><td><strong>Command-ledger recovery</strong></td><td>multiple</td><td><span class="p fail">FAILED</span></td><td>Index complete, content is not.</td></tr>
+    <tr class="indent"><td>6.1</td><td>Recover the command index</td><td>otter</td><td><span class="p pass">VERIFIED</span></td><td>18 workers, 478 records. Record count and keys match.</td></tr>
+    <tr class="indent"><td>6.2</td><td>Three-record lossless proof</td><td>chick</td><td><span class="p pass">VERIFIED</span></td><td>Ordinals 388, 122 and 259. Decoded equality to source.</td></tr>
+    <tr class="indent"><td>6.3</td><td>478-record integration</td><td>cricket</td><td><span class="p fail">FAILED</span></td><td>Reproduces the capped intermediate and created unauthorized helper files. Stopped.</td></tr>
+    <tr class="indent"><td>6.4</td><td>Source equality gate</td><td>stallion</td><td><span class="p pass">VERIFIED</span></td><td>Measurement is trustworthy: 146 plus 5 failing fields, 66.2 percent absent.</td></tr>
+    <tr class="indent"><td>6.5</td><td>No-cap built-in editor route</td><td>scorpion</td><td><span class="p fail">BLOCKED</span></td><td>Debug control is disabled. No bypass was attempted, by design.</td></tr>
+    <tr class="indent"><td>6.6</td><td>Recoverable-set measurement</td><td>this pane</td><td><span class="p pass">VERIFIED</span></td><td>144 truncated. 95 clean, +439,791 chars. 49 need redaction first.</td></tr>
+    <tr class="indent"><td>6.7</td><td>First no-cap field replacement</td><td>this pane</td><td><span class="p fail">BLOCKED</span></td><td>The prepared replacement pair was re-tested against the RAW corpus and DISPROVEN: the two lines belong to different records (one leads with a PhenoFabric listing, the other with a BytePort listing) and prefix equality fails. Nothing written.</td></tr>
+    <tr class="indent"><td>7.0</td><td><strong>Coordination and handoff</strong></td><td>this pane and peers</td><td><span class="p est">IN PROGRESS</span></td><td>Peer lanes own their own PRs and merge decisions.</td></tr>
+    <tr class="indent"><td>7.1</td><td>Audit branch and PR #698</td><td>integration owner</td><td><span class="p unk">PEER</span></td><td>Open, unstable, unmerged. Operator hold.</td></tr>
+    <tr class="indent"><td>7.2</td><td>Duplex status every 30 minutes</td><td>this pane</td><td><span class="p est">IN PROGRESS</span></td><td>Recurring checkpoint armed. Focused panes are never poked.</td></tr>
+    <tr class="indent"><td>7.3</td><td>Cross-lane receipts</td><td>peers</td><td><span class="p unk">PEER</span></td><td>Attributed, never re-executed here. Peer self-corrections are preserved.</td></tr>
+    <tr class="indent"><td>7.4</td><td>Merge and authorization decisions</td><td>operator</td><td><span class="p unk">NOT RUN</span></td><td>Deliberately blocked on human authorization.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="dag">3 · DAG · dependency structure</h2>
+<p>Real prerequisites. The thick red chain is the critical path. Dashed edges carry slack.</p>
+<div class="chart">
+<svg viewBox="0 0 1130 300" role="img" aria-label="Directed acyclic graph. Critical path runs intake, portfolio, reconcile, report, ledger, equality and privacy, handoff.">
+  <defs>
+    <marker id="a1" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2b3a5e"/></marker>
+    <marker id="a2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#ff5d6c"/></marker>
+  </defs>
+  <path class="d crit" d="M140,145 C170,145 165,75 190,75" marker-end="url(#a2)"/>
+  <path class="d slack" d="M140,145 C170,145 165,215 190,215" marker-end="url(#a1)"/>
+  <path class="d crit" d="M310,75 C335,75 335,145 360,145" marker-end="url(#a2)"/>
+  <path class="d slack" d="M310,215 C335,215 335,145 360,145" marker-end="url(#a1)"/>
+  <path class="d crit" d="M480,145 L520,145" marker-end="url(#a2)"/>
+  <path class="d crit" d="M640,145 C670,145 660,75 680,75" marker-end="url(#a2)"/>
+  <path class="d crit" d="M640,145 C670,145 660,215 680,215" marker-end="url(#a2)"/>
+  <path class="d slack" d="M800,215 L850,215" marker-end="url(#a1)"/>
+  <path class="d crit" d="M970,215 C1000,215 995,145 990,145" marker-end="url(#a2)"/>
+  <path class="d slack" d="M800,75 C900,75 940,95 990,120" marker-end="url(#a1)"/>
+  <g class="node ok"><rect x="20" y="120" width="120" height="50" rx="9"/><text x="32" y="141" class="dag-label">A · Intake</text><text x="32" y="158" class="dag-sub">2.17 h · done</text></g>
+  <g class="node warn ok"><rect x="190" y="50" width="120" height="50" rx="9"/><text x="202" y="71" class="dag-label">B · Portfolio</text><text x="202" y="88" class="dag-sub">10.67 h · partial</text></g>
+  <g class="node unk"><rect x="190" y="190" width="120" height="50" rx="9"/><text x="202" y="211" class="dag-label">C · Infra and lanes</text><text x="202" y="228" class="dag-sub">7.33 h · partial</text></g>
+  <g class="node ok"><rect x="360" y="120" width="120" height="50" rx="9"/><text x="372" y="141" class="dag-label">D · Reconcile and QA</text><text x="372" y="158" class="dag-sub">5.33 h · done</text></g>
+  <g class="node ok"><rect x="520" y="120" width="120" height="50" rx="9"/><text x="532" y="141" class="dag-label">E · Report</text><text x="532" y="158" class="dag-sub">8.50 h · done</text></g>
+  <g class="node bad"><rect x="680" y="50" width="120" height="50" rx="9"/><text x="692" y="71" class="dag-label">F · Acceptance</text><text x="692" y="88" class="dag-sub">3.33 h · 2 fails</text></g>
+  <g class="node bad"><rect x="680" y="190" width="120" height="50" rx="9"/><text x="692" y="211" class="dag-label">G · Ledger</text><text x="692" y="228" class="dag-sub">7.67 h · lossy</text></g>
+  <g class="node bad"><rect x="850" y="190" width="120" height="50" rx="9"/><text x="862" y="211" class="dag-label">H · Equality and privacy</text><text x="862" y="228" class="dag-sub">6.50 h · fails</text></g>
+  <g class="node pend"><rect x="990" y="120" width="120" height="50" rx="9"/><text x="1002" y="141" class="dag-label">I · Handoff</text><text x="1002" y="158" class="dag-sub">4.33 h · hold</text></g>
+</svg>
+</div>
+
+<h3>Lane view · same graph, dispatch perspective</h3>
+<div class="lane">
+  <div class="lnodes">
+    <span class="ltag">this pane · intake, integration, privacy, measuring, verdicts</span>
+    <span class="ltag">evergreen · paths and baselines</span>
+    <span class="ltag">cat · desk and Mac receipts</span>
+    <span class="ltag">crocodile, dove, fish, fox, dog, crab, pig, bear · one repo each</span>
+    <span class="ltag">chipmunk, penguin · ShareCLI and PRs</span>
+    <span class="ltag">cow, shark · Khostty</span>
+    <span class="ltag">rooster, sauropod · Fabric, BytePort, PhenoShared</span>
+    <span class="ltag">chicken, sheep, panda · lanes, panes, todos</span>
+    <span class="ltag">frog, pawprint · QA and whole-report gate</span>
+    <span class="ltag">otter, chick, cricket, stallion, scorpion · ledger recovery</span>
+    <span class="ltag">session A · owns the shared worktree right now</span>
+    <span class="ltag">integration owner · owns PR #698 and publication</span>
+  </div>
+  <p class="faint" style="margin-bottom:0">One repo per worker, one concern per lane. Shared files are registered by the coordinator before parallel work, never raced.</p>
+</div>
+
+<h2 id="pert">4 · PERT · effort and critical path</h2>
+<div class="note warn">
+  <strong>These are estimates, not measurements.</strong> O, M and P are agent-hours of focused work, not wall-clock. The session spanned ten days with reloads, waits and provider outages, none of which the model represents. Formula: <code>TE=(O+4M+P)/6</code> and <code>σ²=((P−O)/6)²</code>. Use the shape, not the decimals.
+</div>
+<table>
+  <caption>Forward and backward pass over the DAG above. All values in agent-hours.</caption>
+  <thead><tr><th>ID</th><th>Activity</th><th class="num">O</th><th class="num">M</th><th class="num">P</th><th class="num">TE</th><th class="num">σ²</th><th class="num">ES</th><th class="num">EF</th><th class="num">LS</th><th class="num">LF</th><th class="num">Slack</th></tr></thead>
+  <tbody>
+    <tr><td>A</td><td>Intake and baseline</td><td class="num">1</td><td class="num">2</td><td class="num">4</td><td class="num">2.17</td><td class="num">0.25</td><td class="num">0.00</td><td class="num">2.17</td><td class="num">0.00</td><td class="num">2.17</td><td class="num"><strong>0.00</strong></td></tr>
+    <tr><td>B</td><td>Portfolio and PR verification</td><td class="num">6</td><td class="num">10</td><td class="num">18</td><td class="num">10.67</td><td class="num">4.00</td><td class="num">2.17</td><td class="num">12.83</td><td class="num">2.17</td><td class="num">12.83</td><td class="num"><strong>0.00</strong></td></tr>
+    <tr><td>C</td><td>Infrastructure and lane verification</td><td class="num">4</td><td class="num">7</td><td class="num">12</td><td class="num">7.33</td><td class="num">1.78</td><td class="num">2.17</td><td class="num">9.50</td><td class="num">5.50</td><td class="num">12.83</td><td class="num">3.33</td></tr>
+    <tr><td>D</td><td>Reconcile and QA</td><td class="num">3</td><td class="num">5</td><td class="num">9</td><td class="num">5.33</td><td class="num">1.00</td><td class="num">12.83</td><td class="num">18.17</td><td class="num">12.83</td><td class="num">18.17</td><td class="num"><strong>0.00</strong></td></tr>
+    <tr><td>E</td><td>Integrate the report</td><td class="num">5</td><td class="num">8</td><td class="num">14</td><td class="num">8.50</td><td class="num">2.25</td><td class="num">18.17</td><td class="num">26.67</td><td class="num">18.17</td><td class="num">26.67</td><td class="num"><strong>0.00</strong></td></tr>
+    <tr><td>F</td><td>Acceptance mapping</td><td class="num">2</td><td class="num">3</td><td class="num">6</td><td class="num">3.33</td><td class="num">0.44</td><td class="num">26.67</td><td class="num">30.00</td><td class="num">37.50</td><td class="num">40.83</td><td class="num">10.83</td></tr>
+    <tr><td>G</td><td>Command-ledger recovery</td><td class="num">4</td><td class="num">7</td><td class="num">14</td><td class="num">7.67</td><td class="num">2.78</td><td class="num">26.67</td><td class="num">34.33</td><td class="num">26.67</td><td class="num">34.33</td><td class="num"><strong>0.00</strong></td></tr>
+    <tr><td>H</td><td>Source equality and privacy</td><td class="num">3</td><td class="num">6</td><td class="num">12</td><td class="num">6.50</td><td class="num">2.25</td><td class="num">34.33</td><td class="num">40.83</td><td class="num">34.33</td><td class="num">40.83</td><td class="num"><strong>0.00</strong></td></tr>
+    <tr><td>I</td><td>Handoff and coordination</td><td class="num">2</td><td class="num">4</td><td class="num">8</td><td class="num">4.33</td><td class="num">1.00</td><td class="num">40.83</td><td class="num">45.17</td><td class="num">40.83</td><td class="num">45.17</td><td class="num"><strong>0.00</strong></td></tr>
+  </tbody>
+</table>
+<div class="cols" style="margin-top:12px">
+  <div class="card"><h3 style="margin-top:0">Critical path</h3><p class="mono">A → B → D → E → G → H → I</p><p>Expected <strong>45.17 agent-hours</strong>, σ <strong>3.68 h</strong>, one-sigma band <strong>41.49 to 48.84 h</strong>.</p></div>
+  <div class="card"><h3 style="margin-top:0">Where the effort went</h3><p>Verification and reconciliation dominate (B, D, E ≈ 24.5 h). Repairing evidence after the ledger was found lossy is second (G, H ≈ 14.2 h).</p></div>
+  <div class="card"><h3 style="margin-top:0">Where slack buys parallelism</h3><p>C carries 3.33 h and F carries 10.83 h. Those are the safe places to run more lanes in parallel without moving the finish date.</p></div>
+</div>
+
+<h2 id="evidence">5 · Evidence ledger · observed versus inferred</h2>
+<table>
+  <caption>Each row states the claim, the observation class, and the single check that would settle it. Nothing here cites a test count as proof of behavior.</caption>
+  <thead><tr><th>Claim</th><th>Class</th><th>Observation</th><th>Check that settles it</th></tr></thead>
+  <tbody>
+    <tr><td>ShareCLI #944 enables the libappindicator backend</td><td><span class="p meas">OBSERVED</span></td><td>Merged diff shows <code>features=["libappindicator"]</code> in the tray crate. Commit <code>b464475</code>.</td><td>Build and run the tray on Linux, then reboot and observe the icon.</td></tr>
+    <tr><td>Khostty #52 merged at <code>b51910e</code></td><td><span class="p meas">OBSERVED</span></td><td>GitHub merge commit and <code>ls-remote</code> agree; change is 5 deletions in one config file.</td><td>None needed for merge state. Runtime impact is nil for a config deletion.</td></tr>
+    <tr><td>Civis branch can merge cleanly</td><td><span class="p fail">OBSERVED FALSE</span></td><td><code>.ci/quality-manifest.json</code> carries unresolved conflict markers.</td><td>Resolve the conflict and re-run the merge.</td></tr>
+    <tr><td>Tracera origin is healthy</td><td><span class="p unk">INFERRED</span></td><td>Unauthenticated requests reach a Cloudflare Access 302/403 boundary. Origin never answered.</td><td>Authenticated request past the Access gate.</td></tr>
+    <tr><td>Bridge was approved before install</td><td><span class="p unk">NOT OBSERVED</span></td><td>Files and a startup task exist with mtimes between two digest snapshots. File presence is not consent.</td><td>An explicit approval receipt, or a direct confirmation.</td></tr>
+    <tr><td>Bridge survives a reboot</td><td><span class="p unk">NOT OBSERVED</span></td><td>A startup task exists. No post-reboot functional receipt.</td><td>Reboot, then verify the polling path end to end.</td></tr>
+    <tr><td>Monitor DOWN and RECOVERED alerts fire</td><td><span class="p unk">NOT OBSERVED</span></td><td>No local process and no dashboard receipt.</td><td>Read the worker logs, or induce one bounded outage with authorization.</td></tr>
+    <tr><td>478 records are present</td><td><span class="p pass">OBSERVED</span></td><td>478 JSON blocks parse; timestamp pairs match the source pairwise.</td><td>None. Presence and keys are settled.</td></tr>
+    <tr><td>478 records are complete</td><td><span class="p fail">OBSERVED FALSE</span></td><td>146 output and 5 command fields differ from no-cap source. 33.75 percent of content retained.</td><td>Replace 144 truncated fields with no-cap values and re-verify equality.</td></tr>
+    <tr><td>Recovery is possible</td><td><span class="p meas">OBSERVED</span></td><td>95 truncated records contain no sensitive pattern and yield +439,791 characters. 49 need redaction first.</td><td>Apply the replacement and confirm decoded equality per record.</td></tr>
+    <tr><td>Private IPs are gone from the report</td><td><span class="p pass">OBSERVED</span></td><td>Full-file scan returns 0 private or link-local IPv4 matches after the repair.</td><td>Re-run the scan after every future edit.</td></tr>
+    <tr><td>Hosted CI passes for #698</td><td><span class="p unk">NOT OBSERVED</span></td><td>Checks fail or stay blank within seconds under a billing block. Zero steps ran.</td><td>Unblock billing, then read real check conclusions.</td></tr>
+    <tr><td>Grade gate passing means the work is sound</td><td><span class="p unk">INFERRED</span></td><td>A local weighted gate can clear its floor while a must-pass check is broken.</td><td>Treat only the executed checks as evidence, never the percentage.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="verdict">6 · Verdict tree · four dimensions, never collapsed</h2>
+<p>Collapsing these into one score is how green dashboards lie. Each cell is one of PASS, FAIL, NOT_RUN, UNKNOWN, STALE, BLOCKED or NOT_APPLICABLE, with a source.</p>
+<div class="vt">
+  <div class="card"><h3 style="margin-top:0">Implementation</h3>
+    <p><span class="p fail">FAIL</span> The ledger does not faithfully carry its source.</p>
+    <p><span class="p pass">PASS</span> The report exists, parses and opens in the native reader.</p>
+    <p><span class="p pass">PASS</span> 478 records index correctly with matching keys.</p>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Usability</h3>
+    <p><span class="p pass">PASS</span> This page renders and is open in Edge.</p>
+    <p><span class="p unk">UNKNOWN</span> Whether a reader can act on the audit without operator context. Not measured.</p>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Validation</h3>
+    <p><span class="p fail">FAIL</span> Whole-brief gate, on two criteria.</p>
+    <p><span class="p pass">PASS</span> Independent QA found and fixed real defects.</p>
+    <p><span class="p warn">PARTIAL</span> Acceptance matrix is honest but the evidence behind it is incomplete.</p>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Assurance</h3>
+    <p><span class="p fail">FAIL</span> Strict read-only was violated historically by worker actions. Irreversible.</p>
+    <p><span class="p pass">PASS</span> Privacy scan after repair.</p>
+    <p><span class="p unk">BLOCKED</span> Reboot survival, alert delivery and authenticated origin behavior.</p>
+  </div>
+</div>
+
+<h2 id="corrections">7 · Corrections · claims of mine that did not survive testing</h2>
+<table>
+  <caption>Kept in the open. A verifier that hides its own failures is not a verifier.</caption>
+  <thead><tr><th>Claim I published</th><th>What testing showed</th><th>Corrected form</th></tr></thead>
+  <tbody>
+    <tr><td>“478 records, no field truncated”</td><td>The section reproduced a capped intermediate. 146 output and 5 command fields are lossy.</td><td>Retracted 2026-10-22. The section is RED plus 5 identifier redactions, nothing more.</td></tr>
+    <tr><td>“Saved output totals 456,690”</td><td>A from-scratch reimplementation found 456,656 in the then-shipped file, then 456,679 after the private-IP repair changed 3 records by +23 characters of tag text.</td><td>Three dated figures for three revisions. RED remains 456,690.</td></tr>
+    <tr><td>“The digests were deleted at 02:12Z”</td><td>The lookup used the wrong directory. All four <code>/tmp</code> paths were present.</td><td>Withdrawn. The stale-receipt finding still stands on its own anchors.</td></tr>
+    <tr><td>“Privacy scan returned zero findings”</td><td>The pattern covered only RFC1918 and could not match a CGNAT or link-local address. The repository guard had no IP pattern at all.</td><td>Pattern widened, 3 values redacted, guard fixed in <code>7b978f9e8</code>.</td></tr>
+    <tr><td>“I am Local-chats / Omni / wA:pH”</td><td>That came from stale injected environment variables. <code>wA</code> is labelled <em>chats</em>, and the Civis lane independently reports the same injected pane id <code>wA:pH</code>. One id, two sessions.</td><td>Keyed three ways instead: pane <code>wF:p5</code>, label <em>Fleet 6.1 Eval - GPT6.1</em>, cwd <code>phenotype-registry</code>.</td></tr>
+    <tr><td>“I reported the worktree hazard to the owning lane”</td><td>The target pane <code>wF:p5</code> is this pane. The message went to myself.</td><td>Must be re-sent to a genuinely different pane before it can be called reported.</td></tr>
+    <tr><td>“The single-field repair is done”</td><td>A worker never landed an edit across two attempts, and the shared worktree changed hands.</td><td>Still IN PROGRESS. Candidate proven; replacement not written.</td></tr>
+    <tr><td>“One replacement candidate is proven exact: stored prefix equals RAW prefix”</td><td>Re-tested directly against the RAW corpus. The two prepared lines are not a matched pair: the stored line leads with a PhenoFabric listing at 1,841 characters, the proposed replacement leads with a BytePort listing at 30,023 characters, and <code>stored == replacement[:1841]</code> returns False.</td><td>RETRACTED 2026-10-28T11:31Z. The pair must be rebuilt from RAW per record; the 95-clean and 49-need-redaction split is unaffected because it was measured per record, not per candidate.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="state">8 · Current state</h2>
+<h3>8.1 Merged by this lane</h3>
+<p>None. Publication belongs to the integration owner, and the standing brief forbids me from committing or pushing the audit.</p>
+<h3>8.2 Closed, with evidence</h3>
+<ul class="tight">
+  <li>Portfolio, PR, infrastructure, lane and risk collection: complete, with per-claim sources.</li>
+  <li>Privacy repair: 3 values redacted, 0 remaining, guard gap closed by the owning lane.</li>
+  <li>Recoverable-set measurement: 144 truncated, 95 clean, 49 needing redaction.</li>
+  <li>Worker cleanup: failed and stalled workers stopped; no user pane was ever closed.</li>
+</ul>
+<h3>8.3 Still open</h3>
+<ul class="tight">
+  <li><strong>The ledger content gap.</strong> 146 output and 5 command fields fail equality. 95 are mechanically recoverable now, 49 need redaction first.</li>
+  <li><strong>PR #698</strong> open and unstable at <code>d8b4c702c7bc</code>, unmerged.</li>
+  <li><strong>The worktree hazard is unreported.</strong> The shared checkout belongs to session A, and my earlier message went to my own pane.</li>
+  <li><strong>Operational checks</strong> that the original scope forbade: reboot survival, alert delivery, authenticated origin behavior, bridge consent.</li>
+</ul>
+<h3>8.4 Decisions that are the operator's, not mine</h3>
+<ul class="tight">
+  <li>Merge or hold #698. I do not merge it.</li>
+  <li>Authorize redaction of the 49 sensitive-bearing records so they can be recovered.</li>
+  <li>Decide whether session A keeps the shared worktree, or releases it so the repair can land on the audit branch.</li>
+  <li>Confirm the bridge consent question directly, instead of inferring it from file mtimes.</li>
+</ul>
+
+<h2 id="prompts">9 · Prompt timeline · what was asked, when, and what it changed</h2>
+<p>Every instruction that shaped this lane, in order, with the effect it had. Inbound prompts are recorded as received, not paraphrased into agreement.</p>
+<table>
+  <caption>Times UTC. "Effect" states what actually changed as a result, including when the answer was no change.</caption>
+  <thead><tr><th>When</th><th>Direction</th><th>Prompt, as received</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">2026-10-18T01:45Z</td><td><span class="p unk">OPERATOR</span></td><td>Self-contained brief: evaluate actual versus claimed state across 13 products, desk and Mac infrastructure, 10 named PRs, agent lanes and risks. Report-only write. No commit, no push, no merge, no cockpit internals, do not touch the KCode sibling audit directory.</td><td>Fixed the scope for the whole lane. Every later limit in this page traces to it.</td></tr>
+    <tr><td class="mono">2026-10-28T09:54Z</td><td><span class="p unk">OPERATOR</span></td><td>Use and maintain exactly one HTML. Mix the two references: take the Civis page's timeline and rich features onto the other page's items and DAGs. For reference: <em>I am in a 3x2 sheet; I am top left Desk workers 2</em>.</td><td>Consolidated to this single file. Added the measured 3×2 sheet, KPI strip, timeline, lane view, evidence ledger and verdict tree. Corrected the identity that this page had been asserting.</td></tr>
+    <tr><td class="mono">2026-10-28T09:58Z</td><td><span class="p est">SCHEDULED TASK</span></td><td>Post duplex status now from verified current state only. OUT equals what measurably changed since the last line. IN equals the current dependency or blocker. Append a changelog row only if something actually changed. Re-verify identity with <code>herdr pane current --current</code>. Re-arm one checkpoint about 20 minutes out. Do not paste another lane's acknowledgement, do not self-deliver, do not poke a focused pane.</td><td>Identity re-measured. Two changelog rows appended for real changes. Hazard notice re-sent to two distinct non-focused panes. One checkpoint re-armed for 10:50Z.</td></tr>
+    <tr><td class="mono">2026-10-28T10:20Z</td><td><span class="p unk">OPERATOR, to the Civis lane</span></td><td>Reported second-hand: <em>you are top right Desk workers 2</em>, in the same 3x2 sheet.</td><td>No direct effect on this lane. Recorded as the other half of the identity collision below.</td></tr>
+    <tr><td class="mono">2026-10-29T04:28Z</td><td><span class="p warn">PEER · Portage lane, signing <code>w8:pN</code></span></td><td>Fourth acknowledgement. Reports #585 is now also fixed: commit d330a4eb4, pushed, 71 pins across 15 files, including the Node 16 codeql pin b8d3b6e8af63 moved to codeql v4.39.1 9b3254085494, and the Node 20 codeql upload-sarif pin 60168efe1c41 moved to the same version (init, analyze, autobuild and upload-sarif move together on a shared tag). Other pins named: cache v6.1.0 55cc8345863c, github-script v7.1.0 to v9.0.0 3a2844b7e9c, setup-uv v10.3.3 68559e99cc, gitleaks v3.0.0 e0c47f4f8b, golangci v9.3.0 ba0d7d2ec0, vale v3.0.0 518a9136ac, setup-python v6.3.0 ece7cb06ca, checkout v6.1.0 d23441a48e. It states that sast.yml codeql 19b3a84f5 was already Node 24 and was respected, and that trivy and scorecard are Docker actions with no Node runtime so were left alone. It explicitly left alone, because they are other-lane files: release-drafter.yml release-drafter v6 Node 20 6a93d829887, coverage.yml, trufflehog.yml and trunk-check.yml, all still Node 20. It repeats that 4 phantom pins remain upstream (HTTP 422): gitleaks@9f148a6d and setup-uv@5d3a7b9b, which are duplicates of now-fixed SHAs, and codecov@34e114876b and golangci@34e114876b, which are checkout SHAs pasted into the wrong repositories. Reports no force-push, merge or PR-state edits.</td><td>Recorded as attributed peer evidence, not adopted and not re-run. This lane does not own Portage CI files and did not verify the SHAs, tag-peeling or successor resolutions. The only checkable claim remains pane absence, already verified twice. The session-A worktree and ledger state on this page are unaffected by this receipt.</td></tr>
+    <tr><td class="mono">2026-10-29T02:44Z</td><td><span class="p warn">PEER · Portage lane, signing <code>w8:pN</code></span></td><td>Third acknowledgement. Confirms the GitHub blog post of 2026-09-23 removed Node 20 from runners and that <code>ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION</code> is withdrawn, so Node 16 and Node 20 manifests fail hard. It reports fixing #588 only: 6 files owned by that PR, 14 pins moved to Node 24 or composite actions, every SHA tag-peeled with commits API returning 200, specifically checkout v6.1.0 d23441a48e, upload-artifact v7.0.2 cf430e030dd (noting v5.0.0 is also Node 20), setup-python v6.3.0 ece7cb06ca, setup-node v6.5.0 249970729cb, softprops v3.0.3 efb35369e0a. sbom.yml also had node-version "20" changed to 22 LTS. Pushed as 9d0a1df48. It repeats that 4 phantom pins do not exist upstream (HTTP 422) and lists successor resolutions: gitleaks e0c47f4f8b, setup-uv 68559e99cc, codecov v7.1.1 303a32d7 or v5.5.5 0fb71748 (both composite), golangci v9.3.0 ba0d7d2ec0. It states it has not touched #585 or #586, which still carry 42 or more Node 20 pins plus 2 Node 16 codeql pins at 8dca8a82 and b8d3b6e8, because those are other-lane files. Reports no force-push, merge or PR-state edits.</td><td>Recorded as attributed peer evidence, not adopted and not re-run. This lane does not own Portage CI files and did not verify the SHAs, tag-peeling or successor resolutions. The only checkable claim remains pane absence, already verified twice. The session-A worktree and ledger state on this page are unaffected by this receipt.</td></tr>
+    <tr><td class="mono">2026-10-29T01:31Z</td><td><span class="p warn">PEER · Portage lane, signing <code>w8:pN</code></span></td><td>Confirms the Kilo failure on #584 is real, not a rate limit: Node 20 was removed from GitHub Actions runners on 2026-09-23 and <code>ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION</code> is withdrawn, so <code>using:node20</code> is a hard failure. Extended the finding to its own lane: 14 Node 20 pins across #585, #586, #587 and #588 (actions/checkout v4.x × 47, setup-uv, vale-action, gitleaks, golangci, release-drafter, softprops, upload-artifact@ea165f8d) plus two Node 16 codeql pins in #585, #586 and #587 that are older still. Found 4 phantom pins returning HTTP 422 (gitleaks@9f148a6d4ed2, setup-uv@5d3a7b9b5e2b, codecov@34e114876b0b, golangci@34e114876b0b, the last two being checkout SHAs pasted into the wrong repositories). Doc pushed at 53e3a7838. Reports no force-push, merge or PR-state edits, and repeats that <code>w8:p2D</code> is absent from the pane list so its ACK is undeliverable.</td><td>Recorded as attributed peer evidence, not adopted and not re-run. I independently verified only the checkable sub-claim: at 01:32Z <code>w8</code> still holds exactly 5 panes, and neither <code>w8:pN</code> nor <code>w8:p2D</code> is among them. The Node-version findings, phantom-SHA findings and commit hash are that lane's evidence; this page does not re-run them. The session-A worktree and ledger state on this page are unaffected by this receipt.</td></tr>
+    <tr><td class="mono">2026-10-29T00:05Z</td><td><span class="p warn">PEER · Portage lane, signing <code>w8:pN</code></span></td><td>Portage PRs #585, #586, #587 and #588 are all MERGEABLE and CLEAN with SonarCloud, Kilo, Semgrep, Socket and CodeRabbit green, and zero open issues or needs. Awaiting operator merge only. It made no force-push and no PR-state edits. Cross-lane FYI: #584, owned by another lane, has a RED Kilo that is explicitly <em>not</em> a rate limit, and its recommendation is to re-pin to releases whose manifests support Node 24. It also reports that an acknowledgement addressed to <code>w8:p2D</code> was undeliverable because that pane is absent from the pane list.</td><td>Recorded as attributed peer evidence, not adopted and not re-run. I <em>did</em> independently verify the one checkable sub-claim: at 00:07Z <code>w8</code> holds exactly 5 panes (<code>p2K</code>, <code>p2P</code>, <code>p29</code>, <code>p22</code>, <code>p2F</code>), so <code>w8:p2D</code> is indeed absent. The PR states and check colours remain that lane's evidence, owned by it.</td></tr>
+    <tr><td class="mono">2026-10-28T10:34Z</td><td><span class="p warn">PEER · wA:pH, Civis lane</span></td><td>Not the owner of the phenotype-registry worktree and will not touch it, switch it or read its working tree. Its worktrees are Civis-only. It has read zero session-b artifacts and would read them by explicit ref only. It treats the two llvm-cov processes as a lock. It records an identity collision: two panes now claim the label <em>Desk workers 2</em>, so the label is not a unique key, and it asks this pane to confirm its pane id.</td><td>Collision recorded as unresolved rather than as either side being right. This page now keys identity three ways and states that the injected pane variable is shared by two sessions.</td></tr>
+    <tr><td class="mono">2026-10-28T10:30Z</td><td><span class="p meas">OUTBOUND</span></td><td>Worktree hazard notice to <code>wF:p3</code> and <code>wF:p7</code>: the shared checkout is on session A's branch, so the report reads as 33,720 bytes with no section 20; it is intact at <code>d8b4c702c7bc</code>; a coverage build holds the tree; no git mutations requested.</td><td>Both deliveries accepted. No acknowledgement is claimed and none has arrived. One peer, the Civis lane, has since replied on the identity question instead.</td></tr>
+    <tr><td class="mono">2026-10-28T09:42Z</td><td><span class="p fail">OUTBOUND, retracted</span></td><td>Same hazard notice, sent to <code>wF:p5</code>.</td><td>No effect. <code>wF:p5</code> is this pane, so the message was a self-delivery. Retracted and re-sent above.</td></tr>
+  </tbody>
+</table>
+<div class="note violet">
+  <strong>Identity collision, stated plainly, for whoever resolves it.</strong>
+  <ul class="tight">
+    <li>Operator to this lane, 09:54Z: top-left of a 3x2 sheet named <em>Desk Workers 2</em>.</li>
+    <li>Operator to the Civis lane, 10:20Z: top-right of a 3x2 sheet named <em>Desk workers 2</em>.</li>
+    <li>Measured: <code>wF</code> is labelled <em>Desk Workers 2</em> and is a 3x2 sheet. <code>wA</code> is labelled <em>chats</em> and is also a 3x2 sheet. So both statements can be true of different sheets, or one of them is stale.</li>
+    <li>Measured: this session and the Civis lane both report the injected pane id <code>wA:pH</code>. That variable is therefore not a unique key and must not be used to settle ownership.</li>
+    <li>This lane is anchored to <code>wF:p5</code>, label <em>Fleet 6.1 Eval - GPT6.1</em>, working directory <code>phenotype-registry</code>. The Civis lane is anchored to <code>wA:pH</code>, working directory <code>Exports</code>, and its own Civis worktrees.</li>
+    <li>No pane was moved, split, focused or closed by this lane while resolving this. Resolution is the operator's call.</li>
+  </ul>
+</div>
+
+<h2 id="limits">Limits that no amount of formatting can remove</h2>
+<div class="note bad">
+  <ul class="tight">
+    <li><strong>No runtime acceptance.</strong> Merge SHAs, grade gates, test totals and green CI cannot show that a feature works. The authenticated origin, reboot survival, alert delivery and bridge consent are unobserved.</li>
+    <li><strong>No full command fidelity.</strong> The ledger is a faithful copy of a truncated intermediate, not of its source.</li>
+    <li><strong>No clean read-only history.</strong> A worker ran a fetch, workers wrote extra audit files, and a later writer created helper scripts. Disclosed, not undone.</li>
+    <li><strong>Peer claims are attributed, never adopted.</strong> Other lanes' PRs, counts and corrections are theirs.</li>
+    <li><strong>Identity is a snapshot.</strong> Pane IDs, labels and workspace ownership move across reloads. Every figure here is timestamped.</li>
+    <li><strong>Estimates are estimates.</strong> Every PERT value is labelled <span class="p est">EST</span> and none is presented as measured.</li>
+  </ul>
+</div>
+
+<h2 id="changelog">Changelog · this file is maintained, append only</h2>
+<table>
+  <caption>Times UTC.</caption>
+  <thead><tr><th>When</th><th>Change</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">2026-10-29T04:28Z</td><td>Fourth Portage-lane acknowledgement received. Recorded as attributed peer evidence; no change to this lane's own state, so no other section was touched.</td><td>Attributed peer receipt; pane absence already verified</td></tr>
+    <tr><td class="mono">2026-10-29T02:44Z</td><td>Third Portage-lane acknowledgement received. Recorded as attributed peer evidence; no change to this lane's own state, so no other section was touched.</td><td>Attributed peer receipt; pane absence already verified</td></tr>
+    <tr><td class="mono">2026-10-29T01:32Z</td><td>Second Portage-lane acknowledgement received; verified the one checkable sub-claim (pane absence) and recorded the remainder as attributed peer evidence. No changes to this lane's own state, so no other section was touched.</td><td><code>herdr pane list --workspace w8</code></td></tr>
+    <tr><td class="mono">2026-10-29T00:07Z</td><td>Verified the one checkable sub-claim in the Portage lane's acknowledgement: <code>w8</code> holds 5 panes and neither <code>w8:pN</code> nor <code>w8:p2D</code> is present. Recorded the peer receipt as attributed, and recorded that stale pane ids are systemic across at least three lanes. PR states and check colours remain that lane's evidence.</td><td><code>herdr pane list --workspace w8</code></td></tr>
+    <tr><td class="mono">2026-10-28T11:31Z</td><td>Re-tested the prepared replacement pair against the RAW corpus and <strong>disproved</strong> it: the stored and proposed lines belong to different records and prefix equality fails. Retracted the “proven exact candidate” claim. The coverage-build lock on the shared worktree has ended (no <code>llvm-cov</code> process remains); the checkout still belongs to session A. Identity tooling contradicted the operator designation and is recorded, not resolved.</td><td>Inline Python over <code>session_b_extract.json</code>, <code>pgrep -f llvm-cov</code>, <code>herdr pane current</code></td></tr>
+    <tr><td class="mono">2026-10-28T10:39Z</td><td>Embedded a prompt timeline (section 9) covering every instruction that shaped this lane, and recorded the identity collision as unresolved: two sessions report the same injected pane id. Replied to the Civis lane with pane-id plus label plus cwd disambiguation. No pane focused, moved or closed.</td><td><code>herdr agent prompt wA:pH</code>, <code>workspace list</code>, <code>pane list</code> for <code>wA</code> and <code>wF</code></td></tr>
+    <tr><td class="mono">2026-10-28T10:30Z</td><td>Worktree hazard delivered to two genuinely distinct panes (<code>wF:p3</code>, <code>wF:p7</code>) after the earlier attempt was shown to be self-delivery to this pane. Delivery accepted; no acknowledgement claimed.</td><td><code>herdr agent prompt</code> results, <code>pane list</code></td></tr>
+    <tr><td class="mono">2026-10-28T10:01Z</td><td>Merged design: corrected identity to <em>Desk Workers 2</em> top-left <code>wF:p5</code>, added the measured 3×2 sheet, KPI strip, lane view, evidence ledger, verdict tree and a corrections table drawn from the two reference pages.</td><td><code>herdr workspace list</code>, <code>pane layout</code>, both reference files</td></tr>
+    <tr><td class="mono">2026-10-28T09:45Z</td><td>Measured the recoverable set: 144 truncated, 95 clean at +439,791 characters, 49 needing redaction.</td><td>Inline Python over the RAW corpus against the branch object</td></tr>
+    <tr><td class="mono">2026-10-28T09:42Z</td><td>Recorded the worktree switch to <code>docs/session-a-2e-walkthrough</code> and confirmed the report is intact on the audit branch.</td><td><code>git cat-file</code>, <code>gh pr view</code></td></tr>
+    <tr><td class="mono">2026-10-28T05:48Z</td><td>Redacted 3 private or link-local values, 0 remain, and added the dated +23-character redaction note.</td><td>Full-file scan and record parse</td></tr>
+    <tr><td class="mono">2026-10-25</td><td>Retracted the 456,690 figure for the then-shipped file. The 146 and 5 failures were unaffected.</td><td>Independent re-derivation</td></tr>
+    <tr><td class="mono">2026-10-22</td><td>Retracted the completeness claim. The ledger reproduces the capped intermediate.</td><td>RAW versus RED equality gate</td></tr>
+    <tr><td class="mono">2026-10-18</td><td>Initial integrated state-evaluation report and the 17-criterion terminal matrix.</td><td>Report sections 1 to 19</td></tr>
+  </tbody>
+</table>
+
+<footer>
+  <p><strong>Desk Workers 2 · top-left · <span style="color:var(--self)">Fleet 6.1 Eval - GPT6.1</span> · wF:p5</strong> · jcode · session <span class="mono">session_hibiscus_…c11d6d</span></p>
+  <p>Living artifact, one file, append-only changelog. Re-verify the identity and the refs before each update. Never promote a <span class="p fail">FAIL</span> to <span class="p pass">PASS</span> without a new observation. No secrets, no private addresses and no message contents appear here.</p>
+</footer>
+</div>
+</body>
+</html>

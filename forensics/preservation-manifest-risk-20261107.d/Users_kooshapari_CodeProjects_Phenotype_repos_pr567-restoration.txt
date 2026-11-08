@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/pr567-restoration
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry/.git/worktrees/pr567-restoration
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry/.git
+branch: fix/mergify-invalid-review-login
+head_sha: b5fdb7dfe9e1792faec12a9eceddfa0d98c628c8
+upstream: @{upstream}
+upstream_sha: GONE
+ahead_live: ERR  behind_live: ERR
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: _orphan_src_AgilePlus;_orphan_src_phenotype-hub;_orphan_src_phenotype-omlx;agileplus-local;github;governance;origin;router-spec
+--- dirty files (names only) ---
+WORKLOG.md
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|c8eb99c678904cb57108e99de39e6d5b3078a420|WIP on main: 48039072a docs: Phenotype Global Handbook — pinned rev 2026-09-16

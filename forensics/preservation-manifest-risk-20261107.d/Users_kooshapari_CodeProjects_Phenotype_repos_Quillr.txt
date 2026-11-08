@@ -1,0 +1,40 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Quillr
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Quillr/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Quillr/.git
+branch: fix/pre-commit-config-symlink-mode
+head_sha: fc8375d68aa516b10511c0aa30cbe84dc5d75123
+upstream: origin/fix/pre-commit-config-symlink-mode
+upstream_sha: fc8375d68aa516b10511c0aa30cbe84dc5d75123
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.github/CODEOWNERS
+.github/FUNDING.yml
+.github/workflows/publish-npm.yml
+.github/workflows/release.yml
+.mergify.yml
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+LICENSE
+PUBLISHING.md
+README.md
+SECURITY.md
+docs/.vitepress/config.mts
+docs/getting-started.md
+docs/index.md
+docs/quality/A_PLUS_COCKPIT.md
+docs/specs/SPEC.md
+package-lock.json
+package.json
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

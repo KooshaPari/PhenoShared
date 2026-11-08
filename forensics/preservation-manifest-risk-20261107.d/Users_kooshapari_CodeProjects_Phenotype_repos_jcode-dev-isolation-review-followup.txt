@@ -1,0 +1,23 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode-dev-isolation-review-followup
+bucket: STASHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode/.git/worktrees/jcode-dev-isolation-review-followup
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode/.git
+branch: codex/jcode-dev-isolation-review-followup
+head_sha: 701187308c3c9a01b1e955ec011fbe29e683830f
+upstream: origin/codex/jcode-dev-isolation-review-followup
+upstream_sha: 701187308c3c9a01b1e955ec011fbe29e683830f
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin;upstream
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|8ce6bc5187ab06fd05f13865a4ea66551c8fc2ab|On fix/code-size-ratchet-loc-neutral: temp stash
+stash@{1}|40462ad13dba10611bb4dfb0289d773aea994004|On refactor/import-core-decompose-2026-10-17: skunk-lane-lifecycle-leakage
+stash@{2}|11dba42df1dd075bff670bb1ad371534e602700a|WIP on chore/xirp-custom-harness-discovery-20261014: ceba3e297 fix(portal): robust port reading in bridge test script

@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/local-ops-source
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/local-ops-source/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/local-ops-source/.git
+branch: main
+head_sha: 4ff056e9b2fccc7622790f355758e084aecc87b1
+upstream: origin/main
+upstream_sha: 41afaae1393a9fa8fed41717f221723469811824
+ahead_live: 1  behind_live: 5
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+guards/shell-guard.sh
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

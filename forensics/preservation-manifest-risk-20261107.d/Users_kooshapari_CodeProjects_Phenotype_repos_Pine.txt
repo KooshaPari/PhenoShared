@@ -1,0 +1,33 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Pine
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Pine/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Pine/.git
+branch: main
+head_sha: f19db605d13959a2278d6b61a679afcbcce08b2c
+upstream: origin/main
+upstream_sha: 35771bd3fdaf85c38283d73614ecb5fb15608fef
+ahead_live: 2  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+README.md
+crates/pine-core/src/ports/assets.rs
+crates/pine-core/src/ports/mod.rs
+crates/pine-core/src/ports/resolve.rs
+crates/pine-core/src/ports/section.rs
+crates/pine-core/src/ports/serialization.rs
+docs/ARCHITECTURE.md
+docs/operations/iconography/SPEC.md
+docs/operations/journey-traceability.md
+renovate.json
+--- untracked files (names only) ---
+Cargo.lock
+--- stash list (ref|sha|subject) ---
+

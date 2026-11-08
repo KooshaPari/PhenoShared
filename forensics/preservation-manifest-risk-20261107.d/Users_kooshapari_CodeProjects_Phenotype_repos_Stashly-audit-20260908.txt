@@ -1,0 +1,28 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Stashly-audit-20260908
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Stashly-audit-20260908/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Stashly-audit-20260908/.git
+branch: 2a3e3d6
+head_sha: 2a3e3d6dc5abec9091718917f3daa6876b4a90cf
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.github/PULL_REQUEST_TEMPLATE.md
+.pre-commit-config.yaml
+AGENTS.md
+CLAUDE.md
+CODEOWNERS
+FUNDING.yml
+README.md
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

@@ -1,0 +1,43 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoUtils-wtrees/utils01-20260908
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoUtils-wtrees/utils01-20260908/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoUtils-wtrees/utils01-20260908/.git
+branch: fix/utils01-walker-errors-20260908
+head_sha: 961d12200a1e3f33ade74d2ea3083c1d931474b3
+upstream: main
+upstream_sha: 80da17e437b3dab32b7a5119d00c8e5d6352510e
+ahead_live: 2  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+AGENTS.md
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+FUNDING.yml
+README.md
+SECURITY.md
+SPEC.md
+crates/pheno-schema-port/ORIGIN.md
+crates/pheno-schema-port/src/adapters/json_schema.rs
+crates/pheno-schema-port/src/adapters/zod.rs
+crates/pheno-schema-port/src/schema.rs
+crates/pheno-schema-port/tests/schema.rs
+docs/history/archived-repos/Cryptora.md
+docs/operations/iconography/SPEC.md
+docs/phenolang-monorepo-index.md
+docs/worklogs/worklog.md
+llms.txt
+renovate.json
+--- untracked files (names only) ---
+Cargo.lock
+docs/audit/ACTION_PLAN.md
+docs/audit/BASELINE.md
+docs/audit/HYPOTHESES.md
+docs/audit/ROLE_DECISION.md
+--- stash list (ref|sha|subject) ---
+

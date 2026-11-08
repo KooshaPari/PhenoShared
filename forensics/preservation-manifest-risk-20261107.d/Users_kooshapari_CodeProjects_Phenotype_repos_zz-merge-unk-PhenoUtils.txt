@@ -1,0 +1,39 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoUtils
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoUtils/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoUtils/.git
+branch: main
+head_sha: 8e8b2dc0b305128e47df39c6728db66783b0a533
+upstream: origin/main
+upstream_sha: 8e8b2dc0b305128e47df39c6728db66783b0a533
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+AGENTS.md
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+FUNDING.yml
+README.md
+SECURITY.md
+SPEC.md
+crates/pheno-schema-port/ORIGIN.md
+crates/pheno-schema-port/src/adapters/json_schema.rs
+crates/pheno-schema-port/src/adapters/zod.rs
+crates/pheno-schema-port/src/schema.rs
+crates/pheno-schema-port/tests/schema.rs
+docs/history/archived-repos/Cryptora.md
+docs/operations/iconography/SPEC.md
+docs/phenolang-monorepo-index.md
+docs/worklogs/worklog.md
+llms.txt
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

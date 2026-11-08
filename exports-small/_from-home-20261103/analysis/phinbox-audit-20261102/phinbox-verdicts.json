@@ -1,0 +1,2522 @@
+[
+  {
+    "request_id": "hook-39138bdbe869580d876017b4caea9809",
+    "verdict": "UNKNOWN",
+    "detail": "gh api /repos/KooshaPari/OmniRoute/dependabot/alerts/388 2>",
+    "repo": "KooshaPari/OmniRoute",
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1792030369909
+  },
+  {
+    "request_id": "hook-5eeea882568c57020210f100cd45c14b",
+    "verdict": "UNKNOWN",
+    "detail": "gh api -X PATCH /repos/KooshaPari/OmniRoute/dependabot/alerts/388 QUOTED_DATA -f state=dismissed QUO",
+    "repo": "KooshaPari/OmniRoute",
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1792029939562
+  },
+  {
+    "request_id": "hook-0dacf3ef2874f6a98e1341a8b94be9e8",
+    "verdict": "OBSOLETE",
+    "detail": "run 38661879700 not found",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792028039671
+  },
+  {
+    "request_id": "hook-90322a8ea3ce60b03809233535cf33cf",
+    "verdict": "UNKNOWN",
+    "detail": "gh run cancel --help 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792028034970
+  },
+  {
+    "request_id": "hook-433e1c360c1a22858ca8787b6bc1b561",
+    "verdict": "OBSOLETE",
+    "detail": "run 38661879700 not found",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792028029738
+  },
+  {
+    "request_id": "hook-d2a5e6c2961554df1e5337dd2e5551db",
+    "verdict": "OBSOLETE",
+    "detail": "run 38661879700 not found",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792028025184
+  },
+  {
+    "request_id": "hook-36d87f1aae1b7687cc4c7a2231732fdd",
+    "verdict": "STILL_VALID",
+    "detail": "branch verify/panic-combined still exists in jcode-dev-isolation-review-followup",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1792027968747
+  },
+  {
+    "request_id": "hook-93202418c518a225b2d9bab642278bc6",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=pr/cockpit-docs-clean, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792027776180
+  },
+  {
+    "request_id": "hook-ff88046b9d4d5eb62452865d3a30d179",
+    "verdict": "STILL_VALID",
+    "detail": "pr edit #67: state=CLOSED on KooshaPari/Jcode",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792026912865
+  },
+  {
+    "request_id": "hook-90ac24ccf4b10a8e3207c42c5c541dc9",
+    "verdict": "STILL_VALID",
+    "detail": "pr edit #619: state=OPEN on KooshaPari/PhenoRegistry",
+    "repo": "KooshaPari/PhenoRegistry",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792026903937
+  },
+  {
+    "request_id": "hook-7bb22444a1afc9d2f77484b344d608f4",
+    "verdict": "READONLY_MISFILE",
+    "detail": "gh run download --dir /tmp/release-logs 38661879700 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792026224504
+  },
+  {
+    "request_id": "hook-b8b758e011d8eb86652f9a4181cb80dc",
+    "verdict": "OBSOLETE",
+    "detail": "run 38657709912 not found",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792025100698
+  },
+  {
+    "request_id": "hook-55f82809fe64692d3a9011bb7804111e",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh workflow run spec-validation.yml 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792024682323
+  },
+  {
+    "request_id": "hook-7dbec29ec047c3587c7caa095e1b6388",
+    "verdict": "UNKNOWN",
+    "detail": "curl -s QUOTED_DATA -H QUOTED_DATA QUOTED_DATA -H QUOTED_DATA QUOTED_DATA -X PATCH QUOTED_DATA https",
+    "repo": "KooshaPari/PhenoFabric",
+    "title": "Approve: curl write to api.github.com",
+    "queued_at_ms": 1792022574589
+  },
+  {
+    "request_id": "hook-05e50e8a4c82ef3aaeb477f36bccf488",
+    "verdict": "UNKNOWN",
+    "detail": "curl -s QUOTED_DATA -H QUOTED_DATA QUOTED_DATA -H QUOTED_DATA QUOTED_DATA -X PATCH QUOTED_DATA https",
+    "repo": "KooshaPari/PhenoFabric",
+    "title": "Approve: curl write to api.github.com",
+    "queued_at_ms": 1792022570626
+  },
+  {
+    "request_id": "hook-061e9a183bc72835936022c2c406e0b4",
+    "verdict": "UNKNOWN",
+    "detail": "curl -s -X PATCH -H QUOTED_DATA -H QUOTED_DATA https://api.github.com/repos/KooshaPari/PhenoFabric/r",
+    "repo": "KooshaPari/PhenoFabric",
+    "title": "Approve: curl write to api.github.com",
+    "queued_at_ms": 1792022566408
+  },
+  {
+    "request_id": "hook-f27b0669caee02fc4714a80b792e3fb6",
+    "verdict": "ALREADY_DONE",
+    "detail": "#437 already MERGED on KooshaPari/PhenoShared",
+    "repo": "KooshaPari/PhenoShared",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792022556436
+  },
+  {
+    "request_id": "hook-3bf2c0bc61658aaf4eaeee2ca71e00b8",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/panic-budget-sdk, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792022163947
+  },
+  {
+    "request_id": "hook-80ced4d4205de84592506172aec932e1",
+    "verdict": "UNKNOWN",
+    "detail": "curl -sS -X POST -H QUOTED_DATA -H QUOTED_DATA -H QUOTED_DATA --data-binary @/Users/kooshapari/.jcod",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: curl write to api.github.com",
+    "queued_at_ms": 1792022160912
+  },
+  {
+    "request_id": "hook-9140940f9d72b4562b5ce185f372bba7",
+    "verdict": "READONLY_MISFILE",
+    "detail": "gh api -X GET https://www.githubstatus.com/api/v2/summary.json 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1792021427539
+  },
+  {
+    "request_id": "hook-06ecb77c00ef428d86618a3f88b2f403",
+    "verdict": "ALREADY_DONE",
+    "detail": "PR #15 MERGED for test/agent-ipc-phase0 on KooshaPari/Khostty",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792021419780
+  },
+  {
+    "request_id": "hook-eebef0ecf3cbbe1434ebd7dc9dedf796",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api -X PATCH repos/KooshaPari/PhenoFabric/issues/29 -f state=closed",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1792021368463
+  },
+  {
+    "request_id": "hook-33ce959246ab1957cce98de7d6510e93",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue close 29 --repo KooshaPari/PhenoFabric",
+    "repo": "KooshaPari/PhenoFabric",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792021363020
+  },
+  {
+    "request_id": "hook-ac1c7131830777df1b42232165f466c2",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue close 29 --repo KooshaPari/PhenoFabric --comment QUOTED_DATA",
+    "repo": "KooshaPari/PhenoFabric",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792021359366
+  },
+  {
+    "request_id": "hook-f0891926dfe8ed7f007b1c860a4eb08a",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue close 29 -R KooshaPari/PhenoFabric",
+    "repo": "KooshaPari/PhenoFabric",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792021357087
+  },
+  {
+    "request_id": "hook-dc61f3a25ff4a53bd871b6131c457ce5",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api --method PATCH repos/KooshaPari/PhenoFabric/issues/31 -f state=closed > /dev/null",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1792021353324
+  },
+  {
+    "request_id": "hook-4f01ba2fff4f7eef43e73453c280b279",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api --method PATCH repos/KooshaPari/PhenoFabric/issues/29 -f state=closed > /dev/null",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1792021352895
+  },
+  {
+    "request_id": "hook-8875e8b340a17c33ee0d9d2bb5e9c33c",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api --method PATCH repos/KooshaPari/PhenoFabric/issues/29 -f state=closed 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1792021349791
+  },
+  {
+    "request_id": "hook-37c21ba84bcea588e4424f495b0b657e",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/panic-budget-wave1-pb1, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1792020910453
+  },
+  {
+    "request_id": "hook-005a955d250a8305cf7a0d3a279b56ae",
+    "verdict": "READONLY_MISFILE",
+    "detail": "gh api /repos/KooshaPari/AgilePlus/actions/jobs/$jid --jq QUOTED_DATA",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791973136896
+  },
+  {
+    "request_id": "hook-a2323f09255fd79ad129d7389d4b02c8",
+    "verdict": "STILL_VALID",
+    "detail": "pr comment #642: state=MERGED on KooshaPari/PhenoRegistry",
+    "repo": "KooshaPari/PhenoRegistry",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791970860462
+  },
+  {
+    "request_id": "hook-0909302b2de95326770e8345a92a8dda",
+    "verdict": "STILL_VALID",
+    "detail": "no PR for fix/setup-hints-dead-code-v2 on KooshaPari/Jcode",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791970673493
+  },
+  {
+    "request_id": "hook-f8a69b2a08d2870aa4c44af677456950",
+    "verdict": "UNKNOWN",
+    "detail": "gh api -X POST -H QUOTED_DATA /repos/KooshaPari/PhenoRegistry/actions/runs/38541114805/rerun 2>",
+    "repo": "KooshaPari/PhenoRegistry",
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791970384187
+  },
+  {
+    "request_id": "hook-a38c6656851b67ff5a8ec109b4ca8876",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh issue comment 1107 --body QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791970343032
+  },
+  {
+    "request_id": "hook-ba5cf09acca0d253c1b145113641a2f7",
+    "verdict": "ALREADY_DONE",
+    "detail": "#61 already MERGED on KooshaPari/Jcode",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791970056535
+  },
+  {
+    "request_id": "hook-973f09a6831f0d30fbf6b29c15f9396b",
+    "verdict": "ALREADY_DONE",
+    "detail": "PR #642 MERGED for instinct/python-binding-runtime-20261012 on KooshaPari/phenotype-registry",
+    "repo": "KooshaPari/phenotype-registry",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791969370241
+  },
+  {
+    "request_id": "hook-8d2d44b759209e26b526eba6d5f5ccaa",
+    "verdict": "STILL_VALID",
+    "detail": "no PR for fix/setup-hints-dead-code-v2 on KooshaPari/Jcode",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791969345316
+  },
+  {
+    "request_id": "hook-3ff55638b12457e3fd93ee25e9e9e23a",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create --repo KooshaPari/portage QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --label ci,tec",
+    "repo": "KooshaPari/portage",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791969254337
+  },
+  {
+    "request_id": "hook-cabf7161d4b7537a95ef23714aa54949",
+    "verdict": "READONLY_MISFILE",
+    "detail": "gh run download $RUN_ID --repo KooshaPari/Jcode --name QUOTED_DATA --dir /tmp/jcode-run-logs 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791967829191
+  },
+  {
+    "request_id": "hook-10435398d9a2eb0e265dbf79826031d7",
+    "verdict": "UNKNOWN",
+    "detail": "git push -u origin fix/setup-hints-dead-code-v2 2>",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791966514555
+  },
+  {
+    "request_id": "hook-c915f8c51842b2d71b2b14c98178993d",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create --repo KooshaPari/Jcode QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --body-file docs",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791965817622
+  },
+  {
+    "request_id": "hook-c6c2aeaaa2f38086c592f67d9df10d02",
+    "verdict": "OBSOLETE",
+    "detail": "branch(es) gone: fix/setup-hints-dead-code",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791965776811
+  },
+  {
+    "request_id": "hook-3ff754fe17f3c62f831e6629005e969d",
+    "verdict": "ALREADY_DONE",
+    "detail": "PR #61 MERGED for triage/2026-10-13-issues on KooshaPari/Jcode",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791965717379
+  },
+  {
+    "request_id": "hook-030b0f1e3a11b181b4efc9309e97ec64",
+    "verdict": "ALREADY_DONE",
+    "detail": "PR #61 MERGED for triage/2026-10-13-issues on KooshaPari/Jcode",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791965496968
+  },
+  {
+    "request_id": "hook-19a2502541db96af1dfcbafc26ee0b22",
+    "verdict": "UNKNOWN",
+    "detail": "git push origin --delete dependabot/github_actions/trufflesecurity/trufflehog-d5ef0f38cf3906dd098cea",
+    "repo": "KooshaPari/BytePort",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791965420157
+  },
+  {
+    "request_id": "hook-50789668207164ef06ec5705d69e0530",
+    "verdict": "ALREADY_DONE",
+    "detail": "#429 already CLOSED on KooshaPari/BytePort",
+    "repo": "KooshaPari/BytePort",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791965412515
+  },
+  {
+    "request_id": "hook-c2e5cf3270b3a4835abd71223945353c",
+    "verdict": "STILL_VALID",
+    "detail": "pr merge #429: state=CLOSED on KooshaPari/BytePort",
+    "repo": "KooshaPari/BytePort",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791965336140
+  },
+  {
+    "request_id": "hook-299efb75ce8b010fd184d724117630dc",
+    "verdict": "OBSOLETE",
+    "detail": "branch(es) gone: deps/storybook-10-without-ts7 pii-redaction-sweep",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791964753025
+  },
+  {
+    "request_id": "hook-92e96e1d30087e5ba209c8ee33aa8129",
+    "verdict": "OBSOLETE",
+    "detail": "branch(es) gone: deps/storybook-10-without-ts7 pii-redaction-sweep",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791964393767
+  },
+  {
+    "request_id": "hook-779e66b5878ce19a35df3573176dd117",
+    "verdict": "STILL_VALID",
+    "detail": "branch feat-29-outbox-drain still exists in phenotype-fabric",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791963865974
+  },
+  {
+    "request_id": "hook-6228e865336e8031baa89d6a88b1ddd1",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr create",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791963492238
+  },
+  {
+    "request_id": "hook-96864187279cdf8d4e596c6c88d8c133",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=ci/trunk-v1-migration, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791963386424
+  },
+  {
+    "request_id": "45a689ea-b15c-4cdf-b311-b9a4347d0c56",
+    "verdict": "UNKNOWN",
+    "detail": "Operator said work on all gaps and finish/polish all projs. Wolf worker fixed 3 broken sibling-audit",
+    "repo": null,
+    "title": "Approve gh pr create for phenotype-registry polish",
+    "queued_at_ms": 1791963282653
+  },
+  {
+    "request_id": "hook-344c81c4219d0d6b0e240435cfddf6b2",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=ci/shellcheck-sc2086-bulk, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791963245007
+  },
+  {
+    "request_id": "hook-56a2f25e17ab4df7f538d2bf58aeb41c",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=ci/osv-warn-only, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791963047878
+  },
+  {
+    "request_id": "hook-5e06f4d557ef4eb6f99de0ec57f65871",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=ci/trunk-v1-migration, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791963021321
+  },
+  {
+    "request_id": "hook-39b82f5648ef88dee837b093242ea732",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh issue comment 1107 --body QUOTED_DATA",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791962985447
+  },
+  {
+    "request_id": "hook-9f117580f299d9ebddd8291a1e0c391b",
+    "verdict": "UNKNOWN",
+    "detail": "git push -u origin polish/audit-sibling-links-20261014",
+    "repo": "KooshaPari/phenotype-registry",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791962811516
+  },
+  {
+    "request_id": "hook-6c791d3c3b0115d98712ce3a262c5992",
+    "verdict": "UNKNOWN",
+    "detail": "git push -u origin ci/trunk-v1-migration",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791962569334
+  },
+  {
+    "request_id": "hook-ca9a915a8e69aa4cb2626ad76aaf2794",
+    "verdict": "UNKNOWN",
+    "detail": "gh api --method PATCH /repos/KooshaPari/PhenoFabric/pulls/30 -f state=closed --jq QUOTED_DATA 2>",
+    "repo": "KooshaPari/PhenoFabric",
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791962085391
+  },
+  {
+    "request_id": "hook-897e553688e226138320a3f2f893843f",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create --repo KooshaPari/Jcode --title $ISSUE_TITLE --body-file docs/drafts/issue-build-met",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791961845415
+  },
+  {
+    "request_id": "hook-fea2e16c03fbd386b6756914c182ee51",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr edit #893, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791961492067
+  },
+  {
+    "request_id": "hook-9a5795c7e84d61d5b532bbaa698c211f",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/deny-PhenoInfra-allow-and-unsafe-libyaml-ignore, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791961439940
+  },
+  {
+    "request_id": "hook-607e01943cc73a23777b42549aae56d1",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr edit #30, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791961339278
+  },
+  {
+    "request_id": "hook-78ace1bb6e197dca5d1fb8d299600b34",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api graphql -f QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791960710177
+  },
+  {
+    "request_id": "hook-4aa2c7ae9980ea6ad0178ef13ecca27f",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=ci/scorecard-permissions-key, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791960606369
+  },
+  {
+    "request_id": "hook-3bb687cc31cd3186387e5321c6261b9f",
+    "verdict": "OBSOLETE",
+    "detail": "branch(es) gone: feat/release-line-gap-recovery-v2-20260924",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791949810968
+  },
+  {
+    "request_id": "hook-c26be75693d1c515c799b1dbd0462351",
+    "verdict": "UNKNOWN",
+    "detail": "git push origin --delete feat/release-line-gap-recovery-v2-20260924 2>",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791949728116
+  },
+  {
+    "request_id": "hook-105ee18276a36805c777a4330cb88e42",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr close #755, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791949708744
+  },
+  {
+    "request_id": "hook-e3a75e52015712ec28c801989df3dc85",
+    "verdict": "UNKNOWN",
+    "detail": "git push origin main 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791949668858
+  },
+  {
+    "request_id": "hook-341f4e5a907b1cd41c1fbdbcecbc26fd",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=feat/release-line-gap-recovery-v2-20260924, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791949626258
+  },
+  {
+    "request_id": "hook-7447e1a702f46d59e18c67d61851b827",
+    "verdict": "UNKNOWN",
+    "detail": "git push -u origin feat/release-line-gap-recovery-v2-20260924 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791949578703
+  },
+  {
+    "request_id": "hook-a99cde79139371f0a8851ea387a10d13",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=security/rustsec-2026-0258-0285, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791949295326
+  },
+  {
+    "request_id": "hook-b711cf3af55ac2670d6e78706b0ab17c",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/refresh-reaps-naturally-exited-rederived, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791945004809
+  },
+  {
+    "request_id": "hook-163a60305babc2158a338eefc76ff041",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/process-kill-returns-verified-rederived, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791944508360
+  },
+  {
+    "request_id": "hook-57f06309b38f2ce205fed2258e5b89e1",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr edit #893, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791943611803
+  },
+  {
+    "request_id": "hook-3f070fbbdcf32446b2f82f29673860ae",
+    "verdict": "STILL_VALID",
+    "detail": "branch security/quinn-proto-0.11.19-rustls-0.23.45-p30 still exists in zz-merge-unk-PhenoJourneys",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791942792993
+  },
+  {
+    "request_id": "hook-1850442e0a3d5c580cbdf82e061667c9",
+    "verdict": "OBSOLETE",
+    "detail": "branch(es) gone: fix/windows-tray-icon-scope",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791942656422
+  },
+  {
+    "request_id": "hook-7c9ea676ddd19367e34a36643f53b6d1",
+    "verdict": "OBSOLETE",
+    "detail": "branch(es) gone: fix/ipc-pid-overflow",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791942437991
+  },
+  {
+    "request_id": "hook-3e7eb66e7cca87e8fd64ad45abf3c62f",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr close $n --comment QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791942348488
+  },
+  {
+    "request_id": "hook-0899c38734db4556aedd89eaa3cc5d0d",
+    "verdict": "STILL_VALID",
+    "detail": "branch feat/use-pheno-otel-v0.1.0-20260910 still exists in substrate",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791942224118
+  },
+  {
+    "request_id": "hook-b61f43c714ec23e8fad7ce199af2b0e4",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=ci/scorecard-permissions-key, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791941599889
+  },
+  {
+    "request_id": "hook-45dc6282edbcd99c8e93a2b51d988a72",
+    "verdict": "STILL_VALID",
+    "detail": "branch security/quinn-proto-0.11.19-rustls-0.23.45 still exists in Tokn",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791939222970
+  },
+  {
+    "request_id": "hook-c602284f1384fdc45ef1fcbcac61a333",
+    "verdict": "OBSOLETE",
+    "detail": "branch(es) gone: chore/cargo-fmt-cleanup-2026-10-13-p30-syn",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791938682542
+  },
+  {
+    "request_id": "hook-1bd4840c3dd0939692821b879710dee6",
+    "verdict": "OBSOLETE",
+    "detail": "branch(es) gone: refs/remotes/upstream-tmp-$$",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791937897951
+  },
+  {
+    "request_id": "hook-23fb195a768d8e6d4b3bf97c9921adda",
+    "verdict": "READONLY_MISFILE",
+    "detail": "git branch --show-current",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791937682526
+  },
+  {
+    "request_id": "hook-9c084ffae7873675ec00900824f562a2",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr create blocked by pre_tool hook",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791937029160
+  },
+  {
+    "request_id": "hook-05826cc8e8ca6d74e2ffca462f5065f7",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr edit",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791932938531
+  },
+  {
+    "request_id": "hook-0eaac3e83d11f718293d3215119f13e2",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr comment #436, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791932921477
+  },
+  {
+    "request_id": "hook-bc3077536921426f65605e212eae1f50",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr edit",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791932913599
+  },
+  {
+    "request_id": "hook-61778853b947a87aa2879ea663570576",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr edit #436, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791932900860
+  },
+  {
+    "request_id": "hook-495d57d538d6b8665516310ad12704b0",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr edit #436, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791932885204
+  },
+  {
+    "request_id": "hook-5db0f09e0c5433134ed9c450b69c29a3",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue comment 41 --repo KooshaPari/Jcode --body $body 2>",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791931974712
+  },
+  {
+    "request_id": "hook-fc5e81af4c621aa23e5b84fa962ff7ef",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue comment 41 --repo KooshaPari/Jcode --body QUOTED_DATA 2>",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791931957961
+  },
+  {
+    "request_id": "hook-0a58a40d4da14dea7de58cdd735f9871",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue comment 41 --repo KooshaPari/Jcode --body SUBSTITUTION",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791931925172
+  },
+  {
+    "request_id": "hook-e5e01bd6ebbbb6bf88e2e09dad2f3c75",
+    "verdict": "UNKNOWN",
+    "detail": "rm -f docs/cleanup-arc-2026-10-13-final.md.bak",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791931709079
+  },
+  {
+    "request_id": "hook-feb1e9f341a0c4ab4f55b51b55c74ece",
+    "verdict": "UNKNOWN",
+    "detail": "git push origin security/rustsec-2026-0258-0285",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791931687949
+  },
+  {
+    "request_id": "hook-8a1e2ad852d31ea0cf5deda5cfa2bf9e",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh workflow run security.yml --ref main 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791931595718
+  },
+  {
+    "request_id": "hook-6d759f6630f4fdc3060f5770aec4980c",
+    "verdict": "STILL_VALID",
+    "detail": "branch master still exists in jcode-dev-isolation-review-followup",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791931508464
+  },
+  {
+    "request_id": "hook-6c56a712e819203e905f70ab9dd8d5d6",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=chore/cargo-fmt-cleanup-2026-10-13-rebased, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791931500683
+  },
+  {
+    "request_id": "hook-d0757975b2a6bab3006e551dbdaa5d8c",
+    "verdict": "UNKNOWN",
+    "detail": "gh run rerun 38371771974 --failed 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791881757157
+  },
+  {
+    "request_id": "hook-059a4fcf688800f8fd36bb12693b5c0d",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr review 892 --comment --body-file /tmp/pr-892-review.md 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791875981397
+  },
+  {
+    "request_id": "hook-4f51ac09b9c37c6207ce5e31e4e0527c",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/issue-886-pool-fail-closed, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791875692020
+  },
+  {
+    "request_id": "hook-b90fe7c2cfb61ea9d68c0d1e01d3ea78",
+    "verdict": "UNKNOWN",
+    "detail": "rm -f docs/cleanup-arc-2026-10-13-FINAL.md",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791870559656
+  },
+  {
+    "request_id": "hook-2202fc07447bdc663f1cad216a68f5ed",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=codex/poke-context, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791870511664
+  },
+  {
+    "request_id": "hook-7fa709a2e95c45770c8393b1d4dd263b",
+    "verdict": "STILL_VALID",
+    "detail": "branch chore/remove-dead-integration-crate still exists in PhenoShared",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791869682374
+  },
+  {
+    "request_id": "hook-3967afbb4e32e81a3db5bf9b4624c351",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api graphql -F QUOTED_DATA --jq QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791869651174
+  },
+  {
+    "request_id": "hook-4c397d58b7e0640624c0bd7911d5f3ab",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/codecov-crates-paths, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791869354017
+  },
+  {
+    "request_id": "hook-6b20a21f96341268fc5631f36a2032d3",
+    "verdict": "UNKNOWN",
+    "detail": "git push -u origin fix/gitignore-teamcomm-target",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791868872161
+  },
+  {
+    "request_id": "hook-44463de78b257d532ad0624b3715ca69",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/gitignore-teamcomm-target, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791868857521
+  },
+  {
+    "request_id": "hook-7259f3350e30bf13ec6673a1998f38d4",
+    "verdict": "READONLY_MISFILE",
+    "detail": "git branch --show-current",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791868799544
+  },
+  {
+    "request_id": "hook-c9b0db9d897de89576c2fbac58332c14",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/tui-test-relaxations, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791790148204
+  },
+  {
+    "request_id": "hook-0ec012ea2d772971c2782ca17d6f0ab1",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/tui-test-relaxations, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791790131601
+  },
+  {
+    "request_id": "hook-b1ff0eccf2a97171272566b9c3bea5b4",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=feat/e-ink-paper, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791788487504
+  },
+  {
+    "request_id": "hook-a9aae99167c31d026374f3d9307bf46e",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr create --base main --title QUOTED_DATA --body QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791788439821
+  },
+  {
+    "request_id": "hook-ca0e97ac3941c20712a50918bfde1291",
+    "verdict": "STILL_VALID",
+    "detail": "pr comment #876: state=CLOSED on KooshaPari/ShareCLI",
+    "repo": "KooshaPari/ShareCLI",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791788438669
+  },
+  {
+    "request_id": "hook-7352518dccc6534f69ecae408b068946",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr create --title QUOTED_DATA --body QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791787780400
+  },
+  {
+    "request_id": "hook-633caa46521a1f27a8b44ce116ada0bd",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr create --title QUOTED_DATA --body SUBSTITUTION 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791787771911
+  },
+  {
+    "request_id": "hook-5ba08837db143b3fa893f64e94f82947",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api -X PATCH repos/KooshaPari/Khostty/dependabot/alerts/1 QUOTED_DATA -f state=dismissed QUOTED_D",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791787654517
+  },
+  {
+    "request_id": "hook-046710750df7825cb892fb0c7f1ed1dd",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/Khostty/dependabot/alerts/1 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791787435985
+  },
+  {
+    "request_id": "hook-9ba546b703752e15aa95cbc62abc041d",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue edit 331 --repo KooshaPari/HeliosLite --add-label needs-triage,priority:med 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786856637
+  },
+  {
+    "request_id": "hook-6a804cf5c961e28279a9d852cb96b6bd",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue edit 329 --repo KooshaPari/HeliosLite --add-label bug,security,priority:high,needs-triage 2",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786848411
+  },
+  {
+    "request_id": "hook-98b42a75114e243f083dfbb93df93491",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create harness-mature-20260929 --repo KooshaPari/HeliosLite --color 5319e7 --description QU",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786791768
+  },
+  {
+    "request_id": "hook-32e38eade50f6437d72f863cb47e72b3",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create discussion --repo KooshaPari/HeliosLite --color FAA1D4 --description QUOTED_DATA 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786787289
+  },
+  {
+    "request_id": "hook-e963fdf6129a02ee1669d552e0b2afac",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create enhancement --repo KooshaPari/HeliosLite --color FAA1D4 --description QUOTED_DATA 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786779052
+  },
+  {
+    "request_id": "hook-71e50f7a7d4a21f076748bf3a450f8b3",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create duplicate --repo KooshaPari/HeliosLite --color cfd3d7 --description QUOTED_DATA 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786771756
+  },
+  {
+    "request_id": "hook-d08370a1c21ab2a70b97012c278f720e",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create duplicate --repo KooshaPari/HeliosLite --color cfd3d7 --description QUOTED_DATA",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786463238
+  },
+  {
+    "request_id": "hook-97211af0d60cffb3bde7325e817c54cc",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue edit 323 --repo KooshaPari/HeliosLite --add-label bug,needs-triage,priority:med 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786395497
+  },
+  {
+    "request_id": "hook-4a7dde23f610efd498f19e47374d1408",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue edit 324 --repo KooshaPari/HeliosLite --add-label needs-triage,priority:med 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786394012
+  },
+  {
+    "request_id": "hook-bdb9efcbd450c2a5148a6d456da5aeaa",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue edit 325 --repo KooshaPari/HeliosLite --add-label needs-triage,priority:med 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786391212
+  },
+  {
+    "request_id": "hook-336ba11e896160c1818910c7c13ebb6e",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue edit 326 --repo KooshaPari/HeliosLite --add-label needs-triage,priority:low 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786389752
+  },
+  {
+    "request_id": "hook-920971d24b08522e59603a17a97c3e3e",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue edit 327 --repo KooshaPari/HeliosLite --add-label needs-triage,priority:low 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786388367
+  },
+  {
+    "request_id": "hook-10d8f57855b455f5290f8d3ceeaf814f",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue edit 321 --repo KooshaPari/HeliosLite --add-label needs-triage,priority:med 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786386994
+  },
+  {
+    "request_id": "hook-e425c33d30b4b4f59daa26fba4174b68",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue edit 332 --repo KooshaPari/HeliosLite --add-label needs-triage,priority:med 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786385418
+  },
+  {
+    "request_id": "hook-d8c19892e15aa457790a0cf8cb97f0c9",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue edit 331 --repo KooshaPari/HeliosLite --add-label needs-triage 2>",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786383432
+  },
+  {
+    "request_id": "hook-6bf65c45a837fbf6bdcb2b228b1efec8",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create discussion --repo KooshaPari/HeliosLite --color FA1DD4 --description QUOTED_DATA",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786309469
+  },
+  {
+    "request_id": "hook-f1dfeac60bcc70aee1e157b13607415c",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create enhancement --repo KooshaPari/HeliosLite --color FA1DD4 --description QUOTED_DATA",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786307315
+  },
+  {
+    "request_id": "hook-191bd3e1a37aee2041d4340f0c23561c",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create harness-mature-20260929 --repo KooshaPari/HeliosLite --color 5319e7 --description QU",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786293471
+  },
+  {
+    "request_id": "hook-0fd857fa82db54acb10f67efcb377617",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create needs-triage --repo KooshaPari/HeliosLite --color 7057ff --description QUOTED_DATA 2",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786275456
+  },
+  {
+    "request_id": "hook-480ef26575d3f18f9da1eaa9e2f8b847",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create needs-triage --repo KooshaPari/HeliosLite --color 7057ff --description QUOTED_DATA",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786150251
+  },
+  {
+    "request_id": "hook-0ddf885512f02925fc1f81cfdaf8ef0e",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create security --repo KooshaPari/HeliosLite --color ee0701 --description QUOTED_DATA",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786134933
+  },
+  {
+    "request_id": "hook-0400d11ac8b52885661e01c442f2acaa",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create bug --repo KooshaPari/HeliosLite --color FA1DD4 --description QUOTED_DATA",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786129839
+  },
+  {
+    "request_id": "hook-1446fc9874f327d8a2d7bb1f6cf7de52",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create priority:low --repo KooshaPari/HeliosLite --color 0e8a16 --description QUOTED_DATA",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786121113
+  },
+  {
+    "request_id": "hook-c5b0726c30a2b559ff0208055c352110",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create priority:med --repo KooshaPari/HeliosLite --color FBCA04 --description QUOTED_DATA",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786115512
+  },
+  {
+    "request_id": "hook-533e6de7751858090a90bb654af180f0",
+    "verdict": "UNKNOWN",
+    "detail": "gh label create priority:high --repo KooshaPari/HeliosLite --color b60205 --description QUOTED_DATA",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786106484
+  },
+  {
+    "request_id": "hook-49dbeaf831df63a90fa217701d1a9f52",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr create --base main --title QUOTED_DATA --body QUOTED_DATA",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791786074657
+  },
+  {
+    "request_id": "hook-fc8b67355e95dc88ece159a478101c1a",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #1114, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791785260644
+  },
+  {
+    "request_id": "hook-caebebce19172cdf6e785e76b9088f0a",
+    "verdict": "ALREADY_DONE",
+    "detail": "PR #48 CLOSED for fix/issue-46-pre-existing-flakes on KooshaPari/KCode",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791780185408
+  },
+  {
+    "request_id": "hook-b58bd04e8942def4147fbc6550efc236",
+    "verdict": "UNKNOWN",
+    "detail": "gh workflow run publish-pypi.yml --repo KooshaPari/Khostty --ref main -f version=khostty-v0.1.0 2>",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791780139417
+  },
+  {
+    "request_id": "hook-7491c3b3686fc4b944c252042bdb1705",
+    "verdict": "UNKNOWN",
+    "detail": "gh workflow run publish-pypi.yml --repo KooshaPari/Khostty --ref main 2>",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791780123296
+  },
+  {
+    "request_id": "hook-d5ef7738dfd5746ba47f4a460f587400",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr create --help 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791779825837
+  },
+  {
+    "request_id": "hook-21225d8d44a95c64bb3e1223783b6ff6",
+    "verdict": "ALREADY_DONE",
+    "detail": "PR #48 CLOSED for fix/issue-46-pre-existing-flakes on KooshaPari/KCode",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791779802262
+  },
+  {
+    "request_id": "hook-e149121ebc0eb7864240d21a98d97fdf",
+    "verdict": "ALREADY_DONE",
+    "detail": "PR #48 CLOSED for fix/issue-46-pre-existing-flakes on KooshaPari/KCode",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791779784783
+  },
+  {
+    "request_id": "hook-b4795fa73b8101e310dca5be334e1cde",
+    "verdict": "STILL_VALID",
+    "detail": "no PR for fix/issue-44-17-broken-tests-v2 on KooshaPari/KCode",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791772857439
+  },
+  {
+    "request_id": "hook-80dc3e9dba217889e6230ec131a37c92",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create --repo KooshaPari/Jcode --title QUOTED_DATA --body-file /tmp/issue-body-38118557038.",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791768441701
+  },
+  {
+    "request_id": "hook-f47cd82b531a389180f4aff2012414c7",
+    "verdict": "UNKNOWN",
+    "detail": "gh release download v0.1.0 --repo KooshaPari/Khostty --pattern Khostty-0.1.0-windows-x86_64-setup.ex",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791768034377
+  },
+  {
+    "request_id": "hook-1298da43e9cf4ce754afd971d8c69072",
+    "verdict": "UNKNOWN",
+    "detail": "gh run rerun",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791767347803
+  },
+  {
+    "request_id": "hook-df74762a129263c4f62844e94ae7517c",
+    "verdict": "STILL_VALID",
+    "detail": "no PR for docs/audit-and-branch-inventory-2026-10-11 on KooshaPari/Jcode",
+    "repo": "KooshaPari/Jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791766655837
+  },
+  {
+    "request_id": "hook-e415bc0acb997ec9237c60b6a32d269a",
+    "verdict": "STILL_VALID",
+    "detail": "no PR for docs/audit-and-branch-inventory-2026-10-11 on KooshaPari/KCode",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791763652864
+  },
+  {
+    "request_id": "hook-bc305aed29ea44482aaef0fb50154fb4",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=rebase/pr-22-onto-a27f815, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791763417521
+  },
+  {
+    "request_id": "hook-1c1df412d0ae7abd9a454432b78f407f",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=rebase/pr-21-onto-a27f815, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791763411480
+  },
+  {
+    "request_id": "hook-3886b4f55ef38bff0c69ca6e9e8bb4e4",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #18, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791762381397
+  },
+  {
+    "request_id": "hook-538d2362a5467290976e0c05924f7340",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #17, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791762376798
+  },
+  {
+    "request_id": "hook-d5fbd36b356dfbe627d4f4e71835667e",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #16, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791762370353
+  },
+  {
+    "request_id": "hook-18c215b2785fabd50dfa935ea8babc24",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #15, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791762366468
+  },
+  {
+    "request_id": "hook-b5018f101b16d63469fbc0f8178af65c",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #14, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791762362092
+  },
+  {
+    "request_id": "hook-b9cadc6f092dd4f2d8fc9d9eeafec3dd",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #13, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791762358077
+  },
+  {
+    "request_id": "hook-4ea269e9e40446898535bced0c58b444",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #12, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791762353084
+  },
+  {
+    "request_id": "hook-ea26ab39b4aff4ffe1392b69aaf14656",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #11, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791762349235
+  },
+  {
+    "request_id": "hook-54d71c69bb3c09f75a35f9f78d8d7368",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=rebase/pr-22-onto-a27f815, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791762169806
+  },
+  {
+    "request_id": "hook-c9c357110f0ccf8f70ebeb5170645018",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=rebase/pr-21-onto-a27f815, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791762168836
+  },
+  {
+    "request_id": "hook-f9925ab412efbaa7dbd3278fb811f7b5",
+    "verdict": "UNKNOWN",
+    "detail": "gh workflow run QUOTED_DATA --repo KooshaPari/Khostty --ref test/scorecard-remove-step-perms",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791761584143
+  },
+  {
+    "request_id": "hook-16fe318c47e2e9249098fb9f7f196196",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api -X POST repos/KooshaPari/Khostty/actions/workflows/scorecard.yml/dispatches -f ref=test/score",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791758914661
+  },
+  {
+    "request_id": "hook-ba15cbb536cbaef014ccd2e7ed5fbda9",
+    "verdict": "STILL_VALID",
+    "detail": "no PR for fix/issue-44-17-broken-tests on KooshaPari/KCode",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791758675658
+  },
+  {
+    "request_id": "hook-0cba9755ce485c05df47a23bc4ab0daa",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh issue comment 44 --body QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791758127097
+  },
+  {
+    "request_id": "hook-4cc249cd7d473f7caa273d9ffb5710e7",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/issue-44-17-broken-tests, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791758111019
+  },
+  {
+    "request_id": "hook-69b8ba9a0359ea31a6781c17a4d7f71e",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/rustfmt-ship-command-flow, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791753036214
+  },
+  {
+    "request_id": "hook-3954221a2762c938e0f7a17ea7c69aa8",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue comment 38 --repo KooshaPari/KCode --body test 2>",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791752831936
+  },
+  {
+    "request_id": "hook-e0a816a5da2eb8f8a82928edb0ec4a13",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue comment 38 --repo KooshaPari/KCode --body SUBSTITUTION 2>",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791752776342
+  },
+  {
+    "request_id": "hook-469f734bc7baf0a8db79d4afc532b99f",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/rustfmt-ship-command-flow, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791752754123
+  },
+  {
+    "request_id": "hook-22a58bc1564e610815465a167592d53a",
+    "verdict": "READONLY_MISFILE",
+    "detail": "git branch --show-current",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791751285960
+  },
+  {
+    "request_id": "hook-2b2452f6c43fa3f6f2226fe5c776ea90",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create QUOTED_DATA --repo KooshaPari/KCode QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --bo",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791750016784
+  },
+  {
+    "request_id": "hook-324157c50447fdb3783adaeff832a433",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=org/herdr-paperclip-live, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791703181681
+  },
+  {
+    "request_id": "hook-9ab32ad5fcbf241b800b93f164ec5ee9",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh issue comment 1110 --body SUBSTITUTION 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791700272342
+  },
+  {
+    "request_id": "hook-68a1be2ddaaa75a4659c6d9cc3a91746",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh issue comment 1110 --body-file /tmp/spec-invalidation.md 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791700268057
+  },
+  {
+    "request_id": "hook-7e14c56b7746ea383a2570f90fb71707",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api -X POST repos/KooshaPari/Khostty/actions/runs/38117887277/rerun 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791700097846
+  },
+  {
+    "request_id": "hook-6290a004d9c3f3bab232817a8d1b37f3",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/Tracera/community/profile --jq .security_analysis 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791700091006
+  },
+  {
+    "request_id": "hook-d921fc2d7d21f5a56db511eea07339e3",
+    "verdict": "STILL_VALID",
+    "detail": "no PR for fix/issue-38-cargo-fmt on KooshaPari/KCode",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791700001113
+  },
+  {
+    "request_id": "hook-4b9b582831a338d0e939917d6a7a9e19",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api graphql -F QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791693913019
+  },
+  {
+    "request_id": "hook-cd03b8ac8c5c46eab6fc3416ecccea62",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr comment #1090, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791688650993
+  },
+  {
+    "request_id": "hook-28e395dc4c4500d327c0959892df2df1",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #1100, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791686491508
+  },
+  {
+    "request_id": "hook-453f606133e3bb3fc32078496dcbee2b",
+    "verdict": "OBSOLETE",
+    "detail": "branch(es) gone: fix/osv-advisory-waiver-20261011",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791685720254
+  },
+  {
+    "request_id": "hook-501eb0b2f175601c79a09fc01adbf39d",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr merge",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791681647715
+  },
+  {
+    "request_id": "hook-f54b38b732a31f5b9ddaa162dc59d9ca",
+    "verdict": "OBSOLETE",
+    "detail": "branch(es) gone: chore/sha-pin-infra-actions",
+    "repo": null,
+    "title": "Approve: git branch -D",
+    "queued_at_ms": 1791617579601
+  },
+  {
+    "request_id": "hook-7ed9ba33408490364a7d0ffa9e599576",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #20, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791615690007
+  },
+  {
+    "request_id": "hook-537402338e9407ccc814a4e5033dd283",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api graphql -f QUOTED_DATA",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791577396513
+  },
+  {
+    "request_id": "hook-ed5ea169006aeed0a3768dbbb0953296",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr merge",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791532575378
+  },
+  {
+    "request_id": "hook-a8088a793974fb141ea9066dac39a4c2",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create --repo KooshaPari/KCode --title parse_semver_envvar_channelization --body-file /tmp/",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791532271987
+  },
+  {
+    "request_id": "hook-1effaf68d233cbaf05aeda657002838c",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr edit $pr --body-file /tmp/pr-body.md 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791531585653
+  },
+  {
+    "request_id": "hook-95ee937ffe16690884b5113db64b8ba9",
+    "verdict": "UNKNOWN",
+    "detail": "gh run rerun 37893476353 --repo KooshaPari/ShareCLI --failed 2>",
+    "repo": "KooshaPari/ShareCLI",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791529684216
+  },
+  {
+    "request_id": "hook-4ad95ec88d4e47fac90693ce658adeb9",
+    "verdict": "UNKNOWN",
+    "detail": "gh repo clone KooshaPari/herdr herdr -- --depth 50 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791527565115
+  },
+  {
+    "request_id": "hook-62d32ea8dfa51ffa87ad83c31162f51b",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh repo fork herdrdev/herdr --clone=false 2>",
+    "repo": null,
+    "title": "Approve: gh repo fork",
+    "queued_at_ms": 1791527532751
+  },
+  {
+    "request_id": "hook-287b24e5fa287c4ee77f33899e1c4929",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create --repo herdrdev/herdr QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --body-file /tmp/h",
+    "repo": "herdrdev/herdr",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791527475070
+  },
+  {
+    "request_id": "hook-fc896a2f4e6af3412e9e836db02be4ac",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create --repo herdrdev/herdr QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --body-file /tmp/h",
+    "repo": "herdrdev/herdr",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791527449962
+  },
+  {
+    "request_id": "hook-a278210f21558688e3f19bee6f84baa3",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh workflow run cargo-deny.yml --ref main 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791527137926
+  },
+  {
+    "request_id": "hook-8166431a44a0a3cc4104e93b6daac3de",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #429, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791526354770
+  },
+  {
+    "request_id": "hook-6f57ffa991d15d3578fb7d239c74894c",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #430, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791525869504
+  },
+  {
+    "request_id": "hook-b8703857fc2040a28756e1c12a773b8d",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #433, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791525848080
+  },
+  {
+    "request_id": "hook-e4141499b8f329d5fa3183b6dbb08d2b",
+    "verdict": "STILL_VALID",
+    "detail": "pr edit #876: state=CLOSED on KooshaPari/ShareCLI",
+    "repo": "KooshaPari/ShareCLI",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791525740219
+  },
+  {
+    "request_id": "hook-2bb3c44ec3b7a8f30be90c5c014096a8",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh issue create --title QUOTED_DATA --body-file /tmp/issue-chronic-cis.md 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791525584251
+  },
+  {
+    "request_id": "hook-09bc49d53283a1f9f4ff61c566e5e24c",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh workflow run audit.yml --ref main 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791525255335
+  },
+  {
+    "request_id": "hook-2c2facdf034d467c32a06c7967bdccac",
+    "verdict": "UNKNOWN",
+    "detail": "gh repo clone KooshaPari/ShareCLI sharecli-dup -- --depth 100 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791519304080
+  },
+  {
+    "request_id": "hook-2fe6c81976d5d288811bd2d5f8feb8dc",
+    "verdict": "UNKNOWN",
+    "detail": "rm -rf sharecli-forensics",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791519294281
+  },
+  {
+    "request_id": "hook-9ff3aa4dfe2c288bf69e59b8d7afd99b",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api graphql -f QUOTED_DATA 2>/dev/null",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791518252133
+  },
+  {
+    "request_id": "hook-a2d1750c7165c104b6eee8468328f484",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/ShareCLI/branches/main/protection --jq QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791518206295
+  },
+  {
+    "request_id": "hook-be95ea6cc420b040fd4b18ecffb532b6",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh workflow run security-scan.yml --ref main 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791518070707
+  },
+  {
+    "request_id": "hook-214291f8a69a4ae86d4ae993b255f681",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh workflow run audit.yml --ref main 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791518069723
+  },
+  {
+    "request_id": "hook-4feb65ee0cc48800e3a98d784ad0eace",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh issue create",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791508095854
+  },
+  {
+    "request_id": "hook-43d81eeae6f9ce4b8ccb4c11789df562",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create --repo 1jehuang/jcode --title QUOTED_DATA --body-file /tmp/kcode-upstream-issue-2.md",
+    "repo": "1jehuang/jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791508083343
+  },
+  {
+    "request_id": "hook-48ce225e6b010be0ff737856722a7708",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create --repo herdrdev/herdr --title QUOTED_DATA --body-file /tmp/herdr-upstream-issue-4.md",
+    "repo": "herdrdev/herdr",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791508075284
+  },
+  {
+    "request_id": "hook-115a45257b574fcc0d544b48c97d6848",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create --repo herdrdev/herdr --title QUOTED_DATA --body-file /tmp/herdr-upstream-issue-3.md",
+    "repo": "herdrdev/herdr",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791508066024
+  },
+  {
+    "request_id": "hook-3eeb1768d96cf4c546791bc69b206f51",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create --repo herdrdev/herdr --title QUOTED_DATA --body-file /tmp/herdr-upstream-issue-2.md",
+    "repo": "herdrdev/herdr",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791508058959
+  },
+  {
+    "request_id": "hook-44fc3fabe7aa6a89e99b9a98120a7ee7",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create --repo herdrdev/herdr --title QUOTED_DATA --body-file /tmp/herdr-upstream-issue-2.md",
+    "repo": "herdrdev/herdr",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791508052838
+  },
+  {
+    "request_id": "hook-89449dcee87afe94ecfcd0ac21e5cae5",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create QUOTED_DATA --repo $repo QUOTED_DATA --title $title QUOTED_DATA --body-file /tmp/her",
+    "repo": "herdrdev/herdr",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791508046016
+  },
+  {
+    "request_id": "hook-363454d2cadf4e5123c7256d52799e12",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #876, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791508033264
+  },
+  {
+    "request_id": "hook-b8c9612453cccd127642d4fdef025a9d",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create QUOTED_DATA --repo 1jehuang/jcode QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --body",
+    "repo": "1jehuang/jcode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791508030585
+  },
+  {
+    "request_id": "hook-6511ba6be6b4de05dcad7e06c1242db0",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create --repo KooshaPari/KCode --title QUOTED_DATA --body-file /tmp/issue-copilot-quota.md ",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791506467555
+  },
+  {
+    "request_id": "hook-3aead6253eda2a652fca676781b80262",
+    "verdict": "READONLY_MISFILE",
+    "detail": "gh api repos/KooshaPari/PhenoRegistry/commits/main --jq .sha",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791505831000
+  },
+  {
+    "request_id": "hook-f38880eb3285e1b6b97619ae5689cf46",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/ci-red-mop-20261008, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791505801845
+  },
+  {
+    "request_id": "hook-7f9e101ff5ed0314fba30372841bc427",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create QUOTED_DATA --repo herdrdev/herdr QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --body",
+    "repo": "herdrdev/herdr",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791505795566
+  },
+  {
+    "request_id": "hook-f545a80551ff102a14ebd1d2e853fad7",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create --repo KooshaPari/KCode --title test-issue-please-ignore --body test 2>",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791494074122
+  },
+  {
+    "request_id": "hook-e20350a769ff920477ecda15141299b6",
+    "verdict": "STILL_VALID",
+    "detail": "pr comment #23: state=CLOSED on KooshaPari/KCode",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791494068500
+  },
+  {
+    "request_id": "hook-75740de2834021b9e13dc020a985b9ac",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create --repo KooshaPari/KCode --title $title --body-file $body_file 2>",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791447370591
+  },
+  {
+    "request_id": "hook-b021c33a4e44f0cb0acfc462990cb035",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create --repo KooshaPari/KCode --title $title --body $body 2>",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791447280289
+  },
+  {
+    "request_id": "hook-616edae4c7ff02abde701ad9034543e5",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh issue create",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791444718908
+  },
+  {
+    "request_id": "hook-e87b117b4af89e622f1b871a56a139ba",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr comment #431, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791444363472
+  },
+  {
+    "request_id": "hook-803b5211f039c707b9d80d514d593a71",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh issue create --body-file <path>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791443468167
+  },
+  {
+    "request_id": "hook-d1e670c6f3c6384b3a39e70b3e47fa0f",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/ci-red-mop-20261008, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791441954530
+  },
+  {
+    "request_id": "hook-6ae5a74ea7a9dce9199180af22737a0f",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr edit #876, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791440993019
+  },
+  {
+    "request_id": "hook-91aab513db0eef464a5189c19e5f5a4e",
+    "verdict": "READONLY_MISFILE",
+    "detail": "gh run download 37725421584 --repo KooshaPari/AgilePlus --dir /tmp/deny-logs 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791440814535
+  },
+  {
+    "request_id": "hook-dfc5b0372b1c27f0687b257e690defdb",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/review-findings-b-tls-and-secret-source, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791440562715
+  },
+  {
+    "request_id": "hook-1fc6066f8845421bda71386d656bc561",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/KCode/pulls/23 --jq QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791422868123
+  },
+  {
+    "request_id": "hook-3ca3ca3531f36e4ac3e671ec13bfb2d0",
+    "verdict": "READONLY_MISFILE",
+    "detail": "gh run download 37708940527 --repo KooshaPari/KCode --name ui-tests-ubuntu 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791422587365
+  },
+  {
+    "request_id": "hook-377b34deb17c575032e02eebd9114414",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api graphql -F owner=KooshaPari -F repo=ShareCLI -F pr=876 -f QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791422556538
+  },
+  {
+    "request_id": "hook-6b690bd022137de83a0b1063f89e4a7b",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create QUOTED_DATA --repo KooshaPari/KCode QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --la",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791419738536
+  },
+  {
+    "request_id": "hook-3a570aa4f2b544f1c642303f4dd36f3d",
+    "verdict": "READONLY_MISFILE",
+    "detail": "gh api repos/KooshaPari/Khostty/actions/workflows --jq QUOTED_DATA",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1791419735933
+  },
+  {
+    "request_id": "hook-1748c476956b32f88f18bcfb68f9d781",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue create QUOTED_DATA --repo KooshaPari/KCode QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --la",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791419731583
+  },
+  {
+    "request_id": "hook-eec70cfde3f60eb0a68a1d1e5f03ad2a",
+    "verdict": "UNKNOWN",
+    "detail": "gh workflow run clean-artifacts.yml --repo KooshaPari/Khostty",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791419726281
+  },
+  {
+    "request_id": "hook-1351c01bcbc8fb2d300d0111b7f35978",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create QUOTED_DATA --repo herdrdev/herdr QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --labe",
+    "repo": "herdrdev/herdr",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791419726240
+  },
+  {
+    "request_id": "hook-21745103f999ef90297bc26030c6b64d",
+    "verdict": "FORBIDDEN_UPSTREAM",
+    "detail": "gh issue create QUOTED_DATA --repo herdrdev/herdr QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --labe",
+    "repo": "herdrdev/herdr",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791419447382
+  },
+  {
+    "request_id": "hook-e54c80793ad9f6939c6de433df74df2a",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/legacy-v1-token-eviction, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791162053326
+  },
+  {
+    "request_id": "hook-291e66a2454e6b016ee083fa6a8d20ec",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=test/two-node-wallclock-assertion, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791107201982
+  },
+  {
+    "request_id": "hook-dc16e66fda2b35311be2dc3e7a315e6f",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #20, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791106236442
+  },
+  {
+    "request_id": "hook-8dd6cd1b9a713cad9a510a4a23f58c93",
+    "verdict": "STILL_VALID",
+    "detail": "pr edit #876: state=CLOSED on KooshaPari/ShareCLI",
+    "repo": "KooshaPari/ShareCLI",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791094764463
+  },
+  {
+    "request_id": "hook-e86663a3ad6b122edfc2928852200e91",
+    "verdict": "READONLY_MISFILE",
+    "detail": "gh run download 37112275774 --repo KooshaPari/BytePort --name gitleaks-results.sarif --dir gl",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791089598312
+  },
+  {
+    "request_id": "hook-1ff9ae668f35f8415bbf1e1df2f30535",
+    "verdict": "STILL_VALID",
+    "detail": "pr edit #876: state=CLOSED on KooshaPari/ShareCLI",
+    "repo": "KooshaPari/ShareCLI",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791087534991
+  },
+  {
+    "request_id": "hook-f05a05fca33df0f987e1d7e05d8d0f67",
+    "verdict": "STILL_VALID",
+    "detail": "pr edit #876: state=CLOSED on KooshaPari/ShareCLI",
+    "repo": "KooshaPari/ShareCLI",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791087475219
+  },
+  {
+    "request_id": "hook-ff2879c0fd08e8fbecd6e749374796f2",
+    "verdict": "STILL_VALID",
+    "detail": "pr edit #876: state=CLOSED on KooshaPari/ShareCLI",
+    "repo": "KooshaPari/ShareCLI",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1791000376192
+  },
+  {
+    "request_id": "hook-669f1c9819502d51169e7a020d8f8127",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/PhenoRegistry/actions/workflows/publish-pypi.yml/dispatches -f ref=main -F d",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790999992222
+  },
+  {
+    "request_id": "hook-b69859f0e30084e80154b74ebfb24c4b",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/PhenoRegistry/actions/workflows/$wf/dispatches -f ref=main 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790974539385
+  },
+  {
+    "request_id": "hook-ae95786cc6976c1e011f0baa13bb31d6",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/PhenoRegistry/actions/workflows/l5-114-services-re-audit.yml/dispatches -f r",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790973489860
+  },
+  {
+    "request_id": "hook-c8598ccae0aac5fb538cec224db10bd0",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=test/two-node-wallclock-assertion, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790971315287
+  },
+  {
+    "request_id": "hook-f7a8ca67241a7ba453867cb7d436d726",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/PhenoFabric/pulls --method POST -f QUOTED_DATA -f head=test/remove-wallclock",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790969792210
+  },
+  {
+    "request_id": "hook-31f7d35f93565542fa16ec68fd098bc4",
+    "verdict": "ALREADY_DONE",
+    "detail": "#20 already MERGED on KooshaPari/PhenoFabric",
+    "repo": "KooshaPari/PhenoFabric",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790969527875
+  },
+  {
+    "request_id": "hook-18bbac8d26087580d20e0f213b9235a5",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/PhenoFabric/pulls --method POST QUOTED_DATA -f QUOTED_DATA QUOTED_DATA -f he",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790969195936
+  },
+  {
+    "request_id": "hook-d0353260a98693ae56ba5565de545b19",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/PhenoRegistry/actions/workflows/quarterly-audit.yml/dispatches -f ref=main 2",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790969122482
+  },
+  {
+    "request_id": "hook-73613257db7a91b6ef74ab991c4a5924",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/PhenoRegistry/actions/workflows/cargo-deny.yml/dispatches -f ref=main 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790968429507
+  },
+  {
+    "request_id": "hook-6894d2011e8b02e58a0d98c6f9e20d22",
+    "verdict": "UNKNOWN",
+    "detail": "gh release download v0.1.0 --repo KooshaPari/Khostty",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790968429507
+  },
+  {
+    "request_id": "hook-6050fcddebe73083d9a2b81d65c3d894",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #20, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790968055919
+  },
+  {
+    "request_id": "hook-dc9b8fc9289ac57b9e653c2966f35035",
+    "verdict": "OBSOLETE",
+    "detail": "run 36927574117 already completed/cancelled",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790892251061
+  },
+  {
+    "request_id": "hook-068d3fcfeac238ab3a962f4112cbb3ea",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api -X DELETE repos/KooshaPari/Khostty/actions/runs/36919394995 --jq QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790889376132
+  },
+  {
+    "request_id": "hook-a41fa64492c464aca95645429479e01f",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/PhenoRegistry/releases --input $JCODE_SCRATCH_DIR/release110.json QUOTED_DAT",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790877679923
+  },
+  {
+    "request_id": "hook-6921b7cfc62b021dcce795493c79be7e",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh workflow run update-distribution",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790877414919
+  },
+  {
+    "request_id": "hook-ef9223e0112f5d297e8795eb3f5e9dfa",
+    "verdict": "UNKNOWN",
+    "detail": "gh run rerun 36626812921 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790715005688
+  },
+  {
+    "request_id": "hook-04fe817d99c904a26bba780e01ebb323",
+    "verdict": "OBSOLETE",
+    "detail": "run 36628060467 already completed/cancelled",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790714791148
+  },
+  {
+    "request_id": "hook-874289991ec3ae0b4152cf38493eab8a",
+    "verdict": "ALREADY_DONE",
+    "detail": "PR #23 CLOSED for feature/upstream-0.88-sync on KooshaPari/KCode",
+    "repo": "KooshaPari/KCode",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790711878384
+  },
+  {
+    "request_id": "hook-921cf25f806211111310c0f7bd776bfd",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/infisical-auth-category-and-base-url-validation, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790709555718
+  },
+  {
+    "request_id": "hook-a58a0d66e29474b9ab562e76cbd5ac7f",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/infisical-auth-category-and-base-url-validation, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790702182169
+  },
+  {
+    "request_id": "hook-40e2e37ce84420085bf9c6a8dbde2683",
+    "verdict": "READONLY_MISFILE",
+    "detail": "gh api repos/KooshaPari/Khostty/actions/runs?event=push&per_page=5 --jq .total_count",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790702051509
+  },
+  {
+    "request_id": "hook-816c7152678acb11c00bc562b6e0a042",
+    "verdict": "UNKNOWN",
+    "detail": "gh workflow run ci.yml --repo KooshaPari/Khostty --ref main 2>",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790700634527
+  },
+  {
+    "request_id": "hook-99fdf827a00c5b77c50e6a3a95d59914",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr create",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790698511656
+  },
+  {
+    "request_id": "hook-47ff4370ac9363d617ef983a20ab1b8e",
+    "verdict": "STILL_VALID",
+    "detail": "no PR for sync/upstream-20260929b on KooshaPari/HeliosLite",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790696874948
+  },
+  {
+    "request_id": "hook-b910bef688918ad580e0c4226e0fd844",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/HeliosLite/dependabot/alerts?state=open&per_page=100 --jq length 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790693332354
+  },
+  {
+    "request_id": "hook-efd71d380528021a37aaa43ebb3e6635",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api graphql -f QUOTED_DATA --jq .data.securityVulnerabilities.totalCount 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790693277618
+  },
+  {
+    "request_id": "hook-69f062df857cfd127c6faf5a20a7dd99",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #19, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790692078807
+  },
+  {
+    "request_id": "hook-1d5c3e97c454189e310fadc06690deed",
+    "verdict": "STILL_VALID",
+    "detail": "pr edit #876: state=CLOSED on KooshaPari/ShareCLI",
+    "repo": "KooshaPari/ShareCLI",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790690850179
+  },
+  {
+    "request_id": "hook-90601ba33cd760a699e7cf156219bbdd",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=fix/sharecli-phase-05-ipc, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790539549855
+  },
+  {
+    "request_id": "hook-5fa070c83c5e0e6f09f21fb225aee8cc",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr merge #19, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790536577309
+  },
+  {
+    "request_id": "hook-092178c8266c303789646fc18d7e796e",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/$r --jq .archived 2>/dev/null",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790536172770
+  },
+  {
+    "request_id": "hook-84226b0c0840e9a1cd69bacbecee5cc0",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr comment #19, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790536154973
+  },
+  {
+    "request_id": "hook-a73990d817f2701b857bb2479cdb01d5",
+    "verdict": "UNKNOWN",
+    "detail": "gh run rerun $RID --repo KooshaPari/PhenoRegistry 2>",
+    "repo": "KooshaPari/PhenoRegistry",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790536132280
+  },
+  {
+    "request_id": "hook-008b885036648105237309c296396336",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh workflow run deny.yml --ref main 2>",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790535375067
+  },
+  {
+    "request_id": "hook-f203dc580059b2a10bc4b3bdae07864a",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/PhenoFabric/pulls/19/comments --jq QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1790535198471
+  },
+  {
+    "request_id": "hook-ceee3cee3d1769004e26f1f37f95e461",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "pr comment #19, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790533279289
+  },
+  {
+    "request_id": "hook-9cc01155da56e7f472cdc0c5997c45b1",
+    "verdict": "UNKNOWN",
+    "detail": "gh release download v0.1.0 --repo KooshaPari/Khostty --pattern Khostty-0.1.0-macos.zip --pattern kho",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790527730709
+  },
+  {
+    "request_id": "hook-d94c4ffcf7ac017f6d1c30847ef43912",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh workflow run",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790524711547
+  },
+  {
+    "request_id": "hook-45a10c09fdbbc00bb0384b2fbcbc5718",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=feat/daemon-workos-infisical-fallback, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790523291627
+  },
+  {
+    "request_id": "hook-f5416fcd07c6e227cbe7531843498e0d",
+    "verdict": "UNKNOWN",
+    "detail": "gh release create v0.1.0 --repo KooshaPari/Khostty --title QUOTED_DATA --notes-file docs/changelog/0",
+    "repo": "KooshaPari/Khostty",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790248675264
+  },
+  {
+    "request_id": "hook-ebabf7e43e8765eb3303fd07a22b5fae",
+    "verdict": "UNKNOWN",
+    "detail": "gh issue comment 382 --repo KooshaPari/BytePort --body QUOTED_DATA 2>",
+    "repo": "KooshaPari/BytePort",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790246114284
+  },
+  {
+    "request_id": "hook-272a4c48516c2c1f5d36caba0078a240",
+    "verdict": "UNKNOWN",
+    "detail": "gh pr create",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790243872812
+  },
+  {
+    "request_id": "hook-eeeaa6fb3aa283aff33610d38db6e4a8",
+    "verdict": "UNKNOWN",
+    "detail": "gh run rerun 35980044869 --repo KooshaPari/HeliosLite --failed",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790243720850
+  },
+  {
+    "request_id": "hook-748c5452e1f0783d8ad8bef9c09a48e5",
+    "verdict": "UNKNOWN",
+    "detail": "gh workflow run helios-lite-nightly --repo KooshaPari/HeliosLite --ref main",
+    "repo": "KooshaPari/HeliosLite",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790241305500
+  },
+  {
+    "request_id": "hook-d7566b423431b31e20fe057d56cfe694",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "head=feature/herdr-plugin-manifest, no --repo",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790240578598
+  },
+  {
+    "request_id": "hook-081d6178f55ffd69f32565b8cef30847",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh issue create QUOTED_DATA --title QUOTED_DATA QUOTED_DATA --body-file /tmp/jcode-unfold-issue-body",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790240539900
+  },
+  {
+    "request_id": "hook-a683332d46ba9fff95e5a91b0f239118",
+    "verdict": "UNKNOWN",
+    "detail": "gh release create v0.1.0 --title QUOTED_DATA --notes-file docs/changelog/0.1.0.md dist-release/macos",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1790240460848
+  },
+  {
+    "request_id": "hook-257c037df49631c9791f50cff5270816",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api -X POST repos/KooshaPari/PhenoRegistry/issues/574/comments -f QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1789897169303
+  },
+  {
+    "request_id": "hook-8454fb0a8a303fdae627cd2fe83f83fb",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api -X POST repos/KooshaPari/ShareCLI/issues/$pr/comments -f QUOTED_DATA 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1789896744541
+  },
+  {
+    "request_id": "hook-006c87894a8d01dde6bb530787d30660",
+    "verdict": "STILL_VALID",
+    "detail": "pr comment #574: state=MERGED on KooshaPari/PhenoRegistry",
+    "repo": "KooshaPari/PhenoRegistry",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1789896723772
+  },
+  {
+    "request_id": "hook-8e8094afbd1b488fba2fa35c968fc127",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api -X DELETE repos/KooshaPari/OmniRoute/git/refs/heads/pep-1.0-remediation 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1789892677793
+  },
+  {
+    "request_id": "hook-f8daf4ff12df0f7d1a4c2e5fd17d4880",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api -X PUT repos/KooshaPari/Melosviz/contents/.mergify.yml --input /tmp/quick-fix.json 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1789892173873
+  },
+  {
+    "request_id": "hook-e720dc627caf3120295b366408bdb948",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api -X PUT repos/KooshaPari/PhenoDesign/contents/.mergify.yml --input /tmp/phenodesign-mergify-fi",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1789890056659
+  },
+  {
+    "request_id": "hook-e88f8f24a5e6dbeef520ae8b0a5c6d62",
+    "verdict": "UNKNOWN",
+    "detail": "rm -rf phenodesign-fix 2>/dev/null",
+    "repo": null,
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1789886458141
+  },
+  {
+    "request_id": "hook-c05f3ef1022a21a0db427ac1298e5c95",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api repos/KooshaPari/AgilePlus/code-scanning/alerts/$n 2>",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1789872433200
+  },
+  {
+    "request_id": "hook-e0ad3a91b3ff8c6f8daa16af640552e7",
+    "verdict": "UNRESOLVABLE_CWD",
+    "detail": "gh api -X PATCH repos/KooshaPari/AgilePlus/code-scanning/alerts/5403 QUOTED_DATA -f state=dismissed ",
+    "repo": null,
+    "title": "Approve: GitHub API write",
+    "queued_at_ms": 1789872189296
+  },
+  {
+    "request_id": "hook-d37609124e693c970f22db1f8f23addc",
+    "verdict": "ALREADY_DONE",
+    "detail": "#746 already MERGED on KooshaPari/OmniRoute",
+    "repo": "KooshaPari/OmniRoute",
+    "title": "Approve: gh state-changing command",
+    "queued_at_ms": 1789870994878
+  }
+]

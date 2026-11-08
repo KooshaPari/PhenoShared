@@ -1,0 +1,155 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/OmniRoute
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/OmniRoute/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/OmniRoute/.git
+branch: main
+head_sha: cd9ca9fd1c872d95fa9377c9b000c0cd57518293
+upstream: origin/main
+upstream_sha: cd9ca9fd1c872d95fa9377c9b000c0cd57518293
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: kooshapari;origin;upstream
+--- dirty files (names only) ---
+extensions/argis/go.mod
+extensions/argis/go.sum
+package.json
+pnpm-lock.yaml
+--- untracked files (names only) ---
+.github/workflows/desktop-electrobun.yml
+.github/workflows/electron-release.yml
+apps/web/src/routes/dashboard/+page.server.ts
+desktop-electrobun/.env.example
+desktop-electrobun/.gitignore
+desktop-electrobun/README.md
+desktop-electrobun/electrobun.config.ts
+desktop-electrobun/justfile
+desktop-electrobun/package.json
+desktop-electrobun/src/bun/index.ts
+desktop-electrobun/src/views/index.html
+desktop-electrobun/tests/lifecycle.test.ts
+desktop-electrobun/tsconfig.json
+docs/guides/ELECTRON_GUIDE.md
+docs/i18n/pl/docs/guides/ELECTRON_GUIDE.md
+docs/research/archive/router-docs/README.md
+docs/research/archive/router-docs/reference/ACTUAL_ARCHITECTURE.md
+docs/research/archive/router-docs/reference/AGENTIC_LATENCY_OPTIMIZATION.md
+docs/research/archive/router-docs/reference/AGENTIC_LATENCY_OPTIMIZATION_2025.md
+docs/research/archive/router-docs/reference/AGENTS.md
+docs/research/archive/router-docs/reference/ANALYTICS_SYSTEM_ARCHITECTURE.md
+docs/research/archive/router-docs/reference/BI_DIRECTIONAL_GRAPHQL_IMPLEMENTATION.md
+docs/research/archive/router-docs/reference/CLAUDE.md
+docs/research/archive/router-docs/reference/COMPLETE_ARCHITECTURE_100.md
+docs/research/archive/router-docs/reference/COMPLETE_IMPLEMENTATION_PLAN.md
+docs/research/archive/router-docs/reference/CONSOLIDATION_PLAN.md
+docs/research/archive/router-docs/reference/DOCUMENTATION_CONSOLIDATION_INDEX.md
+docs/research/archive/router-docs/reference/DOCUMENTATION_CONSOLIDATION_PLAN.md
+docs/research/archive/router-docs/reference/DOCUMENTATION_CONSOLIDATION_SUMMARY.md
+docs/research/archive/router-docs/reference/DOCUMENTATION_EXECUTION_CHECKLIST.md
+docs/research/archive/router-docs/reference/DOCUMENTATION_FILE_MAPPING.md
+docs/research/archive/router-docs/reference/DOCUMENTATION_IMPLEMENTATION_GUIDE.md
+docs/research/archive/router-docs/reference/DOCUMENTATION_MASTER_README_TEMPLATE.md
+docs/research/archive/router-docs/reference/DOCUMENTATION_NECESSITY_ANALYSIS.md
+docs/research/archive/router-docs/reference/DOCUMENTATION_STRUCTURE_DIAGRAMS.md
+docs/research/archive/router-docs/reference/FINAL_ARCHITECTURE.md
+docs/research/archive/router-docs/reference/GO_PLUGIN_OPTIMIZATION.md
+docs/research/archive/router-docs/reference/IMPLEMENTATION_ROADMAP.md
+docs/research/archive/router-docs/reference/MERGE_IMPLEMENTATION_PLAN.md
+docs/research/archive/router-docs/reference/OPTIMIZATION_EXECUTIVE_BRIEF.md
+docs/research/archive/router-docs/reference/PYTHON_DSL_SPECIFICATION.md
+docs/research/archive/router-docs/reference/ROUTER_BENCHMARK_ARCHITECTURE.md
+docs/research/archive/router-docs/reference/SMARTCP_INTERNAL_API.md
+docs/research/archive/router-docs/reference/TOOL_CALL_OPTIMIZATION.md
+docs/research/archive/router-docs/reference/TOOL_DISCOVERY_COLD_START.md
+docs/research/archive/router-docs/reference/UNIFIED_ARCHITECTURE.md
+docs/research/archive/router-docs/reference/WARP.md
+docs/research/archive/router-docs/research/2025-agentic-ai-cost-optimization.md
+docs/research/archive/router-docs/research/COMPLETE_FINDINGS.md
+docs/research/archive/router-docs/research/CRITICAL_GAPS_ANALYSIS.md
+docs/research/archive/router-docs/research/DEEP_COMPARISON_ANALYSIS.md
+docs/research/archive/router-docs/research/GOOSE_QUICK_REFERENCE.md
+docs/research/archive/router-docs/research/GOOSE_RESEARCH_INDEX.md
+docs/research/archive/router-docs/research/GOOSE_RESEARCH_SUMMARY.md
+docs/research/archive/router-docs/research/GOOSE_SMARTCP_COMPARISON.md
+docs/research/archive/router-docs/research/GOOSE_SMART_TOOL_RESEARCH.md
+electron/README.md
+electron/assets/icon.icns
+electron/assets/icon.ico
+electron/assets/icon.png
+electron/assets/remoteServerPrompt.html
+electron/assets/tray-icon.png
+electron/lib/loginHeaderCapture.js
+electron/lib/remoteServerPreferences.js
+electron/lib/resolveNodeHelper.js
+electron/lib/resolveRemoteServerUrl.js
+electron/lib/resolveServerEntry.js
+electron/lib/serverReadiness.js
+electron/lib/windowClosePolicy.js
+electron/lib/windowLifecycle.js
+electron/loginManager.js
+electron/main.js
+electron/package.json
+electron/preload.js
+electron/processTree.js
+electron/remoteServerPromptPreload.js
+electron/remoteServerPromptRenderer.js
+electron/sqlite-inspection.js
+electron/types.d.ts
+scripts/build/afterpack-copy-node-modules.mjs
+scripts/build/electronRebuildPlan.mjs
+scripts/build/electronRuntimeDocs.mjs
+scripts/build/prepare-electrobun-web.mjs
+scripts/build/prepare-electron-standalone.mjs
+scripts/dev/smoke-electron-packaged.mjs
+scripts/release/merge-mac-update-manifest.mjs
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/anthropicStyle.ts
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/azure.ts
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/coding.ts
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/copilot.ts
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/enterprise.ts
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/genericConfig.ts
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/index.ts
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/openaiStyle.ts
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/specialty.ts
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/types.ts
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/vertex.ts
+src/app/api/providers/[id]/models/providerHandlers.disabled-by-tier1-cleanup/zed.ts
+src/lib/db/coreDriverInfo.ts
+src/lib/db/dbBackup.ts
+src/lib/db/dbCaptureRestore.ts
+src/lib/db/dbCoreTypes.ts
+src/lib/db/dbHealthCheck.ts
+src/lib/db/dbJsonMigration.ts
+src/lib/db/dbLegacyMigration.ts
+src/lib/db/dbSchema.ts
+src/shared/hooks/useElectron.ts
+src/sse/handlers/chat/chatComboUtils.ts
+src/sse/handlers/chat/chatValidation.ts
+storage.sqlite
+tests/performance/provider-routing-benchmark.test.ts
+tests/unit/build/electron-release-latest-yml.repro.test.ts
+tests/unit/electron-artifact-name-10947.test.ts
+tests/unit/electron-lazy-window.test.ts
+tests/unit/electron-login-header-capture.test.ts
+tests/unit/electron-main.test.ts
+tests/unit/electron-packaging.test.ts
+tests/unit/electron-preload.test.ts
+tests/unit/electron-processtree.test.ts
+tests/unit/electron-rebuild-spawn-win.test.ts
+tests/unit/electron-release-desktop-channel-8949.test.ts
+tests/unit/electron-release-efficiency.test.ts
+tests/unit/electron-remote-server.test.ts
+tests/unit/electron-resolve-node-executable-7941.test.ts
+tests/unit/electron-resolve-server-entry.test.ts
+tests/unit/electron-server-readiness.test.ts
+tests/unit/electron-smoke-script.test.ts
+tests/unit/electron-sqlite-prebuild.test.ts
+tests/unit/electron-window-close-policy.test.ts
+worklogs/2026-10-27-reset-aware-pool-wipe-regression.md
+--- stash list (ref|sha|subject) ---
+stash@{0}|8f37737e19b75df39e312f4dee3e2ace9c5af4e7|On (no branch): wip unverified: modelLifecycle catalog-allowed retired ids (10:54Z)
+stash@{1}|2b7ca513d4db28dbaf49eb7f4dd98b1edf5743e6|autostash
+stash@{2}|a9de3804b0e823214d9b92cdba4581e249f50737|On main: OmniRoute-P30-stash-2026-10-14

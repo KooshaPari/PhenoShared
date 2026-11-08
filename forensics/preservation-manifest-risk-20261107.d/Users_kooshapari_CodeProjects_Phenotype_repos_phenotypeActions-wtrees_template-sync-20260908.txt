@@ -1,0 +1,42 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotypeActions-wtrees/template-sync-20260908
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotypeActions-wtrees/template-sync-20260908/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotypeActions-wtrees/template-sync-20260908/.git
+branch: fix/template-policy-contract-20260908
+head_sha: 5d96ef01866dada931e74c0cbd75d0e53e655659
+upstream: origin/fix/template-policy-contract-20260908
+upstream_sha: 5d96ef01866dada931e74c0cbd75d0e53e655659
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+CLAUDE.md
+CODEOWNERS
+README.md
+actions/template-sync/action.yml
+docs/sessions/20260908-action-contracts/01_RESEARCH.md
+docs/stage-gates-canary-dry-run-2026-03-03.md
+docs/stage-gates-canary-readiness-matrix-2026-03-03-run-22633353020.csv
+docs/stage-gates-canary-readiness-matrix-2026-03-03.csv
+docs/stage-gates-canary-readiness-matrix-2026-03-03.md
+docs/stage-gates-canary-remediation-2026-03-03-run-22633353020.md
+docs/stage-gates-canary-summary-table-2026-03-03-run-22633353020.md
+docs/stage-gates-next-repo-rollout-2026-03-03-run-22633353020.csv
+docs/stage-gates-next-repo-rollout-2026-03-03-run-22633353020.json
+docs/template-sync-canary-readiness.md
+docs/workflow-migration-audit.md
+open_prs.json
+open_prs_full.json
+renovate.json
+tests/test_action_contracts.py
+--- untracked files (names only) ---
+docs/audit/ACTION_PLAN.md
+docs/audit/BASELINE.md
+docs/audit/HYPOTHESES.md
+docs/audit/ROLE_DECISION.md
+--- stash list (ref|sha|subject) ---
+

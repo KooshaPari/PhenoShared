@@ -1,0 +1,159 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/nanovms-wtrees/kvm-fail-closed-20260908
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/nanovms-wtrees/kvm-fail-closed-20260908/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/nanovms-wtrees/kvm-fail-closed-20260908/.git
+branch: fix/kvm-lifecycle-fail-closed-20260908
+head_sha: 03aa25e324b1e66c02854ff43a3e9a5eec2a4815
+upstream: origin/fix/kvm-lifecycle-fail-closed-20260908
+upstream_sha: 03aa25e324b1e66c02854ff43a3e9a5eec2a4815
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+AGENTS.md
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+Cargo.toml
+FUNDING.yml
+README.md
+audits/A4-nanovms-archive-confirm.md
+cmd/nanovms/main.go
+cmd/nvms/main.go
+cmd/nvms/tier.go
+crates/ffi_utils/Cargo.toml
+deploy/k8s/nvms-daemon.yaml
+docs/AGILEPLUS-SETUP.md
+docs/adr/ADR-001-language-selection.md
+docs/adr/ADR-002-three-tier-isolation.md
+docs/config.md
+docs/dev-loop.md
+docs/ffi/MOBILE.md
+docs/guides/quickstart.md
+docs/operations/iconography/SPEC.md
+docs/operations/journey-traceability.md
+docs/performance.md
+go.mod
+internal/adapters/containers/containers.go
+internal/adapters/containers/containers_test.go
+internal/adapters/firecracker/firecracker.go
+internal/adapters/firecracker/firecracker_test.go
+internal/adapters/gvisor/gvisor.go
+internal/adapters/gvisor/gvisor_test.go
+internal/adapters/mac/lifecycle.go
+internal/adapters/mac/lister.go
+internal/adapters/mac/mac.go
+internal/adapters/mac/mac_test.go
+internal/adapters/mac/sandbox_layer.go
+internal/adapters/podman/podman.go
+internal/adapters/process/process.go
+internal/adapters/process/process_test.go
+internal/adapters/sandbox.go
+internal/adapters/sandbox/adapter.go
+internal/adapters/sandbox/e2e_test.go
+internal/adapters/sandbox/fuzztest/fuzz_test.go
+internal/adapters/sandbox/helpers.go
+internal/adapters/sandbox/landlock.go
+internal/adapters/sandbox/native.go
+internal/adapters/sandbox/native_test.go
+internal/adapters/sandbox/port_asserts.go
+internal/adapters/sandbox/sandbox.go
+internal/adapters/sandbox/sandbox_helpers_test.go
+internal/adapters/sandbox/seccomp.go
+internal/adapters/sandbox/wasmtime.go
+internal/adapters/wasm/wasm.go
+internal/api/router.go
+internal/api/router_test.go
+internal/plugin/plugin_test.go
+internal/plugin/sample/sample.go
+internal/ports/ports.go
+internal/ports/stubs.go
+mobile/android-companion/Cargo.toml
+mobile/android-companion/aar/AndroidManifest.xml
+mobile/android-companion/src/jni_bridge.rs
+mobile/android-companion/src/lib.rs
+mobile/ios-companion/Cargo.toml
+mobile/macos-tray/Cargo.toml
+mobile/macos-tray/src/lib.rs
+mobile/macos-tray/swift/NvmsTray.swift
+pkg/config/config.go
+pkg/deploy/deploy.go
+pkg/environment/contracts.go
+pkg/environment/inspector.go
+pkg/environment/profiles.go
+pkg/environment/provider.go
+pkg/environment/provider_test.go
+pkg/environment/toolkit.go
+pkg/environment/wsl.go
+pkg/orchestrate/composition.go
+pkg/orchestrate/composition_test.go
+pkg/orchestrate/engine_test.go
+pkg/orchestrate/evaluation.go
+pkg/orchestrate/evaluation_inspector.go
+pkg/orchestrate/evaluation_test.go
+pkg/orchestrate/orchestrate.go
+pkg/orchestrate/sandbox_dispatcher.go
+pkg/orchestrate/sandbox_dispatcher_test.go
+pkg/orchestrate/service_lifecycle.go
+pkg/orchestrate/service_lifecycle_test.go
+pkg/pheno-integration/integration.go
+pkg/runtime/runtime.go
+pkg/tier/applevz.go
+pkg/tier/cloudhv.go
+pkg/tier/crosvm.go
+pkg/tier/defaults.go
+pkg/tier/distroless.go
+pkg/tier/docker.go
+pkg/tier/firecracker.go
+pkg/tier/gvisor.go
+pkg/tier/gvisordocker.go
+pkg/tier/hyperkit.go
+pkg/tier/jail.go
+pkg/tier/kata.go
+pkg/tier/kubevirt.go
+pkg/tier/kvm.go
+pkg/tier/kvm_test.go
+pkg/tier/landlock.go
+pkg/tier/lima.go
+pkg/tier/native.go
+pkg/tier/nitrorekf.go
+pkg/tier/pledge.go
+pkg/tier/podman.go
+pkg/tier/qemu.go
+pkg/tier/registry.go
+pkg/tier/sandboxexec.go
+pkg/tier/seccomp.go
+pkg/tier/sev.go
+pkg/tier/systemdnspawn.go
+pkg/tier/tdx.go
+pkg/tier/tiers_test.go
+pkg/tier/userns.go
+pkg/tier/virtcontainers.go
+pkg/tier/wasm.go
+pkg/tier/wolfi.go
+pkg/tier/youki.go
+pkg/validate/validate.go
+renovate.json
+sdk/rust/Cargo.toml
+tests/e2e/gvisor_e2e_test.go
+tests/e2e/native_e2e_test.go
+tools/update/check.rs
+windows/scm-host/Cargo.toml
+worklog/2026-06-23-nanovms-portable.md
+--- untracked files (names only) ---
+.evidence/README.md
+.evidence/golangci-lint-new-from-rev.txt
+.evidence/local-toolchain.txt
+.evidence/oracle-linux-cross-compile-transcript.txt
+.evidence/oracle-post-fix-transcript.txt
+.evidence/oracle-pre-fix-transcript.txt
+.evidence/pkg-tier-full-transcript.txt
+.evidence/postfix-positive-test-transcript.txt
+.evidence/zz_negative_oracle_linux_test.go
+.evidence/zz_negative_oracle_test.go
+--- stash list (ref|sha|subject) ---
+

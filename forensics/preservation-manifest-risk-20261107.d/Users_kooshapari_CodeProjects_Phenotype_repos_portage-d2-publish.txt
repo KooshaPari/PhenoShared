@@ -1,0 +1,23 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/portage-d2-publish
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/portage/.git/worktrees/portage-d2-publish
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/portage/.git
+branch: d2-publish-fail-closed
+head_sha: 7593f02f9b370edbbbf447d44c17645db3d19316
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: _orphan_src_portage;agileplus-local;origin;upstream
+--- dirty files (names only) ---
+.github/workflows/nightly.yml
+crates/harbor-bun-viewer/dist/client.js
+crates/harbor-bun-viewer/dist/style.css
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

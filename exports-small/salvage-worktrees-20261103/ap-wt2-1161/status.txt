@@ -1,0 +1,10 @@
+UU .github/workflows/coverage.yml
+M  .github/workflows/mutation.yml
+M  .github/workflows/release-crates.yml
+M  .github/workflows/security.yml
+UU Cargo.lock
+M  Cargo.toml
+M  crates/agileplus-cli/src/commands/mvp.rs
+UU deny.toml
+M  deploy/selfhost/Caddy.operator-alpha.caddy
+A  middleware.ts

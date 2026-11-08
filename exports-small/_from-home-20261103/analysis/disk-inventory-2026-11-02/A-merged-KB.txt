@@ -1,0 +1,291 @@
+72269964	OK	Library
+60373332	OK	.jcode
+39126612	OK	.Trash
+13657720	OK	.rustup
+11809672	OK	go
+11617492	OK	.cargo
+11397508	OK	Documents
+10896660	OK	.local
+10837636	OK	.cache
+10500472	OK	.bun
+10004700	OK	Downloads
+8686908	OK	.colima
+7658500	OK	.codex
+6853080	OK	ComfyUI
+6075384	OK	Applications
+5875652	OK	.kiro
+4763236	OK	.omlx
+4266544	OK	.pr948-work.FD5cn1
+4198456	OK	Pictures
+4172324	OK	.npm
+3688976	OK	.airlock
+3393276	OK	.config
+3224248	OK	.cursor
+3155304	OK	.forge.pre-migrate.bak
+3008672	OK	.factory
+2605632	OK	.fleet-rebase
+2497404	OK	.hermes
+2055748	OK	.preservation-work
+2036336	OK	.github-actions-runner
+1562196	OK	.paperclip
+1492700	OK	.claude
+1380944	OK	Movies
+1214128	OK	.kcode
+1205928	OK	.jcode-scratch
+943756	OK	.no-mistakes
+898312	OK	.pr948-pristine.qeFHPV
+896456	OK	.nuget
+786460	OK	.local-codex
+447360	OK	Music
+357372	OK	sdk
+304396	OK	.gradle
+303724	OK	.linkedin-mcp-chrome-profile
+284596	OK	.sonar
+280556	OK	bin
+238392	OK	Splice
+188508	OK	.gemini
+160972	OK	.helioslite
+130812	OK	.loop
+125908	OK	flutter-sdk
+123212	OK	.harnessdesk
+112884	OK	.hutch
+100524	OK	.vibe-kanban
+99440	OK	xirp
+73504	OK	preservation-evidence
+49068	OK	.copilot
+44552	OK	rawbackup
+38220	OK	.omniroute.bak-1788582603
+38128	OK	.thegent
+33356	OK	Desktop
+33232	OK	.dx
+32000	OK	.gem
+30132	OK	drive-reorg-20261027
+28292	OK	.bundle
+22888	OK	.augment
+12920	OK	.omniroute
+10496	OK	.agileplus
+10088	OK	.forge.db.bak-20260704-221941
+10088	OK	.forge.db.backup-20260626-070048
+10088	OK	.forge.db.backup-20260626-070043
+8732	OK	.parsec
+6624	OK	.sharecli
+6464	OK	.kilo
+5688	OK	.jcode_scratch
+4952	OK	.cli-proxy-api
+3608	OK	.agents
+2572	OK	.zai
+2564	OK	.pheno-harness
+1464	OK	.pi
+900	OK	Exports
+736	OK	logs
+680	OK	.wrangler
+616	OK	.docker
+600	OK	.matplotlib
+572	OK	.atuin
+512	OK	.dspy_cache
+444	OK	.mcp-auth
+440	OK	.agileplus-mcp-backups
+332	OK	.gnupg
+256	OK	reports
+248	OK	.zsh_sessions
+240	OK	usageops.md
+228	OK	superpowers
+204	OK	.claude.json
+180	OK	AGENTS.md
+176	OK	AGENTS.md.bak-20261030-165956
+164	OK	docs
+164	OK	AGENTS.md.pre-20261029-delegation.bak
+148	OK	.infisical
+132	OK	usageops-1029
+112	OK	.cmuxterm
+108	OK	.ssh
+108	OK	.sky
+104	OK	pose-export-v47.json
+84	OK	.airlock-v2
+76	OK	v5-test.keychain
+76	OK	.codex-dev-support
+68	OK	update.rs.bak
+68	OK	cat-refactor.update.rs.bak
+60	OK	.zhistory
+60	OK	.deskops
+52	OK	.zcompdump
+52	OK	.ruff_cache
+48	OK	.desktop-commander-device
+44	OK	ALL.pem
+40	OK	.sigstore
+40	OK	.qwen
+40	OK	.orca
+36	OK	lit.md
+36	OK	.zsh_history
+36	OK	.DS_Store
+32	OK	.semgrep
+32	OK	.forge.db.bak-20260704-221941-shm
+32	OK	.forge.db.backup-20260626-070048-shm
+32	OK	.forge.db.backup-20260626-070043-shm
+32	OK	.forge.db-shm
+28	OK	dispatch
+28	OK	.hypothesis
+24	OK	.zshrc.bak-instinct-20261009
+24	OK	.zshrc.bak-20261029-shell-startup
+24	OK	.zshrc
+24	OK	.vscode-shared
+24	OK	.viminfo
+24	OK	.gateguard
+24	OK	.fly
+24	OK	.dotnet
+20	OK	.zsh_safeguards.zsh
+20	OK	.astah
+16	OK	CLAUDE.md
+16	OK	.squab
+16	OK	.researchledger
+16	OK	.pytest_cache
+16	OK	.phenotype
+16	OK	.harnesses-shared
+16	OK	.dart-tool
+12	OK	feat.md
+12	OK	exposure-audit-20261017-1309.tgz
+12	OK	cow-terminal-liveness.rs.bak
+12	OK	cow-terminal-liveness.patch
+12	OK	1824-model-picker.patch
+12	OK	.zshrc.local
+12	OK	.zshrc.bak.2026-08-01_02-45-43
+12	OK	.workos
+12	OK	.substrate
+12	OK	.remember
+12	OK	.oci
+12	OK	.forge.migration-bak
+12	OK	.clyde
+12	OK	.bash_history
+8	OK	what.md
+8	OK	update_product.rs.bak
+8	OK	crates
+8	OK	codex-sharecli-prompt.txt
+8	OK	chats.md
+8	OK	cat-refactor.update_product.rs.bak
+8	OK	a3chat.md
+8	OK	a2.md
+8	OK	.zshrc.bak.2026-07-16_16-46-38
+8	OK	.zsh_worktree_governance.zsh
+8	OK	.zsh_protected_processes.zsh
+8	OK	.sqlite_history
+8	OK	.profile
+8	OK	.imbridge
+8	OK	.cloudflared
+8	OK	.claude-server-commander
+8	OK	.bashrc
+8	OK	.aspnet
+8	OK	.android
+4	OK	typescript
+4	OK	triage-20261017-0238.log
+4	OK	tmp-update-product-find.log
+4	OK	tailscale-ssh
+4	OK	t.md
+4	OK	session_palmtree_1789521601786_cdfc3359d9c75442.panic.log
+4	OK	relay.env
+4	OK	provider_declared_models.rs.hold
+4	OK	package.json
+4	OK	OrbStack
+4	OK	ocgo.env.rtf
+4	OK	nul
+4	OK	mc-du.txt
+4	OK	instinct-jcode-handshake.md
+4	OK	helpme.md
+4	OK	help.md
+4	OK	firefox-runtime-notes.md
+4	OK	extract.py
+4	OK	error.log
+4	OK	err.md
+4	OK	crontab.bak-20261029-235737
+4	OK	cleanup-20261015-2351.log
+4	OK	auth_test.log
+4	OK	agents-reporter.js
+4	OK	a3.md
+4	OK	1out.tt
+4	OK	1C-cUkcode
+4	OK	1
+4	OK	.zshenv.bak-20261029-160907
+4	OK	.zshenv
+4	OK	.zprofile
+4	OK	.Xauthority
+4	OK	.workos-backups
+4	OK	.wget-hsts
+4	OK	.storybook
+4	OK	.secrets.env
+4	OK	.ripgreprc
+4	OK	.rgignore
+4	OK	.produce-mode
+4	OK	.phinbox
+4	OK	.pheno-keys
+4	OK	.npmrc
+4	OK	.nimble
+4	OK	.mcp.json
+4	OK	.lesshst
+4	OK	.kirocrew.breadcrumb
+4	OK	.jupyter
+4	OK	.jcode-scratch-svelte-check2.log
+4	OK	.jcode-scratch-svelte-check.log
+4	OK	.jcode-bridge
+4	OK	.ipython
+4	OK	.infisical.json
+4	OK	.homebrew
+4	OK	.gitmessage
+4	OK	.gitignore_global
+4	OK	.gitignore
+4	OK	.gitconfig.bak
+4	OK	.gitconfig
+4	OK	.forgecode
+4	OK	.env
+4	OK	.cups
+4	OK	.crontab.tmptest.txt
+4	OK	.crontab.repointed.txt
+4	OK	.crontab.pre-repoint.txt
+4	OK	.crontab.orig2.txt
+4	OK	.crontab.cargo-prune.txt
+4	OK	.crontab.backup.txt
+4	OK	.cron-real-test.marker
+4	OK	.composio
+4	OK	.chirp
+4	OK	.chelper
+4	OK	.CFUserTextEncoding
+4	OK	.cargo_target_probe.txt
+4	OK	.cargo_t2.txt
+4	OK	.cargo_t2_sized.txt
+4	OK	.bash_profile.bak-20261030-021426
+4	OK	.bash_profile.bak-20260911T0607Z
+4	OK	.bash_profile
+4	OK	.argismonitor
+4	OK	.appium
+4	OK	-
+0		workplace
+0		Public
+0		paperclip-workspace
+0		out.tt
+0		herdr-wiring.md
+0		CodeProjects
+0		.zshrc.agent
+0		.zcompaudit-last
+0		.tmp_tests
+0		.thumbnails
+0		.tart
+0		.swiftpm
+0		.snipe
+0		.python_history
+0		.pheno-tmp
+0		.ops
+0		.nix-profile
+0		.minio
+0		.klipdot
+0		.gsutil
+0		.forge.pre-migrate-inventory.txt
+0		.forge.db.bak-20260704-221941-wal
+0		.forge.db.backup-20260626-070048-wal
+0		.forge.db.backup-20260626-070043-wal
+0		.forge.db-wal
+0		.forge.db
+0		.forge
+0		.flC398304E
+0		.commit-pending-refactor
+0		.cmux
+0		.cargo-build-slots
+0		.biome
+0		.benchmarks

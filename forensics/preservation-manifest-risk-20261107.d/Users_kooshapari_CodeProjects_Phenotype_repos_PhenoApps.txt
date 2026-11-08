@@ -1,0 +1,24 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps/.git
+branch: apps-extract
+head_sha: 76fabcc9af65950a55593174d8d531fce95e377d
+upstream: origin/apps-extract
+upstream_sha: 76fabcc9af65950a55593174d8d531fce95e377d
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+archive/PhenoInfra/iac/oci-lottery/dist/phenotype-oci-lottery.plist
+archive/PhenoInfra/sites/byterail-landing/dist/index.html
+archive/PhenoInfra/sites/phenoai-landing/dist/index.html
+archive/PhenoInfra/sites/phenolab-landing/dist/index.html
+--- untracked files (names only) ---
+docs/sessions/2026-10-14-all-projs-polish/phenoapps-scout-report.md
+--- stash list (ref|sha|subject) ---
+

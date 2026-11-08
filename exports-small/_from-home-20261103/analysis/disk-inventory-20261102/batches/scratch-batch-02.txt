@@ -1,0 +1,13 @@
+/Users/kooshapari/.jcode/scratch/pr684
+/Users/kooshapari/.jcode/scratch/omniroute-build-isolated-82344-1793237526566
+/Users/kooshapari/.jcode/scratch/final-registry
+/Users/kooshapari/.jcode/scratch/fresh-v129
+/Users/kooshapari/.jcode/scratch/verify-v128-b2
+/Users/kooshapari/.jcode/scratch/wt-1161-clean
+/Users/kooshapari/.jcode/scratch/triage-a
+/Users/kooshapari/.jcode/scratch/triage-b
+/Users/kooshapari/.jcode/scratch/master_tree
+/Users/kooshapari/.jcode/scratch/upstream-0991-src
+/Users/kooshapari/.jcode/scratch/wt-civis-ps1
+/Users/kooshapari/.jcode/scratch/wt-civis-mr1629
+/Users/kooshapari/.jcode/scratch/wt-civis-deny

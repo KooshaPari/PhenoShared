@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/wt-airlock-pr16-observer-failures
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-aa-dep-AirLock/.git/worktrees/wt-airlock-pr16-observer-failures
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-aa-dep-AirLock/.git
+branch: codex/pr16-observer-failures
+head_sha: 16a9fd8feaa25618a7b18b0b3efc05703bad10ea
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin;upstream
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+.ws.json
+--- stash list (ref|sha|subject) ---
+

@@ -1,0 +1,23 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/asset-engine
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/asset-engine/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/asset-engine/.git
+branch: main
+head_sha: ebba40768b10ba2a6439fd074ed2d32459b45a2c
+upstream: origin/main
+upstream_sha: ebba40768b10ba2a6439fd074ed2d32459b45a2c
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+CODEOWNERS
+MIGRATION.md
+README.md
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

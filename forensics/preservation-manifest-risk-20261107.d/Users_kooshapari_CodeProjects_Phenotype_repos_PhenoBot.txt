@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot
+bucket: STASHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot/.git
+branch: main
+head_sha: dd81457aa2bcf377fd39a82f94ae4a126a1238a1
+upstream: origin/main
+upstream_sha: dd81457aa2bcf377fd39a82f94ae4a126a1238a1
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|a3322c16128c3831ae5a98625d4a04c5980959dc|WIP on docs/story-ledger-2026-10-21: 96c10c6 docs(ledger): add commit-scale story ledger for PhenoBot

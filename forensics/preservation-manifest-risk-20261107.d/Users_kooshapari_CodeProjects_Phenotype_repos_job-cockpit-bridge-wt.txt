@@ -1,0 +1,44 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/job-cockpit-bridge-wt
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/cockpit-source/.git/worktrees/job-cockpit-bridge-wt
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/cockpit-source/.git
+branch: main
+head_sha: ef7d441143b81e8b88bdc6ed06f2e6d0c909f2a1
+upstream: origin/main
+upstream_sha: 468933d13a0117a91ecec1c56dbe22f648cc1fbf
+ahead_live: 0  behind_live: 7
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+agent-comms/README.md
+collector/__pycache__/canonicalize.cpython-314.pyc
+collector/__pycache__/collect.cpython-314.pyc
+collector/__pycache__/employer_policy.cpython-314.pyc
+collector/__pycache__/incident_policy.cpython-314.pyc
+collector/__pycache__/official_probe.cpython-314.pyc
+collector/__pycache__/probe_live.cpython-314.pyc
+collector/__pycache__/sync_to_worker.cpython-314.pyc
+collector/__pycache__/test_canonical_snapshot.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_canonicalize.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_collect.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_dispensary_accessory.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_employer_policy.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_incident_policy.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_official_probe.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_probe_live.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_schema_contract.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_sync_to_worker.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_sync_to_worker.cpython-314.pyc
+collector/__pycache__/test_triage.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_whatnot.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/test_worker_safety.cpython-314-pytest-9.1.1.pyc
+collector/__pycache__/triage.cpython-314.pyc
+collector/__pycache__/whatnot.cpython-314.pyc
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

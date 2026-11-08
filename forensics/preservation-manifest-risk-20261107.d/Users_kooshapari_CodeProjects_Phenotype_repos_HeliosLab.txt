@@ -1,0 +1,27 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/HeliosLab
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/HeliosLab/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/HeliosLab/.git
+branch: main
+head_sha: 48b12e16e65f8d44a26392019ce4b5285eadc977
+upstream: origin/main
+upstream_sha: 71b39c3359bd3bb767a3399721d164dbe7d47e9e
+ahead_live: 0  behind_live: 4
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: no-mistakes;origin
+--- dirty files (names only) ---
+.github/workflows/native.yml
+.github/workflows/sonarcloud.yml
+bun.lock
+package.json
+tools/typecheck-owned.ts
+--- untracked files (names only) ---
+docs/dossiers/DOSSIER.md
+tools/typecheck-owned.test.ts
+tsconfig.tests.json
+--- stash list (ref|sha|subject) ---
+stash@{0}|240b62a683eb3ea93e3bf533b3e4bfd3a0931126|WIP on main: 3bb79cff fix(format): add trailing newline to deps-changelog.json

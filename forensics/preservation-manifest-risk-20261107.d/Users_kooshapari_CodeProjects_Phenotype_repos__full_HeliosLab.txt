@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/_full_HeliosLab
+bucket: CLEAN-PUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/_full_HeliosLab/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/_full_HeliosLab/.git
+branch: main
+head_sha: 3c3e63985d52ec9f4bdf4b9ca7e5c94e1f727082
+upstream: origin/main
+upstream_sha: 71b39c3359bd3bb767a3399721d164dbe7d47e9e
+ahead_live: 0  behind_live: 114
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

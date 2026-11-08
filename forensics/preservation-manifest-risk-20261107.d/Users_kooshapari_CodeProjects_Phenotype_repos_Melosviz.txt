@@ -1,0 +1,37 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Melosviz
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Melosviz/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Melosviz/.git
+branch: main
+head_sha: f80f8cf5934ecc9bd3de0fc47fe4734cd5523735
+upstream: origin/main
+upstream_sha: 923dc66997ebcf06a3941bcd1325eabccbf394f2
+ahead_live: 0  behind_live: 25
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+CODE_OF_CONDUCT.md
+README.md
+Taskfile.yml
+api-spec/studio-pipeline.openapi.yaml
+crates/melosviz-mir/Cargo.toml
+desktop/electrobun.config.ts
+docs/PACKAGING.md
+docs/WAVE_P1PQ_MERGE_STATUS.md
+packages/brand-tokens/package.json
+packages/ui/package.json
+packaging/homebrew-tap/Formula/melosviz.rb.template
+packaging/scoop-bucket/melosviz.json.template
+packaging/winget/manifests/kooshapari/Melosviz/melosviz.installer.yaml.template
+packaging/winget/manifests/kooshapari/Melosviz/melosviz.yaml.template
+sdk/rust/Cargo.toml
+sdk/ts/package.json
+trace-gate.toml
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

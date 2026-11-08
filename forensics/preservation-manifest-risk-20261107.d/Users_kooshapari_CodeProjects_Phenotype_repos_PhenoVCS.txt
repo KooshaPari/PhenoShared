@@ -1,0 +1,41 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoVCS
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoVCS/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoVCS/.git
+branch: main
+head_sha: 0cd9f5664b4dd45d65736863f9d00e8b63e3fd9f
+upstream: origin/main
+upstream_sha: 0cd9f5664b4dd45d65736863f9d00e8b63e3fd9f
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+CODEOWNERS
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+FUNDING.yml
+README.md
+SECURITY.md
+crates/airlock-v2/README.md
+crates/clap-ext/Cargo.toml
+crates/pheno-tracing/CHANGELOG.md
+crates/pheno-tracing/SPEC.md
+crates/pheno-tracing/WORKLOG.md
+docs/boundary/DISPOSITION.md
+docs/boundary/PhenoVCS.md
+docs/intent/PhenoVCS.md
+docs/journeys/manifests/README.md
+docs/operations/iconography/SPEC.md
+docs/operations/journey-traceability.md
+justfile
+renovate.json
+tooling/legacy-enforcement/policy/rules.yaml
+tooling/legacy-enforcement/scanner/legacy_tooling_scanner.py
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops-bridge-20261019
+bucket: CLEAN-PUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/.git/worktrees/harness-ops-bridge-20261019
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops/.git
+branch: feat/discord-bridge-daemon
+head_sha: 64b30b8a0140b1cb9261e9b729dba509a02f7dff
+upstream: main
+upstream_sha: 10bd2386c42eaac4c698614c16ae5ae92abe422a
+ahead_live: 0  behind_live: 24
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

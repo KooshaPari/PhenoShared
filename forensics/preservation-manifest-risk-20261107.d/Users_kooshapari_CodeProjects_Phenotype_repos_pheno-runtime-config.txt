@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/pheno-runtime-config
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/pheno-runtime-config/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/pheno-runtime-config/.git
+branch: main
+head_sha: bc69a63d6367a26193b7fa7fdf72a7eb75d96812
+upstream: origin/main
+upstream_sha: bc69a63d6367a26193b7fa7fdf72a7eb75d96812
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

@@ -1,0 +1,528 @@
+diff --git a/crates/tracera-server/src/router.rs b/crates/tracera-server/src/router.rs
+index e11f741b87..cab5b90291 100644
+--- a/crates/tracera-server/src/router.rs
++++ b/crates/tracera-server/src/router.rs
+@@ -1,7 +1,13 @@
++#[path = "routes/codex.rs"]
++mod codex_routes;
++#[path = "routes/equivalences.rs"]
++mod equivalences_routes;
+ #[path = "routes/graph.rs"]
+ mod graph_routes;
+ #[path = "routes/items.rs"]
+ mod item_routes;
++#[path = "routes/libraries.rs"]
++mod libraries_routes;
+ #[path = "routes/specs.rs"]
+ mod specs_routes;
+ use axum::{
+@@ -122,6 +128,9 @@ pub(crate) fn build_router_with_auth(
+     let workos_router = build_workos_router::<AppState>(state.workos_client.clone());
+     Router::new()
+         .merge(specs_routes::routes())
++        .merge(codex_routes::routes())
++        .merge(libraries_routes::routes())
++        .merge(equivalences_routes::routes())
+         .route("/healthz", get(crate::health::healthz))
+         .route("/health", get(crate::health::health))
+         .route("/readyz", get(crate::health::readyz))
+@@ -252,14 +261,9 @@ pub(crate) fn build_router_with_auth(
+         .nest("/auth/workos", workos_router)
+         // Equivalences
+         .route("/api/v1/equivalences", any(not_implemented))
+-        .route("/api/v1/equivalences/{id}", any(not_implemented))
+         .route("/api/v1/equivalences/confirm", any(not_implemented))
+         .route("/api/v1/equivalences/reject", any(not_implemented))
+         .route("/api/v1/equivalences/batch", any(not_implemented))
+-        .route(
+-            "/api/v1/projects/{project_id}/equivalences",
+-            any(not_implemented),
+-        )
+         .route(
+             "/api/v1/projects/{project_id}/equivalences/{id}",
+             any(not_implemented),
+@@ -272,10 +276,6 @@ pub(crate) fn build_router_with_auth(
+             "/api/v1/projects/{project_id}/equivalences/projections",
+             any(not_implemented),
+         )
+-        .route(
+-            "/api/v1/projects/{project_id}/equivalences/detect",
+-            any(not_implemented),
+-        )
+         .route(
+             "/api/v1/projects/{project_id}/equivalences/batch",
+             any(not_implemented),
+@@ -320,18 +320,10 @@ pub(crate) fn build_router_with_auth(
+         )
+         // Component library
+         .route("/api/v1/libraries", any(not_implemented))
+-        .route("/api/v1/libraries/{id}", any(not_implemented))
+-        .route("/api/v1/libraries/{id}/components", any(not_implemented))
+         .route("/api/v1/libraries/{id}/tokens", any(not_implemented))
+         .route("/api/v1/components", any(not_implemented))
+-        .route("/api/v1/components/{id}", any(not_implemented))
+-        .route("/api/v1/components/{id}/usage", any(not_implemented))
+         .route("/api/v1/tokens", any(not_implemented))
+         // Codex / Docs / AI
+-        .route(
+-            "/api/v1/projects/{project_id}/codex/auth-status",
+-            any(not_implemented),
+-        )
+         .route(
+             "/api/v1/projects/{project_id}/codex/sessions",
+             any(not_implemented),
+diff --git a/crates/tracera-server/src/routes/codex.rs b/crates/tracera-server/src/routes/codex.rs
+new file mode 100644
+index 0000000000..31822273f3
+--- /dev/null
++++ b/crates/tracera-server/src/routes/codex.rs
+@@ -0,0 +1,75 @@
++//! No corresponding domain repository methods or SQLite tables exist.
++//! Keep unavailable capabilities explicit rather than deriving unrelated records.
++use axum::{extract::MatchedPath, http::StatusCode, routing::any, Json, Router};
++use serde::Serialize;
++
++#[derive(Serialize)]
++struct Unavailable {
++    error: &'static str,
++    route: String,
++}
++
++async fn unavailable(path: MatchedPath) -> impl axum::response::IntoResponse {
++    metrics::counter!("tracera_stub_responses_total", "route" => path.as_str().to_owned())
++        .increment(1);
++    (
++        StatusCode::NOT_IMPLEMENTED,
++        [("x-tracera-not-implemented", "true")],
++        Json(Unavailable {
++            error: "not_implemented",
++            route: path.as_str().to_owned(),
++        }),
++    )
++}
++
++pub(super) fn routes<S: Clone + Send + Sync + 'static>() -> Router<S> {
++    Router::new().route(
++        "/api/v1/projects/{project_id}/codex/auth-status",
++        any(unavailable),
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use axum::{
++        body::{to_bytes, Body},
++        http::Request,
++    };
++    use tower::ServiceExt;
++
++    #[tokio::test]
++    async fn route_1_returns_template_501_for_reads_and_mutations() {
++        let template = "/api/v1/projects/{project_id}/codex/auth-status";
++        let path = template
++            .replace("{project_id}", "project-a")
++            .replace("{id}", "missing-id");
++        for method in ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] {
++            let response = routes::<()>()
++                .oneshot(
++                    Request::builder()
++                        .method(method)
++                        .uri(format!("{path}?ignored=private-value"))
++                        .header("content-type", "application/json")
++                        .body(Body::from("{invalid-json"))
++                        .unwrap(),
++                )
++                .await
++                .unwrap();
++            assert_eq!(
++                response.status(),
++                StatusCode::NOT_IMPLEMENTED,
++                "{method} {path}"
++            );
++            assert_eq!(response.headers()["content-type"], "application/json");
++            assert_eq!(response.headers()["x-tracera-not-implemented"], "true");
++            let body: serde_json::Value =
++                serde_json::from_slice(&to_bytes(response.into_body(), 4096).await.unwrap())
++                    .unwrap();
++            assert_eq!(
++                body,
++                serde_json::json!({"error": "not_implemented", "route": template})
++            );
++        }
++    }
++}
+diff --git a/crates/tracera-server/src/routes/equivalences.rs b/crates/tracera-server/src/routes/equivalences.rs
+new file mode 100644
+index 0000000000..e5fc7f9eb5
+--- /dev/null
++++ b/crates/tracera-server/src/routes/equivalences.rs
+@@ -0,0 +1,149 @@
++//! No corresponding domain repository methods or SQLite tables exist.
++//! Keep unavailable capabilities explicit rather than deriving unrelated records.
++use axum::{extract::MatchedPath, http::StatusCode, routing::any, Json, Router};
++use serde::Serialize;
++
++#[derive(Serialize)]
++struct Unavailable {
++    error: &'static str,
++    route: String,
++}
++
++async fn unavailable(path: MatchedPath) -> impl axum::response::IntoResponse {
++    metrics::counter!("tracera_stub_responses_total", "route" => path.as_str().to_owned())
++        .increment(1);
++    (
++        StatusCode::NOT_IMPLEMENTED,
++        [("x-tracera-not-implemented", "true")],
++        Json(Unavailable {
++            error: "not_implemented",
++            route: path.as_str().to_owned(),
++        }),
++    )
++}
++
++pub(super) fn routes<S: Clone + Send + Sync + 'static>() -> Router<S> {
++    Router::new()
++        .route(
++            "/api/v1/projects/{project_id}/equivalences",
++            any(unavailable),
++        )
++        .route("/api/v1/equivalences/{id}", any(unavailable))
++        .route(
++            "/api/v1/projects/{project_id}/equivalences/detect",
++            any(unavailable),
++        )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use axum::{
++        body::{to_bytes, Body},
++        http::Request,
++    };
++    use tower::ServiceExt;
++
++    #[tokio::test]
++    async fn route_1_returns_template_501_for_reads_and_mutations() {
++        let template = "/api/v1/projects/{project_id}/equivalences";
++        let path = template
++            .replace("{project_id}", "project-a")
++            .replace("{id}", "missing-id");
++        for method in ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] {
++            let response = routes::<()>()
++                .oneshot(
++                    Request::builder()
++                        .method(method)
++                        .uri(format!("{path}?ignored=private-value"))
++                        .header("content-type", "application/json")
++                        .body(Body::from("{invalid-json"))
++                        .unwrap(),
++                )
++                .await
++                .unwrap();
++            assert_eq!(
++                response.status(),
++                StatusCode::NOT_IMPLEMENTED,
++                "{method} {path}"
++            );
++            assert_eq!(response.headers()["content-type"], "application/json");
++            assert_eq!(response.headers()["x-tracera-not-implemented"], "true");
++            let body: serde_json::Value =
++                serde_json::from_slice(&to_bytes(response.into_body(), 4096).await.unwrap())
++                    .unwrap();
++            assert_eq!(
++                body,
++                serde_json::json!({"error": "not_implemented", "route": template})
++            );
++        }
++    }
++    #[tokio::test]
++    async fn route_2_returns_template_501_for_reads_and_mutations() {
++        let template = "/api/v1/equivalences/{id}";
++        let path = template
++            .replace("{project_id}", "project-a")
++            .replace("{id}", "missing-id");
++        for method in ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] {
++            let response = routes::<()>()
++                .oneshot(
++                    Request::builder()
++                        .method(method)
++                        .uri(format!("{path}?ignored=private-value"))
++                        .header("content-type", "application/json")
++                        .body(Body::from("{invalid-json"))
++                        .unwrap(),
++                )
++                .await
++                .unwrap();
++            assert_eq!(
++                response.status(),
++                StatusCode::NOT_IMPLEMENTED,
++                "{method} {path}"
++            );
++            assert_eq!(response.headers()["content-type"], "application/json");
++            assert_eq!(response.headers()["x-tracera-not-implemented"], "true");
++            let body: serde_json::Value =
++                serde_json::from_slice(&to_bytes(response.into_body(), 4096).await.unwrap())
++                    .unwrap();
++            assert_eq!(
++                body,
++                serde_json::json!({"error": "not_implemented", "route": template})
++            );
++        }
++    }
++    #[tokio::test]
++    async fn route_3_returns_template_501_for_reads_and_mutations() {
++        let template = "/api/v1/projects/{project_id}/equivalences/detect";
++        let path = template
++            .replace("{project_id}", "project-a")
++            .replace("{id}", "missing-id");
++        for method in ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] {
++            let response = routes::<()>()
++                .oneshot(
++                    Request::builder()
++                        .method(method)
++                        .uri(format!("{path}?ignored=private-value"))
++                        .header("content-type", "application/json")
++                        .body(Body::from("{invalid-json"))
++                        .unwrap(),
++                )
++                .await
++                .unwrap();
++            assert_eq!(
++                response.status(),
++                StatusCode::NOT_IMPLEMENTED,
++                "{method} {path}"
++            );
++            assert_eq!(response.headers()["content-type"], "application/json");
++            assert_eq!(response.headers()["x-tracera-not-implemented"], "true");
++            let body: serde_json::Value =
++                serde_json::from_slice(&to_bytes(response.into_body(), 4096).await.unwrap())
++                    .unwrap();
++            assert_eq!(
++                body,
++                serde_json::json!({"error": "not_implemented", "route": template})
++            );
++        }
++    }
++}
+diff --git a/crates/tracera-server/src/routes/libraries.rs b/crates/tracera-server/src/routes/libraries.rs
+new file mode 100644
+index 0000000000..48492d9e23
+--- /dev/null
++++ b/crates/tracera-server/src/routes/libraries.rs
+@@ -0,0 +1,213 @@
++//! No corresponding domain repository methods or SQLite tables exist.
++//! Keep unavailable capabilities explicit rather than deriving unrelated records.
++use axum::{extract::MatchedPath, http::StatusCode, routing::any, Json, Router};
++use serde::Serialize;
++
++#[derive(Serialize)]
++struct Unavailable {
++    error: &'static str,
++    route: String,
++}
++
++async fn unavailable(path: MatchedPath) -> impl axum::response::IntoResponse {
++    metrics::counter!("tracera_stub_responses_total", "route" => path.as_str().to_owned())
++        .increment(1);
++    (
++        StatusCode::NOT_IMPLEMENTED,
++        [("x-tracera-not-implemented", "true")],
++        Json(Unavailable {
++            error: "not_implemented",
++            route: path.as_str().to_owned(),
++        }),
++    )
++}
++
++pub(super) fn routes<S: Clone + Send + Sync + 'static>() -> Router<S> {
++    Router::new()
++        .route("/api/v1/projects/{project_id}/libraries", any(unavailable))
++        .route("/api/v1/libraries/{id}", any(unavailable))
++        .route("/api/v1/libraries/{id}/components", any(unavailable))
++        .route("/api/v1/components/{id}", any(unavailable))
++        .route("/api/v1/components/{id}/usage", any(unavailable))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use axum::{
++        body::{to_bytes, Body},
++        http::Request,
++    };
++    use tower::ServiceExt;
++
++    #[tokio::test]
++    async fn route_1_returns_template_501_for_reads_and_mutations() {
++        let template = "/api/v1/projects/{project_id}/libraries";
++        let path = template
++            .replace("{project_id}", "project-a")
++            .replace("{id}", "missing-id");
++        for method in ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] {
++            let response = routes::<()>()
++                .oneshot(
++                    Request::builder()
++                        .method(method)
++                        .uri(format!("{path}?ignored=private-value"))
++                        .header("content-type", "application/json")
++                        .body(Body::from("{invalid-json"))
++                        .unwrap(),
++                )
++                .await
++                .unwrap();
++            assert_eq!(
++                response.status(),
++                StatusCode::NOT_IMPLEMENTED,
++                "{method} {path}"
++            );
++            assert_eq!(response.headers()["content-type"], "application/json");
++            assert_eq!(response.headers()["x-tracera-not-implemented"], "true");
++            let body: serde_json::Value =
++                serde_json::from_slice(&to_bytes(response.into_body(), 4096).await.unwrap())
++                    .unwrap();
++            assert_eq!(
++                body,
++                serde_json::json!({"error": "not_implemented", "route": template})
++            );
++        }
++    }
++    #[tokio::test]
++    async fn route_2_returns_template_501_for_reads_and_mutations() {
++        let template = "/api/v1/libraries/{id}";
++        let path = template
++            .replace("{project_id}", "project-a")
++            .replace("{id}", "missing-id");
++        for method in ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] {
++            let response = routes::<()>()
++                .oneshot(
++                    Request::builder()
++                        .method(method)
++                        .uri(format!("{path}?ignored=private-value"))
++                        .header("content-type", "application/json")
++                        .body(Body::from("{invalid-json"))
++                        .unwrap(),
++                )
++                .await
++                .unwrap();
++            assert_eq!(
++                response.status(),
++                StatusCode::NOT_IMPLEMENTED,
++                "{method} {path}"
++            );
++            assert_eq!(response.headers()["content-type"], "application/json");
++            assert_eq!(response.headers()["x-tracera-not-implemented"], "true");
++            let body: serde_json::Value =
++                serde_json::from_slice(&to_bytes(response.into_body(), 4096).await.unwrap())
++                    .unwrap();
++            assert_eq!(
++                body,
++                serde_json::json!({"error": "not_implemented", "route": template})
++            );
++        }
++    }
++    #[tokio::test]
++    async fn route_3_returns_template_501_for_reads_and_mutations() {
++        let template = "/api/v1/libraries/{id}/components";
++        let path = template
++            .replace("{project_id}", "project-a")
++            .replace("{id}", "missing-id");
++        for method in ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] {
++            let response = routes::<()>()
++                .oneshot(
++                    Request::builder()
++                        .method(method)
++                        .uri(format!("{path}?ignored=private-value"))
++                        .header("content-type", "application/json")
++                        .body(Body::from("{invalid-json"))
++                        .unwrap(),
++                )
++                .await
++                .unwrap();
++            assert_eq!(
++                response.status(),
++                StatusCode::NOT_IMPLEMENTED,
++                "{method} {path}"
++            );
++            assert_eq!(response.headers()["content-type"], "application/json");
++            assert_eq!(response.headers()["x-tracera-not-implemented"], "true");
++            let body: serde_json::Value =
++                serde_json::from_slice(&to_bytes(response.into_body(), 4096).await.unwrap())
++                    .unwrap();
++            assert_eq!(
++                body,
++                serde_json::json!({"error": "not_implemented", "route": template})
++            );
++        }
++    }
++    #[tokio::test]
++    async fn route_4_returns_template_501_for_reads_and_mutations() {
++        let template = "/api/v1/components/{id}";
++        let path = template
++            .replace("{project_id}", "project-a")
++            .replace("{id}", "missing-id");
++        for method in ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] {
++            let response = routes::<()>()
++                .oneshot(
++                    Request::builder()
++                        .method(method)
++                        .uri(format!("{path}?ignored=private-value"))
++                        .header("content-type", "application/json")
++                        .body(Body::from("{invalid-json"))
++                        .unwrap(),
++                )
++                .await
++                .unwrap();
++            assert_eq!(
++                response.status(),
++                StatusCode::NOT_IMPLEMENTED,
++                "{method} {path}"
++            );
++            assert_eq!(response.headers()["content-type"], "application/json");
++            assert_eq!(response.headers()["x-tracera-not-implemented"], "true");
++            let body: serde_json::Value =
++                serde_json::from_slice(&to_bytes(response.into_body(), 4096).await.unwrap())
++                    .unwrap();
++            assert_eq!(
++                body,
++                serde_json::json!({"error": "not_implemented", "route": template})
++            );
++        }
++    }
++    #[tokio::test]
++    async fn route_5_returns_template_501_for_reads_and_mutations() {
++        let template = "/api/v1/components/{id}/usage";
++        let path = template
++            .replace("{project_id}", "project-a")
++            .replace("{id}", "missing-id");
++        for method in ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] {
++            let response = routes::<()>()
++                .oneshot(
++                    Request::builder()
++                        .method(method)
++                        .uri(format!("{path}?ignored=private-value"))
++                        .header("content-type", "application/json")
++                        .body(Body::from("{invalid-json"))
++                        .unwrap(),
++                )
++                .await
++                .unwrap();
++            assert_eq!(
++                response.status(),
++                StatusCode::NOT_IMPLEMENTED,
++                "{method} {path}"
++            );
++            assert_eq!(response.headers()["content-type"], "application/json");
++            assert_eq!(response.headers()["x-tracera-not-implemented"], "true");
++            let body: serde_json::Value =
++                serde_json::from_slice(&to_bytes(response.into_body(), 4096).await.unwrap())
++                    .unwrap();
++            assert_eq!(
++                body,
++                serde_json::json!({"error": "not_implemented", "route": template})
++            );
++        }
++    }
++}

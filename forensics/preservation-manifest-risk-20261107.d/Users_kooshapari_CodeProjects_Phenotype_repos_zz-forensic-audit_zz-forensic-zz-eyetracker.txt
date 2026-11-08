@@ -1,0 +1,154 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-eyetracker
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-eyetracker/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-eyetracker/.git
+branch: main
+head_sha: dbf5201c5c1615444b3fc57ec086872b423420f4
+upstream: origin/main
+upstream_sha: dbf5201c5c1615444b3fc57ec086872b423420f4
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.circleci/config.yml
+.devcontainer/devcontainer.json
+.editorconfig
+.gitattributes
+.github/CODEOWNERS
+.github/FUNDING.yml
+.github/ISSUE_TEMPLATE/bug.md
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature.md
+.github/PULL_REQUEST_TEMPLATE.md
+.github/dependabot.yml
+.github/stale.yml
+.github/workflows/cargo-audit.yml
+.github/workflows/cargo-deny.yml
+.github/workflows/cargo-machete.yml
+.github/workflows/cargo-semver-checks.yml
+.github/workflows/ci.yml
+.github/workflows/codeql-rust.yml
+.github/workflows/codeql.yml
+.github/workflows/infisical.yml
+.github/workflows/journey-gate.yml
+.github/workflows/scorecard.yml
+.github/workflows/trufflehog.yml
+.github/workflows/trunk-check.yml
+.gitignore
+.mergify.yml
+.pre-commit-config.yaml
+.trunk/trunk.yaml
+AGENTS.md
+CHANGELOG.md
+CITATION.cff
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+Cargo.lock
+Cargo.toml
+FUNCTIONAL_REQUIREMENTS.md
+FUNDING.yml
+LICENSE
+README.md
+SECURITY.md
+STATUS.md
+Taskfile.yml
+bindings/kotlin/README.md
+bindings/kotlin/uniffi/eyetracker/eyetracker.kt
+bindings/swift/README.md
+bindings/swift/eyetracker.swift
+bindings/swift/eyetrackerFFI.h
+bindings/swift/eyetrackerFFI.modulemap
+cliff.toml
+clippy.toml
+crates/eyetracker-camera/Cargo.toml
+crates/eyetracker-camera/src/lib.rs
+crates/eyetracker-cli/Cargo.toml
+crates/eyetracker-cli/src/app.rs
+crates/eyetracker-cli/src/calibration.rs
+crates/eyetracker-cli/src/emit.rs
+crates/eyetracker-cli/src/main.rs
+crates/eyetracker-cli/src/mouse.rs
+crates/eyetracker-cli/src/ui.rs
+crates/eyetracker-core/Cargo.toml
+crates/eyetracker-core/src/lib.rs
+crates/eyetracker-domain/Cargo.toml
+crates/eyetracker-domain/src/lib.rs
+crates/eyetracker-ffi/Cargo.toml
+crates/eyetracker-ffi/build.rs
+crates/eyetracker-ffi/src/bin/uniffi-bindgen.rs
+crates/eyetracker-ffi/src/eyetracker.udl
+crates/eyetracker-ffi/src/lib.rs
+crates/eyetracker-ffi/src/modern.rs
+crates/eyetracker-inference/Cargo.toml
+crates/eyetracker-inference/src/accessibility.rs
+crates/eyetracker-inference/src/calibration.rs
+crates/eyetracker-inference/src/classification.rs
+crates/eyetracker-inference/src/drift_monitor.rs
+crates/eyetracker-inference/src/face_mesh.rs
+crates/eyetracker-inference/src/focalpoint.rs
+crates/eyetracker-inference/src/gaze_estimator.rs
+crates/eyetracker-inference/src/lib.rs
+crates/eyetracker-inference/src/multi_monitor.rs
+crates/eyetracker-inference/src/onnx_detector.rs
+crates/eyetracker-inference/src/pipeline.rs
+crates/eyetracker-inference/src/privacy.rs
+crates/eyetracker-inference/src/smoothing.rs
+crates/eyetracker-inference/tests/fr_eye_integration.rs
+crates/eyetracker-math/Cargo.toml
+crates/eyetracker-math/benches/math_benches.rs
+crates/eyetracker-math/src/lib.rs
+deny.toml
+docs/SAFETY.md
+docs/THREAT_MODEL.md
+docs/USAGE.md
+docs/adr/0001-record-architecture-decisions.md
+docs/boundary/eyetracker.md
+docs/intent/eyetracker.md
+docs/journeys/manifests/main-flow.json
+docs/operations/iconography/SPEC.md
+docs/operations/iconography/fluent/branch.svg
+docs/operations/iconography/fluent/dashboard.svg
+docs/operations/iconography/fluent/home.svg
+docs/operations/iconography/fluent/package.svg
+docs/operations/iconography/fluent/plugin.svg
+docs/operations/iconography/fluent/search.svg
+docs/operations/iconography/fluent/settings.svg
+docs/operations/iconography/fluent/terminal.svg
+docs/operations/iconography/fluent/user.svg
+docs/operations/iconography/fluent/workflow.svg
+docs/operations/iconography/material/branch.svg
+docs/operations/iconography/material/dashboard.svg
+docs/operations/iconography/material/home.svg
+docs/operations/iconography/material/package.svg
+docs/operations/iconography/material/plugin.svg
+docs/operations/iconography/material/search.svg
+docs/operations/iconography/material/settings.svg
+docs/operations/iconography/material/terminal.svg
+docs/operations/iconography/material/user.svg
+docs/operations/iconography/material/workflow.svg
+docs/operations/journey-traceability.md
+docs/sessions/20260429-sladge-badge-rollout/00_SESSION_OVERVIEW.md
+docs/sessions/20260429-sladge-badge-rollout/01_RESEARCH.md
+docs/sessions/20260429-sladge-badge-rollout/02_SPECIFICATIONS.md
+docs/sessions/20260429-sladge-badge-rollout/03_DAG_WBS.md
+docs/sessions/20260429-sladge-badge-rollout/04_IMPLEMENTATION_STRATEGY.md
+docs/sessions/20260429-sladge-badge-rollout/05_KNOWN_ISSUES.md
+docs/sessions/20260429-sladge-badge-rollout/06_TESTING_STRATEGY.md
+download-models.sh
+justfile
+renovate.json
+renovate.json5
+rust-toolchain.toml
+rustfmt.toml
+scripts/check-cliff-template.sh
+trunk.yaml
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

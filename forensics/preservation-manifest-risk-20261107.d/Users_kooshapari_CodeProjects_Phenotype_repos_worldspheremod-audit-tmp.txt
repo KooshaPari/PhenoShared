@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/worldspheremod-audit-tmp
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/worldspheremod-audit-tmp/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/worldspheremod-audit-tmp/.git
+branch: main
+head_sha: 0e0bccace26e27dbae919626d2888cba39dc6864
+upstream: origin/main
+upstream_sha: 0e0bccace26e27dbae919626d2888cba39dc6864
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+Tools/__pycache__/runtime-tests.cpython-311.pyc
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

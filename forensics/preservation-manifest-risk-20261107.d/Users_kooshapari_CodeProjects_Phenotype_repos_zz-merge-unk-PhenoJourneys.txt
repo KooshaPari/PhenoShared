@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoJourneys
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoJourneys/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoJourneys/.git
+branch: security/quinn-proto-0.11.19-rustls-0.23.45-p30
+head_sha: 62f323a81a8dda478fc3e263c2419a625142429f
+upstream: main
+upstream_sha: 87d4eb8c318965d6611edf3ca739f4f40610ca11
+ahead_live: 1  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

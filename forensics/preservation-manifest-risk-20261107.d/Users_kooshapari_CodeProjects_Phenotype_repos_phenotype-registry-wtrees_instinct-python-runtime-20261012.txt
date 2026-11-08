@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry-wtrees/instinct-python-runtime-20261012
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry/.git/worktrees/instinct-python-runtime-20261012
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry/.git
+branch: instinct/python-binding-runtime-20261012
+head_sha: 5da1897a00a2b4a565218e2e9e34f4cd824a4bf2
+upstream: origin/instinct/python-binding-runtime-20261012
+upstream_sha: 5da1897a00a2b4a565218e2e9e34f4cd824a4bf2
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: _orphan_src_AgilePlus;_orphan_src_phenotype-hub;_orphan_src_phenotype-omlx;agileplus-local;github;governance;origin;router-spec
+--- dirty files (names only) ---
+worklog.md
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|c8eb99c678904cb57108e99de39e6d5b3078a420|WIP on main: 48039072a docs: Phenotype Global Handbook — pinned rev 2026-09-16

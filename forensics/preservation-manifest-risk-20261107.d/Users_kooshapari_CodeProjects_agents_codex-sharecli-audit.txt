@@ -1,0 +1,42 @@
+path: /Users/kooshapari/CodeProjects/agents/codex-sharecli-audit
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/agents/codex-sharecli-audit/.git
+git_common_dir: /Users/kooshapari/CodeProjects/agents/codex-sharecli-audit/.git
+branch: main
+head_sha: HEAD
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 0
+remotes: 
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+PROMPT.md
+output/README.md
+output/SHA256SUMS.json
+output/chat-6a77d52d-85a4-83e8-9d71-0433df6a1b4e.json
+output/chat-6aacb294-1394-83e8-8f5f-cb0bda6e7d91.json
+output/chat-6ac83cfc-b6ec-83ea-8043-5ec0d618366e.json
+output/chat-6ac8868e-22b8-83e9-9ec8-b1a9cfbfa07b.json
+output/chat-6acab1d8-c838-83ea-ac05-438390e10140.json
+output/chat-export-inventory.json
+output/console-optimization-design.md
+output/dream-loop-phenoregistry.md
+output/inventory.md
+output/operator-brief.md
+output/package_reports.py
+output/pdf-verification.json
+output/pdf/sharecli-comprehensive-report.pdf
+output/selected-chat-excerpts.md
+output/sharecli-audit.md
+output/sharecli-report-bundle.zip
+output/sharecli-selected-chat-exports.zip
+output/source-register.md
+output/verify_pdf.swift
+--- stash list (ref|sha|subject) ---
+

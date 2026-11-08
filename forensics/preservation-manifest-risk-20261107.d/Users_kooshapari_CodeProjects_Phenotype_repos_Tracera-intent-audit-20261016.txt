@@ -1,0 +1,22 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Tracera-intent-audit-20261016
+bucket: STASHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Tracera/.git/worktrees/Tracera-intent-audit-20261016
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Tracera/.git
+branch: docs/intent-usability-forward-20261016
+head_sha: fa3e44dbd1706876b867eb3265134a818ccdd43e
+upstream: origin/docs/intent-usability-forward-20261016
+upstream_sha: a45df7c89017af3b4a42b735e91db574a3250b6c
+ahead_live: 0  behind_live: 28
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: no-mistakes;origin;upstream
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|ff9ebaeda224fcc1c2be2106c3038a86d01c1576|WIP on main: a594906976 fix(deps): update PhenoInfra rev to dd040ed1 (repo now on GitHub)
+stash@{1}|3fa36eed88777193e5752acad17bf4d79e7e4007|WIP on fix/github-script-sha-v7-isolated: 6fbad57c1 fix(ci): pin actions/github-script to verified v7.0.1 SHA

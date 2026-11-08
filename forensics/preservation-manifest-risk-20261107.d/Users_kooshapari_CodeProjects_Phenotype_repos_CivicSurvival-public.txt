@@ -1,0 +1,27 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/CivicSurvival-public
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/CivicSurvival-public/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/CivicSurvival-public/.git
+branch: fix/civic-installer-file-size-20260904
+head_sha: 917e900276ac8f5f925ffb23006dfedb5ea5e045
+upstream: main
+upstream_sha: 1ca1841e6f3e20ab03d1e5b5eccbecf16549f31f
+ahead_live: 8  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin;upstream
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+civic_survival_public_tooling.egg-info/PKG-INFO
+civic_survival_public_tooling.egg-info/SOURCES.txt
+civic_survival_public_tooling.egg-info/dependency_links.txt
+civic_survival_public_tooling.egg-info/requires.txt
+civic_survival_public_tooling.egg-info/top_level.txt
+docs/audits/2026-10-17/civicwarfare.md
+uv.lock
+--- stash list (ref|sha|subject) ---
+stash@{0}|3195531b0019d36e153025ef6d25e034cf07d116|On docs/civic-reconciliation-review-fixes-20260901: civic-pr62-followup-preservation-20260901

@@ -1,0 +1,23 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-aa-dep-AirLock
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-aa-dep-AirLock/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-aa-dep-AirLock/.git
+branch: main
+head_sha: 9632375e17665faa0c09af42ab6b127bdebb81a5
+upstream: origin/main
+upstream_sha: de203ae6f8a82af632983dde70bc9b9785c7d7fa
+ahead_live: 0  behind_live: 1
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin;upstream
+--- dirty files (names only) ---
+FORK_STATUS.md
+README.md
+docs/superpowers/plans/2026-08-27-fork-main-reconciliation.md
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

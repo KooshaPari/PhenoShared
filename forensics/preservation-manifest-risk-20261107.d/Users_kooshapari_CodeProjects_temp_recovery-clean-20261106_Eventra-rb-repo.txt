@@ -1,0 +1,150 @@
+path: /Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Eventra-rb-repo
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Eventra-rb-repo/.git
+git_common_dir: /Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Eventra-rb-repo/.git
+branch: main
+head_sha: 4d076df9e2fea4ffec593ad2c6a0694c150d76c9
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.cargo/audit.toml
+.circleci/config.yml
+.dockerignore
+.editorconfig
+.env.example
+.github/CODEOWNERS
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/bug_report.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature_request.md
+.github/ISSUE_TEMPLATE/feature_request.yml
+.github/ISSUE_TEMPLATE/question.md
+.github/ISSUE_TEMPLATE/security_report.md
+.github/PULL_REQUEST_TEMPLATE.md
+.github/dependabot.yml
+.github/stale.yml
+.github/workflows/audit.yml
+.github/workflows/ci.yml
+.github/workflows/infisical.yml
+.github/workflows/release-attestation.yml
+.github/workflows/scorecard.yml
+.github/workflows/secret-scan.yml
+.github/workflows/security.yml
+.github/workflows/trunk-check.yml
+.gitignore
+.gitleaks.toml
+.mergify.yml
+.pre-commit-config.yaml
+.trunk/trunk.yaml
+AGENTS.md
+ARCHIVED.md
+CHANGELOG.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+Cargo.lock
+Cargo.toml
+Dockerfile
+FUNDING.yml
+LICENSE
+README.md
+SECURITY.md
+SPEC.md
+audit_scorecard.json
+deny.toml
+deploy/k8s/deployment.yaml
+docker-compose.yml
+docs/boundary/Eventra.md
+docs/deploy.md
+docs/disposition/p4-contracts-slice3-event-bus.md
+docs/disposition/phenotype-event-bus-runtime-boundary.md
+docs/disposition/phenotype-event-bus-runtime-compat.md
+docs/intent/Eventra.md
+docs/ops/OUTBOX_RUNBOOK.md
+docs/remediation/OBSERVABILITY.md
+docs/remediation/OPS.md
+docs/slsa.md
+justfile
+llms.txt
+renovate.json
+rust-toolchain.toml
+rust/eventkit-obs/Cargo.toml
+rust/eventkit-obs/src/bin/healthcheck.rs
+rust/eventkit-obs/src/correlation.rs
+rust/eventkit-obs/src/health.rs
+rust/eventkit-obs/src/http_health.rs
+rust/eventkit-obs/src/lib.rs
+rust/eventkit-obs/src/logging.rs
+rust/eventkit-obs/src/metrics.rs
+rust/eventkit-obs/src/otel.rs
+rust/phenotype-error-core/Cargo.toml
+rust/phenotype-error-core/DEPRECATED.md
+rust/phenotype-error-core/src/lib.rs
+rust/phenotype-event-bus/Cargo.toml
+rust/phenotype-event-bus/src/lib.rs
+rust/phenotype-event-bus/src/memory.rs
+rust/phenotype-event-bus/src/outbox.rs
+rust/phenotype-event-bus/src/outbox_metrics.rs
+rust/phenotype-event-bus/src/outbox_relay.rs
+rust/phenotype-event-contracts/Cargo.toml
+rust/phenotype-event-contracts/src/bus.rs
+rust/phenotype-event-contracts/src/contract.rs
+rust/phenotype-event-contracts/src/envelope.rs
+rust/phenotype-event-contracts/src/error.rs
+rust/phenotype-event-contracts/src/event.rs
+rust/phenotype-event-contracts/src/lib.rs
+rust/phenotype-event-contracts/src/pubsub.rs
+rust/phenotype-event-contracts/src/store.rs
+rust/phenotype-event-sourcing/Cargo.toml
+rust/phenotype-event-sourcing/benches/event_sourcing_bench.rs
+rust/phenotype-event-sourcing/src/adapters/mod.rs
+rust/phenotype-event-sourcing/src/adapters/outbound/inmemory/mod.rs
+rust/phenotype-event-sourcing/src/adapters/outbound/mod.rs
+rust/phenotype-event-sourcing/src/adapters/outbound/persistence/mod.rs
+rust/phenotype-event-sourcing/src/application/dto/mod.rs
+rust/phenotype-event-sourcing/src/application/mod.rs
+rust/phenotype-event-sourcing/src/application/use_cases/mod.rs
+rust/phenotype-event-sourcing/src/domain/entities/mod.rs
+rust/phenotype-event-sourcing/src/domain/events/mod.rs
+rust/phenotype-event-sourcing/src/domain/mod.rs
+rust/phenotype-event-sourcing/src/domain/ports/inbound/mod.rs
+rust/phenotype-event-sourcing/src/domain/ports/mod.rs
+rust/phenotype-event-sourcing/src/domain/ports/outbound/mod.rs
+rust/phenotype-event-sourcing/src/domain/services/mod.rs
+rust/phenotype-event-sourcing/src/error.rs
+rust/phenotype-event-sourcing/src/event.rs
+rust/phenotype-event-sourcing/src/hash.rs
+rust/phenotype-event-sourcing/src/lib.rs
+rust/phenotype-event-sourcing/src/memory.rs
+rust/phenotype-event-sourcing/src/snapshot.rs
+rust/phenotype-event-sourcing/src/store.rs
+scripts/audit.sh
+src/adapters/event_bus.rs
+src/adapters/event_store.rs
+src/adapters/mod.rs
+src/application/command_handler.rs
+src/application/event_bus.rs
+src/application/mod.rs
+src/application/projection.rs
+src/domain/aggregate.rs
+src/domain/command.rs
+src/domain/error.rs
+src/domain/event.rs
+src/domain/mod.rs
+src/infrastructure/error.rs
+src/infrastructure/metrics.rs
+src/infrastructure/mod.rs
+src/lib.rs
+src/workflow/mod.rs
+trunk.yaml
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

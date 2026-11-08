@@ -1,0 +1,94 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-phenokits-commons
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-phenokits-commons/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-phenokits-commons/.git
+branch: main
+head_sha: 79b012775c4bcc5e3c2e84c285404e7fbaea492b
+upstream: origin/main
+upstream_sha: 79b012775c4bcc5e3c2e84c285404e7fbaea492b
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+AGENTS.md
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+FUNDING.yml
+README.md
+SECURITY.md
+archive/PhenoKits-preservation-2026-06-20/ORIGIN.md
+archive/PhenoKits-preservation-2026-06-20/configs/cicd/github-actions/workflows/README.md
+archive/PhenoKits-preservation-2026-06-20/docs/boundary/PhenoKits.md
+archive/PhenoKits-preservation-2026-06-20/docs/intent/PhenoKits.md
+configs/README.md
+configs/cicd/README.md
+configs/cicd/github-actions/CODEOWNERS
+configs/cicd/github-actions/dependabot.yml
+configs/cicd/github-actions/workflows/README.md
+configs/cicd/github-actions/workflows/branch-protection-audit.yml
+configs/cicd/github-actions/workflows/legacy-tooling-gate.yml
+configs/cicd/github-actions/workflows/reusable-cargo-deny.yml
+configs/cicd/github-actions/workflows/reusable-codespell.yml
+configs/cicd/github-actions/workflows/reusable-go-ci.yml
+configs/cicd/github-actions/workflows/reusable-rust-ci.yml
+configs/cicd/github-actions/workflows/reusable-typescript-ci.yml
+configs/cicd/workflows/README.md
+configs/cicd/workflows/e2e-branch-pr-workflow.sh
+configs/cicd/workflows/e2e-repo-cleanup-workflow.sh
+configs/cicd/workflows/e2e-scaffold-workflow.sh
+configs/cicd/workflows/e2e-xdd-audit-workflow.sh
+configs/params.example.json
+docs/AGENT_PATTERNS.md
+docs/absorption/PHENOKITS_GAP_PORT.md
+docs/audit/BLOCK-C-AUDIT.md
+docs/audit/BLOCK-C-CONSOLIDATION-PLAN.md
+docs/boundary/DISPOSITION.md
+docs/governance/actual-shared-crates-audit-2026-04-25.md
+docs/governance/alert-sync-policy.md
+docs/governance/authkit-go-ownership-policy-2026-04-26.md
+docs/governance/cross-project-reuse-audit-2026-04-25.md
+docs/governance/current-repo-state-ledger-2026-04-26.md
+docs/governance/heliosCLI-archival-cve-triage.md
+docs/governance/org-pr-cleanup-ledger-2026-04-25.md
+docs/governance/ruleset-gap-ledger-2026-04-26.md
+docs/governance/shared-crates-canonical-home-adr-2026-04.md
+docs/governance/shared-crates-distribution-strategy-adr.md
+docs/governance/sunset-maturity-audit-2026-04-26.md
+docs/governance/sunset-maturity-batch-2-execution-plan-2026-04-26.md
+docs/governance/sunset-maturity-batch-3-execution-log-2026-04-26.md
+docs/governance/sunset-maturity-batch-5-review-gate-plan-2026-04-26.md
+docs/governance/tracera-canonical-routing-2026-04-26.md
+docs/governance/tracera-fresh-clone-compare-2026-04-26.md
+docs/governance/tracera-recovery-disposition-2026-04-26.md
+docs/landing.json
+docs/operations/journey-traceability.md
+governance/AGENTS.md
+governance/GOVERNANCE-TEMPLATE-FLEET-DEFAULTS.md
+hexagon/AGENTS.md
+hexagon/SECURITY.md
+hexagon/templates/go/AGENTS.md
+hexagon/templates/go/CODEOWNERS
+hexagon/templates/rust/AGENTS.md
+hexagon/templates/rust/CODEOWNERS
+kitty-specs/org-sunset-maturity-2026-04/spec.md
+kitty-specs/org-sunset-maturity-2026-04/tasks.md
+libs/README.md
+renovate.json
+scripts/utility/scripts/reconcile.sh
+secrets/templates/SECURITY.md.template
+security/README.md
+templates/webapp/SECURITY.md
+tests/test_python_libs.py
+worklogs/AGILEPLUS_SPECS_STATUS_2026_04_25.md
+worklogs/CARRY_OVER_2026_04_25.md
+worklogs/SESSION_2026_04_25_OCI_AND_ORG_PAGES.md
+worklogs/SUNSET_MATURITY_WBS_2026_04_26.md
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

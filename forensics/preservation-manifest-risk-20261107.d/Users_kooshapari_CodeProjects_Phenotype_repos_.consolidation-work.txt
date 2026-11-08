@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/.consolidation-work
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/.consolidation-work/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/.consolidation-work/.git
+branch: main
+head_sha: 25a2ffa51a5308e60936b337e93f48ce036046bc
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 0
+remotes: 
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+fork-integration-plan-2026-09-03.md
+--- stash list (ref|sha|subject) ---
+

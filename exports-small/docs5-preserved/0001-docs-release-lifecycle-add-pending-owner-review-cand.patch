@@ -1,0 +1,837 @@
+From 9c7ec3248e8eabf152df54c1a64bc48832df21dd Mon Sep 17 00:00:00 2001
+From: KooshaPari <koosha@example.com>
+Date: Tue, 29 Sep 2026 23:05:05 +0200
+Subject: [PATCH] docs(release-lifecycle): add pending owner review candidate
+ tx-agent: codex tx-validated: manual
+
+---
+ .../release-lifecycle-v2-scope-candidate.json | 583 ++++++++++++++++++
+ ...e-lifecycle-v2-scope-candidate.json.sha256 |   1 +
+ ...e-lifecycle-v2-scope-candidate.schema.json | 208 +++++++
+ ...ycle-v2-scope-candidate.schema.json.sha256 |   1 +
+ 4 files changed, 793 insertions(+)
+ create mode 100644 reviews/release-lifecycle-v2-scope-candidate.json
+ create mode 100644 reviews/release-lifecycle-v2-scope-candidate.json.sha256
+ create mode 100644 schemas/release-lifecycle-v2-scope-candidate.schema.json
+ create mode 100644 schemas/release-lifecycle-v2-scope-candidate.schema.json.sha256
+
+diff --git a/reviews/release-lifecycle-v2-scope-candidate.json b/reviews/release-lifecycle-v2-scope-candidate.json
+new file mode 100644
+index 0000000..7b32a40
+--- /dev/null
++++ b/reviews/release-lifecycle-v2-scope-candidate.json
+@@ -0,0 +1,583 @@
++{
++  "$schema": "../schemas/release-lifecycle-v2-scope-candidate.schema.json",
++  "schema_version": "1.0.0",
++  "artifact_class": "DRAFT_OWNER_REVIEW_NONAUTHORITATIVE",
++  "acceptance_status": "PENDING",
++  "stable_promotion_enabled": false,
++  "generated_at_pacific": "2026-09-29 13:52 PDT",
++  "denominator": {
++    "status": "UNKNOWN",
++    "statement": "These rows are a bounded inventory of repository release-evidence targets from available audit leaves. They are not accepted lifecycle scope, not a closed denominator, and not all Phenotype repositories or packages.",
++    "uncovered_scope": [
++      "Docs-5 current repo index is a dated 24-entry dispatch/access snapshot, not release eligibility; planning-roster has 34 historical/planning/conditional entries.",
++      "Unenumerated repositories, package families, private or unavailable repos, external publishers, hosted artifacts, profiles, and capability-to-package mappings remain UNKNOWN.",
++      "Repository owners/chat links do not establish lifecycle release owners; every release_owner remains UNKNOWN pending scoped owner review."
++    ]
++  },
++  "rows": [
++    {
++      "repository": {
++        "full_name": "KooshaPari/Khostty",
++        "immutable_repository_id": 1322607630
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": [
++        "GitHub Release v0.1.0 assets (6 assets observed)",
++        "Ghostty appcast route"
++      ],
++      "observed_publisher_mechanisms": [
++        {
++          "mechanism": "GitHub Release asset publication",
++          "workflow_path": "UNKNOWN"
++        },
++        {
++          "mechanism": "direct/manual Ghostty appcast publisher observed",
++          "publisher_identity": "UNKNOWN"
++        }
++      ],
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/khostty-delta-revalidation-20260929-1330pdt.json",
++          "sha256": "7c41e8bfe226c073e9df0adab38f2dbf0ae0df62a0bffa8c1dc4854abc1eea22"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/HeliosLite",
++        "immutable_repository_id": 1226104769
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": "UNKNOWN",
++      "observed_publisher_mechanisms": [
++        {
++          "workflow_name": "Multi Channel Release",
++          "observed_conclusion": "success"
++        },
++        {
++          "workflow_name": "Release Attestation",
++          "observed_conclusion": "success"
++        },
++        {
++          "workflow_name": "Sign Release Binaries",
++          "observed_conclusion": "failure"
++        },
++        {
++          "workflow_name": "Update Distribution Files",
++          "observed_conclusion": "failure"
++        }
++      ],
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/helioslite-delta-revalidation-20260929-2026z.json",
++          "sha256": "820d138f8ae124513c7d0a858230111f7a4809498948675a09c2e773b6054510"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/PhenoShared",
++        "immutable_repository_id": 1200273587
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": [
++        "crates.io",
++        "npm",
++        "PyPI",
++        "GitHub Release assets"
++      ],
++      "observed_publisher_mechanisms": [
++        {
++          "path": ".github/workflows/release-crates.yml",
++          "blob_sha": "35292ca3e2fb9bcfee62e79c0ac0402e299750de",
++          "destination": "crates.io"
++        },
++        {
++          "path": "scripts/release-crates-publish.sh",
++          "blob_sha": "b819fb36245c57c7c5c92b77badc60355c92ae90",
++          "destination": "crates.io"
++        },
++        {
++          "path": ".github/workflows/release-npm.yml",
++          "blob_sha": "9bba417a95537294105edd74049821b813e90321",
++          "destination": "npm"
++        },
++        {
++          "path": ".github/workflows/publish.yml",
++          "blob_sha": "4c335737ea49d9ddc611734872907db3d2938d6c",
++          "destination": "npm"
++        },
++        {
++          "path": ".github/workflows/publish-pypi.yml",
++          "blob_sha": "3ccbd75d82e6c936a2282737a2a2bea49dcc1888",
++          "destination": "PyPI"
++        },
++        {
++          "path": ".github/workflows/release-landing-packages.yml",
++          "blob_sha": "c84cf09aa775e1e70916ccd958bd423bd13fa808",
++          "destination": "npm"
++        },
++        {
++          "path": ".github/workflows/release-binary.yml",
++          "blob_sha": "5673ecd3a71321c1f15d0f2aa00a79f167431423",
++          "destination": "GitHub Release assets"
++        },
++        {
++          "path": ".github/workflows/tf-release.yml",
++          "blob_sha": "fe4053df61610163a120d753a93563b3e2657940",
++          "destination": "GitHub Release assets"
++        },
++        {
++          "path": ".github/workflows/release-macos.yml",
++          "blob_sha": "9f37b96a0567a73bf51e398f242a0054ef3e415d",
++          "destination": "delegated external reusable workflow; final publisher behavior not inspected"
++        }
++      ],
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenoshared-lifecycle-refresh-20260929-1532z.json",
++          "sha256": "4158eadc8d2a6833fcf3842e718944f750c02ff536485ff1eaaddbbd3eb23771"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/PhenoLab",
++        "immutable_repository_id": 1269695199
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": "UNKNOWN",
++      "observed_publisher_mechanisms": [
++        {
++          "path": ".github/workflows/release.yml",
++          "workflow_id": 330293367,
++          "blob_sha": "e23df80f572077c3fa924ad2e5ce2b0bedbc72fb"
++        },
++        {
++          "path": ".github/workflows/publish.yml",
++          "workflow_id": 345292767,
++          "blob_sha": "8e5c8c0c2cec3399413b6af64f0940e6ec6c59a7"
++        },
++        {
++          "path": ".github/workflows/release-macos.yml",
++          "workflow_id": 348139998,
++          "blob_sha": "c968c7b026f002c181802ad9295e3e24b47758c1"
++        }
++      ],
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenolab-release-delta-20260929-2001z.json",
++          "sha256": "4c3eadd13ae9209554c0ea2b244d9bba7407470de79b6d63cfda29baae6c442c"
++        },
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenolab-source-artifact-triage-20260929-2014z.json",
++          "sha256": "e6c7d678eae36cb7bcdd887eb422034a383a0ebfff519a19b6c90161274b63c7"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/PhenoFabric",
++        "immutable_repository_id": 1363521465
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": "UNKNOWN",
++      "observed_publisher_mechanisms": "UNKNOWN",
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenofabric-refresh-delta-20260929-1254pdt.json",
++          "sha256": "e6c22fd485d34212dd17283c955ef4771ce53220d9bc4d301132497277ec5472"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/PhenoInfra",
++        "immutable_repository_id": "UNKNOWN"
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": "UNKNOWN",
++      "observed_publisher_mechanisms": "UNKNOWN",
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenoinfra-delta-20260929-1953z.json",
++          "sha256": "c1161995837ad45e6a1795498defbed9647afabfe72942b241ed0cd3665881c6"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/PhenoObservability",
++        "immutable_repository_id": "UNKNOWN"
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": "UNKNOWN",
++      "observed_publisher_mechanisms": "UNKNOWN",
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenobservability-delta-revalidation-20260929-1246pdt.json",
++          "sha256": "05a1cc20d40db919ce28ec626338d11ae68f80432fd2f96e046797625c7bcca7"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/Tracera",
++        "immutable_repository_id": 1162254344
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": "UNKNOWN",
++      "observed_publisher_mechanisms": [
++        {
++          "path": ".github/workflows/release.yml",
++          "blob_sha": "5763c4b6ef757739a638d2c436c15dddd16537f7"
++        },
++        {
++          "path": ".github/workflows/release-crates.yml",
++          "blob_sha": "99e34e417db78c179d008f72a7b8343cf4f071ea"
++        },
++        {
++          "path": ".github/workflows/release-dist.yml",
++          "blob_sha": "bdbc305a58bbbcff08d134748103989a4145f82c"
++        },
++        {
++          "path": ".github/workflows/release-desktop.yml",
++          "blob_sha": "6a37a94a5053b4f7a72c3c6c573693a9a27561ec"
++        },
++        {
++          "path": ".github/workflows/release-desktop-sign.yml",
++          "blob_sha": "8f2f7c337ef7b3d14099756f38b4d5c1b2b691c9"
++        },
++        {
++          "path": ".github/workflows/release-macos.yml",
++          "blob_sha": "50afd73256a3fee80de95c2ce884e08e085af6fb"
++        },
++        {
++          "path": ".github/workflows/build-push-image.yml",
++          "blob_sha": "5390f7eaecbe9a84d2de593874b8b7602775c49c"
++        }
++      ],
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/tracera-release-refresh-delta-20260929-1937z.json",
++          "sha256": "55e131a93363c6f425b1148cf074a1f60f9827bfe9c8d175798d360017ef167b"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/PhenoTooling",
++        "immutable_repository_id": "UNKNOWN"
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": "UNKNOWN",
++      "observed_publisher_mechanisms": "UNKNOWN",
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenotooling-revalidation-20260929-1227pdt.json",
++          "sha256": "52ccb715c24a6aa3e9ef9bb75b657cb7a82caf4009e16ce42096303a7fe10990"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/PhenoRegistry",
++        "immutable_repository_id": 1201113097
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": "UNKNOWN",
++      "observed_publisher_mechanisms": "UNKNOWN",
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenotyperegistry-revalidation-20260929-1924z-85d7cd0.json",
++          "sha256": "9e3f777651632c97f47486a444e671c0dc6a3439f165b21b57a3a6ecf484aad3"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/.github",
++        "immutable_repository_id": 1199812615
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": [
++        "Reusable CI/security/publish/release workflow templates; not a product publisher"
++      ],
++      "observed_publisher_mechanisms": [
++        {
++          "path": ".github/workflows/release.yml",
++          "blob_sha": "04d9c14bcc79508fba32ef26be1ef5848a131ff8"
++        },
++        {
++          "path": ".github/workflows/publish-pypi.yml",
++          "blob_sha": "3ccbd75d82e6c936a2282737a2a2bea49dcc1888"
++        },
++        {
++          "path": ".github/workflows/release-attest.yml",
++          "blob_sha": "b55bbcb52660575179b25c41cd21c4b5e107a080"
++        },
++        {
++          "path": ".github/workflows/release-macos.yml",
++          "blob_sha": "fbad369f0c35fc2534c08d8d7b24355ba9eda032"
++        },
++        {
++          "path": ".github/workflows/sbom.yml",
++          "blob_sha": "fba5f900867b71ad29ae2ac9b7badf7c86ac5e89"
++        }
++      ],
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/kooshapari-dot-github-refresh-20260929.json",
++          "sha256": "06c0d24c8f82980e9cba03628ea7677be9f655d34e6b8c54a19f7de82014e12b"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/AgilePlus",
++        "immutable_repository_id": "UNKNOWN"
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": [
++        "agileplus-cli 0.2.4 (crates.io; binary agileplus)",
++        "AgilePlus Desktop GitHub Release assets",
++        "agileplus-mcp/Python registry publication not established"
++      ],
++      "profiles": "UNKNOWN",
++      "release_surfaces": "UNKNOWN",
++      "observed_publisher_mechanisms": [
++        {
++          "path": ".github/workflows/release-plz.yml",
++          "publisher_route": "release PR and crates publication after merge",
++          "approval_boundary": "human PR merge"
++        },
++        {
++          "path": ".github/workflows/release-crates.yml",
++          "publisher_route": "crates.io tag publication"
++        },
++        {
++          "path": ".github/workflows/release.yml",
++          "publisher_route": "cargo-dist archives/installers and GitHub Release"
++        },
++        {
++          "path": ".github/workflows/release-desktop.yml",
++          "publisher_route": "desktop bundles and GitHub Release"
++        }
++      ],
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/agileplus-refresh-20260929.json",
++          "sha256": "321c8ec4085a95c2cbd1536374e2133fae26a31c4ec5ed4382414987af1c5b24"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/Dino",
++        "immutable_repository_id": 1177712269
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": "UNKNOWN",
++      "profiles": "UNKNOWN",
++      "release_surfaces": "UNKNOWN",
++      "observed_publisher_mechanisms": [
++        {
++          "path": ".github/workflows/release.yml",
++          "publisher": "UNKNOWN"
++        },
++        {
++          "path": ".github/workflows/release-pypi.yml",
++          "publisher": "pypa/gh-action-pypi-publish",
++          "credential_mode": "PYPI_TOKEN; no OIDC evidence"
++        }
++      ],
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/dino-refresh-20260929.json",
++          "sha256": "7cadbdb85efce77fc0f62689bbb0838303bb3d24adaa878d6cd04cd9f69382b2"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    },
++    {
++      "repository": {
++        "full_name": "KooshaPari/CivicWarfare",
++        "immutable_repository_id": 1308570444
++      },
++      "denominator_membership": "UNKNOWN",
++      "capability_bindings": "UNKNOWN",
++      "packages": [
++        "CivicSurvival 0.3.25"
++      ],
++      "profiles": "UNKNOWN",
++      "release_surfaces": [
++        "Actions artifact retention only observed; no distribution publisher observed"
++      ],
++      "observed_publisher_mechanisms": [
++        {
++          "path": ".github/workflows/release.yml",
++          "blob_sha": "cd99a3cc9025c19f83438351350a222b33bf1b3b",
++          "outputs": "Actions artifacts only; no GitHub Release asset upload or registry publication observed"
++        }
++      ],
++      "release_owner": "UNKNOWN",
++      "evidence_refs": [
++        {
++          "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/civicwarfare-release-audit-20260929.json",
++          "sha256": "108a4d33dd43f3b6479b61174830d7fbe502aae90060b0aa708df12f892f3554"
++        }
++      ],
++      "review_status": "OWNER_REVIEW_REQUIRED"
++    }
++  ],
++  "source_refs": [
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/khostty-delta-revalidation-20260929-1330pdt.json",
++      "sha256": "7c41e8bfe226c073e9df0adab38f2dbf0ae0df62a0bffa8c1dc4854abc1eea22",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/helioslite-delta-revalidation-20260929-2026z.json",
++      "sha256": "820d138f8ae124513c7d0a858230111f7a4809498948675a09c2e773b6054510",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenoshared-lifecycle-refresh-20260929-1532z.json",
++      "sha256": "4158eadc8d2a6833fcf3842e718944f750c02ff536485ff1eaaddbbd3eb23771",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenolab-release-delta-20260929-2001z.json",
++      "sha256": "4c3eadd13ae9209554c0ea2b244d9bba7407470de79b6d63cfda29baae6c442c",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenolab-source-artifact-triage-20260929-2014z.json",
++      "sha256": "e6c7d678eae36cb7bcdd887eb422034a383a0ebfff519a19b6c90161274b63c7",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenofabric-refresh-delta-20260929-1254pdt.json",
++      "sha256": "e6c22fd485d34212dd17283c955ef4771ce53220d9bc4d301132497277ec5472",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenoinfra-delta-20260929-1953z.json",
++      "sha256": "c1161995837ad45e6a1795498defbed9647afabfe72942b241ed0cd3665881c6",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenobservability-delta-revalidation-20260929-1246pdt.json",
++      "sha256": "05a1cc20d40db919ce28ec626338d11ae68f80432fd2f96e046797625c7bcca7",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/tracera-release-refresh-delta-20260929-1937z.json",
++      "sha256": "55e131a93363c6f425b1148cf074a1f60f9827bfe9c8d175798d360017ef167b",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenotooling-revalidation-20260929-1227pdt.json",
++      "sha256": "52ccb715c24a6aa3e9ef9bb75b657cb7a82caf4009e16ce42096303a7fe10990",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/phenotyperegistry-revalidation-20260929-1924z-85d7cd0.json",
++      "sha256": "9e3f777651632c97f47486a444e671c0dc6a3439f165b21b57a3a6ecf484aad3",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/kooshapari-dot-github-refresh-20260929.json",
++      "sha256": "06c0d24c8f82980e9cba03628ea7677be9f655d34e6b8c54a19f7de82014e12b",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/agileplus-refresh-20260929.json",
++      "sha256": "321c8ec4085a95c2cbd1536374e2133fae26a31c4ec5ed4382414987af1c5b24",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/dino-refresh-20260929.json",
++      "sha256": "7cadbdb85efce77fc0f62689bbb0838303bb3d24adaa878d6cd04cd9f69382b2",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/civicwarfare-release-audit-20260929.json",
++      "sha256": "108a4d33dd43f3b6479b61174830d7fbe502aae90060b0aa708df12f892f3554",
++      "sidecar": "verified"
++    },
++    {
++      "path": "/Users/kooshapari/.jcode/scratch/release-lifecycle-v2/leaves/docs5-acceptance-audit-20260929-1022pdt.json",
++      "sha256": "b3f455bd0e9e241212dcd3c779d57a6298cd76ade02b956bffa47bec6769249d",
++      "sidecar": "verified"
++    }
++  ],
++  "unknowns": [
++    "Accepted denominator inclusion/exclusion rules and complete estate membership.",
++    "Accepted capability and package identifiers, supported release profiles, and profile-specific required checks.",
++    "Named accountable release owners and independent approvers for each capability/package/profile.",
++    "Canonical publisher identity and complete publisher/workflow inventory; observed workflow paths do not establish authorized publishers.",
++    "Whether local or hosted source observations omitted from current evidence leaves have changed since each leaf was captured."
++  ],
++  "interpretation": "Owner review must resolve immutable repo ID to capability/package/profile and publisher/owner records, document exclusions and unknown coverage, and attach actual acceptance evidence. Until then this file is only a proposal; it grants no release permission and does not enable Stable."
++}
+diff --git a/reviews/release-lifecycle-v2-scope-candidate.json.sha256 b/reviews/release-lifecycle-v2-scope-candidate.json.sha256
+new file mode 100644
+index 0000000..93c0c2e
+--- /dev/null
++++ b/reviews/release-lifecycle-v2-scope-candidate.json.sha256
+@@ -0,0 +1 @@
++77af352087934e16f63e43ed62533aba34d35ae14caad35e89048a785183222b  /Users/kooshapari/CodeProjects/docs/docs-5-wt-release-lifecycle-v2-20260929/reviews/release-lifecycle-v2-scope-candidate.json
+diff --git a/schemas/release-lifecycle-v2-scope-candidate.schema.json b/schemas/release-lifecycle-v2-scope-candidate.schema.json
+new file mode 100644
+index 0000000..be51ce6
+--- /dev/null
++++ b/schemas/release-lifecycle-v2-scope-candidate.schema.json
+@@ -0,0 +1,208 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "urn:phenotype:release-lifecycle-v2-scope-candidate.schema.json",
++  "title": "Release Lifecycle v2 scope candidate (owner review only)",
++  "type": "object",
++  "required": [
++    "schema_version",
++    "artifact_class",
++    "acceptance_status",
++    "stable_promotion_enabled",
++    "denominator",
++    "rows",
++    "source_refs",
++    "unknowns"
++  ],
++  "properties": {
++    "schema_version": {
++      "const": "1.0.0"
++    },
++    "artifact_class": {
++      "const": "DRAFT_OWNER_REVIEW_NONAUTHORITATIVE"
++    },
++    "acceptance_status": {
++      "const": "PENDING"
++    },
++    "stable_promotion_enabled": {
++      "const": false
++    },
++    "denominator": {
++      "type": "object",
++      "required": [
++        "status",
++        "statement",
++        "uncovered_scope"
++      ],
++      "properties": {
++        "status": {
++          "const": "UNKNOWN"
++        },
++        "statement": {
++          "type": "string"
++        },
++        "uncovered_scope": {
++          "type": "array",
++          "minItems": 1,
++          "items": {
++            "type": "string"
++          }
++        }
++      },
++      "additionalProperties": false
++    },
++    "rows": {
++      "type": "array",
++      "minItems": 1,
++      "items": {
++        "$ref": "#/$defs/row"
++      }
++    },
++    "source_refs": {
++      "type": "array",
++      "minItems": 1,
++      "items": {
++        "type": "object",
++        "required": [
++          "path",
++          "sha256",
++          "sidecar"
++        ],
++        "properties": {
++          "path": {
++            "type": "string"
++          },
++          "sha256": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{64}$"
++          },
++          "sidecar": {
++            "const": "verified"
++          }
++        },
++        "additionalProperties": false
++      }
++    },
++    "unknowns": {
++      "type": "array",
++      "minItems": 1,
++      "items": {
++        "type": "string"
++      }
++    },
++    "interpretation": {
++      "type": "string"
++    }
++  },
++  "$defs": {
++    "unknownOrStringList": {
++      "oneOf": [
++        {
++          "const": "UNKNOWN"
++        },
++        {
++          "type": "array",
++          "items": {
++            "type": "string"
++          }
++        }
++      ]
++    },
++    "unknownOrAny": {
++      "oneOf": [
++        {
++          "const": "UNKNOWN"
++        },
++        {
++          "type": "array"
++        }
++      ]
++    },
++    "row": {
++      "type": "object",
++      "required": [
++        "repository",
++        "denominator_membership",
++        "capability_bindings",
++        "packages",
++        "profiles",
++        "release_surfaces",
++        "observed_publisher_mechanisms",
++        "release_owner",
++        "evidence_refs",
++        "review_status"
++      ],
++      "properties": {
++        "repository": {
++          "type": "object",
++          "required": [
++            "full_name",
++            "immutable_repository_id"
++          ],
++          "properties": {
++            "full_name": {
++              "type": "string"
++            },
++            "immutable_repository_id": {
++              "oneOf": [
++                {
++                  "type": "integer",
++                  "minimum": 1
++                },
++                {
++                  "const": "UNKNOWN"
++                }
++              ]
++            }
++          },
++          "additionalProperties": false
++        },
++        "denominator_membership": {
++          "const": "UNKNOWN"
++        },
++        "capability_bindings": {
++          "const": "UNKNOWN"
++        },
++        "packages": {
++          "$ref": "#/$defs/unknownOrStringList"
++        },
++        "profiles": {
++          "const": "UNKNOWN"
++        },
++        "release_surfaces": {
++          "$ref": "#/$defs/unknownOrStringList"
++        },
++        "observed_publisher_mechanisms": {
++          "$ref": "#/$defs/unknownOrAny"
++        },
++        "release_owner": {
++          "const": "UNKNOWN"
++        },
++        "evidence_refs": {
++          "type": "array",
++          "minItems": 1,
++          "items": {
++            "type": "object",
++            "required": [
++              "path",
++              "sha256"
++            ],
++            "properties": {
++              "path": {
++                "type": "string"
++              },
++              "sha256": {
++                "type": "string",
++                "pattern": "^[a-f0-9]{64}$"
++              }
++            },
++            "additionalProperties": false
++          }
++        },
++        "review_status": {
++          "const": "OWNER_REVIEW_REQUIRED"
++        }
++      },
++      "additionalProperties": false
++    }
++  }
++}
+diff --git a/schemas/release-lifecycle-v2-scope-candidate.schema.json.sha256 b/schemas/release-lifecycle-v2-scope-candidate.schema.json.sha256
+new file mode 100644
+index 0000000..928720d
+--- /dev/null
++++ b/schemas/release-lifecycle-v2-scope-candidate.schema.json.sha256
+@@ -0,0 +1 @@
++ca84721a3f87cfa98dcb14110e3a7093689ea32701fe5f228460edd5ba971cf9  /Users/kooshapari/CodeProjects/docs/docs-5-wt-release-lifecycle-v2-20260929/schemas/release-lifecycle-v2-scope-candidate.schema.json
+-- 
+2.50.1 (Apple Git-155)
+

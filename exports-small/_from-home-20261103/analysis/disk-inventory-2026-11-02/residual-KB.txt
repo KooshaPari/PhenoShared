@@ -1,0 +1,46 @@
+=== reachability
+drwxr-xr-x  28 kooshapari  staff  896 Oct 30 22:22 /Users/kooshapari/CodeProjects/Exports
+drwxr-xr-x@  5 kooshapari  staff  160 Nov  2 02:07 /Users/kooshapari/Exports
+--- ledger:
+ls: /Users/kooshapari/Exports/analysis/session_ledger.sqlite: No such file or directory
+-rw-r--r--@ 1 kooshapari  staff  428969984 Oct 14 16:57 /Users/kooshapari/CodeProjects/Exports/analysis/session_ledger.sqlite
+=== local APFS snapshots
+Snapshots for volume group containing disk /:
+com.apple.os.update-16E05F2FFE91F1A5484B627777F4B86CEA98AFBAB8BF4BD67B78820E42700809
+com.apple.os.update-A956E14B5CDAAC1D0820F97116BACA41CA504AFF1295806CFB74E18D08B6CC66D44DD390A5059E1ABF3C139A062BF9C7
+com.apple.os.update-MSUPrepareUpdate
+count:
+0
+=== non-home top level
+324056968	/private/var
+45073172	/Applications
+38777088	/opt
+24768428	/Library
+1489512	/usr/local
+418584	/Users/Shared
+=== CodeProjects total
+240851532	/Users/kooshapari/CodeProjects
+=== home total
+565440156	/Users/kooshapari
+=== top level of Data volume
+.com.apple.templatemigration.boot-install
+.DocumentRevisions-V100
+.fseventsd
+.PreviousSystemInformation
+.Spotlight-V100
+.TemporaryItems
+Applications
+cores
+home
+Library
+mnt
+MobileSoftwareUpdate
+opt
+pkg
+private
+sw
+System
+Users
+usr
+Volumes
+=== done

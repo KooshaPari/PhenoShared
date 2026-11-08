@@ -1,0 +1,59 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Sidekick
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Sidekick/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Sidekick/.git
+branch: main
+head_sha: 4e42664c1755bf79fdc6d6884fb2f8577ee49a5b
+upstream: origin/main
+upstream_sha: 4e42664c1755bf79fdc6d6884fb2f8577ee49a5b
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.github/CODEOWNERS
+.github/FUNDING.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/workflows/sbom-refresh.yml
+.mergify.yml
+AGENTS.md
+CLAUDE.md
+CODE_OF_CONDUCT.md
+Cargo.toml
+FUNDING.yml
+README.md
+SSOT.md
+VIBECODING_GUARD_BASELINE_2026_06_12.md
+crates/cheap-llm-mcp/.github/CODEOWNERS
+crates/cheap-llm-mcp/.github/FUNDING.yml
+crates/cheap-llm-mcp/.github/workflows/journey-gate.yml
+crates/cheap-llm-mcp/AGENTS.md
+crates/cheap-llm-mcp/CLAUDE.md
+crates/cheap-llm-mcp/CODEOWNERS
+crates/cheap-llm-mcp/FUNDING.yml
+crates/cheap-llm-mcp/README.md
+crates/cheap-llm-mcp/SECURITY.md
+crates/cheap-llm-mcp/docs/graduation_to_phenomcp.md
+crates/cheap-llm-mcp/docs/operations/journey-traceability.md
+crates/cheap-llm-mcp/docs/worklogs/README.md
+crates/sidekick-obs-core/Cargo.toml
+crates/sidekick-observability/Cargo.toml
+docs/.vitepress/config.mjs
+docs/boundary/sidekick.md
+docs/intent/sidekick.md
+docs/operations/iconography/SPEC.md
+docs/operations/journey-traceability.md
+release-registry.toml
+renovate.json
+--- untracked files (names only) ---
+.trunk/actions
+.trunk/logs
+.trunk/notifications
+.trunk/out
+.trunk/tools
+docs/sessions/20260912-trunk-vs-custom-preservation-matrix/00_EVIDENCE.md
+--- stash list (ref|sha|subject) ---
+

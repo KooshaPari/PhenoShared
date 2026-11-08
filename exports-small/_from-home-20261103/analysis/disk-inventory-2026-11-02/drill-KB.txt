@@ -1,0 +1,51 @@
+=== /private/var depth1
+318094232	/private/var/folders
+3351388	/private/var/db
+2097152	/private/var/vm
+257588	/private/var/tmp
+194640	/private/var/log
+39572	/private/var/protected
+8316	/private/var/mail
+6744	/private/var/logs
+60	/private/var/run
+4	/private/var/spool
+4	/private/var/sntpd
+4	/private/var/MobileSoftwareUpdate
+0	/private/var/yp
+0	/private/var/select
+0	/private/var/rpc
+0	/private/var/networkd
+0	/private/var/netboot
+0	/private/var/msgs
+0	/private/var/lib
+0	/private/var/empty
+0	/private/var/dextcores
+0	/private/var/containers
+0	/private/var/boot
+0	/private/var/at
+=== /opt depth1
+38439220	/opt/homebrew
+337872	/opt/X11
+0	/opt/anaconda3
+=== /private/var/folders depth2
+318094232	/private/var/folders/wl/z8733y815nzg28yy0_1_lh7w0000gn
+56	/private/var/folders/zz/zyxvpxvq6csfxvn_n00000z000007r
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_ngzzzzzvzzzzzy
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n000016h00009m
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n000016c00009l
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n000015m00009d
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n0000150000098
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n000014r000096
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n0000144000091
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n000013800008t
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n000012r00008p
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n000012m00008n
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n000012800008k
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n000012400008j
+0	/private/var/folders/zz/zyxvpxvq6csfxvn_n000011w00008g
+=== /private/var/vm
+total 4194304
+drwxr-xr-x   3 root  wheel          96 Jul 14 22:19 .
+drwxr-xr-x  35 root  wheel        1120 Jun 18 13:50 ..
+-rw------T   1 root  wheel  2147483648 Nov  1 23:41 sleepimage
+=== done-drill

@@ -1,0 +1,32 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Civis-intent-audit-20261016
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Civis/.git/worktrees/Civis-intent-audit-20261016
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Civis/.git
+branch: docs/intent-usability-forward-20261016
+head_sha: 2bcb231c7f3e11835a49e3d467fb2b91634aa988
+upstream: origin/main
+upstream_sha: f37f9451c28cbb5605770c77cb1d7ef250ffd24e
+ahead_live: 0  behind_live: 6
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+crates/build/Cargo.toml
+crates/build/README.md
+crates/build/src/lib.rs
+crates/build/src/tiers.rs
+crates/build/src/tiers_build.rs
+crates/build/tests/fr_matrix_batch12.rs
+docs/audits/2026-10-16-intent-usability/EVIDENCE_AND_DECISIONS.md
+docs/audits/2026-10-16-intent-usability/FORWARD_PLAN.md
+docs/audits/2026-10-16-intent-usability/GOALS.md
+docs/audits/2026-10-16-intent-usability/README.md
+docs/audits/2026-10-16-intent-usability/USABILITY_WALKTHROUGH.md
+scripts/quality/__pycache__/write-quality-manifest.cpython-314.pyc
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

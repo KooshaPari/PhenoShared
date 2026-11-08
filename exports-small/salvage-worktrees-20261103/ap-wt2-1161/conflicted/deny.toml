@@ -1,0 +1,96 @@
+[advisories]
+db-path = "$CARGO_HOME/advisory-db"
+# Unmaintained (info-severity) advisories. All are transitive or build-time
+# only; none have a drop-in fix available in the current dependency graph.
+# CVE-level vulnerability advisories are handled by a separate triage pass.
+#
+# Stale entries (RUSTSEC-2024-0436, RUSTSEC-2024-0370, RUSTSEC-2025-0134,
+# RUSTSEC-2025-0075, RUSTSEC-2025-0080, RUSTSEC-2025-0081, RUSTSEC-2025-0098,
+# RUSTSEC-2025-0100, RUSTSEC-2025-0012, RUSTSEC-2024-0384) were removed in
+# commit-chain 2026-10-13 because none of the underlying crates still match
+# the advisory criteria after upstream migrations.
+#
+# RUSTSEC-2024-0449 (unsafe-libyaml) was reachable only through the deprecated
+# `serde_yaml` 0.9.x line. The migration in commit-chain 2026-10-13 (issue
+# #1107) replaces `serde_yaml` with `serde_norway` 0.9 (the maintained
+# 0.9-line fork by cafkafk/emberian, pure-Rust parser, no `unsafe-libyaml`).
+# `serde_yml` was considered and rejected: deprecated in 0.0.13 in favor of
+# `noyalib`. `serde_yaml_ng` (acatton's continuation of the dtolnay line)
+# was also tried first and was rejected: it still pulls in `unsafe-libyaml`,
+# so the advisory would persist.
+#
+# RUSTSEC-2024-0370 (proc-macro-error) remains: build-time only via
+# glib-macros 0.18 (tauri tray-icon stack); glib 0.18 pins it, no fix until
+# tauri/tray-icon bump to a version that drops the libappindicator default
+# or ships a maintained ksni-only path.
+#
+# RUSTSEC-2024-0429 (glib VariantStrIter) remains: glib 0.18.5 in the
+# lockfile. cargo-deny on the current advisory-db does NOT surface 0429
+# for this graph (verified locally 2026-10-19, cargo-deny 0.20.2), and
+# the previous run 39118145031 advisory-not-detected warning on ubuntu
+# is benign (cargo-deny reports it as warning, not failure, when the
+# advisory no longer matches). Kept here as a defensive tripwire in case
+# future advisory-db bumps re-surface 0429 against glib 0.18.x. The OSV
+# scanner (separate DB) continues to surface glib 0.18.5 against 0429
+# and is tracked in the OSV scanner triage pass. Re-evaluate when glib
+# 0.20.0 (or a maintained ksni-only tray-icon path) lands and removes
+# the libappindicator->tray-icon->tauri chain.
+ignore = [
+  { id = "RUSTSEC-2024-0370", reason = "proc-macro-error unmaintained: build-time only via glib-macros 0.18 (tauri stack); glib 0.18 pins it, no fix until tauri/tray-icon bump." },
+<<<<<<< HEAD
+  { id = "RUSTSEC-2024-0429", reason = "glib VariantStrIter: defensive tripwire; not currently surfaced by cargo-deny against this graph (lockfile glib 0.18.5, advisory-db criteria no longer match). Kept here so future advisory-db bumps re-surface it against glib 0.18.x and trigger a triage review before merge. Tauri PR #16170 lands the upstream fix." },
+=======
+  { id = "RUSTSEC-2024-0429", reason = "glib VariantStrIter: latest resolvable glib is 0.18.5; fixed in 0.20.0 behind tauri PR #16170. LINUX-ONLY path (libappindicator->tray-icon->tauri). On a macOS host cargo-deny reports `advisory-not-detected` for this entry because no crate in the macOS dependency graph matches the advisory criteria; that is expected and benign, CI runs ubuntu where the advisory IS encountered. Re-evaluate when tauri PR #16170 lands." },
+  { id = "RUSTSEC-2026-0370", reason = "zvariant unmaintained (info): merged into zbus 6.0.0 as zbus::wire on 2026-10-16. LINUX-ONLY path via keyring 4.x -> zbus-secret-service-keyring-store 1.0.1 -> zbus 5 (which still pulls the deprecated zvariant 5.15.x). On macOS, cargo-deny emits advisory-not-detected for this entry (benign, same pattern as RUSTSEC-2024-0429). Re-evaluate when zbus-secret-service-keyring-store cuts a release on zbus 6." },
+  { id = "RUSTSEC-2026-0371", reason = "zbus_names unmaintained (info): merged into zbus 6.0.0 as zbus::names on 2026-10-16. Same LINUX-ONLY path as RUSTSEC-2026-0370 (zbus 5 backend). Re-evaluate alongside -0370 when keyring's linux backend migrates to zbus 6." },
+  { id = "RUSTSEC-2026-0372", reason = "zvariant_derive unmaintained (info): merged into zbus 6.0.0 macros on 2026-10-16. Same LINUX-ONLY path as RUSTSEC-2026-0370. Re-evaluate alongside -0370 when keyring's linux backend migrates to zbus 6." },
+  { id = "RUSTSEC-2026-0374", reason = "basic-toml unmaintained (archived upstream): transitive, build-time only; no safe upgrade exists." },
+>>>>>>> origin/main
+]
+# NOTE: the RUSTSEC-2026-0370/0371/0372 (zvariant/zbus_names/zvariant_derive)
+# and RUSTSEC-2026-0374 (basic-toml) ignore entries that origin/main carried
+# were REMOVED here, because the underlying crates are no longer in the
+# feature-selected dependency graph rather than being suppressed:
+#   - keyring was moved 4.2.0 -> 3.6.3 with the native persistent keyring
+#     backends, dropping the zbus/secret-service chain that pulled in the
+#     zvariant family. cargo deny check advisories reports no zvariant
+#     advisory against the resolved graph.
+#   - askama's `config` feature was dropped, which removes basic-toml
+#     (archived upstream) from the build entirely.
+#   - ctutils was bumped to 0.4.4 and tokio to 1.53.3 for
+#     RUSTSEC-2026-0385 and RUSTSEC-2026-0386.
+
+[licenses]
+version = 2
+allow = [
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSD-3-Clause-Clear",
+  # Boost Software License (OSI-approved): xxhash-rust via redis 1.7.
+  "BSL-1.0",
+  "CC0-1.0",
+  "CC-BY-SA-4.0",
+  "GPL-3.0",
+  "ISC",
+  "MIT",
+  "MPL-2.0",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  "Zlib",
+  "0BSD",
+  "BlueOak-1.0.0",
+  "CDLA-Permissive-2.0",
+  "Unlicense",
+  "WTFPL",
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-git = "deny"
+unknown-registry = "warn"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

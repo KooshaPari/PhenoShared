@@ -1,0 +1,25 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoFastMCP
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoFastMCP/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoFastMCP/.git
+branch: docs/polyglot-status-manifest-20260909
+head_sha: 056c0612f6aeac893eda3a8d799fceebc6bdbe0c
+upstream: origin/main
+upstream_sha: 1fe73cade91de7f8b68d9af6e9ea331b3f1dc80b
+ahead_live: 1  behind_live: 1
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: bundle;origin
+--- dirty files (names only) ---
+FORK-NOTES.md
+PHENO.md
+README.md
+renovate.json
+scripts/mirror-upstream.sh
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

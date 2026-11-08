@@ -1,0 +1,40 @@
+=== key dirs now (KB)
+ 165502668 KB  /Users/kooshapari/CodeProjects
+  60409468 KB  /Users/kooshapari/.jcode
+   8578252 KB  /Users/kooshapari/.forge
+  11660604 KB  /Users/kooshapari/.cargo
+    214332 KB  /Users/kooshapari/.bun
+    520232 KB  /Users/kooshapari/.npm
+   3870504 KB  /Users/kooshapari/.cache
+    565012 KB  /Users/kooshapari/Library/Caches
+  13657720 KB  /Users/kooshapari/.rustup
+  12114316 KB  /Users/kooshapari/go
+  10896888 KB  /Users/kooshapari/.local
+   3125312 KB  /Users/kooshapari/.kiro
+   7661848 KB  /Users/kooshapari/.codex
+  11397508 KB  /Users/kooshapari/Documents
+  10004700 KB  /Users/kooshapari/Downloads
+         0 KB  /Users/kooshapari/.Trash
+=== build artifacts remaining in CodeProjects
+9414056	/Users/kooshapari/CodeProjects/Phenotype/repos/khostty/.zig-cache
+1343584	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry/target
+268856	/Users/kooshapari/CodeProjects/herdr-pr/herdr/vendor/libghostty-vt/.zig-cache
+150452	/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli/crates/spawn-core/.zig-cache
+71336	/Users/kooshapari/CodeProjects/Phenotype/repos/cvp-fixture/thegent/crates/thegent-proc-zig/.zig-cache
+60312	/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/phenoAI-opencode-keypool/crates/hexa-kit/templates/zig/templates/zig/.zig-cache
+60312	/Users/kooshapari/CodeProjects/Phenotype/repos/research/audit-system/repos/_full_pheno/crates/hexa-kit/templates/zig/templates/zig/.zig-cache
+60312	/Users/kooshapari/CodeProjects/Phenotype/repos/research/audit-system/repos/_full_HexaKit/templates/zig/templates/zig/.zig-cache
+60312	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared/crates/hexa-kit/templates/zig/templates/zig/.zig-cache
+60312	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-d1-nontq/crates/hexa-kit/templates/zig/templates/zig/.zig-cache
+60312	/Users/kooshapari/CodeProjects/Phenotype/repos/phenoAI/crates/hexa-kit/templates/zig/templates/zig/.zig-cache
+60312	/Users/kooshapari/CodeProjects/Phenotype/repos/pheno/crates/hexa-kit/templates/zig/templates/zig/.zig-cache
+60312	/Users/kooshapari/CodeProjects/Phenotype/repos/_full_HexaKit/templates/zig/templates/zig/.zig-cache
+34792	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared/forge-daemon/.zig-cache
+28496	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry/registry/absorbed-crates/phenotype-omlx.worktrees/ffi-validation/perf-core/turbo-quant-zig/.zig-cache
+19944	/Users/kooshapari/CodeProjects/Phenotype/repos/pheno/crates/spawn-core/.zig-cache
+16840	/Users/kooshapari/CodeProjects/Phenotype/repos/PolicyStack-audit-20260908/wrappers/zig/.zig-cache
+12020	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry/registry/absorbed-crates/phenotype-omlx.worktrees/wp-ungate-polyglot/perf-core/turbo-quant-zig/.zig-cache
+11096	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared/crates/spawn-core/.zig-cache
+8824	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry/registry/absorbed-crates/phenotype-omlx/perf-core/turbo-quant-zig/.zig-cache
+=== total of those
+46 dirs, 11.3 GiB

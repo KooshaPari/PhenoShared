@@ -1,0 +1,23 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/_full_AgilePlus
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/_full_AgilePlus/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/_full_AgilePlus/.git
+branch: security/quinn-proto-0.11.19-rustls-0.23.45-p30
+head_sha: 5fb22f95c2b4e131f3f9172ee158dfe5a89f449b
+upstream: main
+upstream_sha: eef93db7a7d0af9849b25e4bcacdad981610fdb7
+ahead_live: 1  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+crates/agileplus-dashboard/web/dist/assets/index-BvEXpbMT.js
+crates/agileplus-dashboard/web/dist/assets/index-DmuOVTLO.css
+crates/agileplus-dashboard/web/dist/index.html
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

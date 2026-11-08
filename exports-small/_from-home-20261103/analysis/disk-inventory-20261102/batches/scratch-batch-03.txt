@@ -1,0 +1,17 @@
+/Users/kooshapari/.jcode/scratch/wt-civis-1622
+/Users/kooshapari/.jcode/scratch/wt-civis-1598
+/Users/kooshapari/.jcode/scratch/wt-civis-1594
+/Users/kooshapari/.jcode/scratch/prod-build-sim
+/Users/kooshapari/.jcode/scratch/fresh-clone-acceptance
+/Users/kooshapari/.jcode/scratch/clone2-github
+/Users/kooshapari/.jcode/scratch/tracera-1158-pymy
+/Users/kooshapari/.jcode/scratch/lane-childexit
+/Users/kooshapari/.jcode/scratch/hd-pin-pr-dd
+/Users/kooshapari/.jcode/scratch/hd-pin-test-dd
+/Users/kooshapari/.jcode/scratch/node-compile-cache
+/Users/kooshapari/.jcode/scratch/acceptance-WXitSv
+/Users/kooshapari/.jcode/scratch/rel-verify
+/Users/kooshapari/.jcode/scratch/session-b-repair-wt
+/Users/kooshapari/.jcode/scratch/reg-worktree
+/Users/kooshapari/.jcode/scratch/portal-xirp-resume-wt
+/Users/kooshapari/.jcode/scratch/main-verify

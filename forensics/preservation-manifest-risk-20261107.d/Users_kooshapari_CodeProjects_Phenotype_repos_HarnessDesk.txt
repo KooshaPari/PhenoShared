@@ -1,0 +1,23 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk/.git
+branch: fix/terminal-focus-pane-scoped-verify-20261018
+head_sha: 081dd040f67afc48066aa475514e2760bd436d4a
+upstream: @{upstream}
+upstream_sha: GONE
+ahead_live: ERR  behind_live: ERR
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+.agileplus/agileplus.db
+docs/HARNESSDESK_LANE_AUDIT_20261017.md
+docs/sessions/20261017-moshclone-provenance/00_MOSHCLONE_PROVENANCE.md
+--- stash list (ref|sha|subject) ---
+

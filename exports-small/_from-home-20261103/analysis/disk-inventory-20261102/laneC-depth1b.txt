@@ -1,0 +1,40 @@
+=== .jcode
+58963	.jcode
+51861	.jcode/scratch
+3502	.jcode/sessions
+2424	.jcode/logs
+977	.jcode/builds
+71	.jcode/cache
+58	.jcode/todos
+16	.jcode/notifications
+15	.jcode/memory
+11	.jcode/state
+8	.jcode/skills
+5	.jcode/browser
+=== Library/Caches
+15172	Library/Caches
+2369	Library/Caches/com.openai.codex
+2010	Library/Caches/Microsoft Edge
+1815	Library/Caches/com.spotify.client
+1777	Library/Caches/Mozilla.sccache
+1334	Library/Caches/colima
+1117	Library/Caches/cargo-xwin
+749	Library/Caches/CloudKit
+614	Library/Caches/Firefox
+491	Library/Caches/go-build
+489	Library/Caches/ms-playwright
+448	Library/Caches/pnpm
+=== AppSupport
+24731	Library/Application Support
+10149	Library/Application Support/com.splice.Splice
+3376	Library/Application Support/Microsoft Edge
+1364	Library/Application Support/Ableton
+929	Library/Application Support/Claude
+813	Library/Application Support/CloudDocs
+795	Library/Application Support/Google
+776	Library/Application Support/Spotify
+561	Library/Application Support/FileProvider
+504	Library/Application Support/NerfTrack
+495	Library/Application Support/Zed
+440	Library/Application Support/discord
+DONE2

@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura/.git
+branch: main
+head_sha: 89aed03ff1afd3339f21fa4d2f890b9ae2386687
+upstream: origin/main
+upstream_sha: 1aae3f967bc88085b8f39a51f578b8e52f3287a2
+ahead_live: 0  behind_live: 8
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+Justfile
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

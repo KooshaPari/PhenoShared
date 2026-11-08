@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/docs/phenoDesign-visual-production-v2
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/docs/phenoDesign-visual-production-v2/.git
+git_common_dir: /Users/kooshapari/CodeProjects/docs/phenoDesign-visual-production-v2/.git
+branch: main
+head_sha: e91095fc661e3ec127a0adea89e2c34e057e6a15
+upstream: origin/main
+upstream_sha: 032e2d84609c1bbf847de359c7d2bf99c7617af6
+ahead_live: 2  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

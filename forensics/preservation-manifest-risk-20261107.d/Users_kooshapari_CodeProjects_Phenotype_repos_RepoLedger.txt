@@ -1,0 +1,29 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/RepoLedger
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/RepoLedger/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/RepoLedger/.git
+branch: main
+head_sha: a8cea1fe1c3f24cbd509167c3091171364cc5437
+upstream: origin/main
+upstream_sha: a8cea1fe1c3f24cbd509167c3091171364cc5437
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+AGENTS.md
+LICENSE
+README.md
+WBS.md
+audits/README.md
+audits/org-audit-snapshots/2026-08-11-backlog-cross-repo-repoledger-init.md
+renovate.json
+sonar-project.properties
+--- untracked files (names only) ---
+scripts/ledger/snapshot.ts
+tests/ledger-idempotence.test.ts
+--- stash list (ref|sha|subject) ---
+

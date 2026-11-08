@@ -1,0 +1,2 @@
+477ae2a6a4ff3c943122b327a51bafdea2bdef13 2026-10-11 fix(tui): handle tiny terminals in Jcode session picker
+f19b47b196e7b9167477b19810bb6728e0874b32 2026-10-10 Revert "refactor(decollision): rename jcode to kcode (#33)" (#36)

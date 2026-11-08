@@ -1,0 +1,45 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-docket-refresh-20261019
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenobot-wtrees/docs-intent-evaluation-20261017/.git/worktrees/PhenoBot-docket-refresh-20261019
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenobot-wtrees/docs-intent-evaluation-20261017/.git
+branch: codex/docket-refresh-20261019
+head_sha: bffb2f4d7e3f3f64a807be67a69d5cc653d21157
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+docs/jira-workflow-configuration.md
+scripts/test-runner.js
+src/__tests__/integration/README.md
+src/github/tests/README.md
+tests/README.md
+tests/__mocks__/@octokit/graphql.ts
+tests/__mocks__/@octokit/rest.ts
+tests/__mocks__/discord.js.ts
+tests/__mocks__/jira.js.ts
+tests/__mocks__/winston.ts
+tests/examples/modalFormManager.test.ts
+tests/fixtures/index.ts
+tests/integration/mockIntegration.test.ts
+tests/matchers.ts
+tests/mocks/better-sqlite3.ts
+tests/mocks/commands.ts
+tests/mocks/discord.ts
+tests/mocks/github.ts
+tests/mocks/jira.ts
+tests/mocks/modalFormManager.ts
+tests/mocks/store.ts
+tests/mocks/winston.ts
+tests/utils/database-test-isolation.ts
+tests/utils/testFactories.ts
+tests/utils/testUtils.ts
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

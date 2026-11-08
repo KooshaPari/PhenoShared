@@ -1,0 +1,24 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/rule30-research
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/rule30-research/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/rule30-research/.git
+branch: main
+head_sha: bec7d881ecd0f1a13ea19aa7b4cefcc60082ee2c
+upstream: origin/main
+upstream_sha: bec7d881ecd0f1a13ea19aa7b4cefcc60082ee2c
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+docs/superpowers/specs/2026-08-28-rule30-computational-lab-design.md
+--- untracked files (names only) ---
+docs/literature.md
+experiments/problem-1-central-column/README.md
+experiments/problem-2-preimage/README.md
+experiments/problem-3-invertibility/README.md
+--- stash list (ref|sha|subject) ---
+

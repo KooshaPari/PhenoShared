@@ -1,0 +1,52 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-local-ops
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-local-ops/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-local-ops/.git
+branch: main
+head_sha: 195cdd79d830a9ec5ce4148f07b5b6592f49d78e
+upstream: origin/main
+upstream_sha: 195cdd79d830a9ec5ce4148f07b5b6592f49d78e
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.github/ISSUE_TEMPLATE/review_finding.md
+.github/auto-merge.yml
+.github/workflows/auto-merge.yml
+.github/workflows/retroactive-sweep.yml
+.github/workflows/review-fanout.yml
+.github/workflows/sonarcloud.yml
+.gitignore
+PROVENANCE.md
+README.md
+bin/agent-browser
+bin/agileplus-worklog
+bin/atoms-auth
+bin/chrome-jobhunter-profile
+bin/forge3
+bin/forkwatch
+bin/kwatch
+bin/pheno
+bin/refresh_zsh_cache.zsh
+bin/ssh-desk
+bin/unstick-apps
+guards/codex-repo-delete-guard.sh
+guards/gh-repo-delete-guard.sh
+guards/install-codex-repo-delete-guard.sh
+guards/shell-guard.sh
+lefthook.yml
+review-surface/config_loader.py
+sonar-project.properties
+tests/test_agileplus_worklog_guard.sh
+tests/test_codex_repo_delete_guard.py
+tests/test_codex_repo_delete_guard_installer.py
+tests/test_pheno_guard.sh
+tests/test_unproven_bin_guards.sh
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

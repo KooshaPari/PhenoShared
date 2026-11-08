@@ -1,0 +1,58 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry/.git
+branch: fix/scorecard-perms-and-prettier
+head_sha: c9e76fd4838889a9d6a91ad837285db0f1dea55c
+upstream: origin/fix/scorecard-perms-and-prettier
+upstream_sha: c9e76fd4838889a9d6a91ad837285db0f1dea55c
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: _orphan_src_AgilePlus;_orphan_src_phenotype-hub;_orphan_src_phenotype-omlx;agileplus-local;github;governance;origin;router-spec
+--- dirty files (names only) ---
+docs/sessions/2026-11-02-disk-inventory/DISK-WORK-PLAN.md
+--- untracked files (names only) ---
+.worktrees/pr619-reconcile/
+docs/governance/atlas/specs/017-agent-stack-optimality/generate_catalogs.py
+docs/governance/atlas/specs/017-agent-stack-optimality/plan.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/RTM.csv
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/agileplus-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/cmux-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/harnessdesk-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/helioscli-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/helioslab-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/helioslite-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/herdr-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/job-cockpit-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/kcode-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/khostty-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/omniroute-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/paperclip-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/phenoai-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/portage-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/sessionledger-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/sharecli-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/substrate-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/thegent-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/tracera-product-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/requirements/xirp-frnfr.md
+docs/governance/atlas/specs/017-agent-stack-optimality/research.md
+docs/governance/atlas/specs/017-agent-stack-optimality/spec.md
+docs/governance/atlas/specs/017-agent-stack-optimality/tasks.md
+docs/sessions/2026-11-02-disk-inventory/INVENTORY-BUCKET-SUMMARY-20261107.md
+docs/sessions/2026-11-02-disk-inventory/INVENTORY-RECONCILIATION-20261107.md
+docs/sessions/20260911-lefthook-ci-repair/00_SESSION_OVERVIEW.md
+docs/sessions/20260911-lefthook-ci-repair/01_RESEARCH.md
+docs/sessions/20260911-lefthook-ci-repair/02_SPECIFICATIONS.md
+docs/sessions/20260911-lefthook-ci-repair/03_DAG_WBS.md
+docs/sessions/20260911-lefthook-ci-repair/04_IMPLEMENTATION_STRATEGY.md
+docs/sessions/20260911-lefthook-ci-repair/05_KNOWN_ISSUES.md
+docs/sessions/20260911-lefthook-ci-repair/06_TESTING_STRATEGY.md
+docs/sessions/20260919-mistune-triage/00_SESSION_OVERVIEW.md
+docs/sessions/20261102-portal-xirp-discovery/00_SESSION_OVERVIEW.md
+--- stash list (ref|sha|subject) ---
+stash@{0}|c8eb99c678904cb57108e99de39e6d5b3078a420|WIP on main: 48039072a docs: Phenotype Global Handbook — pinned rev 2026-09-16

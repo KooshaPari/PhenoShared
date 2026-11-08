@@ -1,0 +1,13 @@
+FINAL df
+/dev/disk3s5   971319460 598925980 315255720    66% 8429100 3152557200    0%   /System/Volumes/Data
+=== verify nothing important broke
+23259544	/Users/kooshapari/.jcode/scratch
+1484576	/Users/kooshapari/CodeProjects/Phenotype/repos/khostty
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry
+registry-intact
+/Users/kooshapari/CodeProjects/Exports/analysis/research_ledger.sqlite
+ledger-intact
+155669304	/Users/kooshapari/CodeProjects
+30566448	/Users/kooshapari/.jcode
+11397508	/Users/kooshapari/Documents
+10004700	/Users/kooshapari/Downloads

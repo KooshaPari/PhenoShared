@@ -1,0 +1,31 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PlayCua
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PlayCua/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PlayCua/.git
+branch: security/p30-cluster-clean
+head_sha: a4731a5fcad62e23b71ab358bd579b652a75972f
+upstream: master
+upstream_sha: 4382fee52b062a7204209a26446906bd71638bcf
+ahead_live: 1  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+.github/auto-merge.yml
+.github/workflows/auto-merge.yml
+.github/workflows/sonarcloud.yml
+crates/playcua-mobile/Cargo.toml
+crates/playcua-mobile/src/devices.rs
+crates/playcua-mobile/src/lib.rs
+crates/playcua-mobile/src/traits.rs
+docs/sessions/20260912-mobile-consolidation-design/00_SESSION_OVERVIEW.md
+docs/sessions/20260912-mobile-consolidation-design/01_CONSOLIDATION_DESIGN.md
+docs/sessions/20260912-mobile-consolidation-design/02_LICENSE_PARTITION.md
+sonar-project.properties
+--- stash list (ref|sha|subject) ---
+

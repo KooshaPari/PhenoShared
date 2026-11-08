@@ -1,0 +1,40 @@
+path: /Users/kooshapari/CodeProjects/docs/docs-5
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/docs/docs-5/.git
+git_common_dir: /Users/kooshapari/CodeProjects/docs/docs-5/.git
+branch: main
+head_sha: d0ac2473aa873cfbc2db7fe674ab5a24f491ad45
+upstream: origin/main
+upstream_sha: eef326216183cb65dc4bd8cbb940bb6352e3a064
+ahead_live: 1  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+.agileplus/agileplus.db
+adr/2026-10-17-state-and-forward-docket-v1.md
+adr/docket.css
+products/Civis/hand/INDEX.md
+products/Civis/hand/agileplus-queue.jsonl
+products/Civis/hand/dag.edges
+products/Civis/hand/gaps.jsonl
+products/Civis/hand/improvements.jsonl
+products/Civis/hand/requirements.jsonl
+products/Civis/hand/rtm.csv
+products/Civis/hand/tracera-ingest.json
+products/Civis/hand/wbs.jsonl
+products/_all-projs-2026-10-14/00_session_overview.md
+products/_all-projs-2026-10-14/01_final_summary.md
+products/_all-projs-2026-10-14/02_actionlint_followups.md
+products/_all-projs-2026-10-14/worker-reports/phenodesign-scout-report.md
+sessions/20261015-phenoshared-mlx-integration/00_DECISIONS.md
+sessions/20261015-phenoshared-mlx-integration/03_DAG_WBS.md
+sessions/20261015-phenoshared-mlx-integration/RTM.csv
+sessions/20261015-phenoshared-mlx-integration/SPEC.md
+--- stash list (ref|sha|subject) ---
+

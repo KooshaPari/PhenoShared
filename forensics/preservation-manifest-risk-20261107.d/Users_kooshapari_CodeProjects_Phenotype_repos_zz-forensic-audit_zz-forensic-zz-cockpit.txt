@@ -1,0 +1,28 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-cockpit
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-cockpit/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-cockpit/.git
+branch: main
+head_sha: 17776524d3af7c8a66f517cb2070f9de73d878a9
+upstream: origin/main
+upstream_sha: 17776524d3af7c8a66f517cb2070f9de73d878a9
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.gitignore
+README.md
+dashboard/cockpit-dashboard-wrapper
+dashboard/cockpit-dashboard.py
+dashboard/test_cockpit_dashboard_retention.py
+launchd/com.kooshapari.cockpit-dashboard.plist
+tools/build_leapfrog_cockpit.py
+tools/test_build_leapfrog_cockpit.py
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

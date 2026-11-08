@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/portage
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/portage/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/portage/.git
+branch: main
+head_sha: 5b91c7ceb0bbb966df665b944c3b2604689f84aa
+upstream: origin/main
+upstream_sha: 5b91c7ceb0bbb966df665b944c3b2604689f84aa
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: _orphan_src_portage;agileplus-local;origin;upstream
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+docs/sessions/2026-10-14-all-projs-polish/portage-scout-report.md
+--- stash list (ref|sha|subject) ---
+

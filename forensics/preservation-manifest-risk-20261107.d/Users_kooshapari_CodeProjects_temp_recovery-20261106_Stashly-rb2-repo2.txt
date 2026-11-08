@@ -1,0 +1,125 @@
+path: /Users/kooshapari/CodeProjects/temp/recovery-20261106/Stashly-rb2-repo2
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/temp/recovery-20261106/Stashly-rb2-repo2/.git
+git_common_dir: /Users/kooshapari/CodeProjects/temp/recovery-20261106/Stashly-rb2-repo2/.git
+branch: main
+head_sha: f94af9100e0f060564c8c23323803289838b0a7d
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.agileplus/worklog.md
+.circleci/config.yml
+.clippy.toml
+.config/nextest.toml
+.editorconfig
+.env.example
+.githooks/pre-commit
+.githooks/pre-push
+.github/CODEOWNERS
+.github/FUNDING.yml
+.github/ISSUE_TEMPLATE/bug.yml
+.github/ISSUE_TEMPLATE/feature.yml
+.github/PULL_REQUEST_TEMPLATE.md
+.github/dependabot.yml
+.github/pull_request_template.md
+.github/stale.yml
+.github/workflows/auto-merge.yml
+.github/workflows/benchmarks.yml
+.github/workflows/cargo-deny.yml
+.github/workflows/ci.yml
+.github/workflows/coverage.yml
+.github/workflows/infisical.yml
+.github/workflows/pages-deploy.yml
+.github/workflows/pre-commit.yml
+.github/workflows/quality-gate.yml
+.github/workflows/release-drafter.yml
+.github/workflows/release.yml
+.github/workflows/sast.yml
+.github/workflows/scorecard.yml
+.github/workflows/security-deep-scan.yml
+.github/workflows/security-guard.yml
+.github/workflows/security.yml
+.github/workflows/trufflehog.yml
+.github/workflows/trunk-check.yml
+.gitignore
+.mergify.yml
+.pre-commit-config.yaml
+.pre-commit-config.yaml~HEAD
+.trunk/trunk.yaml
+ADR.md
+AGENTS.md
+CHANGELOG.md
+CLAUDE.md
+CODEOWNERS
+CONTRIBUTING.md
+Cargo.lock
+Cargo.toml
+FUNCTIONAL_REQUIREMENTS.md
+FUNDING.yml
+LICENSE
+PLAN.md
+PRD.md
+QA_MATRIX.md
+README.md
+SECURITY.md
+SPEC.md
+STANDARDS.md
+TEST_COVERAGE_MATRIX.md
+Taskfile.yml
+VERIFICATION_POLICY.md
+VERSION
+_typos.toml
+benches/perf.rs
+cliff.toml
+clippy.toml
+codecov.yml
+deny.toml
+docs/journeys/index.md
+docs/journeys/quick-start.md
+docs/research/SOTA.md
+docs/stories/hello-world.md
+docs/stories/index.md
+docs/traceability/index.md
+fuzz/Cargo.toml
+mise.toml
+nextest.toml
+renovate.json
+rust-toolchain.toml
+rustfmt.toml
+src/adapters/memory.rs
+src/adapters/mod.rs
+src/adapters/tiered/mod.rs
+src/application/mod.rs
+src/application/services.rs
+src/domain/cache.rs
+src/domain/entities/mod.rs
+src/domain/errors.rs
+src/domain/events/mod.rs
+src/domain/mod.rs
+src/domain/policy.rs
+src/domain/ports.rs
+src/domain/value_objects/mod.rs
+src/infrastructure/error.rs
+src/infrastructure/mod.rs
+src/lib.rs
+src/phenotype-cache-adapter/Cargo.toml
+src/phenotype-cache-adapter/src/lib.rs
+src/ports/driven/mod.rs
+src/ports/driving/mod.rs
+src/ports/mod.rs
+tests/README.md
+tests/integration_inmemory.rs
+tests/integration_tiered.rs
+trace-gate.toml
+trunk.yaml
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

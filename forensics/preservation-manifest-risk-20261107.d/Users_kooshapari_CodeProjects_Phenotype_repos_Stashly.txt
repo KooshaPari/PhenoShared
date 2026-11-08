@@ -1,0 +1,25 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Stashly
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Stashly/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Stashly/.git
+branch: main
+head_sha: d63f0950bff1145edcdb94e4ea00dab1daf54f83
+upstream: origin/main
+upstream_sha: 90e2eefeee7c5502c07bff170ec75c487a5d6281
+ahead_live: 1  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+AGENTS.md
+CLAUDE.md
+CODEOWNERS
+FUNDING.yml
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

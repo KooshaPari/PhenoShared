@@ -1,0 +1,23 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/DataKit
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/DataKit/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/DataKit/.git
+branch: main
+head_sha: d772b1cb6eb61f4a3e624d8a0bd9f39ffbe34097
+upstream: origin/main
+upstream_sha: 92a086590517faa052b7eaafc51966f88a1db025
+ahead_live: 3  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+CLAUDE.md
+CODEOWNERS
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

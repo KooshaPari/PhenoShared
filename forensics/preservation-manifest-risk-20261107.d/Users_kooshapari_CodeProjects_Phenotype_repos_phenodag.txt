@@ -1,0 +1,32 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/phenodag
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenodag/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenodag/.git
+branch: main
+head_sha: c7c09782a3a582ba79dece44c5906f3823ca188b
+upstream: origin/main
+upstream_sha: c7c09782a3a582ba79dece44c5906f3823ca188b
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+CHANGELOG.md
+docs/absorbed-from-forge-runner-scripts.md
+docs/absorbed-from-forge-runner-scripts/PROVENANCE.md
+docs/adr/ADR-dag-superset-merge.md
+docs/adr/ADR-gh-repo-lease.md
+docs/dagctl-absorption.md
+docs/dagctl-merge-status.md
+gh_repo_lease.go
+gh_repo_lease_test.go
+internal/remoteclaim/remoteclaim_test.go
+renovate.json
+sonar-project.properties
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

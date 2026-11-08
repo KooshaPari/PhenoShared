@@ -1,0 +1,22 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/wt-byteport-tauri-20260911
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/wt-byteport-tauri-20260911/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/wt-byteport-tauri-20260911/.git
+branch: main
+head_sha: bb0fe56de8304af9fe792aade9be1646f4161774
+upstream: origin/main
+upstream_sha: bb0fe56de8304af9fe792aade9be1646f4161774
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+.agents/skills/byteport/SKILL.md
+.ws.json
+--- stash list (ref|sha|subject) ---
+

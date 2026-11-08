@@ -1,0 +1,22 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000-md060-r5
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura/.git/worktrees/economic-organism-000-md060-r5
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura/.git
+branch: 53d6d55
+head_sha: 53d6d551eb78900c826d5f64ebaaa7c56bdf8f47
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+Justfile
+docs/operations/journey-traceability.md
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

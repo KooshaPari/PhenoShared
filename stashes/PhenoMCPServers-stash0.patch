@@ -1,0 +1,360 @@
+diff --git a/README.md b/README.md
+index 5d386a1..79c8e73 100644
+--- a/README.md
++++ b/README.md
+@@ -5,7 +5,7 @@ Phenotype **implementations** registry — runnable MCP servers plus **skills**,
+ [PhenoFastMCP](https://github.com/KooshaPari/PhenoFastMCP)* tiered forks — not language
+ umbrella SDKs. See [docs/LANGUAGE-TIERS-AND-ROLES.md](docs/LANGUAGE-TIERS-AND-ROLES.md).
+ 
+-[![AI slop inside](https://sladge.net/badge.svg)](https://sladge.net) [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/KooshaPari/PhenoMCPServers/total)](https://github.com/KooshaPari/PhenoMCPServers/releases)
++[![AI slop inside](https://sladge.net/badge.svg)](https://sladge.net) [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/<REDACTED>/PhenoMCPServers/total)](https://github.com/KooshaPari/PhenoMCPServers/releases)
+ 
+ ## Layout
+ 
+diff --git a/catalog/registry.yaml b/catalog/registry.yaml
+index 6c0d828..f866e44 100644
+--- a/catalog/registry.yaml
++++ b/catalog/registry.yaml
+@@ -37,9 +37,9 @@ retired_anti_patterns:
+       Conflicts with the tier model: Go is tier-1 edges only, not a second
+       core and not a place for cross-domain library dumping.
+     replacement:
+-      - KooshaPari/PhenoFastMCP-go   # tier-1 MCP framework fork
+-      - KooshaPari/MCPForge          # tier-1 LSP / HTTP MCP edge
+-      - KooshaPari/phenotype-ops-mcp # tier-1 ops / unikernel edge
++      - <REDACTED>/PhenoFastMCP-go   # tier-1 MCP framework fork
++      - <REDACTED>/MCPForge          # tier-1 LSP / HTTP MCP edge
++      - <REDACTED>/phenotype-ops-mcp # tier-1 ops / unikernel edge
+     successor_role: edge-gateway
+     successor_tier: 1
+   - id: phenotype-rust-sdk
+@@ -50,10 +50,10 @@ retired_anti_patterns:
+       Generic Rust catch-all — same anti-pattern as phenotype-go-sdk.
+       Rust belongs to tier-0 domain forks, not a language bucket.
+     replacement:
+-      - KooshaPari/PhenoFastMCP-rust # tier-0 MCP framework fork (fastmcp_rust)
+-      - KooshaPari/PhenoRMCP         # tier-0 MCP spec SDK (rmcp)
+-      - KooshaPari/substrate         # tier-0 fleet runtime (driver-* crates)
+-      - KooshaPari/phenoUtils       # tier-0 hex ports, crypto, fs
++      - <REDACTED>/PhenoFastMCP-rust # tier-0 MCP framework fork (fastmcp_rust)
++      - <REDACTED>/PhenoRMCP         # tier-0 MCP spec SDK (rmcp)
++      - <REDACTED>/substrate         # tier-0 fleet runtime (driver-* crates)
++      - <REDACTED>/phenoUtils       # tier-0 hex ports, crypto, fs
+     successor_role: mcp-framework
+     successor_tier: 0
+ 
+diff --git a/docs/LANGUAGE-TIERS-AND-ROLES.md b/docs/LANGUAGE-TIERS-AND-ROLES.md
+index 9c5c0f2..274ba5a 100644
+--- a/docs/LANGUAGE-TIERS-AND-ROLES.md
++++ b/docs/LANGUAGE-TIERS-AND-ROLES.md
+@@ -168,8 +168,8 @@ repos may remain in `servers` with `status: deprecated`.
+ 
+ | Repo | Role | Justification (why Go, not tier-0) |
+ |------|------|------------------------------------|
+-| `KooshaPari/PhenoFastMCP-go` | mcp-framework | Upstream `mark3labs/mcp-go` is Go-native; fork is required for HTTP/SSE MCP edge servers. |
+-| `KooshaPari/substrate` (Go client only) | edge-gateway | Thin HTTP client for the tier-0 substrate API. Reuses `PhenoFastMCP-go` transport; no domain logic. |
++| `<REDACTED>/PhenoFastMCP-go` | mcp-framework | Upstream `mark3labs/mcp-go` is Go-native; fork is required for HTTP/SSE MCP edge servers. |
++| `<REDACTED>/substrate` (Go client only) | edge-gateway | Thin HTTP client for the tier-0 substrate API. Reuses `PhenoFastMCP-go` transport; no domain logic. |
+ 
+ ### What does NOT live in Go
+ 
+diff --git a/docs/MCP-CATALOG.md b/docs/MCP-CATALOG.md
+index c0903e4..98ed4ea 100644
+--- a/docs/MCP-CATALOG.md
++++ b/docs/MCP-CATALOG.md
+@@ -10,12 +10,12 @@
+ 
+ | Server | Repo | Lang | Framework | Transport | Status | Tool prefix |
+ |---|---|---|---|---|---|---|
+-| dispatch-mcp | KooshaPari/dispatch-mcp | Python | FastMCP 3.x | stdio | Alive | `dispatch_*` |
+-| cheap-llm (archived) | KooshaPari/cheap-llm | Python | FastMCP 2.x | stdio | **Graduated → PhenoMCP** | (unprefixed) |
+-| KaskMan (MCP) | KooshaPari/KaskMan | Node/TS | `@modelcontextprotocol/sdk` 1.x | stdio | Alive | `rd-platform-*` |
+-| kmobile (MCP) | KooshaPari/kmobile | Rust | hand-rolled JSON-RPC | stdio | Alive | `device_*`,`simulator_*`,`project_*`,`test_*`,`mobile_*` |
+-| MCPForge | KooshaPari/MCPForge | Go | `mark3labs/mcp-go` 0.25 | stdio | Alive | LSP semantic tools (get-definition, references, rename, diagnostics) |
+-| PhenoMCP | KooshaPari/PhenoMCP | Polyglot (Rust core + Python bridge) | FastMCP bridge over Rust core | stdio (+ streamable-HTTP planned) | Partial — Python FastMCP bridge works; root Rust binary has no transport/registry yet | `agent_*`,`governance_*`,`knowledge_*`,`policy_*`,`session_*`,`workflow_*` |
++| dispatch-mcp | <REDACTED>/dispatch-mcp | Python | FastMCP 3.x | stdio | Alive | `dispatch_*` |
++| cheap-llm (archived) | <REDACTED>/cheap-llm | Python | FastMCP 2.x | stdio | **Graduated → PhenoMCP** | (unprefixed) |
++| KaskMan (MCP) | <REDACTED>/KaskMan | Node/TS | `@modelcontextprotocol/sdk` 1.x | stdio | Alive | `rd-platform-*` |
++| kmobile (MCP) | <REDACTED>/kmobile | Rust | hand-rolled JSON-RPC | stdio | Alive | `device_*`,`simulator_*`,`project_*`,`test_*`,`mobile_*` |
++| MCPForge | <REDACTED>/MCPForge | Go | `mark3labs/mcp-go` 0.25 | stdio | Alive | LSP semantic tools (get-definition, references, rename, diagnostics) |
++| PhenoMCP | <REDACTED>/PhenoMCP | Polyglot (Rust core + Python bridge) | FastMCP bridge over Rust core | stdio (+ streamable-HTTP planned) | Partial — Python FastMCP bridge works; root Rust binary has no transport/registry yet | `agent_*`,`governance_*`,`knowledge_*`,`policy_*`,`session_*`,`workflow_*` |
+ 
+ ## Tool surfaces
+ 
+diff --git a/docs/README-PHENOMCP.md b/docs/README-PHENOMCP.md
+index 27bd655..ea5c1cc 100644
+--- a/docs/README-PHENOMCP.md
++++ b/docs/README-PHENOMCP.md
+@@ -12,9 +12,9 @@
+ 
+ # PhenoMCP
+ 
+-[![Build](https://img.shields.io/github/actions/workflow/status/KooshaPari/PhenoMCP/ci.yml?branch=main&label=build)](https://github.com/KooshaPari/PhenoMCP/actions)
+-[![Release](https://img.shields.io/github/v/release/KooshaPari/PhenoMCP?include_prereleases&sort=semver)](https://github.com/KooshaPari/PhenoMCP/releases)
+-[![License](https://img.shields.io/github/license/KooshaPari/PhenoMCP)](LICENSE)
++[![Build](https://img.shields.io/github/actions/workflow/status/<REDACTED>/PhenoMCP/ci.yml?branch=main&label=build)](https://github.com/KooshaPari/PhenoMCP/actions)
++[![Release](https://img.shields.io/github/v/release/<REDACTED>/PhenoMCP?include_prereleases&sort=semver)](https://github.com/KooshaPari/PhenoMCP/releases)
++[![License](https://img.shields.io/github/license/<REDACTED>/PhenoMCP)](LICENSE)
+ [![Phenotype](https://img.shields.io/badge/Phenotype-org-blueviolet)](https://github.com/KooshaPari)
+ 
+ [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](https://opensource.org/licenses/MIT)
+diff --git a/docs/edges/mcpforge.md b/docs/edges/mcpforge.md
+index 99fbf17..6ca612e 100644
+--- a/docs/edges/mcpforge.md
++++ b/docs/edges/mcpforge.md
+@@ -14,5 +14,5 @@ MCPForge LSP protocol-generation and semantic tooling patterns are treated as **
+ behavior in ADR-019.
+ 
+ - Runtime and sync source of truth: `servers/substrate/` (PhenoMCPServers catalog path)
+-- Substrate dev mirror: `KooshaPari/substrate` (`driver-mcp` mirror; see `driver-mcp/SYNC.md`)
++- Substrate dev mirror: `<REDACTED>/substrate` (`driver-mcp` mirror; see `driver-mcp/SYNC.md`)
+ 
+diff --git a/docs/spikes/zig-mojo-mcp.md b/docs/spikes/zig-mojo-mcp.md
+index 2b0fb22..7b4e5ae 100644
+--- a/docs/spikes/zig-mojo-mcp.md
++++ b/docs/spikes/zig-mojo-mcp.md
+@@ -57,7 +57,7 @@ Per [skills/github-fork-policy](../../skills/github-fork-policy/SKILL.md):
+ 
+ ```bash
+ gh repo fork <upstream>/<repo> --fork-name PhenoFastMCP-zig   # or -mojo
+-gh api repos/KooshaPari/PhenoFastMCP-zig --jq '{fork, parent: .parent.full_name}'
++gh api repos/<REDACTED>/PhenoFastMCP-zig --jq '{fork, parent: .parent.full_name}'
+ ```
+ 
+ Update `catalog/registry.yaml` `fork_parent` to match verified parent before `status: active`.
+diff --git a/renovate.json b/renovate.json
+index d4a0234..17d940a 100644
+--- a/renovate.json
++++ b/renovate.json
+@@ -53,7 +53,7 @@
+       "matchUpdateTypes": ["major"],
+       "automerge": false,
+       "labels": ["breaking-change", "dependencies"],
+-      "assignees": ["kooshapari"]
++      "assignees": ["<REDACTED>"]
+     },
+     {
+       "description": "Group GitHub Actions updates",
+diff --git a/scripts/validate_fork_pin.py b/scripts/validate_fork_pin.py
+index 7b8c284..079fb8c 100644
+--- a/scripts/validate_fork_pin.py
++++ b/scripts/validate_fork_pin.py
+@@ -11,7 +11,7 @@ Why this exists
+ 
+ The catalog (catalog/registry.yaml) declares which framework each server
+ runs under. For `framework: fastmcp` (the Python binding lane), the
+-documented hard fork is `KooshaPari/PhenoFastMCP` — see
++documented hard fork is `<REDACTED>/PhenoFastMCP` — see
+ `framework.python.fork_parent: PrefectHQ/fastmcp` and the
+ `framework.python.repo: https://github.com/KooshaPari/PhenoFastMCP`.
+ 
+diff --git a/servers/external/mcpforge/AGENTS.md b/servers/external/mcpforge/AGENTS.md
+index 39cb3d5..a1a34cb 100644
+--- a/servers/external/mcpforge/AGENTS.md
++++ b/servers/external/mcpforge/AGENTS.md
+@@ -6,7 +6,7 @@ ## Identity
+ 
+ MCPForge is a [brief description of purpose and role in Phenotype ecosystem].
+ 
+-Do not apply parent shelf instructions (`/Users/kooshapari/CodeProjects/Phenotype/repos/AGENTS.md`) unless explicitly referenced. Work from this directory and treat paths as local to MCPForge.
++Do not apply parent shelf instructions (`/Users/<REDACTED>/CodeProjects/Phenotype/repos/AGENTS.md`) unless explicitly referenced. Work from this directory and treat paths as local to MCPForge.
+ 
+ ## Required Operating Loop
+ 
+@@ -18,7 +18,7 @@ ## Required Operating Loop
+ 
+ ## Canonical Surfaces
+ 
+-- **Spec tracking:** AgilePlus at `/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus`
++- **Spec tracking:** AgilePlus at `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AgilePlus`
+ - **Work audit:** `docs/worklogs/README.md`
+ - **Quality gates:** See `Governance Reference` below
+ - **Build/test:** See project-specific targets (Makefile, Cargo.toml, package.json, etc.)
+@@ -68,4 +68,4 @@ ## Integration & Handoff
+ 
+ ---
+ 
+-**Parent contract:** See `AGENTS.md` at `/Users/kooshapari/CodeProjects/Phenotype/repos/AGENTS.md` for cross-project agent coordination and parent shelf governance.
++**Parent contract:** See `AGENTS.md` at `/Users/<REDACTED>/CodeProjects/Phenotype/repos/AGENTS.md` for cross-project agent coordination and parent shelf governance.
+diff --git a/servers/external/mcpforge/FUNDING.yml b/servers/external/mcpforge/FUNDING.yml
+index f264c20..9da7e30 100644
+--- a/servers/external/mcpforge/FUNDING.yml
++++ b/servers/external/mcpforge/FUNDING.yml
+@@ -1,2 +1,2 @@
+-github: [KooshaPari]
+-custom: ["https://kooshapari.com/sponsor"]
++github: [<REDACTED>]
++custom: ["https://<REDACTED>.com/sponsor"]
+diff --git a/servers/external/mcpforge/README.md b/servers/external/mcpforge/README.md
+index e22f666..42fc66c 100644
+--- a/servers/external/mcpforge/README.md
++++ b/servers/external/mcpforge/README.md
+@@ -1,4 +1,4 @@
+-> **Phenotype Fork**: This is KooshaPari's fork of [isaacphi/mcp-language-server](https://github.com/isaacphi/mcp-language-server), used as the LSP backend for heliosCLI and AgilePlus code intelligence features in the Phenotype ecosystem.
++> **Phenotype Fork**: This is <REDACTED>'s fork of [isaacphi/mcp-language-server](https://github.com/isaacphi/mcp-language-server), used as the LSP backend for heliosCLI and AgilePlus code intelligence features in the Phenotype ecosystem.
+ 
+ ---
+ 
+diff --git a/servers/external/mcpforge/docs/operations/iconography/SPEC.md b/servers/external/mcpforge/docs/operations/iconography/SPEC.md
+index e82e267..38e308b 100644
+--- a/servers/external/mcpforge/docs/operations/iconography/SPEC.md
++++ b/servers/external/mcpforge/docs/operations/iconography/SPEC.md
+@@ -1,6 +1,6 @@
+ # Iconography Standard
+ 
+-Implements the [phenotype-infra iconography standard](https://github.com/kooshapari/phenotype-infra/blob/main/docs/governance/iconography-standard.md).
++Implements the [phenotype-infra iconography standard](https://github.com/KooshaPari/phenotype-infra/blob/main/docs/governance/iconography-standard.md).
+ 
+ Three styles: Fluent (stroke), Material (filled+outlined), Liquid Glass (blur).
+ All icons: 24×24 SVG, `currentColor`, `role="img"`, `aria-label`.
+diff --git a/servers/external/mcpforge/docs/operations/journey-traceability.md b/servers/external/mcpforge/docs/operations/journey-traceability.md
+index c9c5ec1..33594b7 100644
+--- a/servers/external/mcpforge/docs/operations/journey-traceability.md
++++ b/servers/external/mcpforge/docs/operations/journey-traceability.md
+@@ -1,6 +1,6 @@
+ # Journey Traceability
+ 
+-Implements the [phenotype-infra journey-traceability standard](https://github.com/kooshapari/phenotype-infra/blob/main/docs/governance/journey-traceability-standard.md).
++Implements the [phenotype-infra journey-traceability standard](https://github.com/KooshaPari/phenotype-infra/blob/main/docs/governance/journey-traceability-standard.md).
+ 
+ ## User-Facing Flows
+ 
+diff --git a/servers/external/mcpforge/docs/worklogs/README.md b/servers/external/mcpforge/docs/worklogs/README.md
+index b30a9fa..4200727 100644
+--- a/servers/external/mcpforge/docs/worklogs/README.md
++++ b/servers/external/mcpforge/docs/worklogs/README.md
+@@ -1,6 +1,6 @@
+ # Work Audit — MCPForge
+ 
+-**Index:** See `/Users/kooshapari/CodeProjects/Phenotype/repos/worklogs/README.md`
++**Index:** See `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worklogs/README.md`
+ 
+ ## Purpose
+ 
+@@ -54,4 +54,4 @@ ### 2026-04-24 | DUPLICATION | Config loader duplication in 5 projects
+ 
+ ---
+ 
+-See parent worklog index at `/Users/kooshapari/CodeProjects/Phenotype/repos/worklogs/README.md` for aggregation tools and cross-project analysis.
++See parent worklog index at `/Users/<REDACTED>/CodeProjects/Phenotype/repos/worklogs/README.md` for aggregation tools and cross-project analysis.
+diff --git a/servers/external/ops-mcp/README.md b/servers/external/ops-mcp/README.md
+index b351487..fdbf40d 100644
+--- a/servers/external/ops-mcp/README.md
++++ b/servers/external/ops-mcp/README.md
+@@ -33,7 +33,7 @@ Model Context Protocol (MCP) server for the nanoVMs `ops` unikernel toolchain, e
+ 
+ ```bash
+ # Navigate to repo
+-cd /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-ops-mcp
++cd /Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-ops-mcp
+ 
+ # Build the MCP server
+ go build -o ops-mcp ./cmd/server
+diff --git a/servers/forge3-bridge/README.md b/servers/forge3-bridge/README.md
+index f45baea..bb07b9d 100644
+--- a/servers/forge3-bridge/README.md
++++ b/servers/forge3-bridge/README.md
+@@ -59,7 +59,7 @@ Add to `~/.config/claude-desktop/config.json` (or equivalent MCP config):
+         "/abs/path/to/PhenoMCPServers/servers/forge3-bridge/forge3_bridge_server.py"
+       ],
+       "env": {
+-        "FORGE3_BIN": "/Users/kooshapari/.cargo/bin/forge3",
++        "FORGE3_BIN": "/Users/<REDACTED>/.cargo/bin/forge3",
+         "FORGE3_WS": "ws://127.0.0.1:9753"
+       }
+     }
+diff --git a/servers/forge3-bridge/bin/forge3-ctl-src/src/main.rs b/servers/forge3-bridge/bin/forge3-ctl-src/src/main.rs
+index 373e801..d9119d6 100644
+--- a/servers/forge3-bridge/bin/forge3-ctl-src/src/main.rs
++++ b/servers/forge3-bridge/bin/forge3-ctl-src/src/main.rs
+@@ -41,7 +41,7 @@ use serde_json::{json, Value};
+ )]
+ struct Cli {
+     /// Path to the forge3 binary.
+-    #[arg(long, default_value = "/Users/kooshapari/.cargo/bin/forge3")]
++    #[arg(long, default_value = "/Users/<REDACTED>/.cargo/bin/forge3")]
+     bin: PathBuf,
+ 
+     /// WebSocket URL for the running daemon.
+diff --git a/servers/forge3-bridge/forge3_cli.py b/servers/forge3-bridge/forge3_cli.py
+index f4162fd..a6f0b9d 100755
+--- a/servers/forge3-bridge/forge3_cli.py
++++ b/servers/forge3-bridge/forge3_cli.py
+@@ -45,7 +45,7 @@ from dataclasses import dataclass
+ from typing import Any, Optional
+ 
+ DEFAULT_WS = os.environ.get("FORGE3_WS", "ws://127.0.0.1:9753")
+-DEFAULT_BIN = os.environ.get("FORGE3_BIN", shutil.which("forge3") or "/Users/kooshapari/.cargo/bin/forge3")
++DEFAULT_BIN = os.environ.get("FORGE3_BIN", shutil.which("forge3") or "/Users/<REDACTED>/.cargo/bin/forge3")
+ 
+ 
+ # ----------------------------- transport layer -----------------------------
+diff --git a/servers/forge3-bridge/tests/test_server.py b/servers/forge3-bridge/tests/test_server.py
+index 6352aff..aca28af 100644
+--- a/servers/forge3-bridge/tests/test_server.py
++++ b/servers/forge3-bridge/tests/test_server.py
+@@ -227,7 +227,7 @@ def test_server_responds_to_initialize_and_tools_list():
+ 
+ @pytest.mark.skipif(
+     not os.path.exists(
+-        os.environ.get("FORGE3_BIN", "/Users/kooshapari/.cargo/bin/forge3")
++        os.environ.get("FORGE3_BIN", "/Users/<REDACTED>/.cargo/bin/forge3")
+     ),
+     reason="forge3 binary not available",
+ )
+diff --git a/servers/substrate/dispatch_mcp/__init__.py b/servers/substrate/dispatch_mcp/__init__.py
+index 7a37757..decc887 100644
+--- a/servers/substrate/dispatch_mcp/__init__.py
++++ b/servers/substrate/dispatch_mcp/__init__.py
+@@ -1,3 +1,3 @@
+-"""Tier-based OmniRoute dispatch MCP (ported from KooshaPari/dispatch-mcp)."""
++"""Tier-based OmniRoute dispatch MCP (ported from <REDACTED>/dispatch-mcp)."""
+ 
+ __version__ = "0.2.0"
+diff --git a/skills/forge3-bridge/SKILL.md b/skills/forge3-bridge/SKILL.md
+index c683e5a..1c4d41f 100644
+--- a/skills/forge3-bridge/SKILL.md
++++ b/skills/forge3-bridge/SKILL.md
+@@ -3,7 +3,7 @@ name: forge3-bridge
+ id: forge3-bridge
+ version: 0.1.0
+ language: markdown
+-author: KooshaPari
++author: <REDACTED>
+ requires_servers:
+   - forge3-bridge
+ requires_binaries:
+@@ -188,6 +188,6 @@ The recommended layout (after `forge3-ctl install`):
+ ~/bin/forge3-ctl                  ← daemon manager (Rust)
+ ```
+ 
+-The skill source-of-truth lives in `KooshaPari/PhenoMCPServers/skills/forge3-bridge/`.
++The skill source-of-truth lives in `<REDACTED>/PhenoMCPServers/skills/forge3-bridge/`.
+ `forge3-ctl install` is the symlinker/installer that copies into the dotfile
+ locations — exactly like `holman/dotfiles` clone + `install.sh` pattern.
+\ No newline at end of file
+diff --git a/skills/github-fork-policy/SKILL.md b/skills/github-fork-policy/SKILL.md
+index 3280f32..2db0f16 100644
+--- a/skills/github-fork-policy/SKILL.md
++++ b/skills/github-fork-policy/SKILL.md
+@@ -16,7 +16,7 @@ gh repo fork <upstream>/<repo> --fork-name <PhenoName>
+ ## Verify
+ 
+ ```bash
+-gh api repos/KooshaPari/<Repo> --jq '{fork, parent: .parent.full_name}'
++gh api repos/<REDACTED>/<Repo> --jq '{fork, parent: .parent.full_name}'
+ ```
+ 
+ Must show `fork: true` and expected parent.
+@@ -24,9 +24,9 @@ Must show `fork: true` and expected parent.
+ ## Re-parent procedure (rare)
+ 
+ 1. Document in ADR + FORK-NOTES
+-2. `gh repo delete KooshaPari/<Repo> --yes`
++2. `gh repo delete <REDACTED>/<Repo> --yes`
+ 3. `gh repo fork <new-upstream> --fork-name <Repo>`
+ 4. Update PhenoMCPServers catalog `fork_parent`
+-5. Enable issues: `gh api -X PATCH repos/KooshaPari/<Repo> -f has_issues=true`
++5. Enable issues: `gh api -X PATCH repos/<REDACTED>/<Repo> -f has_issues=true`
+ 
+ Reference: session 40d15363 (PhenoFastMCP-rust rmcp → fastmcp_rust re-parent).

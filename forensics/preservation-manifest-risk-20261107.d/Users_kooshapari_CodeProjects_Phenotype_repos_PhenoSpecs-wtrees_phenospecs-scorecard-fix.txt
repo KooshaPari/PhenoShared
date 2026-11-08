@@ -1,0 +1,98 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs-wtrees/phenospecs-scorecard-fix
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs-wtrees/PhenoSpecs/.git/worktrees/phenospecs-scorecard-fix
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs-wtrees/PhenoSpecs/.git
+branch: fix/scorecard-codeql-action-pin
+head_sha: 29cbd138cc4c2088c0d3cb377868b8b2aadb598d
+upstream: origin/fix/scorecard-codeql-action-pin
+upstream_sha: 29cbd138cc4c2088c0d3cb377868b8b2aadb598d
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+FUNDING.yml
+README.md
+RICH_MEDIA.md
+SSOT.md
+adrs/005-multi-format-documentation.md
+adrs/017-mcp-polyrepo-boundaries.md
+adrs/018-agent-session-zero-loop-ssot.md
+adrs/019-mcp-runtime-implementation-deps.md
+adrs/020-tier0-zig-mojo-mcp-forks.md
+archive/CONSOLIDATION_PLAN.md
+archive/PHENO_SDK_DEPRECATED.md
+archive/README.md
+catalog-info.yaml
+docs/boundary/PhenoSpecs.md
+docs/intent/PhenoSpecs.md
+docs/library-research/AGENTS.md
+docs/library-research/PRD.md
+docs/library-research/README.md
+docs/library-research/SPEC.md
+docs/operations/iconography/SPEC.md
+docs/worklogs/README.md
+llms.txt
+packages/PhenoContracts/CODEOWNERS
+packages/PhenoContracts/CODE_OF_CONDUCT.md
+packages/PhenoContracts/STATUS.md
+packages/PhenoContracts/coverage/coverage-summary.json
+packages/PhenoContracts/docs/boundary/PhenoContracts.md
+packages/PhenoContracts/docs/intent/PhenoContracts.md
+packages/PhenoContracts/findings/71-pillar-2026-06-20-PhenoContracts.md
+packages/PhenoContracts/justfile
+packages/PhenoContracts/rust/Cargo.toml
+packages/PhenoContracts/rust/crates/phenotype-contracts/Cargo.toml
+packages/PhenoContracts/rust/crates/phenotype-port-interfaces/Cargo.toml
+packages/PhenoContracts/rust/crates/phenotype-port-traits/Cargo.toml
+renovate.json
+research/feature-flag-sota.md
+specs/crypto/secrets/AGENTS.md
+specs/crypto/secrets/docs/journeys/getting-started.md
+specs/phenotype-runs.md
+specs/platform/001-spec-driven-development-engine/research/source-register.csv
+specs/platform/001-spec-driven-development-engine/tasks/WP20-hidden-subcommands.md
+specs/platform/001-spec-driven-development-engine/tasks/WP21-cli-triage-queue.md
+specs/platform/002-org-wide-release-governance-dx-automation/tasks.md
+specs/platform/002-org-wide-release-governance-dx-automation/tasks/WP01-cli-scaffold-adapter-interface.md
+specs/platform/002-org-wide-release-governance-dx-automation/tasks/WP06-gate-evaluation-engine.md
+specs/platform/002-org-wide-release-governance-dx-automation/tasks/WP07-cli-publish-promote.md
+specs/platform/002-org-wide-release-governance-dx-automation/tasks/WP08-cli-audit-matrix.md
+specs/platform/002-org-wide-release-governance-dx-automation/tasks/WP09-cli-bootstrap.md
+specs/platform/002-org-wide-release-governance-dx-automation/tasks/WP10-centralized-ci-workflows.md
+specs/platform/005-heliosapp-completion/spec.md
+specs/platform/006-helioscli-completion/spec.md
+specs/platform/007-thegent-completion/spec.md
+specs/platform/012-github-portfolio-triage/plan.md
+specs/platform/012-github-portfolio-triage/spec.md
+specs/platform/019-private-repo-catalog/plan.md
+specs/platform/019-private-repo-catalog/spec.md
+specs/platform/build-system/SPEC.md
+specs/platform/build-system/docs/absorbed/schemaforge/AGENTS.md
+specs/platform/build-system/docs/phenotype-forge-spec/SPEC.md
+specs/platform/colab-extensions/ADR.md
+specs/platform/colab-extensions/FUNCTIONAL_REQUIREMENTS.md
+specs/platform/colab-extensions/PRD.md
+specs/platform/colab-extensions/README.md
+specs/platform/colab-extensions/UPSTREAM_SYNC.md
+specs/platform/data-transform/AGENTS.md
+specs/sdks/validation/go/AGENTS.md
+specs/sdks/validation/python/AGENTS.md
+specs/sdks/validation/typescript/AGENTS.md
+specs/storage/queris/ADR-001-query-builder-architecture.md
+specs/storage/queris/ADR-002-connection-pooling.md
+specs/storage/queris/ADR-003-migration-system.md
+specs/storage/queris/SPEC.md
+specs/storage/queris/docs/adr/ADR-001-query-builder-architecture.md
+specs/storage/queris/docs/adr/ADR-002-connection-pooling.md
+specs/storage/queris/docs/adr/ADR-003-migration-system.md
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

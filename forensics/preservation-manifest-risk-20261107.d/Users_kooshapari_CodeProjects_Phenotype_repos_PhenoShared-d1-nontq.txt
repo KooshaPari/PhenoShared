@@ -1,0 +1,27 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-d1-nontq
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared/.git/worktrees/PhenoShared-d1-nontq
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared/.git
+branch: d1-promote-nontq
+head_sha: 1448514e5692d8de6e40be8c7b67c6b5168f9fe2
+upstream: origin/main
+upstream_sha: 535116dd371460524fb9d91966da8aa73a3121b1
+ahead_live: 0  behind_live: 219
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+Cargo.lock
+Cargo.toml
+absorption/PhenoMLX-temp/perf-core/metal-runtime/src/cache.rs
+absorption/PhenoMLX-temp/perf-core/model-kernels/src/lib.rs
+absorption/PhenoMLX-temp/perf-core/model-kernels/src/moe/shared.rs
+docs/ABSORPTION_INDEX.md
+examples/full-demo/Cargo.toml
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

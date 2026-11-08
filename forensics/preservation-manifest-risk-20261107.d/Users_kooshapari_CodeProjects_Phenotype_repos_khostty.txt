@@ -1,0 +1,35 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/khostty
+bucket: STASHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/khostty/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/khostty/.git
+branch: fix/ipc-resize-app-thread
+head_sha: 69ab14a55075acb5936b7a8f3123212cb06f3c2a
+upstream: origin/fix/ipc-resize-split-appthread
+upstream_sha: 69ab14a55075acb5936b7a8f3123212cb06f3c2a
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin;upstream
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|0baadff83d8947a2359450b09a3a20397cbbbaa4|WIP on docs/state-forward-docket-v1-20261017: f2a16a011 docs(docket): State & Forward Docket v1.0 — Khostty @ 8e86ec93a
+stash@{1}|6926db367520da7c38d85c455be759906661cb06|On test/pane-write-parser-race: main_agent_ipc-mods-20261017T0735
+stash@{2}|0606310767244898c928f71c6ce216fddd29ecde|On test/pane-write-parser-race: b3+b6-mods-20261017T0734
+stash@{3}|9e0bed08a657392dd1da9f6a97540f591365c5d3|On khostty-phase-b-nongtk-20261017: phase-b-agent-wip-20261017T0712
+stash@{4}|f573ea54ea8c4035b79e3a147b7e7b86215d634e|On khostty-fork-discipline-guard-20261017: test-import-wires-20261017T0708
+stash@{5}|c9891ccea403d3d25920ae122f8bd4d9cc7d548a|On khostty-fork-discipline-guard-20261017: b3-wip-on-fork-discipline-20261017T0708
+stash@{6}|e2b92c7543010d960d86d2404b2b3c18a7da9924|On khostty-handoff-20261017: khostty-handoff-dirty-from-other-context-20261017T0707
+stash@{7}|6a894b7170ea30f68d6164be78abeba96f5629c1|On khostty-handoff-20261017: autosave-other-agent-state
+stash@{8}|657eb664d9a4b7dd7523027f85647c2ac65f1f7b|On khostty-dependabot-config-20261017: WIP-khostty-readme-install-refresh-20261017: not this task
+stash@{9}|1f8d09118e551fd181b811e639b17bbc6d32f8a0|On khostty-q1-decision-matrix-20261017: WIP-protocol-server-deltas-pre-phase1-risk-doc-20261017
+stash@{10}|cce88873bb670aadabfa1494decbaf9e216a26b6|On khostty-phase-b-gtk-spec-20261017: khostty-q1-decision-matrix-20261017: stash phase-b in-flight changes before branching
+stash@{11}|0ea447d269ecd4b84e471060b26a36d14be0876f|WIP on khostty-phase-b-gtk-spec-20261017: 2a75cc15b docs(phase-b-gtk): wire-up specification (B1, B2, B4, B5, E2E)
+stash@{12}|06f0ceadb52f91c2a9eb1d1586369e9725356b98|On khostty-registry-checklist-20261017: phase-a-polish-wip-20261017-unrelated-to-registry-checklist
+stash@{13}|1323013013c4df0b344386d981c1370f167cac38|On khostty-phase-a-polish-20261017: phase-b3-max-connections-wip-from-other-agent
+stash@{14}|89123952ada7384d83aa2ef864b22721bd976fdc|WIP on sync/upstream-20261015: bd2b97e23 Revert "docs(session): record PR #16/#17 fix outcomes and real test failure"

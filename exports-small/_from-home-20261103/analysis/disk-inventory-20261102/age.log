@@ -1,0 +1,59 @@
+AGE START 2026-11-02T10:23:36Z
+bucket	dirs	MB
+total	6893	53998
+>=1d	6772	42659
+>=7d	125	6976
+>=14d	2	1
+>=30d	0	0
+>=60d	0	0
+--- Library/Caches depth1
+2369	/Users/kooshapari/Library/Caches/com.openai.codex/
+2010	/Users/kooshapari/Library/Caches/Microsoft Edge/
+1815	/Users/kooshapari/Library/Caches/com.spotify.client/
+1777	/Users/kooshapari/Library/Caches/Mozilla.sccache/
+1754	/Users/kooshapari/Library/Caches/CloudKit/
+1334	/Users/kooshapari/Library/Caches/colima/
+1117	/Users/kooshapari/Library/Caches/cargo-xwin/
+615	/Users/kooshapari/Library/Caches/Firefox/
+491	/Users/kooshapari/Library/Caches/go-build/
+489	/Users/kooshapari/Library/Caches/ms-playwright/
+448	/Users/kooshapari/Library/Caches/pnpm/
+374	/Users/kooshapari/Library/Caches/com.apple.python/
+244	/Users/kooshapari/Library/Caches/pip/
+198	/Users/kooshapari/Library/Caches/com.spotify.studio/
+187	/Users/kooshapari/Library/Caches/Ableton/
+184	/Users/kooshapari/Library/Caches/com.apple.intelligenceflow.intelligenceflowd/
+99	/Users/kooshapari/Library/Caches/org.swift.swiftpm/
+88	/Users/kooshapari/Library/Caches/bun/
+81	/Users/kooshapari/Library/Caches/GeoServices/
+79	/Users/kooshapari/Library/Caches/Codex/
+--- Library/Application Support depth1
+10149	/Users/kooshapari/Library/Application Support/com.splice.Splice/
+3376	/Users/kooshapari/Library/Application Support/Microsoft Edge/
+1364	/Users/kooshapari/Library/Application Support/Ableton/
+929	/Users/kooshapari/Library/Application Support/Claude/
+813	/Users/kooshapari/Library/Application Support/CloudDocs/
+795	/Users/kooshapari/Library/Application Support/Google/
+776	/Users/kooshapari/Library/Application Support/Spotify/
+556	/Users/kooshapari/Library/Application Support/FileProvider/
+504	/Users/kooshapari/Library/Application Support/NerfTrack/
+495	/Users/kooshapari/Library/Application Support/Zed/
+440	/Users/kooshapari/Library/Application Support/discord/
+307	/Users/kooshapari/Library/Application Support/Respondus LockDown Browser/
+307	/Users/kooshapari/Library/Application Support/Adobe/
+301	/Users/kooshapari/Library/Application Support/Codex/
+292	/Users/kooshapari/Library/Application Support/Firefox/
+281	/Users/kooshapari/Library/Application Support/Antigravity/
+271	/Users/kooshapari/Library/Application Support/sst/
+263	/Users/kooshapari/Library/Application Support/AgilePlus/
+175	/Users/kooshapari/Library/Application Support/Xirp/
+144	/Users/kooshapari/Library/Application Support/Postman/
+--- Library/Developer depth1
+5431	/Users/kooshapari/Library/Developer/CoreSimulator/
+784	/Users/kooshapari/Library/Developer/Xcode/
+45	/Users/kooshapari/Library/Developer/Packages/
+1	/Users/kooshapari/Library/Developer/DVTDownloads/
+1	/Users/kooshapari/Library/Developer/CoreDevice/
+0	/Users/kooshapari/Library/Developer/XCTestDevices/
+0	/Users/kooshapari/Library/Developer/XCPGDevices/
+AGE ALL DONE 2026-11-02T10:24:41Z

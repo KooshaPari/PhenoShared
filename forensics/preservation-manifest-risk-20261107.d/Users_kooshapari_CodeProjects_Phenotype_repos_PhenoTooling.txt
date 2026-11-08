@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoTooling
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoTooling/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoTooling/.git
+branch: chore/redaction-and-artifact-sweep
+head_sha: f0e0fbd889cf794cb4be8aef09d52c7328b8e7ea
+upstream: security/h2-0.4.19-p30
+upstream_sha: 0fb7b98b60b26284e301eeaa0bb4b5fc15764252
+ahead_live: 2  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|9b8d6c0cb5b68ae245af2ab0236401719f6e971a|On absorb-phenoUtils: PhenoTooling-P30-stash-2026-10-14

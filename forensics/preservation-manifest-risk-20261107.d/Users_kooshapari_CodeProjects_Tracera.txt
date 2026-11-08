@@ -1,0 +1,27 @@
+path: /Users/kooshapari/CodeProjects/Tracera
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Tracera/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Tracera/.git
+branch: main
+head_sha: 2c871ff0ea6afb599fca62124c59f27e3e668d72
+upstream: origin/main
+upstream_sha: a77187842407c1de06ce197d155feff8652ba017
+ahead_live: 11  behind_live: 1
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+crates/tracera-server/src/router.rs
+crates/tracera-server/src/routes/codex.rs
+crates/tracera-server/src/routes/equivalences.rs
+crates/tracera-server/src/routes/libraries.rs
+--- untracked files (names only) ---
+.worktrees/tracera-w10-auth-RESULT.md
+.worktrees/tracera-w5-journeys-RESULT.md
+.worktrees/tracera-w7-search-RESULT.md
+tracera-w6-export-import-RESULT.md
+--- stash list (ref|sha|subject) ---
+

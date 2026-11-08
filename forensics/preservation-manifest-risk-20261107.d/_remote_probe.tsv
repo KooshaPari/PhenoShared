@@ -1,0 +1,238 @@
+/Users/kooshapari/CodeProjects/Phenotype/repos/_full_tooling	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/.wtree/economy-cleanup-20261016	@{upstream}	@{upstream}	UNREACHABLE	0		fatal: '@{upstream}' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/_full_AgilePlus	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Apisync	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/_full_HeliosLab	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/_full_agentapi	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus-recovered-20260822	origin	fix/grpc-feature-wp-counts-civic-20260905	REACHABLE	0		
+/Users/kooshapari/CodeProjects/herdr-pr/herdr-wtrees/docs-intent-evaluation-20261017	origin	docs/intent-evaluation-20261017	REACHABLE	1	refs/heads/docs/intent-evaluation-20261017	
+/Users/kooshapari/CodeProjects/ComfyUI/ComfyUI	origin	master	REACHABLE	1	refs/heads/master	
+/Users/kooshapari/CodeProjects/Phenotype/repos/argis-extensions	origin	feat/argis-extensions-macos-signing-infisical-20260902T0049Z	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/argis-extensions.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/cmux-audit-20261017	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/CivicSurvival-public	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/cockpit-source	@{upstream}	@{upstream}	UNREACHABLE	0		fatal: '@{upstream}' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/asset-engine	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/asset-engine.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops-bridge-20261019	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk	@{upstream}	@{upstream}	UNREACHABLE	0		fatal: '@{upstream}' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/docs/phenoDesign-visual-production-v2	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/isolated-acp-strict-hooks-20261017	codex	isolated-acp-strict-hooks-20261017	UNREACHABLE	0		fatal: 'codex' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Agentora	origin	feat/agentora-workflow-stress-demo	REACHABLE	1	refs/heads/feat/agentora-workflow-stress-demo	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode	master	master	UNREACHABLE	0		fatal: 'master' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/bomniroute-prs/upstream	KooshaPari	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/DataKit	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/DataKit.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Civis-intent-audit-20261016	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/Grapheon	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-archive-grapheon.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/HeliosLab	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/helios-cli	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-231-impl	origin	fix/clipboard-truthful-pending-231	REACHABLE	1	refs/heads/fix/clipboard-truthful-pending-231	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-231-design	origin	design/clipboard-helper-ownership-231	REACHABLE	1	refs/heads/design/clipboard-helper-ownership-231	
+/Users/kooshapari/CodeProjects/docs/docs-5	origin	main	REACHABLE	1	refs/heads/main	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus	origin	docs/state-forward-docket-20261017	REACHABLE	1	refs/heads/docs/state-forward-docket-20261017	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/.wtree/tracera-docs-gap-20261014	origin	docs/competitor-gap-redesign-20261014	REACHABLE	1	refs/heads/docs/competitor-gap-redesign-20261014	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-wtrees/intent-usability-20261016	origin	docs/intent-usability-20261016	REACHABLE	1	refs/heads/docs/intent-usability-20261016	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-wtrees/mcp-core-readiness-recovery	origin	fix/mcp-core-readiness-recovery	REACHABLE	1	refs/heads/fix/mcp-core-readiness-recovery	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/.wtree/tracera-pr1173-rebase	origin	fix/d04-readonly-preflight-20261018	REACHABLE	1	refs/heads/fix/d04-readonly-preflight-20261018	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/.wtree/tracera-docs-otel-20261014	origin	docs/otel-spec-20261014	REACHABLE	1	refs/heads/docs/otel-spec-20261014	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-231-ownership	origin	fix/clipboard-helper-ownership-231	REACHABLE	1	refs/heads/fix/clipboard-helper-ownership-231	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-acp-native	origin	fix/acp-resume-mcp-0991	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-decollide-kcode-r2	origin	feature/decollide-kcode-r2	REACHABLE	1	refs/heads/feature/decollide-kcode-r2	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-patch	master	master	UNREACHABLE	0		fatal: 'master' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-dev-isolation-review-followup	origin	codex/jcode-dev-isolation-review-followup	REACHABLE	1	refs/heads/codex/jcode-dev-isolation-review-followup	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-dev-isolation-socket-review	origin	codex/jcode-dev-isolation-socket-review	REACHABLE	1	refs/heads/codex/jcode-dev-isolation-socket-review	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-dev-isolation-storage-followup	origin	codex/jcode-dev-isolation-storage-followup	REACHABLE	1	refs/heads/codex/jcode-dev-isolation-storage-followup	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fix-tui-regressions	origin	fix/tui-refactor-regressions	REACHABLE	1	refs/heads/fix/tui-refactor-regressions	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fix-sdk-paths	origin	fix/sdk-test-paths-kcode-prefix	REACHABLE	1	refs/heads/fix/sdk-test-paths-kcode-prefix	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fix-unused-import	origin	fix/tui-cache-expected-warm-unused-import	REACHABLE	1	refs/heads/fix/tui-cache-expected-warm-unused-import	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-2-crane	origin	fix/pr94-three-blockers	REACHABLE	1	refs/heads/fix/pr94-three-blockers	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-1-badger	origin	fix/rustls-quinn-proto-security	REACHABLE	1	refs/heads/fix/rustls-quinn-proto-security	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-4-horse	origin	fix/f-windows-stdin-detect	REACHABLE	1	refs/heads/fix/f-windows-stdin-detect	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-3-eagle	origin	sync/upstream-clean-batch-2026-10-17	REACHABLE	1	refs/heads/sync/upstream-clean-batch-2026-10-17	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-5-mantis	origin	refactor/i-println-to-tracing	REACHABLE	1	refs/heads/refactor/i-println-to-tracing	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-6-raven	origin	docs/top5-2026-10-17	REACHABLE	1	refs/heads/docs/top5-2026-10-17	
+/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops	origin	fix/validate-degraded-hermetic-20261019	REACHABLE	1	refs/heads/fix/validate-degraded-hermetic-20261019	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-native-wake-receipts	origin	codex/native-wake-receipts-20261016	REACHABLE	1	refs/heads/codex/native-wake-receipts-20261016	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-poke-context	origin	codex/poke-context	REACHABLE	1	refs/heads/codex/poke-context	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-grok-dev-auth	origin	codex/pr27-grok-dev-auth-20261010	REACHABLE	1	refs/heads/codex/pr27-grok-dev-auth-20261010	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-minor-review-fixes	origin	codex/pr27-minor-review-fixes-20261010	REACHABLE	1	refs/heads/codex/pr27-minor-review-fixes-20261010	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-review-scope	origin	codex/pr27-review-scope	REACHABLE	1	refs/heads/codex/pr27-review-scope	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-pid-test-windows	origin	codex/pr27-pid-test-windows	REACHABLE	1	refs/heads/codex/pr27-pid-test-windows	
+/Users/kooshapari/CodeProjects/Phenotype/repos/khostty-wtrees/docs-intent-evaluation-20261016	@{upstream}	@{upstream}	UNREACHABLE	0		fatal: '@{upstream}' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-reviewed-fixes	origin	codex/pr27-reviewed-fixes-20261009	REACHABLE	1	refs/heads/codex/pr27-reviewed-fixes-20261009	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-reviewed-fixes-b	origin	codex/pr27-reviewed-fixes-20261009b	REACHABLE	1	refs/heads/codex/pr27-reviewed-fixes-20261009b	
+/Users/kooshapari/CodeProjects/Phenotype/repos/lynkr-contribution-ly01-20260904	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr8-on-upstream-20261005	origin	codex/jcode-pr8-on-upstream-20261005	REACHABLE	1	refs/heads/codex/jcode-pr8-on-upstream-20261005	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr8-review	origin	codex/pr8-review-fixes	REACHABLE	1	refs/heads/codex/pr8-review-fixes	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-rebase-v0.90	origin	fix/clipboard-helper-fail-fast-window	REACHABLE	1	refs/heads/fix/clipboard-helper-fail-fast-window	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-stack-reland	origin	fix/tui-cache-estimate-not-evidence	REACHABLE	1	refs/heads/fix/tui-cache-estimate-not-evidence	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-src	origin	master	REACHABLE	1	refs/heads/master	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-upstream-issue-draft	origin	docs/upstream-ratatui-buffer-bounds-2026-10	REACHABLE	1	refs/heads/docs/upstream-ratatui-buffer-bounds-2026-10	
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-upstream-sync	origin	feature/upstream-0.88-sync	REACHABLE	1	refs/heads/feature/upstream-0.88-sync	
+/Users/kooshapari/CodeProjects/Phenotype/repos/kcode-wtrees/docs-intent-evaluation-20261016	origin	docs/intent-evaluation-20261016	REACHABLE	1	refs/heads/docs/intent-evaluation-20261016	
+/Users/kooshapari/CodeProjects/Phenotype/repos/no-mistakes	no-mistakes	pr-13	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/kcode-wtrees/qualification-no-proxy-20261018	origin	codex/qualification-no-proxy-20261018	REACHABLE	1	refs/heads/codex/qualification-no-proxy-20261018	
+/Users/kooshapari/CodeProjects/Phenotype/repos/local-ops-source	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/local-ops.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Logify	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/Logify.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/MCPForge-wtrees/MCPForge	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-archive-MCPForge.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/MCPForge-wtrees/mcpforge-workflow-fix	origin	fix/lint-workflow-action-pins	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-archive-MCPForge.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/job-cockpit-bridge-wt	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/OmniRoute	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenoAI	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/nanovms-wtrees/kvm-fail-closed-20260908	origin	fix/kvm-lifecycle-fail-closed-20260908	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/nanovms.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/nanovms	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/nanovms.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/KooshaPari/phenotype-tooling	origin	absorb-phenoplugins	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps-wtrees/completion-audit-20261016	origin	docs/completion-audit-20261016	REACHABLE	1	refs/heads/docs/completion-audit-20261016	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps	origin	apps-extract	REACHABLE	1	refs/heads/apps-extract	
+/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/khostty	origin	fix/ipc-resize-split-appthread	REACHABLE	1	refs/heads/fix/ipc-resize-split-appthread	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-audit-20261017	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-fail-closed-pristine	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-fail-closed	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-bridge-restore-20261019	origin	fix/offline-guard-loopback-fetch	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-runtime-config	origin	main	UNREACHABLE	0		Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. ERROR: Repository not found. fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-mapping-concurrency-20261019	origin	codex/coda-mapping-concurrency-20261019	REACHABLE	1	refs/heads/codex/coda-mapping-concurrency-20261019	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-standalone-clone	origin	612c8e1	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/Melosviz	origin	main	REACHABLE	1	refs/heads/main	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-doc-links-gate-20261018	origin	codex/real-doc-links-gate-20261018	REACHABLE	1	refs/heads/codex/real-doc-links-gate-20261018	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-docket-refresh-20261019	origin	codex/docket-refresh-20261019	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/pheno	origin	main	REACHABLE	1	refs/heads/main	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab	docs-audit-2026-10-17-fwd	docs-audit-2026-10-17-fwd	UNREACHABLE	0		fatal: 'docs-audit-2026-10-17-fwd' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMLX-d2-ci	absorb-hfscope	absorb-hfscope	UNREACHABLE	0		fatal: 'absorb-hfscope' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoObservability	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-startup-failure-diagnostics	origin	codex/startup-failure-diagnostics-20261018	REACHABLE	1	refs/heads/codex/startup-failure-diagnostics-20261018	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-webhook-bounds-20261019	origin	codex/webhook-body-bounds-20261019	REACHABLE	1	refs/heads/codex/webhook-body-bounds-20261019	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoFastMCP	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/PhenoFastMCP.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoHandbook-pr109	origin	fix/handbook-enforcement-20260908	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/PhenoHandbook.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoInfra	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMLX	origin	absorb-hfscope	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenobot-wtrees/docs-intent-evaluation-20261017	origin	docs/intent-evaluation-20261017	REACHABLE	1	refs/heads/docs/intent-evaluation-20261017	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot.worktree-bak-20261021T150503	origin	842ef47	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenoDesign	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoPlugins	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/PhenoPlugins.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoTooling	security	h2-0.4.19-p30	UNREACHABLE	0		fatal: 'security' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-d1-nontq	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs-wtrees/PhenoSpecs	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-no-archive-PhenoSpecs.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenoUtils-wtrees/utils01-20260908	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs-wtrees/phenospecs-scorecard-fix	origin	fix/scorecard-codeql-action-pin	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-no-archive-PhenoSpecs.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs-wtrees/phenospecs-workflow-fix	origin	fix/dependency-review-action-pin	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-no-archive-PhenoSpecs.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PlayCua	master	master	UNREACHABLE	0		fatal: 'master' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-omlx	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenodag	origin	main	UNREACHABLE	0		Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. ERROR: Repository not found. fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenoForge	origin	main	UNREACHABLE	0		Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. ERROR: Repository not found. fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/portage-d2-publish	_orphan_src_portage	d2-publish-fail-closed	REACHABLE	1	refs/heads/d2-publish-fail-closed	
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-teamcomm	origin	chore/bump-trunk-action-20260911	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/phenotype-teamcomm.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMCPServers	origin	fix/ci-checkout-and-pythonpath-contract-20260816	UNREACHABLE	0		Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. ERROR: Repository not found. fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/pr567-restoration	@{upstream}	@{upstream}	UNREACHABLE	0		fatal: '@{upstream}' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotypeActions-wtrees/template-sync-20260908	origin	fix/template-policy-contract-20260908	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/phenotypeActions.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Planify2	planify	master	REACHABLE	1	refs/heads/master	
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry-wtrees/phenotype-registry	origin	main	REACHABLE	2	refs/heads/main;refs/heads/rescue/e-drive-2026-10-29/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab-d2-cifull	origin	d2-cifull-repair	REACHABLE	0		Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-infra	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/PolicyStack-audit-20260908	origin	7ee0c7f	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/PolicyStack.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/SessionLedger	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/decompose-rest-2026-10-17	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Pine	origin	main	REACHABLE	2	refs/heads/clean/batch2-20261014/7022f942bee64793945f0a88ba89e5ca/main;refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/resume-all-wtrees/protocol-acceptance-20260908	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/resume-all.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/rule30-research	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/rule30-research.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoVCS	origin	main	UNREACHABLE	0		Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. ERROR: Repository not found. fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-fabric	origin	main	REACHABLE	1	refs/heads/main	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry-wtrees/instinct-python-runtime-20261012	origin	instinct/python-binding-runtime-20261012	REACHABLE	1	refs/heads/instinct/python-binding-runtime-20261012	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry	origin	fix/scorecard-perms-and-prettier	REACHABLE	1	refs/heads/fix/scorecard-perms-and-prettier	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/ResearchLedger	origin	docs/research-ledger-state-20261017	REACHABLE	1	refs/heads/docs/research-ledger-state-20261017	
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/fix-zig-404	github	e5adf230	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/RepoLedger	origin	main	UNREACHABLE	0		Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. ERROR: Repository not found. fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/research/audit-system	origin	main	UNREACHABLE	0		Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. ERROR: Repository not found. fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Quillr	origin	fix/pre-commit-config-symlink-mode	UNREACHABLE	0		Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. ERROR: Repository not found. fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/substrate	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/portage	origin	main	REACHABLE	1	refs/heads/main	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Tokn	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Sidekick	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/Sidekick.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Stashly	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/Stashly.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Stashly-audit-20260908	origin	2a3e3d6	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/Stashly.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli	origin	main	REACHABLE	1	refs/heads/main	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Tasken	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/Tasken.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/dedup-ci-workflow-20261017	origin	chore/dedup-ci-workflow-20261017	REACHABLE	1	refs/heads/chore/dedup-ci-workflow-20261017	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/docs-intent-evaluation-20261016	origin	docs/intent-evaluation-20261016	REACHABLE	1	refs/heads/docs/intent-evaluation-20261016	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/docs-rustdoc-more-20261017	origin	docs/rustdoc-more-2026-10-17	REACHABLE	1	refs/heads/docs/rustdoc-more-2026-10-17	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/phenoAI-opencode-keypool	origin	codex/opencode-keypool	REACHABLE	1	refs/heads/codex/opencode-keypool	
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/fix-run-fail-closed-20261017	origin	main	REACHABLE	1	refs/heads/main	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/KooshaPari-public-sync-20260909	origin	review/public-site-sync-20260909	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/tgt	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/refactor-session-cmd-exhaustiveness-20261017	origin	refactor/session-cmd-exhaustiveness-20261017	REACHABLE	1	refs/heads/refactor/session-cmd-exhaustiveness-20261017	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/tooling-clone	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/test-gateway-tools-coverage	origin	test/gateway-tools-coverage	REACHABLE	1	refs/heads/test/gateway-tools-coverage	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/teamcomm-workspace-2026-10-17	origin	main	REACHABLE	1	refs/heads/main	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/worldspheremod-audit-tmp	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/phenotype-fleet-ops	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/phenotype-fleet-ops.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/wt-airlock-pr16-observer-failures	origin	codex/pr16-observer-failures	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/wt-bifrost-license-20260911	origin	fix/bifrost-license-attribution	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-aa-dep-AirLock	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-archive-phenotype-org-governance	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-archive-phenotype-org-governance.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-archive-phenoData	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-archive-phenoData.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoJourneys	main	main	UNREACHABLE	0		fatal: 'main' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/thegent	origin	main	REACHABLE	2	refs/heads/main;refs/heads/rescue/e-drive-2026-10-29/main	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-audit-system	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-audit-system.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-clap-ext	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-clap-ext.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Tracera	origin	main	REACHABLE	2	refs/heads/main;refs/heads/rescue/e-drive-2026-10-29/main	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-cockpit	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-cockpit.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-eyetracker	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-eyetracker.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-hfscope	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-hfscope.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-kmobile	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-kmobile.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-local-ops	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-local-ops.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/Tracera-intent-audit-20261016	origin	docs/intent-usability-forward-20261016	REACHABLE	1	refs/heads/docs/intent-usability-forward-20261016	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-atoms.tech	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-pheno	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoUtils	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-merge-unk-PhenoUtils.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/wt-byteport-tauri-20260911	origin	main	REACHABLE	2	refs/heads/main;refs/heads/rescue/e-drive-2026-10-29/main	Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/wt-PhenoLab-rebase	origin	pr-130	REACHABLE	0		Warning: Permanently added 'github.com' (ED25519) to the list of known hosts. 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-localbase	origin	main	REACHABLE	2	refs/heads/airlock-recovery/main;refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura	origin	main	REACHABLE	2	refs/heads/airlock-recovery/main;refs/heads/main	
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000-md060-r3	origin	35a1430	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000-md060	origin	21c6d21	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-phenokits-commons	origin	main	UNREACHABLE	0		remote: Repository not found. fatal: repository 'https://github.com/KooshaPari/zz-phenokits-commons.git/' not found 
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000	origin	feat/economic-organism-000	REACHABLE	1	refs/heads/feat/economic-organism-000	
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000-md060-r5	origin	53d6d55	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000-md060-r4	origin	53d6d55	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/security-hook-audit-format	origin	00f0555	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000-md060-r2	origin	0b3ecb8	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/security-guard-hook-audit	origin	8fcc343	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/security-hook-audit-prepared	origin	0b3ecb8	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/security-hook-audit-prettier-exact	origin	53d6d55	REACHABLE	0		
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/trunk-format-integration	origin	6a6c263	REACHABLE	0		
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Eventra-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/forgecode-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/AgilePlus-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Melosviz-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/PhenoVCS-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/phenotype-landing-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/phenotype-registry-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Quillr-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Stashly-rb-repo-exact	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Pine-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Sidekick-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/PhenoFastMCP-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/PhenoProc-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Stashly-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Stashly-rb2-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Tasken-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Tasken-rb-repo2	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Tracera-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Stashly-rb2-repo2	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/PhenoProc-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/PhenoVCS-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/zz-localbase-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Eventra-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Pine-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Stashly-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Quillr-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/zz-QuadSGM-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Sidekick-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/zz-rich-cli-kit-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/zz-Parpoura-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/PhenoFastMCP-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/phenotype-landing-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Stashly-rb2-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Tasken-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/zz-rich-cli-kit-rb-repo	origin	main	REACHABLE	1	refs/heads/main	
+/Users/kooshapari/CodeProjects/Tracera	origin	main	REACHABLE	2	refs/heads/main;refs/heads/rescue/e-drive-2026-10-29/main	

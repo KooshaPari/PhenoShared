@@ -1,0 +1,68 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-clap-ext
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-clap-ext/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-clap-ext/.git
+branch: main
+head_sha: 6ecb412cd3c4e29154799289996bd0ad986ed0aa
+upstream: origin/main
+upstream_sha: 6ecb412cd3c4e29154799289996bd0ad986ed0aa
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.circleci/config.yml
+.github/CODEOWNERS
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature_request.md
+.github/ISSUE_TEMPLATE/question.md
+.github/ISSUE_TEMPLATE/security_report.md
+.github/PULL_REQUEST_TEMPLATE.md
+.github/stale.yml
+.github/workflows/ci.yml
+.github/workflows/infisical.yml
+.github/workflows/release-attestation.yml
+.github/workflows/scorecard.yml
+.github/workflows/trunk-check.yml
+.gitignore
+.mergify.yml
+.pre-commit-config.yaml
+.trunk/trunk.yaml
+AGENTS.md
+CHANGELOG.md
+CLAUDE.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+Cargo.lock
+Cargo.toml
+LICENSE
+LICENSE-APACHE
+LICENSE-MIT
+README.md
+SECURITY.md
+crates/clap-ext/Cargo.toml
+crates/clap-ext/src/clap_based_cli.rs
+crates/clap-ext/src/common_args.rs
+crates/clap-ext/src/common_subcommands.rs
+crates/clap-ext/src/error.rs
+crates/clap-ext/src/lib.rs
+crates/clap-ext/src/logging.rs
+crates/clap-ext/tests/common_args.rs
+crates/clap-ext/tests/common_subcommands.rs
+crates/clap-ext/tests/error.rs
+crates/clap-ext/tests/integration.rs
+docs/slsa.md
+docs/specs/FR.md
+docs/specs/TRACEABILITY.md
+examples/basic/Cargo.toml
+examples/basic/src/main.rs
+renovate.json
+trunk.yaml
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

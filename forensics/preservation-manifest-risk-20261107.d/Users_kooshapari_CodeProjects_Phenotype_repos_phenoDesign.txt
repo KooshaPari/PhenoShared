@@ -1,0 +1,64 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoDesign
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoDesign/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoDesign/.git
+branch: main
+head_sha: 17558bd866363f3a8642d6be3d780f81d465a387
+upstream: origin/main
+upstream_sha: 17558bd866363f3a8642d6be3d780f81d465a387
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+creative-production/scene-experiences/integration/install.py
+dist/application/__init__.d.ts
+dist/application/__init__.d.ts.map
+dist/application/__init__.js
+dist/application/generator.d.ts
+dist/application/generator.d.ts.map
+dist/application/generator.js
+dist/css/components.css
+dist/css/glass.css
+dist/css/keycap-palette.css
+dist/css/vitepress-theme.css
+dist/domain/types.d.ts
+dist/domain/types.d.ts.map
+dist/domain/types.js
+dist/index.d.ts
+dist/index.d.ts.map
+dist/index.js
+dist/tokens.d.ts
+dist/tokens.d.ts.map
+dist/tokens.js
+dist/tokens/glass.d.ts
+dist/tokens/glass.d.ts.map
+dist/tokens/glass.js
+dist/tokens/index.d.ts
+dist/tokens/index.d.ts.map
+dist/tokens/index.js
+dist/tokens/keycap.d.ts
+dist/tokens/keycap.d.ts.map
+dist/tokens/keycap.js
+dist/tokens/materials.d.ts
+dist/tokens/materials.d.ts.map
+dist/tokens/materials.js
+dist/tokens/neumorphism.d.ts
+dist/tokens/neumorphism.d.ts.map
+dist/tokens/neumorphism.js
+dist/tokens/polygons.d.ts
+dist/tokens/polygons.d.ts.map
+dist/tokens/polygons.js
+dist/tokens/typography.d.ts
+dist/tokens/typography.d.ts.map
+dist/tokens/typography.js
+dist/vitepress.d.ts
+dist/vitepress.d.ts.map
+dist/vitepress.js
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

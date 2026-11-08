@@ -1,0 +1,20 @@
+/Users/kooshapari/Library/Caches/com.openai.codex
+/Users/kooshapari/Library/Caches/Microsoft Edge
+/Users/kooshapari/Library/Caches/com.spotify.client
+/Users/kooshapari/Library/Caches/Mozilla.sccache
+/Users/kooshapari/Library/Caches/CloudKit
+/Users/kooshapari/Library/Caches/colima
+/Users/kooshapari/Library/Caches/cargo-xwin
+/Users/kooshapari/Library/Caches/Firefox
+/Users/kooshapari/Library/Caches/go-build
+/Users/kooshapari/Library/Caches/ms-playwright
+/Users/kooshapari/Library/Caches/pnpm
+/Users/kooshapari/Library/Caches/com.apple.python
+/Users/kooshapari/Library/Caches/pip
+/Users/kooshapari/Library/Caches/com.spotify.studio
+/Users/kooshapari/Library/Caches/Ableton
+/Users/kooshapari/Library/Caches/com.apple.intelligenceflow.intelligenceflowd
+/Users/kooshapari/Library/Caches/org.swift.swiftpm
+/Users/kooshapari/Library/Caches/bun
+/Users/kooshapari/Library/Caches/GeoServices
+/Users/kooshapari/Library/Caches/Codex

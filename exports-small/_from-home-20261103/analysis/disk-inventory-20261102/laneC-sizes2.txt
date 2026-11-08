@@ -1,0 +1,12 @@
+BEGIN jcode 09:49:11
+58959	.jcode
+END jcode 09:55:30
+BEGIN LibCaches
+15183	Library/Caches
+END LibCaches
+BEGIN AppSupport
+24733	Library/Application Support
+END AppSupport
+BEGIN scratchcheck
+END scratchcheck
+ALLDONE

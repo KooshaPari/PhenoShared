@@ -1,0 +1,31 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Planify2
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Planify2/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Planify2/.git
+branch: chore/trunk-action-v2
+head_sha: c5b35e1e1ef3618faf7617de88134d07001c3637
+upstream: planify/master
+upstream_sha: bdfc383eae8c18b96a0fbd7df9049f6acce41be5
+ahead_live: 0  behind_live: 8
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: planify
+--- dirty files (names only) ---
+FUNDING.yml
+MERGES.md
+README.md
+docs/adr/0003-monorepo-structure.md
+docs/adr/0004-ci-workflow-strategy.md
+docs/provenance/planify2-consolidation.json
+docs/worklogs/README.md
+renovate.json
+site/README.md
+site/data/config.json
+sonar-project.properties
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

@@ -1,0 +1,95 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/thegent
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/thegent/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/thegent/.git
+branch: main
+head_sha: aff87b8df35d6cabcfa727c029299247dfb29236
+upstream: origin/main
+upstream_sha: 3f4a38246bf9e457e298df3f339a061678528179
+ahead_live: 1  behind_live: 1
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+CITATION.cff
+CLAUDE.md
+Dockerfile
+README.md
+README_CN.md
+apps/landing/README.md
+apps/landing/src/data/readme.html
+apps/landing/src/pages/otel/index.astro
+archives/zz-archive-thegent-dispatch/Cargo.toml
+crates/thegent-plugin-host/Cargo.toml
+docs/SPEC.md
+docs/changes/archive/mkdocs.yml
+docs/governance/13_OPENCODE_GOVERNANCE.md
+docs/guides/INSTALLATION.md
+docs/guides/QUICK_REFERENCE.md
+docs/guides/TROUBLESHOOTING.md
+docs/guides/hooks/DEPLOYMENT.md
+docs/history/chokepoint-repoint-2026-06-17.md
+docs/landing.json
+docs/operations/journey-traceability.md
+docs/public/404.html
+docs/public/README.html
+docs/public/api/index.html
+docs/public/guide/architecture.html
+docs/public/guide/cli-reference.html
+docs/public/guide/getting-started.html
+docs/public/guide/governance.html
+docs/public/guide/index.html
+docs/public/guide/installation.html
+docs/public/guide/providers.html
+docs/public/index.html
+docs/public/operations/index.html
+docs/public/operations/runbooks.html
+docs/public/operations/troubleshooting.html
+docs/public/reference/configuration.html
+docs/public/reference/index.html
+docs/public/reference/routing.html
+docs/reports/2026-02-22-readme-secret-scanning-research.md
+docs/reports/2026-02-23-wave80-followup.md
+docs/reports/2026-02-23-worklog-wave75-lane-d.md
+docs/reports/PHENOSDK_EXTRACTION_SLICES_2026-03-29.md
+docs/reports/data/gh_archive_run_2026-03-29.log
+docs/research/DOCGEN_DOCSITE_PHASE1_IMPLEMENTATION.md
+docs/research/EXHAUSTIVE_LINE_BY_LINE_AUDIT_MASTER_2026-02-23.csv
+docs/research/PHASE2_WAVE3_LANE_5.txt
+docs/research/PHASE2_WAVE3_LANE_5_REPORT.md
+docs/research/PHASE_2_3_COMPLETION_SUMMARY.md
+docs/research/TASK_IO_IMPROVEMENT_RESEARCH_AND_PLAN.md
+docs/security/threat-model.md
+docs/sessions/20260324-phenotype-local-worktree-forest-blocker-matrix/05_KNOWN_ISSUES.md
+docs/sessions/20260324-phenotype-local-worktree-forest-blocker-matrix/09_NEXT_WAVE_C.md
+docs/sessions/20260324-phenotype-local-worktree-forest-blocker-matrix/18_WAVE_C_SLICES_4_6.md
+docs/sessions/20260324-phenotype-local-worktree-forest-blocker-matrix/19_NEXT_50_WORK_ITEMS.md
+docs/sessions/20260324-phenotype-local-worktree-forest-blocker-matrix/20_NEXT_50_EXECUTION.md
+docs/sessions/20260324-phenotype-local-worktree-forest-blocker-matrix/FULL_TURN_DELIVERY.md
+docs/site/guide/installation.md
+docs/site/index.md
+docs/specs/prds/API_prd.json
+docs/specs/prds/API_prd.md
+docs/specs/prds/fragemented/API_prd.md
+docs/tutorials/01-quick-start.md
+dotfiles/governance/README.md
+governance/README.md
+libs/nexus/Cargo.toml
+libs/nexus/README.md
+nix/thegent-package.nix
+pyproject.toml
+sharecli/CHANGELOG.md
+sharecli/CODE_OF_CONDUCT.md
+src/data/readme.html
+src/pages/otel/index.astro
+src/thegent/use_cases/manage_cliproxy_runtime.py
+templates/homebrew/thegent.rb
+thegent/README.md
+tools/policy-gate/pyproject.toml
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

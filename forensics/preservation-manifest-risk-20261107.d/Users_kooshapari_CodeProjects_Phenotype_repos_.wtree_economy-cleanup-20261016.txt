@@ -1,0 +1,27 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/.wtree/economy-cleanup-20261016
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Civis/.git/worktrees/economy-cleanup-20261016
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Civis/.git
+branch: chore/economy-dead-code-cleanup
+head_sha: a1735fa1d9f1b069631359cfbaf2f03283d1213c
+upstream: @{upstream}
+upstream_sha: GONE
+ahead_live: ERR  behind_live: ERR
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+crates/build/Cargo.toml
+crates/build/README.md
+crates/build/src/lib.rs
+crates/build/src/tiers.rs
+crates/build/src/tiers_build.rs
+crates/build/tests/fr_matrix_batch12.rs
+scripts/quality/__pycache__/write-quality-manifest.cpython-314.pyc
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

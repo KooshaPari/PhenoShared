@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode-src
+bucket: CLEAN-PUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode-src/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/jcode-src/.git
+branch: master
+head_sha: 752df77d3c13fa7a648eda257dbfcb8d3ea5974d
+upstream: origin/master
+upstream_sha: b270f63a62055abf1816fd9d72f0b8b4e1cfbc10
+ahead_live: 0  behind_live: 11116
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: fork;origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

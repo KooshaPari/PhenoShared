@@ -1,0 +1,30 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/MCPForge-wtrees/mcpforge-workflow-fix
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/MCPForge-wtrees/MCPForge/.git/worktrees/mcpforge-workflow-fix
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/MCPForge-wtrees/MCPForge/.git
+branch: fix/lint-workflow-action-pins
+head_sha: 9bdfba4eb9886046afea6b75e6aa0a04323ceebe
+upstream: origin/fix/lint-workflow-action-pins
+upstream_sha: 9bdfba4eb9886046afea6b75e6aa0a04323ceebe
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+AGENTS.md
+FUNDING.yml
+README.md
+docs/boundary/MCPForge.md
+docs/intent/MCPForge.md
+docs/operations/iconography/SPEC.md
+docs/operations/journey-traceability.md
+docs/worklogs/README.md
+integrationtests/workspaces/rust/Cargo.toml
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

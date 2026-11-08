@@ -1,0 +1,48 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/docs-intent-evaluation-20261016
+bucket: STASHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/sharecli/.git/worktrees/docs-intent-evaluation-20261016
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/sharecli/.git
+branch: docs/intent-evaluation-20261016
+head_sha: e8222f378060f05979709c1065fb2b936bacd06d
+upstream: origin/docs/intent-evaluation-20261016
+upstream_sha: e8222f378060f05979709c1065fb2b936bacd06d
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: github;no-mistakes;origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|b206d14806ba310d5b6ffe07e0a00c8b9d21b696|On pr-951: pr-951 lane WIP before merging
+stash@{1}|85b078d21648a1893c336919ffa86a892ea43daa|On refactor/adr-0007-hybrid-2026-10-17: do-not-touch-other-agent-work
+stash@{2}|82f79cfb1c775315ac92f7f4c6ee8e9647763f3f|On fix/osv-libappindicator-advisories-20261018: adr-0007-lane-scratch-2026-10-17
+stash@{3}|2dd3f8fa724a5fdc06b860b21e7258311ee676f5|On fix/ci-gate-tray-icon-deps: wip: thermal-tui lib.rs from concurrent agent
+stash@{4}|fe83ee2a49fbe075098be0d575d9f13c582bce85|On refactor/decompose-top3-2026-10-17: wip: concurrent agents' thermal-tui and subcommands/root changes
+stash@{5}|baec1e6a4349bf01e84b747fb40560545873bd1d|On refactor/decompose-top3-2026-10-17: wip: refactor/decompose-top3-2026-10-17 work in src/main.rs
+stash@{6}|595d345e741dcb32b552fd9b59653f036779e71e|WIP on main: 75fbb1eb test(pprof_http): add 5 env-parse, default-fallback, and disabled-handler tests
+stash@{7}|6122e7e6a25bda3f2a7dfb0e20b92d197aac8109|WIP on fix/caster-isagent-lane-20261017: 374b6025 Revert "refactor(thermal-tui): decompose lib.rs 2622L into 12 single-concern modules (FR-001 / 350L cap)"
+stash@{8}|6119b0dd6b79d7ea3251258795cd835937d11bf0|On refactor/decompose-top3-2026-10-17: WIP: refactor/decompose-top3-2026-10-17 work in src/main.rs
+stash@{9}|6f0c9ef2c998fcc231844c16efd20b04cdc11343|WIP on fix/caster-isagent-lane-20261017: fb2d01e8 feat(harness-native): real is_agent() detection via /proc ancestry
+stash@{10}|54ada5d2db9f883148bfd2e4ca4a5ca304fe543d|WIP on fix/caster-isagent-lane-20261017: fb2d01e8 feat(harness-native): real is_agent() detection via /proc ancestry
+stash@{11}|592b7d24fd0c98edef9b28d5755293f52b778ab8|On fix/ci-gate-tray-icon-deps: ci-gate-modification-foreign
+stash@{12}|256e09fc873d8fe34a18702d0dea49af2dc866f3|WIP on main: 82959823 docs(crate): add README for harness-native
+stash@{13}|12485937ed66bca22b92a63ce46dd530bcbc1a1c|WIP on chore/cvp-1h-queue-2026-10-17: 5f2425ca chore(repo): pin libsqlite3-sys 0.38.2 + add *.iml/*.log to .gitignore
+stash@{14}|fe3238d3f50ebdffa074b5e5a03549ae6f5799f4|On fix/tray-icon-0.25.0-bump: preserved-from-fix-tray-icon
+stash@{15}|e0d7d3428fde4a15da9e7d08411fb7098ba82184|On chore/spdx-headers-20261017: spdx-bounce-item5-retry
+stash@{16}|6a6be25b09007f14b79af378e618d03d4a96f73c|On chore/cvp-1h-queue-2026-10-17: fuse-bounce-cvp-recovery 2026-10-17T06:33Z
+stash@{17}|8caec20a985f7087dfe5f1fc118c8a3dd36c1f97|On chore/spdx-headers-20261017: spdx-bounce-2026-10-17T06:33Z
+stash@{18}|594b3ceed3f1359a55730ffe7ef20f78d9fa6cce|On chore/cvp-1h-queue-2026-10-17: foreign-agent-work-pre-cvp-recovery 2026-10-17T06:32Z
+stash@{19}|9d5d4a453acca59eab4f41fa3c1efdd733c98297|On test/tray-coverage: wip-other-workers-sharecli-src-pickup-2026-10-17
+stash@{20}|49df65d19dba10eb67848a9f9c277d3a2fd166d2|WIP on test/gateway-tools-coverage: 630a99c1 fix(tray): replace unreachable!() on Offline state with graceful tokens
+stash@{21}|fab72a3e2f4f20b01d9087818356386cb6b72160|On test/tray-coverage: koala-non-tray-2026-10-16
+stash@{22}|89b5a6279af9ebcc28ea4e77af3f5dc9d116d00d|On test/tray-coverage: sharecli-sync-tests-by-mouse
+stash@{23}|d8f2985a08bd1077310c39888eb119d49a2f2438|On test/tray-coverage: koala-modifications-not-mine
+stash@{24}|b1844ca58fe14780fda2b950f3793e84fc4b05f7|On test/sharecli-sync-coverage: wip-other-workers-sharecli-core-snapshot
+stash@{25}|132ebf02d6e9a405e80d2313e3388f379fb1c39a|On test/sharecli-ffi-coverage: wip-tray-display-from-other-session
+stash@{26}|f73bea5830ff4a917ec15fa044577773803d308a|On test/sharecli-ffi-coverage: wip-speculation-from-other-session
+stash@{27}|4fa02a3770e552abd87cbfdce9dc65c7f08dad1a|On ci/skip-codesign-on-pr: pre-test-ffi dirty local edits

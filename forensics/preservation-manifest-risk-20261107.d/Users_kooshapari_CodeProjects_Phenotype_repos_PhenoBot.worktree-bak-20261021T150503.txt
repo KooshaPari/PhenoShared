@@ -1,0 +1,42 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot.worktree-bak-20261021T150503
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-audit-20261017/.git/worktrees/PhenoBot
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-audit-20261017/.git
+branch: 842ef47
+head_sha: 842ef4702b80e7cd0cffe7dd7651f58e5182ba71
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+src/github/tests/README.md
+tests/README.md
+tests/__mocks__/@octokit/graphql.ts
+tests/__mocks__/@octokit/rest.ts
+tests/__mocks__/discord.js.ts
+tests/__mocks__/jira.js.ts
+tests/__mocks__/winston.ts
+tests/examples/modalFormManager.test.ts
+tests/fixtures/index.ts
+tests/integration/mockIntegration.test.ts
+tests/matchers.ts
+tests/mocks/better-sqlite3.ts
+tests/mocks/commands.ts
+tests/mocks/discord.ts
+tests/mocks/github.ts
+tests/mocks/jira.ts
+tests/mocks/modalFormManager.ts
+tests/mocks/store.ts
+tests/mocks/winston.ts
+tests/utils/database-test-isolation.ts
+tests/utils/testFactories.ts
+tests/utils/testUtils.ts
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

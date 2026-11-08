@@ -1,0 +1,7 @@
+/Users/kooshapari/CodeProjects/Tracera/.worktrees/stubs-w5-journeys-worker-20261016
+/Users/kooshapari/CodeProjects/Tracera/.worktrees/tracera-w7-search-receipts
+/Users/kooshapari/CodeProjects/Tracera/.worktrees/w10-auth
+/Users/kooshapari/CodeProjects/Tracera/.worktrees/w5-journeys
+/Users/kooshapari/CodeProjects/Tracera/.worktrees/w5-receipts
+/Users/kooshapari/CodeProjects/Tracera/.worktrees/w6-export-import
+/Users/kooshapari/CodeProjects/Tracera/.worktrees/w7-search

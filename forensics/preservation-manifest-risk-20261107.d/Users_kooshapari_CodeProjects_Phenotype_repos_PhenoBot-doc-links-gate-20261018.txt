@@ -1,0 +1,47 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-doc-links-gate-20261018
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-fail-closed-pristine/.git/worktrees/PhenoBot-doc-links-gate-20261018
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-fail-closed-pristine/.git
+branch: codex/real-doc-links-gate-20261018
+head_sha: 2693a89f2631169aef1f82700f7d70020127433b
+upstream: origin/codex/real-doc-links-gate-20261018
+upstream_sha: 2693a89f2631169aef1f82700f7d70020127433b
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+JIRA_TEST_COVERAGE_REPORT.md
+api/discord/interactions.ts
+docs/jira-workflow-configuration.md
+scripts/test-runner.js
+src/__tests__/integration/README.md
+src/github/tests/README.md
+tests/README.md
+tests/__mocks__/@octokit/graphql.ts
+tests/__mocks__/@octokit/rest.ts
+tests/__mocks__/discord.js.ts
+tests/__mocks__/jira.js.ts
+tests/__mocks__/winston.ts
+tests/examples/modalFormManager.test.ts
+tests/fixtures/index.ts
+tests/integration/mockIntegration.test.ts
+tests/matchers.ts
+tests/mocks/better-sqlite3.ts
+tests/mocks/commands.ts
+tests/mocks/discord.ts
+tests/mocks/github.ts
+tests/mocks/jira.ts
+tests/mocks/modalFormManager.ts
+tests/mocks/store.ts
+tests/mocks/winston.ts
+tests/utils/database-test-isolation.ts
+tests/utils/testFactories.ts
+tests/utils/testUtils.ts
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

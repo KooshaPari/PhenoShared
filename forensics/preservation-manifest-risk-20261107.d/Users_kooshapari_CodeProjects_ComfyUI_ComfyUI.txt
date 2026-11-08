@@ -1,0 +1,22 @@
+path: /Users/kooshapari/CodeProjects/ComfyUI/ComfyUI
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/ComfyUI/ComfyUI/.git
+git_common_dir: /Users/kooshapari/CodeProjects/ComfyUI/ComfyUI/.git
+branch: master
+head_sha: 387f98aa2822f684b8597959a52a467d88cc4806
+upstream: origin/master
+upstream_sha: 387f98aa2822f684b8597959a52a467d88cc4806
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+comfy/model_management.py
+comfy/system_memory.py
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

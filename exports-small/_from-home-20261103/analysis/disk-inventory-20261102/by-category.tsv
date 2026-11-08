@@ -1,0 +1,11 @@
+target	15	59445
+node_modules	34	10274
+.venv	12	4337
+__pycache__	500	724
+.mypy_cache	4	141
+build	14	119
+.pytest_cache	47	54
+.ruff_cache	28	33
+.turbo	8	23
+dist	8	19
+venv	1	2

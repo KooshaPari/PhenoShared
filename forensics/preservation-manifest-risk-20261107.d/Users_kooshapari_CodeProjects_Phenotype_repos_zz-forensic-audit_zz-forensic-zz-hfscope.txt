@@ -1,0 +1,101 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-hfscope
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-hfscope/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-hfscope/.git
+branch: main
+head_sha: 7e8f68b8c60515346547eba8898a57e5496035d8
+upstream: origin/main
+upstream_sha: 7e8f68b8c60515346547eba8898a57e5496035d8
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.circleci/config.yml
+.editorconfig
+.github/CODEOWNERS
+.github/ISSUE_TEMPLATE/bug.md
+.github/ISSUE_TEMPLATE/feature.md
+.github/ISSUE_TEMPLATE/review_finding.md
+.github/auto-merge.yml
+.github/dependabot.yml
+.github/pull_request_template.md
+.github/workflows/auto-merge.yml
+.github/workflows/ci.yml
+.github/workflows/infisical.yml
+.github/workflows/release.yml
+.github/workflows/retroactive-sweep.yml
+.github/workflows/review-fanout.yml
+.github/workflows/scorecard.yml
+.github/workflows/sonarcloud.yml
+.github/workflows/trunk-check.yml
+.gitignore
+.mergify.yml
+CHANGELOG.md
+LICENSE
+Makefile
+README.md
+STATUS.md
+cmd/hfscope-token/main.go
+cmd/hfscope/main.go
+go.mod
+go.sum
+hfscope
+hfscope-extension/README.md
+hfscope-extension/background.ts
+hfscope-extension/content.ts
+hfscope-extension/manifest.json
+hfscope-extension/options.html
+hfscope-extension/options.js
+hfscope-extension/popup.html
+hfscope-extension/popup.js
+hfscope-extension/side-panel.html
+hfscope-extension/side-panel.js
+internal/cache/ttl.go
+internal/config/config.go
+internal/config/prod.go
+internal/hfapi/client.go
+internal/hfapi/client_test.go
+internal/hfapi/model.go
+internal/server/embed.go
+internal/server/embed_test.go
+internal/server/page.go
+internal/server/render.go
+internal/server/render_embed.go
+internal/server/render_feed.go
+internal/server/server.go
+internal/server/static/app.css
+internal/server/static/favicon.svg
+internal/server/static/hfscope.js
+internal/server/static/htmx-2.0.3.min.js
+internal/server/templ/about.templ
+internal/server/templ/compare.templ
+internal/server/templ/description.templ
+internal/server/templ/embed.templ
+internal/server/templ/error.templ
+internal/server/templ/feed.templ
+internal/server/templ/filegrid.templ
+internal/server/templ/helpers.go
+internal/server/templ/home.templ
+internal/server/templ/layout.templ
+internal/server/templ/model.templ
+internal/server/templ/refine.templ
+internal/server/templ/results.templ
+internal/server/templ/search.templ
+internal/server/templ/sidebar.templ
+internal/views/data.go
+lefthook.yml
+renovate.json
+review-surface/config_loader.py
+sonar-project.properties
+tests/smoke.test.ts
+trunk.yaml
+tsconfig.json
+vitest.config.ts
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

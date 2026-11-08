@@ -1,0 +1,53 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoHandbook-pr109
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoHandbook-pr109/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoHandbook-pr109/.git
+branch: fix/handbook-enforcement-20260908
+head_sha: c718b2f3c175e20225c823a39aa086cd392dde9e
+upstream: origin/fix/handbook-enforcement-20260908
+upstream_sha: c718b2f3c175e20225c823a39aa086cd392dde9e
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+ADR.md
+AGENTS.md
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+FUNDING.yml
+QUALITY_LOOP.md
+README.md
+adrs/002-technology-stack.md
+adrs/003-data-storage.md
+adrs/004-api-design.md
+adrs/005-auth-strategy.md
+adrs/006-deployment.md
+adrs/007-monitoring.md
+adrs/008-security.md
+anti-patterns/mirror-to-empty-repo.md
+catalog-info.yaml
+docs/boundary/PhenoHandbook.md
+docs/decisions/0001-record-architecture-decisions.md
+docs/governance/journey-traceability.md
+docs/intent/PhenoHandbook.md
+docs/journeys/journey-traceability-catalog.md
+docs/operations/iconography/SPEC.md
+docs/operations/slos.md
+docs/security/retention.md
+docs/security/threat-model.md
+docs/sessions/2026-02-26-cliproxy-thegent-agentapi-cleanup-pass/00_SESSION_OVERVIEW.md
+docs/sessions/2026-02-26-cliproxy-thegent-agentapi-reconcile-v2/00_SESSION_OVERVIEW.md
+docs/worklogs/README.md
+mkdocs.yml
+renovate.json
+tests/workflow-pinning.test.ts
+tooling/legacy-enforcement/policy/rules.yaml
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

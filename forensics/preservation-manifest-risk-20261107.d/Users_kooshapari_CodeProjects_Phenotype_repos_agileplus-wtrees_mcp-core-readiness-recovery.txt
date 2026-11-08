@@ -1,0 +1,24 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-wtrees/mcp-core-readiness-recovery
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.git/worktrees/mcp-core-readiness-recovery
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus/.git
+branch: fix/mcp-core-readiness-recovery
+head_sha: 9fda29d6f0c54c2673d638a564ddbff7d0d8ca40
+upstream: origin/fix/mcp-core-readiness-recovery
+upstream_sha: 9fda29d6f0c54c2673d638a564ddbff7d0d8ca40
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+crates/agileplus-dashboard/web/dist/assets/index-BvEXpbMT.js
+crates/agileplus-dashboard/web/dist/assets/index-DmuOVTLO.css
+crates/agileplus-dashboard/web/dist/index.html
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|7400ce014a499ba78764710b6e60907a44e8c0a5|On docs/state-forward-docket-20261017: ci-fix-2026-10-18 pre-work stash
+stash@{1}|5a6bf48715fa7bc5a91deb9bc9cd30ae658af26a|On docs/scout-20261017-agileplus-intent-state: scout-session-dirty-files-pre-audit

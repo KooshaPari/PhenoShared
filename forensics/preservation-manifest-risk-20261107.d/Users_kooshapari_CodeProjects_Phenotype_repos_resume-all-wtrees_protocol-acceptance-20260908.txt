@@ -1,0 +1,84 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/resume-all-wtrees/protocol-acceptance-20260908
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/resume-all-wtrees/protocol-acceptance-20260908/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/resume-all-wtrees/protocol-acceptance-20260908/.git
+branch: main
+head_sha: da897b3cf876328ea9d2ef71a4114137c376d831
+upstream: origin/main
+upstream_sha: da897b3cf876328ea9d2ef71a4114137c376d831
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+PROVENANCE.md
+README.md
+bin/bridge-health
+bin/bridge-health-watch
+bin/bridge-health-wrapper
+bin/bridge-history
+bin/canary-runner-wrapper
+bin/canary-wrapper
+bin/chat-fork-state-writer.py
+bin/crash-forensic.py
+bin/cross-host-resume-test
+bin/dr-drill-history
+bin/dr-drill-monthly
+bin/dr-drill.sh
+bin/flag-tray-bridge-wrapper
+bin/fuzz-test.py
+bin/health-check.py
+bin/incident-respond-wrapper
+bin/incident-respond.py
+bin/ipc-recover.py
+bin/ipc-tls-proxy.py
+bin/leak-detect-wrapper
+bin/leak-detect.py
+bin/panes
+bin/postmortem.py
+bin/resume-all.py
+bin/resume-bridge-wrapper
+bin/resume-cross.py
+bin/resume-deps
+bin/sentiment-sessions.py
+bin/sharecli-ipc.py
+bin/sharecli_bridge.py
+bin/sla-monitor-wrapper
+bin/sla-monitor.py
+bin/tailscale-history
+bin/tailscale-watch
+bin/telemetry-alerts-wrapper
+bin/telemetry-alerts.py
+bin/telemetry-sessions-wrapper
+bin/telemetry-sessions.py
+bin/voice-activate-loop-wrapper
+bin/voice-activate-wrapper
+bin/voice-activate.py
+bin/wake-tailscale-agent
+bin/workspace
+bin/workspace.py
+bin/zmx-resume-test
+config/bookmarks.toml
+config/workspaces.toml
+launchd/com.kooshapari.resume-all-bridge-health.plist
+launchd/com.kooshapari.resume-all-bridge.plist
+launchd/com.kooshapari.resume-all-canary-runner.plist
+launchd/com.kooshapari.resume-all-dr-monthly.plist
+launchd/com.kooshapari.resume-all-flag-tray-bridge.plist
+launchd/com.kooshapari.resume-all-incident.plist
+launchd/com.kooshapari.resume-all-ipc.plist
+launchd/com.kooshapari.resume-all-leak-detect.plist
+launchd/com.kooshapari.resume-all-sla.plist
+launchd/com.kooshapari.resume-all-snapshot.plist
+launchd/com.kooshapari.resume-all-telemetry-alerts.plist
+launchd/com.kooshapari.resume-all-telemetry.plist
+launchd/com.kooshapari.resume-all-voice-activate.plist
+launchd/com.kooshapari.resume-all-watch.plist
+launchd/com.kooshapari.resume-all-zmx.plist
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

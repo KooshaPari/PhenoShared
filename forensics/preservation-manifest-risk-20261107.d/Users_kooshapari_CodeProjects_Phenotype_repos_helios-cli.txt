@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/helios-cli
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/helios-cli/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/helios-cli/.git
+branch: main
+head_sha: f36e13e650dfc322e2e541d3e9b152638aeccd47
+upstream: origin/main
+upstream_sha: 58e399358f397277134c4910680ced9d17d9de41
+ahead_live: 0  behind_live: 1
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: agileplus-local;origin;upstream
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+demos/harness-envelope-stress/artifacts/runs.jsonl
+--- stash list (ref|sha|subject) ---
+stash@{0}|207dd3b69efa6632ca7ba04660be71a1bf4f9b12|On fix/sandbox-dead_code-vitest-cve-20260903: WIP glyphcell+deadstruct

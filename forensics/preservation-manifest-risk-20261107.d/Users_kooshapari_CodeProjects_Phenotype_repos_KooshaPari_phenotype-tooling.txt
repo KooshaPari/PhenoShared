@@ -1,0 +1,22 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/KooshaPari/phenotype-tooling
+bucket: STASHED
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/KooshaPari/phenotype-tooling/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/KooshaPari/phenotype-tooling/.git
+branch: absorb-phenoplugins
+head_sha: 65168f17238de467cbfc1d39bac14d295fb1344a
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|420e6c116f9c170e1fef6ba119dd322853d14fe7|On main: pre-absorb-cleanup
+stash@{1}|0a6b180fe3eee4978933273006e240054c27934f|WIP on main: b9ec4220 chore(deps): bump the npm_and_yarn group across 7 directories with 11 updates (#328)

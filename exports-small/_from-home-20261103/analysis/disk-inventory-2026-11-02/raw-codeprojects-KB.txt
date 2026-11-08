@@ -1,0 +1,623 @@
+50404860	/Users/kooshapari/CodeProjects/Exports/analysis
+11676244	/Users/kooshapari/CodeProjects/careers/wt-accept-dec
+7359652	/Users/kooshapari/CodeProjects/careers/wt-jcode-win-abandon
+5580848	/Users/kooshapari/CodeProjects/Exports/harvest-mac-20261014
+4459352	/Users/kooshapari/CodeProjects/careers/wt-jcode-1824-model-picker
+4283848	/Users/kooshapari/CodeProjects/careers/wt-ci
+3942176	/Users/kooshapari/CodeProjects/careers/wt-portal-record-fixes
+2910752	/Users/kooshapari/CodeProjects/careers/wt-accept-base
+1919568	/Users/kooshapari/CodeProjects/careers/wt-accept-c6e594914
+1493472	/Users/kooshapari/CodeProjects/careers/tracera-build
+1291512	/Users/kooshapari/CodeProjects/docs/_archive
+1076904	/Users/kooshapari/CodeProjects/batch2/Batch2-Raw-Custody
+901656	/Users/kooshapari/CodeProjects/Exports/chatgpt-index
+696576	/Users/kooshapari/CodeProjects/backups/Batch2-files
+508536	/Users/kooshapari/CodeProjects/Exports/sessionA-cockpit
+373400	/Users/kooshapari/CodeProjects/Exports/gemini-20261010
+370028	/Users/kooshapari/CodeProjects/careers/wt-jcode-small-resume
+364228	/Users/kooshapari/CodeProjects/careers/wt-jcode-release-followup-clean-20261013
+213376	/Users/kooshapari/CodeProjects/careers/wt-jcode-audit
+211532	/Users/kooshapari/CodeProjects/careers/wt-accept-1824c
+211524	/Users/kooshapari/CodeProjects/careers/wt-accept-win
+211520	/Users/kooshapari/CodeProjects/careers/wt-accept-1824
+210988	/Users/kooshapari/CodeProjects/careers/wt-kcode-pr27-integration
+210960	/Users/kooshapari/CodeProjects/careers/wt-ratchet
+210812	/Users/kooshapari/CodeProjects/careers/wt-kcode-small-terminal
+210488	/Users/kooshapari/CodeProjects/careers/wt-jcode-release-followup-20261013
+197740	/Users/kooshapari/CodeProjects/careers/src
+123156	/Users/kooshapari/CodeProjects/Exports/claude-20261010
+114492	/Users/kooshapari/CodeProjects/docs/(1) Activity _ Koosha Paridehpour _ LinkedIn_files
+49884	/Users/kooshapari/CodeProjects/docs/phenodesign-scene-experiences-v3
+44704	/Users/kooshapari/CodeProjects/backups/PhenoAI-20261012
+29772	/Users/kooshapari/CodeProjects/careers/ui-ux-pro-max-skill
+28844	/Users/kooshapari/CodeProjects/docs/Claude Sonnet 5 - API Pricing & Benchmarks _ OpenRouter_files
+17432	/Users/kooshapari/CodeProjects/agents/relay
+14144	/Users/kooshapari/CodeProjects/docs/fnwlkngwk3ev weonbwngwlkdmfwdfwd.wav
+14060	/Users/kooshapari/CodeProjects/careers/pose-copy
+13900	/Users/kooshapari/CodeProjects/docs/docs-5
+12524	/Users/kooshapari/CodeProjects/docs/koosha-portfolio-3
+11976	/Users/kooshapari/CodeProjects/careers/wk
+11408	/Users/kooshapari/CodeProjects/docs/phenoDesign-visual-production-v2
+10628	/Users/kooshapari/CodeProjects/docs/koosha-portfolio (1) 2
+10072	/Users/kooshapari/CodeProjects/docs/Vast.ai _ Console_files
+8876	/Users/kooshapari/CodeProjects/docs/Overview - Factory Documentation_files
+8408	/Users/kooshapari/CodeProjects/docs/agent-lab-assessment-dossiers-v1.1
+7872	/Users/kooshapari/CodeProjects/docs/cline_task_apr-3-2025_1-15-51-pm.md
+7724	/Users/kooshapari/CodeProjects/docs/Architecture - Ante.webarchive
+7704	/Users/kooshapari/CodeProjects/docs/Agent Organization (Experimental) - Ante.webarchive
+7648	/Users/kooshapari/CodeProjects/docs/Core Concepts & Protocol - Ante.webarchive
+7644	/Users/kooshapari/CodeProjects/docs/Headless Mode - Ante.webarchive
+7612	/Users/kooshapari/CodeProjects/docs/Skills - Ante.webarchive
+7612	/Users/kooshapari/CodeProjects/docs/Model & Provider Catalog - Ante.webarchive
+7604	/Users/kooshapari/CodeProjects/docs/Adding a 3rd Party Provider - Ante.webarchive
+7596	/Users/kooshapari/CodeProjects/docs/Tools - Ante.webarchive
+7596	/Users/kooshapari/CodeProjects/docs/Preferences - Ante.webarchive
+7592	/Users/kooshapari/CodeProjects/docs/Interactive TUI - Ante.webarchive
+7588	/Users/kooshapari/CodeProjects/docs/Offline Mode (Experimental) - Ante.webarchive
+7584	/Users/kooshapari/CodeProjects/docs/Sub-Agents - Ante.webarchive
+7584	/Users/kooshapari/CodeProjects/docs/Memory - Ante.webarchive
+7504	/Users/kooshapari/CodeProjects/docs/Quickstart - Ante.webarchive
+7472	/Users/kooshapari/CodeProjects/docs/Overview - Ante.webarchive
+7456	/Users/kooshapari/CodeProjects/docs/Eval & Benchmark - Ante.webarchive
+6676	/Users/kooshapari/CodeProjects/docs/docs-5-wt-release-lifecycle-v2-20260929
+5932	/Users/kooshapari/CodeProjects/docs/frontend-3d-agent-kit
+5476	/Users/kooshapari/CodeProjects/docs/PersonalBrandingCanvas-pdf-2.psd
+4832	/Users/kooshapari/CodeProjects/docs/PersonalBrandingCanvas-pdf.psd
+4304	/Users/kooshapari/CodeProjects/docs/cline_task_apr-1-2025_5-47-26-pm.md
+3908	/Users/kooshapari/CodeProjects/docs/cursor_manager_token_v1.9
+3736	/Users/kooshapari/CodeProjects/docs/Phenotype_vPU_AI_TOPS_Service_Whitepaper_v3_visual.pdf
+3444	/Users/kooshapari/CodeProjects/docs/cline_task_apr-2-2025_9-43-27-pm.md
+3032	/Users/kooshapari/CodeProjects/docs/(1) Activity _ Koosha Paridehpour _ LinkedIn.html
+2652	/Users/kooshapari/CodeProjects/docs/Phenotype_vPU_AI_TOPS_Service_Whitepaper_v2.pdf
+2612	/Users/kooshapari/CodeProjects/docs/WITF-Primary v2.glb
+2432	/Users/kooshapari/CodeProjects/docs/phenotype_control_systems_docset_v0.3-2
+2164	/Users/kooshapari/CodeProjects/docs/Phenotype_vPU_AI_TOPS_Service_Whitepaper_v1.pdf
+2092	/Users/kooshapari/CodeProjects/docs/cline_task_apr-2-2025_5-07-03-pm.md
+1948	/Users/kooshapari/CodeProjects/ascii-skill/assets
+1656	/Users/kooshapari/CodeProjects/docs/bench-export-2026-07-20T09-26-01-124Z.json
+1476	/Users/kooshapari/CodeProjects/docs/ChatGPT-Resume Optimization for Anduril-20260905-0106.md
+1304	/Users/kooshapari/CodeProjects/docs/ChatGPT-Modding 3090 Ti VRAM (1).md
+1136	/Users/kooshapari/CodeProjects/agents/codex-sharecli-audit
+1072	/Users/kooshapari/CodeProjects/docs/1801.10228v2.pdf
+1068	/Users/kooshapari/CodeProjects/Exports/_scratch_desk_tasks.txt
+1048	/Users/kooshapari/CodeProjects/Exports/_scratch_desk_tasks_crlf.txt
+1004	/Users/kooshapari/CodeProjects/docs/phenotype-canonicalization
+1004	/Users/kooshapari/CodeProjects/docs/Phenotype_Ecosystem_Deck_Deep.pptx
+956	/Users/kooshapari/CodeProjects/docs/TokenFabric_Universal_Token_Fast_Path_Report.pdf
+956	/Users/kooshapari/CodeProjects/docs/TokenFabric_Universal_Token_Fast_Path_Report (1).pdf
+952	/Users/kooshapari/CodeProjects/docs/ChatGPT-Modding 3090 Ti VRAM.md
+928	/Users/kooshapari/CodeProjects/docs/447164f6-ae94-422c-92db-19ff3ff3be08_rw_1200.png
+916	/Users/kooshapari/CodeProjects/docs/Phenotype_Ecosystem_Whitepaper_Deep.pdf
+916	/Users/kooshapari/CodeProjects/docs/files.zip
+828	/Users/kooshapari/CodeProjects/docs/phenotype-cvp-audit-2026-09-14
+820	/Users/kooshapari/CodeProjects/ascii-skill/video
+816	/Users/kooshapari/CodeProjects/docs/portfolio-delivery-readiness-v3
+760	/Users/kooshapari/CodeProjects/docs/portfolio-assurance-v2
+760	/Users/kooshapari/CodeProjects/docs/portfolio-62-audit-2026-09-15
+728	/Users/kooshapari/CodeProjects/docs/portfolio-reconciliation
+700	/Users/kooshapari/CodeProjects/docs/ChatGPT-Compression Pruning Review.md
+680	/Users/kooshapari/CodeProjects/docs/netweave
+656	/Users/kooshapari/CodeProjects/docs/ChatGPT_Conversation_2026-02-21 (2).md
+644	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Universal_Engineering_Resume.docx
+644	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Universal_Engineering_Resume_v2026-09-02_omniroute.docx
+644	/Users/kooshapari/CodeProjects/docs/Eng Resume-2.docx
+640	/Users/kooshapari/CodeProjects/docs/MGMTProduct Resume.docx
+640	/Users/kooshapari/CodeProjects/docs/MGMTProduct Resume-4.docx
+640	/Users/kooshapari/CodeProjects/docs/MGMTProduct Resume-3.docx
+640	/Users/kooshapari/CodeProjects/docs/MGMTProduct Resume-2.docx
+640	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Universal_Management_Resume.docx
+640	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Universal_Engineering_Resume_backup-2026-08-26_pre-omniroute.docx
+640	/Users/kooshapari/CodeProjects/docs/Eng Resume.docx
+640	/Users/kooshapari/CodeProjects/docs/Copy of Koosha Paridehpour Resume.docx
+640	/Users/kooshapari/CodeProjects/docs/Copy of Koosha Paridehpour Resume-2.docx
+640	/Users/kooshapari/CodeProjects/careers/workers
+624	/Users/kooshapari/CodeProjects/docs/1787805131655.png
+620	/Users/kooshapari/CodeProjects/docs/system-prompts-and-models-of-ai-tools-main
+564	/Users/kooshapari/CodeProjects/docs/netweave-2
+540	/Users/kooshapari/CodeProjects/docs/ChatGPT_Conversation_2026-02-21.md
+528	/Users/kooshapari/CodeProjects/docs/Claude Sonnet 5 - API Pricing & Benchmarks _ OpenRouter.html
+512	/Users/kooshapari/CodeProjects/docs/Overview - Factory Documentation.html
+500	/Users/kooshapari/CodeProjects/docs/Vast.ai _ Console.html
+496	/Users/kooshapari/CodeProjects/docs/cline_task_mar-30-2025_7-21-50-am.md
+468	/Users/kooshapari/CodeProjects/docs/phenotype-portfolio-control
+444	/Users/kooshapari/CodeProjects/docs/consolidation-session-review-2026-09-15
+440	/Users/kooshapari/CodeProjects/docs/fnwlkngwk3ev weonbwngwlkdmfwdfwd.wav.asd
+436	/Users/kooshapari/CodeProjects/docs/netweave-final2-main
+436	/Users/kooshapari/CodeProjects/docs/netweave-final2-archive
+428	/Users/kooshapari/CodeProjects/docs/Phenotype_Material_Lab_v0_6.html
+420	/Users/kooshapari/CodeProjects/docs/cline_task_apr-4-2025_2-31-09-am.md
+412	/Users/kooshapari/CodeProjects/brew-repair-20261010-1542/gems
+388	/Users/kooshapari/CodeProjects/docs/docs.zip
+364	/Users/kooshapari/CodeProjects/Exports/browser-qualification-walkthrough.html
+340	/Users/kooshapari/CodeProjects/docs/portfolio-e02-e03-20260908
+336	/Users/kooshapari/CodeProjects/docs/v201_36.png
+336	/Users/kooshapari/CodeProjects/docs/v201_36 copy.png
+332	/Users/kooshapari/CodeProjects/docs/Phenotype_Ecosystem_Deck_Deep.pdf
+328	/Users/kooshapari/CodeProjects/docs/kooshapari_portfolio_rationalization
+324	/Users/kooshapari/CodeProjects/ascii-skill/scripts
+300	/Users/kooshapari/CodeProjects/docs/ChatGPT-Subscription vs Self-Hosted Cost.md
+292	/Users/kooshapari/CodeProjects/docs/phenotype_fullhouse_workstation_report.pdf
+292	/Users/kooshapari/CodeProjects/docs/ChatGPT-Speculative decoding with APIs.md
+284	/Users/kooshapari/CodeProjects/docs/eu20_research_workbench_v6.html
+244	/Users/kooshapari/CodeProjects/docs/PTF_Circular_Atlas_Rev0.3 (2).pdf
+244	/Users/kooshapari/CodeProjects/brew-repair-20261010-1542/ext
+240	/Users/kooshapari/CodeProjects/ascii-skill/references
+232	/Users/kooshapari/CodeProjects/agent-comms/docs
+228	/Users/kooshapari/CodeProjects/docs/portfolio-identity-gaps-20260908
+208	/Users/kooshapari/CodeProjects/docs/ChatGPT-Autoregressive vs Diffusion Models.md
+208	/Users/kooshapari/CodeProjects/docs/ChatGPT-Analyze Channel Corpus-20260905-0318.md
+200	/Users/kooshapari/CodeProjects/docs/ChatGPT-VPS for Self-hosted Services.md
+184	/Users/kooshapari/CodeProjects/docs/eu20_research_workbench_v4.html
+168	/Users/kooshapari/CodeProjects/docs/helios-forgecode-agentora-forensic-recovery
+156	/Users/kooshapari/CodeProjects/docs/phenotype-portfolio-control.zip
+152	/Users/kooshapari/CodeProjects/docs/CSE 539_RSA Project_Overview Document.pdf
+144	/Users/kooshapari/CodeProjects/docs/latentmas_cli_handoff
+144	/Users/kooshapari/CodeProjects/docs/ChatGPT-VRAM and Scaling Factors.md
+140	/Users/kooshapari/CodeProjects/docs/Documentation Plan for Large Scale Agent Development
+140	/Users/kooshapari/CodeProjects/docs/ChatGPT-VPS for Heavy Workloads.md
+136	/Users/kooshapari/CodeProjects/docs/ChatGPT-RL and GPT Fine-Tuning.md
+136	/Users/kooshapari/CodeProjects/docs/ChatGPT-3D God-Game Simulation Design (1).md
+132	/Users/kooshapari/CodeProjects/docs/Eng Resume-4.pdf
+132	/Users/kooshapari/CodeProjects/docs/Eng Resume-3.pdf
+132	/Users/kooshapari/CodeProjects/docs/Eng Resume-2.pdf
+128	/Users/kooshapari/CodeProjects/docs/KP-Eng.pdf
+128	/Users/kooshapari/CodeProjects/docs/attention-v2-benchmarks-main
+124	/Users/kooshapari/CodeProjects/docs/portfolio-identity-crosswalk-20260908
+124	/Users/kooshapari/CodeProjects/docs/MGMTProduct Resume.pdf
+124	/Users/kooshapari/CodeProjects/docs/MGMTProduct Resume-5.pdf
+124	/Users/kooshapari/CodeProjects/docs/MGMTProduct Resume-4.pdf
+124	/Users/kooshapari/CodeProjects/docs/MGMTProduct Resume-3.pdf
+124	/Users/kooshapari/CodeProjects/docs/MGMTProduct Resume-2.pdf
+124	/Users/kooshapari/CodeProjects/docs/KP-Prod.pdf
+124	/Users/kooshapari/CodeProjects/docs/ChatGPT-3D God-Game Simulation Design.md
+120	/Users/kooshapari/CodeProjects/docs/preview-2.html
+116	/Users/kooshapari/CodeProjects/docs/latentmas_cli_bundle
+116	/Users/kooshapari/CodeProjects/docs/ChatGPT-LatentMAS vs TextMAS comparison.md
+112	/Users/kooshapari/CodeProjects/docs/storage-agent-toolkit
+112	/Users/kooshapari/CodeProjects/docs/eu20_research_workbench_v3.html
+112	/Users/kooshapari/CodeProjects/docs/ChatGPT-Domain Suggestions for Pheno.md
+108	/Users/kooshapari/CodeProjects/docs/product-evaluation-protocol-v0.2
+108	/Users/kooshapari/CodeProjects/docs/2sdfdsf.png
+104	/Users/kooshapari/CodeProjects/docs/github-movement-audit-2026-09-11
+104	/Users/kooshapari/CodeProjects/docs/Eng Resume.pdf
+100	/Users/kooshapari/CodeProjects/docs/ChatGPT-SSD and HW Stream.md
+96	/Users/kooshapari/CodeProjects/docs/KooshaParidehpour-Eng.pdf
+96	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Software_Engineer_Resume_Master.pdf
+96	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Software_Engineer_Resume_Final.pdf
+96	/Users/kooshapari/CodeProjects/docs/Copy of Koosha Paridehpour Resume.pdf
+96	/Users/kooshapari/CodeProjects/docs/Copy of Koosha Paridehpour Resume-2.pdf
+96	/Users/kooshapari/CodeProjects/careers/uploads
+96	/Users/kooshapari/CodeProjects/audit/bridge.jsonl
+96	/Users/kooshapari/CodeProjects/agent-comms/receiver
+92	/Users/kooshapari/CodeProjects/docs/KooshaParidehpour-Prod.pdf
+92	/Users/kooshapari/CodeProjects/docs/cline_task_feb-22-2025_8-57-27-pm.md
+88	/Users/kooshapari/CodeProjects/docs/ChatGPT-LLM Architectures Discussion.md
+88	/Users/kooshapari/CodeProjects/battery-forensics-20261014/pmlog.txt
+84	/Users/kooshapari/CodeProjects/careers/relay-disabled-rollback
+80	/Users/kooshapari/CodeProjects/docs/kooshapari_portfolio_rationalization.zip
+80	/Users/kooshapari/CodeProjects/docs/deep-research-report-2.md
+80	/Users/kooshapari/CodeProjects/docs/ChatGPT-RLVR-AF Optimization Proposal.md
+80	/Users/kooshapari/CodeProjects/docs/ChatGPT-Hetzner auction server upgrades.md
+80	/Users/kooshapari/CodeProjects/docs/agent-mesh-wbs-plan-v2.md
+72	/Users/kooshapari/CodeProjects/docs/ChatGPT-Programmable Music Visualizers.md
+68	/Users/kooshapari/CodeProjects/Exports/session-b-walkthrough.html
+68	/Users/kooshapari/CodeProjects/Exports/agileplus-pr1161-walkthrough.html
+64	/Users/kooshapari/CodeProjects/docs/preview.html
+60	/Users/kooshapari/CodeProjects/Exports/session-2e-fleet-traceability-walkthrough.html
+60	/Users/kooshapari/CodeProjects/docs/sdfdsf.png
+60	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Technical_Product_Program_Resume_Management_Master.pdf
+60	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Anduril_Connected_Warfare_Resume_CW_Master.pdf
+56	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Anduril_Resume_Targeted_Draft.pdf
+56	/Users/kooshapari/CodeProjects/docs/ChatGPT-Repository audit scorecard system-20260910-2345.md
+56	/Users/kooshapari/CodeProjects/docs/ChatGPT-Programming Language Inquiry.md
+56	/Users/kooshapari/CodeProjects/docs/ChatGPT-Design System Iteration-20260910-1621.md
+56	/Users/kooshapari/CodeProjects/docs/ChatGPT-App Architecture for Screen Time.md
+52	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Anduril_Connected_Warfare_Resume_Final.pdf
+52	/Users/kooshapari/CodeProjects/agent-comms/bin
+52	/Users/kooshapari/CodeProjects/~/CodeProjects
+48	/Users/kooshapari/CodeProjects/docs/deep-research-report-3.md
+44	/Users/kooshapari/CodeProjects/docs/raw_v4.pem
+44	/Users/kooshapari/CodeProjects/docs/raw_v3.pem
+44	/Users/kooshapari/CodeProjects/docs/prompts
+44	/Users/kooshapari/CodeProjects/docs/Pasted text(20260912-054730).txt
+44	/Users/kooshapari/CodeProjects/docs/ChatGPT-Software Project Traceability Tools.md
+40	/Users/kooshapari/CodeProjects/Exports/docs5-preserved
+40	/Users/kooshapari/CodeProjects/docs/raw_v5.p12.b64
+40	/Users/kooshapari/CodeProjects/docs/log2.md
+40	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Anduril_Connected_Warfare_Resume.docx
+40	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Anduril_Connected_Warfare_Resume_Corrected.docx
+40	/Users/kooshapari/CodeProjects/docs/chat1-portfolio-audit-2026-09-05.zip
+40	/Users/kooshapari/CodeProjects/agent-comms/workers
+36	/Users/kooshapari/CodeProjects/Exports/session-2e-provider-identity-walkthrough.html
+36	/Users/kooshapari/CodeProjects/docs/cline_task_feb-22-2025_9-24-43-pm.md
+36	/Users/kooshapari/CodeProjects/docs/04-polyrepo-ecosystem-consolidation.md
+36	/Users/kooshapari/CodeProjects/agents/preservation
+32	/Users/kooshapari/CodeProjects/docs/raw_v5.p12
+32	/Users/kooshapari/CodeProjects/docs/raw_v4.p12
+32	/Users/kooshapari/CodeProjects/docs/raw_v3.p12
+32	/Users/kooshapari/CodeProjects/careers/mac-audit-20261014
+32	/Users/kooshapari/CodeProjects/ascii-skill/demo-showcase.html
+28	/Users/kooshapari/CodeProjects/Exports/session-2e-cockpit-state-audit-walkthrough.html
+28	/Users/kooshapari/CodeProjects/docs/deep-research-report.md
+24	/Users/kooshapari/CodeProjects/exposure-audit-20261017-1309/01-tcp-listen.txt
+24	/Users/kooshapari/CodeProjects/careers/workplace
+24	/Users/kooshapari/CodeProjects/ascii-skill/SKILL.md
+20	/Users/kooshapari/CodeProjects/docs/sessions
+20	/Users/kooshapari/CodeProjects/docs/repository-prompts.zip
+20	/Users/kooshapari/CodeProjects/docs/portfolio-e2e-assessment-20260908.md
+20	/Users/kooshapari/CodeProjects/docs/03-forensic-ssot-recovery.md
+20	/Users/kooshapari/CodeProjects/battery-forensics-20261014/top-power.txt
+16	/Users/kooshapari/CodeProjects/docs/session-scope-audit-20260907.md
+16	/Users/kooshapari/CodeProjects/docs/REVIEW-canonicalization-and-docs5.md
+16	/Users/kooshapari/CodeProjects/battery-forensics-20261014/heavy-procs.txt
+12	/Users/kooshapari/CodeProjects/Exports/agileplus-1165-session-walkthrough.html
+12	/Users/kooshapari/CodeProjects/docs/SSR_TSRPT-14.pdf
+12	/Users/kooshapari/CodeProjects/docs/Software_Engineer.pdf
+12	/Users/kooshapari/CodeProjects/docs/Software_Engineer (1).pdf
+12	/Users/kooshapari/CodeProjects/docs/portfolio-e2e-planning-audit-20260908.md
+12	/Users/kooshapari/CodeProjects/docs/01-brownfield.md
+12	/Users/kooshapari/CodeProjects/ascii-skill/index.html
+12	/Users/kooshapari/CodeProjects/ascii-skill/image-to-ascii.html
+8	/Users/kooshapari/CodeProjects/Exports/_scratch_framed.txt
+8	/Users/kooshapari/CodeProjects/docs/session-pilot-crosswalk-20260907.md
+8	/Users/kooshapari/CodeProjects/docs/portfolio-e2e-quality-audit-20260908.md
+8	/Users/kooshapari/CodeProjects/docs/portfolio-e2e-infra-audit-20260908.md
+8	/Users/kooshapari/CodeProjects/docs/Optimization_Report_Oblix_Wren_MCP.md
+8	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Anduril_Resume_Targeted_Draft.docx
+8	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Anduril_Connected_Warfare_Resume_Final.docx
+8	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Anduril_Connected_Warfare_Resume_CW_Master.docx
+8	/Users/kooshapari/CodeProjects/docs/Koosha_Paridehpour_Anduril_Connected_Warfare_Resume_Corrected (1).docx
+8	/Users/kooshapari/CodeProjects/docs/EXECUTION-CORRECTION.md
+8	/Users/kooshapari/CodeProjects/docs/DOC-REVIEW-SYNTHESIS.md
+8	/Users/kooshapari/CodeProjects/docs/CONSOLIDATION-AUDIT.md
+8	/Users/kooshapari/CodeProjects/battery-forensics-20261014/smartbattery.txt
+8	/Users/kooshapari/CodeProjects/battery-forensics-20261014/assertions.txt
+8	/Users/kooshapari/CodeProjects/batch2/capture.log
+8	/Users/kooshapari/CodeProjects/batch2/capture_batch2.sh
+8	/Users/kooshapari/CodeProjects/ascii-skill/README.md
+8	/Users/kooshapari/CodeProjects/ascii-skill/launch.html
+8	/Users/kooshapari/CodeProjects/ascii-skill/cursor-spinner.html
+4	/Users/kooshapari/CodeProjects/exposure-audit-20261017-1309/00-context.txt
+4	/Users/kooshapari/CodeProjects/Exports/BRIEF.md
+4	/Users/kooshapari/CodeProjects/Exports/_scratch_probe_cmd.txt
+4	/Users/kooshapari/CodeProjects/docs/mac_installer.cer
+4	/Users/kooshapari/CodeProjects/docs/DOCS-GAP-ANALYSIS.md
+4	/Users/kooshapari/CodeProjects/docs/distribution.cer
+4	/Users/kooshapari/CodeProjects/docs/dfgdfg_credentials.csv
+4	/Users/kooshapari/CodeProjects/docs/dfgdfg_accessKeys.csv
+4	/Users/kooshapari/CodeProjects/docs/development.cer
+4	/Users/kooshapari/CodeProjects/docs/developerID_installer.cer
+4	/Users/kooshapari/CodeProjects/docs/developerID_application.cer
+4	/Users/kooshapari/CodeProjects/docs/ChatGPT-API Pricing and Model Efficiency.md
+4	/Users/kooshapari/CodeProjects/docs/ChatGPT_Conversation_2026-02-21 (1).md
+4	/Users/kooshapari/CodeProjects/docs/chat1-portfolio-audit-2026-09-05.archive-verification.json
+4	/Users/kooshapari/CodeProjects/docs/Base_credentials.csv
+4	/Users/kooshapari/CodeProjects/docs/AuthKey_239UYVWCSV.p8
+4	/Users/kooshapari/CodeProjects/docs/9_monitoring_analytics.md
+4	/Users/kooshapari/CodeProjects/docs/8_deployment_infrastructure.md
+4	/Users/kooshapari/CodeProjects/docs/7_testing_qa.md
+4	/Users/kooshapari/CodeProjects/docs/6_development_workflows.md
+4	/Users/kooshapari/CodeProjects/docs/5_security_compliance.md
+4	/Users/kooshapari/CodeProjects/docs/4_tool_integration.md
+4	/Users/kooshapari/CodeProjects/docs/3_agent_architecture.md
+4	/Users/kooshapari/CodeProjects/docs/2_user_flows.md
+4	/Users/kooshapari/CodeProjects/docs/13_integration_patterns.md
+4	/Users/kooshapari/CodeProjects/docs/11_data_models.md
+4	/Users/kooshapari/CodeProjects/docs/10_api_documentation.md
+4	/Users/kooshapari/CodeProjects/docs/10_api_documentation (1).md
+4	/Users/kooshapari/CodeProjects/docs/1_core_architecture.md
+4	/Users/kooshapari/CodeProjects/careers/assessments
+4	/Users/kooshapari/CodeProjects/brew-repair-20261010-1542/specifications
+4	/Users/kooshapari/CodeProjects/brew-repair-20261010-1542/LOG.txt
+4	/Users/kooshapari/CodeProjects/battery-forensics-20261014/powermetrics.txt
+4	/Users/kooshapari/CodeProjects/battery-forensics-20261014/power.txt
+4	/Users/kooshapari/CodeProjects/battery-forensics-20261014/pmset.txt
+4	/Users/kooshapari/CodeProjects/battery-forensics-20261014/cputime-by-cmd.txt
+4	/Users/kooshapari/CodeProjects/battery-forensics-20261014/batt.txt
+4	/Users/kooshapari/CodeProjects/ascii-skill/vercel.json
+4	/Users/kooshapari/CodeProjects/ascii-skill/package.json
+4	/Users/kooshapari/CodeProjects/ascii-skill/LICENSE
+4	/Users/kooshapari/CodeProjects/agents/sandbox-recovery.md
+4	/Users/kooshapari/CodeProjects/agents/CURSOR_ROUTING.md
+4	/Users/kooshapari/CodeProjects/agent-digest/wrangler.toml
+4	/Users/kooshapari/CodeProjects/agent-digest/src
+4	/Users/kooshapari/CodeProjects/agent-comms/launchd
+4	/Users/kooshapari/CodeProjects/$JCODE_SCRATCH_DIR/desk-runners.sh
+4	/Users/kooshapari/CodeProjects/$JCODE_SCRATCH_DIR/build-jcode-app-core.sh
+0	/Users/kooshapari/CodeProjects/Exports/research_ledger.sqlite
+0	/Users/kooshapari/CodeProjects/Exports/chatgpt-20261012
+0	/Users/kooshapari/CodeProjects/agents/sandbox
+0	/Users/kooshapari/CodeProjects/agent-comms/state
+0	/Users/kooshapari/CodeProjects/agent-comms/logs
+0	/Users/kooshapari/CodeProjects/agent-comms/lib
+22916	/Users/kooshapari/CodeProjects/Phenotype/repos/_full_agentapi
+64044	/Users/kooshapari/CodeProjects/Phenotype/repos/_full_AgilePlus
+47628	/Users/kooshapari/CodeProjects/Phenotype/repos/_full_HeliosLab
+110848	/Users/kooshapari/CodeProjects/Phenotype/repos/_full_HexaKit
+11548	/Users/kooshapari/CodeProjects/Phenotype/repos/_full_landing
+761236	/Users/kooshapari/CodeProjects/Phenotype/repos/_full_pheno
+1148	/Users/kooshapari/CodeProjects/Phenotype/repos/_full_PhenoVCS
+793804	/Users/kooshapari/CodeProjects/Phenotype/repos/_full_tooling
+16	/Users/kooshapari/CodeProjects/Phenotype/repos/~
+12	/Users/kooshapari/CodeProjects/Phenotype/repos/a1.md
+12	/Users/kooshapari/CodeProjects/Phenotype/repos/ABSORPTION-LEDGER.md
+49056	/Users/kooshapari/CodeProjects/Phenotype/repos/Agentora
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/AGENTORA_SECURITY_GITHUB_SUPPORT_DRAFT.md
+24084	/Users/kooshapari/CodeProjects/Phenotype/repos/agents
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/AGENTS.md
+800436	/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus
+35700	/Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-a-plus-completion-WP01.bak
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-a-plus-completion-WP01.old
+35604	/Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-a-plus-completion-WP01.recovered-20260822
+804064	/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus-recovered-20260822
+16	/Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-timestamp-normalization-20260905
+88616	/Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-wtrees
+0	/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus.bfg-report
+0	/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus.worktrees
+20	/Users/kooshapari/CodeProjects/Phenotype/repos/AGSLAG_FORENSIC_AUDIT.md
+2584	/Users/kooshapari/CodeProjects/Phenotype/repos/Apisync
+536900	/Users/kooshapari/CodeProjects/Phenotype/repos/argis-extensions
+473880	/Users/kooshapari/CodeProjects/Phenotype/repos/argis-monitor-branches.bundle
+3116	/Users/kooshapari/CodeProjects/Phenotype/repos/asset-engine
+1200	/Users/kooshapari/CodeProjects/Phenotype/repos/audit-evidence
+64	/Users/kooshapari/CodeProjects/Phenotype/repos/bomniroute-audit
+1784820	/Users/kooshapari/CodeProjects/Phenotype/repos/bomniroute-prs
+132	/Users/kooshapari/CodeProjects/Phenotype/repos/brand-system
+12	/Users/kooshapari/CodeProjects/Phenotype/repos/bresearch
+16	/Users/kooshapari/CodeProjects/Phenotype/repos/chat-remreposinacct.md
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/chat1-repo.md
+12	/Users/kooshapari/CodeProjects/Phenotype/repos/chat2-high-risk-audit.md
+479132	/Users/kooshapari/CodeProjects/Phenotype/repos/chat2-recovery
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/chat2-remote-ref-census.md
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/chat2-repo.md
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/chat2-stage-gate-ledger.md
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/chatX-total.md
+188592	/Users/kooshapari/CodeProjects/Phenotype/repos/CivicSurvival-public
+176300	/Users/kooshapari/CodeProjects/Phenotype/repos/CivicWarfare
+2128572	/Users/kooshapari/CodeProjects/Phenotype/repos/Civis
+155992	/Users/kooshapari/CodeProjects/Phenotype/repos/Civis-intent-audit-20261016
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/clippy.toml
+905072	/Users/kooshapari/CodeProjects/Phenotype/repos/cmux-audit-20261017
+88260	/Users/kooshapari/CodeProjects/Phenotype/repos/cockpit-source
+19148	/Users/kooshapari/CodeProjects/Phenotype/repos/colima-preservation
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/contribution-audit-2026-09-04-baseline.md
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/contribution-audit-2026-09-04-gateways.md
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/contribution-audit-2026-09-04-indie.md
+60	/Users/kooshapari/CodeProjects/Phenotype/repos/contribution-opportunity-audit-2026-09-04
+64	/Users/kooshapari/CodeProjects/Phenotype/repos/crates
+397184	/Users/kooshapari/CodeProjects/Phenotype/repos/cvp-fixture
+14356	/Users/kooshapari/CodeProjects/Phenotype/repos/dagrun
+780	/Users/kooshapari/CodeProjects/Phenotype/repos/DataKit
+1769908	/Users/kooshapari/CodeProjects/Phenotype/repos/dino-audit-tmp
+1264	/Users/kooshapari/CodeProjects/Phenotype/repos/docs
+14864	/Users/kooshapari/CodeProjects/Phenotype/repos/ecosystem-mapping
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/err.md
+40	/Users/kooshapari/CodeProjects/Phenotype/repos/ex-resumes.md
+216	/Users/kooshapari/CodeProjects/Phenotype/repos/external-system
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/first_user_msg.txt
+178912	/Users/kooshapari/CodeProjects/Phenotype/repos/forgecode
+31136	/Users/kooshapari/CodeProjects/Phenotype/repos/forgecode-windows-recovery.git
+72	/Users/kooshapari/CodeProjects/Phenotype/repos/grand.md
+865192	/Users/kooshapari/CodeProjects/Phenotype/repos/Grapheon
+324	/Users/kooshapari/CodeProjects/Phenotype/repos/handoff
+2488	/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops
+372	/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops-bridge-20261019
+1542412	/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk
+84	/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-moshi-compat
+9996	/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees
+1719464	/Users/kooshapari/CodeProjects/Phenotype/repos/helios-cli
+655864	/Users/kooshapari/CodeProjects/Phenotype/repos/HeliosCLI
+60044	/Users/kooshapari/CodeProjects/Phenotype/repos/HeliosLab
+0	/Users/kooshapari/CodeProjects/Phenotype/repos/how
+636	/Users/kooshapari/CodeProjects/Phenotype/repos/INA_2026-09-03
+200	/Users/kooshapari/CodeProjects/Phenotype/repos/INA_2026-09-03 2.zip
+196	/Users/kooshapari/CodeProjects/Phenotype/repos/INA_2026-09-03.zip
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/install-unity-cs2.txt
+805380	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode
+210732	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-acp-native
+210728	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-decollide-kcode-r2
+210788	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-dev-isolation-review-followup
+210808	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-dev-isolation-socket-review
+210804	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-dev-isolation-storage-followup
+216220	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fix-cli-exit
+245516	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fix-sdk-paths
+216228	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fix-tui-regressions
+216220	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fix-unused-import
+211512	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-1-badger
+211528	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-2-crane
+211540	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-3-eagle
+211512	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-4-horse
+211520	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-5-mantis
+211672	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-6-raven
+214204	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-native-wake-receipts
+690440	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-patch
+210472	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-poke-context
+210968	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-grok-dev-auth
+210968	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-minor-review-fixes
+210980	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-pid-test-windows
+210808	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-review-scope
+210968	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-reviewed-fixes
+210968	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-reviewed-fixes-b
+211672	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr8-on-upstream-20261005
+210564	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr8-review
+216296	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-rebase-v0.90
+694788	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-src
+587524	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-stack-rebase-20261008
+216280	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-stack-reland
+210648	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-upstream-issue-draft
+219544	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-upstream-sync
+211752	/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-win-anchor
+23752	/Users/kooshapari/CodeProjects/Phenotype/repos/job-cockpit-bridge-wt
+431020	/Users/kooshapari/CodeProjects/Phenotype/repos/kcode-wtrees
+10901744	/Users/kooshapari/CodeProjects/Phenotype/repos/khostty
+110580	/Users/kooshapari/CodeProjects/Phenotype/repos/khostty-wtrees
+4224	/Users/kooshapari/CodeProjects/Phenotype/repos/kiro-adapters
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/kitty-specs
+604924	/Users/kooshapari/CodeProjects/Phenotype/repos/koosha-phenotype
+5497832	/Users/kooshapari/CodeProjects/Phenotype/repos/KooshaPari
+184	/Users/kooshapari/CodeProjects/Phenotype/repos/linkedin-network
+624	/Users/kooshapari/CodeProjects/Phenotype/repos/local-ops-source
+740	/Users/kooshapari/CodeProjects/Phenotype/repos/Logify
+84012	/Users/kooshapari/CodeProjects/Phenotype/repos/lynkr-contribution-ly01-20260904
+130968	/Users/kooshapari/CodeProjects/Phenotype/repos/MANIFEST.sha256
+9832	/Users/kooshapari/CodeProjects/Phenotype/repos/MCPForge-wtrees
+42312	/Users/kooshapari/CodeProjects/Phenotype/repos/Melosviz
+20	/Users/kooshapari/CodeProjects/Phenotype/repos/MEMORIES.md
+608	/Users/kooshapari/CodeProjects/Phenotype/repos/meta
+540	/Users/kooshapari/CodeProjects/Phenotype/repos/muxlog.md
+739088	/Users/kooshapari/CodeProjects/Phenotype/repos/nanovms
+14508	/Users/kooshapari/CodeProjects/Phenotype/repos/nanovms-wtrees
+12	/Users/kooshapari/CodeProjects/Phenotype/repos/NO_MISTAKES_PR6_LINEAR_SUCCESSOR_PLAN.md
+32	/Users/kooshapari/CodeProjects/Phenotype/repos/NO_MISTAKES_PR6_LINEAR_SUCCESSOR_PROVENANCE.md
+16	/Users/kooshapari/CodeProjects/Phenotype/repos/NO_MISTAKES_PRESERVATION_SEMANTIC_AUDIT.md
+16	/Users/kooshapari/CodeProjects/Phenotype/repos/NO_MISTAKES_UPSTREAM_RECONCILIATION_PLAN.md
+88980	/Users/kooshapari/CodeProjects/Phenotype/repos/no-mistakes
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/node_modules
+12	/Users/kooshapari/CodeProjects/Phenotype/repos/notes
+11321536	/Users/kooshapari/CodeProjects/Phenotype/repos/OmniRoute
+344	/Users/kooshapari/CodeProjects/Phenotype/repos/omniroute-audit
+428936	/Users/kooshapari/CodeProjects/Phenotype/repos/OmniRoute-intent-audit-20261016
+12	/Users/kooshapari/CodeProjects/Phenotype/repos/output
+16	/Users/kooshapari/CodeProjects/Phenotype/repos/package-lock.json
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/package.json
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/Pasted 2026-09-05 at 1.33.56 AM.textClipping
+11312404	/Users/kooshapari/CodeProjects/Phenotype/repos/pheno
+84724	/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness
+1671460	/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-portfolio-demos
+440	/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-runtime-config
+1354188	/Users/kooshapari/CodeProjects/Phenotype/repos/phenoAI
+708	/Users/kooshapari/CodeProjects/Phenotype/repos/phenoAI-wtrees
+994664	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps
+20816	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps-wtrees
+942524	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot
+121492	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-audit-20261017
+977424	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-bridge-restore-20261019
+54700	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-fail-closed
+119308	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-fail-closed-pristine
+54716	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-mapping-concurrency-20261019
+119104	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-standalone-clone
+54716	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-doc-links-gate-20261018
+55444	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-docket-refresh-20261019
+54716	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-startup-failure-diagnostics
+54720	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-webhook-bounds-20261019
+65768	/Users/kooshapari/CodeProjects/Phenotype/repos/phenobot-wtrees
+55240	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot.worktree-bak-20261021T150503
+2420	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoCompose-wtrees
+1324	/Users/kooshapari/CodeProjects/Phenotype/repos/phenodag
+112200	/Users/kooshapari/CodeProjects/Phenotype/repos/phenoDesign
+100324	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoFastMCP
+1064	/Users/kooshapari/CodeProjects/Phenotype/repos/phenoForge
+636	/Users/kooshapari/CodeProjects/Phenotype/repos/phenoForge-wtrees
+2516	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoHandbook-pr109
+41100	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoInfra
+699452	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab
+26740	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab-d2-cifull
+11592	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMCPServers
+289480	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMLX
+8128	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMLX-d2-ci
+723128	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoObservability
+3344	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoPlugins
+34380	/Users/kooshapari/CodeProjects/Phenotype/repos/phenoreg-browser-audit
+3314484	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared
+576920	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-d1-nontq
+16588	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs-wtrees
+960108	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoTooling
+116260	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-fabric
+6152	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-go-sdk-wtrees
+1372	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-hub
+23672	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-infra
+1536	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-journeys-wtrees
+1101540	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-omlx
+18360	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-python-sdk-wtrees
+4550120	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry
+265936	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry-fix-lefthook-editorconfig
+1704316	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry-wtrees
+16	/Users/kooshapari/CodeProjects/Phenotype/repos/Phenotype-registry.zip
+1372	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-teamcomm
+1138520	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling
+532248	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify
+1999092	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-wtrees
+1044	/Users/kooshapari/CodeProjects/Phenotype/repos/phenotypeActions-wtrees
+904	/Users/kooshapari/CodeProjects/Phenotype/repos/phenoUtils-wtrees
+3260	/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoVCS
+1848	/Users/kooshapari/CodeProjects/Phenotype/repos/Pine
+1311612	/Users/kooshapari/CodeProjects/Phenotype/repos/Planify2
+548	/Users/kooshapari/CodeProjects/Phenotype/repos/plans
+3600	/Users/kooshapari/CodeProjects/Phenotype/repos/PlayCua
+20	/Users/kooshapari/CodeProjects/Phenotype/repos/pmp-1-01.md
+16	/Users/kooshapari/CodeProjects/Phenotype/repos/pmp-1-02.md
+16	/Users/kooshapari/CodeProjects/Phenotype/repos/pmp-1-03.md
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/pmp-1-04.md
+20	/Users/kooshapari/CodeProjects/Phenotype/repos/pmp01.md
+16	/Users/kooshapari/CodeProjects/Phenotype/repos/pmp02.md
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/pmp03.md
+12	/Users/kooshapari/CodeProjects/Phenotype/repos/pmp3.md
+41884	/Users/kooshapari/CodeProjects/Phenotype/repos/PolicyStack-audit-20260908
+76	/Users/kooshapari/CodeProjects/Phenotype/repos/port-pmp.md
+56	/Users/kooshapari/CodeProjects/Phenotype/repos/port-pmp.v2-preserved-2026-09-05.md
+2842872	/Users/kooshapari/CodeProjects/Phenotype/repos/portage
+122368	/Users/kooshapari/CodeProjects/Phenotype/repos/portage-d2-publish
+261508	/Users/kooshapari/CodeProjects/Phenotype/repos/pr567-restoration
+2681692	/Users/kooshapari/CodeProjects/Phenotype/repos/preservation-evidence
+2096	/Users/kooshapari/CodeProjects/Phenotype/repos/Quillr
+96	/Users/kooshapari/CodeProjects/Phenotype/repos/recruiting-funnel
+11116	/Users/kooshapari/CodeProjects/Phenotype/repos/RepoLedger
+2130368	/Users/kooshapari/CodeProjects/Phenotype/repos/research
+9300	/Users/kooshapari/CodeProjects/Phenotype/repos/ResearchLedger
+1652	/Users/kooshapari/CodeProjects/Phenotype/repos/resume-all-wtrees
+764	/Users/kooshapari/CodeProjects/Phenotype/repos/rule30-research
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/session_bat_1789625142652_30eeb82e18ad06cf.panic.log
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/session_cricket_1789211664742_b5a6db707b4cafb8.panic.log
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/session_gorilla_1789551285195_f387609a70778409.panic.log
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/session_hamster_1789261418797_fd89d299577f2977.panic.log
+208	/Users/kooshapari/CodeProjects/Phenotype/repos/session-snapshot
+1245936	/Users/kooshapari/CodeProjects/Phenotype/repos/SessionLedger
+526008	/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli
+197780	/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees
+0	/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-wtrees
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/shared-preamble.md
+2196	/Users/kooshapari/CodeProjects/Phenotype/repos/Sidekick
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/Sidekick-wtrees
+16	/Users/kooshapari/CodeProjects/Phenotype/repos/src
+1036	/Users/kooshapari/CodeProjects/Phenotype/repos/Stashly
+792	/Users/kooshapari/CodeProjects/Phenotype/repos/Stashly-audit-20260908
+348	/Users/kooshapari/CodeProjects/Phenotype/repos/state.md
+1174004	/Users/kooshapari/CodeProjects/Phenotype/repos/substrate
+8	/Users/kooshapari/CodeProjects/Phenotype/repos/tailnet-smb-setup
+2468	/Users/kooshapari/CodeProjects/Phenotype/repos/Tasken
+0	/Users/kooshapari/CodeProjects/Phenotype/repos/test_env
+0	/Users/kooshapari/CodeProjects/Phenotype/repos/tests
+78216	/Users/kooshapari/CodeProjects/Phenotype/repos/tgt
+3547548	/Users/kooshapari/CodeProjects/Phenotype/repos/thegent
+4	/Users/kooshapari/CodeProjects/Phenotype/repos/tm.md
+44	/Users/kooshapari/CodeProjects/Phenotype/repos/tmp_local
+13420	/Users/kooshapari/CodeProjects/Phenotype/repos/Tokn
+1187268	/Users/kooshapari/CodeProjects/Phenotype/repos/tooling-clone
+1155480	/Users/kooshapari/CodeProjects/Phenotype/repos/Tracera
+20216	/Users/kooshapari/CodeProjects/Phenotype/repos/Tracera-intent-audit-20261016
+11272	/Users/kooshapari/CodeProjects/Phenotype/repos/turboquant_plus
+241624	/Users/kooshapari/CodeProjects/Phenotype/repos/web-migration
+782476	/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees
+34476	/Users/kooshapari/CodeProjects/Phenotype/repos/worldspheremod-audit-tmp
+12	/Users/kooshapari/CodeProjects/Phenotype/repos/WT_TEXT_EXTRACTION_RESEARCH.md
+28036	/Users/kooshapari/CodeProjects/Phenotype/repos/wt-agentora-clippy-20260911
+11040	/Users/kooshapari/CodeProjects/Phenotype/repos/wt-airlock-pr16-observer-failures
+1264712	/Users/kooshapari/CodeProjects/Phenotype/repos/wt-bifrost-license-20260911
+431500	/Users/kooshapari/CodeProjects/Phenotype/repos/wt-byteport-tauri-20260911
+272044	/Users/kooshapari/CodeProjects/Phenotype/repos/wt-cargo-prune-push
+30688	/Users/kooshapari/CodeProjects/Phenotype/repos/wt-PhenoLab-rebase
+270012	/Users/kooshapari/CodeProjects/Phenotype/repos/wt-reg-pkg-repair
+270212	/Users/kooshapari/CodeProjects/Phenotype/repos/wt-session-b-eval-20261017
+270244	/Users/kooshapari/CodeProjects/Phenotype/repos/wt-v129-release
+53748	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-aa-dep-AirLock
+2210388	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-archive
+184188	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit
+9148	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-Eventra
+1044	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-eyetracker
+22360	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-hfscope
+284604	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-KooshaPheno
+2580	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoJourneys
+808	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoUtils
+28936	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura
+246664	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees
+4720	/Users/kooshapari/CodeProjects/Phenotype/repos/zz-phenokits-commons

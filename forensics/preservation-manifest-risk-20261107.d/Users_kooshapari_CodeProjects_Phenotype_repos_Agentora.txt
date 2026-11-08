@@ -1,0 +1,157 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Agentora
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Agentora/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Agentora/.git
+branch: feat/agentora-workflow-stress-demo
+head_sha: 020b0935e8f64a531b4e08d96926bdbc626efed0
+upstream: origin/feat/agentora-workflow-stress-demo
+upstream_sha: 89d1bc257a25cb1d3d27aa79d956d8a932430a9b
+ahead_live: 173  behind_live: 172
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.claude/dag-v2-audit-Agentora.json
+.github/CODEOWNERS
+.github/FUNDING.yml
+.gitignore
+CHANGELOG.md
+CITATION.cff
+CONTRIBUTING.md
+Cargo.toml
+README.md
+SUPPORT.md
+agents/phenoagent/.github/CODEOWNERS
+agents/phenoagent/.github/FUNDING.yml
+agents/phenoagent/.github/workflows/journey-gate.yml
+agents/phenoagent/CHANGELOG.md
+agents/phenoagent/CITATION.cff
+agents/phenoagent/CONTRIBUTING.md
+agents/phenoagent/README.md
+agents/phenoagent/SECURITY.md
+agents/phenoagent/docs/operations/journey-traceability.md
+agents/phenoagent/pheno-cli-go/.github/workflows/ci.yml
+agents/phenoagent/pheno-cli-go/.github/workflows/release.yml
+agents/phenoagent/pheno-cli-go/README.md
+agents/phenoagent/pheno-cli-go/cmd/audit.go
+agents/phenoagent/pheno-cli-go/cmd/bootstrap.go
+agents/phenoagent/pheno-cli-go/cmd/matrix.go
+agents/phenoagent/pheno-cli-go/cmd/plugin.go
+agents/phenoagent/pheno-cli-go/cmd/promote.go
+agents/phenoagent/pheno-cli-go/cmd/publish.go
+agents/phenoagent/pheno-cli-go/docs/contributor-quickstart.md
+agents/phenoagent/pheno-cli-go/go.mod
+agents/phenoagent/pheno-cli-go/internal/adapters/crates.go
+agents/phenoagent/pheno-cli-go/internal/adapters/goproxy.go
+agents/phenoagent/pheno-cli-go/internal/adapters/npm.go
+agents/phenoagent/pheno-cli-go/internal/adapters/pypi.go
+agents/phenoagent/pheno-cli-go/internal/adapters/stubs.go
+agents/phenoagent/pheno-cli-go/internal/detect/detector.go
+agents/phenoagent/pheno-cli-go/internal/errors/messages.go
+agents/phenoagent/pheno-cli-go/internal/errors/messages_test.go
+agents/phenoagent/pheno-cli-go/internal/gate/criteria.go
+agents/phenoagent/pheno-cli-go/internal/gate/evaluator.go
+agents/phenoagent/pheno-cli-go/internal/gate/evaluator_test.go
+agents/phenoagent/pheno-cli-go/internal/matrix/generator.go
+agents/phenoagent/pheno-cli-go/internal/publish/orchestrator.go
+agents/phenoagent/pheno-cli-go/internal/rollout/orchestrator.go
+agents/phenoagent/pheno-cli-go/internal/rollout/pr.go
+agents/phenoagent/pheno-cli-go/main.go
+agents/phenoagent/pheno-cli-go/pheno-test
+agents/phenoagent/phenotype-agent-core/docs/research/SOTA.md
+agents/phenoagent/phenotype-router-monitor/.github/workflows/release.yml
+agents/phenoagent/phenotype-router-monitor/docs/.vitepress/config.mts
+agents/phenoagent/phenotype-router-monitor/phenotype-router-monitor/.github/workflows/release.yml
+agents/phenoagent/phenotype-router-monitor/phenotype-router-monitor/docs/.vitepress/config.mts
+agents/phenoagent/python/pheno-kits/src/pheno_kits/cli/pyproject.toml
+agents/phenoagent/python/pheno-kits/src/pheno_kits/infra/pyproject.toml
+agents/phenoagent/python/pheno-kits/src/pheno_kits/infra/setup.py
+agents/phenoagent/python/pheno-testing/src/pheno_testing/mcp_qa/pyproject.toml
+crates/Cmdra/.forge/FORGE_PR_DESCRIPTION.md
+crates/Cmdra/.github/CODEOWNERS
+crates/Cmdra/.github/workflows/ci.yml
+crates/Cmdra/.github/workflows/release.yml
+crates/Cmdra/Cargo.toml
+crates/pheno-agent/CHANGELOG.md
+crates/pheno-agent/CITATION.cff
+crates/pheno-agent/CONTRIBUTING.md
+crates/pheno-agent/README.md
+crates/pheno-agent/SECURITY.md
+crates/pheno-agent/phenotype-daemon/Cargo.toml
+crates/pheno-proc-runtime/SOURCE_README.md
+crates/pheno-proc-runtime/pheno-proc-core/Cargo.toml
+crates/phenotype-async-traits/MIGRATED.md
+crates/phenotype-bdd/MIGRATED.md
+crates/phenotype-cache-adapter/MIGRATED.md
+crates/phenotype-cipher/MIGRATED.md
+crates/phenotype-cli-core/MIGRATED.md
+crates/phenotype-cli-extensions/MIGRATED.md
+crates/phenotype-colab-extensions/MIGRATED.md
+crates/phenotype-config-core/Cargo.toml
+crates/phenotype-config-core/MIGRATED.md
+crates/phenotype-config-loader/Cargo.toml
+crates/phenotype-config-loader/MIGRATED.md
+crates/phenotype-contracts/Cargo.toml
+crates/phenotype-contracts/MIGRATED.md
+crates/phenotype-core/MIGRATED.md
+crates/phenotype-dep-guard/MIGRATED.md
+crates/phenotype-error-core/Cargo.toml
+crates/phenotype-error-core/MIGRATED.md
+crates/phenotype-error-macros/Cargo.toml
+crates/phenotype-error-macros/MIGRATED.md
+crates/phenotype-errors/Cargo.toml
+crates/phenotype-errors/MIGRATED.md
+crates/phenotype-event-bus/MIGRATED.md
+crates/phenotype-event-sourcing/MIGRATED.md
+crates/phenotype-forge/MIGRATED.md
+crates/phenotype-gauge/MIGRATED.md
+crates/phenotype-governance/MIGRATED.md
+crates/phenotype-governance/docs/.vitepress/config.mts
+crates/phenotype-health/MIGRATED.md
+crates/phenotype-http-client-core/MIGRATED.md
+crates/phenotype-hub/MIGRATED.md
+crates/phenotype-hub/docs/.vitepress/config.mts
+crates/phenotype-infrakit/.github/workflows/release.yml
+crates/phenotype-infrakit/MIGRATED.md
+crates/phenotype-macros/Cargo.toml
+crates/phenotype-macros/MIGRATED.md
+crates/phenotype-mock/MIGRATED.md
+crates/phenotype-patch/MIGRATED.md
+crates/phenotype-policy-engine/Cargo.toml
+crates/phenotype-policy-engine/MIGRATED.md
+crates/phenotype-port-traits/Cargo.toml
+crates/phenotype-port-traits/MIGRATED.md
+crates/phenotype-ports-canonical/MIGRATED.md
+crates/phenotype-project-registry/MIGRATED.md
+crates/phenotype-retry/MIGRATED.md
+crates/phenotype-router-monitor/.github/workflows/release.yml
+crates/phenotype-router-monitor/MIGRATED.md
+crates/phenotype-router-monitor/docs/.vitepress/config.mts
+crates/phenotype-shared/MIGRATED.md
+crates/phenotype-state-machine/MIGRATED.md
+crates/phenotype-string/Cargo.toml
+crates/phenotype-string/MIGRATED.md
+crates/phenotype-telemetry/MIGRATED.md
+crates/phenotype-test-fixtures/MIGRATED.md
+crates/phenotype-test-infra/Cargo.toml
+crates/phenotype-test-infra/MIGRATED.md
+crates/phenotype-time/MIGRATED.md
+crates/phenotype-validation/MIGRATED.md
+crates/phenotype-vessel/MIGRATED.md
+deny.toml
+docs/absorption/PHENOAGENT_ABSORPTION_2026_06_18.md
+docs/absorption/PHENOTYPE_HEXAKIT_REPOINT.md
+docs/absorption/phenoproc-adrs/ADR-003-workspace-crate-organization.md
+docs/disposition/p4-contracts-slice4-agent-http.md
+docs/disposition/w18b-agentora-repoint.md
+docs/operations/iconography/SPEC.md
+docs/operations/journey-traceability.md
+rust/phenotype-agent-contracts/Cargo.toml
+rust/phenotype-agent-contracts/src/lib.rs
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

@@ -1,0 +1,25 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Apisync
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Apisync/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Apisync/.git
+branch: security/quinn-proto-0.11.19-rustls-0.23.45
+head_sha: 48ff5a7caa13581c38a20ef87864c542df20f7ea
+upstream: main
+upstream_sha: 6f6fe80e6f31229c48c7b7d1693f6930a3df910b
+ahead_live: 1  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: datakit-source;origin;stashly-source
+--- dirty files (names only) ---
+BLOCK-A-TRIO.md
+FUNDING.yml
+README.md
+docs/cii-draft.md
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

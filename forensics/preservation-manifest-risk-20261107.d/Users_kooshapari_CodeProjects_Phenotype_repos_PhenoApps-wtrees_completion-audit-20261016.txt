@@ -1,0 +1,24 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps-wtrees/completion-audit-20261016
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps/.git/worktrees/completion-audit-20261016
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps/.git
+branch: docs/completion-audit-20261016
+head_sha: 2655d3b97ed21310e27e307caf6721ceb735c50b
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+archive/PhenoInfra/iac/oci-lottery/dist/phenotype-oci-lottery.plist
+archive/PhenoInfra/sites/byterail-landing/dist/index.html
+archive/PhenoInfra/sites/phenoai-landing/dist/index.html
+archive/PhenoInfra/sites/phenolab-landing/dist/index.html
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

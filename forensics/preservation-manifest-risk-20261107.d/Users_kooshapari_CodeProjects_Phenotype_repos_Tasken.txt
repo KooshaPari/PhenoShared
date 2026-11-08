@@ -1,0 +1,35 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Tasken
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Tasken/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Tasken/.git
+branch: main
+head_sha: 5c0df94e853f466b2b3c8891801f6250be3138be
+upstream: origin/main
+upstream_sha: 5c0df94e853f466b2b3c8891801f6250be3138be
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+CODEOWNERS
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+Cargo.toml
+FORK.md
+FUNDING.yml
+README.md
+WORKLOG.md
+docs/boundary/Tasken.md
+docs/history/archived-repos/forge.md
+docs/history/archived-repos/phenoForge/ORIGIN.md
+docs/intent/Tasken.md
+docs/operations/journey-traceability.md
+llms.txt
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

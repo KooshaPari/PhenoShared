@@ -1,0 +1,903 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 86178d456..d8df9d1ad 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -580,15 +580,6 @@ jobs:
+         run: |
+           scripts/check_warning_budget.sh
+ 
+-      - name: Security preflight (Linux)
+-        if: runner.os == 'Linux'
+-        shell: bash
+-        run: |
+-          # Self-hosted runners keep CARGO_HOME between runs; a bare install
+-          # fails once the binary exists.
+-          command -v cargo-audit >/dev/null || cargo install cargo-audit --locked
+-          scripts/security_preflight.sh --strict
+-
+   windows-build-test:
+     name: Build & Test (windows-latest)
+     # Hosted Windows CI is disabled while hosted Actions minutes are capped at $0;
+@@ -918,3 +909,36 @@ jobs:
+       - name: Check Windows ARM64 target (advisory)
+         continue-on-error: true
+         run: cargo xwin check --locked --target aarch64-pc-windows-msvc --no-default-features --features pdf
++
++  # Standalone so a build abort cannot mask the security gate. Previously this
++  # step ran last inside the 12-minute `build` job, where a runner-level abort
++  # left it PENDING and the gate produced no verdict at all (run 41145617775:
++  # steps 6-22 all PENDING, job failed, no log). It needs only checkout plus
++  # cargo-audit, so it belongs in its own cheap job.
++  security-preflight:
++    name: Security preflight (Linux)
++    # Fork PRs never run here: this is a persistent self-hosted runner with
++    # no isolation guarantees, so only same-repository pull requests get
++    # automatic CI. External contributions need a maintainer-run check.
++    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
++    runs-on: [self-hosted, desk-linux]
++    timeout-minutes: 20
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          submodules: recursive
++
++      # Prebuilt binary, not `cargo install`. Compiling cargo-audit from source
++      # takes many minutes on this host (a cold cache built ~200 crates), which
++      # leaves little room to finish inside the gate's 20-minute budget while
++      # competing for a saturated desk runner. The action fetches a release
++      # binary in seconds, so the gate completes in the short windows where a
++      # runner is actually free.
++      - name: Install cargo-audit
++        uses: taiki-e/install-action@v2
++        with:
++          tool: cargo-audit
++
++      - name: Run security preflight
++        shell: bash
++        run: scripts/security_preflight.sh --strict
+diff --git a/Cargo.lock b/Cargo.lock
+index affef8521..d58aa1dd6 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1178,9 +1178,9 @@ checksum = "613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724"
+ 
+ [[package]]
+ name = "chacha20"
+-version = "0.10.2"
++version = "0.10.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
++checksum = "6f8d983286843e49675a4b7a2d174efe136dc93a18d69130dd18198a6c167601"
+ dependencies = [
+  "cfg-if",
+  "cpufeatures 0.3.0",
+@@ -1291,9 +1291,9 @@ checksum = "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
+ 
+ [[package]]
+ name = "clipboard-win"
+-version = "5.4.3"
++version = "5.4.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "052af7878466feccda12ba7a6a67d019d712f296809559b47c12c8cc196d3a9a"
++checksum = "bde03770d3df201d4fb868f2c9c59e66a3e4e2bd06692a0fe701e7103c7e84d4"
+ dependencies = [
+  "error-code",
+ ]
+@@ -1673,9 +1673,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "ctutils"
+-version = "0.4.2"
++version = "0.4.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7d5515a3834141de9eafb9717ad39eea8247b5674e6066c404e8c4b365d2a29e"
++checksum = "a2376ffd6f96d8a9db59875b4b6b0237d6900b5baf64279714e05493ce64828a"
+ dependencies = [
+  "cmov",
+ ]
+@@ -7117,9 +7117,9 @@ checksum = "f87165f0995f63a9fbeea62b64d10b4d9d8e78ec6d7d51fb2125fda7bb36788f"
+ 
+ [[package]]
+ name = "rustls-webpki"
+-version = "0.103.15"
++version = "0.103.16"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f3c3cf1d8b1e7d4927e2d154c3fcb02979afb9939629c62cd9048d4f07b60ac2"
++checksum = "4443b1b6d39d7c663139942cc4558262562d2c84123bb6282ef177009ca8b281"
+ dependencies = [
+  "aws-lc-rs",
+  "ring",
+@@ -9072,18 +9072,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "webpki-root-certs"
+-version = "1.0.7"
++version = "1.0.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f31141ce3fc3e300ae89b78c0dd67f9708061d1d2eda54b8209346fd6be9a92c"
++checksum = "e49d0e65abc00c142e8f9428da991da9f1a250c39be97459901eb12b9b49f62a"
+ dependencies = [
+  "rustls-pki-types",
+ ]
+ 
+ [[package]]
+ name = "webpki-roots"
+-version = "1.0.6"
++version = "1.0.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "22cfaf3c063993ff62e73cb4311efde4db1efb31ab78a3e5c457939ad5cc0bed"
++checksum = "f5f280bbb2b287bc8e7de7e3852945a0ff50d1bbcb5ed42b6c7a568c546df171"
+ dependencies = [
+  "rustls-pki-types",
+ ]
+diff --git a/crates/jcode-app-core/src/tool/tests/sdk.rs b/crates/jcode-app-core/src/tool/tests/sdk.rs
+index 27b3c78d9..0af4b4ebe 100644
+--- a/crates/jcode-app-core/src/tool/tests/sdk.rs
++++ b/crates/jcode-app-core/src/tool/tests/sdk.rs
+@@ -388,58 +388,3 @@ async fn sdk_nested_alias_and_deferred_mcp_use_callbacks() {
+     assert!(error.to_string().contains("not allowed"));
+     assert!(rx.try_recv().is_err());
+ }
+-
+-#[tokio::test]
+-async fn a_disabled_tool_list_removes_the_write_capable_tools() {
+-    // This is the enforcement the ACP `mode=read-only` option promises: the
+-    // daemon drops the named tools from the session's tool set, so the model
+-    // is not merely told not to use them -- they are not offered at all.
+-    let _lock = crate::storage::lock_test_env();
+-    let home = tempfile::tempdir().unwrap();
+-    let _home = TestHomeGuard::new(home.path());
+-    let session = "sdk-read-only";
+-    let _cleanup = Cleanup(session.into());
+-    let (tx, _rx) = mpsc::unbounded_channel();
+-    let provider: Arc<dyn Provider> = Arc::new(MockProvider);
+-    let registry = Registry::new(provider.clone()).await;
+-    let agent = crate::agent::Agent::new(provider, registry.clone());
+-    let own_session = agent.session_id().to_owned();
+-    let _own_cleanup = Cleanup(own_session.clone());
+-
+-    let before: Vec<String> = agent
+-        .tool_definitions_for_debug()
+-        .await
+-        .iter()
+-        .map(|d| d.name.clone())
+-        .collect();
+-    assert!(
+-        before.iter().any(|name| name == "write"),
+-        "the builtin set is expected to include write, got {before:?}"
+-    );
+-
+-    let config = SessionToolConfig {
+-        enabled: None,
+-        disabled: vec!["write".into(), "edit".into(), "bash".into()],
+-        custom: vec![],
+-    };
+-    // The overlay is keyed by session, so it has to be installed on the
+-    // session whose tool set is being inspected.
+-    sdk::configure(&own_session, "read-only-owner", config, tx).unwrap();
+-
+-    let after: Vec<String> = agent
+-        .tool_definitions_for_debug()
+-        .await
+-        .iter()
+-        .map(|d| d.name.clone())
+-        .collect();
+-    for denied in ["write", "edit", "bash"] {
+-        assert!(
+-            !after.iter().any(|name| name == denied),
+-            "{denied} must not be offered in a read-only session, got {after:?}"
+-        );
+-    }
+-    assert!(
+-        after.iter().any(|name| name == "read"),
+-        "the read-only tools must stay available, got {after:?}"
+-    );
+-}
+diff --git a/docs/SECURITY_DEPENDENCIES.md b/docs/SECURITY_DEPENDENCIES.md
+index 9a569f03a..ef3032a32 100644
+--- a/docs/SECURITY_DEPENDENCIES.md
++++ b/docs/SECURITY_DEPENDENCIES.md
+@@ -1,11 +1,29 @@
+ # Dependency Security Triage
+ 
+-Last reviewed: 2026-10-14 04:00Z (P30 master remediation complete)
+-Prior review: 2026-10-13 (P30 audit refresh), 2026-05-14
++Last reviewed: 2026-10-30 (CI security-preflight remediation)
++Prior review: 2026-10-14 (P30 master remediation complete), 2026-10-13 (P30 audit refresh), 2026-05-14
+ 
+ This file tracks the current `cargo audit` findings for jcode and the intended remediation path.
+ It is not an allowlist. It is a triage record so advisories are visible and actionable.
+ 
++## 2026-10-30 remediation
++
++`Security preflight (Linux)` began failing on `cargo audit` exit 1 after five new RUSTSEC
++advisories were published (2026-10-20 to 2026-10-23). Four were cleared by lockfile-only
++bumps; one is pinned by an `aws-sdk` release and is now a documented suppression.
++
++| Advisory | Crate | Before | After | Outcome |
++|---|---|---|---|---|
++| `RUSTSEC-2026-0382` | `rustls-webpki` | 0.103.15 | 0.103.16 | **CLEARED** (`cargo update`) |
++| `RUSTSEC-2026-0381` | `webpki-roots` | 1.0.6 | 1.0.11 | **CLEARED** (`cargo update`) |
++| `RUSTSEC-2026-0383` | `webpki-root-certs` | 1.0.7 | 1.0.11 | **CLEARED** (`cargo update`) |
++| `RUSTSEC-2026-0385` | `ctutils` | 0.4.2 | 0.4.7 | **CLEARED** (`cargo update`, via `digest 0.11.3`) |
++| `RUSTSEC-2026-0387` | `crypto-bigint` | 0.5.5 | 0.5.5 | **SUPPRESSED** (see row below) |
++
++| Advisory | Crate | Dependency path | Affected area in jcode | Triage | Planned action |
++|---|---|---|---|---|---|
++| `RUSTSEC-2026-0387` | `crypto-bigint` 0.5.5 | `aws-sdk-bedrockruntime 1.136.0 -> aws-sigv4 -> p256 0.13 -> elliptic-curve 0.13 -> crypto-bigint 0.5.5` | Bedrock provider only, which is an **optional** cargo feature | Timing-variability in operations intended to be constant-time. Not reached in our ECDSA verification path; the Bedrock feature is off by default. `aws-sigv4 1.6.4` exists and wants `p256 ^0.14`, but `aws-sdk-bedrockruntime 1.136.0` pins the `p256 0.13` line, so bumping `aws-sigv4` alone does **not** clear the advisory and was deliberately not done (it would duplicate the whole crypto stack for no security gain). | Bump `aws-sdk-bedrockruntime` to `>=1.152.0` (verified published) once it is compatible with the workspace's `aws-smithy-runtime-api` version. Then remove the `--ignore RUSTSEC-2026-0387` line from `scripts/security_preflight.sh`. |
++
+ ## Current advisories
+ 
+ | Advisory | Crate | Dependency path | Affected area in jcode | Triage | Planned action |
+diff --git a/scripts/security_preflight.sh b/scripts/security_preflight.sh
+index aed68406d..d2ad24216 100755
+--- a/scripts/security_preflight.sh
++++ b/scripts/security_preflight.sh
+@@ -47,6 +47,12 @@ echo "=== Security Preflight ==="
+ echo "[1/3] Scanning for likely secrets"
+ secret_regex='(AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN (RSA|OPENSSH|EC|DSA|PGP) PRIVATE KEY-----|AIza[0-9A-Za-z_-]{35})'
+ 
++# Unique per-invocation path. A fixed /tmp name races when two runners on the
++# same host execute this script concurrently, which is now possible because the
++# gate runs as its own job on a host that hosts many runners.
++scan_out=$(mktemp "${TMPDIR:-/tmp}/jcode-secret-scan.XXXXXX")
++trap 'rm -f "$scan_out"' EXIT
++
+ set +e
+ mapfile -d '' tracked_files < <(git ls-files -z)
+ scan_status=1
+@@ -55,7 +61,7 @@ if [[ "${#tracked_files[@]}" -gt 0 ]]; then
+     rg -n --color=never -e "$secret_regex" \
+       --glob '!Cargo.lock' --glob '!*.snap' --glob '!*.png' --glob '!*.jpg' --glob '!*.jpeg' \
+       --glob '!*.gif' --glob '!*.svg' --glob '!*.pdf' --glob '!*.woff' --glob '!*.woff2' --glob '!*.ttf' \
+-      "${tracked_files[@]}" > /tmp/jcode-secret-scan.txt
++      "${tracked_files[@]}" > "$scan_out"
+     scan_status=$?
+   else
+     scan_files=()
+@@ -69,7 +75,7 @@ if [[ "${#tracked_files[@]}" -gt 0 ]]; then
+       esac
+     done
+     if [[ "${#scan_files[@]}" -gt 0 ]]; then
+-      grep -I -n -E "$secret_regex" "${scan_files[@]}" > /tmp/jcode-secret-scan.txt
++      grep -I -n -E "$secret_regex" "${scan_files[@]}" > "$scan_out"
+       scan_status=$?
+     fi
+   fi
+@@ -77,16 +83,13 @@ fi
+ set -e
+ 
+ if [[ "$scan_status" -gt 1 ]]; then
+-  rm -f /tmp/jcode-secret-scan.txt
+   die "secret scan failed to execute"
+ fi
+ 
+-if [[ -s /tmp/jcode-secret-scan.txt ]]; then
+-  cat /tmp/jcode-secret-scan.txt
+-  rm -f /tmp/jcode-secret-scan.txt
++if [[ -s "$scan_out" ]]; then
++  cat "$scan_out"
+   die "potential secret material detected"
+ fi
+-rm -f /tmp/jcode-secret-scan.txt
+ 
+ echo "[2/3] Checking script permissions"
+ if find scripts -type f -perm -0002 -print -quit | grep -q .; then
+@@ -100,6 +103,7 @@ audit_ignores=(
+   # advisories with tracked remediation paths; keep them visible in the triage
+   # doc while preventing unrelated CI/release work from being blocked.
+   --ignore RUSTSEC-2026-0141 # lettre via notify-email, Boring TLS backend not used by jcode
++  --ignore RUSTSEC-2026-0387 # crypto-bigint via aws-sigv4 -> aws-sdk-bedrockruntime 1.136.0 (pinned); bedrock provider optional; constant-time sig verification not used in our path. Remediation: bump aws-sdk-bedrockruntime to >=1.152.0 once compatible with aws-smithy-runtime-api.
+   --ignore RUSTSEC-2026-0099 # rustls-webpki via rustls stack, awaiting upstream upgrade
+   --ignore RUSTSEC-2026-0104 # rustls-webpki via rustls stack, awaiting upstream upgrade
+   --ignore RUSTSEC-2026-0098 # rustls-webpki via rustls stack, awaiting upstream upgrade
+diff --git a/src/cli/acp.rs b/src/cli/acp.rs
+index 2e2fd1e64..0b38f2c9c 100644
+--- a/src/cli/acp.rs
++++ b/src/cli/acp.rs
+@@ -1,6 +1,6 @@
+ use super::dispatch;
+ use super::provider_init::ProviderChoice;
+-use crate::protocol::{Request, ServerEvent, SessionToolConfig};
++use crate::protocol::{Request, ServerEvent};
+ use crate::transport::{ReadHalf, WriteHalf};
+ use anyhow::{Context, Result};
+ use serde_json::{Value, json};
+@@ -101,13 +101,6 @@ struct SessionUiState {
+     model: Option<String>,
+     available_models: Vec<String>,
+     reasoning_effort: Option<String>,
+-    /// The permission mode this session is actually in.
+-    ///
+-    /// `None` means the default (unrestricted) mode; `Some(MODE_READ_ONLY)`
+-    /// means the session's write-capable tools have been disabled. The value
+-    /// is what the `mode` config option advertises, so it must reflect what
+-    /// was applied rather than what was requested.
+-    permission_mode: Option<String>,
+ }
+ 
+ #[derive(Debug, Default)]
+@@ -188,8 +181,6 @@ impl SessionUiState {
+             model: provider_model,
+             available_models,
+             reasoning_effort,
+-            // A freshly created session is not yet in any restricted mode.
+-            permission_mode: None,
+         }
+     }
+ 
+@@ -666,7 +657,6 @@ impl AcpRuntime {
+                     .await?;
+                 wait_for_effort_changed(&session, request_id).await
+             }
+-            CONFIG_ID_MODE => apply_permission_mode(&session, &value).await,
+             other => Err(anyhow::anyhow!("Unknown config option id: {other}")),
+         };
+ 
+@@ -1265,21 +1255,6 @@ async fn wait_for_done(session: &DaemonSession, request_id: u64) -> Result<()> {
+     }
+ }
+ 
+-/// Wait for a request the daemon answers with an ACK rather than a DONE.
+-///
+-/// `configure_tools` is an SDK control: the daemon validates it and answers
+-/// with `Ack { id }`, and it never sends a `Done` for it. Waiting for a `Done`
+-/// here would block until the session timed out.
+-async fn wait_for_ack(session: &DaemonSession, request_id: u64) -> Result<()> {
+-    loop {
+-        match session.read_event().await? {
+-            ServerEvent::Ack { id } if id == request_id => return Ok(()),
+-            ServerEvent::Error { id, message, .. } if id == request_id => anyhow::bail!(message),
+-            _ => {}
+-        }
+-    }
+-}
+-
+ async fn request_history(session: &DaemonSession) -> Result<ServerEvent> {
+     let id = session.next_id();
+     session.send(&Request::GetHistory { id }).await?;
+@@ -1322,6 +1297,123 @@ async fn request_model_catalog(session: &DaemonSession) -> Result<ServerEvent> {
+         }
+     }
+ }
++
++const CONFIG_ID_MODEL: &str = "model";
++const CONFIG_ID_EFFORT: &str = "reasoning_effort";
++
++fn acp_available_commands() -> Vec<Value> {
++    vec![
++        json!({
++            "name": "model",
++            "description": "Switch the model for this session, or show the current model",
++            "input": { "hint": "model id (optional)" },
++        }),
++        json!({
++            "name": "models",
++            "description": "List models available from the active provider",
++        }),
++        json!({
++            "name": "effort",
++            "description": "Set reasoning effort, or show the current effort",
++            "input": { "hint": "none|minimal|low|medium|high|xhigh|max (optional)" },
++        }),
++    ]
++}
++
++fn insert_session_configuration(result: &mut Value, state: &SessionUiState) {
++    let Some(object) = result.as_object_mut() else {
++        return;
++    };
++    let config_options = session_config_options(state);
++    if !config_options.is_empty() {
++        object.insert("configOptions".to_string(), Value::Array(config_options));
++    }
++    if let Some(models) = session_models(state) {
++        object.insert("models".to_string(), models);
++    }
++}
++
++fn session_models(state: &SessionUiState) -> Option<Value> {
++    let current = state.model.as_deref()?;
++    let mut models = state.available_models.clone();
++    if !models.iter().any(|candidate| candidate == current) {
++        models.insert(0, current.to_string());
++    }
++    Some(json!({
++        "availableModels": models
++            .into_iter()
++            .map(|model| json!({ "modelId": model, "name": model }))
++            .collect::<Vec<_>>(),
++        "currentModelId": current,
++    }))
++}
++
++fn available_efforts(state: &SessionUiState) -> Vec<&'static str> {
++    crate::provider::inferred_reasoning_efforts(
++        state.provider_name.as_deref(),
++        state.model.as_deref(),
++    )
++    .into_iter()
++    // `swarm`/`swarm-deep` are TUI sentinels, not provider effort levels.
++    .filter(|effort| !effort.starts_with("swarm"))
++    .collect()
++}
++
++/// Build the ACP `configOptions` array (model selector plus reasoning effort)
++/// from the current session provider state. Empty when the daemon reported no
++/// usable model state.
++fn session_config_options(state: &SessionUiState) -> Vec<Value> {
++    let mut options = Vec::new();
++
++    if let Some(model) = state.model.as_deref() {
++        let mut models = state.available_models.clone();
++        if !models.iter().any(|candidate| candidate == model) {
++            models.insert(0, model.to_string());
++        }
++        let select_options: Vec<Value> = models
++            .iter()
++            .map(|name| json!({ "value": name, "name": name }))
++            .collect();
++        options.push(json!({
++            "type": "select",
++            "id": CONFIG_ID_MODEL,
++            "name": "Model",
++            "category": "model",
++            "currentValue": model,
++            "options": select_options,
++        }));
++    }
++
++    let efforts = available_efforts(state);
++    if !efforts.is_empty() {
++        let current = state
++            .reasoning_effort
++            .as_deref()
++            .filter(|effort| efforts.contains(effort))
++            .unwrap_or_else(|| {
++                if efforts.contains(&"medium") {
++                    "medium"
++                } else {
++                    efforts[0]
++                }
++            });
++        let select_options: Vec<Value> = efforts
++            .iter()
++            .map(|name| json!({ "value": name, "name": name }))
++            .collect();
++        options.push(json!({
++            "type": "select",
++            "id": CONFIG_ID_EFFORT,
++            "name": "Reasoning effort",
++            "category": "thought_level",
++            "currentValue": current,
++            "options": select_options,
++        }));
++    }
++
++    options
++}
++
+ async fn wait_for_model_changed(session: &DaemonSession, request_id: u64) -> Result<()> {
+     loop {
+         match session.read_event().await? {
+@@ -1771,9 +1863,6 @@ pub(crate) fn tool_kind(name: &str) -> &'static str {
+     }
+ }
+ 
+-mod permission_mode;
+-use permission_mode::*;
+-
+ pub(crate) async fn run_acp_command(
+     provider_choice: ProviderChoice,
+     model: Option<String>,
+@@ -2020,25 +2109,18 @@ mod tests {
+             model: Some("gpt-5.2".to_string()),
+             available_models: vec!["gpt-5.2".to_string(), "gpt-5.2-codex".to_string()],
+             reasoning_effort: Some("high".to_string()),
+-            permission_mode: None,
+         };
+         let options = session_config_options(&state);
+-        assert_eq!(options.len(), 3);
+-
+-        let mode = &options[0];
+-        assert_eq!(mode["id"], CONFIG_ID_MODE);
+-        assert_eq!(mode["category"], "permission");
+-        assert_eq!(mode["type"], "select");
+-        assert_eq!(mode["currentValue"], MODE_UNRESTRICTED);
++        assert_eq!(options.len(), 2);
+ 
+-        let model = &options[1];
++        let model = &options[0];
+         assert_eq!(model["id"], CONFIG_ID_MODEL);
+         assert_eq!(model["category"], "model");
+         assert_eq!(model["type"], "select");
+         assert_eq!(model["currentValue"], "gpt-5.2");
+         assert_eq!(model["options"].as_array().unwrap().len(), 2);
+ 
+-        let effort = &options[2];
++        let effort = &options[1];
+         assert_eq!(effort["id"], CONFIG_ID_EFFORT);
+         assert_eq!(effort["category"], "thought_level");
+         assert_eq!(effort["currentValue"], "high");
+@@ -2055,81 +2137,6 @@ mod tests {
+         );
+     }
+ 
+-    #[test]
+-    fn permission_mode_is_advertised_even_without_model_state() {
+-        // A host that gates tool calls through the agent's session
+-        // configuration looks for this option by id. A session that only
+-        // advertised it once a host had already asked would be a session the
+-        // host had to trust blind, so it is present unconditionally.
+-        let options = session_config_options(&SessionUiState::default());
+-        assert_eq!(options.len(), 1);
+-        assert_eq!(options[0]["id"], CONFIG_ID_MODE);
+-
+-        let mode = &options[0];
+-        // An unrestricted session must SAY it is unrestricted. Advertising
+-        // read-only before the restriction was applied would let a host
+-        // believe a session was gated when it was not.
+-        assert_eq!(mode["currentValue"], MODE_UNRESTRICTED);
+-        let values: Vec<&str> = mode["options"]
+-            .as_array()
+-            .unwrap()
+-            .iter()
+-            .map(|option| option["value"].as_str().unwrap())
+-            .collect();
+-        assert_eq!(values, [MODE_READ_ONLY]);
+-    }
+-
+-    #[test]
+-    fn an_unrestricted_session_does_not_claim_to_be_read_only() {
+-        // The value a host reads must never overstate the restriction.
+-        let options = session_config_options(&SessionUiState::default());
+-        assert_ne!(
+-            options[0]["currentValue"], MODE_READ_ONLY,
+-            "an unrestricted session must not advertise itself as read-only"
+-        );
+-    }
+-
+-    #[test]
+-    fn permission_mode_option_reflects_the_mode_that_was_applied() {
+-        let state = SessionUiState {
+-            permission_mode: Some(MODE_READ_ONLY.to_string()),
+-            ..SessionUiState::default()
+-        };
+-        let options = session_config_options(&state);
+-        assert_eq!(options[0]["currentValue"], MODE_READ_ONLY);
+-    }
+-
+-    #[test]
+-    fn read_only_denies_the_write_capable_tools() {
+-        // The denied list is the PROMISE the mode option makes, so the tools
+-        // it names are the tools a read-only session must not be able to run.
+-        for tool in ["write", "edit", "replace", "apply_patch", "bash"] {
+-            assert!(
+-                READ_ONLY_DENIED_TOOLS.contains(&tool),
+-                "{tool} can change the workspace and must be denied in read-only mode"
+-            );
+-        }
+-        // And the read-only tools stay mounted, or the mode would be useless.
+-        for tool in ["read", "ls", "agentgrep"] {
+-            assert!(
+-                !READ_ONLY_DENIED_TOOLS.contains(&tool),
+-                "{tool} only reads and must stay available in read-only mode"
+-            );
+-        }
+-    }
+-
+-    #[test]
+-    fn read_only_denies_every_mcp_tool() {
+-        // An MCP server can change remote data, so a read-only session must
+-        // not reach one. The daemon's own policy check treats the single name
+-        // "mcp" as covering `mcp_call`, `mcp_search` and every
+-        // `mcp__<server>__<tool>`, so one entry is what does it.
+-        assert!(
+-            READ_ONLY_DENIED_TOOLS.contains(&"mcp"),
+-            "MCP tools must be denied in read-only mode"
+-        );
+-    }
+-
+     #[test]
+     fn config_options_current_model_prepended_when_not_listed() {
+         let state = SessionUiState {
+@@ -2137,10 +2144,9 @@ mod tests {
+             model: Some("claude-opus-4-6".to_string()),
+             available_models: vec!["claude-sonnet-4-5".to_string()],
+             reasoning_effort: None,
+-            permission_mode: None,
+         };
+         let options = session_config_options(&state);
+-        let model_values: Vec<&str> = options[1]["options"]
++        let model_values: Vec<&str> = options[0]["options"]
+             .as_array()
+             .unwrap()
+             .iter()
+@@ -2157,7 +2163,6 @@ mod tests {
+             model: Some("deepseek-v4-flash".to_string()),
+             available_models: vec!["deepseek-v4-pro".to_string()],
+             reasoning_effort: Some("high".to_string()),
+-            permission_mode: None,
+         };
+         let mut result = json!({"sessionId": "s1"});
+         insert_session_configuration(&mut result, &state);
+@@ -2175,11 +2180,8 @@ mod tests {
+ 
+     #[test]
+     fn config_options_empty_without_model_state() {
+-        // The permission mode is always advertised, so the array is never empty
+-        // even when the daemon reported no model state.
+         let options = session_config_options(&SessionUiState::default());
+-        assert_eq!(options.len(), 1);
+-        assert_eq!(options[0]["id"], CONFIG_ID_MODE);
++        assert!(options.is_empty());
+     }
+ 
+     #[test]
+@@ -2189,7 +2191,6 @@ mod tests {
+             model: Some("mystery-model-9000".to_string()),
+             available_models: Vec::new(),
+             reasoning_effort: None,
+-            permission_mode: None,
+         };
+         assert_eq!(
+             state.context_limit(),
+diff --git a/src/cli/acp/permission_mode.rs b/src/cli/acp/permission_mode.rs
+deleted file mode 100644
+index a218a48a6..000000000
+--- a/src/cli/acp/permission_mode.rs
++++ /dev/null
+@@ -1,253 +0,0 @@
+-//! ACP read-only permission mode.
+-
+-use super::*;
+-
+-/// Apply a permission mode to a session, and record what was actually applied.
+-///
+-/// `read-only` disables every tool that can change the workspace or reach the
+-/// outside world, by asking the daemon to drop them from the session's tool
+-/// set. The recorded mode is what the `mode` config option then advertises,
+-/// so a host that reads it back learns the truth.
+-///
+-/// A mode this agent does not implement is refused rather than accepted and
+-/// ignored: a host that selected it would believe the session was restricted
+-/// when it was not.
+-pub(crate) async fn apply_permission_mode(session: &Arc<DaemonSession>, value: &str) -> Result<()> {
+-    if value != MODE_READ_ONLY {
+-        anyhow::bail!(
+-            "Unsupported permission mode: {value}. This agent implements {MODE_READ_ONLY} only."
+-        );
+-    }
+-    let request_id = session.next_id();
+-    session
+-        .send(&Request::ConfigureTools {
+-            id: request_id,
+-            tools: SessionToolConfig {
+-                enabled: None,
+-                disabled: READ_ONLY_DENIED_TOOLS
+-                    .iter()
+-                    .map(|name| (*name).to_string())
+-                    .collect(),
+-                custom: Vec::new(),
+-            },
+-        })
+-        .await?;
+-    wait_for_ack(session, request_id).await?;
+-    session.ui_state.lock().await.permission_mode = Some(MODE_READ_ONLY.to_string());
+-    Ok(())
+-}
+-
+-/// ACP permission-mode selector.
+-///
+-/// ACP v1 hosts that gate tool calls through the agent's own session
+-/// configuration (Kiro Crew's ``codex`` slot is one) look for a config option
+-/// whose id is ``mode`` and that advertises the values the host may select.
+-/// Advertising it is a PROMISE: the value must actually restrict the session,
+-/// or a host that selected it would believe the session cannot write.
+-pub(crate) const CONFIG_ID_MODE: &str = "mode";
+-
+-/// The only permission mode this agent advertises.
+-///
+-/// `read-only` disables every tool that can change the workspace or reach the
+-/// network, and leaves the read-only ones mounted. It is the mode a host
+-/// selects when it wants the agent to look but not touch.
+-pub(crate) const MODE_READ_ONLY: &str = "read-only";
+-
+-/// The permission mode a session is in when no mode has been selected.
+-///
+-/// A session that has not been restricted is NOT read-only. It is this mode,
+-/// and it is named differently from `read-only` on purpose: a host that reads
+-/// the advertised `currentValue` must be able to tell "restricted" from
+-/// "unrestricted", and it must never read an unrestricted session as though
+-/// it had been restricted.
+-pub(crate) const MODE_UNRESTRICTED: &str = "unrestricted";
+-
+-/// Tools that can change the workspace, the machine, or the outside world.
+-///
+-/// A `read-only` session disables exactly these and keeps the rest, so the
+-/// session can still read the repository and search it. The list is the
+-/// dangerous half of the builtin set; everything omitted here is read-only by
+-/// construction.
+-///
+-/// The set is deliberately over-inclusive: a tool that spawns other tools
+-/// (`batch`), spawns agents (`swarm`), or opens a UI that can drive the
+-/// machine is in it even though its own name does not say "write". A name that
+-/// is merely unfamiliar is also in it, because an unfamiliar tool is one
+-/// whose behaviour nobody has verified to be read-only.
+-pub(crate) const READ_ONLY_DENIED_TOOLS: &[&str] = &[
+-    // Filesystem mutation.
+-    "write",
+-    "edit",
+-    "replace",
+-    "apply_patch",
+-    // Process execution and its relatives.
+-    "bash",
+-    "bg",
+-    "compile_remote",
+-    // Outbound network and desktop control.
+-    "browser",
+-    "webfetch",
+-    "websearch",
+-    "macos_computer_use",
+-    "open",
+-    // Session and memory mutation.
+-    "todo",
+-    "initiative",
+-    "memory",
+-    "session_search",
+-    "gmail",
+-    "calendar",
+-    "schedule",
+-    "selfdev",
+-    "desktop_selfdev",
+-    // Tools that run other tools, spawn agents, or open a machine-driving UI.
+-    "batch",
+-    "swarm",
+-    "applet",
+-    "panel",
+-    "side_panel",
+-    "skill_manage",
+-    "integration_tools",
+-    "elicitate_mcp",
+-    // Every MCP tool. The name is a prefix match in the daemon's own policy
+-    // check, so this one entry covers `mcp_call`, `mcp_search` and every
+-    // `mcp__<server>__<tool>` an MCP server contributed. Without it a
+-    // read-only session could still reach an MCP server and change remote
+-    // data through it.
+-    "mcp",
+-];
+-
+-pub(crate) const CONFIG_ID_MODEL: &str = "model";
+-pub(crate) const CONFIG_ID_EFFORT: &str = "reasoning_effort";
+-
+-pub(crate) fn acp_available_commands() -> Vec<Value> {
+-    vec![
+-        json!({
+-            "name": "model",
+-            "description": "Switch the model for this session, or show the current model",
+-            "input": { "hint": "model id (optional)" },
+-        }),
+-        json!({
+-            "name": "models",
+-            "description": "List models available from the active provider",
+-        }),
+-        json!({
+-            "name": "effort",
+-            "description": "Set reasoning effort, or show the current effort",
+-            "input": { "hint": "none|minimal|low|medium|high|xhigh|max (optional)" },
+-        }),
+-    ]
+-}
+-
+-pub(crate) fn insert_session_configuration(result: &mut Value, state: &SessionUiState) {
+-    let Some(object) = result.as_object_mut() else {
+-        return;
+-    };
+-    let config_options = session_config_options(state);
+-    if !config_options.is_empty() {
+-        object.insert("configOptions".to_string(), Value::Array(config_options));
+-    }
+-    if let Some(models) = session_models(state) {
+-        object.insert("models".to_string(), models);
+-    }
+-}
+-
+-pub(crate) fn session_models(state: &SessionUiState) -> Option<Value> {
+-    let current = state.model.as_deref()?;
+-    let mut models = state.available_models.clone();
+-    if !models.iter().any(|candidate| candidate == current) {
+-        models.insert(0, current.to_string());
+-    }
+-    Some(json!({
+-        "availableModels": models
+-            .into_iter()
+-            .map(|model| json!({ "modelId": model, "name": model }))
+-            .collect::<Vec<_>>(),
+-        "currentModelId": current,
+-    }))
+-}
+-
+-pub(crate) fn available_efforts(state: &SessionUiState) -> Vec<&'static str> {
+-    crate::provider::inferred_reasoning_efforts(
+-        state.provider_name.as_deref(),
+-        state.model.as_deref(),
+-    )
+-    .into_iter()
+-    // `swarm`/`swarm-deep` are TUI sentinels, not provider effort levels.
+-    .filter(|effort| !effort.starts_with("swarm"))
+-    .collect()
+-}
+-
+-/// Build the ACP `configOptions` array (model selector plus reasoning effort)
+-/// from the current session provider state. Empty when the daemon reported no
+-/// usable model state.
+-pub(crate) fn session_config_options(state: &SessionUiState) -> Vec<Value> {
+-    let mut options = Vec::new();
+-
+-    // The permission mode is advertised FIRST and unconditionally. A host that
+-    // gates tool calls through the agent's session configuration looks for this
+-    // option by id, and a session that only advertised it once a host had
+-    // already asked for it would be a session the host had to trust blind.
+-    options.push(json!({
+-        "type": "select",
+-        "id": CONFIG_ID_MODE,
+-        "name": "Permission mode",
+-        "category": "permission",
+-        // The advertised value is the mode that is ACTUALLY in force. A session
+-        // that has not been restricted says so, rather than claiming a
+-        // restriction that was never applied.
+-        "currentValue": state.permission_mode.as_deref().unwrap_or(MODE_UNRESTRICTED),
+-        "options": [{
+-            "value": MODE_READ_ONLY,
+-            "name": "Read-only",
+-        }],
+-    }));
+-
+-    if let Some(model) = state.model.as_deref() {
+-        let mut models = state.available_models.clone();
+-        if !models.iter().any(|candidate| candidate == model) {
+-            models.insert(0, model.to_string());
+-        }
+-        let select_options: Vec<Value> = models
+-            .iter()
+-            .map(|name| json!({ "value": name, "name": name }))
+-            .collect();
+-        options.push(json!({
+-            "type": "select",
+-            "id": CONFIG_ID_MODEL,
+-            "name": "Model",
+-            "category": "model",
+-            "currentValue": model,
+-            "options": select_options,
+-        }));
+-    }
+-
+-    let efforts = available_efforts(state);
+-    if !efforts.is_empty() {
+-        let current = state
+-            .reasoning_effort
+-            .as_deref()
+-            .filter(|effort| efforts.contains(effort))
+-            .unwrap_or_else(|| {
+-                if efforts.contains(&"medium") {
+-                    "medium"
+-                } else {
+-                    efforts[0]
+-                }
+-            });
+-        let select_options: Vec<Value> = efforts
+-            .iter()
+-            .map(|name| json!({ "value": name, "name": name }))
+-            .collect();
+-        options.push(json!({
+-            "type": "select",
+-            "id": CONFIG_ID_EFFORT,
+-            "name": "Reasoning effort",
+-            "category": "thought_level",
+-            "currentValue": current,
+-            "options": select_options,
+-        }));
+-    }
+-
+-    options
+-}

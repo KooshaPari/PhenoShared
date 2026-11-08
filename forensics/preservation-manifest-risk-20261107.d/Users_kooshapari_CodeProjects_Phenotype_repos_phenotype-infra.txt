@@ -1,0 +1,148 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-infra
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-infra/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-infra/.git
+branch: main
+head_sha: 67560d7e957c494af8e52bbd4f5674eb205e67ea
+upstream: origin/main
+upstream_sha: ffaccf25b5d2a0efa92705c67bac7cc27cb56b5f
+ahead_live: 1  behind_live: 9
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.github/CODEOWNERS
+.github/FUNDING.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/workflows/iac-rust.yml
+.gitignore
+.grade-reports/INFRA-POOL-PHASE1-SUMMARY.md
+.grade-reports/audit.raw
+.grade-reports/bench.raw
+.grade-reports/build.raw
+.grade-reports/clippy.raw
+.grade-reports/doc.raw
+.grade-reports/grade.json
+.grade-reports/test-fuzz.raw
+.grade-reports/test-snapshot.raw
+.grade-reports/test-unit.raw
+CODEOWNERS
+CONTRIBUTING.md
+Cargo.toml
+ECOSYSTEM_CLARIFICATION.md
+FUNDING.yml
+README.md
+SECURITY.md
+SETUP_STEPS.md
+_archived/byteport/CODEOWNERS
+_archived/byteport/CODE_OF_CONDUCT.md
+_archived/byteport/FUNDING.yml
+_archived/byteport/README.md
+_archived/byteport/SPECS_INDEX.md
+_archived/byteport/backend/bytebridge/ByteBridge/spin.toml
+_archived/byteport/backend/byteport/log.txt
+_archived/byteport/backend/database.db
+_archived/byteport/backend/nvms/log.txt
+_archived/byteport/backend/nvms/spin.toml
+_archived/byteport/backend/server.go
+_archived/byteport/docs/boundary/BytePort.md
+_archived/byteport/docs/decisions/0001-record-architecture-decisions.md
+_archived/byteport/docs/intent/BytePort.md
+_archived/byteport/docs/landing.json
+_archived/byteport/docs/operations/iconography/SPEC.md
+_archived/byteport/docs/operations/journey-traceability.md
+_archived/byteport/docs/operations/slos.md
+_archived/byteport/docs/reports/DEAD_CODE_TRIAGE_TODO.md
+_archived/byteport/docs/security/retention.md
+_archived/byteport/docs/security/threat-model.md
+_archived/byteport/docs/slsa.md
+_archived/byteport/frontend/web/src-tauri/src/ipc.rs
+_archived/byteport/ports/ssot_test.go
+_archived/byteport/sonar-project.properties
+_archived/byteport/src/data/qa-snapshot.json
+_archived/byteport/src/data/readme.html
+_archived/byteport/src/pages/docs/[...slug].astro
+_archived/byteport/src/pages/index.astro
+_archived/byteport/src/pages/preview/[prNumber].astro
+_archived/byteport/src/pages/qa/index.astro
+_archived/byteport/ssot_test.go
+_archived/byteport/start
+_archived/nanovms-core/Cargo.toml
+_archived/nanovms-core/cmd/nanovms/main.go
+_archived/nanovms-core/cmd/nvms/main.go
+_archived/nanovms-core/docs/.vitepress/config.mts
+_archived/nanovms-core/docs/adr/ADR-001-language-selection.md
+_archived/nanovms-core/docs/adr/ADR-002-three-tier-isolation.md
+_archived/nanovms-core/docs/guides/quickstart.md
+_archived/nanovms-core/docs/operations/iconography/SPEC.md
+_archived/nanovms-core/docs/operations/journey-traceability.md
+_archived/nanovms-core/go.mod
+_archived/nanovms-core/internal/adapters/mac/mac.go
+_archived/nanovms-core/internal/adapters/sandbox/sandbox.go
+_archived/nanovms-core/internal/adapters/sandbox/sandbox_test.go
+_archived/nanovms-core/internal/adapters/wasm/wasm.go
+_archived/nanovms-core/internal/ports/ports.go
+_archived/nanovms-core/internal/ports/stubs.go
+_archived/nanovms-core/pkg/config/config.go
+_archived/nanovms-core/pkg/deploy/deploy.go
+_archived/nanovms-core/pkg/orchestrate/orchestrate.go
+_archived/nanovms-core/pkg/pheno-integration/integration.go
+_archived/nanovms-core/pkg/runtime/runtime.go
+_archived/nanovms-core/pkg/tier/firecracker.go
+_archived/nanovms-core/pkg/tier/gvisor.go
+_archived/nanovms-core/pkg/tier/wasm.go
+_archived/nanovms-core/pkg/validate/validate.go
+_archived/nvms-ffi/Cargo.toml
+_archived/pheno-compose/Cargo.toml
+crates/pheno-config/Cargo.toml
+docs/CONSOLIDATION.md
+docs/adr/ADR-001-language-selection.md
+docs/adr/ADR-002-three-tier-isolation.md
+docs/governance/cross-repo-loc-dedup-followup-2026-04.md
+docs/governance/oci-acquire-hook-chain.md
+docs/governance/path-microfrontends-tier3.md
+docs/governance/tailscale-policy.md
+docs/operations/iconography/SPEC.md
+docs/runbooks/day1-oci-first-light.md
+docs/runbooks/day2-cloudflare-tunnel.md
+docs/runbooks/day3-hw-mesh.md
+docs/runbooks/windows-desktop-runner.md
+iac/ansible/README.md
+iac/ansible/group_vars/oci_primary.yml.example
+iac/ansible/playbooks/install-forgejo.yml
+iac/ansible/playbooks/install-vaultwarden.yml
+iac/ansible/playbooks/install-woodpecker.yml
+iac/ansible/playbooks/templates/caddyfile.j2
+iac/ansible/playbooks/templates/cloudflared-config.yml.j2
+iac/ansible/playbooks/templates/forgejo-app.ini.j2
+iac/data/billing-blocked-rules.json
+iac/landing-bootstrap/Cargo.toml
+iac/landing-bootstrap/README.md
+iac/landing-bootstrap/src/main.rs
+iac/landing-bootstrap/templates/governance/LICENSE.MIT
+iac/oci-lottery/dist/phenotype-oci-lottery.plist
+iac/oci-post-acquire/src/main.rs
+iac/scripts/README-windows-runner.md
+iac/scripts/README.md
+iac/scripts/install-windows-runner.ps1
+iac/scripts/restore-rulesets.rs
+iac/tailscale/acl.json
+infrakit/.cliff.toml
+infrakit/.mergify.yml
+infrakit/AGENTS.md
+infrakit/CLAUDE.md
+infrakit/CODEOWNERS
+infrakit/COST_CORE_EXTRACTION_SUMMARY.md
+infrakit/PRD.md
+infrakit/README.md
+infrakit/crates/phenotype-observability/BIFROST_INTEGRATION.md
+infrakit/crates/phenotype-observability/IMPLEMENTATION_SUMMARY.md
+infrakit/renovate.json
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

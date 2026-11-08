@@ -1,0 +1,35 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-bridge-restore-20261019
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-audit-20261017/.git/worktrees/PhenoBot-bridge-restore-20261019
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-audit-20261017/.git
+branch: fix/offline-guard-loopback-fetch
+head_sha: 4b51744e566016cc73f9fcc2c368ba7ceaba9617
+upstream: origin/fix/offline-guard-loopback-fetch
+upstream_sha: 4b51744e566016cc73f9fcc2c368ba7ceaba9617
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+tests/examples/modalFormManager.test.ts
+tests/fixtures/index.ts
+tests/integration/mockIntegration.test.ts
+tests/matchers.ts
+tests/mocks/better-sqlite3.ts
+tests/mocks/commands.ts
+tests/mocks/discord.ts
+tests/mocks/github.ts
+tests/mocks/jira.ts
+tests/mocks/modalFormManager.ts
+tests/mocks/store.ts
+tests/mocks/winston.ts
+tests/utils/database-test-isolation.ts
+tests/utils/testFactories.ts
+tests/utils/testUtils.ts
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

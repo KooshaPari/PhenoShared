@@ -1,0 +1,17 @@
+/Users/kooshapari/CodeProjects/careers/wt-accept-1824
+/Users/kooshapari/CodeProjects/careers/wt-accept-1824c
+/Users/kooshapari/CodeProjects/careers/wt-accept-base
+/Users/kooshapari/CodeProjects/careers/wt-accept-c6e594914
+/Users/kooshapari/CodeProjects/careers/wt-accept-dec
+/Users/kooshapari/CodeProjects/careers/wt-accept-win
+/Users/kooshapari/CodeProjects/careers/wt-ci
+/Users/kooshapari/CodeProjects/careers/wt-jcode-1824-model-picker
+/Users/kooshapari/CodeProjects/careers/wt-jcode-audit
+/Users/kooshapari/CodeProjects/careers/wt-jcode-release-followup-20261013
+/Users/kooshapari/CodeProjects/careers/wt-jcode-release-followup-clean-20261013
+/Users/kooshapari/CodeProjects/careers/wt-jcode-small-resume
+/Users/kooshapari/CodeProjects/careers/wt-jcode-win-abandon
+/Users/kooshapari/CodeProjects/careers/wt-kcode-pr27-integration
+/Users/kooshapari/CodeProjects/careers/wt-kcode-small-terminal
+/Users/kooshapari/CodeProjects/careers/wt-portal-record-fixes
+/Users/kooshapari/CodeProjects/careers/wt-ratchet

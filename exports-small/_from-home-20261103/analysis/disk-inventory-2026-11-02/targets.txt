@@ -1,0 +1,47 @@
+=== .jcode depth1
+53104688	/Users/kooshapari/.jcode/scratch
+3596284	/Users/kooshapari/.jcode/sessions
+2505456	/Users/kooshapari/.jcode/logs
+999600	/Users/kooshapari/.jcode/builds
+72000	/Users/kooshapari/.jcode/cache
+59652	/Users/kooshapari/.jcode/todos
+16408	/Users/kooshapari/.jcode/notifications
+14536	/Users/kooshapari/.jcode/memory
+10652	/Users/kooshapari/.jcode/state
+7412	/Users/kooshapari/.jcode/skills
+=== .jcode/scratch depth1 (top 20)
+10485444	/Users/kooshapari/.jcode/scratch/omniroute-758
+6957240	/Users/kooshapari/.jcode/scratch/clean-758
+1733308	/Users/kooshapari/.jcode/scratch/tracera-1209-refresh
+1690188	/Users/kooshapari/.jcode/scratch/tracera-main-probe
+1345288	/Users/kooshapari/.jcode/scratch/pmtest
+1345100	/Users/kooshapari/.jcode/scratch/lane-e4
+1192784	/Users/kooshapari/.jcode/scratch/repos
+856308	/Users/kooshapari/.jcode/scratch/fabric_capability_ffi_c_link_smoke_target
+700176	/Users/kooshapari/.jcode/scratch/hd-g2-dd
+594824	/Users/kooshapari/.jcode/scratch/pheno-upstream
+581144	/Users/kooshapari/.jcode/scratch/linttest2
+545268	/Users/kooshapari/.jcode/scratch/omni-verify2-GbThky
+545256	/Users/kooshapari/.jcode/scratch/omni-final-X5Rm3h
+545252	/Users/kooshapari/.jcode/scratch/omni-pristine-fIvNNt
+545232	/Users/kooshapari/.jcode/scratch/omni-v3-37FEr8
+539244	/Users/kooshapari/.jcode/scratch/kp-ci
+523632	/Users/kooshapari/.jcode/scratch/mainprobe-runVAQ
+518340	/Users/kooshapari/.jcode/scratch/omni-verify
+518340	/Users/kooshapari/.jcode/scratch/omni-final
+518340	/Users/kooshapari/.jcode/scratch/omni-deps2
+=== scratch total
+53104688	/Users/kooshapari/.jcode/scratch
+=== scratch cold set (mtime +2d) size
+7509 dirs, 28.5 GiB
+=== scratch hot set (mtime -1d)
+10485444	/Users/kooshapari/.jcode/scratch/omniroute-758
+545232	/Users/kooshapari/.jcode/scratch/omni-v3-37FEr8
+500052	/Users/kooshapari/.jcode/scratch/cargo-installaT3YJ2
+272504	/Users/kooshapari/.jcode/scratch/portal-xirp-resume-wt
+139804	/Users/kooshapari/.jcode/scratch/tsx-501
+18428	/Users/kooshapari/.jcode/scratch/lanes
+=== go pkg
+11470176	/Users/kooshapari/go/pkg
+=== khostty zig
+9414056	/Users/kooshapari/CodeProjects/Phenotype/repos/khostty/.zig-cache

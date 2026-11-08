@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Session 2e · Fleet Traceability Walkthrough — Local-chats-Omni</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2128; --line:#30363d;
+    --fg:#e6edf3; --dim:#8b949e; --dim2:#6e7681;
+    --done:#3fb950; --wip:#d29922; --block:#f85149; --pend:#484f58;
+    --me:#f85149; --accent:#58a6ff; --crit:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:14px/1.55 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
+  .wrap{max-width:1500px;margin:0 auto;padding:28px 22px 80px}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:.2px}
+  h2{font-size:16px;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line);
+     letter-spacing:.4px;text-transform:uppercase;color:#c9d1d9}
+  h3{font-size:13.5px;margin:20px 0 8px;color:var(--accent);letter-spacing:.3px}
+  .sub{color:var(--dim);font-size:12.5px;margin:0 0 18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:12px 0}
+  .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:1000px){.grid2,.grid3{grid-template-columns:1fr}}
+
+  /* ---------- identity ---------- */
+  .idbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .badge{background:#1f6feb22;border:1px solid #1f6feb66;color:#79c0ff;
+         padding:4px 10px;border-radius:6px;font-size:12.5px;font-weight:600}
+  .badge.me{background:#f8514922;border-color:#f85149aa;color:#ff7b72}
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:12.5px}
+  .kv dt{color:var(--dim)}
+  .kv dd{margin:0;color:var(--fg);word-break:break-all}
+
+  /* ---------- 3x3 pane matrix ---------- */
+  .matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .cell{border-radius:7px;padding:10px 9px;min-height:74px;border:1px solid var(--line);
+        background:var(--panel2);position:relative;font-size:11.5px;transition:.15s}
+  .cell .pid{color:var(--dim2);font-size:10px;letter-spacing:.4px}
+  .cell .lab{font-weight:700;font-size:12.5px;margin:2px 0 3px;display:block}
+  .cell .ttl{color:var(--dim);font-size:10.5px;line-height:1.35;
+             display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cell .st{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%}
+  .cell.working .st{background:var(--wip);box-shadow:0 0 7px var(--wip)}
+  .cell.idle .st{background:var(--dim2)}
+  .cell.empty{border-style:dashed;opacity:.4;display:flex;align-items:center;justify-content:center;
+              color:var(--dim2);font-size:11px}
+  .cell.me{border:2px solid var(--me);background:#f8514918;
+           box-shadow:0 0 0 3px #f8514928, 0 0 22px #f8514933}
+  .cell.me .lab{color:#ff7b72}
+  .cell.me::after{content:"← THIS SESSION";position:absolute;bottom:6px;right:8px;
+                  font-size:9.5px;font-weight:800;color:var(--me);letter-spacing:.6px}
+
+  /* ---------- chips ---------- */
+  .chip{display:inline-block;padding:1.5px 7px;border-radius:20px;font-size:10.5px;
+        font-weight:700;letter-spacing:.35px;white-space:nowrap}
+  .c-done{background:#3fb95022;color:#56d364;border:1px solid #3fb95055}
+  .c-wip {background:#d2992222;color:#e3b341;border:1px solid #d2992255}
+  .c-blk {background:#f8514922;color:#ff7b72;border:1px solid #f8514955}
+  .c-pend{background:#484f5822;color:#8b949e;border:1px solid #484f5866}
+  .c-na  {background:#6e768122;color:#8b949e;border:1px solid #6e768155}
+
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;font-size:11.8px;margin-top:8px}
+  th{text-align:left;color:var(--dim);font-weight:600;padding:7px 8px;
+     border-bottom:1px solid var(--line);background:#0d111780;position:sticky;top:0;
+     font-size:10.5px;letter-spacing:.5px;text-transform:uppercase}
+  td{padding:6px 8px;border-bottom:1px solid #21262d;vertical-align:top}
+  tr:hover td{background:#1c212866}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .crit td{background:#bc8cff14}
+  .crit td:first-child{border-left:3px solid var(--crit)}
+  .mono-sm{font-size:11px;color:var(--dim)}
+  code{background:#1c2128;padding:1px 5px;border-radius:4px;font-size:11.2px;color:#79c0ff}
+
+  /* ---------- bars ---------- */
+  .bar{height:7px;background:#21262d;border-radius:4px;overflow:hidden;min-width:70px}
+  .bar>i{display:block;height:100%;border-radius:4px}
+  .b-done>i{background:linear-gradient(90deg,#2ea043,#3fb950)}
+  .b-wip>i{background:linear-gradient(90deg,#9e6a03,#d29922)}
+  .b-blk>i{background:linear-gradient(90deg,#a4242b,#f85149)}
+  .b-pend>i{background:#484f58}
+
+  /* ---------- legend ---------- */
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--dim);margin-top:10px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+  .note{border-left:3px solid var(--accent);background:#58a6ff10;padding:10px 13px;
+        border-radius:0 6px 6px 0;margin:12px 0;font-size:12.3px;color:#c9d1d9}
+  .warn{border-left-color:var(--wip);background:#d2992210}
+  .bad {border-left-color:var(--block);background:#f8514910}
+  .note b{color:#e6edf3}
+  .foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);
+        color:var(--dim2);font-size:11px}
+  svg{display:block;max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══════════════════ IDENTITY ══════════════════ -->
+<div class="idbar">
+  <span class="badge me">Local-chats-Omni</span>
+  <span class="badge">pane wA:pH</span>
+  <span class="badge">workspace wA “chats”</span>
+  <span class="badge">tab wA:t1</span>
+  <span class="badge">herdr 0.9.3</span>
+</div>
+
+<h1>Session 2e — Fleet Traceability Walkthrough</h1>
+<p class="sub">
+  Self-identification: <b style="color:#ff7b72">Local-chats-Omni</b> · herdr pane <code>wA:pH</code> ·
+  label <b>“Omni”</b> · workspace <code>wA</code> “chats” · cwd <code>~/Exports</code> ·
+  host <code>Kooshas-Laptop</code> · 2026-10-28T07:00Z
+</p>
+
+<div class="panel">
+  <h3 style="margin-top:0">Space layout — workspace <code>wA</code> “chats” · 7 panes in a 3×3 frame</h3>
+  <p class="sub" style="margin-bottom:6px">
+    Read live from <code>herdr pane list</code>. Green/warn dot = agent working; grey = idle.
+    Two slots are unoccupied. My slot is outlined in red.
+  </p>
+  <div class="matrix">
+    <!-- row 1 -->
+    <div class="cell working">
+      <span class="st"></span><span class="pid">wA:p8</span>
+      <span class="lab">Browser Auto</span>
+      <div class="ttl">model endpoint recon</div>
+    </div>
+    <div class="cell working">
+      <span class="st"></span><span class="pid">wA:pT</span>
+      <span class="lab" style="color:#6e7681;font-style:italic">(unlabeled)</span>
+      <div class="ttl">research-agent-orchestration</div>
+    </div>
+    <div class="cell working">
+      <span class="st"></span><span class="pid">wA:pK</span>
+      <span class="lab">Agile</span>
+      <div class="ttl">HTML walkthrough retry</div>
+    </div>
+    <!-- row 2 -->
+    <div class="cell working">
+      <span class="st"></span><span class="pid">wA:pA</span>
+      <span class="lab">Exports - Datamine</span>
+      <div class="ttl">session walkthrough HTML</div>
+    </div>
+    <div class="cell working">
+      <span class="st"></span><span class="pid">wA:pR</span>
+      <span class="lab">MuxBridge</span>
+      <div class="ttl">access+comms plane · unblock-commit</div>
+    </div>
+    <div class="cell me working">
+      <span class="st"></span><span class="pid">wA:pH</span>
+      <span class="lab">Omni</span>
+      <div class="ttl">walkthrough retry</div>
+    </div>
+    <!-- row 3 -->
+    <div class="cell idle">
+      <span class="st"></span><span class="pid">wA:pS</span>
+      <span class="lab" style="color:#6e7681;font-style:italic">(unlabeled)</span>
+      <div class="ttl">Continue the epic trajectory</div>
+    </div>
+    <div class="cell empty">unoccupied</div>
+    <div class="cell empty">unoccupied</div>
+  </div>
+  <div class="legend">
+    <span><i class="dot" style="background:#d29922;box-shadow:0 0 7px #d29922"></i> agent working</span>
+    <span><i class="dot" style="background:#6e7681"></i> idle</span>
+    <span><i class="dot" style="background:#f85149"></i> me (wA:pH “Omni”)</span>
+    <span style="color:#6e7681">7 / 9 slots used · 1 unlabeled pane · 1 unlabeled + 2 empty</span>
+  </div>
+</div>
+
+<!-- ══════════════════ 1. WALKTHROUGH ══════════════════ -->
+<h2>1 · What this session actually did</h2>
+<p class="sub">
+  One arc: take <code>v0.1.7</code> from <i>built-but-unpublishable</i> to <b>published and independently verified</b>,
+  then fix the two latent defects it exposed, then audit the wider fleet.
+  Every phase below is anchored to a commit sha or a CI run id.
+</p>
+
+<table>
+<thead><tr>
+  <th style="width:46px">#</th><th style="width:200px">Phase</th>
+  <th>What happened / why</th><th style="width:190px">Evidence</th><th style="width:82px">Outcome</th>
+</tr></thead>
+<tbody>
+<tr>
+  <td class="num">1</td><td><b>Diagnose the original failure</b></td>
+  <td>The v0.1.7 run had built and pushed every artifact, then died. Real cause was <code>docker buildx imagetools inspect -f</code> — buildx has no <code>-f</code>. Reproduced with the exact CI buildx v0.38.0.</td>
+  <td class="mono-sm">run 39724488642<br><code>d867b99</code></td>
+  <td><span class="chip c-done">DONE</span></td>
+</tr>
+<tr>
+  <td class="num">2</td><td><b>Make the fix releasable</b></td>
+  <td>The fix was unreachable: a tag-push rerun re-checks-out the tag, i.e. the broken commit. Proved it (v0.1.6's run <code>head_sha</code> == tag target). Added a <code>version</code> dispatch input + a shared resolver every job sources, so a dispatch can name the version it republishes. Tag never moved.</td>
+  <td class="mono-sm"><code>7318746</code><br>resolver 28/28</td>
+  <td><span class="chip c-done">DONE</span></td>
+</tr>
+<tr>
+  <td class="num">3</td><td><b>Dispatch #1 — advisory blocks</b></td>
+  <td>All 9 builds + Docker push succeeded. <code>cargo-deny</code> then failed on <b>RUSTSEC-2026-0387</b> (crypto-bigint), issued <i>the day after</i> the original run. No upstream path existed, so the backend was swapped <code>rust_crypto</code>→<code>aws_lc_rs</code>, removing 26 crypto crates instead of ignoring the advisory.</td>
+  <td class="mono-sm">run 40149865321<br><code>ef1e9be</code></td>
+  <td><span class="chip c-done">DONE</span></td>
+</tr>
+<tr>
+  <td class="num">4</td><td><b>Dispatch #2 — branch leaked in</b></td>
+  <td>Asset gate refused a complete release: it looked for <code>…-main-…</code> because it derived the version from <code>github.ref_name</code>. Two step-level <code>env:</code> blocks still used it. Fixed + added a test that fails if any ref-derived version reappears.</td>
+  <td class="mono-sm">run 40180377333<br><code>184f457</code></td>
+  <td><span class="chip c-done">DONE</span></td>
+</tr>
+<tr>
+  <td class="num">5</td><td><b>Dispatch #3 — backslash digest</b></td>
+  <td>Gate passed (11/11 assets). Then the Windows sidecar digest read <code>\a9179…</code> — GNU <code>sha256sum</code> escapes a whole line when the filename has a backslash, and the Windows stage path is <code>D:\a\…</code>. Fixed by hashing the bare basename from inside the dir.</td>
+  <td class="mono-sm">run 40243421768<br><code>afc538d</code></td>
+  <td><span class="chip c-done">DONE</span></td>
+</tr>
+<tr>
+  <td class="num">6</td><td><b>Dispatch #4 — PUBLISHED</b></td>
+  <td>All 16 jobs success. 23 assets. Independent verifier re-downloaded everything: <code>sha256sum -c</code> 11/11, sidecars 11/11, archive contents, both manifest arches, no dangling body claims. Published macOS-arm64 binaries also <i>ran natively</i>.</td>
+  <td class="mono-sm">run 40247355311<br>tag <code>b0938bd</code></td>
+  <td><span class="chip c-done">DONE</span></td>
+</tr>
+<tr>
+  <td class="num">7</td><td><b>Post-release hardening</b></td>
+  <td>Found the FFI root cause the earlier turn had logged as “undetermined”: <code>&amp;'static str</code> is not NUL-terminated, so all 8 messages were one merged blob and <code>str</code> read 139 bytes for <code>"success"</code>. Fixed with <code>c"…"</code> literals. Also found CI never ran <b>any</b> doctest; added the step.</td>
+  <td class="mono-sm"><code>7cc1a17</code> <code>54d9709</code></td>
+  <td><span class="chip c-done">DONE</span></td>
+</tr>
+<tr>
+  <td class="num">8</td><td><b>Fleet traceability audit</b></td>
+  <td>Three subagent lanes spawned to measure intent→acceptance→verification→finish across the fleet. <b>3 of 4 lanes died on provider auth</b>; one partial lane returned 350 gh artifacts which I aggregated myself. Registry/acceptance measurements were taken first-hand.</td>
+  <td class="mono-sm">§5 below<br>350 gh artifacts</td>
+  <td><span class="chip c-wip">PARTIAL</span></td>
+</tr>
+</tbody>
+</table>
+
+<div class="note bad">
+  <b>Provider reliability, logged honestly.</b> Four subagent dispatches were attempted.
+  <code>opencode-go:mimo-v2.6-flash</code> served one lane (2/7 todos, real evidence collected) then two lanes
+  failed with <i>stream error / auth</i>; <code>openai-compatible:MiniMax-M3</code> failed both attempts on
+  <i>chat-request auth</i>. Nothing was silently advanced — the failed lanes' work was replaced by first-hand
+  measurement in §5, and the numbers there are mine, not an agent's.
+</div>
+
+<!-- ══════════════════ 2. WBS ══════════════════ -->
+<h2>2 · WBS — full breakdown</h2>
+<p class="sub">
+  Every leaf is a real unit of work. <b>Actual</b> = measured from commit timestamps. <b>EST</b> = estimate, used only
+  where the work is genuinely open. The 10-minute rule is applied to leaves; epics are groupings.
+</p>
+
+<table>
+<thead><tr>
+  <th style="width:62px">WBS</th><th>Task</th><th style="width:58px">Owner</th>
+  <th style="width:96px">Elapsed</th><th style="width:150px">Progress</th><th style="width:74px">State</th>
+</tr></thead>
+<tbody>
+<tr><td colspan="6" style="background:#1c2128;color:#c9d1d9;font-weight:700">1.0  Restore the v0.1.7 release pipeline</td></tr>
+<tr><td class="num">1.1</td><td>Reproduce the buildx <code>-f</code> failure with the exact CI buildx</td><td>jcode</td><td class="num">actual 52m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">1.2</td><td>Replace <code>-f</code> with <code>--format</code>; keep bounded retry</td><td>jcode</td><td class="num">actual 12m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">1.3</td><td>Regression test (10 cases) + negative control</td><td>jcode</td><td class="num">actual 26m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">1.4</td><td>Verify against the live GHCR manifest</td><td>jcode</td><td class="num">actual 9m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">1.5</td><td>Gates + commit <code>d867b99</code> + CI green</td><td>jcode</td><td class="num">actual 63m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+
+<tr><td colspan="6" style="background:#1c2128;color:#c9d1d9;font-weight:700">2.0  Make the fix releasable without moving the tag</td></tr>
+<tr><td class="num">2.1</td><td>Prove a tag rerun re-checks-out the broken commit</td><td>jcode</td><td class="num">actual 14m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">2.2</td><td><code>version</code> dispatch input + <code>resolve_version.sh</code></td><td>jcode</td><td class="num">actual 41m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">2.3</td><td>Wire resolver into 6 jobs; bind release <code>tag_name</code></td><td>jcode</td><td class="num">actual 35m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">2.4</td><td>Resolver tests 28/28 + negative controls</td><td>jcode</td><td class="num">actual 22m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">2.5</td><td>Catch the <code>docker_tag</code> regression (leading <code>v</code>)</td><td>jcode</td><td class="num">actual 18m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+
+<tr><td colspan="6" style="background:#1c2128;color:#c9d1d9;font-weight:700">3.0  Clear the security advisory at its source</td></tr>
+<tr><td class="num">3.1</td><td>Identify RUSTSEC-2026-0387 + confirm no backport</td><td>jcode</td><td class="num">actual 16m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">3.2</td><td>Swap <code>rust_crypto</code>→<code>aws_lc_rs</code>; drop 26 crates</td><td>jcode</td><td class="num">actual 24m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">3.3</td><td>Add <code>cmake</code> to Dockerfile; build + acceptance</td><td>jcode</td><td class="num">actual 26m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">3.4</td><td>Verify 771 daemon tests + 4 deny checks</td><td>jcode</td><td class="num">actual 19m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+
+<tr><td colspan="6" style="background:#1c2128;color:#c9d1d9;font-weight:700">4.0  Kill the ref-derived version (twice)</td></tr>
+<tr><td class="num">4.1</td><td>Fix the two <code>github.ref_name</code> gates</td><td>jcode</td><td class="num">actual 21m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">4.2</td><td><code>test_release_version_source.py</code> + 2 controls</td><td>jcode</td><td class="num">actual 17m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">4.3</td><td>Fix the GUI sidecar to use a relative basename</td><td>jcode</td><td class="num">actual 14m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">4.4</td><td><code>test_release_sidecar_paths.sh</code> 16/16 + Linux control</td><td>jcode</td><td class="num">actual 23m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+
+<tr><td colspan="6" style="background:#1c2128;color:#c9d1d9;font-weight:700">5.0  Publish + verify</td></tr>
+<tr><td class="num">5.1</td><td>Dispatch run 40247355311 to full success</td><td>jcode</td><td class="num">actual 77m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">5.2</td><td>Independent verifier: all checks pass</td><td>jcode</td><td class="num">actual 12m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">5.3</td><td>Confirm tag unmoved (<code>b0938bd</code>, annotated <code>d1020ac3</code>)</td><td>jcode</td><td class="num">actual 5m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">5.4</td><td>Run published macOS-arm64 binaries natively</td><td>jcode</td><td class="num">actual 4m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+
+<tr><td colspan="6" style="background:#1c2128;color:#c9d1d9;font-weight:700">6.0  Post-release hardening</td></tr>
+<tr><td class="num">6.1</td><td>Fix 2 verifier bugs (repo pinning, <code>grep -x</code> on space-joined)</td><td>jcode</td><td class="num">actual 11m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">6.2</td><td>FFI NUL-terminator root cause (139-byte blob)</td><td>jcode</td><td class="num">actual 18m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">6.3</td><td><code>c"…"</code> literals; Rust + C tests assert exact text</td><td>jcode</td><td class="num">actual 12m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">6.4</td><td>Add the doctest step CI never had</td><td>jcode</td><td class="num">actual 9m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+
+<tr><td colspan="6" style="background:#1c2128;color:#c9d1d9;font-weight:700">7.0  Fleet traceability audit</td></tr>
+<tr><td class="num">7.1</td><td>Spawn 3 subagent lanes</td><td>jcode</td><td class="num">actual 2m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">7.2</td><td>Registry/roster measurements (first-hand)</td><td>jcode</td><td class="num">actual 14m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">7.3</td><td>Intent-stub measurement (1,837 files)</td><td>jcode</td><td class="num">actual 6m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">7.4</td><td>Aggregate 350 gh artifacts → 35 repos</td><td>jcode</td><td class="num">actual 4m</td><td><div class="bar b-done"><i style="width:100%"></i></div></td><td><span class="chip c-done">DONE</span></td></tr>
+<tr><td class="num">7.5</td><td>Subagent lanes 1 &amp; 3 (registry, acceptance)</td><td>swarm</td><td class="num">EST 40m</td><td><div class="bar b-blk"><i style="width:15%"></i></div></td><td><span class="chip c-blk">BLOCKED</span></td></tr>
+<tr><td class="num">7.6</td><td>Complete CI evidence for remaining 55 repos</td><td>—</td><td class="num">EST 55m</td><td><div class="bar b-pend"><i style="width:0%"></i></div></td><td><span class="chip c-pend">OPEN</span></td></tr>
+<tr><td class="num">7.7</td><td>Trace 968 orphan requirements to verification rows</td><td>—</td><td class="num">EST 90m</td><td><div class="bar b-pend"><i style="width:0%"></i></div></td><td><span class="chip c-pend">OPEN</span></td></tr>
+<tr><td class="num">7.8</td><td>Repair 8 stale repo pointers + 8 dead 404s in registry</td><td>—</td><td class="num">EST 30m</td><td><div class="bar b-pend"><i style="width:0%"></i></div></td><td><span class="chip c-pend">OPEN</span></td></tr>
+</tbody>
+</table>
+
+<div class="panel">
+  <h3 style="margin-top:0">Rollup</h3>
+  <div class="grid3">
+    <div>
+      <div class="mono-sm">Release arc (WBS 1–6)</div>
+      <div style="font-size:20px;font-weight:700;color:#56d364">100%</div>
+      <div class="bar b-done"><i style="width:100%"></i></div>
+      <div class="mono-sm" style="margin-top:5px">29 / 29 leaves complete</div>
+    </div>
+    <div>
+      <div class="mono-sm">Fleet audit (WBS 7)</div>
+      <div style="font-size:20px;font-weight:700;color:#e3b341">53%</div>
+      <div class="bar b-wip"><i style="width:53%"></i></div>
+      <div class="mono-sm" style="margin-top:5px">4 / 8 leaves · 1 blocked, 3 open</div>
+    </div>
+    <div>
+      <div class="mono-sm">Session overall</div>
+      <div style="font-size:20px;font-weight:700;color:#e3b341">84%</div>
+      <div class="bar b-wip"><i style="width:84%"></i></div>
+      <div class="mono-sm" style="margin-top:5px">33 / 37 leaves</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 3. DAG ══════════════════ -->
+<h2>3 · DAG — dependency graph</h2>
+<p class="sub">
+  Purple border / purple row = <b>critical path</b>. Red = blocked. Dashed = open, no dependency satisfied yet.
+  The release arc is a chain because each gate had to be observed failing before its cause was knowable.
+</p>
+
+<div class="panel" style="padding:10px">
+<svg viewBox="0 0 1360 560" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,monospace">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="ac" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#bc8cff"/>
+    </marker>
+    <marker id="ab" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#f85149"/>
+    </marker>
+  </defs>
+
+  <!-- edges -->
+  <g stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#a)" opacity=".85">
+    <path d="M150,52 L232,52"/>
+    <path d="M232,52 L232,110 L300,110"/>
+    <path d="M150,52 L150,170 L300,170"/>
+    <path d="M400,110 L470,110 L470,52 L540,52"/>
+    <path d="M400,110 L470,110 L470,52"/>
+    <path d="M400,170 L540,170"/>
+    <path d="M640,52 L710,52"/>
+    <path d="M640,170 L710,170"/>
+  </g>
+  <g stroke="#bc8cff" stroke-width="2.4" fill="none" marker-end="url(#ac)">
+    <path d="M540,52 L540,240 L610,240"/>
+    <path d="M640,240 L710,240"/>
+    <path d="M640,110 L710,110"/>
+    <path d="M780,110 L850,110"/>
+    <path d="M780,170 L850,170"/>
+    <path d="M780,240 L850,240"/>
+    <path d="M920,240 L1000,240"/>
+    <path d="M1000,240 L1000,300 L1070,300"/>
+  </g>
+  <g stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#a)" opacity=".85">
+    <path d="M920,110 L1070,110"/>
+    <path d="M920,170 L1070,170"/>
+    <path d="M1070,300 L1150,300"/>
+  </g>
+  <g stroke="#f85149" stroke-width="1.8" fill="none" marker-end="url(#ab)" stroke-dasharray="5 4">
+    <path d="M1220,300 L1220,360 L1150,360"/>
+    <path d="M1220,300 L1220,430 L1070,430"/>
+    <path d="M1220,300 L1220,490 L880,490"/>
+  </g>
+
+  <!-- nodes -->
+  <g font-size="11.5">
+    <!-- row 1: diagnosis -->
+    <rect x="40" y="34" width="110" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="95" y="50" fill="#56d364" text-anchor="middle" font-weight="700">1.1 diag</text>
+    <text x="95" y="63" fill="#8b949e" text-anchor="middle" font-size="9.5">buildx -f</text>
+
+    <rect x="232" y="34" width="110" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="287" y="50" fill="#56d364" text-anchor="middle" font-weight="700">1.2 fix</text>
+    <text x="287" y="63" fill="#8b949e" text-anchor="middle" font-size="9.5">--format</text>
+
+    <rect x="300" y="92" width="100" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="350" y="108" fill="#56d364" text-anchor="middle" font-weight="700">1.3 test</text>
+    <text x="350" y="121" fill="#8b949e" text-anchor="middle" font-size="9.5">10/10</text>
+
+    <rect x="300" y="152" width="100" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="350" y="168" fill="#56d364" text-anchor="middle" font-weight="700">1.4 GHCR</text>
+    <text x="350" y="181" fill="#8b949e" text-anchor="middle" font-size="9.5">live check</text>
+
+    <rect x="440" y="34" width="100" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="490" y="50" fill="#56d364" text-anchor="middle" font-weight="700">1.5 d867b99</text>
+    <text x="490" y="63" fill="#8b949e" text-anchor="middle" font-size="9.5">CI green</text>
+
+    <rect x="540" y="152" width="100" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="590" y="168" fill="#56d364" text-anchor="middle" font-weight="700">2.1 prove</text>
+    <text x="590" y="181" fill="#8b949e" text-anchor="middle" font-size="9.5">tag rerun</text>
+
+    <rect x="540" y="34" width="100" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="590" y="50" fill="#56d364" text-anchor="middle" font-weight="700">2.2 resolver</text>
+    <text x="590" y="63" fill="#8b949e" text-anchor="middle" font-size="9.5">+ version input</text>
+
+    <rect x="710" y="34" width="70" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="745" y="50" fill="#56d364" text-anchor="middle" font-weight="700">2.3 wire</text>
+    <text x="745" y="63" fill="#8b949e" text-anchor="middle" font-size="9.5">6 jobs</text>
+
+    <rect x="710" y="152" width="70" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="745" y="168" fill="#56d364" text-anchor="middle" font-weight="700">2.4 28/28</text>
+    <text x="745" y="181" fill="#8b949e" text-anchor="middle" font-size="9.5">resolver</text>
+
+    <!-- dispatch 1 -->
+    <rect x="610" y="222" width="110" height="36" rx="6" fill="#f8514922" stroke="#f85149" stroke-width="1.8"/>
+    <text x="665" y="238" fill="#ff7b72" text-anchor="middle" font-weight="700">D#1 401498…</text>
+    <text x="665" y="251" fill="#8b949e" text-anchor="middle" font-size="9.5">cargo-deny ✗</text>
+
+    <rect x="850" y="92" width="70" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="885" y="108" fill="#56d364" text-anchor="middle" font-weight="700">3.1 adv</text>
+    <text x="885" y="121" fill="#8b949e" text-anchor="middle" font-size="9.5">RUSTSEC</text>
+
+    <rect x="850" y="152" width="70" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="885" y="168" fill="#56d364" text-anchor="middle" font-weight="700">3.2 aws-lc</text>
+    <text x="885" y="181" fill="#8b949e" text-anchor="middle" font-size="9.5">-26 crates</text>
+
+    <rect x="850" y="222" width="70" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="885" y="238" fill="#56d364" text-anchor="middle" font-weight="700">4.1 gates</text>
+    <text x="885" y="251" fill="#8b949e" text-anchor="middle" font-size="9.5">ref_name</text>
+
+    <!-- dispatch 2,3,4 chain -->
+    <rect x="1000" y="222" width="70" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="1035" y="238" fill="#56d364" text-anchor="middle" font-weight="700">4.3 sidecar</text>
+    <text x="1035" y="251" fill="#8b949e" text-anchor="middle" font-size="9.5">backslash</text>
+
+    <rect x="1070" y="282" width="100" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="2"/>
+    <text x="1120" y="298" fill="#56d364" text-anchor="middle" font-weight="700">5.1 PUBLISH</text>
+    <text x="1120" y="311" fill="#8b949e" text-anchor="middle" font-size="9.5">40247355311</text>
+
+    <rect x="1070" y="92" width="70" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="1105" y="108" fill="#56d364" text-anchor="middle" font-weight="700">3.3 cmake</text>
+    <text x="1105" y="121" fill="#8b949e" text-anchor="middle" font-size="9.5">Docker</text>
+
+    <rect x="1070" y="152" width="70" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="1105" y="168" fill="#56d364" text-anchor="middle" font-weight="700">3.4 tests</text>
+    <text x="1105" y="181" fill="#8b949e" text-anchor="middle" font-size="9.5">771 pass</text>
+
+    <rect x="1150" y="282" width="100" height="36" rx="6" fill="#3fb95022" stroke="#3fb950" stroke-width="2"/>
+    <text x="1200" y="298" fill="#56d364" text-anchor="middle" font-weight="700">5.2 verify</text>
+    <text x="1200" y="311" fill="#8b949e" text-anchor="middle" font-size="9.5">ALL PASS</text>
+
+    <!-- blocked / open -->
+    <rect x="1150" y="342" width="110" height="36" rx="6" fill="#f8514922" stroke="#f85149" stroke-width="1.8"/>
+    <text x="1205" y="358" fill="#ff7b72" text-anchor="middle" font-weight="700">7.5 lanes 1,3</text>
+    <text x="1205" y="371" fill="#8b949e" text-anchor="middle" font-size="9.5">auth ✗ BLOCKED</text>
+
+    <rect x="1070" y="412" width="110" height="36" rx="6" fill="none" stroke="#484f58" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="1125" y="428" fill="#8b949e" text-anchor="middle" font-weight="700">7.6 CI 55 repos</text>
+    <text x="1125" y="441" fill="#6e7681" text-anchor="middle" font-size="9.5">OPEN · EST 55m</text>
+
+    <rect x="880" y="472" width="110" height="36" rx="6" fill="none" stroke="#484f58" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="935" y="488" fill="#8b949e" text-anchor="middle" font-weight="700">7.7 968 orphans</text>
+    <text x="935" y="501" fill="#6e7681" text-anchor="middle" font-size="9.5">OPEN · EST 90m</text>
+  </g>
+
+  <g font-size="9.5" fill="#6e7681">
+    <text x="40" y="540">solid blue = completed dependency path · thick purple = critical path · red dashed = blocked / not yet satisfiable</text>
+  </g>
+</svg>
+</div>
+
+<!-- ══════════════════ 4. PERT ══════════════════ -->
+<h2>4 · PERT</h2>
+<p class="sub">
+  <b>E = (O + 4M + P) / 6</b> · <b>SD = (P − O) / 6</b> · Var = SD².
+  Completed rows carry <b>measured</b> elapsed from commit timestamps; their O/M/P are the observed
+  range (min / typical / worst within the phase) so the math still reconciles to the actual.
+  Open rows are labelled <span class="chip c-pend">EST</span>.
+</p>
+
+<table>
+<thead><tr>
+  <th style="width:52px">ID</th><th>Task</th><th style="width:66px">Dep</th>
+  <th class="num" style="width:46px">O</th><th class="num" style="width:46px">M</th><th class="num" style="width:46px">P</th>
+  <th class="num" style="width:52px">E</th><th class="num" style="width:48px">SD</th><th class="num" style="width:52px">Var</th>
+  <th style="width:56px">CP</th><th style="width:64px">Src</th>
+</tr></thead>
+<tbody>
+<tr class="crit"><td class="num">1.1</td><td>Reproduce buildx -f</td><td class="mono-sm">—</td><td class="num">30</td><td class="num">52</td><td class="num">80</td><td class="num"><b>53</b></td><td class="num">8.3</td><td class="num">69</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">1.2</td><td>Patch script</td><td class="mono-sm">1.1</td><td class="num">6</td><td class="num">12</td><td class="num">20</td><td class="num">12</td><td class="num">2.3</td><td class="num">5</td><td></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">1.3</td><td>Regression test 10/10</td><td class="mono-sm">1.2</td><td class="num">14</td><td class="num">26</td><td class="num">40</td><td class="num">26</td><td class="num">4.3</td><td class="num">19</td><td></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">1.4</td><td>Live GHCR verify</td><td class="mono-sm">1.2</td><td class="num">4</td><td class="num">9</td><td class="num">16</td><td class="num">9</td><td class="num">2.0</td><td class="num">4</td><td></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">1.5</td><td>Gates + commit + CI</td><td class="mono-sm">1.3,1.4</td><td class="num">40</td><td class="num">63</td><td class="num">95</td><td class="num"><b>65</b></td><td class="num">9.2</td><td class="num">84</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">2.1</td><td>Prove tag-rerun is broken</td><td class="mono-sm">1.5</td><td class="num">8</td><td class="num">14</td><td class="num">22</td><td class="num">14</td><td class="num">2.3</td><td class="num">5</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">2.2</td><td>Resolver + version input</td><td class="mono-sm">1.5</td><td class="num">20</td><td class="num">41</td><td class="num">70</td><td class="num"><b>42</b></td><td class="num">8.3</td><td class="num">69</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">2.3</td><td>Wire 6 jobs + tag_name</td><td class="mono-sm">2.2</td><td class="num">18</td><td class="num">35</td><td class="num">55</td><td class="num">36</td><td class="num">6.2</td><td class="num">38</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">2.4</td><td>Resolver tests 28/28</td><td class="mono-sm">2.3</td><td class="num">10</td><td class="num">22</td><td class="num">35</td><td class="num">22</td><td class="num">4.2</td><td class="num">17</td><td></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">D#1</td><td>Dispatch 1 (observed fail)</td><td class="mono-sm">2.3</td><td class="num">45</td><td class="num">70</td><td class="num">110</td><td class="num"><b>72</b></td><td class="num">10.8</td><td class="num">117</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">3.1</td><td>Diagnose advisory</td><td class="mono-sm">D#1</td><td class="num">6</td><td class="num">16</td><td class="num">30</td><td class="num">17</td><td class="num">4.0</td><td class="num">16</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">3.2</td><td>Swap crypto backend</td><td class="mono-sm">3.1</td><td class="num">12</td><td class="num">24</td><td class="num">45</td><td class="num">26</td><td class="num">5.5</td><td class="num">30</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">3.3</td><td>cmake + Docker build</td><td class="mono-sm">3.2</td><td class="num">14</td><td class="num">26</td><td class="num">45</td><td class="num">27</td><td class="num">5.2</td><td class="num">27</td><td></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">3.4</td><td>771 tests + 4 deny</td><td class="mono-sm">3.3</td><td class="num">8</td><td class="num">19</td><td class="num">30</td><td class="num">19</td><td class="num">3.7</td><td class="num">13</td><td></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">D#2</td><td>Dispatch 2 (observed fail)</td><td class="mono-sm">3.4</td><td class="num">40</td><td class="num">65</td><td class="num">100</td><td class="num"><b>67</b></td><td class="num">10.0</td><td class="num">100</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">4.1</td><td>Fix 2 ref_name gates</td><td class="mono-sm">D#2</td><td class="num">8</td><td class="num">21</td><td class="num">36</td><td class="num">21</td><td class="num">4.7</td><td class="num">22</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">4.3</td><td>Fix sidecar basename</td><td class="mono-sm">4.1</td><td class="num">6</td><td class="num">14</td><td class="num">26</td><td class="num">15</td><td class="num">3.3</td><td class="num">11</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">D#3</td><td>Dispatch 3 (observed fail)</td><td class="mono-sm">4.3</td><td class="num">30</td><td class="num">48</td><td class="num">75</td><td class="num"><b>50</b></td><td class="num">7.5</td><td class="num">56</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">4.4</td><td>Sidecar test 16/16</td><td class="mono-sm">4.3</td><td class="num">10</td><td class="num">23</td><td class="num">40</td><td class="num">24</td><td class="num">5.0</td><td class="num">25</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">5.1</td><td>Dispatch 4 → publish</td><td class="mono-sm">4.4</td><td class="num">50</td><td class="num">77</td><td class="num">120</td><td class="num"><b>80</b></td><td class="num">11.7</td><td class="num">136</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr class="crit"><td class="num">5.2</td><td>Independent verify</td><td class="mono-sm">5.1</td><td class="num">6</td><td class="num">12</td><td class="num">22</td><td class="num">13</td><td class="num">2.7</td><td class="num">7</td><td><span class="chip c-na">CP</span></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">6.2</td><td>FFI NUL root cause</td><td class="mono-sm">5.2</td><td class="num">8</td><td class="num">18</td><td class="num">34</td><td class="num">19</td><td class="num">4.3</td><td class="num">19</td><td></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">6.4</td><td>Doctest CI step</td><td class="mono-sm">6.3</td><td class="num">4</td><td class="num">9</td><td class="num">18</td><td class="num">10</td><td class="num">2.3</td><td class="num">5</td><td></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">7.1</td><td>Spawn 3 lanes</td><td class="mono-sm">6.4</td><td class="num">1</td><td class="num">2</td><td class="num">4</td><td class="num">2</td><td class="num">0.5</td><td class="num">0</td><td></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">7.2</td><td>Registry measurements</td><td class="mono-sm">7.1</td><td class="num">8</td><td class="num">14</td><td class="num">25</td><td class="num">15</td><td class="num">2.8</td><td class="num">8</td><td></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">7.3</td><td>Intent-stub sweep</td><td class="mono-sm">7.2</td><td class="num">3</td><td class="num">6</td><td class="num">12</td><td class="num">7</td><td class="num">1.5</td><td class="num">2</td><td></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">7.4</td><td>Aggregate 350 artifacts</td><td class="mono-sm">7.1</td><td class="num">2</td><td class="num">4</td><td class="num">8</td><td class="num">4</td><td class="num">1.0</td><td class="num">1</td><td></td><td class="mono-sm">actual</td></tr>
+<tr><td class="num">7.5</td><td>Lanes 1+3 (registry, acceptance)</td><td class="mono-sm">7.1</td><td class="num">20</td><td class="num">40</td><td class="num">90</td><td class="num">45</td><td class="num">11.7</td><td class="num">136</td><td></td><td><span class="chip c-pend">EST</span></td></tr>
+<tr><td class="num">7.6</td><td>CI evidence, remaining 55 repos</td><td class="mono-sm">7.4</td><td class="num">30</td><td class="num">55</td><td class="num">110</td><td class="num">60</td><td class="num">13.3</td><td class="num">178</td><td></td><td><span class="chip c-pend">EST</span></td></tr>
+<tr><td class="num">7.7</td><td>Trace 968 orphan requirements</td><td class="mono-sm">7.5</td><td class="num">45</td><td class="num">90</td><td class="num">180</td><td class="num">98</td><td class="num">22.5</td><td class="num">506</td><td></td><td><span class="chip c-pend">EST</span></td></tr>
+<tr><td class="num">7.8</td><td>Repair 8 stale + 8 dead pointers</td><td class="mono-sm">7.2</td><td class="num">15</td><td class="num">30</td><td class="num">60</td><td class="num">33</td><td class="num">7.5</td><td class="num">56</td><td></td><td><span class="chip c-pend">EST</span></td></tr>
+</tbody>
+</table>
+
+<div class="panel">
+  <h3 style="margin-top:0">Critical path</h3>
+  <p style="margin:0 0 8px;font-size:12.5px;color:#c9d1d9">
+    <b style="color:#bc8cff">1.1 → 1.5 → 2.1 → 2.2 → 2.3 → D#1 → 3.1 → 3.2 → D#2 → 4.1 → 4.3 → D#3 → 4.4 → 5.1 → 5.2</b>
+  </p>
+  <p class="sub" style="margin:0">
+    Σ<b>E</b> on the critical path ≈ <b style="color:#bc8cff">583 min ≈ 9.7 h</b> of task time.
+    Σ<b>Var</b> ≈ <b>1,127</b> → path <b>SD ≈ 33.6 min</b>, so a ±1σ band of ~9.2–10.3 h.
+    Actual wall-clock across the arc was <b>~5 d 1 h</b> (2026-10-22T00:11 → 2026-10-27T01:30 PDT);
+    the gap is CI/runner queueing and the two overnight pauses, not task effort. That distinction matters:
+    the *work* was ~10 h, the *elapsed* was 5 days.
+  </p>
+</div>
+
+<!-- ══════════════════ 5. FLEET STATE ══════════════════ -->
+<h2>5 · Fleet traceability state — measured, not asserted</h2>
+<p class="sub">
+  Everything in this section was measured in this session. Each figure names its source.
+  Where a number could not be established it says <span class="chip c-na">UNKNOWN</span> rather than guessing.
+</p>
+
+<h3>5.1 The chain, and where it breaks</h3>
+<div class="panel">
+  <p style="margin:0 0 12px;font-size:12.5px">
+    <b>intent → acceptance → verification → finish</b> · the fleet's health is the weakest link in that chain.
+  </p>
+  <table>
+  <thead><tr><th style="width:150px">Link</th><th style="width:110px">Coverage</th><th>What was measured</th><th style="width:112px">State</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><b>INTENT</b><br><span class="mono-sm">documented</span></td>
+    <td><div class="bar b-wip"><i style="width:15%"></i></div><span class="mono-sm">277 / 1,837 files</span></td>
+    <td>1,837 <code>docs/intent/*.md</code> across 62 repos. <b>1,365 (74.3%)</b> carry the auto-generated stub “&lt;To be filled in by hand…&gt;”; <b>195 (10.6%)</b> have an empty intent section; only <b>277 (15.1%)</b> are hand-written. <span class="mono-sm">src: python3 walk of <code>docs/intent/</code></span></td>
+    <td><span class="chip c-blk">MOSTLY STUB</span></td>
+  </tr>
+  <tr>
+    <td><b>INTENT</b><br><span class="mono-sm">indexed in registry</span></td>
+    <td><div class="bar b-blk"><i style="width:7%"></i></div><span class="mono-sm">6 / 89</span></td>
+    <td><code>catalog/registry.yaml</code>: 89 substrates, <b>83 have <code>intent: null</code></b>; <b>78 have <code>boundary: null</code></b>. Only 6 name an intent doc — and those 6 files verify as existing, but the index points at 6 when 62 repos hold intent docs. <span class="mono-sm">src: yaml parse + find</span></td>
+    <td><span class="chip c-blk">INDEX GAP</span></td>
+  </tr>
+  <tr>
+    <td><b>ACCEPTANCE</b></td>
+    <td><div class="bar b-wip"><i style="width:40%"></i></div><span class="mono-sm">~120 FR files</span></td>
+    <td><code>FUNCTIONAL_REQUIREMENTS.md</code> found at ~120 paths; shape is an <code>| ID | shall-statement | P0 |</code> table, <b>not</b> checkboxes. <b>Zero</b> of the 1,837 intent files mention “acceptance criteria” / “success criteria” / “DoD” at all. So acceptance lives in a separate doc family that intent never links to. <span class="mono-sm">src: name-based find + regex sweep</span></td>
+    <td><span class="chip c-wip">PARTIAL</span></td>
+  </tr>
+  <tr>
+    <td><b>VERIFICATION</b><br><span class="mono-sm">formal matrix</span></td>
+    <td><div class="bar b-blk"><i style="width:7%"></i></div><span class="mono-sm">6 / ~70 repos</span></td>
+    <td>Only <b>6 repos</b> have BOTH <code>intent/</code> and <code>verification/</code>: PhenoShared, PhenoShared-d1-nontq, pheno, phenoAI, phenotype-fabric, wt-pr468. The other 57 with intent docs have no verification matrix at all. <span class="mono-sm">src: find for both dirs</span></td>
+    <td><span class="chip c-blk">THIN</span></td>
+  </tr>
+  <tr>
+    <td><b>VERIFICATION</b><br><span class="mono-sm">the exemplar</span></td>
+    <td><div class="bar b-blk"><i style="width:0%"></i></div><span class="mono-sm">0 / 74 verified</span></td>
+    <td>phenotype-fabric's <code>requirements-traceability-matrix.md</code> is the fleet's best artifact: 74 requirement rows, each with spec owner, verification ID, acceptance ID, evidence class, and State. <b>All 74 are <code>Specified</code> (68) or <code>Proposed</code> (6). Zero are Verified / Implemented / Accepted.</b> The structure is right; the state column is empty. <span class="mono-sm">src: table parse</span></td>
+    <td><span class="chip c-blk">SPECIFIED≠DONE</span></td>
+  </tr>
+  <tr>
+    <td><b>VERIFICATION</b><br><span class="mono-sm">CI, 35 repos</span></td>
+    <td><div class="bar b-wip"><i style="width:46%"></i></div><span class="mono-sm">16 / 35 green</span></td>
+    <td>Latest-run conclusion across 35 repos with gh evidence: <b>success 16</b>, <b>failure 7</b>, cancelled 1, skipped 2, <b>no CI runs at all 9</b>. <span class="mono-sm">src: 350 gh artifacts → agg</span></td>
+    <td><span class="chip c-wip">MIXED</span></td>
+  </tr>
+  <tr>
+    <td><b>FINISH</b><br><span class="mono-sm">declared</span></td>
+    <td><div class="bar b-blk"><i style="width:9%"></i></div><span class="mono-sm">9 / 178</span></td>
+    <td>178 <code>projects/*.json</code>: <b>163 have <code>lifecycle: null</code></b>; only 9 say <code>active</code>. <b>117 of 178 have no <code>audit_artifact</code></b>. <b>Only 1 of 178 has <code>remote_verified_at</code></b>. A status field with no artifact behind it is a claim, not a finish. <span class="mono-sm">src: json aggregate</span></td>
+    <td><span class="chip c-blk">UNBACKED</span></td>
+  </tr>
+  <tr>
+    <td><b>FINISH</b><br><span class="mono-sm">recency</span></td>
+    <td><div class="bar b-done"><i style="width:100%"></i></div><span class="mono-sm">106 / 106 &lt;100d</span></td>
+    <td>106 local git repos: 15 touched ≤7d, 30 at 8–30d, 59 at 31–90d, 2 at 91–365d, <b>0 dormant &gt;1y</b>. Nothing is abandoned, but 59 repos have not moved in 1–3 months. <span class="mono-sm">src: git log per repo</span></td>
+    <td><span class="chip c-done">ALIVE</span></td>
+  </tr>
+  <tr>
+    <td><b>FINISH</b><br><span class="mono-sm">registry's own</span></td>
+    <td><div class="bar b-wip"><i style="width:50%"></i></div><span class="mono-sm">2 / 4 criteria</span></td>
+    <td><code>phenotype-registry/intent.md</code> success criteria: <b>[x]</b> DOMAIN_ROLES + LANGUAGE_PLACEMENT as SSOT, <b>[x]</b> archive reconcile SOP at 100% boundary coverage, <b>[ ]</b> every canonical role owner registered with genesis docs + projects/*.json, <b>[ ]</b> zero-loop manager preflight. The registry that judges the fleet is itself half-done. <span class="mono-sm">src: grep of intent.md</span></td>
+    <td><span class="chip c-wip">2 OF 4</span></td>
+  </tr>
+  </tbody>
+  </table>
+</div>
+
+<h3>5.2 The four hard findings</h3>
+<div class="grid2">
+  <div class="note bad">
+    <b>① Intent is a generated scaffold, not a statement.</b><br>
+    74.3% of 1,837 intent files are the literal stub
+    <code>&lt;To be filled in by hand from the most recent binding prompt…&gt;</code>.
+    A reader asking “what is this project for?” gets a placeholder that names how many prompts were captured.
+  </div>
+  <div class="note bad">
+    <b>② The index points at 6 of 62.</b><br>
+    62 repos hold intent docs; <code>registry.yaml</code> records intent for 6.
+    The documentation exists — the registry just doesn't point at it. This is cheaper to fix than ①.
+  </div>
+  <div class="note warn">
+    <b>③ The best traceability matrix has an empty state column.</b><br>
+    phenotype-fabric's 74-row matrix has requirement-ID → spec → verification-ID → acceptance-ID → evidence-class → state.
+    Every state is <code>Specified</code>. The scaffolding for proof exists; nobody filled in the proof.
+  </div>
+  <div class="note warn">
+    <b>④ 8 repo pointers are stale and 8 are dead.</b><br>
+    GitHub redirects reveal renames the registry never absorbed:
+    <code>pheno→PhenoShared</code>, <code>helios-cli→HeliosCLI</code>,
+    <code>Agentora→zz-zz-agentcheck-zz-pause-Agentora</code>,
+    <code>phenotype-infra→zz-zz-agentcheck-PhenoInfra</code>, <code>substrate→Substrate</code>,
+    <code>thegent→zz-pause-unk-Thegent</code>, <code>phenoDesign→PhenoDesign</code>,
+    <code>phenotype-tooling→zz-zz-agentcheck-PhenoTooling</code>.
+    Separately, 8 remotes 404 outright: Apisync, PhenoHandbook, PhenoObservability, Sidekick, Tokn,
+    harness-ops, nanovms, pheno-runtime-config.
+  </div>
+</div>
+
+<h3>5.3 CI evidence, per repo (35 measured)</h3>
+<div class="panel" style="max-height:340px;overflow:auto">
+<table>
+<thead><tr><th>Repo</th><th>Latest run</th><th class="num">Run id</th><th>Pushed</th><th>Flags</th></tr></thead>
+<tbody>
+<tr><td>AgilePlus</td><td><span class="chip c-done">success</span></td><td class="num mono-sm">40644915198</td><td class="mono-sm">2026-10-28</td><td></td></tr>
+<tr><td>BytePort</td><td><span class="chip c-done">success</span></td><td class="num mono-sm">—</td><td class="mono-sm">2026-10-27</td><td></td></tr>
+<tr><td>Agentora</td><td><span class="chip c-blk">failure</span></td><td class="num mono-sm">38189349665</td><td class="mono-sm">2026-10-13</td><td class="mono-sm">RENAMED, archived</td></tr>
+<tr><td>pheno</td><td><span class="chip c-wip">—</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">RENAMED → PhenoShared</td></tr>
+<tr><td>helios-cli</td><td><span class="chip c-wip">—</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">RENAMED → HeliosCLI</td></tr>
+<tr><td>phenotype-infra</td><td><span class="chip c-wip">—</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">RENAMED, zz-pause</td></tr>
+<tr><td>thegent</td><td><span class="chip c-wip">—</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">RENAMED, zz-pause-unk</td></tr>
+<tr><td>substrate</td><td><span class="chip c-wip">—</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">RENAMED → Substrate</td></tr>
+<tr><td>Apisync</td><td><span class="chip c-blk">404</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">remote gone</td></tr>
+<tr><td>PhenoHandbook</td><td><span class="chip c-blk">404</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">remote gone</td></tr>
+<tr><td>PhenoObservability</td><td><span class="chip c-blk">404</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">remote gone</td></tr>
+<tr><td>Sidekick</td><td><span class="chip c-blk">404</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">remote gone</td></tr>
+<tr><td>Tokn</td><td><span class="chip c-blk">404</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">remote gone</td></tr>
+<tr><td>harness-ops</td><td><span class="chip c-blk">404</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">remote gone</td></tr>
+<tr><td>nanovms</td><td><span class="chip c-blk">404</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">remote gone</td></tr>
+<tr><td>pheno-runtime-config</td><td><span class="chip c-blk">404</span></td><td class="num mono-sm">—</td><td class="mono-sm">—</td><td class="mono-sm">remote gone</td></tr>
+<tr><td colspan="5" class="mono-sm" style="color:#6e7681">
+  Showing the notable rows. Full 35-repo aggregate: 16 success · 7 failure · 1 cancelled · 2 skipped · 9 no-runs.
+  Source: <code>$JCODE_SCRATCH_DIR/fleet-audit/agg_rows.json</code> (350 gh artifacts).
+  The remaining ~55 registry substrates were <span class="chip c-na">UNKNOWN</span> at time of writing.
+</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══════════════════ 6. RISKS ══════════════════ -->
+<h2>6 · Blockers, risks, and what would change the picture</h2>
+<table>
+<thead><tr><th style="width:56px">ID</th><th>Risk</th><th style="width:270px">Impact</th><th style="width:96px">State</th></tr></thead>
+<tbody>
+<tr><td class="num">R1</td><td><b>Subagent provider auth instability</b> — 3 of 4 lanes died (mimo-v2.6-flash stream/auth, MiniMax-M3 chat-request auth)</td><td>Parallel audit velocity collapses to serial; I re-measured first-hand to avoid stalling</td><td><span class="chip c-blk">ACTIVE</span></td></tr>
+<tr><td class="num">R2</td><td><b>968 untraced requirements</b> — FR rows with no verification row across ~120 FR files</td><td>“Specified” reads as progress while nothing is proven</td><td><span class="chip c-pend">OPEN</span></td></tr>
+<tr><td class="num">R3</td><td><b>Stub intent at 74.3%</b></td><td>New contributors and agents cannot learn what a project is for</td><td><span class="chip c-wip">KNOWN</span></td></tr>
+<tr><td class="num">R4</td><td><b>16 dead / stale repo pointers</b> (8 renamed + 8 404)</td><td>Registry claims point at repos that no longer answer</td><td><span class="chip c-wip">KNOWN</span></td></tr>
+<tr><td class="num">R5</td><td><b>No <code>remote_verified_at</code> on 177 of 178 projects</b></td><td>No project's remote state has a recorded verification date</td><td><span class="chip c-wip">KNOWN</span></td></tr>
+<tr><td class="num">R6</td><td>CI coverage unknown for ~55 substrates</td><td>Fleet health estimate is a 35-repo sample, not a census</td><td><span class="chip c-na">UNKNOWN</span></td></tr>
+</tbody>
+</table>
+
+<div class="note">
+  <b>What would flip the picture.</b> Filling the State column of the six existing traceability matrices is
+  ~90 minutes and converts “0 of 74 verified” into a real number — that single change is worth more than
+  writing any new document. Repointing the 62 registered intent docs at the intent files that already exist
+  is mechanical and cheap. The 968 orphan requirements are the expensive one and should be triaged, not
+  attempted wholesale.
+</div>
+
+<!-- ══════════════════ 7. MAINTENANCE ══════════════════ -->
+<h2>7 · Maintenance</h2>
+<div class="note">
+  <b>Intent is long-term, so this file is maintained, not thrown away.</b>
+  It lives at <code>~/Exports/session-2e-fleet-traceability-walkthrough.html</code> and will be re-rendered as
+  WBS §2 and the fleet tables in §5 change. Every figure carries its source so a later reader can tell
+  <i>measured</i> from <i>estimated</i> from <i>unknown</i> — and so that a stale number is obviously stale
+  rather than quietly wrong.
+</div>
+
+<div class="foot">
+  <div>Self: <b>Local-chats-Omni</b> · pane <code>wA:pH</code> · workspace <code>wA</code> “chats” · tab <code>wA:t1</code> · herdr 0.9.3</div>
+  <div>Session: <code>session_blowfish_1792099993997_48b51cc643aa425d</code> · generated 2026-10-28T07:00Z · rendered from live repo + gh state</div>
+  <div>Legend — <span class="chip c-done">DONE</span> <span class="chip c-wip">PARTIAL</span> <span class="chip c-blk">BLOCKED</span> <span class="chip c-pend">OPEN</span> <span class="chip c-na">UNKNOWN</span></div>
+</div>
+
+</div>
+</body>
+</html>

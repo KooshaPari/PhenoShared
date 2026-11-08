@@ -1,0 +1,78 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/substrate
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/substrate/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/substrate/.git
+branch: security/quinn-proto-0.11.19-rustls-0.23.45-p30
+head_sha: ff7bf8146f3e3639923bc7508ed90f101a5c4f89
+upstream: main
+upstream_sha: 302e4b5f22235054c8be5e1da2a9bd1752ab7322
+ahead_live: 1  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: no-mistakes;origin
+--- dirty files (names only) ---
+ARCHITECTURE.md
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+DISPATCH_MIGRATION_PLAN_2026_06_30.md
+README.md
+SECURITY.md
+SPEC.md
+assets/brand/README.md
+audit_scorecard.json
+crates/cliproxy-adapter/Cargo.toml
+crates/cliproxy-adapter/src/lib.rs
+crates/driver-argv/src/lib.rs
+crates/driver-cli/Cargo.toml
+crates/engine-agentapi/src/lib.rs
+crates/nexus/SPEC.md
+deny.toml
+docs/PILOT_RESULTS.md
+docs/USER_JOURNEYS.md
+docs/openapi.yaml
+docs/operations/DEPLOY.md
+docs/operations/rollback.md
+docs/operations/runbook.md
+driver-mcp/README.md
+driver-mcp/SYNC.md
+driver-mcp/dispatch_mcp/__init__.py
+llms.txt
+renovate.json
+substrate-audit-dag-plan.md
+vendor/allocator-api2-0.2.21/Cargo.toml
+vendor/allocator-api2-0.2.21/Cargo.toml.orig
+vendor/palette-0.7.6/build/main.rs
+vendor/palette-0.7.6/build/named.rs
+vendor/palette-0.7.6/build/svg_colors.txt
+vendor/pheno-otel-0.1.0/AGENTS.md
+vendor/pheno-otel-0.1.0/CODEOWNERS
+vendor/pheno-otel-0.1.0/CODE_OF_CONDUCT.md
+vendor/pheno-otel-0.1.0/LICENSE-APACHE
+vendor/pheno-otel-0.1.0/LICENSE-MIT
+vendor/pheno-otel-0.1.0/SECURITY.md
+vendor/pheno-otel-0.1.0/WORKLOG.md
+vendor/pheno-otel-0.1.0/deny.toml
+vendor/pheno-otel-0.1.0/dependabot.yml
+vendor/pheno-otel-0.1.0/llms.txt
+vendor/phenotype-router-0.2.0/CHANGELOG.md
+vendor/phenotype-router-0.2.0/CODEOWNERS
+vendor/phenotype-router-0.2.0/Justfile
+vendor/phenotype-router-0.2.0/LICENSE-APACHE
+vendor/phenotype-router-0.2.0/LICENSE-MIT
+vendor/phenotype-router-0.2.0/docs/architecture.md
+vendor/phenotype-router-0.2.0/renovate.json
+vendor/rustversion-1.0.22/build/build.rs
+vendor/rustversion-1.0.22/build/rustc.rs
+vendor/thiserror-1.0.69/build/probe.rs
+vendor/thiserror-2.0.18/build/probe.rs
+--- untracked files (names only) ---
+.audit/substrate-assessment-20260916/ASSESSMENT.md
+.audit/substrate-assessment-20260916/dossier.json
+.audit/substrate-assessment-20260916/findings/F-SU-01.json
+--- stash list (ref|sha|subject) ---
+stash@{0}|de78bfbe245ea71d26cab5f9e0b05e3568402f42|On feat/scorecard-final-7-pillars-20260902: WIP-before-WP-E

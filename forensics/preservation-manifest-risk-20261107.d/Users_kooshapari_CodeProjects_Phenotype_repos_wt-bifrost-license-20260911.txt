@@ -1,0 +1,26 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/wt-bifrost-license-20260911
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/wt-bifrost-license-20260911/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/wt-bifrost-license-20260911/.git
+branch: fix/bifrost-license-attribution
+head_sha: 3e9e0328c837bdfbaefe3d61d34b270d565688d2
+upstream: origin/fix/bifrost-license-attribution
+upstream_sha: 3e9e0328c837bdfbaefe3d61d34b270d565688d2
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+CODEOWNERS
+FUNDING.yml
+README.md
+SECURITY.md
+docs/VENDOR_PIN.md
+renovate.json
+--- untracked files (names only) ---
+.ws.json
+--- stash list (ref|sha|subject) ---
+

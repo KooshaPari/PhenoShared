@@ -1,0 +1,26 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoAI
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoAI/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoAI/.git
+branch: verify/final
+head_sha: d324b83ddbe245a42e5be7f541b69c5d788aba17
+upstream: origin/main
+upstream_sha: d324b83ddbe245a42e5be7f541b69c5d788aba17
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+docs/sessions/2026-10-14-all-projs-polish/PHONAI-DIVERGENCE-NOTE.md
+docs/sessions/2026-10-14-all-projs-polish/phenoai-scout-report.md
+--- stash list (ref|sha|subject) ---
+stash@{0}|dac64f0f37d078f6f1686ac63af80feb0435ab18|On test/browser-lease-soak: dolphin duplicate viewer work, superseded by b3d3b4a3a
+stash@{1}|0bdb2e36798025fa7a93cc594d955f232dcdea22|WIP on main: d3118fa3 docs: final handoff — 0 errors, 0 code warnings, 1 future-compat only
+stash@{2}|8739f1b3bf01cf93177b9b437bb0850ccd4eddb4|WIP on main: 9f856ace fix: resolve workspace compilation blockers
+stash@{3}|b97c4332168a4292c64f4a9504ab66fe3345ad33|WIP on main: 9f856ace fix: resolve workspace compilation blockers
+stash@{4}|7f4640dd6e6f0282169f45349cae489336a09dbd|WIP on main: 7d2f9d7 Merge branch 'absorb-playcua'

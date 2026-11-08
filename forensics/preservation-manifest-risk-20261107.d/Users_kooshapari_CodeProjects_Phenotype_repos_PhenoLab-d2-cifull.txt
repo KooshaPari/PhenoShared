@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab-d2-cifull
+bucket: STASHED
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab/.git/worktrees/PhenoLab-d2-cifull
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab/.git
+branch: d2-cifull-repair
+head_sha: 8fd61212aa413945c64a980a8941d079608dd443
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|21ddc0c388878b3a93c51954fee0d51aefc0ce1e|On fix/rlvr-af-bugs: feature-branch-push-stash-phenolab

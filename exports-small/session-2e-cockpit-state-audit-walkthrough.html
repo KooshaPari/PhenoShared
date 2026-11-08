@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 2e · Cockpit State Audit Walkthrough — Local-DeskWorkers2</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2128; --line:#30363d;
+    --fg:#e6edf3; --dim:#8b949e; --dim2:#6e7681;
+    --done:#3fb950; --wip:#d29922; --block:#f85149; --pend:#484f58;
+    --me:#f85149; --accent:#58a6ff; --crit:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:14px/1.55 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
+  .wrap{max-width:1500px;margin:0 auto;padding:28px 22px 80px}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:.2px}
+  h2{font-size:16px;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line);
+     letter-spacing:.4px;text-transform:uppercase;color:#c9d1d9}
+  h3{font-size:13.5px;margin:20px 0 8px;color:var(--accent);letter-spacing:.3px}
+  .sub{color:var(--dim);font-size:12.5px;margin:0 0 18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:12px 0}
+  .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:1000px){.grid2,.grid3{grid-template-columns:1fr}}
+
+  /* ---------- identity ---------- */
+  .idbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .badge{background:#1f6feb22;border:1px solid #1f6feb66;color:#79c0ff;
+         padding:4px 10px;border-radius:6px;font-size:12.5px;font-weight:600}
+  .badge.me{background:#f8514922;border-color:#f85149aa;color:#ff7b72}
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:12.5px}
+  .kv dt{color:var(--dim)}
+  .kv dd{margin:0;color:var(--fg);word-break:break-all}
+
+  /* ---------- 3x3 pane matrix ---------- */
+  .matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .matrix.g2x3{grid-template-columns:repeat(3,1fr)}
+  .cell{border-radius:7px;padding:10px 9px;min-height:74px;border:1px solid var(--line);
+        background:var(--panel2);position:relative;font-size:11.5px;transition:.15s}
+  .cell .pid{color:var(--dim2);font-size:10px;letter-spacing:.4px}
+  .cell .lab{font-weight:700;font-size:12.5px;margin:2px 0 3px;display:block}
+  .cell .ttl{color:var(--dim);font-size:10.5px;line-height:1.35;
+             display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cell .st{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%}
+  .cell.working .st{background:var(--wip);box-shadow:0 0 7px var(--wip)}
+  .cell.idle .st{background:var(--dim2)}
+  .cell.empty{border-style:dashed;opacity:.4;display:flex;align-items:center;justify-content:center;
+              color:var(--dim2);font-size:11px}
+  .cell.me{border:2px solid var(--me);background:#f8514918;
+           box-shadow:0 0 0 3px #f8514928, 0 0 22px #f8514933}
+  .cell.me .lab{color:#ff7b72}
+  .cell.me::after{content:"← THIS SESSION";position:absolute;bottom:6px;right:8px;
+                  font-size:9.5px;font-weight:800;color:var(--me);letter-spacing:.6px}
+  .cell.dup{border-color:var(--crit);box-shadow:0 0 0 2px #bc8cff33}
+  .cell.dup::before{content:"DUP TASK";position:absolute;top:6px;left:8px;font-size:8.5px;
+                    font-weight:800;color:var(--crit);letter-spacing:.5px}
+
+  /* ---------- chips ---------- */
+  .chip{display:inline-block;padding:1.5px 7px;border-radius:20px;font-size:10.5px;
+        font-weight:700;letter-spacing:.35px;white-space:nowrap}
+  .c-done{background:#3fb95022;color:#56d364;border:1px solid #3fb95055}
+  .c-wip {background:#d2992222;color:#e3b341;border:1px solid #d2992255}
+  .c-blk {background:#f8514922;color:#ff7b72;border:1px solid #f8514955}
+  .c-pend{background:#484f5822;color:#8b949e;border:1px solid #484f5866}
+  .c-na  {background:#6e768122;color:#8b949e;border:1px solid #6e768155}
+  .c-sup {background:#bc8cff22;color:#d2a8ff;border:1px solid #bc8cff55}
+
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;font-size:11.8px;margin-top:8px}
+  th{text-align:left;color:var(--dim);font-weight:600;padding:7px 8px;
+     border-bottom:1px solid var(--line);background:#0d111780;
+     font-size:10.5px;letter-spacing:.5px;text-transform:uppercase}
+  td{padding:6px 8px;border-bottom:1px solid #21262d;vertical-align:top}
+  tr:hover td{background:#1c212866}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .crit td{background:#bc8cff14}
+  .crit td:first-child{border-left:3px solid var(--crit)}
+  .mono-sm{font-size:11px;color:var(--dim)}
+  code{background:#1c2128;padding:1px 5px;border-radius:4px;font-size:11.2px;color:#79c0ff}
+
+  /* ---------- bars ---------- */
+  .bar{height:7px;background:#21262d;border-radius:4px;overflow:hidden;min-width:70px}
+  .bar>i{display:block;height:100%;border-radius:4px}
+  .b-done>i{background:linear-gradient(90deg,#2ea043,#3fb950)}
+  .b-wip>i{background:linear-gradient(90deg,#9e6a03,#d29922)}
+  .b-blk>i{background:linear-gradient(90deg,#a4242b,#f85149)}
+  .b-pend>i{background:#484f58}
+
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--dim);margin-top:10px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+  .note{border-left:3px solid var(--accent);background:#58a6ff10;padding:10px 13px;
+        border-radius:0 6px 6px 0;margin:12px 0;font-size:12.3px;color:#c9d1d9}
+  .warn{border-left-color:var(--wip);background:#d2992210}
+  .bad {border-left-color:var(--block);background:#f8514910}
+  .sup {border-left-color:var(--crit);background:#bc8cff10}
+  .note b{color:#e6edf3}
+  .foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);
+        color:var(--dim2);font-size:11px}
+  svg{display:block;max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══════════════════ IDENTITY ══════════════════ -->
+<div class="idbar">
+  <span class="badge me">Local-DeskWorkers2</span>
+  <span class="badge">pane wG:p4</span>
+  <span class="badge">workspace wG “~”</span>
+  <span class="badge">grid 2×3</span>
+  <span class="badge" style="border-color:#d2992266;background:#d2992222;color:#e3b341">UNLABELED</span>
+</div>
+
+<h1>Session 2e — Cockpit State Audit Walkthrough</h1>
+<p class="sub">
+  Self-identification: <b style="color:#ff7b72">Local-DeskWorkers2</b> · herdr pane <code>wG:p4</code> ·
+  label <b style="color:#e3b341">— unlabeled (was “Cockpit Eval (MiniMax M3.1)” in <code>wF:p2</code>, which the
+  Oct 28 server reload dissolved)</b> · workspace <code>wG</code> “~” · cwd <code>/Users/kooshapari</code> ·
+  2026-10-28T09:36Z
+</p>
+
+<div class="panel">
+  <h3 style="margin-top:0">Space layout — workspace <code>wG</code> “~” · 6 panes in a 2×3 frame</h3>
+  <div class="matrix g2x3">
+    <div class="cell idle">
+      <div class="pid">wG:p1</div><span class="st"></span>
+      <span class="lab">— unlabeled —</span>
+      <div class="ttl">walkthrough validation · +2727 -95</div>
+    </div>
+    <div class="cell working">
+      <div class="pid">wG:p6</div><span class="st"></span>
+      <span class="lab">— unlabeled —</span>
+      <div class="ttl">Integration · +5293 -399</div>
+    </div>
+    <div class="cell idle">
+      <div class="pid">wG:p2</div><span class="st"></span>
+      <span class="lab">— unlabeled —</span>
+      <div class="ttl">html · +696 -188</div>
+    </div>
+
+    <div class="cell working me">
+      <div class="pid">wG:p4</div><span class="st"></span>
+      <span class="lab">— unlabeled —</span>
+      <div class="ttl">Owner wanted an independent claimed-vs-verified evaluation…</div>
+    </div>
+    <div class="cell idle">
+      <div class="pid">wG:p5</div><span class="st"></span>
+      <span class="lab">— unlabeled —</span>
+      <div class="ttl">civicwarfare</div>
+    </div>
+    <div class="cell working">
+      <div class="pid">wG:p3</div><span class="st"></span>
+      <span class="lab">— unlabeled —</span>
+      <div class="ttl">Recover the CivicWarfare handoff and verify a sa…</div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--me)"></i> THIS SESSION (wG:p4)</span>
+    <span><i class="dot" style="background:var(--wip)"></i> working</span>
+    <span><i class="dot" style="background:var(--dim2)"></i> idle</span>
+  </div>
+  <p class="mono-sm" style="margin-top:12px">
+    Geometry from <code>herdr pane layout --pane wG:p4</code>: area 155×50, 2 rows.
+    <b>wG:p1</b> x0 y0 · <b>wG:p6</b> x49 y0 · <b>wG:p2</b> x98 y0 ·
+    <b>wG:p4</b> x0 y25 ← <b style="color:#ff7b72">THIS SESSION</b> ·
+    <b>wG:p5</b> x49 y25 · <b>wG:p3</b> x98 y25.
+  </p>
+  <p class="mono-sm" style="margin-top:8px">
+    <b>Relocated.</b> At 09:30Z this session was <code>wF:p2</code> in workspace <code>wF</code>
+    “Desk Workers 2” (9 panes, irregular 3-row tree). The 2026-10-28 server reload dissolved
+    that workspace — <code>wF</code> was rebuilt with 6 different panes and this session
+    re-materialised as <code>wG:p4</code> in a new workspace <code>wG</code> “~”.
+    The prior label “Cockpit Eval (MiniMax M3.1)” was lost with the pane; the owner noted
+    an unlabeled pane would be given a label later. <b>Space is now 2×3, not 3×3.</b>
+  </p>
+</div>
+
+<div class="note warn">
+  <b>Earlier duplicate dispatch (now resolved).</b> At 09:30Z three panes in the old
+  <code>wF</code> space held the identical walkthrough brief: <code>wF:p2</code> (this session,
+  MiniMax M3.1), <code>wF:p5</code> (“Fleet 6.1 Eval - GPT6.1”, genuinely GPT-6.1 Sol high) and
+  <code>wF:p8</code> (GPT-6.1 Terra medium). The workspace rebuild separated them;
+  <code>wF:p5</code> survives in <code>wF</code>, this session is now <code>wG:p4</code>.
+</div>
+
+<!-- ══════════════════ WHAT THIS SESSION IS ══════════════════ -->
+<h2>1 · What this session actually is</h2>
+<div class="grid2">
+  <div class="panel">
+    <h3 style="margin-top:0">The brief</h3>
+    <p class="mono-sm" style="color:#c9d1d9">
+      iMessage, Oct 17 6:20–6:21 PM PDT:<br>
+      “Have a gpt 6.1 jcode session evaluate … state of everythign*”<br>
+      “No” · “2 separate” · “U give the digests”
+    </p>
+    <p class="mono-sm">
+      Session A = <b>cockpit only</b>. Session B (pane <code>wF:p3</code>, PR #678)
+      covered everything else. Two sessions, because the owner said “2 separate”.
+    </p>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0">The premise was false</h3>
+    <p class="mono-sm">
+      This pane was labelled “6.1 Eval” but ran <b>MiniMax M3.1 Flash Preview</b>.
+      Verified three ways: TUI status line, session-journal <code>model</code> field,
+      and process flags. A real <code>gpt-6.1-sol</code> session was dispatched to redo
+      the verification; its findings are attributed separately in the report.
+    </p>
+    <p class="mono-sm">
+      The pane label was corrected to <b>“Cockpit Eval (MiniMax M3.1)”</b> on 2026-10-19.
+      The sibling pane <code>wF:p5</code> is the genuinely-GPT-6.1 one.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════ WBS ══════════════════ -->
+<h2>2 · WBS — Work Breakdown Structure</h2>
+<table>
+  <thead><tr>
+    <th style="width:52px">ID</th><th style="width:150px">Phase</th><th>Task</th>
+    <th style="width:86px">State</th><th style="width:190px">Evidence</th>
+  </tr></thead>
+  <tbody>
+    <tr><td><b>1.0</b></td><td rowspan="3">Scope &amp; Method</td>
+      <td>Read digests #70/#71/#72 + full-state digest</td>
+      <td><span class="chip c-done">DONE</span></td><td class="mono-sm">4 files, /tmp</td></tr>
+    <tr><td><b>1.1</b></td><td>Locate GPT-6.1 route; verify herdr pane rules</td>
+      <td><span class="chip c-done">DONE</span></td><td class="mono-sm">swarm list_models</td></tr>
+    <tr><td><b>1.2</b></td><td>Verify own serving model vs “GPT 6.1” label</td>
+      <td><span class="chip c-done">DONE</span></td><td class="mono-sm">status line + journal + ps</td></tr>
+
+    <tr><td><b>2.0</b></td><td rowspan="4">Verification</td>
+      <td>PR #87/#85 state + diff analysis</td>
+      <td><span class="chip c-done">DONE</span></td><td class="mono-sm">gh pr view / pr diff</td></tr>
+    <tr><td><b>2.1</b></td><td>Code-level binding analysis (main vs branch)</td>
+      <td><span class="chip c-done">DONE</span></td><td class="mono-sm">git grep display_summaries → 0</td></tr>
+    <tr><td><b>2.2</b></td><td>Live endpoint probes (Access barrier)</td>
+      <td><span class="chip c-blk">BLOCKED</span></td><td class="mono-sm">302 → cloudflareaccess</td></tr>
+    <tr><td><b>2.3</b></td><td>Content gaps + stale-status spot checks</td>
+      <td><span class="chip c-wip">PARTIAL</span></td><td class="mono-sm">repo seed only; prod UNKNOWN</td></tr>
+
+    <tr><td><b>3.0</b></td><td rowspan="3">Deliverable</td>
+      <td>GPT-6.1 cross-check session (real model)</td>
+      <td><span class="chip c-done">DONE</span></td><td class="mono-sm">gpt-6.1-sol, pane wF:p4</td></tr>
+    <tr><td><b>3.1</b></td><td>Secret/PII scan → PR to PhenoRegistry</td>
+      <td><span class="chip c-done">DONE</span></td><td class="mono-sm">PR #676 merged 10-18</td></tr>
+    <tr><td><b>3.2</b></td><td>Follow-up deltas + review packet</td>
+      <td><span class="chip c-wip">OPEN</span></td><td class="mono-sm">PR #680, 5 commits</td></tr>
+
+    <tr><td><b>4.0</b></td><td rowspan="2">Corrective</td>
+      <td>Self-correction: retract “binding bug” framing</td>
+      <td><span class="chip c-done">DONE</span></td><td class="mono-sm">PR #80 root cause found</td></tr>
+    <tr><td><b>4.1</b></td><td>Superseding correction after PR #97</td>
+      <td><span class="chip c-sup">SUPERSEDED</span></td><td class="mono-sm">report §11.4</td></tr>
+
+    <tr><td><b>5.0</b></td><td rowspan="2">Owner-blocked</td>
+      <td>Access path rule + service token (read path)</td>
+      <td><span class="chip c-blk">BLOCKED</span></td><td class="mono-sm">service_tokens_status=false</td></tr>
+    <tr><td><b>5.1</b></td><td>3 status corrections → review rows</td>
+      <td><span class="chip c-blk">BLOCKED</span></td><td class="mono-sm">awaiting owner reply</td></tr>
+  </tbody>
+</table>
+
+<!-- ══════════════════ DAG ══════════════════ -->
+<h2>3 · DAG — dependencies</h2>
+<svg viewBox="0 0 1440 430" role="img" aria-label="Session A dependency graph">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6e7681"/>
+    </marker>
+    <marker id="arm" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f85149"/>
+    </marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#c9d1d9">
+    <!-- row 1 -->
+    <rect x="20"  y="24"  width="128" height="34" rx="6" fill="#1c2128" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="84"  y="40"  text-anchor="middle">1.0 Read digests</text>
+    <text x="84"  y="52"  text-anchor="middle" fill="#6e7681" font-size="9.5">DONE</text>
+
+    <rect x="184" y="24"  width="128" height="34" rx="6" fill="#1c2128" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="248" y="40"  text-anchor="middle">1.2 Model check</text>
+    <text x="248" y="52"  text-anchor="middle" fill="#6e7681" font-size="9.5">DONE — found mismatch</text>
+
+    <rect x="348" y="24"  width="128" height="34" rx="6" fill="#1c2128" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="412" y="40"  text-anchor="middle">3.0 GPT-6.1 session</text>
+    <text x="412" y="52"  text-anchor="middle" fill="#6e7681" font-size="9.5">DONE</text>
+
+    <rect x="512" y="24"  width="128" height="34" rx="6" fill="#1c2128" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="576" y="40"  text-anchor="middle">3.1 PR #676</text>
+    <text x="576" y="52"  text-anchor="middle" fill="#6e7681" font-size="9.5">DONE — merged</text>
+
+    <rect x="676" y="24"  width="128" height="34" rx="6" fill="#1c2128" stroke="#d29922" stroke-width="1.5"/>
+    <text x="740" y="40"  text-anchor="middle">3.2 PR #680 deltas</text>
+    <text x="740" y="52"  text-anchor="middle" fill="#6e7681" font-size="9.5">OPEN</text>
+
+    <rect x="840" y="24"  width="128" height="34" rx="6" fill="#1c2128" stroke="#bc8cff" stroke-width="1.5"/>
+    <text x="904" y="40"  text-anchor="middle">4.1 #97 correction</text>
+    <text x="904" y="52"  text-anchor="middle" fill="#6e7681" font-size="9.5">SUPERSEDED finding</text>
+
+    <!-- row 2 -->
+    <rect x="184" y="150" width="128" height="34" rx="6" fill="#1c2128" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="248" y="166" text-anchor="middle">2.1 Binding analysis</text>
+    <text x="248" y="178" text-anchor="middle" fill="#6e7681" font-size="9.5">DONE</text>
+
+    <rect x="348" y="150" width="128" height="34" rx="6" fill="#1c2128" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="412" y="166" text-anchor="middle">2.3 Seed / gaps</text>
+    <text x="412" y="178" text-anchor="middle" fill="#6e7681" font-size="9.5">PARTIAL</text>
+
+    <rect x="512" y="150" width="128" height="34" rx="6" fill="#1c2128" stroke="#f85149" stroke-width="1.5"/>
+    <text x="576" y="166" text-anchor="middle">2.2 Live probes</text>
+    <text x="576" y="178" text-anchor="middle" fill="#6e7681" font-size="9.5">BLOCKED — 302</text>
+
+    <!-- row 3 -->
+    <rect x="512" y="276" width="128" height="34" rx="6" fill="#1c2128" stroke="#f85149" stroke-width="1.5"/>
+    <text x="576" y="292" text-anchor="middle">5.0 Access setup</text>
+    <text x="576" y="304" text-anchor="middle" fill="#6e7681" font-size="9.5">BLOCKED — owner</text>
+
+    <rect x="676" y="276" width="128" height="34" rx="6" fill="#1c2128" stroke="#f85149" stroke-width="1.5"/>
+    <text x="740" y="292" text-anchor="middle">5.1 Status fixes</text>
+    <text x="740" y="304" text-anchor="middle" fill="#6e7681" font-size="9.5">BLOCKED — owner</text>
+
+    <rect x="840" y="276" width="128" height="34" rx="6" fill="#1c2128" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="904" y="292" text-anchor="middle">Cockpit usable</text>
+    <text x="904" y="304" text-anchor="middle" fill="#6e7681" font-size="9.5">goal (post-#97)</text>
+
+    <!-- edges -->
+    <g stroke="#6e7681" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+      <path d="M148,41 L180,41"/>
+      <path d="M312,41 L344,41"/>
+      <path d="M476,41 L508,41"/>
+      <path d="M640,41 L672,41"/>
+      <path d="M804,41 L836,41"/>
+      <path d="M248,58 L248,146"/>
+      <path d="M312,167 L344,167"/>
+      <path d="M412,184 L412,214 L560,214 L560,272"/>
+      <path d="M576,184 L576,272"/>
+      <path d="M640,167 L672,167 L672,232 L740,232 L740,272"/>
+      <path d="M904,58 L904,254 L740,254 L740,272"/>
+    </g>
+    <g stroke="#f85149" stroke-width="1.6" fill="none" marker-end="url(#arm)" stroke-dasharray="4 3">
+      <path d="M640,293 L672,293"/>
+      <path d="M804,293 L836,293"/>
+    </g>
+  </g>
+</svg>
+<p class="mono-sm" style="margin-top:8px">
+  Grey = completed dependency. <span style="color:#f85149">Dashed red</span> = the two
+  owner-blocked nodes; everything downstream of them stays dark.
+  <code>2.2 Live probes</code> and <code>5.0 Access setup</code> are the same wall seen from
+  two directions — the 302 is a consequence of 5.0 not being done, not an independent fault.
+</p>
+
+<!-- ══════════════════ PERT ══════════════════ -->
+<h2>4 · PERT — timeline</h2>
+<table>
+  <thead><tr>
+    <th style="width:52px">ID</th><th style="width:150px">Start (PDT)</th><th style="width:64px">Dur</th>
+    <th>Activity</th><th style="width:86px">State</th>
+  </tr></thead>
+  <tbody>
+    <tr><td><b>1.0</b></td><td class="mono-sm">10-17 18:16</td><td class="num">0.1h</td>
+      <td>Digest intake → model-route discovery</td><td><span class="chip c-done">DONE</span></td></tr>
+    <tr><td><b>1.2</b></td><td class="mono-sm">10-17 18:40</td><td class="num">0.1h</td>
+      <td>Discover “GPT 6.1” label is false (MiniMax M3.1)</td><td><span class="chip c-done">DONE</span></td></tr>
+    <tr><td><b>3.0</b></td><td class="mono-sm">10-17 18:41</td><td class="num">0.6h</td>
+      <td>Dispatch real gpt-6.1-sol session (pane wF:p4)</td><td><span class="chip c-done">DONE</span></td></tr>
+    <tr><td><b>2.1</b></td><td class="mono-sm">10-17 18:42</td><td class="num">0.1h</td>
+      <td>PR #87/#85 diff; display_summaries grep → 0 refs</td><td><span class="chip c-done">DONE</span></td></tr>
+    <tr><td><b>3.1</b></td><td class="mono-sm">10-17 19:08</td><td class="num">0.1h</td>
+      <td>Secret/PII scan; commit e490ffb</td><td><span class="chip c-done">DONE</span></td></tr>
+    <tr><td><b>4.0</b></td><td class="mono-sm">10-17 19:13</td><td class="num">0.1h</td>
+      <td>Retract “binding bug” → PR #80 root cause (4a2757c)</td><td><span class="chip c-done">DONE</span></td></tr>
+    <tr><td><b>3.1b</b></td><td class="mono-sm">10-17 19:14</td><td class="num">0.1h</td>
+      <td>Re-verify sweep; drop pane ids (c504d6b)</td><td><span class="chip c-done">DONE</span></td></tr>
+    <tr><td><b>3.2a</b></td><td class="mono-sm">10-17 19:33</td><td class="num">0.2h</td>
+      <td>4h delta: #80/#85 merged (9e01f66)</td><td><span class="chip c-done">DONE</span></td></tr>
+    <tr><td><b>3.2b</b></td><td class="mono-sm">10-18 13:10</td><td class="num">0.2h</td>
+      <td>18h delta; exact unblock found (ebc886f, 43f459c)</td><td><span class="chip c-done">DONE</span></td></tr>
+    <tr><td><b>3.2c</b></td><td class="mono-sm">10-19 13:51</td><td class="num">0.3h</td>
+      <td>Review packet, 27 entries (909061e)</td><td><span class="chip c-done">DONE</span></td></tr>
+    <tr><td><b>3.1c</b></td><td class="mono-sm">10-18 07:06</td><td class="num">0.1h</td>
+      <td>PR #676 merged</td><td><span class="chip c-done">DONE</span></td></tr>
+    <tr><td><b>4.1</b></td><td class="mono-sm">10-20 17:56</td><td class="num">0.2h</td>
+      <td>PR #97 superseded the finding (49fd891)</td><td><span class="chip c-sup">SUPERSEDED</span></td></tr>
+    <tr><td><b>3.2d</b></td><td class="mono-sm">10-21 → 10-28</td><td class="num">~7d</td>
+      <td>Verification passes #5–#10; invariant reformulated</td><td><span class="chip c-wip">ONGOING</span></td></tr>
+    <tr><td><b>2.2</b></td><td class="mono-sm">10-17 → now</td><td class="num">~11d</td>
+      <td>Live probes — every attempt 302</td><td><span class="chip c-blk">BLOCKED</span></td></tr>
+    <tr><td><b>5.0</b></td><td class="mono-sm">—</td><td class="num">—</td>
+      <td>Access path rule + service token</td><td><span class="chip c-blk">BLOCKED</span></td></tr>
+    <tr><td><b>5.1</b></td><td class="mono-sm">—</td><td class="num">—</td>
+      <td>3 status corrections → review rows</td><td><span class="chip c-blk">BLOCKED</span></td></tr>
+  </tbody>
+</table>
+
+<!-- ══════════════════ FINDINGS ══════════════════ -->
+<h2>5 · Findings that survived</h2>
+<div class="grid2">
+  <div class="panel">
+    <h3 style="margin-top:0">Still true</h3>
+    <table>
+      <tbody>
+        <tr><td><code>/api/parent/events</code></td><td>Never implemented — 0 references in the handler</td></tr>
+        <tr><td><code>/healthz</code></td><td>Static stub; no DOWN/RECOVERED logic repo-wide</td></tr>
+        <tr><td>3 statuses</td><td>Still wrong: <code>not started</code> / <code>design only</code> / <code>blocked on Mac</code></td></tr>
+        <tr><td>6 gap tracks</td><td>Absent from the 27-entry seed (MuxBridge, MoshClone, Kilo/MiniMax/OCGo, antigravity, GPT 6.1 digests, Codex Cloud, Claude bake)</td></tr>
+        <tr><td>Seed drift</td><td>Zero across 10 passes (~92h) — 27 entries, byte-identical</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0">Superseded / corrected</h3>
+    <table>
+      <tbody>
+        <tr><td>“Binding bug”</td><td>Wrong. PR #80 was unmerged; the 52 placeholders were the reviewed-provenance gate working as designed</td></tr>
+        <tr><td>Discord status</td><td>First read used the legacy 8-entry page. Against the authoritative 27-entry seed it is also wrong</td></tr>
+        <tr><td>“No card can render”</td><td>Superseded by PR #97 — name/group/summary now render ungated</td></tr>
+        <tr><td>“No audit trail”</td><td>Wrong. <code>/api/v1/events</code> exists with before/after blobs on every mutation</td></tr>
+        <tr><td><code>cq</code> exit code</td><td>It exits 1 correctly; I mis-read a piped <code>$?</code> earlier</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="note warn">
+  <b>Model mislabel — the meta-finding.</b> Two panes advertised as “GPT 6.1” ran
+  MiniMax M3.1 Flash. Verified by status line, journal <code>model</code> field and process
+  flags, all agreeing. Any conclusion attributed to “GPT 6.1” from those panes is
+  <b>not</b> a GPT-6.1 result. The genuinely-GPT-6.1 pane was
+  <code>wF:p5</code> (“Fleet 6.1 Eval - GPT6.1”, GPT-6.1 Sol high) — it survives in workspace
+  <code>wF</code>, not in this one.
+</div>
+
+<!-- ══════════════════ NEXT ══════════════════ -->
+<h2>6 · What unblocks this</h2>
+<div class="grid3">
+  <div class="panel">
+    <h3 style="margin-top:0">Owner — 1 reply</h3>
+    <p class="mono-sm">Three statuses: still wrong, or correct values? This is the whole
+    critical path for row review.</p>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0">Owner — Access</h3>
+    <p class="mono-sm">Service token + <code>GET</code>-only path rule for
+    <code>/api/v1/*</code>. Unlocks live state, the 52-vs-27 question, and the
+    <code>/api/v1/events</code> audit trail.</p>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0">Owner — decisions</h3>
+    <p class="mono-sm">Merge PR #680. Check PR #678's attribution (that pane was
+    MiniMax M3.1 Flash, not GPT 6.1).</p>
+  </div>
+</div>
+
+<div class="note bad">
+  <b>Declined on purpose:</b> setting <code>reviewed=1</code> in production. Three rows are
+  known-wrong and seven carry internal-speak statuses that cannot be reviewed on evidence.
+  Bulk-setting would publish unverified copy as approved. Row-level with a receipt each.
+</div>
+
+<div class="note">
+  <b>Durable invariant</b> (stable across 10 commits touching the evaluated paths since
+  <code>d79702b</code>, out of 52 total on <code>main</code>): only
+  <code>7a5e059</code> (PR #97) touches <code>functions/api/display</code>,
+  <code>db/migrations</code>, the seed, or the <code>/api/parent</code> handler. Every other
+  commit is collector/jobs/CI. Re-verification is now more likely to catch my own bookkeeping
+  than new facts about the cockpit.
+</div>
+
+<p class="foot">
+  Generated 2026-10-28T09:36Z by pane <code>wG:p4</code> (workspace <code>wG</code> “~”, currently unlabeled;
+  previously <code>wF:p2</code> “Cockpit Eval (MiniMax M3.1)” in <code>wF</code> “Desk Workers 2”). Living document — update as the session progresses.
+  Read-only throughout: no production writes, no merges, no deploys.
+</p>
+
+</div>
+</body>
+</html>

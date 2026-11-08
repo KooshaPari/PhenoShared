@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/_full_tooling
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/_full_tooling/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/_full_tooling/.git
+branch: security/quinn-proto-0.11.19-rustls-0.23.45-p30
+head_sha: baf43bf4e1460a5e9a454782eb8ea891ab3e728a
+upstream: main
+upstream_sha: 26f8bef178e48c335f07be13d4d45ea8869f899a
+ahead_live: 1  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

@@ -1,0 +1,17 @@
+GAP START 2026-11-02T10:02:12Z
+PHASE 1 jcode d1
+MEASURED /Users/kooshapari/.jcode ->       73 entries
+PHASE 2 jcode d2 for big subdirs
+PHASE 2 done       48
+PHASE 3 trash
+MEASURED /Users/kooshapari/.Trash ->       16 entries
+PHASE 4 Library
+MEASURED /Users/kooshapari/Library ->      120 entries
+PHASE 5 CodeProjects total
+235207	/Users/kooshapari/CodeProjects
+PHASE 6 CodeProjects d1
+MEASURED /Users/kooshapari/CodeProjects ->       35 entries
+PHASE 7 Applications + Documents + Pictures top
+MEASURED /Users/kooshapari/Applications ->       25 entries
+MEASURED /Users/kooshapari/Documents ->        6 entries
+GAP ALL DONE 2026-11-02T10:19:28Z

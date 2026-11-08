@@ -1,0 +1,58 @@
+BEGIN .kcode 09:38:07
+1186	.kcode
+END .kcode 09:38:08
+BEGIN .helioslite 09:38:08
+158	.helioslite
+END .helioslite 09:38:08
+BEGIN .forge 09:38:08
+12006	.forge
+END .forge 09:39:30
+BEGIN .codex 09:39:30
+7479	.codex
+END .codex 09:39:55
+BEGIN .hermes 09:39:55
+2439	.hermes
+END .hermes 09:40:21
+BEGIN .claude 09:40:21
+1458	.claude
+END .claude 09:40:48
+BEGIN .cursor 09:40:48
+3149	.cursor
+END .cursor 09:40:51
+BEGIN .gemini 09:40:51
+185	.gemini
+END .gemini 09:40:53
+BEGIN .kiro 09:40:53
+5736	.kiro
+END .kiro 09:40:56
+BEGIN .chirp 09:40:56
+1	.chirp
+END .chirp 09:40:56
+BEGIN .paperclip 09:40:56
+1526	.paperclip
+END .paperclip 09:41:17
+BEGIN .cache 09:41:17
+10584	.cache
+END .cache 09:42:34
+BEGIN .npm 09:42:34
+4075	.npm
+END .npm 09:43:12
+BEGIN .cargo 09:43:12
+11228	.cargo
+END .cargo 09:44:50
+BEGIN .rustup 09:44:50
+13338	.rustup
+END .rustup 09:45:33
+BEGIN .bun 09:45:33
+10255	.bun
+END .bun 09:47:36
+BEGIN .gradle 09:47:36
+298	.gradle
+END .gradle 09:47:36
+BEGIN .nuget 09:47:36
+876	.nuget
+END .nuget 09:47:37
+BEGIN .docker 09:47:37
+1	.docker
+END .docker 09:47:37
+BEGIN .jcode 09:47:37

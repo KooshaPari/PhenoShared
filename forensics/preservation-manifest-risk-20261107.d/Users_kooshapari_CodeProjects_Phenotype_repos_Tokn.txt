@@ -1,0 +1,24 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/Tokn
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED,UNPUSHED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Tokn/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/Tokn/.git
+branch: security/quinn-proto-0.11.19-rustls-0.23.45
+head_sha: 90596ca0b0d345c5eb3b86dac83a0cc56a93b20f
+upstream: main
+upstream_sha: 833457296c0435d785b90e779db9a65fe6455d58
+ahead_live: 1  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+scripts/__pycache__/build_model_seed.cpython-312.pyc
+scripts/__pycache__/build_unified_ledger.cpython-312.pyc
+scripts/__pycache__/refresh_ledger.cpython-312.pyc
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|d76b2d787fe6b103b882e34fc3c0438e93b6c63c|WIP on security/quinn-proto-0.11.19-rustls-0.23.45: 90596ca fix(deps): bump quinn-proto 0.11.17→0.11.19, rustls 0.23.43→0.23.45
+stash@{1}|54b586431bf548ca76f8bf87f645cbbfe1524e2b|On main: WIP-pareto-rs-thiserror-20260910

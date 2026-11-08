@@ -1,0 +1,134 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-kmobile
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-kmobile/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-kmobile/.git
+branch: main
+head_sha: 178dcb788e359cdb36bfd1ef551f67385746de11
+upstream: origin/main
+upstream_sha: 178dcb788e359cdb36bfd1ef551f67385746de11
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.circleci/config.yml
+.editorconfig
+.github/CODEOWNERS
+.github/FUNDING.yml
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature_request.md
+.github/ISSUE_TEMPLATE/question.md
+.github/ISSUE_TEMPLATE/security_report.md
+.github/PULL_REQUEST_TEMPLATE.md
+.github/dependabot.yml
+.github/workflows/ci.yml
+.github/workflows/infisical.yml
+.github/workflows/release-attestation.yml
+.github/workflows/scorecard.yml
+.github/workflows/trunk-check.yml
+.gitignore
+.mergify.yml
+AGENTS.md
+CHANGELOG.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+Cargo.lock
+Cargo.toml
+LICENSE
+LICENSE-APACHE
+LICENSE-MIT
+PR_SUMMARY.md
+README.md
+SECURITY.md
+SPEC.md
+STATUS.md
+Taskfile.yml
+WORKLOG.md
+audit_scorecard.json
+coverage/SUMMARY.md
+coverage/lcov.info
+crates/kmobile-api/Cargo.toml
+crates/kmobile-api/src/main.rs
+crates/kmobile-cli/Cargo.toml
+crates/kmobile-cli/src/adapters/device.rs
+crates/kmobile-cli/src/adapters/material.rs
+crates/kmobile-cli/src/adapters/mcp.rs
+crates/kmobile-cli/src/adapters/mod.rs
+crates/kmobile-cli/src/adapters/plugin.rs
+crates/kmobile-cli/src/adapters/project.rs
+crates/kmobile-cli/src/adapters/serialization.rs
+crates/kmobile-cli/src/adapters/simulator.rs
+crates/kmobile-cli/src/adapters/testing.rs
+crates/kmobile-cli/src/main.rs
+crates/kmobile-core/Cargo.toml
+crates/kmobile-core/src/config.rs
+crates/kmobile-core/src/error.rs
+crates/kmobile-core/src/lib.rs
+crates/kmobile-core/src/ports/device.rs
+crates/kmobile-core/src/ports/material.rs
+crates/kmobile-core/src/ports/mcp.rs
+crates/kmobile-core/src/ports/mod.rs
+crates/kmobile-core/src/ports/plugin.rs
+crates/kmobile-core/src/ports/project.rs
+crates/kmobile-core/src/ports/serialization.rs
+crates/kmobile-core/src/ports/simulator.rs
+crates/kmobile-core/src/ports/testing.rs
+crates/kmobile-core/tests/device_port.rs
+crates/kmobile-core/tests/material_port.rs
+crates/kmobile-core/tests/mcp_port.rs
+crates/kmobile-core/tests/plugin_port.rs
+crates/kmobile-core/tests/project_port.rs
+crates/kmobile-core/tests/serialization_port.rs
+crates/kmobile-core/tests/simulator_port.rs
+crates/kmobile-core/tests/testing_port.rs
+crates/kmobile-mcp/Cargo.toml
+crates/kmobile-mcp/src/main.rs
+deny.toml
+docs/index.md
+docs/slsa.md
+docs/traceability.md
+just/phenotype.just
+justfile
+kmobile.toml
+llms.txt
+packages/kmobile-overlay/Cargo.lock
+packages/kmobile-overlay/Cargo.toml
+packages/kmobile-overlay/README.md
+packages/kmobile-overlay/crates/kmobile-bridge/Cargo.toml
+packages/kmobile-overlay/crates/kmobile-bridge/src/ffi.rs
+packages/kmobile-overlay/crates/kmobile-bridge/src/ipc.rs
+packages/kmobile-overlay/crates/kmobile-bridge/src/lib.rs
+packages/mcp-server/README.md
+renovate.json
+src/bin/desktop.rs
+src/cli.rs
+src/config.rs
+src/desktop/android_studio_integration.rs
+src/desktop/app.rs
+src/desktop/audio.rs
+src/desktop/computer_vision.rs
+src/desktop/ui.rs
+src/desktop/xcode_integration.rs
+src/device_basic.rs
+src/device_bridge.rs
+src/error.rs
+src/hardware_emulator.rs
+src/lib.rs
+src/main.rs
+src/mcp.rs
+src/mcp_server.rs
+src/project.rs
+src/simulator_basic.rs
+src/testing.rs
+src/utils.rs
+tests/sanity_check.rs
+trunk.yaml
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

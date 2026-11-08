@@ -1,0 +1,35 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/ResearchLedger
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/ResearchLedger/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/ResearchLedger/.git
+branch: docs/research-ledger-state-20261017
+head_sha: 3f3f9ed8cf5321cbc8f346afa511396a2cc61205
+upstream: origin/docs/research-ledger-state-20261017
+upstream_sha: 3f3f9ed8cf5321cbc8f346afa511396a2cc61205
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: no-mistakes;origin
+--- dirty files (names only) ---
+AGENTS.md
+LICENSE
+README.md
+audits/README.md
+audits/org-audit-snapshots/2026-08-11-backlog-cross-repo-researchledger-init.md
+audits/org-audit-snapshots/2026-08-29-preserved-wip-reconciliation.md
+docs/superpowers/plans/2026-07-20-researchledger-foundation.md
+docs/superpowers/plans/2026-08-13-release-candidate-p1-safety.md
+renovate.json
+scripts/ci_workflow.test.mjs
+--- untracked files (names only) ---
+.DS_Store
+.github/auto-merge.yml
+.github/workflows/auto-merge.yml
+.github/workflows/sonarcloud.yml
+ResearchLedger/.DS_Store
+sonar-project.properties
+--- stash list (ref|sha|subject) ---
+

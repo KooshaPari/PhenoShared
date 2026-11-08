@@ -1,0 +1,25 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/phenoAI-opencode-keypool
+bucket: STASHED
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: linked-worktree
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoAI/.git/worktrees/phenoAI-opencode-keypool
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenoAI/.git
+branch: codex/opencode-keypool
+head_sha: 401c8ef810ec47609b40bf1304fc65ade06e6f47
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+stash@{0}|dac64f0f37d078f6f1686ac63af80feb0435ab18|On test/browser-lease-soak: dolphin duplicate viewer work, superseded by b3d3b4a3a
+stash@{1}|0bdb2e36798025fa7a93cc594d955f232dcdea22|WIP on main: d3118fa3 docs: final handoff — 0 errors, 0 code warnings, 1 future-compat only
+stash@{2}|8739f1b3bf01cf93177b9b437bb0850ccd4eddb4|WIP on main: 9f856ace fix: resolve workspace compilation blockers
+stash@{3}|b97c4332168a4292c64f4a9504ab66fe3345ad33|WIP on main: 9f856ace fix: resolve workspace compilation blockers
+stash@{4}|7f4640dd6e6f0282169f45349cae489336a09dbd|WIP on main: 7d2f9d7 Merge branch 'absorb-playcua'

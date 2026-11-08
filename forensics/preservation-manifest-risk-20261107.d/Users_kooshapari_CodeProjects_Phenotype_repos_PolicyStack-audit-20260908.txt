@@ -1,0 +1,43 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PolicyStack-audit-20260908
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PolicyStack-audit-20260908/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PolicyStack-audit-20260908/.git
+branch: 7ee0c7f
+head_sha: 7ee0c7faaf8dea601fe2697e6b2909b14a9733f1
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.pre-commit-config.yaml
+AGENTS.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+README.md
+docs/boundary/PolicyStack.md
+docs/intent/PolicyStack.md
+docs/operations/iconography/SPEC.md
+docs/worklogs/README.md
+policies/repo/phenotype-canonical-write-guard.yaml
+policies/repo/phenotype-worktrees.yaml
+policies/repo/thegent.yaml
+renovate.json
+scripts/lane4_policy_contract_pr_stack_audit.py
+scripts/validate_e2e_matrix.py
+tests/unit/test_authorization.py
+tests/unit/test_authorization_repo_operations.py
+tests/unit/test_claude_hooks.py
+tests/unit/test_compiler.py
+tests/unit/test_interceptor.py
+tests/unit/test_runtime_artifacts.py
+tests/unit/test_runtime_context.py
+tools/audit_policy_rotation.py
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/isolated-acp-strict-hooks-20261017
+bucket: UNPUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY,CONFLICTED
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/isolated-acp-strict-hooks-20261017/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/isolated-acp-strict-hooks-20261017/.git
+branch: codex/isolated-acp-backtrace-20261018
+head_sha: 85865738d6447e0fb64fc36a69589c06ce689e6a
+upstream: codex/isolated-acp-strict-hooks-20261017
+upstream_sha: 625eeb097772c43ed936e032547663064e0efeab
+ahead_live: 1  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

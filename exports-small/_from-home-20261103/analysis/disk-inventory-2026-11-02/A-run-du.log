@@ -1,0 +1,33 @@
+JCODE_PROGRESS {"current":0,"total":291,"message":"starting"}
+JCODE_PROGRESS {"current":10,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":20,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":30,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":40,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":50,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":60,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":70,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":80,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":90,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":100,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":110,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":120,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":130,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":140,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":150,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":160,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":170,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":180,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":190,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":200,"total":291,"message":"dot entries"}
+JCODE_PROGRESS {"current":210,"total":291,"message":"non-dot entries"}
+JCODE_PROGRESS {"current":220,"total":291,"message":"non-dot entries"}
+JCODE_PROGRESS {"current":230,"total":291,"message":"non-dot entries"}
+JCODE_PROGRESS {"current":240,"total":291,"message":"non-dot entries"}
+JCODE_PROGRESS {"current":250,"total":291,"message":"non-dot entries"}
+JCODE_PROGRESS {"current":260,"total":291,"message":"non-dot entries"}
+JCODE_PROGRESS {"current":270,"total":291,"message":"non-dot entries"}
+JCODE_PROGRESS {"current":280,"total":291,"message":"non-dot entries"}
+JCODE_PROGRESS {"current":290,"total":291,"message":"non-dot entries"}
+JCODE_CHECKPOINT {"message":"du pass complete"}
+DOT_ROWS=     207
+NONDOT_ROWS=      84

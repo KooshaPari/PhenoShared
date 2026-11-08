@@ -1,0 +1,32 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-teamcomm
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-teamcomm/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-teamcomm/.git
+branch: chore/bump-trunk-action-20260911
+head_sha: 293ea4ce3ae2d8bcde0f0008beefda5056e5aa4f
+upstream: origin/chore/bump-trunk-action-20260911
+upstream_sha: 293ea4ce3ae2d8bcde0f0008beefda5056e5aa4f
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+AGENTS.md
+CODE_OF_CONDUCT.md
+Cargo.toml
+README.md
+crates/teamcomm-cli/Cargo.toml
+crates/teamcomm-client/Cargo.toml
+crates/teamcomm-daemon/Cargo.toml
+crates/teamcomm-mcp/Cargo.toml
+crates/teamcomm-protocol/Cargo.toml
+docs/disposition/w18b-fleet-manifest.md
+justfile
+renovate.json
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

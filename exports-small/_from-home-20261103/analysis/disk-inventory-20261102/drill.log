@@ -1,0 +1,20 @@
+DRILL START 2026-11-02T10:12:52Z
+--- scratch depth1
+scratch d1 done     5016
+--- scratch depth1 (all entries incl files)
+--- scratch non-dir files
+--- sessions: count + size + age
+sessions done 2026-11-02T10:17:02Z
+--- logs age buckets (MB)
+older_than_1d_MB 1718
+older_than_7d_MB 564
+older_than_30d_MB 216
+older_than_90d_MB 0
+--- trash depth1
+trash done 2026-11-02T10:17:02Z
+--- library depth1
+library done 2026-11-02T10:20:10Z
+--- codeprojects total + depth1
+235207	/Users/kooshapari/CodeProjects
+codeprojects done 2026-11-02T10:24:25Z
+DRILL ALL DONE 2026-11-02T10:24:25Z

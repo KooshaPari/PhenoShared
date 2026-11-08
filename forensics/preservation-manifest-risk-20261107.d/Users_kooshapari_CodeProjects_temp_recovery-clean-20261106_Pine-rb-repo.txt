@@ -1,0 +1,127 @@
+path: /Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Pine-rb-repo
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Pine-rb-repo/.git
+git_common_dir: /Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Pine-rb-repo/.git
+branch: main
+head_sha: 1f45768ae7de86436e317ba5414ce5950ea28dc8
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+.circleci/config.yml
+.editorconfig
+.gitattributes
+.github/CODEOWNERS
+.github/FUNDING.yml
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature_request.md
+.github/ISSUE_TEMPLATE/question.md
+.github/ISSUE_TEMPLATE/security_report.md
+.github/PULL_REQUEST_TEMPLATE.md
+.github/dependabot.yml
+.github/stale.yml
+.github/workflows/ci.yml
+.github/workflows/docs-validation.yml
+.github/workflows/docs.yml
+.github/workflows/governance.yml
+.github/workflows/infisical.yml
+.github/workflows/release-attestation.yml
+.github/workflows/release.yml
+.github/workflows/scorecard.yml
+.github/workflows/trufflehog.yml
+.github/workflows/trunk-check.yml
+.gitignore
+.gitleaks.toml
+.markdownlint.json
+.mergify.yml
+.pre-commit-config.yaml
+.trufflehogignore
+.trunk/trunk.yaml
+AGENTS.md
+CHANGELOG.md
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+Cargo.toml
+FUNDING.yml
+Justfile
+LICENSE
+LICENSE-APACHE
+LICENSE-MIT
+README.md
+SECURITY.md
+STATUS.md
+Taskfile.yml
+add_docs.py
+assets/brand/favicon.svg
+assets/brand/icon.svg
+audit_scorecard.json
+cliff.toml
+crates/pine-compat/Cargo.toml
+crates/pine-compat/src/lib.rs
+crates/pine-core/Cargo.toml
+crates/pine-core/src/lib.rs
+crates/pine-core/src/observability.rs
+crates/pine-core/src/ports/assets.rs
+crates/pine-core/src/ports/mod.rs
+crates/pine-core/src/ports/resolve.rs
+crates/pine-core/src/ports/section.rs
+crates/pine-core/src/ports/serialization.rs
+crates/pine-core/src/traits.rs
+crates/pine-core/src/types.rs
+crates/pine-loader/Cargo.toml
+crates/pine-loader/src/lib.rs
+crates/pine-loader/tests/binary_loader_integration_tests.rs
+crates/pine-nvms/Cargo.toml
+crates/pine-nvms/src/lib.rs
+crates/pine-syscall/Cargo.toml
+crates/pine-syscall/src/lib.rs
+crates/pine-syscall/src/linux.rs
+crates/pine-syscall/src/plugin.rs
+crates/pine-syscall/src/windows.rs
+crates/pine-syscall/tests/syscall_table_completeness_tests.rs
+deny.toml
+docs/.vitepress/config.mts
+docs/ARCHITECTURE.md
+docs/SSOT.md
+docs/index.md
+docs/journeys/manifests/README.md
+docs/operations/ADR-001-loader-port-architecture.md
+docs/operations/iconography/SPEC.md
+docs/operations/journey-traceability.md
+docs/package-lock.json
+docs/package.json
+docs/slsa.md
+docs/specs/SPEC.md
+docs/specs/acceptance/FR-1-binary-byte-loading.feature
+docs/specs/acceptance/FR-10-syscall-linux-table.feature
+docs/specs/acceptance/FR-11-linux-constant-coherence.feature
+docs/specs/acceptance/FR-12-windows-translator-constants.feature
+docs/specs/acceptance/FR-13-plugin-registry-routing.feature
+docs/specs/acceptance/FR-14-core-typed-model.feature
+docs/specs/acceptance/FR-2-loader-returns-file-bytes.feature
+docs/specs/acceptance/FR-3-parse-pe-binary.feature
+docs/specs/acceptance/FR-4-parse-elf-binary.feature
+docs/specs/acceptance/FR-5-asset-registry-duplicates-errors.feature
+docs/specs/acceptance/FR-6-symbol-resolution-ambiguous.feature
+docs/specs/acceptance/FR-7-section-reader-bounds.feature
+docs/specs/acceptance/FR-8-snapshot-serialization.feature
+docs/specs/acceptance/FR-9-runtime-adapters.feature
+docs/src/getting-started.md
+docs/src/index.md
+renovate.json
+trace-gate.toml
+trufflehog.yml
+trunk.yaml
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

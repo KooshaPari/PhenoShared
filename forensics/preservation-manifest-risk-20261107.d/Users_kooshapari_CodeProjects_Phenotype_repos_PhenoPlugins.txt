@@ -1,0 +1,45 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoPlugins
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoPlugins/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoPlugins/.git
+branch: main
+head_sha: 56549660a29490597f15bf9b330c79ea17c7decf
+upstream: origin/main
+upstream_sha: 56549660a29490597f15bf9b330c79ea17c7decf
+ahead_live: 0  behind_live: 0
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+AGENTS.md
+CLAUDE.md
+CODEOWNERS
+CODE_OF_CONDUCT.md
+Cargo.toml
+FUNDING.yml
+README.md
+audits/README.md
+audits/org-audit-snapshots/2026-08-11-backlog-cross-repo-phenoplugins-init.md
+crates/pheno-plugin-core/Cargo.toml
+crates/pheno-plugin-examples/Cargo.toml
+crates/pheno-plugin-git/Cargo.toml
+crates/pheno-plugin-sqlite/Cargo.toml
+crates/pheno-plugin-vessel/AGENTS.md
+crates/pheno-plugin-vessel/ARCHIVED-phenoVessel.md
+crates/pheno-plugin-vessel/Cargo.toml
+crates/pheno-plugin-vessel/fuzz/Cargo.toml
+crates/pheno-plugin-vessel/phenotype-vessel/coverage/tarpaulin-report.html
+crates/pheno-plugin-vessel/tarpaulin-report.json
+docs/history/phenoVessel/README.md
+docs/operations/iconography/SPEC.md
+docs/worklogs/README.md
+justfile
+renovate.json
+sonar-project.properties
+--- untracked files (names only) ---
+Cargo.lock
+--- stash list (ref|sha|subject) ---
+

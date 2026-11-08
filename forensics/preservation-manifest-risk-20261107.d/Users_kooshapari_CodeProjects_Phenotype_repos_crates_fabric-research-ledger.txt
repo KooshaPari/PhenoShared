@@ -1,0 +1,23 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/crates/fabric-research-ledger
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/crates/fabric-research-ledger/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/crates/fabric-research-ledger/.git
+branch: main
+head_sha: HEAD
+upstream: 
+upstream_sha: 
+ahead_live:   behind_live: 
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 0
+remotes: 
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+.gitignore
+Cargo.toml
+src/lib.rs
+--- stash list (ref|sha|subject) ---
+

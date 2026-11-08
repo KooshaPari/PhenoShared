@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/cockpit-source
+bucket: DIRTY
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/cockpit-source/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/cockpit-source/.git
+branch: fix/cockpit-evidence-cells-20261017
+head_sha: 0c5bb028c36a6c431ecc77b31a4e175ee15e0e54
+upstream: @{upstream}
+upstream_sha: GONE
+ahead_live: ERR  behind_live: ERR
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+dashboard/cockpit-dashboard-wrapper.bak-20261106-redaction
+--- stash list (ref|sha|subject) ---
+

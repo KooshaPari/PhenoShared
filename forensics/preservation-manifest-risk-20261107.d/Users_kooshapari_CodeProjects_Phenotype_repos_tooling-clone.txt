@@ -1,0 +1,21 @@
+path: /Users/kooshapari/CodeProjects/Phenotype/repos/tooling-clone
+bucket: CLEAN-PUSHED
+triggers: INPROGRESS,AHEAD,BEHIND,STASH,DIRTY
+repo_kind: plain-clone
+git_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/tooling-clone/.git
+git_common_dir: /Users/kooshapari/CodeProjects/Phenotype/repos/tooling-clone/.git
+branch: main
+head_sha: 0fa504228f499766b1eec2f5076520755f26fb16
+upstream: origin/main
+upstream_sha: 2feccc2f5b12c77785dda7960f7c31d25baf4e54
+ahead_live: 0  behind_live: 3
+in_progress_tsv: 
+in_progress_live: none  ()
+has_remote: 1
+remotes: origin
+--- dirty files (names only) ---
+
+--- untracked files (names only) ---
+
+--- stash list (ref|sha|subject) ---
+

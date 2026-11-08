@@ -1,0 +1,261 @@
+/Users/kooshapari/CodeProjects/agents/codex-sharecli-audit	DIRTY					DIRTY					none/UNBORN	2	0
+/Users/kooshapari/CodeProjects/ComfyUI/ComfyUI	DIRTY					DIRTY			0	0	none	2	0
+/Users/kooshapari/CodeProjects/docs/docs-5	UNPUSHED		AHEAD			DIRTY		UNPUSHED	1	0	none	6	0
+/Users/kooshapari/CodeProjects/docs/phenoDesign-visual-production-v2	UNPUSHED		AHEAD					UNPUSHED	2	0	none	0	0
+/Users/kooshapari/CodeProjects/Exports/analysis	DIRTY					DIRTY					none	118	0
+/Users/kooshapari/CodeProjects/herdr-pr/herdr-wtrees/docs-intent-evaluation-20261017	DIRTY					DIRTY					none	287	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/_full_agentapi	DIRTY			BEHIND		DIRTY			0	4	none	4606	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/_full_AgilePlus	UNPUSHED		AHEAD			DIRTY		UNPUSHED	1	0	none	3	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/_full_HeliosLab	CLEAN-PUSHED			BEHIND					0	114	none	0	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/_full_tooling	UNPUSHED		AHEAD					UNPUSHED	1	0	none	0	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/.consolidation-work	DIRTY					DIRTY					none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/.wtree/economy-cleanup-20261016	DIRTY					DIRTY			0	0	none/GONE	7	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/.wtree/tracera-docs-gap-20261014	STASHED				STASH				0	0	none	0	2
+/Users/kooshapari/CodeProjects/Phenotype/repos/.wtree/tracera-docs-otel-20261014	STASHED				STASH				0	0	none	0	2
+/Users/kooshapari/CodeProjects/Phenotype/repos/.wtree/tracera-pr1173-rebase	STASHED				STASH				0	0	none	0	2
+/Users/kooshapari/CodeProjects/Phenotype/repos/Agentora	UNPUSHED		AHEAD	BEHIND		DIRTY		UNPUSHED	173	172	none	137	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus	STASHED				STASH				0	0	none	0	2
+/Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-a-plus-completion-WP01.bak	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-a-plus-completion-WP01.recovered-20260822	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/AgilePlus-recovered-20260822	DIRTY					DIRTY			0	0	none	215	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-wtrees/intent-usability-20261016	DIRTY				STASH	DIRTY			0	0	none	3	2
+/Users/kooshapari/CodeProjects/Phenotype/repos/agileplus-wtrees/mcp-core-readiness-recovery	DIRTY				STASH	DIRTY			0	0	none	3	2
+/Users/kooshapari/CodeProjects/Phenotype/repos/Apisync	UNPUSHED		AHEAD			DIRTY		UNPUSHED	1	0	none	5	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/argis-extensions	DIRTY					DIRTY			0	0	none	330	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/asset-engine	DIRTY					DIRTY			0	0	none	3	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/bomniroute-prs/upstream	DIRTY				STASH	DIRTY			0	0	none	3417	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/CivicSurvival-public	UNPUSHED		AHEAD		STASH	DIRTY		UNPUSHED	8	0	none	3	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/Civis-intent-audit-20261016	DIRTY			BEHIND		DIRTY			0	6	none	12	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/cmux-audit-20261017	UNPUSHED		AHEAD			DIRTY		UNPUSHED	1	0	none	16256	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/cockpit-source	DIRTY					DIRTY			0	0	none/GONE	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/crates/fabric-research-ledger	DIRTY					DIRTY					none/UNBORN	3	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/cvp-fixture	DIRTY					DIRTY					none	504	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/cvp-fixture/thegent	DIRTY					DIRTY					none	2547	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/DataKit	UNPUSHED		AHEAD			DIRTY		UNPUSHED	3	0	none	3	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/Grapheon	UNPUSHED		AHEAD			DIRTY		UNPUSHED	1	0	none	10298	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops	DIRTY					DIRTY			0	0	none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/harness-ops-bridge-20261019	CLEAN-PUSHED			BEHIND					0	24	none	0	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk	DIRTY					DIRTY			0	0	none/GONE	3	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/HarnessDesk-wtrees/isolated-acp-strict-hooks-20261017	UNPUSHED		AHEAD					UNPUSHED	1	0	none	0	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/helios-cli	DIRTY			BEHIND	STASH	DIRTY			0	1	none	1	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/HeliosLab	DIRTY			BEHIND	STASH	DIRTY			0	4	none	8	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode	UNPUSHED		AHEAD		STASH	DIRTY		UNPUSHED	1	0	none	1	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-231-design	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-231-impl	DIRTY				STASH	DIRTY			0	0	none	1	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-231-ownership	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-acp-native	STASHED				STASH						none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-decollide-kcode-r2	DIRTY				STASH	DIRTY			0	0	none	5	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-dev-isolation-review-followup	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-dev-isolation-socket-review	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-dev-isolation-storage-followup	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fix-sdk-paths	STASHED			BEHIND	STASH				0	17	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fix-tui-regressions	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fix-unused-import	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-1-badger	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-2-crane	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-3-eagle	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-4-horse	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-5-mantis	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-fp-6-raven	STASHED				STASH						none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-native-wake-receipts	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-patch	UNPUSHED		AHEAD			DIRTY		UNPUSHED	5	0	none	10	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-poke-context	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-grok-dev-auth	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-minor-review-fixes	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-pid-test-windows	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-review-scope	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-reviewed-fixes	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr27-reviewed-fixes-b	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr8-on-upstream-20261005	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-pr8-review	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-rebase-v0.90	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-src	CLEAN-PUSHED			BEHIND					0	11116	none	0	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-stack-reland	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-upstream-issue-draft	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/jcode-upstream-sync	STASHED				STASH						none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/job-cockpit-bridge-wt	DIRTY			BEHIND		DIRTY			0	7	none	24	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/kcode-wtrees/docs-intent-evaluation-20261016	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/kcode-wtrees/qualification-no-proxy-20261018	STASHED				STASH				0	0	none	0	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/khostty	STASHED				STASH				0	0	none	0	15
+/Users/kooshapari/CodeProjects/Phenotype/repos/khostty-wtrees/docs-intent-evaluation-20261016	UNPUSHED		AHEAD		STASH	DIRTY		UNPUSHED	6	0	none/GONE	305	15
+/Users/kooshapari/CodeProjects/Phenotype/repos/KooshaPari/phenotype-tooling	STASHED				STASH						none	0	2
+/Users/kooshapari/CodeProjects/Phenotype/repos/local-ops-source	UNPUSHED		AHEAD	BEHIND		DIRTY		UNPUSHED	1	5	none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/Logify	DIRTY					DIRTY			0	0	none	4	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/lynkr-contribution-ly01-20260904	UNPUSHED		AHEAD			DIRTY		UNPUSHED	1	0	none	611	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/MCPForge-wtrees/MCPForge	DIRTY					DIRTY					none	2	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/MCPForge-wtrees/mcpforge-workflow-fix	DIRTY					DIRTY			0	0	none	10	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/Melosviz	DIRTY			BEHIND		DIRTY			0	25	none	17	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/nanovms	UNPUSHED		AHEAD			DIRTY		UNPUSHED	3	0	none	143	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/nanovms-wtrees/kvm-fail-closed-20260908	DIRTY					DIRTY			0	0	none	131	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/no-mistakes	DIRTY					DIRTY					none	3	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/OmniRoute	DIRTY				STASH	DIRTY			0	0	none	52	3
+/Users/kooshapari/CodeProjects/Phenotype/repos/pheno	UNPUSHED		AHEAD	BEHIND	STASH	DIRTY		UNPUSHED	4	21	none	27	7
+/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-harness	DIRTY			BEHIND		DIRTY			0	37	none	165	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/pheno-runtime-config	DIRTY					DIRTY			0	0	none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenoAI	DIRTY				STASH	DIRTY			0	0	none	1	5
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenoAI-wtrees/trunk-action-repair	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps	DIRTY					DIRTY			0	0	none	5	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoApps-wtrees/completion-audit-20261016	DIRTY					DIRTY					none	4	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot	STASHED				STASH				0	0	none	0	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-audit-20261017	DIRTY			BEHIND		DIRTY			0	34	none	26	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-bridge-restore-20261019	DIRTY					DIRTY			0	0	none	15	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-fail-closed	DIRTY			BEHIND		DIRTY			0	34	none	27	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-fail-closed-pristine	DIRTY			BEHIND		DIRTY			0	34	none	27	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-mapping-concurrency-20261019	DIRTY					DIRTY			0	0	none	28	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-coda-standalone-clone	DIRTY					DIRTY					none	28	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-doc-links-gate-20261018	DIRTY					DIRTY			0	0	none	27	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-docket-refresh-20261019	DIRTY					DIRTY					none	25	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-startup-failure-diagnostics	DIRTY					DIRTY			0	0	none	26	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot-webhook-bounds-20261019	DIRTY					DIRTY			0	0	none	25	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenobot-wtrees/docs-intent-evaluation-20261017	DIRTY					DIRTY					none	26	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoBot.worktree-bak-20261021T150503	DIRTY					DIRTY					none	22	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoCompose-wtrees/driver-config-acceptance-20260908	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenodag	DIRTY					DIRTY			0	0	none	12	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenoDesign	DIRTY					DIRTY			0	0	none	44	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoFastMCP	UNPUSHED		AHEAD	BEHIND		DIRTY		UNPUSHED	1	1	none	5	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenoForge	DIRTY					DIRTY			0	0	none	6	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenoForge-wtrees/pointer-rewrite	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoHandbook-pr109	DIRTY					DIRTY			0	0	none	33	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoInfra	UNPUSHED		AHEAD			DIRTY		UNPUSHED	2	0	none	374	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab	UNPUSHED		AHEAD		STASH	DIRTY		UNPUSHED	39	0	none	1	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoLab-d2-cifull	STASHED				STASH						none	0	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMCPServers	UNPUSHED		AHEAD	BEHIND	STASH			UNPUSHED	6	4	none	0	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMLX	DIRTY					DIRTY					none	4376	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoMLX-d2-ci	DIRTY					DIRTY			0	0	none	4375	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoObservability	DIRTY				STASH	DIRTY					none/UNBORN	741	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoPlugins	DIRTY					DIRTY			0	0	none	26	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-d1-nontq	DIRTY			BEHIND		DIRTY			0	219	none	7	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs-wtrees/PhenoSpecs	DIRTY					DIRTY					none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs-wtrees/phenospecs-scorecard-fix	DIRTY					DIRTY			0	0	none	78	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoSpecs-wtrees/phenospecs-workflow-fix	DIRTY					DIRTY			0	0	none	78	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoTooling	UNPUSHED		AHEAD		STASH			UNPUSHED	2	0	none	0	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-fabric	CLEAN-PUSHED			BEHIND					0	1	none	0	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-go-sdk-wtrees/devhex-package-docs	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-infra	UNPUSHED		AHEAD	BEHIND		DIRTY		UNPUSHED	1	9	none	128	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-journeys-wtrees/ocr-error-exit	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-omlx	DIRTY			BEHIND		DIRTY			0	99	none	4377	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-python-sdk-wtrees/install-docs	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry	DIRTY				STASH	DIRTY			0	0	none	9	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry-wtrees/instinct-python-runtime-20261012	DIRTY				STASH	DIRTY			0	0	none	1	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-registry-wtrees/phenotype-registry	DIRTY					DIRTY			0	0	none	646	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-teamcomm	DIRTY					DIRTY			0	0	none	12	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling	CONFLICTED				STASH	DIRTY	CONFLICTED				none/UNBORN	30500	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-mergify	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-wtrees/pheno-forge-scaffold	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-wtrees/redispatch-origin-main-candidate	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotype-tooling-wtrees/redispatch-state-fix	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenotypeActions-wtrees/template-sync-20260908	DIRTY					DIRTY			0	0	none	20	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/phenoUtils-wtrees/utils01-20260908	UNPUSHED		AHEAD			DIRTY		UNPUSHED	2	0	none	21	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PhenoVCS	DIRTY					DIRTY			0	0	none	21	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/Pine	UNPUSHED		AHEAD			DIRTY		UNPUSHED	2	0	none	14	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/Planify2	DIRTY			BEHIND		DIRTY			0	8	none	11	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PlayCua	UNPUSHED		AHEAD			DIRTY		UNPUSHED	1	0	none	6	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/PolicyStack-audit-20260908	DIRTY					DIRTY					none	23	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/portage	DIRTY					DIRTY			0	0	none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/portage-d2-publish	DIRTY					DIRTY					none	3	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/pr567-restoration	UNPUSHED		AHEAD		STASH	DIRTY		UNPUSHED	1	0	none/GONE	1	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/Quillr	DIRTY					DIRTY			0	0	none	20	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/RepoLedger	DIRTY					DIRTY			0	0	none	10	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/research/audit-system	DIRTY					DIRTY					none	45	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/ResearchLedger	DIRTY					DIRTY			0	0	none	16	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/resume-all-wtrees/protocol-acceptance-20260908	DIRTY					DIRTY			0	0	none	64	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/rule30-research	DIRTY					DIRTY			0	0	none	3	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/SessionLedger	UNPUSHED		AHEAD		STASH	DIRTY		UNPUSHED	1	0	none	195	2
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli	STASHED				STASH				0	0	none	0	28
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/decompose-rest-2026-10-17	UNPUSHED		AHEAD	BEHIND	STASH			UNPUSHED	5	78	none	0	28
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/dedup-ci-workflow-20261017	STASHED			BEHIND	STASH				0	72	none	0	28
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/docs-intent-evaluation-20261016	STASHED				STASH				0	0	none	0	28
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/docs-rustdoc-more-20261017	STASHED				STASH				0	0	none	0	28
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/fix-run-fail-closed-20261017	UNPUSHED		AHEAD	BEHIND	STASH			UNPUSHED	2	81	none	0	28
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/fix-zig-404	DIRTY				STASH	DIRTY					none	3449	28
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/refactor-session-cmd-exhaustiveness-20261017	STASHED				STASH				0	0	none	0	28
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/teamcomm-workspace-2026-10-17	UNPUSHED		AHEAD	BEHIND	STASH			UNPUSHED	4	78	none	0	28
+/Users/kooshapari/CodeProjects/Phenotype/repos/sharecli-worktrees/test-gateway-tools-coverage	STASHED				STASH				0	0	none	0	28
+/Users/kooshapari/CodeProjects/Phenotype/repos/Sidekick	DIRTY					DIRTY			0	0	none	40	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/Stashly	UNPUSHED		AHEAD			DIRTY		UNPUSHED	1	0	none	5	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/Stashly-audit-20260908	DIRTY					DIRTY					none	8	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/substrate	UNPUSHED		AHEAD		STASH	DIRTY		UNPUSHED	1	0	none	57	1
+/Users/kooshapari/CodeProjects/Phenotype/repos/Tasken	DIRTY					DIRTY			0	0	none	15	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/tgt	DIRTY			BEHIND		DIRTY			0	239	none	133	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/thegent	UNPUSHED		AHEAD	BEHIND		DIRTY		UNPUSHED	1	1	none	75	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/Tokn	UNPUSHED		AHEAD		STASH	DIRTY		UNPUSHED	1	0	none	3	2
+/Users/kooshapari/CodeProjects/Phenotype/repos/tooling-clone	CLEAN-PUSHED			BEHIND					0	3	none	0	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/Tracera	STASHED				STASH				0	0	none	0	2
+/Users/kooshapari/CodeProjects/Phenotype/repos/Tracera-intent-audit-20261016	STASHED			BEHIND	STASH				0	28	none	0	2
+/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/KooshaPari-public-sync-20260909	DIRTY					DIRTY			0	0	none	211	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/phenoAI-opencode-keypool	STASHED				STASH						none	0	5
+/Users/kooshapari/CodeProjects/Phenotype/repos/worktrees/phenotype-fleet-ops	DIRTY					DIRTY			0	0	none	19	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/worldspheremod-audit-tmp	DIRTY					DIRTY			0	0	none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/wt-agentora-clippy-20260911	ORPHANED	INPROGRESS									orphaned-worktree		
+/Users/kooshapari/CodeProjects/Phenotype/repos/wt-airlock-pr16-observer-failures	DIRTY					DIRTY					none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/wt-bifrost-license-20260911	DIRTY					DIRTY			0	0	none	7	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/wt-byteport-tauri-20260911	DIRTY					DIRTY			0	0	none	2	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/wt-PhenoLab-rebase	DIRTY					DIRTY					none	167	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-aa-dep-AirLock	DIRTY			BEHIND		DIRTY			0	1	none	3	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-archive-phenoData	DIRTY					DIRTY			0	0	none	92	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-archive-phenotype-org-governance	DIRTY					DIRTY			0	0	none	503	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-atoms.tech	DIRTY					DIRTY			0	0	none	505	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-audit-system	DIRTY					DIRTY			0	0	none	459	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-clap-ext	DIRTY					DIRTY			0	0	none	48	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-cockpit	DIRTY					DIRTY			0	0	none	8	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-eyetracker	DIRTY					DIRTY			0	0	none	134	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-hfscope	DIRTY					DIRTY			0	0	none	81	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-kmobile	DIRTY					DIRTY			0	0	none	114	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-local-ops	DIRTY					DIRTY			0	0	none	32	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-localbase	DIRTY					DIRTY			0	0	none	637	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-forensic-audit/zz-forensic-zz-pheno	DIRTY					DIRTY			0	0	none	9855	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoJourneys	UNPUSHED		AHEAD					UNPUSHED	1	0	none	0	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-merge-unk-PhenoUtils	DIRTY					DIRTY			0	0	none	19	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura	DIRTY			BEHIND		DIRTY			0	8	none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000	DIRTY					DIRTY					none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000-md060	DIRTY					DIRTY					none	2	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000-md060-r2	DIRTY					DIRTY					none	2	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000-md060-r3	DIRTY					DIRTY					none	2	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000-md060-r4	DIRTY					DIRTY					none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/economic-organism-000-md060-r5	DIRTY					DIRTY					none	2	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/security-guard-hook-audit	DIRTY					DIRTY					none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/security-hook-audit-format	DIRTY					DIRTY					none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/security-hook-audit-prepared	DIRTY					DIRTY					none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/security-hook-audit-prettier-exact	DIRTY					DIRTY					none	2	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-pause-inc-Parpoura-wtrees/trunk-format-integration	DIRTY					DIRTY					none	1	0
+/Users/kooshapari/CodeProjects/Phenotype/repos/zz-phenokits-commons	DIRTY					DIRTY			0	0	none	74	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/AgilePlus-rb-repo	DIRTY					DIRTY					none	3793	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Eventra-rb-repo	DIRTY					DIRTY					none	130	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/forgecode-rb-repo	DIRTY					DIRTY					none	1433	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Melosviz-rb-repo	DIRTY					DIRTY					none	587	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/PhenoFastMCP-rb-repo	DIRTY					DIRTY					none	1308	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/PhenoProc-rb-repo	DIRTY					DIRTY					none	2123	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/phenotype-landing-rb-repo	DIRTY					DIRTY					none	551	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/phenotype-registry-rb-repo	DIRTY					DIRTY					none	2635	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/PhenoVCS-rb-repo	DIRTY					DIRTY					none	161	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Pine-rb-repo	DIRTY					DIRTY					none	107	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Quillr-rb-repo	DIRTY					DIRTY					none	156	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Sidekick-rb-repo	DIRTY					DIRTY					none	247	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Stashly-rb-repo	DIRTY					DIRTY					none	104	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Stashly-rb-repo-exact	DIRTY					DIRTY					none	105	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Stashly-rb2-repo	DIRTY					DIRTY					none	104	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Stashly-rb2-repo2	DIRTY					DIRTY					none	105	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Tasken-rb-repo	DIRTY					DIRTY					none	222	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Tasken-rb-repo2	DIRTY					DIRTY					none	223	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/Tracera-rb-repo	DIRTY					DIRTY					none	2141	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/zz-localbase-rb-repo	DIRTY					DIRTY					none	637	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/zz-Parpoura-rb-repo	DIRTY					DIRTY					none	655	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/zz-QuadSGM-rb-repo	DIRTY					DIRTY					none	713	0
+/Users/kooshapari/CodeProjects/temp/recovery-20261106/zz-rich-cli-kit-rb-repo	DIRTY					DIRTY					none	245	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Eventra-rb-repo	DIRTY					DIRTY					none	130	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/PhenoFastMCP-rb-repo	DIRTY					DIRTY					none	1308	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/PhenoProc-rb-repo	DIRTY					DIRTY					none	2123	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/phenotype-landing-rb-repo	DIRTY					DIRTY					none	551	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/PhenoVCS-rb-repo	DIRTY					DIRTY					none	161	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Pine-rb-repo	DIRTY					DIRTY					none	107	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Quillr-rb-repo	DIRTY					DIRTY					none	156	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Sidekick-rb-repo	DIRTY					DIRTY					none	247	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Stashly-rb-repo	DIRTY					DIRTY					none	104	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Stashly-rb2-repo	DIRTY					DIRTY					none	104	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/Tasken-rb-repo	DIRTY					DIRTY					none	222	0
+/Users/kooshapari/CodeProjects/temp/recovery-clean-20261106/zz-rich-cli-kit-rb-repo	DIRTY					DIRTY					none	245	0
+/Users/kooshapari/CodeProjects/temp/stashverify.22DUrv	DIRTY					DIRTY					none/UNBORN	35	0
+/Users/kooshapari/CodeProjects/temp/stashverify.APF0xm	DIRTY					DIRTY					none/UNBORN	38	0
+/Users/kooshapari/CodeProjects/temp/stashverify.KgChMD	DIRTY					DIRTY					none/UNBORN	20	0
+/Users/kooshapari/CodeProjects/temp/stashverify.NvCHdO	DIRTY					DIRTY					none/UNBORN	38	0
+/Users/kooshapari/CodeProjects/Tracera	UNPUSHED		AHEAD	BEHIND		DIRTY		UNPUSHED	11	1	none	6	0
