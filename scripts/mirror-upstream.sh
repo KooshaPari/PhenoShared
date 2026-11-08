@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mirror all upstream fastmcp branches and tags into KooshaPari/PhenoFastMCP.
+# Mirror all upstream fastmcp branches and tags into <REDACTED>/PhenoFastMCP.
 # Does NOT push refs/pull/* (GitHub rejects hidden refs on forks).
 set -euo pipefail
 

@@ -20,7 +20,7 @@ git push origin 'refs/heads/*:refs/heads/*'
 git push origin 'refs/tags/*:refs/tags/*'
 ```
 
-Verified on fork day: **140 branches**, **105 tags** on `KooshaPari/PhenoFastMCP`.
+Verified on fork day: **140 branches**, **105 tags** on `<REDACTED>/PhenoFastMCP`.
 
 Pull-request heads are preserved **locally** in the mirror bare repo at
 `fastmcp.git` for cherry-pick / merge review. They cannot live on GitHub as refs.
