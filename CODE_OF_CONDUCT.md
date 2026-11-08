@@ -133,7 +133,7 @@ For answers to common questions about this code of conduct, see the FAQ at
 
 - **Email**: conduct@phenotype.local (placeholder)
 - **GitHub**: Open a private security/advisory report via
-  `https://github.com/kooshapari/substrate/security/advisories/new`
-- **In-repo**: Tag `@KooshaPari/core` CODEOWNERS in a private issue
+  `https://github.com/KooshaPari/substrate/security/advisories/new`
+- **In-repo**: Tag `@<REDACTED>/core` CODEOWNERS in a private issue
 
 Maintainers are listed in `.github/CODEOWNERS`.

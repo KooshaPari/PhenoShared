@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `LICENSE-MIT` — MIT license.
 - `AGENTS.md` — AI-agent context.
 - `llms.txt` — LLM-facing context (per AGENTS.md convention).
-- `CODEOWNERS` — @KooshaPari owns all paths.
+- `CODEOWNERS` — @<REDACTED> owns all paths.
 - `flake.nix` — nix dev shell (ADR-039).
 - `.github/workflows/ci.yml` — CI gate (build + test + chaos + bench + clippy).
 - `llvm-cov.toml` — 60 % line coverage gate (federated-service tier, ADR-040).

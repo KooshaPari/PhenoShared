@@ -1,4 +1,4 @@
-# Contributing to kooshapari/substrate
+# Contributing to <REDACTED>/substrate
 
 > **Status:** Phase 0 scaffold (re-mediated 2026-07-08). This document is
 > authoritative for the engineering workflow. For non-normative overview see

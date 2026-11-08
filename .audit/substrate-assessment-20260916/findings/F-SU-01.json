@@ -1,0 +1,17 @@
+{
+  "kind": "finding",
+  "schema_version": "1.0.0",
+  "id": "F-SU-01",
+  "record_status": "OPERATIONAL",
+  "title": "Substrate sets testing benchmark for portfolio",
+  "description": "2,471 test files across 935K LOC (2.6% file ratio). This is the strongest test coverage in the portfolio and should be used as a template for other repos.",
+  "severity": "INFO",
+  "category": "TESTING_BENCHMARK",
+  "evidence_basis": "find . -name *test*.rs = 2,471; wc -l = 935,232",
+  "scope": "Rust workspace",
+  "owner": "Substrate maintainers",
+  "action_class": "LEVERAGE",
+  "remediation": "Document Substrate's test patterns. Consider shared test infrastructure via phenotype-test-infra.",
+  "dependencies": [],
+  "created_at": "2026-09-16T21:48:00-07:00"
+}

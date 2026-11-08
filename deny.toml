@@ -1,4 +1,4 @@
-# cargo-deny configuration for kooshapari/substrate
+# cargo-deny configuration for <REDACTED>/substrate
 # Phase 0 (P0.1). CI runs `cargo deny check` on every PR (P0.2).
 # See CONTRIBUTING.md §9 for the dependency policy.
 

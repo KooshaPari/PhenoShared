@@ -1,4 +1,4 @@
-# Architecture — kooshapari/substrate
+# Architecture — <REDACTED>/substrate
 
 > **Status:** Phase 0 scaffold (re-mediated 2026-07-08)
 > **Crate taxonomy follows post-`cb9a3e7` psub- rename.** Where older docs
@@ -25,7 +25,7 @@ breaking a single adapter.
 ## 2. Workspace layout
 
 ```
-kooshapari/substrate/
+<REDACTED>/substrate/
 ├── Cargo.toml                    # workspace; rust-version=1.80
 ├── Cargo.lock                    # committed
 ├── Containerfile                 # container build

@@ -2,7 +2,7 @@
   
 ## Project Context  
   
-Substrate is a Rust workspace providing shared infrastructure for the KooshaPari ecosystem.  
+Substrate is a Rust workspace providing shared infrastructure for the <REDACTED> ecosystem.  
   
 ## Build  
   

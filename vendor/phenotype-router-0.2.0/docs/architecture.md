@@ -16,7 +16,7 @@ phenotype-router/
 ├── CHANGELOG.md            # cliff-style
 ├── LICENSE-MIT             # MIT license
 ├── AGENTS.md               # AI-agent context
-├── CODEOWNERS              # @KooshaPari owns all
+├── CODEOWNERS              # @<REDACTED> owns all
 ├── flake.nix               # nix dev shell (ADR-039)
 ├── .github/
 │   └── workflows/ci.yml    # CI gate

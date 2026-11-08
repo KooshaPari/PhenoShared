@@ -18,7 +18,7 @@ Python MCP servers for substrate inbound adapters.
 
 ## Dispatch MCP (OmniRoute tiers)
 
-Absorbs `KooshaPari/dispatch-mcp`. Exposes per-tier tools (`dispatch_worker`, `dispatch_main`, …), `dispatch_custom`, `dispatch_health`, and `dispatch_liveness`.
+Absorbs `<REDACTED>/dispatch-mcp`. Exposes per-tier tools (`dispatch_worker`, `dispatch_main`, …), `dispatch_custom`, `dispatch_health`, and `dispatch_liveness`.
 
 ### Tools
 
