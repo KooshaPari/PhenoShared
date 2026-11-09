@@ -1,0 +1,256 @@
+{
+  "$schema": "./apps.schema.json",
+  "_comment": "Data-driven manifest for Register-StartMenuApps.ps1. One entry per Phenotype web app. Each shortcut launches the app in DEV/HMR mode (live reload), pointing the Electrobun shell at the running dev server, NOT a frozen production bundle. Extend this list to cover all 13 known runnable apps: AgilePlus + 12 discovered (10 WEB-APP, 2 DESKTOP-APP). See docs/app-inventory.md.",
+  "startMenuFolder": "Phenotype Apps",
+  "apps": [
+    {
+      "name": "AgilePlus",
+      "appId": "com.phenotype.agileplus",
+      "repoPath": "C:/Users/koosh/Dev/AgilePlus",
+      "devServer": {
+        "cwd": "crates/agileplus-dashboard/web",
+        "command": "bun run dev",
+        "url": "http://localhost:5173",
+        "port": 5173
+      },
+      "backend": {
+        "cwd": ".",
+        "command": "cargo run -p agileplus-api",
+        "port": 4000
+      },
+      "electrobunBuildDir": "build/dev-win-x64/AgilePlus",
+      "ico": "assets/brand/app.ico"
+    },
+    {
+      "name": "phenodocs",
+      "appId": "com.phenotype.phenodocs",
+      "repoPath": "https://github.com/KooshaPari/phenodocs",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm run dev",
+        "url": null,
+        "port": null
+      },
+      "class": "WEB-APP",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "Planify",
+      "appId": "com.phenotype.planify",
+      "repoPath": "https://github.com/KooshaPari/Planify",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm run dev",
+        "url": null,
+        "port": null
+      },
+      "class": "WEB-APP",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "OmniRoute",
+      "appId": "com.phenotype.omniroute",
+      "repoPath": "https://github.com/KooshaPari/OmniRoute",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm run dev",
+        "url": null,
+        "port": null
+      },
+      "class": "WEB-APP",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "phenoRouterMonitor",
+      "appId": "com.phenotype.phenoroutermonitor",
+      "repoPath": "https://github.com/KooshaPari/phenoRouterMonitor",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm run dev",
+        "url": null,
+        "port": null
+      },
+      "class": "WEB-APP",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "AtomsBot",
+      "appId": "com.phenotype.atomsbot",
+      "repoPath": "https://github.com/KooshaPari/AtomsBot",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm run dev",
+        "url": null,
+        "port": null
+      },
+      "class": "WEB-APP",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "HeliosLab",
+      "appId": "com.phenotype.helioslab",
+      "repoPath": "https://github.com/KooshaPari/HeliosLab",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm run dev",
+        "url": null,
+        "port": null
+      },
+      "class": "DESKTOP-APP",
+      "hasDesktopShell": true,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "AppGen",
+      "appId": "com.phenotype.appgen",
+      "repoPath": "https://github.com/KooshaPari/AppGen",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm start",
+        "url": null,
+        "port": null
+      },
+      "class": "WEB-APP",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "phenotype-auth-ts",
+      "appId": "com.phenotype.phenotypeauthts",
+      "repoPath": "https://github.com/KooshaPari/phenotype-auth-ts",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm run dev",
+        "url": null,
+        "port": null
+      },
+      "class": "WEB-APP",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "helios-router",
+      "appId": "com.phenotype.heliosrouter",
+      "repoPath": "https://github.com/KooshaPari/helios-router",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm run dev",
+        "url": null,
+        "port": null
+      },
+      "class": "WEB-APP",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "chatta",
+      "appId": "com.phenotype.chatta",
+      "repoPath": "https://github.com/KooshaPari/chatta",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm run dev",
+        "url": null,
+        "port": null
+      },
+      "class": "WEB-APP",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "phenotype-org-governance",
+      "appId": "com.phenotype.phenotypeorggovernance",
+      "repoPath": "https://github.com/KooshaPari/phenotype-org-governance",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm run dev",
+        "url": null,
+        "port": null
+      },
+      "class": "WEB-APP",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "slickport",
+      "appId": "com.phenotype.slickport",
+      "repoPath": "https://github.com/KooshaPari/slickport",
+      "devServer": {
+        "cwd": ".",
+        "command": "npm run dev",
+        "url": null,
+        "port": null
+      },
+      "class": "DESKTOP-APP",
+      "hasDesktopShell": true,
+      "ico": null,
+      "_needsIco": true
+    },
+    {
+      "name": "BytePort",
+      "appId": "com.phenotype.byteport",
+      "repoPath": "C:/Users/koosh/Dev/BytePort",
+      "devServer": {
+        "cwd": "frontend/web",
+        "command": "npm run dev",
+        "url": "http://localhost:5173",
+        "port": 5173
+      },
+      "class": "DESKTOP-APP",
+      "hasDesktopShell": true,
+      "shell": "tauri",
+      "shellBuildDir": "frontend/web/src-tauri/target/release",
+      "ico": "frontend/web/src-tauri/icons/icon.ico",
+      "_note": "SvelteKit + Tauri shell (Tauri, NOT Electrobun). devServer still used as browser fallback path."
+    },
+    {
+      "name": "FocalPoint",
+      "appId": "com.phenotype.focalpoint",
+      "repoPath": "C:/Users/koosh/Dev/FocalPoint",
+      "devServer": null,
+      "class": "DESKTOP-APP",
+      "hasDesktopShell": true,
+      "shell": "swiftui-ios",
+      "ico": null,
+      "_needsIco": true,
+      "_note": "Native iOS (Swift/SwiftUI) + Rust core + Go backend. No web dev server. Workspace compilation broken 2026-04-23."
+    },
+    {
+      "name": "phenotype-journeys",
+      "appId": "com.phenotype.phenotypejourneys",
+      "repoPath": "C:/Users/koosh/Dev/phenotype-journeys",
+      "devServer": null,
+      "class": "LIB",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true,
+      "_note": "Rust core + npm/@phenotype/journey-viewer (Vue 3 VitePress plugin). No standalone web viewer or desktop shell."
+    },
+    {
+      "name": "phenotype-voxel",
+      "appId": "com.phenotype.phenotypevoxel",
+      "repoPath": "C:/Users/koosh/Dev/phenotype-voxel",
+      "devServer": null,
+      "class": "LIB",
+      "hasDesktopShell": false,
+      "ico": null,
+      "_needsIco": true,
+      "_note": "Pure Rust library crate (SVO + dense leaf chunks, Bevy mesher trait). No web frontend; examples/ has a CLI voxelizer."
+    }
+  ]
+}

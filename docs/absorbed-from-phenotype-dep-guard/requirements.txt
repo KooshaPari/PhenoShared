@@ -1,0 +1,3 @@
+# Test dependencies
+requests==2.33.1
+cryptography>=49.0.0
