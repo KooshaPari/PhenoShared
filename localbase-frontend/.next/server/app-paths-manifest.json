@@ -1,3 +1,18 @@
 {
-  "/page": "app/page.js"
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/jobs/cancel/route": "app/api/jobs/cancel/route.js",
+  "/api/api-keys/delete/route": "app/api/api-keys/delete/route.js",
+  "/page": "app/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/reset-password/page": "app/reset-password/page.js",
+  "/forgot-password/page": "app/forgot-password/page.js",
+  "/signup/page": "app/signup/page.js",
+  "/signin/page": "app/signin/page.js",
+  "/(dashboard)/jobs/new/page": "app/(dashboard)/jobs/new/page.js",
+  "/(dashboard)/api-keys/new/page": "app/(dashboard)/api-keys/new/page.js",
+  "/(dashboard)/jobs/[id]/page": "app/(dashboard)/jobs/[id]/page.js",
+  "/(dashboard)/api-keys/page": "app/(dashboard)/api-keys/page.js",
+  "/(dashboard)/dashboard/page": "app/(dashboard)/dashboard/page.js",
+  "/(dashboard)/profile/page": "app/(dashboard)/profile/page.js",
+  "/(dashboard)/jobs/page": "app/(dashboard)/jobs/page.js"
 }
