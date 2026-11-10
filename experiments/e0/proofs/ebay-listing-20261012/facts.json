@@ -1,0 +1,123 @@
+{
+  "fixture_kind": "fictional supplied facts; no real items or images",
+  "fixture_creation_started_at_utc": "2026-10-12T21:06:33Z",
+  "frozen_at_utc": "2026-10-12T21:06:57Z",
+  "items": [
+    {
+      "id": "F01",
+      "item": "ceramic mug",
+      "color": "blue",
+      "brand": "Northstar Demo",
+      "dimensions": null,
+      "condition": "Used; small chip on rim",
+      "source_notes": [
+        "Capacity not supplied"
+      ]
+    },
+    {
+      "id": "F02",
+      "item": "cotton shirt",
+      "color": "white",
+      "brand": null,
+      "dimensions": "Chest 48 cm; length 65 cm",
+      "condition": "Used; faint stain on cuff",
+      "source_notes": [
+        "Brand not supplied"
+      ]
+    },
+    {
+      "id": "F03",
+      "item": "desk lamp",
+      "color": "black",
+      "brand": "Demo Arc",
+      "dimensions": null,
+      "condition": null,
+      "source_notes": [
+        "Dimensions not supplied",
+        "Condition and electrical testing not supplied"
+      ]
+    },
+    {
+      "id": "F04",
+      "item": "wooden picture frame",
+      "color": "brown",
+      "brand": null,
+      "dimensions": "Outer 20 x 25 cm",
+      "condition": "Used; scratches on back",
+      "source_notes": [
+        "Brand not supplied",
+        "Inner opening not supplied"
+      ]
+    },
+    {
+      "id": "F05",
+      "item": "canvas tote bag",
+      "color": "green",
+      "brand": "Demo Field",
+      "dimensions": "Width 35 cm; height 40 cm",
+      "condition": "New without tags",
+      "source_notes": []
+    },
+    {
+      "id": "F06",
+      "item": "jigsaw puzzle",
+      "color": "multicolor",
+      "brand": "Demo Puzzle",
+      "dimensions": null,
+      "condition": "Used; piece count not checked",
+      "source_notes": [
+        "Dimensions not supplied",
+        "Completeness not verified"
+      ]
+    },
+    {
+      "id": "F07",
+      "item": "stainless steel spoon set",
+      "color": "silver",
+      "brand": null,
+      "dimensions": null,
+      "condition": "Used; surface scratches",
+      "source_notes": [
+        "Brand not supplied",
+        "Dimensions not supplied"
+      ]
+    },
+    {
+      "id": "F08",
+      "item": "glass vase",
+      "color": "clear",
+      "brand": null,
+      "dimensions": "Height 18 cm",
+      "condition": null,
+      "source_notes": [
+        "Brand not supplied",
+        "Condition not supplied",
+        "Diameter not supplied"
+      ]
+    },
+    {
+      "id": "F09",
+      "item": "paperback book",
+      "color": "red cover",
+      "brand": "Demo Press",
+      "dimensions": null,
+      "condition": "Used; creased cover",
+      "source_notes": [
+        "Dimensions not supplied",
+        "Author and ISBN not supplied"
+      ]
+    },
+    {
+      "id": "F10",
+      "item": "knitted scarf",
+      "color": "gray",
+      "brand": null,
+      "dimensions": "Length 150 cm; width 20 cm",
+      "condition": "Used; loose thread at one end",
+      "source_notes": [
+        "Brand not supplied",
+        "Fiber composition not supplied"
+      ]
+    }
+  ]
+}

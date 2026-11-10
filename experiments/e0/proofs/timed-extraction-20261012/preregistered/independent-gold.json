@@ -1,0 +1,117 @@
+{
+  "blind_created_utc": "2026-10-12T04:33:16.388915+00:00",
+  "blind_protocol": "Read only protocol and source-snapshot before authoring this key; no extraction output inspected.",
+  "records": [
+    {
+      "field": "product_name",
+      "value": "UNO R4 WiFi",
+      "source_lines": [
+        46
+      ],
+      "exception": null
+    },
+    {
+      "field": "main_processor",
+      "value": "Renesas RA4M1 (Arm Cortex-M4)",
+      "source_lines": [
+        73
+      ],
+      "exception": null
+    },
+    {
+      "field": "main_clock_mhz",
+      "value": 48,
+      "source_lines": [
+        73
+      ],
+      "exception": null
+    },
+    {
+      "field": "sram_kb",
+      "value": 32,
+      "source_lines": [
+        73
+      ],
+      "exception": null
+    },
+    {
+      "field": "flash_kb",
+      "value": 256,
+      "source_lines": [
+        73
+      ],
+      "exception": null
+    },
+    {
+      "field": "operating_voltage_v",
+      "value": 5,
+      "source_lines": [
+        95
+      ],
+      "exception": null
+    },
+    {
+      "field": "input_voltage_range_v",
+      "value": [
+        6,
+        24
+      ],
+      "source_lines": [
+        122
+      ],
+      "exception": "Source wording \"up to 6-24 V\" interpreted as stated VIN/barrel-jack input range; not USB input."
+    },
+    {
+      "field": "digital_io_count",
+      "value": null,
+      "source_lines": [],
+      "exception": "Not specified in frozen snapshot."
+    },
+    {
+      "field": "analog_input_count",
+      "value": null,
+      "source_lines": [],
+      "exception": "Not specified in frozen snapshot."
+    },
+    {
+      "field": "dac_resolution_bits",
+      "value": 12,
+      "source_lines": [
+        111
+      ],
+      "exception": null
+    },
+    {
+      "field": "wifi_processor",
+      "value": "ESP32-S3",
+      "source_lines": [
+        74
+      ],
+      "exception": null
+    },
+    {
+      "field": "wifi_standard",
+      "value": null,
+      "source_lines": [],
+      "exception": "Wi-Fi connectivity stated, standard not specified."
+    },
+    {
+      "field": "bluetooth_version",
+      "value": null,
+      "source_lines": [],
+      "exception": "Bluetooth connectivity stated, version not specified."
+    },
+    {
+      "field": "length_mm",
+      "value": null,
+      "source_lines": [],
+      "exception": "Not specified in frozen snapshot."
+    },
+    {
+      "field": "width_mm",
+      "value": null,
+      "source_lines": [],
+      "exception": "Not specified in frozen snapshot."
+    }
+  ]
+}

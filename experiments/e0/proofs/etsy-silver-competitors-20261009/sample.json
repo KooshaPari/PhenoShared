@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "evidence_class": "internal_public_source_demo_not_client_work",
+  "buyer_request_id": "2106289507290600659",
+  "retrieved_at_utc": "2026-10-09T00:53:44Z",
+  "selection": "Three illustrative personalized name necklaces; not exhaustive or representative.",
+  "sources_are": "Search-service retrieved Etsy listing text; cached crawl ages last month/last week/last month. Retrieval date is not source-update date.",
+  "comparators": [
+    {
+      "listing_id": "906395129",
+      "shop": "PersonalCufflinks",
+      "url": "https://www.etsy.com/listing/906395129/sterling-silver-custom-name-necklace",
+      "material": "Seller description claims 925 sterling silver / 18K gold-filled options; variant mapping unverified.",
+      "personalization": "Name/text and letter-case instructions; finish and length selectors.",
+      "price": {
+        "observed_display": "$155.09+",
+        "variant_price": null,
+        "currency_code": null,
+        "status": "unselected variant; currency symbol only; stale August sale text"
+      },
+      "production": "Seller claims 1–3 business days.",
+      "shipping": "Express transit claim 2–4 business days; displayed $26 to India411005 with calculation error; buyer destination rate unknown.",
+      "source_refs": {
+        "material": "turn61view0 L167-170",
+        "personalization": "turn63view1 L119-136",
+        "price": "turn63view1 L102-112",
+        "production_shipping": "turn61view0 L173-203"
+      }
+    },
+    {
+      "listing_id": "267426938",
+      "shop": "NameMyMonogram",
+      "url": "https://www.etsy.com/listing/267426938/silver-name-necklace-personalized",
+      "material": "Seller claims 925 sterling silver pendant and chain.",
+      "personalization": "Name/word up to10letters; four length choices.",
+      "price": {
+        "observed_display": "$55.00",
+        "variant_price": null,
+        "currency_code": null,
+        "status": "length unselected; currency symbol only"
+      },
+      "production": "Seller claims 4–7 days; business/calendar unspecified.",
+      "shipping": "Registered-airmail claim7–14days; EMS5–10days; displayed $12 to Poland with calculation error; buyer destination rate unknown.",
+      "source_refs": {
+        "material_personalization_production": "turn61view1 L137-152",
+        "price": "turn63view2 L95-116",
+        "shipping": "turn63view0 L146-186"
+      }
+    },
+    {
+      "listing_id": "1214400837",
+      "shop": "Silveristic",
+      "url": "https://www.etsy.com/listing/1214400837/personalized-name-necklace-sterling",
+      "material": "Seller description claims925solid sterling silver; highlights say yellow gold: unresolved variant/material mismatch.",
+      "personalization": "Name/word and font number; color/length selectors; 1.5inch extender described.",
+      "price": {
+        "observed_display": "$33.75; original$45.00",
+        "variant_price": null,
+        "currency_code": null,
+        "status": "unselected variants; currency symbol only; stale August delivery context"
+      },
+      "production": "Seller claims4–6business days.",
+      "shipping": "Free-shipping display to US78288; calculation error; AllenTX origin; buyer destination eligibility unknown.",
+      "source_refs": {
+        "price": "turn61view2 L118-158",
+        "material": "turn61view2 L193-207",
+        "personalization": "turn61view2 L163-167",
+        "production": "turn61view2 L226-228",
+        "shipping": "turn61view2 L244-261"
+      }
+    }
+  ],
+  "not_observed": [
+    "selected silver variant checkout prices",
+    "destination-normalized shipping rates",
+    "verified material composition",
+    "production performance",
+    "listing unit sales",
+    "revenue",
+    "conversion rates",
+    "buyer acceptance"
+  ],
+  "decision": "Do not rank current price or landed cost. Re-capture selected925silver variants with identical chain length/destination before any pricing recommendation.",
+  "follow_through_20261009": {
+    "evidence_class": "exception_rich_public_source_demo_not_current_variant_comparison",
+    "retrieval_date_utc": "2026-10-09",
+    "original_urls_recovery": "Agent direct retrieval and exact ID search failed for all three original listing IDs; original observations retained as historical.",
+    "candidates": [
+      {
+        "category": "pet portrait/paw",
+        "listing_id": "1518364428",
+        "url": "https://www.etsy.com/listing/1518364428/custom-pet-portrait-necklace-14k-solid",
+        "shop": "DISCfinejewelry",
+        "seller_claim": "14K/18K solid gold; details specify 14K",
+        "observed_headline": "$318.50+",
+        "selected_variant_price": null,
+        "currency_code": null,
+        "crawl_label": "last week",
+        "exceptions": [
+          "karat/color and chain selectors unselected",
+          "past October 1–7 delivery window",
+          "shipping calculation error despite free-shipping display"
+        ],
+        "source": "root turn13view0 lines96–212"
+      },
+      {
+        "category": "handwriting/signature",
+        "listing_id": "902300465",
+        "url": "https://www.etsy.com/listing/902300465/actual-handwriting-name-necklace",
+        "shop": "GlamourJewelryHouse",
+        "seller_claim": "925 silver/vermeil; solid-14K highlight conflicts with all-silver description",
+        "observed_headline": "$20.25+",
+        "selected_variant_price": null,
+        "currency_code": null,
+        "crawl_label": "root repeat today; initial agent snapshot two weeks ago",
+        "exceptions": [
+          "length/color unselected",
+          "material contradiction unresolved",
+          "snapshot drift: initial October 1 sale expiry becomes November 1 on root repeat",
+          "shipping calculation error for displayed US85001"
+        ],
+        "source": "root turn15view0 lines113–223"
+      },
+      {
+        "category": "name/text",
+        "listing_id": "208820103",
+        "url": "https://www.etsy.com/listing/208820103/solid-gold-tiny-name-necklace",
+        "shop": "capucinne",
+        "seller_claim": "14K/18K yellow/white/rose solid gold",
+        "observed_headline": "$679.00+",
+        "selected_variant_price": null,
+        "currency_code": null,
+        "crawl_label": "root repeat today; initial agent snapshot last month",
+        "exceptions": [
+          "material/length unselected",
+          "maximum15letters personalization vs10letters description",
+          "root repeat has headline unavailable in earlier snapshot"
+        ],
+        "source": "root turn14view2 and turn14view3"
+      }
+    ],
+    "fingerprint_candidate": {
+      "listing_id": "973749950",
+      "url": "https://www.etsy.com/listing/973749950/personalized-fingerprint-necklace",
+      "status": "agent search-only; root direct open failed; no verified competitor record or price"
+    },
+    "validation": {
+      "independently_reopened_candidates": 3,
+      "selected_variant_prices_observed": 0,
+      "all_selected_variant_prices_null": true
+    },
+    "decision": "Hold jewelry proposal as a fulfillment-readiness issue independently of the connector approval block. No selected-variant or normalized US landed-cost comparison demonstrated. More search rows do not close this gap."
+  }
+}

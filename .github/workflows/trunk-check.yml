@@ -14,6 +14,10 @@ on:
   schedule:
     - cron: '0 3 * * 1'  # Weekly Monday 3am UTC
 
+permissions:
+  contents: read
+  checks: write  # Trunk check annotations
+
 concurrency:
   group: trunk-${{ github.ref }}
   cancel-in-progress: true
@@ -28,11 +32,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - name: Trunk Check
-        uses: trunk-io/trunk-action@d90b9166660d5e5afae248a58172a3a0e99d56d5  # v1.0.4
-
-      - name: Trunk Upgrade (on schedule only)
-        if: github.event_name == 'schedule'
-        uses: trunk-io/trunk-action@d90b9166660d5e5afae248a58172a3a0e99d56d5  # v1.0.4
+      - name: Trunk Check (upgrade tools first on schedule)
+        uses: trunk-io/trunk-action@04ba50e7658c81db7356da96657e6e77f220bfa3  # v1, resolved 2026-10-12
         with:
-          trunk-args: --upgrade
+          post-init: |
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              "${TRUNK_PATH}" upgrade
+            fi

@@ -22,7 +22,23 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Require GitGuardian authentication
+        env:
+          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
+        run: |
+          if [ -z "$GITGUARDIAN_API_KEY" ]; then
+            echo "::error::GITGUARDIAN_API_KEY is required for the CI secret scan"
+            exit 1
+          fi
+
+      - name: Install required secret scanner
+        run: python -m pip install ggshield==1.55.0
+
       - name: Run pre-commit guard checks
         uses: pre-commit/action@v3.0.1
+        env:
+          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
+          GITGUARDIAN_EXIT_ZERO: "false"
+          GITGUARDIAN_FAIL_ON_SERVER_ERROR: "true"
         with:
-          extra_args: --hook-stage pre-commit --config .pre-commit-config.yaml --show-diff-on-failure
+          extra_args: --all-files --hook-stage pre-commit --config .pre-commit-config.yaml --show-diff-on-failure

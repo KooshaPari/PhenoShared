@@ -1,0 +1,292 @@
+{
+  "fixture_kind": "fictional supplied facts; no real items or images",
+  "publication_status": "LOCAL_REVIEW_ONLY",
+  "items": [
+    {
+      "id": "F01",
+      "title": "Northstar Demo ceramic mug blue",
+      "specifics": {
+        "item": "ceramic mug",
+        "color": "blue",
+        "brand": "Northstar Demo",
+        "dimensions": null,
+        "condition": "Used; small chip on rim"
+      },
+      "description": "Item: ceramic mug.\nColor: blue.\nBrand: Northstar Demo.\nDimensions: not supplied.\nCondition: Used; small chip on rim.\nException: Capacity not supplied.",
+      "price": null,
+      "category_id": null,
+      "condition_id": null,
+      "shipping": null,
+      "photos": [],
+      "needs_review": true,
+      "provenance": {
+        "item": "facts.json#/items/0/item",
+        "color": "facts.json#/items/0/color",
+        "brand": "facts.json#/items/0/brand",
+        "dimensions": "facts.json#/items/0/dimensions",
+        "condition": "facts.json#/items/0/condition"
+      },
+      "exceptions": [
+        "Capacity not supplied"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "cotton shirt white",
+      "specifics": {
+        "item": "cotton shirt",
+        "color": "white",
+        "brand": null,
+        "dimensions": "Chest 48 cm; length 65 cm",
+        "condition": "Used; faint stain on cuff"
+      },
+      "description": "Item: cotton shirt.\nColor: white.\nBrand: not supplied.\nDimensions: Chest 48 cm; length 65 cm.\nCondition: Used; faint stain on cuff.\nException: Brand not supplied.",
+      "price": null,
+      "category_id": null,
+      "condition_id": null,
+      "shipping": null,
+      "photos": [],
+      "needs_review": true,
+      "provenance": {
+        "item": "facts.json#/items/1/item",
+        "color": "facts.json#/items/1/color",
+        "brand": "facts.json#/items/1/brand",
+        "dimensions": "facts.json#/items/1/dimensions",
+        "condition": "facts.json#/items/1/condition"
+      },
+      "exceptions": [
+        "Brand not supplied"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "Demo Arc desk lamp black",
+      "specifics": {
+        "item": "desk lamp",
+        "color": "black",
+        "brand": "Demo Arc",
+        "dimensions": null,
+        "condition": null
+      },
+      "description": "Item: desk lamp.\nColor: black.\nBrand: Demo Arc.\nDimensions: not supplied.\nCondition: not supplied.\nException: Dimensions not supplied.\nException: Condition and electrical testing not supplied.",
+      "price": null,
+      "category_id": null,
+      "condition_id": null,
+      "shipping": null,
+      "photos": [],
+      "needs_review": true,
+      "provenance": {
+        "item": "facts.json#/items/2/item",
+        "color": "facts.json#/items/2/color",
+        "brand": "facts.json#/items/2/brand",
+        "dimensions": "facts.json#/items/2/dimensions",
+        "condition": "facts.json#/items/2/condition"
+      },
+      "exceptions": [
+        "Dimensions not supplied",
+        "Condition and electrical testing not supplied"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "wooden picture frame brown",
+      "specifics": {
+        "item": "wooden picture frame",
+        "color": "brown",
+        "brand": null,
+        "dimensions": "Outer 20 x 25 cm",
+        "condition": "Used; scratches on back"
+      },
+      "description": "Item: wooden picture frame.\nColor: brown.\nBrand: not supplied.\nDimensions: Outer 20 x 25 cm.\nCondition: Used; scratches on back.\nException: Brand not supplied.\nException: Inner opening not supplied.",
+      "price": null,
+      "category_id": null,
+      "condition_id": null,
+      "shipping": null,
+      "photos": [],
+      "needs_review": true,
+      "provenance": {
+        "item": "facts.json#/items/3/item",
+        "color": "facts.json#/items/3/color",
+        "brand": "facts.json#/items/3/brand",
+        "dimensions": "facts.json#/items/3/dimensions",
+        "condition": "facts.json#/items/3/condition"
+      },
+      "exceptions": [
+        "Brand not supplied",
+        "Inner opening not supplied"
+      ]
+    },
+    {
+      "id": "F05",
+      "title": "Demo Field canvas tote bag green",
+      "specifics": {
+        "item": "canvas tote bag",
+        "color": "green",
+        "brand": "Demo Field",
+        "dimensions": "Width 35 cm; height 40 cm",
+        "condition": "New without tags"
+      },
+      "description": "Item: canvas tote bag.\nColor: green.\nBrand: Demo Field.\nDimensions: Width 35 cm; height 40 cm.\nCondition: New without tags.",
+      "price": null,
+      "category_id": null,
+      "condition_id": null,
+      "shipping": null,
+      "photos": [],
+      "needs_review": true,
+      "provenance": {
+        "item": "facts.json#/items/4/item",
+        "color": "facts.json#/items/4/color",
+        "brand": "facts.json#/items/4/brand",
+        "dimensions": "facts.json#/items/4/dimensions",
+        "condition": "facts.json#/items/4/condition"
+      },
+      "exceptions": []
+    },
+    {
+      "id": "F06",
+      "title": "Demo Puzzle jigsaw puzzle multicolor",
+      "specifics": {
+        "item": "jigsaw puzzle",
+        "color": "multicolor",
+        "brand": "Demo Puzzle",
+        "dimensions": null,
+        "condition": "Used; piece count not checked"
+      },
+      "description": "Item: jigsaw puzzle.\nColor: multicolor.\nBrand: Demo Puzzle.\nDimensions: not supplied.\nCondition: Used; piece count not checked.\nException: Dimensions not supplied.\nException: Completeness not verified.",
+      "price": null,
+      "category_id": null,
+      "condition_id": null,
+      "shipping": null,
+      "photos": [],
+      "needs_review": true,
+      "provenance": {
+        "item": "facts.json#/items/5/item",
+        "color": "facts.json#/items/5/color",
+        "brand": "facts.json#/items/5/brand",
+        "dimensions": "facts.json#/items/5/dimensions",
+        "condition": "facts.json#/items/5/condition"
+      },
+      "exceptions": [
+        "Dimensions not supplied",
+        "Completeness not verified"
+      ]
+    },
+    {
+      "id": "F07",
+      "title": "stainless steel spoon set silver",
+      "specifics": {
+        "item": "stainless steel spoon set",
+        "color": "silver",
+        "brand": null,
+        "dimensions": null,
+        "condition": "Used; surface scratches"
+      },
+      "description": "Item: stainless steel spoon set.\nColor: silver.\nBrand: not supplied.\nDimensions: not supplied.\nCondition: Used; surface scratches.\nException: Brand not supplied.\nException: Dimensions not supplied.",
+      "price": null,
+      "category_id": null,
+      "condition_id": null,
+      "shipping": null,
+      "photos": [],
+      "needs_review": true,
+      "provenance": {
+        "item": "facts.json#/items/6/item",
+        "color": "facts.json#/items/6/color",
+        "brand": "facts.json#/items/6/brand",
+        "dimensions": "facts.json#/items/6/dimensions",
+        "condition": "facts.json#/items/6/condition"
+      },
+      "exceptions": [
+        "Brand not supplied",
+        "Dimensions not supplied"
+      ]
+    },
+    {
+      "id": "F08",
+      "title": "glass vase clear",
+      "specifics": {
+        "item": "glass vase",
+        "color": "clear",
+        "brand": null,
+        "dimensions": "Height 18 cm",
+        "condition": null
+      },
+      "description": "Item: glass vase.\nColor: clear.\nBrand: not supplied.\nDimensions: Height 18 cm.\nCondition: not supplied.\nException: Brand not supplied.\nException: Condition not supplied.\nException: Diameter not supplied.",
+      "price": null,
+      "category_id": null,
+      "condition_id": null,
+      "shipping": null,
+      "photos": [],
+      "needs_review": true,
+      "provenance": {
+        "item": "facts.json#/items/7/item",
+        "color": "facts.json#/items/7/color",
+        "brand": "facts.json#/items/7/brand",
+        "dimensions": "facts.json#/items/7/dimensions",
+        "condition": "facts.json#/items/7/condition"
+      },
+      "exceptions": [
+        "Brand not supplied",
+        "Condition not supplied",
+        "Diameter not supplied"
+      ]
+    },
+    {
+      "id": "F09",
+      "title": "Demo Press paperback book red cover",
+      "specifics": {
+        "item": "paperback book",
+        "color": "red cover",
+        "brand": "Demo Press",
+        "dimensions": null,
+        "condition": "Used; creased cover"
+      },
+      "description": "Item: paperback book.\nColor: red cover.\nBrand: Demo Press.\nDimensions: not supplied.\nCondition: Used; creased cover.\nException: Dimensions not supplied.\nException: Author and ISBN not supplied.",
+      "price": null,
+      "category_id": null,
+      "condition_id": null,
+      "shipping": null,
+      "photos": [],
+      "needs_review": true,
+      "provenance": {
+        "item": "facts.json#/items/8/item",
+        "color": "facts.json#/items/8/color",
+        "brand": "facts.json#/items/8/brand",
+        "dimensions": "facts.json#/items/8/dimensions",
+        "condition": "facts.json#/items/8/condition"
+      },
+      "exceptions": [
+        "Dimensions not supplied",
+        "Author and ISBN not supplied"
+      ]
+    },
+    {
+      "id": "F10",
+      "title": "knitted scarf gray",
+      "specifics": {
+        "item": "knitted scarf",
+        "color": "gray",
+        "brand": null,
+        "dimensions": "Length 150 cm; width 20 cm",
+        "condition": "Used; loose thread at one end"
+      },
+      "description": "Item: knitted scarf.\nColor: gray.\nBrand: not supplied.\nDimensions: Length 150 cm; width 20 cm.\nCondition: Used; loose thread at one end.\nException: Brand not supplied.\nException: Fiber composition not supplied.",
+      "price": null,
+      "category_id": null,
+      "condition_id": null,
+      "shipping": null,
+      "photos": [],
+      "needs_review": true,
+      "provenance": {
+        "item": "facts.json#/items/9/item",
+        "color": "facts.json#/items/9/color",
+        "brand": "facts.json#/items/9/brand",
+        "dimensions": "facts.json#/items/9/dimensions",
+        "condition": "facts.json#/items/9/condition"
+      },
+      "exceptions": [
+        "Brand not supplied",
+        "Fiber composition not supplied"
+      ]
+    }
+  ]
+}

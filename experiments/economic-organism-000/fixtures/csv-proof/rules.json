@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "name": [
+      "strip",
+      "lower"
+    ]
+  },
+  "duplicate_key": [
+    "id"
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "evidence_class": "synthetic_internal_proof_not_customer_or_buyer_evidence",
+  "source_text": "SYNTHETIC ONLY — INVENTED PRODUCT DOCUMENTS — NOT A CUSTOMER RECORD\n[A01] Document A: invented catalog sheet, revision 1.\n[A02] Product code: 00017\n[A03] Product name: Folding task lamp\n[A04] Rated power: 12 W\n[A05] Input voltage: 120 V\n[A06] Finish: graphite\n[A07] Package quantity: 1\n[A08] Warranty: not supplied\n[A09] Country of origin: not stated\n[B01] Document B: invented supplemental specification, revision 2.\n[B02] Product code: 00017\n[B03] Rated power: 10 W\n[B04] Input voltage: 120 V\n[B05] Finish: Graphite\n[B06] Packed weight: 1.2 kg\n[B07] Certification: CE?\n[B08] Revision note: no supersession statement supplied.\n",
+  "fields": [
+    {
+      "name": "product_code",
+      "status": "supported",
+      "value": "00017",
+      "references": [
+        "A02",
+        "B02"
+      ]
+    },
+    {
+      "name": "product_name",
+      "status": "supported",
+      "value": "Folding task lamp",
+      "references": [
+        "A03"
+      ]
+    },
+    {
+      "name": "rated_power",
+      "status": "conflict",
+      "value": null,
+      "references": [
+        "A04",
+        "B03"
+      ]
+    },
+    {
+      "name": "input_voltage",
+      "status": "supported",
+      "value": "120 V",
+      "references": [
+        "A05",
+        "B04"
+      ]
+    },
+    {
+      "name": "finish",
+      "status": "format_variant_unresolved",
+      "value": null,
+      "references": [
+        "A06",
+        "B05"
+      ]
+    },
+    {
+      "name": "package_quantity",
+      "status": "supported",
+      "value": "1",
+      "references": [
+        "A07"
+      ]
+    },
+    {
+      "name": "warranty",
+      "status": "missing",
+      "value": null,
+      "references": [
+        "A08"
+      ]
+    },
+    {
+      "name": "country_of_origin",
+      "status": "missing",
+      "value": null,
+      "references": [
+        "A09"
+      ]
+    },
+    {
+      "name": "packed_weight",
+      "status": "supported",
+      "value": "1.2 kg",
+      "references": [
+        "B06"
+      ]
+    },
+    {
+      "name": "certification",
+      "status": "ambiguous",
+      "value": null,
+      "references": [
+        "B07"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "field": "rated_power",
+      "kind": "conflicting_values",
+      "observations": [
+        {
+          "literal": "12 W",
+          "reference": "A04"
+        },
+        {
+          "literal": "10 W",
+          "reference": "B03"
+        }
+      ],
+      "decision": "retain both; request authoritative source",
+      "reason": "revision 2 alone does not establish supersession; B08"
+    },
+    {
+      "field": "finish",
+      "kind": "format_variant",
+      "observations": [
+        {
+          "literal": "graphite",
+          "reference": "A06"
+        },
+        {
+          "literal": "Graphite",
+          "reference": "B05"
+        }
+      ],
+      "decision": "no normalization without agreed rule"
+    },
+    {
+      "field": "warranty",
+      "kind": "missing",
+      "decision": "do not infer a warranty"
+    },
+    {
+      "field": "country_of_origin",
+      "kind": "missing",
+      "decision": "do not infer from voltage, currency, or product type"
+    },
+    {
+      "field": "certification",
+      "kind": "ambiguous_marker",
+      "literal": "CE?",
+      "reference": "B07",
+      "decision": "do not assert certification"
+    }
+  ],
+  "acceptance_criteria": [
+    "Every extracted or exceptional observation references an exact synthetic source line ID.",
+    "Every supported value matches source literal text, with no inferred type or unit conversion.",
+    "All ten requested fields appear exactly once; unknown values use null plus status rather than invented defaults.",
+    "Conflicting power ratings remain unresolved; document B revision number is not treated as override authority.",
+    "Product code retains leading zeros; quantity, voltage and weight remain literal strings.",
+    "Missing and ambiguous fields remain review-required.",
+    "Evidence class never becomes a customer acceptance, demand, commercial viability, OCR accuracy or revenue claim."
+  ]
+}

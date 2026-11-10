@@ -1,0 +1,28 @@
+{
+  "source_url": "https://docs.arduino.cc/hardware/uno-r4-wifi/",
+  "schema_frozen_before_source_open": true,
+  "fields": [
+    "product_name",
+    "main_processor",
+    "main_clock_mhz",
+    "sram_kb",
+    "flash_kb",
+    "operating_voltage_v",
+    "input_voltage_range_v",
+    "digital_io_count",
+    "analog_input_count",
+    "dac_resolution_bits",
+    "wifi_processor",
+    "wifi_standard",
+    "bluetooth_version",
+    "length_mm",
+    "width_mm"
+  ],
+  "policy": "One field record with value, source reference and exception. Unsupported values null; no memory supplementation. Non-obvious unit conversions and conflicts flagged.",
+  "frozen_utc": "2026-10-12T04:32:02.263670+00:00",
+  "start_epoch": 1791779522.2636878,
+  "blindness": "Extractor has not opened this source in this run. Product familiarity remains possible. Independent reviewer must derive expected answers separately before viewing extracted output.",
+  "source_ref": "turn22view0",
+  "source_scope": "Only retrieved product-page text, no linked datasheets opened",
+  "snapshot_sha256": "b914fbcf497837ea316467e6f27d08ba76817c025b09c8cf5fa9f9c2083f6790"
+}

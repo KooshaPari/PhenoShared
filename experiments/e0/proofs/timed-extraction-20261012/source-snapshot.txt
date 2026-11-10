@@ -1,0 +1,17 @@
+L79 Broadcom BCM2712 2.4GHz quad-core 64-bit Arm Cortex-A76 CPU, with cryptography extensions, 512KB per-core L2 caches and a 2MB shared L3 cache
+L81 VideoCore VII GPU, supporting OpenGL ES 3.1, Vulkan 1.3
+L83 Dual 4Kp60 HDMI display output with HDR support
+L85 4Kp60 HEVC decoder
+L87 LPDDR4X-4267 SDRAM (1GB, 2GB, 4GB, 8GB, and 16GB)
+L89 Dual-band 802.11ac Wi-Fi
+L91 Bluetooth 5.0 / Bluetooth Low Energy (BLE)
+L93 microSD card slot, with support for high-speed SDR104 mode
+L94 2 × USB 3.0 ports, supporting simultaneous 5Gbps operation
+L96 2 × USB 2.0 ports
+L98 Gigabit Ethernet, with PoE+ support (requires separate PoE+ HAT)
+L100 2 × 4-lane MIPI camera/display transceivers
+L102 PCIe 2.0 x1 interface for fast peripherals (requires separate M.2 HAT or other adapter)
+L104 5V/5A DC power via USB-C, with Power Delivery support
+L106 Raspberry Pi standard 40-pin header
+L108 Real-time clock (RTC), powered from external battery
+L110 Power button

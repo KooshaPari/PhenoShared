@@ -1,0 +1,137 @@
+{
+  "checks": [
+    {
+      "layout": "01 Editorial cover",
+      "createdPlaceholders": 4,
+      "indices": [
+        1,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "layout": "02 Dark opener",
+      "createdPlaceholders": 3,
+      "indices": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "layout": "03 Result",
+      "createdPlaceholders": 4,
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "layout": "04 Review basis",
+      "createdPlaceholders": 5,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "layout": "05 Trend chart",
+      "createdPlaceholders": 5,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "layout": "06 Exception composition",
+      "createdPlaceholders": 4,
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "layout": "07 Exact counts",
+      "createdPlaceholders": 4,
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "layout": "08 Record example",
+      "createdPlaceholders": 5,
+      "indices": [
+        1,
+        0,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "layout": "09 Review control",
+      "createdPlaceholders": 10,
+      "indices": [
+        0,
+        1,
+        2,
+        6,
+        3,
+        7,
+        4,
+        8,
+        5,
+        9
+      ]
+    },
+    {
+      "layout": "10 Pilot",
+      "createdPlaceholders": 4,
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "layout": "11 Decision gates",
+      "createdPlaceholders": 6,
+      "indices": [
+        1,
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "layout": "12 Reuse guide",
+      "createdPlaceholders": 5,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "desktopPowerPointTested": false,
+  "originalSlideCount": 12
+}

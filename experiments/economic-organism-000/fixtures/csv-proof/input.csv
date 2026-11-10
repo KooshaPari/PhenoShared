@@ -1,0 +1,10 @@
+id,name,notes
+001, Alice ,NaN
+001, Alice ,NaN
+002, BOB ,NULL
+002, Bob ,different
+, Éva ,"line one
+line two, 猫"
+, Éva ,"line one
+line two, 猫"
+003, Koosha ,=SUM(A1:A2)

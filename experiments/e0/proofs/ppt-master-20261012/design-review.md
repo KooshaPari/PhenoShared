@@ -1,0 +1,7 @@
+# Expanded editorial sample review — 2026-10-14
+
+The twelve-slide storyboard was rendered and reviewed before final drafting. The final slides were rendered and independently inspected at full resolution. No clipped text, table cells, or chart labels found. Copy was corrected from unsupported “Less rework” to “Fewer exceptions”; an inaccurate one-master claim was removed because the exported PPTX includes a default master alongside the authored catalog master. Orange footers gained contrast and slides 9/11 gained stronger native typographic hierarchy.
+
+Native charts on slides 5 and 6 have embedded literal workbooks; slide 7 holds a native editable table. Twelve authored custom layouts support new slides with placeholders after final reimport. The category rows reconcile: missing sources 54, specification mismatches 36, duplicates 18 = 108 exceptions; 692/800 = 86.5% passing; first-to-last exceptions fell 50%. The 400-record pilot is a proposal, and record NS-0427 is invented. Automated table arithmetic skipped this table because its bottom row is not a total; independent arithmetic review supplied that check.
+
+External reference links and AI image provenance are in `extended/README.md`. The cover is visually stronger; interiors remain fairly type-heavy, a judgment for the owner to assess. Desktop PowerPoint behavior, buyer acceptance and upload remain unverified. No proposal submitted.

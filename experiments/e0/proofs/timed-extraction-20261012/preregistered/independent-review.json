@@ -1,0 +1,19 @@
+{
+  "reviewed_utc": "2026-10-12T04:33:33.479807+00:00",
+  "blind_gold": "independent-gold.json",
+  "fields": 15,
+  "supported_values": 9,
+  "explicit_unknowns": 6,
+  "line_references_match": 15,
+  "material_discrepancies": [],
+  "accepted_normalizations": [
+    "Renesas RA4M1 preserves processor model without optional Arm Cortex-M4 descriptor.",
+    "Unknown exceptions synonymous."
+  ],
+  "additional_extractor_caveat": "Operating voltage properly limited to RA4M1/GPIOs; better explicit scope than blind key.",
+  "limitations": [
+    "Only six frozen product-page text lines; linked datasheets not consulted.",
+    "Schema frozen before source opened per protocol, but product familiarity remains possible.",
+    "15 reviewed records on one product are not unseen-document production accuracy."
+  ]
+}
