@@ -1,0 +1,8 @@
+[BUILD_STARTED at Thu 06/25/2026 20:03:49.51] 
+[1m[92m    Checking[0m engine-agentapi v0.1.0 (C:\Users\koosh\.claude\lanes\substrate-feat-cloud-dispatch\crates\engine-agentapi)
+[1m[92m    Checking[0m cloud-kilo v0.1.0 (C:\Users\koosh\.claude\lanes\substrate-feat-cloud-dispatch\crates\cloud-kilo)
+[1m[92m    Checking[0m cloud-cursor v0.1.0 (C:\Users\koosh\.claude\lanes\substrate-feat-cloud-dispatch\crates\cloud-cursor)
+[1m[92m    Checking[0m driver-cli v0.1.0 (C:\Users\koosh\.claude\lanes\substrate-feat-cloud-dispatch\crates\driver-cli)
+[1m[92m    Finished[0m ]8;;https://doc.rust-lang.org/cargo/reference/profiles.html#default-profiles\`dev` profile [unoptimized + debuginfo]]8;;\ target(s) in 6m 50s
+EXIT_CODE=0 
+[BUILD_FINISHED at Thu 06/25/2026 20:10:41.65] 

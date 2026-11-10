@@ -1,0 +1,22 @@
+$buildDir = 'C:\Users\koosh\.claude\lanes\substrate-feat-cloud-dispatch'
+$outputFile = Join-Path $buildDir 'cargo_clippy_output3.txt'
+
+# Clean lock files
+Remove-Item -Force 'E:\Dev\.cargo\.package-cache' -ErrorAction SilentlyContinue
+Remove-Item -Force 'E:\Dev\.cargo\.package-cache-mutate' -ErrorAction SilentlyContinue
+
+$job = Start-Job -Name 'ClippyCheck' -ScriptBlock {
+    param($dir, $outFile)
+    Set-Location $dir
+    $env:CARGO_HOME = 'E:\Dev\.cargo'
+    $env:CARGO_TARGET_DIR = 'E:\civis-target'
+    "=== CLIPPY STARTED at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ===" | Out-File $outFile -Encoding utf8
+    $output = cargo clippy --all-targets --all-features -- -D warnings 2>&1
+    $output | Out-File $outFile -Encoding utf8 -Append
+    "EXIT_CODE=$LASTEXITCODE" | Out-File $outFile -Encoding utf8 -Append
+    "=== CLIPPY FINISHED at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ===" | Out-File $outFile -Encoding utf8 -Append
+} -ArgumentList @($buildDir, $outputFile)
+
+Write-Host "Job ID: $($job.Id)"
+Write-Host "Job State: $($job.State)"
+$job.Id | Out-File (Join-Path $buildDir 'clippy.jobid') -Encoding ASCII
