@@ -1,0 +1,47 @@
+# wrangler.toml for the Worker `relay-forwarder`.
+# RECONSTRUCTED from the live Cloudflare API on 2026-11-10 (read-only) when the
+# source was recovered; this file is now the source of record. See README.md.
+# Non-secret values are exact. Secret VALUES are never stored here.
+#
+# Source body: ./relay-forwarder.js (5193 bytes, sha256 d38ea459481ed3c22923c3375d78a1eb4257bf7f85f65ccd45549fb86c3d74a2)
+# Deployed version currently serving: f1e6f517-21b3-4c5c-9c79-14c7d0888c31
+#   (deployment 3ec00661, created 2026-10-06T08:19:58.558Z, 100% traffic)
+# Upload history: 3 deployments, all 2026-10-06T08:00:25Z / 08:02:47Z / 08:19:58Z,
+#   all Source=Upload, all Message="Automatic deployment on upload."
+
+name = "relay-forwarder"
+main = "relay-forwarder.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = []
+workers_dev = true
+# usage_model = "standard" (default), logpush = false, no tail_consumers, no placement, no cron triggers
+# (GET .../relay-forwarder/schedules -> {"schedules": []})
+
+[vars]
+# plain_text binding, exact live value
+REQUIRE_AUTH = "1"
+
+# --- Secrets: NAMES ONLY, never commit values ---
+# Set with:  wrangler secret put RESEND_KEY --name relay-forwarder
+#            wrangler secret put WEBHOOK_SECRET --name relay-forwarder
+#
+#   RESEND_KEY      Resend API key. Used for GET /emails/receiving/<id> and POST /emails.
+#   WEBHOOK_SECRET  Resend/Svix webhook signing secret (a "whsec_..." string; the code strips
+#                   the prefix and base64-decodes the remainder as the HMAC-SHA256 key).
+
+# --- Queue: this Worker is BOTH producer and consumer of `relay-retry` ---
+# Live queue: relay-retry  id a8c50606c02d4eb5a40caab099b774e2
+#   delivery_delay 0, message_retention_period 86400 (1 day) -- set at queue creation,
+#   NOT expressible in wrangler.toml, recreate the queue with those settings.
+#   producers_total_count 1 (relay-forwarder), consumers_total_count 1 (relay-forwarder)
+
+[[queues.producers]]
+binding = "RETRY_Q"
+queue = "relay-retry"
+
+[[queues.consumers]]
+queue = "relay-retry"
+max_batch_size = 1
+max_batch_timeout = 5     # API reports max_wait_time_ms = 5000
+max_retries = 12          # API reports max_retries = 12
+retry_delay = 60          # seconds
