@@ -9,29 +9,7 @@
 	const getBaseUrl = async () => {
 		if ((window as any).__TAURI_INTERNALS__) {
 			const currentPlatform: string = platform();
-			console.log(currentPlatformlet userData: UserLink = {
-		UUID: '',
-		Name: '',
-		Email: '',
-		awsCreds: {
-			accessKeyId: '',
-			secretAccessKey: ''
-		},
-		llm: {
-			provider: 'openAI',
-			Providers: {
-				openAI: {
-					modal: '',
-					apiKey: ''
-				}
-			}
-		},
-		portfolio: {
-			rootEndpoint: '',
-			apiKey: ''
-		}
-	};
-);
+			console.log(currentPlatform);
 			switch (currentPlatform) {
 				case 'android':
 					return 'http://10.0.2.2:8081';

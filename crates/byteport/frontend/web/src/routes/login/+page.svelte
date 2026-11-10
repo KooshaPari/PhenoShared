@@ -143,6 +143,7 @@
 </div>
 
 <style>
+	@reference '../../app.css';
 	#logCont form > div > input {
 		@apply bg-dark-surfaceContainerHigh text-dark-onSurface placeholder-dark-onSurfaceVariant selection:bg-dark-surfaceContainer hover:bg-dark-surfaceContainerHighest my-2 rounded-full;
 		border: none;
