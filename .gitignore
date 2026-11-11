@@ -1,0 +1,4 @@
+# never commit plaintext secret payloads
+*.tar.gz
+*.env
+!*.age
