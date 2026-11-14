@@ -1,0 +1,38 @@
+name: Release macOS (hwLedger)
+
+# Calls the reusable workflow at kooshapari/phenotype-fleet-ops.
+# Self-hosted runners only (zero billed minutes).
+# All Apple Developer secrets live in Infisical project 8efe392e-56a6-4c3c-89f9-8141183dd7e8.
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+concurrency:
+  group: macos-release-hwLedger-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    name: Build, sign, notarize hwLedger
+    uses: kooshapari/phenotype-fleet-ops/.github/workflows/macos-release.yml@main
+    with:
+      app-name: hwLedger
+      app-bundle-id: com.phenotype.hwledger
+      build-cmd: |
+          cargo build --release --locked --target aarch64-apple-darwin --bin hwledger
+          (cd apps/hwledger-app && pnpm install --frozen-lockfile && pnpm tauri build --target universal-apple-darwin)
+          (cd apps/bench-matrix && swift build -c release)
+          mkdir -p dist/macos
+          cp -R apps/hwledger-app/src-tauri/target/universal-apple-darwin/release/bundle/macos/hwLedger.app dist/macos/
+      entitlements-file: apps/hwledger-app/src-tauri/Entitlements.plist
+      artifact-dir: dist/macos
+      create-dmg: true
+      sign-identity: "Developer ID Application"
+    secrets:
+      INFISICAL_TOKEN: ${{ secrets.INFISICAL_TOKEN }}
