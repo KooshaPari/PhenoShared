@@ -1,0 +1,52 @@
+# CODEOWNERS — NanoVMS (Nano Virtual Machine Services)
+# Canonical reviewer: @<REDACTED>
+#
+# GitHub CODEOWNERS location priority:
+#   1. .github/CODEOWNERS  (already present, more detailed)
+#   2. /CODEOWNERS         (this file — kept in sync as a root-level alias)
+#   3. /docs/CODEOWNERS
+#
+# See: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-code-owners
+
+# Default catch-all
+* @<REDACTED>
+
+# Per-language drill-down
+/*.go @<REDACTED>
+/*.mod @<REDACTED>
+/*.sum @<REDACTED>
+/*.rs @<REDACTED>
+/*.ts @<REDACTED>
+/*.py @<REDACTED>
+
+# Core source tree
+/api/ @<REDACTED>
+/go/ @<REDACTED>
+/sdk/ @<REDACTED>
+/tests/ @<REDACTED>
+/scripts/ @<REDACTED>
+/docs/ @<REDACTED>
+
+# Module + build config
+/go.mod @<REDACTED>
+/go.sum @<REDACTED>
+/package.json @<REDACTED>
+/Makefile @<REDACTED>
+/Taskfile.yml @<REDACTED>
+/justfile @<REDACTED>
+
+# Governance + CI
+/GOVERNANCE.md @<REDACTED>
+/SECURITY.md @<REDACTED>
+/CODEOWNERS @<REDACTED>
+/CONTRIBUTING.md @<REDACTED>
+/CHANGELOG.md @<REDACTED>
+/LICENSE @<REDACTED>
+/.github/ @<REDACTED>
+/.github/workflows/ @<REDACTED>
+/.github/dependabot.yml @<REDACTED>
+/.github/FUNDING.yml @<REDACTED>
+
+# Rust SDK
+/sdk/rust/ @<REDACTED>
+/sdk/rust/deny.toml @<REDACTED>

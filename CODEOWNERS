@@ -1,0 +1,74 @@
+# Code Owners for phenotype-tooling
+# Scoped directory-level review paths
+# See: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-code-owners
+
+# Default catch-all
+* @<REDACTED>
+
+# Rust source & tests
+/src/ @<REDACTED>
+/crates/ @<REDACTED>
+/tests/ @<REDACTED>
+/benches/ @<REDACTED>
+
+# Tooling packages
+/packages/ @<REDACTED>
+/tools/ @<REDACTED>
+/scripts/ @<REDACTED>
+/bin/ @Kooshapari
+/just/ @Kooshapari
+/justfile @Kooshapari
+
+# Build & module config
+/Cargo.toml @<REDACTED>
+/Cargo.lock @<REDACTED>
+/Taskfile.yml @<REDACTED>
+/package.json @<REDACTED>
+/clippy.toml @<REDACTED>
+/deny.toml @<REDACTED>
+/tarpaulin.toml @<REDACTED>
+/rust-toolchain.toml @<REDACTED>
+/rustfmt.toml @<REDACTED>
+/coverage.toml @<REDACTED>
+/ptx.ci.toml @<REDACTED>
+
+# CI & Tooling
+/.github/ @<REDACTED>
+/.trunk/ @<REDACTED>
+/.circleci/ @<REDACTED>
+/.docker/ @<REDACTED>
+/.devcontainer/ @<REDACTED>
+/Dockerfile @<REDACTED>
+/docker-compose.yml @<REDACTED>
+/.pre-commit-config.yaml @<REDACTED>
+/.gitleaks.toml @<REDACTED>
+/trufflehog.yml @<REDACTED>
+/.mergify.yml @<REDACTED>
+/lefthook.yml @<REDACTED>
+/renovate.json @<REDACTED>
+/renovate.json5 @<REDACTED>
+/trunk.yaml @<REDACTED>
+
+# Domain knowledge
+/absorption/ @<REDACTED>
+/observability/ @<REDACTED>
+/deploy/ @<REDACTED>
+/llms.txt @<REDACTED>
+/audit_scorecard.json @<REDACTED>
+
+# Docs & governance
+/AGENTS.md @<REDACTED>
+/CLAUDE.md @<REDACTED>
+/DESIGN.md @<REDACTED>
+/SECURITY.md @<REDACTED>
+/CODEOWNERS @<REDACTED>
+/CONTRIBUTING.md @<REDACTED>
+/CHANGELOG.md @<REDACTED>
+/LICENSE @<REDACTED>
+/SPEC.md @<REDACTED>
+/SOTA.md @<REDACTED>
+/STATUS.md @<REDACTED>
+/BENCHMARKS.md @<REDACTED>
+/charter.md @<REDACTED>
+/intent.md @<REDACTED>
+/review.md @<REDACTED>
