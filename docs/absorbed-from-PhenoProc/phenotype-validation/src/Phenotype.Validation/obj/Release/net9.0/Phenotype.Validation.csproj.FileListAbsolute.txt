@@ -1,0 +1,13 @@
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/bin/Release/net9.0/Phenotype.Validation.deps.json
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/bin/Release/net9.0/Phenotype.Validation.dll
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/bin/Release/net9.0/Phenotype.Validation.pdb
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/Release/net9.0/Phenotype.Validation.csproj.AssemblyReference.cache
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/Release/net9.0/Phenotype.Validation.GeneratedMSBuildEditorConfig.editorconfig
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/Release/net9.0/Phenotype.Validation.AssemblyInfoInputs.cache
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/Release/net9.0/Phenotype.Validation.AssemblyInfo.cs
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/Release/net9.0/Phenotype.Validation.csproj.CoreCompileInputs.cache
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/Release/net9.0/Phenotype.Validation.sourcelink.json
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/Release/net9.0/Phenotype.Validation.dll
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/Release/net9.0/refint/Phenotype.Validation.dll
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/Release/net9.0/Phenotype.Validation.pdb
+/Users/<REDACTED>/CodeProjects/Phenotype/repos/phenotype-validation/src/Phenotype.Validation/obj/Release/net9.0/ref/Phenotype.Validation.dll

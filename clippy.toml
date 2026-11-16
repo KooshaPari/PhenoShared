@@ -1,0 +1,5 @@
+avoid-breaking-exported-api = false
+disallowed-names = []
+disallowed-methods = []
+too-many-arguments-threshold = 8
+type-complexity-threshold = 250

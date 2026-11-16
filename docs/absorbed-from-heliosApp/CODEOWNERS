@@ -1,0 +1,8 @@
+# HeliosApp Codeowners
+# Primary maintainer
+* @<REDACTED>
+
+# App ownership
+/src/ @<REDACTED>
+/public/ @<REDACTED>
+/.github/workflows/ @<REDACTED>

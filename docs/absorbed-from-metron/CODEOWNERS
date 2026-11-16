@@ -1,0 +1,6 @@
+# Default owners — @<REDACTED> reviews all changes
+*       @<REDACTED>
+
+# Per-language drill-down (add more owners as team grows)
+*.rs    @<REDACTED>
+*.toml  @<REDACTED>
