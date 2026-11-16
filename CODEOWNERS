@@ -1,0 +1,7 @@
+# Default owner for everything in this repo
+* @<REDACTED>
+
+# Specific paths can override the default below
+# /.github/    @<REDACTED>
+# /docs/       @<REDACTED>
+# /*.rs        @<REDACTED>
