@@ -761,6 +761,10 @@ async function main(argv: string[]): Promise<number> {
   const [command] = parsed.positionals;
   const rest = { ...parsed, positionals: parsed.positionals.slice(1) };
 
+  if (parsed.flags.version === true) {
+    process.stdout.write(`hx ${VERSION}\n`);
+    return EXIT_OK;
+  }
   if (parsed.flags.help === true || command === "help") {
     process.stdout.write(HELP);
     return EXIT_OK;
@@ -768,10 +772,6 @@ async function main(argv: string[]): Promise<number> {
   if (command === undefined) {
     process.stdout.write(HELP);
     return EXIT_USAGE;
-  }
-  if (parsed.flags.version === true) {
-    process.stdout.write(`hx ${VERSION}\n`);
-    return EXIT_OK;
   }
 
   switch (command) {

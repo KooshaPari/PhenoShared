@@ -106,6 +106,13 @@ describe("hx argument handling", () => {
     expect(result.stderr).toContain("unknown command");
   });
 
+  test("--version prints the version and exits 0 without a command", async () => {
+    const result = await run(["--version"], { HX_OFFLINE: "1" });
+    expect(result.code).toBe(0);
+    expect(result.stdout.trim()).toMatch(/^hx \d+\.\d+\.\d+$/);
+    expect(result.stderr).toBe("");
+  });
+
   test("--help exits 0 and lists the commands", async () => {
     const result = await run(["--help"], { HX_OFFLINE: "1" });
     expect(result.code).toBe(0);
