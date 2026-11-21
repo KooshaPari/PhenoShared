@@ -38,7 +38,9 @@ go build -o ~/.local/bin/dagrun .
 ```
 
 Requires Go 1.24+. One dependency (`gopkg.in/yaml.v3`, pure Go, vendorable).
-macOS and Linux. Windows is refused rather than silently unsafe (no `flock`).
+macOS, Linux, and Windows. Each platform takes a real kernel lock — `flock`
+where it exists, `LockFileEx` on Windows — so the only state transition path is
+unchanged everywhere.
 
 ## 60-second demo
 

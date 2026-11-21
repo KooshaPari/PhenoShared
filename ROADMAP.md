@@ -41,7 +41,7 @@ not by reading the previous roadmap.
 6.0  AGILEPLUS INTEROP ......................... PARTIAL import yes, round trip no
 7.0  MULTI-REPO INTENTS ........................ DONE    sub-plans, cross-repo gate, budgets
 8.0  EXTENSIBILITY SURFACES .................... DONE    MCP, skill, hooks
-9.0  OPERATIONAL HARDENING ..................... PARTIAL recover + schema yes, disk-full no
+9.0  OPERATIONAL HARDENING ..................... DONE    recover, schema, fuzz, disk-full, platform parity
 10.0 DECISION QUALITY .......................... DONE    calibration, CVP, marginal, review
 11.0 DYNAMIC DECOMPOSITION ..................... DONE    discover / fan_out / fan_in
 ```
@@ -346,6 +346,14 @@ Gate: pasting one document into nine artifacts does not pass.
     GATE: no parser input panics or hangs                            PASS
     note: a run that cannot persist now says so on the first write, instead of
     failing every node for a reason it invented.
+
+9.4 Platform parity                                           DONE
+    9.4.1 `LockFileEx` store lock on Windows, same contract as
+          flock: it blocks, and the kernel drops it on process
+          death, so there is still no stale-lock cleanup path          DONE
+    9.4.2 the full suite runs on ubuntu, macos and windows in CI        DONE
+    > evidence: internal/store/lock_windows.go, .github/workflows/ci.yml
+    GATE: the suite is green on all three platforms                     PASS
 ```
 
 ## 10.0 DECISION QUALITY — shrink the wrong-DAG risk
