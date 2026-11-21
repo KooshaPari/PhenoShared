@@ -30,12 +30,18 @@ ocgo burn --canonical      # each cycle starts at its boundary with zero usage
 ocgo burn --canonical --canonical-window weekly
 ocgo capacity              # measured demand + how many requests the headroom still buys
 ocgo serve                 # OpenAI-compatible key pool (rotation, heal, Luna fallback)
+ocgo watch                 # small console view that repaints in place
+ocgo-tray                  # system-tray companion (menu mirrors `watch`, opens it on demand)
 ```
 
 `serve` replaces the Python proxy: per-family pools (`/v1/*` = ocgo, `/minimax/v1/*` = minimax),
 round-robin with class-based cooldowns, stream self-heal, `x-opencode-session` injection,
 `/pool` + `/healthz` + `POST /reload`, and `--luna` for the Codex-OAuth last resort.
 `--heal-test-after N` breaks the first stream after N bytes to exercise the heal path.
+
+Build matrix: `ocgo` cross-compiles everywhere; `ocgo-tray` builds for Windows and Linux with
+`CGO_ENABLED=0`, but **macOS needs cgo** (AppKit), so build the tray on the Mac itself
+(`go build -o ocgo-tray ./cmd/ocgo-tray`). `scripts/dist.sh` encodes exactly that.
 
 Flags: `--env PATH`, `--provider all|ocgo|minimax`, `--json`, `--no-bar`, `--hours`, `--cells`,
 `--sessions DIR` (repeatable).

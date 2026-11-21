@@ -32,6 +32,13 @@ func (k WindowKind) Period() time.Duration {
 	}
 }
 
+func min(a, b float64) float64 {
+	if a < b {
+		return a
+	}
+	return b
+}
+
 // Window is one key's state for one window.
 type Window struct {
 	Kind     WindowKind
@@ -223,36 +230,17 @@ func Simulate(keys []KeyUsage, kind WindowKind, p Plan) Sim {
 				injected++
 			}
 		}
-		// Demand is spread over whatever headroom is left, so the pool drains evenly.
-		demand := p.DemandPerHr * p.Step.Hours()
+
+		// Record the state as it is at `at`, *before* this interval's demand accrues. That
+		// keeps a canonical kickoff at exactly zero rather than one hour of usage.
+		var used float64
 		var headroom float64
+		blocked := true
 		for _, r := range pool {
+			used += min(100, r.used)
 			if h := 100 - r.used; h > 0 {
 				headroom += h
 			}
-		}
-		if headroom > 0 && demand > 0 {
-			absorbed := demand
-			if absorbed > headroom {
-				absorbed = headroom
-			}
-			for idx := range pool {
-				h := 100 - pool[idx].used
-				if h <= 0 {
-					continue
-				}
-				pool[idx].used += absorbed * (h / headroom)
-			}
-		}
-
-		var used float64
-		blocked := true
-		for _, r := range pool {
-			total := r.used
-			if total > 100 {
-				total = 100
-			}
-			used += total
 			if r.used < 99.5 {
 				blocked = false
 			}
@@ -276,6 +264,20 @@ func Simulate(keys []KeyUsage, kind WindowKind, p Plan) Sim {
 			sim.PeakUtil = util
 		}
 		sim.Steps = append(sim.Steps, step)
+
+		// Demand for the coming interval is spread over whatever headroom is left, so the
+		// pool drains evenly.
+		demand := p.DemandPerHr * p.Step.Hours()
+		if headroom > 0 && demand > 0 {
+			absorbed := min(demand, headroom)
+			for idx := range pool {
+				h := 100 - pool[idx].used
+				if h <= 0 {
+					continue
+				}
+				pool[idx].used += absorbed * (h / headroom)
+			}
+		}
 	}
 	return sim
 }
