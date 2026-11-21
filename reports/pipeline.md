@@ -44,10 +44,14 @@
 - Blender stage wall time: 306.6 s
 - Clay re-render: ~151 s
 
-Bake coverage reported 100% island fill for the 10k/5k/2k LODs. Normal maps contain
-real per-island detail (see `out/epic_body/lod_2000/tex/LOD_2000_normal.png`), but the
-normal-mapped render still shades wrong. The clay comparison is therefore the evidence
-used for the claim; the normal-map path is reported as a known defect, not as a success.
+Bake coverage reported 100% island fill for the 10k/5k/2k LODs, but the first
+selected-to-active maps were wrong: their blue channel averaged far below 1.0, so the
+normals pointed sideways or inward and the render shaded dark and faceted. This was
+repaired for 10k and 2k with `pipeline/fixnormals.py`: recalculate LOD normals, Data
+Transfer `CUSTOM_NORMAL` from HIGH, self-bake NORMAL in the LOD's own tangent frame,
+then clear the custom normals. Repaired map means moved to (0.467, 0.466, 0.814) at 10k
+and (0.395, 0.393, 0.669) at 2k; mean luma now tracks clay within 1% / 5-6%.
+Full detail: `reports/normalmap_fix.md`.
 
 ## Metrics (clay renders, mean of 3 views)
 
@@ -65,7 +69,9 @@ Full per-view data: `out/epic_body/metrics.json`.
 
 - `out/epic_body/contact_sheet.png`
 - `out/epic_body/renders_clay/` (fair geometry comparison)
-- `out/epic_body/renders/` (normal-mapped, known shading defect)
+- `out/epic_body/renders/` (old, broken normal maps; retained for the diagnosis)
+- `out/epic_body/renders_fixed/` (repaired 10k/2k normal maps)
+- `out/epic_body/renders_fixed_matched/` (repaired maps, exact clay camera for the A/B)
 - `out/epic_body/lod_<T>/lod_<T>.glb|.fbx` and `tex/`
 - `out/epic_body/work.blend` (31 MB, all objects + rig)
 - Logs: `out/epic_body.log`, `out/epic_body_clay.log`, `out/rebake_normals2.log`

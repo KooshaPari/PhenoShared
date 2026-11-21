@@ -12,6 +12,11 @@ quadric-error decimation. At 10k tris the clay renders are visually near-identic
 At 4,999 tris the result is still close. At 1,999 tris it is visibly softer but the
 silhouette holds (IoU 0.982). At 499 tris it is clearly degraded, as expected.
 
+With a repaired tangent-space normal map, the 2,000-tri LOD recovers the raised surface
+detail that pure decimation loses: mean luma tracks the untextured clay render within
+5-6%, and the matched A/B is `out/epic_body/blind_vs_normalmap_2k.png`. This is the
+difference between blind decimation and a pipeline.
+
 This refutes "500k -> 2k will look terrible like 4k downscaled to 144p" as a blanket
 claim. It does **not** refute that blind reduction to 2k loses surface detail; it shows
 the loss is graceful and that 10k is effectively free. It also refutes the premise that
@@ -40,7 +45,11 @@ tools present initially.
 2. For each target T, duplicate the HIGH mesh and apply a Decimate/COLLAPSE modifier
    with `use_collapse_triangulate=True`, iterating the ratio until the result is <= T.
 3. Smart UV Project the low-poly (66 degree angle limit, 0.02 island margin).
-4. Bake high-to-low tangent-space normals with Cycles CPU (selected-to-active).
+4. Bake high-to-low tangent-space normals. The first selected-to-active pass produced
+   maps whose normals pointed sideways/inward (blue channel far below 1.0). The working
+   route is: recalculate LOD normals, Data Transfer `CUSTOM_NORMAL` from HIGH to the
+   LOD, self-bake NORMAL into the LOD's own tangent frame, then clear the custom
+   normals so the map is not applied twice. Implemented in `pipeline/fixnormals.py`.
 5. Export GLB and FBX per LOD; build a Principled material with the baked normal map.
 6. Render HIGH and every LOD with **one shared camera/light rig** derived from the HIGH
    bounding box, 1280x720, 32 samples, film transparent.
@@ -65,26 +74,52 @@ Visual evidence:
 
 - Contact sheet, all 6 levels x 3 views: `out/epic_body/contact_sheet.png`
 - Clay renders: `out/epic_body/renders_clay/{HIGH,LOD_*}_{34front,side,rear}.png`
-- Normal-mapped renders: `out/epic_body/renders/` (see limitation below)
+- Repaired normal-mapped renders (10k, 2k): `out/epic_body/renders_fixed/`
+- Exactly matched normal-mapped renders for the A/B: `out/epic_body/renders_fixed_matched/`
+- Worker's clay references: `out/epic_body/renders_clay_fixed/`
+- Blind-vs-normal-mapped 2k A/B: `out/epic_body/blind_vs_normalmap_2k.png`
 - Exports: `out/epic_body/lod_<T>/lod_<T>.glb` and `.fbx`
+
+The A/B is `renders_clay/LOD_2000_34front.png` against
+`renders_fixed_matched/LOD_2000_34front.png`: same camera, same lights, same 0.72 clay
+base color. The only change is whether the repaired normal map is connected.
+
+Normal-map repair verification (mean luma over silhouette, same mesh and lights):
+
+| LOD | view | normal-mapped | clay | ratio |
+|---|---|---:|---:|---:|
+| 10,000 | 34front | 0.880 | 0.889 | 0.990 |
+| 10,000 | side | 0.719 | 0.724 | 0.993 |
+| 10,000 | rear | 0.864 | 0.871 | 0.991 |
+| 2,000 | 34front | 0.851 | 0.894 | 0.952 |
+| 2,000 | side | 0.699 | 0.740 | 0.945 |
+| 2,000 | rear | 0.823 | 0.878 | 0.937 |
+
+Repaired map means moved from (0.044, 0.043, 0.072) at 10k and (0.175, 0.172, 0.299)
+at 2k to (0.467, 0.466, 0.814) and (0.395, 0.393, 0.669), i.e. close to the required
+(0.5, 0.5, 1.0). Full detail: `reports/normalmap_fix.md`.
 
 ## What the numbers mean
 
 - 10k tris is inside the stated CS2 ceiling (~10,000) and is visually indistinguishable
   at normal viewing distance in the contact sheet. 981k -> 10k is a 98.98% cut.
 - 5k is the better trade for a prop: SSIM 0.983, IoU 0.991.
-- 2k preserves the silhouette (IoU 0.982) but loses small raised detail. That is a
-  geometry-only result. The standard fix is a baked normal map, which is exactly what
-  the next section discusses.
+- 2k preserves the silhouette (IoU 0.982) but pure geometry loses small raised detail.
+  With the repaired normal map, the 2k LOD tracks the clay luma within 5-6% and the
+  raised detail (rivets, panel lines, track links) comes back. That is the standard
+  reason a decimation pipeline bakes a normal map instead of shipping raw geometry.
 - 500 tris is a distance LOD, not a hero asset. It degrades as expected.
 
 ## Honest limitations
 
-1. **Normal-map bake artifact.** The pipeline produced a full-detail tangent-space
-   normal map, but the normal-mapped render shades dark and faceted. The image and the
-   material wiring are correct in isolation (Non-Color, TANGENT), so the defect is in
-   the bake/tangent basis, not the file. This is not hidden: the fair proof uses clay
-   geometry only. It does confirm that baking is the "finicky" part.
+1. **Normal-map bake needed a second pass.** The first selected-to-active bake encoded
+   sideways/inward normals because the coarse LOD's split normals are an unstable
+   tangent basis. It was repaired with Data Transfer custom normals + self-bake, and the
+   repaired 10k/2k maps now shade within 1% / 5-6% of the clay reference. LOD 5,000 /
+   1,000 / 500 were not re-baked in this pass. The unfixed maps are still present in
+   `out/epic_body/renders/`; the fixed evidence is in `renders_fixed/`.
+   This is the concrete meaning of "finicky": the geometry step is easy, the bake
+   validation is where a human eye still earns its keep.
 2. **Asset is a sci-fi tank, not a modern T-80/Abrams.** The freely downloadable
    modern T-80U found was 114k tris, not 500k+. The 500k+ public modern models are on
    Sketchfab and require an authenticated download token.

@@ -8,6 +8,8 @@ and metrics, plus the exact agent/OSS gaps hit along the way.
 - **`reports/PROOF.md`** - the argument, results table, limitations, reproduction.
 - **`out/epic_body/contact_sheet.png`** - 981k vs 10k/5k/2k/1k/500 tris, 3 views,
   identical camera and lights, clay shading so only geometry differs.
+- **`out/epic_body/blind_vs_normalmap_2k.png`** - same 1,999-tri mesh, same camera and
+  lights: blind geometry on the left, repaired baked normal map on the right.
 - **`reports/GAPS.md`** - where an agent is blocked without the operator, and why this
   is not fully OSS.
 
@@ -42,6 +44,7 @@ BRIEF.md           the task contract given to workers
 - The 981k asset is a Warhammer-style tank hull, not a modern T-80/Abrams. The modern
   T-80U found was 114k tris, and the 500k+ Sketchfab modern models need an auth token.
 - The asset's licence says only "cc" with no variant. Do not redistribute it.
-- The normal-map bake is defective (render shades dark/faceted); the proof uses a fair
-  clay geometry comparison instead. That defect is itself part of the "finicky" point.
+- The first normal-map bake was defective (dark/faceted). It was repaired for the 10k
+  and 2k LODs with Data Transfer custom normals + self-bake; 5k/1k/500 were not re-baked.
+  That defect is itself part of the "finicky" point.
 - No CS2 install on this host, so the engine triangle budget is an external claim.
