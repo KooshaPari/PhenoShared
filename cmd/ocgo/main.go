@@ -1,0 +1,195 @@
+// Command ocgo is the single entry point for the whole toolbox: usage, burn, capacity.
+package main
+
+import (
+	"context"
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"time"
+
+	"ocgo/internal/adapters/api"
+	"ocgo/internal/adapters/envfile"
+	"ocgo/internal/adapters/render"
+	"ocgo/internal/adapters/sessions"
+	"ocgo/internal/app"
+	"ocgo/internal/domain"
+	"ocgo/internal/ports"
+)
+
+const version = "0.1.0"
+
+func main() {
+	if len(os.Args) < 2 {
+		usage()
+		os.Exit(2)
+	}
+	var err error
+	switch os.Args[1] {
+	case "usage":
+		err = runUsage(os.Args[2:])
+	case "burn":
+		err = runBurn(os.Args[2:])
+	case "capacity":
+		err = runCapacity(os.Args[2:])
+	case "version", "--version", "-v":
+		fmt.Printf("ocgo %s\n", version)
+	case "help", "--help", "-h":
+		usage()
+	default:
+		fmt.Fprintf(os.Stderr, "ocgo: unknown command %q\n\n", os.Args[1])
+		usage()
+		os.Exit(2)
+	}
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "ocgo: %v\n", err)
+		os.Exit(1)
+	}
+}
+
+func usage() {
+	fmt.Print(`ocgo — plan usage, projections and capacity for OpenCode Go + MiniMax
+
+  ocgo usage    [--env PATH] [--provider all|ocgo|minimax] [--json] [--no-bar]
+  ocgo burn     [--env PATH] [--provider ...] [--hours 720] [--cells 56] [--canonical] [--json]
+  ocgo capacity [--env PATH] [--provider ...] [--sessions DIR ...] [--json]
+
+  usage     current windows per key (5h / Weekly / Monthly)
+  burn      projected drain in plans + forward blackout windows
+  capacity  measured demand (requests, tokens, req/h/chat, chats/h, concurrency) and the
+            requests each remaining window can still serve
+
+Keys come from OC_*_API_KEY / MINIMAX_*_API_KEY in the env file. Demand is measured from the
+jcode and kcode session stores (timestamps and token counts only).
+`)
+}
+
+func defaultEnv() string {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "Ocgo.env"
+	}
+	return filepath.Join(home, "Ocgo.env")
+}
+
+func defaultSessionDirs() []string {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return nil
+	}
+	return []string{
+		filepath.Join(home, ".jcode", "sessions"),
+		filepath.Join(home, ".kcode", "sessions"),
+	}
+}
+
+func buildApp(envPath string, sessionDirs []string) *app.App {
+	return app.New(
+		envfile.New(envPath),
+		map[string]ports.UsageSource{
+			"ocgo":    api.NewOpenCode(),
+			"minimax": api.NewMiniMax(),
+		},
+		sessions.New(sessionDirs...),
+	)
+}
+
+func runUsage(args []string) error {
+	fs := flag.NewFlagSet("usage", flag.ExitOnError)
+	env := fs.String("env", defaultEnv(), "env file holding the API keys")
+	provider := fs.String("provider", "all", "all | ocgo | minimax")
+	asJSON := fs.Bool("json", false, "machine-readable output")
+	noBar := fs.Bool("no-bar", false, "omit the percentage bar")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	ctx := context.Background()
+	keys, err := buildApp(*env, nil).Usage(ctx, *provider)
+	if err != nil {
+		return err
+	}
+	if *asJSON {
+		return render.JSON(os.Stdout, keys)
+	}
+	render.Usage(os.Stdout, keys, time.Now().UTC(), !*noBar)
+	return nil
+}
+
+func runBurn(args []string) error {
+	fs := flag.NewFlagSet("burn", flag.ExitOnError)
+	env := fs.String("env", defaultEnv(), "env file holding the API keys")
+	provider := fs.String("provider", "all", "all | ocgo | minimax")
+	hours := fs.Int("hours", 720, "projection horizon in hours")
+	cells := fs.Int("cells", 56, "timeline cells")
+	canonical := fs.Bool("canonical", false, "start at day 1 of the month with zero usage")
+	asJSON := fs.Bool("json", false, "machine-readable output")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	ctx := context.Background()
+	reports, err := buildApp(*env, nil).Burn(ctx, app.BurnOptions{
+		Provider:  *provider,
+		Horizon:   time.Duration(*hours) * time.Hour,
+		Step:      time.Hour,
+		Canonical: *canonical,
+	})
+	if err != nil {
+		return err
+	}
+	if *asJSON {
+		return render.JSON(os.Stdout, reports)
+	}
+	render.Burn(os.Stdout, reports, time.Now().UTC(), *hours, *cells)
+	if *canonical {
+		fmt.Printf("\ncanonical clock: month day 1 is zero, each window reset is an injection\n")
+	}
+	return nil
+}
+
+func runCapacity(args []string) error {
+	fs := flag.NewFlagSet("capacity", flag.ExitOnError)
+	env := fs.String("env", defaultEnv(), "env file holding the API keys")
+	provider := fs.String("provider", "all", "all | ocgo | minimax")
+	asJSON := fs.Bool("json", false, "machine-readable output")
+	var dirs stringSlice
+	fs.Var(&dirs, "sessions", "session store directory (repeatable)")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	sessionDirs := dirs
+	if len(sessionDirs) == 0 {
+		sessionDirs = defaultSessionDirs()
+	}
+
+	ctx := context.Background()
+	instance := buildApp(*env, sessionDirs)
+	now := time.Now().UTC()
+	stats, spans, err := instance.Demand.Stats(ctx, domain.MonthStart(now))
+	if err != nil {
+		return err
+	}
+	rows, err := instance.MeasureCapacity(ctx, *provider)
+	if err != nil {
+		return err
+	}
+	if *asJSON {
+		return render.JSON(os.Stdout, map[string]any{
+			"measured": stats, "capacity": rows, "chats": spans,
+		})
+	}
+	render.Capacity(os.Stdout, stats, rows)
+	return nil
+}
+
+// stringSlice is a repeatable string flag.
+type stringSlice []string
+
+func (s *stringSlice) String() string { return fmt.Sprint([]string(*s)) }
+
+func (s *stringSlice) Set(value string) error {
+	*s = append(*s, value)
+	return nil
+}

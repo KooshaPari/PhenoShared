@@ -1,0 +1,3 @@
+-mkdir /Users/kooshapari/ocgo-install 
+put dist/ocgo-darwin-arm64 /Users/kooshapari/ocgo-install/ocgo-darwin-arm64 
+put scripts/install-mac.sh /Users/kooshapari/ocgo-install/install-mac.sh
