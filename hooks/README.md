@@ -1,0 +1,102 @@
+# hooks
+
+Harness-side plumbing for Jcode/KCode. These scripts record agent state and
+identity locally. They do not print escape sequences, do not read `HERDR_*`,
+and never start, stop, restart or signal `hc` / `herdr`.
+
+```
+hooks/
+  state/
+    agent-state.ps1   Windows hook: ledger + per-session snapshot
+    agent-state.sh    POSIX hook: same contract, JSON via python3
+    selftest.ps1      self-contained test for agent-state.ps1
+  guard/
+    pre-tool-guard.ps1  optional blocking pre_tool guard (NOT wired)
+  NOT-SUPPORTED.md    codex / opencode adapter status
+```
+
+## Files produced
+
+| Path | Contents |
+|---|---|
+| `~/.jcode/state/agent-ledger.jsonl` | one JSON object per observed event, append-only |
+| `~/.jcode/state/current/<session>.json` | latest snapshot for one session: state, turn, cumulative tokens, resume command |
+
+Override the root with `JCODE_STATE_DIR` (used by tests and `selftest.ps1`).
+
+## Ledger record
+
+```json
+{
+  "ts": "2026-11-21T10:00:00.000Z",
+  "event": "turn_end",
+  "harness": "jcode",
+  "session_id": "session_dolphin_1795231553691_5287d355e7f7c967",
+  "hc_terminal_id": "t1y",
+  "hc_scope": "0-2dd3...",
+  "hc_socket": "\\\\.\\pipe\\herdr-core-koosh-default.sock",
+  "cwd": "E:\\koosh\\CodeProjects\\example",
+  "model": "gpt-6-luna",
+  "status": "ok",
+  "source": null,
+  "duration_ms": 1200,
+  "output_bytes": null,
+  "tool": null,
+  "tokens": { "input": 100, "output": 40, "cache_read": 10, "cache_write": 5, "prompt": 80 },
+  "resume": "jcode --resume session_dolphin_1795231553691_5287d355e7f7c967"
+}
+```
+
+`tool` is `{ "name": ..., "call_id": ... }` for `post_tool`. Token fields come
+from `JCODE_HOOK_*_TOKENS` and are `null` when the harness does not supply them.
+
+## Environment consumed
+
+`JCODE_HOOK_EVENT`, `JCODE_HOOK_SESSION_ID` (the resume id),
+`JCODE_HOOK_CWD`, `JCODE_HOOK_STATUS`, `JCODE_HOOK_SOURCE`,
+`JCODE_HOOK_MODEL`, `JCODE_HOOK_DURATION_MS`, `JCODE_HOOK_OUTPUT_BYTES`,
+`JCODE_HOOK_TOOL_NAME`, `JCODE_HOOK_TOOL_CALL_ID`,
+`JCODE_HOOK_INPUT_TOKENS`, `JCODE_HOOK_OUTPUT_TOKENS`,
+`JCODE_HOOK_CACHE_READ_TOKENS`, `JCODE_HOOK_CACHE_WRITE_TOKENS`,
+`JCODE_HOOK_PROMPT_TOKENS`, `HC_TERMINAL_ID`, `HC_SCOPE`,
+`HC_TERMINAL_SOCKET`, `JCODE_HOOKS_DISABLED`, `JCODE_STATE_DIR`.
+
+`JCODE_HOOKS_DISABLED=1` makes every observer a no-op (nested invocations).
+
+## Wiring (Jcode)
+
+Jcode parses hook commands shell-style but executes them **directly, not through
+a shell**. On Windows, invoke PowerShell explicitly and use forward slashes in
+single-quoted TOML strings:
+
+```toml
+[hooks]
+turn_start    = 'powershell -NoProfile -ExecutionPolicy Bypass -File E:/koosh/CodeProjects/harness-plumbing/hooks/state/agent-state.ps1 turn_start'
+turn_end      = 'powershell -NoProfile -ExecutionPolicy Bypass -File E:/koosh/CodeProjects/harness-plumbing/hooks/state/agent-state.ps1 turn_end'
+session_start = 'powershell -NoProfile -ExecutionPolicy Bypass -File E:/koosh/CodeProjects/harness-plumbing/hooks/state/agent-state.ps1 session_start'
+session_end   = 'powershell -NoProfile -ExecutionPolicy Bypass -File E:/koosh/CodeProjects/harness-plumbing/hooks/state/agent-state.ps1 session_end'
+post_tool     = 'powershell -NoProfile -ExecutionPolicy Bypass -File E:/koosh/CodeProjects/harness-plumbing/hooks/state/agent-state.ps1 post_tool'
+```
+
+On POSIX, wire `sh /path/to/hooks/state/agent-state.sh <event>`.
+
+Observers are detached and fire-and-forget; failures must be inert, so the
+script exits 0 unconditionally and writes nothing to stdout.
+
+## Guard (opt-in, unwired)
+
+`guard/pre-tool-guard.ps1` is read-only until you add a `pre_tool` entry. It
+blocks a short list of irreversible commands (`hc stop`, killing hc/herdr,
+`diskpart`, `format X:`, root `rm -rf`, host shutdown, recursive delete of the
+state ledger). Exit 0 allows, exit 2 blocks and returns the rule id to the
+model. It fails open on anything it cannot parse and never echoes the command.
+
+## Self-test
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File hooks/state/selftest.ps1
+```
+
+Creates a throwaway state directory, runs four events plus the recursion guard,
+and verifies JSON validity, `hc_terminal_id`, `harness`, token capture and the
+cumulative snapshot. It never touches the real `~/.jcode/state` ledger.

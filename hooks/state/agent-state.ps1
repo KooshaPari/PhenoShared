@@ -172,14 +172,26 @@ function Add-Or-Null($Left, $Right) {
     return ($l + $r)
 }
 
-$totalIn = if ($snapshot) { Add-Or-Null $snapshot.tokens.input $tokens.input } else { $tokens.input }
-$totalOut = if ($snapshot) { Add-Or-Null $snapshot.tokens.output $tokens.output } else { $tokens.output }
-$totalCacheRead = if ($snapshot) { Add-Or-Null $snapshot.tokens.cache_read $tokens.cache_read } else { $tokens.cache_read }
-$totalCacheWrite = if ($snapshot) { Add-Or-Null $snapshot.tokens.cache_write $tokens.cache_write } else { $tokens.cache_write }
-$totalPrompt = if ($snapshot) { Add-Or-Null $snapshot.tokens.prompt $tokens.prompt } else { $tokens.prompt }
+# Token counters describe a single turn, and the harness repeats them on more
+# than one event (turn_end and post_tool). Add them only when a turn closes, so
+# a session's totals are not double counted.
+$accumulateTokens = ($eventName -eq 'turn_end')
+$previousTokens = if ($snapshot) { $snapshot.tokens } else { $null }
+function Next-Total($Previous, $Current) {
+    if (-not $accumulateTokens) {
+        if ($null -ne $Previous) { return $Previous }
+        return $Current
+    }
+    return (Add-Or-Null $Previous $Current)
+}
+$totalIn = Next-Total ($previousTokens.input) $tokens.input
+$totalOut = Next-Total ($previousTokens.output) $tokens.output
+$totalCacheRead = Next-Total ($previousTokens.cache_read) $tokens.cache_read
+$totalCacheWrite = Next-Total ($previousTokens.cache_write) $tokens.cache_write
+$totalPrompt = Next-Total ($previousTokens.prompt) $tokens.prompt
 
 $turn = 1
-if ($snapshot -and $snapshot.turn -is [int] -or $snapshot -and $snapshot.turn -is [long]) {
+if ($snapshot -and (($snapshot.turn -is [int]) -or ($snapshot.turn -is [long]))) {
     $turn = [int]$snapshot.turn + 1
 }
 $startedAt = if ($snapshot -and $snapshot.started_at) { $snapshot.started_at } else { $now }
