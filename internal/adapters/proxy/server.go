@@ -21,6 +21,7 @@ var hopByHop = map[string]bool{
 	"connection": true, "keep-alive": true, "proxy-authenticate": true,
 	"proxy-authorization": true, "te": true, "trailer": true, "trailers": true,
 	"transfer-encoding": true, "upgrade": true,
+	"x-ocgo-pool-key": true, // local credential: never forwarded upstream
 }
 
 // Server is the OpenAI-compatible front door: one pool per family, retrying on the next key.
