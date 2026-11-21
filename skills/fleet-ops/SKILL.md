@@ -32,9 +32,25 @@ hx fleet ls --json        # machine-readable; use for scripts
 
 ## 1. Spawn
 
-The verified verbs in this build are `ls get read send keys wait kill label`.
-To spawn, call `terminal.run` directly. The result contains the `address`
-(`t7` style) that every other command takes:
+The verified verbs in this build are `ls spawn get read send keys wait kill
+rm label`. `spawn` is a thin wrapper over `terminal.run`; the result contains
+the `address` (`t7` style) that every other command takes.
+
+```sh
+hx fleet spawn --name myrepo:impl-auth \
+  --label repo=myrepo --label role=impl --label branch=feat-auth \
+  --cwd 'E:\koosh\CodeProjects\myrepo' --no-parent --keep \
+  -- codex --model gpt-6-luna exec 'TASK TEXT'
+```
+
+Flags come first; everything after `--` is the program and its arguments, so
+`--json` must be given before `--`. Use `--line "<shell command>"` instead of
+`-- argv...` when a shell line is more natural. `--wait` blocks for the first
+turn. `hx fleet rm <address>` deletes a finished terminal; `kill` only ends
+its program.
+
+For anything the wrapper does not cover, call `terminal.run` directly. The
+result contains the same `address`:
 
 ```sh
 hx rpc terminal.run '{
@@ -57,9 +73,8 @@ Rules for a spawnable pane:
    the terminal dying; omit it for fire-and-forget commands.
 5. Capture the returned `address` in your notes/ledger immediately.
 
-If your build also exposes `hx fleet run`, it is a thin wrapper over the same
-`terminal.run`; prefer whichever exists, but never guess flags. `hx fleet help`
-prints the surface your binary actually has.
+`hx fleet help` prints the surface your binary actually has; prefer the typed
+verbs and never guess flags.
 
 ## 2. Read (before every decision)
 
@@ -136,7 +151,8 @@ Steering protocol:
 
 ```sh
 hx fleet get t7 --json          # confirm address, state, foreground
-hx fleet kill t7                # final: kills program and terminal
+hx fleet kill t7                # ends the program
+hx fleet rm t7                  # deletes the finished terminal (needed to clean up)
 ```
 
 Triage order for a stuck pane (cheapest first):

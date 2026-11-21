@@ -89,10 +89,12 @@ class McpChild {
     const id = this.#nextId++;
     const line = JSON.stringify({ jsonrpc: "2.0", id, method, params });
     return new Promise((resolve, reject) => {
+      // The first request pays a cold `bun <server>` start on Windows; 15 s
+      // was tight enough to fail on a busy host. Calls themselves are local.
       const timer = setTimeout(() => {
         this.#pending.delete(id);
         reject(new Error(`${method} timed out; stderr: ${this.#stderr.slice(-500)}`));
-      }, 15_000);
+      }, 45_000);
       this.#pending.set(id, {
         resolve: (value) => {
           clearTimeout(timer);

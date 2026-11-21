@@ -30,49 +30,68 @@ async function run(args: string[], overrides: Record<string, string | undefined>
   return { code, stdout, stderr };
 }
 
+/**
+ * Each case starts a fresh `bun <cli>`; a cold start on Windows plus a busy
+ * host can exceed bun's 5 s default, which made this suite flaky. The work
+ * itself is sub-second, so the budget is generous rather than tight.
+ */
+const SPAWN_TIMEOUT_MS = 30_000;
+
 describe("hx doctor --json", () => {
-  test("exits 0 with valid JSON in degraded mode", async () => {
-    const result = await run(["doctor", "--json"], { HX_OFFLINE: "1" });
+  test(
+    "exits 0 with valid JSON in degraded mode",
+    async () => {
+      const result = await run(["doctor", "--json"], { HX_OFFLINE: "1" });
 
-    expect(result.code).toBe(0);
-    const report = JSON.parse(result.stdout);
-    expect(report.ok).toBe(false);
-    expect(report.degraded).toBe(true);
-    expect(report.transport).toBeNull();
-    expect(report.server).toBeNull();
-    expect(typeof report.cwd).toBe("string");
-    expect(report.checks).toHaveLength(7);
-    expect(report.checks.map((check: { name: string }) => check.name)).toEqual([
-      "harness",
-      "hc-binary",
-      "transport",
-      "server",
-      "self",
-      "session",
-      "cwd",
-    ]);
-    expect(report.checksSummary).toMatch(/^\d\/7 checks passed$/);
-    // The degraded reason must explain itself rather than being empty.
-    expect(report.degradedReason).toContain("offline");
-  });
+      expect(result.code).toBe(0);
+      const report = JSON.parse(result.stdout);
+      expect(report.ok).toBe(false);
+      expect(report.degraded).toBe(true);
+      expect(report.transport).toBeNull();
+      expect(report.server).toBeNull();
+      expect(typeof report.cwd).toBe("string");
+      expect(report.checks).toHaveLength(7);
+      expect(report.checks.map((check: { name: string }) => check.name)).toEqual([
+        "harness",
+        "hc-binary",
+        "transport",
+        "server",
+        "self",
+        "session",
+        "cwd",
+      ]);
+      expect(report.checksSummary).toMatch(/^\d\/7 checks passed$/);
+      // The degraded reason must explain itself rather than being empty.
+      expect(report.degradedReason).toContain("offline");
+    },
+    SPAWN_TIMEOUT_MS,
+  );
 
-  test("the human output still exits 0 when hc is unreachable", async () => {
-    const result = await run(["doctor"], { HX_OFFLINE: "1" });
-    expect(result.code).toBe(0);
-    expect(result.stdout).toContain("DEGRADED");
-    expect(result.stdout).toContain("FAIL  transport");
-  });
+  test(
+    "the human output still exits 0 when hc is unreachable",
+    async () => {
+      const result = await run(["doctor"], { HX_OFFLINE: "1" });
+      expect(result.code).toBe(0);
+      expect(result.stdout).toContain("DEGRADED");
+      expect(result.stdout).toContain("FAIL  transport");
+    },
+    SPAWN_TIMEOUT_MS,
+  );
 
-  test("reports valid JSON against the real machine", async () => {
-    const result = await run(["doctor", "--json"], { HX_OFFLINE: undefined });
-    expect(result.code).toBe(0);
-    const report = JSON.parse(result.stdout);
-    expect(typeof report.ok).toBe("boolean");
-    expect(Array.isArray(report.checks)).toBe(true);
-    expect(report.checks).toHaveLength(7);
-    expect(typeof report.harness.detected).toBe("object");
-    expect(report.self.hcTerminalId).toBe(process.env.HC_TERMINAL_ID ?? null);
-  });
+  test(
+    "reports valid JSON against the real machine",
+    async () => {
+      const result = await run(["doctor", "--json"], { HX_OFFLINE: undefined });
+      expect(result.code).toBe(0);
+      const report = JSON.parse(result.stdout);
+      expect(typeof report.ok).toBe("boolean");
+      expect(Array.isArray(report.checks)).toBe(true);
+      expect(report.checks).toHaveLength(7);
+      expect(typeof report.harness.detected).toBe("object");
+      expect(report.self.hcTerminalId).toBe(process.env.HC_TERMINAL_ID ?? null);
+    },
+    SPAWN_TIMEOUT_MS,
+  );
 });
 
 describe("doctor strict transport rule", () => {
@@ -94,29 +113,81 @@ describe("doctor strict transport rule", () => {
 });
 
 describe("hx argument handling", () => {
-  test("rejects invalid JSON params with a usage exit code", async () => {
-    const result = await run(["rpc", "server.status", "{not json"], { HX_OFFLINE: "1" });
-    expect(result.code).toBe(2);
-    expect(result.stderr).toContain("invalid JSON");
-  });
+  test(
+    "rejects invalid JSON params with a usage exit code",
+    async () => {
+      const result = await run(["rpc", "server.status", "{not json"], { HX_OFFLINE: "1" });
+      expect(result.code).toBe(2);
+      expect(result.stderr).toContain("invalid JSON");
+    },
+    SPAWN_TIMEOUT_MS,
+  );
 
-  test("an unknown command is a usage error", async () => {
-    const result = await run(["frobnicate"], { HX_OFFLINE: "1" });
-    expect(result.code).toBe(2);
-    expect(result.stderr).toContain("unknown command");
-  });
+  test(
+    "an unknown command is a usage error",
+    async () => {
+      const result = await run(["frobnicate"], { HX_OFFLINE: "1" });
+      expect(result.code).toBe(2);
+      expect(result.stderr).toContain("unknown command");
+    },
+    SPAWN_TIMEOUT_MS,
+  );
 
-  test("--version prints the version and exits 0 without a command", async () => {
-    const result = await run(["--version"], { HX_OFFLINE: "1" });
-    expect(result.code).toBe(0);
-    expect(result.stdout.trim()).toMatch(/^hx \d+\.\d+\.\d+$/);
-    expect(result.stderr).toBe("");
-  });
+  test(
+    "--version prints the version and exits 0 without a command",
+    async () => {
+      const result = await run(["--version"], { HX_OFFLINE: "1" });
+      expect(result.code).toBe(0);
+      expect(result.stdout.trim()).toMatch(/^hx \d+\.\d+\.\d+$/);
+      expect(result.stderr).toBe("");
+    },
+    SPAWN_TIMEOUT_MS,
+  );
 
-  test("--help exits 0 and lists the commands", async () => {
-    const result = await run(["--help"], { HX_OFFLINE: "1" });
-    expect(result.code).toBe(0);
-    expect(result.stdout).toContain("hx doctor");
-    expect(result.stdout).toContain("hx fleet");
-  });
+  test(
+    "--help exits 0 and lists the commands",
+    async () => {
+      const result = await run(["--help"], { HX_OFFLINE: "1" });
+      expect(result.code).toBe(0);
+      expect(result.stdout).toContain("hx doctor");
+      expect(result.stdout).toContain("hx fleet");
+      expect(result.stdout).toContain("fleet spawn");
+    },
+    SPAWN_TIMEOUT_MS,
+  );
+});
+
+describe("hx fleet spawn/rm argument validation", () => {
+  // Usage errors are decided before any transport is touched, so these stay
+  // offline-safe and never spawn a real terminal.
+  test(
+    "spawn with no program is a usage error",
+    async () => {
+      const result = await run(["fleet", "spawn", "--name", "x"], { HX_OFFLINE: "1" });
+      expect(result.code).toBe(2);
+      expect(result.stderr).toContain("fleet spawn");
+    },
+    SPAWN_TIMEOUT_MS,
+  );
+
+  test(
+    "rm with no terminal is a usage error",
+    async () => {
+      const result = await run(["fleet", "rm"], { HX_OFFLINE: "1" });
+      expect(result.code).toBe(2);
+      expect(result.stderr).toContain("fleet rm");
+    },
+    SPAWN_TIMEOUT_MS,
+  );
+
+  test(
+    "fleet help exits 0 and names the new verbs",
+    async () => {
+      const result = await run(["fleet", "help"], { HX_OFFLINE: "1" });
+      expect(result.code).toBe(0);
+      expect(result.stdout).toContain("spawn");
+      expect(result.stdout).toContain("|rm ");
+    },
+    SPAWN_TIMEOUT_MS,
+  );
 });

@@ -50,5 +50,8 @@ bun src/mcp/server.ts          # MCP stdio; register in ~/.jcode/mcp.json
 inside a terminal but no transport answers. Stale `HERDR_*` variables are named
 as warnings, never used.
 
-`hx fleet get|read|send|keys|wait|kill|label --self` target `HC_TERMINAL_ID`,
-so an agent can address its own terminal without hard-coding an address.
+`hx fleet spawn --name n --label k=v -- <program> [args...]` starts a terminal
+through `terminal.run`; `hx fleet rm t7` deletes a finished one. Every verb
+that takes a terminal (`get read send keys wait kill rm label`) also accepts
+`--self` to target `HC_TERMINAL_ID`, so an agent can address its own terminal
+without hard-coding an address.

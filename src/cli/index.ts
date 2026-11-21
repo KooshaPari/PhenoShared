@@ -39,7 +39,7 @@ import {
   type SelfInfo,
 } from "../rpc/self.ts";
 
-type FlagValue = string | boolean;
+type FlagValue = string | boolean | string[];
 interface Parsed {
   positionals: string[];
   flags: Record<string, FlagValue>;
@@ -47,10 +47,22 @@ interface Parsed {
 
 const VERSION = "0.1.0";
 /** Only these flags take a following value; everything else is boolean. */
-const VALUE_FLAGS = new Set(["timeout", "lines", "label"]);
+const VALUE_FLAGS = new Set(["timeout", "lines", "label", "name", "cwd", "line"]);
 const EXIT_OK = 0;
 const EXIT_ERROR = 1;
 const EXIT_USAGE = 2;
+
+/** Record a flag, keeping every occurrence: `--label a=1 --label b=2`. */
+function setFlag(flags: Record<string, FlagValue>, name: string, value: FlagValue): void {
+  const existing = flags[name];
+  if (existing === undefined) {
+    flags[name] = value;
+    return;
+  }
+  const text = typeof value === "string" ? value : String(value);
+  if (Array.isArray(existing)) existing.push(text);
+  else flags[name] = [String(existing), text];
+}
 
 function parseArgv(argv: string[]): Parsed {
   const positionals: string[] = [];
@@ -64,21 +76,21 @@ function parseArgv(argv: string[]): Parsed {
     if (arg.startsWith("--")) {
       const equals = arg.indexOf("=");
       if (equals !== -1) {
-        flags[arg.slice(2, equals)] = arg.slice(equals + 1);
+        setFlag(flags, arg.slice(2, equals), arg.slice(equals + 1));
         continue;
       }
       const name = arg.slice(2);
       const next = argv[index + 1];
       if (VALUE_FLAGS.has(name) && next !== undefined && !next.startsWith("--")) {
-        flags[name] = next;
+        setFlag(flags, name, next);
         index += 1;
       } else {
-        flags[name] = true;
+        setFlag(flags, name, true);
       }
       continue;
     }
     if (arg.startsWith("-") && arg.length > 1) {
-      flags[arg.slice(1)] = true;
+      setFlag(flags, arg.slice(1), true);
       continue;
     }
     positionals.push(arg);
@@ -90,6 +102,22 @@ function asNumber(value: FlagValue | undefined): number | undefined {
   if (typeof value !== "string") return undefined;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : undefined;
+}
+
+/** Last value of a flag, whether it was given once or repeated. */
+function flagString(parsed: Parsed, name: string): string | undefined {
+  const value = parsed.flags[name];
+  if (typeof value === "string") return value;
+  if (Array.isArray(value)) return value[value.length - 1];
+  return undefined;
+}
+
+/** Every value of a repeatable flag. */
+function flagStrings(parsed: Parsed, name: string): string[] {
+  const value = parsed.flags[name];
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value;
+  return [];
 }
 
 function useJson(parsed: Parsed): boolean {
@@ -403,6 +431,14 @@ async function commandDoctor(parsed: Parsed): Promise<number> {
     };
   }
 
+  // Loud on both paths: a live terminal that cannot reach hc must never look
+  // like a quiet success to a script reading only stderr or only the exit code.
+  if (report.strict) {
+    process.stderr.write(
+      `hx doctor: HC_TERMINAL_ID=${report.self.hcTerminalId} but the hc pipe is unreachable\n`,
+    );
+  }
+
   if (useJson(parsed)) {
     printJson(report);
     // A live terminal that cannot reach hc is a hard failure, not a warning.
@@ -420,11 +456,6 @@ async function commandDoctor(parsed: Parsed): Promise<number> {
   process.stdout.write(`cwd       ${report.cwd}\n`);
   process.stdout.write(`session   hc=${report.session.hcSession} terminal=${report.session.hcTerminalId ?? "-"}\n`);
   if (!report.ok) process.stdout.write(`degraded  ${report.degradedReason ?? "hc unreachable"}\n`);
-  if (report.strict) {
-    process.stderr.write(
-      `hx doctor: HC_TERMINAL_ID=${report.self.hcTerminalId} but the hc pipe is unreachable\n`,
-    );
-  }
   return report.strict ? EXIT_ERROR : EXIT_OK;
 }
 
@@ -560,6 +591,54 @@ async function commandFleet(parsed: Parsed): Promise<number> {
       return EXIT_OK;
     }
 
+    case "spawn": {
+      // `hx fleet spawn --name n --label k=v [--line "cmd"] | -- argv...`
+      // Flags first; everything after `--` is the program and its arguments.
+      const line = flagString(parsed, "line");
+      if (!line && rest.length === 0) {
+        return usage(
+          'hx fleet spawn --name <n> [--label k=v]... [--cwd <dir>] [--line "<shell>"] | -- <argv...>',
+        );
+      }
+      const params: MethodParams["terminal.run"] = {
+        wait: parsed.flags.wait === true,
+      };
+      if (line) params.line = line;
+      else params.argv = rest;
+      const name = flagString(parsed, "name");
+      if (name) params.name = name;
+      const cwdFlag = flagString(parsed, "cwd");
+      if (cwdFlag) params.cwd = cwdFlag;
+      const spawnLabels = parseLabels(flagStrings(parsed, "label"));
+      if (Object.keys(spawnLabels).length > 0) params.labels = spawnLabels;
+      if (parsed.flags["no-notify"] === true) params.no_notify = true;
+      if (parsed.flags["no-parent"] === true) params.no_parent = true;
+      if (parsed.flags["outlive-parent"] === true) params.outlive_parent = true;
+      if (parsed.flags.keep === true) params.keep = true;
+      if (parsed.flags.rm === true) params.rm = true;
+      const caller = resolveSelf().hcTerminalId;
+      if (caller) params.caller = caller;
+      if (timeoutSeconds !== undefined) params.timeout = timeoutSeconds;
+      const terminal = await withClient(parsed, (client) =>
+        client.call("terminal.run", params, {
+          timeoutMs: Math.max(30_000, ((timeoutSeconds ?? 180) + 15) * 1000),
+        }),
+      );
+      printTerminal(terminal, json);
+      return EXIT_OK;
+    }
+
+    case "rm": {
+      const target = fleetTarget(rest, parsed, "hx fleet rm [--self] <terminal>");
+      if (!target) return EXIT_USAGE;
+      const result = await withClient(parsed, (client) =>
+        client.call("terminal.rm", { terminal: target }),
+      );
+      if (json) printJson(result);
+      else process.stdout.write(`removed ${result.removed}\n`);
+      return EXIT_OK;
+    }
+
     case "read": {
       const target = fleetTarget(rest, parsed, "hx fleet read [--self] <terminal> [--lines N]");
       if (!target) return EXIT_USAGE;
@@ -653,7 +732,7 @@ async function commandFleet(parsed: Parsed): Promise<number> {
     case "help":
     case "-h":
       process.stdout.write(
-        "usage: hx fleet ls|get [--self]|read [--self]|send [--self]|keys [--self]|wait [--self]|kill [--self]|label [--self] k=v\n",
+        "usage: hx fleet ls|spawn [--self]|get [--self]|read [--self]|send [--self]|keys [--self]|wait [--self]|kill [--self]|rm [--self]|label [--self] k=v\n",
       );
       return verb === undefined ? EXIT_USAGE : EXIT_OK;
 
@@ -707,7 +786,8 @@ async function commandWatch(parsed: Parsed): Promise<number> {
   const client = await HcClient.connect();
   const filter: Record<string, unknown> = {};
   if (parsed.positionals[0]) filter.terminal = parsed.positionals[0];
-  if (parsed.flags.label) filter.labels = parseLabels([String(parsed.flags.label)]);
+  const labelFilters = flagStrings(parsed, "label");
+  if (labelFilters.length > 0) filter.labels = parseLabels(labelFilters);
 
   const info = await client.call("events.subscribe", filter as MethodParams["events.subscribe"]);
   process.stderr.write(
@@ -747,13 +827,17 @@ const HELP = `hx ${VERSION} - hc (herdr-core) plumbing
 usage:
   hx doctor [--json]                  harness, hc binary, transport, server, session, cwd
   hx rpc <method> [json]              raw JSON-RPC call, pretty JSON
-  hx fleet ls|get|read|send|keys|wait|kill|label
+  hx fleet ls|spawn|get|read|send|keys|wait|kill|rm|label
   hx status [--json]                  compact table of live terminals
   hx watch [--json]                   stream events.subscribe, one line per event
 
 global flags:
   --json                              machine-readable output
   --timeout <seconds>                 per-call timeout (rpc, fleet send/wait)
+
+fleet spawn:
+  hx fleet spawn --name <n> [--label k=v]... [--cwd <dir>] [--line "<shell>"] [--wait] [--no-parent]
+  hx fleet spawn --name <n> [--label k=v]... -- <program> [args...]
 `;
 
 async function main(argv: string[]): Promise<number> {
