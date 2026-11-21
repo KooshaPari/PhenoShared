@@ -38,6 +38,12 @@ from pool_core import (
     EnvWatcher, Pool, classify, is_event_stream, now_iso, parse_retry_after, pipe_stream,
 )
 
+# Headers this proxy sets itself. Client copies are dropped case-insensitively: header names
+# are case-insensitive on the wire, but a dict is not, so a caller that sends `authorization`
+# (or `host`/`content-length`) in lowercase would otherwise survive next to the canonical-case
+# copy we add and reach opencode.ai twice. Cloudflare answers that with a 400 HTML body.
+MANAGED_HEADERS = {"authorization", "host", "content-length"}
+
 
 class _CutWriter:
     """Test seam: forwards N bytes then fails like a broken upstream stream."""
@@ -208,7 +214,6 @@ class ProxyHandler(BaseHTTPRequestHandler):
         except OSError as exc:
             self._send_json(400, {"error": {"message": f"cannot read request body: {exc}"}})
             return
-
         pool = self.pools[family]
         stream_wanted = b'"stream":true' in body.replace(b" ", b"").lower()
         started = time.time()
@@ -239,7 +244,8 @@ class ProxyHandler(BaseHTTPRequestHandler):
     def _request_upstream(self, entry, upstream, path, body):
         parts = urlsplit(upstream)
         connection = http.client.HTTPSConnection(parts.hostname, timeout=self.timeout)
-        headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP_BY_HOP}
+        headers = {k: v for k, v in self.headers.items()
+                   if k.lower() not in HOP_BY_HOP and k.lower() not in MANAGED_HEADERS}
         headers["Authorization"] = "Bearer " + entry["key"]
         headers["Host"] = parts.hostname
         # opencode.ai refuses to route without a session header ("MissingSessionID").
