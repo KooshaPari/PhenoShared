@@ -35,6 +35,8 @@ func main() {
 		err = runCapacity(os.Args[2:])
 	case "serve":
 		err = runServe(os.Args[2:])
+	case "watch":
+		err = runWatch(os.Args[2:])
 	case "version", "--version", "-v":
 		fmt.Printf("ocgo %s\n", version)
 	case "help", "--help", "-h":
@@ -57,12 +59,14 @@ func usage() {
   ocgo burn     [--env PATH] [--provider ...] [--hours 720] [--cells 56] [--canonical] [--json]
   ocgo capacity [--env PATH] [--provider ...] [--sessions DIR ...] [--json]
   ocgo serve    [--env PATH] [--addr 127.0.0.1:8791] [--default-family ocgo] [--luna]
+  ocgo watch    [--env PATH] [--interval 30s] [--once] [--no-clear]
 
   usage     current windows per key (5h / Weekly / Monthly)
   burn      projected drain in plans + forward blackout windows
   capacity  measured demand (requests, tokens, req/h/chat, chats/h, concurrency) and the
             requests each remaining window can still serve
   serve     OpenAI-compatible key pool: rotation, cooldowns, stream self-heal, Luna fallback
+  watch     small console view that repaints in place (what the tray's console item opens)
 
 Keys come from OC_*_API_KEY / MINIMAX_*_API_KEY in the env file. Demand is measured from the
 jcode and kcode session stores (timestamps and token counts only).
