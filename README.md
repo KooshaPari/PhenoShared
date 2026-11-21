@@ -74,6 +74,24 @@ sessions 1689 | requests 207759 | avg in 164873 tok | avg out 469 tok | cache re
 Requests are assistant turns carrying token usage, de-duplicated by session id across the jcode
 and kcode stores; only timestamps and token counts are read, never message text.
 
+## Tray
+
+`ocgo-tray` shows the pool state in the notification area / menu bar: per-family ready vs cooling
+counts, the projected blackout, a manual Refresh, and an "Open console view" item that launches
+`ocgo watch` in a terminal.
+
+- Windows and Linux: pure Go, cross-compiles with `CGO_ENABLED=0`. Verified live on Windows
+  (icon 215 bytes, `onReady` reached, menu repaints every `--refresh`).
+- macOS: needs cgo (AppKit), so build it on the Mac (`go build -o ocgo-tray ./cmd/ocgo-tray`).
+- Logon: `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\ocgo-tray.cmd` starts it; the
+  pool has its own startup entry and the two are independent.
+
+Diagnostic note: if the tray ever refuses to appear on Windows, `cmd/winprobe` (build-tagged to
+Windows) bisects the Win32 init sequence and names the failing call — the systray library only
+says "unable to init instance: Unspecified error". Two real causes were seen here: a window
+station that refused `CreateWindowEx` for *any* class, and a launch whose parent process tree
+died (the tray is long-lived, so start it detached).
+
 ## Install on macOS
 
 The Mac is a target, not a fork: this repo is the single source of truth.
