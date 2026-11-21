@@ -38,11 +38,13 @@ from pool_core import (
     EnvWatcher, Pool, classify, is_event_stream, now_iso, parse_retry_after, pipe_stream,
 )
 
-# Headers this proxy sets itself. Client copies are dropped case-insensitively: header names
-# are case-insensitive on the wire, but a dict is not, so a caller that sends `authorization`
-# (or `host`/`content-length`) in lowercase would otherwise survive next to the canonical-case
-# copy we add and reach opencode.ai twice. Cloudflare answers that with a 400 HTML body.
-MANAGED_HEADERS = {"authorization", "host", "content-length"}
+# Headers this proxy sets or consumes itself. Client copies are dropped case-insensitively:
+# header names are case-insensitive on the wire, but a dict is not, so a caller that sends
+# `authorization` (or `host`/`content-length`) in lowercase would otherwise survive next to the
+# canonical-case copy we add and reach opencode.ai twice. Cloudflare answers that with a 400
+# HTML body. `x-ocgo-pool-key` authenticates the caller to this proxy; it is a local credential
+# and must never be forwarded to the provider.
+MANAGED_HEADERS = {"authorization", "host", "content-length", "x-ocgo-pool-key"}
 
 
 class _CutWriter:
