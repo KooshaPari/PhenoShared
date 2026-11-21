@@ -138,6 +138,20 @@ export function isSelfAddressable(info: SelfInfo): boolean {
 }
 
 /**
+ * The one condition `hx doctor` refuses to exit 0 on: this process claims to
+ * be inside an hc terminal (`HC_TERMINAL_ID`), yet no transport answered.
+ * Deliberate offline mode (`HX_OFFLINE=1`) is excluded, because it is a
+ * self-imposed degradation rather than a broken terminal.
+ */
+export function isStrictTransportFailure(input: {
+  offline: boolean;
+  hcTerminalId: string | null;
+  hasDescriptor: boolean;
+}): boolean {
+  return !input.offline && input.hcTerminalId !== null && !input.hasDescriptor;
+}
+
+/**
  * Default per-session state file used by the hooks:
  * `~/.jcode/state/current/<session>.json`.
  */

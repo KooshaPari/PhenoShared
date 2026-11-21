@@ -32,7 +32,12 @@ import type {
   StatusResult,
   Terminal,
 } from "../rpc/schema.ts";
-import { herdrStaleKeys, resolveSelf, type SelfInfo } from "../rpc/self.ts";
+import {
+  herdrStaleKeys,
+  isStrictTransportFailure,
+  resolveSelf,
+  type SelfInfo,
+} from "../rpc/self.ts";
 
 type FlagValue = string | boolean;
 interface Parsed {
@@ -256,7 +261,11 @@ async function buildDoctorReport(env: Record<string, string | undefined>): Promi
   const workdir = cwd();
   const self = resolveSelf(env);
   const staleHerdr = herdrStaleKeys(env);
-  const strict = !offline && self.hcTerminalId !== null && resolved.descriptor === null;
+  const strict = isStrictTransportFailure({
+    offline,
+    hcTerminalId: self.hcTerminalId,
+    hasDescriptor: resolved.descriptor !== null,
+  });
   const warnings = [
     ...self.warnings,
     ...(strict

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
+import { isStrictTransportFailure } from "../src/rpc/self.ts";
 
 const cli = join(import.meta.dir, "..", "src", "cli", "index.ts");
 
@@ -71,6 +72,24 @@ describe("hx doctor --json", () => {
     expect(report.checks).toHaveLength(7);
     expect(typeof report.harness.detected).toBe("object");
     expect(report.self.hcTerminalId).toBe(process.env.HC_TERMINAL_ID ?? null);
+  });
+});
+
+describe("doctor strict transport rule", () => {
+  test("fails only when a terminal is claimed but no transport answers", () => {
+    expect(
+      isStrictTransportFailure({ offline: false, hcTerminalId: "t1y", hasDescriptor: false }),
+    ).toBe(true);
+    expect(
+      isStrictTransportFailure({ offline: false, hcTerminalId: "t1y", hasDescriptor: true }),
+    ).toBe(false);
+    expect(
+      isStrictTransportFailure({ offline: false, hcTerminalId: null, hasDescriptor: false }),
+    ).toBe(false);
+    // HX_OFFLINE is deliberate, so it must never be a hard failure.
+    expect(
+      isStrictTransportFailure({ offline: true, hcTerminalId: "t1y", hasDescriptor: false }),
+    ).toBe(false);
   });
 });
 
