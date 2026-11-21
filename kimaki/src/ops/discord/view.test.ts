@@ -13,7 +13,7 @@ import { defaultViewClientId, openDiscordView } from './view.ts'
 let discord: DigitalDiscord
 let channelId: string
 let otherChannelId: string
-const root = 'E:\\koosh\\Agents\\scratch\\discord-view'
+const root = 'C:\\Users\\koosh\\Agents\\scratch\\discord-view'
 beforeAll(async () => {
   fs.mkdirSync(root, { recursive: true })
   discord = new DigitalDiscord({ guild: { name: 'View Test' }, channels: [{ name: 'general', type: ChannelType.GuildText }, { name: 'second', type: ChannelType.GuildText }] })
