@@ -1,0 +1,14 @@
+[
+  {
+    "id": "api-pagination",
+    "branch": "fanout/api-pagination",
+    "kind": "codex",
+    "prompt": "Add cursor pagination to the /items endpoint, update the OpenAPI spec, and add tests."
+  },
+  {
+    "id": "flaky-e2e",
+    "branch": "fanout/flaky-e2e",
+    "kind": "claude",
+    "prompt": "Reproduce the flaky checkout e2e test, find the root cause, and fix it without slowing the suite."
+  }
+]

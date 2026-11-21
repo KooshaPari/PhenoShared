@@ -1,0 +1,25 @@
+id = "koosh.fanout"
+name = "Worktree Fanout"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+platforms = ["windows"]
+description = "Fan N tasks out to N git worktrees, one agent pane each, with safety preflights and per-task failure isolation."
+
+[[actions]]
+id = "run"
+title = "Fan out tasks"
+contexts = ["workspace"]
+command = ["node", "src/fanout.mjs", "--run"]
+
+[[actions]]
+id = "dry-run"
+title = "Fan out (dry run)"
+contexts = ["workspace"]
+command = ["node", "src/fanout.mjs", "--dry-run"]
+
+[[panes]]
+id = "status"
+title = "Fanout status"
+placement = "split"
+direction = "right"
+command = ["node", "src/status.mjs", "--interval", "3"]
