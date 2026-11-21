@@ -404,8 +404,9 @@ async function buildDoctorReport(env: Record<string, string | undefined>): Promi
 }
 
 async function commandDoctor(parsed: Parsed): Promise<number> {
-  // Doctor is deliberately total: it never fails the exit code, so a broken
-  // hc can be diagnosed from a script.
+  // Doctor is total for every diagnostic except one: when HC_TERMINAL_ID
+  // claims a live terminal and no transport answers, it exits non-zero so a
+  // script cannot mistake an unaddressable session for success.
   let report: DoctorReport;
   try {
     report = await buildDoctorReport(process.env);
@@ -833,7 +834,7 @@ usage:
 
 global flags:
   --json                              machine-readable output
-  --timeout <seconds>                 per-call timeout (rpc, fleet send/wait)
+  --timeout <seconds>                 per-call timeout (rpc, fleet send/wait/spawn)
 
 fleet spawn:
   hx fleet spawn --name <n> [--label k=v]... [--cwd <dir>] [--line "<shell>"] [--wait] [--no-parent]
