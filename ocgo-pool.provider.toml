@@ -1,0 +1,31 @@
+# ocgo-pool as a harness provider — paste-ready snippet
+#
+# Why a new provider and not a base-URL swap:
+#   `opencode-go` is a BUILT-IN catalog profile in both jcode and kcode, not a [providers.*]
+#   entry, so there is no base_url to repoint. Named providers are declared under
+#   [providers.<name>] in ~/.jcode/config.toml and ~/.kcode/config.toml (both already carry
+#   [providers.minimax-direct] at line 284 of their config.toml).
+#
+# Steps (repeat for C:\Users\koosh\.jcode\config.toml and C:\Users\koosh\.kcode\config.toml):
+#   1. back up:  copy config.toml config.toml.bak-ocgo-pool
+#   2. start the proxy:  C:\Users\koosh\CodeProjects\ocgo-pool\ocgo-pool.cmd
+#   3. append the block below
+#   4. set the key the harness presents to the proxy (same place MINIMAX_API_KEY lives):
+#        setx OCGO_POOL_KEY "<any value, or the --client-key you chose>"
+#   5. verify: `jcode models` / `kcode models`, then one small request.
+#
+# Model ids stay OpenCode Go's own ids (hy4-flash-free, beam-free, deepseek-v4.1-flash, ...):
+# the proxy forwards the request body untouched and swaps only the key.
+
+[providers.ocgo-pool]
+type = "openai-compatible"
+base_url = "http://127.0.0.1:8791/v1"
+auth = "bearer"
+api_key_env = "OCGO_POOL_KEY"
+default_model = "hy4-flash-free"
+requires_api_key = true
+
+# Copy the model-entry shape from the existing [providers.minimax-direct] block verbatim
+# (field names can differ between builds), one entry per OpenCode Go model id you use, e.g.
+#   [[providers.ocgo-pool.models]]
+#   id = "hy4-flash-free"
