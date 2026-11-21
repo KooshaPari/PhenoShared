@@ -174,3 +174,16 @@ export async function herdrJson(argv, options = {}) {
   const { stdout } = await runHerdr(argv, options);
   return unwrapResult(parseJsonLoose(stdout));
 }
+
+/**
+ * Like herdrJson, but tolerant of commands that print nothing or plain text on
+ * success (`pane send-text`, `agent start`, `pane split`). Returns null when
+ * stdout holds no JSON. A JSON error envelope still throws, because that is a
+ * real failure.
+ */
+export async function herdrJsonLoose(argv, options = {}) {
+  const { stdout } = await runHerdr(argv, options);
+  const parsed = safeParseJson(stdout);
+  if (!parsed.ok) return null;
+  return unwrapResult(parsed.value);
+}

@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { formatArgv, herdrJson, runHerdr } from "./herdr.mjs";
+import { formatArgv, herdrJson, herdrJsonLoose, runHerdr, safeParseJson, unwrapResult } from "./herdr.mjs";
 const PLUGIN_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export const ALLOWED_KINDS = [
@@ -229,6 +229,28 @@ export function pickPaneId(result) {
   );
 }
 
+/**
+ * Extract a pane id from `pane split` output: JSON envelope first, then a bare
+ * id echoed on a single line.
+ */
+export function paneIdFromOutput(stdout) {
+  const parsed = safeParseJson(stdout);
+  if (parsed.ok) {
+    try {
+      const id = pickPaneId(unwrapResult(parsed.value));
+      if (id) return String(id);
+    } catch {
+      // an error envelope falls through to the text scan
+    }
+  }
+  const first = String(stdout ?? "")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find(Boolean);
+  if (first && /^[A-Za-z0-9._:-]{1,64}$/.test(first)) return first;
+  return null;
+}
+
 export function stateDir(env = process.env) {
   return env.HERDR_PLUGIN_STATE_DIR || path.join(PLUGIN_ROOT, ".state");
 }
@@ -330,9 +352,9 @@ async function runOne(task, ctx, state, env) {
     let worktreePath = record.worktreePath;
     if (!worktreePath) {
       logTask(task, `worktree create ${task.branch}`);
-      const created = await herdrJson(plan[0].argv, { timeoutMs, env });
-      worktreePath = pickWorktreePath(created);
-      if (!worktreePath) throw new Error("worktree create returned no path");
+      const created = await herdrJsonLoose(plan[0].argv, { timeoutMs, env });
+      worktreePath =
+        pickWorktreePath(created) || path.join(worktreeRoot, repoName, slugifyBranch(task.branch));
       record.worktreePath = worktreePath;
       record.outcome = "worktree-created";
       commit();
@@ -343,8 +365,8 @@ async function runOne(task, ctx, state, env) {
     let paneId = record.paneId;
     if (!paneId) {
       logTask(task, "pane split");
-      const split = await herdrJson(plan[1].argv, { timeoutMs, env });
-      paneId = pickPaneId(split);
+      const splitRes = await runHerdr(plan[1].argv, { timeoutMs, env });
+      paneId = paneIdFromOutput(splitRes.stdout);
       if (!paneId) throw new Error("pane split returned no pane id");
       record.paneId = paneId;
       record.outcome = "pane-created";
@@ -354,7 +376,7 @@ async function runOne(task, ctx, state, env) {
     const agentName = agentNameFor(task);
     if (!record.agentStarted) {
       logTask(task, `agent start ${agentName} (${task.kind})`);
-      await herdrJson(["agent", "start", agentName, "--kind", task.kind, "--pane", paneId], { timeoutMs, env });
+      await herdrJsonLoose(["agent", "start", agentName, "--kind", task.kind, "--pane", paneId], { timeoutMs, env });
       record.agent = agentName;
       record.agentStarted = true;
       record.outcome = "agent-started";
@@ -363,7 +385,7 @@ async function runOne(task, ctx, state, env) {
 
     try {
       logTask(task, "wait for agent idle");
-      await herdrJson(
+      await herdrJsonLoose(
         ["agent", "wait", agentName, "--until", "idle", "--timeout", String(DEFAULT_WAIT_MS)],
         { timeoutMs: Math.max(timeoutMs, DEFAULT_WAIT_MS + 10_000), env },
       );
@@ -373,7 +395,8 @@ async function runOne(task, ctx, state, env) {
     }
 
     logTask(task, "send prompt");
-    await herdrJson(["pane", "send-text", paneId, task.prompt], { timeoutMs, env });
+    // send-text prints nothing on success; the exit code is the signal.
+    await runHerdr(["pane", "send-text", paneId, task.prompt], { timeoutMs, env });
     record.outcome = "started";
     record.startedAt = new Date().toISOString();
     commit();
