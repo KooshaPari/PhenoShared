@@ -1,0 +1,734 @@
+#!/usr/bin/env bun
+/**
+ * `hx` - a thin, typed view of the hc (herdr-core) JSON-RPC API.
+ *
+ *   hx doctor [--json]         what am I, and can I reach hc?
+ *   hx rpc <method> [json]     raw call, pretty JSON
+ *   hx fleet <verb> ...        typed terminal.* wrappers
+ *   hx status [--json]         compact table of live terminals
+ *   hx watch [--json]          stream events.subscribe, one line per event
+ */
+import { existsSync, statSync } from "node:fs";
+import { cwd } from "node:process";
+import {
+  HcClient,
+  HcRpcError,
+  HcTimeoutError,
+  HcUnavailableError,
+  asEventNotification,
+} from "../rpc/client.ts";
+import {
+  describeTransport,
+  findHcBinary,
+  hcVersion,
+  resolveSocket,
+  type ResolveResult,
+  type TransportDescriptor,
+} from "../rpc/socket.ts";
+import type {
+  HelloResult,
+  ListResult,
+  MethodParams,
+  StatusResult,
+  Terminal,
+} from "../rpc/schema.ts";
+
+type FlagValue = string | boolean;
+interface Parsed {
+  positionals: string[];
+  flags: Record<string, FlagValue>;
+}
+
+const VERSION = "0.1.0";
+/** Only these flags take a following value; everything else is boolean. */
+const VALUE_FLAGS = new Set(["timeout", "lines", "label"]);
+const EXIT_OK = 0;
+const EXIT_ERROR = 1;
+const EXIT_USAGE = 2;
+
+function parseArgv(argv: string[]): Parsed {
+  const positionals: string[] = [];
+  const flags: Record<string, FlagValue> = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index]!;
+    if (arg === "--") {
+      positionals.push(...argv.slice(index + 1));
+      break;
+    }
+    if (arg.startsWith("--")) {
+      const equals = arg.indexOf("=");
+      if (equals !== -1) {
+        flags[arg.slice(2, equals)] = arg.slice(equals + 1);
+        continue;
+      }
+      const name = arg.slice(2);
+      const next = argv[index + 1];
+      if (VALUE_FLAGS.has(name) && next !== undefined && !next.startsWith("--")) {
+        flags[name] = next;
+        index += 1;
+      } else {
+        flags[name] = true;
+      }
+      continue;
+    }
+    if (arg.startsWith("-") && arg.length > 1) {
+      flags[arg.slice(1)] = true;
+      continue;
+    }
+    positionals.push(arg);
+  }
+  return { positionals, flags };
+}
+
+function asNumber(value: FlagValue | undefined): number | undefined {
+  if (typeof value !== "string") return undefined;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
+function useJson(parsed: Parsed): boolean {
+  return parsed.flags.json === true || parsed.flags.j === true;
+}
+
+function printJson(value: unknown): void {
+  process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
+}
+
+function ageFrom(ms: number | null | undefined, now = Date.now()): string {
+  if (typeof ms !== "number" || !Number.isFinite(ms)) return "-";
+  const delta = Math.max(0, now - ms);
+  const seconds = Math.floor(delta / 1000);
+  if (seconds < 60) return `${seconds}s`;
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes}m`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 48) return `${hours}h`;
+  return `${Math.floor(hours / 24)}d`;
+}
+
+function truncate(text: string, max: number): string {
+  return text.length <= max ? text : `${text.slice(0, max - 1)}…`;
+}
+
+function formatLabels(labels: Record<string, string>): string {
+  const entries = Object.entries(labels).filter(([key]) => !key.startsWith("herdr."));
+  if (entries.length === 0) return "-";
+  return entries.map(([key, value]) => (value === "" ? key : `${key}=${value}`)).join(",");
+}
+
+function terminalName(terminal: Terminal): string {
+  return terminal.name ?? terminal.title ?? "";
+}
+
+function printTable(headers: string[], rows: string[][]): void {
+  const widths = headers.map((header, column) =>
+    Math.max(header.length, ...rows.map((row) => (row[column] ?? "").length)),
+  );
+  const line = (cells: string[]) =>
+    cells.map((cell, column) => cell.padEnd(widths[column]!)).join("  ").trimEnd();
+  process.stdout.write(`${line(headers)}\n`);
+  process.stdout.write(`${widths.map((width) => "-".repeat(width)).join("  ")}\n`);
+  for (const row of rows) process.stdout.write(`${line(row)}\n`);
+}
+
+/* ------------------------------------------------------------------ doctor */
+
+type CheckName =
+  | "harness"
+  | "hc-binary"
+  | "transport"
+  | "server"
+  | "session"
+  | "cwd";
+
+interface Check {
+  name: CheckName;
+  ok: boolean;
+  value: string;
+  detail?: string;
+}
+
+const HARNESS_PREFIXES = ["KCODE_", "JCODE_", "CODEX_", "CLAUDE_", "OPENCODE_"] as const;
+const SESSION_KEYS = [
+  "KCODE_SESSION_ID",
+  "JCODE_SESSION_ID",
+  "CODEX_SESSION_ID",
+  "CODEX_THREAD_ID",
+  "CLAUDE_SESSION_ID",
+  "OPENCODE_SESSION_ID",
+] as const;
+
+interface HarnessInfo {
+  detected: string[];
+  keys: string[];
+  sessionId: string | null;
+}
+
+function detectHarness(env: Record<string, string | undefined>): HarnessInfo {
+  const detected: string[] = [];
+  const keys: string[] = [];
+  for (const prefix of HARNESS_PREFIXES) {
+    const matching = Object.keys(env).filter((key) => key.startsWith(prefix));
+    if (matching.length > 0) {
+      detected.push(prefix.slice(0, -1));
+      keys.push(...matching.sort());
+    }
+  }
+  let sessionId: string | null = null;
+  for (const key of SESSION_KEYS) {
+    const value = env[key];
+    if (value) {
+      sessionId = `${key}=${value}`;
+      break;
+    }
+  }
+  return { detected, keys, sessionId };
+}
+
+interface DoctorReport {
+  ok: boolean;
+  degraded: boolean;
+  generatedAt: string;
+  cwd: string;
+  harness: HarnessInfo;
+  hc: { found: boolean; binary: string | null; version: string | null };
+  transport: {
+    kind: TransportDescriptor["kind"];
+    target: string;
+    source: string;
+    description: string;
+  } | null;
+  attempts: ResolveResult["attempts"];
+  degradedReason?: string;
+  server: StatusResult | null;
+  hello: HelloResult | null;
+  session: {
+    hcSession: string;
+    hcTerminalId: string | null;
+    coreId: string | null;
+    coreName: string | null;
+  };
+  checks: Check[];
+  checksSummary: string;
+}
+
+async function buildDoctorReport(env: Record<string, string | undefined>): Promise<DoctorReport> {
+  const harness = detectHarness(env);
+  const binary = findHcBinary(env);
+  const version = binary ? hcVersion(binary) : null;
+  const offline = env.HX_OFFLINE === "1" || env.HX_OFFLINE === "true";
+
+  let resolved: ResolveResult = { descriptor: null, attempts: [] };
+  let server: StatusResult | null = null;
+  let hello: HelloResult | null = null;
+  let connectionError: string | undefined;
+
+  if (offline) {
+    resolved = { descriptor: null, attempts: [], degradedReason: "offline mode (HX_OFFLINE=1)" };
+  } else {
+    resolved = await resolveSocket({ env });
+    if (resolved.descriptor) {
+      let client: HcClient | null = null;
+      try {
+        client = await HcClient.connect({ resolved, connectTimeoutMs: 4000, handshake: false });
+        server = await client.call("server.status", {}, { timeoutMs: 5000 });
+        hello = await client.hello();
+      } catch (error) {
+        connectionError = error instanceof Error ? error.message : String(error);
+        server = null;
+        hello = null;
+      } finally {
+        client?.close();
+      }
+    }
+  }
+
+  const workdir = cwd();
+  let cwdOk = false;
+  try {
+    cwdOk = existsSync(workdir) && statSync(workdir).isDirectory();
+  } catch {
+    cwdOk = false;
+  }
+
+  const checks: Check[] = [
+    {
+      name: "harness",
+      ok: harness.detected.length > 0,
+      value: harness.detected.length > 0 ? harness.detected.join(",") : "none detected",
+      detail: harness.sessionId ?? undefined,
+    },
+    {
+      name: "hc-binary",
+      ok: binary !== null,
+      value: binary ?? "not found",
+      detail: binary ? (version ?? "version unknown") : "no hc on PATH or in known install dirs",
+    },
+    {
+      name: "transport",
+      ok: resolved.descriptor !== null,
+      value: describeTransport(resolved.descriptor),
+      detail: resolved.degradedReason,
+    },
+    {
+      name: "server",
+      ok: server !== null,
+      value: server ? `${server.core.name} ${server.version}` : "unreachable",
+      detail:
+        server
+          ? `pid ${server.pid}, live ${server.live}, finished ${server.finished}`
+          : (connectionError ?? resolved.degradedReason),
+    },
+    {
+      name: "session",
+      ok: server !== null || resolved.descriptor !== null,
+      value: env.HC_SESSION ?? "default",
+      detail: [
+        env.HC_TERMINAL_ID ? `terminal=${env.HC_TERMINAL_ID}` : "terminal=unknown",
+        server ? `core=${server.core.id}` : undefined,
+        harness.sessionId ?? undefined,
+      ]
+        .filter(Boolean)
+        .join(", "),
+    },
+    {
+      name: "cwd",
+      ok: cwdOk,
+      value: workdir,
+      detail: cwdOk ? undefined : "working directory is missing or unreadable",
+    },
+  ];
+
+  const passed = checks.filter((check) => check.ok).length;
+  const degraded = resolved.descriptor === null || server === null;
+
+  return {
+    ok: checks.every((check) => check.ok),
+    degraded,
+    generatedAt: new Date().toISOString(),
+    cwd: workdir,
+    harness,
+    hc: { found: binary !== null, binary, version },
+    transport: resolved.descriptor
+      ? {
+          kind: resolved.descriptor.kind,
+          target: resolved.descriptor.target,
+          source: resolved.descriptor.source,
+          description: describeTransport(resolved.descriptor),
+        }
+      : null,
+    attempts: resolved.attempts,
+    degradedReason: resolved.degradedReason ?? connectionError,
+    server,
+    hello,
+    session: {
+      hcSession: env.HC_SESSION ?? "default",
+      hcTerminalId: env.HC_TERMINAL_ID ?? null,
+      coreId: server?.core.id ?? null,
+      coreName: server?.core.name ?? null,
+    },
+    checks,
+    checksSummary: `${passed}/${checks.length} checks passed`,
+  };
+}
+
+async function commandDoctor(parsed: Parsed): Promise<number> {
+  // Doctor is deliberately total: it never fails the exit code, so a broken
+  // hc can be diagnosed from a script.
+  let report: DoctorReport;
+  try {
+    report = await buildDoctorReport(process.env);
+  } catch (error) {
+    report = {
+      ok: false,
+      degraded: true,
+      generatedAt: new Date().toISOString(),
+      cwd: cwd(),
+      harness: { detected: [], keys: [], sessionId: null },
+      hc: { found: false, binary: null, version: null },
+      transport: null,
+      attempts: [],
+      degradedReason: error instanceof Error ? error.message : String(error),
+      server: null,
+      hello: null,
+      session: { hcSession: "default", hcTerminalId: null, coreId: null, coreName: null },
+      checks: [{ name: "harness", ok: false, value: "doctor failed to run" }],
+      checksSummary: "0/1 checks passed",
+    };
+  }
+
+  if (useJson(parsed)) {
+    printJson(report);
+    return EXIT_OK;
+  }
+
+  process.stdout.write(`hx doctor  ${report.ok ? "OK" : "DEGRADED"}  ${report.checksSummary}\n\n`);
+  for (const check of report.checks) {
+    const label = check.ok ? "PASS" : "FAIL";
+    process.stdout.write(`${label}  ${check.name.padEnd(10)} ${check.value}\n`);
+    if (check.detail) process.stdout.write(`      ${"".padEnd(10)} ${check.detail}\n`);
+  }
+  process.stdout.write(`\ntransport ${report.transport?.description ?? "none"}\n`);
+  process.stdout.write(`cwd       ${report.cwd}\n`);
+  process.stdout.write(`session   hc=${report.session.hcSession} terminal=${report.session.hcTerminalId ?? "-"}\n`);
+  if (!report.ok) process.stdout.write(`degraded  ${report.degradedReason ?? "hc unreachable"}\n`);
+  return EXIT_OK;
+}
+
+/* -------------------------------------------------------------------- rpc */
+
+async function commandRpc(parsed: Parsed): Promise<number> {
+  const [method, rawParams] = parsed.positionals;
+  if (!method) {
+    process.stderr.write("usage: hx rpc <method> [json]\n");
+    return EXIT_USAGE;
+  }
+  let params: unknown = {};
+  if (rawParams !== undefined) {
+    try {
+      params = JSON.parse(rawParams);
+    } catch (error) {
+      process.stderr.write(`invalid JSON for params: ${(error as Error).message}\n`);
+      return EXIT_USAGE;
+    }
+  }
+  const timeoutMs = (asNumber(parsed.flags.timeout) ?? 30) * 1000;
+  const client = await HcClient.connect();
+  try {
+    const result = await client.call(method, params, { timeoutMs });
+    printJson(result ?? null);
+    return EXIT_OK;
+  } finally {
+    client.close();
+  }
+}
+
+/* ------------------------------------------------------------------ fleet */
+
+async function withClient<T>(parsed: Parsed, body: (client: HcClient) => Promise<T>): Promise<T> {
+  const client = await HcClient.connect();
+  try {
+    return await body(client);
+  } finally {
+    client.close();
+  }
+}
+
+function parseLabels(values: string[]): Record<string, string> {
+  const labels: Record<string, string> = {};
+  for (const value of values) {
+    const equals = value.indexOf("=");
+    if (equals === -1) labels[value] = "";
+    else labels[value.slice(0, equals)] = value.slice(equals + 1);
+  }
+  return labels;
+}
+
+function printTerminal(terminal: Terminal, json: boolean): void {
+  if (json) {
+    printJson(terminal);
+    return;
+  }
+  process.stdout.write(
+    `${terminal.address}  ${terminal.state}  ${terminalName(terminal) || "-"}  ` +
+      `${terminal.foreground?.name ?? "-"}  ${terminal.cwd}\n`,
+  );
+  const labels = formatLabels(terminal.labels);
+  if (labels !== "-") process.stdout.write(`  labels: ${labels}\n`);
+  if (terminal.exit_code !== null && terminal.exit_code !== undefined) {
+    process.stdout.write(`  exit: ${terminal.exit_code}\n`);
+  }
+}
+
+async function commandFleet(parsed: Parsed): Promise<number> {
+  const [verb, ...rest] = parsed.positionals;
+  const json = useJson(parsed);
+  const timeoutSeconds = asNumber(parsed.flags.timeout);
+
+  switch (verb) {
+    case "ls": {
+      const result = await withClient(parsed, (client) =>
+        client.call("terminal.list", {
+          all: parsed.flags.all === true,
+          labels: parseLabels(rest),
+        }),
+      );
+      if (json) {
+        printJson(result);
+        return EXIT_OK;
+      }
+      const terminals: Terminal[] = (result as ListResult).terminals ?? [];
+      const now = Date.now();
+      printTable(
+        ["ADDRESS", "NAME", "STATE", "TURN", "AGE", "FOREGROUND", "LABELS"],
+        terminals.map((terminal) => [
+          terminal.address,
+          truncate(terminalName(terminal) || "-", 34),
+          terminal.state,
+          String(terminal.turn ?? 0),
+          ageFrom(terminal.created_ms, now),
+          terminal.foreground?.name ?? "-",
+          truncate(formatLabels(terminal.labels), 48),
+        ]),
+      );
+      return EXIT_OK;
+    }
+
+    case "get": {
+      const target = rest[0];
+      if (!target) return usage("hx fleet get <terminal>");
+      const terminal = await withClient(parsed, (client) =>
+        client.call("terminal.get", { terminal: target }),
+      );
+      printTerminal(terminal, json);
+      return EXIT_OK;
+    }
+
+    case "read": {
+      const target = rest[0];
+      if (!target) return usage("hx fleet read <terminal> [--lines N]");
+      const result = await withClient(parsed, (client) =>
+        client.call("terminal.read", {
+          terminal: target,
+          lines: asNumber(parsed.flags.lines) ?? 0,
+        }),
+      );
+      if (json) printJson(result);
+      else process.stdout.write(result.text.endsWith("\n") ? result.text : `${result.text}\n`);
+      return EXIT_OK;
+    }
+
+    case "send": {
+      const target = rest[0];
+      const text = rest.slice(1).join(" ");
+      if (!target || !text) return usage("hx fleet send <terminal> <text>");
+      const result = await withClient(parsed, (client) =>
+        client.call("terminal.send", {
+          terminal: target,
+          text,
+          wait: parsed.flags.wait === true,
+          ...(parsed.flags.force === true ? { force: true } : {}),
+          ...(timeoutSeconds !== undefined ? { timeout: timeoutSeconds } : {}),
+        }),
+      );
+      if (json) printJson(result);
+      else process.stdout.write(`sent to ${target} (turn ${result.turn})\n`);
+      return EXIT_OK;
+    }
+
+    case "keys": {
+      const target = rest[0];
+      const keys = rest.slice(1);
+      if (!target || keys.length === 0) return usage("hx fleet keys <terminal> <key...>");
+      const result = await withClient(parsed, (client) =>
+        client.call("terminal.keys", { terminal: target, keys }),
+      );
+      if (json) printJson(result);
+      else process.stdout.write(`keys -> ${target} (turn ${result.turn})\n`);
+      return EXIT_OK;
+    }
+
+    case "wait": {
+      const target = rest[0];
+      if (!target) return usage("hx fleet wait <terminal> [--timeout seconds]");
+      const result = await withClient(parsed, (client) =>
+        client.call(
+          "terminal.wait",
+          { terminal: target, ...(timeoutSeconds !== undefined ? { timeout: timeoutSeconds } : {}) },
+          { timeoutMs: ((timeoutSeconds ?? 180) + 10) * 1000 },
+        ),
+      );
+      if (json) printJson(result);
+      else {
+        process.stdout.write(
+          `${target} ${result.ended ? "ended" : "still running"} (${result.reason}` +
+            `${result.status ? `: ${result.status}` : ""}, turn ${result.turn})\n`,
+        );
+      }
+      return EXIT_OK;
+    }
+
+    case "kill": {
+      const target = rest[0];
+      if (!target) return usage("hx fleet kill <terminal>");
+      const terminal = await withClient(parsed, (client) =>
+        client.call("terminal.kill", { terminal: target }),
+      );
+      printTerminal(terminal, json);
+      return EXIT_OK;
+    }
+
+    case "label": {
+      const target = rest[0];
+      const labels = parseLabels(rest.slice(1));
+      if (!target || Object.keys(labels).length === 0) return usage("hx fleet label <terminal> k=v ...");
+      const terminal = await withClient(parsed, (client) =>
+        client.call("terminal.label", { terminal: target, labels }),
+      );
+      printTerminal(terminal, json);
+      return EXIT_OK;
+    }
+
+    case undefined:
+    case "help":
+    case "-h":
+      process.stdout.write(
+        "usage: hx fleet ls|get <t>|read <t>|send <t> <text>|keys <t> <k>|wait <t>|kill <t>|label <t> k=v\n",
+      );
+      return verb === undefined ? EXIT_USAGE : EXIT_OK;
+
+    default:
+      process.stderr.write(`unknown fleet verb: ${verb}\n`);
+      return EXIT_USAGE;
+  }
+}
+
+function usage(line: string): number {
+  process.stderr.write(`usage: ${line}\n`);
+  return EXIT_USAGE;
+}
+
+/* ----------------------------------------------------------------- status */
+
+async function commandStatus(parsed: Parsed): Promise<number> {
+  const result = await withClient(parsed, (client) =>
+    client.call("terminal.list", { all: parsed.flags.all === true }),
+  );
+  if (useJson(parsed)) {
+    printJson(result);
+    return EXIT_OK;
+  }
+  const terminals = result.terminals ?? [];
+  if (terminals.length === 0) {
+    process.stdout.write("no live terminals\n");
+    return EXIT_OK;
+  }
+  const now = Date.now();
+  printTable(
+    ["ADDRESS", "NAME", "STATE", "AGE", "STATUS", "FOREGROUND", "LABELS"],
+    terminals.map((terminal) => [
+      terminal.address,
+      truncate(terminalName(terminal) || "-", 34),
+      terminal.state,
+      ageFrom(terminal.created_ms, now),
+      terminal.status?.state ?? "-",
+      terminal.foreground?.name ?? "-",
+      truncate(formatLabels(terminal.labels), 48),
+    ]),
+  );
+  process.stdout.write(`\n${terminals.length} terminal(s)\n`);
+  return EXIT_OK;
+}
+
+/* ------------------------------------------------------------------ watch */
+
+async function commandWatch(parsed: Parsed): Promise<number> {
+  const json = useJson(parsed);
+  const client = await HcClient.connect();
+  const filter: Record<string, unknown> = {};
+  if (parsed.positionals[0]) filter.terminal = parsed.positionals[0];
+  if (parsed.flags.label) filter.labels = parseLabels([String(parsed.flags.label)]);
+
+  const info = await client.call("events.subscribe", filter as MethodParams["events.subscribe"]);
+  process.stderr.write(
+    `watching ${info.terminals.length} terminal(s) from seq ${info.seq} (ctrl-c to stop)\n`,
+  );
+
+  const unsubscribe = await client.subscribe(
+    "event",
+    (_params, notification) => {
+      if (json) {
+        // One compact line per event, so `hx watch --json | jq` works.
+        process.stdout.write(`${JSON.stringify(notification)}\n`);
+        return;
+      }
+      const event = asEventNotification(notification);
+      if (!event) return;
+      const detail = JSON.stringify(event.params.data);
+      process.stdout.write(`${event.params.seq}  ${event.params.type.padEnd(8)} ${event.params.terminal}  ${detail}\n`);
+    },
+    { ensure: false },
+  );
+
+  await new Promise<void>((resolve) => {
+    const stop = () => resolve();
+    process.once("SIGINT", stop);
+    process.once("SIGTERM", stop);
+  });
+  unsubscribe();
+  client.close();
+  return EXIT_OK;
+}
+
+/* ------------------------------------------------------------------- main */
+
+const HELP = `hx ${VERSION} - hc (herdr-core) plumbing
+
+usage:
+  hx doctor [--json]                  harness, hc binary, transport, server, session, cwd
+  hx rpc <method> [json]              raw JSON-RPC call, pretty JSON
+  hx fleet ls|get|read|send|keys|wait|kill|label
+  hx status [--json]                  compact table of live terminals
+  hx watch [--json]                   stream events.subscribe, one line per event
+
+global flags:
+  --json                              machine-readable output
+  --timeout <seconds>                 per-call timeout (rpc, fleet send/wait)
+`;
+
+async function main(argv: string[]): Promise<number> {
+  const parsed = parseArgv(argv);
+  const [command] = parsed.positionals;
+  const rest = { ...parsed, positionals: parsed.positionals.slice(1) };
+
+  if (parsed.flags.help === true || command === "help") {
+    process.stdout.write(HELP);
+    return EXIT_OK;
+  }
+  if (command === undefined) {
+    process.stdout.write(HELP);
+    return EXIT_USAGE;
+  }
+  if (parsed.flags.version === true) {
+    process.stdout.write(`hx ${VERSION}\n`);
+    return EXIT_OK;
+  }
+
+  switch (command) {
+    case "doctor":
+      return commandDoctor(rest);
+    case "rpc":
+      return commandRpc(rest);
+    case "fleet":
+      return commandFleet(rest);
+    case "status":
+      return commandStatus(rest);
+    case "watch":
+      return commandWatch(rest);
+    default:
+      process.stderr.write(`unknown command: ${command}\n\n${HELP}`);
+      return EXIT_USAGE;
+  }
+}
+
+try {
+  const code = await main(process.argv.slice(2));
+  process.exitCode = code;
+} catch (error) {
+  if (error instanceof HcUnavailableError) {
+    process.stderr.write(`hc unavailable: ${error.message}\n`);
+    for (const attempt of error.attempts) {
+      process.stderr.write(`  tried ${describeTransport(attempt.candidate)}: ${attempt.reason ?? "failed"}\n`);
+    }
+    process.exitCode = EXIT_ERROR;
+  } else if (error instanceof HcRpcError) {
+    process.stderr.write(`rpc error ${error.kind}: ${error.message}${error.hint ? ` (${error.hint})` : ""}\n`);
+    process.exitCode = EXIT_ERROR;
+  } else if (error instanceof HcTimeoutError) {
+    process.stderr.write(`${error.message}\n`);
+    process.exitCode = EXIT_ERROR;
+  } else {
+    process.stderr.write(`error: ${error instanceof Error ? error.message : String(error)}\n`);
+    process.exitCode = EXIT_ERROR;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "harness-plumbing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Typed plumbing for the hc (herdr-core) JSON-RPC API: socket discovery, client and the hx CLI.",
+  "bin": {
+    "hx": "./src/cli/index.ts"
+  },
+  "scripts": {
+    "build": "bun build src/cli/index.ts --outdir dist --target bun --sourcemap=external",
+    "test": "bun test",
+    "doctor": "bun src/cli/index.ts doctor",
+    "gen:types": "bun run src/rpc/gen-types.ts"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  }
+}
