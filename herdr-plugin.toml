@@ -25,6 +25,4 @@ command = ["node", "src/quota.mjs", "--status"]
 id = "quota"
 title = "Quota"
 placement = "overlay"
-width = "70%"
-height = 20
 command = ["node", "src/quota.mjs", "--watch", "--interval", "180"]
