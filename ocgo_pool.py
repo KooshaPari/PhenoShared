@@ -39,6 +39,27 @@ from pool_core import (
 )
 
 
+class _CutWriter:
+    """Test seam: forwards N bytes then fails like a broken upstream stream."""
+
+    def __init__(self, inner, limit):
+        self.inner = inner
+        self.left = limit
+
+    def write(self, data):
+        if self.left <= 0:
+            raise OSError("simulated stream break (heal test)")
+        if len(data) > self.left:
+            self.inner.write(data[: self.left])
+            self.left = 0
+            raise OSError("simulated stream break (heal test)")
+        self.left -= len(data)
+        return self.inner.write(data)
+
+    def flush(self):
+        self.inner.flush()
+
+
 class ProxyHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     server_version = "ocgo-pool/2.0"
@@ -55,6 +76,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
     luna_model: str = "gpt-6-luna"
     luna_creds: dict = None
     session_id: str = ""
+    heal_test_after: int = 0
 
     # ---- plumbing
 
@@ -302,10 +324,13 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
         delivered = ""
         broken = None
+        sent = []
+        out = _CutWriter(self.wfile, self.heal_test_after) if self.heal_test_after else self.wfile
         try:
-            delivered = pipe_stream(self.wfile, response)
+            pipe_stream(out, response, sent=sent)
         except (OSError, http.client.HTTPException) as exc:
             broken = exc
+        delivered = "".join(sent)
         connection.close()
 
         if broken is None:
@@ -413,6 +438,8 @@ def build_parser():
     parser.add_argument("--luna-model", default="gpt-6-luna")
     parser.add_argument("--session-id", default="",
                         help="x-opencode-session sent upstream when the client omits one")
+    parser.add_argument("--heal-test-after", type=int, default=0, metavar="BYTES",
+                        help="testing: break the first stream after BYTES to exercise self-heal")
     return parser
 
 
@@ -440,6 +467,7 @@ def main(argv=None):
     ProxyHandler.luna = args.luna
     ProxyHandler.luna_model = args.luna_model
     ProxyHandler.session_id = args.session_id or "ocgo-pool-" + uuid.uuid4().hex
+    ProxyHandler.heal_test_after = args.heal_test_after
 
     if args.luna:
         try:

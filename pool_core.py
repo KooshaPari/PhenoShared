@@ -271,9 +271,13 @@ def rewrite_sse_content(line, text):
     return b"data: " + json.dumps(payload, separators=(",", ":")).encode("utf-8") + b"\n\n"
 
 
-def pipe_stream(out, response, skip_text=""):
-    """Forward SSE lines to `out`, returning the text delivered. Raises when the stream breaks."""
-    sent = []
+def pipe_stream(out, response, skip_text="", sent=None):
+    """Forward SSE lines to `out`, returning the text delivered. Raises when the stream breaks.
+
+    `sent` is a caller-owned list that receives each delivered text delta as it is written, so a
+    caller still knows what reached the wire when this raises mid-stream.
+    """
+    sent = sent if sent is not None else []
     remaining = len(skip_text)
     consumed = 0
     for line in response:
@@ -285,10 +289,10 @@ def pipe_stream(out, response, skip_text=""):
             if not text:
                 continue
             line = rewrite_sse_content(line, text)
-        out.write(line)
-        out.flush()
         if text:
             sent.append(text)
+        out.write(line)
+        out.flush()
         if line.strip() == b"data: [DONE]":
             break
     return "".join(sent)

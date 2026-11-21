@@ -30,6 +30,10 @@ python ocgo_pool.py --env other.env --port 8792
 Port **8787 is taken on this host** by another service (it answers `{"error":"identity not
 trusted"}`), so the default is 8791.
 
+At logon the proxy is started by
+`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\ocgo-pool.cmd`
+(hidden `pythonw`, `--luna`, logs to `pool.log`). Delete that file to stop the autostart.
+
 ## Keys are dynamic
 
 - Discovered by *name*: `OC_*_API_KEY` → OpenCode Go pool, `MINIMAX_*_API_KEY` → MiniMax pool
@@ -66,6 +70,19 @@ OpenCode Go's `Stream error: error decoding response body` is handled instead of
 If the retried text diverges from what was already sent, nothing further is emitted (no
 duplicate or garbled output) and the event is logged. `--no-heal` disables it. Streaming
 responses are otherwise forwarded line by line (SSE-safe, no buffering of the whole answer).
+
+Testing the heal path:
+
+```cmd
+python ocgo_pool.py --port 8793 --heal-test-after 3000 --log heal.log
+```
+
+`--heal-test-after BYTES` breaks the first stream after that many bytes, exactly like an upstream
+decode error. Verified: the break is logged, the retry is re-opened on another key, and
+`pool_core.pipe_stream` is unit-tested for the three cases that matter - full forwarding,
+partial-delivery reporting on a break, and resuming with a prefix that is **not** re-sent (`PASS`).
+When nothing user-visible had streamed yet (reasoning deltas only), the retry replays the turn
+from the start, which is the correct outcome rather than a duplicate.
 
 ## Last resort: GPT-6-Luna (low effort) over Codex OAuth
 
@@ -114,6 +131,11 @@ Copy the model-entry shape from `[providers.minimax-direct]` for each OpenCode G
 use. Set `OCGO_POOL_KEY` to any value (or run with `--client-key <value>` to actually require it).
 Keep the built-in `opencode-go` provider configured as the fallback path so a stopped proxy
 cannot break normal work.
+
+**Already applied** by `wire_providers.py` to both `~/.jcode/config.toml` and
+`~/.kcode/config.toml` (backups `config.toml.bak-ocgo-pool`), with models `hy4-flash-free`,
+`beam-free`, `iceman-contributor-free`, `deepseek-v4.1-flash`, and `OCGO_POOL_KEY=ocgo-pool-local`
+set at user scope. Restart jcode/kcode to pick it up.
 
 ## Test
 
