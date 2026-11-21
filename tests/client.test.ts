@@ -67,7 +67,7 @@ describe("client request/response", () => {
     await expect(pending).rejects.toBeInstanceOf(HcTimeoutError);
 
     // The id counter moved on; a later call still resolves normally.
-    const second = client.call("server.status", {}, { timeoutMs: 500 });
+    const second = client.call("server.status", {}, { timeoutMs: 500 }) as Promise<unknown>;
     wire.emit({ jsonrpc: "2.0", id: 2, result: { ok: true } });
     await expect(second).resolves.toEqual({ ok: true });
   });
@@ -114,7 +114,7 @@ describe("client request/response", () => {
       seen.push({ method: (notification as { method: string }).method, params });
     });
 
-    const pending = client.call("server.status", {});
+    const pending = client.call("server.status", {}) as Promise<unknown>;
     wire.emit({ jsonrpc: "2.0", method: "event", params: { seq: 7, type: "state" } });
     wire.emit({ jsonrpc: "2.0", method: "notice", params: { text: "hi" } });
     expect(seen.map((entry) => entry.method)).toEqual(["event", "notice"]);
