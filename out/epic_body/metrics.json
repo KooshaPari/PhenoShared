@@ -1,0 +1,102 @@
+{
+ "LOD_10000": {
+  "tris": "9,999",
+  "views": {
+   "34front": {
+    "psnr_db": 32.66,
+    "ssim": 0.994,
+    "silhouette_iou": 0.9968
+   },
+   "side": {
+    "psnr_db": 29.4,
+    "ssim": 0.9836,
+    "silhouette_iou": 0.9952
+   },
+   "rear": {
+    "psnr_db": 34.1,
+    "ssim": 0.9948,
+    "silhouette_iou": 0.9971
+   }
+  }
+ },
+ "LOD_5000": {
+  "tris": "4,999",
+  "views": {
+   "34front": {
+    "psnr_db": 29.93,
+    "ssim": 0.9888,
+    "silhouette_iou": 0.9907
+   },
+   "side": {
+    "psnr_db": 26.59,
+    "ssim": 0.9688,
+    "silhouette_iou": 0.9893
+   },
+   "rear": {
+    "psnr_db": 31.25,
+    "ssim": 0.99,
+    "silhouette_iou": 0.993
+   }
+  }
+ },
+ "LOD_2000": {
+  "tris": "1,999",
+  "views": {
+   "34front": {
+    "psnr_db": 27.28,
+    "ssim": 0.9793,
+    "silhouette_iou": 0.9793
+   },
+   "side": {
+    "psnr_db": 24.59,
+    "ssim": 0.9515,
+    "silhouette_iou": 0.9827
+   },
+   "rear": {
+    "psnr_db": 28.35,
+    "ssim": 0.9804,
+    "silhouette_iou": 0.983
+   }
+  }
+ },
+ "LOD_1000": {
+  "tris": "999",
+  "views": {
+   "34front": {
+    "psnr_db": 25.1,
+    "ssim": 0.9657,
+    "silhouette_iou": 0.9669
+   },
+   "side": {
+    "psnr_db": 22.75,
+    "ssim": 0.9241,
+    "silhouette_iou": 0.9742
+   },
+   "rear": {
+    "psnr_db": 26.45,
+    "ssim": 0.97,
+    "silhouette_iou": 0.9682
+   }
+  }
+ },
+ "LOD_500": {
+  "tris": "499",
+  "views": {
+   "34front": {
+    "psnr_db": 23.75,
+    "ssim": 0.9534,
+    "silhouette_iou": 0.9547
+   },
+   "side": {
+    "psnr_db": 21.89,
+    "ssim": 0.9071,
+    "silhouette_iou": 0.9646
+   },
+   "rear": {
+    "psnr_db": 25.06,
+    "ssim": 0.9594,
+    "silhouette_iou": 0.9499
+   }
+  }
+ }
+}

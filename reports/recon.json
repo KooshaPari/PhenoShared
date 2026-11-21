@@ -1,0 +1,140 @@
+{
+  "worker": "repo-archaeologist",
+  "date": "2026-11-21",
+  "read_only": true,
+  "time_boxed": true,
+  "timebox_note": "Recursive scans aborted at ~7 min; content greps and gh discovery never ran.",
+  "roots": [
+    "C:\\Users\\koosh\\CodeProjects",
+    "E:\\koosh\\CodeProjects",
+    "C:\\Users\\koosh\\Agents",
+    "E:\\koosh\\Agents"
+  ],
+  "searches": [
+    {
+      "id": "top-level-inventory",
+      "status": "completed",
+      "duration_s": 0.5,
+      "command": "Get-ChildItem -Directory on each root",
+      "result": "Full top-level directory listing obtained for all four roots."
+    },
+    {
+      "id": "recursive-name-depth4",
+      "status": "timeout",
+      "timeout_s": 120,
+      "command": "Get-ChildItem -Directory -Recurse -Depth 4 | Where-Object Name -match '(?i)^(dino|dino[-_.].*|wsm|wsm3d|gfx|phenoshared|phenotype-gfx|phenotype_gfx)$'",
+      "result": "No output. Killed."
+    },
+    {
+      "id": "dir-s-b-ad-codeprojects",
+      "status": "timeout",
+      "timeout_s": 300,
+      "command": "dir /s /b /ad <root> | findstr /i /r /c:\\\\dino /c:\\\\wsm /c:\\\\gfx /c:\\\\phenoshared /c:\\\\phenotype-gfx",
+      "result": "No output captured; background output file unavailable."
+    },
+    {
+      "id": "dir-s-b-ad-agents",
+      "status": "timeout",
+      "timeout_s": 300,
+      "command": "dir /s /b /ad C:\\Users\\koosh\\Agents | findstr (same pattern)",
+      "result": "No output captured."
+    },
+    {
+      "id": "direct-probes",
+      "status": "completed",
+      "duration_s": 19,
+      "command": "Test-Path on 8 candidate paths for phenotype-gfx / dino / wsm3d under CodeProjects and Phenotype\\repos",
+      "result": "8/8 absent."
+    },
+    {
+      "id": "content-greps",
+      "status": "not_run",
+      "command": "grep decimat|simplif|quadric|qem|meshopt|gltfpack|LOD|normal map|bake|uv unwrap|xatlas|assimp|trimesh|pymeshlab|instant mesh|tri count|triangle budget|source2|cs2|s&box",
+      "result": "Never executed. No repo content was searched."
+    },
+    {
+      "id": "gh-discovery",
+      "status": "not_run",
+      "command": "gh auth status; gh repo list; gh search repos",
+      "result": "Never executed."
+    }
+  ],
+  "repos": [
+    {
+      "name": "PhenoShared",
+      "path": "C:\\Users\\koosh\\CodeProjects\\Phenotype\\repos\\PhenoShared-space\\audit\\source-20261109",
+      "remote": "https://github.com/KooshaPari/PhenoShared.git",
+      "branch": "main",
+      "commit": "2f04e820",
+      "commit_subject": "fix(ci): strip trailing whitespace Trunk's formatter flags (#815)",
+      "clone_filter": "blob:none",
+      "vcs_complete": false,
+      "vcs_incomplete_reason": "42494 porcelain entries, 42220 staged deletions in working tree; partial clone with blob:none. Not a usable checkout; grep would produce false negatives.",
+      "usable_for_code_inventory": false
+    },
+    {
+      "name": "PhenoShared-space (E:)",
+      "path": "E:\\koosh\\CodeProjects\\Phenotype\\repos\\PhenoShared-space",
+      "remote": null,
+      "branch": null,
+      "commit": null,
+      "vcs_complete": false,
+      "note": "Not a git repo. Contains audit/ only; no source snapshot found at depth 3."
+    },
+    {
+      "name": "Dino",
+      "path": null,
+      "remote": null,
+      "branch": null,
+      "commit": null,
+      "vcs_complete": null,
+      "verdict": "NOT PRESENT"
+    },
+    {
+      "name": "phenotype-gfx",
+      "path": null,
+      "remote": null,
+      "branch": null,
+      "commit": null,
+      "vcs_complete": null,
+      "verdict": "NOT PRESENT"
+    },
+    {
+      "name": "WSM3d",
+      "path": null,
+      "remote": null,
+      "branch": null,
+      "commit": null,
+      "vcs_complete": null,
+      "verdict": "NOT PRESENT"
+    }
+  ],
+  "verdicts": {
+    "Dino": "NOT PRESENT (not found by top-level inventory + 8 direct probes; recursive scan did not complete, so not proven absent)",
+    "PhenoShared": "FOUND at C:\\Users\\koosh\\CodeProjects\\Phenotype\\repos\\PhenoShared-space\\audit\\source-20261109 (git, main, 2f04e820) but checkout is 42220-deletions incomplete",
+    "phenotype-gfx": "NOT PRESENT (same caveat)",
+    "WSM3d": "NOT PRESENT (same caveat)"
+  },
+  "findings": [],
+  "findings_note": "Intentionally empty. No content grep ran, so no area can honestly be classified as learned, partial or implemented. No file:line evidence exists for any decimation, LOD, normal-bake or asset import/export mechanic.",
+  "missing": [
+    "Any grep evidence for decimation / QEM / meshopt / xatlas / bake / LOD / source2 mechanics (search never executed)",
+    "A complete PhenoShared checkout (current copy has 42220 staged deletions and blob:none filter)",
+    "Dino repository (absent from all four roots; remote lookup not attempted)",
+    "phenotype-gfx repository (absent from all four roots; remote lookup not attempted)",
+    "WSM3d repository (absent from all four roots; remote lookup not attempted)",
+    "GitHub-side discovery: gh auth status, gh repo list --limit 300, gh search repos all unrun"
+  ],
+  "blockers": [
+    "Recursive filesystem scan cannot finish in budget over C:\\Users\\koosh\\Agents and E:\\koosh\\Agents (cargo target dirs, node_modules, pnpm-store). Needs per-root depth-3 runs with excludes or rg name search.",
+    "Only PhenoShared git copy is an audit snapshot with 42220 staged deletions; unusable for code inventory.",
+    "gh CLI step never ran, so remote discovery of Dino / phenotype-gfx / WSM3d is unstarted.",
+    "No decimation or bake implementation was established to exist on disk, so the CS2 proof pipeline should assume it must be built (Blender + trimesh) rather than reused."
+  ],
+  "next_actions": [
+    "Run gh auth status and gh repo list --limit 300 as KooshaPari; look for dino, wsm3d, phenotype-gfx, gfx.",
+    "Fresh clone of https://github.com/KooshaPari/PhenoShared.git into E:\\koosh\\Agents\\scratch.",
+    "Re-run the name search per root with -Depth 3 and exclusions for target, node_modules, pnpm-store, .cargo.",
+    "Then run the decimation/bake grep set and classify with file:line."
+  ]
+}

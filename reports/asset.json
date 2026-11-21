@@ -1,0 +1,60 @@
+{
+  "primary": {
+    "source": "Thingiverse",
+    "model_id": 4650272,
+    "title": "Epic scale Main battle tank",
+    "author": "JahnZizka",
+    "url": "https://www.thingiverse.com/thing:4650272",
+    "archive": "assets/raw/Epic_scale_4650272.zip",
+    "mesh": "assets/raw/epic/files/Body_with_plasmas_unsupported.stl",
+    "mesh_bytes": 46776984,
+    "sha256": "944D41A4F531B1299910F5D9A1AA89E32DF5B3BABD4350EF71E049310A1515DA",
+    "tris": 981077,
+    "subject": "Warhammer-style Leman Russ battle tank hull",
+    "license_label": "cc (variant unspecified)",
+    "license_verified": false,
+    "redistributable": false,
+    "downloaded_at": "2026-11-21T00:46:00Z"
+  },
+  "secondary": {
+    "source": "Thingiverse",
+    "model_id": 5398540,
+    "title": "T-80U RC 1/16",
+    "mesh": "assets/source/T-80U_RC_1-16.stl",
+    "sha256": "D5E6D47491826B4EC539804FAB52AEB0A82594488C35E4485207B9DC968F0454",
+    "tris": 114380,
+    "license_label": "unknown",
+    "license_verified": false,
+    "note": "Below 500k; companion RAR unreadable/truncated"
+  },
+  "sketchfab_sample": {
+    "models": 144,
+    "tris_min": 330,
+    "tris_p10": 3588,
+    "tris_p25": 9632,
+    "tris_p50": 25983,
+    "tris_p75": 69500,
+    "tris_p90": 234255,
+    "tris_p95": 480698,
+    "tris_p99": 1328398,
+    "tris_max": 3508519,
+    "ge_500k": 8,
+    "licenses": {
+      "cc-by": 119,
+      "cc-by-nc": 15,
+      "free-standard": 4,
+      "cc-by-nc-nd": 2,
+      "cc-by-nc-sa": 2,
+      "cc0": 2
+    },
+    "download_requires_auth": true,
+    "download_unauth_status": 401
+  },
+  "fallback": true,
+  "blockers": [
+    "Sketchfab download endpoint requires a token (HTTP 401 unauthenticated)",
+    "Thingiverse page is Cloudflare-gated for headless clients; license variant unverifiable",
+    "No 7-Zip/unrar initially present; portable 7-Zip fetched but the T-80U RAR would not open",
+    "Freely downloadable modern military models observed at ~114k tris, not 500k+"
+  ]
+}

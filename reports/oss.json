@@ -1,0 +1,308 @@
+{
+  "worker": "ecosystem-analyst",
+  "date": "2026-11-21",
+  "scope": "Where an autonomous agent needs a human for a 500k->2k triangle CS2/Source 2 asset pipeline, and why that pipeline is not fully OSS in practice.",
+  "evidence_standard": {
+    "verified": "primary source read, or reproduced on this machine",
+    "inferred": "reasoning from verified facts, no direct source",
+    "unverified": "could not confirm"
+  },
+  "headline_metrics": {
+    "sketchfab_downloadable_sample_n": 144,
+    "facecount_min": 330,
+    "facecount_p10": 3588,
+    "facecount_p25": 9632,
+    "facecount_p50": 25983,
+    "facecount_p75": 69500,
+    "facecount_p90": 234255,
+    "facecount_p95": 480698,
+    "facecount_p99": 1328398,
+    "facecount_max": 3508519,
+    "count_ge_500k": 8,
+    "count_lt_10k": 36,
+    "license_breakdown": {
+      "CC Attribution": 119,
+      "CC Attribution-NonCommercial": 15,
+      "Free Standard": 4,
+      "CC Attribution-NonCommercial-NoDerivs": 2,
+      "CC Attribution-NonCommercial-ShareAlike": 2,
+      "CC0 Public Domain": 2
+    },
+    "sample_evidence": "research/skfb_faces.csv",
+    "reproduce": "curl \"https://api.sketchfab.com/v3/search?type=models&downloadable=true&count=24&q=<query>\" for q in rifle,tank,weapon,gun,soldier,'military vehicle'"
+  },
+  "gaps": [
+    {
+      "id": "G1",
+      "area": "asset-acquisition/sketchfab",
+      "blocker": "GET /v3/models/{uid}/download is declared security:[Token]; anonymous call returns HTTP 401 'Authentication credentials were not provided.' Download returns a temporary URL (expires ~300s) for glTF only.",
+      "human_required": "Create and own a Sketchfab account, accept ToS, issue an API token or complete an OAuth consent flow, and hand the token to the agent.",
+      "evidence_url": "https://docs.sketchfab.com/data-api/v3/swagger.json",
+      "local_evidence": "research/sketchfab_swagger.json (path /v3/models/{uid}/download, definitions.ModelDownload); live 401 from https://api.sketchfab.com/v3/models/92a2efa3086b4eec8ee93b910ce77aa1/download",
+      "status": "verified"
+    },
+    {
+      "id": "G2",
+      "area": "asset-acquisition/sketchfab",
+      "blocker": "Numeric rate limits are not published; spec states throttling with 429 only, and page size is capped at 24 items regardless of the count parameter.",
+      "human_required": "Decide an acceptable crawling pace / budget and accept the risk of being throttled mid-batch.",
+      "evidence_url": "https://docs.sketchfab.com/data-api/v3/swagger.json",
+      "local_evidence": "research/sketchfab_swagger.json (info.description sections 'Limits and quotas', 'Pagination')",
+      "status": "verified"
+    },
+    {
+      "id": "G3",
+      "area": "license-triage",
+      "blocker": "In the 144-model downloadable sample, 2 are CC-BY-NC-ND (NoDerivs forbids the decimation itself) and 15 are NonCommercial; 4 carry Sketchfab's undefined 'Free Standard' license. Licence cannot be resolved by parsing a label.",
+      "human_required": "Legal read per candidate asset: may this mesh be modified and redistributed inside a mod?",
+      "evidence_url": "https://docs.sketchfab.com/data-api/v3/swagger.json",
+      "local_evidence": "research/skfb_faces.csv (license column)",
+      "status": "verified"
+    },
+    {
+      "id": "G4",
+      "area": "license-triage/quaternius",
+      "blocker": "Quaternius replaced CC0 with the Quaternius Asset License (QAL) v1.0 (updated 2026-08-28). Section 3(a) forbids redistributing the assets 'as a standalone asset, asset pack, stock file, template, or similar product ... regardless of how much the Assets have been modified'.",
+      "human_required": "Interpret whether a CS2 addon that ships a modified Quaternius mesh is a permitted 'Product that incorporates the Assets' or prohibited repackaging.",
+      "evidence_url": "https://quaternius.com/license.html",
+      "local_evidence": "section 3(a) plus section 2 grant; any prior assumption 'Quaternius is CC0' is stale",
+      "status": "verified (license text) / inferred (applicability to a mod)"
+    },
+    {
+      "id": "G5",
+      "area": "license-triage/ai-3d",
+      "blocker": "Tencent Hunyuan 3D 2.0 Community License excludes the EU, UK and South Korea from its Territory, requires a separate license above 1M MAU, mandates shipping the license text plus a NOTICE file, and its Acceptable Use Policy item 19 forbids use 'For military purposes'.",
+      "human_required": "Decide whether a military-asset use case is permitted at all, and obtain a Tencent commercial license if it is to be pursued.",
+      "evidence_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/main/LICENSE",
+      "local_evidence": "LICENSE sections 2, 3, 4, 5(c) and Exhibit A item 19",
+      "status": "verified"
+    },
+    {
+      "id": "G6",
+      "area": "vendor-dependency/ai-3d",
+      "blocker": "Hosted generation models are retired on vendor schedules: Meshy docs announce 'lowpoly retires Oct 30, 2026' and 'meshy-7 for 3D generation retires Dec 31, 2026'.",
+      "human_required": "Accept vendor-driven breakage risk, and choose/approve a pinned or self-hosted fallback model.",
+      "evidence_url": "https://docs.meshy.ai/en/api/rate-limits",
+      "status": "verified"
+    },
+    {
+      "id": "G7",
+      "area": "paid-access/ai-3d",
+      "blocker": "Tripo, Meshy, fal.ai and Atlas Cloud all require an API key tied to a billed account (Tripo: 1 credit = $0.01; text-to-3D 10-20 credits; retopology 10-40 credits).",
+      "human_required": "Provision keys, set a spend budget, accept the vendor terms of service.",
+      "evidence_url": "https://platform.tripo3d.ai/docs/introduction",
+      "status": "verified (pricing/mechanics) / unverified (output-ownership clauses: meshy.ai/terms and tripo3d.ai/terms both returned HTTP 403)"
+    },
+    {
+      "id": "G8",
+      "area": "tool-license-classification",
+      "blocker": "4 of 8 core pipeline repos report license.spdx_id = NOASSERTION from the GitHub API (blender/blender, assimp/assimp, isl-org/Open3D, wjakob/instant-meshes), so an automated licence gate cannot classify half the stack.",
+      "human_required": "Read the LICENSE prose and rule on GPL/BSD scope (Blender GPL; Instant Meshes BSD-3-Clause; assimp BSD-3-Clause plus extras).",
+      "evidence_url": "https://api.github.com/repos/blender/blender",
+      "local_evidence": "research/github_tools.csv; research/im_lic.txt; research/blender_copying.txt",
+      "status": "verified"
+    },
+    {
+      "id": "G9",
+      "area": "blender-headless-bake",
+      "blocker": "Under --factory-startup, Blender 5.3 reports HAS_CYCLES False and ENGINES ['BLENDER_EEVEE'] only. After addon_utils.enable('cycles'), CYCLES_ENABLED is (True, True) and scene.render.engine='CYCLES' succeeds, yet the RNA engine enum still lists only BLENDER_EEVEE.",
+      "human_required": "If baking must run without Cycles, an architecture decision is needed; otherwise the agent must enable the cycles addon and validate by a real bake, not by reading the engine enum.",
+      "evidence_url": "https://github.com/blender/blender",
+      "local_evidence": "research/blender_probe.py, research/blender_probe2.py outputs (BAKE_TYPES include NORMAL and AO; HAS_DECIMATE_MODIFIER True; HAS_SMART_UV True; HEADLESS_OK)",
+      "status": "verified"
+    },
+    {
+      "id": "G10",
+      "area": "oss-packaging",
+      "blocker": "xatlas has MIT source but no tagged release since 2024-06-16; Instant Meshes was last pushed 2022-01-03, has zero CI workflows and no releases, and ships as a desktop GUI.",
+      "human_required": "Decide to vendor a specific commit and own the build, and accept that one dependency is effectively abandoned.",
+      "evidence_url": "https://github.com/wjakob/instant-meshes",
+      "local_evidence": "research/github_tools.csv",
+      "status": "verified"
+    },
+    {
+      "id": "G11",
+      "area": "cs2-documentation",
+      "blocker": "developer.valvesoftware.com serves an Anubis proof-of-work challenge (307 redirect to /.within.website/, page states 'This website is running Anubis version 1.23.1') even with a Chrome user agent, so no wiki page can be read headlessly. Valve itself publishes no Source 2 documentation or code.",
+      "human_required": "A human must open the wiki in a real browser and transcribe engine limits and the compile workflow, or accept third-party reverse-engineered docs instead.",
+      "evidence_url": "https://developer.valvesoftware.com/wiki/Model_(Source_2)",
+      "local_evidence": "research/vdc2.html; research/vrf_readme.md ('Valve does not provide Source 2 documentation or code')",
+      "status": "verified"
+    },
+    {
+      "id": "G12",
+      "area": "cs2-compile",
+      "blocker": "Turning an authored .vmdl into .vmdl_c requires Valve's resourcecompiler, shipped only with the CS2 workshop tools; it is closed source, undocumented, and not installed on this host (no CS2 in C:, D:\\SteamLibrary or E:\\SteamLibrary).",
+      "human_required": "Install CS2 plus workshop tools under a Steam login on a Windows machine and operate the compile step.",
+      "evidence_url": "https://s2v.app/ValveResourceFormat/guides/format-support.html",
+      "local_evidence": "resourcecompiler role confirmed in the vmix section ('vmixtool opens and resourcecompiler recompiles'); local Steam library probe found no CS2 install",
+      "status": "verified (existence/absence) / inferred (no public CLI contract)"
+    },
+    {
+      "id": "G13",
+      "area": "cs2-verification",
+      "blocker": "Final acceptance requires seeing the decimated model in engine at gameplay framing; no headless oracle decides whether a 2k-tri LOD still reads as the intended weapon.",
+      "human_required": "Look at matched before/after renders and sign off on visual acceptability.",
+      "evidence_url": "https://s2v.app/ValveResourceFormat/guides/exporting-models.html",
+      "status": "verified (as a requirement) / inferred (that no metric substitutes)"
+    },
+    {
+      "id": "G14",
+      "area": "quality-oracle",
+      "blocker": "meshoptimizer's own docs state meshopt_simplify 'can get stuck and not be able to simplify the mesh fully' on meshes with many attribute seams or faceted normals, requires welded vertices, and 'currently assumes that the input mesh is using the same material for all triangles'.",
+      "human_required": "Set the acceptance threshold and decide when permissive simplification or remesh-plus-resimplify is acceptable for the asset.",
+      "evidence_url": "https://github.com/zeux/meshoptimizer",
+      "local_evidence": "research/mesho_readme.md (Simplification section)",
+      "status": "verified"
+    },
+    {
+      "id": "G15",
+      "area": "redistributable-fixtures",
+      "blocker": "ValveResourceFormat is MIT except Tests/Files, which 'contains files that have likely come from Valve's games' - the natural regression fixture corpus is not redistributable-clean.",
+      "human_required": "Choose and approve a fixture corpus that can legally be committed and shared.",
+      "evidence_url": "https://github.com/ValveResourceFormat/ValveResourceFormat",
+      "local_evidence": "research/vrf_readme.md (License section)",
+      "status": "verified"
+    },
+    {
+      "id": "G16",
+      "area": "asset-domain-mismatch",
+      "blocker": "The CC0 pools are legally clean but do not contain 500k-tri military props: Smithsonian 3D returns museum specimens as .ply scans (usage.access CC0), Poly Haven is CC0 with a small prop library, Kenney is CC0 low-poly kits-only, Quaternius is now QAL. High-poly military models live on Sketchfab under mixed licences.",
+      "human_required": "Decide which source class to use and accept the licence consequences of that choice.",
+      "evidence_url": "https://api.si.edu/openaccess/api/v1.0/search?q=3d&api_key=DEMO_KEY",
+      "local_evidence": "research/skfb_faces.csv; https://polyhaven.com/license; https://kenney.nl/support; https://quaternius.com/license.html",
+      "status": "verified"
+    }
+  ],
+  "oss_findings": [
+    {
+      "finding": "Sketchfab search is anonymous (HTTP 200, returns faceCount, license.label, isDownloadable) but download is not (HTTP 401 without a token).",
+      "status": "verified",
+      "evidence_url": "https://api.sketchfab.com/v3/search?type=models&q=assault%20rifle&downloadable=true&count=3"
+    },
+    {
+      "finding": "The claimant's premise 'public models are 500k-1.5M tris' is a tail effect: median downloadable military-query model is 25,983 tris, 25% are already under 10k, and only 8/144 are >= 500k.",
+      "status": "verified",
+      "evidence_url": "https://api.sketchfab.com/v3/search?type=models",
+      "local_evidence": "research/skfb_faces.csv"
+    },
+    {
+      "finding": "Poly Haven is the reference agent-operable asset source: keyless documented API (/assets,/search,/info,/files with md5), a site-wide CC0 statement, and a published llms.txt that instructs agents to use the API instead of scraping.",
+      "status": "verified",
+      "evidence_url": "https://polyhaven.com/llms.txt"
+    },
+    {
+      "finding": "Smithsonian Open Access exposes CC0 3D with direct file URLs (e.g. .ply at 62,272,796 bytes) and DEMO_KEY works for light use, but the corpus is heritage/natural-history scans, not game props.",
+      "status": "verified",
+      "evidence_url": "https://api.si.edu/openaccess/api/v1.0/search?q=3d&api_key=DEMO_KEY"
+    },
+    {
+      "finding": "Quaternius is no longer CC0; the Quaternius Asset License v1.0 (2026-08-28) allows commercial use but forbids redistributing the assets as assets.",
+      "status": "verified",
+      "evidence_url": "https://quaternius.com/license.html"
+    },
+    {
+      "finding": "Kenney assets are CC0 with no attribution required; catalogue is low-poly stylised kits.",
+      "status": "verified",
+      "evidence_url": "https://kenney.nl/support"
+    },
+    {
+      "finding": "OpenGameArt allows CC0/CC-BY/CC-BY-SA/OGA-BY/GPL in mixed per-asset combinations, so a single addon can inherit GPL or ShareAlike obligations; no API at /jsonapi or /api (both 404).",
+      "status": "verified",
+      "evidence_url": "https://opengameart.org/content/faq"
+    },
+    {
+      "finding": "AI 3D generation is the most agent-operable acquisition path: Tripo exposes a REST API plus an official CLI and MCP install path with retopology and face-limit control; Meshy documents per-plan rate limits with X-RateLimit headers; fal.ai queues jobs and returns GLB; Atlas Cloud aggregates tripo-h3.1, hunyuan3d-pro/rapid and bytedance seed3d-v2.0.",
+      "status": "verified",
+      "evidence_url": "https://platform.tripo3d.ai/docs/introduction"
+    },
+    {
+      "finding": "Blender 5.3 runs fully headless with the DECIMATE modifier, bpy.ops.object.bake (NORMAL, AO among types), uv.smart_project and glTF export, so quadric decimation plus UV rebuild plus high-to-low bake is scriptable with no GUI.",
+      "status": "verified",
+      "evidence_url": "https://github.com/blender/blender",
+      "local_evidence": "blender.exe -b --factory-startup --python research/blender_probe.py"
+    },
+    {
+      "finding": "Cycles is not enabled under --factory-startup and the engine enum continues to report only BLENDER_EEVEE after enabling, even though assigning scene.render.engine='CYCLES' succeeds. Validation must use a real bake, not the enum.",
+      "status": "verified",
+      "evidence_url": "https://github.com/blender/blender",
+      "local_evidence": "research/blender_probe2.py output: CYCLES_ENABLED (True, True); ENGINES_NOW ['BLENDER_EEVEE']; SET_CYCLES_OK CYCLES"
+    },
+    {
+      "finding": "Licence-clean subset for a shippable closed pipeline is meshoptimizer/gltfpack (MIT), xatlas (MIT), trimesh (MIT), Open3D (MIT-ish), assimp (BSD-3); Blender (GPL) and PyMeshLab (GPL-3.0) are fine to run as separate processes but not to ship as embedded closed code.",
+      "status": "inferred (mainstream reading, not a court ruling)",
+      "evidence_url": "https://github.com/cnr-isti-vclab/PyMeshLab",
+      "local_evidence": "research/github_tools.csv"
+    },
+    {
+      "finding": "gltfpack consumes glTF only, so an FBX/OBJ/DMX/.vmdl source must be converted first by Blender, assimp or trimesh; gltfpack does simplification but no UV rebuild and no normal/AO baking.",
+      "status": "verified (glTF-only scope) / inferred (no bake step)",
+      "evidence_url": "https://github.com/zeux/meshoptimizer"
+    },
+    {
+      "finding": "Source 2 models ship as .vmdl_c compiled into VPKs; source form is .vmdl plus DMX authored in ModelDoc; LOD groups survive decompile, but glTF export intentionally drops every LOD except the highest (issue #535) and flattens materials to PBR metallic-roughness.",
+      "status": "verified",
+      "evidence_url": "https://s2v.app/ValveResourceFormat/guides/format-support.html"
+    },
+    {
+      "finding": "Valve publishes no Source 2 documentation or code; the ecosystem is reverse-engineered, and the canonical Valve wiki is behind an Anubis proof-of-work wall. The most complete usable CS2 asset docs are third-party (Source 2 Viewer, MIT).",
+      "status": "verified",
+      "evidence_url": "https://github.com/ValveResourceFormat/ValveResourceFormat"
+    },
+    {
+      "finding": "Source2Viewer-CLI is a genuine headless path for the CS2 leg in the inbound direction (export .vmdl_c to glTF, --gltf_mesh_list, --gltf_animation_list), so engine-to-Blender is automatable even though Blender-to-engine is not.",
+      "status": "verified",
+      "evidence_url": "https://s2v.app/ValveResourceFormat/guides/exporting-models.html"
+    },
+    {
+      "finding": "The pipeline is OSS from acquisition through .vmdl authoring and stops being OSS at resourcecompiler/ModelDoc/Hammer, Valve's docs, and the final visual sign-off.",
+      "status": "verified per component / inferred as a whole",
+      "evidence_url": "https://s2v.app/ValveResourceFormat/guides/format-support.html"
+    },
+    {
+      "finding": "Agent-operable OSS requires, at minimum: tracked source with history, one-command build, running CI, semantic tags, SPDX-detectable licence (or readable LICENSE prose when detection fails), non-interactive CLI/HTTP for every step, machine-readable output, redistributable fixtures, docs readable without a browser, and deterministic offline verification.",
+      "status": "inferred",
+      "evidence_url": "https://polyhaven.com/llms.txt"
+    },
+    {
+      "finding": "Readme-only GitHub, or source that lives only inside release artifacts, breaks six concrete predicates: lineage (no git log/blame/bisect), reproducibility (no clone-and-build), contribution (no mergeable PR), supply-chain auditability (no pins/SBOM), CI and tag stability, and licence provenance (binary cannot be shown to match licensed source).",
+      "status": "inferred",
+      "evidence_url": "https://github.com/zeux/meshoptimizer"
+    },
+    {
+      "finding": "The brief's CS2 numbers (2,000 tris typical, ~10,000 ceiling) have no citable public source in this environment because the wiki that would state engine limits is bot-blocked; treat them as a project assumption.",
+      "status": "unverified",
+      "evidence_url": "https://developer.valvesoftware.com/wiki/Model_(Source_2)"
+    },
+    {
+      "finding": "The Hunyuan3D 'military purposes' prohibition is a direct textual conflict with a military-asset use case, and applies even when the model is reached through a reseller such as fal.ai or Atlas Cloud unless those terms expressly supersede it.",
+      "status": "verified (licence text) / inferred (reseller interaction)",
+      "evidence_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/main/LICENSE"
+    }
+  ],
+  "non_findings": [
+    "https://help.sketchfab.com/hc/en-us/articles/203059088-Downloading-models returned 404 at that slug.",
+    "https://www.meshy.ai/terms and https://www.tripo3d.ai/terms returned HTTP 403 to this client, so output-ownership clauses are not quoted.",
+    "No Valve Developer Community page could be read (Anubis).",
+    "No CS2 install exists in any Steam library on this host, so resourcecompiler behaviour was not tested.",
+    "Web search engines (DuckDuckGo and Bing) were blocked on this host; all sourcing was done by direct fetch of primary documents."
+  ],
+  "artifacts": [
+    "research/sketchfab_swagger.json",
+    "research/skfb_faces.csv",
+    "research/skfb_search.json",
+    "research/github_tools.csv",
+    "research/vrf_readme.md",
+    "research/vdc.html",
+    "research/vdc2.html",
+    "research/mesho_readme.md",
+    "research/im_lic.txt",
+    "research/blender_copying.txt",
+    "research/atlas_docs.xml",
+    "research/blender_probe.py",
+    "research/blender_probe2.py",
+    "research/gh_probe.ps1",
+    "research/terms_probe.ps1",
+    "reports/oss.md"
+  ]
+}

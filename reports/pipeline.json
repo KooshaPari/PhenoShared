@@ -1,0 +1,36 @@
+{
+  "tool": "pipeline/dlod.py",
+  "blender": "5.3.0",
+  "tag": "epic_body",
+  "input": "assets/raw/epic/files/Body_with_plasmas_unsupported.stl",
+  "high": {"tris": 981077, "verts": 490535},
+  "targets": [10000, 5000, 2000, 1000, 500],
+  "lod": {
+    "10000": {"tris": 9999, "verts": 4996, "reduction_pct": 98.98, "glb_bytes": 1060147, "tex": 4096},
+    "5000": {"tris": 4999, "verts": 2496, "reduction_pct": 99.49, "glb_bytes": 452608, "tex": 2048},
+    "2000": {"tris": 1999, "verts": 996, "reduction_pct": 99.80, "glb_bytes": 206848, "tex": 2048},
+    "1000": {"tris": 999, "verts": 496, "reduction_pct": 99.90, "glb_bytes": 136192, "tex": 2048},
+    "500": {"tris": 499, "verts": 246, "reduction_pct": 99.95, "glb_bytes": 101376, "tex": 2048}
+  },
+  "metrics_clay_mean_3_views": {
+    "10000": {"psnr_db": 32.05, "ssim": 0.991, "iou": 0.996},
+    "5000": {"psnr_db": 29.26, "ssim": 0.983, "iou": 0.991},
+    "2000": {"psnr_db": 26.74, "ssim": 0.970, "iou": 0.982},
+    "1000": {"psnr_db": 24.77, "ssim": 0.953, "iou": 0.970},
+    "500": {"psnr_db": 23.57, "ssim": 0.940, "iou": 0.956}
+  },
+  "timings_seconds": {"blender_total": 306.6, "clay_rerender": 151},
+  "errors": 0,
+  "artifacts": {
+    "contact_sheet": "out/epic_body/contact_sheet.png",
+    "clay_renders": "out/epic_body/renders_clay/",
+    "normal_renders": "out/epic_body/renders/",
+    "metrics": "out/epic_body/metrics.json",
+    "work_blend": "out/epic_body/work.blend"
+  },
+  "known_defects": [
+    "normal-mapped render shades dark/faceted; clay geometry comparison is the evidence used",
+    "first render pass did not isolate objects; fixed and re-rendered",
+    "normal images were baked as sRGB; rebaked as Non-Color"
+  ]
+}

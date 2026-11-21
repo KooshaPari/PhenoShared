@@ -1,0 +1,12 @@
+# Large downloads and generated binaries are not committed.
+assets/raw/
+assets/source/
+tools/
+pipeline/venv/
+out/*/work.blend
+out/**/work.blend
+out/**/lod_*/
+out/*.log
+out/**/*.log
+__pycache__/
+*.pyc
