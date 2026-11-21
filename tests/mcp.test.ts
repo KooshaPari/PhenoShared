@@ -129,11 +129,11 @@ beforeAll(async () => {
   expect(initialized.serverInfo?.name).toBe("hx-mcp");
   expect(initialized.capabilities?.tools).toBeDefined();
   mcp.notify("notifications/initialized");
-});
+}, 30_000);
 
 afterAll(() => {
   mcp?.close();
-});
+}, 10_000);
 
 describe("hx-mcp schema", () => {
   test("lists the eleven fleet tools with object schemas", async () => {

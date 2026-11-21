@@ -35,7 +35,9 @@ type JsonObject = Record<string, unknown>;
 
 const terminalArg = {
   type: "string",
-  description: "Terminal address: t7, a name, or machine/t7. Omit to use HC_TERMINAL_ID.",
+  description:
+    "Terminal address: t7, a name, or machine/t7. Required for get/read/send/keys/kill; " +
+    "fleet_wait and fleet_label(self) default to HC_TERMINAL_ID.",
 } as const;
 
 const labelsArg = {

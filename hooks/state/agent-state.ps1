@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Jcode/KCode lifecycle hook: append an agent-state ledger record and refresh
   the per-session state file.
@@ -69,7 +69,10 @@ function ConvertTo-IntOrNull($Value) {
     return $null
 }
 
-$hooks = if (Get-Env 'JCODE_HOOK_EVENT') { 'jcode' } else { 'jcode' }
+$harness = 'jcode'
+foreach ($key in [Environment]::GetEnvironmentVariables().Keys) {
+    if ([string]$key -like 'KCODE_*') { $harness = 'kcode'; break }
+}
 $status = Get-Env 'JCODE_HOOK_STATUS'
 $source = Get-Env 'JCODE_HOOK_SOURCE'
 $model = Get-Env 'JCODE_HOOK_MODEL'
@@ -92,7 +95,7 @@ $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
 $record = [ordered]@{
     ts             = $now
     event          = $eventName
-    harness        = $hooks
+    harness        = $harness
     session_id     = $sessionId
     hc_terminal_id = $hcTerminalId
     hc_scope       = $hcScope
@@ -198,7 +201,7 @@ $startedAt = if ($snapshot -and $snapshot.started_at) { $snapshot.started_at } e
 
 $next = [ordered]@{
     session_id     = $sessionId
-    harness        = if ($snapshot -and $snapshot.harness) { $snapshot.harness } else { $hooks }
+    harness        = if ($snapshot -and $snapshot.harness) { $snapshot.harness } else { $harness }
     hc_terminal_id = $hcTerminalId
     hc_scope       = $hcScope
     hc_socket      = $hcSocket

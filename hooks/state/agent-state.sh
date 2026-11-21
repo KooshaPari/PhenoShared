@@ -22,6 +22,7 @@ if command -v python3 >/dev/null 2>&1; then
 import json, os, sys, tempfile, datetime
 
 event, state_root = sys.argv[1], sys.argv[2]
+harness = "kcode" if any(key.startswith("KCODE_") for key in os.environ) else "jcode"
 def env(name):
     value = os.environ.get(name, "")
     return value if value.strip() else None
@@ -52,7 +53,7 @@ tokens = {
 record = {
     "ts": now,
     "event": event,
-    "harness": "jcode",
+    "harness": harness,
     "session_id": session_id,
     "hc_terminal_id": env("HC_TERMINAL_ID"),
     "hc_scope": env("HC_SCOPE"),
@@ -102,7 +103,7 @@ previous_tokens = previous.get("tokens") or {}
 accumulate = event == "turn_end"
 snapshot = {
     "session_id": session_id,
-    "harness": previous.get("harness") or "jcode",
+    "harness": previous.get("harness") or harness,
     "hc_terminal_id": env("HC_TERMINAL_ID"),
     "hc_scope": env("HC_SCOPE"),
     "hc_socket": env("HC_TERMINAL_SOCKET") or env("HC_SOCKET"),

@@ -99,7 +99,7 @@ try {
     }
     Check 'every ledger line is JSON' ($allJson -and $parsed.Count -eq $lines.Count)
     Check 'ledger carries hc_terminal_id' (($parsed | Where-Object { $_.hc_terminal_id -eq 't1y' }).Count -eq 4)
-    Check 'ledger carries harness' (($parsed | Where-Object { $_.harness -eq 'jcode' }).Count -eq 4)
+    Check 'ledger carries harness' (($parsed | Where-Object { $_.harness -in @('jcode', 'kcode') }).Count -eq 4)
     Check 'token counters recorded' ($parsed[-2].tokens.input -eq 100 -and $parsed[-2].tokens.output -eq 40)
 
     $sessionPath = Join-Path $tempRoot 'current\session_selftest_1_deadbeef.json'
