@@ -5,21 +5,22 @@
  * it, in a fixed order, and verifies each candidate by asking the real
  * protocol question (`server.status`) rather than trusting a path name.
  *
- *   1. environment variables
- *        HERDR_CORE_SOCKET, HC_SOCKET, HC_SOCKET_PATH, then HC_TERMINAL_SOCKET
- *        (which hc sets inside a terminal and which is the only env var that
- *        names the live core on this host).
- *   2. state directories
+ *   1. environment variables, in this exact order
+ *        HC_TERMINAL_SOCKET (set by hc inside a terminal, and the only env
+ *        var that names the live core on this host), then HC_SOCKET and
+ *        HERDR_CORE_SOCKET. HC_SOCKET_PATH is kept as a legacy alias.
+ *   2. the Windows named-pipe namespace, for every
+ *        \\.\pipe\herdr-core-<user>-<profile>.sock
+ *   3. state directories
  *        %APPDATA%\herdr-core\*, %LOCALAPPDATA%\herdr-core\*,
  *        %USERPROFILE%\.config\herdr-core\* and the legacy
  *        %USERPROFILE%\.herdr-core\* for `*.sock`, `*.sock.af_unix` and
  *        socket-looking files.
- *   3. the deterministic core pipe, then every hc-shaped Windows named pipe
- *        \\.\pipe\herdr-core-<user>-<session>.sock
  *   4. `hc connect` as a stdio JSON-RPC transport (nothing local to connect to).
- *   5. HERDR_SOCKET_PATH, last and never trusted: on a machine still running
- *        the old TUI it points at %APPDATA%\herdr\herdr.sock. It is accepted
- *        only when an hc core answers `server.status` on it.
+ *
+ * HERDR_SOCKET_PATH is deliberately ignored: it points at the deprecated TUI
+ * (`%APPDATA%\herdr\herdr.sock`), whose server is not running. Reading it only
+ * produces a dead candidate and a misleading diagnosis.
  */
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { homedir } from "node:os";
@@ -81,17 +82,14 @@ export interface ResolveOptions {
 
 /** Env vars tried before anything on disk, in order. */
 const PRIMARY_ENV_KEYS = [
-  "HERDR_CORE_SOCKET",
-  "HC_SOCKET",
-  "HC_SOCKET_PATH",
   "HC_TERMINAL_SOCKET",
+  "HC_SOCKET",
+  "HERDR_CORE_SOCKET",
+  "HC_SOCKET_PATH",
 ] as const;
 
-/**
- * The deprecated TUI's socket. It is only considered after state directories,
- * named pipes and the stdio fallback, and only if a core answers on it.
- */
-const LAST_RESORT_ENV_KEYS = ["HERDR_SOCKET_PATH"] as const;
+/** The deprecated TUI's socket. Never read; present only to be named in warnings. */
+export const IGNORED_ENV_KEYS = ["HERDR_SOCKET_PATH"] as const;
 
 const SOCKET_FILE = /\.sock(\.[A-Za-z0-9_]+)?$/i;
 const HC_PIPE = /^herdr-core|^hc[-_]/i;
@@ -310,6 +308,17 @@ function candidates(options: ResolveOptions): { list: TransportDescriptor[]; ski
     list.push({ kind: classifyTarget(value), target: value, source: `env:${key}` });
   }
 
+  const includePipes = options.includePipes ?? process.platform === "win32";
+  if (includePipes) {
+    for (const path of sortCandidates(windowsPipes())) {
+      if (HOLDER_PIPE.test(path)) {
+        skipped.push(`holder stream ${path}`);
+        continue;
+      }
+      list.push({ kind: "named-pipe", target: path, source: "pipe" });
+    }
+  }
+
   const dirs = options.searchDirs ?? defaultSearchDirs(env);
   for (const dir of dirs) {
     for (const path of sortCandidates(socketFiles(dir))) {
@@ -321,32 +330,10 @@ function candidates(options: ResolveOptions): { list: TransportDescriptor[]; ski
     }
   }
 
-  const includePipes = options.includePipes ?? process.platform === "win32";
-  if (includePipes) {
-    const preferred = deterministicPipes(env);
-    const others = sortCandidates(windowsPipes()).filter((path) => !preferred.includes(path));
-    const pipes = [...preferred, ...others];
-    for (const path of pipes) {
-      if (HOLDER_PIPE.test(path)) {
-        skipped.push(`holder stream ${path}`);
-        continue;
-      }
-      list.push({ kind: "named-pipe", target: path, source: "pipe" });
-    }
-  }
-
   const hcBinary =
     options.hcBinary === null ? null : (options.hcBinary ?? findHcBinary(env));
   if (hcBinary) {
     list.push({ kind: "stdio", target: hcBinary, source: "fallback:stdio", args: ["connect"] });
-  }
-
-  // Last resort: the deprecated TUI's socket. The probe rejects it unless a
-  // core answers `server.status` with hc's shape.
-  for (const key of LAST_RESORT_ENV_KEYS) {
-    const value = envValue(env, key);
-    if (!value) continue;
-    list.push({ kind: classifyTarget(value), target: value, source: `env:${key}` });
   }
 
   // Deduplicate by kind+target, keeping the earliest source.

@@ -55,56 +55,9 @@ describe("socket resolver", () => {
     expect((resolved.status as any).core.name).toBe("test-core");
   });
 
-  test("rejects a non-hc responder on HERDR_SOCKET_PATH", async () => {
-    // Stands in for the old TUI's %APPDATA%\herdr\herdr.sock: it may accept a
-    // connection, but it is not an hc core, so its answer must be refused.
-    const impostor = await startSocketServer((request) => ({
-      jsonrpc: "2.0",
-      id: request.id,
-      result: { hello: "i am the old herdr tui" },
-    }));
-    servers.push(impostor);
-
-    const resolved = await resolveSocket({
-      env: { HERDR_SOCKET_PATH: impostor.path },
-      searchDirs: [],
-      hcBinary: null,
-      includePipes: false,
-      probeTimeoutMs: 2000,
-    });
-
-    expect(resolved.attempts).toHaveLength(1);
-    expect(resolved.attempts[0]!.candidate.source).toBe("env:HERDR_SOCKET_PATH");
-    expect(resolved.attempts[0]!.ok).toBe(false);
-    expect(resolved.attempts[0]!.reason).toContain("not an hc core");
-    expect(resolved.descriptor).toBeNull();
-  });
-
-  test("HERDR_SOCKET_PATH is a last resort, after the state dirs", async () => {
-    const impostor = await startSocketServer((request) => ({
-      jsonrpc: "2.0",
-      id: request.id,
-      result: { hello: "old tui" },
-    }));
-    servers.push(impostor);
-    const real = await fakeHc();
-
-    const resolved = await resolveTransport({
-      env: { HERDR_SOCKET_PATH: impostor.path },
-      searchDirs: [dirname(real.path)],
-      hcBinary: null,
-      includePipes: false,
-      probeTimeoutMs: 2000,
-    });
-
-    // The real core from the state dir wins before the deprecated path is even
-    // tried, so its failure never shows up as an attempt.
-    expect(resolved.attempts).toHaveLength(1);
-    expect(resolved.attempts[0]!.candidate.source.startsWith("scan:")).toBe(true);
-    expect(resolved.descriptor!.target).toBe(real.path);
-  });
-
-  test("accepts HERDR_SOCKET_PATH when a real core answers there", async () => {
+  test("ignores HERDR_SOCKET_PATH even when a core answers there", async () => {
+    // The deprecated TUI socket. It is never a candidate: reading it produced
+    // false diagnoses on hosts where the hc core lives elsewhere.
     const real = await fakeHc();
     const resolved = await resolveTransport({
       env: { HERDR_SOCKET_PATH: real.path },
@@ -113,14 +66,57 @@ describe("socket resolver", () => {
       includePipes: false,
       probeTimeoutMs: 2000,
     });
-    expect(resolved.descriptor!.source).toBe("env:HERDR_SOCKET_PATH");
+
+    expect(resolved.descriptor).toBeNull();
+    expect(resolved.attempts).toHaveLength(0);
+    expect(resolved.degradedReason).toContain("no socket");
   });
 
-  test("tries HC_SOCKET before HC_SOCKET_PATH", async () => {
+  test("rejects a non-hc responder on HC_SOCKET", async () => {
+    // A socket may accept a connection and still not be an hc core; its
+    // answer must be refused on shape, not on path.
+    const impostor = await startSocketServer((request) => ({
+      jsonrpc: "2.0",
+      id: request.id,
+      result: { hello: "i am the old herdr tui" },
+    }));
+    servers.push(impostor);
+
+    const resolved = await resolveSocket({
+      env: { HC_SOCKET: impostor.path },
+      searchDirs: [],
+      hcBinary: null,
+      includePipes: false,
+      probeTimeoutMs: 2000,
+    });
+
+    expect(resolved.attempts).toHaveLength(1);
+    expect(resolved.attempts[0]!.candidate.source).toBe("env:HC_SOCKET");
+    expect(resolved.attempts[0]!.ok).toBe(false);
+    expect(resolved.attempts[0]!.reason).toContain("not an hc core");
+    expect(resolved.descriptor).toBeNull();
+  });
+
+  test("HC_TERMINAL_SOCKET wins over HC_SOCKET", async () => {
+    const terminal = await fakeHc();
+    const other = await fakeHc();
+    const resolved = await resolveTransport({
+      env: { HC_SOCKET: other.path, HC_TERMINAL_SOCKET: terminal.path },
+      searchDirs: [],
+      hcBinary: null,
+      includePipes: false,
+      probeTimeoutMs: 2000,
+    });
+    expect(resolved.descriptor!.target).toBe(terminal.path);
+    expect(resolved.descriptor!.source).toBe("env:HC_TERMINAL_SOCKET");
+    expect(resolved.attempts).toHaveLength(1);
+  });
+
+  test("tries HC_SOCKET before HERDR_CORE_SOCKET", async () => {
     const first = await fakeHc();
     const second = await fakeHc();
     const resolved = await resolveTransport({
-      env: { HC_SOCKET_PATH: second.path, HC_SOCKET: first.path },
+      env: { HERDR_CORE_SOCKET: second.path, HC_SOCKET: first.path },
       searchDirs: [],
       hcBinary: null,
       includePipes: false,

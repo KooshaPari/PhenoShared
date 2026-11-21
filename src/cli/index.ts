@@ -32,6 +32,7 @@ import type {
   StatusResult,
   Terminal,
 } from "../rpc/schema.ts";
+import { herdrStaleKeys, resolveSelf, type SelfInfo } from "../rpc/self.ts";
 
 type FlagValue = string | boolean;
 interface Parsed {
@@ -138,6 +139,7 @@ type CheckName =
   | "hc-binary"
   | "transport"
   | "server"
+  | "self"
   | "session"
   | "cwd";
 
@@ -208,6 +210,14 @@ interface DoctorReport {
     coreId: string | null;
     coreName: string | null;
   };
+  /** Identity from the environment, including stale HERDR_* names. */
+  self: SelfInfo;
+  warnings: string[];
+  /**
+   * True when `HC_TERMINAL_ID` promised a live terminal but no transport
+   * answered. This is the one condition `hx doctor` refuses to exit 0 on.
+   */
+  strict: boolean;
   checks: Check[];
   checksSummary: string;
 }
@@ -244,6 +254,18 @@ async function buildDoctorReport(env: Record<string, string | undefined>): Promi
   }
 
   const workdir = cwd();
+  const self = resolveSelf(env);
+  const staleHerdr = herdrStaleKeys(env);
+  const strict = !offline && self.hcTerminalId !== null && resolved.descriptor === null;
+  const warnings = [
+    ...self.warnings,
+    ...(strict
+      ? [
+          `HC_TERMINAL_ID=${self.hcTerminalId} is set but no hc transport answered; ` +
+            "the terminal is not addressable",
+        ]
+      : []),
+  ];
   let cwdOk = false;
   try {
     cwdOk = existsSync(workdir) && statSync(workdir).isDirectory();
@@ -280,6 +302,16 @@ async function buildDoctorReport(env: Record<string, string | undefined>): Promi
           : (connectionError ?? resolved.degradedReason),
     },
     {
+      name: "self",
+      ok: !strict,
+      value: self.hcTerminalId ?? "unset",
+      detail: strict
+        ? `HC_TERMINAL_ID is set but the pipe is unreachable${self.socket ? ` (${self.socket})` : ""}`
+        : staleHerdr.length > 0
+          ? `ignoring stale HERDR_*: ${staleHerdr.join(", ")}`
+          : self.sessionId ?? undefined,
+    },
+    {
       name: "session",
       ok: server !== null || resolved.descriptor !== null,
       value: env.HC_SESSION ?? "default",
@@ -301,7 +333,6 @@ async function buildDoctorReport(env: Record<string, string | undefined>): Promi
 
   const passed = checks.filter((check) => check.ok).length;
   const degraded = resolved.descriptor === null || server === null;
-
   return {
     ok: checks.every((check) => check.ok),
     degraded,
@@ -327,6 +358,9 @@ async function buildDoctorReport(env: Record<string, string | undefined>): Promi
       coreId: server?.core.id ?? null,
       coreName: server?.core.name ?? null,
     },
+    self,
+    warnings,
+    strict,
     checks,
     checksSummary: `${passed}/${checks.length} checks passed`,
   };
@@ -352,6 +386,9 @@ async function commandDoctor(parsed: Parsed): Promise<number> {
       server: null,
       hello: null,
       session: { hcSession: "default", hcTerminalId: null, coreId: null, coreName: null },
+      self: resolveSelf(process.env),
+      warnings: [error instanceof Error ? error.message : String(error)],
+      strict: false,
       checks: [{ name: "harness", ok: false, value: "doctor failed to run" }],
       checksSummary: "0/1 checks passed",
     };
@@ -359,7 +396,8 @@ async function commandDoctor(parsed: Parsed): Promise<number> {
 
   if (useJson(parsed)) {
     printJson(report);
-    return EXIT_OK;
+    // A live terminal that cannot reach hc is a hard failure, not a warning.
+    return report.strict ? EXIT_ERROR : EXIT_OK;
   }
 
   process.stdout.write(`hx doctor  ${report.ok ? "OK" : "DEGRADED"}  ${report.checksSummary}\n\n`);
@@ -368,11 +406,17 @@ async function commandDoctor(parsed: Parsed): Promise<number> {
     process.stdout.write(`${label}  ${check.name.padEnd(10)} ${check.value}\n`);
     if (check.detail) process.stdout.write(`      ${"".padEnd(10)} ${check.detail}\n`);
   }
+  for (const warning of report.warnings) process.stdout.write(`WARN  ${warning}\n`);
   process.stdout.write(`\ntransport ${report.transport?.description ?? "none"}\n`);
   process.stdout.write(`cwd       ${report.cwd}\n`);
   process.stdout.write(`session   hc=${report.session.hcSession} terminal=${report.session.hcTerminalId ?? "-"}\n`);
   if (!report.ok) process.stdout.write(`degraded  ${report.degradedReason ?? "hc unreachable"}\n`);
-  return EXIT_OK;
+  if (report.strict) {
+    process.stderr.write(
+      `hx doctor: HC_TERMINAL_ID=${report.self.hcTerminalId} but the hc pipe is unreachable\n`,
+    );
+  }
+  return report.strict ? EXIT_ERROR : EXIT_OK;
 }
 
 /* -------------------------------------------------------------------- rpc */
@@ -404,6 +448,29 @@ async function commandRpc(parsed: Parsed): Promise<number> {
 }
 
 /* ------------------------------------------------------------------ fleet */
+
+/**
+ * Resolve a fleet target from positional args, honouring `--self`.
+ * `--self` reads `HC_TERMINAL_ID`; it never guesses from HERDR_PANE_ID.
+ */
+function fleetTarget(rest: string[], parsed: Parsed, usageLine: string): string | null {
+  if (parsed.flags.self === true) {
+    const self = resolveSelf();
+    if (self.hcTerminalId === null) {
+      process.stderr.write(
+        "--self needs HC_TERMINAL_ID; this process is not inside an hc terminal\n",
+      );
+      return null;
+    }
+    return self.hcTerminalId;
+  }
+  const explicit = rest[0];
+  if (!explicit) {
+    usage(usageLine);
+    return null;
+  }
+  return explicit;
+}
 
 async function withClient<T>(parsed: Parsed, body: (client: HcClient) => Promise<T>): Promise<T> {
   const client = await HcClient.connect();
@@ -475,8 +542,8 @@ async function commandFleet(parsed: Parsed): Promise<number> {
     }
 
     case "get": {
-      const target = rest[0];
-      if (!target) return usage("hx fleet get <terminal>");
+      const target = fleetTarget(rest, parsed, "hx fleet get [--self] <terminal>");
+      if (!target) return EXIT_USAGE;
       const terminal = await withClient(parsed, (client) =>
         client.call("terminal.get", { terminal: target }),
       );
@@ -485,8 +552,8 @@ async function commandFleet(parsed: Parsed): Promise<number> {
     }
 
     case "read": {
-      const target = rest[0];
-      if (!target) return usage("hx fleet read <terminal> [--lines N]");
+      const target = fleetTarget(rest, parsed, "hx fleet read [--self] <terminal> [--lines N]");
+      if (!target) return EXIT_USAGE;
       const result = await withClient(parsed, (client) =>
         client.call("terminal.read", {
           terminal: target,
@@ -499,9 +566,10 @@ async function commandFleet(parsed: Parsed): Promise<number> {
     }
 
     case "send": {
-      const target = rest[0];
-      const text = rest.slice(1).join(" ");
-      if (!target || !text) return usage("hx fleet send <terminal> <text>");
+      const self = parsed.flags.self === true;
+      const target = fleetTarget(rest, parsed, "hx fleet send [--self] <terminal> <text>");
+      const text = (self ? rest : rest.slice(1)).join(" ");
+      if (!target || !text) return usage("hx fleet send [--self] <terminal> <text>");
       const result = await withClient(parsed, (client) =>
         client.call("terminal.send", {
           terminal: target,
@@ -517,9 +585,10 @@ async function commandFleet(parsed: Parsed): Promise<number> {
     }
 
     case "keys": {
-      const target = rest[0];
-      const keys = rest.slice(1);
-      if (!target || keys.length === 0) return usage("hx fleet keys <terminal> <key...>");
+      const self = parsed.flags.self === true;
+      const target = fleetTarget(rest, parsed, "hx fleet keys [--self] <terminal> <key...>");
+      const keys = self ? rest : rest.slice(1);
+      if (!target || keys.length === 0) return usage("hx fleet keys [--self] <terminal> <key...>");
       const result = await withClient(parsed, (client) =>
         client.call("terminal.keys", { terminal: target, keys }),
       );
@@ -529,8 +598,8 @@ async function commandFleet(parsed: Parsed): Promise<number> {
     }
 
     case "wait": {
-      const target = rest[0];
-      if (!target) return usage("hx fleet wait <terminal> [--timeout seconds]");
+      const target = fleetTarget(rest, parsed, "hx fleet wait [--self] <terminal> [--timeout seconds]");
+      if (!target) return EXIT_USAGE;
       const result = await withClient(parsed, (client) =>
         client.call(
           "terminal.wait",
@@ -549,8 +618,8 @@ async function commandFleet(parsed: Parsed): Promise<number> {
     }
 
     case "kill": {
-      const target = rest[0];
-      if (!target) return usage("hx fleet kill <terminal>");
+      const target = fleetTarget(rest, parsed, "hx fleet kill [--self] <terminal>");
+      if (!target) return EXIT_USAGE;
       const terminal = await withClient(parsed, (client) =>
         client.call("terminal.kill", { terminal: target }),
       );
@@ -559,9 +628,11 @@ async function commandFleet(parsed: Parsed): Promise<number> {
     }
 
     case "label": {
-      const target = rest[0];
-      const labels = parseLabels(rest.slice(1));
-      if (!target || Object.keys(labels).length === 0) return usage("hx fleet label <terminal> k=v ...");
+      const self = parsed.flags.self === true;
+      const target = fleetTarget(rest, parsed, "hx fleet label [--self] <terminal> k=v ...");
+      if (!target) return EXIT_USAGE;
+      const labels = parseLabels(self ? rest : rest.slice(1));
+      if (Object.keys(labels).length === 0) return usage("hx fleet label [--self] <terminal> k=v ...");
       const terminal = await withClient(parsed, (client) =>
         client.call("terminal.label", { terminal: target, labels }),
       );
@@ -573,7 +644,7 @@ async function commandFleet(parsed: Parsed): Promise<number> {
     case "help":
     case "-h":
       process.stdout.write(
-        "usage: hx fleet ls|get <t>|read <t>|send <t> <text>|keys <t> <k>|wait <t>|kill <t>|label <t> k=v\n",
+        "usage: hx fleet ls|get [--self]|read [--self]|send [--self]|keys [--self]|wait [--self]|kill [--self]|label [--self] k=v\n",
       );
       return verb === undefined ? EXIT_USAGE : EXIT_OK;
 

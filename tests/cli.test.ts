@@ -40,16 +40,17 @@ describe("hx doctor --json", () => {
     expect(report.transport).toBeNull();
     expect(report.server).toBeNull();
     expect(typeof report.cwd).toBe("string");
-    expect(report.checks).toHaveLength(6);
+    expect(report.checks).toHaveLength(7);
     expect(report.checks.map((check: { name: string }) => check.name)).toEqual([
       "harness",
       "hc-binary",
       "transport",
       "server",
+      "self",
       "session",
       "cwd",
     ]);
-    expect(report.checksSummary).toMatch(/^\d\/6 checks passed$/);
+    expect(report.checksSummary).toMatch(/^\d\/7 checks passed$/);
     // The degraded reason must explain itself rather than being empty.
     expect(report.degradedReason).toContain("offline");
   });
@@ -67,8 +68,9 @@ describe("hx doctor --json", () => {
     const report = JSON.parse(result.stdout);
     expect(typeof report.ok).toBe("boolean");
     expect(Array.isArray(report.checks)).toBe(true);
-    expect(report.checks).toHaveLength(6);
+    expect(report.checks).toHaveLength(7);
     expect(typeof report.harness.detected).toBe("object");
+    expect(report.self.hcTerminalId).toBe(process.env.HC_TERMINAL_ID ?? null);
   });
 });
 

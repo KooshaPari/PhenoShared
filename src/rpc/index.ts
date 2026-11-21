@@ -40,3 +40,14 @@ export type {
 
 export { connectTransport } from "./transport.ts";
 export type { ConnectOptions, Wire } from "./transport.ts";
+
+export {
+  STALE_HERDR_KEYS,
+  SESSION_ENV_KEYS,
+  hasSessionState,
+  herdrStaleKeys,
+  isSelfAddressable,
+  resolveSelf,
+  sessionStatePath,
+} from "./self.ts";
+export type { HarnessName, SelfInfo } from "./self.ts";
