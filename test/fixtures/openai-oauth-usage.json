@@ -1,0 +1,36 @@
+{
+  "accounts": {
+    "fixture-account": {
+      "first_recorded": 1793158038,
+      "lifetime": {
+        "requests": 11152,
+        "input": 1174863179,
+        "output": 3558035,
+        "cached": 1132687872,
+        "known_usd": 366.72,
+        "unpriced_requests": 2350,
+        "incomplete_requests": 0
+      },
+      "days": {
+        "2026-11-20": {
+          "requests": 400,
+          "input": 32000000,
+          "output": 110000,
+          "cached": 31000000,
+          "known_usd": 10.0,
+          "unpriced_requests": 80,
+          "incomplete_requests": 0
+        },
+        "2026-11-21": {
+          "requests": 415,
+          "input": 32817618,
+          "output": 115432,
+          "cached": 31620608,
+          "known_usd": 11.5198,
+          "unpriced_requests": 90,
+          "incomplete_requests": 0
+        }
+      }
+    }
+  }
+}

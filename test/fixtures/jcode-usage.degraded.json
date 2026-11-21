@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "provider_name": "Degraded Provider",
+      "error": null
+    },
+    {
+      "provider_name": "Weird Provider",
+      "limits": [null, {"name": "mystery"}, {"name": "pct as string", "usage_percent": "12"}],
+      "error": "probe failed"
+    }
+  ]
+}

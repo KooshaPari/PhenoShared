@@ -1,0 +1,30 @@
+# E:\koosh\CodeProjects\herdr-plugins\quota-guard\herdr-plugin.toml
+id = "koosh.quota-guard"
+name = "Quota Guard"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Watch shared API quotas; badge panes and notify on burn thresholds. Read-only, never calls a model."
+platforms = ["windows"]
+
+[[startup]]
+command = ["node", "src/quota.mjs", "--startup"]      # one cheap check per server start
+
+[[actions]]
+id = "check"
+title = "Check quota now"
+contexts = ["workspace"]
+command = ["node", "src/quota.mjs", "--check"]
+
+[[actions]]
+id = "status"
+title = "Print quota state"
+contexts = ["workspace"]
+command = ["node", "src/quota.mjs", "--status"]
+
+[[panes]]
+id = "quota"
+title = "Quota"
+placement = "overlay"
+width = "70%"
+height = 20
+command = ["node", "src/quota.mjs", "--watch", "--interval", "180"]

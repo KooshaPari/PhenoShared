@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "openai:oauth:fixture-account": { "last_used_unix_secs": 1795238365 },
+    "openai-compatible:opencode-go": {
+      "last_used_unix_secs": 1795247658,
+      "spend": {
+        "day_date": "2026-11-21",
+        "day_usd": 0.85,
+        "month": "2026-11",
+        "month_usd": 1.14,
+        "all_time_usd": 1.14
+      }
+    }
+  }
+}

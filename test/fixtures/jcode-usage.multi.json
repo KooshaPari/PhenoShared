@@ -1,0 +1,39 @@
+{
+  "providers": [
+    {
+      "provider_name": "OpenCode Go (API key)",
+      "limits": [],
+      "extra_info": [["Key status", "valid"]],
+      "error": null
+    },
+    {
+      "provider_name": "OpenAI (ChatGPT) (f***e@example.invalid)",
+      "limits": [
+        {
+          "name": "7-day window",
+          "usage_percent": 72.0,
+          "resets_at": "2026-11-24T11:50:24+00:00",
+          "reset_in": "3d 1h"
+        }
+      ],
+      "extra_info": [
+        ["Plan", "pro"],
+        ["Account label", "fixture-account"]
+      ],
+      "banked_reset": {
+        "provider": "openai",
+        "account_label": "fixture-account",
+        "available_count": 0,
+        "limit_reached": true,
+        "next_available_at": null
+      },
+      "error": null
+    },
+    {
+      "provider_name": "GitHub Copilot",
+      "limits": [],
+      "extra_info": [],
+      "error": null
+    }
+  ]
+}

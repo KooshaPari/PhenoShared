@@ -1,0 +1,19 @@
+{
+  "provider_name": "OpenAI (ChatGPT) (f***e@example.invalid)",
+  "limits": [
+    {
+      "name": "7-day window",
+      "usage_percent": 71.5,
+      "resets_at": "2026-11-24T11:50:24+00:00",
+      "reset_in": "3d 1h"
+    }
+  ],
+  "extra_info": [["Plan", "pro"]],
+  "banked_reset": {
+    "provider": "openai",
+    "account_label": "fixture-account",
+    "available_count": 0,
+    "limit_reached": true,
+    "next_available_at": null
+  }
+}
