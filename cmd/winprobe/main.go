@@ -1,5 +1,10 @@
+//go:build windows
+
 // Command winprobe bisects the Windows tray init sequence one call at a time, so we can see
 // exactly which Win32 call fails instead of guessing. Each call clears last-error first.
+//
+// Kept as a diagnostic: a tray that refuses to appear is otherwise invisible, and the answer
+// (which call returns E_FAIL) is not something the systray library reports usefully.
 package main
 
 import (
