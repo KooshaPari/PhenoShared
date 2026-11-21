@@ -11,3 +11,11 @@
 2026-11-21T01:53:18Z GET ocgo/v1/models key=33623a75 ok 188ms
 2026-11-21T01:56:30Z GET ocgo/v1/models key=70512b18 ok 208ms
 2026-11-21T02:03:25Z GET ocgo/v1/models key=d036ed9b ok 164ms
+2026-11-21T02:10:23Z POST ocgo/v1/chat/completions key=7b0b6232 ok 119ms
+2026-11-21T02:11:06Z GET ocgo/v1/models key=6a5ac3f6 ok 222ms
+2026-11-21T02:11:09Z POST ocgo/v1/chat/completions key=001b75bb ok 2439ms
+2026-11-21T02:11:16Z POST ocgo/v1/chat/completions key=33623a75 ok 1706ms
+2026-11-21T02:25:27Z GET ocgo/v1/models key=70512b18 ok 554ms
+2026-11-21T02:35:06Z GET ocgo/v1/models key=d036ed9b ok 203ms
+2026-11-21T04:25:04Z GET ocgo/v1/models key=7b0b6232 ok 210ms
+2026-11-21T04:25:10Z GET ocgo/v1/models key=6a5ac3f6 ok 187ms
