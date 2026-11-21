@@ -81,13 +81,13 @@ func NewMiniMax() *MiniMax {
 }
 
 type miniMaxEntry struct {
-	Model              string   `json:"model_name"`
-	IntervalRemaining  *float64 `json:"current_interval_remaining_percent"`
-	IntervalEnd        int64    `json:"end_time"`
-	IntervalStatus     int      `json:"current_interval_status"`
-	WeeklyRemaining    *float64 `json:"current_weekly_remaining_percent"`
-	WeeklyEnd          int64    `json:"weekly_end_time"`
-	WeeklyStatus       int      `json:"current_weekly_status"`
+	Model             string   `json:"model_name"`
+	IntervalRemaining *float64 `json:"current_interval_remaining_percent"`
+	IntervalEnd       int64    `json:"end_time"`
+	IntervalStatus    int      `json:"current_interval_status"`
+	WeeklyRemaining   *float64 `json:"current_weekly_remaining_percent"`
+	WeeklyEnd         int64    `json:"weekly_end_time"`
+	WeeklyStatus      int      `json:"current_weekly_status"`
 }
 
 type miniMaxPayload struct {

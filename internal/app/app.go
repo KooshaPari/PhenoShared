@@ -60,17 +60,17 @@ func (a *App) Usage(ctx context.Context, provider string) ([]domain.KeyUsage, er
 
 // WindowReport aggregates one window kind across a provider's keys.
 type WindowReport struct {
-	Keys            int
-	PercentNow      float64
-	PercentProj     float64
-	PlansUsed       float64
-	PlansProjected  float64
-	Capped          int
-	ResetsAt        time.Time
-	Blackout        time.Duration
-	FirstDark       time.Time
-	PeakUtil        float64
-	Sim             domain.Sim
+	Keys           int
+	PercentNow     float64
+	PercentProj    float64
+	PlansUsed      float64
+	PlansProjected float64
+	Capped         int
+	ResetsAt       time.Time
+	Blackout       time.Duration
+	FirstDark      time.Time
+	PeakUtil       float64
+	Sim            domain.Sim
 }
 
 // ProviderReport is one provider's burn-down picture.
@@ -83,12 +83,12 @@ type ProviderReport struct {
 
 // BurnOptions controls the projection.
 type BurnOptions struct {
-	Provider      string
-	Horizon       time.Duration
-	Step          time.Duration
-	Canonical     bool
+	Provider       string
+	Horizon        time.Duration
+	Step           time.Duration
+	Canonical      bool
 	CanonicalKinds map[domain.WindowKind]bool // which cycles the canonical clock applies to
-	DemandPerHour float64                     // aggregate percent points/hour; 0 = estimate
+	DemandPerHour  float64                    // aggregate percent points/hour; 0 = estimate
 }
 
 // Burn builds the projection: current state, extrapolation, and a forward simulation that

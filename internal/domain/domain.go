@@ -173,12 +173,12 @@ type Sim struct {
 
 // Plan describes how a simulation is run.
 type Plan struct {
-	Now          time.Time
-	Horizon      time.Duration
-	Step         time.Duration
-	DemandPerHr  float64 // aggregate percent points per hour across the pool
-	Canonical    bool    // start at day 1 with zero usage (injections restore supply)
-	Start        time.Time
+	Now         time.Time
+	Horizon     time.Duration
+	Step        time.Duration
+	DemandPerHr float64 // aggregate percent points per hour across the pool
+	Canonical   bool    // start at day 1 with zero usage (injections restore supply)
+	Start       time.Time
 }
 
 // Simulate runs one window kind forward, replaying resets as injections.

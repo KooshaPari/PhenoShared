@@ -1,4 +1,4 @@
-﻿package proxy
+package proxy
 
 import (
 	"bufio"
@@ -52,10 +52,10 @@ func (l *Luna) credentials() (lunaCredentials, error) {
 	}
 	var store struct {
 		Accounts []struct {
-			Label      string  `json:"label"`
-			Access     string  `json:"access_token"`
-			AccountID  string  `json:"account_id"`
-			ExpiresAt  float64 `json:"expires_at"`
+			Label     string  `json:"label"`
+			Access    string  `json:"access_token"`
+			AccountID string  `json:"account_id"`
+			ExpiresAt float64 `json:"expires_at"`
 		} `json:"openai_accounts"`
 		Active string `json:"active_openai_account"`
 	}

@@ -46,15 +46,15 @@ type session struct {
 
 // chat is one parsed session reduced to what demand analysis needs.
 type chat struct {
-	id      string
-	name    string
-	turns   int
-	first   time.Time
-	last    time.Time
-	input   int
-	output  int
-	cache   int
-	hours   [24]int // requests per hour of day
+	id     string
+	name   string
+	turns  int
+	first  time.Time
+	last   time.Time
+	input  int
+	output int
+	cache  int
+	hours  [24]int // requests per hour of day
 }
 
 // Stats walks every store, aggregates turns inside the window, and returns the measured
