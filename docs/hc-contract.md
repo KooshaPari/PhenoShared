@@ -8,24 +8,27 @@ at `src/rpc/openrpc.json`. `src/rpc/schema.ts` is generated from it
 ## Socket discovery order
 
 `resolveTransport()` (alias `resolveSocket()`) tries these in order and accepts
-the first candidate that
-answers `server.status` with hc's shape (`result.core.id`, `result.core.name`,
-`result.version`). A connection that is refused, silent, non-JSON, or
-structured differently is recorded in `attempts` and skipped.
+the first candidate that answers `server.status` with hc's shape
+(`result.core.id`, `result.core.name`, `result.version`). A connection that is
+refused, silent, non-JSON, or structured differently is recorded in `attempts`
+and skipped.
 
-1. `HERDR_CORE_SOCKET`, `HC_SOCKET`, `HC_SOCKET_PATH`, then
-   `HC_TERMINAL_SOCKET` (the variable hc sets inside a terminal).
-2. `%APPDATA%\herdr-core\*`, `%LOCALAPPDATA%\herdr-core\*`,
+1. `HC_TERMINAL_SOCKET`, the variable hc sets inside a terminal and the only
+   env var that names the live core on this host.
+2. `HC_SOCKET`, then `HERDR_CORE_SOCKET`. `HC_SOCKET_PATH` is a legacy alias.
+3. Every `\\.\pipe\herdr-core-<user>-<profile>.sock` in the Windows named-pipe
+   namespace. Holder pipes (`*.holder.<hex>.sock`) are attach streams, not
+   JSON-RPC, and are skipped.
+4. `%APPDATA%\herdr-core\*`, `%LOCALAPPDATA%\herdr-core\*`,
    `%USERPROFILE%\.config\herdr-core\*` and the legacy
    `%USERPROFILE%\.herdr-core\*` for `*.sock`, `*.sock.af_unix` and
    socket-looking files.
-3. The deterministic pipe `\\.\pipe\herdr-core-<user>-<session>.sock`, then
-   every `herdr-core-*` Windows named pipe. Holder pipes
-   (`*.holder.<hex>.sock`) are attach streams, not JSON-RPC, and are skipped.
-4. `hc connect` spawned as a stdio JSON-RPC transport.
-5. `HERDR_SOCKET_PATH`, last and never trusted: it often points at the old
-   TUI's `%APPDATA%\herdr\herdr.sock` and is accepted only when an hc core
-   answers `server.status` with hc's shape.
+5. `hc connect` spawned as a stdio JSON-RPC transport.
+
+`HERDR_SOCKET_PATH` is never read. It points at the deprecated TUI
+(`%APPDATA%\herdr\herdr.sock`), whose server is not running; treating it as a
+candidate only produced dead attempts and misleading diagnoses. `hx doctor`
+names every stale `HERDR_*` variable instead.
 
 `describeTransport()` prints the winner as `kind target (via source)`.
 
