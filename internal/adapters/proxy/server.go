@@ -1,0 +1,489 @@
+package proxy
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"strconv"
+	"strings"
+	"sync/atomic"
+	"time"
+
+	"ocgo/internal/ports"
+)
+
+var hopByHop = map[string]bool{
+	"connection": true, "keep-alive": true, "proxy-authenticate": true,
+	"proxy-authorization": true, "te": true, "trailer": true, "trailers": true,
+	"transfer-encoding": true, "upgrade": true,
+}
+
+// Server is the OpenAI-compatible front door: one pool per family, retrying on the next key.
+type Server struct {
+	Keys          ports.KeySource
+	Pools         map[string]*Pool
+	DefaultFamily string
+	MaxAttempts   int
+	Timeout       time.Duration
+	ClientKey     string
+	Heal          bool
+	SessionID     string
+	HealTestAfter int
+	Luna          *Luna
+	Logger        *log.Logger
+
+	client  *http.Client
+	reloads atomic.Int64
+}
+
+// New builds a server with sane defaults.
+func New(keys ports.KeySource) *Server {
+	s := &Server{
+		Keys:          keys,
+		Pools:         map[string]*Pool{},
+		DefaultFamily: "ocgo",
+		MaxAttempts:   3,
+		Timeout:       10 * time.Minute,
+		Heal:          true,
+		SessionID:     fmt.Sprintf("ocgo-%d", time.Now().UnixNano()),
+		Logger:        log.New(io.Discard, "", 0),
+		client:        &http.Client{Timeout: 0}, // streaming: no global deadline
+	}
+	for name := range Families {
+		s.Pools[name] = newPool(name)
+	}
+	return s
+}
+
+// Sync re-reads the key source and refreshes every pool.
+func (s *Server) Sync(ctx context.Context) (map[string]int, error) {
+	refs, err := s.Keys.Discover(ctx)
+	if err != nil {
+		return nil, err
+	}
+	grouped := map[string][]ports.KeyRef{}
+	for _, ref := range refs {
+		family := ref.Provider
+		if family == "" {
+			family = familyFor(ref.Name, ref.Value)
+		}
+		grouped[family] = append(grouped[family], ref)
+	}
+	counts := map[string]int{}
+	for name, pool := range s.Pools {
+		pool.Sync(grouped[name])
+		counts[name] = len(grouped[name])
+	}
+	s.reloads.Add(1)
+	return counts, nil
+}
+
+// Handler returns the HTTP handler for the proxy.
+func (s *Server) Handler() http.Handler {
+	return http.HandlerFunc(s.route)
+}
+
+func (s *Server) route(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	if _, err := s.Sync(ctx); err != nil {
+		s.Logger.Printf("sync: %v", err)
+	}
+
+	switch r.URL.Path {
+	case "/healthz", "/health":
+		s.writeJSON(w, http.StatusOK, map[string]any{
+			"ok": true, "families": s.counts(), "reloads": s.reloads.Load(),
+			"heal": s.Heal, "luna": s.Luna != nil,
+		})
+		return
+	case "/pool", "/pools", "/pool/status":
+		if !s.authorised(r) {
+			s.writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "client key required"})
+			return
+		}
+		pools := map[string][]KeyStatus{}
+		for name, pool := range s.Pools {
+			pools[name] = pool.Snapshot()
+		}
+		s.writeJSON(w, http.StatusOK, map[string]any{
+			"defaultFamily": s.DefaultFamily, "reloads": s.reloads.Load(), "pools": pools,
+		})
+		return
+	case "/reload":
+		counts, err := s.Sync(ctx)
+		if err != nil {
+			s.writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
+			return
+		}
+		s.writeJSON(w, http.StatusOK, map[string]any{"reloaded": true, "families": counts})
+		return
+	}
+
+	if !s.authorised(r) {
+		s.writeJSON(w, http.StatusUnauthorized, map[string]any{
+			"error": map[string]string{"message": "invalid pool client key", "type": "auth_error"}})
+		return
+	}
+
+	family, upstream, upstreamPath := s.resolve(r.URL.Path)
+	body, err := io.ReadAll(io.LimitReader(r.Body, 64<<20))
+	if err != nil {
+		s.writeJSON(w, http.StatusBadRequest, map[string]any{"error": map[string]string{"message": err.Error()}})
+		return
+	}
+	if r.URL.RawQuery != "" {
+		upstreamPath += "?" + r.URL.RawQuery
+	}
+
+	pool := s.Pools[family]
+	streamWanted := bytes.Contains(bytes.ToLower(bytes.ReplaceAll(body, []byte(" "), nil)), []byte(`"stream":true`))
+	lastStatus := 0
+
+	for _, key := range pool.Candidates(s.MaxAttempts) {
+		committed, status := s.attempt(w, r, pool, key, upstream, upstreamPath, body, streamWanted)
+		if committed {
+			return
+		}
+		if status != 0 {
+			lastStatus = status
+		}
+	}
+
+	s.Logger.Printf("%s %s%s exhausted (last=%d)", r.Method, family, upstreamPath, lastStatus)
+	if s.Luna != nil {
+		s.serveLuna(w, body, streamWanted)
+		return
+	}
+	s.writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": map[string]any{
+		"message": "all keys in this pool are rate limited or failing",
+		"type":    "pool_exhausted", "lastStatus": lastStatus,
+	}})
+}
+
+func (s *Server) counts() map[string]int {
+	out := map[string]int{}
+	for name, pool := range s.Pools {
+		out[name] = len(pool.Snapshot())
+	}
+	return out
+}
+
+func (s *Server) authorised(r *http.Request) bool {
+	if s.ClientKey == "" {
+		return true
+	}
+	header := r.Header.Get("Authorization")
+	token := strings.TrimSpace(strings.TrimPrefix(header, "Bearer "))
+	return token == s.ClientKey || r.Header.Get("x-ocgo-pool-key") == s.ClientKey
+}
+
+// resolve maps the incoming path onto a family and its upstream path.
+func (s *Server) resolve(path string) (family, upstream, upstreamPath string) {
+	for name, config := range Families {
+		for _, mount := range config.Mounts {
+			if path == mount || strings.HasPrefix(path, mount+"/") {
+				return name, config.Upstream, strings.TrimPrefix(path, mount)
+			}
+		}
+	}
+	return s.DefaultFamily, Families[s.DefaultFamily].Upstream, path
+}
+
+// attempt tries one key. It reports whether the client has been answered, and the retryable
+// status when the key should be parked and the next one tried.
+func (s *Server) attempt(w http.ResponseWriter, r *http.Request, pool *Pool, key *Key,
+	upstream, path string, body []byte, streamWanted bool) (bool, int) {
+
+	target := strings.TrimSuffix(upstream, "/") + path
+	req, err := http.NewRequestWithContext(r.Context(), r.Method, target, bytes.NewReader(body))
+	if err != nil {
+		return false, 0
+	}
+	for name, values := range r.Header {
+		if hopByHop[strings.ToLower(name)] {
+			continue
+		}
+		for _, value := range values {
+			req.Header.Add(name, value)
+		}
+	}
+	req.Header.Set("Authorization", "Bearer "+key.Value)
+	if s.SessionID != "" && req.Header.Get("x-opencode-session") == "" {
+		req.Header.Set("x-opencode-session", s.SessionID)
+	}
+
+	resp, err := s.client.Do(req)
+	if err != nil {
+		wait := pool.RecordFailure(key, "network", 0, 0)
+		s.Logger.Printf("key=%s network=%v parked=%s", key.ID, err, wait.Round(time.Second))
+		return false, 0
+	}
+
+	if retryable[resp.StatusCode] {
+		wait := pool.RecordFailure(key, classify(resp.StatusCode), resp.StatusCode,
+			parseRetryAfter(resp.Header.Get("Retry-After")))
+		io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))
+		resp.Body.Close()
+		s.Logger.Printf("key=%s status=%d parked=%s retry", key.ID, resp.StatusCode, wait.Round(time.Second))
+		return false, resp.StatusCode
+	}
+
+	if !streamWanted || !strings.Contains(strings.ToLower(resp.Header.Get("Content-Type")), "text/event-stream") {
+		s.relayPlain(w, pool, key, resp)
+		return true, 0
+	}
+	s.relayStream(w, r, pool, key, resp, upstream, path, body)
+	return true, 0
+}
+
+func (s *Server) relayPlain(w http.ResponseWriter, pool *Pool, key *Key, resp *http.Response) {
+	defer resp.Body.Close()
+	pool.RecordOK(key)
+	pool.Advance(key)
+	copyHeaders(w.Header(), resp.Header)
+	length := resp.Header.Get("Content-Length")
+	if length != "" {
+		if n, err := strconv.Atoi(length); err == nil {
+			w.Header().Set("Content-Length", strconv.Itoa(n))
+		}
+	}
+	w.WriteHeader(resp.StatusCode)
+	io.Copy(w, resp.Body)
+}
+
+// relayStream forwards SSE, tracking delivered text so a broken stream can be resumed.
+func (s *Server) relayStream(w http.ResponseWriter, r *http.Request, pool *Pool, key *Key,
+	resp *http.Response, upstream, path string, body []byte) {
+
+	defer resp.Body.Close()
+	copyHeaders(w.Header(), resp.Header)
+	w.WriteHeader(resp.StatusCode)
+	flusher, _ := w.(http.Flusher)
+
+	var out io.Writer = w
+	var cut *cutWriter
+	if s.HealTestAfter > 0 {
+		cut = &cutWriter{inner: w, left: s.HealTestAfter}
+		out = cut
+	}
+
+	delivered, _, err := pipeSSE(out, resp.Body, flusher, "")
+	if err == nil {
+		pool.RecordOK(key)
+		pool.Advance(key)
+		return
+	}
+
+	s.Logger.Printf("key=%s stream-error=%v delivered=%dch", key.ID, err, len(delivered))
+	if !s.Heal {
+		return
+	}
+	pool.RecordHeal(key)
+	if s.heal(w, r, pool, key, upstream, path, body, delivered, flusher) {
+		return
+	}
+	if delivered == "" {
+		// nothing reached the caller: let the caller try the next key
+		s.Logger.Printf("heal: no key could resume and nothing was delivered")
+	}
+}
+
+// heal re-opens the request on another key and continues after the delivered prefix.
+func (s *Server) heal(w http.ResponseWriter, r *http.Request, pool *Pool, failed *Key,
+	upstream, path string, body []byte, delivered string, flusher http.Flusher) bool {
+
+	for _, key := range pool.Candidates(2) {
+		if key == failed {
+			continue
+		}
+		req, err := http.NewRequestWithContext(r.Context(), r.Method,
+			strings.TrimSuffix(upstream, "/")+path, bytes.NewReader(body))
+		if err != nil {
+			continue
+		}
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Accept", "text/event-stream")
+		req.Header.Set("Authorization", "Bearer "+key.Value)
+		if s.SessionID != "" {
+			req.Header.Set("x-opencode-session", s.SessionID)
+		}
+		resp, err := s.client.Do(req)
+		if err != nil {
+			continue
+		}
+		if retryable[resp.StatusCode] {
+			resp.Body.Close()
+			continue
+		}
+		extra, sawDone, err := pipeSSE(w, resp.Body, flusher, delivered)
+		resp.Body.Close()
+		if err != nil {
+			s.Logger.Printf("heal key=%s failed too: %v", key.ID, err)
+			return false
+		}
+		s.Logger.Printf("heal key=%s resumed after %dch +%dch", key.ID, len(delivered), len(extra))
+		if !sawDone {
+			io.WriteString(w, "data: [DONE]\n\n")
+			if flusher != nil {
+				flusher.Flush()
+			}
+		}
+		pool.RecordOK(key)
+		return true
+	}
+	return false
+}
+
+// pipeSSE forwards event-stream lines, skipping the first `skip` characters of assistant
+// content so a resumed stream continues rather than repeating. sawDone reports whether the
+// upstream's own [DONE] was forwarded, so the caller never writes a second one.
+func pipeSSE(out io.Writer, body io.Reader, flusher http.Flusher, skip string) (string, bool, error) {
+	reader := bufio.NewReaderSize(body, 64*1024)
+	var sent strings.Builder
+	remaining := len(skip)
+	for {
+		line, err := reader.ReadBytes('\n')
+		if len(line) > 0 {
+			text := sseContent(line)
+			if text != "" && remaining > 0 {
+				take := min(len(text), remaining)
+				remaining -= take
+				text = text[take:]
+				if text == "" {
+					if err != nil {
+						return sent.String(), false, err
+					}
+					continue
+				}
+				line = rewriteContent(line, text)
+			}
+			if _, werr := out.Write(line); werr != nil {
+				return sent.String(), false, werr
+			}
+			if flusher != nil {
+				flusher.Flush()
+			}
+			if text != "" {
+				sent.WriteString(text)
+			}
+			if strings.TrimSpace(string(line)) == "data: [DONE]" {
+				return sent.String(), true, nil
+			}
+		}
+		if err != nil {
+			if err == io.EOF {
+				return sent.String(), false, nil
+			}
+			return sent.String(), false, err
+		}
+	}
+}
+
+// sseContent extracts choices[0].delta.content from one SSE data line.
+func sseContent(line []byte) string {
+	trimmed := bytes.TrimSpace(line)
+	if !bytes.HasPrefix(trimmed, []byte("data:")) {
+		return ""
+	}
+	var payload struct {
+		Choices []struct {
+			Delta struct {
+				Content string `json:"content"`
+			} `json:"delta"`
+		} `json:"choices"`
+	}
+	if json.Unmarshal(bytes.TrimSpace(trimmed[5:]), &payload) != nil || len(payload.Choices) == 0 {
+		return ""
+	}
+	return payload.Choices[0].Delta.Content
+}
+
+// rewriteContent replaces the delta content of an SSE line, preserving everything else.
+func rewriteContent(line []byte, content string) []byte {
+	trimmed := bytes.TrimSpace(line)
+	var payload map[string]any
+	if json.Unmarshal(bytes.TrimSpace(trimmed[5:]), &payload) != nil {
+		return line
+	}
+	choices, _ := payload["choices"].([]any)
+	if len(choices) == 0 {
+		return line
+	}
+	first, _ := choices[0].(map[string]any)
+	if first == nil {
+		return line
+	}
+	delta, _ := first["delta"].(map[string]any)
+	if delta == nil {
+		delta = map[string]any{}
+		first["delta"] = delta
+	}
+	delta["content"] = content
+	encoded, err := json.Marshal(payload)
+	if err != nil {
+		return line
+	}
+	return append(append([]byte("data: "), encoded...), '\n', '\n')
+}
+
+// cutWriter simulates a broken stream after N bytes, for exercising the heal path.
+type cutWriter struct {
+	inner io.Writer
+	left  int
+}
+
+func (c *cutWriter) Write(p []byte) (int, error) {
+	if c.left <= 0 {
+		return 0, io.ErrUnexpectedEOF
+	}
+	if len(p) > c.left {
+		n, _ := c.inner.Write(p[:c.left])
+		c.left = 0
+		return n, io.ErrUnexpectedEOF
+	}
+	c.left -= len(p)
+	return c.inner.Write(p)
+}
+
+func copyHeaders(dst, src http.Header) {
+	for name, values := range src {
+		lower := strings.ToLower(name)
+		if hopByHop[lower] || lower == "content-length" {
+			continue
+		}
+		for _, value := range values {
+			dst.Add(name, value)
+		}
+	}
+}
+
+func parseRetryAfter(value string) time.Duration {
+	if value == "" {
+		return 0
+	}
+	if seconds, err := strconv.Atoi(strings.TrimSpace(value)); err == nil {
+		return time.Duration(seconds) * time.Second
+	}
+	if when, err := http.ParseTime(value); err == nil {
+		if wait := time.Until(when); wait > 0 {
+			return wait
+		}
+	}
+	return 0
+}
+
+func (s *Server) writeJSON(w http.ResponseWriter, status int, payload any) {
+	body, err := json.MarshalIndent(payload, "", "  ")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	w.Write(body)
+}

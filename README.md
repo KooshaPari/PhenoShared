@@ -26,9 +26,16 @@ future HTTP API or the proxy.
 ```sh
 ocgo usage                 # per key: 5h / Weekly / Monthly, % used, reset
 ocgo burn                  # projected drain in plans + forward blackout windows
-ocgo burn --canonical      # month day 1 = zero usage, resets replayed as injections
+ocgo burn --canonical      # each cycle starts at its boundary with zero usage
+ocgo burn --canonical --canonical-window weekly
 ocgo capacity              # measured demand + how many requests the headroom still buys
+ocgo serve                 # OpenAI-compatible key pool (rotation, heal, Luna fallback)
 ```
+
+`serve` replaces the Python proxy: per-family pools (`/v1/*` = ocgo, `/minimax/v1/*` = minimax),
+round-robin with class-based cooldowns, stream self-heal, `x-opencode-session` injection,
+`/pool` + `/healthz` + `POST /reload`, and `--luna` for the Codex-OAuth last resort.
+`--heal-test-after N` breaks the first stream after N bytes to exercise the heal path.
 
 Flags: `--env PATH`, `--provider all|ocgo|minimax`, `--json`, `--no-bar`, `--hours`, `--cells`,
 `--sessions DIR` (repeatable).
@@ -38,10 +45,10 @@ Flags: `--env PATH`, `--provider all|ocgo|minimax`, `--json`, `--no-bar`, `--hou
 - Pace is linear from the start of the current window (`used / elapsed`), the same naive
   assumption the provider dashboards make.
 - `proj` is unclamped, so 407% reads as "4.07 monthly limits" like the dashboard's 989%.
-- **Injections**: every window reset is a refill. `--canonical` anchors the monthly cycle at
-  day 1 with zero usage and replays resets forward, so the month reads as a clean
-  injection → drain → boundary curve; rolling 5h/weekly windows keep their real state because
-  they are not subscriptions.
+- **Injections**: every window reset is a refill. `--canonical` anchors each cycle at its
+  boundary — the month boundary for the monthly subscription, Monday 00:00 for the weekly
+  rolling window (`--canonical-window monthly|weekly|all`) — with zero usage, and replays resets
+  forward, so the cycle reads as a clean injection → drain → boundary curve.
 - **Blackout** = every key exhausted in a window; that is the only state failover cannot fix.
   When supply is far above demand no blackout marks appear and the timeline reads as a map of
   where you spend.
@@ -71,5 +78,8 @@ scripts/sync-mac.sh             # push to kooshas-laptop-ts and run scripts/inst
 ```
 
 `install-mac.sh` puts the binary in `~/.local/bin/ocgo`, adds it to `PATH` in `~/.zshrc`, keeps
-`~/Ocgo.env` at mode 600 and runs the first `ocgo usage` check. Re-run `sync-mac.sh` after any
-change; the Mac then runs exactly the workstation's build.
+`~/Ocgo.env` at mode 600, installs and loads a launchd agent
+(`com.kooshapari.ocgo.serve`, `KeepAlive`, log at `~/Library/Logs/ocgo-serve.log`) and runs the
+first `ocgo usage` check. The agent takes 8791 when free and 8792 otherwise, so a stray listener
+cannot make it crash-loop. Re-run `sync-mac.sh` after any change; the Mac then runs exactly the
+workstation's build.

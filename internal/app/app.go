@@ -87,7 +87,8 @@ type BurnOptions struct {
 	Horizon       time.Duration
 	Step          time.Duration
 	Canonical     bool
-	DemandPerHour float64 // aggregate percent points/hour; 0 = use each key's own pace
+	CanonicalKinds map[domain.WindowKind]bool // which cycles the canonical clock applies to
+	DemandPerHour float64                     // aggregate percent points/hour; 0 = estimate
 }
 
 // Burn builds the projection: current state, extrapolation, and a forward simulation that
@@ -152,16 +153,17 @@ func (a *App) Burn(ctx context.Context, opts BurnOptions) ([]ProviderReport, err
 			wr.PlansProjected = projected / 100
 
 			demand := opts.DemandPerHour
+			canonical := opts.Canonical && opts.CanonicalKinds[kind]
 			if demand <= 0 {
-				demand = poolDemand(windows, now, opts.Canonical)
+				demand = poolDemand(windows, now, canonical)
 			}
 			start := now
-			if opts.Canonical {
-				start = domain.MonthStart(now)
+			if canonical {
+				start = cycleStart(kind, now)
 			}
 			sim := domain.Simulate(keys, kind, domain.Plan{
 				Now: now, Horizon: opts.Horizon, Step: opts.Step,
-				DemandPerHr: demand, Canonical: opts.Canonical && kind == domain.Monthly, Start: start,
+				DemandPerHr: demand, Canonical: canonical, Start: start,
 			})
 			wr.Sim = sim
 			wr.Blackout = sim.Blackout
@@ -175,6 +177,21 @@ func (a *App) Burn(ctx context.Context, opts BurnOptions) ([]ProviderReport, err
 		reports = append(reports, report)
 	}
 	return reports, nil
+}
+
+// cycleStart anchors the canonical clock for a window: the month boundary for the monthly
+// subscription cycle, the week boundary (Monday 00:00) for the weekly one.
+func cycleStart(kind domain.WindowKind, now time.Time) time.Time {
+	switch kind {
+	case domain.Weekly:
+		day := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, now.Location())
+		offset := (int(day.Weekday()) + 6) % 7 // Monday = 0
+		return day.AddDate(0, 0, -offset)
+	case domain.Monthly:
+		return domain.MonthStart(now)
+	default:
+		return now
+	}
 }
 
 // poolDemand estimates demand in percent points per hour across the provider's keys.

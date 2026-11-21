@@ -33,6 +33,8 @@ func main() {
 		err = runBurn(os.Args[2:])
 	case "capacity":
 		err = runCapacity(os.Args[2:])
+	case "serve":
+		err = runServe(os.Args[2:])
 	case "version", "--version", "-v":
 		fmt.Printf("ocgo %s\n", version)
 	case "help", "--help", "-h":
@@ -54,11 +56,13 @@ func usage() {
   ocgo usage    [--env PATH] [--provider all|ocgo|minimax] [--json] [--no-bar]
   ocgo burn     [--env PATH] [--provider ...] [--hours 720] [--cells 56] [--canonical] [--json]
   ocgo capacity [--env PATH] [--provider ...] [--sessions DIR ...] [--json]
+  ocgo serve    [--env PATH] [--addr 127.0.0.1:8791] [--default-family ocgo] [--luna]
 
   usage     current windows per key (5h / Weekly / Monthly)
   burn      projected drain in plans + forward blackout windows
   capacity  measured demand (requests, tokens, req/h/chat, chats/h, concurrency) and the
             requests each remaining window can still serve
+  serve     OpenAI-compatible key pool: rotation, cooldowns, stream self-heal, Luna fallback
 
 Keys come from OC_*_API_KEY / MINIMAX_*_API_KEY in the env file. Demand is measured from the
 jcode and kcode session stores (timestamps and token counts only).
@@ -123,18 +127,33 @@ func runBurn(args []string) error {
 	provider := fs.String("provider", "all", "all | ocgo | minimax")
 	hours := fs.Int("hours", 720, "projection horizon in hours")
 	cells := fs.Int("cells", 56, "timeline cells")
-	canonical := fs.Bool("canonical", false, "start at day 1 of the month with zero usage")
+	canonical := fs.Bool("canonical", false, "start each cycle at its boundary with zero usage")
+	canonicalWindow := fs.String("canonical-window", "all", "all | monthly | weekly — which cycles the canonical clock applies to")
 	asJSON := fs.Bool("json", false, "machine-readable output")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 
+	kinds := map[domain.WindowKind]bool{}
+	if *canonical {
+		switch *canonicalWindow {
+		case "monthly":
+			kinds[domain.Monthly] = true
+		case "weekly":
+			kinds[domain.Weekly] = true
+		default:
+			kinds[domain.Monthly] = true
+			kinds[domain.Weekly] = true
+		}
+	}
+
 	ctx := context.Background()
 	reports, err := buildApp(*env, nil).Burn(ctx, app.BurnOptions{
-		Provider:  *provider,
-		Horizon:   time.Duration(*hours) * time.Hour,
-		Step:      time.Hour,
-		Canonical: *canonical,
+		Provider:       *provider,
+		Horizon:        time.Duration(*hours) * time.Hour,
+		Step:           time.Hour,
+		Canonical:      *canonical,
+		CanonicalKinds: kinds,
 	})
 	if err != nil {
 		return err
@@ -144,7 +163,7 @@ func runBurn(args []string) error {
 	}
 	render.Burn(os.Stdout, reports, time.Now().UTC(), *hours, *cells)
 	if *canonical {
-		fmt.Printf("\ncanonical clock: month day 1 is zero, each window reset is an injection\n")
+		fmt.Printf("\ncanonical clock: each cycle starts at its boundary with zero usage; resets are injections (%s)\n", *canonicalWindow)
 	}
 	return nil
 }

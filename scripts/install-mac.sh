@@ -34,6 +34,22 @@ else
   echo "keys: ~/Ocgo.env is missing — create it with OC_*_API_KEY / MINIMAX_*_API_KEY lines"
 fi
 
+# launchd: keep the local key pool running at login so jcode/kcode can point at 127.0.0.1:8791.
+PLIST_SRC="$(cd "$(dirname "$0")" && pwd)/com.kooshapari.ocgo.serve.plist"
+PLIST_DST="$HOME/Library/LaunchAgents/com.kooshapari.ocgo.serve.plist"
+if [ -f "$PLIST_SRC" ]; then
+  mkdir -p "$HOME/Library/LaunchAgents"
+  # 8791 is the documented default; if something already holds it (a stray http.server, say),
+  # take the next port instead of crash-looping on bind.
+  PORT=8791
+  if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then PORT=8792; fi
+  sed -e "s|__BIN__|$BINDIR/ocgo|" -e "s|__LOG__|$HOME/Library/Logs/ocgo-serve.log|" \
+    -e "s|127.0.0.1:8791|127.0.0.1:$PORT|" "$PLIST_SRC" >"$PLIST_DST"
+  launchctl unload "$PLIST_DST" 2>/dev/null || true
+  launchctl load -w "$PLIST_DST"
+  echo "serve: launchd agent loaded on 127.0.0.1:$PORT ($PLIST_DST)"
+fi
+
 echo
 echo "checks:"
 "$BINDIR/ocgo" version
