@@ -1,0 +1,15 @@
+{
+ "tag": "epic_body",
+ "views": {
+  "LOD_10000": [
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders_fixed_matched\\LOD_10000_34front.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders_fixed_matched\\LOD_10000_side.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders_fixed_matched\\LOD_10000_rear.png"
+  ],
+  "LOD_2000": [
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders_fixed_matched\\LOD_2000_34front.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders_fixed_matched\\LOD_2000_side.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders_fixed_matched\\LOD_2000_rear.png"
+  ]
+ }
+}

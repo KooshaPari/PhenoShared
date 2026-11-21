@@ -1,0 +1,37 @@
+{
+ "tag": "epic_body",
+ "samples": 32,
+ "views": {
+  "HIGH": [
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\HIGH_34front.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\HIGH_side.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\HIGH_rear.png"
+  ],
+  "LOD_500": [
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_500_34front.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_500_side.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_500_rear.png"
+  ],
+  "LOD_1000": [
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_1000_34front.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_1000_side.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_1000_rear.png"
+  ],
+  "LOD_2000": [
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_2000_34front.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_2000_side.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_2000_rear.png"
+  ],
+  "LOD_5000": [
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_5000_34front.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_5000_side.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_5000_rear.png"
+  ],
+  "LOD_10000": [
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_10000_34front.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_10000_side.png",
+   "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\renders\\LOD_10000_rear.png"
+  ]
+ },
+ "naive": null
+}

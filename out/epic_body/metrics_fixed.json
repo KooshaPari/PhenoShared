@@ -1,0 +1,148 @@
+{
+ "tag": "epic_body",
+ "reference": "HIGH",
+ "views": {
+  "LOD_10000": {
+   "34front": {
+    "alpha_iou": 0.997,
+    "psnr_db": 19.06,
+    "ssim": 0.8361
+   },
+   "side": {
+    "alpha_iou": 0.9955,
+    "psnr_db": 18.97,
+    "ssim": 0.7609
+   },
+   "rear": {
+    "alpha_iou": 0.9972,
+    "psnr_db": 19.62,
+    "ssim": 0.8007
+   }
+  },
+  "LOD_5000": {
+   "34front": {
+    "alpha_iou": 0.9908,
+    "psnr_db": 16.34,
+    "ssim": 0.7804
+   },
+   "side": {
+    "alpha_iou": 0.9898,
+    "psnr_db": 16.37,
+    "ssim": 0.7357
+   },
+   "rear": {
+    "alpha_iou": 0.9933,
+    "psnr_db": 16.43,
+    "ssim": 0.7536
+   }
+  },
+  "LOD_2000": {
+   "34front": {
+    "alpha_iou": 0.9795,
+    "psnr_db": 13.16,
+    "ssim": 0.7081
+   },
+   "side": {
+    "alpha_iou": 0.9834,
+    "psnr_db": 13.09,
+    "ssim": 0.6842
+   },
+   "rear": {
+    "alpha_iou": 0.9831,
+    "psnr_db": 12.7,
+    "ssim": 0.6589
+   }
+  },
+  "LOD_1000": {
+   "34front": {
+    "alpha_iou": 0.967,
+    "psnr_db": 11.19,
+    "ssim": 0.6634
+   },
+   "side": {
+    "alpha_iou": 0.9748,
+    "psnr_db": 11.44,
+    "ssim": 0.6167
+   },
+   "rear": {
+    "alpha_iou": 0.9682,
+    "psnr_db": 10.99,
+    "ssim": 0.607
+   }
+  },
+  "LOD_500": {
+   "34front": {
+    "alpha_iou": 0.9549,
+    "psnr_db": 8.54,
+    "ssim": 0.5949
+   },
+   "side": {
+    "alpha_iou": 0.9648,
+    "psnr_db": 10.43,
+    "ssim": 0.5909
+   },
+   "rear": {
+    "alpha_iou": 0.9498,
+    "psnr_db": 8.64,
+    "ssim": 0.5662
+   }
+  }
+ },
+ "mean": {
+  "LOD_10000": {
+   "alpha_iou": 0.9966,
+   "psnr_db": 19.22,
+   "ssim": 0.7992
+  },
+  "LOD_5000": {
+   "alpha_iou": 0.9913,
+   "psnr_db": 16.38,
+   "ssim": 0.7566
+  },
+  "LOD_2000": {
+   "alpha_iou": 0.982,
+   "psnr_db": 12.99,
+   "ssim": 0.6838
+  },
+  "LOD_1000": {
+   "alpha_iou": 0.97,
+   "psnr_db": 11.21,
+   "ssim": 0.629
+  },
+  "LOD_500": {
+   "alpha_iou": 0.9565,
+   "psnr_db": 9.2,
+   "ssim": 0.584
+  }
+ },
+ "high_tris": 981077,
+ "lod_tris": {
+  "500": 499,
+  "1000": 999,
+  "2000": 1999,
+  "5000": 4999,
+  "10000": 9999
+ },
+ "lod_files": {
+  "500": {
+   "glb_bytes": 2861448,
+   "texture_bytes": 2815554
+  },
+  "1000": {
+   "glb_bytes": 2592300,
+   "texture_bytes": 2511415
+  },
+  "2000": {
+   "glb_bytes": 2678396,
+   "texture_bytes": 2527501
+  },
+  "5000": {
+   "glb_bytes": 2886812,
+   "texture_bytes": 2490110
+  },
+  "10000": {
+   "glb_bytes": 5488904,
+   "texture_bytes": 4649350
+  }
+ }
+}

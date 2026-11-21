@@ -108,3 +108,50 @@ numpy/Pillow BSD-ish). The target engine and the asset licences are not.
    LOD chain, material limits, exit code).
 5. Provide a golden model and expected metrics for regression, plus a visual rubric so
    the agent can produce A/B sheets and a human only signs off.
+
+## 7. What actually failed during this run (2026-11-21)
+
+These are observed events, not theory.
+
+- **Worker routing.** All four `gpt-6-luna` agents died immediately with
+  `usage_limit_reached`. `MiniMax-M3.1-Flash` and the OpenCode Go free models were in the
+  route list but not authenticated for spawning (`OpenAI-compatible credentials not
+  available`). The only working route was the coordinator's inherited
+  `deepseek-v4.1-flash`.
+- **Swarm channel.** Mid-run the coordinator lost swarm membership (`Not in a swarm` /
+  `Session ... is not in the same swarm as requester ...`), so workers could no longer be
+  messaged and no new workers could be spawned. The pipeline and normal-map work had to
+  be finished inline.
+- **Asset gates.** Sketchfab search is anonymous; download is HTTP 401 without a token.
+  Thingiverse pages are Cloudflare-gated to headless clients. The T-80U companion RAR
+  (RAR5) would not open even with 7-Zip 26.04, so a 500k+ modern vehicle could not be
+  extracted.
+- **Missing archive tool.** No 7-Zip/unrar existed initially. Portable 7-Zip 26.04 was
+  fetched into `tools/`. This should be provisioned, not discovered.
+- **Scratch I/O.** The `E:` venv took roughly 100 s to import numpy/Pillow, which made
+  every metrics pass look hung until metrics were moved into Blender's embedded Python.
+- **Blender traps that required verification.** A packed bake image saves the original
+  sentinel, not the bake; reassigning an image colorspace after writing pixels zeroes it;
+  cage selected-to-active produced sideways normals on a coarse LOD; and `hide_render`
+  toggles did not invalidate Cycles between LOD renders. Each bug produced a plausible
+  artifact that was wrong. Only an alpha/IoU check and a physically isolated re-render
+  caught them.
+- **Target engine.** No CS2 install or Workshop tools on this host.
+  `developer.valvesoftware.com` serves an Anubis proof-of-work challenge to non-browser
+  clients.
+- **Cited repos.** `Dino`, `WSM3d`, `phenotype-gfx`: not present in any scanned root.
+  `PhenoShared`: only `audit/source-20261109`, a blobless partial clone with 42,220
+  staged deletions. No usable code inventory. `gh` remote search was not completed.
+
+## 8. Minimum changes to let an agent do this without the operator
+
+1. Clean, complete git clones of the cited repos, with source actually tracked.
+2. Scoped asset API credentials (Sketchfab/Thingiverse) in a store the agent can read,
+   not a browser session.
+3. A CC0/CC-BY 500k+ modern military asset checked in as a fixture with SPDX, SHA-256,
+   triangle count and a render.
+4. A headless engine validator: triangle/LOD/material limits, exit code, no GUI.
+5. 7-Zip/unrar and a fast scratch volume provisioned up front.
+6. A golden model + expected metrics + a visual rubric, so a human signs off only at the
+   end instead of catching silent bake failures.
+

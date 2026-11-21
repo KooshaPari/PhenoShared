@@ -1,0 +1,225 @@
+{
+ "tool": "dlod.py",
+ "blender": "5.3.0",
+ "tag": "t80u",
+ "input": "assets\\source\\T-80U_RC_1-16.stl",
+ "args": {
+  "input": "assets\\source\\T-80U_RC_1-16.stl",
+  "tag": "t80u",
+  "outdir": null,
+  "targets": "10000,5000,2000,1000,500",
+  "synthetic_tris": 500000,
+  "tex": 2048,
+  "bigtex": 4096,
+  "bigtex_target": 10000,
+  "res": "1280x720",
+  "render_samples": 32,
+  "samples_normal": 2,
+  "samples_ao": 48,
+  "samples_diffuse": 8,
+  "margin": 16,
+  "maps": "NORMAL",
+  "cage_scale": 0.012,
+  "no_render": true,
+  "stage": "all",
+  "workfile": null,
+  "keep_uv": "auto",
+  "light_scale": 1.0
+ },
+ "targets": [
+  10000,
+  5000,
+  2000,
+  1000,
+  500
+ ],
+ "started_utc": "2026-11-21T01:40:30Z",
+ "outdir": "out\\t80u",
+ "lod": {
+  "5000": {
+   "target_tris": 5000,
+   "tris": 5000,
+   "verts": 2603,
+   "source_tris": 114374,
+   "reduction_ratio": 22.87,
+   "reduction_pct": 95.63,
+   "decimate": {
+    "requested": 5000,
+    "source_tris": 114374,
+    "iterations": 1,
+    "ratio": 0.043716,
+    "result_tris": 5000
+   },
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "tex_size": 2048,
+   "bakes": {
+    "NORMAL": {
+     "cage_extrusion": 0.027814,
+     "max_ray_distance": 1.158931,
+     "seconds": 1.2,
+     "sentinel_fraction": 0.0,
+     "samples": 2
+    }
+   },
+   "material": "mat_LOD_5000",
+   "export": {
+    "dir": "out\\t80u\\lod_5000",
+    "glb": "out\\t80u\\lod_5000\\lod_5000.glb",
+    "glb_bytes": 3166948,
+    "fbx": "out\\t80u\\lod_5000\\lod_5000.fbx",
+    "fbx_bytes": 3542476,
+    "textures": [
+     {
+      "name": "LOD_5000_normal",
+      "path": "out\\t80u\\lod_5000\\tex\\LOD_5000_normal.png",
+      "bytes": 2656426,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 2656426
+   }
+  },
+  "10000": {
+   "target_tris": 10000,
+   "tris": 9999,
+   "verts": 5103,
+   "source_tris": 114374,
+   "reduction_ratio": 11.44,
+   "reduction_pct": 91.26,
+   "decimate": {
+    "requested": 10000,
+    "source_tris": 114374,
+    "iterations": 1,
+    "ratio": 0.087432,
+    "result_tris": 9999
+   },
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "tex_size": 4096,
+   "bakes": {
+    "NORMAL": {
+     "cage_extrusion": 0.027814,
+     "max_ray_distance": 1.158931,
+     "seconds": 13.86,
+     "sentinel_fraction": 0.0,
+     "samples": 2
+    }
+   },
+   "material": "mat_LOD_10000",
+   "export": {
+    "dir": "out\\t80u\\lod_10000",
+    "glb": "out\\t80u\\lod_10000\\lod_10000.glb",
+    "glb_bytes": 5058324,
+    "fbx": "out\\t80u\\lod_10000\\lod_10000.fbx",
+    "fbx_bytes": 5900780,
+    "textures": [
+     {
+      "name": "LOD_10000_normal",
+      "path": "out\\t80u\\lod_10000\\tex\\LOD_10000_normal.png",
+      "bytes": 4212288,
+      "size": [
+       4096,
+       4096
+      ]
+     }
+    ],
+    "texture_bytes": 4212288
+   }
+  }
+ },
+ "errors": [
+  {
+   "lod": 2000,
+   "error": "decimation to 2000 tris failed for LOD_2000",
+   "trace": "Traceback (most recent call last):\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1032, in main\n    lod = bake_one_lod(high, T, args, tag, outdir,\n                       n_high, report)\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1114, in bake_one_lod\n    lod, dinfo = decimate_to(high, T, name)\n                 ~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 491, in decimate_to\n    raise RuntimeError(\"decimation to %d tris failed for %s\" % (target, name))\nRuntimeError: decimation to 2000 tris failed for LOD_2000\n"
+  },
+  {
+   "lod": 1000,
+   "error": "decimation to 1000 tris failed for LOD_1000",
+   "trace": "Traceback (most recent call last):\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1032, in main\n    lod = bake_one_lod(high, T, args, tag, outdir,\n                       n_high, report)\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1114, in bake_one_lod\n    lod, dinfo = decimate_to(high, T, name)\n                 ~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 491, in decimate_to\n    raise RuntimeError(\"decimation to %d tris failed for %s\" % (target, name))\nRuntimeError: decimation to 1000 tris failed for LOD_1000\n"
+  },
+  {
+   "lod": 500,
+   "error": "decimation to 500 tris failed for LOD_500",
+   "trace": "Traceback (most recent call last):\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1032, in main\n    lod = bake_one_lod(high, T, args, tag, outdir,\n                       n_high, report)\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1114, in bake_one_lod\n    lod, dinfo = decimate_to(high, T, name)\n                 ~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 491, in decimate_to\n    raise RuntimeError(\"decimation to %d tris failed for %s\" % (target, name))\nRuntimeError: decimation to 500 tris failed for LOD_500\n"
+  }
+ ],
+ "source": {
+  "kind": "file",
+  "path": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\assets\\source\\T-80U_RC_1-16.stl",
+  "bytes": 5719084
+ },
+ "high": {
+  "tris": 114374,
+  "verts": 57292,
+  "materials": 0,
+  "uv_layers": [],
+  "bbox_min": [
+   -0.56023,
+   -1.0,
+   -0.17108
+  ],
+  "bbox_max": [
+   0.56023,
+   1.0,
+   0.17108
+  ]
+ },
+ "stage_timings": [
+  {
+   "stage": "prep:import",
+   "seconds": 127.22
+  },
+  {
+   "stage": "prep:cleanup",
+   "seconds": 0.67
+  },
+  {
+   "stage": "bake:10000:normal",
+   "seconds": 15.38
+  },
+  {
+   "stage": "bake:10000",
+   "seconds": 25.22
+  },
+  {
+   "stage": "bake:5000:normal",
+   "seconds": 1.58
+  },
+  {
+   "stage": "bake:5000",
+   "seconds": 3.94
+  },
+  {
+   "stage": "bake:2000",
+   "seconds": 23.2
+  },
+  {
+   "stage": "bake:1000",
+   "seconds": 10.78
+  },
+  {
+   "stage": "bake:500",
+   "seconds": 9.54
+  },
+  {
+   "stage": "export:5000",
+   "seconds": 1.43
+  },
+  {
+   "stage": "export:10000",
+   "seconds": 3.08
+  }
+ ],
+ "total_seconds": 209.2
+}

@@ -1,0 +1,383 @@
+{
+ "tool": "dlod.py",
+ "blender": "5.3.0",
+ "tag": "epic_body",
+ "input": "assets\\raw\\epic\\files\\Body_with_plasmas_unsupported.stl",
+ "args": {
+  "input": "assets\\raw\\epic\\files\\Body_with_plasmas_unsupported.stl",
+  "tag": "epic_body",
+  "outdir": null,
+  "targets": "10000,5000,2000,1000,500",
+  "synthetic_tris": 500000,
+  "tex": 2048,
+  "bigtex": 4096,
+  "bigtex_target": 10000,
+  "res": "1280x720",
+  "render_samples": 32,
+  "samples_normal": 2,
+  "samples_ao": 48,
+  "samples_diffuse": 8,
+  "margin": 16,
+  "maps": "NORMAL",
+  "cage_scale": 0.012,
+  "no_render": true,
+  "stage": "all",
+  "workfile": null,
+  "keep_uv": "auto",
+  "light_scale": 1.0
+ },
+ "targets": [
+  10000,
+  5000,
+  2000,
+  1000,
+  500
+ ],
+ "started_utc": "2026-11-21T01:34:02Z",
+ "outdir": "out\\epic_body",
+ "lod": {
+  "500": {
+   "target_tris": 500,
+   "tris": 499,
+   "verts": 246,
+   "source_tris": 981077,
+   "reduction_ratio": 1966.09,
+   "reduction_pct": 99.95,
+   "decimate": {
+    "requested": 500,
+    "source_tris": 981077,
+    "iterations": 1,
+    "ratio": 0.00051,
+    "result_tris": 499
+   },
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "tex_size": 2048,
+   "bakes": {
+    "NORMAL": {
+     "cage_extrusion": 0.030162,
+     "max_ray_distance": 1.256745,
+     "seconds": 1.44,
+     "sentinel_fraction": 0.00024,
+     "samples": 2
+    }
+   },
+   "material": "mat_LOD_500",
+   "export": {
+    "dir": "out\\epic_body\\lod_500",
+    "glb": "out\\epic_body\\lod_500\\lod_500.glb",
+    "glb_bytes": 2861448,
+    "fbx": "out\\epic_body\\lod_500\\lod_500.fbx",
+    "fbx_bytes": 2917020,
+    "textures": [
+     {
+      "name": "LOD_500_normal",
+      "path": "out\\epic_body\\lod_500\\tex\\LOD_500_normal.png",
+      "bytes": 2815554,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 2815554
+   }
+  },
+  "1000": {
+   "target_tris": 1000,
+   "tris": 999,
+   "verts": 496,
+   "source_tris": 981077,
+   "reduction_ratio": 982.06,
+   "reduction_pct": 99.9,
+   "decimate": {
+    "requested": 1000,
+    "source_tris": 981077,
+    "iterations": 1,
+    "ratio": 0.001019,
+    "result_tris": 999
+   },
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "tex_size": 2048,
+   "bakes": {
+    "NORMAL": {
+     "cage_extrusion": 0.030162,
+     "max_ray_distance": 1.256745,
+     "seconds": 1.38,
+     "sentinel_fraction": 0.0,
+     "samples": 2
+    }
+   },
+   "material": "mat_LOD_1000",
+   "export": {
+    "dir": "out\\epic_body\\lod_1000",
+    "glb": "out\\epic_body\\lod_1000\\lod_1000.glb",
+    "glb_bytes": 2592300,
+    "fbx": "out\\epic_body\\lod_1000\\lod_1000.fbx",
+    "fbx_bytes": 2696124,
+    "textures": [
+     {
+      "name": "LOD_1000_normal",
+      "path": "out\\epic_body\\lod_1000\\tex\\LOD_1000_normal.png",
+      "bytes": 2511415,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 2511415
+   }
+  },
+  "2000": {
+   "target_tris": 2000,
+   "tris": 1999,
+   "verts": 996,
+   "source_tris": 981077,
+   "reduction_ratio": 490.78,
+   "reduction_pct": 99.8,
+   "decimate": {
+    "requested": 2000,
+    "source_tris": 981077,
+    "iterations": 1,
+    "ratio": 0.002039,
+    "result_tris": 1999
+   },
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "tex_size": 2048,
+   "bakes": {
+    "NORMAL": {
+     "cage_extrusion": 0.030162,
+     "max_ray_distance": 1.256745,
+     "seconds": 1.44,
+     "sentinel_fraction": 0.0,
+     "samples": 2
+    }
+   },
+   "material": "mat_LOD_2000",
+   "export": {
+    "dir": "out\\epic_body\\lod_2000",
+    "glb": "out\\epic_body\\lod_2000\\lod_2000.glb",
+    "glb_bytes": 2678396,
+    "fbx": "out\\epic_body\\lod_2000\\lod_2000.fbx",
+    "fbx_bytes": 2899980,
+    "textures": [
+     {
+      "name": "LOD_2000_normal",
+      "path": "out\\epic_body\\lod_2000\\tex\\LOD_2000_normal.png",
+      "bytes": 2527501,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 2527501
+   }
+  },
+  "5000": {
+   "target_tris": 5000,
+   "tris": 4999,
+   "verts": 2496,
+   "source_tris": 981077,
+   "reduction_ratio": 196.25,
+   "reduction_pct": 99.49,
+   "decimate": {
+    "requested": 5000,
+    "source_tris": 981077,
+    "iterations": 1,
+    "ratio": 0.005096,
+    "result_tris": 4999
+   },
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "tex_size": 2048,
+   "bakes": {
+    "NORMAL": {
+     "cage_extrusion": 0.030162,
+     "max_ray_distance": 1.256745,
+     "seconds": 1.26,
+     "sentinel_fraction": 0.0,
+     "samples": 2
+    }
+   },
+   "material": "mat_LOD_5000",
+   "export": {
+    "dir": "out\\epic_body\\lod_5000",
+    "glb": "out\\epic_body\\lod_5000\\lod_5000.glb",
+    "glb_bytes": 2886812,
+    "fbx": "out\\epic_body\\lod_5000\\lod_5000.fbx",
+    "fbx_bytes": 3522732,
+    "textures": [
+     {
+      "name": "LOD_5000_normal",
+      "path": "out\\epic_body\\lod_5000\\tex\\LOD_5000_normal.png",
+      "bytes": 2490110,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 2490110
+   }
+  },
+  "10000": {
+   "target_tris": 10000,
+   "tris": 9999,
+   "verts": 4996,
+   "source_tris": 981077,
+   "reduction_ratio": 98.12,
+   "reduction_pct": 98.98,
+   "decimate": {
+    "requested": 10000,
+    "source_tris": 981077,
+    "iterations": 1,
+    "ratio": 0.010193,
+    "result_tris": 9999
+   },
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "tex_size": 4096,
+   "bakes": {
+    "NORMAL": {
+     "cage_extrusion": 0.030162,
+     "max_ray_distance": 1.256745,
+     "seconds": 7.45,
+     "sentinel_fraction": 0.0,
+     "samples": 2
+    }
+   },
+   "material": "mat_LOD_10000",
+   "export": {
+    "dir": "out\\epic_body\\lod_10000",
+    "glb": "out\\epic_body\\lod_10000\\lod_10000.glb",
+    "glb_bytes": 5488904,
+    "fbx": "out\\epic_body\\lod_10000\\lod_10000.fbx",
+    "fbx_bytes": 6823900,
+    "textures": [
+     {
+      "name": "LOD_10000_normal",
+      "path": "out\\epic_body\\lod_10000\\tex\\LOD_10000_normal.png",
+      "bytes": 4649350,
+      "size": [
+       4096,
+       4096
+      ]
+     }
+    ],
+    "texture_bytes": 4649350
+   }
+  }
+ },
+ "errors": [],
+ "source": {
+  "kind": "file",
+  "path": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\assets\\raw\\epic\\files\\Body_with_plasmas_unsupported.stl",
+  "bytes": 49053984
+ },
+ "high": {
+  "tris": 981077,
+  "verts": 490535,
+  "materials": 0,
+  "uv_layers": [],
+  "bbox_min": [
+   -0.68158,
+   -1.0,
+   -0.33891
+  ],
+  "bbox_max": [
+   0.68158,
+   1.0,
+   0.33891
+  ]
+ },
+ "stage_timings": [
+  {
+   "stage": "prep:import",
+   "seconds": 1.21
+  },
+  {
+   "stage": "prep:cleanup",
+   "seconds": 7.68
+  },
+  {
+   "stage": "bake:10000:normal",
+   "seconds": 8.82
+  },
+  {
+   "stage": "bake:10000",
+   "seconds": 30.18
+  },
+  {
+   "stage": "bake:5000:normal",
+   "seconds": 1.62
+  },
+  {
+   "stage": "bake:5000",
+   "seconds": 20.9
+  },
+  {
+   "stage": "bake:2000:normal",
+   "seconds": 1.8
+  },
+  {
+   "stage": "bake:2000",
+   "seconds": 20.13
+  },
+  {
+   "stage": "bake:1000:normal",
+   "seconds": 1.74
+  },
+  {
+   "stage": "bake:1000",
+   "seconds": 19.89
+  },
+  {
+   "stage": "bake:500:normal",
+   "seconds": 1.83
+  },
+  {
+   "stage": "bake:500",
+   "seconds": 19.94
+  },
+  {
+   "stage": "export:500",
+   "seconds": 2.08
+  },
+  {
+   "stage": "export:1000",
+   "seconds": 0.29
+  },
+  {
+   "stage": "export:2000",
+   "seconds": 0.27
+  },
+  {
+   "stage": "export:5000",
+   "seconds": 0.79
+  },
+  {
+   "stage": "export:10000",
+   "seconds": 0.94
+  }
+ ],
+ "total_seconds": 127.6
+}

@@ -1,0 +1,99 @@
+{
+ "tool": "fixnormals.py",
+ "blender": "5.3.0",
+ "high": "HIGH",
+ "high_tris": 114374,
+ "attempts": {
+  "10000": {
+   "tris": 9970,
+   "custom_normals_transferred": true,
+   "bake_seconds": 69.65,
+   "map_mean_before_clear": [
+    0.245,
+    0.2437,
+    0.366
+   ],
+   "frac_near_neutral": 0.1224,
+   "custom_normals_cleared": true,
+   "map": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\lod_10000\\tex\\LOD_10000_normal_dt.png",
+   "map_bytes": 3171902
+  },
+  "5000": {
+   "tris": 4899,
+   "custom_normals_transferred": true,
+   "bake_seconds": 78.97,
+   "map_mean_before_clear": [
+    0.2122,
+    0.2105,
+    0.3004
+   ],
+   "frac_near_neutral": 0.0759,
+   "custom_normals_cleared": true,
+   "map": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\lod_5000\\tex\\LOD_5000_normal_dt.png",
+   "map_bytes": 2769122
+  }
+ },
+ "renders": {
+  "LOD_10000": {
+   "fixed": [
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_fixed\\LOD_10000_34front.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_fixed\\LOD_10000_side.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_fixed\\LOD_10000_rear.png"
+   ],
+   "clay": [
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_clay_fixed\\LOD_10000_34front.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_clay_fixed\\LOD_10000_side.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_clay_fixed\\LOD_10000_rear.png"
+   ]
+  },
+  "LOD_5000": {
+   "fixed": [
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_fixed\\LOD_5000_34front.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_fixed\\LOD_5000_side.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_fixed\\LOD_5000_rear.png"
+   ],
+   "clay": [
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_clay_fixed\\LOD_5000_34front.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_clay_fixed\\LOD_5000_side.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t80u\\renders_clay_fixed\\LOD_5000_rear.png"
+   ]
+  }
+ },
+ "luma": {
+  "LOD_10000": {
+   "fixed": [
+    0.8291,
+    0.5137,
+    0.8891
+   ],
+   "clay": [
+    0.8779,
+    0.5654,
+    0.9233
+   ],
+   "ratio_vs_clay": [
+    0.9444,
+    0.9085,
+    0.963
+   ]
+  },
+  "LOD_5000": {
+   "fixed": [
+    0.7341,
+    0.4638,
+    0.7759
+   ],
+   "clay": [
+    0.871,
+    0.5608,
+    0.9188
+   ],
+   "ratio_vs_clay": [
+    0.8428,
+    0.827,
+    0.8445
+   ]
+  }
+ },
+ "total_seconds": 186.6
+}

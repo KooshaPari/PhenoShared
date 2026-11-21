@@ -1,0 +1,118 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+[dlod    0.00s] tag=synthetic outdir=E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic targets=[10000, 2000, 500]
+[dlod    0.28s] scene reset; engine=CYCLES
+[dlod    0.28s] >> prep:import
+[dlod    2.81s] synthetic: subsurf level 5 -> 1007616 tris (base faces 500)
+[dlod   12.71s] synthetic: corrected to 500000 tris (ratio 0.49622)
+[dlod   12.71s] << prep:import  (12.43s)
+[dlod   12.71s] >> prep:cleanup
+[dlod   14.55s] normalized: src dims 2.6579,1.6009,1.9111 scale 0.752471
+[dlod   15.25s] HIGH: 500000 tris, 250656 verts
+[dlod   15.25s] << prep:cleanup  (2.53s)
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py:720: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+[dlod   21.77s] >> bake:10000
+[dlod   29.70s] LOD_10000: attempt 1 ratio 0.020000 -> 9999 tris
+[dlod   29.70s] LOD_10000: 9999 tris / 5085 verts
+[dlod   31.30s] LOD_10000: preserving UV set 'UVMap' (overlap 1.282)
+[dlod   32.83s] >> bake:10000:normal
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py:537: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod   35.84s] << bake:10000:normal  (3.01s)
+[dlod   35.84s] ERROR LOD 10000 failed: operands could not be broadcast together with shapes (2048,2048) (512,512) 
+Traceback (most recent call last):
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 1003, in main
+    lod = bake_one_lod(high, T, args, tag, outdir,
+                       n_high, report)
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 1103, in bake_one_lod
+    img, rec = bake_pass(lod, high, kind, size, args, name, island)
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 611, in bake_pass
+    cov = bake_coverage(img, sentinel, island_mask)
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 532, in bake_coverage
+    return float((sent & m).sum()) / float(m.sum())
+                  ~~~~~^~~
+ValueError: operands could not be broadcast together with shapes (2048,2048) (512,512) 
+[dlod   35.85s] << bake:10000  (14.07s)
+[dlod   35.85s] >> bake:2000
+[dlod   44.67s] LOD_2000: attempt 1 ratio 0.004000 -> 2000 tris
+[dlod   44.67s] LOD_2000: 2000 tris / 1035 verts
+[dlod   44.94s] LOD_2000: smart UV project -> 'UVMap'
+[dlod   45.30s] >> bake:2000:normal
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod   45.85s] << bake:2000:normal  (0.55s)
+[dlod   45.85s] ERROR LOD 2000 failed: operands could not be broadcast together with shapes (1024,1024) (512,512) 
+Traceback (most recent call last):
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 1003, in main
+    lod = bake_one_lod(high, T, args, tag, outdir,
+                       n_high, report)
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 1103, in bake_one_lod
+    img, rec = bake_pass(lod, high, kind, size, args, name, island)
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 611, in bake_pass
+    cov = bake_coverage(img, sentinel, island_mask)
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 532, in bake_coverage
+    return float((sent & m).sum()) / float(m.sum())
+                  ~~~~~^~~
+ValueError: operands could not be broadcast together with shapes (1024,1024) (512,512) 
+[dlod   45.85s] << bake:2000  (10.01s)
+[dlod   45.85s] >> bake:500
+[dlod   53.95s] LOD_500: attempt 1 ratio 0.001000 -> 500 tris
+[dlod   53.95s] LOD_500: 500 tris / 268 verts
+[dlod   54.02s] LOD_500: smart UV project -> 'UVMap'
+[dlod   54.11s] >> bake:500:normal
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod   54.66s] << bake:500:normal  (0.55s)
+[dlod   54.66s] ERROR LOD 500 failed: operands could not be broadcast together with shapes (1024,1024) (512,512) 
+Traceback (most recent call last):
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 1003, in main
+    lod = bake_one_lod(high, T, args, tag, outdir,
+                       n_high, report)
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 1103, in bake_one_lod
+    img, rec = bake_pass(lod, high, kind, size, args, name, island)
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 611, in bake_pass
+    cov = bake_coverage(img, sentinel, island_mask)
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\dlod.py", line 532, in bake_coverage
+    return float((sent & m).sum()) / float(m.sum())
+                  ~~~~~^~~
+ValueError: operands could not be broadcast together with shapes (1024,1024) (512,512) 
+[dlod   54.66s] << bake:500  (8.81s)
+[dlod   54.66s] >> render:high
+01:14.250  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_34front.png'
+[dlod   57.35s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_34front.png (2.7s)
+01:16.813  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_side.png'
+[dlod   59.90s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_side.png (2.5s)
+01:19.328  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_rear.png'
+[dlod   62.43s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_rear.png (2.5s)
+[dlod   62.53s] HIGH mean luma 0.9338
+[dlod   62.53s] re-exposing lights by 0.364 (luma 0.934)
+01:22.359  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_34front.png'
+[dlod   65.46s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_34front.png (2.9s)
+01:24.891  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_side.png'
+[dlod   67.98s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_side.png (2.5s)
+01:27.281  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_rear.png'
+[dlod   70.37s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\renders\HIGH_rear.png (2.4s)
+[dlod   70.40s] HIGH mean luma after fix 0.6766
+[dlod   70.40s] << render:high  (15.74s)
+[dlod   70.40s] wrote E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\dlod_stage.json
+Info: Saved as "work.blend"
+[dlod   70.53s] saved work.blend
+[dlod   70.53s] DONE total 70.5s
+DLOD_OK E:\koosh\Agents\scratch\cs2-decimation-proof\out\synthetic\dlod_stage.json
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+Traceback (most recent call last):
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\metrics.py", line 303, in <module>
+    main()
+    ~~~~^^
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\metrics.py", line 227, in main
+    sheet = make_contact_sheet(rows, view_names, (cx, cy),
+                               os.path.join(outdir, "contact_sheet.png"),
+                               "%s - HIGH vs LODs, matched camera/lights" % stage["tag"])
+  File "E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\metrics.py", line 111, in make_contact_sheet
+    W = pad + cols * (cell[0] + pad)
+        ~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'int' and 'list'

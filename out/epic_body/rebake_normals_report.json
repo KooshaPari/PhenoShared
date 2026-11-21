@@ -1,0 +1,47 @@
+{
+ "1000": {
+  "path": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\lod_1000\\tex\\LOD_1000_normal.png",
+  "frac_nonneutral": 0.9907,
+  "mean": [
+   0.189,
+   0.185,
+   0.322
+  ]
+ },
+ "10000": {
+  "path": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\lod_10000\\tex\\LOD_10000_normal.png",
+  "frac_nonneutral": 0.996,
+  "mean": [
+   0.044,
+   0.043,
+   0.072
+  ]
+ },
+ "2000": {
+  "path": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\lod_2000\\tex\\LOD_2000_normal.png",
+  "frac_nonneutral": 0.9832,
+  "mean": [
+   0.175,
+   0.172,
+   0.299
+  ]
+ },
+ "500": {
+  "path": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\lod_500\\tex\\LOD_500_normal.png",
+  "frac_nonneutral": 0.99,
+  "mean": [
+   0.235,
+   0.237,
+   0.409
+  ]
+ },
+ "5000": {
+  "path": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\epic_body\\lod_5000\\tex\\LOD_5000_normal.png",
+  "frac_nonneutral": 0.991,
+  "mean": [
+   0.111,
+   0.108,
+   0.176
+  ]
+ }
+}

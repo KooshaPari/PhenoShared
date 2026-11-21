@@ -1,0 +1,27 @@
+{
+ "tag": "t80u",
+ "reference": "HIGH",
+ "views": {
+  "LOD_10000": {},
+  "LOD_5000": {},
+  "LOD_2000": {},
+  "LOD_1000": {},
+  "LOD_500": {}
+ },
+ "mean": {},
+ "high_tris": 114374,
+ "lod_tris": {
+  "5000": 5000,
+  "10000": 9999
+ },
+ "lod_files": {
+  "5000": {
+   "glb_bytes": 3166948,
+   "texture_bytes": 2656426
+  },
+  "10000": {
+   "glb_bytes": 5058324,
+   "texture_bytes": 4212288
+  }
+ }
+}

@@ -5,8 +5,9 @@ ROOT = r"E:\koosh\Agents\scratch\cs2-decimation-proof"
 argv = sys.argv
 rest = argv[argv.index("--") + 1:] if "--" in argv else []
 tag = rest[0] if rest else "epic_body"
+dname = rest[1] if len(rest) > 1 else "renders_fixed"
 
-rd = os.path.join(ROOT, "out", tag, "renders_fixed")
+rd = os.path.join(ROOT, "out", tag, dname)
 views = ["34front", "side", "rear"]
 names = ["HIGH", "LOD_10000", "LOD_5000", "LOD_2000", "LOD_1000", "LOD_500"]
 
@@ -99,7 +100,7 @@ if os.path.exists(stage_path):
         for k, v in stage.get("lod", {}).items()
     }
 
-outp = os.path.join(ROOT, "out", tag, "metrics_fixed.json")
+outp = os.path.join(ROOT, "out", tag, "metrics_%s.json" % dname)
 with open(outp, "w") as f:
     json.dump(results, f, indent=1)
 print(json.dumps(results, indent=1))

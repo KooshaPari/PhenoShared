@@ -1,0 +1,136 @@
+{
+ "tool": "dlod.py",
+ "blender": "5.3.0",
+ "tag": "synthetic",
+ "input": "synthetic",
+ "args": {
+  "input": "synthetic",
+  "tag": "synthetic",
+  "outdir": null,
+  "targets": "10000,2000,500",
+  "synthetic_tris": 500000,
+  "tex": 1024,
+  "bigtex": 1024,
+  "bigtex_target": 10000,
+  "res": "1280x720",
+  "render_samples": 32,
+  "samples_normal": 1,
+  "samples_ao": 8,
+  "samples_diffuse": 8,
+  "margin": 16,
+  "maps": "NORMAL,AO",
+  "cage_scale": 0.012,
+  "no_render": false,
+  "stage": "all",
+  "workfile": null,
+  "keep_uv": "auto",
+  "light_scale": 1.0
+ },
+ "targets": [
+  10000,
+  2000,
+  500
+ ],
+ "started_utc": "2026-11-21T00:51:31Z",
+ "outdir": "out\\synthetic",
+ "lod": {},
+ "errors": [
+  {
+   "lod": 10000,
+   "error": "all bake attempts failed for LOD_10000 AO",
+   "trace": "Traceback (most recent call last):\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1009, in main\n    lod = bake_one_lod(high, T, args, tag, outdir,\n                       n_high, report)\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1112, in bake_one_lod\n    img, rec = bake_pass(lod, high, kind, size, args, name, island)\n               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 627, in bake_pass\n    raise RuntimeError(\"all bake attempts failed for %s %s\" % (tag, kind))\nRuntimeError: all bake attempts failed for LOD_10000 AO\n"
+  },
+  {
+   "lod": 2000,
+   "error": "all bake attempts failed for LOD_2000 AO",
+   "trace": "Traceback (most recent call last):\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1009, in main\n    lod = bake_one_lod(high, T, args, tag, outdir,\n                       n_high, report)\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1112, in bake_one_lod\n    img, rec = bake_pass(lod, high, kind, size, args, name, island)\n               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 627, in bake_pass\n    raise RuntimeError(\"all bake attempts failed for %s %s\" % (tag, kind))\nRuntimeError: all bake attempts failed for LOD_2000 AO\n"
+  },
+  {
+   "lod": 500,
+   "error": "all bake attempts failed for LOD_500 AO",
+   "trace": "Traceback (most recent call last):\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1009, in main\n    lod = bake_one_lod(high, T, args, tag, outdir,\n                       n_high, report)\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 1112, in bake_one_lod\n    img, rec = bake_pass(lod, high, kind, size, args, name, island)\n               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\dlod.py\", line 627, in bake_pass\n    raise RuntimeError(\"all bake attempts failed for %s %s\" % (tag, kind))\nRuntimeError: all bake attempts failed for LOD_500 AO\n"
+  }
+ ],
+ "source": {
+  "kind": "synthetic",
+  "generator": "Suzanne + Catmull-Clark subsurf",
+  "target_tris": 500000
+ },
+ "high": {
+  "tris": 500000,
+  "verts": 250656,
+  "materials": 0,
+  "uv_layers": [
+   "UVMap"
+  ],
+  "bbox_min": [
+   -1.0,
+   -0.60232,
+   -0.71904
+  ],
+  "bbox_max": [
+   1.0,
+   0.60232,
+   0.71904
+  ]
+ },
+ "renders": {
+  "HIGH": [
+   "out\\synthetic\\renders\\HIGH_34front.png",
+   "out\\synthetic\\renders\\HIGH_side.png",
+   "out\\synthetic\\renders\\HIGH_rear.png"
+  ],
+  "mean_luma_high": 0.462
+ },
+ "stage_timings": [
+  {
+   "stage": "prep:import",
+   "seconds": 19.15
+  },
+  {
+   "stage": "prep:cleanup",
+   "seconds": 4.2
+  },
+  {
+   "stage": "bake:10000:normal",
+   "seconds": 15.92
+  },
+  {
+   "stage": "bake:10000:ao",
+   "seconds": 13.72
+  },
+  {
+   "stage": "bake:10000",
+   "seconds": 44.19
+  },
+  {
+   "stage": "bake:2000:normal",
+   "seconds": 1.68
+  },
+  {
+   "stage": "bake:2000:ao",
+   "seconds": 8.58
+  },
+  {
+   "stage": "bake:2000",
+   "seconds": 22.76
+  },
+  {
+   "stage": "bake:500:normal",
+   "seconds": 0.57
+  },
+  {
+   "stage": "bake:500:ao",
+   "seconds": 8.97
+  },
+  {
+   "stage": "bake:500",
+   "seconds": 19.48
+  },
+  {
+   "stage": "render:high",
+   "seconds": 109.56
+  }
+ ],
+ "total_seconds": 232.2
+}
