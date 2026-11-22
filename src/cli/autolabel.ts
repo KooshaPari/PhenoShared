@@ -362,6 +362,20 @@ export function planAutolabel(terminals: readonly AutolabelTerminal[], options: 
       sameAsWritten(currentName, proposedName, terminal.address) &&
       (session === null || sessionLabel === session);
 
+    // An existing name is kept (and reported as such) even when the terminal
+    // has no usable proposal at all; the label is never touched.
+    if (currentName && !force) {
+      candidates.push({
+        address: terminal.address,
+        session,
+        currentName,
+        proposedName,
+        source: proposed.source,
+        action: satisfied ? "unchanged" : "skip-existing-name",
+        ...(proposed.name === null ? { reason: proposed.reason } : {}),
+      });
+      continue;
+    }
     if (proposedName === null) {
       candidates.push({
         address: terminal.address,
@@ -371,17 +385,6 @@ export function planAutolabel(terminals: readonly AutolabelTerminal[], options: 
         source: null,
         action: "no-name",
         reason: "reason" in proposed ? proposed.reason : "no-name",
-      });
-      continue;
-    }
-    if (currentName && !force) {
-      candidates.push({
-        address: terminal.address,
-        session,
-        currentName,
-        proposedName,
-        source: proposed.source,
-        action: satisfied ? "unchanged" : "skip-existing-name",
       });
       continue;
     }

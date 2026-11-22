@@ -251,6 +251,16 @@ describe("planAutolabel", () => {
     ]);
   });
 
+  test("keeps an existing name even when the terminal has no proposal", () => {
+    const plan = planAutolabel([
+      terminal({ address: "t1", labels: { name: "fabric", where: "x" }, foreground: { argv: [] }, title: "jcode:client" }),
+    ]);
+    expect(plan.candidates[0]!.action).toBe("skip-existing-name");
+    expect(plan.candidates[0]!.currentName).toBe("fabric");
+    expect(plan.summary.skippedExisting).toBe(1);
+    expect(plan.summary.noName).toBe(0);
+  });
+
   test("never overwrites an existing name unless forced", () => {
     const existing = [{ address: "t1", labels: { name: "mcpfinder", where: "x" }, title: "🌐 new name" }];
     const quiet = planAutolabel(existing, {});
