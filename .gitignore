@@ -4,6 +4,7 @@ ocgo.exe
 
 # build artifacts
 *.exe
+*.exe.new
 *~
 
 # runtime logs, probe output, captured manual test output

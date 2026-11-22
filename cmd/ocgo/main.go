@@ -58,7 +58,8 @@ func usage() {
   ocgo usage    [--env PATH] [--provider all|ocgo|minimax] [--json] [--no-bar]
   ocgo burn     [--env PATH] [--provider ...] [--hours 720] [--cells 56] [--canonical] [--json]
   ocgo capacity [--env PATH] [--provider ...] [--sessions DIR ...] [--json]
-  ocgo serve    [--env PATH] [--addr 127.0.0.1:8791] [--default-family ocgo] [--luna]
+  ocgo serve    [--env PATH] [--addr 127.0.0.1:8791] [--default-family ocgo]
+                [--priority ocgo,minimax,haiku,luna] [--haiku] [--luna]
   ocgo watch    [--env PATH] [--interval 30s] [--once] [--no-clear]
 
   usage     current windows per key (5h / Weekly / Monthly)
