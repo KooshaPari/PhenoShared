@@ -9,11 +9,19 @@ hooks/
   state/
     agent-state.ps1   Windows hook: ledger + per-session snapshot
     agent-state.sh    POSIX hook: same contract, JSON via python3
+    ledger-core.ps1   shared record/snapshot writer for other harness adapters
     selftest.ps1      self-contained test for agent-state.ps1
+  codex/
+    codex-state.ps1   Codex hook: stdin JSON -> ledger record
+  opencode/
+    harness-ledger.ts OpenCode plugin: server event stream -> ledger record
   guard/
     pre-tool-guard.ps1  optional blocking pre_tool guard (NOT wired)
-  NOT-SUPPORTED.md    codex / opencode adapter status
+  NOT-SUPPORTED.md    per-harness adapter status and evidence
 ```
+
+All adapters append to one ledger so a query does not have to know which
+harness produced a record. `harness` on the record says which.
 
 ## Files produced
 
