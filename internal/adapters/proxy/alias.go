@@ -108,18 +108,32 @@ func (s *Server) resolveModel(ctx context.Context, family, session string, body 
 	if requested == "" {
 		return body, false
 	}
+
+	// A route-pinned name such as "ocgo-pool:deepseek-v4.1-flash" carries a provider prefix
+	// the upstream does not know. Strip it even when no alias applies, otherwise the request
+	// fails upstream as an unknown model.
+	stripped := StripProviderPrefix(requested)
+	prefixChanged := stripped != requested
+	if prefixChanged {
+		s.Logger.Printf("model prefix stripped: %q -> %q", requested, stripped)
+		requested = stripped
+		if rewritten, ok := RewriteModel(body, requested); ok {
+			body = rewritten
+		}
+	}
+
 	candidates := s.FreeAliasCandidates(ctx, family, requested)
 	if len(candidates) == 0 {
-		return body, false
+		return body, prefixChanged
 	}
 	resolved := s.Sticky.Model(session, requested, candidates)
 	if resolved == requested {
-		return body, false
+		return body, prefixChanged
 	}
 	s.Logger.Printf("model alias %q -> %q (session %s)", requested, resolved, shortSession(session))
 	rewritten, ok := RewriteModel(body, resolved)
 	if !ok {
-		return body, false
+		return body, prefixChanged
 	}
 	return rewritten, true
 }

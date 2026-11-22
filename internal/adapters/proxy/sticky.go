@@ -239,6 +239,25 @@ func (s *Sticky) entry(session string) *stickyEntry {
 	return entry
 }
 
+// StripProviderPrefix removes a route-pin prefix such as "ocgo-pool:" from a model name.
+//
+// Harnesses route-pin a model to a provider by writing "<provider>:<model>". The pool is
+// already the provider, so the prefix is meaningless upstream and must be dropped or the
+// upstream rejects the id as unknown. Only known provider slugs are stripped, so ids that
+// legitimately contain a colon (ollama-style "llama3:8b") pass through untouched.
+func StripProviderPrefix(model string) string {
+	i := strings.IndexByte(model, ':')
+	if i <= 0 || i == len(model)-1 {
+		return model
+	}
+	head, tail := model[:i], model[i+1:]
+	switch head {
+	case "ocgo", "ocgo-pool", "minimax", "minimax-direct", "jcode", "kcode":
+		return tail
+	}
+	return model
+}
+
 // RewriteModel swaps the `model` field in a chat-completions body, leaving everything else
 // byte-identical apart from key order.
 func RewriteModel(body []byte, model string) ([]byte, bool) {
