@@ -1,0 +1,57 @@
+# macOS setup (parity with the desk)
+
+Verified on `macbookpro` (`kooshapari`, arm64, zsh) on 2026-11-22.
+
+## What was installed
+
+| Piece | Where |
+|---|---|
+| repo | `~/CodeProjects/harness-plumbing` (branch `feat/core`) |
+| shims | `~/.local/share/harness-plumbing/bin/{hx,hx-mcp}` |
+| PATH block | `~/.zshrc` (inserted by `install.sh --profile`) |
+| skills | `~/.jcode/skills`, `~/.codex/skills`, `~/.config/opencode/skills` |
+| MCP | `~/.jcode/mcp.json` (`servers.hx-mcp`), `~/.codex/config.toml` (`[mcp_servers.hx-mcp]`), `~/.config/opencode/opencode.json` (`mcp.hx-mcp`) |
+| hooks | `~/.jcode/config.toml` `[hooks]` → `hooks/state/agent-state.sh` |
+
+Backups made before every edit: `config.toml.bak-hooks-<ts>`,
+`config.json.bak-hxmcp-<ts>`, `config.toml.bak-hxmcp-<ts>`.
+
+## Install
+
+```sh
+cd ~/CodeProjects/harness-plumbing
+sh install/install.sh --dry-run --profile "$HOME/.zshrc"   # preview
+sh install/install.sh --profile "$HOME/.zshrc"             # apply
+```
+
+`install.sh` is not committed executable, so invoke it with `sh`. It derives the skill
+list from `skills/*/SKILL.md`, so new skills need no installer edit.
+
+## Verified
+
+```
+~/.local/share/harness-plumbing/bin/hx doctor   → 6/7 (harness "none detected" in a plain
+                                                   ssh shell; expected)
+hc-binary  /Users/kooshapari/.local/bin/hc 0.1.21
+server     macbookpro 0.1.21, via stdio fallback (`hc connect`)
+skills      7 in each of the three harness roots
+MCP probe   printf initialize | bun src/mcp/server.ts → "hx-mcp 0.1.0 ready (tools: 11)"
+hook probe  JCODE_HOOK_SESSION_ID=… sh hooks/state/agent-state.sh session_start
+            → ledger record + state/current/<sid>.json written
+```
+
+## Differences from the desk, and why
+
+- **Transport is stdio, not a pipe.** The desk uses
+  `\\.\pipe\herdr-core-koosh-default.sock`; macOS falls through to `hc connect` because
+  no `HC_TERMINAL_SOCKET` was exported in a plain ssh shell. Inside a real hc terminal it
+  should pick the socket up normally. `HC_TERMINAL_ID` is likewise unset outside a session.
+- **`jcode` is v0.84.0 here** (desk runs v1.0.3). It has no `jcode mcp` subcommand, so
+  MCP registration cannot be listed the way it is on the desk. The config entry is
+  written in the same `servers` shape the file already used; treat jcode MCP support on
+  the mac as unverified until a newer build is installed.
+- **Legacy hook commands were replaced.** The mac previously pointed `turn_start`,
+  `turn_end`, `session_start` and `post_tool` at `~/.orca/agent-hooks/jcode-hook.sh`,
+  `~/bin/jcode-combined-herdr-hook` and `~/bin/jcode-herdr-report` — the deprecated herdr
+  plane. Those are now the shared ledger adapter. `pre_tool` was left alone
+  (`~/bin/jcode-tool-safety`). Restore from the `.bak-hooks-*` backup to undo.
