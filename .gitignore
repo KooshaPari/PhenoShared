@@ -1,2 +1,6 @@
 # Runtime log noise, not source
 pool.log
+
+__pycache__/
+*.pyc
+
