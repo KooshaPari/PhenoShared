@@ -348,6 +348,7 @@ install_skills() {
         [ -n "$dest_root" ] || continue
         say info "skills -> $dest_root"
         for skill in $SKILLS; do
+            skill=$(printf '%s' "$skill" | tr -d '\r')
             src="$repo_root/skills/$skill"
             dst="$dest_root/$skill"
             if [ ! -f "$src/SKILL.md" ]; then
@@ -385,6 +386,7 @@ uninstall_skills() {
     while IFS= read -r dest_root; do
         [ -n "$dest_root" ] || continue
         for skill in $SKILLS; do
+            skill=$(printf '%s' "$skill" | tr -d '\r')
             dst="$dest_root/$skill"
             [ -d "$dst" ] || continue
             if [ ! -f "$dst/$SKILL_MARKER" ]; then
