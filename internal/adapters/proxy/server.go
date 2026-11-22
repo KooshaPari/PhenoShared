@@ -38,7 +38,6 @@ type Server struct {
 	SessionID     string
 	HealTestAfter int
 	Luna          *Luna
-	Haiku         *Claude
 	Priority      []string
 	Sticky        *Sticky
 	FreeAlias     string
@@ -113,7 +112,7 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 	case "/healthz", "/health":
 		s.writeJSON(w, http.StatusOK, map[string]any{
 			"ok": true, "families": s.counts(), "reloads": s.reloads.Load(),
-			"heal": s.Heal, "luna": s.Luna != nil, "haiku": s.Haiku != nil,
+			"heal": s.Heal, "luna": s.Luna != nil,
 			"priority": s.Priority,
 		})
 		return
@@ -208,11 +207,6 @@ type Bridge struct {
 // bridge resolves a priority entry to a configured OAuth bridge, or nil for a pooled tier.
 func (s *Server) bridge(name string) *Bridge {
 	switch name {
-	case "haiku":
-		if s.Haiku == nil {
-			return nil
-		}
-		return &Bridge{Name: name, Serve: (*Server).serveHaiku}
 	case "luna":
 		if s.Luna == nil {
 			return nil

@@ -133,16 +133,14 @@ func TestChainOrderAndEmptyPoolDropout(t *testing.T) {
 	server := New(nil)
 	server.Pools["ocgo"].Sync([]ports.KeyRef{{Name: "OC_A_API_KEY", Value: "oc_sk_a"}})
 	server.Pools["minimax"].Sync(nil)
-	server.Haiku = &Claude{Model: "claude-haiku-5-5"}
 	server.Luna = &Luna{Model: "gpt-6-luna"}
 
 	var names []string
 	for _, step := range server.chain("ocgo") {
 		names = append(names, step.name)
 	}
-	// minimax has no keys, so it drops out; the two OAuth logins alternate once in each
-	// direction so a refused login gets a second chance.
-	want := []string{"ocgo", "haiku", "luna", "luna", "haiku"}
+	// minimax has no keys, so it drops out; luna is the only remaining tier.
+	want := []string{"ocgo", "luna"}
 	if !reflect.DeepEqual(names, want) {
 		t.Errorf("chain = %v, want %v", names, want)
 	}
