@@ -1,5 +1,5 @@
 {
-  "when": "2026-11-22T08:32:21.699Z",
+  "when": "2026-11-22T11:53:27.332Z",
   "url": "file:///C:/Users/koosh/CodeProjects/video-wallpaper/index.html",
   "viewport": [
     1600,
@@ -7,15 +7,15 @@
   ],
   "browser": "chrome (playwright, isolated temp profile, headless)",
   "state": {
-    "frames": 112,
-    "fps": 59.97600959580419,
+    "frames": 165,
+    "fps": 59.9760095961392,
     "depthMode": "video",
     "audioSource": "synthetic",
     "glVersion": "webgl2",
     "audio": {
-      "bass": 0.4666460118566182,
-      "mid": 0.33674005471958296,
-      "high": 0.14145056527310162
+      "bass": 0.358126389480248,
+      "mid": 0.35365877468110846,
+      "high": 0.13220706352083011
     },
     "props": {
       "parallax": 0.42,
@@ -29,8 +29,8 @@
       "brightness": 1,
       "vignette": 0.55
     },
-    "videoTime": 2.611928,
-    "depthTime": 2.652366,
+    "videoTime": 2.59641,
+    "depthTime": 2.637709,
     "videoSize": [
       1280,
       720
@@ -41,22 +41,22 @@
     ]
   },
   "easedMouse": {
-    "x": 0.6051379693874456,
-    "y": 0.4729738400867462
+    "x": 0.602249215669136,
+    "y": 0.47107101847084004
   },
   "audioViaListener": {
-    "before": 0.27128541263729794,
+    "before": 0.46317080333758653,
     "after": {
-      "bass": 0.9499999843821341,
-      "mid": 0.49999999862482286,
-      "high": 0.30000001169276813
+      "bass": 0.9499999866219396,
+      "mid": 0.4999999994406034,
+      "high": 0.3000000118118313
     },
     "source": "wallpaper",
-    "elapsedMs": 913
+    "elapsedMs": 912
   },
   "properties": {
     "clockVisible": true,
-    "clockText": "00:32",
+    "clockText": "03:53",
     "props": {
       "parallax": 0.8,
       "mouseSmoothing": 62,
@@ -70,18 +70,32 @@
       "vignette": 0.55
     }
   },
+  "lowercaseKeys": {
+    "props": {
+      "parallax": 0.55,
+      "mouseSmoothing": 20,
+      "audioSensitivity": 2,
+      "glow": 0.65,
+      "particles": true,
+      "particleCount": 150,
+      "clock": true,
+      "saturation": 1.3,
+      "brightness": 1.18,
+      "vignette": 0.55
+    }
+  },
   "framebuffer": {
-    "min": 79,
-    "max": 148,
-    "mean": 122
+    "min": 40,
+    "max": 94,
+    "mean": 64
   },
   "final": {
-    "frames": 345,
-    "fps": 60.24096385437507,
+    "frames": 388,
+    "fps": 49.95004995014288,
     "audio": {
-      "bass": 0.999999992741786,
-      "mid": 0.7149999574648062,
-      "high": 0.5724999687873936
+      "bass": 0.9999999996276295,
+      "mid": 0.9994487174881265,
+      "high": 0.99917307665356
     }
   },
   "consoleErrors": [],
@@ -98,6 +112,7 @@
     "wallpaperAudioPath": true,
     "parallaxTracksPointer": true,
     "liveProperties": true,
+    "lowercasePropertyKeys": true,
     "notBlank": true,
     "depthSynced": true,
     "noConsoleErrors": true

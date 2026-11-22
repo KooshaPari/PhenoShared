@@ -33,6 +33,18 @@
   var props = Object.assign({}, DEFAULTS);
   var pendingProps = [];
 
+  /*
+   * Wallpaper Engine lowercases property keys when it normalizes project.json,
+   * so incoming keys may arrive as "mousesmoothing" rather than
+   * "mouseSmoothing". Map case-insensitively back to the canonical names.
+   */
+  var KEYMAP = {};
+  (function () {
+    for (var k in DEFAULTS) {
+      if (Object.prototype.hasOwnProperty.call(DEFAULTS, k)) KEYMAP[k.toLowerCase()] = k;
+    }
+  })();
+
   function coerce(key, v) {
     var d = DEFAULTS[key];
     if (typeof d === "boolean") return !!v;
@@ -44,11 +56,13 @@
   function applyProps(incoming) {
     if (!incoming) return;
     for (var k in incoming) {
-      if (!Object.prototype.hasOwnProperty.call(DEFAULTS, k)) continue;
+      if (!Object.prototype.hasOwnProperty.call(incoming, k)) continue;
+      var key = KEYMAP[String(k).toLowerCase()];
+      if (!key) continue;
       var item = incoming[k];
       var raw = (item && typeof item === "object" && "value" in item) ? item.value : item;
       if (raw === undefined || raw === null) continue;
-      props[k] = coerce(k, raw);
+      props[key] = coerce(key, raw);
     }
     onPropsChanged();
   }

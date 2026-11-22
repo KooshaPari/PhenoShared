@@ -64,18 +64,20 @@ and atmosphere.
 | Property | Range | Default | Effect |
 |---|---|---|---|
 | `parallax` | 0..1 | 0.42 | Depth displacement strength |
-| `mouseSmoothing` | 0..100 | 62 | Pointer ease time constant |
-| `audioSensitivity` | 0..3 | 1.0 | Spectrum gain before envelope |
+| `mouseSmoothing` (`mousesmoothing` in project.json) | 0..100 | 62 | Pointer ease time constant |
+| `audioSensitivity` (`audiosensitivity`) | 0..3 | 1.0 | Spectrum gain before envelope |
 | `glow` | 0..2 | 0.65 | Mid-driven bloom amount |
 | `particles` | bool | on | Dust layer on/off |
-| `particleCount` | 0..320 | 90 | Number of point sprites |
+| `particleCount` (`particlecount`) | 0..320 | 90 | Number of point sprites |
 | `clock` | bool | off | Overlay clock |
 | `saturation` | 0..2 | 1.06 | Colour saturation |
 | `brightness` | 0.2..2 | 1.0 | Exposure |
 | `vignette` | 0..1 | 0.55 | Corner falloff |
 
 All properties are applied live through
-`window.wallpaperPropertyListener.applyUserProperties`.
+`window.wallpaperPropertyListener.applyUserProperties`. Wallpaper Engine lowercases
+property keys when it normalizes `project.json`, so `main.js` matches incoming keys
+case-insensitively.
 
 ## Regenerating the depth video
 

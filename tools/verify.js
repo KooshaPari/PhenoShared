@@ -161,6 +161,20 @@ function log(...a) { console.log("[verify]", ...a); }
   const shot2 = path.join(EVIDENCE, `standalone-${W}x${H}-clock.png`);
   await page.screenshot({ path: shot2 });
 
+  // Wallpaper Engine lowercases property keys when it normalizes project.json.
+  // Apply the same values with lowercase keys and confirm they still land.
+  const lowerCheck = await page.evaluate(async () => {
+    window.wallpaperPropertyListener.applyUserProperties({
+      mousesmoothing: { value: 20 },
+      audiosensitivity: { value: 2 },
+      particlecount: { value: 150 },
+      parallax: { value: 0.55 }
+    });
+    await new Promise((r) => setTimeout(r, 200));
+    return { props: window.__wp.props };
+  });
+  log("lowercase keys", JSON.stringify(lowerCheck));
+
   // Canvas is not a blank frame: check luminance spread of rendered pixels.
   const pixels = await page.evaluate(() => {
     const c = document.getElementById("gl");
@@ -198,6 +212,7 @@ function log(...a) { console.log("[verify]", ...a); }
     easedMouse: mouseAfter,
     audioViaListener: audioCheck,
     properties: propCheck,
+    lowercaseKeys: lowerCheck,
     framebuffer: pixels,
     final: s2,
     consoleErrors: errors,
@@ -211,6 +226,11 @@ function log(...a) { console.log("[verify]", ...a); }
       wallpaperAudioPath: audioCheck.source === "wallpaper" && audioCheck.after.bass > 0.4,
       parallaxTracksPointer: mouseAfter.x > 0.35,
       liveProperties: propCheck.clockVisible && propCheck.props.brightness > 1.1,
+      lowercasePropertyKeys:
+        lowerCheck.props.mouseSmoothing === 20 &&
+        lowerCheck.props.audioSensitivity === 2 &&
+        lowerCheck.props.particleCount === 150 &&
+        Math.abs(lowerCheck.props.parallax - 0.55) < 1e-6,
       notBlank: pixels.max - pixels.min > 12,
       depthSynced: Math.abs(s1.videoTime - s1.depthTime) < 0.2,
       noConsoleErrors: errors.length === 0
