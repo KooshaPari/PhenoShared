@@ -10,6 +10,7 @@ either drives the CLI or speaks JSON-RPC over `hc connect`.
 |---|---|
 | `lib/hc-rpc.mjs` | one-shot JSON-RPC call: `node lib/hc-rpc.mjs doc.get '{"name":"quota"}'`. Needed because `doc.get`/`doc.set` are API-only, with no CLI verb. |
 | `bin/quota-publish.mjs` | reads local usage counters (the same collector the Agent usage app mod uses) and publishes a summary into the hc document `quota`. |
+| `bin/fanout.mjs` | N tasks -> N git worktrees -> N `hc run --bg` terminals, with `--on <machine>` for remote hosts. Replaces the TUI-era fanout plugin, which depended on `herdr worktree/pane/agent` verbs. |
 
 ## Why a document, not a plugin
 
