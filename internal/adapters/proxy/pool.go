@@ -20,6 +20,10 @@ type Family struct {
 	Upstream   string
 	Mounts     []string
 	NamePrefix string
+	// ModelPrefixes are the model ids the family owns, matched case-insensitively. A family
+	// with no prefixes owns nothing by name: it only serves the family a request resolved to,
+	// which is what keeps an ocgo model id from being forwarded to MiniMax (and vice versa).
+	ModelPrefixes []string
 }
 
 // Families are the pools this proxy serves.
@@ -31,11 +35,59 @@ var Families = map[string]Family{
 		NamePrefix: "OC_",
 	},
 	"minimax": {
-		Name:       "minimax",
-		Upstream:   "https://api.minimax.io",
-		Mounts:     []string{"/minimax"},
-		NamePrefix: "MINIMAX_",
+		Name:          "minimax",
+		Upstream:      "https://api.minimax.io",
+		Mounts:        []string{"/minimax"},
+		NamePrefix:    "MINIMAX_",
+		ModelPrefixes: []string{"minimax-", "abab", "speech-", "hailuo"},
 	},
+}
+
+// Claims reports whether this family owns `model` by name.
+func (f Family) Claims(model string) bool {
+	model = strings.ToLower(strings.TrimSpace(model))
+	if model == "" {
+		return false
+	}
+	for _, prefix := range f.ModelPrefixes {
+		if strings.HasPrefix(model, strings.ToLower(prefix)) {
+			return true
+		}
+	}
+	return false
+}
+
+// familyForModel redirects a bare /v1 request to the family that owns the model, so a
+// MiniMax model is served by the MiniMax pool instead of being forwarded to zen and
+// rejected. Unknown models stay on the requested family.
+func (s *Server) familyForModel(model, fallback string) string {
+	if model == "" {
+		return fallback
+	}
+	if Families[fallback].Claims(model) {
+		return fallback
+	}
+	names := make([]string, 0, len(Families))
+	for name := range Families {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		if name != fallback && Families[name].Claims(model) {
+			return name
+		}
+	}
+	return fallback
+}
+
+// tierServesModel reports whether one pooled tier may be handed `model`. The family the
+// request resolved to always may; any other family only when it owns the model, because
+// forwarding a foreign id produces a provider 400 instead of a retryable failure.
+func (s *Server) tierServesModel(family, tier, model string) bool {
+	if model == "" || tier == family {
+		return true
+	}
+	return Families[tier].Claims(model)
 }
 
 var cooldown = map[string]time.Duration{

@@ -152,7 +152,7 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	family, _, upstreamPath := s.resolve(r.URL.Path)
+	family, _, upstreamPath, mounted := s.resolve(r.URL.Path)
 	body, err := io.ReadAll(io.LimitReader(r.Body, 64<<20))
 	if err != nil {
 		s.writeJSON(w, http.StatusBadRequest, map[string]any{"error": map[string]string{"message": err.Error()}})
@@ -166,6 +166,11 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 	// it, so the provider's prompt cache stays warm across turns.
 	session := SessionID(r.Header.Get, body)
 	requestedModel := ModelOf(body)
+	// A bare /v1 path defaults to the ocgo family, but a model another family owns must go
+	// to that family: forwarding a MiniMax id to zen (or the reverse) is a guaranteed 400.
+	if !mounted {
+		family = s.familyForModel(requestedModel, family)
+	}
 	if resolved, ok := s.resolveModel(ctx, family, session, body); ok {
 		body = resolved
 	}
@@ -260,8 +265,18 @@ func (s *Server) chain(family string) []tier {
 // so stickiness always wins. A session with no pin is a NEW placement and is chosen uniformly
 // at random among providers below the cap. If nothing has capacity the chain keeps its plain
 // priority order, so the request is still served and the pin is learned from the outcome.
-func (s *Server) tiers(family, session string) []tier {
+func (s *Server) tiers(family, session, model string) []tier {
 	base := s.chain(family)
+	// Only the family the request resolved to, plus families that own the model by name, may
+	// receive it. A pooled tier forwards the body verbatim, so a foreign id is a provider 400
+	// rather than a retryable failure and must be skipped.
+	servable := make([]tier, 0, len(base))
+	for _, step := range base {
+		if step.bridge != nil || s.tierServesModel(family, step.name, model) {
+			servable = append(servable, step)
+		}
+	}
+	base = servable
 	if s.Sticky == nil || session == "" {
 		return base
 	}
@@ -320,7 +335,7 @@ func (s *Server) walk(w http.ResponseWriter, r *http.Request, family, session, p
 	body []byte, streamWanted bool) (bool, int) {
 
 	lastStatus := 0
-	for _, step := range s.tiers(family, session) {
+	for _, step := range s.tiers(family, session, ModelOf(body)) {
 		if step.bridge != nil {
 			if step.bridge.Serve(s, w, body, streamWanted) {
 				return true, 0
@@ -396,15 +411,15 @@ func (s *Server) authorised(r *http.Request) bool {
 }
 
 // resolve maps the incoming path onto a family and its upstream path.
-func (s *Server) resolve(path string) (family, upstream, upstreamPath string) {
+func (s *Server) resolve(path string) (family, upstream, upstreamPath string, mounted bool) {
 	for name, config := range Families {
 		for _, mount := range config.Mounts {
 			if path == mount || strings.HasPrefix(path, mount+"/") {
-				return name, config.Upstream, strings.TrimPrefix(path, mount)
+				return name, config.Upstream, strings.TrimPrefix(path, mount), true
 			}
 		}
 	}
-	return s.DefaultFamily, Families[s.DefaultFamily].Upstream, path
+	return s.DefaultFamily, Families[s.DefaultFamily].Upstream, path, false
 }
 
 // attempt tries one key. It reports whether the client has been answered, and the retryable

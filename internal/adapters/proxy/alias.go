@@ -70,6 +70,11 @@ func (s *Server) catalogue(ctx context.Context, family string) []string {
 	}
 	req.Header.Set("Authorization", "Bearer "+key.Value)
 	req.Header.Set("Accept", "application/json")
+	// The upstream rejects requests without a session id (MissingSessionID), and this is an
+	// upstream call like any other.
+	if s.SessionID != "" && req.Header.Get("x-opencode-session") == "" {
+		req.Header.Set("x-opencode-session", s.SessionID)
+	}
 	resp, err := s.client.Do(req)
 	if err != nil {
 		return nil

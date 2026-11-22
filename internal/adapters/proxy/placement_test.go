@@ -36,7 +36,7 @@ func TestPinnedSessionStaysOnProviderAtCap(t *testing.T) {
 	// A fourth session that is already pinned to ocgo must not be moved.
 	server.Sticky.PinProvider("pinned", "ocgo")
 
-	names := tierNames(server.tiers("ocgo", "pinned"))
+	names := tierNames(server.tiers("ocgo", "pinned", ""))
 	if len(names) == 0 || names[0] != "ocgo" {
 		t.Fatalf("pinned session moved off a capped provider: %v", names)
 	}
@@ -45,7 +45,7 @@ func TestPinnedSessionStaysOnProviderAtCap(t *testing.T) {
 	}
 
 	// A new session must not land on the capped provider.
-	names = tierNames(server.tiers("ocgo", "fresh"))
+	names = tierNames(server.tiers("ocgo", "fresh", ""))
 	if len(names) == 0 || names[0] != "minimax" {
 		t.Fatalf("new session ignored the cap: %v", names)
 	}
@@ -59,7 +59,7 @@ func TestNewSessionUsesPlacementWhenCapacityExists(t *testing.T) {
 	seen := map[string]int{}
 	for i := 0; i < 40; i++ {
 		session := "new" + string(rune('a'+i%26))
-		names := tierNames(server.tiers("ocgo", session))
+		names := tierNames(server.tiers("ocgo", session, ""))
 		if len(names) == 0 {
 			t.Fatal("expected a tier chain")
 		}
@@ -82,7 +82,7 @@ func TestPlacementFallsBackToPriorityWhenAllCapped(t *testing.T) {
 		}
 	}
 	// No capacity anywhere: the chain keeps its priority order rather than failing.
-	names := tierNames(server.tiers("ocgo", "overflow"))
+	names := tierNames(server.tiers("ocgo", "overflow", ""))
 	if len(names) == 0 || names[0] != "ocgo" {
 		t.Errorf("all-capped chain = %v, want plain priority order", names)
 	}
