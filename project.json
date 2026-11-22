@@ -1,0 +1,92 @@
+{
+  "type": "web",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "parallax": {
+        "order": 10,
+        "text": "Parallax Strength",
+        "type": "slider",
+        "value": 0.42,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "mouseSmoothing": {
+        "order": 20,
+        "text": "Mouse Smoothing",
+        "type": "slider",
+        "value": 62,
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "audioSensitivity": {
+        "order": 30,
+        "text": "Audio Sensitivity",
+        "type": "slider",
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.05
+      },
+      "glow": {
+        "order": 40,
+        "text": "Glow",
+        "type": "slider",
+        "value": 0.65,
+        "min": 0,
+        "max": 2,
+        "step": 0.01
+      },
+      "particles": {
+        "order": 50,
+        "text": "Particles",
+        "type": "bool",
+        "value": true
+      },
+      "particleCount": {
+        "order": 60,
+        "text": "Particle Count",
+        "type": "slider",
+        "value": 90,
+        "min": 0,
+        "max": 320,
+        "step": 1
+      },
+      "clock": {
+        "order": 70,
+        "text": "Clock",
+        "type": "bool",
+        "value": false
+      },
+      "saturation": {
+        "order": 80,
+        "text": "Saturation",
+        "type": "slider",
+        "value": 1.06,
+        "min": 0,
+        "max": 2,
+        "step": 0.01
+      },
+      "brightness": {
+        "order": 90,
+        "text": "Brightness",
+        "type": "slider",
+        "value": 1,
+        "min": 0.2,
+        "max": 2,
+        "step": 0.01
+      },
+      "vignette": {
+        "order": 100,
+        "text": "Vignette",
+        "type": "slider",
+        "value": 0.55,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    }
+  }
+}
