@@ -34,11 +34,16 @@ import type {
 } from "../rpc/schema.ts";
 import {
   appendAudit,
+  appendRevertAudit,
   applyPlan,
+  applyRevert,
   auditPath,
   describeCandidate,
+  describeRevert,
   planAutolabel,
+  planRevert,
   readCustomTitles,
+  readAudit,
   sessionIdOf,
   type AutolabelTerminal,
   type Candidate,
@@ -748,7 +753,7 @@ async function commandFleet(parsed: Parsed): Promise<number> {
     case "help":
     case "-h":
       process.stdout.write(
-        "usage: hx fleet ls|spawn [--self]|get [--self]|read [--self]|send [--self]|keys [--self]|wait [--self]|kill [--self]|rm [--self]|label [--self] k=v|autolabel [--dry-run|--apply] [--force] [--only <address>] [--json]\n",
+        "usage: hx fleet ls|spawn [--self]|get [--self]|read [--self]|send [--self]|keys [--self]|wait [--self]|kill [--self]|rm [--self]|label [--self] k=v|autolabel [--dry-run|--apply|--revert] [--force] [--only <address>] [--json]\n",
       );
       return verb === undefined ? EXIT_USAGE : EXIT_OK;
 
@@ -765,6 +770,7 @@ async function commandFleet(parsed: Parsed): Promise<number> {
 async function commandAutolabel(parsed: Parsed): Promise<number> {
   const apply = parsed.flags.apply === true;
   const force = parsed.flags.force === true;
+  const revert = parsed.flags.revert === true;
   const only = flagString(parsed, "only") ?? null;
   const json = useJson(parsed);
 
@@ -775,6 +781,64 @@ async function commandAutolabel(parsed: Parsed): Promise<number> {
     if (only && !terminals.some((terminal) => terminal.address === only)) {
       process.stderr.write(`no live terminal ${only}\n`);
       return EXIT_ERROR;
+    }
+
+    // `--revert` undoes only the names autolabel itself wrote, per the audit.
+    if (revert) {
+      const plan = planRevert(terminals, readAudit(), { only });
+      const toRevert = plan.filter((candidate) => candidate.action === "revert");
+      // `--revert` writes by default (the requested form is bare `--revert`);
+      // `--dry-run` previews it, and `--apply` is accepted for symmetry.
+      const dryRun = parsed.flags["dry-run"] === true && !apply;
+      const outcomes = dryRun
+        ? []
+        : await applyRevert(plan, (terminal, labels) =>
+            client.call("terminal.label", { terminal, labels }),
+          );
+      // A revert entry releases autolabel ownership so a second run is a no-op.
+      if (!dryRun) {
+        for (const outcome of outcomes) {
+          try {
+            appendRevertAudit(outcome);
+          } catch {
+            // A read-only home must not undo a label write.
+          }
+        }
+      }
+      const failed = outcomes.filter((outcome) => !outcome.ok);
+      if (json) {
+        printJson({
+          revert: true,
+          dryRun,
+          only,
+          summary: {
+            terminals: plan.length,
+            wouldRevert: toRevert.length,
+            skipped: plan.length - toRevert.length,
+          },
+          candidates: plan,
+          reverted: outcomes.map((outcome) => ({
+            address: outcome.candidate.address,
+            name: outcome.candidate.recordedName,
+            ok: outcome.ok,
+            error: outcome.error ?? null,
+          })),
+        });
+      } else {
+        for (const candidate of plan) process.stdout.write(`${describeRevert(candidate)}\n`);
+        process.stdout.write(
+          `\n${plan.length} recorded terminal(s): ${toRevert.length} to revert, ` +
+            `${plan.length - toRevert.length} skipped\n`,
+        );
+        process.stdout.write(
+          dryRun
+            ? "dry run: no labels written (use --revert)"
+            : `reverted ${outcomes.filter((outcome) => outcome.ok).length}/${outcomes.length} name label(s)`,
+        );
+        process.stdout.write("\n");
+        for (const outcome of failed) process.stderr.write(`failed ${outcome.candidate.address}: ${outcome.error}\n`);
+      }
+      return failed.length > 0 ? EXIT_ERROR : EXIT_OK;
     }
 
     // Missing Python or an absent/locked DB degrades to titles and animals.

@@ -5,13 +5,23 @@ import { join } from "node:path";
 import {
   animalFromSessionId,
   applyPlan,
+  applyRevert,
   cleanTitle,
+  collapseJcodeCoded,
+  describeRevert,
   extractResumeSessionId,
+  finalizeName,
+  gateReason,
   mergedLabels,
   planAutolabel,
+  planRevert,
+  readAudit,
   readCustomTitles,
+  truncateName,
+  type AuditEntry,
   type AutolabelTerminal,
   type Candidate,
+  type RevertCandidate,
 } from "../src/cli/autolabel.ts";
 import { startSocketServer, type FakeServer } from "./helpers.ts";
 
@@ -21,11 +31,7 @@ const cli = join(import.meta.dir, "..", "src", "cli", "index.ts");
 
 describe("extractResumeSessionId", () => {
   test("reads the session after --resume in a realistic harness argv", () => {
-    const argv = [
-      "C:\\Users\\koosh\\w6-install\\bin\\kcode.exe",
-      "--resume",
-      "session_cat_1794285005232_6b5ed72c0dd8174f",
-    ];
+    const argv = ["C:\\Users\\koosh\\w6-install\\bin\\kcode.exe", "--resume", "session_cat_1794285005232_6b5ed72c0dd8174f"];
     expect(extractResumeSessionId(argv)).toBe("session_cat_1794285005232_6b5ed72c0dd8174f");
   });
 
@@ -62,7 +68,7 @@ describe("animalFromSessionId", () => {
 /* -------------------------------------------------------------- cleaning */
 
 describe("cleanTitle", () => {
-  // The six examples below are copied verbatim from the live fleet listing.
+  // The examples below are copied verbatim from the live fleet listing.
   test("strips a globe glyph and the trailing diff/last metrics", () => {
     expect(cleanTitle("🌐 Resume the interrupted mission now that the jcod… · +897 -50 · last ~22s")).toBe(
       "Resume the interrupted mission now that the jcod",
@@ -85,12 +91,104 @@ describe("cleanTitle", () => {
     expect(cleanTitle("🌐 . · +2633 -290 · work ~1m52s")).toBeNull();
   });
 
-  test("collapses an executable path to its basename", () => {
+  test("collapses a whole executable path to its basename", () => {
     expect(cleanTitle("C:\\Program Files\\PowerShell\\7\\pwsh.exe")).toBe("pwsh");
   });
 
-  test("leaves a jcode-coded title alone", () => {
+  test("does not collapse a sentence that merely contains a path", () => {
+    // The old `\\`-anywhere rule turned this into the mid-word label `sc`.
+    expect(cleanTitle("You are the ASSET SCOUT. Read E:\\koosh\\Agents\\sc")).toBe(
+      "You are the ASSET SCOUT. Read E:\\koosh\\Agents\\sc",
+    );
+  });
+
+  test("leaves a jcode-coded title alone; finalization collapses it later", () => {
     expect(cleanTitle("jcode:c:citadel/scorpion")).toBe("jcode:c:citadel/scorpion");
+    expect(finalizeName("jcode:c:citadel/scorpion")).toBe("citadel/scorpion");
+  });
+});
+
+/* ------------------------------------------------------------ gate names */
+
+describe("gateReason", () => {
+  const generic = [
+    "pwsh",
+    "powershell",
+    "cmd",
+    "bash",
+    "sh",
+    "shell",
+    "jcode",
+    "jcode:client",
+    "kcode",
+    "node",
+    "python",
+    "agent",
+    "client",
+    "terminal",
+    "sc",
+    "report",
+    "diagnose",
+    "build",
+  ];
+
+  for (const token of generic) {
+    test(`rejects generic proposal ${JSON.stringify(token)}`, () => {
+      expect(gateReason(token)).toBe(`generic:${token}`);
+      expect(gateReason(token.toUpperCase())).toBe(`generic:${token}`);
+    });
+  }
+
+  test("rejects short, numeric and letterless proposals", () => {
+    expect(gateReason("ab")).toBe("too-short");
+    expect(gateReason("12345")).toBe("numeric");
+    expect(gateReason("7")).toBe("numeric");
+    expect(gateReason("..")).toBe("too-short");
+    expect(gateReason("__")).toBe("too-short");
+  });
+
+  test("accepts a real name, even one that starts with a generic word", () => {
+    expect(gateReason("kimaki")).toBeNull();
+    expect(gateReason("jcode Panda")).toBeNull();
+    expect(gateReason("delivery")).toBeNull();
+    expect(gateReason("t-rex")).toBeNull();
+  });
+
+  test("an .exe suffix does not smuggle a generic token through", () => {
+    expect(gateReason("pwsh.exe")).toBe("generic:pwsh");
+  });
+});
+
+describe("finalizeName", () => {
+  test("collapses jcode:c:<x> to <x>, including repeated prefixes", () => {
+    expect(collapseJcodeCoded("jcode:c:cat")).toBe("cat");
+    expect(collapseJcodeCoded("jcode:c:jcode:c:t-rex")).toBe("t-rex");
+    expect(finalizeName("jcode:c:temple/microbe")).toBe("temple/microbe");
+  });
+
+  test("strips emoji and the trailing metric tail", () => {
+    expect(finalizeName("🌐 blocker clearance · +2462 -160 · work ~1m51s")).toBe("blocker clearance");
+    expect(finalizeName("🌐 delivery · work ~54s")).toBe("delivery");
+  });
+
+  test("truncates to 26 chars at a word boundary, never mid-word", () => {
+    expect(finalizeName("Absorb the remaining giant snapshot repos into P")).toBe("Absorb the remaining giant");
+    expect(finalizeName("Three live problems on this host, all debugging")).toBe("Three live problems on");
+    for (const input of [
+      "Three live problems on this host, all debugging",
+      "Absorb the remaining giant snapshot repos into P",
+      "update our jcode herdr brdige and reinstall on d",
+    ]) {
+      const out = truncateName(input);
+      expect(out.length).toBeLessThanOrEqual(26);
+      // A cut may only land on a separator, never inside the next word.
+      if (out.length < input.length) expect(/[\s,.:;·]/.test(input[out.length]!)).toBe(true);
+    }
+  });
+
+  test("drops trailing punctuation after truncation", () => {
+    expect(finalizeName("nightly assembly...")).toBe("nightly assembly");
+    expect(finalizeName("🌐 blocker clearance: · +2462 -160")).toBe("blocker clearance");
   });
 });
 
@@ -105,7 +203,7 @@ function terminal(overrides: Partial<AutolabelTerminal> & { address: string }): 
 }
 
 describe("planAutolabel", () => {
-  test("prefers custom_title, then cleaned title, then animal", () => {
+  test("prefers custom_title, then animal, then a gated title", () => {
     const titles = new Map([["session_deer_1_abc", "kimaki"]]);
     const plan = planAutolabel(
       [
@@ -115,20 +213,42 @@ describe("planAutolabel", () => {
           foreground: { argv: ["kcode.exe", "--resume", "session_calf_2_def"] },
           title: "🌐 calf-work · last ~1m",
         }),
-        terminal({
-          address: "t3",
-          foreground: { argv: ["kcode.exe", "--resume", "session_bat_3_ghi"] },
-          title: "🌐 . · +9 -1",
-        }),
+        terminal({ address: "t3", foreground: { argv: [] }, title: "🌐 delivery · work ~54s" }),
       ],
       { customTitles: titles },
     );
     expect(plan.candidates.map((c) => [c.proposedName, c.source])).toEqual([
       ["kimaki", "custom_title"],
-      ["calf-work", "title"],
-      ["bat", "animal"],
+      ["calf · Sloppa", "animal"],
+      ["delivery", "title"],
     ]);
     expect(plan.summary.wouldLabel).toBe(3);
+  });
+
+  test("the session animal beats a perfectly good title", () => {
+    const plan = planAutolabel([terminal({ address: "t1", title: "🌐 Host and storage" })]);
+    expect(plan.candidates[0]!.proposedName).toBe("deer · Sloppa");
+    expect(plan.candidates[0]!.source).toBe("animal");
+  });
+
+  test("a generic custom_title falls through to the animal", () => {
+    const titles = new Map([["session_deer_1_abc", "jcode:client"]]);
+    const plan = planAutolabel([terminal({ address: "t1" })], { customTitles: titles });
+    expect(plan.candidates[0]!.proposedName).toBe("deer · Sloppa");
+    expect(plan.candidates[0]!.source).toBe("animal");
+  });
+
+  test("leaves a generic title unnamed instead of writing junk", () => {
+    const plan = planAutolabel([
+      terminal({ address: "t1", foreground: { argv: [] }, title: "jcode:client" }),
+      terminal({ address: "t2", foreground: { argv: [] }, title: "🌐 . · +9 -1" }),
+      terminal({ address: "t3", foreground: { argv: [] }, title: "C:\\Program Files\\PowerShell\\7\\pwsh.exe" }),
+    ]);
+    expect(plan.candidates.map((c) => [c.proposedName, c.action])).toEqual([
+      [null, "no-name"],
+      [null, "no-name"],
+      [null, "no-name"],
+    ]);
   });
 
   test("never overwrites an existing name unless forced", () => {
@@ -139,24 +259,59 @@ describe("planAutolabel", () => {
 
     const forced = planAutolabel(existing, { force: true });
     expect(forced.candidates[0]!.action).toBe("label");
-    expect(forced.candidates[0]!.proposedName).toBe("new name");
+    expect(forced.candidates[0]!.currentName).toBe("mcpfinder");
   });
 
-  test("honours --only", () => {
-    const plan = planAutolabel([terminal({ address: "t1" }), terminal({ address: "t2" })], { only: "t2" });
+  test("honours --only for writes but still sees other names as taken", () => {
+    const plan = planAutolabel(
+      [
+        terminal({ address: "t1", labels: { name: "deer" }, foreground: { argv: [] } }),
+        terminal({ address: "t2", labels: { where: "y" }, foreground: { argv: ["kcode", "--resume", "session_deer_2_b"] } }),
+      ],
+      { only: "t2" },
+    );
     expect(plan.candidates.map((c) => c.address)).toEqual(["t2"]);
+    expect(plan.candidates[0]!.proposedName).toBe("deer · t2");
   });
 
   test("is idempotent: a satisfied candidate is `unchanged` and would write nothing", () => {
     const session = "session_deer_1_abc";
     const applied = terminal({
       address: "t1",
-      name: "kimaki",
-      labels: { name: "kimaki", session, where: "x" },
-      title: "🌐 kimaki · last ~1m",
+      labels: { name: "deer", session, where: "x" },
+      title: "🌐 deer · last ~1m",
     });
-    const plan = planAutolabel([applied], { customTitles: new Map([[session, "kimaki"]]) });
+    const plan = planAutolabel([applied], { customTitles: new Map([[session, "deer"]]) });
     expect(plan.candidates[0]!.action).toBe("unchanged");
+    expect(plan.summary.wouldLabel).toBe(0);
+  });
+
+  test("dedupes a shared name by appending each address", () => {
+    const plan = planAutolabel([
+      terminal({ address: "t1", foreground: { argv: ["kcode", "--resume", "session_cat_1_a"] } }),
+      terminal({ address: "t2", foreground: { argv: ["kcode", "--resume", "session_cat_2_b"] } }),
+    ]);
+    expect(plan.candidates.map((c) => c.proposedName)).toEqual([
+      "cat · Sloppa · t1",
+      "cat · Sloppa · t2",
+    ]);
+  });
+
+  test("a rerun after dedupe is unchanged", () => {
+    const after = [
+      terminal({
+        address: "t1",
+        labels: { name: "cat · Sloppa · t1", session: "session_cat_1_a" },
+        foreground: { argv: ["kcode", "--resume", "session_cat_1_a"] },
+      }),
+      terminal({
+        address: "t2",
+        labels: { name: "cat · Sloppa · t2", session: "session_cat_2_b" },
+        foreground: { argv: ["kcode", "--resume", "session_cat_2_b"] },
+      }),
+    ];
+    const plan = planAutolabel(after);
+    expect(plan.candidates.map((c) => c.action)).toEqual(["unchanged", "unchanged"]);
     expect(plan.summary.wouldLabel).toBe(0);
   });
 });
@@ -233,6 +388,124 @@ describe("applyPlan", () => {
   });
 });
 
+/* ----------------------------------------------------------------- revert */
+
+function audit(overrides: Partial<AuditEntry> & { address: string; to: string }): AuditEntry {
+  return {
+    ts: new Date().toISOString(),
+    session: null,
+    from: null,
+    source: "animal",
+    labels: {},
+    ok: true,
+    ...overrides,
+  };
+}
+
+const revertCandidate = (overrides: Partial<RevertCandidate> = {}): RevertCandidate => ({
+  address: "t1",
+  session: null,
+  currentName: "deer",
+  recordedName: "deer",
+  labels: { name: "" },
+  action: "revert",
+  ...overrides,
+});
+
+describe("planRevert", () => {
+  test("reverts only names still carrying the audited value", () => {
+    const plan = planRevert(
+      [
+        terminal({ address: "t1", labels: { name: "deer", where: "x" } }),
+        terminal({ address: "t2", labels: { name: "renamed-by-hand", where: "x" } }),
+        terminal({ address: "t3", labels: { name: "untouched", where: "x" } }),
+      ],
+      [audit({ address: "t1", to: "deer" }), audit({ address: "t2", to: "microbe" })],
+    );
+    expect(plan.map((c) => [c.address, c.action])).toEqual([
+      ["t1", "revert"],
+      ["t2", "skip-renamed"],
+      ["t3", "skip-no-audit"],
+    ]);
+    expect(plan[0]!.labels).toEqual({ name: "", where: "x" });
+  });
+
+  test("the latest successful record per address wins", () => {
+    const plan = planRevert(
+      [terminal({ address: "t1", labels: { name: "new", where: "x" } })],
+      [
+        audit({ address: "t1", from: null, to: "old" }),
+        audit({ address: "t1", from: "old", to: "new" }),
+        audit({ address: "t1", from: "new", to: "failed", ok: false }),
+      ],
+    );
+    expect(plan[0]!.recordedName).toBe("new");
+    expect(plan[0]!.action).toBe("revert");
+  });
+
+  test("a terminal already reverted is no longer autolabel-owned", () => {
+    const plan = planRevert(
+      [terminal({ address: "t1", labels: { where: "x" } })],
+      [audit({ address: "t1", to: "deer" }), audit({ address: "t1", to: "", kind: "revert" })],
+    );
+    expect(plan[0]!.action).toBe("skip-no-audit");
+  });
+
+  test("--only scopes the revert and leaves other names alone", () => {
+    const plan = planRevert(
+      [
+        terminal({ address: "t1", labels: { name: "deer", where: "x" } }),
+        terminal({ address: "t2", labels: { name: "microbe", where: "x" } }),
+      ],
+      [audit({ address: "t1", to: "deer" }), audit({ address: "t2", to: "microbe" })],
+      { only: "t1" },
+    );
+    expect(plan.map((c) => c.address)).toEqual(["t1"]);
+  });
+
+  test("an absent name with a prior audit is `skip-missing`", () => {
+    const plan = planRevert([terminal({ address: "t1", labels: { where: "x" } })], [audit({ address: "t1", to: "deer" })]);
+    expect(plan[0]!.action).toBe("skip-missing");
+  });
+
+  test("describes a revert and a skip", () => {
+    expect(describeRevert(revertCandidate())).toContain("deer");
+    expect(describeRevert(revertCandidate({ action: "skip-renamed", reason: "name-changed-since:x" }))).toContain(
+      "name-changed-since:x",
+    );
+  });
+});
+
+describe("applyRevert", () => {
+  test("clears name with an empty value and keeps every other label", async () => {
+    const calls: Record<string, string>[] = [];
+    const plan = planRevert(
+      [terminal({ address: "t1", labels: { name: "deer", where: "x" } })],
+      [audit({ address: "t1", to: "deer" })],
+    );
+    const outcomes = await applyRevert(plan, async (_address, labels) => {
+      calls.push(labels);
+    });
+    expect(outcomes.map((o) => o.ok)).toEqual([true]);
+    expect(calls[0]).toEqual({ name: "", where: "x" });
+  });
+
+  test("a second revert after success is a no-op", async () => {
+    const after = [audit({ address: "t1", to: "deer" }), audit({ address: "t1", to: "", kind: "revert" })];
+    const plan = planRevert([terminal({ address: "t1", labels: { where: "x" } })], after);
+    const outcomes = await applyRevert(plan, async () => {
+      throw new Error("must not be called");
+    });
+    expect(outcomes).toEqual([]);
+  });
+});
+
+describe("readAudit", () => {
+  test("a missing log is empty", () => {
+    expect(readAudit(join(mkdtempSync(join(tmpdir(), "hx-audit-")), "none.jsonl"))).toEqual([]);
+  });
+});
+
 /* ----------------------------------------------------------------- sqlite */
 
 describe("readCustomTitles", () => {
@@ -242,7 +515,6 @@ describe("readCustomTitles", () => {
   });
 
   test("does not spawn python for an empty id list", () => {
-    // A bogus interpreter would throw if it were spawned at all.
     expect(readCustomTitles([], { pythonPath: "not-a-real-python-binary" }).size).toBe(0);
   });
 });
@@ -378,7 +650,7 @@ describe("hx fleet autolabel (fake hc)", () => {
         const report = JSON.parse(result.stdout);
         expect(report.dryRun).toBe(true);
         expect(report.summary.wouldLabel).toBe(2);
-        expect(report.candidates.map((c: any) => c.proposedName)).toEqual(["kimaki", "Host and storage"]);
+        expect(report.candidates.map((c: any) => c.proposedName)).toEqual(["deer · Sloppa", "microbe"]);
         expect(fleet.methods).not.toContain("terminal.label");
         expect(fleet.calls).toHaveLength(0);
       } finally {
@@ -404,20 +676,33 @@ describe("hx fleet autolabel (fake hc)", () => {
         expect(fleet.calls).toHaveLength(2);
         expect(fleet.calls[0]!.labels).toEqual({
           where: "Projects / Sloppa",
-          name: "kimaki",
+          name: "deer · Sloppa",
           session: "session_deer_1_abc",
         });
-        expect(fleet.calls[1]!.labels.name).toBe("Host and storage");
+        expect(fleet.calls[1]!.labels.name).toBe("microbe");
 
-        const audit = readFileSync(join(stateDir, "autolabel.jsonl"), "utf8").trim().split("\n");
-        expect(audit).toHaveLength(2);
-        expect(JSON.parse(audit[0]!).address).toBe("t1");
+        const auditLines = readFileSync(join(stateDir, "autolabel.jsonl"), "utf8").trim().split("\n");
+        expect(auditLines).toHaveLength(2);
+        expect(JSON.parse(auditLines[0]!).address).toBe("t1");
 
         // Idempotent: the names and session labels are already in place.
         const second = await runCli(["fleet", "autolabel", "--apply", "--json"], env);
         expect(second.code).toBe(0);
         expect(fleet.calls).toHaveLength(2);
         expect(JSON.parse(second.stdout).applied).toEqual([]);
+
+        // Revert removes only the names autolabel wrote, and is idempotent.
+        const reverted = await runCli(["fleet", "autolabel", "--revert", "--json"], env);
+        expect(reverted.code).toBe(0);
+        expect(JSON.parse(reverted.stdout).summary.wouldRevert).toBe(2);
+        expect(fleet.calls).toHaveLength(4);
+        expect(fleet.calls[2]!.labels.name).toBe("");
+        expect(fleet.calls[2]!.labels.where).toBe("Projects / Sloppa");
+
+        const again = await runCli(["fleet", "autolabel", "--revert", "--json"], env);
+        expect(again.code).toBe(0);
+        expect(fleet.calls).toHaveLength(4);
+        expect(JSON.parse(again.stdout).reverted).toEqual([]);
       } finally {
         await fleet.server.close();
       }
