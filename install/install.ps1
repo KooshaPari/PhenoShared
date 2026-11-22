@@ -210,6 +210,17 @@ function Write-TextFile {
     [System.IO.File]::WriteAllText($Path, $Text, [System.Text.Encoding]::ASCII)
 }
 
+function Get-Sha256Hex {
+    param([string]$Path)
+    $stream = [System.IO.File]::OpenRead($Path)
+    try {
+        $sha = [System.Security.Cryptography.SHA256]::Create()
+        try {
+            return ([System.BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-', '')
+        } finally { $sha.Dispose() }
+    } finally { $stream.Dispose() }
+}
+
 function Test-SkillUpToDate {
     param([string]$Source, [string]$Destination)
     $items = @(Get-ChildItem -LiteralPath $Source -Recurse -File -Force)
@@ -218,9 +229,7 @@ function Test-SkillUpToDate {
         $relative = $item.FullName.Substring($Source.Length).TrimStart('\')
         $target = Join-Path $Destination $relative
         if (-not (Test-Path -LiteralPath $target)) { return $false }
-        $sourceHash = (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash
-        $targetHash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
-        if ($sourceHash -ne $targetHash) { return $false }
+        if ((Get-Sha256Hex $item.FullName) -ne (Get-Sha256Hex $target)) { return $false }
     }
     return $true
 }
@@ -270,17 +279,23 @@ function Get-SkillTargets {
         Write-Tag 'skip' "codex not detected ($codexRoot)"
     }
 
+    # Prefer the directory that actually holds a live config. The %APPDATA% copy is
+    # the live one on opencode 1.18.x; ~/.config/opencode exists but is inert.
     $openCodeCandidates = @(
-        (Join-Path $env:USERPROFILE '.config\opencode'),
-        (Join-Path $env:APPDATA 'opencode')
+        (Join-Path $env:APPDATA 'opencode'),
+        (Join-Path $env:USERPROFILE '.config\opencode')
     )
     $openCodeFound = $false
+    $openCodeDir = $null
     foreach ($candidate in $openCodeCandidates) {
-        if (Test-Path -LiteralPath $candidate) {
-            [void]$targets.Add([pscustomobject]@{ Harness = 'opencode'; Dir = (Join-Path $candidate 'skills') })
-            $openCodeFound = $true
-            break
-        }
+        if (-not (Test-Path -LiteralPath $candidate)) { continue }
+        $hasConfig = (Test-Path -LiteralPath (Join-Path $candidate 'opencode.json')) -or (Test-Path -LiteralPath (Join-Path $candidate 'opencode.jsonc'))
+        if ($hasConfig) { $openCodeDir = $candidate; break }
+        if (-not $openCodeDir) { $openCodeDir = $candidate }
+    }
+    if ($openCodeDir) {
+        [void]$targets.Add([pscustomobject]@{ Harness = 'opencode'; Dir = (Join-Path $openCodeDir 'skills') })
+        $openCodeFound = $true
     }
     if (-not $openCodeFound) {
         Write-Tag 'skip' 'opencode not detected'
@@ -338,7 +353,7 @@ function Install-Skills {
 
             if (-not (Test-Path -LiteralPath $target.Dir)) {
                 New-Item -ItemType Directory -Force -Path $target.Dir | Out-Null
-                Write-Tag 'do' "create directory $target.Dir"
+                Write-Tag 'do' ("create directory {0}" -f $target.Dir)
             }
             if (-not (Test-Path -LiteralPath $destination)) {
                 New-Item -ItemType Directory -Force -Path $destination | Out-Null
