@@ -39,6 +39,7 @@ import {
   applyPlan,
   applyRevert,
   auditPath,
+  currentNameOf,
   describeCandidate,
   describeRevert,
   planAutolabel,
@@ -759,7 +760,7 @@ async function commandFleet(parsed: Parsed): Promise<number> {
     case "help":
     case "-h":
       process.stdout.write(
-        "usage: hx fleet ls|spawn [--self]|get [--self]|read [--self]|send [--self]|keys [--self]|wait [--self]|kill [--self]|rm [--self]|label [--self] k=v|autolabel [--dry-run|--apply|--revert] [--force] [--only <address>] [--json]\n",
+        "usage: hx fleet ls|spawn [--self]|get [--self]|read [--self]|send [--self]|keys [--self]|wait [--self]|kill [--self]|rm [--self]|label [--self] k=v|autolabel [--dry-run|--apply|--revert] [--if-missing] [--force] [--only <address>] [--quiet] [--json]\n",
       );
       return verb === undefined ? EXIT_USAGE : EXIT_OK;
 
@@ -775,10 +776,21 @@ async function commandFleet(parsed: Parsed): Promise<number> {
  */
 async function commandAutolabel(parsed: Parsed): Promise<number> {
   const apply = parsed.flags.apply === true;
-  const force = parsed.flags.force === true;
+  const ifMissing = parsed.flags["if-missing"] === true;
+  // `--if-missing` is the safe periodic mode: it only fills gaps, so a
+  // conflicting overwrite request is a usage error rather than a surprise.
+  const force = ifMissing ? false : parsed.flags.force === true;
   const revert = parsed.flags.revert === true;
+  const quiet = parsed.flags.quiet === true || parsed.flags.q === true;
   const only = flagString(parsed, "only") ?? null;
   const json = useJson(parsed);
+
+  if (ifMissing && parsed.flags.force === true) {
+    return usage("--if-missing never overwrites an existing name; drop --force");
+  }
+  if (ifMissing && revert) {
+    return usage("--if-missing and --revert are different jobs; run them separately");
+  }
 
   const client = await HcClient.connect();
   try {
@@ -849,18 +861,39 @@ async function commandAutolabel(parsed: Parsed): Promise<number> {
 
     // Missing Python or an absent/locked DB degrades to titles and animals.
     const customTitles = readCustomTitles(terminals.map(sessionIdOf));
-    const plan = planAutolabel(terminals, { force, only, customTitles });
+    const plan = planAutolabel(terminals, { force, only, customTitles, ifMissing });
     const candidates: Candidate[] = plan.candidates;
 
     let outcomes: Awaited<ReturnType<typeof applyPlan>> = [];
     const auditErrors: string[] = [];
     if (apply) {
       const byAddress = new Map(terminals.map((terminal) => [terminal.address, terminal] as const));
-      outcomes = await applyPlan(plan, byAddress, (terminal, labels) =>
-        client.call("terminal.label", { terminal, labels }),
+      // In `--if-missing` mode, re-read each terminal right before writing so a
+      // name that appeared after the listing is never clobbered. A failed
+      // re-read is treated as "not missing": no write.
+      const applyOptions = ifMissing
+        ? {
+            confirmMissing: async (address: string): Promise<boolean> => {
+              try {
+                const live = (await client.call("terminal.get", {
+                  terminal: address,
+                })) as unknown as AutolabelTerminal;
+                return currentNameOf(live) === null;
+              } catch {
+                return false;
+              }
+            },
+          }
+        : {};
+      outcomes = await applyPlan(
+        plan,
+        byAddress,
+        (terminal, labels) => client.call("terminal.label", { terminal, labels }),
+        applyOptions,
       );
       // The audit is best-effort: a read-only home must not undo a label write.
       for (const outcome of outcomes) {
+        if (outcome.skipped) continue;
         try {
           appendAudit(outcome);
         } catch (error) {
@@ -870,17 +903,20 @@ async function commandAutolabel(parsed: Parsed): Promise<number> {
     }
 
     const failed = outcomes.filter((outcome) => !outcome.ok);
+    const written = outcomes.filter((outcome) => outcome.ok && !outcome.skipped);
+    const skippedRace = outcomes.filter((outcome) => outcome.skipped);
     if (json) {
       printJson({
         dryRun: !apply,
         apply,
         only,
         force,
+        ifMissing,
         summary: plan.summary,
         candidates,
         ...(apply
           ? {
-              applied: outcomes.map((outcome) => ({
+              applied: written.map((outcome) => ({
                 address: outcome.candidate.address,
                 name: outcome.candidate.proposedName,
                 from: outcome.candidate.currentName,
@@ -889,23 +925,28 @@ async function commandAutolabel(parsed: Parsed): Promise<number> {
                 error: outcome.error ?? null,
                 labels: outcome.labels,
               })),
+              skippedRace: skippedRace.map((outcome) => outcome.candidate.address),
               audit: auditPath(),
               auditErrors,
             }
           : {}),
       });
     } else {
-      for (const candidate of candidates) process.stdout.write(`${describeCandidate(candidate)}\n`);
+      if (!quiet) {
+        for (const candidate of candidates) process.stdout.write(`${describeCandidate(candidate)}\n`);
+      }
       const summary = plan.summary;
       process.stdout.write(
         `\n${summary.terminals} terminal(s): ${summary.wouldLabel} to label, ` +
           `${summary.skippedExisting} with a name, ${summary.unchanged} unchanged, ${summary.noName} unnamed\n`,
       );
       if (!apply) {
-        process.stdout.write("dry run: no labels written (use --apply)\n");
+        if (!quiet) process.stdout.write("dry run: no labels written (use --apply)\n");
       } else {
-        const ok = outcomes.filter((outcome) => outcome.ok).length;
-        process.stdout.write(`applied ${ok}/${outcomes.length} label write(s); audit ${auditPath()}\n`);
+        const race = skippedRace.length > 0 ? ` (${skippedRace.length} named during run, left alone)` : "";
+        process.stdout.write(
+          `applied ${written.length}/${outcomes.length} label write(s)${race}; audit ${auditPath()}\n`,
+        );
         for (const outcome of outcomes) {
           if (!outcome.ok) process.stderr.write(`failed ${outcome.candidate.address}: ${outcome.error}\n`);
         }

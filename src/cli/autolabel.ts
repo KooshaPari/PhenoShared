@@ -43,6 +43,12 @@ export interface Candidate {
 export interface PlanOptions {
   /** Overwrite an existing non-empty `name`. */
   force?: boolean;
+  /**
+   * Only name terminals that have no name yet. Implies `force: false`; it can
+   * never overwrite a name, even if `force` is also set. This is the mode the
+   * periodic refresh task runs.
+   */
+  ifMissing?: boolean;
   /** Restrict the writes to a single terminal address. */
   only?: string | null;
   /** session_id -> custom_title, already read from sqlite. */
@@ -324,7 +330,9 @@ function sameAsWritten(current: string, proposed: string, address: string): bool
 }
 
 export function planAutolabel(terminals: readonly AutolabelTerminal[], options: PlanOptions = {}): Plan {
-  const { force = false, only = null, customTitles } = options;
+  const { only = null, customTitles, ifMissing = false } = options;
+  // `--if-missing` can never overwrite: it silently outranks `--force`.
+  const force = ifMissing ? false : options.force === true;
 
   // Resolve every terminal, including out-of-scope ones: a name carried by an
   // unselected terminal is still taken, and must force a collision suffix.
@@ -425,6 +433,21 @@ export interface ApplyOutcome {
   labels: Record<string, string>;
   ok: boolean;
   error?: string;
+  /**
+   * Set when a pre-write re-check found the terminal had gained a name since
+   * the plan was built (a human named it, or another run did). No write was
+   * issued; the candidate is not audited.
+   */
+  skipped?: "named-in-race";
+}
+
+export interface ApplyOptions {
+  /**
+   * Re-read the terminal immediately before writing. Returning false skips the
+   * write, so `--if-missing` can never clobber a name that appeared after the
+   * initial listing. A failed re-check is treated as false: no write.
+   */
+  confirmMissing?: (address: string) => Promise<boolean>;
 }
 
 /**
@@ -435,6 +458,7 @@ export async function applyPlan(
   plan: Plan,
   terminalsByAddress: ReadonlyMap<string, AutolabelTerminal>,
   callLabel: LabelCall,
+  options: ApplyOptions = {},
 ): Promise<ApplyOutcome[]> {
   const outcomes: ApplyOutcome[] = [];
   for (const candidate of plan.candidates) {
@@ -443,6 +467,13 @@ export async function applyPlan(
     if (!terminal) continue;
     const labels = mergedLabels(terminal, candidate);
     try {
+      if (options.confirmMissing) {
+        const stillMissing = await options.confirmMissing(candidate.address);
+        if (!stillMissing) {
+          outcomes.push({ candidate, labels, ok: true, skipped: "named-in-race" });
+          continue;
+        }
+      }
       await callLabel(candidate.address, labels);
       outcomes.push({ candidate, labels, ok: true });
     } catch (error) {

@@ -44,6 +44,14 @@ and a name already gone is `skip-missing`. Removal is `name: ""`, which keeps
 every other label. Reverting writes by default; add `--dry-run` to preview it.
 A revert record is appended so a second `--revert` is a no-op.
 
-Flags: `--dry-run` (default), `--apply`, `--revert`, `--force`,
-`--only <address>`, `--json`.
+## If-missing (periodic refresh)
+
+`--if-missing` only names terminals that have no name yet. It never overwrites a
+name, is incompatible with `--force`, and re-reads each terminal immediately
+before writing so a name that appears mid-run is left alone. `--quiet` suppresses
+per-terminal lines (the summary still prints). Use it for the scheduled refresh
+described in [autolabel-schedule.md](autolabel-schedule.md).
+
+Flags: `--dry-run` (default), `--apply`, `--revert`, `--if-missing`, `--force`,
+`--only <address>`, `--quiet`, `--json`.
 Audit: one JSONL line per change in `~/.kcode/state/autolabel.jsonl`.

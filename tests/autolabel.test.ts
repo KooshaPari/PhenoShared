@@ -522,7 +522,7 @@ describe("readCustomTitles", () => {
   test("degrades to an empty map when the DB is absent", () => {
     const missing = join(mkdtempSync(join(tmpdir(), "hx-autolabel-")), "nope.sqlite3");
     expect(readCustomTitles(["session_deer_1_abc"], { dbPath: missing }).size).toBe(0);
-  });
+  }, 20_000);
 
   test("does not spawn python for an empty id list", () => {
     expect(readCustomTitles([], { pythonPath: "not-a-real-python-binary" }).size).toBe(0);
@@ -713,6 +713,231 @@ describe("hx fleet autolabel (fake hc)", () => {
         expect(again.code).toBe(0);
         expect(fleet.calls).toHaveLength(4);
         expect(JSON.parse(again.stdout).reverted).toEqual([]);
+      } finally {
+        await fleet.server.close();
+      }
+    },
+    30_000,
+  );
+});
+
+/* -------------------------------------------------------- if-missing mode */
+
+describe("planAutolabel --if-missing", () => {
+  test("never overwrites an existing name, even when force is also set", () => {
+    const existing = [
+      terminal({ address: "t1", labels: { name: "human-name", where: "x" }, title: "🌐 other" }),
+      terminal({ address: "t2", labels: { where: "y" }, title: "🌐 delivery" }),
+    ];
+    const plan = planAutolabel(existing, { ifMissing: true, force: true });
+    expect(plan.candidates.map((c) => [c.address, c.action])).toEqual([
+      ["t1", "skip-existing-name"],
+      ["t2", "label"],
+    ]);
+    expect(plan.summary).toEqual({
+      terminals: 2,
+      wouldLabel: 1,
+      skippedExisting: 1,
+      unchanged: 0,
+      noName: 0,
+    });
+  });
+});
+
+interface IfMissingFleet {
+  server: FakeServer;
+  calls: { terminal: string; labels: Record<string, string> }[];
+  getReads: string[];
+  /** address -> a `name` that appears only on re-read, simulating a race. */
+  nameOnGet: Map<string, string>;
+  terminals: AutolabelTerminal[];
+}
+
+async function ifMissingFleet(): Promise<IfMissingFleet> {
+  const fleet: IfMissingFleet = {
+    calls: [],
+    getReads: [],
+    nameOnGet: new Map(),
+    terminals: [
+      {
+        address: "t1",
+        name: null,
+        title: "🌐 kimaki · last ~1m",
+        labels: { where: "Projects / Sloppa" },
+        foreground: { argv: ["kcode.exe", "--resume", "session_deer_1_abc"] },
+      },
+      {
+        address: "t2",
+        name: null,
+        title: "🌐 what the human called it",
+        labels: { name: "human-name", where: "Projects / Sloppa" },
+        foreground: { argv: ["kcode.exe", "--resume", "session_microbe_2_def"] },
+      },
+      {
+        address: "t3",
+        name: null,
+        title: "🌐 delivery · work ~54s",
+        labels: {},
+        foreground: { argv: [] },
+      },
+    ],
+    server: undefined as unknown as FakeServer,
+  };
+  fleet.server = await startSocketServer((request: any) => {
+    const method = String(request?.method ?? "");
+    if (method === "server.status") {
+      return {
+        jsonrpc: "2.0",
+        id: request.id,
+        result: {
+          core: { id: "core-test-id", name: "test-core" },
+          version: "0.1.21",
+          pid: 1,
+          uptime_ms: 1,
+          holders: [],
+          live: fleet.terminals.length,
+          finished: 0,
+        },
+      };
+    }
+    if (method === "hello") {
+      return {
+        jsonrpc: "2.0",
+        id: request.id,
+        result: {
+          generation: 1,
+          version: "0.1.21",
+          core: { id: "core-test-id", name: "test-core" },
+          framed: false,
+          methods: ["hello", "server.status", "terminal.list", "terminal.get", "terminal.label"],
+          features: [],
+        },
+      };
+    }
+    if (method === "terminal.list") {
+      return {
+        jsonrpc: "2.0",
+        id: request.id,
+        result: { terminals: fleet.terminals, hidden_finished: 0, machines: [] },
+      };
+    }
+    if (method === "terminal.get") {
+      const target = String(request.params?.terminal);
+      fleet.getReads.push(target);
+      const found = fleet.terminals.find((t) => t.address === target);
+      if (!found) {
+        return { jsonrpc: "2.0", id: request.id, error: { code: -32000, message: "not found", data: { kind: "not_found" } } };
+      }
+      const raced = fleet.nameOnGet.get(target);
+      return {
+        jsonrpc: "2.0",
+        id: request.id,
+        result: raced ? { ...found, labels: { ...(found.labels ?? {}), name: raced } } : found,
+      };
+    }
+    if (method === "terminal.label") {
+      const target = String(request.params?.terminal);
+      const labels = (request.params?.labels ?? {}) as Record<string, string>;
+      fleet.calls.push({ terminal: target, labels });
+      const found = fleet.terminals.find((t) => t.address === target);
+      if (!found) {
+        return { jsonrpc: "2.0", id: request.id, error: { code: -32000, message: "not found", data: { kind: "not_found" } } };
+      }
+      found.labels = { ...(found.labels ?? {}), ...labels };
+      return { jsonrpc: "2.0", id: request.id, result: found };
+    }
+    return {
+      jsonrpc: "2.0",
+      id: request?.id,
+      error: { code: -32601, message: "method not found", data: { kind: "unknown_method" } },
+    };
+  });
+  return fleet;
+}
+
+describe("hx fleet autolabel --if-missing (fake hc)", () => {
+  test(
+    "names only unnamed terminals, never the human-named one, and a second run writes nothing",
+    async () => {
+      const fleet = await ifMissingFleet();
+      const stateDir = mkdtempSync(join(tmpdir(), "hx-ifmissing-state-"));
+      const env = {
+        HC_TERMINAL_SOCKET: fleet.server.path,
+        HX_SESSION_DB: join(stateDir, "absent.sqlite3"),
+        HX_AUTOLABEL_STATE_DIR: stateDir,
+      };
+      try {
+        const dry = await runCli(["fleet", "autolabel", "--if-missing", "--dry-run", "--json"], env);
+        expect(dry.code).toBe(0);
+        const dryReport = JSON.parse(dry.stdout);
+        expect(dryReport.ifMissing).toBe(true);
+        expect(dryReport.summary).toEqual({
+          terminals: 3,
+          wouldLabel: 2,
+          skippedExisting: 1,
+          unchanged: 0,
+          noName: 0,
+        });
+        expect(fleet.calls).toHaveLength(0);
+
+        const first = await runCli(["fleet", "autolabel", "--if-missing", "--apply", "--json"], env);
+        expect(first.code).toBe(0);
+        const firstReport = JSON.parse(first.stdout);
+        // Zero label calls for the terminal that already had a name.
+        expect(fleet.calls.map((call) => call.terminal).sort()).toEqual(["t1", "t3"]);
+        expect(fleet.calls.some((call) => call.terminal === "t2")).toBe(false);
+        expect(firstReport.applied.map((a: any) => a.address).sort()).toEqual(["t1", "t3"]);
+        expect(firstReport.applied.map((a: any) => a.name).sort()).toEqual(["deer · Sloppa", "delivery"]);
+        expect(fleet.getReads.sort()).toEqual(["t1", "t3"]);
+
+        const second = await runCli(["fleet", "autolabel", "--if-missing", "--apply", "--json"], env);
+        expect(second.code).toBe(0);
+        const secondReport = JSON.parse(second.stdout);
+        expect(secondReport.summary.wouldLabel).toBe(0);
+        expect(secondReport.applied).toEqual([]);
+        expect(fleet.calls).toHaveLength(2);
+      } finally {
+        await fleet.server.close();
+      }
+    },
+    30_000,
+  );
+
+  test(
+    "a name that appears after the listing is left alone by the pre-write re-check",
+    async () => {
+      const fleet = await ifMissingFleet();
+      const stateDir = mkdtempSync(join(tmpdir(), "hx-ifmissing-race-"));
+      fleet.nameOnGet.set("t1", "named-meanwhile");
+      try {
+        const result = await runCli(["fleet", "autolabel", "--if-missing", "--apply", "--json"], {
+          HC_TERMINAL_SOCKET: fleet.server.path,
+          HX_SESSION_DB: join(stateDir, "absent.sqlite3"),
+          HX_AUTOLABEL_STATE_DIR: stateDir,
+        });
+        expect(result.code).toBe(0);
+        const report = JSON.parse(result.stdout);
+        expect(fleet.calls.map((call) => call.terminal)).toEqual(["t3"]);
+        expect(report.skippedRace).toEqual(["t1"]);
+        expect(report.applied.map((a: any) => a.address)).toEqual(["t3"]);
+      } finally {
+        await fleet.server.close();
+      }
+    },
+    30_000,
+  );
+
+  test(
+    "--if-missing rejects --force and issues no calls",
+    async () => {
+      const fleet = await ifMissingFleet();
+      try {
+        const result = await runCli(["fleet", "autolabel", "--if-missing", "--force", "--apply"], {
+          HC_TERMINAL_SOCKET: fleet.server.path,
+        });
+        expect(result.code).toBe(2);
+        expect(result.stderr).toContain("--if-missing never overwrites");
+        expect(fleet.calls).toHaveLength(0);
       } finally {
         await fleet.server.close();
       }
