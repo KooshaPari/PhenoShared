@@ -40,6 +40,26 @@ hook probe  JCODE_HOOK_SESSION_ID=… sh hooks/state/agent-state.sh session_star
             → ledger record + state/current/<sid>.json written
 ```
 
+### Proven in a real session, not just a probe
+
+`jcode run 'reply with the single word ok'` on the mac grew the ledger 4 → 5 and wrote:
+
+```
+{"event":"session_start","harness":"jcode","session_id":"session_crab_1795358833870_830ee69886438106",
+ "session_id_source":"env","cwd":"/Users/kooshapari/CodeProjects/harness-plumbing",
+ "model":"deepseek-v4.1-flash","resume":"jcode --resume session_crab_..."}
+```
+
+An earlier natural session (`session_ant_1795357839587_...`) had already written a
+`session_end`, so the wiring is exercising on both start and end. The model call itself
+returned `429 OpenCode Go usage limit reached (weekly, resets in 9h)`, which is a quota
+fact, not a hook fact — the hook fired before the model refused.
+
+- **hc's own view of the mac flaps.** At one point `hx fleet ls` from the desk showed
+  `mac/t1`; minutes later both `mac` and `nixos` reported `unreachable` and mac terminals
+  dropped to zero, while a direct `ssh mac` from this machine kept working. Treat that as
+  hc-side machine connectivity, not as a broken install.
+
 ## Differences from the desk, and why
 
 - **Transport is stdio, not a pipe.** The desk uses
