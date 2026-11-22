@@ -1,10 +1,16 @@
 /**
  * OpenCode lifecycle adapter: append one agent-state ledger record per event.
  *
- * OpenCode has no shell hook. Its extension point is an in-process plugin, and
- * the v2 plugin context exposes the server's public event stream through
- * `ctx.event.subscribe(...)`. This plugin rides that stream and writes the same
- * JSONL record shape as hooks/state/agent-state.ps1 (see hooks/README.md):
+ * OpenCode has no shell hook. Its extension point is an in-process plugin. This
+ * build (1.18.x) discovers plugins from the `plugin/` directory under the
+ * config root as plain `.ts`/`.js` files and calls the module's default export
+ * as `async ({ directory }) => ({ event, ... })`. It does not use the v2
+ * `@opencode/plugin` `Plugin.define` contract, so this file deliberately has no
+ * external imports: an unresolvable import makes the whole plugin fail
+ * silently, which is worse than a slightly older API shape.
+ *
+ * Records use the same JSONL shape as hooks/state/agent-state.ps1 (see
+ * hooks/README.md):
  *
  *   ts, event, harness, session_id, session_id_source, hc_terminal_id,
  *   hc_scope, hc_socket, cwd, model, status, source, duration_ms,
@@ -14,31 +20,13 @@
  * Only the ledger is written. The per-session snapshot under
  * `<state>/current/` stays Jcode-owned so two writers never race on it.
  *
- * Install (directory auto-discovery, no config edit required):
- *   %APPDATA%\opencode\plugins\harness-ledger\index.ts
- * OpenCode loads direct .ts/.js files and immediate plugin package
- * directories from every discovered plugins/ directory, including the global
- * one under the config root.
+ * Install: copy to %APPDATA%\opencode\plugin\harness-ledger.ts
  *
  * Invariants: never throws into the server, never blocks a turn, never starts
- * or signals hc, and writes nothing to stdout.
+ * or signals hc, writes nothing to stdout.
  */
 
-import { Plugin } from "@opencode/plugin"
-import { appendFileSync, mkdirSync } from "node:fs"
-import { homedir } from "node:os"
-import { join } from "node:path"
-
 type Json = Record<string, any>
-
-const STATE_ROOT = (() => {
-  const override = process.env.JCODE_STATE_DIR
-  if (override && override.trim()) return override
-  return join(homedir(), ".jcode", "state")
-})()
-
-const LEDGER = join(STATE_ROOT, "agent-ledger.jsonl")
-const LOAD_LOG = join(STATE_ROOT, "opencode-plugin.log")
 
 /** First defined value at any candidate dotted path. */
 function pull(source: unknown, ...paths: string[]): any {
@@ -70,13 +58,10 @@ function mapEvent(type: string): string | null {
     case "permission.asked":
       return "blocked"
     case "tool.execute.before":
-    case "tool.execute.started":
       return "pre_tool"
     case "tool.execute.after":
-    case "tool.execute.finished":
       return "post_tool"
     case "chat.message":
-    case "message.user":
       return "turn_start"
     default:
       return null
@@ -85,40 +70,40 @@ function mapEvent(type: string): string | null {
 
 function eventStatus(type: string, payload: Json): string | null {
   if (type === "session.idle" || type === "session.completed") {
-    const error = pull(payload, "properties.error", "error")
-    return error ? "error" : "ok"
+    return pull(payload, "properties.error", "error") ? "error" : "ok"
   }
   if (type === "permission.asked") return "blocked"
   if (type === "session.deleted") return "closed"
   return null
 }
 
-/** Proves the plugin was discovered and setup ran, without touching the ledger. */
-function markLoaded(version: string | null, directory: string | null): void {
-  try {
-    mkdirSync(STATE_ROOT, { recursive: true })
-    appendFileSync(
-      LOAD_LOG,
-      JSON.stringify({ ts: new Date().toISOString(), event: "plugin_loaded", version, directory }) + "\n",
-      { encoding: "utf8" },
-    )
-  } catch {
-    // Diagnostics must never disturb the harness.
-  }
+function stateRoot(): string {
+  const override = process.env.JCODE_STATE_DIR
+  if (override && String(override).trim()) return String(override)
+  const home = process.env.USERPROFILE || process.env.HOME || "."
+  return join(home, ".jcode", "state")
 }
 
-function append(record: Json): void {
+function join(...parts: string[]): string {
+  return parts
+    .filter((part) => part !== "" && part !== undefined && part !== null)
+    .map((part, index) => (index === 0 ? part.replace(/[\\/]+$/, "") : part.replace(/^[\\/]+|[\\/]+$/g, "")))
+    .join("\\")
+}
+
+function appendTo(file: string, line: string): void {
   try {
-    mkdirSync(STATE_ROOT, { recursive: true })
-    appendFileSync(LEDGER, JSON.stringify(record) + "\n", { encoding: "utf8" })
+    const fs = require("node:fs") as typeof import("node:fs")
+    fs.mkdirSync(stateRoot(), { recursive: true })
+    fs.appendFileSync(file, line + "\n", { encoding: "utf8" })
   } catch {
     // Observers must never disturb the harness.
   }
 }
 
-function record(type: string, payload: Json, directory: string | null, version: string | null): void {
+function build(type: string, payload: Json, directory: string | null, version: string | null): Json | null {
   const event = mapEvent(type)
-  if (!event) return
+  if (!event) return null
 
   const sessionId = pull(
     payload,
@@ -128,17 +113,10 @@ function record(type: string, payload: Json, directory: string | null, version: 
     "properties.id",
     "sessionID",
   )
-
-  const toolName = pull(
-    payload,
-    "properties.tool",
-    "properties.toolName",
-    "properties.call.tool",
-    "tool",
-  )
+  const toolName = pull(payload, "properties.tool", "properties.toolName", "properties.call.tool", "tool")
   const toolCallId = pull(payload, "properties.callID", "properties.call.id", "callID")
 
-  const record: Json = {
+  return {
     ts: new Date().toISOString(),
     event,
     harness: "opencode",
@@ -148,53 +126,43 @@ function record(type: string, payload: Json, directory: string | null, version: 
     hc_scope: process.env.HC_SCOPE || null,
     hc_socket: process.env.HC_TERMINAL_SOCKET || process.env.HC_SOCKET || null,
     cwd: pull(payload, "properties.info.directory", "properties.directory") ?? directory,
-    model: pull(payload, "properties.info.model.id", "properties.model.id", "properties.model") ?? null,
+    model:
+      pull(payload, "properties.info.model.id", "properties.model.id", "properties.model") ?? null,
     status: eventStatus(type, payload),
     source: version ? `opencode ${version}` : null,
     duration_ms: null,
     output_bytes: null,
     tool: toolName ? { name: toolName, call_id: toolCallId ?? null } : null,
-    tokens: {
-      input: null,
-      output: null,
-      cache_read: null,
-      cache_write: null,
-      prompt: null,
-    },
+    tokens: { input: null, output: null, cache_read: null, cache_write: null, prompt: null },
     resume: sessionId ? `opencode --session ${sessionId}` : null,
   }
-
-  append(record)
 }
 
-export default Plugin.define({
-  id: "harness-ledger",
-  async setup(ctx: any) {
-    const controller = new AbortController()
-    const directory: string | null = ctx?.location?.directory ?? null
-    let version: string | null = null
-    try {
-      version = ctx?.app?.version ?? null
-    } catch {
-      version = null
-    }
+export default async function harnessLedger(input: Json = {}) {
+  const directory: string | null = input?.directory ?? input?.worktree ?? null
+  let version: string | null = null
+  try {
+    version = input?.app?.version ?? input?.client?.app?.version ?? null
+  } catch {
+    version = null
+  }
 
-    markLoaded(version, directory)
+  const root = stateRoot()
+  const ledger = join(root, "agent-ledger.jsonl")
+  const loadLog = join(root, "opencode-plugin.log")
 
-    void (async () => {
+  // Proves the plugin was discovered and called, without touching the ledger.
+  appendTo(loadLog, JSON.stringify({ ts: new Date().toISOString(), event: "plugin_loaded", version, directory }))
+
+  return {
+    event: async ({ event }: { event?: Json }) => {
       try {
-        for await (const event of ctx.event.subscribe({ signal: controller.signal })) {
-          try {
-            record(String(event?.type ?? ""), (event ?? {}) as Json, directory, version)
-          } catch {
-            // One malformed event must not end the subscription.
-          }
-        }
+        if (!event || typeof event.type !== "string") return
+        const record = build(event.type, event as Json, directory, version)
+        if (record) appendTo(ledger, JSON.stringify(record))
       } catch {
-        // Aborted on unload, or the server went away.
+        // One malformed event must not break the plugin.
       }
-    })()
-
-    return () => controller.abort()
-  },
-})
+    },
+  }
+}
