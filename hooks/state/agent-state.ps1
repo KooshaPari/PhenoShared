@@ -22,6 +22,13 @@
 
   Deliberately no OSC escape sequences and no HERDR_* reads: hc knows nothing
   about agent state, and the deprecated HERDR socket is not a transport here.
+
+  Identity resolution is layered, because an inherited environment leaks the
+  *outer* session: JCODE_HOOK_SESSION_ID, then the JSON in JCODE_HOOK_PAYLOAD,
+  then JCODE_SESSION_ID, and only then a harness session variable such as
+  KCODE_SESSION_ID or CLAUDE_SESSION_ID. A record that cannot be attributed is
+  written with a null session_id and `session_id_source: "unresolved"`; the
+  literal `unknown` is never written, and no snapshot file is created for it.
 #>
 param(
     [Parameter(Position = 0)]
@@ -30,9 +37,9 @@ param(
 
 $ErrorActionPreference = 'SilentlyContinue'
 
-# Recursion guard: nested jcode invocations (swarm workers, subagents) must not
-# write a second record for the same turn.
-if ($env:JCODE_HOOKS_DISABLED -eq '1') { exit 0 }
+# Do NOT exit on JCODE_HOOKS_DISABLED: the harness sets that variable to 1 in the
+# hook process itself (so anything the hook spawns cannot re-enter the hook).
+# Treating it as a self-guard made every observer a silent no-op.
 
 function Get-Env([string]$Name) {
     $value = [Environment]::GetEnvironmentVariable($Name)
@@ -43,6 +50,20 @@ function Get-Env([string]$Name) {
 $eventName = if ($Event) { $Event } else { Get-Env 'JCODE_HOOK_EVENT' }
 if (-not $eventName) { exit 0 }
 
+# JCODE_HOOK_PAYLOAD mirrors every field as JSON. Observer hooks must not read
+# stdin (it stays open and blocks), so the payload is the only fallback source.
+$payload = $null
+$rawPayload = Get-Env 'JCODE_HOOK_PAYLOAD'
+if ($rawPayload) {
+    try { $payload = $rawPayload | ConvertFrom-Json } catch { $payload = $null }
+}
+function Get-Payload($Name) {
+    if ($null -eq $payload) { return $null }
+    $value = $payload.$Name
+    if ([string]::IsNullOrWhiteSpace([string]$value)) { return $null }
+    return [string]$value
+}
+
 $stateRoot = Get-Env 'JCODE_STATE_DIR'
 if (-not $stateRoot) {
     $homeDir = if ($env:USERPROFILE) { $env:USERPROFILE } elseif ($env:HOME) { $env:HOME } else { '.' }
@@ -50,10 +71,32 @@ if (-not $stateRoot) {
 }
 $ledgerPath = Join-Path $stateRoot 'agent-ledger.jsonl'
 $currentDir = Join-Path $stateRoot 'current'
+
+# Layered identity: the hook's own env wins, then its payload, then any harness
+# session variable. KCODE_SESSION_ID is a last resort because a nested run
+# inherits the parent's value.
 $sessionId = Get-Env 'JCODE_HOOK_SESSION_ID'
-if (-not $sessionId) { $sessionId = 'unknown' }
-$safeSession = ($sessionId -replace '[^A-Za-z0-9._-]', '_')
-$sessionPath = Join-Path $currentDir "$safeSession.json"
+$sessionIdSource = if ($sessionId) { 'env' } else { $null }
+if (-not $sessionId) {
+    $sessionId = Get-Payload 'session_id'
+    if ($sessionId) { $sessionIdSource = 'payload' }
+}
+if (-not $sessionId) {
+    $sessionId = Get-Env 'JCODE_SESSION_ID'
+    if ($sessionId) { $sessionIdSource = 'jcode_env' }
+}
+if (-not $sessionId) {
+    foreach ($fallback in @('KCODE_SESSION_ID', 'CLAUDE_SESSION_ID', 'OPENCODE_SESSION_ID')) {
+        $sessionId = Get-Env $fallback
+        if ($sessionId) { $sessionIdSource = $fallback.ToLowerInvariant(); break }
+    }
+}
+if (-not $sessionId) { $sessionIdSource = 'unresolved' }
+$sessionPath = $null
+if ($sessionId) {
+    $safeSession = ($sessionId -replace '[^A-Za-z0-9._-]', '_')
+    $sessionPath = Join-Path $currentDir "$safeSession.json"
+}
 
 try {
     [void][System.IO.Directory]::CreateDirectory($stateRoot)
@@ -69,14 +112,19 @@ function ConvertTo-IntOrNull($Value) {
     return $null
 }
 
+# A nested session inherits its parent's KCODE_* variables, so a bare KCODE_*
+# scan mislabels every jcode session as kcode. Require a hook-ownership signal.
 $harness = 'jcode'
 foreach ($key in [Environment]::GetEnvironmentVariables().Keys) {
-    if ([string]$key -like 'KCODE_*') { $harness = 'kcode'; break }
+    if ([string]$key -like 'KCODE_HOOK_*') { $harness = 'kcode'; break }
 }
+if ($harness -eq 'jcode' -and (Get-Payload 'harness')) { $harness = Get-Payload 'harness' }
 $status = Get-Env 'JCODE_HOOK_STATUS'
 $source = Get-Env 'JCODE_HOOK_SOURCE'
 $model = Get-Env 'JCODE_HOOK_MODEL'
+if (-not $model) { $model = Get-Payload 'model' }
 $cwd = Get-Env 'JCODE_HOOK_CWD'
+if (-not $cwd) { $cwd = Get-Payload 'cwd' }
 $hcTerminalId = Get-Env 'HC_TERMINAL_ID'
 $hcScope = Get-Env 'HC_SCOPE'
 $hcSocket = Get-Env 'HC_TERMINAL_SOCKET'
@@ -97,6 +145,7 @@ $record = [ordered]@{
     event          = $eventName
     harness        = $harness
     session_id     = $sessionId
+    session_id_source = $sessionIdSource
     hc_terminal_id = $hcTerminalId
     hc_scope       = $hcScope
     hc_socket      = $hcSocket
@@ -108,7 +157,7 @@ $record = [ordered]@{
     output_bytes   = ConvertTo-IntOrNull (Get-Env 'JCODE_HOOK_OUTPUT_BYTES')
     tool           = $null
     tokens         = $tokens
-    resume         = if ($sessionId -ne 'unknown') { "jcode --resume $sessionId" } else { $null }
+    resume         = if ($sessionId) { "jcode --resume $sessionId" } else { $null }
 }
 
 $toolName = Get-Env 'JCODE_HOOK_TOOL_NAME'
@@ -160,7 +209,7 @@ $state = switch ($eventName) {
 
 $snapshot = $null
 try {
-    if ([System.IO.File]::Exists($sessionPath)) {
+    if ($sessionPath -and [System.IO.File]::Exists($sessionPath)) {
         $raw = [System.IO.File]::ReadAllText($sessionPath)
         if ($raw.Trim()) { $snapshot = $raw | ConvertFrom-Json }
     }
@@ -201,6 +250,7 @@ $startedAt = if ($snapshot -and $snapshot.started_at) { $snapshot.started_at } e
 
 $next = [ordered]@{
     session_id     = $sessionId
+    session_id_source = $sessionIdSource
     harness        = if ($snapshot -and $snapshot.harness) { $snapshot.harness } else { $harness }
     hc_terminal_id = $hcTerminalId
     hc_scope       = $hcScope
@@ -221,11 +271,14 @@ $next = [ordered]@{
         cache_write = $totalCacheWrite
         prompt      = $totalPrompt
     }
-    resume         = if ($sessionId -ne 'unknown') { "jcode --resume $sessionId" } else { $null }
+    resume         = if ($sessionId) { "jcode --resume $sessionId" } else { $null }
 }
 
 # Write atomically: temp file plus replace, so a reader never sees half JSON.
+# Without a session id there is no per-session file to write; the ledger line is
+# still written above so the unattributed event is not lost.
 try {
+    if (-not $sessionPath) { throw 'no session id; snapshot skipped' }
     $temp = "$sessionPath.tmp.$PID"
     [System.IO.File]::WriteAllText($temp, ($next | ConvertTo-Json -Depth 8), [System.Text.UTF8Encoding]::new($false))
     [System.IO.File]::Copy($temp, $sessionPath, $true)

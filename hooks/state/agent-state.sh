@@ -9,7 +9,8 @@
 # Never writes stdout, never blocks, always exits 0. No OSC, no HERDR_*.
 set -u
 
-[ "${JCODE_HOOKS_DISABLED:-}" = "1" ] && exit 0
+# Do NOT exit on JCODE_HOOKS_DISABLED: the harness sets it to 1 in the hook
+# process itself. Treating it as a self-guard silenced every observer.
 
 event="${1:-${JCODE_HOOK_EVENT:-}}"
 [ -n "$event" ] || exit 0
@@ -22,10 +23,24 @@ if command -v python3 >/dev/null 2>&1; then
 import json, os, sys, tempfile, datetime
 
 event, state_root = sys.argv[1], sys.argv[2]
-harness = "kcode" if any(key.startswith("KCODE_") for key in os.environ) else "jcode"
+# A nested session inherits the parent's KCODE_* block, so a bare KCODE_ scan
+# mislabels jcode sessions. Require a hook-ownership signal.
+harness = "kcode" if any(key.startswith("KCODE_HOOK_") for key in os.environ) else "jcode"
 def env(name):
     value = os.environ.get(name, "")
     return value if value.strip() else None
+
+payload = {}
+try:
+    payload = json.loads(env("JCODE_HOOK_PAYLOAD") or "{}")
+    if not isinstance(payload, dict):
+        payload = {}
+except Exception:
+    payload = {}
+
+def field(name):
+    value = payload.get(name)
+    return value if isinstance(value, str) and value.strip() else None
 
 def as_int(name):
     raw = env(name)
@@ -36,8 +51,23 @@ def as_int(name):
     except ValueError:
         return None
 
-session_id = env("JCODE_HOOK_SESSION_ID") or "unknown"
-safe = "".join(c if c.isalnum() or c in "._-" else "_" for c in session_id)
+# Layered identity: the hook's own env wins, then its payload, then any harness
+# session variable. KCODE_SESSION_ID is last because a nested run inherits the
+# parent's value.
+session_id, session_id_source = env("JCODE_HOOK_SESSION_ID"), "env"
+if not session_id:
+    session_id, session_id_source = field("session_id"), "payload"
+if not session_id:
+    session_id, session_id_source = env("JCODE_SESSION_ID"), "jcode_env"
+if not session_id:
+    for fallback in ("KCODE_SESSION_ID", "CLAUDE_SESSION_ID", "OPENCODE_SESSION_ID"):
+        session_id = env(fallback)
+        if session_id:
+            session_id_source = fallback.lower()
+            break
+if not session_id:
+    session_id_source = "unresolved"
+safe = "".join(c if c.isalnum() or c in "._-" else "_" for c in (session_id or "unresolved"))
 ledger = os.path.join(state_root, "agent-ledger.jsonl")
 session_path = os.path.join(state_root, "current", safe + ".json")
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.") + \
@@ -55,11 +85,12 @@ record = {
     "event": event,
     "harness": harness,
     "session_id": session_id,
+    "session_id_source": session_id_source,
     "hc_terminal_id": env("HC_TERMINAL_ID"),
     "hc_scope": env("HC_SCOPE"),
     "hc_socket": env("HC_TERMINAL_SOCKET") or env("HC_SOCKET"),
-    "cwd": env("JCODE_HOOK_CWD"),
-    "model": env("JCODE_HOOK_MODEL"),
+    "cwd": env("JCODE_HOOK_CWD") or field("cwd"),
+    "model": env("JCODE_HOOK_MODEL") or field("model"),
     "status": env("JCODE_HOOK_STATUS"),
     "source": env("JCODE_HOOK_SOURCE"),
     "duration_ms": as_int("JCODE_HOOK_DURATION_MS"),
@@ -67,10 +98,14 @@ record = {
     "tool": ({"name": env("JCODE_HOOK_TOOL_NAME"), "call_id": env("JCODE_HOOK_TOOL_CALL_ID")}
              if env("JCODE_HOOK_TOOL_NAME") else None),
     "tokens": tokens,
-    "resume": (f"jcode --resume {session_id}" if session_id != "unknown" else None),
+    "resume": (f"jcode --resume {session_id}" if session_id else None),
 }
 with open(ledger, "a", encoding="utf-8") as handle:
     handle.write(json.dumps(record, separators=(",", ":")) + "\n")
+
+# No session id means no per-session file; the ledger line above still records it.
+if not session_id:
+    sys.exit(0)
 
 state = {
     "session_start": "idle",
@@ -103,12 +138,13 @@ previous_tokens = previous.get("tokens") or {}
 accumulate = event == "turn_end"
 snapshot = {
     "session_id": session_id,
+    "session_id_source": session_id_source,
     "harness": previous.get("harness") or harness,
     "hc_terminal_id": env("HC_TERMINAL_ID"),
     "hc_scope": env("HC_SCOPE"),
     "hc_socket": env("HC_TERMINAL_SOCKET") or env("HC_SOCKET"),
-    "cwd": env("JCODE_HOOK_CWD") or previous.get("cwd"),
-    "model": env("JCODE_HOOK_MODEL") or previous.get("model"),
+    "cwd": env("JCODE_HOOK_CWD") or field("cwd") or previous.get("cwd"),
+    "model": env("JCODE_HOOK_MODEL") or field("model") or previous.get("model"),
     "state": state,
     "status": env("JCODE_HOOK_STATUS"),
     "source": env("JCODE_HOOK_SOURCE"),
@@ -117,7 +153,7 @@ snapshot = {
     "started_at": previous.get("started_at") or now,
     "updated_at": now,
     "tokens": {key: next_total(previous_tokens.get(key), tokens.get(key), accumulate) for key in tokens},
-    "resume": (f"jcode --resume {session_id}" if session_id != "unknown" else None),
+    "resume": f"jcode --resume {session_id}",
 }
 
 directory = os.path.dirname(session_path)
@@ -134,6 +170,10 @@ json_escape() {
   printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr -d '\r\n'
 }
 now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-line="{\"ts\":\"$now\",\"event\":\"$(json_escape "$event")\",\"harness\":\"jcode\",\"session_id\":\"$(json_escape "${JCODE_HOOK_SESSION_ID:-unknown}")\",\"hc_terminal_id\":\"$(json_escape "${HC_TERMINAL_ID:-}")\",\"cwd\":\"$(json_escape "${JCODE_HOOK_CWD:-}")\"}"
+# Same layer order as the python path, without a JSON parser.
+sid="${JCODE_HOOK_SESSION_ID:-${JCODE_SESSION_ID:-${KCODE_SESSION_ID:-}}}"
+sid_json="null"
+[ -n "$sid" ] && sid_json="\"$(json_escape "$sid")\""
+line="{\"ts\":\"$now\",\"event\":\"$(json_escape "$event")\",\"harness\":\"jcode\",\"session_id\":$sid_json,\"session_id_source\":\"$([ -n "${JCODE_HOOK_SESSION_ID:-}" ] && echo env || { [ -n "${JCODE_SESSION_ID:-}" ] && echo jcode_env || { [ -n "${KCODE_SESSION_ID:-}" ] && echo kcode_session_id || echo unresolved; }; })\",\"hc_terminal_id\":\"$(json_escape "${HC_TERMINAL_ID:-}")\",\"cwd\":\"$(json_escape "${JCODE_HOOK_CWD:-}")\"}"
 printf '%s\n' "$line" >> "$state_root/agent-ledger.jsonl" 2>/dev/null || exit 0
 exit 0
