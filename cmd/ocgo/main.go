@@ -11,6 +11,7 @@ import (
 
 	"ocgo/internal/adapters/api"
 	"ocgo/internal/adapters/envfile"
+	"ocgo/internal/adapters/proxy"
 	"ocgo/internal/adapters/render"
 	"ocgo/internal/adapters/sessions"
 	"ocgo/internal/app"
@@ -55,11 +56,11 @@ func main() {
 func usage() {
 	fmt.Print(`ocgo — plan usage, projections and capacity for OpenCode Go + MiniMax
 
-  ocgo usage    [--env PATH] [--provider all|ocgo|minimax] [--json] [--no-bar]
+  ocgo usage    [--env PATH] [--provider all|ocgo|minimax|claude] [--json] [--no-bar]
   ocgo burn     [--env PATH] [--provider ...] [--hours 720] [--cells 56] [--canonical] [--json]
   ocgo capacity [--env PATH] [--provider ...] [--sessions DIR ...] [--json]
   ocgo serve    [--env PATH] [--addr 127.0.0.1:8791] [--default-family ocgo]
-                [--priority ocgo,minimax,haiku,luna] [--haiku] [--luna]
+                [--priority ocgo,minimax,claude,luna] [--claude] [--luna]
   ocgo watch    [--env PATH] [--interval 30s] [--once] [--no-clear]
 
   usage     current windows per key (5h / Weekly / Monthly)
@@ -99,6 +100,7 @@ func buildApp(envPath string, sessionDirs []string) *app.App {
 		map[string]ports.UsageSource{
 			"ocgo":    api.NewOpenCode(),
 			"minimax": api.NewMiniMax(),
+			"claude":  proxy.NewClaudeUsage(defaultClaudeAuth()),
 		},
 		sessions.New(sessionDirs...),
 	)

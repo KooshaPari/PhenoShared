@@ -64,6 +64,9 @@ func (s *Server) familyForModel(model, fallback string) string {
 	if model == "" {
 		return fallback
 	}
+	if s.Claude != nil && isClaudeModel(model) {
+		return "claude"
+	}
 	if Families[fallback].Claims(model) {
 		return fallback
 	}
@@ -87,7 +90,15 @@ func (s *Server) tierServesModel(family, tier, model string) bool {
 	if model == "" || tier == family {
 		return true
 	}
+	if isClaudeModel(model) {
+		return tier == "claude"
+	}
 	return Families[tier].Claims(model)
+}
+
+func isClaudeModel(model string) bool {
+	model = strings.ToLower(strings.TrimSpace(model))
+	return strings.HasPrefix(model, "claude")
 }
 
 var cooldown = map[string]time.Duration{
