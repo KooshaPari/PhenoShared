@@ -29,7 +29,7 @@ import { startHubServer } from './backend/hub-server.ts'
 import { ConfigError } from './errors.ts'
 import { defaultViewClientId, openDiscordView } from './ops/discord/view.ts'
 
-const root = 'E:\\koosh\\Agents\\scratch\\rebind-live'
+const root = 'C:\\Users\\koosh\\Agents\\scratch\\rebind-live'
 let discord: DigitalDiscord
 let channelId: string
 let serial = 0
