@@ -58,6 +58,11 @@ hx watch                    # live event stream
    rewriting one file.
 7. **`HERDR_*` present does not mean the TUI is alive.** Verify with `herdr status`
    before believing any pane identifier.
+8. **Task Scheduler cannot reach hc.** A scheduled task runs in a different logon
+   session and the core pipe rejects it (`Access is denied (os error 5)`,
+   `ECONNREFUSED`), while the same user's interactive shell gets 7/7. Measured 2
+   successes in 10 runs. Run periodic hc work from a hook inside a real session
+   instead — `hooks/state/session-start.ps1` does exactly that for fleet naming.
 
 ## Skills: where they live and how they are actually reached
 

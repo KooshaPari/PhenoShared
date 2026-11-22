@@ -1,3 +1,16 @@
+> **Status: the Scheduled Task approach is abandoned — it cannot work on this host.**
+> Measured 10 runs: 2 successes, 8 failures with `Access is denied (os error 5)` and
+> `ECONNREFUSED` on `\\.\pipe\herdr-core-koosh-default.sock`. Task Scheduler runs the
+> task in a different logon session, and the hc core pipe rejects that session even
+> though the same user's interactive shell reaches it fine (`hx doctor` 7/7).
+>
+> The working design is the `session_start` hook: `hooks/state/session-start.ps1`
+> records the ledger entry, then launches `hx fleet autolabel --if-missing --quiet`
+> from inside a real agent session, which inherits `HC_TERMINAL_SOCKET`. Verified
+> live: `33 terminal(s): 0 to label, 9 with a name, 22 unchanged, 2 unnamed`.
+> The task has been removed with `-Uninstall`. Keep this file for the failure
+> evidence and the `--if-missing` contract, not as an installation instruction.
+
 # Periodic autolabel refresh
 
 Terminals appear unnamed as harness sessions rotate: a new pane starts, and its
