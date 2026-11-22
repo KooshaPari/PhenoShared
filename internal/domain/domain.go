@@ -124,9 +124,11 @@ func (k KeyUsage) Window(kind WindowKind) (Window, bool) {
 type DemandStats struct {
 	Sessions          int
 	Requests          int
-	AvgInput          float64
-	AvgOutput         float64
-	AvgCacheRead      float64
+	Mix               TokenMix       // per-request averages across all stores
+	Models            []ModelMix     // per-request averages per model
+	Coverage          map[string]int // field -> requests that recorded it
+	Buckets           []HourBucket   // one per clock hour, chats in flight and requests
+	Concurrency       Concurrency    // average and peak active chats, requests per chat-hour
 	ReqPerHourPerChat float64
 	ChatsPerHour      float64
 	MaxConcurrency    int

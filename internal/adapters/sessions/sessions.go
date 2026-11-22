@@ -24,10 +24,12 @@ type Store struct {
 
 func New(dirs ...string) *Store { return &Store{Dirs: dirs, Workers: 8} }
 
+// tokenUsage uses pointers so an absent field reads as nil (unavailable) rather than zero.
 type tokenUsage struct {
-	InputTokens     int `json:"input_tokens"`
-	OutputTokens    int `json:"output_tokens"`
-	CacheReadTokens int `json:"cache_read_input_tokens"`
+	InputTokens      *int `json:"input_tokens"`
+	OutputTokens     *int `json:"output_tokens"`
+	CacheReadTokens  *int `json:"cache_read_input_tokens"`
+	CacheWriteTokens *int `json:"cache_creation_input_tokens"`
 }
 
 type message struct {
@@ -39,6 +41,7 @@ type message struct {
 type session struct {
 	ID        string    `json:"id"`
 	ShortName string    `json:"short_name"`
+	Model     string    `json:"model"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
 	Messages  []message `json:"messages"`
@@ -46,15 +49,17 @@ type session struct {
 
 // chat is one parsed session reduced to what demand analysis needs.
 type chat struct {
-	id     string
-	name   string
-	turns  int
-	first  time.Time
-	last   time.Time
-	input  int
-	output int
-	cache  int
-	hours  [24]int // requests per hour of day
+	id      string
+	name    string
+	model   string
+	turns   int
+	first   time.Time
+	last    time.Time
+	mix     domain.MixSums
+	models  map[string]*domain.MixSums
+	covered map[string]int // field -> turns that recorded it
+	hours   [24]int        // requests per hour of day
+	buckets map[time.Time]int
 }
 
 // Stats walks every store, aggregates turns inside the window, and returns the measured
@@ -106,15 +111,39 @@ func (s *Store) Stats(_ context.Context, since time.Time) (domain.DemandStats, [
 	var spans []domain.ChatSpan
 	var activeHours float64
 	var earliest, latest time.Time
+	requestsByHour := map[time.Time]int{}
+	var mix domain.MixSums
+	perModel := map[string]*domain.MixSums{}
+	coverage := map[string]int{}
 	for _, parsed := range byID {
 		if parsed.turns == 0 {
 			continue
 		}
 		stats.Sessions++
 		stats.Requests += parsed.turns
-		stats.AvgInput += float64(parsed.input)
-		stats.AvgOutput += float64(parsed.output)
-		stats.AvgCacheRead += float64(parsed.cache)
+		mix.Requests += parsed.mix.Requests
+		mix.Input = addSum(mix.Input, parsed.mix.Input)
+		mix.Output = addSum(mix.Output, parsed.mix.Output)
+		mix.CacheRead = addSum(mix.CacheRead, parsed.mix.CacheRead)
+		mix.CacheWrite = addSum(mix.CacheWrite, parsed.mix.CacheWrite)
+		for field, n := range parsed.covered {
+			coverage[field] += n
+		}
+		for model, sums := range parsed.models {
+			agg := perModel[model]
+			if agg == nil {
+				agg = &domain.MixSums{}
+				perModel[model] = agg
+			}
+			agg.Requests += sums.Requests
+			agg.Input = addSum(agg.Input, sums.Input)
+			agg.Output = addSum(agg.Output, sums.Output)
+			agg.CacheRead = addSum(agg.CacheRead, sums.CacheRead)
+			agg.CacheWrite = addSum(agg.CacheWrite, sums.CacheWrite)
+		}
+		for at, count := range parsed.buckets {
+			requestsByHour[at] += count
+		}
 		for hour, count := range parsed.hours {
 			stats.HourShare[hour] += float64(count)
 		}
@@ -133,10 +162,11 @@ func (s *Store) Stats(_ context.Context, since time.Time) (domain.DemandStats, [
 		}
 	}
 
+	stats.Mix = mix.Mix()
+	stats.Models = modelMixes(perModel)
+	stats.Coverage = coverage
+	stats.Buckets = domain.ConcurrencyByHour(spans, requestsByHour, time.Now().UTC())
 	if stats.Requests > 0 {
-		stats.AvgInput /= float64(stats.Requests)
-		stats.AvgOutput /= float64(stats.Requests)
-		stats.AvgCacheRead /= float64(stats.Requests)
 		for i := range stats.HourShare {
 			stats.HourShare[i] /= float64(stats.Requests)
 		}
@@ -160,7 +190,21 @@ func (s *Store) Stats(_ context.Context, since time.Time) (domain.DemandStats, [
 		stats.ChatsPerHour = float64(stats.Sessions) / stats.Span.Hours()
 	}
 	stats.MaxConcurrency = maxConcurrency(spans)
+	stats.Concurrency = domain.Summarize(stats.Buckets, stats.ReqPerHourPerChat)
 	return stats, spans, nil
+}
+
+func addSum(a, b domain.FieldSum) domain.FieldSum {
+	return domain.FieldSum{Total: a.Total + b.Total, Seen: a.Seen + b.Seen}
+}
+
+func modelMixes(perModel map[string]*domain.MixSums) []domain.ModelMix {
+	out := make([]domain.ModelMix, 0, len(perModel))
+	for model, sums := range perModel {
+		out = append(out, domain.ModelMix{Model: model, TokenMix: sums.Mix()})
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Requests > out[j].Requests })
+	return out
 }
 
 func (s *Store) files() []string {
@@ -191,7 +235,8 @@ func parseChat(path string, since time.Time) *chat {
 	if err := json.Unmarshal(data, &record); err != nil {
 		return nil
 	}
-	parsed := &chat{id: record.ID, name: record.ShortName}
+	parsed := &chat{id: record.ID, name: record.ShortName, model: record.Model,
+		models: map[string]*domain.MixSums{}, covered: map[string]int{}, buckets: map[time.Time]int{}}
 	if parsed.id == "" {
 		parsed.id = strings.TrimSuffix(filepath.Base(path), ".json")
 	}
@@ -201,10 +246,33 @@ func parseChat(path string, since time.Time) *chat {
 		}
 		if msg.Role == "assistant" && msg.TokenUsage != nil {
 			parsed.turns++
-			parsed.input += msg.TokenUsage.InputTokens
-			parsed.output += msg.TokenUsage.OutputTokens
-			parsed.cache += msg.TokenUsage.CacheReadTokens
 			parsed.hours[msg.Timestamp.UTC().Hour()]++
+			parsed.buckets[msg.Timestamp.UTC().Truncate(time.Hour)]++
+			usage := msg.TokenUsage
+			model := parsed.model
+			if model == "" {
+				model = "unknown"
+			}
+			sums := parsed.models[model]
+			if sums == nil {
+				sums = &domain.MixSums{}
+				parsed.models[model] = sums
+			}
+			for _, target := range []*domain.MixSums{&parsed.mix, sums} {
+				target.Requests++
+				target.Input.Add(usage.InputTokens)
+				target.Output.Add(usage.OutputTokens)
+				target.CacheRead.Add(usage.CacheReadTokens)
+				target.CacheWrite.Add(usage.CacheWriteTokens)
+			}
+			for field, value := range map[string]*int{
+				"input": usage.InputTokens, "output": usage.OutputTokens,
+				"cache_read": usage.CacheReadTokens, "cache_write": usage.CacheWriteTokens,
+			} {
+				if value != nil {
+					parsed.covered[field]++
+				}
+			}
 		}
 		if parsed.first.IsZero() || msg.Timestamp.Before(parsed.first) {
 			parsed.first = msg.Timestamp

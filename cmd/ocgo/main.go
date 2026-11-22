@@ -134,6 +134,7 @@ func runBurn(args []string) error {
 	canonical := fs.Bool("canonical", false, "start each cycle at its boundary with zero usage")
 	canonicalWindow := fs.String("canonical-window", "all", "all | monthly | weekly — which cycles the canonical clock applies to")
 	asJSON := fs.Bool("json", false, "machine-readable output")
+	detail := fs.Bool("detail", false, "per-request token mix, concurrency, and calendar projections")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -166,6 +167,19 @@ func runBurn(args []string) error {
 		return render.JSON(os.Stdout, reports)
 	}
 	render.Burn(os.Stdout, reports, time.Now().UTC(), *hours, *cells)
+	if *detail {
+		instance := buildApp(*env, defaultSessionDirs())
+		stats, _, err := instance.Demand.Stats(ctx, domain.MonthStart(time.Now().UTC()))
+		if err != nil {
+			return err
+		}
+		rows, err := instance.MeasureCapacity(ctx, *provider)
+		if err != nil {
+			return err
+		}
+		fmt.Println()
+		render.Capacity(os.Stdout, stats, rows, true)
+	}
 	if *canonical {
 		fmt.Printf("\ncanonical clock: each cycle starts at its boundary with zero usage; resets are injections (%s)\n", *canonicalWindow)
 	}
@@ -177,6 +191,7 @@ func runCapacity(args []string) error {
 	env := fs.String("env", defaultEnv(), "env file holding the API keys")
 	provider := fs.String("provider", "all", "all | ocgo | minimax")
 	asJSON := fs.Bool("json", false, "machine-readable output")
+	detail := fs.Bool("detail", false, "per-request token mix, concurrency, and 5h/weekly/monthly calendar projections")
 	var dirs stringSlice
 	fs.Var(&dirs, "sessions", "session store directory (repeatable)")
 	if err := fs.Parse(args); err != nil {
@@ -203,7 +218,7 @@ func runCapacity(args []string) error {
 			"measured": stats, "capacity": rows, "chats": spans,
 		})
 	}
-	render.Capacity(os.Stdout, stats, rows)
+	render.Capacity(os.Stdout, stats, rows, *detail)
 	return nil
 }
 

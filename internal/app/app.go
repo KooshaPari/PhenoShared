@@ -232,6 +232,10 @@ type Capacity struct {
 	PercentPerRequest map[domain.WindowKind]float64
 	RequestsSupported map[domain.WindowKind]float64
 	HoursSupported    map[domain.WindowKind]float64
+	Headroom          map[domain.WindowKind]float64
+	RequestsPerHour   float64
+	PctPerHour        map[domain.WindowKind]float64
+	Projection        map[domain.WindowKind]domain.WindowProjection
 }
 
 // MeasureCapacity calibrates percent-per-request from the current window and the observed
@@ -268,10 +272,15 @@ func (a *App) MeasureCapacity(ctx context.Context, provider string) ([]Capacity,
 		cap := Capacity{Provider: name, Requests: stats.Requests,
 			PercentPerRequest: map[domain.WindowKind]float64{},
 			RequestsSupported: map[domain.WindowKind]float64{},
-			HoursSupported:    map[domain.WindowKind]float64{}}
+			HoursSupported:    map[domain.WindowKind]float64{},
+			Headroom:          map[domain.WindowKind]float64{},
+			PctPerHour:        map[domain.WindowKind]float64{},
+			Projection:        map[domain.WindowKind]domain.WindowProjection{},
+			RequestsPerHour:   stats.Concurrency.ReqPerHour}
 		for _, kind := range domain.KindOrder {
 			var consumed, headroom float64
 			var keysWithKind int
+			var resetsAt time.Time
 			for _, key := range keys {
 				if key.Err != nil {
 					continue
@@ -283,35 +292,53 @@ func (a *App) MeasureCapacity(ctx context.Context, provider string) ([]Capacity,
 				keysWithKind++
 				consumed += w.Used
 				headroom += 100 - w.Used
+				if !w.ResetsAt.IsZero() && (resetsAt.IsZero() || w.ResetsAt.Before(resetsAt)) {
+					resetsAt = w.ResetsAt
+				}
 			}
 			if keysWithKind == 0 {
 				continue
 			}
+			cap.Headroom[kind] = headroom
 			// Percent-per-request calibration: the pool burned `consumed` points while the
 			// sessions logged `stats.Requests` turns. Capped windows understate demand, which
-			// makes the resulting figure optimistic — reported as such by the caller.
-			ppr := 0.0
+			// makes the resulting figure optimistic, reported as such by the caller.
 			if stats.Requests > 0 && consumed > 0 {
-				ppr = consumed / float64(stats.Requests)
+				cap.PercentPerRequest[kind] = consumed / float64(stats.Requests)
 			}
-			if ppr == 0 {
-				continue
+			// Recent rate in percent points per hour: measured requests per hour over the
+			// lookback, times percent per request. Linear, so it feeds the calendar projection.
+			pctPerHour := 0.0
+			if ppr := cap.PercentPerRequest[kind]; ppr > 0 {
+				pctPerHour = domain.RecentRequestRate(stats.Buckets, now, lookbackFor(kind)) * ppr
 			}
-			cap.PercentPerRequest[kind] = ppr
-			cap.RequestsSupported[kind] = headroom / ppr
-			if rate := requestsPerHour(stats); rate > 0 {
-				// A window can only carry its own period of demand: a 5h window refills before a
-				// month's worth of requests could ever be served.
-				hours := cap.RequestsSupported[kind] / rate
-				if limit := kind.Period().Hours(); hours > limit {
-					hours = limit
+			cap.PctPerHour[kind] = pctPerHour
+			cap.Projection[kind] = domain.ProjectWindow(kind, now, headroom, pctPerHour, resetsAt)
+			if ppr := cap.PercentPerRequest[kind]; ppr > 0 {
+				cap.RequestsSupported[kind] = headroom / ppr
+				if rate := requestsPerHour(stats); rate > 0 {
+					// A window can only carry its own period of demand: a 5h window refills before a
+					// month's worth of requests could ever be served.
+					hours := cap.RequestsSupported[kind] / rate
+					if limit := kind.Period().Hours(); hours > limit {
+						hours = limit
+					}
+					cap.HoursSupported[kind] = hours
 				}
-				cap.HoursSupported[kind] = hours
 			}
 		}
 		out = append(out, cap)
 	}
 	return out, nil
+}
+
+// lookbackFor is the recent-rate window used for a projection: the last hour for the 5h
+// window, and the last day for the longer ones, so a single quiet hour does not dominate.
+func lookbackFor(kind domain.WindowKind) time.Duration {
+	if kind == domain.FiveHour {
+		return time.Hour
+	}
+	return 24 * time.Hour
 }
 
 func requestsPerHour(stats domain.DemandStats) float64 {

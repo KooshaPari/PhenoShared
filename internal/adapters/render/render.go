@@ -174,13 +174,25 @@ func Timeline(steps []domain.SimStep, cells int) string {
 	return b.String()
 }
 
-// Capacity renders the measured demand and the headroom it buys.
-func Capacity(w io.Writer, stats domain.DemandStats, rows []app.Capacity) {
+// Capacity renders the measured demand and the headroom it buys. detail adds the per-request
+// token mix, per-model rows, concurrency, and calendar projections.
+func Capacity(w io.Writer, stats domain.DemandStats, rows []app.Capacity, detail bool) {
 	fmt.Fprintln(w, "── measured demand")
-	fmt.Fprintf(w, "   sessions %d | requests %d | avg in %.0f tok | avg out %.0f tok | cache read %.0f tok\n",
-		stats.Sessions, stats.Requests, stats.AvgInput, stats.AvgOutput, stats.AvgCacheRead)
-	fmt.Fprintf(w, "   %.2f req/h/chat | %.2f chats/h | peak concurrency %d | span %s\n",
-		stats.ReqPerHourPerChat, stats.ChatsPerHour, stats.MaxConcurrency, Humanize(stats.Span))
+	fmt.Fprintf(w, "   sessions %d | requests %d | span %s\n",
+		stats.Sessions, stats.Requests, Humanize(stats.Span))
+	fmt.Fprintf(w, "   %.2f req/h/chat | %.2f chats/h | peak concurrency %d\n",
+		stats.ReqPerHourPerChat, stats.ChatsPerHour, stats.MaxConcurrency)
+	if detail {
+		writeMix(w, "   per request, all models", stats.Mix)
+		for _, model := range stats.Models {
+			writeMix(w, "   per request, "+model.Model, model.TokenMix)
+		}
+		c := stats.Concurrency
+		fmt.Fprintf(w, "   concurrency: %d busy hour(s) | avg %.2f active chats/h | peak %d\n",
+			c.BusyHours, c.AvgActive, c.PeakActive)
+		fmt.Fprintf(w, "   requests/h = %.2f active × %.2f req/chat-h = %.2f (measured %.2f)\n",
+			c.AvgActive, c.ReqPerChatHour, c.ReqPerHour, c.MeasuredReqHour)
+	}
 	for _, row := range rows {
 		fmt.Fprintf(w, "\n── %s capacity (%d requests measured)\n", row.Provider, row.Requests)
 		for _, kind := range domain.KindOrder {
@@ -192,6 +204,71 @@ func Capacity(w io.Writer, stats domain.DemandStats, rows []app.Capacity) {
 				kind, row.PercentPerRequest[kind], requests,
 				Humanize(time.Duration(row.HoursSupported[kind]*float64(time.Hour))))
 		}
+		if detail {
+			for _, kind := range domain.KindOrder {
+				proj, ok := row.Projection[kind]
+				if !ok {
+					continue
+				}
+				writeProjection(w, kind, proj, row.PctPerHour[kind])
+			}
+		}
+	}
+}
+
+// writeMix prints one per-request mix line. Absent fields print "n/a", never zero.
+func writeMix(w io.Writer, label string, mix domain.TokenMix) {
+	if mix.Requests == 0 {
+		fmt.Fprintf(w, "%s: no requests (no per-request averages)\n", label)
+		return
+	}
+	if !hasCounts(mix) {
+		fmt.Fprintf(w, "%s (%d req): token counts unavailable in store\n", label, mix.Requests)
+		return
+	}
+	fmt.Fprintf(w, "%s (%d req): uncached %s | cache write %s | cache read %s | output %s tok\n",
+		label, mix.Requests, avgField(mix.Uncached), avgField(mix.CacheWrite),
+		avgField(mix.CacheRead), avgField(mix.Output))
+}
+
+func avgField(f domain.MixField) string {
+	if !f.Available {
+		return "n/a"
+	}
+	return fmt.Sprintf("%.0f", f.Avg)
+}
+
+// hasCounts reports whether any field of a mix was recorded by the store at all.
+func hasCounts(mix domain.TokenMix) bool {
+	return mix.Uncached.Available || mix.Output.Available ||
+		mix.CacheRead.Available || mix.CacheWrite.Available
+}
+
+// writeProjection prints the calendar projection for one window: exhaustion, drought, and the
+// per-hour (5h) or per-day samples.
+func writeProjection(w io.Writer, kind domain.WindowKind, p domain.WindowProjection, pctPerHour float64) {
+	if !p.Available {
+		fmt.Fprintf(w, "   %-8s projection unavailable (no measured rate)\n", kind)
+		return
+	}
+	fmt.Fprintf(w, "   %-8s headroom %.1f%% | rate %.3f%%/h | ", kind, p.HeadroomPct, pctPerHour)
+	if p.ExhaustAt.IsZero() {
+		fmt.Fprintln(w, "exhaustion: none before reset")
+	} else {
+		fmt.Fprintf(w, "exhausts %s\n", p.ExhaustAt.Format("2006-01-02 15:04Z"))
+	}
+	if !p.DroughtFrom.IsZero() {
+		fmt.Fprintf(w, "            drought %s → %s\n",
+			p.DroughtFrom.Format("2006-01-02 15:04Z"), p.DroughtTo.Format("2006-01-02 15:04Z"))
+	}
+	if len(p.Hourly) > 0 {
+		for _, s := range p.Hourly {
+			fmt.Fprintf(w, "            +%02dh %s  %5.1f%%\n", int(s.At.Sub(p.Hourly[0].At).Hours()),
+				s.At.Format("15:04Z"), s.Percent)
+		}
+	}
+	for _, s := range p.Daily {
+		fmt.Fprintf(w, "            %s  %5.1f%%\n", s.At.Format("2006-01-02"), s.Percent)
 	}
 }
 
