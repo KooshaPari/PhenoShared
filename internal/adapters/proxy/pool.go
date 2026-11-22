@@ -96,6 +96,20 @@ func (s *Server) tierServesModel(family, tier, model string) bool {
 	return Families[tier].Claims(model)
 }
 
+// bridgeOwns reports whether an OAuth bridge can serve the requested model. An empty model
+// (no field set) is allowed through so the bridge may apply its own default.
+func (s *Server) bridgeOwns(name, model string) bool {
+	if model == "" {
+		return true
+	}
+	switch name {
+	case "claude":
+		return isClaudeModel(model)
+	}
+	// luna is the generic last resort and may answer any id, so it is never restricted here.
+	return true
+}
+
 func isClaudeModel(model string) bool {
 	model = strings.ToLower(strings.TrimSpace(model))
 	return strings.HasPrefix(model, "claude")

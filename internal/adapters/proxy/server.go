@@ -343,7 +343,13 @@ func (s *Server) walk(w http.ResponseWriter, r *http.Request, family, session, p
 	body []byte, streamWanted bool) (bool, int) {
 
 	lastStatus := 0
-	for _, step := range s.tiers(family, session, ModelOf(body)) {
+	requested := ModelOf(body)
+	for _, step := range s.tiers(family, session, requested) {
+		// A tier that cannot own the requested model is skipped outright. Sending a MiniMax id to
+		// the Claude bridge only produces a 404 and then a wrong-provider answer from Luna.
+		if step.bridge != nil && !s.bridgeOwns(step.name, requested) {
+			continue
+		}
 		if step.bridge != nil {
 			if step.bridge.Serve(s, r, w, body, streamWanted) {
 				return true, 0
