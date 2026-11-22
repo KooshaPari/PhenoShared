@@ -9,6 +9,8 @@ import {
   agentStartArgv,
   paneSplitArgv,
   planTaskSteps,
+  readTasksFile,
+  resolveTasksPath,
   runFanout,
   statePath,
   worktreeCreateArgv,
@@ -124,5 +126,47 @@ try {
 } finally {
   rmSync(tmpRoot, { recursive: true, force: true });
 }
+
+check("resolveTasksPath prefers the workspace cwd from context", () => {
+  const ws = mkdtempSync(path.join(os.tmpdir(), "fanout-ws-"));
+  const other = mkdtempSync(path.join(os.tmpdir(), "fanout-other-"));
+  const cwd = process.cwd();
+  try {
+    writeFileSync(path.join(ws, "tasks.json"), "[]");
+    const env = { HERDR_PLUGIN_CONTEXT_JSON: JSON.stringify({ workspace_cwd: ws }) };
+    process.chdir(other);
+    assert.equal(resolveTasksPath("tasks.json", env), path.join(ws, "tasks.json"));
+  } finally {
+    process.chdir(cwd);
+    rmSync(ws, { recursive: true, force: true });
+    rmSync(other, { recursive: true, force: true });
+  }
+});
+
+check("resolveTasksPath reports every searched path when the file is missing", () => {
+  const empty = mkdtempSync(path.join(os.tmpdir(), "fanout-none-"));
+  try {
+    const env = { HERDR_PLUGIN_CONTEXT_JSON: JSON.stringify({ workspace_cwd: empty }) };
+    assert.throws(
+      () => resolveTasksPath("absent-tasks.json", env),
+      /tasks file not found: absent-tasks\.json \(searched:/,
+    );
+  } finally {
+    rmSync(empty, { recursive: true, force: true });
+  }
+});
+
+check("readTasksFile tolerates a UTF-8 BOM", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "fanout-bom-"));
+  try {
+    const file = path.join(dir, "tasks.json");
+    writeFileSync(file, "\uFEFF" + JSON.stringify([{ id: "T-1", branch: "b", kind: "codex", prompt: "p" }]));
+    const tasks = readTasksFile(file);
+    assert.equal(tasks.length, 1);
+    assert.equal(tasks[0].id, "T-1");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 
 console.log(`\nself-check: ${passed} checks passed`);

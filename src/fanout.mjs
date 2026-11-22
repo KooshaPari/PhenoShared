@@ -411,10 +411,30 @@ async function runOne(task, ctx, state, env) {
   }
 }
 
+export function resolveTasksPath(tasksOpt, env = process.env) {
+  if (path.isAbsolute(tasksOpt)) return tasksOpt;
+  const candidates = [];
+  const wsCwd = repoFromContext(env);
+  if (wsCwd) candidates.push(path.resolve(wsCwd, tasksOpt));
+  candidates.push(path.resolve(process.cwd(), tasksOpt));
+  if (env.HERDR_PLUGIN_ROOT) candidates.push(path.resolve(env.HERDR_PLUGIN_ROOT, tasksOpt));
+  candidates.push(path.resolve(tasksOpt));
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) return candidate;
+  }
+  const err = new Error(`tasks file not found: ${tasksOpt} (searched: ${candidates.join("; ")})`);
+  err.searched = candidates;
+  throw err;
+}
+
+export function readTasksFile(file) {
+  const raw = readFileSync(file, "utf8").replace(/^\uFEFF/, "");
+  return validateTasks(JSON.parse(raw));
+}
+
 export async function runFanout(opts, env = process.env) {
-  const tasksPath = path.resolve(opts.tasks);
-  if (!existsSync(tasksPath)) throw new Error(`tasks file not found: ${tasksPath}`);
-  const tasks = validateTasks(JSON.parse(readFileSync(tasksPath, "utf8")));
+  const tasksPath = resolveTasksPath(opts.tasks, env);
+  const tasks = readTasksFile(tasksPath);
 
   const repo = opts.repo || repoFromContext(env) || process.cwd();
   const ctxBase = preflight({ repo, tasks, env });
