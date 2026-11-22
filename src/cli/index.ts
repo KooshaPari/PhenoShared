@@ -33,6 +33,17 @@ import type {
   Terminal,
 } from "../rpc/schema.ts";
 import {
+  appendAudit,
+  applyPlan,
+  auditPath,
+  describeCandidate,
+  planAutolabel,
+  readCustomTitles,
+  sessionIdOf,
+  type AutolabelTerminal,
+  type Candidate,
+} from "./autolabel.ts";
+import {
   herdrStaleKeys,
   isStrictTransportFailure,
   resolveSelf,
@@ -47,7 +58,7 @@ interface Parsed {
 
 const VERSION = "0.1.0";
 /** Only these flags take a following value; everything else is boolean. */
-const VALUE_FLAGS = new Set(["timeout", "lines", "label", "name", "cwd", "line"]);
+const VALUE_FLAGS = new Set(["timeout", "lines", "label", "name", "cwd", "line", "only"]);
 const EXIT_OK = 0;
 const EXIT_ERROR = 1;
 const EXIT_USAGE = 2;
@@ -729,17 +740,111 @@ async function commandFleet(parsed: Parsed): Promise<number> {
       return EXIT_OK;
     }
 
+    case "autolabel": {
+      return commandAutolabel(parsed);
+    }
+
     case undefined:
     case "help":
     case "-h":
       process.stdout.write(
-        "usage: hx fleet ls|spawn [--self]|get [--self]|read [--self]|send [--self]|keys [--self]|wait [--self]|kill [--self]|rm [--self]|label [--self] k=v\n",
+        "usage: hx fleet ls|spawn [--self]|get [--self]|read [--self]|send [--self]|keys [--self]|wait [--self]|kill [--self]|rm [--self]|label [--self] k=v|autolabel [--dry-run|--apply] [--force] [--only <address>] [--json]\n",
       );
       return verb === undefined ? EXIT_USAGE : EXIT_OK;
 
     default:
       process.stderr.write(`unknown fleet verb: ${verb}\n`);
       return EXIT_USAGE;
+  }
+}
+
+/**
+ * `hx fleet autolabel` - propose (default) or apply display names.
+ * Dry-run issues no writes; `--apply` merges labels and audits every change.
+ */
+async function commandAutolabel(parsed: Parsed): Promise<number> {
+  const apply = parsed.flags.apply === true;
+  const force = parsed.flags.force === true;
+  const only = flagString(parsed, "only") ?? null;
+  const json = useJson(parsed);
+
+  const client = await HcClient.connect();
+  try {
+    const listed: ListResult = await client.call("terminal.list", { all: false });
+    const terminals = (listed.terminals ?? []) as AutolabelTerminal[];
+    if (only && !terminals.some((terminal) => terminal.address === only)) {
+      process.stderr.write(`no live terminal ${only}\n`);
+      return EXIT_ERROR;
+    }
+
+    // Missing Python or an absent/locked DB degrades to titles and animals.
+    const customTitles = readCustomTitles(terminals.map(sessionIdOf));
+    const plan = planAutolabel(terminals, { force, only, customTitles });
+    const candidates: Candidate[] = plan.candidates;
+
+    let outcomes: Awaited<ReturnType<typeof applyPlan>> = [];
+    const auditErrors: string[] = [];
+    if (apply) {
+      const byAddress = new Map(terminals.map((terminal) => [terminal.address, terminal] as const));
+      outcomes = await applyPlan(plan, byAddress, (terminal, labels) =>
+        client.call("terminal.label", { terminal, labels }),
+      );
+      // The audit is best-effort: a read-only home must not undo a label write.
+      for (const outcome of outcomes) {
+        try {
+          appendAudit(outcome);
+        } catch (error) {
+          auditErrors.push(error instanceof Error ? error.message : String(error));
+        }
+      }
+    }
+
+    const failed = outcomes.filter((outcome) => !outcome.ok);
+    if (json) {
+      printJson({
+        dryRun: !apply,
+        apply,
+        only,
+        force,
+        summary: plan.summary,
+        candidates,
+        ...(apply
+          ? {
+              applied: outcomes.map((outcome) => ({
+                address: outcome.candidate.address,
+                name: outcome.candidate.proposedName,
+                from: outcome.candidate.currentName,
+                source: outcome.candidate.source,
+                ok: outcome.ok,
+                error: outcome.error ?? null,
+                labels: outcome.labels,
+              })),
+              audit: auditPath(),
+              auditErrors,
+            }
+          : {}),
+      });
+    } else {
+      for (const candidate of candidates) process.stdout.write(`${describeCandidate(candidate)}\n`);
+      const summary = plan.summary;
+      process.stdout.write(
+        `\n${summary.terminals} terminal(s): ${summary.wouldLabel} to label, ` +
+          `${summary.skippedExisting} with a name, ${summary.unchanged} unchanged, ${summary.noName} unnamed\n`,
+      );
+      if (!apply) {
+        process.stdout.write("dry run: no labels written (use --apply)\n");
+      } else {
+        const ok = outcomes.filter((outcome) => outcome.ok).length;
+        process.stdout.write(`applied ${ok}/${outcomes.length} label write(s); audit ${auditPath()}\n`);
+        for (const outcome of outcomes) {
+          if (!outcome.ok) process.stderr.write(`failed ${outcome.candidate.address}: ${outcome.error}\n`);
+        }
+        for (const error of auditErrors) process.stderr.write(`audit warning: ${error}\n`);
+      }
+    }
+    return failed.length > 0 ? EXIT_ERROR : EXIT_OK;
+  } finally {
+    client.close();
   }
 }
 
