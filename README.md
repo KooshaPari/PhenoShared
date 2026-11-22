@@ -54,6 +54,27 @@ $ node lib/hc-rpc.mjs doc.get '{"name":"quota"}'
 `resets_in_minutes` is computed from the provider's `resets_at` epoch at publish time, so consumers do not
 have to guess a timebase.
 
+## fanout.mjs verified run
+
+```
+$ node bin/fanout.mjs --tasks tasks.json --repo <repo> --worktree-root E:\koosh\Agents\tmp\wt --dry-run
+fanout: 2 task(s), repo <repo>, dry run
+  worktree-add: git -C <repo> worktree add -b t-1-demo E:\koosh\Agents\tmp\wt\fanout-test\t-1-demo
+  hc-run:       hc run --bg --name t-1-demo --cwd <worktree> --label fanout=T-1 codex
+
+$ node bin/fanout.mjs --tasks tasks.json --repo <repo> --command "pwsh -NoProfile -Command ..."
+fanout: T-1 started t5j
+fanout: T-2 started t5k
+fanout: 2 started, 0 failed; state C:\Users\koosh\.hc-fanout\run-….json
+```
+
+`hc get t5j` reported `labels={"fanout":"T-1",...}` and `exit=0`; `hc read` showed the expected output in
+both worktrees. Test worktrees and branches were removed after verification.
+
+Safety: refuses when the repo is dirty, requires an explicit `--tasks`, and `--command` lets the plumbing be
+tested without spending a model call. Prompt delivery uses `hc send --if idle --wait`, so an agent is never
+typed into before it is ready.
+
 ## Privacy
 
 The collector reads local counters only: message/request counts, token totals, plan name, reset timestamps.
