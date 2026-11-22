@@ -1,0 +1,9 @@
+# Snippet for ~/.jcode/config.toml on a fleet host.
+# Merge these keys into the existing [hooks] table; do not replace a table that already has entries.
+# The hook is display-only metadata: jcode's own reporter stays the lifecycle authority.
+
+[hooks]
+turn_start    = ["~/.jcode/hooks/herdr-jcode-meta.sh"]
+turn_end      = ["~/.jcode/hooks/herdr-jcode-meta.sh"]
+session_start = ["~/.jcode/hooks/herdr-jcode-meta.sh"]
+session_end   = ["~/.jcode/hooks/herdr-jcode-meta.sh"]

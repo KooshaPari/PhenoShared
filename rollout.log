@@ -1,0 +1,9 @@
+04:58:19 mac unreachable (attempt 1/12)
+04:58:19 nixos unreachable (attempt 1/12)
+04:58:19 sleeping 300s
+05:03:20 mac unreachable (attempt 2/12)
+05:03:21 nixos unreachable (attempt 2/12)
+05:03:21 sleeping 300s
+05:08:22 mac unreachable (attempt 3/12)
+05:08:23 nixos unreachable (attempt 3/12)
+05:08:23 sleeping 300s
