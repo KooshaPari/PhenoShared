@@ -66,10 +66,22 @@ fact, not a hook fact — the hook fired before the model refused.
   `\\.\pipe\herdr-core-koosh-default.sock`; macOS falls through to `hc connect` because
   no `HC_TERMINAL_SOCKET` was exported in a plain ssh shell. Inside a real hc terminal it
   should pick the socket up normally. `HC_TERMINAL_ID` is likewise unset outside a session.
-- **`jcode` is v0.84.0 here** (desk runs v1.0.3). It has no `jcode mcp` subcommand, so
-  MCP registration cannot be listed the way it is on the desk. The config entry is
-  written in the same `servers` shape the file already used; treat jcode MCP support on
-  the mac as unverified until a newer build is installed.
+- **`jcode` was v0.84.0 and is now v1.0.3** (matching the desk). `jcode update` downloads
+  into `~/.jcode/builds/versions/<ver>/` and points `~/.jcode/builds/current/jcode` at it,
+  but the PATH entry `/opt/homebrew/bin/jcode` was a symlink to the stale
+  `~/bin/jcode`, so the old build kept winning. Repointed:
+
+  ```
+  ln -sfn ~/.jcode/builds/current/jcode /opt/homebrew/bin/jcode
+  ```
+
+  The old binary is untouched at `~/bin/jcode`, so reverting is one `ln -sfn` away.
+  After the repoint, `jcode --version` → `v1.0.3 (a0ae514c4)` and MCP is verified:
+
+  ```
+  jcode mcp list      → hx-mcp [stdio; enabled]
+  jcode mcp test hx-mcp → Connected … Tools: 11 (fleet_get … self_info)
+  ```
 - **Legacy hook commands were replaced.** The mac previously pointed `turn_start`,
   `turn_end`, `session_start` and `post_tool` at `~/.orca/agent-hooks/jcode-hook.sh`,
   `~/bin/jcode-combined-herdr-hook` and `~/bin/jcode-herdr-report` — the deprecated herdr
