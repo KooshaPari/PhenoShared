@@ -1,0 +1,5 @@
+# Keep shell scripts LF on every platform: CRLF breaks `sh` on macOS/NixOS.
+*.sh text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.js text eol=lf
