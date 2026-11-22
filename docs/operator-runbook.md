@@ -59,6 +59,44 @@ hx watch                    # live event stream
 7. **`HERDR_*` present does not mean the TUI is alive.** Verify with `herdr status`
    before believing any pane identifier.
 
+## Skills: where they live and how they are actually reached
+
+| Harness | Skills directory | All six advertised? |
+|---|---|---|
+| Jcode / KCode | `~/.jcode/skills/<name>/SKILL.md` | yes |
+| Codex | `~/.codex/skills/<name>/SKILL.md` | **no — budget cap** |
+| OpenCode | `%APPDATA%\opencode\skills\<name>\SKILL.md` | yes |
+
+`~/.config/opencode` is inert on opencode 1.18.x; the live root is `%APPDATA%\opencode`.
+
+### The Codex skills budget, measured
+
+Codex prints on stderr:
+
+```
+Exceeded skills context budget. All skill descriptions were removed and 1097
+additional skills were not included in the model-visible skills list.
+```
+
+So with ~1,436 skills on this box, only **339** are advertised, cutting alphabetically at
+`dispatch`. One merged budget across all roots, not one per root (observed split:
+r2:4, r1:159, r0:158, plugin roots 18). Only `cost-discipline` of our six survives.
+
+Two fixes do **not** work, verified by measurement:
+
+- `-c features.omit_skill_descriptions=true` — the advertised block already carries no
+  descriptions; entry count and the missing five are unchanged (133,727 vs 133,780 bytes
+  is noise).
+- `skill_search` — `codex features list` reports it true, but the tool is not exposed.
+  Asked directly inside `codex exec`, the model answers that it has no such tool.
+
+What does work: **name the skill explicitly**, e.g. `Use the $worktree-hygiene skill:`
+followed by the task. Codex then reads `~/.codex/skills/worktree-hygiene/SKILL.md`
+regardless of the advertised list. Verified by reading back section headings from the file.
+
+Do not prune `~/.codex/skills` to make room. It is not our directory, and 1,097 of those
+skills are not ours to delete.
+
 ## Relocation state
 
 C: crossed the 500,000,000,000-byte threshold (446 GB free at last measure). Policy:
