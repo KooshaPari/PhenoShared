@@ -97,16 +97,32 @@ fi
 # ---------------------------------------------------------------- herdr app (mac only, optional)
 if [ "$WITH_APP" -eq 1 ] && [ "$OS" = "Darwin" ]; then
   say "herdr app (GUI)"
-  run "curl -fsSL https://releases.herdr.dev/app/install.sh | sh"
+  if [ -d "/Applications/Herdr.app" ] || [ -d "${HOME}/.config/herdr-app" ]; then
+    say "app already installed: skipping the installer"
+  else
+    run "curl -fsSL https://releases.herdr.dev/app/install.sh | sh"
+  fi
   APP="${HOME}/.config/herdr-app"
   run "mkdir -p '$APP/mods'"
-  for m in herdr-agent-usage auto-tabs scopes-sidebar scopes-tabs; do
+  for m in herdr-agent-usage auto-tabs scopes-sidebar scopes-tabs pane-labels; do
     if [ -d "$(dirname "$0")/share/mods/$m" ]; then
-      run "cp -R '$(dirname "$0")/share/mods/$m' '$APP/mods/'"
+      if [ -d "$APP/mods/$m" ] && [ "$m" != "herdr-agent-usage" ]; then
+        say "mod $m already present: keeping the host copy"
+      else
+        if [ -d "$APP/mods/$m" ]; then
+          run "cp -R '$APP/mods/$m' '$APP/mods/$m.bak-fleet-$(date +%Y%m%d-%H%M%S)'"
+        fi
+        run "cp -R '$(dirname "$0")/share/mods/$m' '$APP/mods/'"
+      fi
     fi
   done
   if [ -f "$(dirname "$0")/share/layouts/scopes.json" ]; then
-    run "mkdir -p '$APP/layouts' && cp '$(dirname "$0")/share/layouts/scopes.json' '$APP/layouts/'"
+    run "mkdir -p '$APP/layouts'"
+    if [ -f "$APP/layouts/scopes.json" ]; then
+      say "existing scopes layout: backing up"
+      run "cp '$APP/layouts/scopes.json' '$APP/layouts/scopes.json.bak-fleet-$(date +%Y%m%d-%H%M%S)'"
+    fi
+    run "cp '$(dirname "$0")/share/layouts/scopes.json' '$APP/layouts/'"
   fi
 fi
 
