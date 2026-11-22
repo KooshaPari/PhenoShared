@@ -36,7 +36,8 @@ install_on() {
   local flags="--tui-only"
   [ "$host" = "mac" ] && flags="--with-app"
   log "installing on $host ($flags)"
-  hc exec --on "$host" --timeout 900 "cd \$HOME/$(basename "$KIT_DIR") && bash install.sh $flags" || return 1
+  # install, then verify: a non-zero verify means the host is not actually ready, so the host stays pending.
+  hc exec --on "$host" --timeout 900 "cd \$HOME/$(basename "$KIT_DIR") && bash install.sh $flags && bash verify.sh" || return 1
 }
 
 declare -A DONE
