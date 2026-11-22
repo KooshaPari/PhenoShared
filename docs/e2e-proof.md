@@ -167,6 +167,19 @@ ok
    Ledger afterwards: still 2 lines, same mtime, same last record. No `turn_end`,
    no `session_start`, no `post_tool` row.
 
+5. During the same window two further records did appear, and they are **not** hook
+   evidence. Both carry `"session_id":"manual-adapter-check"`, `"model":"manual"` and
+   null tokens/duration:
+
+```
+{"ts":"2026-11-22T04:21:14.812Z","event":"turn_end","harness":"kcode","session_id":"manual-adapter-check",...,"model":"manual","status":"ok",...}
+{"ts":"2026-11-22T04:24:06.424Z","event":"turn_end","harness":"kcode","session_id":"manual-adapter-check",...,"model":"manual","status":"ok",...}
+```
+
+   Those are the hook script invoked by hand with `JCODE_HOOK_*` set, exactly like the
+   older `hx-wiring-check` record (`model:"wiring-check"`). Every record in the ledger
+   today is a manual probe, not a harness-fired event.
+
 ### Why they cannot fire (root cause)
 
 The bundled hook contract (`docs/HOOKS.md`) defines hooks as **single command
