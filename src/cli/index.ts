@@ -25,6 +25,7 @@ import {
   type ResolveResult,
   type TransportDescriptor,
 } from "../rpc/socket.ts";
+import { spawnParentParams } from "../rpc/spawn.ts";
 import type {
   HelloResult,
   ListResult,
@@ -63,7 +64,7 @@ interface Parsed {
 
 const VERSION = "0.1.0";
 /** Only these flags take a following value; everything else is boolean. */
-const VALUE_FLAGS = new Set(["timeout", "lines", "label", "name", "cwd", "line", "only"]);
+const VALUE_FLAGS = new Set(["timeout", "lines", "label", "name", "cwd", "line", "only", "parent"]);
 const EXIT_OK = 0;
 const EXIT_ERROR = 1;
 const EXIT_USAGE = 2;
@@ -629,12 +630,17 @@ async function commandFleet(parsed: Parsed): Promise<number> {
       const spawnLabels = parseLabels(flagStrings(parsed, "label"));
       if (Object.keys(spawnLabels).length > 0) params.labels = spawnLabels;
       if (parsed.flags["no-notify"] === true) params.no_notify = true;
-      if (parsed.flags["no-parent"] === true) params.no_parent = true;
       if (parsed.flags["outlive-parent"] === true) params.outlive_parent = true;
       if (parsed.flags.keep === true) params.keep = true;
       if (parsed.flags.rm === true) params.rm = true;
-      const caller = resolveSelf().hcTerminalId;
-      if (caller) params.caller = caller;
+      // Explicit --parent wins, then --no-parent, else HC_TERMINAL_ID.
+      Object.assign(
+        params,
+        spawnParentParams({
+          parent: flagString(parsed, "parent"),
+          noParent: parsed.flags["no-parent"] === true,
+        }),
+      );
       if (timeoutSeconds !== undefined) params.timeout = timeoutSeconds;
       const terminal = await withClient(parsed, (client) =>
         client.call("terminal.run", params, {
@@ -1006,7 +1012,7 @@ global flags:
   --timeout <seconds>                 per-call timeout (rpc, fleet send/wait/spawn)
 
 fleet spawn:
-  hx fleet spawn --name <n> [--label k=v]... [--cwd <dir>] [--line "<shell>"] [--wait] [--no-parent]
+  hx fleet spawn --name <n> [--label k=v]... [--cwd <dir>] [--line "<shell>"] [--wait] [--parent <addr>|--no-parent]
   hx fleet spawn --name <n> [--label k=v]... -- <program> [args...]
 `;
 
