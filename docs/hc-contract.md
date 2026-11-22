@@ -72,6 +72,26 @@ take the schema defaults.
 | `machine.rm` | `machine*` | `RemoveResult` |
 | `rpc.discover` | - | OpenRPC document |
 
+## `caller` and `parent` on `terminal.run`
+
+Two different fields, measured against core 0.1.21:
+
+| sent | resulting `parent` |
+|---|---|
+| `parent: "tX"` | `"tX"` |
+| `caller: "tX"` and no `parent` | `"tX"` (this core derives it from the caller) |
+| `no_parent: true` | `null`, and `die_with_parent` is `false` |
+| neither | `null` through the API; the CLI ("started from a terminal") fills it in |
+
+`parent` is what owns the child's news, receives `no_notify`-suppressed notes
+and is the terminal that dies with it. `caller` is attribution for the request.
+Send both explicitly: relying on derivation means a spawn is only as correct as
+whatever `HC_TERMINAL_ID` the calling process inherited. `src/rpc/spawn.ts`
+resolves them (`parentForSpawn`, `spawnParentParams`) so `hx fleet spawn` sends
+the caller's address as the parent unless `--parent`/`--no-parent` says
+otherwise. Without that, a command run from a shell nested under another agent
+adopts the wrong parent.
+
 ## Wire details that matter
 
 - **Errors** are `{code, message, data:{kind, hint?}}`. `kind` is stable and is
