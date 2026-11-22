@@ -99,6 +99,10 @@ What does work: **name the skill explicitly**, e.g. `Use the $worktree-hygiene s
 followed by the task. Codex then reads `~/.codex/skills/worktree-hygiene/SKILL.md`
 regardless of the advertised list. Verified by reading back section headings from the file.
 
+There is also an advertised entry point: `a-skills-index` sorts before the cut and lists
+all six with when-to-use guidance, so a Codex session can discover them even though the
+five are not individually advertised. Verified PRESENT in the 339-entry catalog.
+
 Do not prune `~/.codex/skills` to make room. It is not our directory, and 1,097 of those
 skills are not ours to delete.
 
