@@ -8,7 +8,7 @@ import { DigitalDiscord } from 'discord-digital-twin/src'
 import { openNativeDiscordWatch } from './watch.ts'
 import { classifyIncoming, readEchoMarker, stripEchoMarker } from './echo.ts'
 
-const root = 'E:\\koosh\\Agents\\scratch\\native-discord'
+const root = 'C:\\Users\\koosh\\Agents\\scratch\\native-discord'
 let twin: DigitalDiscord
 let channelId: string
 beforeAll(async () => {

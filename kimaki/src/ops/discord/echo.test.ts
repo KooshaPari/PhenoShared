@@ -12,7 +12,7 @@ import {
   type EchoMessage,
 } from './echo.ts'
 
-const root = 'E:\\koosh\\Agents\\scratch\\discord-echo'
+const root = 'C:\\Users\\koosh\\Agents\\scratch\\discord-echo'
 const OTHER_BOT_ID = '910000000000000001'
 const HUMAN_ID = '910000000000000002'
 let twin: DigitalDiscord
