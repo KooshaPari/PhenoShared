@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"math/rand"
 	"net/http"
 	"strconv"
 	"strings"
@@ -40,6 +41,7 @@ type Server struct {
 	Luna          *Luna
 	Priority      []string
 	Sticky        *Sticky
+	SessionCap    int
 	FreeAlias     string
 	FreeModels    []string
 	Logger        *log.Logger
@@ -50,6 +52,9 @@ type Server struct {
 	freeMu    sync.Mutex
 	freeCache []string
 	freeAt    time.Time
+
+	placeMu sync.Mutex
+	placeRN *rand.Rand
 }
 
 // New builds a server with sane defaults.
@@ -63,10 +68,12 @@ func New(keys ports.KeySource) *Server {
 		Heal:          true,
 		Priority:      append([]string(nil), domain.DefaultPriority...),
 		Sticky:        NewSticky(12 * time.Hour),
+		SessionCap:    domain.DefaultSessionCap,
 		FreeAlias:     "free",
 		SessionID:     fmt.Sprintf("ocgo-%d", time.Now().UnixNano()),
 		Logger:        log.New(io.Discard, "", 0),
 		client:        &http.Client{Timeout: 0}, // streaming: no global deadline
+		placeRN:       rand.New(rand.NewSource(time.Now().UnixNano())),
 	}
 	for name := range Families {
 		s.Pools[name] = newPool(name)
@@ -113,7 +120,7 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 		s.writeJSON(w, http.StatusOK, map[string]any{
 			"ok": true, "families": s.counts(), "reloads": s.reloads.Load(),
 			"heal": s.Heal, "luna": s.Luna != nil,
-			"priority": s.Priority,
+			"priority": s.Priority, "sessionCap": s.SessionCap,
 		})
 		return
 	case "/pool", "/pools", "/pool/status":
@@ -246,13 +253,74 @@ func (s *Server) chain(family string) []tier {
 	return tiers
 }
 
+// tiers orders the fallback chain for one request.
+//
+// A session that already has a provider pin keeps that provider first, even when the provider
+// is at its session cap: moving a live conversation would discard the provider-side KV cache,
+// so stickiness always wins. A session with no pin is a NEW placement and is chosen uniformly
+// at random among providers below the cap. If nothing has capacity the chain keeps its plain
+// priority order, so the request is still served and the pin is learned from the outcome.
+func (s *Server) tiers(family, session string) []tier {
+	base := s.chain(family)
+	if s.Sticky == nil || session == "" {
+		return base
+	}
+	if pinned := s.Sticky.Provider(session); pinned != "" {
+		return prefer(base, pinned)
+	}
+	placed, ok := s.place(base)
+	if !ok {
+		return base
+	}
+	return prefer(base, placed)
+}
+
+// place asks the domain to pick a provider for a new session. Only pooled tiers are placement
+// candidates: bridges are OAuth logins without a per-session key to pin. Candidates are passed
+// in chain order so the injected rand makes the choice reproducible.
+func (s *Server) place(tiers []tier) (string, bool) {
+	active := s.Sticky.ActiveByProvider()
+	providers := make([]domain.Provider, 0, len(tiers))
+	for _, step := range tiers {
+		if step.pool == nil {
+			continue
+		}
+		providers = append(providers, domain.Provider{
+			Name:   step.name,
+			Active: active[step.name],
+			Usable: step.pool.Len() > 0 && len(step.pool.Candidates(1)) > 0,
+		})
+	}
+	s.placeMu.Lock()
+	defer s.placeMu.Unlock()
+	if s.placeRN == nil {
+		s.placeRN = rand.New(rand.NewSource(time.Now().UnixNano()))
+	}
+	return domain.Place(providers, s.SessionCap, s.placeRN)
+}
+
+// prefer moves the named tier to the front, preserving the order of the rest.
+func prefer(tiers []tier, name string) []tier {
+	for i, step := range tiers {
+		if step.name != name {
+			continue
+		}
+		out := make([]tier, 0, len(tiers))
+		out = append(out, step)
+		out = append(out, tiers[:i]...)
+		out = append(out, tiers[i+1:]...)
+		return out
+	}
+	return tiers
+}
+
 // walk tries every tier until one answers. It reports whether the client was served and the
 // last retryable status seen, for the final error message.
 func (s *Server) walk(w http.ResponseWriter, r *http.Request, family, session, path string,
 	body []byte, streamWanted bool) (bool, int) {
 
 	lastStatus := 0
-	for _, step := range s.chain(family) {
+	for _, step := range s.tiers(family, session) {
 		if step.bridge != nil {
 			if step.bridge.Serve(s, w, body, streamWanted) {
 				return true, 0
@@ -266,7 +334,8 @@ func (s *Server) walk(w http.ResponseWriter, r *http.Request, family, session, p
 		for _, key := range s.candidates(step.pool, session) {
 			committed, status := s.attempt(w, r, step.pool, key, upstream, path, body, streamWanted)
 			if committed {
-				s.Sticky.PinKey(session, key.ID) // keep this conversation on this key for cache warmth
+				s.Sticky.PinKey(session, key.ID)         // keep this conversation on this key for cache warmth
+				s.Sticky.PinProvider(session, step.name) // and on this provider, even at the session cap
 				return true, 0
 			}
 			if status != 0 {

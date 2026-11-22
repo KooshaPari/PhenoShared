@@ -33,6 +33,8 @@ func runServe(args []string) error {
 	stickyTTL := fs.Duration("sticky-ttl", 12*time.Hour, "how long a session keeps its pinned key and model")
 	priority := fs.String("priority", "ocgo,minimax,luna",
 		"fallback order: pooled families, then the luna OAuth login")
+	sessionCap := fs.Int("session-cap", 3,
+		"concurrently active sessions a provider accepts before new sessions go elsewhere")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -48,6 +50,7 @@ func runServe(args []string) error {
 	server.FreeModels = splitList(*freeModels)
 	server.Priority = splitList(*priority)
 	server.Sticky = proxy.NewSticky(*stickyTTL)
+	server.SessionCap = *sessionCap
 	if *sessionID != "" {
 		server.SessionID = *sessionID
 	}
@@ -75,7 +78,7 @@ func runServe(args []string) error {
 	if len(server.FreeModels) > 0 || *freeAlias != "" {
 		fmt.Printf("ocgo serve: alias %s (sticky %s)\n", server.DescribeAlias(), *stickyTTL)
 	}
-	fmt.Printf("ocgo serve: priority %v\n", server.Priority)
+	fmt.Printf("ocgo serve: priority %v  session cap %d\n", server.Priority, server.SessionCap)
 
 	httpServer := &http.Server{
 		Addr:              *addr,

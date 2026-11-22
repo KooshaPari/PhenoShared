@@ -29,10 +29,11 @@ type Sticky struct {
 }
 
 type stickyEntry struct {
-	keyID   string
-	model   string
-	failed  map[string]bool
-	expires time.Time
+	keyID    string
+	provider string
+	model    string
+	failed   map[string]bool
+	expires  time.Time
 }
 
 // NewSticky builds the session affinity table. TTL bounds how long an idle session keeps its
@@ -113,6 +114,56 @@ func (s *Sticky) PinKey(session, keyID string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.entry(session).keyID = keyID
+}
+
+// Provider returns the pinned provider for a session while the pin is fresh. It never creates
+// an entry, so asking about an unknown session costs nothing and does not start a TTL.
+func (s *Sticky) Provider(session string) string {
+	if s == nil || session == "" {
+		return ""
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	entry, ok := s.entries[session]
+	if !ok || time.Now().After(entry.expires) {
+		return ""
+	}
+	return entry.provider
+}
+
+// PinProvider records which provider serves a session. The pin is independent of the key pin:
+// a session keeps its provider even when that provider is at the session cap, because moving
+// it would throw away the provider's KV cache.
+func (s *Sticky) PinProvider(session, provider string) {
+	if s == nil || session == "" || provider == "" {
+		return
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.entry(session).provider = provider
+}
+
+// ActiveByProvider counts sessions that are active on each provider. A session is active while
+// it has a provider pin and has made a request within the TTL, which entry() refreshes. Expired
+// entries are dropped as they are counted, so the result is always current.
+func (s *Sticky) ActiveByProvider() map[string]int {
+	counts := map[string]int{}
+	if s == nil {
+		return counts
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	now := time.Now()
+	for session, entry := range s.entries {
+		if now.After(entry.expires) {
+			delete(s.entries, session)
+			continue
+		}
+		if entry.provider != "" {
+			counts[entry.provider]++
+		}
+	}
+	return counts
 }
 
 // Model resolves an alias to a concrete model, choosing once per session and keeping it.
