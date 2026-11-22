@@ -37,12 +37,33 @@ From the desk, over the `hc` channel (no ssh keys needed):
 `rollout.sh` polls hosts that are asleep, streams a tar of this directory through `hc exec ... -i`,
 runs `install.sh` there with a 900 s budget, and reports which hosts are still pending.
 
-## Status at time of writing
+## Status: both hosts applied and verified
 
-Both `mac` and `nixos` were unreachable from the desk (`hc exec` returned
-`unavailable: no answer within 20 s`, and plain `ssh mac`/`ssh nixos` timed out too), so nothing has
-been applied remotely yet. The kit is committed and ready; running `rollout.sh` when they are awake is
-the only remaining step.
+| Host | Result | Evidence |
+|---|---|---|
+| `nixos` | `RESULT: ready` | herdr 0.9.5 (nix profile), hc 0.1.21, config parses, `hc server` responds, codex integration v10, jcode hook executable |
+| `mac` | `RESULT: ready` | herdr 0.9.5 (Homebrew), hc 0.1.21, config parses, `hc server` responds, codex v10 / copilot v4 / opencode v13 / hermes v5 current, jcode hook executable, 30 app mods and `scopes.json` layout in place |
+
+Both were rolled out over the working ssh wrapper (`C:\Users\koosh\Agents\bin\ssh.cmd`), because plain `ssh`
+on this desk is the broken Windows OpenSSH 8.0p1 build. `hc exec --on mac uname -s` and
+`hc exec --on nixos uname -s` now both answer, so the `hc machine` records were rebuilt to use that wrapper
+as their transport.
+
+### Two real bugs this rollout exposed
+
+1. **A malformed PATH line broke every non-login ssh command on nixos.** `~/.bashrc` line 1 read
+   `export PATH="\$HOME/.local/bin:\$PATH"` — escaped dollars, so `PATH` became a literal string. That made
+   `uname`, `ls`, `ln` and `hc` all "not found" for `ssh host <cmd>`, while `bash -lc` still worked because a
+   login shell re-derives PATH from `/etc/profile`. Fixed in place; `hc machine add` then succeeded.
+2. **`~/.nix-profile/bin` is a read-only nix store path**, so hc cannot be symlinked there. The machine
+   transport therefore relies on `~/.local/bin` being on PATH, which the repaired `.bashrc` now provides.
+
+### Rollout behaviour
+
+- `--with-app` skips the GUI installer when the app is already present, backs up an existing
+  `scopes.json` before replacing it, and keeps a host's existing mod copies except `herdr-agent-usage`
+  (which carries the local `python` resolution fix).
+- `verify.sh` is the acceptance gate: rollout only marks a host done when it exits 0.
 
 ## Notes
 
