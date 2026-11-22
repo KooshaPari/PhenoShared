@@ -107,6 +107,13 @@ func (p *Pool) Sync(refs []ports.KeyRef) {
 	}
 }
 
+// Len reports how many keys the pool currently holds.
+func (p *Pool) Len() int {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return len(p.keys)
+}
+
 // Candidates returns up to limit keys, ready ones first, then the ones recovering soonest.
 func (p *Pool) Candidates(limit int) []*Key {
 	p.mu.Lock()

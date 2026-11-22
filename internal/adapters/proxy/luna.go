@@ -85,29 +85,38 @@ func (l *Luna) credentials() (lunaCredentials, error) {
 	}, nil
 }
 
-// serveLuna synthesises an OpenAI-shaped answer from the Responses backend.
-func (s *Server) serveLuna(w http.ResponseWriter, body []byte, streamWanted bool) {
+// serveLuna synthesises an OpenAI-shaped answer from the Responses backend. It reports false
+// only when nothing was written to the client, so the chain can still try another tier.
+func (s *Server) serveLuna(w http.ResponseWriter, body []byte, streamWanted bool) bool {
+	if s.Luna == nil {
+		return false
+	}
 	var chat map[string]any
 	if err := json.Unmarshal(body, &chat); err != nil {
 		s.writeJSON(w, http.StatusBadRequest, map[string]any{"error": map[string]string{"message": "body is not JSON"}})
-		return
+		return true
 	}
 	if streamWanted {
+		resp, err := s.Luna.open(s.Luna.payload(chat))
+		if err != nil {
+			s.Logger.Printf("luna unavailable: %v", err)
+			return false
+		}
+		defer resp.Body.Close()
 		w.Header().Set("Content-Type", "text/event-stream")
 		w.Header().Set("Cache-Control", "no-cache")
 		w.Header().Set("x-ocgo-pool-fallback", s.Luna.Model)
 		w.WriteHeader(http.StatusOK)
 		flusher, _ := w.(http.Flusher)
-		if err := s.Luna.stream(chat, w, flusher); err != nil {
+		if err := s.Luna.relay(resp.Body, chat, w, flusher); err != nil {
 			s.Logger.Printf("luna failed: %v", err)
 		}
-		return
+		return true
 	}
 	text, err := s.Luna.complete(chat)
 	if err != nil {
-		s.writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": map[string]string{
-			"message": "luna fallback failed: " + err.Error()}})
-		return
+		s.Logger.Printf("luna unavailable: %v", err)
+		return false
 	}
 	s.writeJSON(w, http.StatusOK, map[string]any{
 		"id": "chatcmpl-luna", "object": "chat.completion", "created": time.Now().Unix(),
@@ -118,6 +127,7 @@ func (s *Server) serveLuna(w http.ResponseWriter, body []byte, streamWanted bool
 			"finish_reason": "stop",
 		}},
 	})
+	return true
 }
 
 func (l *Luna) payload(chat map[string]any) map[string]any {
@@ -224,7 +234,11 @@ func (l *Luna) stream(chat map[string]any, out io.Writer, flusher http.Flusher) 
 		return err
 	}
 	defer resp.Body.Close()
+	return l.relay(resp.Body, chat, out, flusher)
+}
 
+// relay converts an already-open Responses event stream into Chat Completions chunks.
+func (l *Luna) relay(body io.Reader, chat map[string]any, out io.Writer, flusher http.Flusher) error {
 	model, _ := chat["model"].(string)
 	if model == "" {
 		model = l.Model
@@ -243,7 +257,7 @@ func (l *Luna) stream(chat map[string]any, out io.Writer, flusher http.Flusher) 
 	}
 	emit(map[string]any{"role": "assistant", "content": ""}, "")
 
-	reader := bufio.NewReaderSize(resp.Body, 64*1024)
+	reader := bufio.NewReaderSize(body, 64*1024)
 	for {
 		line, readErr := reader.ReadBytes('\n')
 		trimmed := bytes.TrimSpace(line)

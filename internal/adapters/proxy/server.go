@@ -11,9 +11,11 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"time"
 
+	"ocgo/internal/domain"
 	"ocgo/internal/ports"
 )
 
@@ -36,10 +38,19 @@ type Server struct {
 	SessionID     string
 	HealTestAfter int
 	Luna          *Luna
+	Haiku         *Claude
+	Priority      []string
+	Sticky        *Sticky
+	FreeAlias     string
+	FreeModels    []string
 	Logger        *log.Logger
 
 	client  *http.Client
 	reloads atomic.Int64
+
+	freeMu    sync.Mutex
+	freeCache []string
+	freeAt    time.Time
 }
 
 // New builds a server with sane defaults.
@@ -51,6 +62,9 @@ func New(keys ports.KeySource) *Server {
 		MaxAttempts:   3,
 		Timeout:       10 * time.Minute,
 		Heal:          true,
+		Priority:      append([]string(nil), domain.DefaultPriority...),
+		Sticky:        NewSticky(12 * time.Hour),
+		FreeAlias:     "free",
 		SessionID:     fmt.Sprintf("ocgo-%d", time.Now().UnixNano()),
 		Logger:        log.New(io.Discard, "", 0),
 		client:        &http.Client{Timeout: 0}, // streaming: no global deadline
@@ -99,7 +113,8 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 	case "/healthz", "/health":
 		s.writeJSON(w, http.StatusOK, map[string]any{
 			"ok": true, "families": s.counts(), "reloads": s.reloads.Load(),
-			"heal": s.Heal, "luna": s.Luna != nil,
+			"heal": s.Heal, "luna": s.Luna != nil, "haiku": s.Haiku != nil,
+			"priority": s.Priority,
 		})
 		return
 	case "/pool", "/pools", "/pool/status":
@@ -131,7 +146,7 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	family, upstream, upstreamPath := s.resolve(r.URL.Path)
+	family, _, upstreamPath := s.resolve(r.URL.Path)
 	body, err := io.ReadAll(io.LimitReader(r.Body, 64<<20))
 	if err != nil {
 		s.writeJSON(w, http.StatusBadRequest, map[string]any{"error": map[string]string{"message": err.Error()}})
@@ -141,29 +156,163 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 		upstreamPath += "?" + r.URL.RawQuery
 	}
 
-	pool := s.Pools[family]
-	streamWanted := bytes.Contains(bytes.ToLower(bytes.ReplaceAll(body, []byte(" "), nil)), []byte(`"stream":true`))
-	lastStatus := 0
+	// Session affinity: resolve a model alias once per conversation and pin the key that serves
+	// it, so the provider's prompt cache stays warm across turns.
+	session := SessionID(r.Header.Get, body)
+	requestedModel := ModelOf(body)
+	if resolved, ok := s.resolveModel(ctx, family, session, body); ok {
+		body = resolved
+	}
 
-	for _, key := range pool.Candidates(s.MaxAttempts) {
-		committed, status := s.attempt(w, r, pool, key, upstream, upstreamPath, body, streamWanted)
-		if committed {
-			return
+	streamWanted := bytes.Contains(bytes.ToLower(bytes.ReplaceAll(body, []byte(" "), nil)), []byte(`"stream":true`))
+
+	served, lastStatus := s.walk(w, r, family, session, upstreamPath, body, streamWanted)
+
+	// Alias failover: if the pinned -free model failed, move the session to the next one and
+	// retry. Without this a dead free model would pin a conversation until the TTL expired.
+	for !served && requestedModel != "" {
+		next := s.aliasFailover(ctx, family, session, requestedModel)
+		if next == "" {
+			break
 		}
-		if status != 0 {
-			lastStatus = status
+		if rewritten, ok := RewriteModel(body, next); ok {
+			body = rewritten
 		}
+		served, _ = s.walk(w, r, family, session, upstreamPath, body, streamWanted)
+	}
+	if served {
+		return
 	}
 
 	s.Logger.Printf("%s %s%s exhausted (last=%d)", r.Method, family, upstreamPath, lastStatus)
-	if s.Luna != nil {
-		s.serveLuna(w, body, streamWanted)
-		return
-	}
 	s.writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": map[string]any{
-		"message": "all keys in this pool are rate limited or failing",
-		"type":    "pool_exhausted", "lastStatus": lastStatus,
+		"message": "every pool and fallback login is rate limited or failing",
+		"type":    "pool_exhausted",
 	}})
+}
+
+// tier is one rung of the fallback chain: a pooled family or an OAuth bridge.
+type tier struct {
+	name   string
+	pool   *Pool
+	bridge *Bridge
+}
+
+// Bridge answers a request from a subscription login instead of a pooled key. Serve reports
+// false only when nothing was written to the client, so the next tier can still try.
+type Bridge struct {
+	Name  string
+	Serve func(s *Server, w http.ResponseWriter, body []byte, streamWanted bool) bool
+}
+
+// bridge resolves a priority entry to a configured OAuth bridge, or nil for a pooled tier.
+func (s *Server) bridge(name string) *Bridge {
+	switch name {
+	case "haiku":
+		if s.Haiku == nil {
+			return nil
+		}
+		return &Bridge{Name: name, Serve: (*Server).serveHaiku}
+	case "luna":
+		if s.Luna == nil {
+			return nil
+		}
+		return &Bridge{Name: name, Serve: (*Server).serveLuna}
+	default:
+		return nil
+	}
+}
+
+// chain orders the tiers to try for a request that resolved to `family`: the requested
+// family first, then the configured priority. Unconfigured bridges and empty pools drop out,
+// and the OAuth bridges are repeated at the end so haiku and luna get a second chance at
+// each other if the first login refuses.
+func (s *Server) chain(family string) []tier {
+	order := s.Priority
+	if len(order) == 0 {
+		order = domain.DefaultPriority
+	}
+	var tiers []tier
+	var bridges []tier
+	for _, name := range domain.PriorityAfter(order, family) {
+		if bridge := s.bridge(name); bridge != nil {
+			bridges = append(bridges, tier{name: name, bridge: bridge})
+			continue
+		}
+		if pool, ok := s.Pools[name]; ok && pool.Len() > 0 {
+			tiers = append(tiers, tier{name: name, pool: pool})
+		}
+	}
+	tiers = append(tiers, bridges...)
+	if len(bridges) > 1 {
+		for i := len(bridges) - 1; i >= 0; i-- {
+			tiers = append(tiers, bridges[i])
+		}
+	}
+	return tiers
+}
+
+// walk tries every tier until one answers. It reports whether the client was served and the
+// last retryable status seen, for the final error message.
+func (s *Server) walk(w http.ResponseWriter, r *http.Request, family, session, path string,
+	body []byte, streamWanted bool) (bool, int) {
+
+	lastStatus := 0
+	for _, step := range s.chain(family) {
+		if step.bridge != nil {
+			if step.bridge.Serve(s, w, body, streamWanted) {
+				return true, 0
+			}
+			continue
+		}
+		upstream := Families[step.name].Upstream
+		if upstream == "" {
+			continue
+		}
+		for _, key := range s.candidates(step.pool, session) {
+			committed, status := s.attempt(w, r, step.pool, key, upstream, path, body, streamWanted)
+			if committed {
+				s.Sticky.PinKey(session, key.ID) // keep this conversation on this key for cache warmth
+				return true, 0
+			}
+			if status != 0 {
+				lastStatus = status
+			}
+		}
+	}
+	return false, lastStatus
+}
+
+// candidates orders the keys to try: the session's pinned key first (cache-warm), then the
+// normal rotation. A successful attempt re-pins the session to whichever key served it.
+func (s *Server) candidates(pool *Pool, session string) []*Key {
+	rotation := pool.Candidates(s.MaxAttempts)
+	if s.Sticky == nil || session == "" {
+		return rotation
+	}
+	pinned := s.Sticky.Key(session, func(id string) bool {
+		for _, key := range rotation {
+			if key.ID == id {
+				return true
+			}
+		}
+		return false
+	})
+	if pinned == "" {
+		return rotation
+	}
+	ordered := make([]*Key, 0, len(rotation))
+	for _, key := range rotation {
+		if key.ID == pinned {
+			ordered = append(ordered, key)
+		}
+	}
+	for _, key := range rotation {
+		if key.ID != pinned {
+			ordered = append(ordered, key)
+		}
+	}
+	return ordered
 }
 
 func (s *Server) counts() map[string]int {
