@@ -231,3 +231,6 @@ func (s *stringSlice) Set(value string) error {
 	*s = append(*s, value)
 	return nil
 }
+
+// splitList parses a comma-separated flag into trimmed, de-duplicated values.
+func splitList(value string) []string { return domain.SplitList(value) }
