@@ -1,9 +1,17 @@
-# Hermes hook adapter — written, not yet wired
+# Hermes hook adapter — staged, no supported host on this desk
 
-Status: **adapter complete, wiring blocked.** Hermes runs inside WSL
-(`FedoraLinux-Desk`, `HERMES_HOME=/root/.hermes`), and every `wsl.exe` call currently
-fails with `Wsl/Service/WSAETIMEDOUT`. Wiring needs a shell inside that distro, so it
-cannot be finished or verified from Windows until WSL responds.
+Status: **adapter complete; deliberately not wired.** Hermes is invoked on this desk via
+`C:\Users\koosh\bin\hermes.cmd`, which runs `/root/.local/bin/hermes` inside the WSL
+distro `FedoraLinux-Desk`. WSL is **deprecated by operator policy** (NixOS is meant to
+absorb it), so wiring a hook into WSL would put new work on a surface that is being
+retired. That is a scope decision, not a technical blocker.
+
+The remaining option is a non-WSL Linux host. `nixos` is registered in hc but returned
+`no answer within 20 s` when probed, so it could not be checked or used either.
+
+Consequence: Hermes sessions on this desk do **not** appear in the shared ledger, and
+that is acceptable while WSL is on its way out. Keep this adapter for the host that
+replaces it.
 
 ## What Hermes actually provides (verified from `hermes --help` / `hermes hooks --help`)
 
@@ -34,7 +42,10 @@ session_id_source, hc_terminal_id, cwd, model, status, tool, tokens, resume`. It
 writes `state/current/<session>.json` so the pane state is readable without hc.
 It exits 0 unconditionally; a hook must never break a session.
 
-## Remaining steps, once WSL responds
+## Remaining steps, once a supported Linux host exists
+
+These are the same steps whether the host is NixOS, a future replacement VM, or a
+container — nothing here depends on WSL specifically.
 
 ```sh
 # 1. copy the adapter in
