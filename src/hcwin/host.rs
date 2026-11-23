@@ -130,12 +130,33 @@ impl Host for WindowsCoreHost {
                 cwd: job.get("cwd").and_then(Value::as_str).map(String::from),
             })
         });
-        // A terminal whose foreground job *is* its shell is idle, which is what
-        // the capture reads as "nothing but the shell is running".
-        let idle = match (&running, shell) {
-            (Some(job), Some(shell)) => job.pid == shell,
-            (Some(_), None) => false,
-            (None, _) => true,
+        // A terminal whose foreground job *is* its own root process is idle
+        // only when that process is a shell. A terminal Herdr Core started as
+        // `terminal.run(argv=["jcode.exe"])` has the agent itself as its root,
+        // and its argv is the identity, not an idle prompt.
+        let shell_name = running.as_ref().and_then(|job| {
+            job.name
+                .clone()
+                .or_else(|| job.argv0.clone())
+                .or_else(|| job.argv.as_ref().and_then(|argv| argv.first().cloned()))
+        });
+        let idle = match &running {
+            None => true,
+            Some(job) => {
+                let is_root = shell.is_some_and(|shell| job.pid == shell);
+                let names_a_shell = job
+                    .name
+                    .as_deref()
+                    .or(job.argv0.as_deref())
+                    .or_else(|| {
+                        job.argv
+                            .as_deref()
+                            .and_then(|argv| argv.first())
+                            .map(String::as_str)
+                    })
+                    .is_some_and(crate::model::is_shell_name);
+                is_root && names_a_shell
+            }
         };
         let (foreground_processes, foreground_process_group_id) = match running {
             Some(job) if !idle => {
@@ -149,6 +170,7 @@ impl Host for WindowsCoreHost {
             shell_pid: shell,
             foreground_process_group_id,
             foreground_processes,
+            shell_name,
         })
     }
 

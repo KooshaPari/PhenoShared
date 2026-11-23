@@ -119,12 +119,8 @@ pub fn run(cli: Cli) -> Result<i32> {
         }
         Action::Save { workspace } => {
             let mut host = open_host(cli.host, cli.socket.as_deref(), &socket, &config)?;
-            let snapshot = crate::capture::capture(
-                &mut host,
-                &store.session,
-                workspace.as_deref(),
-                &config,
-            )?;
+            let snapshot =
+                crate::capture::capture(&mut host, &store.session, workspace.as_deref(), &config)?;
             let _lock = store
                 .try_lock()?
                 .context("another save or restore holds the session lock")?;
@@ -178,7 +174,7 @@ pub fn run(cli: Cli) -> Result<i32> {
                 let Some(command) = pane.command.as_ref() else {
                     continue;
                 };
-                let line = match shell_line(command)? {
+                let line = match shell_line(command, pane_shell(&mut *host, &entry.pane_id)?)? {
                     Some(line) => line,
                     None => {
                         refused.push(json!({"pane_id": entry.pane_id, "why": "argv cannot be written exactly on one shell line"}));
@@ -254,9 +250,20 @@ fn read_snapshot(store: &crate::store::Store, named: Option<&Path>) -> Result<Sn
     store.read_snapshot(&path)
 }
 
-/// The one shell line that runs `command` unchanged, or `None` when it cannot
-/// be written without altering its arguments.
-fn shell_line(command: &CommandSpec) -> Result<Option<String>> {
+/// The program a pane is idling in, by name.
+///
+/// The pane's own root process is what a typed line is interpreted by, and its
+/// name decides the line's grammar. A root whose program is not named is
+/// reported as no shell rather than guessed at, so the line keeps the spelling
+/// that is valid for `cmd.exe` and every POSIX shell.
+fn pane_shell(host: &mut dyn Host, pane_id: &str) -> Result<Option<String>> {
+    Ok(host.process_info(pane_id)?.shell_name)
+}
+
+/// One typed line that runs `command` unchanged, in the grammar of `shell`.
+///
+/// `None` when the arguments cannot be written without altering them.
+fn shell_line(command: &CommandSpec, shell: Option<String>) -> Result<Option<String>> {
     let (argv, null_stdio) = match command {
         CommandSpec::Program { argv } => (argv.clone(), [false; 3]),
         CommandSpec::ProgramNullStdio { argv, null_stdio } => (argv.clone(), *null_stdio),
@@ -277,6 +284,15 @@ fn shell_line(command: &CommandSpec) -> Result<Option<String>> {
             Some(quoted) => line.push_str(&quoted),
             None => return Ok(None),
         }
+    }
+    // PowerShell reads the first quoted word as a string expression and would
+    // only print it. The call operator runs it, and takes the arguments as it
+    // finds them, so the rest of the line is unchanged.
+    if shell
+        .as_deref()
+        .is_some_and(crate::model::is_powershell_name)
+    {
+        line.insert_str(0, "& ");
     }
     Ok(Some(line))
 }
@@ -355,7 +371,7 @@ mod tests {
             argv: vec!["rg".into(), "needle".into(), ".".into()],
         };
         assert_eq!(
-            shell_line(&command).expect("line").as_deref(),
+            shell_line(&command, None).expect("line").as_deref(),
             Some("rg needle .")
         );
     }
@@ -372,7 +388,7 @@ mod tests {
             null_stdio: [false; 3],
         };
         assert_eq!(
-            shell_line(&command).expect("line").as_deref(),
+            shell_line(&command, None).expect("line").as_deref(),
             Some(
                 "C:\\Users\\koosh\\.local\\bin\\jcode.exe --resume 0f3d2c1b-4a59-4e8f-9b1c-2d3e4f5a6b7c"
             )
@@ -385,8 +401,35 @@ mod tests {
             argv: vec!["rg".into(), "two words".into()],
         };
         assert_eq!(
-            shell_line(&command).expect("line").as_deref(),
+            shell_line(&command, None).expect("line").as_deref(),
             Some("rg \"two words\"")
+        );
+    }
+
+    #[test]
+    fn a_powershell_runs_a_quoted_program_through_the_call_operator() {
+        let command = CommandSpec::Agent {
+            executable: "C:\\Users\\koosh\\jcode.exe".into(),
+            agent: AgentKind::Jcode,
+            session_id: "0f3d2c1b-4a59-4e8f-9b1c-2d3e4f5a6b7c".into(),
+            session_mode: AgentSessionMode::Resume,
+            claude_config_dir: None,
+            claude_home: None,
+            null_stdio: [false; 3],
+        };
+        // A path with no space needs no quotes, and PowerShell still needs to
+        // be told the word is a command rather than an expression.
+        assert_eq!(
+            shell_line(&command, Some("pwsh.exe".into()))
+                .expect("line")
+                .as_deref(),
+            Some("& C:\\Users\\koosh\\jcode.exe --resume 0f3d2c1b-4a59-4e8f-9b1c-2d3e4f5a6b7c")
+        );
+        assert_eq!(
+            shell_line(&command, Some("cmd.exe".into()))
+                .expect("line")
+                .as_deref(),
+            Some("C:\\Users\\koosh\\jcode.exe --resume 0f3d2c1b-4a59-4e8f-9b1c-2d3e4f5a6b7c")
         );
     }
 
@@ -395,7 +438,7 @@ mod tests {
         let command = CommandSpec::Program {
             argv: vec!["rg".into(), "say \"hi\"".into()],
         };
-        assert!(shell_line(&command).expect("line").is_none());
+        assert!(shell_line(&command, None).expect("line").is_none());
     }
 
     #[test]
@@ -404,6 +447,6 @@ mod tests {
             argv: vec!["tool".into()],
             null_stdio: [false, true, false],
         };
-        assert!(shell_line(&command).is_err());
+        assert!(shell_line(&command, None).is_err());
     }
 }

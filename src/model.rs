@@ -655,9 +655,7 @@ pub fn is_ssh(executable: &str) -> bool {
 
 pub fn is_launcher(executable: &str) -> bool {
     matches!(
-        std::path::Path::new(executable)
-            .file_name()
-            .and_then(|s| s.to_str()),
+        program_name(executable).as_deref(),
         Some(
             "node"
                 | "nodejs"
@@ -686,8 +684,7 @@ pub fn is_launcher(executable: &str) -> bool {
 
 pub fn agent_launcher(argv: &[String]) -> Option<AgentKind> {
     let executable = argv.first()?;
-    let base = std::path::Path::new(executable).file_name()?.to_str()?;
-    match base {
+    match program_name(executable)?.as_str() {
         "claude" => Some(AgentKind::Claude),
         "codex" => Some(AgentKind::Codex),
         "gemini" => Some(AgentKind::Gemini),
@@ -715,6 +712,46 @@ pub fn agent_launcher(argv: &[String]) -> Option<AgentKind> {
         }
         _ => None,
     }
+}
+
+/// A program's own name, without a directory or a Windows `.EXE` suffix.
+///
+/// Herdr Core on native Windows reports `C:\...\jcode.exe`, and a launcher the
+/// machine spells with an extension is the same launcher: matching the bare
+/// name is what keeps an agent an agent there.
+pub fn program_name(executable: &str) -> Option<String> {
+    // Split on both separators: a Windows path is read on every host, and the
+    // rule is about the program's name, not about which host is asking.
+    let base = executable.rsplit(['/', '\\']).next()?;
+    let lower = base.to_ascii_lowercase();
+    let bare = lower.strip_suffix(".exe").unwrap_or(&lower);
+    (!bare.is_empty()).then(|| bare.to_string())
+}
+
+/// Whether a program name is a shell, which is what a pane idles in.
+///
+/// A terminal Herdr Core started as `terminal.run(argv=["jcode.exe"])` has that
+/// program as the terminal's own pid, so matching the pid alone would call a
+/// running agent idle and discard its argv. The name is what separates the two.
+pub fn is_shell_name(name: &str) -> bool {
+    matches!(
+        program_name(name).as_deref(),
+        Some(
+            "sh" | "bash" | "zsh" | "fish" | "nu" | "dash" | "ksh" | "pwsh" | "powershell" | "cmd"
+        )
+    )
+}
+
+/// Whether a program name is a PowerShell, whose own grammar decides whether a
+/// typed line runs or is only echoed back.
+///
+/// PowerShell reads a bare quoted word as a string expression, so `"C:\a
+/// b\x.exe" --resume id` prints the path instead of running it. The call
+/// operator is what turns that expression into a command. `cmd.exe` and the
+/// POSIX shells have no such rule, and `&` at the start of a `cmd.exe` line is a
+/// syntax error, so this distinction has to be made by name.
+pub fn is_powershell_name(name: &str) -> bool {
+    matches!(program_name(name).as_deref(), Some("pwsh" | "powershell"))
 }
 
 pub fn validate_session_id(id: &str) -> Result<()> {
@@ -925,6 +962,14 @@ pub struct ProcessInfo {
     pub foreground_process_group_id: Option<u32>,
     #[serde(default)]
     pub foreground_processes: Vec<ForegroundProcess>,
+    /// The program the pane's own root process runs, when the host named it.
+    ///
+    /// A typed line is interpreted by that program, so its name decides the
+    /// line's grammar. It is reported separately from the foreground job
+    /// because a pane idling in its shell has no foreground job at all, and the
+    /// shell's name is exactly what is then still needed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shell_name: Option<String>,
 }
 /// One foreground process of a pane. The host reports the program's identity
 /// with the PID: on native Windows there is no separate process table to read,
@@ -943,4 +988,41 @@ pub struct ForegroundProcess {
     pub cmdline: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cwd: Option<String>,
+}
+
+#[cfg(test)]
+mod program_name_tests {
+    use super::*;
+
+    #[test]
+    fn a_windows_launcher_is_the_same_launcher_as_its_bare_name() {
+        let argv = vec![r"C:\Users\koosh\AppData\Local\jcode\bin\jcode.exe".to_string()];
+        assert_eq!(agent_launcher(&argv), Some(AgentKind::Jcode));
+        let argv = vec![r"C:\Users\koosh\w6-install\bin\kcode.exe".to_string()];
+        assert_eq!(agent_launcher(&argv), Some(AgentKind::Kcode));
+        let argv = vec!["JCODE.EXE".to_string()];
+        assert_eq!(agent_launcher(&argv), Some(AgentKind::Jcode));
+    }
+
+    #[test]
+    fn a_bare_name_still_matches_unchanged() {
+        let argv = vec!["/usr/local/bin/jcode".to_string()];
+        assert_eq!(agent_launcher(&argv), Some(AgentKind::Jcode));
+        assert_eq!(program_name("jcode"), Some("jcode".to_string()));
+        // A path whose whole name is the extension names no program.
+        assert_eq!(program_name(".exe"), None);
+        assert_eq!(program_name(""), None);
+    }
+
+    #[test]
+    fn a_shell_is_what_a_pane_idles_in_and_an_agent_is_not() {
+        for shell in [
+            "pwsh", "pwsh.exe", "PWSH.EXE", "cmd.exe", "bash", "zsh", "fish",
+        ] {
+            assert!(is_shell_name(shell), "{shell} is a shell");
+        }
+        for program in ["jcode.exe", "kcode.exe", "python.exe", "node"] {
+            assert!(!is_shell_name(program), "{program} is not a shell");
+        }
+    }
 }

@@ -131,11 +131,16 @@ impl CoreHost {
         if shell_group == Some(group) && foreground.iter().any(|p| p.pid != shell) {
             self.startup.insert(pane.to_string());
         }
+        let shell_name = foreground
+            .iter()
+            .find(|process| process.pid == shell)
+            .and_then(|process| process.name.clone());
         Ok(ProcessInfo {
             pane_id: pane.into(),
             shell_pid: Some(shell),
             foreground_process_group_id: Some(group),
             foreground_processes: foreground,
+            shell_name,
         })
     }
 }
@@ -154,7 +159,7 @@ fn members(table: &HashMap<u32, platform::Process>, group: u32) -> Vec<Foregroun
 }
 
 pub use crate::hc::{
-    SPACE_LABEL, TAB_LABEL, address_of, live_pane, listed_pane_ids, live_snapshot, pane_id, tab_id,
+    SPACE_LABEL, TAB_LABEL, address_of, listed_pane_ids, live_pane, live_snapshot, pane_id, tab_id,
 };
 
 impl Host for CoreHost {

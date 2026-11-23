@@ -78,7 +78,15 @@ fn saved_pane(host: &mut impl Host, pane: &LivePane) -> Result<SavedPane> {
     let info = host.process_info(&pane.pane_id)?;
     let shell = info.shell_pid.context("capture requires shell PID")?;
     let foreground = select_foreground(&info, shell);
-    let resumable = pane.agent.as_deref().and_then(AgentKind::from_name);
+    let resumable = pane
+        .agent
+        .as_deref()
+        .and_then(AgentKind::from_name)
+        .or_else(|| {
+            foreground
+                .and_then(|process| process.argv.as_deref())
+                .and_then(agent_launcher)
+        });
     let mut cwd = pane.cwd.clone();
 
     let command = match foreground.map(|process| (process, foreground_argv(&info.pane_id, process)))
@@ -96,6 +104,7 @@ fn saved_pane(host: &mut impl Host, pane: &LivePane) -> Result<SavedPane> {
                 // flag names no session in its argv, so the report reproduces it;
                 // a Core host reports no session at all, so the title names it.
                 Err(error) => match reported_session_command(pane)
+                    .or_else(|| pid_session_command(&argv, process.pid))
                     .or_else(|| title_session_command(pane, Some(process.pid)))
                 {
                     Some(command) => Some(command),
@@ -149,6 +158,22 @@ fn title_session_command(pane: &LivePane, pid: Option<u32>) -> Option<CommandSpe
     resume_from_store(&dir, agent, &short_name, cwd, pid)
 }
 
+/// The resume command the running agent's own client record names.
+///
+/// A harness writes `<home>/<agent>/client_sessions/<pid>` for the process it is
+/// attached to, so the foreground pid alone names the exact session: no resume
+/// flag was given, no title is needed, and the store that answered also says
+/// which harness owns the conversation. An id the agent would not accept, or a
+/// pid both stores record, answers nothing.
+fn pid_session_command(argv: &[String], pid: u32) -> Option<CommandSpec> {
+    let agent = agent_launcher(argv)?;
+    let (owner, session_id) = session_store::session_of_pid(pid)?;
+    if owner != agent {
+        return None;
+    }
+    agent_command(argv, agent, session_id).ok()
+}
+
 /// The resume command for the one session `short_name` records in `dir`.
 fn resume_from_store(
     dir: &std::path::Path,
@@ -177,7 +202,10 @@ pub fn idle_shell(host: &mut impl Host, pane_id: &str) -> Result<bool> {
 /// topmost record for an agent chain, so more than one non-shell record means
 /// the group leader is the one to reproduce.
 fn select_foreground(info: &ProcessInfo, shell: u32) -> Option<&ForegroundProcess> {
-    let mut candidates = info.foreground_processes.iter().filter(|p| p.pid != shell);
+    let mut candidates = info
+        .foreground_processes
+        .iter()
+        .filter(|p| !is_pane_shell(p, shell));
     let first = candidates.next()?;
     Some(match info.foreground_process_group_id {
         Some(group) => info
@@ -187,6 +215,31 @@ fn select_foreground(info: &ProcessInfo, shell: u32) -> Option<&ForegroundProces
             .unwrap_or(first),
         None => first,
     })
+}
+
+/// Whether a process *is* the pane's shell rather than a job running in it.
+///
+/// Core's pane PID is the pane's own root process. When Herdr started the pane
+/// as `terminal.run(argv=["jcode.exe"])` that root is the agent, and dropping it
+/// as "just the shell" would throw away the only identity the pane has. A root
+/// whose program is not named is still treated as the shell, because an unnamed
+/// root cannot be shown to be a job.
+fn is_pane_shell(process: &ForegroundProcess, shell: u32) -> bool {
+    if process.pid != shell {
+        return false;
+    }
+    let named = process
+        .name
+        .as_deref()
+        .or(process.argv0.as_deref())
+        .or_else(|| {
+            process
+                .argv
+                .as_deref()
+                .and_then(|argv| argv.first())
+                .map(String::as_str)
+        });
+    named.is_none_or(crate::model::is_shell_name)
 }
 
 fn foreground_argv(pane: &str, process: &ForegroundProcess) -> Option<Vec<String>> {
@@ -248,6 +301,7 @@ mod tests {
             shell_pid: Some(1),
             foreground_process_group_id: group,
             foreground_processes: processes,
+            shell_name: Some("pwsh.exe".into()),
         }
     }
 
@@ -255,6 +309,27 @@ mod tests {
     fn an_idle_shell_has_no_foreground_program() {
         let info = info(vec![process(1, Some(&["pwsh.exe"]))], Some(1));
         assert!(select_foreground(&info, 1).is_none());
+    }
+
+    #[test]
+    fn an_agent_started_as_the_pane_root_is_the_foreground_program() {
+        // `terminal.run(argv=["jcode.exe"])` makes the agent the pane's root, so
+        // its PID equals the pane PID. It is still the job to remember.
+        let info = info(
+            vec![process(
+                26488,
+                Some(&[r"C:\Users\koosh\jcode.exe", "--resume", "session_x"]),
+            )],
+            Some(26488),
+        );
+        let chosen = select_foreground(&info, 26488).expect("the agent is the job");
+        assert_eq!(chosen.pid, 26488);
+    }
+
+    #[test]
+    fn an_unnamed_pane_root_stays_the_shell() {
+        let info = info(vec![process(7, None)], Some(7));
+        assert!(select_foreground(&info, 7).is_none());
     }
 
     #[test]

@@ -132,22 +132,74 @@ pub fn find_session(
 /// the wrong conversation's harness. Only one owner is an answer; the agent's
 /// own record file (`<store>/sessions/<id>.json`) is the evidence.
 pub fn agent_of_id(session_id: &str) -> Option<AgentKind> {
+    let jcode = sessions_dir(AgentKind::Jcode);
+    let kcode = sessions_dir(AgentKind::Kcode);
+    agent_of_id_in(session_id, jcode.as_deref(), kcode.as_deref())
+}
+
+/// The one store that records `session_id`, over stores named explicitly.
+///
+/// Two stores name two different harnesses, and one id in both means the label
+/// cannot say which conversation it is: that is ambiguity, and no owner is the
+/// only safe answer. A store that cannot be read names nothing rather than
+/// everything.
+fn agent_of_id_in(
+    session_id: &str,
+    jcode: Option<&Path>,
+    kcode: Option<&Path>,
+) -> Option<AgentKind> {
     if session_id.is_empty() {
         return None;
     }
-    let mut owners = [AgentKind::Jcode, AgentKind::Kcode]
+    let owners: Vec<AgentKind> = [(AgentKind::Jcode, jcode), (AgentKind::Kcode, kcode)]
         .into_iter()
-        .filter(|agent| store_records(*agent, session_id));
-    match (owners.next(), owners.next()) {
-        (Some(only), None) => Some(only),
+        .filter(|(_, dir)| dir.is_some_and(|dir| dir_records(dir, session_id)))
+        .map(|(agent, _)| agent)
+        .collect();
+    match owners.as_slice() {
+        [only] => Some(*only),
         _ => None,
     }
 }
 
-fn store_records(agent: AgentKind, session_id: &str) -> bool {
-    let Some(dir) = sessions_dir(agent) else {
-        return false;
-    };
+/// The session a running agent process is attached to, by its own pid.
+///
+/// A harness that has a client link writes `<home>/<agent>/client_sessions/<pid>`
+/// holding the session id, which is the only identity left for an agent that is
+/// still sitting at its prompt: no `sessions/<id>.json` exists until it writes
+/// one, and its argv carries no resume flag because nothing resumed it. One
+/// pid recorded in both stores is ambiguity, exactly as a shared id is.
+pub fn session_of_pid(pid: u32) -> Option<(AgentKind, String)> {
+    let jcode = sessions_dir(AgentKind::Jcode)
+        .and_then(|dir| dir.parent().map(|p| p.join("client_sessions")));
+    let kcode = sessions_dir(AgentKind::Kcode)
+        .and_then(|dir| dir.parent().map(|p| p.join("client_sessions")));
+    session_of_pid_in(pid, jcode.as_deref(), kcode.as_deref())
+}
+
+fn session_of_pid_in(
+    pid: u32,
+    jcode: Option<&Path>,
+    kcode: Option<&Path>,
+) -> Option<(AgentKind, String)> {
+    if pid == 0 {
+        return None;
+    }
+    let owners: Vec<(AgentKind, String)> = [(AgentKind::Jcode, jcode), (AgentKind::Kcode, kcode)]
+        .into_iter()
+        .filter_map(|(agent, dir)| {
+            let id = dir.and_then(|dir| fs::read_to_string(dir.join(pid.to_string())).ok())?;
+            let id = id.trim();
+            (!id.is_empty()).then(|| (agent, id.to_string()))
+        })
+        .collect();
+    match owners.as_slice() {
+        [only] => Some(only.clone()),
+        _ => None,
+    }
+}
+
+fn dir_records(dir: &Path, session_id: &str) -> bool {
     let Ok(entries) = fs::read_dir(dir) else {
         return false;
     };
@@ -270,7 +322,14 @@ mod tests {
         let tmp = tempfile::tempdir().expect("tempdir");
         record(tmp.path(), "a.json", "session_herb_1", "herb", "/w", 10);
         record(tmp.path(), "b.json", "session_cow_2", "cow", "/w", 10);
-        record(tmp.path(), "c.json", "session_herb_3", "herb", "/elsewhere", 10);
+        record(
+            tmp.path(),
+            "c.json",
+            "session_herb_3",
+            "herb",
+            "/elsewhere",
+            10,
+        );
         assert_eq!(
             find_in_dir(tmp.path(), "herb", "/w", None),
             Some("session_herb_1".into())
@@ -315,5 +374,107 @@ mod tests {
             find_in_dir(&tmp.path().join("absent"), "herb", "/w", None),
             None
         );
+    }
+
+    /// A store holding `<id>.json`, so ownership has something to read.
+    fn store_with(root: &Path, name: &str, ids: &[&str]) -> std::path::PathBuf {
+        let dir = root.join(name);
+        fs::create_dir_all(&dir).expect("store dir");
+        for id in ids {
+            record(&dir, &format!("{id}.json"), id, "herb", "/w", 1);
+        }
+        dir
+    }
+
+    #[test]
+    fn a_label_recorded_by_exactly_one_store_names_that_harness() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = store_with(tmp.path(), "jcode", &["session_a"]);
+        let kcode = store_with(tmp.path(), "kcode", &["session_b"]);
+        assert_eq!(
+            agent_of_id_in("session_a", Some(&jcode), Some(&kcode)),
+            Some(AgentKind::Jcode)
+        );
+        assert_eq!(
+            agent_of_id_in("session_b", Some(&jcode), Some(&kcode)),
+            Some(AgentKind::Kcode)
+        );
+    }
+
+    #[test]
+    fn an_id_both_stores_record_is_ambiguity_not_a_choice() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = store_with(tmp.path(), "jcode", &["session_shared"]);
+        let kcode = store_with(tmp.path(), "kcode", &["session_shared"]);
+        assert_eq!(
+            agent_of_id_in("session_shared", Some(&jcode), Some(&kcode)),
+            None,
+            "one id in two stores cannot say which harness owns the conversation"
+        );
+    }
+
+    #[test]
+    fn an_id_no_store_records_names_nothing() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = store_with(tmp.path(), "jcode", &["session_a"]);
+        assert_eq!(agent_of_id_in("session_zzz", Some(&jcode), None), None);
+        assert_eq!(agent_of_id_in("session_a", None, None), None);
+    }
+
+    #[test]
+    fn an_empty_label_names_nothing() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = store_with(tmp.path(), "jcode", &[""]);
+        assert_eq!(agent_of_id_in("", Some(&jcode), None), None);
+    }
+
+    fn client_link(dir: &Path, pid: u32, id: &str) {
+        fs::create_dir_all(dir).expect("client dir");
+        fs::write(dir.join(pid.to_string()), id).expect("client record");
+    }
+
+    #[test]
+    fn a_running_pid_names_the_session_its_harness_attached_it_to() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = tmp.path().join("jcode");
+        client_link(&jcode, 4242, "session_mosquito_1_aa\n");
+        assert_eq!(
+            session_of_pid_in(4242, Some(&jcode), None),
+            Some((AgentKind::Jcode, "session_mosquito_1_aa".to_string()))
+        );
+    }
+
+    #[test]
+    fn a_pid_both_stores_record_is_ambiguity() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = tmp.path().join("jcode");
+        let kcode = tmp.path().join("kcode");
+        client_link(&jcode, 4242, "session_mosquito_1_aa");
+        client_link(&kcode, 4242, "session_boar_2_bb");
+        assert_eq!(session_of_pid_in(4242, Some(&jcode), Some(&kcode)), None);
+    }
+
+    #[test]
+    fn a_pid_no_store_records_names_nothing() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = tmp.path().join("jcode");
+        client_link(&jcode, 4242, "session_mosquito_1_aa");
+        assert_eq!(session_of_pid_in(9999, Some(&jcode), None), None);
+        assert_eq!(session_of_pid_in(0, Some(&jcode), None), None);
+    }
+
+    #[test]
+    fn an_empty_client_record_names_nothing() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = tmp.path().join("jcode");
+        client_link(&jcode, 4242, "  \n");
+        assert_eq!(session_of_pid_in(4242, Some(&jcode), None), None);
+    }
+
+    #[test]
+    fn a_store_that_cannot_be_read_names_nothing() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let absent = tmp.path().join("absent");
+        assert_eq!(agent_of_id_in("session_a", Some(&absent), None), None);
     }
 }
