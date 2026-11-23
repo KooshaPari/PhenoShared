@@ -65,7 +65,14 @@ pub struct Cli {
 #[derive(Subcommand)]
 pub enum Action {
     /// Save the current session without running pane commands.
-    Save,
+    ///
+    /// `--workspace` narrows the capture to one workspace, so a snapshot can
+    /// be taken over a hand-made scratch space without touching the panes of
+    /// the session it sits in.
+    Save {
+        #[arg(long)]
+        workspace: Option<String>,
+    },
     /// List retained session snapshots.
     List,
     /// Inspect restore decisions. Does not execute anything.
@@ -110,9 +117,14 @@ pub fn run(cli: Cli) -> Result<i32> {
             )?;
             Ok(0)
         }
-        Action::Save => {
+        Action::Save { workspace } => {
             let mut host = open_host(cli.host, cli.socket.as_deref(), &socket, &config)?;
-            let snapshot = crate::capture::capture(&mut host, &store.session, None, &config)?;
+            let snapshot = crate::capture::capture(
+                &mut host,
+                &store.session,
+                workspace.as_deref(),
+                &config,
+            )?;
             let _lock = store
                 .try_lock()?
                 .context("another save or restore holds the session lock")?;
