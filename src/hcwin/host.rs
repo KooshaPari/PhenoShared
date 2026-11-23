@@ -25,6 +25,16 @@ pub struct WindowsCoreHost {
     last_send: Option<Value>,
 }
 
+/// Refuse to type into a terminal whose program reported a word other than
+/// `idle`: `working` is mid-turn and `blocked` may be showing a dialog, so text
+/// arriving then would be read as an answer to it.
+fn bail_if_busy(word: &str) -> Result<()> {
+    match word {
+        "idle" => Ok(()),
+        other => bail!("core terminal reports status {other}, not idle"),
+    }
+}
+
 impl WindowsCoreHost {
     pub fn connect(socket: Option<&Path>, config: &Config) -> Result<Self> {
         let timeout = Duration::from_millis(config.timeout_ms);
@@ -129,11 +139,26 @@ impl Host for WindowsCoreHost {
     }
 
     fn run(&mut self, pane: &str, text: &str) -> Result<()> {
-        let address = hc::address_of(pane)?.to_string();
-        let result = self.client.call(
-            "terminal.send",
-            json!({ "terminal": address, "text": text, "if": "idle" }),
-        )?;
+        // `if: "idle"` is the core's own status gate, and the status words are
+        // the *program's* own: a plain shell reports none, so asking for `idle`
+        // on one is refused by the core with `status_mismatch` and nothing is
+        // typed. Only a terminal that reports a status gets that gate; on a
+        // silent one the idle reading this host already took stands alone, and
+        // a terminal reporting any other word is refused here rather than typed
+        // over.
+        let (address, record) = self.record(pane)?;
+        let reported = record
+            .pointer("/status/state")
+            .and_then(Value::as_str)
+            .map(String::from);
+        if let Some(word) = &reported {
+            bail_if_busy(word)?;
+        }
+        let mut params = json!({ "terminal": address, "text": text });
+        if reported.is_some() {
+            params["if"] = json!("idle");
+        }
+        let result = self.client.call("terminal.send", params)?;
         self.last_send = Some(result);
         Ok(())
     }
