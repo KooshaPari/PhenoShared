@@ -449,9 +449,66 @@ impl Descriptor {
     }
 }
 
+// Darwin fd types from <sys/proc_info.h>. `PROC_PIDFDVNODEINFO` (flavor 1) is
+// valid only for `PROX_FDTYPE_VNODE`; a pipe, socket or kqueue answers it with
+// EBADF even though the descriptor is open and healthy.
+const PROX_FDTYPE_VNODE: u32 = 1;
+
+fn fd_type_name(proc_fdtype: u32) -> &'static str {
+    match proc_fdtype {
+        0 => "an AppleTalk socket",
+        PROX_FDTYPE_VNODE => "a vnode",
+        2 => "a socket",
+        3 => "POSIX shared memory",
+        4 => "a POSIX semaphore",
+        5 => "a kqueue",
+        6 => "a pipe",
+        7 => "a filesystem-events descriptor",
+        10 => "a channel",
+        11 => "a nexus",
+        _ => "an unsupported descriptor",
+    }
+}
+
+fn stream_name(fd: usize) -> &'static str {
+    match fd {
+        0 => "standard input",
+        1 => "standard output",
+        _ => "standard error",
+    }
+}
+
+/// The `proc_fdtype` of one descriptor, or `None` when it is closed. Callers
+/// must consult this before asking for vnode metadata.
+fn descriptor_type(id: u32, fd: i32) -> Result<Option<u32>> {
+    ensure!(fd >= 0, "invalid descriptor number");
+    Ok(descriptors(id)?
+        .into_iter()
+        .find(|entry| entry.proc_fd == fd)
+        .map(|entry| entry.proc_fdtype))
+}
+
+/// A vnode-backed descriptor, refused with an actionable message otherwise.
+/// A pipe or socket is a redirection and is never a terminal, so capture fails
+/// for that documented reason instead of a libproc ABI error. A refusal here
+/// never means the stream was restored.
+fn vnode_stream(id: u32, fd: i32, stream: &str) -> Result<Descriptor> {
+    match descriptor_type(id, fd)? {
+        Some(PROX_FDTYPE_VNODE) => descriptor(id, fd),
+        Some(proc_fdtype) => anyhow::bail!(
+            "{stream} is {}, not representable as argv",
+            fd_type_name(proc_fdtype)
+        ),
+        None => anyhow::bail!("{stream} is closed, not representable as argv"),
+    }
+}
+
 fn descriptor(id: u32, fd: i32) -> Result<Descriptor> {
+    ensure!(fd >= 0, "invalid descriptor number");
     let id = pid(id)?;
     let mut info = MaybeUninit::<VnodeFdInfo>::zeroed();
+    // A zero return must not report an errno left by an earlier call.
+    nix::errno::Errno::clear();
     // SAFETY: PROC_PIDFDVNODEINFO (1) writes vnode_fdinfo, whose repr(C)
     // layout above matches the SDK. No uninitialized data is read.
     #[allow(unsafe_code)]
@@ -465,8 +522,13 @@ fn descriptor(id: u32, fd: i32) -> Result<Descriptor> {
         )
     };
     if count <= 0 {
-        return Err(std::io::Error::last_os_error())
-            .context("descriptor is not an accessible vnode");
+        let error = std::io::Error::last_os_error();
+        let detail = if error.raw_os_error() == Some(libc::EBADF) {
+            "descriptor is not a vnode: PROC_PIDFDVNODEINFO requires proc_fdtype PROX_FDTYPE_VNODE (1)"
+        } else {
+            "descriptor is not an accessible vnode"
+        };
+        return Err(error).context(detail);
     }
     ensure!(
         count as usize == size_of::<VnodeFdInfo>(),
@@ -527,7 +589,14 @@ fn controlling_terminal(id: u32) -> Result<u32> {
 }
 
 pub fn terminal_stdio(id: u32, shell: u32) -> Result<[bool; 3]> {
-    let terminal = descriptor(shell, 0)?;
+    let terminal = match descriptor_type(shell, 0)? {
+        Some(PROX_FDTYPE_VNODE) => descriptor(shell, 0)?,
+        Some(proc_fdtype) => anyhow::bail!(
+            "shell standard input is {}, not a terminal; capture refused",
+            fd_type_name(proc_fdtype)
+        ),
+        None => anyhow::bail!("shell standard input is closed; capture refused"),
+    };
     ensure!(
         terminal.is_char()
             && terminal.rdev == controlling_terminal(shell)?
@@ -537,7 +606,7 @@ pub fn terminal_stdio(id: u32, shell: u32) -> Result<[bool; 3]> {
     let null = std::fs::metadata("/dev/null")?;
     let mut null_stdio = [false; 3];
     for (fd, is_null) in null_stdio.iter_mut().enumerate() {
-        let stream = descriptor(id, fd as i32)?;
+        let stream = vnode_stream(id, fd as i32, stream_name(fd))?;
         *is_null = fd != 0 && stream.is_char() && stream.matches(&null);
         ensure!(
             stream.same_file(terminal) || *is_null,
@@ -558,8 +627,20 @@ pub fn ssh_terminal_stdout(id: u32) -> Result<()> {
         system_executable(id, "/usr/bin/ssh")?,
         "SSH runtime stream recovery requires the system OpenSSH executable"
     );
-    let input = descriptor(id, 0)?;
-    let error = descriptor(id, 2)?;
+    let input = match descriptor_type(id, 0)? {
+        Some(PROX_FDTYPE_VNODE) => descriptor(id, 0)?,
+        Some(proc_fdtype) => anyhow::bail!(
+            "SSH input is {}, not its controlling terminal; capture refused",
+            fd_type_name(proc_fdtype)
+        ),
+        None => anyhow::bail!("SSH input is closed; capture refused"),
+    };
+    let error = match descriptor_type(id, 2)? {
+        Some(PROX_FDTYPE_VNODE) => descriptor(id, 2)?,
+        Some(_) | None => anyhow::bail!(
+            "SSH session error stream is redirected; reconnect with terminal output before saving"
+        ),
+    };
     ensure!(
         input.is_char() && input.rdev == controlling_terminal(id)?,
         "SSH input is not its controlling terminal"
@@ -831,6 +912,51 @@ mod tests {
             meta.ino(),
             meta.rdev()
         );
+    }
+
+    #[test]
+    fn descriptor_classification_separates_a_vnode_from_a_pipe() {
+        use std::os::fd::AsRawFd;
+        let id = std::process::id();
+
+        let file = std::fs::File::open("/dev/null").unwrap();
+        let vnode = file.as_raw_fd();
+        assert_eq!(descriptor_type(id, vnode).unwrap(), Some(PROX_FDTYPE_VNODE));
+        let current = vnode_stream(id, vnode, "standard output").unwrap();
+        assert!(current.matches(&file.metadata().unwrap()));
+
+        let (read, _write) = nix::unistd::pipe().unwrap();
+        let pipe = read.as_raw_fd();
+        assert_eq!(descriptor_type(id, pipe).unwrap(), Some(6));
+        let refusal = vnode_stream(id, pipe, "standard output")
+            .unwrap_err()
+            .to_string();
+        assert!(
+            refusal.contains("standard output is a pipe, not representable as argv"),
+            "{refusal}"
+        );
+        // Asking the vnode flavor directly stays truthful instead of
+        // carrying a stale errno; it never reports a successful descriptor.
+        let raw = descriptor(id, pipe).unwrap_err().to_string();
+        assert!(raw.contains("PROC_PIDFDVNODEINFO requires"), "{raw}");
+    }
+
+    #[test]
+    fn piped_child_output_is_classified_before_vnode_inspection() {
+        let mut child = std::process::Command::new("/bin/sleep")
+            .arg("30")
+            .stdout(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        let pid = child.id();
+        let kind = descriptor_type(pid, 1);
+        let refusal = vnode_stream(pid, 1, "standard output").map(|_| ());
+        child.kill().unwrap();
+        child.wait().unwrap();
+        assert_eq!(kind.unwrap(), Some(6));
+        let refusal = refusal.unwrap_err().to_string();
+        assert!(refusal.contains("standard output is a pipe"), "{refusal}");
+        assert!(!refusal.contains("accessible vnode"), "{refusal}");
     }
 
     #[test]
