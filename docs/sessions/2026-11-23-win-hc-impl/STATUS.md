@@ -4,7 +4,7 @@
 
 | Claim | State | Evidence |
 |---|---|---|
-| **Source edits exist and compile** | PASS | `cargo check --all-targets` (unix) and `cargo check --all-targets --target x86_64-pc-windows-msvc` both exit 0, zero warnings; `clippy -D warnings` on both targets. Commits `aff0fd1`, `a989514`, `acd2578`, `e11c8a1`. |
+| **Source edits exist and compile** | PASS | `cargo check --all-targets` (unix) and `cargo check --all-targets --target x86_64-pc-windows-msvc` both exit 0, zero warnings; `clippy -D warnings` on both targets. Commits `aff0fd1`, `a989514`, `acd2578`, `e11c8a1`, `e5e335d`, `b08719a`. |
 | **Working restore against live Herdr Core** | **PASS (measured)** | `validate5` run on the desk 2026-11-23T22:41Z against core `0.1.22`: `save --workspace revivetest` rc 0 (2 panes), `interrupt` left A at its shell, `restore` rc 0 sent one command, A's screen shows that exact absolute-path command line and A's foreground is a NEW `python.exe`. Details below. |
 
 The restore is proven by the terminal's own read-back, not by an exit code: the send was accepted by
@@ -83,16 +83,24 @@ Modified:
 
 ## Open, honestly
 
-1. **`terminal_id` is `null` in the snapshot** while the plan resolves `terminal_id: t6k`. The
-   capture records the pane id and the core address; it does not persist the address, so the plan
-   re-derives it from the live list. Restore works because that lookup succeeds; a pane missing
-   from the live list would fall to `no_live_terminal`. Not a blocker, but the snapshot should
-   carry the address it was taken from.
+1. **The snapshot records `pane_id`, not the core address, and that is by design**
+   (`SavedPane` has no `terminal_id`: a pane address is only true on one core, while `pane_id`
+   such as `revivetest:pt6k` is the durable key). The address is re-derived from the live list at
+   restore time, and a pane absent from that list becomes `missing_pane` rather than being typed
+   into the wrong terminal. The `terminal_id: null` in the validator's snapshot dump is an absent
+   field, not a lost one.
 2. **The restore has only been proven for `allowed_programs = ["python.exe"]` and a shell whose
    program reports no status.** A terminal that reports a real agent status takes the `if: idle`
    path, which is untested on the wire.
 3. **`tui` host is unchanged** (`--host` defaults to `tui`), so nothing about the existing
    behaviour is proven differently by this work.
+
+## Tests
+
+| Where | What | Result |
+|---|---|---|
+| desk (Windows) | `cargo test --lib hcwin` — the three `send_params` cases: silent terminal gets no `if`, an `idle` program keeps it, every other word is refused locally naming the word | 3 passed |
+| Mac (unix) | `cargo test --lib` | 298 passed, 3 failed, 10 ignored — the 3 are `platform::tests::a_login_*`, unchanged and pre-existing (no `revive-login-stub` on the synthetic PATH) |
 
 ## Reproduce
 
