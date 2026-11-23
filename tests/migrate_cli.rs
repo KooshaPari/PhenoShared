@@ -1,6 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Su Kang Yin <paradyse@gmail.com>
 // SPDX-License-Identifier: Apache-2.0
 
+// Phenotype fork (0.3.1-hc.1): this suite exercises the Unix-only surface
+// (Herdr Core socket transport, hook install, Unix process introspection).
+#![cfg(unix)]
+
 //! migrate through the binary with stand-in `hc` and `herdr-app` scripts on
 //! PATH. Nothing reaches the real home, app, core or TUI.
 

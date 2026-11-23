@@ -1,3 +1,11 @@
+> **Phenotype fork (0.3.1-hc.1).** This directory vendors upstream
+> [`cantona/herdr-revive`](https://github.com/cantona/herdr-revive) v0.3.1
+> (Apache-2.0, commit `9854631bb6bbea1b64b951a0b6396b50ad42c5a5`). The fork adds
+> `jcode`/`kcode` as resumable agents (`--resume <id>`) and makes the crate build
+> on native Windows, where process-introspection paths refuse with an explicit
+> reason. See `PROVENANCE.md` for the exact change list and the repository
+> `NOTICE` for attribution.
+
 <h1 align="center">herdr-revive</h1>
 
 <p align="center"><b>Reboot it. Crash it. Quit it. It all comes back.</b></p>

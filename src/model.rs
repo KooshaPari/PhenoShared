@@ -124,7 +124,10 @@ impl Config {
         }
         for (agent, args) in &self.agent_extra_args {
             ensure!(
-                ["claude", "codex", "gemini", "copilot", "cursor"].contains(&agent.as_str()),
+                [
+                    "claude", "codex", "gemini", "copilot", "cursor", "jcode", "kcode"
+                ]
+                .contains(&agent.as_str()),
                 "unknown agent configuration"
             );
             let kind = match agent.as_str() {
@@ -133,6 +136,8 @@ impl Config {
                 "gemini" => AgentKind::Gemini,
                 "copilot" => AgentKind::Copilot,
                 "cursor" => AgentKind::Cursor,
+                "jcode" => AgentKind::Jcode,
+                "kcode" => AgentKind::Kcode,
                 _ => unreachable!(),
             };
             let mut index = 0;
@@ -257,15 +262,21 @@ pub enum AgentKind {
     Gemini,
     Copilot,
     Cursor,
+    /// `jcode`, the upstream harness. Resume is `jcode --resume <id>`.
+    Jcode,
+    /// `kcode`, the Phenotype fork of `jcode`. Resume is `kcode --resume <id>`.
+    Kcode,
 }
 
 impl AgentKind {
-    pub const ALL: [Self; 5] = [
+    pub const ALL: [Self; 7] = [
         Self::Claude,
         Self::Codex,
         Self::Gemini,
         Self::Copilot,
         Self::Cursor,
+        Self::Jcode,
+        Self::Kcode,
     ];
 
     /// The kind herdr reports as a pane's `agent`, if revive can resume it.
@@ -279,13 +290,14 @@ impl AgentKind {
             Self::Gemini => "gemini",
             Self::Copilot => "copilot",
             Self::Cursor => "cursor",
+            Self::Jcode => "jcode",
+            Self::Kcode => "kcode",
         }
     }
     pub fn executable(self) -> &'static str {
-        if self == Self::Cursor {
-            "cursor-agent"
-        } else {
-            self.name()
+        match self {
+            Self::Cursor => "cursor-agent",
+            other => other.name(),
         }
     }
 }
@@ -310,6 +322,9 @@ pub fn agent_option_takes_value(agent: AgentKind, arg: &str) -> bool {
         AgentKind::Gemini => matches!(arg, "--approval-mode" | "--include-directories"),
         AgentKind::Copilot => matches!(arg, "--allow-tool" | "--deny-tool" | "--add-dir"),
         AgentKind::Cursor => matches!(arg, "--workspace"),
+        // jcode/kcode accept `--model`/`-m` (handled above) and pass anything
+        // else through, so no further option takes a separate value here.
+        AgentKind::Jcode | AgentKind::Kcode => false,
     }
 }
 
@@ -323,6 +338,7 @@ pub fn agent_boolean_option(agent: AgentKind, arg: &str) -> bool {
         AgentKind::Gemini => arg == "--yolo",
         AgentKind::Copilot => matches!(arg, "--allow-all-tools" | "--allow-all-paths"),
         AgentKind::Cursor => matches!(arg, "--force" | "-f"),
+        AgentKind::Jcode | AgentKind::Kcode => false,
     }
 }
 
@@ -677,6 +693,12 @@ pub fn agent_launcher(argv: &[String]) -> Option<AgentKind> {
         "gemini" => Some(AgentKind::Gemini),
         "copilot" => Some(AgentKind::Copilot),
         "cursor-agent" => Some(AgentKind::Cursor),
+        // Phenotype fork addition: jcode and its kcode fork both resume with
+        // `--resume <id>` (verified against `jcode v1.0.3` and
+        // `kcode v0.93.458-k0.1.0-dev`: `--resume [<RESUME>]` is a flag, and
+        // `jcode resume`/`kcode resume` are not subcommands).
+        "jcode" => Some(AgentKind::Jcode),
+        "kcode" => Some(AgentKind::Kcode),
         "node" | "nodejs" => {
             let script = std::path::Path::new(argv.get(1)?);
             if script.ends_with("@openai/codex/bin/codex.js") {
@@ -853,7 +875,21 @@ pub struct ProcessInfo {
     #[serde(default)]
     pub foreground_processes: Vec<ForegroundProcess>,
 }
-#[derive(Clone, Debug, Deserialize, Serialize)]
+/// One foreground process of a pane. The host reports the program's identity
+/// with the PID: on native Windows there is no separate process table to read,
+/// so the argv, cmdline and cwd that arrive here are the only exact-identity
+/// evidence a capture gets, and they are what a Windows resume is derived from.
+#[derive(Clone, Debug, Default, Deserialize, Serialize)]
 pub struct ForegroundProcess {
     pub pid: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub argv0: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub argv: Option<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cmdline: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cwd: Option<String>,
 }

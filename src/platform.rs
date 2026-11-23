@@ -282,7 +282,7 @@ pub fn identity_connections() -> usize {
     IDENTITY_CONNECTIONS.load(std::sync::atomic::Ordering::Relaxed)
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 mod tests {
     use super::{login_command, login_job, login_pane, plain_shell_command_matches, shell_command};
     use std::os::unix::fs::PermissionsExt;

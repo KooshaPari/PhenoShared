@@ -2,9 +2,20 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use clap::Parser;
+#[cfg(not(windows))]
 use std::io::{BufWriter, IsTerminal, Write};
 
 fn main() {
+    #[cfg(windows)]
+    match run_windows() {
+        Ok(0) => {}
+        Ok(code) => std::process::exit(code),
+        Err(error) => {
+            eprintln!("herdr-revive: {error:#}");
+            std::process::exit(1);
+        }
+    }
+    #[cfg(not(windows))]
     match run() {
         Ok(0) => {}
         Ok(code) => std::process::exit(code),
@@ -15,6 +26,15 @@ fn main() {
     }
 }
 
+/// Native Windows entry: save/list/preview/restore/status over Herdr Core's
+/// named pipe. Shell-hook install, migrate and the Unix timer are not part of
+/// this surface.
+#[cfg(windows)]
+fn run_windows() -> anyhow::Result<i32> {
+    herdr_revive::winapp::run(herdr_revive::winapp::Cli::parse())
+}
+
+#[cfg(not(windows))]
 fn run() -> anyhow::Result<i32> {
     let cli = herdr_revive::app::Cli::parse();
     if let Some((direction, confirm)) = herdr_revive::app::setup_request(&cli)? {

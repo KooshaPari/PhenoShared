@@ -13,7 +13,11 @@ use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 
 #[derive(Parser, Clone)]
-#[command(version, about = "Session-scoped command restoration for Herdr")]
+#[command(
+    name = "herdr-revive",
+    version,
+    about = "Session-scoped command restoration for Herdr"
+)]
 pub struct Cli {
     #[arg(long, global = true)]
     pub config_dir: Option<PathBuf>,

@@ -1,6 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Su Kang Yin <paradyse@gmail.com>
 // SPDX-License-Identifier: Apache-2.0
 
+// Phenotype fork (0.3.1-hc.1): these contracts exercise the Unix-only surface
+// (Herdr Core socket transport, hook install, Unix process introspection).
+#![cfg(unix)]
+
 use anyhow::{Result, bail};
 use herdr_revive::{
     app, capture,
@@ -109,6 +113,58 @@ fn agent_null_output_is_preserved_without_breaking_legacy_snapshots() {
         null_stdio: [false; 3],
     };
     assert!(invalid.argv().is_err());
+}
+
+#[test]
+fn jcode_and_kcode_resume_by_session_flag() {
+    let id = "01234567-89ab-cdef-0123-456789abcdef";
+    let mut config = config();
+    config.allowed_programs = vec!["jcode".into(), "kcode".into()];
+    for (agent, executable) in [(AgentKind::Jcode, "jcode"), (AgentKind::Kcode, "kcode")] {
+        assert_eq!(AgentKind::from_name(executable), Some(agent));
+        assert_eq!(agent.name(), executable);
+        assert_eq!(agent.executable(), executable);
+        assert_eq!(agent_launcher(&[executable.to_string()]), Some(agent));
+        let command = CommandSpec::Agent {
+            executable: executable.into(),
+            agent,
+            session_id: id.into(),
+            session_mode: AgentSessionMode::Resume,
+            claude_config_dir: None,
+            claude_home: None,
+            null_stdio: [false; 3],
+        };
+        // Both harnesses take `--resume <id>`; neither has a `resume` subcommand.
+        assert_eq!(command.argv().unwrap(), [executable, "--resume", id]);
+        assert_eq!(command.allowed_argv(&config).unwrap(), [executable, "--resume", id]);
+        let create = CommandSpec::Agent {
+            executable: executable.into(),
+            agent,
+            session_id: id.into(),
+            session_mode: AgentSessionMode::Create,
+            claude_config_dir: None,
+            claude_home: None,
+            null_stdio: [false; 3],
+        };
+        // new-session launch stays Claude-only, so a jcode/kcode create is refused.
+        assert!(create.argv().is_err());
+    }
+    // A near-miss launcher name must not resolve to a resumable agent.
+    assert!(AgentKind::from_name("jcode-dev").is_none());
+    assert!(agent_launcher(&["jcode-dev".to_string()]).is_none());
+}
+
+#[test]
+fn jcode_and_kcode_accept_agent_extra_args_and_reject_unknown_agents() {
+    let mut cfg = Config::default();
+    cfg.agent_extra_args
+        .insert("jcode".into(), vec!["--model".into(), "m".into()]);
+    cfg.agent_extra_args
+        .insert("kcode".into(), vec!["--model".into(), "m".into()]);
+    cfg.validate().unwrap();
+    cfg.agent_extra_args
+        .insert("jcode-dev".into(), vec!["--model".into(), "m".into()]);
+    assert!(cfg.validate().is_err());
 }
 
 #[test]
@@ -1191,7 +1247,10 @@ impl IdleBash {
             foreground_process_group_id: Some(group),
             foreground_processes: foreground
                 .iter()
-                .map(|&pid| ForegroundProcess { pid })
+                .map(|&pid| ForegroundProcess {
+                    pid,
+                    ..ForegroundProcess::default()
+                })
                 .collect(),
         }
     }
