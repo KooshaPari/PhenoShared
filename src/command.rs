@@ -249,6 +249,7 @@ mod tests {
             cwd: None,
             agent: None,
             agent_session: Some(session),
+            terminal_title: None,
         }
     }
 

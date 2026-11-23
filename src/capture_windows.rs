@@ -12,7 +12,9 @@
 //! * argv missing or empty: the pane is saved with no command, because a
 //!   `cmdline` string cannot be re-split into argv without guessing quoting.
 //! * an agent whose exact resume ID is neither reported by Herdr nor present in
-//!   its own argv: saved with no command, never as a fresh session.
+//!   its own argv: the session it names in the pane's terminal title, joined to
+//!   its own session record for that folder, is the identity left. Herdr Core
+//!   exposes no verb that carries a session, so this is the only path it has.
 //! * a pane that kept no argv (only its own shell is running): the session
 //!   Herdr reports for the pane is the only exact identity, so a resume is
 //!   derived from that report alone.
@@ -23,8 +25,9 @@
 //! redirection detection (there are no `null_stdio` promises), the
 //! permission-denied fallback to a typed command line, and layout capture.
 
-use crate::command::{command_for, reported_session_command, unidentifiable};
+use crate::command::{agent_command, command_for, reported_session_command, unidentifiable};
 use crate::model::*;
+use crate::session_store;
 use crate::transport::Host;
 use anyhow::{Context, Result, ensure};
 
@@ -83,15 +86,18 @@ fn saved_pane(host: &mut impl Host, pane: &LivePane) -> Result<SavedPane> {
         // Nothing but the pane's own shell is running, so there is no argv to
         // derive identity from; the report Herdr holds for the pane is the only
         // exact identity left, and it needs no initial argv.
-        None => reported_session_command(pane),
+        None => reported_session_command(pane).or_else(|| title_session_command(pane, None)),
         Some((_process, None)) => None,
         Some((process, Some(argv))) => {
             cwd = process.cwd.clone().or(cwd);
             match command_for(&argv, reported_session(pane, &argv)?) {
                 Ok(command) => command,
                 // A live agent that reported itself before it was given a resume
-                // flag names no session in its argv, so the report reproduces it.
-                Err(error) => match reported_session_command(pane) {
+                // flag names no session in its argv, so the report reproduces it;
+                // a Core host reports no session at all, so the title names it.
+                Err(error) => match reported_session_command(pane)
+                    .or_else(|| title_session_command(pane, Some(process.pid)))
+                {
                     Some(command) => Some(command),
                     None => return Err(error),
                 },
@@ -118,6 +124,41 @@ fn saved_pane(host: &mut impl Host, pane: &LivePane) -> Result<SavedPane> {
         cwd: cwd.context("pane cwd unavailable")?,
         command,
     })
+}
+
+/// The agent, session name and folder a pane's own terminal title names.
+fn title_identity(pane: &LivePane) -> Option<(AgentKind, String, &str)> {
+    let agent = pane.agent.as_deref().and_then(AgentKind::from_name)?;
+    let title = pane.terminal_title.as_deref()?;
+    let short_name = session_store::short_name_from_title(title)?;
+    let cwd = pane.cwd.as_deref()?;
+    Some((agent, short_name, cwd))
+}
+
+/// The resume command the pane's own terminal title names.
+///
+/// Herdr Core exposes no verb that carries a session identity, so a Core pane
+/// never holds `agent_session`. The agent still names its session in the title
+/// it writes, and its own store records which session that name belongs to in
+/// this folder; neither half is an argv, and both are required. A store that
+/// cannot name exactly one session answers nothing, so the caller still refuses
+/// rather than guessing.
+fn title_session_command(pane: &LivePane, pid: Option<u32>) -> Option<CommandSpec> {
+    let (agent, short_name, cwd) = title_identity(pane)?;
+    let dir = session_store::sessions_dir(agent)?;
+    resume_from_store(&dir, agent, &short_name, cwd, pid)
+}
+
+/// The resume command for the one session `short_name` records in `dir`.
+fn resume_from_store(
+    dir: &std::path::Path,
+    agent: AgentKind,
+    short_name: &str,
+    cwd: &str,
+    pid: Option<u32>,
+) -> Option<CommandSpec> {
+    let session_id = session_store::find_in_dir(dir, short_name, cwd, pid)?;
+    agent_command(&[agent.executable().to_string()], agent, session_id).ok()
 }
 
 /// Whether the pane runs nothing but its own shell, so a command may be typed
@@ -191,6 +232,7 @@ fn reported_session<'a>(pane: &'a LivePane, argv: &[String]) -> Result<Option<&'
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
 
     fn process(pid: u32, argv: Option<&[&str]>) -> ForegroundProcess {
         ForegroundProcess {
@@ -339,5 +381,83 @@ mod tests {
             ..jcode_session()
         });
         assert!(reported_session_command(&pane).is_none());
+    }
+
+    fn titled_pane(title: &str) -> LivePane {
+        LivePane {
+            agent: Some("jcode".into()),
+            terminal_title: Some(title.into()),
+            ..shell_only_pane()
+        }
+    }
+
+    /// A store holding one record, written into a scratch folder.
+    fn store_with_record(record: &str) -> tempfile::TempDir {
+        let root = tempfile::tempdir().expect("store");
+        let sessions = root.path().join("sessions");
+        fs::create_dir_all(&sessions).expect("sessions dir");
+        fs::write(sessions.join("s.json"), record).expect("record");
+        root
+    }
+
+    #[test]
+    fn a_title_resumes_the_session_the_agents_own_store_records() {
+        let root = store_with_record(
+            r#"{"id":"session_herb_1","short_name":"herb","working_dir":"C:\\work","last_pid":42}"#,
+        );
+        let command = resume_from_store(
+            &root.path().join("sessions"),
+            AgentKind::Jcode,
+            "herb",
+            "C:\\work",
+            Some(42),
+        )
+        .expect("command");
+        assert_eq!(
+            command.argv().expect("argv"),
+            vec![
+                "jcode".to_string(),
+                "--resume".to_string(),
+                "session_herb_1".to_string()
+            ]
+        );
+    }
+
+    #[test]
+    fn a_title_naming_no_stored_session_stays_commandless() {
+        let root = store_with_record(
+            r#"{"id":"session_cow_2","short_name":"cow","working_dir":"C:\\work","last_pid":42}"#,
+        );
+        assert!(
+            resume_from_store(
+                &root.path().join("sessions"),
+                AgentKind::Jcode,
+                "herb",
+                "C:\\work",
+                Some(42)
+            )
+            .is_none()
+        );
+    }
+
+    #[test]
+    fn a_title_the_pane_names_resolves_to_its_identity() {
+        let pane = titled_pane("\u{1f98c}+ jcode/grove Herb");
+        let (agent, short_name, cwd) = title_identity(&pane).expect("identity");
+        assert_eq!(agent, AgentKind::Jcode);
+        assert_eq!(short_name, "herb");
+        assert_eq!(cwd, "C:\\work");
+    }
+
+    #[test]
+    fn the_product_animal_fallback_names_no_session() {
+        assert!(title_session_command(&titled_pane("\u{1f419} jcode Octopus"), Some(42)).is_none());
+    }
+
+    #[test]
+    fn a_pane_with_no_title_names_no_session() {
+        let mut pane = shell_only_pane();
+        pane.agent = Some("jcode".into());
+        assert!(title_session_command(&pane, None).is_none());
     }
 }

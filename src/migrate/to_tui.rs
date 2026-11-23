@@ -874,6 +874,7 @@ mod tests {
                     cwd: None,
                     agent: None,
                     agent_session: None,
+                    terminal_title: None,
                 })
                 .collect(),
             focused_workspace_id: None,

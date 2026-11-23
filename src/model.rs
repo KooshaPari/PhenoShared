@@ -905,6 +905,11 @@ pub struct LivePane {
     pub cwd: Option<String>,
     pub agent: Option<String>,
     pub agent_session: Option<AgentSession>,
+    /// The title the terminal reports for the pane. Herdr Core writes the
+    /// agent's own title here, and that title names the session the agent is
+    /// showing, which is the only session identity a Core host exposes.
+    #[serde(default)]
+    pub terminal_title: Option<String>,
 }
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 pub struct AgentSession {

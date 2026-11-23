@@ -231,6 +231,11 @@ pub fn live_pane(record: &Value) -> Result<Option<LivePane>> {
             .and_then(Value::as_str)
             .map(String::from),
         agent_session: None,
+        terminal_title: record
+            .get("terminal_title")
+            .or_else(|| record.get("title"))
+            .and_then(Value::as_str)
+            .map(String::from),
     }))
 }
 

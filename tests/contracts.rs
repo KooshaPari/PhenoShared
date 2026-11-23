@@ -1347,6 +1347,7 @@ fn per_pane_relaunch_journals_one_entry_per_pane_per_generation() {
         cwd: Some("/tmp".into()),
         agent: None,
         agent_session: None,
+        terminal_title: None,
     });
     let plan = planner::plan(&s, &s.session, &live, &config()).unwrap();
     let mut host = Fake {
@@ -1514,6 +1515,7 @@ fn per_pane_relaunch_persists_sending_and_reopens_an_acknowledged_record() {
         cwd: Some("/tmp".into()),
         agent: None,
         agent_session: None,
+        terminal_title: None,
     });
     let plan = planner::plan(&s, &s.session, &live, &config()).unwrap();
     let mut host = Fake {

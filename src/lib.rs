@@ -26,6 +26,9 @@ pub mod model;
 pub mod planner;
 #[cfg(unix)]
 pub mod platform;
+/// Agent session identity recovered from the agent's own session store, for
+/// hosts that report lifecycle but no session (Herdr Core).
+pub mod session_store;
 pub mod store;
 // `timer` drives the Unix restore loop through `app`; it is not part of the
 // portable agent-identity layer.
