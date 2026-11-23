@@ -68,9 +68,7 @@ pub fn agent_command(argv: &[String], agent: AgentKind, session_id: String) -> R
 /// kind, no different agent running in the pane, and a session ID that agent's
 /// own resume flag accepts.
 pub fn reported_session_command(pane: &LivePane) -> Option<CommandSpec> {
-    let Some(session) = pane.agent_session.as_ref() else {
-        return None;
-    };
+    let session = pane.agent_session.as_ref()?;
     let Some(agent) = AgentKind::from_name(&session.agent) else {
         unidentifiable(
             &pane.pane_id,

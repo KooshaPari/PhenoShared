@@ -176,7 +176,7 @@ pub fn idle_shell(host: &mut impl Host, pane_id: &str) -> Result<bool> {
 /// own shell. Herdr reports one record for a single foreground program and one
 /// topmost record for an agent chain, so more than one non-shell record means
 /// the group leader is the one to reproduce.
-fn select_foreground<'a>(info: &'a ProcessInfo, shell: u32) -> Option<&'a ForegroundProcess> {
+fn select_foreground(info: &ProcessInfo, shell: u32) -> Option<&ForegroundProcess> {
     let mut candidates = info.foreground_processes.iter().filter(|p| p.pid != shell);
     let first = candidates.next()?;
     Some(match info.foreground_process_group_id {
