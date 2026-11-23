@@ -186,6 +186,13 @@ scripts/bench-chart.py assets/bench.svg docs/benchmarks/linux-matched-2026-09-18
   pane when no argv survives. Layout capture, stdio-redirection detection and the
   typed-command fallback have no Windows equivalent yet, so those panes restore
   with their command but no geometry.
+- **An agent's report outlives its argv.** A pane that keeps no foreground job
+  (always on native Windows, and on Unix once the agent exits) is resumed from
+  the session Herdr reports for it, and only when that report is unambiguous:
+  an `herdr:<agent>` source, an `id` reference, an agent revive can resume, no
+  other agent running in the pane, and an ID the agent's own resume flag
+  accepts. Without such a report the pane is saved with no command rather than
+  a guess.
 
 An interrupted restore is never retried blindly. Revive keeps a journal and
 waits for you to inspect and acknowledge it.
