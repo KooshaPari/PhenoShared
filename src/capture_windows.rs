@@ -23,7 +23,7 @@
 //! redirection detection (there are no `null_stdio` promises), the
 //! permission-denied fallback to a typed command line, and layout capture.
 
-use crate::command::{agent_command, command_for, reported_session_command, unidentifiable};
+use crate::command::{command_for, reported_session_command, unidentifiable};
 use crate::model::*;
 use crate::transport::Host;
 use anyhow::{Context, Result, ensure};
@@ -257,6 +257,7 @@ mod tests {
             cwd: Some("C:\\work".into()),
             agent: None,
             agent_session: None,
+            terminal_title: None,
         }
     }
 
