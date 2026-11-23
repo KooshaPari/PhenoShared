@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"ocgo/internal/adapters/api"
+	"ocgo/internal/adapters/console"
 	"ocgo/internal/adapters/envfile"
 	"ocgo/internal/adapters/tray"
 	"ocgo/internal/app"
@@ -21,10 +22,12 @@ import (
 func main() {
 	env := flag.String("env", defaultEnv(), "env file holding the API keys")
 	refresh := flag.Duration("refresh", 30*time.Second, "how often to repaint the menu")
-	console := flag.String("console", "", "executable for the console view (default: this binary, watch)")
+	consoleView := flag.String("console", "", "executable for the console view (default: this binary, watch)")
+	consoleURL := flag.String("console-url", "http://127.0.0.1:8792", "running console to open in the browser")
+	tokenPath := flag.String("token-file", console.DefaultTokenPath(), "0600 token used to mint a browser session")
 	flag.Parse()
 
-	consoleProgram, consoleArgs := *console, []string{"watch"}
+	consoleProgram, consoleArgs := *consoleView, []string{"watch"}
 	if consoleProgram == "" {
 		self, err := os.Executable()
 		if err == nil {
@@ -50,6 +53,8 @@ func main() {
 		Refresh:     *refresh,
 		ConsoleApp:  consoleProgram,
 		ConsoleArgs: consoleArgs,
+		ConsoleURL:  *consoleURL,
+		TokenPath:   *tokenPath,
 		Logf: func(format string, args ...any) {
 			fmt.Fprintf(os.Stderr, "ocgo-tray: "+format+"\n", args...)
 		},

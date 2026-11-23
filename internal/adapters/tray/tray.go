@@ -22,6 +22,8 @@ type Options struct {
 	Refresh     time.Duration // how often to repaint
 	ConsoleApp  string        // executable that shows the console view
 	ConsoleArgs []string      // arguments for it
+	ConsoleURL  string        // running console, opened in the browser
+	TokenPath   string        // 0600 token the console mint endpoint needs
 	Logf        func(format string, args ...any)
 }
 
@@ -62,7 +64,8 @@ func Run(opts Options) {
 		systray.AddSeparator()
 
 		refresh := systray.AddMenuItem("Refresh now", "re-read the env file and the provider APIs")
-		console := systray.AddMenuItem("Open console view", "run the watch command in a terminal")
+		console := systray.AddMenuItem("Open console", "open the local console page in the browser")
+		watch := systray.AddMenuItem("Open watch in a terminal", "the text view that repaints in place")
 		systray.AddSeparator()
 		quit := systray.AddMenuItem("Quit", "stop the tray app (the pool keeps running)")
 
@@ -99,8 +102,12 @@ func Run(opts Options) {
 				case <-refresh.ClickedCh:
 					paint()
 				case <-console.ClickedCh:
-					if err := openConsole(opts.ConsoleApp, opts.ConsoleArgs); err != nil {
+					if err := consoleSession(opts.ConsoleURL, opts.TokenPath); err != nil {
 						logf("console: %v", err)
+					}
+				case <-watch.ClickedCh:
+					if err := openConsole(opts.ConsoleApp, opts.ConsoleArgs); err != nil {
+						logf("watch: %v", err)
 					}
 				case <-quit.ClickedCh:
 					systray.Quit()

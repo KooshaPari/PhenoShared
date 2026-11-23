@@ -30,6 +30,7 @@ ocgo burn --canonical      # each cycle starts at its boundary with zero usage
 ocgo burn --canonical --canonical-window weekly
 ocgo capacity              # measured demand + how many requests the headroom still buys
 ocgo serve                 # OpenAI-compatible key pool (rotation, heal, Luna fallback)
+ocgo console               # local control surface: one page + authenticated JSON API
 ocgo watch                 # small console view that repaints in place
 ocgo-tray                  # system-tray companion (menu mirrors `watch`, opens it on demand)
 ```
@@ -74,11 +75,36 @@ sessions 1689 | requests 207759 | avg in 164873 tok | avg out 469 tok | cache re
 Requests are assistant turns carrying token usage, de-duplicated by session id across the jcode
 and kcode stores; only timestamps and token counts are read, never message text.
 
+## Console
+
+`ocgo console` serves a local control surface: one embedded page (summary cards, per-key usage
+bars, capacity, reload) plus the same data as JSON. It binds **loopback only** and every request
+needs the token or a browser session.
+
+```sh
+ocgo console                 # http://127.0.0.1:8792, prints a one-shot browser URL
+ocgo console --open          # ...and opens it
+ocgo console --proxy         # mount the OpenAI-compatible pool on the same listener
+```
+
+- `GET /` page, `GET /api/status|keys|capacity|pool`, `POST /api/reload`, `POST /api/bootstrap`
+  (mints a one-shot browser session; requires the token).
+- Credential: `~/.ocgo/console.token`, created `0600` with 32 random bytes on first run, or
+  `--token` / `OCGO_CONSOLE_TOKEN`. The token is never placed in a URL; `/auth?code=...` trades a
+  single-use, 2-minute nonce for an `HttpOnly` `SameSite=Strict` cookie.
+- Defences: `Host` must resolve to loopback (DNS-rebinding), `Authorization: Bearer` compared in
+  constant time, strict CSP (`default-src 'none'`), `no-store`, `nosniff`, `no-referrer`.
+- The JSON contract is built from the domain, so key values can never be serialised: a usage key
+  travels as an error object, never as a credential.
+- With `--proxy`, one credential covers both surfaces: the pool's client key is the console token,
+  so there is no second unauthenticated endpoint.
+
 ## Tray
 
 `ocgo-tray` shows the pool state in the notification area / menu bar: per-family ready vs cooling
-counts, the projected blackout, a manual Refresh, and an "Open console view" item that launches
-`ocgo watch` in a terminal.
+counts, the projected blackout, a manual Refresh, an "Open console" item that mints a browser
+session from the running console, and an "Open watch in a terminal" item that launches
+`ocgo watch`.
 
 - Windows and Linux: pure Go, cross-compiles with `CGO_ENABLED=0`. Verified live on Windows
   (icon 215 bytes, `onReady` reached, menu repaints every `--refresh`).
