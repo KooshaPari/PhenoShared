@@ -164,3 +164,32 @@ The required configuration handoff is documented in the
 [guide](GUIDE.md#configuration): disable Herdr's
 native agent resume while keeping Revive's automatic restore and agent resume
 on. Existing sessions need their own snapshots before relying on this handoff.
+
+## Windows session identity from the title alone — 2026-11-23
+
+Herdr Core's verbs carry no agent session, so on Windows the session has to be
+derived from what the pane itself shows. Revive reads the terminal title the
+agent writes (`jcode:c:<short name>`) and joins it to the agent's own store,
+`~/.jcode/sessions/*.json`, matching on the record's `short_name` and
+`working_dir`. This was measured against the desk's live data, not a fixture.
+
+The store held 1159 records. `jcode:c:cow` in `C:\Users\koosh` matched several
+of them, so the join refused and reported no session; adding the foreground
+process's pid (`4692`) resolved it to
+`session_cow_1795431085632_4679bdd1a19ee00b`. A trailing separator
+(`C:\Users\koosh\`) and a lower-case path resolve identically, and a wrong pid
+resolves nothing, so the pid narrows a genuine tie and never overrides the name.
+
+`examples/identify.rs` reproduces that join on any host and prints which of the
+three answers applies: no store, no title naming a session, or a tie the pid
+could not break.
+
+Two boundaries are deliberate. A pane whose agent has exited shows a shell, so
+it has no pid to offer and the tie stays unresolved; that case is served by a
+snapshot, which was written while the agent was running and therefore already
+holds its argv. And a live end-to-end pane proof was not possible on the desk:
+starting a second `jcode` there fails with
+`Named pipe \\.\pipe\jcode-… busy (access denied)` because the operator's own
+server is already serving, which is not a condition to disturb for a test. The
+join is therefore qualified against real records and the capture path is
+qualified by unit tests, and the two are not the same claim.
