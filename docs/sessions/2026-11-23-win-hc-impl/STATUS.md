@@ -12,6 +12,11 @@ core (`host_reply` present, no error) AND the terminal's own text changed AND th
 process is the restored program. The pane count that mattered was 2 scratch panes; the 30 live
 panes were never addressed.
 
+**Exact agent identity is proven separately and more strongly in `IDENTITY.md`** (same session,
+2026-11-23T23:56Z): jcode and kcode both came back on `<exe> --resume <the id saved while they were
+live>`, with the harness's own `client_sessions/<new pid>` mapping to the same id. Read that file for
+the identity claim; the evidence below is the older `python.exe` restore.
+
 ### Measured restore evidence (desk, core 0.1.22, pipe `\\.\pipe\herdr-core-koosh-default.sock`)
 
 ```
