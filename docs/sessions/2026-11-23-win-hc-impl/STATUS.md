@@ -1,15 +1,48 @@
-# Win HC implementation — status (2026-11-23T22:10Z)
+# Win HC implementation — status (2026-11-23T22:45Z)
 
 ## Distinguish the two claims
 
 | Claim | State | Evidence |
 |---|---|---|
-| **Source edits exist and compile** | PASS | `cargo check --all-targets` (unix) and `cargo check --all-targets --target x86_64-pc-windows-msvc` both exit 0, zero warnings. Run 2026-11-23T22:03–22:04Z. |
-| **Working restore against live Herdr Core** | **NOT RUN** | No `--host core` invocation has executed against the desk yet. No binary has been built for Windows. Nothing has been typed into any terminal by this code. |
+| **Source edits exist and compile** | PASS | `cargo check --all-targets` (unix) and `cargo check --all-targets --target x86_64-pc-windows-msvc` both exit 0, zero warnings; `clippy -D warnings` on both targets. Commits `aff0fd1`, `a989514`, `acd2578`, `e11c8a1`. |
+| **Working restore against live Herdr Core** | **PASS (measured)** | `validate5` run on the desk 2026-11-23T22:41Z against core `0.1.22`: `save --workspace revivetest` rc 0 (2 panes), `interrupt` left A at its shell, `restore` rc 0 sent one command, A's screen shows that exact absolute-path command line and A's foreground is a NEW `python.exe`. Details below. |
 
-Do not read the compile result as a working restore. It is not.
+The restore is proven by the terminal's own read-back, not by an exit code: the send was accepted by
+core (`host_reply` present, no error) AND the terminal's own text changed AND the foreground
+process is the restored program. The pane count that mattered was 2 scratch panes; the 30 live
+panes were never addressed.
 
-## What is implemented (source, uncommitted)
+### Measured restore evidence (desk, core 0.1.22, pipe `\\.\pipe\herdr-core-koosh-default.sock`)
+
+```
+STEP2  A foreground  C:\Python314\python.exe -c "import time; time.sleep(900)"   pid 10172
+STEP3  save --workspace revivetest  rc=0  {"saved": 2, "session": "e9c275a1…"}
+STEP4  snapshot: revivetest:pt6k command={kind:program, argv:[python.exe,-c,…]}   revivetest:pt6m command=null
+STEP5  after terminal.interrupt, A foreground = pwsh.exe (idle shell)
+STEP6  preview rc=0  plan: pt6k=candidate, pt6m=no_command
+STEP7  restore --dry-run rc=0  sent:[pt6k = C:\Python314\python.exe -c "…sleep(900)"]
+STEP8  restore rc=0  sent:[{pane_id: revivetest:pt6k, command:…, host_reply:{started:null,status:null,turn:0}}]  refused:[]
+STEP9  A read tail ends with:  PS C:\Users\koosh> C:\Python314\python.exe -c "import time; time.sleep(900)"
+STEP9b occurrences of `time.sleep(900)` in A's 400-line read: 5 before restore -> 7 after (one more execution)
+STEP10 A foreground after restore: python.exe pid 6112  (new pid, was 10172)
+STEP11 B foreground: pwsh.exe — untouched
+```
+
+`host_reply` is `{started:null,status:null,turn:0}` because a plain shell reports no status and
+no turn; that is the core's honest answer, not a missing field.
+
+### Finding: `terminal.send`'s `if` gate cannot be aimed at a plain shell
+
+`rpc.discover` defines `if` as *"Only type if the status is exactly this"*, over
+`IdleOrWorking` = the **program's own** 7501 words (`idle|working|done|blocked|error`). A pwsh
+terminal never reports one, so an unconditional `{"if":"idle"}` is refused with
+`status_mismatch` and nothing is typed — which is exactly what validator v4 hit. `host::run` now
+reads the record first: a terminal that reports `idle` gets the wire gate, a terminal reporting
+any other word is refused locally (`core terminal reports status <word>, not idle`), and a silent
+terminal relies on the idle reading this host already took (`foreground.pid == shell pid`).
+
+## What is implemented (source, committed)
+ (source, uncommitted)
 
 New:
 
@@ -29,7 +62,7 @@ New:
   redacted; any non-`RpcError` failure sets `broken = true` and every later call refuses, so a
   mutation is never retried; validates `framed == false`, captures `version`.
 - `src/hcwin/host.rs` (154) — `WindowsCoreHost: Host` over `terminal.list`, `terminal.get`,
-  `terminal.send` with `"if": "idle"` at the wire; `ProcessInfo` derived from the foreground job
+  `terminal.send` gated on the status the core actually reports (see the finding above); `ProcessInfo` derived from the foreground job
   (idle iff `foreground.pid == shell pid`); `last_send`/`send_report` captures the core's own reply;
   `supports_layout() = false`, `reports_agent_sessions() = true`.
 
@@ -48,17 +81,27 @@ Modified:
   `send` reply as `sent[i].host_reply` so a send is evidenced by the core's answer, not by the
   absence of an error.
 
-## Blockers
+## Open, honestly
 
-1. **No Windows binary yet.** `cargo build --target x86_64-pc-windows-msvc` has not run; a
-   Windows link needs the MSVC linker, which this Mac does not have for `-msvc`.
-2. **Live validation is deliberately unstarted** because it must use freshly created scratch
-   terminals only, never the 30 live panes.
+1. **`terminal_id` is `null` in the snapshot** while the plan resolves `terminal_id: t6k`. The
+   capture records the pane id and the core address; it does not persist the address, so the plan
+   re-derives it from the live list. Restore works because that lookup succeeds; a pane missing
+   from the live list would fall to `no_live_terminal`. Not a blocker, but the snapshot should
+   carry the address it was taken from.
+2. **The restore has only been proven for `allowed_programs = ["python.exe"]` and a shell whose
+   program reports no status.** A terminal that reports a real agent status takes the `if: idle`
+   path, which is untested on the wire.
+3. **`tui` host is unchanged** (`--host` defaults to `tui`), so nothing about the existing
+   behaviour is proven differently by this work.
 
-## Next steps, in order
+## Reproduce
 
-1. Build a Windows binary (desk or `nixos` cross via `x86_64-pc-windows-gnu`).
-2. Create 2 scratch HC terminals, `--host core save`, prove `terminal.list` identity mapping.
-3. `--host core restore --dry-run`, then a real restore into one scratch pane; read back the
-   pane's content to prove the command actually arrived.
-4. Commit: `feat(windows): speak to Herdr Core over its named pipe`.
+```
+ssh desk
+cd C:\Users\koosh\Code\herdr-revive-hc && git pull && cargo build --release --bin herdr-revive
+copy docs/sessions/2026-11-23-win-hc-impl/hc-validate5.py C:\Users\koosh\hc-validate5.py
+cd C:\Users\koosh && python hc-validate5.py     # writes hc-validate5.log
+```
+Binary lands at `E:\koosh\cargo-target\release\herdr-revive.exe` (`CARGO_TARGET_DIR` is set on
+that host). State dir `C:\Users\koosh\hcstate`, config `hcstate\cfg\config.toml`, scratch space
+`revivetest`, terminals `hcscratch-a`/`hcscratch-b`.
