@@ -19,6 +19,12 @@ pub mod capture;
 pub mod command;
 #[cfg(unix)]
 pub mod core;
+/// Herdr Core terminal records mapped to revive's live model. Portable: every
+/// Core host (Unix reference, native Windows) reads a terminal identically.
+pub mod hc;
+#[cfg(windows)]
+/// The native Windows Herdr Core host: named-pipe client plus `Host` impl.
+pub mod hcwin;
 pub mod layout;
 #[cfg(unix)]
 pub mod migrate;

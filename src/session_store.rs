@@ -125,6 +125,41 @@ pub fn find_session(
     find_in_dir(&dir, short_name, cwd, pid)
 }
 
+/// The agent whose own store records `session_id`, when exactly one does.
+///
+/// A terminal label names a session id but never the harness that wrote it,
+/// and both stores are visible from one machine, so a shared id would resume
+/// the wrong conversation's harness. Only one owner is an answer; the agent's
+/// own record file (`<store>/sessions/<id>.json`) is the evidence.
+pub fn agent_of_id(session_id: &str) -> Option<AgentKind> {
+    if session_id.is_empty() {
+        return None;
+    }
+    let mut owners = [AgentKind::Jcode, AgentKind::Kcode]
+        .into_iter()
+        .filter(|agent| store_records(*agent, session_id));
+    match (owners.next(), owners.next()) {
+        (Some(only), None) => Some(only),
+        _ => None,
+    }
+}
+
+fn store_records(agent: AgentKind, session_id: &str) -> bool {
+    let Some(dir) = sessions_dir(agent) else {
+        return false;
+    };
+    let Ok(entries) = fs::read_dir(dir) else {
+        return false;
+    };
+    entries.flatten().any(|entry| {
+        entry
+            .path()
+            .file_stem()
+            .and_then(|stem| stem.to_str())
+            .is_some_and(|stem| stem == session_id)
+    })
+}
+
 pub(crate) fn find_in_dir(
     dir: &Path,
     short_name: &str,

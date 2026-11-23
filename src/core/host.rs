@@ -11,9 +11,6 @@ use std::collections::{HashMap, HashSet};
 use std::path::Path;
 use std::time::Duration;
 
-pub const SPACE_LABEL: &str = "herdr.space";
-pub const TAB_LABEL: &str = "herdr.tab";
-
 /// Where `run` puts the command: into the pane through `terminal.send`, or
 /// into `emitted` for `init`, whose stdout the pane's own shell evaluates.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -156,134 +153,9 @@ fn members(table: &HashMap<u32, platform::Process>, group: u32) -> Vec<Foregroun
     members
 }
 
-/// `Snapshot::validate` wants `<workspace>:t...` tabs and `<workspace>:p...`
-/// panes, so the space label is the workspace, the tab label and the
-/// terminal address are suffixed.
-pub fn pane_id(space: &str, address: &str) -> String {
-    format!("{space}:p{address}")
-}
-
-pub fn tab_id(space: &str, tab: &str) -> String {
-    format!("{space}:t{tab}")
-}
-
-pub fn address_of(pane: &str) -> Result<&str> {
-    validate_id(pane)?;
-    let (_, address) = pane
-        .rsplit_once(":p")
-        .context("pane ID does not name a core terminal")?;
-    ensure!(
-        !address.is_empty() && !address.contains(':'),
-        "pane ID does not name a core terminal"
-    );
-    Ok(address)
-}
-
-fn is_plain(text: &str) -> bool {
-    !text.is_empty() && text.bytes().all(|b| b.is_ascii_alphanumeric())
-}
-
-/// The space label, tab label and address of a terminal the pipeline can
-/// own, whatever its state; `None` when it is parked (empty labels),
-/// unlabeled, labeled with an id revive cannot store, or on another machine
-/// (`vps/t7`).
-fn identity(record: &Value) -> Result<Option<(&str, &str, &str)>> {
-    let address = record["address"]
-        .as_str()
-        .context("terminal record without address")?;
-    let labels = &record["labels"];
-    let (Some(space), Some(tab)) = (labels[SPACE_LABEL].as_str(), labels[TAB_LABEL].as_str())
-    else {
-        return Ok(None);
-    };
-    if !is_plain(space) || !is_plain(tab) || !is_plain(address) {
-        return Ok(None);
-    }
-    Ok(Some((space, tab, address)))
-}
-
-/// `None` for terminals the pipeline cannot own (see `identity`) and for
-/// finished ones.
-pub fn live_pane(record: &Value) -> Result<Option<LivePane>> {
-    let Some((space, tab, address)) = identity(record)? else {
-        return Ok(None);
-    };
-    if record["state"].as_str() != Some("live") {
-        return Ok(None);
-    }
-    Ok(Some(LivePane {
-        workspace_id: space.into(),
-        tab_id: tab_id(space, tab),
-        pane_id: pane_id(space, address),
-        terminal_id: address.into(),
-        // `cwd` is where the terminal started; a shell that has moved since
-        // is only seen through its foreground process, which core reads live.
-        // That folder counts only while it exists (Linux marks a removed one
-        // ` (deleted)`): a relaunch could not `cd` into it.
-        cwd: record
-            .pointer("/foreground/cwd")
-            .and_then(Value::as_str)
-            .and_then(platform::existing_folder)
-            .or_else(|| record.get("cwd").and_then(Value::as_str))
-            .map(String::from),
-        agent: record
-            .pointer("/status/app")
-            .and_then(Value::as_str)
-            .map(String::from),
-        agent_session: None,
-        terminal_title: record
-            .get("terminal_title")
-            .or_else(|| record.get("title"))
-            .and_then(Value::as_str)
-            .map(String::from),
-    }))
-}
-
-pub fn listed_pane_ids(records: &[Value]) -> Result<HashSet<String>> {
-    let mut panes = HashSet::new();
-    for record in records {
-        if let Some((space, _, address)) = identity(record)? {
-            panes.insert(pane_id(space, address));
-        }
-    }
-    Ok(panes)
-}
-
-pub fn live_snapshot(records: &[Value]) -> Result<LiveSnapshot> {
-    let mut workspaces: Vec<Workspace> = Vec::new();
-    let mut tabs: Vec<Tab> = Vec::new();
-    let mut panes = Vec::new();
-    for record in records {
-        let Some(pane) = live_pane(record)? else {
-            continue;
-        };
-        if !workspaces
-            .iter()
-            .any(|w| w.workspace_id == pane.workspace_id)
-        {
-            workspaces.push(Workspace {
-                workspace_id: pane.workspace_id.clone(),
-                label: String::new(),
-                active_tab_id: None,
-            });
-        }
-        if !tabs.iter().any(|t| t.tab_id == pane.tab_id) {
-            tabs.push(Tab {
-                workspace_id: pane.workspace_id.clone(),
-                tab_id: pane.tab_id.clone(),
-                label: String::new(),
-            });
-        }
-        panes.push(pane);
-    }
-    Ok(LiveSnapshot {
-        focused_pane_id: None,
-        workspaces,
-        tabs,
-        panes,
-        focused_workspace_id: None,
-    })
-}
+pub use crate::hc::{
+    SPACE_LABEL, TAB_LABEL, address_of, live_pane, listed_pane_ids, live_snapshot, pane_id, tab_id,
+};
 
 impl Host for CoreHost {
     fn command_hint(&self, pane: &str) -> Option<String> {

@@ -22,12 +22,22 @@
 //! shell line without changing it: nothing is resumed approximately.
 
 use anyhow::{Context, Result, bail, ensure};
-use clap::{Parser, Subcommand};
+use clap::{Parser, Subcommand, ValueEnum};
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 
 use crate::model::*;
 use crate::transport::{Host, Transport};
+
+/// Which Herdr server to talk to: the TUI's socket (the original behaviour) or
+/// the native Windows Herdr Core pipe.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
+pub enum HostKind {
+    /// Herdr Core (`hc`) on its Win32 named pipe.
+    Core,
+    /// The Herdr TUI server socket.
+    Tui,
+}
 
 #[derive(Parser)]
 #[command(
@@ -42,6 +52,10 @@ pub struct Cli {
     pub state_dir: Option<PathBuf>,
     #[arg(long, global = true)]
     pub socket: Option<PathBuf>,
+    /// Herdr server to talk to. `core` speaks to Herdr Core over its named
+    /// pipe; `tui` speaks to the TUI server socket.
+    #[arg(long, global = true, value_enum, default_value_t = HostKind::Tui)]
+    pub host: HostKind,
     #[arg(long, global = true)]
     pub json: bool,
     #[command(subcommand)]
@@ -97,7 +111,7 @@ pub fn run(cli: Cli) -> Result<i32> {
             Ok(0)
         }
         Action::Save => {
-            let mut host = Transport::new(socket.clone(), None, &config);
+            let mut host = open_host(cli.host, cli.socket.as_deref(), &socket, &config)?;
             let snapshot = crate::capture::capture(&mut host, &store.session, None, &config)?;
             let _lock = store
                 .try_lock()?
@@ -111,7 +125,7 @@ pub fn run(cli: Cli) -> Result<i32> {
         }
         Action::Preview { snapshot } => {
             let saved = read_snapshot(&store, snapshot.as_deref())?;
-            let mut host = Transport::new(socket, None, &config);
+            let mut host = open_host(cli.host, cli.socket.as_deref(), &socket, &config)?;
             let live = host.snapshot()?;
             let plan = crate::planner::plan(&saved, &store.session, &live, &config)?;
             print(cli.json, plan_json(&saved, &plan))?;
@@ -119,7 +133,7 @@ pub fn run(cli: Cli) -> Result<i32> {
         }
         Action::Status => {
             let saved = read_snapshot(&store, None).ok();
-            let mut host = Transport::new(socket, None, &config);
+            let mut host = open_host(cli.host, cli.socket.as_deref(), &socket, &config)?;
             let live = host.snapshot()?;
             let document = match saved {
                 Some(saved) => {
@@ -135,7 +149,7 @@ pub fn run(cli: Cli) -> Result<i32> {
         }
         Action::Restore { snapshot, dry_run } => {
             let saved = read_snapshot(&store, snapshot.as_deref())?;
-            let mut host = Transport::new(socket, None, &config);
+            let mut host = open_host(cli.host, cli.socket.as_deref(), &socket, &config)?;
             let live = host.snapshot()?;
             let plan = crate::planner::plan(&saved, &store.session, &live, &config)?;
             let mut sent = Vec::new();
@@ -168,7 +182,11 @@ pub fn run(cli: Cli) -> Result<i32> {
                 if !dry_run {
                     host.run(&entry.pane_id, &line)?;
                 }
-                sent.push(json!({"pane_id": entry.pane_id, "command": line}));
+                let mut record = json!({"pane_id": entry.pane_id, "command": line});
+                if !dry_run && let Some(reply) = host.send_report() {
+                    record["host_reply"] = reply;
+                }
+                sent.push(record);
             }
             let mut document = plan_json(&saved, &plan);
             document["dry_run"] = json!(dry_run);
@@ -178,6 +196,24 @@ pub fn run(cli: Cli) -> Result<i32> {
             Ok(0)
         }
     }
+}
+
+/// The host the action talks to. `core` uses only an explicitly given socket
+/// (its pipe is derived and then proven by `hello`); `tui` uses the resolved
+/// default socket unless one was given.
+fn open_host(
+    kind: HostKind,
+    explicit_socket: Option<&Path>,
+    default_socket: &Path,
+    config: &Config,
+) -> Result<Box<dyn Host>> {
+    Ok(match kind {
+        HostKind::Tui => Box::new(Transport::new(default_socket.to_path_buf(), None, config)),
+        HostKind::Core => Box::new(crate::hcwin::WindowsCoreHost::connect(
+            explicit_socket,
+            config,
+        )?),
+    })
 }
 
 fn plan_json(saved: &Snapshot, plan: &crate::planner::Plan) -> Value {

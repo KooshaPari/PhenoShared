@@ -33,6 +33,44 @@ pub trait Host {
     fn api(&mut self, _method: &str, _params: Value, _result_type: &str) -> Result<Value> {
         bail!("host does not implement layout APIs")
     }
+    /// The host's own report of the last text it typed, when its protocol
+    /// returns one. Restore reports it so a `send` is evidenced by the host's
+    /// answer rather than by the absence of an error.
+    fn send_report(&self) -> Option<Value> {
+        None
+    }
+}
+
+/// A host chosen at run time (Herdr TUI transport or Herdr Core) forwards to the
+/// concrete host inside it, including every defaulted method.
+impl Host for Box<dyn Host> {
+    fn snapshot(&mut self) -> Result<LiveSnapshot> {
+        (**self).snapshot()
+    }
+    fn process_info(&mut self, pane: &str) -> Result<ProcessInfo> {
+        (**self).process_info(pane)
+    }
+    fn pane(&mut self, pane: &str) -> Result<LivePane> {
+        (**self).pane(pane)
+    }
+    fn run(&mut self, pane: &str, text: &str) -> Result<()> {
+        (**self).run(pane, text)
+    }
+    fn supports_layout(&self) -> bool {
+        (**self).supports_layout()
+    }
+    fn reports_agent_sessions(&self) -> bool {
+        (**self).reports_agent_sessions()
+    }
+    fn command_hint(&self, pane: &str) -> Option<String> {
+        (**self).command_hint(pane)
+    }
+    fn api(&mut self, method: &str, params: Value, result_type: &str) -> Result<Value> {
+        (**self).api(method, params, result_type)
+    }
+    fn send_report(&self) -> Option<Value> {
+        (**self).send_report()
+    }
 }
 
 pub struct Transport {
