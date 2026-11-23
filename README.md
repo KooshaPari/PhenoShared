@@ -1,7 +1,7 @@
 > **Phenotype fork (0.3.1-hc.1).** This directory vendors upstream
 > [`cantona/herdr-revive`](https://github.com/cantona/herdr-revive) v0.3.1
 > (Apache-2.0, commit `9854631bb6bbea1b64b951a0b6396b50ad42c5a5`). The fork adds
-> `jcode`/`kcode` as resumable agents (`--resume <id>`) and makes the crate build
+> `jcode`/`kcode` as resumable agents (`--resume <id>`), and makes the crate build
 > on native Windows, where process-introspection paths refuse with an explicit
 > reason. See `PROVENANCE.md` for the exact change list and the repository
 > `NOTICE` for attribution.
@@ -180,7 +180,12 @@ scripts/bench-chart.py assets/bench.svg docs/benchmarks/linux-matched-2026-09-18
   prove the prompt is empty. Read the
   [safety limits](docs/GUIDE.md#recovery-and-safety-limits) before you turn on
   automatic restore.
-- **Windows is not supported yet.**
+- **Windows support is the fork's.** Upstream lists Linux and macOS. On native
+  Windows, capture derives every pane's command from the process records Herdr
+  Core reports (`panes.process_info`), and from the session Herdr reports for the
+  pane when no argv survives. Layout capture, stdio-redirection detection and the
+  typed-command fallback have no Windows equivalent yet, so those panes restore
+  with their command but no geometry.
 
 An interrupted restore is never retried blindly. Revive keeps a journal and
 waits for you to inspect and acknowledge it.

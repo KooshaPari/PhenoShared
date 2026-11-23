@@ -38,3 +38,52 @@ fn windows_recognises_jcode_and_kcode_session_identity() {
         .insert("kcode".into(), vec!["--model".into(), "m".into()]);
     cfg.validate().unwrap();
 }
+
+/// A real `jcode` session ID is `session_<label>_<epoch_ms>_<hex>`, not a UUID.
+/// Validating it as a UUID would refuse every session jcode actually writes, so
+/// the exact-resume path is checked against a real-shaped ID per agent.
+#[test]
+fn windows_accepts_a_real_jcode_session_id_but_not_for_a_uuid_agent() {
+    let jcode_id = "session_skunk_1795441925087_84bbe7a2ab1c937a";
+    for (agent, executable) in [(AgentKind::Jcode, "jcode"), (AgentKind::Kcode, "kcode")] {
+        let command = CommandSpec::Agent {
+            executable: executable.into(),
+            agent,
+            session_id: jcode_id.into(),
+            session_mode: AgentSessionMode::Resume,
+            claude_config_dir: None,
+            claude_home: None,
+            null_stdio: [false; 3],
+        };
+        assert_eq!(
+            command.argv().unwrap(),
+            [executable, "--resume", jcode_id],
+            "{executable} must resume a real jcode-shaped session ID"
+        );
+    }
+
+    let uuid_agent = CommandSpec::Agent {
+        executable: "claude".into(),
+        agent: AgentKind::Claude,
+        session_id: jcode_id.into(),
+        session_mode: AgentSessionMode::Resume,
+        claude_config_dir: None,
+        claude_home: None,
+        null_stdio: [false; 3],
+    };
+    assert!(
+        uuid_agent.argv().is_err(),
+        "a UUID-addressed agent must not accept a jcode-shaped ID"
+    );
+
+    let malformed = CommandSpec::Agent {
+        executable: "jcode".into(),
+        agent: AgentKind::Jcode,
+        session_id: "session_bad id".into(),
+        session_mode: AgentSessionMode::Resume,
+        claude_config_dir: None,
+        claude_home: None,
+        null_stdio: [false; 3],
+    };
+    assert!(malformed.argv().is_err(), "whitespace is never a session ID");
+}

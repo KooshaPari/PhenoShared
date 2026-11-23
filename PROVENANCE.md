@@ -39,21 +39,37 @@ notices and any modified-file statements are preserved; `LICENSE`,
    kcode v0.93.458-k0.1.0-dev  --resume [<RESUME>]  (no `resume` subcommand exists)
    ```
 
-3. **Native Windows platform module** (`src/platform/windows.rs` plus the
-   `#[cfg(windows)]` re-export in `src/platform.rs`). Upstream re-exported only
-   `linux` and `macos`, so the crate did not compile for Windows at all. The new
-   module makes the crate build and run the commands that never inspect another
-   process (`status`, `config`, `init`, `uninstall`, snapshot listing). Capture
-   and restore need another process's argv, cwd, environment and stdio, which
-   needs NT APIs this fork does not implement; those entry points refuse with an
-   explicit reason instead of capturing a wrong snapshot. No Windows restore
-   parity is claimed.
+3. **Native Windows port** (`src/capture_windows.rs`, `src/winapp.rs`, the
+   `#[cfg(windows)]` `Host` implementation in `src/transport.rs`, and the
+   `#[cfg(windows)]` re-exports in `src/lib.rs`). Upstream re-exported only
+   `linux` and `macos`, so the crate did not compile for Windows at all. Herdr
+   Core on Windows reports a pane's foreground job as concrete process records
+   (`panes.process_info`) over a named pipe instead of a readable process table,
+   so capture derives every command from those records and refuses to guess where
+   they are silent. Save, list, preview, restore, config and status work; layout
+   capture, stdio-redirection detection and the typed-command fallback have no
+   Windows equivalent and are not claimed.
+
+4. **jcode / kcode session-ID grammar** (`src/model.rs`, `src/command.rs`):
+   upstream validated every session reference as a 36-character UUID, which no
+   `jcode` or `kcode` session ever is (`session_<label>_<epoch_ms>_<hex>`).
+   `validate_agent_session_id` dispatches per agent: `jcode`/`kcode` accept the
+   `session_` grammar, everything else keeps the UUID rule, in both the argv
+   parser and the launch builder.
+
+5. **Reported-session capture on Windows** (`src/capture_windows.rs`): on native
+   Windows a pane's argv exists only while Herdr reports a foreground job, so a
+   pane whose agent has exited keeps no identity. `reported_session_command`
+   derives the resume from the session Herdr reports for the pane, accepting it
+   only when it is an `herdr:<agent>` source, an `id` reference, a resumable
+   agent, no different agent running in the pane, and an ID that agent's own
+   resume flag accepts.
 
 No upstream behaviour for `claude`, `codex`, `gemini`, `copilot` or `cursor` is
 changed.
 
 ## Re-syncing from upstream
 
-Re-fetch the tag, re-apply the three changes above, refresh
+Re-fetch the tag, re-apply the five changes above, refresh
 `upstream_rev`/`upstream_tag` in `Cargo.toml`, and re-run
 `cargo test -p herdr-revive-hc`.

@@ -42,7 +42,7 @@ pub fn command_for(argv: &[String], native: Option<&AgentSession>) -> Result<Opt
 }
 
 pub fn agent_command(argv: &[String], agent: AgentKind, session_id: String) -> Result<CommandSpec> {
-    validate_session_id(&session_id)?;
+    validate_agent_session_id(agent, &session_id)?;
     Ok(CommandSpec::Agent {
         executable: if is_launcher(&argv[0]) {
             agent.executable().into()
@@ -68,14 +68,14 @@ pub fn explicit_resume_id(agent: AgentKind, args: &[String]) -> Result<String> {
         let is_resume = arg == "--resume" || (agent == AgentKind::Codex && arg == "resume");
         if is_resume {
             let value = args.get(index + 1).context("resume option has no ID")?;
-            validate_session_id(value)?;
+            validate_agent_session_id(agent, value)?;
             ensure!(
                 found.replace(value.clone()).is_none(),
                 "multiple resume IDs"
             );
             index += 2;
         } else if let Some(value) = arg.strip_prefix("--resume=") {
-            validate_session_id(value)?;
+            validate_agent_session_id(agent, value)?;
             ensure!(found.replace(value.into()).is_none(), "multiple resume IDs");
             index += 1;
         } else if agent_option_takes_value(agent, arg) {

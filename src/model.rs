@@ -366,7 +366,7 @@ impl CommandSpec {
                 if let Some(known) = agent_launcher(std::slice::from_ref(executable)) {
                     ensure!(known == *agent, "agent executable mismatch");
                 }
-                validate_session_id(session_id)?;
+                validate_agent_session_id(*agent, session_id)?;
                 ensure!(
                     *session_mode != AgentSessionMode::Create || *agent == AgentKind::Claude,
                     "new-session launch is only supported for Claude"
@@ -728,6 +728,52 @@ pub fn validate_session_id(id: &str) -> Result<()> {
                 }
             }),
         "agent session ID must be an exact UUID"
+    );
+    Ok(())
+}
+
+/// The exact resume reference an agent accepts.
+///
+/// Claude, Codex, Copilot and the other UUID-addressed agents name a session by
+/// UUID. `jcode` and its `kcode` fork do not: they name one
+/// `session_<label>_<epoch_ms>_<hex>`, which is what `--resume <id>` takes
+/// (measured against real `jcode` session files). Applying the UUID rule to them
+/// would refuse every real jcode session, so each agent is held to the grammar
+/// its own resume flag accepts.
+pub fn validate_agent_session_id(agent: AgentKind, id: &str) -> Result<()> {
+    match agent {
+        AgentKind::Jcode | AgentKind::Kcode => validate_jcode_session_id(id),
+        _ => validate_session_id(id),
+    }
+}
+
+/// `jcode`/`kcode` session references: `session_` followed by
+/// `[A-Za-z0-9_-]` words separated by single underscores. The
+/// `_<epoch_ms>_<hex>` tail is the common shape but is not enforced, because
+/// older sessions of the fork use a bare `session_<label>`.
+pub fn validate_jcode_session_id(id: &str) -> Result<()> {
+    if validate_session_id(id).is_ok() {
+        return Ok(());
+    }
+    ensure!(
+        (9..=200).contains(&id.len()),
+        "jcode session ID must be 9 to 200 bytes"
+    );
+    let rest = id
+        .strip_prefix("session_")
+        .context("jcode session ID must start with `session_`")?;
+    ensure!(
+        rest.bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-'),
+        "jcode session ID allows only ASCII letters, digits, `_` and `-`"
+    );
+    ensure!(
+        rest.split('_').all(|part| !part.is_empty()),
+        "jcode session ID must not contain an empty segment"
+    );
+    ensure!(
+        !rest.starts_with('-'),
+        "jcode session ID must not start with `-`"
     );
     Ok(())
 }
