@@ -6,8 +6,10 @@
 //! Core exposes terminals, not panes: `terminal.list` gives the live set,
 //! `terminal.get` gives one terminal with its foreground job, and
 //! `terminal.send` is the only way to type into it. `send` carries the core's
-//! own `if: "idle"` condition, so typing is refused at the wire when the
-//! terminal has a foreground program, rather than being decided here and raced.
+//! own `if: "idle"` condition, but only for a terminal whose program reports a
+//! status: on a plain shell that condition can never be met, so the gate is
+//! applied only where it means something and the idle reading this host already
+//! took stands alone everywhere else.
 
 use crate::hc;
 use crate::hcwin::rpc::Client;
@@ -33,6 +35,25 @@ fn bail_if_busy(word: &str) -> Result<()> {
         "idle" => Ok(()),
         other => bail!("core terminal reports status {other}, not idle"),
     }
+}
+
+/// The `terminal.send` parameters for one typed line.
+///
+/// `reported` is the status word the core recorded for that terminal, if any.
+/// A program that reports a word is held to it: anything but `idle` refuses
+/// here, and `idle` is passed to the core as `if` as well, so a program that
+/// starts between the record and the send is still not typed over. A program
+/// that reports nothing gets no `if`, because the core answers an unmet
+/// condition with `status_mismatch` and types nothing.
+fn send_params(address: &str, text: &str, reported: Option<&str>) -> Result<Value> {
+    if let Some(word) = reported {
+        bail_if_busy(word)?;
+    }
+    let mut params = json!({ "terminal": address, "text": text });
+    if reported.is_some() {
+        params["if"] = json!("idle");
+    }
+    Ok(params)
 }
 
 impl WindowsCoreHost {
@@ -139,25 +160,12 @@ impl Host for WindowsCoreHost {
     }
 
     fn run(&mut self, pane: &str, text: &str) -> Result<()> {
-        // `if: "idle"` is the core's own status gate, and the status words are
-        // the *program's* own: a plain shell reports none, so asking for `idle`
-        // on one is refused by the core with `status_mismatch` and nothing is
-        // typed. Only a terminal that reports a status gets that gate; on a
-        // silent one the idle reading this host already took stands alone, and
-        // a terminal reporting any other word is refused here rather than typed
-        // over.
         let (address, record) = self.record(pane)?;
         let reported = record
             .pointer("/status/state")
             .and_then(Value::as_str)
             .map(String::from);
-        if let Some(word) = &reported {
-            bail_if_busy(word)?;
-        }
-        let mut params = json!({ "terminal": address, "text": text });
-        if reported.is_some() {
-            params["if"] = json!("idle");
-        }
+        let params = send_params(&address, text, reported.as_deref())?;
         let result = self.client.call("terminal.send", params)?;
         self.last_send = Some(result);
         Ok(())
@@ -175,5 +183,40 @@ impl Host for WindowsCoreHost {
     /// label, so panes here can report an exact agent session.
     fn reports_agent_sessions(&self) -> bool {
         true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_silent_terminal_is_typed_without_the_status_gate() {
+        let params = send_params("t6k", "echo hi", None).expect("a silent terminal is sendable");
+        assert_eq!(params["terminal"], "t6k");
+        assert_eq!(params["text"], "echo hi");
+        assert!(
+            params.get("if").is_none(),
+            "the core would answer `if: idle` on a terminal that reports no status with \
+             status_mismatch and type nothing, got {params}"
+        );
+    }
+
+    #[test]
+    fn an_idle_program_keeps_the_status_gate() {
+        let params = send_params("t6k", "echo hi", Some("idle")).expect("idle is sendable");
+        assert_eq!(params["if"], "idle");
+    }
+
+    #[test]
+    fn a_busy_program_is_refused_here_not_at_the_wire() {
+        for word in ["working", "blocked", "error", "done"] {
+            let refused = send_params("t6k", "echo hi", Some(word));
+            let message = format!("{}", refused.expect_err("must refuse"));
+            assert!(
+                message.contains(word) && message.contains("not idle"),
+                "the refusal must name the word that blocked it, got {message}"
+            );
+        }
     }
 }
