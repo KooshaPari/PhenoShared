@@ -74,3 +74,20 @@ changed.
 Re-fetch the tag, re-apply the five changes above, refresh
 `upstream_rev`/`upstream_tag` in `Cargo.toml`, and re-run
 `cargo test -p herdr-revive-hc`.
+
+## Verification
+
+Measured, per host, with the toolchain each host actually resolves. A build
+that only compiles one platform proves nothing about the other.
+
+| Host | Command | Result |
+|---|---|---|
+| `nixos` | `nix shell nixpkgs#cargo nixpkgs#rustc nixpkgs#gcc` → `cargo test --lib` | 275 passed, 12 failed; the same 12 names and count as the unpatched baseline in the same harness (login-shell, migrate-remote and migrate-tree tests, which need a host fixture the build node does not provide) |
+| `nixos` | same → `cargo check --workspace` | exit 0 |
+| desk (native Windows) | `cargo +1.99.1 test --lib` | 28 passed, 0 failed |
+| desk (native Windows) | `cargo +1.99.1 test --test windows_identity` | 2 passed, 0 failed |
+| desk (native Windows) | `cargo +1.99.1 build --bin herdr-revive` | exit 0 |
+
+Native Windows needs the explicit toolchain: the package declares
+`rust-version = "1.97.1"`, and a bare `cargo` on the desk resolves 1.96.1 and
+refuses the build before compiling anything.
