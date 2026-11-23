@@ -1803,6 +1803,9 @@ fn save(
     let generation = platform::generation(socket)?;
     let (mut snapshot, protected) =
         capture::capture(host, &store.session, workspace, config).map_err(snapshot_retained)?;
+    // Panes capture refused for unrepresentable streams are absent from the
+    // snapshot by design; the result names them so a caller sees the gap.
+    let skipped = protected.skipped.clone();
     // Checked again now that the process table has been read: a newer command
     // may have started in between and taken the hinted one's place. Its own
     // save follows; this one would pair the old hint with the new process.
@@ -1903,6 +1906,9 @@ fn save(
         )?;
     }
     let mut result = json!({"status": "saved", "panes": snapshot.panes.len(), "retained_agents": retained_agents, "path": store.snapshot_path(name)?});
+    if !skipped.is_empty() {
+        result["skipped_panes"] = json!(skipped);
+    }
     if matches!(host, HostImpl::Core(_)) {
         result["carried_panes"] = json!(carried_panes);
     }

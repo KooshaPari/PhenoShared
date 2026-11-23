@@ -495,11 +495,13 @@ fn descriptor_type(id: u32, fd: i32) -> Result<Option<u32>> {
 fn vnode_stream(id: u32, fd: i32, stream: &str) -> Result<Descriptor> {
     match descriptor_type(id, fd)? {
         Some(PROX_FDTYPE_VNODE) => descriptor(id, fd),
-        Some(proc_fdtype) => anyhow::bail!(
+        Some(proc_fdtype) => Err(crate::platform::stdio_refused(format!(
             "{stream} is {}, not representable as argv",
             fd_type_name(proc_fdtype)
-        ),
-        None => anyhow::bail!("{stream} is closed, not representable as argv"),
+        ))),
+        None => Err(crate::platform::stdio_refused(format!(
+            "{stream} is closed, not representable as argv"
+        ))),
     }
 }
 
@@ -591,11 +593,17 @@ fn controlling_terminal(id: u32) -> Result<u32> {
 pub fn terminal_stdio(id: u32, shell: u32) -> Result<[bool; 3]> {
     let terminal = match descriptor_type(shell, 0)? {
         Some(PROX_FDTYPE_VNODE) => descriptor(shell, 0)?,
-        Some(proc_fdtype) => anyhow::bail!(
-            "shell standard input is {}, not a terminal; capture refused",
-            fd_type_name(proc_fdtype)
-        ),
-        None => anyhow::bail!("shell standard input is closed; capture refused"),
+        Some(proc_fdtype) => {
+            return Err(crate::platform::stdio_refused(format!(
+                "shell standard input is {}, not a terminal",
+                fd_type_name(proc_fdtype)
+            )));
+        }
+        None => {
+            return Err(crate::platform::stdio_refused(
+                "shell standard input is closed",
+            ));
+        }
     };
     ensure!(
         terminal.is_char()
@@ -608,10 +616,11 @@ pub fn terminal_stdio(id: u32, shell: u32) -> Result<[bool; 3]> {
     for (fd, is_null) in null_stdio.iter_mut().enumerate() {
         let stream = vnode_stream(id, fd as i32, stream_name(fd))?;
         *is_null = fd != 0 && stream.is_char() && stream.matches(&null);
-        ensure!(
-            stream.same_file(terminal) || *is_null,
-            "redirected standard streams are not representable as argv"
-        );
+        if !(stream.same_file(terminal) || *is_null) {
+            return Err(crate::platform::stdio_refused(
+                "redirected standard streams are not representable as argv",
+            ));
+        }
     }
     Ok(null_stdio)
 }

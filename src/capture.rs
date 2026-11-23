@@ -19,6 +19,10 @@ pub struct Protected {
     /// A new agent runs in each of these panes: an agent session saved there
     /// earlier is not theirs, so `save` must not carry it over.
     pub unidentified: std::collections::HashSet<String>,
+    /// Panes whose standard streams are a pipe, file, socket or closed
+    /// descriptor. No argv represents them, so they were refused and left
+    /// out of the snapshot rather than saved as a fresh shell.
+    pub skipped: Vec<String>,
 }
 
 /// Commands proven for protected processes, by pane id, kept between saves
@@ -62,6 +66,8 @@ pub fn capture(
 ) -> Result<(Snapshot, Protected)> {
     let mut warnings = Vec::new();
     let captured = attempts(host, session, workspace, config, &mut warnings, true);
+    // A failed capture still reports what it found: a refusal is the reason
+    // the save did not happen, and it names the pane that caused it.
     for warning in &warnings {
         eprintln!("herdr-revive: warning: {warning}");
     }
@@ -144,6 +150,7 @@ fn capture_once(
     let mut listings = ClaudeListings::default();
     let mut panes = Vec::new();
     let mut protected_panes = Protected::default();
+    let mut skipped: Vec<String> = Vec::new();
     for pane in live
         .panes
         .iter()
@@ -290,6 +297,14 @@ fn capture_once(
                     platform::git_pager_stdio(&table, identity, shell)
                         .with_context(|| format!("pane {} Git pager streams", pane.pane_id))?;
                     [false; 3]
+                }
+                // A stream that is a pipe, file, socket or closed descriptor
+                // has no argv. Refuse this pane alone: the rest still save,
+                // and a warning names what was left out.
+                Err(error) if error.downcast_ref::<platform::StdioRefused>().is_some() => {
+                    warnings.push(format!("pane {}: {error:#}; not saved", pane.pane_id));
+                    skipped.push(pane.pane_id.clone());
+                    continue;
                 }
                 Err(error) => {
                     return Err(error)
@@ -493,11 +508,29 @@ fn capture_once(
         });
     }
     panes.sort_by(|a, b| a.pane_id.cmp(&b.pane_id));
-    let layout = if host.supports_layout() {
+    let mut layout = if host.supports_layout() {
         crate::layout::capture(host, &live, workspace)?
     } else {
         Vec::new()
     };
+    crate::layout::prune(&mut layout, &skipped);
+    // Refusing every pane leaves nothing to restore: fail instead of writing
+    // an empty snapshot over the previous one.
+    if panes.is_empty() && !skipped.is_empty() {
+        anyhow::bail!(
+            "every pane was refused for unrepresentable standard streams ({}); previous snapshot retained",
+            skipped.join(", ")
+        );
+    }
+    protected_panes.skipped = skipped;
+    let mut focused_workspace_id = live.focused_workspace_id;
+    if !layout.is_empty()
+        && !layout
+            .iter()
+            .any(|w| Some(&w.workspace_id) == focused_workspace_id.as_ref())
+    {
+        focused_workspace_id = layout.first().map(|w| w.workspace_id.clone());
+    }
     let snapshot = Snapshot {
         tool: TOOL.into(),
         schema: SCHEMA,
@@ -508,7 +541,7 @@ fn capture_once(
         }),
         panes,
         layout,
-        focused_workspace_id: live.focused_workspace_id,
+        focused_workspace_id,
     };
     snapshot.validate()?;
     Ok(Some((snapshot, protected_panes)))

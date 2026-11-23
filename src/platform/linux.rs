@@ -148,10 +148,11 @@ pub fn terminal_stdio(pid: u32, shell: u32) -> Result<[bool; 3]> {
 
     let terminal = std::fs::read_link(format!("/proc/{shell}/fd/0"))?;
     let terminal_meta = std::fs::metadata(format!("/proc/{shell}/fd/0"))?;
-    ensure!(
-        terminal.starts_with("/dev/pts") || terminal.starts_with("/dev/tty"),
-        "shell input is not a terminal"
-    );
+    if !(terminal.starts_with("/dev/pts") || terminal.starts_with("/dev/tty")) {
+        return Err(crate::platform::stdio_refused(
+            "shell input is not a terminal",
+        ));
+    }
     ensure!(
         terminal_meta.file_type().is_char_device()
             && terminal_meta.rdev() == controlling_terminal(shell)?
@@ -167,18 +168,19 @@ pub fn terminal_stdio(pid: u32, shell: u32) -> Result<[bool; 3]> {
             && metadata.file_type().is_char_device()
             && nix::sys::stat::major(metadata.rdev()) == 1
             && nix::sys::stat::minor(metadata.rdev()) == 3;
-        ensure!(
-            (target == terminal
-                && metadata.file_type().is_char_device()
-                && (metadata.dev(), metadata.ino(), metadata.rdev())
-                    == (
-                        terminal_meta.dev(),
-                        terminal_meta.ino(),
-                        terminal_meta.rdev()
-                    ))
-                || *is_null,
-            "redirected standard streams are not representable as argv"
-        );
+        let on_terminal = target == terminal
+            && metadata.file_type().is_char_device()
+            && (metadata.dev(), metadata.ino(), metadata.rdev())
+                == (
+                    terminal_meta.dev(),
+                    terminal_meta.ino(),
+                    terminal_meta.rdev(),
+                );
+        if !(on_terminal || *is_null) {
+            return Err(crate::platform::stdio_refused(
+                "redirected standard streams are not representable as argv",
+            ));
+        }
     }
     Ok(null_stdio)
 }

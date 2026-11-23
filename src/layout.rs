@@ -130,10 +130,39 @@ impl Node {
         }
     }
 
+    /// The tree without `pane`. `None` means the subtree held only that pane.
+    fn without(&self, pane: &str) -> Option<Self> {
+        match self {
+            Self::Pane { pane_id, .. } => (pane_id != pane).then(|| self.clone()),
+            Self::Split {
+                direction,
+                ratio,
+                first,
+                second,
+            } => match (first.without(pane), second.without(pane)) {
+                (None, None) => None,
+                (Some(only), None) | (None, Some(only)) => Some(only),
+                (Some(first), Some(second)) => Some(Self::Split {
+                    direction: *direction,
+                    ratio: *ratio,
+                    first: Box::new(first),
+                    second: Box::new(second),
+                }),
+            },
+        }
+    }
+
     pub fn first_pane_id(&self) -> &str {
         match self {
             Self::Pane { pane_id, .. } => pane_id,
             Self::Split { first, .. } => first.first_pane_id(),
+        }
+    }
+
+    fn has_pane(&self, pane: &str) -> bool {
+        match self {
+            Self::Pane { pane_id, .. } => pane_id == pane,
+            Self::Split { first, second, .. } => first.has_pane(pane) || second.has_pane(pane),
         }
     }
 
@@ -222,6 +251,43 @@ pub fn validate(snapshot: &Snapshot) -> Result<()> {
     }
     ensure!(leaves.len() == panes.len(), "layout omits saved panes");
     Ok(())
+}
+
+/// Drops panes capture refused from the layout, collapsing the split that
+/// held them and removing a tab or workspace left without a pane. A layout
+/// leaf with no saved pane fails validation, so a partial capture must not
+/// keep one: the pane is refused and named in a warning, never rebuilt.
+pub fn prune(layout: &mut Vec<WorkspaceLayout>, refused: &[String]) {
+    if refused.is_empty() {
+        return;
+    }
+    for workspace in layout.iter_mut() {
+        workspace.tabs.retain_mut(|tab| {
+            let mut root = tab.root.clone();
+            for pane in refused {
+                match root.without(pane) {
+                    Some(next) => root = next,
+                    // The tab held only refused panes: it goes with them.
+                    None => return false,
+                }
+            }
+            tab.root = root;
+            // A focused pane a refusal removed moves to the first survivor.
+            if !tab.root.has_pane(&tab.focused_pane_id) {
+                tab.focused_pane_id = tab.root.first_pane_id().to_string();
+            }
+            true
+        });
+        // An active tab that was removed moves to the first survivor.
+        if !workspace
+            .tabs
+            .iter()
+            .any(|tab| Some(&tab.tab_id) == workspace.active_tab_id.as_ref())
+        {
+            workspace.active_tab_id = workspace.tabs.first().map(|tab| tab.tab_id.clone());
+        }
+    }
+    layout.retain(|workspace| !workspace.tabs.is_empty());
 }
 
 #[cfg(unix)]
@@ -890,5 +956,122 @@ mod tests {
             json!({"type": "pane", "cwd": "/srv/a b"}),
             "a denied command stays a shell"
         );
+    }
+
+    fn leaf(id: &str) -> Node {
+        Node::Pane {
+            pane_id: id.into(),
+            label: None,
+        }
+    }
+
+    fn split(first: Node, second: Node) -> Node {
+        Node::Split {
+            direction: Direction::Right,
+            ratio: 0.5,
+            first: Box::new(first),
+            second: Box::new(second),
+        }
+    }
+
+    fn tab(id: &str, focused: &str, root: Node) -> TabLayout {
+        TabLayout {
+            tab_id: id.into(),
+            label: id.into(),
+            focused_pane_id: focused.into(),
+            root,
+        }
+    }
+
+    fn workspace(id: &str, tabs: Vec<TabLayout>) -> WorkspaceLayout {
+        WorkspaceLayout {
+            workspace_id: id.into(),
+            label: id.into(),
+            active_tab_id: tabs.first().map(|t| t.tab_id.clone()),
+            tabs,
+        }
+    }
+
+    #[test]
+    fn a_refused_pane_leaves_the_layout_of_the_panes_that_saved() {
+        let mut layout = vec![workspace(
+            "w1",
+            vec![tab(
+                "w1:t1",
+                "w1:p2",
+                split(split(leaf("w1:p1"), leaf("w1:p2")), leaf("w1:p3")),
+            )],
+        )];
+
+        prune(&mut layout, &["w1:p1".into()]);
+
+        let tabs = &layout[0].tabs;
+        assert_eq!(tabs.len(), 1, "{layout:?}");
+        assert_eq!(tabs[0].focused_pane_id, "w1:p2");
+        let mut leaves = Vec::new();
+        tabs[0].root.leaves(0, &mut leaves).unwrap();
+        assert_eq!(leaves, vec!["w1:p2", "w1:p3"], "{layout:?}");
+        assert!(
+            matches!(&tabs[0].root, Node::Split { .. }),
+            "the surviving split keeps its shape: {layout:?}"
+        );
+    }
+
+    #[test]
+    fn a_refused_focused_pane_moves_focus_and_an_emptied_tab_is_dropped() {
+        let mut layout = vec![workspace(
+            "w1",
+            vec![
+                tab("w1:t1", "w1:p1", split(leaf("w1:p1"), leaf("w1:p2"))),
+                // This tab holds only the pane that will be refused.
+                tab("w1:t2", "w1:p3", leaf("w1:p3")),
+            ],
+        )];
+
+        prune(&mut layout, &["w1:p1".into(), "w1:p3".into()]);
+
+        let tabs = &layout[0].tabs;
+        assert_eq!(tabs.len(), 1, "{layout:?}");
+        assert_eq!(tabs[0].tab_id, "w1:t1");
+        assert_eq!(tabs[0].focused_pane_id, "w1:p2");
+        assert_eq!(
+            layout[0].active_tab_id.as_deref(),
+            Some("w1:t1"),
+            "the active tab follows the survivor"
+        );
+    }
+
+    #[test]
+    fn a_layout_pruned_for_a_refused_pane_still_validates() {
+        let pane = |id: &str| SavedPane {
+            workspace_id: "w1".into(),
+            tab_id: "w1:t1".into(),
+            pane_id: id.into(),
+            cwd: "/srv".into(),
+            command: Some(CommandSpec::Program {
+                argv: vec!["sleep".into(), "300".into()],
+            }),
+        };
+        let mut snapshot = Snapshot {
+            tool: TOOL.into(),
+            schema: SCHEMA,
+            session: "a".repeat(64),
+            created_ms: 1,
+            scope: Scope::Session,
+            panes: vec![pane("w1:p1"), pane("w1:p2")],
+            layout: vec![workspace(
+                "w1",
+                vec![tab("w1:t1", "w1:p1", split(leaf("w1:p1"), leaf("w1:p2")))],
+            )],
+            focused_workspace_id: Some("w1".into()),
+        };
+
+        // The refused pane is dropped from both the panes and the layout.
+        snapshot.panes.retain(|p| p.pane_id != "w1:p1");
+        prune(&mut snapshot.layout, &["w1:p1".into()]);
+
+        snapshot
+            .validate()
+            .expect("a partial capture is a valid snapshot, not a broken layout");
     }
 }

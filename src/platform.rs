@@ -24,6 +24,27 @@ pub struct Process {
     pub start: u64,
 }
 
+/// A pane whose standard streams are not the pane's terminal: a pipe, a
+/// file, a socket, or a closed descriptor. That state has no argv, so the
+/// pane as a whole cannot be saved. The type is distinct from a transient
+/// read error so capture can refuse this pane alone and keep the others.
+#[derive(Debug)]
+pub struct StdioRefused(pub String);
+
+impl std::fmt::Display for StdioRefused {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+impl std::error::Error for StdioRefused {}
+
+/// The refusal a panes' stdio classification returns for a stream that no
+/// argv can represent.
+pub fn stdio_refused(reason: impl Into<String>) -> anyhow::Error {
+    anyhow::Error::new(StdioRefused(reason.into()))
+}
+
 pub fn validate_foreground_tree(table: &HashMap<u32, Process>, leader: &Process) -> Result<()> {
     for process in table
         .values()
