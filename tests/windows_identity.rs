@@ -85,5 +85,8 @@ fn windows_accepts_a_real_jcode_session_id_but_not_for_a_uuid_agent() {
         claude_home: None,
         null_stdio: [false; 3],
     };
-    assert!(malformed.argv().is_err(), "whitespace is never a session ID");
+    assert!(
+        malformed.argv().is_err(),
+        "whitespace is never a session ID"
+    );
 }

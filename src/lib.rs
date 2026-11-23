@@ -9,23 +9,23 @@
 // program identity from Herdr Core instead of from process introspection.
 #[cfg(unix)]
 pub mod app;
-/// The exact-command layer (argv + reported agent session -> resume command)
-/// is pure model logic and is shared by every capture backend.
-pub mod command;
 #[cfg(unix)]
 pub mod capture;
 #[cfg(windows)]
 #[path = "capture_windows.rs"]
 pub mod capture;
+/// The exact-command layer (argv + reported agent session -> resume command)
+/// is pure model logic and is shared by every capture backend.
+pub mod command;
 #[cfg(unix)]
 pub mod core;
 pub mod layout;
 #[cfg(unix)]
 pub mod migrate;
 pub mod model;
+pub mod planner;
 #[cfg(unix)]
 pub mod platform;
-pub mod planner;
 pub mod store;
 // `timer` drives the Unix restore loop through `app`; it is not part of the
 // portable agent-identity layer.

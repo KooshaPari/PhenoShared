@@ -160,7 +160,9 @@ pub fn run(cli: Cli) -> Result<i32> {
                     }
                 };
                 if !crate::capture::idle_shell(&mut host, &entry.pane_id)? {
-                    refused.push(json!({"pane_id": entry.pane_id, "why": "pane is running a program"}));
+                    refused.push(
+                        json!({"pane_id": entry.pane_id, "why": "pane is running a program"}),
+                    );
                     continue;
                 }
                 if !dry_run {
@@ -266,7 +268,10 @@ fn env_path(explicit: Option<&Path>, variable: &str) -> Result<PathBuf> {
     }
     match std::env::var_os(variable) {
         Some(value) => Ok(PathBuf::from(value)),
-        None => bail!("--{} or {variable} is required on native Windows", slug(variable)),
+        None => bail!(
+            "--{} or {variable} is required on native Windows",
+            slug(variable)
+        ),
     }
 }
 

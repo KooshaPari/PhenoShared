@@ -57,13 +57,14 @@ notices and any modified-file statements are preserved; `LICENSE`,
    `session_` grammar, everything else keeps the UUID rule, in both the argv
    parser and the launch builder.
 
-5. **Reported-session capture on Windows** (`src/capture_windows.rs`): on native
-   Windows a pane's argv exists only while Herdr reports a foreground job, so a
-   pane whose agent has exited keeps no identity. `reported_session_command`
+5. **Reported-session capture** (`src/command.rs`, both backends): a pane
+   outlives the agent that ran in it, and a pane with no foreground job keeps no
+   argv at all (always on native Windows; once the agent exits, on Unix), so
+   such a pane used to be saved with no identity. `reported_session_command`
    derives the resume from the session Herdr reports for the pane, accepting it
    only when it is an `herdr:<agent>` source, an `id` reference, a resumable
    agent, no different agent running in the pane, and an ID that agent's own
-   resume flag accepts.
+   resume flag accepts. Both capture backends call it.
 
 No upstream behaviour for `claude`, `codex`, `gemini`, `copilot` or `cursor` is
 changed.

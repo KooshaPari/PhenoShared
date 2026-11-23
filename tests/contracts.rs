@@ -136,7 +136,10 @@ fn jcode_and_kcode_resume_by_session_flag() {
         };
         // Both harnesses take `--resume <id>`; neither has a `resume` subcommand.
         assert_eq!(command.argv().unwrap(), [executable, "--resume", id]);
-        assert_eq!(command.allowed_argv(&config).unwrap(), [executable, "--resume", id]);
+        assert_eq!(
+            command.allowed_argv(&config).unwrap(),
+            [executable, "--resume", id]
+        );
         let create = CommandSpec::Agent {
             executable: executable.into(),
             agent,

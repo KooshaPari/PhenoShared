@@ -487,7 +487,9 @@ fn capture_once(
             tab_id: pane.tab_id.clone(),
             pane_id: pane.pane_id.clone(),
             cwd,
-            command,
+            // A pane that kept no foreground job keeps no argv either, so the
+            // session Herdr reports for it is the only exact identity left.
+            command: command.or_else(|| crate::command::reported_session_command(pane)),
         });
     }
     panes.sort_by(|a, b| a.pane_id.cmp(&b.pane_id));

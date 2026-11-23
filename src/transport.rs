@@ -310,7 +310,11 @@ fn wait_ready(fd: &impl std::os::fd::AsFd, write: bool, deadline: Instant) -> Re
 /// named pipe at `\\.\pipe\<socket path>`. The whole exchange runs on a worker
 /// thread so a hostile or wedged pipe cannot outlive the caller's deadline.
 #[cfg(windows)]
-pub fn direct_request(socket: &std::path::Path, bytes: &[u8], timeout: Duration) -> Result<Vec<u8>> {
+pub fn direct_request(
+    socket: &std::path::Path,
+    bytes: &[u8],
+    timeout: Duration,
+) -> Result<Vec<u8>> {
     use std::sync::mpsc;
     let socket = crate::store::normalize_socket_path(socket.to_path_buf());
     let name = format!(r"\\.\pipe\{}", socket.to_string_lossy());
@@ -323,7 +327,9 @@ pub fn direct_request(socket: &std::path::Path, bytes: &[u8], timeout: Duration)
         Ok(Ok(response)) => Ok(response),
         Ok(Err(error)) => Err(error),
         Err(mpsc::RecvTimeoutError::Timeout) => bail!("Herdr response deadline exceeded"),
-        Err(mpsc::RecvTimeoutError::Disconnected) => bail!("Herdr pipe reader ended without a reply"),
+        Err(mpsc::RecvTimeoutError::Disconnected) => {
+            bail!("Herdr pipe reader ended without a reply")
+        }
     }
 }
 

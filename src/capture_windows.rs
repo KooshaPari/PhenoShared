@@ -23,7 +23,7 @@
 //! redirection detection (there are no `null_stdio` promises), the
 //! permission-denied fallback to a typed command line, and layout capture.
 
-use crate::command::{agent_command, command_for};
+use crate::command::{agent_command, command_for, reported_session_command, unidentifiable};
 use crate::model::*;
 use crate::transport::Host;
 use anyhow::{Context, Result, ensure};
@@ -78,7 +78,8 @@ fn saved_pane(host: &mut impl Host, pane: &LivePane) -> Result<SavedPane> {
     let resumable = pane.agent.as_deref().and_then(AgentKind::from_name);
     let mut cwd = pane.cwd.clone();
 
-    let command = match foreground.map(|process| (process, foreground_argv(&info.pane_id, process))) {
+    let command = match foreground.map(|process| (process, foreground_argv(&info.pane_id, process)))
+    {
         // Nothing but the pane's own shell is running, so there is no argv to
         // derive identity from; the report Herdr holds for the pane is the only
         // exact identity left, and it needs no initial argv.
@@ -158,7 +159,10 @@ fn foreground_argv(pane: &str, process: &ForegroundProcess) -> Option<Vec<String
     match validate_argv(&argv) {
         Ok(()) => Some(argv),
         Err(error) => {
-            unidentifiable(pane, &format!("the reported argv is not usable ({error:#})"));
+            unidentifiable(
+                pane,
+                &format!("the reported argv is not usable ({error:#})"),
+            );
             None
         }
     }
@@ -167,10 +171,7 @@ fn foreground_argv(pane: &str, process: &ForegroundProcess) -> Option<Vec<String
 /// The agent session Herdr itself reports for this pane, when it belongs to the
 /// agent that argv runs. A session reported for a different agent would resume
 /// the wrong conversation, so it is dropped with a warning instead.
-fn reported_session<'a>(
-    pane: &'a LivePane,
-    argv: &[String],
-) -> Result<Option<&'a AgentSession>> {
+fn reported_session<'a>(pane: &'a LivePane, argv: &[String]) -> Result<Option<&'a AgentSession>> {
     let Some(session) = pane.agent_session.as_ref() else {
         return Ok(None);
     };
@@ -185,67 +186,6 @@ fn reported_session<'a>(
         return Ok(None);
     }
     Ok(Some(session))
-}
-
-/// The command that resumes the exact session Herdr reports for this pane.
-///
-/// A pane outlives the agent that ran in it, and on native Windows a pane's argv
-/// exists only while Herdr reports a foreground job. Once the agent has exited,
-/// the report it made is the only exact identity left, so it is what a resume is
-/// derived from. It is accepted only when it is unambiguous: an agent revive can
-/// resume, a session reference of the `id` kind, no different agent running in
-/// the pane, and a session ID agent's own resume flag accepts.
-fn reported_session_command(pane: &LivePane) -> Option<CommandSpec> {
-    let Some(session) = pane.agent_session.as_ref() else {
-        return None;
-    };
-    let Some(agent) = AgentKind::from_name(&session.agent) else {
-        unidentifiable(
-            &pane.pane_id,
-            &format!(
-                "Herdr reports a `{}` session, which revive cannot resume",
-                session.agent
-            ),
-        );
-        return None;
-    };
-    if session.source != format!("herdr:{}", agent.name()) || session.kind != "id" {
-        unidentifiable(
-            &pane.pane_id,
-            &format!(
-                "Herdr reports an untrusted session reference (source `{}`, kind `{}`)",
-                session.source, session.kind
-            ),
-        );
-        return None;
-    }
-    if let Some(running) = pane.agent.as_deref().and_then(AgentKind::from_name)
-        && running != agent
-    {
-        unidentifiable(
-            &pane.pane_id,
-            &format!(
-                "Herdr reports a {} session while {} runs in the pane",
-                agent.name(),
-                running.name()
-            ),
-        );
-        return None;
-    }
-    match agent_command(&[agent.executable().to_string()], agent, session.value.clone()) {
-        Ok(command) => Some(command),
-        Err(error) => {
-            unidentifiable(
-                &pane.pane_id,
-                &format!("Herdr reported an unusable session ID ({error:#})"),
-            );
-            None
-        }
-    }
-}
-
-fn unidentifiable(pane: &str, why: &str) {
-    eprintln!("herdr-revive: warning: pane {pane}: {why}; saved without a command");
 }
 
 #[cfg(test)]

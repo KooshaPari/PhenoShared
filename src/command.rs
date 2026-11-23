@@ -58,6 +58,72 @@ pub fn agent_command(argv: &[String], agent: AgentKind, session_id: String) -> R
     })
 }
 
+/// The command that resumes the exact session Herdr reports for this pane.
+///
+/// A pane outlives the agent that ran in it, and a pane with no foreground job
+/// keeps no argv at all (always, on native Windows; once the agent exits, on
+/// Unix). The report the agent made is then the only exact identity left, so it
+/// is what a resume is derived from. It is accepted only when it is
+/// unambiguous: an agent revive can resume, a session reference of the `id`
+/// kind, no different agent running in the pane, and a session ID that agent's
+/// own resume flag accepts.
+pub fn reported_session_command(pane: &LivePane) -> Option<CommandSpec> {
+    let Some(session) = pane.agent_session.as_ref() else {
+        return None;
+    };
+    let Some(agent) = AgentKind::from_name(&session.agent) else {
+        unidentifiable(
+            &pane.pane_id,
+            &format!(
+                "Herdr reports a `{}` session, which revive cannot resume",
+                session.agent
+            ),
+        );
+        return None;
+    };
+    if session.source != format!("herdr:{}", agent.name()) || session.kind != "id" {
+        unidentifiable(
+            &pane.pane_id,
+            &format!(
+                "Herdr reports an untrusted session reference (source `{}`, kind `{}`)",
+                session.source, session.kind
+            ),
+        );
+        return None;
+    }
+    if let Some(running) = pane.agent.as_deref().and_then(AgentKind::from_name)
+        && running != agent
+    {
+        unidentifiable(
+            &pane.pane_id,
+            &format!(
+                "Herdr reports a {} session while {} runs in the pane",
+                agent.name(),
+                running.name()
+            ),
+        );
+        return None;
+    }
+    match agent_command(
+        &[agent.executable().to_string()],
+        agent,
+        session.value.clone(),
+    ) {
+        Ok(command) => Some(command),
+        Err(error) => {
+            unidentifiable(
+                &pane.pane_id,
+                &format!("Herdr reported an unusable session ID ({error:#})"),
+            );
+            None
+        }
+    }
+}
+
+pub(crate) fn unidentifiable(pane: &str, why: &str) {
+    eprintln!("herdr-revive: warning: pane {pane}: {why}; saved without a command");
+}
+
 /// The resume ID an agent's own arguments name, or why they name none
 /// unambiguously.
 pub fn explicit_resume_id(agent: AgentKind, args: &[String]) -> Result<String> {
@@ -171,5 +237,58 @@ mod tests {
         let argv = vec!["rg".to_string(), "needle".to_string(), ".".to_string()];
         let command = command_for(&argv, None).expect("command").expect("some");
         assert_eq!(command.argv().expect("argv"), argv);
+    }
+
+    /// A pane that kept no foreground job: only the report is left.
+    fn reported(session: AgentSession) -> LivePane {
+        LivePane {
+            pane_id: "w1:p1".into(),
+            tab_id: "w1:t1".into(),
+            workspace_id: "w1".into(),
+            terminal_id: "term_1".into(),
+            cwd: None,
+            agent: None,
+            agent_session: Some(session),
+        }
+    }
+
+    #[test]
+    fn a_reported_jcode_session_resumes_a_pane_that_kept_no_argv() {
+        let pane = reported(AgentSession {
+            value: "session_skunk_1795441925087_84bbe7a2ab1c937a".into(),
+            ..session("jcode")
+        });
+        let command = reported_session_command(&pane).expect("command");
+        assert_eq!(
+            command.argv().expect("argv"),
+            vec![
+                "jcode".to_string(),
+                "--resume".to_string(),
+                "session_skunk_1795441925087_84bbe7a2ab1c937a".to_string()
+            ]
+        );
+    }
+
+    #[test]
+    fn a_pane_with_no_reported_session_stays_commandless() {
+        let mut pane = reported(session("jcode"));
+        pane.agent_session = None;
+        assert!(reported_session_command(&pane).is_none());
+    }
+
+    #[test]
+    fn a_report_for_another_agent_than_the_running_one_is_not_trusted() {
+        let mut pane = reported(session("jcode"));
+        pane.agent = Some("claude".into());
+        assert!(reported_session_command(&pane).is_none());
+    }
+
+    #[test]
+    fn an_unusable_reported_session_id_is_never_a_command() {
+        let pane = reported(AgentSession {
+            value: "session_".into(),
+            ..session("jcode")
+        });
+        assert!(reported_session_command(&pane).is_none());
     }
 }
