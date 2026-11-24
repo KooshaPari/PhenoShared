@@ -1,0 +1,42 @@
+{
+  "// why": [
+    "The shell writes `mods/*/jsconfig.json` and git ignores it, so a gate that",
+    "depends on that file is not reproducible for anyone else. This file is",
+    "committed instead: `npx tsc --noEmit -p mods/workboard` is the same check on",
+    "every clone, and the shell leaves an existing tsconfig.json alone.",
+    "",
+    "`include` is the two source files and not `test/`: the tests import",
+    "`node:test`, `node:assert` and `structuredClone`, which need @types/node and",
+    "a DOM lib the shell deliberately does not ship. Asserting behaviour is what",
+    "those files are for; typing them would add a dependency to a mod that has",
+    "none. The source files are fully checked, which is the part that matters.",
+    "",
+    "The remaining options are the shell's, copied so the editor and this gate",
+    "cannot disagree. `strictNullChecks` is off because a view assigns fields in",
+    "`init`, which TypeScript cannot see as definite assignment."
+  ],
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "checkJs": true,
+    "strict": true,
+    "strictNullChecks": false,
+    "noEmit": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "// skipLibCheck": [
+    "gpui-kit.d.ts is generated and declares its own Buffer/path/url/crypto shims;",
+    "those collide with the ES2022 lib. Its API surface is still enforced here -",
+    "only the shims' own bodies are not."
+  ],
+  "// include": [
+    "gpui-kit.d.ts is git-ignored generated API surface, but it is the only",
+    "declaration of the `gpui-kit` / `gpui-base` / `herdr` ambient modules. Leave",
+    "it out and every import reads as an unknown module. `herdr-app check` writes",
+    "it, so run that once before this gate."
+  ],
+  "include": ["main.js", "board.js", "gpui-kit.d.ts"]
+}
