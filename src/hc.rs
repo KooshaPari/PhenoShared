@@ -14,7 +14,6 @@ use crate::model::*;
 use anyhow::{Context, Result, ensure};
 use serde_json::Value;
 use std::collections::HashSet;
-use std::path::Path;
 
 pub const SPACE_LABEL: &str = "herdr.space";
 pub const TAB_LABEL: &str = "herdr.tab";
@@ -57,8 +56,11 @@ fn is_plain(text: &str) -> bool {
     !text.is_empty() && text.bytes().all(|b| b.is_ascii_alphanumeric())
 }
 
+/// A folder the terminal's foreground process can still `cd` into: the one
+/// named, or the one Linux's ` (deleted)` mark refers to when a folder was made
+/// again at that path.
 fn existing_folder(cwd: &str) -> Option<&str> {
-    Path::new(cwd).is_dir().then_some(cwd)
+    crate::platform::existing_folder(cwd)
 }
 
 /// The space label, tab label and address of a terminal the pipeline can own,
