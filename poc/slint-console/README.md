@@ -24,5 +24,21 @@ API legitimately changes, and scrub the names again before committing.
 `Endpoint::parse` refuses any non-loopback base URL, so a stray env var cannot point the app at a
 remote host and leak the token.
 
+## Headless smoke test
+
+The unit tests never construct a window, so a broken back-end or a bad binding would still pass
+`cargo test`. `scripts/smoke-headless.sh` runs the real binary under Xvfb against
+`scripts/stub_console.py` (which serves the testdata and enforces the bearer token), paints one
+frame via `--once`, then repeats with a rejected token to prove the error path renders instead of
+crashing.
+
+```sh
+cargo build
+nix-shell -p xvfb-run --run "bash scripts/smoke-headless.sh"   # NixOS; needs X + font libs
+```
+
+Xvfb has no GL, so the script defaults `SLINT_BACKEND=winit-software`. On a real display, drop the
+override to exercise the femtovg renderer.
+
 This crate is deliberately outside the Go module's build: `go build ./...` ignores it, and the
 repo's `go test ./...` never compiles Rust.

@@ -19,6 +19,7 @@ fn main() -> Result<(), slint::PlatformError> {
     let mut base = std::env::var("OCGO_CONSOLE_URL")
         .unwrap_or_else(|_| "http://127.0.0.1:8792".to_string());
     let mut token: Option<String> = None;
+    let mut once = false;
 
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
@@ -29,11 +30,15 @@ fn main() -> Result<(), slint::PlatformError> {
                 }
             }
             "--token" => token = args.next(),
+            // Headless smoke test: refresh once, show the frame, quit. Lets a display-less host
+            // (xvfb / CI) prove the Slint component actually instantiates and paints.
+            "--once" => once = true,
             "--help" | "-h" => {
                 println!(
-                    "ocgo-desktop-poc [--base http://127.0.0.1:8792] [--token TOKEN]\n\
+                    "ocgo-desktop-poc [--base http://127.0.0.1:8792] [--token TOKEN] [--once]\n\
                      \n\
                      Reads the running console's /api/status and /api/keys.\n\
+                     --once refreshes, paints one frame and exits (headless smoke test).\n\
                      Start it with: ocgo console --proxy"
                 );
                 return Ok(());
@@ -129,6 +134,17 @@ fn main() -> Result<(), slint::PlatformError> {
                     Err(err) => {
                         ui.set_message(format!("{err}").into());
                     }
+                }
+                if once {
+                    // Give the loop a moment to paint, then leave. A 0 ms quit would exit before
+                    // the first frame, which would prove nothing.
+                    let weak = handle.clone();
+                    slint::Timer::single_shot(std::time::Duration::from_millis(400), move || {
+                        if let Some(ui) = weak.upgrade() {
+                            let _ = ui.hide();
+                        }
+                        let _ = slint::quit_event_loop();
+                    });
                 }
             });
         });
