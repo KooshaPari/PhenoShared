@@ -3,6 +3,42 @@
 Recorded: 2026-11-20 (Pacific) / 2026-11-21 (UTC)
 Scout: asset-scout worker (delegated)
 
+> **Read this orientation note first.** This file grew in two passes and its
+> original title is narrower than its contents. Four different third-party assets
+> back four different parts of the proof, and they do **not** share a licence:
+>
+> | Asset | Backs | Licence status |
+> |---|---|---|
+> | `Body_with_plasmas_unsupported.stl` (981,077 tris, thing:4650272, JahnZizka) | the headline `out/epic_body/` ladder | **DISPUTED, do not redistribute** - see "ENTRY 0" below |
+> | `1/16 RC TANK T-80U` (thing:5398540, xiao yang) | the `out/t80u/` ladder | CC0 1.0 - see "Asset identity" below |
+> | T-72B GLBs (3dtomchuk, Sketchfab) | the `out/t72b/` ladder | CC BY 4.0, attribution required - see "ASSET ENTRY 2" |
+> | `military_landvehicle_kit.glb` (britdawgmasterfunk) | layout recon only, no ladder | **DISPUTED** - see 2.6 |
+>
+> ENTRY 1 below calls the T-80U "the source asset". That is true of the `out/t80u/`
+> ladder and not of the 981k headline ladder. `README.md` carries the one-page
+> summary table.
+
+---
+
+## ENTRY 0 - the 981,077-triangle source used by `out/epic_body/`
+
+Added 2026-11-24 to close a gap: the headline asset of this repo is **not** the
+T-80U documented below.
+
+| Field | Value |
+|---|---|
+| File used | `assets\raw\epic\files\Body_with_plasmas_unsupported.stl`, 46.78 MB, 981,077 tris |
+| Identity | "Epic scale Main battle tank" by **JahnZizka**, Thingiverse thing:4650272 |
+| Evidence of identity | `assets\raw\epic\README.txt` (archive of the item, saved as `assets/license/epic-4650272-README.txt`): "Epic scale Main battle tank by JahnZizka on Thingiverse: https://www.thingiverse.com/thing:4650272" |
+| Licence evidence, verbatim and complete | `assets\raw\epic\LICENSE.txt` (saved as `assets/license/epic-4650272-LICENSE.txt`, 90 bytes, SHA-256 `e5d0cb694636944cdb9dee22880311ac1389844dfb2c94f6bd91776e29b6360a`): "This thing was created by Thingiverse user JahnZizka, and is licensed under cc." |
+| Licence URL | **none present on disk.** No saved page, no archive.org item metadata, no `licenseurl`. |
+| Licence version | **not stated.** The text says "cc" and names no variant and no version. |
+| Status | **DISPUTED / do not redistribute.** The only artefact names no licence that can be relied on. `reports/asset.json` and the "Licenses of files inspected but NOT used" table below label this item CC-BY-4.0, but that label is an inference with nothing behind it on disk. |
+| What a human must do | Open https://www.thingiverse.com/thing:4650272, read the licence selector on the live page, save the page or a Wayback snapshot under `assets\license\`, and only then restate the licence here. |
+
+Until that is done, no redistribution right is asserted for this file, its 981k
+derivatives, or the renders that depict it.
+
 ## Asset identity
 
 | Field | Value |
@@ -38,7 +74,7 @@ share-alike, no non-commercial restriction, no redistribution restriction.
 | `assets/license/CC0-1.0-legalcode.txt` | Full CC0 1.0 legal code, fetched from creativecommons.org on 2026-11-20 |
 | `assets/license/archive-org-metadata-thingiverse-5398540.json` | Raw `https://archive.org/metadata/thingiverse-5398540` response: identifier, title, creator, licenseurl, dates, file list |
 | `assets/license/provenance-fields.json` | Extracted provenance fields (identifier, title, creator, licenseurl, date, description) |
-| `assets/license/part-tricount.txt` | Per-file STL triangle counts for all 173 parts |
+| `assets/license/part-tricounts.txt` | Per-file STL triangle counts for all 173 parts |
 | `assets/license/hashes.txt` | SHA-256 + size for zip, single-mesh STL, license text, metadata |
 
 Key metadata values as served by archive.org (verbatim):
@@ -57,7 +93,7 @@ subject    : ["stl", "thingiverse", "R/C Vehicles"]
 
 | Source | Item | License seen | Disposition |
 |---|---|---|---|
-| archive.org / Thingiverse | `Epic scale Main battle tank` (thing:4650272) by JahnZizka | CC-BY 4.0 (`LICENSE.txt` in zip: "licensed under cc") | Downloaded for comparison only, **not** used as the source asset; 981k tris but includes resin print supports and is a Warhammer-proxy, not a real vehicle |
+| archive.org / Thingiverse | `Epic scale Main battle tank` (thing:4650272) by JahnZizka | `LICENSE.txt` in the zip says only "licensed under cc", with no variant and no URL. Earlier revisions of this table printed "CC-BY 4.0" next to that quote, which was an inference, not the evidence. | **Used.** This is the 981,077-triangle source of the headline `out/epic_body/` ladder, not a comparison download. See "ENTRY 0" at the top for the full evidence and the disputed status. 981k tris including resin print supports, and it is a Warhammer-proxy, not a real vehicle. |
 | archive.org / Thingiverse | `V3 scutum main battle tank ...` (thing:5144419) | CC-BY 4.0 | Downloaded for comparison only, **not** used; 40k proxy |
 | archive.org / Thingiverse | `Battle Tank` (thing:3332336) | CC-BY 4.0 | Downloaded for comparison only, **not** used (155k tris total, below spec) |
 
