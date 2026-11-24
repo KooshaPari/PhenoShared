@@ -1,9 +1,24 @@
 # DELETIONS - tombstones for this work root
 
-PhenoRegistry was not reachable from this session (no MCP servers connected:
-`mcp list` returns none), so each deletion that removes data from disk is recorded
-here with the path, the reason, the hashes that prove nothing unique was lost, and
-the timestamp. If PhenoRegistry becomes reachable, import these rows.
+These deletions are now recorded in PhenoRegistry, which is the storage of record
+for tombstones. The canonical records live in `KooshaPari/PhenoRegistry` under
+`registry/tombstones/`:
+
+| This file's entry | Registry record |
+|---|---|
+| `%B%` directory, 4 files / 7,049,238 bytes (17:28Z) | `registry/tombstones/20261124-cs2-decimation-proof-stray-percent-b-directory.md` |
+| `recon/` history purge (17:50Z) | `registry/tombstones/20261124-cs2-decimation-proof-recon-history-purge.md` |
+
+Recorded on branch `chore/tombstone-cs2-20261124`, commit `c9b65983d`, pushed
+2026-11-24. The earlier claim in this file that PhenoRegistry was unreachable was
+wrong in its premise: PhenoRegistry is a git repository, not an MCP server, so
+`mcp list` returning no servers said nothing about it. The write path is a
+markdown file under `registry/tombstones/`, committed and pushed from
+`C:\Users\koosh\CodeProjects\PhenoRegistry`.
+
+This file remains the working-tree record with local detail (commands, log
+excerpts, per-file tables). Where it and the registry copy disagree, the registry
+copy is authoritative.
 
 ---
 
