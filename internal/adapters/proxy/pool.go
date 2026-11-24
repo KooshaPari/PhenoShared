@@ -286,9 +286,14 @@ func Mask(value string) string {
 	return value[:10] + "…" + value[len(value)-4:]
 }
 
-func classify(status int) string {
+func classify(status int, contentType string, body []byte) string {
 	switch {
 	case status == 401 || status == 403:
+		// A Cloudflare WAF rejection is an edge fault, not a credential fault. It arrives as
+		// text/plain naming error 1000 or 1010; genuine auth failures carry JSON.
+		if status == 403 && isCloudflareWAF(contentType, body) {
+			return "server"
+		}
 		return "auth"
 	case status == 402:
 		return "payment"
@@ -297,6 +302,18 @@ func classify(status int) string {
 	default:
 		return "server"
 	}
+}
+
+// isCloudflareWAF reports whether a 403 body is Cloudflare's plain-text block page.
+func isCloudflareWAF(contentType string, body []byte) bool {
+	if !strings.Contains(strings.ToLower(contentType), "text/plain") {
+		return false
+	}
+	text := strings.ToLower(string(body))
+	return strings.Contains(text, "cloudflare") ||
+		strings.Contains(text, "error code: 100") || strings.Contains(text, "error code: 1010") ||
+		strings.Contains(text, "error 1000") || strings.Contains(text, "error 1010") ||
+		strings.Contains(text, "(1000)") || strings.Contains(text, "(1010)")
 }
 
 func familyFor(name, value string) string {

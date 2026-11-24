@@ -27,6 +27,21 @@ var hopByHop = map[string]bool{
 	"x-ocgo-pool-key": true, // local credential: never forwarded upstream
 }
 
+// edgeHeaders are client-supplied Cloudflare/edge headers that must never be relayed
+// upstream. Forwarding cf-connecting-ip makes Cloudflare reject the request with error 1000,
+// which the pool would otherwise misread as an auth failure and park a key for an hour.
+var edgeHeaders = map[string]bool{
+	"true-client-ip": true,
+	"cdn-loop":       true,
+}
+
+func isEdgeHeader(lower string) bool {
+	return edgeHeaders[lower] || strings.HasPrefix(lower, "cf-")
+}
+
+// UserAgent identifies the pool on outbound requests instead of relaying the client's.
+const UserAgent = "ocgo-pool/0.1.0"
+
 // Server is the OpenAI-compatible front door: one pool per family, retrying on the next key.
 type Server struct {
 	Keys          ports.KeySource
@@ -433,13 +448,15 @@ func (s *Server) attempt(w http.ResponseWriter, r *http.Request, pool *Pool, key
 		return false, 0
 	}
 	for name, values := range r.Header {
-		if hopByHop[strings.ToLower(name)] {
+		lower := strings.ToLower(name)
+		if hopByHop[lower] || isEdgeHeader(lower) {
 			continue
 		}
 		for _, value := range values {
 			req.Header.Add(name, value)
 		}
 	}
+	req.Header.Set("User-Agent", UserAgent)
 	req.Header.Set("Authorization", "Bearer "+key.Value)
 	if s.SessionID != "" && req.Header.Get("x-opencode-session") == "" {
 		req.Header.Set("x-opencode-session", s.SessionID)
@@ -453,11 +470,17 @@ func (s *Server) attempt(w http.ResponseWriter, r *http.Request, pool *Pool, key
 	}
 
 	if retryable[resp.StatusCode] {
-		wait := pool.RecordFailure(key, classify(resp.StatusCode), resp.StatusCode,
+		var snippet []byte
+		if resp.StatusCode == http.StatusForbidden {
+			snippet, _ = io.ReadAll(io.LimitReader(resp.Body, 4096))
+		}
+		class := classify(resp.StatusCode, resp.Header.Get("Content-Type"), snippet)
+		wait := pool.RecordFailure(key, class, resp.StatusCode,
 			parseRetryAfter(resp.Header.Get("Retry-After")))
 		io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))
 		resp.Body.Close()
-		s.Logger.Printf("key=%s status=%d parked=%s retry", key.ID, resp.StatusCode, wait.Round(time.Second))
+		s.Logger.Printf("key=%s status=%d class=%s parked=%s retry",
+			key.ID, resp.StatusCode, class, wait.Round(time.Second))
 		return false, resp.StatusCode
 	}
 
@@ -471,8 +494,6 @@ func (s *Server) attempt(w http.ResponseWriter, r *http.Request, pool *Pool, key
 
 func (s *Server) relayPlain(w http.ResponseWriter, pool *Pool, key *Key, resp *http.Response) {
 	defer resp.Body.Close()
-	pool.RecordOK(key)
-	pool.Advance(key)
 	copyHeaders(w.Header(), resp.Header)
 	length := resp.Header.Get("Content-Length")
 	if length != "" {
@@ -480,8 +501,36 @@ func (s *Server) relayPlain(w http.ResponseWriter, pool *Pool, key *Key, resp *h
 			w.Header().Set("Content-Length", strconv.Itoa(n))
 		}
 	}
+
+	// A relayed non-2xx is not a success: recording it would clear strikes a failing key
+	// earned. Only a 2xx advances the rotation.
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		snippet, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
+		upstream := ""
+		if resp.Request != nil && resp.Request.URL != nil {
+			upstream = resp.Request.URL.Host
+		}
+		s.Logger.Printf("relay key=%s status=%d upstream=%s body=%q",
+			key.ID, resp.StatusCode, upstream, oneLine(snippet))
+		w.WriteHeader(resp.StatusCode)
+		w.Write(snippet)
+		io.Copy(w, resp.Body)
+		return
+	}
+
+	pool.RecordOK(key)
+	pool.Advance(key)
 	w.WriteHeader(resp.StatusCode)
 	io.Copy(w, resp.Body)
+}
+
+// oneLine flattens a body snippet for a log line: no newlines, bounded length.
+func oneLine(body []byte) string {
+	flat := strings.Join(strings.Fields(string(body)), " ")
+	if len(flat) > 200 {
+		flat = flat[:200] + "…"
+	}
+	return flat
 }
 
 // relayStream forwards SSE, tracking delivered text so a broken stream can be resumed.
