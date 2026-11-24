@@ -1,0 +1,321 @@
+{
+ "tank_only": {
+  "path": "assets\\sketchfab\\t72b_tank_only.glb",
+  "file_bytes": 53677676,
+  "asset": {
+   "generator": "Khronos glTF Blender I/O v5.3.43",
+   "version": "2.0"
+  },
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "scene_names": [
+   "Scene"
+  ],
+  "node_count": 1,
+  "mesh_count": 1,
+  "material_names": [
+   "material2",
+   "blinn1",
+   "lambert3"
+  ],
+  "total_tris": 1300098,
+  "unique_world_vertices_1e4": 652836,
+  "bbox_min": [
+   -5.0001,
+   -0.4479,
+   -2.666
+  ],
+  "bbox_max": [
+   5.8037,
+   3.0308,
+   2.8154
+  ],
+  "per_mesh": [
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 1299980,
+    "verts": 911801
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 1,
+    "material": "blinn1",
+    "tris": 116,
+    "verts": 334
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 2,
+    "material": "lambert3",
+    "tris": 2,
+    "verts": 4
+   }
+  ],
+  "images": [
+   {
+    "index": 0,
+    "name": "Image_0",
+    "mime": "image/jpeg",
+    "bytes": 1166446,
+    "sha256": "1722ba242bbd5e1667d31bd797173f2880538234b7b510266f818b485a0a587f"
+   },
+   {
+    "index": 1,
+    "name": "Image_1",
+    "mime": "image/jpeg",
+    "bytes": 421239,
+    "sha256": "b3fd6871358d9a12df3909ef20d0da4ba45956c27bd082d0da062fae91af9075"
+   }
+  ]
+ },
+ "destroyed": {
+  "path": "assets\\sketchfab\\t72b_destroyed.glb",
+  "file_bytes": 51916056,
+  "asset": {
+   "extras": {
+    "author": "3dtomchuk (https://sketchfab.com/3dtomchuk)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/destroyed-russian-tank-t-72b-246100389e1f49fc9d325473abc04723",
+    "title": "Destroyed Russian tank T-72b"
+   },
+   "generator": "Sketchfab-13.17.0",
+   "version": "2.0"
+  },
+  "generator": "Sketchfab-13.17.0",
+  "scene_names": [
+   "Sketchfab_Scene"
+  ],
+  "node_count": 29,
+  "mesh_count": 19,
+  "material_names": [
+   "material2",
+   "blinn1",
+   "lambert3"
+  ],
+  "total_tris": 1479562,
+  "unique_world_vertices_1e4": 740831,
+  "bbox_min": [
+   -5.589,
+   -0.4485,
+   -2.6659
+  ],
+  "bbox_max": [
+   5.8037,
+   3.0308,
+   2.8154
+  ],
+  "per_mesh": [
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 102184,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 94566,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 102145,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 102474,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 107321,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 105394,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 106399,
+    "verts": 65534
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 103401,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 77977,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 83261,
+    "verts": 65534
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 89303,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 91024,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 87307,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 93016,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 87968,
+    "verts": 65532
+   },
+   {
+    "node": "Model_material2_0",
+    "mesh": "Model_material2_0",
+    "primitive": 0,
+    "material": "material2",
+    "tris": 45544,
+    "verts": 33342
+   },
+   {
+    "node": "polySurface3_blinn1_0",
+    "mesh": "polySurface3_blinn1_0",
+    "primitive": 0,
+    "material": "blinn1",
+    "tris": 268,
+    "verts": 758
+   },
+   {
+    "node": "pPlane2_lambert3_0",
+    "mesh": "pPlane2_lambert3_0",
+    "primitive": 0,
+    "material": "lambert3",
+    "tris": 2,
+    "verts": 4
+   },
+   {
+    "node": "pPlane2_blinn1_0",
+    "mesh": "pPlane2_blinn1_0",
+    "primitive": 0,
+    "material": "blinn1",
+    "tris": 8,
+    "verts": 16
+   }
+  ],
+  "images": [
+   {
+    "index": 0,
+    "name": null,
+    "mime": "image/jpeg",
+    "bytes": 1166446,
+    "sha256": "1722ba242bbd5e1667d31bd797173f2880538234b7b510266f818b485a0a587f"
+   },
+   {
+    "index": 1,
+    "name": null,
+    "mime": "image/jpeg",
+    "bytes": 421239,
+    "sha256": "b3fd6871358d9a12df3909ef20d0da4ba45956c27bd082d0da062fae91af9075"
+   }
+  ]
+ },
+ "derivation_test": {
+  "method": "unique world-space vertex positions quantised to 1e-4 units, np.intersect1d on the two sets",
+  "tank_only_unique_vertices": 652836,
+  "destroyed_unique_vertices": 740831,
+  "shared_vertices": 283950,
+  "fraction_of_tank_only_in_destroyed": 0.434948,
+  "fraction_of_destroyed_in_tank_only": 0.383286,
+  "destroyed_minus_tank_only_vertices": 456881,
+  "image_sha256_equal": [
+   "1722ba242bbd5e1667d31bd797173f2880538234b7b510266f818b485a0a587f",
+   "b3fd6871358d9a12df3909ef20d0da4ba45956c27bd082d0da062fae91af9075"
+  ],
+  "n_images_tank_only": 2,
+  "n_images_destroyed": 2,
+  "destroyed_mesh_tris_sorted_desc": [
+   107321,
+   106399,
+   105394,
+   103401,
+   102474,
+   102184,
+   102145,
+   94566,
+   93016,
+   91024,
+   89303,
+   87968,
+   87307,
+   83261,
+   77977,
+   45544,
+   268,
+   8,
+   2
+  ],
+  "tank_only_tris": 1300098,
+  "destroyed_tris": 1479562,
+  "tri_delta": 179464
+ }
+}

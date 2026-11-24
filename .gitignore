@@ -10,3 +10,6 @@ out/*.log
 out/**/*.log
 __pycache__/
 *.pyc
+# 2026-11-24 experiment: keep the JSON evidence, not the 185 MB of diagnostic GLBs
+out/t72b/matrix/*/
+out/t72b/baseline_2026_11_24_before_fix/

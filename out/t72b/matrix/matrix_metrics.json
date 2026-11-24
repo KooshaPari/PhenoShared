@@ -1,0 +1,5240 @@
+{
+ "source": "out/t72b/matrix/matrix.json",
+ "metric_module": "pipeline/metrics_lod_2026_11_24.py",
+ "views": [
+  "34front",
+  "side",
+  "rear",
+  "barrel"
+ ],
+ "high_renders": [
+  "out\\t72b\\matrix\\renders\\HIGH_34front.png",
+  "out\\t72b\\matrix\\renders\\HIGH_side.png",
+  "out\\t72b\\matrix\\renders\\HIGH_rear.png",
+  "out\\t72b\\matrix\\renders\\HIGH_barrel.png"
+ ],
+ "cells": {
+  "FIX_SOLID_0.10": {
+   "voxel": 0.12,
+   "qem_ratio": 0.38,
+   "solidify": 0.1,
+   "tris": 10962,
+   "remesh_tris": 27816,
+   "body_tris": 10564,
+   "plate_zone_tris": 3418,
+   "barrel_tris_final": 398,
+   "views": {
+    "34front": {
+     "iou_hard": 0.797794,
+     "iou_soft": 0.797046,
+     "iou_holes_filled": 0.824271,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.026134,
+     "plate_band_hole_fraction": 0.047155,
+     "plate_band_share_of_all_holes": 0.174853,
+     "psnr_union_db": 18.8594,
+     "ssim_crop": 0.791489,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2562,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3021
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 5958
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 15920
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 18648
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19056
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0002,
+       "filled_px": 18296
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0752,
+       "filled_px": 22988
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0969,
+       "filled_px": 13899
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0281,
+       "filled_px": 5627
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 451
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.765627,
+     "iou_soft": 0.764814,
+     "iou_holes_filled": 0.791153,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.029842,
+     "plate_band_hole_fraction": 0.040848,
+     "plate_band_share_of_all_holes": 0.459421,
+     "psnr_union_db": 18.9988,
+     "ssim_crop": 0.768504,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2382,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 4406
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9573
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 13038
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 15592
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 16759
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0,
+       "filled_px": 19276
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0576,
+       "filled_px": 20113
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0914,
+       "filled_px": 23119
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0533,
+       "filled_px": 29944
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 11274
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.929148,
+     "iou_soft": 0.928421,
+     "iou_holes_filled": 0.948239,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.019587,
+     "plate_band_hole_fraction": 0.005879,
+     "plate_band_share_of_all_holes": 0.061816,
+     "psnr_union_db": 22.6987,
+     "ssim_crop": 0.849239,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2469,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2233
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4117
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4257
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0114,
+       "filled_px": 6039
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0797,
+       "filled_px": 13316
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.037,
+       "filled_px": 20481
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0037,
+       "filled_px": 23136
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0,
+       "filled_px": 20511
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0125,
+       "filled_px": 10403
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2872
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.779329,
+     "iou_soft": 0.778773,
+     "iou_holes_filled": 0.797707,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.019931,
+     "plate_band_hole_fraction": 0.056925,
+     "plate_band_share_of_all_holes": 0.518822,
+     "psnr_union_db": 18.1509,
+     "ssim_crop": 0.764293,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2468,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2781
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4686
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4944
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 6781
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 20589
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0,
+       "filled_px": 23035
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0249,
+       "filled_px": 27242
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0612,
+       "filled_px": 21928
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0408,
+       "filled_px": 10332
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 303
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.817975,
+    "iou_soft": 0.817264,
+    "iou_holes_filled": 0.840342,
+    "hole_fraction_lod": 0.023873,
+    "plate_band_hole_fraction": 0.037702,
+    "plate_band_share_of_all_holes": 0.303728,
+    "psnr_union_db": 19.67695,
+    "ssim_crop": 0.793381,
+    "mean_luma_lod": 0.247025
+   }
+  },
+  "FIX_SOLID_0.16": {
+   "voxel": 0.12,
+   "qem_ratio": 0.38,
+   "solidify": 0.16,
+   "tris": 11494,
+   "remesh_tris": 29224,
+   "body_tris": 11096,
+   "plate_zone_tris": 3287,
+   "barrel_tris_final": 438,
+   "views": {
+    "34front": {
+     "iou_hard": 0.939957,
+     "iou_soft": 0.939529,
+     "iou_holes_filled": 0.946717,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.002465,
+     "plate_band_hole_fraction": 0.010367,
+     "plate_band_share_of_all_holes": 0.753425,
+     "psnr_union_db": 23.5436,
+     "ssim_crop": 0.856513,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2569,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3228
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 6269
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 16207
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 19432
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19611
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0,
+       "filled_px": 18960
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0022,
+       "filled_px": 26472
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0015,
+       "filled_px": 20769
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0022,
+       "filled_px": 12793
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.057,
+       "filled_px": 4331
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.921316,
+     "iou_soft": 0.919693,
+     "iou_holes_filled": 0.923597,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.000913,
+     "plate_band_hole_fraction": 0.000637,
+     "plate_band_share_of_all_holes": 0.300546,
+     "psnr_union_db": 22.9858,
+     "ssim_crop": 0.856648,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2377,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 4882
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 10080
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 13813
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 16261
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 17590
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0,
+       "filled_px": 20280
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0003,
+       "filled_px": 21095
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0069,
+       "filled_px": 25456
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 35814
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 35083
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.915796,
+     "iou_soft": 0.915329,
+     "iou_holes_filled": 0.918077,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.000301,
+     "plate_band_hole_fraction": 0.0,
+     "plate_band_share_of_all_holes": 0.0,
+     "psnr_union_db": 22.2351,
+     "ssim_crop": 0.83326,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2499,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2402
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4446
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4452
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 6551
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0019,
+       "filled_px": 13715
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0004,
+       "filled_px": 21844
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0,
+       "filled_px": 24288
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0,
+       "filled_px": 21008
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 11204
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 3063
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.924569,
+     "iou_soft": 0.924106,
+     "iou_holes_filled": 0.932737,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.004604,
+     "plate_band_hole_fraction": 0.008976,
+     "plate_band_share_of_all_holes": 0.589928,
+     "psnr_union_db": 21.8779,
+     "ssim_crop": 0.825464,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2496,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3020
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4936
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 5188
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 7798
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 20939
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0,
+       "filled_px": 23624
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0094,
+       "filled_px": 28423
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0008,
+       "filled_px": 22495
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0059,
+       "filled_px": 22064
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0224,
+       "filled_px": 12459
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.925409,
+    "iou_soft": 0.924664,
+    "iou_holes_filled": 0.930282,
+    "hole_fraction_lod": 0.002071,
+    "plate_band_hole_fraction": 0.004995,
+    "plate_band_share_of_all_holes": 0.410975,
+    "psnr_union_db": 22.6606,
+    "ssim_crop": 0.842971,
+    "mean_luma_lod": 0.248525
+   }
+  },
+  "FIX_VOX_0.04": {
+   "voxel": 0.04,
+   "qem_ratio": 0.02464,
+   "solidify": 0.05,
+   "tris": 9998,
+   "remesh_tris": 389732,
+   "body_tris": 9600,
+   "plate_zone_tris": 2500,
+   "barrel_tris_final": 383,
+   "views": {
+    "34front": {
+     "iou_hard": 0.978347,
+     "iou_soft": 0.978209,
+     "iou_holes_filled": 0.982151,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.002433,
+     "plate_band_hole_fraction": 0.001118,
+     "plate_band_share_of_all_holes": 0.081232,
+     "psnr_union_db": 29.5994,
+     "ssim_crop": 0.909253,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2475,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0304,
+       "filled_px": 2828
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0005,
+       "filled_px": 6036
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0027,
+       "filled_px": 16494
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 18564
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19183
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0047,
+       "filled_px": 20151
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0039,
+       "filled_px": 25826
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0,
+       "filled_px": 20887
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0023,
+       "filled_px": 12577
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 4204
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.977496,
+     "iou_soft": 0.976958,
+     "iou_holes_filled": 0.978659,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.001313,
+     "plate_band_hole_fraction": 0.0,
+     "plate_band_share_of_all_holes": 0.0,
+     "psnr_union_db": 28.9715,
+     "ssim_crop": 0.906742,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2296,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3799
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9606
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 13647
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 15751
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 17216
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0019,
+       "filled_px": 20003
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0046,
+       "filled_px": 19596
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0049,
+       "filled_px": 27323
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 35899
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 36733
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.965306,
+     "iou_soft": 0.965216,
+     "iou_holes_filled": 0.965065,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.00301,
+     "plate_band_hole_fraction": 0.010876,
+     "plate_band_share_of_all_holes": 0.753086,
+     "psnr_union_db": 27.3022,
+     "ssim_crop": 0.882979,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2374,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0116,
+       "filled_px": 1990
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4123
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0058,
+       "filled_px": 3986
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 6172
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0024,
+       "filled_px": 13331
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0001,
+       "filled_px": 20661
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0,
+       "filled_px": 24030
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0024,
+       "filled_px": 19870
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.018,
+       "filled_px": 10875
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2591
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.97704,
+     "iou_soft": 0.976596,
+     "iou_holes_filled": 0.980931,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.004175,
+     "plate_band_hole_fraction": 0.000371,
+     "plate_band_share_of_all_holes": 0.027375,
+     "psnr_union_db": 28.1651,
+     "ssim_crop": 0.893161,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2342,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2681
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0032,
+       "filled_px": 4715
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 5006
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0004,
+       "filled_px": 7345
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.002,
+       "filled_px": 21337
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0002,
+       "filled_px": 23335
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0153,
+       "filled_px": 27610
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0052,
+       "filled_px": 22707
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0008,
+       "filled_px": 22402
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 11609
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.974547,
+    "iou_soft": 0.974245,
+    "iou_holes_filled": 0.976702,
+    "hole_fraction_lod": 0.002733,
+    "plate_band_hole_fraction": 0.003091,
+    "plate_band_share_of_all_holes": 0.215423,
+    "psnr_union_db": 28.50955,
+    "ssim_crop": 0.898034,
+    "mean_luma_lod": 0.237175
+   }
+  },
+  "FIX_VOX_0.06": {
+   "voxel": 0.06,
+   "qem_ratio": 0.0637,
+   "solidify": 0.05,
+   "tris": 10002,
+   "remesh_tris": 150944,
+   "body_tris": 9604,
+   "plate_zone_tris": 2877,
+   "barrel_tris_final": 379,
+   "views": {
+    "34front": {
+     "iou_hard": 0.936724,
+     "iou_soft": 0.93608,
+     "iou_holes_filled": 0.982158,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.044285,
+     "plate_band_hole_fraction": 0.098715,
+     "plate_band_share_of_all_holes": 0.392062,
+     "psnr_union_db": 23.5159,
+     "ssim_crop": 0.88086,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2477,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0189,
+       "filled_px": 2906
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0011,
+       "filled_px": 6097
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0037,
+       "filled_px": 16078
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 19076
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 18496
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0138,
+       "filled_px": 19475
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0543,
+       "filled_px": 25772
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.167,
+       "filled_px": 20745
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0958,
+       "filled_px": 12198
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0009,
+       "filled_px": 4239
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.938429,
+     "iou_soft": 0.93661,
+     "iou_holes_filled": 0.976149,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.037635,
+     "plate_band_hole_fraction": 0.043589,
+     "plate_band_share_of_all_holes": 0.514278,
+     "psnr_union_db": 24.4878,
+     "ssim_crop": 0.868922,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2295,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 4219
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9717
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 13470
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 15807
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 16747
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0016,
+       "filled_px": 20082
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0915,
+       "filled_px": 19346
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.1385,
+       "filled_px": 26449
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0545,
+       "filled_px": 35787
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0002,
+       "filled_px": 35639
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.936293,
+     "iou_soft": 0.935998,
+     "iou_holes_filled": 0.94087,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.009735,
+     "plate_band_hole_fraction": 0.018505,
+     "plate_band_share_of_all_holes": 0.361829,
+     "psnr_union_db": 23.8378,
+     "ssim_crop": 0.8662,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2375,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2155
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4024
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0068,
+       "filled_px": 3991
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0055,
+       "filled_px": 6177
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0051,
+       "filled_px": 12826
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.025,
+       "filled_px": 20379
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0003,
+       "filled_px": 23652
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0049,
+       "filled_px": 17712
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0288,
+       "filled_px": 9649
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2770
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.941007,
+     "iou_soft": 0.940443,
+     "iou_holes_filled": 0.971138,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.032056,
+     "plate_band_hole_fraction": 0.056792,
+     "plate_band_share_of_all_holes": 0.540154,
+     "psnr_union_db": 24.3764,
+     "ssim_crop": 0.864161,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2379,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0027,
+       "filled_px": 2924
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.002,
+       "filled_px": 4558
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4958
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0009,
+       "filled_px": 7397
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0027,
+       "filled_px": 21350
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0012,
+       "filled_px": 23079
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.025,
+       "filled_px": 25804
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.1488,
+       "filled_px": 22585
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0261,
+       "filled_px": 21775
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 11626
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.938113,
+    "iou_soft": 0.937283,
+    "iou_holes_filled": 0.967579,
+    "hole_fraction_lod": 0.030928,
+    "plate_band_hole_fraction": 0.0544,
+    "plate_band_share_of_all_holes": 0.452081,
+    "psnr_union_db": 24.054475,
+    "ssim_crop": 0.870036,
+    "mean_luma_lod": 0.23815
+   }
+  },
+  "V0.04_Q0.10": {
+   "voxel": 0.04,
+   "qem_ratio": 0.1,
+   "solidify": 0.05,
+   "tris": 39362,
+   "remesh_tris": 389732,
+   "body_tris": 38964,
+   "plate_zone_tris": 9637,
+   "barrel_tris_final": 439,
+   "views": {
+    "34front": {
+     "iou_hard": 0.979146,
+     "iou_soft": 0.978988,
+     "iou_holes_filled": 0.982644,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.002735,
+     "plate_band_hole_fraction": 0.001027,
+     "plate_band_share_of_all_holes": 0.067332,
+     "psnr_union_db": 30.0672,
+     "ssim_crop": 0.912315,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2474,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.034,
+       "filled_px": 2763
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0002,
+       "filled_px": 5991
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0035,
+       "filled_px": 16366
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 18508
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19312
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0057,
+       "filled_px": 19812
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0042,
+       "filled_px": 25778
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0001,
+       "filled_px": 21065
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0021,
+       "filled_px": 12748
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 4301
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.977336,
+     "iou_soft": 0.9764,
+     "iou_holes_filled": 0.978849,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.000741,
+     "plate_band_hole_fraction": 0.000179,
+     "plate_band_share_of_all_holes": 0.108108,
+     "psnr_union_db": 29.3176,
+     "ssim_crop": 0.907973,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2296,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3868
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9644
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 13671
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 15827
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 17205
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0001,
+       "filled_px": 20009
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0017,
+       "filled_px": 19630
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0041,
+       "filled_px": 27240
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 35934
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 36757
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.968466,
+     "iou_soft": 0.968405,
+     "iou_holes_filled": 0.967659,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.003508,
+     "plate_band_hole_fraction": 0.012692,
+     "plate_band_share_of_all_holes": 0.759259,
+     "psnr_union_db": 28.2663,
+     "ssim_crop": 0.894121,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2372,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0164,
+       "filled_px": 2076
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4150
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0062,
+       "filled_px": 4012
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 6124
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0024,
+       "filled_px": 13260
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0,
+       "filled_px": 20559
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0,
+       "filled_px": 24032
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.003,
+       "filled_px": 19930
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0208,
+       "filled_px": 10922
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2681
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.977206,
+     "iou_soft": 0.976649,
+     "iou_holes_filled": 0.980782,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.004694,
+     "plate_band_hole_fraction": 0.000437,
+     "plate_band_share_of_all_holes": 0.028612,
+     "psnr_union_db": 28.7934,
+     "ssim_crop": 0.899583,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.234,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2737
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0027,
+       "filled_px": 4731
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4989
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0007,
+       "filled_px": 7496
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0028,
+       "filled_px": 21358
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0001,
+       "filled_px": 23393
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0175,
+       "filled_px": 27636
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0051,
+       "filled_px": 22634
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0009,
+       "filled_px": 22386
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 11549
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.975538,
+    "iou_soft": 0.97511,
+    "iou_holes_filled": 0.977484,
+    "hole_fraction_lod": 0.00292,
+    "plate_band_hole_fraction": 0.003584,
+    "plate_band_share_of_all_holes": 0.240828,
+    "psnr_union_db": 29.111125,
+    "ssim_crop": 0.903498,
+    "mean_luma_lod": 0.23705
+   }
+  },
+  "V0.04_Q0.38": {
+   "voxel": 0.04,
+   "qem_ratio": 0.38,
+   "solidify": 0.05,
+   "tris": 148462,
+   "remesh_tris": 389732,
+   "body_tris": 148064,
+   "plate_zone_tris": 35801,
+   "barrel_tris_final": 734,
+   "views": {
+    "34front": {
+     "iou_hard": 0.980017,
+     "iou_soft": 0.979707,
+     "iou_holes_filled": 0.98344,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.002674,
+     "plate_band_hole_fraction": 0.001103,
+     "plate_band_share_of_all_holes": 0.07398,
+     "psnr_union_db": 30.2988,
+     "ssim_crop": 0.916065,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2475,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0367,
+       "filled_px": 2781
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0003,
+       "filled_px": 5994
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0034,
+       "filled_px": 16344
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 18490
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19325
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0052,
+       "filled_px": 19786
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0038,
+       "filled_px": 25773
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0001,
+       "filled_px": 21068
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0023,
+       "filled_px": 12756
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 4305
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.977987,
+     "iou_soft": 0.977378,
+     "iou_holes_filled": 0.979372,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.000751,
+     "plate_band_hole_fraction": 0.000168,
+     "plate_band_share_of_all_holes": 0.1,
+     "psnr_union_db": 29.4882,
+     "ssim_crop": 0.910771,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2298,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 4027
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9676
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 13440
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 16181
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 16833
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0004,
+       "filled_px": 19994
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.002,
+       "filled_px": 20005
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0038,
+       "filled_px": 26827
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 35934
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 36751
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.969374,
+     "iou_soft": 0.969279,
+     "iou_holes_filled": 0.96841,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.003667,
+     "plate_band_hole_fraction": 0.013356,
+     "plate_band_share_of_all_holes": 0.764557,
+     "psnr_union_db": 28.4914,
+     "ssim_crop": 0.898339,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2374,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0164,
+       "filled_px": 2077
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4150
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0067,
+       "filled_px": 4012
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 6127
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0024,
+       "filled_px": 13250
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0,
+       "filled_px": 20552
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0,
+       "filled_px": 24024
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0031,
+       "filled_px": 19902
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.022,
+       "filled_px": 10946
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2673
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.97785,
+     "iou_soft": 0.97734,
+     "iou_holes_filled": 0.981344,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.004655,
+     "plate_band_hole_fraction": 0.000394,
+     "plate_band_share_of_all_holes": 0.025974,
+     "psnr_union_db": 28.9581,
+     "ssim_crop": 0.903063,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2342,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2738
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0025,
+       "filled_px": 4734
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4980
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0008,
+       "filled_px": 7464
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0029,
+       "filled_px": 21350
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0001,
+       "filled_px": 23400
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0174,
+       "filled_px": 27658
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0049,
+       "filled_px": 22630
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0008,
+       "filled_px": 22379
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 11545
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.976307,
+    "iou_soft": 0.975926,
+    "iou_holes_filled": 0.978141,
+    "hole_fraction_lod": 0.002937,
+    "plate_band_hole_fraction": 0.003755,
+    "plate_band_share_of_all_holes": 0.241128,
+    "psnr_union_db": 29.309125,
+    "ssim_crop": 0.90706,
+    "mean_luma_lod": 0.237225
+   }
+  },
+  "V0.04_Q1.00": {
+   "voxel": 0.04,
+   "qem_ratio": 1.0,
+   "solidify": 0.05,
+   "tris": 389988,
+   "remesh_tris": 389732,
+   "body_tris": 389644,
+   "plate_zone_tris": 109390,
+   "barrel_tris_final": 1096,
+   "views": {
+    "34front": {
+     "iou_hard": 0.979916,
+     "iou_soft": 0.979673,
+     "iou_holes_filled": 0.983339,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.002673,
+     "plate_band_hole_fraction": 0.001179,
+     "plate_band_share_of_all_holes": 0.079082,
+     "psnr_union_db": 30.3059,
+     "ssim_crop": 0.91618,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2475,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.037,
+       "filled_px": 2784
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0003,
+       "filled_px": 5996
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0035,
+       "filled_px": 16347
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 18489
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19324
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0051,
+       "filled_px": 19785
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0037,
+       "filled_px": 25772
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0001,
+       "filled_px": 21068
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0024,
+       "filled_px": 12755
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 4305
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.977943,
+     "iou_soft": 0.977372,
+     "iou_holes_filled": 0.979328,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.000761,
+     "plate_band_hole_fraction": 0.000191,
+     "plate_band_share_of_all_holes": 0.111842,
+     "psnr_union_db": 29.4773,
+     "ssim_crop": 0.911485,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2298,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 4030
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9673
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 13443
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 16178
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 16840
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0003,
+       "filled_px": 20000
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0021,
+       "filled_px": 19998
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0038,
+       "filled_px": 26826
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 35936
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 36753
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.969419,
+     "iou_soft": 0.969261,
+     "iou_holes_filled": 0.968464,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.003658,
+     "plate_band_hole_fraction": 0.013405,
+     "plate_band_share_of_all_holes": 0.769036,
+     "psnr_union_db": 28.5006,
+     "ssim_crop": 0.898681,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2374,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0159,
+       "filled_px": 2078
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4151
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0065,
+       "filled_px": 4012
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 6129
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0024,
+       "filled_px": 13250
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0,
+       "filled_px": 20548
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0,
+       "filled_px": 24025
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0031,
+       "filled_px": 19899
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.022,
+       "filled_px": 10945
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2668
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.977837,
+     "iou_soft": 0.977284,
+     "iou_holes_filled": 0.981331,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.004628,
+     "plate_band_hole_fraction": 0.000394,
+     "plate_band_share_of_all_holes": 0.026125,
+     "psnr_union_db": 28.9385,
+     "ssim_crop": 0.903023,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2342,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2738
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0027,
+       "filled_px": 4734
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4980
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0001,
+       "filled_px": 6959
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0031,
+       "filled_px": 21209
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0002,
+       "filled_px": 24044
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0177,
+       "filled_px": 27007
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0049,
+       "filled_px": 22632
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0008,
+       "filled_px": 22435
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 12140
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.976279,
+    "iou_soft": 0.975897,
+    "iou_holes_filled": 0.978115,
+    "hole_fraction_lod": 0.00293,
+    "plate_band_hole_fraction": 0.003792,
+    "plate_band_share_of_all_holes": 0.246521,
+    "psnr_union_db": 29.305575,
+    "ssim_crop": 0.907342,
+    "mean_luma_lod": 0.237225
+   }
+  },
+  "V0.06_Q0.10": {
+   "voxel": 0.06,
+   "qem_ratio": 0.1,
+   "solidify": 0.05,
+   "tris": 15476,
+   "remesh_tris": 150944,
+   "body_tris": 15078,
+   "plate_zone_tris": 4340,
+   "barrel_tris_final": 380,
+   "views": {
+    "34front": {
+     "iou_hard": 0.936123,
+     "iou_soft": 0.935444,
+     "iou_holes_filled": 0.982954,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.045893,
+     "plate_band_hole_fraction": 0.0994,
+     "plate_band_share_of_all_holes": 0.38048,
+     "psnr_union_db": 23.5048,
+     "ssim_crop": 0.882068,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2476,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0165,
+       "filled_px": 2912
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.001,
+       "filled_px": 6142
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0035,
+       "filled_px": 16098
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 19044
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 18516
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0145,
+       "filled_px": 19510
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.059,
+       "filled_px": 25744
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.1717,
+       "filled_px": 20734
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0964,
+       "filled_px": 12183
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0031,
+       "filled_px": 4238
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.938082,
+     "iou_soft": 0.936084,
+     "iou_holes_filled": 0.977156,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.038926,
+     "plate_band_hole_fraction": 0.043554,
+     "plate_band_share_of_all_holes": 0.49681,
+     "psnr_union_db": 24.4626,
+     "ssim_crop": 0.869608,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2295,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 4252
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9745
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 13418
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 15813
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 16765
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0009,
+       "filled_px": 20052
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.1021,
+       "filled_px": 19392
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.1412,
+       "filled_px": 26383
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0546,
+       "filled_px": 35762
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0002,
+       "filled_px": 35741
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.936957,
+     "iou_soft": 0.936667,
+     "iou_holes_filled": 0.941792,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.010223,
+     "plate_band_hole_fraction": 0.018574,
+     "plate_band_share_of_all_holes": 0.346263,
+     "psnr_union_db": 23.9627,
+     "ssim_crop": 0.868869,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2376,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2179
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4033
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0083,
+       "filled_px": 3990
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0084,
+       "filled_px": 6197
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0067,
+       "filled_px": 12808
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0253,
+       "filled_px": 20363
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0002,
+       "filled_px": 23671
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0048,
+       "filled_px": 17701
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0291,
+       "filled_px": 9669
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2782
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.941045,
+     "iou_soft": 0.940376,
+     "iou_holes_filled": 0.971674,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.032659,
+     "plate_band_hole_fraction": 0.057896,
+     "plate_band_share_of_all_holes": 0.547549,
+     "psnr_union_db": 24.4487,
+     "ssim_crop": 0.86548,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2377,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0011,
+       "filled_px": 2822
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0023,
+       "filled_px": 4703
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4824
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0011,
+       "filled_px": 7610
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0025,
+       "filled_px": 20706
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0009,
+       "filled_px": 23739
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0259,
+       "filled_px": 25863
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.1557,
+       "filled_px": 22548
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0228,
+       "filled_px": 21800
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 11560
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.938052,
+    "iou_soft": 0.937143,
+    "iou_holes_filled": 0.968394,
+    "hole_fraction_lod": 0.031925,
+    "plate_band_hole_fraction": 0.054856,
+    "plate_band_share_of_all_holes": 0.442775,
+    "psnr_union_db": 24.0947,
+    "ssim_crop": 0.871506,
+    "mean_luma_lod": 0.2381
+   }
+  },
+  "V0.06_Q0.38": {
+   "voxel": 0.06,
+   "qem_ratio": 0.38,
+   "solidify": 0.05,
+   "tris": 57694,
+   "remesh_tris": 150944,
+   "body_tris": 57296,
+   "plate_zone_tris": 15537,
+   "barrel_tris_final": 435,
+   "views": {
+    "34front": {
+     "iou_hard": 0.936448,
+     "iou_soft": 0.935718,
+     "iou_holes_filled": 0.982915,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.045885,
+     "plate_band_hole_fraction": 0.101645,
+     "plate_band_share_of_all_holes": 0.396246,
+     "psnr_union_db": 23.5737,
+     "ssim_crop": 0.884656,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2477,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0217,
+       "filled_px": 2952
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0015,
+       "filled_px": 5887
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0042,
+       "filled_px": 16350
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 18560
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19061
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0155,
+       "filled_px": 18869
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.056,
+       "filled_px": 25750
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.1686,
+       "filled_px": 20920
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0997,
+       "filled_px": 12380
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0052,
+       "filled_px": 4418
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.936387,
+     "iou_soft": 0.935183,
+     "iou_holes_filled": 0.975278,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.039019,
+     "plate_band_hole_fraction": 0.045604,
+     "plate_band_share_of_all_holes": 0.519547,
+     "psnr_union_db": 24.4342,
+     "ssim_crop": 0.870255,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2298,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 4069
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9666
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 13372
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 15741
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 16790
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0021,
+       "filled_px": 19931
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0903,
+       "filled_px": 19472
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.1352,
+       "filled_px": 26031
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.065,
+       "filled_px": 35731
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0008,
+       "filled_px": 35870
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.938564,
+     "iou_soft": 0.938275,
+     "iou_holes_filled": 0.943218,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.00999,
+     "plate_band_hole_fraction": 0.017892,
+     "plate_band_share_of_all_holes": 0.342054,
+     "psnr_union_db": 24.0769,
+     "ssim_crop": 0.873552,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2376,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2064
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4015
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.009,
+       "filled_px": 4119
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0088,
+       "filled_px": 5891
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0062,
+       "filled_px": 13099
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0246,
+       "filled_px": 20293
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0004,
+       "filled_px": 22920
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0045,
+       "filled_px": 18482
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0278,
+       "filled_px": 9679
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2743
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.941154,
+     "iou_soft": 0.940689,
+     "iou_holes_filled": 0.97259,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.033497,
+     "plate_band_hole_fraction": 0.059006,
+     "plate_band_share_of_all_holes": 0.544193,
+     "psnr_union_db": 24.555,
+     "ssim_crop": 0.869577,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2378,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0007,
+       "filled_px": 2850
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.002,
+       "filled_px": 4582
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4941
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0011,
+       "filled_px": 7107
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0031,
+       "filled_px": 21227
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0011,
+       "filled_px": 23002
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0249,
+       "filled_px": 25962
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.1579,
+       "filled_px": 22539
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0268,
+       "filled_px": 21834
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 12210
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.938138,
+    "iou_soft": 0.937466,
+    "iou_holes_filled": 0.9685,
+    "hole_fraction_lod": 0.032098,
+    "plate_band_hole_fraction": 0.056037,
+    "plate_band_share_of_all_holes": 0.45051,
+    "psnr_union_db": 24.15995,
+    "ssim_crop": 0.87451,
+    "mean_luma_lod": 0.238225
+   }
+  },
+  "V0.06_Q1.00": {
+   "voxel": 0.06,
+   "qem_ratio": 1.0,
+   "solidify": 0.05,
+   "tris": 151124,
+   "remesh_tris": 150944,
+   "body_tris": 150780,
+   "plate_zone_tris": 43417,
+   "barrel_tris_final": 559,
+   "views": {
+    "34front": {
+     "iou_hard": 0.93694,
+     "iou_soft": 0.936201,
+     "iou_holes_filled": 0.983005,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.045434,
+     "plate_band_hole_fraction": 0.101533,
+     "plate_band_share_of_all_holes": 0.399636,
+     "psnr_union_db": 23.5978,
+     "ssim_crop": 0.885737,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2478,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0223,
+       "filled_px": 2955
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0014,
+       "filled_px": 5886
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0042,
+       "filled_px": 16356
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 18560
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19063
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.015,
+       "filled_px": 18891
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0547,
+       "filled_px": 25750
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.1675,
+       "filled_px": 20922
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0994,
+       "filled_px": 12381
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0059,
+       "filled_px": 4414
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.936805,
+     "iou_soft": 0.935704,
+     "iou_holes_filled": 0.975388,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.038734,
+     "plate_band_hole_fraction": 0.045328,
+     "plate_band_share_of_all_holes": 0.520347,
+     "psnr_union_db": 24.4699,
+     "ssim_crop": 0.871437,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2298,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 4073
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9660
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 13368
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 15745
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 16784
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.002,
+       "filled_px": 19934
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0903,
+       "filled_px": 19457
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.133,
+       "filled_px": 26033
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0652,
+       "filled_px": 35739
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0009,
+       "filled_px": 35882
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.938868,
+     "iou_soft": 0.938563,
+     "iou_holes_filled": 0.94339,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.009851,
+     "plate_band_hole_fraction": 0.017866,
+     "plate_band_share_of_all_holes": 0.346758,
+     "psnr_union_db": 24.0897,
+     "ssim_crop": 0.874627,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2377,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2072
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4013
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.009,
+       "filled_px": 4123
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0092,
+       "filled_px": 5891
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.006,
+       "filled_px": 13099
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0239,
+       "filled_px": 20289
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0004,
+       "filled_px": 22919
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0045,
+       "filled_px": 18485
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0278,
+       "filled_px": 9697
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2749
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.941594,
+     "iou_soft": 0.941126,
+     "iou_holes_filled": 0.972822,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.033245,
+     "plate_band_hole_fraction": 0.058692,
+     "plate_band_share_of_all_holes": 0.545455,
+     "psnr_union_db": 24.6005,
+     "ssim_crop": 0.870704,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2378,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0007,
+       "filled_px": 2849
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.002,
+       "filled_px": 4579
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4937
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0011,
+       "filled_px": 7097
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0031,
+       "filled_px": 21229
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.001,
+       "filled_px": 23008
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0249,
+       "filled_px": 25969
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.1564,
+       "filled_px": 22534
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0268,
+       "filled_px": 21832
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 12215
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.938552,
+    "iou_soft": 0.937899,
+    "iou_holes_filled": 0.968651,
+    "hole_fraction_lod": 0.031816,
+    "plate_band_hole_fraction": 0.055855,
+    "plate_band_share_of_all_holes": 0.453049,
+    "psnr_union_db": 24.189475,
+    "ssim_crop": 0.875626,
+    "mean_luma_lod": 0.238275
+   }
+  },
+  "V0.12_Q0.10": {
+   "voxel": 0.12,
+   "qem_ratio": 0.1,
+   "solidify": 0.05,
+   "tris": 2924,
+   "remesh_tris": 25464,
+   "body_tris": 2528,
+   "plate_zone_tris": 901,
+   "barrel_tris_final": 377,
+   "views": {
+    "34front": {
+     "iou_hard": 0.663035,
+     "iou_soft": 0.662231,
+     "iou_holes_filled": 0.793159,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.159011,
+     "plate_band_hole_fraction": 0.714658,
+     "plate_band_share_of_all_holes": 0.400508,
+     "psnr_union_db": 16.2561,
+     "ssim_crop": 0.730125,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2509,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2688
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 5691
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 15151
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0064,
+       "filled_px": 18364
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0001,
+       "filled_px": 17861
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0306,
+       "filled_px": 17337
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.328,
+       "filled_px": 21361
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.6059,
+       "filled_px": 13005
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.6366,
+       "filled_px": 4664
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 247
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.604087,
+     "iou_soft": 0.602726,
+     "iou_holes_filled": 0.722957,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.161042,
+     "plate_band_hole_fraction": 0.34404,
+     "plate_band_share_of_all_holes": 0.621507,
+     "psnr_union_db": 16.4819,
+     "ssim_crop": 0.680971,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2356,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3814
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9198
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 12744
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 14735
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 16294
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0008,
+       "filled_px": 18263
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.1706,
+       "filled_px": 18624
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.551,
+       "filled_px": 21568
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.2883,
+       "filled_px": 28757
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 1114
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.851605,
+     "iou_soft": 0.851019,
+     "iou_holes_filled": 0.90608,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.057055,
+     "plate_band_hole_fraction": 0.000678,
+     "plate_band_share_of_all_holes": 0.002155,
+     "psnr_union_db": 19.5558,
+     "ssim_crop": 0.810055,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2438,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 1883
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 3925
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 3890
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0675,
+       "filled_px": 5391
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.1829,
+       "filled_px": 12234
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.1374,
+       "filled_px": 19420
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0126,
+       "filled_px": 22756
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0007,
+       "filled_px": 17433
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 8139
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2519
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.68545,
+     "iou_soft": 0.685042,
+     "iou_holes_filled": 0.770195,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.108499,
+     "plate_band_hole_fraction": 0.387326,
+     "plate_band_share_of_all_holes": 0.625834,
+     "psnr_union_db": 16.7626,
+     "ssim_crop": 0.717798,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2443,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2374
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4437
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4606
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 5689
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19133
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0001,
+       "filled_px": 22389
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0616,
+       "filled_px": 25081
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.3367,
+       "filled_px": 21430
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.3942,
+       "filled_px": 9310
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 142
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.701044,
+    "iou_soft": 0.700255,
+    "iou_holes_filled": 0.798098,
+    "hole_fraction_lod": 0.121402,
+    "plate_band_hole_fraction": 0.361676,
+    "plate_band_share_of_all_holes": 0.412501,
+    "psnr_union_db": 17.2641,
+    "ssim_crop": 0.734737,
+    "mean_luma_lod": 0.24365
+   }
+  },
+  "V0.12_Q0.38": {
+   "voxel": 0.12,
+   "qem_ratio": 0.38,
+   "solidify": 0.05,
+   "tris": 10002,
+   "remesh_tris": 25464,
+   "body_tris": 9606,
+   "plate_zone_tris": 2925,
+   "barrel_tris_final": 382,
+   "views": {
+    "34front": {
+     "iou_hard": 0.661702,
+     "iou_soft": 0.66103,
+     "iou_holes_filled": 0.794883,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.163465,
+     "plate_band_hole_fraction": 0.688609,
+     "plate_band_share_of_all_holes": 0.370987,
+     "psnr_union_db": 16.2612,
+     "ssim_crop": 0.730298,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2514,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2608
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 5594
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 15325
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0053,
+       "filled_px": 17865
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0009,
+       "filled_px": 18311
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0429,
+       "filled_px": 17352
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.3447,
+       "filled_px": 21278
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.6173,
+       "filled_px": 13021
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.5916,
+       "filled_px": 4741
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 340
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.602978,
+     "iou_soft": 0.602156,
+     "iou_holes_filled": 0.724348,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.164963,
+     "plate_band_hole_fraction": 0.347626,
+     "plate_band_share_of_all_holes": 0.609967,
+     "psnr_union_db": 16.4791,
+     "ssim_crop": 0.682405,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2357,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3798
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9300
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 12655
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 14818
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 16348
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0038,
+       "filled_px": 18822
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.217,
+       "filled_px": 18269
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.5441,
+       "filled_px": 22128
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.2817,
+       "filled_px": 27773
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 958
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.85439,
+     "iou_soft": 0.853965,
+     "iou_holes_filled": 0.90868,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.056748,
+     "plate_band_hole_fraction": 0.00276,
+     "plate_band_share_of_all_holes": 0.008479,
+     "psnr_union_db": 19.6816,
+     "ssim_crop": 0.815951,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2439,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 1898
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 3960
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 3928
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.068,
+       "filled_px": 5471
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.1808,
+       "filled_px": 12312
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.1365,
+       "filled_px": 19383
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0111,
+       "filled_px": 22767
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0027,
+       "filled_px": 17469
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 7955
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2534
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.684181,
+     "iou_soft": 0.68365,
+     "iou_holes_filled": 0.771491,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.112526,
+     "plate_band_hole_fraction": 0.409838,
+     "plate_band_share_of_all_holes": 0.601458,
+     "psnr_union_db": 16.7661,
+     "ssim_crop": 0.718441,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2443,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2381
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4499
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4754
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 5969
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 20059
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0002,
+       "filled_px": 21858
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0709,
+       "filled_px": 25616
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.3676,
+       "filled_px": 21296
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.4078,
+       "filled_px": 7964
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 218
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.700813,
+    "iou_soft": 0.7002,
+    "iou_holes_filled": 0.799851,
+    "hole_fraction_lod": 0.124426,
+    "plate_band_hole_fraction": 0.362208,
+    "plate_band_share_of_all_holes": 0.397723,
+    "psnr_union_db": 17.297,
+    "ssim_crop": 0.736774,
+    "mean_luma_lod": 0.243825
+   }
+  },
+  "V0.12_Q1.00": {
+   "voxel": 0.12,
+   "qem_ratio": 1.0,
+   "solidify": 0.05,
+   "tris": 25664,
+   "remesh_tris": 25464,
+   "body_tris": 25284,
+   "plate_zone_tris": 8205,
+   "barrel_tris_final": 404,
+   "views": {
+    "34front": {
+     "iou_hard": 0.663094,
+     "iou_soft": 0.662372,
+     "iou_holes_filled": 0.794953,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.161826,
+     "plate_band_hole_fraction": 0.689271,
+     "plate_band_share_of_all_holes": 0.374138,
+     "psnr_union_db": 16.2767,
+     "ssim_crop": 0.730569,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2515,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2625
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 5609
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 15317
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.005,
+       "filled_px": 17856
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0009,
+       "filled_px": 18324
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0429,
+       "filled_px": 17405
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.3379,
+       "filled_px": 21282
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.6153,
+       "filled_px": 13038
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.5904,
+       "filled_px": 4722
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 330
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.604636,
+     "iou_soft": 0.603522,
+     "iou_holes_filled": 0.725095,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.163478,
+     "plate_band_hole_fraction": 0.345319,
+     "plate_band_share_of_all_holes": 0.606544,
+     "psnr_union_db": 16.4945,
+     "ssim_crop": 0.682982,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2356,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3804
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9298
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 12654
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 14845
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 16338
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0033,
+       "filled_px": 18824
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.2094,
+       "filled_px": 18289
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.5415,
+       "filled_px": 22142
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.2811,
+       "filled_px": 27879
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 1011
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.855755,
+     "iou_soft": 0.855151,
+     "iou_holes_filled": 0.909578,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.056204,
+     "plate_band_hole_fraction": 0.002991,
+     "plate_band_share_of_all_holes": 0.009286,
+     "psnr_union_db": 19.7163,
+     "ssim_crop": 0.817761,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.244,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2018
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 3974
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 3920
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0796,
+       "filled_px": 5638
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.1798,
+       "filled_px": 12482
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.1268,
+       "filled_px": 19620
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0115,
+       "filled_px": 22772
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.003,
+       "filled_px": 17155
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 7733
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2403
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.685469,
+     "iou_soft": 0.684979,
+     "iou_holes_filled": 0.771457,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.111136,
+     "plate_band_hole_fraction": 0.40563,
+     "plate_band_share_of_all_holes": 0.601774,
+     "psnr_union_db": 16.784,
+     "ssim_crop": 0.719829,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2445,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2375
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4493
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4738
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 5981
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 20053
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0002,
+       "filled_px": 21890
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.072,
+       "filled_px": 25632
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.359,
+       "filled_px": 21312
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.4076,
+       "filled_px": 7947
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 204
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.702238,
+    "iou_soft": 0.701506,
+    "iou_holes_filled": 0.800271,
+    "hole_fraction_lod": 0.123161,
+    "plate_band_hole_fraction": 0.360803,
+    "plate_band_share_of_all_holes": 0.397935,
+    "psnr_union_db": 17.317875,
+    "ssim_crop": 0.737785,
+    "mean_luma_lod": 0.2439
+   }
+  },
+  "V0.16_Q0.10": {
+   "voxel": 0.16,
+   "qem_ratio": 0.1,
+   "solidify": 0.05,
+   "tris": 1738,
+   "remesh_tris": 13400,
+   "body_tris": 1340,
+   "plate_zone_tris": 508,
+   "barrel_tris_final": 378,
+   "views": {
+    "34front": {
+     "iou_hard": 0.665101,
+     "iou_soft": 0.664717,
+     "iou_holes_filled": 0.720076,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.074513,
+     "plate_band_hole_fraction": 0.437494,
+     "plate_band_share_of_all_holes": 0.57793,
+     "psnr_union_db": 16.4951,
+     "ssim_crop": 0.726144,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2581,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3307
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 5795
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 15029
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 17352
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 17537
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0045,
+       "filled_px": 14696
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.1095,
+       "filled_px": 15421
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.3206,
+       "filled_px": 11200
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.5071,
+       "filled_px": 4971
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 257
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.617179,
+     "iou_soft": 0.616129,
+     "iou_holes_filled": 0.673898,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.082753,
+     "plate_band_hole_fraction": 0.221945,
+     "plate_band_share_of_all_holes": 0.778513,
+     "psnr_union_db": 16.6881,
+     "ssim_crop": 0.689198,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2381,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 4971
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9547
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 12267
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 14604
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 15637
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0,
+       "filled_px": 17361
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0472,
+       "filled_px": 13468
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.223,
+       "filled_px": 18610
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.2435,
+       "filled_px": 26292
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2440
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.852624,
+     "iou_soft": 0.852458,
+     "iou_holes_filled": 0.882851,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.031562,
+     "plate_band_hole_fraction": 0.0,
+     "plate_band_share_of_all_holes": 0.0,
+     "psnr_union_db": 19.5493,
+     "ssim_crop": 0.81056,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.248,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 1742
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 3984
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 3947
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0875,
+       "filled_px": 5670
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.1732,
+       "filled_px": 12301
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0188,
+       "filled_px": 17989
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0,
+       "filled_px": 22275
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0012,
+       "filled_px": 16343
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 8111
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2214
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.675257,
+     "iou_soft": 0.674869,
+     "iou_holes_filled": 0.712107,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.053787,
+     "plate_band_hole_fraction": 0.234791,
+     "plate_band_share_of_all_holes": 0.58269,
+     "psnr_union_db": 16.6404,
+     "ssim_crop": 0.710404,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2491,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3022
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4266
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4623
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 6328
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19014
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0005,
+       "filled_px": 20753
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0323,
+       "filled_px": 24500
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.225,
+       "filled_px": 14464
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.1866,
+       "filled_px": 8796
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 133
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.70254,
+    "iou_soft": 0.702043,
+    "iou_holes_filled": 0.747233,
+    "hole_fraction_lod": 0.060654,
+    "plate_band_hole_fraction": 0.223557,
+    "plate_band_share_of_all_holes": 0.484783,
+    "psnr_union_db": 17.343225,
+    "ssim_crop": 0.734076,
+    "mean_luma_lod": 0.248325
+   }
+  },
+  "V0.16_Q0.38": {
+   "voxel": 0.16,
+   "qem_ratio": 0.38,
+   "solidify": 0.05,
+   "tris": 5490,
+   "remesh_tris": 13400,
+   "body_tris": 5092,
+   "plate_zone_tris": 1540,
+   "barrel_tris_final": 384,
+   "views": {
+    "34front": {
+     "iou_hard": 0.668643,
+     "iou_soft": 0.668069,
+     "iou_holes_filled": 0.722973,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.073079,
+     "plate_band_hole_fraction": 0.429101,
+     "plate_band_share_of_all_holes": 0.523176,
+     "psnr_union_db": 16.5517,
+     "ssim_crop": 0.727681,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2587,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3208
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0081,
+       "filled_px": 5942
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 15569
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 17536
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 17416
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0068,
+       "filled_px": 15385
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.1252,
+       "filled_px": 15334
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.3269,
+       "filled_px": 11066
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.4912,
+       "filled_px": 4182
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 343
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.623213,
+     "iou_soft": 0.622611,
+     "iou_holes_filled": 0.698915,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.106929,
+     "plate_band_hole_fraction": 0.213391,
+     "plate_band_share_of_all_holes": 0.568317,
+     "psnr_union_db": 16.7594,
+     "ssim_crop": 0.692038,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2392,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 4533
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9357
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 12515
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 14659
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 15915
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0,
+       "filled_px": 16824
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.2497,
+       "filled_px": 17637
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.2319,
+       "filled_px": 18767
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.2344,
+       "filled_px": 26301
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 3052
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.856837,
+     "iou_soft": 0.856646,
+     "iou_holes_filled": 0.887893,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.032299,
+     "plate_band_hole_fraction": 0.0,
+     "plate_band_share_of_all_holes": 0.0,
+     "psnr_union_db": 19.6751,
+     "ssim_crop": 0.813448,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.248,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 1801
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4000
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 3912
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0676,
+       "filled_px": 5369
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.1686,
+       "filled_px": 12123
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0317,
+       "filled_px": 18354
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0,
+       "filled_px": 21607
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.005,
+       "filled_px": 17133
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 8345
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2530
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.676516,
+     "iou_soft": 0.676086,
+     "iou_holes_filled": 0.712698,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.052451,
+     "plate_band_hole_fraction": 0.216074,
+     "plate_band_share_of_all_holes": 0.526837,
+     "psnr_union_db": 16.6424,
+     "ssim_crop": 0.710354,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2502,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2710
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4434
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4705
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 5731
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19675
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0007,
+       "filled_px": 21707
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0347,
+       "filled_px": 23871
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.2271,
+       "filled_px": 14792
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.1682,
+       "filled_px": 8019
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 207
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.706302,
+    "iou_soft": 0.705853,
+    "iou_holes_filled": 0.75562,
+    "hole_fraction_lod": 0.066189,
+    "plate_band_hole_fraction": 0.214642,
+    "plate_band_share_of_all_holes": 0.404582,
+    "psnr_union_db": 17.40715,
+    "ssim_crop": 0.73588,
+    "mean_luma_lod": 0.249025
+   }
+  },
+  "V0.16_Q1.00": {
+   "voxel": 0.16,
+   "qem_ratio": 1.0,
+   "solidify": 0.05,
+   "tris": 13792,
+   "remesh_tris": 13400,
+   "body_tris": 13400,
+   "plate_zone_tris": 4551,
+   "barrel_tris_final": 393,
+   "views": {
+    "34front": {
+     "iou_hard": 0.671365,
+     "iou_soft": 0.67084,
+     "iou_holes_filled": 0.725205,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.072254,
+     "plate_band_hole_fraction": 0.427211,
+     "plate_band_share_of_all_holes": 0.52585,
+     "psnr_union_db": 16.5885,
+     "ssim_crop": 0.729707,
+     "mean_luma_high": 0.2407,
+     "mean_luma_lod": 0.2589,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 3215
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0085,
+       "filled_px": 5917
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 15538
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 17521
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 17443
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0065,
+       "filled_px": 15453
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.121,
+       "filled_px": 15493
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.3221,
+       "filled_px": 11169
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.49,
+       "filled_px": 4194
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 335
+      }
+     ]
+    },
+    "side": {
+     "iou_hard": 0.626579,
+     "iou_soft": 0.626074,
+     "iou_holes_filled": 0.701,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.104856,
+     "plate_band_hole_fraction": 0.209728,
+     "plate_band_share_of_all_holes": 0.573454,
+     "psnr_union_db": 16.8032,
+     "ssim_crop": 0.694072,
+     "mean_luma_high": 0.223,
+     "mean_luma_lod": 0.2393,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 4525
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 9354
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 12515
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 14645
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 15916
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0,
+       "filled_px": 16833
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.247,
+       "filled_px": 17630
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.2229,
+       "filled_px": 18830
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.2306,
+       "filled_px": 26532
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 3117
+      }
+     ]
+    },
+    "rear": {
+     "iou_hard": 0.857496,
+     "iou_soft": 0.857302,
+     "iou_holes_filled": 0.888203,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.031888,
+     "plate_band_hole_fraction": 0.0,
+     "plate_band_share_of_all_holes": 0.0,
+     "psnr_union_db": 19.6911,
+     "ssim_crop": 0.813272,
+     "mean_luma_high": 0.2271,
+     "mean_luma_lod": 0.2481,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 1806
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 3982
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 3928
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0792,
+       "filled_px": 5655
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.1665,
+       "filled_px": 12279
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0259,
+       "filled_px": 17884
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.0,
+       "filled_px": 22321
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.0049,
+       "filled_px": 16874
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.0,
+       "filled_px": 8169
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 2373
+      }
+     ]
+    },
+    "barrel": {
+     "iou_hard": 0.67842,
+     "iou_soft": 0.678035,
+     "iou_holes_filled": 0.713739,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.051419,
+     "plate_band_hole_fraction": 0.213595,
+     "plate_band_share_of_all_holes": 0.535144,
+     "psnr_union_db": 16.6731,
+     "ssim_crop": 0.712481,
+     "mean_luma_high": 0.2241,
+     "mean_luma_lod": 0.2504,
+     "hole_deciles": [
+      {
+       "band": 0,
+       "row_frac_from_top": 0.0,
+       "hole_fraction": 0.0,
+       "filled_px": 2724
+      },
+      {
+       "band": 1,
+       "row_frac_from_top": 0.1,
+       "hole_fraction": 0.0,
+       "filled_px": 4434
+      },
+      {
+       "band": 2,
+       "row_frac_from_top": 0.2,
+       "hole_fraction": 0.0,
+       "filled_px": 4681
+      },
+      {
+       "band": 3,
+       "row_frac_from_top": 0.3,
+       "hole_fraction": 0.0,
+       "filled_px": 5705
+      },
+      {
+       "band": 4,
+       "row_frac_from_top": 0.4,
+       "hole_fraction": 0.0,
+       "filled_px": 19667
+      },
+      {
+       "band": 5,
+       "row_frac_from_top": 0.5,
+       "hole_fraction": 0.0007,
+       "filled_px": 21707
+      },
+      {
+       "band": 6,
+       "row_frac_from_top": 0.6,
+       "hole_fraction": 0.034,
+       "filled_px": 23876
+      },
+      {
+       "band": 7,
+       "row_frac_from_top": 0.7,
+       "hole_fraction": 0.2205,
+       "filled_px": 14909
+      },
+      {
+       "band": 8,
+       "row_frac_from_top": 0.8,
+       "hole_fraction": 0.1652,
+       "filled_px": 8074
+      },
+      {
+       "band": 9,
+       "row_frac_from_top": 0.9,
+       "hole_fraction": 0.0,
+       "filled_px": 195
+      }
+     ]
+    }
+   },
+   "mean": {
+    "iou_hard": 0.708465,
+    "iou_soft": 0.708063,
+    "iou_holes_filled": 0.757037,
+    "hole_fraction_lod": 0.065104,
+    "plate_band_hole_fraction": 0.212634,
+    "plate_band_share_of_all_holes": 0.408612,
+    "psnr_union_db": 17.438975,
+    "ssim_crop": 0.737383,
+    "mean_luma_lod": 0.249175
+   }
+  }
+ },
+ "high_self_check": {
+  "iou_hard": 1.0,
+  "psnr_union_db": Infinity,
+  "ssim_crop": 1.0,
+  "hole_fraction_lod": 0.005203
+ },
+ "anova": {
+  "metric": "mean hole_fraction_lod over 4 views",
+  "design": "4 voxel sizes x 3 QEM ratios, one cell each",
+  "voxel_levels": [
+   0.04,
+   0.06,
+   0.12,
+   0.16
+  ],
+  "ratio_levels": [
+   0.1,
+   0.38,
+   1.0
+  ],
+  "grid": {
+   "0.04|0.10": 0.00292,
+   "0.04|0.38": 0.002937,
+   "0.04|1.00": 0.00293,
+   "0.06|0.10": 0.031925,
+   "0.06|0.38": 0.032098,
+   "0.06|1.00": 0.031816,
+   "0.12|0.10": 0.121402,
+   "0.12|0.38": 0.124426,
+   "0.12|1.00": 0.123161,
+   "0.16|0.10": 0.060654,
+   "0.16|0.38": 0.066189,
+   "0.16|1.00": 0.065104
+  },
+  "ss_voxel": 0.02383855,
+  "ss_qem": 1.007e-05,
+  "ss_interaction_residual": 1.179e-05,
+  "ss_total": 0.02386041,
+  "eta2_voxel": 0.9991,
+  "eta2_qem": 0.0004,
+  "eta2_interaction": 0.0005,
+  "marginal_voxel": {
+   "0.04": 0.002929,
+   "0.06": 0.031946,
+   "0.12": 0.122996,
+   "0.16": 0.063982
+  },
+  "marginal_qem": {
+   "0.10": 0.054225,
+   "0.38": 0.056412,
+   "1.00": 0.055753
+  },
+  "note": "unreplicated two-way ANOVA; the interaction term is the residual, so no F-test is claimed, only variance shares."
+ }
+}

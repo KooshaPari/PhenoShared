@@ -447,3 +447,44 @@ Triangle counts, if they need re-verifying independently:
 ```
 
 Expected: 9997 / 4999 / 1998 / 998 / 498 / 9935 / 4937 / 9997 / 1300098.
+
+---
+
+## 13. Superseded by the 2026-11-24 experiment
+
+Two open items above are now closed, and the voxel numbers in section 5 are out of
+date. See `EXPERIMENT_2026-11-24.md` for the measurements.
+
+**Item 10 (unexplained voxel plateau) is explained.** A 4x3 matrix holding the QEM
+ratio fixed while varying the voxel size measures eta^2 = 0.9991 for voxel size,
+0.0004 for QEM ratio and 0.0005 for the interaction, so the plateau is a voxel
+remesh effect and not a decimation-budget effect. The mechanism is the base plate's
+thickness relative to the voxel: the production Solidify of 0.05 is thinner than the
+0.12-0.16 voxel, so the voxeliser drops the slab and leaves a rim with holes.
+
+**The voxel ladder was rebuilt** with voxel 0.04 at 10k/5k/2k and voxel 0.12 with
+Solidify 0.16 at 1k/500. Recounted shipped triangles: 9,999 / 4,998 / 1,998 / 998 /
+498, all inside 500-10,000. Same rig (HIGH re-rendered and compared against the
+archived HIGH: IoU 1.000000, luma 0.2407 in both), same metric definitions:
+
+| Level | tris | hole fraction | IoU | PSNR | SSIM |
+|---|---:|---:|---:|---:|---:|
+| VOX_10000 | 9,999 | 0.0027 | 0.9745 | 28.51 dB | 0.8980 |
+| VOX_5000 | 4,998 | 0.0032 | 0.9708 | 27.58 dB | 0.8782 |
+| VOX_2000 | 1,998 | 0.0141 | 0.9426 | 24.23 dB | 0.8498 |
+| VOX_1000 | 998 | 0.0051 | 0.9217 | 22.27 dB | 0.8370 |
+| VOX_500 | 498 | 0.0050 | 0.9215 | 22.04 dB | 0.8366 |
+
+The before-fix renders and GLBs are kept in
+`out\t72b\baseline_2026_11_24_before_fix\` (SHA-256 verified against their sources),
+and the pre-fix metric dump is `metrics_before_fix.json` in the same directory. The
+shipped metric dump is `metrics_after_fix_2026_11_24.json`; `metrics.json` remains
+the pre-fix record.
+
+**Section 11 item 1 (no licence record for the T72B) is closed** by measurement:
+`assets\LICENSE-EVIDENCE.md`, ASSET ENTRY 2, establishes CC BY 4.0 by 3dtomchuk for
+`sketchfab.com/3d-models/destroyed-russian-tank-t-72b-246100389e1f49fc9d325473abc04723`
+from the parent GLB's embedded metadata, proves `t72b_tank_only.glb` is a local
+Blender derivative of that file (byte-identical textures, 100% of its 652,892 world
+vertices within 7.5e-5 of a parent vertex), and records the two remaining
+chain-of-custody gaps a human must close. Attribution is required before publishing.

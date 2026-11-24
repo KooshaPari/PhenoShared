@@ -1,0 +1,656 @@
+{
+ "assets\\sketchfab\\t72b_tank_only.glb": {
+  "path": "assets\\sketchfab\\t72b_tank_only.glb",
+  "bytes": 53677676,
+  "sha256": "4ff65cb4bb760a89112a89b64bfb3a3757529309713d9aa392116f9a5bfceb13",
+  "mtime_utc": "2026-11-22T15:43:45.426112Z",
+  "glb_version": 2,
+  "declared_length": 53677676,
+  "json_chunk_bytes": 3932,
+  "asset_block": {
+   "generator": "Khronos glTF Blender I/O v5.3.43",
+   "version": "2.0"
+  },
+  "extensions_used": null,
+  "scenes": [
+   "Scene"
+  ],
+  "top_level_keys": [
+   "accessors",
+   "asset",
+   "bufferViews",
+   "buffers",
+   "images",
+   "materials",
+   "meshes",
+   "nodes",
+   "samplers",
+   "scene",
+   "scenes",
+   "textures"
+  ],
+  "names": [
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "materials",
+    "material2"
+   ],
+   [
+    "materials",
+    "blinn1"
+   ],
+   [
+    "materials",
+    "lambert3"
+   ],
+   [
+    "images",
+    "Image_0"
+   ],
+   [
+    "images",
+    "Image_1"
+   ]
+  ],
+  "name_count": 7,
+  "interesting": [
+   {
+    "at": "$.asset",
+    "key": "generator",
+    "value": "Khronos glTF Blender I/O v5.3.43"
+   }
+  ]
+ },
+ "assets\\sketchfab\\t72b_destroyed.glb": {
+  "path": "assets\\sketchfab\\t72b_destroyed.glb",
+  "bytes": 51916056,
+  "sha256": "66880bd82673947baaea4c211ae1041aafe704ebe374e6a4475f1e6d50509f33",
+  "mtime_utc": "2026-11-22T13:01:54.428531Z",
+  "glb_version": 2,
+  "declared_length": 51916056,
+  "json_chunk_bytes": 20204,
+  "asset_block": {
+   "extras": {
+    "author": "3dtomchuk (https://sketchfab.com/3dtomchuk)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/destroyed-russian-tank-t-72b-246100389e1f49fc9d325473abc04723",
+    "title": "Destroyed Russian tank T-72b"
+   },
+   "generator": "Sketchfab-13.17.0",
+   "version": "2.0"
+  },
+  "extensions_used": null,
+  "scenes": [
+   "Sketchfab_Scene"
+  ],
+  "top_level_keys": [
+   "accessors",
+   "asset",
+   "bufferViews",
+   "buffers",
+   "images",
+   "materials",
+   "meshes",
+   "nodes",
+   "samplers",
+   "scene",
+   "scenes",
+   "textures"
+  ],
+  "names": [
+   [
+    "nodes",
+    "Sketchfab_model"
+   ],
+   [
+    "nodes",
+    "63fbf39611cc4ea8850fc95725c93b30.fbx"
+   ],
+   [
+    "nodes",
+    "RootNode"
+   ],
+   [
+    "nodes",
+    "group2"
+   ],
+   [
+    "nodes",
+    "group1"
+   ],
+   [
+    "nodes",
+    "Model"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "Model_material2_0"
+   ],
+   [
+    "nodes",
+    "polySurface3"
+   ],
+   [
+    "nodes",
+    "polySurface3_blinn1_0"
+   ],
+   [
+    "nodes",
+    "group3"
+   ],
+   [
+    "nodes",
+    "group4"
+   ],
+   [
+    "nodes",
+    "pPlane2"
+   ],
+   [
+    "nodes",
+    "pPlane2_lambert3_0"
+   ],
+   [
+    "nodes",
+    "pPlane2_blinn1_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "Model_material2_0"
+   ],
+   [
+    "meshes",
+    "polySurface3_blinn1_0"
+   ],
+   [
+    "meshes",
+    "pPlane2_lambert3_0"
+   ],
+   [
+    "meshes",
+    "pPlane2_blinn1_0"
+   ],
+   [
+    "materials",
+    "material2"
+   ],
+   [
+    "materials",
+    "blinn1"
+   ],
+   [
+    "materials",
+    "lambert3"
+   ]
+  ],
+  "name_count": 51,
+  "interesting": [
+   {
+    "at": "$.asset",
+    "key": "extras",
+    "value": "{\"author\": \"3dtomchuk (https://sketchfab.com/3dtomchuk)\", \"license\": \"CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)\", \"source\": \"https://sketchfab.com/3d-models/destroyed-russian-tank-t-72b-246100389e1f49fc9d325473abc04723\", \"title\": \"Destroyed Russian tank T-72b\"}"
+   },
+   {
+    "at": "$.asset.extras",
+    "key": "author",
+    "value": "3dtomchuk (https://sketchfab.com/3dtomchuk)"
+   },
+   {
+    "at": "$.asset.extras",
+    "key": "license",
+    "value": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
+   },
+   {
+    "at": "$.asset.extras",
+    "key": "source",
+    "value": "https://sketchfab.com/3d-models/destroyed-russian-tank-t-72b-246100389e1f49fc9d325473abc04723"
+   },
+   {
+    "at": "$.asset.extras",
+    "key": "title",
+    "value": "Destroyed Russian tank T-72b"
+   },
+   {
+    "at": "$.asset",
+    "key": "generator",
+    "value": "Sketchfab-13.17.0"
+   }
+  ]
+ },
+ "assets\\sketchfab\\military_landvehicle_kit.glb": {
+  "path": "assets\\sketchfab\\military_landvehicle_kit.glb",
+  "bytes": 139575468,
+  "sha256": "4d1deec6c365c49cefa309ce15fbe159449b2acb14e53f6814337bd2d3d881cb",
+  "mtime_utc": "2026-11-22T12:42:27.905994Z",
+  "glb_version": 2,
+  "declared_length": 139575468,
+  "json_chunk_bytes": 324932,
+  "asset_block": {
+   "extras": {
+    "author": "britdawgmasterfunk (https://sketchfab.com/britdawgmasterfunk)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/military-landvehicle-kit-12-cc0-91f495435f624d8b97a768f692aa6ce9",
+    "title": "Military Landvehicle Kit 1.2 (CC0)"
+   },
+   "generator": "Sketchfab-15.31.0",
+   "version": "2.0"
+  },
+  "extensions_used": null,
+  "scenes": [
+   "Sketchfab_Scene"
+  ],
+  "top_level_keys": [
+   "accessors",
+   "asset",
+   "bufferViews",
+   "buffers",
+   "materials",
+   "meshes",
+   "nodes",
+   "scene",
+   "scenes"
+  ],
+  "names": [
+   [
+    "nodes",
+    "Sketchfab_model"
+   ],
+   [
+    "nodes",
+    "root"
+   ],
+   [
+    "nodes",
+    "GLTF_SceneRootNode"
+   ],
+   [
+    "nodes",
+    "afv_wheel_bolts_inner_0"
+   ],
+   [
+    "nodes",
+    "Object_4"
+   ],
+   [
+    "nodes",
+    "afv_wheel_bolts_outer_1"
+   ],
+   [
+    "nodes",
+    "Object_6"
+   ],
+   [
+    "nodes",
+    "afv_wheel_main_2"
+   ],
+   [
+    "nodes",
+    "Object_8"
+   ],
+   [
+    "nodes",
+    "afv_wheel_tyre_3"
+   ],
+   [
+    "nodes",
+    "Object_10"
+   ],
+   [
+    "nodes",
+    "apc_wheel_bolts_inner_4"
+   ],
+   [
+    "nodes",
+    "Object_12"
+   ],
+   [
+    "nodes",
+    "apc_wheel_bolts_middle_5"
+   ],
+   [
+    "nodes",
+    "Object_14"
+   ],
+   [
+    "nodes",
+    "apc_wheel_bolts_outer_6"
+   ],
+   [
+    "nodes",
+    "Object_16"
+   ],
+   [
+    "nodes",
+    "apc_wheel_main_7"
+   ],
+   [
+    "nodes",
+    "Object_18"
+   ],
+   [
+    "nodes",
+    "apc_wheel_tyre_8"
+   ],
+   [
+    "nodes",
+    "Object_20"
+   ],
+   [
+    "nodes",
+    "Cube.008_9"
+   ],
+   [
+    "nodes",
+    "Object_22"
+   ],
+   [
+    "nodes",
+    "Cube.009_10"
+   ],
+   [
+    "nodes",
+    "Object_24"
+   ],
+   [
+    "nodes",
+    "Cube.010_11"
+   ],
+   [
+    "nodes",
+    "Object_26"
+   ],
+   [
+    "nodes",
+    "Cube.011_12"
+   ],
+   [
+    "nodes",
+    "Object_28"
+   ],
+   [
+    "nodes",
+    "Cube.012_13"
+   ],
+   [
+    "nodes",
+    "Object_30"
+   ],
+   [
+    "nodes",
+    "Cube.013_14"
+   ],
+   [
+    "nodes",
+    "Object_32"
+   ],
+   [
+    "nodes",
+    "Cube.014_15"
+   ],
+   [
+    "nodes",
+    "Object_34"
+   ],
+   [
+    "nodes",
+    "Cube.015_16"
+   ],
+   [
+    "nodes",
+    "Object_36"
+   ],
+   [
+    "nodes",
+    "Cube.016_17"
+   ],
+   [
+    "nodes",
+    "Object_38"
+   ],
+   [
+    "nodes",
+    "Cube.017_18"
+   ],
+   [
+    "nodes",
+    "Object_40"
+   ],
+   [
+    "nodes",
+    "Cube.018_19"
+   ],
+   [
+    "nodes",
+    "Object_42"
+   ],
+   [
+    "nodes",
+    "Cube.019_20"
+   ],
+   [
+    "nodes",
+    "Object_44"
+   ],
+   [
+    "nodes",
+    "Cube.020_21"
+   ],
+   [
+    "nodes",
+    "Object_46"
+   ],
+   [
+    "nodes",
+    "Cube.021_22"
+   ],
+   [
+    "nodes",
+    "Object_48"
+   ],
+   [
+    "nodes",
+    "Cube.022_23"
+   ],
+   [
+    "nodes",
+    "Object_50"
+   ],
+   [
+    "nodes",
+    "Cube.023_24"
+   ],
+   [
+    "nodes",
+    "Object_52"
+   ],
+   [
+    "nodes",
+    "Cube.024_25"
+   ],
+   [
+    "nodes",
+    "Object_54"
+   ],
+   [
+    "nodes",
+    "Cube.025_26"
+   ],
+   [
+    "nodes",
+    "Object_56"
+   ],
+   [
+    "nodes",
+    "bazooka_plate_01_bolts_27"
+   ],
+   [
+    "nodes",
+    "Object_58"
+   ],
+   [
+    "nodes",
+    "bazooka_plate_01_main_28"
+   ]
+  ],
+  "name_count": 921,
+  "interesting": [
+   {
+    "at": "$.asset",
+    "key": "extras",
+    "value": "{\"author\": \"britdawgmasterfunk (https://sketchfab.com/britdawgmasterfunk)\", \"license\": \"CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)\", \"source\": \"https://sketchfab.com/3d-models/military-landvehicle-kit-12-cc0-91f495435f624d8b97a768f692aa6ce9\", \"title\": \"Military Landvehicle Kit 1.2 (CC0)\"}"
+   },
+   {
+    "at": "$.asset.extras",
+    "key": "author",
+    "value": "britdawgmasterfunk (https://sketchfab.com/britdawgmasterfunk)"
+   },
+   {
+    "at": "$.asset.extras",
+    "key": "license",
+    "value": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
+   },
+   {
+    "at": "$.asset.extras",
+    "key": "source",
+    "value": "https://sketchfab.com/3d-models/military-landvehicle-kit-12-cc0-91f495435f624d8b97a768f692aa6ce9"
+   },
+   {
+    "at": "$.asset.extras",
+    "key": "title",
+    "value": "Military Landvehicle Kit 1.2 (CC0)"
+   },
+   {
+    "at": "$.asset",
+    "key": "generator",
+    "value": "Sketchfab-15.31.0"
+   }
+  ]
+ }
+}

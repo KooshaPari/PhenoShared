@@ -1,0 +1,64 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+08:45:00 | INFO: Data are loaded, start creating Blender stuff
+08:45:00 | INFO: Blender create Mesh node Model_material2_0
+08:45:04 | INFO: glTF import finished in 4.22s
+Warning: No mesh data to join
+[    6.0s] HIGH tris=1300098 diag=12.6043 bbox z=[-0.4479, 3.0308]
+Info: Removed 259350 vertices
+[   25.8s] BASE welded=1300021 cleanup={'before': 451, 'after': 32, 'deleted_islands': 419, 'deleted_tris': 6315} -> tris=1293706 islands=32
+[   31.6s] BARREL tris=50956 | BODY unsolidified tris=1242693
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\voxel_plate_matrix_2026_11_24.py:260: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:43.547  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\HIGH_34front.png'
+[dlod   39.44s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\HIGH_34front.png (5.1s)
+00:48.531  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\HIGH_side.png'
+[dlod   44.42s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\HIGH_side.png (5.0s)
+00:53.250  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\HIGH_rear.png'
+[dlod   49.14s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\HIGH_rear.png (4.7s)
+00:58.438  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\HIGH_barrel.png'
+[dlod   54.33s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\HIGH_barrel.png (5.2s)
+[   54.4s] HIGH luma 0.2407 (lights frozen)
+[   57.1s] plate band z=[0.05, 0.30] HIGH horizontal area=24.32 m2 (welded BASE=24.31)
+[   57.1s] CELL FIX_VOX_0.04 voxel=0.04 qem_ratio=0.02 solidify=0.05
+Info: Removed 0 vertices
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+08:46:15 | INFO: Starting glTF 2.0 export
+08:46:15 | WARNING: Mesh FIX_VOX_0.04_mesh is not valid, and may be exported wrongly
+08:46:15 | INFO: Extracting primitive: FIX_VOX_0.04_mesh
+08:46:15 | INFO: Primitives created: 1
+08:46:15 | INFO: Finished glTF 2.0 export in 0.06841588020324707 s
+01:25.109  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.04_34front.png'
+
+[dlod   81.01s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.04_34front.png (4.6s)
+01:30.047  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.04_side.png'
+[dlod   85.94s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.04_side.png (4.9s)
+01:34.688  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.04_rear.png'
+[dlod   90.57s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.04_rear.png (4.6s)
+01:39.375  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.04_barrel.png'
+[dlod   95.27s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.04_barrel.png (4.7s)
+[   95.3s]   -> remesh=389732 body=9600 tris=9998 plate_zone=2500 barrel=383
+KCODE_PROGRESS {"percent": 50, "message": "FIX_VOX_0.04"}
+[   95.3s] CELL FIX_VOX_0.06 voxel=0.06 qem_ratio=0.06 solidify=0.05
+Info: Removed 0 vertices
+08:46:46 | INFO: Starting glTF 2.0 export
+08:46:46 | WARNING: Mesh FIX_VOX_0.06_mesh is not valid, and may be exported wrongly
+08:46:46 | INFO: Extracting primitive: FIX_VOX_0.06_mesh
+08:46:46 | INFO: Primitives created: 1
+08:46:46 | INFO: Finished glTF 2.0 export in 0.036650896072387695 s
+01:56.359  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.06_34front.png'
+
+[dlod  112.26s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.06_34front.png (4.5s)
+02:00.938  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.06_side.png'
+[dlod  116.84s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.06_side.png (4.6s)
+02:05.297  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.06_rear.png'
+[dlod  121.19s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.06_rear.png (4.4s)
+02:09.906  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.06_barrel.png'
+[dlod  125.80s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\renders\FIX_VOX_0.06_barrel.png (4.6s)
+[  125.8s]   -> remesh=150944 body=9604 tris=10002 plate_zone=2877 barrel=379
+KCODE_PROGRESS {"percent": 100, "message": "FIX_VOX_0.06"}
+[  125.8s] wrote E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\matrix\matrix.json
+MATRIX_OK
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

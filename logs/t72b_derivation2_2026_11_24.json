@@ -1,0 +1,19 @@
+{
+ "tank_only_world_verts": 652892,
+ "destroyed_world_verts": 740929,
+ "tank_only_tris": 1300098,
+ "destroyed_tris": 1479562,
+ "fraction_tank_only_within": {
+  "1e-4": 1.0,
+  "1e-3": 1.0,
+  "1e-2": 1.0,
+  "5e-2": 1.0
+ },
+ "distance_percentiles": {
+  "p50": 4.432e-05,
+  "p90": 4.966e-05,
+  "p99": 5.401e-05,
+  "max": 7.5e-05
+ },
+ "destroyed_tris_surviving_as_matches": 652815
+}

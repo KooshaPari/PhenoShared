@@ -1,0 +1,171 @@
+{
+ "views": [
+  "34front",
+  "side",
+  "rear",
+  "barrel"
+ ],
+ "rows": [
+  {
+   "level": "VOX_10000",
+   "before": {
+    "hole_lod": 0.124426,
+    "hole_high": 0.004065,
+    "iou": 0.700813,
+    "iou_filled": 0.799851,
+    "psnr": 17.2969,
+    "ssim": 0.736776,
+    "psnr_project": 17.34,
+    "tris": 9997
+   },
+   "after": {
+    "hole_lod": 0.002733,
+    "hole_high": 0.004065,
+    "iou": 0.974547,
+    "iou_filled": 0.976702,
+    "psnr": 28.5091,
+    "ssim": 0.898017,
+    "psnr_project": 27.05,
+    "tris": 9999
+   }
+  },
+  {
+   "level": "VOX_5000",
+   "before": {
+    "hole_lod": 0.088028,
+    "hole_high": 0.004065,
+    "iou": 0.804679,
+    "iou_filled": 0.882239,
+    "psnr": 19.1247,
+    "ssim": 0.774585,
+    "psnr_project": 19.03,
+    "tris": 4999
+   },
+   "after": {
+    "hole_lod": 0.003171,
+    "hole_high": 0.004065,
+    "iou": 0.97079,
+    "iou_filled": 0.973995,
+    "psnr": 27.5756,
+    "ssim": 0.878229,
+    "psnr_project": 26.32,
+    "tris": 4998
+   }
+  },
+  {
+   "level": "VOX_2000",
+   "before": {
+    "hole_lod": 0.082803,
+    "hole_high": 0.004065,
+    "iou": 0.690318,
+    "iou_filled": 0.752038,
+    "psnr": 17.0975,
+    "ssim": 0.719154,
+    "psnr_project": 17.14,
+    "tris": 1998
+   },
+   "after": {
+    "hole_lod": 0.01411,
+    "hole_high": 0.004065,
+    "iou": 0.942585,
+    "iou_filled": 0.95796,
+    "psnr": 24.2257,
+    "ssim": 0.849764,
+    "psnr_project": 23.66,
+    "tris": 1998
+   }
+  },
+  {
+   "level": "VOX_1000",
+   "before": {
+    "hole_lod": 0.074475,
+    "hole_high": 0.004065,
+    "iou": 0.689419,
+    "iou_filled": 0.744302,
+    "psnr": 17.0817,
+    "ssim": 0.717578,
+    "psnr_project": 17.12,
+    "tris": 998
+   },
+   "after": {
+    "hole_lod": 0.00513,
+    "hole_high": 0.004065,
+    "iou": 0.921691,
+    "iou_filled": 0.929451,
+    "psnr": 22.2657,
+    "ssim": 0.83701,
+    "psnr_project": 21.97,
+    "tris": 998
+   }
+  },
+  {
+   "level": "VOX_500",
+   "before": {
+    "hole_lod": 0.074502,
+    "hole_high": 0.004065,
+    "iou": 0.665126,
+    "iou_filled": 0.718843,
+    "psnr": 16.6906,
+    "ssim": 0.7081,
+    "psnr_project": 16.76,
+    "tris": 498
+   },
+   "after": {
+    "hole_lod": 0.005037,
+    "hole_high": 0.004065,
+    "iou": 0.921529,
+    "iou_filled": 0.928686,
+    "psnr": 22.0408,
+    "ssim": 0.836618,
+    "psnr_project": 21.75,
+    "tris": 498
+   }
+  },
+  {
+   "level": "COL_10000",
+   "before": {
+    "hole_lod": 0.004346,
+    "hole_high": 0.004065,
+    "iou": 0.974492,
+    "iou_filled": 0.976587,
+    "psnr": 27.7914,
+    "ssim": 0.90396,
+    "psnr_project": 26.8,
+    "tris": 9935
+   },
+   "after": {
+    "hole_lod": 0.004346,
+    "hole_high": 0.004065,
+    "iou": 0.974492,
+    "iou_filled": 0.976587,
+    "psnr": 27.7914,
+    "ssim": 0.90396,
+    "psnr_project": 26.8,
+    "tris": 9935
+   }
+  },
+  {
+   "level": "COL_5000",
+   "before": {
+    "hole_lod": 0.027382,
+    "hole_high": 0.004065,
+    "iou": 0.831619,
+    "iou_filled": 0.855121,
+    "psnr": 19.4383,
+    "ssim": 0.759508,
+    "psnr_project": 19.39,
+    "tris": 4937
+   },
+   "after": {
+    "hole_lod": 0.027382,
+    "hole_high": 0.004065,
+    "iou": 0.831619,
+    "iou_filled": 0.855121,
+    "psnr": 19.4383,
+    "ssim": 0.759508,
+    "psnr_project": 19.39,
+    "tris": 4937
+   }
+  }
+ ]
+}

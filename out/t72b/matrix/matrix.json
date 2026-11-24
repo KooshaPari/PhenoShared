@@ -1,0 +1,933 @@
+{
+ "script": "pipeline/voxel_plate_matrix_2026_11_24.py",
+ "source": "assets/sketchfab/t72b_tank_only.glb",
+ "high_tris": 1300098,
+ "high_renders": [
+  "out\\t72b\\matrix\\renders\\HIGH_34front.png",
+  "out\\t72b\\matrix\\renders\\HIGH_side.png",
+  "out\\t72b\\matrix\\renders\\HIGH_rear.png",
+  "out\\t72b\\matrix\\renders\\HIGH_barrel.png"
+ ],
+ "high_luma": 0.2407,
+ "diag": 12.6043,
+ "island_threshold_pct": 1.0,
+ "barrel": {
+  "source_tris": 50956,
+  "budget": 400,
+  "island_cleanup": {
+   "before": 5,
+   "after": 4,
+   "deleted_islands": 1,
+   "deleted_tris": 57
+  }
+ },
+ "body_unsolidified_tris": 1242693,
+ "welded_tris": 1300021,
+ "base_island_cleanup": {
+  "before": 451,
+  "after": 32,
+  "deleted_islands": 419,
+  "deleted_tris": 6315
+ },
+ "rig": {
+  "camera_bbox_source": "HIGH",
+  "views": [
+   "34front",
+   "side",
+   "rear",
+   "barrel"
+  ],
+  "resolution": [
+   1280,
+   720
+  ],
+  "samples": 16,
+  "light_scale": 1.0
+ },
+ "plate_band_z": [
+  0.05,
+  0.3
+ ],
+ "cells": {
+  "V0.04_Q1.00": {
+   "name": "V0.04_Q1.00",
+   "voxel": 0.04,
+   "qem": {
+    "base": 389644,
+    "ratio": 1.0,
+    "result": 389644
+   },
+   "ratio": 1.0,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 389732,
+   "remesh_islands": {
+    "before": 8,
+    "after": 2,
+    "deleted_islands": 6,
+    "deleted_tris": 88
+   },
+   "remesh_tris_after_islands": 389644,
+   "remesh_plate_zone_tris": 109282,
+   "remesh_plate_area": 44.304,
+   "body_tris": 389644,
+   "body_plate_zone_tris": 109282,
+   "body_plate_area": 44.304,
+   "joined_tris": 389988,
+   "islands_before_final_cleanup": 6,
+   "final_island_cleanup": {
+    "before": 6,
+    "after": 6,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 389988,
+   "plate_zone_tris": 109390,
+   "plate_area": 45.405,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.867,
+   "barrel_tris_final": 1096,
+   "glb": "out\\t72b\\matrix\\V0.04_Q1.00\\lod_10000.glb",
+   "glb_bytes": 68124304,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.04_Q1.00_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.04_Q1.00_side.png",
+    "out\\t72b\\matrix\\renders\\V0.04_Q1.00_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.04_Q1.00_barrel.png"
+   ],
+   "luma_34front": 0.2475,
+   "seconds": 45.1
+  },
+  "V0.04_Q0.38": {
+   "name": "V0.04_Q0.38",
+   "voxel": 0.04,
+   "qem": {
+    "base": 389644,
+    "ratio": 0.38,
+    "result": 148064
+   },
+   "ratio": 0.38,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 389732,
+   "remesh_islands": {
+    "before": 8,
+    "after": 2,
+    "deleted_islands": 6,
+    "deleted_tris": 88
+   },
+   "remesh_tris_after_islands": 389644,
+   "remesh_plate_zone_tris": 109282,
+   "remesh_plate_area": 44.304,
+   "body_tris": 148064,
+   "body_plate_zone_tris": 35687,
+   "body_plate_area": 44.268,
+   "joined_tris": 148462,
+   "islands_before_final_cleanup": 6,
+   "final_island_cleanup": {
+    "before": 6,
+    "after": 6,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 148462,
+   "plate_zone_tris": 35801,
+   "plate_area": 45.369,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.8655,
+   "barrel_tris_final": 734,
+   "glb": "out\\t72b\\matrix\\V0.04_Q0.38\\lod_10000.glb",
+   "glb_bytes": 26672840,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.04_Q0.38_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.04_Q0.38_side.png",
+    "out\\t72b\\matrix\\renders\\V0.04_Q0.38_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.04_Q0.38_barrel.png"
+   ],
+   "luma_34front": 0.2475,
+   "seconds": 38.6
+  },
+  "V0.04_Q0.10": {
+   "name": "V0.04_Q0.10",
+   "voxel": 0.04,
+   "qem": {
+    "base": 389644,
+    "ratio": 0.1,
+    "result": 38964
+   },
+   "ratio": 0.1,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 389732,
+   "remesh_islands": {
+    "before": 8,
+    "after": 2,
+    "deleted_islands": 6,
+    "deleted_tris": 88
+   },
+   "remesh_tris_after_islands": 389644,
+   "remesh_plate_zone_tris": 109282,
+   "remesh_plate_area": 44.304,
+   "body_tris": 38964,
+   "body_plate_zone_tris": 9523,
+   "body_plate_area": 44.083,
+   "joined_tris": 39362,
+   "islands_before_final_cleanup": 6,
+   "final_island_cleanup": {
+    "before": 6,
+    "after": 6,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 39362,
+   "plate_zone_tris": 9637,
+   "plate_area": 45.184,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.8579,
+   "barrel_tris_final": 439,
+   "glb": "out\\t72b\\matrix\\V0.04_Q0.10\\lod_10000.glb",
+   "glb_bytes": 7054656,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.04_Q0.10_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.04_Q0.10_side.png",
+    "out\\t72b\\matrix\\renders\\V0.04_Q0.10_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.04_Q0.10_barrel.png"
+   ],
+   "luma_34front": 0.2474,
+   "seconds": 36.0
+  },
+  "V0.06_Q1.00": {
+   "name": "V0.06_Q1.00",
+   "voxel": 0.06,
+   "qem": {
+    "base": 150780,
+    "ratio": 1.0,
+    "result": 150780
+   },
+   "ratio": 1.0,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 150944,
+   "remesh_islands": {
+    "before": 17,
+    "after": 4,
+    "deleted_islands": 13,
+    "deleted_tris": 164
+   },
+   "remesh_tris_after_islands": 150780,
+   "remesh_plate_zone_tris": 43339,
+   "remesh_plate_area": 37.179,
+   "body_tris": 150780,
+   "body_plate_zone_tris": 43339,
+   "body_plate_area": 37.179,
+   "joined_tris": 151124,
+   "islands_before_final_cleanup": 8,
+   "final_island_cleanup": {
+    "before": 8,
+    "after": 8,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 151124,
+   "plate_zone_tris": 43417,
+   "plate_area": 38.28,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.574,
+   "barrel_tris_final": 559,
+   "glb": "out\\t72b\\matrix\\V0.06_Q1.00\\lod_10000.glb",
+   "glb_bytes": 26341736,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.06_Q1.00_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.06_Q1.00_side.png",
+    "out\\t72b\\matrix\\renders\\V0.06_Q1.00_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.06_Q1.00_barrel.png"
+   ],
+   "luma_34front": 0.2478,
+   "seconds": 31.2
+  },
+  "V0.06_Q0.38": {
+   "name": "V0.06_Q0.38",
+   "voxel": 0.06,
+   "qem": {
+    "base": 150780,
+    "ratio": 0.38,
+    "result": 57296
+   },
+   "ratio": 0.38,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 150944,
+   "remesh_islands": {
+    "before": 17,
+    "after": 4,
+    "deleted_islands": 13,
+    "deleted_tris": 164
+   },
+   "remesh_tris_after_islands": 150780,
+   "remesh_plate_zone_tris": 43339,
+   "remesh_plate_area": 37.179,
+   "body_tris": 57296,
+   "body_plate_zone_tris": 15423,
+   "body_plate_area": 37.226,
+   "joined_tris": 57694,
+   "islands_before_final_cleanup": 8,
+   "final_island_cleanup": {
+    "before": 8,
+    "after": 8,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 57694,
+   "plate_zone_tris": 15537,
+   "plate_area": 38.327,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.5759,
+   "barrel_tris_final": 435,
+   "glb": "out\\t72b\\matrix\\V0.06_Q0.38\\lod_10000.glb",
+   "glb_bytes": 10348708,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.06_Q0.38_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.06_Q0.38_side.png",
+    "out\\t72b\\matrix\\renders\\V0.06_Q0.38_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.06_Q0.38_barrel.png"
+   ],
+   "luma_34front": 0.2477,
+   "seconds": 31.2
+  },
+  "V0.06_Q0.10": {
+   "name": "V0.06_Q0.10",
+   "voxel": 0.06,
+   "qem": {
+    "base": 150780,
+    "ratio": 0.1,
+    "result": 15078
+   },
+   "ratio": 0.1,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 150944,
+   "remesh_islands": {
+    "before": 17,
+    "after": 4,
+    "deleted_islands": 13,
+    "deleted_tris": 164
+   },
+   "remesh_tris_after_islands": 150780,
+   "remesh_plate_zone_tris": 43339,
+   "remesh_plate_area": 37.179,
+   "body_tris": 15078,
+   "body_plate_zone_tris": 4226,
+   "body_plate_area": 37.291,
+   "joined_tris": 15476,
+   "islands_before_final_cleanup": 8,
+   "final_island_cleanup": {
+    "before": 8,
+    "after": 8,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 15476,
+   "plate_zone_tris": 4340,
+   "plate_area": 38.392,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.5786,
+   "barrel_tris_final": 380,
+   "glb": "out\\t72b\\matrix\\V0.06_Q0.10\\lod_10000.glb",
+   "glb_bytes": 2662136,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.06_Q0.10_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.06_Q0.10_side.png",
+    "out\\t72b\\matrix\\renders\\V0.06_Q0.10_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.06_Q0.10_barrel.png"
+   ],
+   "luma_34front": 0.2476,
+   "seconds": 30.0
+  },
+  "V0.12_Q1.00": {
+   "name": "V0.12_Q1.00",
+   "voxel": 0.12,
+   "qem": {
+    "base": 25284,
+    "ratio": 1.0,
+    "result": 25284
+   },
+   "ratio": 1.0,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 25464,
+   "remesh_islands": {
+    "before": 21,
+    "after": 6,
+    "deleted_islands": 15,
+    "deleted_tris": 180
+   },
+   "remesh_tris_after_islands": 25284,
+   "remesh_plate_zone_tris": 8105,
+   "remesh_plate_area": 26.174,
+   "body_tris": 25284,
+   "body_plate_zone_tris": 8105,
+   "body_plate_area": 26.174,
+   "joined_tris": 25664,
+   "islands_before_final_cleanup": 10,
+   "final_island_cleanup": {
+    "before": 10,
+    "after": 10,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 25664,
+   "plate_zone_tris": 8205,
+   "plate_area": 27.275,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.1215,
+   "barrel_tris_final": 404,
+   "glb": "out\\t72b\\matrix\\V0.12_Q1.00\\lod_10000.glb",
+   "glb_bytes": 4476108,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.12_Q1.00_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.12_Q1.00_side.png",
+    "out\\t72b\\matrix\\renders\\V0.12_Q1.00_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.12_Q1.00_barrel.png"
+   ],
+   "luma_34front": 0.2515,
+   "seconds": 26.3
+  },
+  "V0.12_Q0.38": {
+   "name": "V0.12_Q0.38",
+   "voxel": 0.12,
+   "qem": {
+    "base": 25284,
+    "ratio": 0.38,
+    "result": 9606
+   },
+   "ratio": 0.38,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 25464,
+   "remesh_islands": {
+    "before": 21,
+    "after": 6,
+    "deleted_islands": 15,
+    "deleted_tris": 180
+   },
+   "remesh_tris_after_islands": 25284,
+   "remesh_plate_zone_tris": 8105,
+   "remesh_plate_area": 26.174,
+   "body_tris": 9606,
+   "body_plate_zone_tris": 2813,
+   "body_plate_area": 26.011,
+   "joined_tris": 10004,
+   "islands_before_final_cleanup": 10,
+   "final_island_cleanup": {
+    "before": 10,
+    "after": 9,
+    "deleted_islands": 1,
+    "deleted_tris": 2
+   },
+   "tris": 10002,
+   "plate_zone_tris": 2925,
+   "plate_area": 27.11,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.1147,
+   "barrel_tris_final": 382,
+   "glb": "out\\t72b\\matrix\\V0.12_Q0.38\\lod_10000.glb",
+   "glb_bytes": 1709208,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.12_Q0.38_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.12_Q0.38_side.png",
+    "out\\t72b\\matrix\\renders\\V0.12_Q0.38_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.12_Q0.38_barrel.png"
+   ],
+   "luma_34front": 0.2514,
+   "seconds": 26.9
+  },
+  "V0.12_Q0.10": {
+   "name": "V0.12_Q0.10",
+   "voxel": 0.12,
+   "qem": {
+    "base": 25284,
+    "ratio": 0.1,
+    "result": 2528
+   },
+   "ratio": 0.1,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 25464,
+   "remesh_islands": {
+    "before": 21,
+    "after": 6,
+    "deleted_islands": 15,
+    "deleted_tris": 180
+   },
+   "remesh_tris_after_islands": 25284,
+   "remesh_plate_zone_tris": 8105,
+   "remesh_plate_area": 26.174,
+   "body_tris": 2528,
+   "body_plate_zone_tris": 789,
+   "body_plate_area": 26.555,
+   "joined_tris": 2926,
+   "islands_before_final_cleanup": 10,
+   "final_island_cleanup": {
+    "before": 10,
+    "after": 9,
+    "deleted_islands": 1,
+    "deleted_tris": 2
+   },
+   "tris": 2924,
+   "plate_zone_tris": 901,
+   "plate_area": 27.654,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.1371,
+   "barrel_tris_final": 377,
+   "glb": "out\\t72b\\matrix\\V0.12_Q0.10\\lod_10000.glb",
+   "glb_bytes": 477948,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.12_Q0.10_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.12_Q0.10_side.png",
+    "out\\t72b\\matrix\\renders\\V0.12_Q0.10_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.12_Q0.10_barrel.png"
+   ],
+   "luma_34front": 0.2509,
+   "seconds": 26.8
+  },
+  "V0.16_Q1.00": {
+   "name": "V0.16_Q1.00",
+   "voxel": 0.16,
+   "qem": {
+    "base": 13400,
+    "ratio": 1.0,
+    "result": 13400
+   },
+   "ratio": 1.0,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 13400,
+   "remesh_islands": {
+    "before": 2,
+    "after": 2,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "remesh_tris_after_islands": 13400,
+   "remesh_plate_zone_tris": 4437,
+   "remesh_plate_area": 29.142,
+   "body_tris": 13400,
+   "body_plate_zone_tris": 4437,
+   "body_plate_area": 29.142,
+   "joined_tris": 13792,
+   "islands_before_final_cleanup": 6,
+   "final_island_cleanup": {
+    "before": 6,
+    "after": 6,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 13792,
+   "plate_zone_tris": 4551,
+   "plate_area": 30.243,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.2435,
+   "barrel_tris_final": 393,
+   "glb": "out\\t72b\\matrix\\V0.16_Q1.00\\lod_10000.glb",
+   "glb_bytes": 2302984,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.16_Q1.00_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.16_Q1.00_side.png",
+    "out\\t72b\\matrix\\renders\\V0.16_Q1.00_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.16_Q1.00_barrel.png"
+   ],
+   "luma_34front": 0.2589,
+   "seconds": 26.5
+  },
+  "V0.16_Q0.38": {
+   "name": "V0.16_Q0.38",
+   "voxel": 0.16,
+   "qem": {
+    "base": 13400,
+    "ratio": 0.38,
+    "result": 5092
+   },
+   "ratio": 0.38,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 13400,
+   "remesh_islands": {
+    "before": 2,
+    "after": 2,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "remesh_tris_after_islands": 13400,
+   "remesh_plate_zone_tris": 4437,
+   "remesh_plate_area": 29.142,
+   "body_tris": 5092,
+   "body_plate_zone_tris": 1426,
+   "body_plate_area": 29.118,
+   "joined_tris": 5490,
+   "islands_before_final_cleanup": 6,
+   "final_island_cleanup": {
+    "before": 6,
+    "after": 6,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 5490,
+   "plate_zone_tris": 1540,
+   "plate_area": 30.219,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.2426,
+   "barrel_tris_final": 384,
+   "glb": "out\\t72b\\matrix\\V0.16_Q0.38\\lod_10000.glb",
+   "glb_bytes": 924740,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.16_Q0.38_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.16_Q0.38_side.png",
+    "out\\t72b\\matrix\\renders\\V0.16_Q0.38_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.16_Q0.38_barrel.png"
+   ],
+   "luma_34front": 0.2587,
+   "seconds": 26.6
+  },
+  "V0.16_Q0.10": {
+   "name": "V0.16_Q0.10",
+   "voxel": 0.16,
+   "qem": {
+    "base": 13400,
+    "ratio": 0.1,
+    "result": 1340
+   },
+   "ratio": 0.1,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 13400,
+   "remesh_islands": {
+    "before": 2,
+    "after": 2,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "remesh_tris_after_islands": 13400,
+   "remesh_plate_zone_tris": 4437,
+   "remesh_plate_area": 29.142,
+   "body_tris": 1340,
+   "body_plate_zone_tris": 394,
+   "body_plate_area": 29.774,
+   "joined_tris": 1738,
+   "islands_before_final_cleanup": 6,
+   "final_island_cleanup": {
+    "before": 6,
+    "after": 6,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 1738,
+   "plate_zone_tris": 508,
+   "plate_area": 30.875,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.2695,
+   "barrel_tris_final": 378,
+   "glb": "out\\t72b\\matrix\\V0.16_Q0.10\\lod_10000.glb",
+   "glb_bytes": 271932,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\V0.16_Q0.10_34front.png",
+    "out\\t72b\\matrix\\renders\\V0.16_Q0.10_side.png",
+    "out\\t72b\\matrix\\renders\\V0.16_Q0.10_rear.png",
+    "out\\t72b\\matrix\\renders\\V0.16_Q0.10_barrel.png"
+   ],
+   "luma_34front": 0.2581,
+   "seconds": 27.7
+  },
+  "FIX_SOLID_0.16": {
+   "name": "FIX_SOLID_0.16",
+   "voxel": 0.12,
+   "qem": {
+    "base": 29204,
+    "ratio": 0.38,
+    "result": 11096
+   },
+   "ratio": 0.38,
+   "solidify": 0.16,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 29224,
+   "remesh_islands": {
+    "before": 3,
+    "after": 2,
+    "deleted_islands": 1,
+    "deleted_tris": 20
+   },
+   "remesh_tris_after_islands": 29204,
+   "remesh_plate_zone_tris": 9622,
+   "remesh_plate_area": 41.297,
+   "body_tris": 11096,
+   "body_plate_zone_tris": 3173,
+   "body_plate_area": 41.537,
+   "joined_tris": 11494,
+   "islands_before_final_cleanup": 6,
+   "final_island_cleanup": {
+    "before": 6,
+    "after": 6,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 11494,
+   "plate_zone_tris": 3287,
+   "plate_area": 42.638,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.7532,
+   "barrel_tris_final": 438,
+   "glb": "out\\t72b\\matrix\\FIX_SOLID_0.16\\lod_10000.glb",
+   "glb_bytes": 1967768,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\FIX_SOLID_0.16_34front.png",
+    "out\\t72b\\matrix\\renders\\FIX_SOLID_0.16_side.png",
+    "out\\t72b\\matrix\\renders\\FIX_SOLID_0.16_rear.png",
+    "out\\t72b\\matrix\\renders\\FIX_SOLID_0.16_barrel.png"
+   ],
+   "luma_34front": 0.2569,
+   "seconds": 27.6
+  },
+  "FIX_SOLID_0.10": {
+   "name": "FIX_SOLID_0.10",
+   "voxel": 0.12,
+   "qem": {
+    "base": 27804,
+    "ratio": 0.38,
+    "result": 10564
+   },
+   "ratio": 0.38,
+   "solidify": 0.1,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 27816,
+   "remesh_islands": {
+    "before": 4,
+    "after": 3,
+    "deleted_islands": 1,
+    "deleted_tris": 12
+   },
+   "remesh_tris_after_islands": 27804,
+   "remesh_plate_zone_tris": 9958,
+   "remesh_plate_area": 40.056,
+   "body_tris": 10564,
+   "body_plate_zone_tris": 3304,
+   "body_plate_area": 40.142,
+   "joined_tris": 10962,
+   "islands_before_final_cleanup": 7,
+   "final_island_cleanup": {
+    "before": 7,
+    "after": 7,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 10962,
+   "plate_zone_tris": 3418,
+   "plate_area": 41.243,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.6958,
+   "barrel_tris_final": 398,
+   "glb": "out\\t72b\\matrix\\FIX_SOLID_0.10\\lod_10000.glb",
+   "glb_bytes": 1876544,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\FIX_SOLID_0.10_34front.png",
+    "out\\t72b\\matrix\\renders\\FIX_SOLID_0.10_side.png",
+    "out\\t72b\\matrix\\renders\\FIX_SOLID_0.10_rear.png",
+    "out\\t72b\\matrix\\renders\\FIX_SOLID_0.10_barrel.png"
+   ],
+   "luma_34front": 0.2562,
+   "seconds": 29.6
+  },
+  "FIX_VOX_0.04": {
+   "name": "FIX_VOX_0.04",
+   "voxel": 0.04,
+   "qem": {
+    "base": 389644,
+    "ratio": 0.02464,
+    "result": 9600
+   },
+   "ratio": 0.02464,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 389732,
+   "remesh_islands": {
+    "before": 8,
+    "after": 2,
+    "deleted_islands": 6,
+    "deleted_tris": 88
+   },
+   "remesh_tris_after_islands": 389644,
+   "remesh_plate_zone_tris": 109282,
+   "remesh_plate_area": 44.304,
+   "body_tris": 9600,
+   "body_plate_zone_tris": 2386,
+   "body_plate_area": 44.756,
+   "joined_tris": 9998,
+   "islands_before_final_cleanup": 6,
+   "final_island_cleanup": {
+    "before": 6,
+    "after": 6,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 9998,
+   "plate_zone_tris": 2500,
+   "plate_area": 45.857,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.8856,
+   "barrel_tris_final": 383,
+   "glb": "out\\t72b\\matrix\\FIX_VOX_0.04\\lod_10000.glb",
+   "glb_bytes": 1709076,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\FIX_VOX_0.04_34front.png",
+    "out\\t72b\\matrix\\renders\\FIX_VOX_0.04_side.png",
+    "out\\t72b\\matrix\\renders\\FIX_VOX_0.04_rear.png",
+    "out\\t72b\\matrix\\renders\\FIX_VOX_0.04_barrel.png"
+   ],
+   "luma_34front": 0.2475,
+   "seconds": 38.2
+  },
+  "FIX_VOX_0.06": {
+   "name": "FIX_VOX_0.06",
+   "voxel": 0.06,
+   "qem": {
+    "base": 150780,
+    "ratio": 0.0637,
+    "result": 9604
+   },
+   "ratio": 0.0637,
+   "solidify": 0.05,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "remesh_tris": 150944,
+   "remesh_islands": {
+    "before": 17,
+    "after": 4,
+    "deleted_islands": 13,
+    "deleted_tris": 164
+   },
+   "remesh_tris_after_islands": 150780,
+   "remesh_plate_zone_tris": 43339,
+   "remesh_plate_area": 37.179,
+   "body_tris": 9604,
+   "body_plate_zone_tris": 2763,
+   "body_plate_area": 37.554,
+   "joined_tris": 10002,
+   "islands_before_final_cleanup": 8,
+   "final_island_cleanup": {
+    "before": 8,
+    "after": 8,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 10002,
+   "plate_zone_tris": 2877,
+   "plate_area": 38.655,
+   "plate_area_source": 24.32,
+   "plate_area_frac": 1.5894,
+   "barrel_tris_final": 379,
+   "glb": "out\\t72b\\matrix\\FIX_VOX_0.06\\lod_10000.glb",
+   "glb_bytes": 1709548,
+   "renders": [
+    "out\\t72b\\matrix\\renders\\FIX_VOX_0.06_34front.png",
+    "out\\t72b\\matrix\\renders\\FIX_VOX_0.06_side.png",
+    "out\\t72b\\matrix\\renders\\FIX_VOX_0.06_rear.png",
+    "out\\t72b\\matrix\\renders\\FIX_VOX_0.06_barrel.png"
+   ],
+   "luma_34front": 0.2477,
+   "seconds": 30.5
+  }
+ }
+}

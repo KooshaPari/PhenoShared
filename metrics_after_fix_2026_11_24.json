@@ -1,0 +1,2084 @@
+{
+ "generated": "2026-11-24",
+ "tool": "pipeline/metrics_lod_2026_11_24.py",
+ "work_root": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof",
+ "method": {
+  "silhouette_threshold": "alpha >= 128 of 255 (PNG RGBA from Cycles film_transparent=True)",
+  "silhouette_soft": "fractional alpha IoU: sum(min(a,b))/sum(max(a,b))",
+  "psnr": "RGB, 8-bit, computed on the union of the two hard silhouettes; data range 255; full-frame value also recorded",
+  "psnr_full": "RGB over all 1280x720 pixels (transparent pixels count as their stored RGB, usually 0)",
+  "ssim": "implemented in this script (scikit-image absent): 11x11 Gaussian, sigma=1.5, K1=0.01, K2=0.03, L=255, on Rec.709 luma; primary value on the union-silhouette bbox crop, full-frame value also recorded",
+  "shading": "all compared renders are clay (untextured) from the same rig; this measures geometry only, not baked normal-map appearance"
+ },
+ "high": {
+  "tris": 1300098,
+  "source": "assets/sketchfab/t72b_tank_only.glb",
+  "render_prefix": "HIGH"
+ },
+ "views": [
+  "34front",
+  "side",
+  "rear",
+  "barrel"
+ ],
+ "levels": {
+  "VOX_10000": {
+   "tris_shipped": 9999,
+   "path": "voxel 0.04 + QEM, solidify 0.05",
+   "views": {
+    "34front": {
+     "render": "out\\t72b\\renders\\T72B_VOX_10000_34front.png",
+     "iou_hard": 0.978347,
+     "iou_soft": 0.978209,
+     "iou_hard_holes_filled": 0.982151,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.002433,
+     "psnr_union_db": 29.5989,
+     "psnr_full_db": 35.5485,
+     "ssim_crop": 0.909239,
+     "ssim_full": 0.968609,
+     "pixels": {
+      "high_sil": 143789,
+      "lod_sil": 146393,
+      "intersection": 143503,
+      "union": 146679
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       312,
+       239,
+       1088,
+       644
+      ],
+      "lod_bbox_xyxy": [
+       311,
+       238,
+       1088,
+       644
+      ],
+      "bbox_max_abs_delta_px": 1,
+      "high_centroid": [
+       685.64,
+       455.82
+      ],
+      "lod_centroid": [
+       685.09,
+       454.67
+      ],
+      "centroid_delta_px": 1.274
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2407,
+      "mean_luma_lod": 0.2475,
+      "mean_luma_delta": 0.0068,
+      "mean_rgb_high_on_intersection": [
+       57.23,
+       60.47,
+       66.4
+      ],
+      "mean_rgb_lod_on_intersection": [
+       58.84,
+       62.19,
+       68.29
+      ],
+      "mean_rgb_delta": [
+       -1.62,
+       -1.71,
+       -1.89
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9811,
+      "psnr_db": 27.78,
+      "ssim": 0.9074
+     }
+    },
+    "side": {
+     "render": "out\\t72b\\renders\\T72B_VOX_10000_side.png",
+     "iou_hard": 0.977496,
+     "iou_soft": 0.976958,
+     "iou_hard_holes_filled": 0.978659,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.001313,
+     "psnr_union_db": 28.9715,
+     "psnr_full_db": 34.2739,
+     "ssim_crop": 0.906741,
+     "ssim_full": 0.963025,
+     "pixels": {
+      "high_sil": 195670,
+      "lod_sil": 199311,
+      "intersection": 195243,
+      "union": 199738
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       265,
+       190,
+       1014,
+       672
+      ],
+      "lod_bbox_xyxy": [
+       265,
+       188,
+       1016,
+       671
+      ],
+      "bbox_max_abs_delta_px": 2,
+      "high_centroid": [
+       608.55,
+       500.16
+      ],
+      "lod_centroid": [
+       609.31,
+       498.16
+      ],
+      "centroid_delta_px": 2.138
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.223,
+      "mean_luma_lod": 0.2296,
+      "mean_luma_delta": 0.0067,
+      "mean_rgb_high_on_intersection": [
+       52.29,
+       55.86,
+       62.42
+      ],
+      "mean_rgb_lod_on_intersection": [
+       53.86,
+       57.49,
+       64.12
+      ],
+      "mean_rgb_delta": [
+       -1.57,
+       -1.63,
+       -1.71
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.98,
+      "psnr_db": 27.84,
+      "ssim": 0.8981
+     }
+    },
+    "rear": {
+     "render": "out\\t72b\\renders\\T72B_VOX_10000_rear.png",
+     "iou_hard": 0.965306,
+     "iou_soft": 0.965216,
+     "iou_hard_holes_filled": 0.965065,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.00301,
+     "psnr_union_db": 27.3013,
+     "psnr_full_db": 34.7984,
+     "ssim_crop": 0.88296,
+     "ssim_full": 0.964814,
+     "pixels": {
+      "high_sil": 104500,
+      "lod_sil": 107305,
+      "intersection": 104033,
+      "union": 107772
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       202,
+       219,
+       1045,
+       544
+      ],
+      "lod_bbox_xyxy": [
+       201,
+       219,
+       1045,
+       544
+      ],
+      "bbox_max_abs_delta_px": 1,
+      "high_centroid": [
+       647.37,
+       410.76
+      ],
+      "lod_centroid": [
+       649.16,
+       410.29
+      ],
+      "centroid_delta_px": 1.846
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2271,
+      "mean_luma_lod": 0.2374,
+      "mean_luma_delta": 0.0103,
+      "mean_rgb_high_on_intersection": [
+       53.19,
+       57.02,
+       63.5
+      ],
+      "mean_rgb_lod_on_intersection": [
+       55.57,
+       59.56,
+       66.34
+      ],
+      "mean_rgb_delta": [
+       -2.38,
+       -2.54,
+       -2.84
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9689,
+      "psnr_db": 25.72,
+      "ssim": 0.8846
+     }
+    },
+    "barrel": {
+     "render": "out\\t72b\\renders\\T72B_VOX_10000_barrel.png",
+     "iou_hard": 0.97704,
+     "iou_soft": 0.976596,
+     "iou_hard_holes_filled": 0.980931,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.004175,
+     "psnr_union_db": 28.1645,
+     "psnr_full_db": 34.5684,
+     "ssim_crop": 0.893129,
+     "ssim_full": 0.963293,
+     "pixels": {
+      "high_sil": 145765,
+      "lod_sil": 148126,
+      "intersection": 145239,
+      "union": 148652
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       212,
+       222,
+       1088,
+       578
+      ],
+      "lod_bbox_xyxy": [
+       211,
+       221,
+       1089,
+       578
+      ],
+      "bbox_max_abs_delta_px": 1,
+      "high_centroid": [
+       680.08,
+       443.02
+      ],
+      "lod_centroid": [
+       678.83,
+       441.83
+      ],
+      "centroid_delta_px": 1.73
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2241,
+      "mean_luma_lod": 0.2342,
+      "mean_luma_delta": 0.0101,
+      "mean_rgb_high_on_intersection": [
+       53.0,
+       56.22,
+       62.2
+      ],
+      "mean_rgb_lod_on_intersection": [
+       55.39,
+       58.71,
+       64.88
+      ],
+      "mean_rgb_delta": [
+       -2.38,
+       -2.49,
+       -2.68
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9788,
+      "psnr_db": 26.86,
+      "ssim": 0.894
+     }
+    }
+   },
+   "mean": {
+    "iou_hard": 0.974547,
+    "iou_soft": 0.974245,
+    "iou_hard_holes_filled": 0.976702,
+    "psnr_union_db": 28.5091,
+    "ssim_crop": 0.898017,
+    "ssim_full": 0.964935,
+    "worst_view_iou": 0.965306,
+    "worst_view_ssim": 0.88296,
+    "project_alpha_iou": 0.9772,
+    "project_psnr_db": 27.05,
+    "project_ssim": 0.896,
+    "n_views": 4
+   }
+  },
+  "VOX_5000": {
+   "tris_shipped": 4998,
+   "path": "voxel 0.04 + QEM, solidify 0.05",
+   "views": {
+    "34front": {
+     "render": "out\\t72b\\renders\\T72B_VOX_5000_34front.png",
+     "iou_hard": 0.976533,
+     "iou_soft": 0.976037,
+     "iou_hard_holes_filled": 0.981858,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.00331,
+     "psnr_union_db": 28.745,
+     "psnr_full_db": 34.968,
+     "ssim_crop": 0.890344,
+     "ssim_full": 0.962196,
+     "pixels": {
+      "high_sil": 143789,
+      "lod_sil": 145441,
+      "intersection": 142898,
+      "union": 146332
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       312,
+       239,
+       1088,
+       644
+      ],
+      "lod_bbox_xyxy": [
+       311,
+       239,
+       1088,
+       644
+      ],
+      "bbox_max_abs_delta_px": 1,
+      "high_centroid": [
+       685.64,
+       455.82
+      ],
+      "lod_centroid": [
+       685.63,
+       455.1
+      ],
+      "centroid_delta_px": 0.715
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2407,
+      "mean_luma_lod": 0.2482,
+      "mean_luma_delta": 0.0075,
+      "mean_rgb_high_on_intersection": [
+       57.21,
+       60.46,
+       66.39
+      ],
+      "mean_rgb_lod_on_intersection": [
+       59.03,
+       62.32,
+       68.52
+      ],
+      "mean_rgb_delta": [
+       -1.82,
+       -1.86,
+       -2.13
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9798,
+      "psnr_db": 27.2,
+      "ssim": 0.8899
+     }
+    },
+    "side": {
+     "render": "out\\t72b\\renders\\T72B_VOX_5000_side.png",
+     "iou_hard": 0.974731,
+     "iou_soft": 0.973584,
+     "iou_hard_holes_filled": 0.976205,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.001288,
+     "psnr_union_db": 28.1046,
+     "psnr_full_db": 33.525,
+     "ssim_crop": 0.883293,
+     "ssim_full": 0.953959,
+     "pixels": {
+      "high_sil": 195670,
+      "lod_sil": 198439,
+      "intersection": 194533,
+      "union": 199576
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       265,
+       190,
+       1014,
+       672
+      ],
+      "lod_bbox_xyxy": [
+       267,
+       191,
+       1016,
+       671
+      ],
+      "bbox_max_abs_delta_px": 2,
+      "high_centroid": [
+       608.55,
+       500.16
+      ],
+      "lod_centroid": [
+       609.11,
+       498.34
+      ],
+      "centroid_delta_px": 1.902
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.223,
+      "mean_luma_lod": 0.2301,
+      "mean_luma_delta": 0.0071,
+      "mean_rgb_high_on_intersection": [
+       52.29,
+       55.86,
+       62.41
+      ],
+      "mean_rgb_lod_on_intersection": [
+       54.01,
+       57.57,
+       64.28
+      ],
+      "mean_rgb_delta": [
+       -1.72,
+       -1.7,
+       -1.87
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9766,
+      "psnr_db": 27.1,
+      "ssim": 0.8776
+     }
+    },
+    "rear": {
+     "render": "out\\t72b\\renders\\T72B_VOX_5000_rear.png",
+     "iou_hard": 0.956707,
+     "iou_soft": 0.956458,
+     "iou_hard_holes_filled": 0.957321,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.003286,
+     "psnr_union_db": 25.9776,
+     "psnr_full_db": 33.76,
+     "ssim_crop": 0.862254,
+     "ssim_full": 0.958466,
+     "pixels": {
+      "high_sil": 104500,
+      "lod_sil": 105844,
+      "intersection": 102845,
+      "union": 107499
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       202,
+       219,
+       1045,
+       544
+      ],
+      "lod_bbox_xyxy": [
+       201,
+       219,
+       1047,
+       544
+      ],
+      "bbox_max_abs_delta_px": 2,
+      "high_centroid": [
+       647.37,
+       410.76
+      ],
+      "lod_centroid": [
+       649.4,
+       409.83
+      ],
+      "centroid_delta_px": 2.23
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2271,
+      "mean_luma_lod": 0.2375,
+      "mean_luma_delta": 0.0104,
+      "mean_rgb_high_on_intersection": [
+       53.16,
+       56.99,
+       63.46
+      ],
+      "mean_rgb_lod_on_intersection": [
+       55.62,
+       59.53,
+       66.39
+      ],
+      "mean_rgb_delta": [
+       -2.46,
+       -2.55,
+       -2.93
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9595,
+      "psnr_db": 24.7,
+      "ssim": 0.8612
+     }
+    },
+    "barrel": {
+     "render": "out\\t72b\\renders\\T72B_VOX_5000_barrel.png",
+     "iou_hard": 0.975189,
+     "iou_soft": 0.974826,
+     "iou_hard_holes_filled": 0.980597,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.0048,
+     "psnr_union_db": 27.4752,
+     "psnr_full_db": 34.0041,
+     "ssim_crop": 0.877026,
+     "ssim_full": 0.957913,
+     "pixels": {
+      "high_sil": 145765,
+      "lod_sil": 147197,
+      "intersection": 144641,
+      "union": 148321
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       212,
+       222,
+       1088,
+       578
+      ],
+      "lod_bbox_xyxy": [
+       210,
+       224,
+       1087,
+       578
+      ],
+      "bbox_max_abs_delta_px": 2,
+      "high_centroid": [
+       680.08,
+       443.02
+      ],
+      "lod_centroid": [
+       679.24,
+       442.1
+      ],
+      "centroid_delta_px": 1.243
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2241,
+      "mean_luma_lod": 0.2345,
+      "mean_luma_delta": 0.0104,
+      "mean_rgb_high_on_intersection": [
+       52.99,
+       56.2,
+       62.18
+      ],
+      "mean_rgb_lod_on_intersection": [
+       55.48,
+       58.74,
+       65.0
+      ],
+      "mean_rgb_delta": [
+       -2.5,
+       -2.54,
+       -2.82
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9778,
+      "psnr_db": 26.29,
+      "ssim": 0.8733
+     }
+    }
+   },
+   "mean": {
+    "iou_hard": 0.97079,
+    "iou_soft": 0.970226,
+    "iou_hard_holes_filled": 0.973995,
+    "psnr_union_db": 27.5756,
+    "ssim_crop": 0.878229,
+    "ssim_full": 0.958134,
+    "worst_view_iou": 0.956707,
+    "worst_view_ssim": 0.862254,
+    "project_alpha_iou": 0.9734,
+    "project_psnr_db": 26.32,
+    "project_ssim": 0.8755,
+    "n_views": 4
+   }
+  },
+  "VOX_2000": {
+   "tris_shipped": 1998,
+   "path": "voxel 0.04 + QEM, solidify 0.05",
+   "views": {
+    "34front": {
+     "render": "out\\t72b\\renders\\T72B_VOX_2000_34front.png",
+     "iou_hard": 0.942009,
+     "iou_soft": 0.941645,
+     "iou_hard_holes_filled": 0.967395,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.022725,
+     "psnr_union_db": 23.972,
+     "psnr_full_db": 31.2409,
+     "ssim_crop": 0.854469,
+     "ssim_full": 0.949909,
+     "pixels": {
+      "high_sil": 143789,
+      "lod_sil": 139552,
+      "intersection": 137440,
+      "union": 145901
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       312,
+       239,
+       1088,
+       644
+      ],
+      "lod_bbox_xyxy": [
+       310,
+       240,
+       1087,
+       644
+      ],
+      "bbox_max_abs_delta_px": 2,
+      "high_centroid": [
+       685.64,
+       455.82
+      ],
+      "lod_centroid": [
+       684.59,
+       454.48
+      ],
+      "centroid_delta_px": 1.708
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2407,
+      "mean_luma_lod": 0.2466,
+      "mean_luma_delta": 0.006,
+      "mean_rgb_high_on_intersection": [
+       57.05,
+       60.29,
+       66.2
+      ],
+      "mean_rgb_lod_on_intersection": [
+       58.63,
+       61.94,
+       68.17
+      ],
+      "mean_rgb_delta": [
+       -1.58,
+       -1.65,
+       -1.96
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9479,
+      "psnr_db": 23.46,
+      "ssim": 0.8487
+     }
+    },
+    "side": {
+     "render": "out\\t72b\\renders\\T72B_VOX_2000_side.png",
+     "iou_hard": 0.955695,
+     "iou_soft": 0.954594,
+     "iou_hard_holes_filled": 0.966707,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.010704,
+     "psnr_union_db": 25.4742,
+     "psnr_full_db": 31.4154,
+     "ssim_crop": 0.865807,
+     "ssim_full": 0.947014,
+     "pixels": {
+      "high_sil": 195670,
+      "lod_sil": 191497,
+      "intersection": 189198,
+      "union": 197969
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       265,
+       190,
+       1014,
+       672
+      ],
+      "lod_bbox_xyxy": [
+       264,
+       191,
+       1015,
+       671
+      ],
+      "bbox_max_abs_delta_px": 1,
+      "high_centroid": [
+       608.55,
+       500.16
+      ],
+      "lod_centroid": [
+       607.43,
+       500.26
+      ],
+      "centroid_delta_px": 1.127
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.223,
+      "mean_luma_lod": 0.2314,
+      "mean_luma_delta": 0.0084,
+      "mean_rgb_high_on_intersection": [
+       52.24,
+       55.81,
+       62.36
+      ],
+      "mean_rgb_lod_on_intersection": [
+       54.33,
+       57.92,
+       64.68
+      ],
+      "mean_rgb_delta": [
+       -2.09,
+       -2.11,
+       -2.32
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9576,
+      "psnr_db": 24.96,
+      "ssim": 0.8576
+     }
+    },
+    "rear": {
+     "render": "out\\t72b\\renders\\T72B_VOX_2000_rear.png",
+     "iou_hard": 0.930717,
+     "iou_soft": 0.930519,
+     "iou_hard_holes_filled": 0.937303,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.007978,
+     "psnr_union_db": 23.634,
+     "psnr_full_db": 32.0009,
+     "ssim_crop": 0.842678,
+     "ssim_full": 0.952663,
+     "pixels": {
+      "high_sil": 104500,
+      "lod_sil": 101716,
+      "intersection": 99408,
+      "union": 106808
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       202,
+       219,
+       1045,
+       544
+      ],
+      "lod_bbox_xyxy": [
+       201,
+       227,
+       1048,
+       539
+      ],
+      "bbox_max_abs_delta_px": 8,
+      "high_centroid": [
+       647.37,
+       410.76
+      ],
+      "lod_centroid": [
+       647.07,
+       409.91
+      ],
+      "centroid_delta_px": 0.907
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2271,
+      "mean_luma_lod": 0.2392,
+      "mean_luma_delta": 0.0121,
+      "mean_rgb_high_on_intersection": [
+       53.12,
+       56.94,
+       63.39
+      ],
+      "mean_rgb_lod_on_intersection": [
+       56.04,
+       59.95,
+       66.82
+      ],
+      "mean_rgb_delta": [
+       -2.92,
+       -3.02,
+       -3.43
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9337,
+      "psnr_db": 22.92,
+      "ssim": 0.8341
+     }
+    },
+    "barrel": {
+     "render": "out\\t72b\\renders\\T72B_VOX_2000_barrel.png",
+     "iou_hard": 0.941917,
+     "iou_soft": 0.94156,
+     "iou_hard_holes_filled": 0.960434,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.015031,
+     "psnr_union_db": 23.8225,
+     "psnr_full_db": 30.9952,
+     "ssim_crop": 0.836102,
+     "ssim_full": 0.943874,
+     "pixels": {
+      "high_sil": 145765,
+      "lod_sil": 142130,
+      "intersection": 139642,
+      "union": 148253
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       212,
+       222,
+       1088,
+       578
+      ],
+      "lod_bbox_xyxy": [
+       208,
+       223,
+       1087,
+       578
+      ],
+      "bbox_max_abs_delta_px": 4,
+      "high_centroid": [
+       680.08,
+       443.02
+      ],
+      "lod_centroid": [
+       679.07,
+       442.25
+      ],
+      "centroid_delta_px": 1.274
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2241,
+      "mean_luma_lod": 0.2329,
+      "mean_luma_delta": 0.0088,
+      "mean_rgb_high_on_intersection": [
+       52.84,
+       56.04,
+       62.01
+      ],
+      "mean_rgb_lod_on_intersection": [
+       55.14,
+       58.42,
+       64.7
+      ],
+      "mean_rgb_delta": [
+       -2.3,
+       -2.37,
+       -2.69
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9467,
+      "psnr_db": 23.29,
+      "ssim": 0.8278
+     }
+    }
+   },
+   "mean": {
+    "iou_hard": 0.942585,
+    "iou_soft": 0.942079,
+    "iou_hard_holes_filled": 0.95796,
+    "psnr_union_db": 24.2257,
+    "ssim_crop": 0.849764,
+    "ssim_full": 0.948365,
+    "worst_view_iou": 0.930717,
+    "worst_view_ssim": 0.836102,
+    "project_alpha_iou": 0.9465,
+    "project_psnr_db": 23.66,
+    "project_ssim": 0.842,
+    "n_views": 4
+   }
+  },
+  "VOX_1000": {
+   "tris_shipped": 998,
+   "path": "voxel 0.12 + QEM, solidify 0.16",
+   "views": {
+    "34front": {
+     "render": "out\\t72b\\renders\\T72B_VOX_1000_34front.png",
+     "iou_hard": 0.934876,
+     "iou_soft": 0.93452,
+     "iou_hard_holes_filled": 0.948749,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.010094,
+     "psnr_union_db": 22.955,
+     "psnr_full_db": 30.2393,
+     "ssim_crop": 0.847849,
+     "ssim_full": 0.947294,
+     "pixels": {
+      "high_sil": 143789,
+      "lod_sil": 146216,
+      "intersection": 140122,
+      "union": 149883
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       312,
+       239,
+       1088,
+       644
+      ],
+      "lod_bbox_xyxy": [
+       314,
+       237,
+       1089,
+       638
+      ],
+      "bbox_max_abs_delta_px": 6,
+      "high_centroid": [
+       685.64,
+       455.82
+      ],
+      "lod_centroid": [
+       679.77,
+       449.69
+      ],
+      "centroid_delta_px": 8.488
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2407,
+      "mean_luma_lod": 0.255,
+      "mean_luma_delta": 0.0143,
+      "mean_rgb_high_on_intersection": [
+       57.13,
+       60.37,
+       66.28
+      ],
+      "mean_rgb_lod_on_intersection": [
+       60.61,
+       64.07,
+       70.37
+      ],
+      "mean_rgb_delta": [
+       -3.48,
+       -3.7,
+       -4.08
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9409,
+      "psnr_db": 22.57,
+      "ssim": 0.8332
+     }
+    },
+    "side": {
+     "render": "out\\t72b\\renders\\T72B_VOX_1000_side.png",
+     "iou_hard": 0.918239,
+     "iou_soft": 0.916902,
+     "iou_hard_holes_filled": 0.921731,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.002193,
+     "psnr_union_db": 22.6655,
+     "psnr_full_db": 28.7452,
+     "ssim_crop": 0.851835,
+     "ssim_full": 0.937947,
+     "pixels": {
+      "high_sil": 195670,
+      "lod_sil": 198860,
+      "intersection": 188857,
+      "union": 205673
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       265,
+       190,
+       1014,
+       672
+      ],
+      "lod_bbox_xyxy": [
+       264,
+       185,
+       1016,
+       664
+      ],
+      "bbox_max_abs_delta_px": 8,
+      "high_centroid": [
+       608.55,
+       500.16
+      ],
+      "lod_centroid": [
+       607.01,
+       489.75
+      ],
+      "centroid_delta_px": 10.517
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.223,
+      "mean_luma_lod": 0.2366,
+      "mean_luma_delta": 0.0136,
+      "mean_rgb_high_on_intersection": [
+       52.28,
+       55.85,
+       62.38
+      ],
+      "mean_rgb_lod_on_intersection": [
+       55.44,
+       59.07,
+       65.74
+      ],
+      "mean_rgb_delta": [
+       -3.16,
+       -3.23,
+       -3.36
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9215,
+      "psnr_db": 22.46,
+      "ssim": 0.8258
+     }
+    },
+    "rear": {
+     "render": "out\\t72b\\renders\\T72B_VOX_1000_rear.png",
+     "iou_hard": 0.908943,
+     "iou_soft": 0.908431,
+     "iou_hard_holes_filled": 0.912857,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.002187,
+     "psnr_union_db": 21.7116,
+     "psnr_full_db": 30.1984,
+     "ssim_crop": 0.827749,
+     "ssim_full": 0.947341,
+     "pixels": {
+      "high_sil": 104500,
+      "lod_sil": 113173,
+      "intersection": 103645,
+      "union": 114028
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       202,
+       219,
+       1045,
+       544
+      ],
+      "lod_bbox_xyxy": [
+       200,
+       217,
+       1049,
+       546
+      ],
+      "bbox_max_abs_delta_px": 4,
+      "high_centroid": [
+       647.37,
+       410.76
+      ],
+      "lod_centroid": [
+       652.81,
+       409.0
+      ],
+      "centroid_delta_px": 5.713
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2271,
+      "mean_luma_lod": 0.2499,
+      "mean_luma_delta": 0.0228,
+      "mean_rgb_high_on_intersection": [
+       53.16,
+       56.99,
+       63.47
+      ],
+      "mean_rgb_lod_on_intersection": [
+       58.56,
+       62.74,
+       69.86
+      ],
+      "mean_rgb_delta": [
+       -5.39,
+       -5.75,
+       -6.39
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9155,
+      "psnr_db": 21.37,
+      "ssim": 0.812
+     }
+    },
+    "barrel": {
+     "render": "out\\t72b\\renders\\T72B_VOX_1000_barrel.png",
+     "iou_hard": 0.924706,
+     "iou_soft": 0.924229,
+     "iou_hard_holes_filled": 0.934468,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.006046,
+     "psnr_union_db": 21.7309,
+     "psnr_full_db": 29.0342,
+     "ssim_crop": 0.820606,
+     "ssim_full": 0.937818,
+     "pixels": {
+      "high_sil": 145765,
+      "lod_sil": 149612,
+      "intersection": 141911,
+      "union": 153466
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       212,
+       222,
+       1088,
+       578
+      ],
+      "lod_bbox_xyxy": [
+       210,
+       219,
+       1090,
+       571
+      ],
+      "bbox_max_abs_delta_px": 7,
+      "high_centroid": [
+       680.08,
+       443.02
+      ],
+      "lod_centroid": [
+       671.35,
+       437.13
+      ],
+      "centroid_delta_px": 10.524
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2241,
+      "mean_luma_lod": 0.2487,
+      "mean_luma_delta": 0.0246,
+      "mean_rgb_high_on_intersection": [
+       52.85,
+       56.05,
+       62.02
+      ],
+      "mean_rgb_lod_on_intersection": [
+       58.97,
+       62.44,
+       68.85
+      ],
+      "mean_rgb_delta": [
+       -6.13,
+       -6.39,
+       -6.83
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9301,
+      "psnr_db": 21.46,
+      "ssim": 0.8054
+     }
+    }
+   },
+   "mean": {
+    "iou_hard": 0.921691,
+    "iou_soft": 0.92102,
+    "iou_hard_holes_filled": 0.929451,
+    "psnr_union_db": 22.2657,
+    "ssim_crop": 0.83701,
+    "ssim_full": 0.9426,
+    "worst_view_iou": 0.908943,
+    "worst_view_ssim": 0.820606,
+    "project_alpha_iou": 0.927,
+    "project_psnr_db": 21.97,
+    "project_ssim": 0.8191,
+    "n_views": 4
+   }
+  },
+  "VOX_500": {
+   "tris_shipped": 498,
+   "path": "voxel 0.12 + QEM, solidify 0.16",
+   "views": {
+    "34front": {
+     "render": "out\\t72b\\renders\\T72B_VOX_500_34front.png",
+     "iou_hard": 0.935808,
+     "iou_soft": 0.935342,
+     "iou_hard_holes_filled": 0.948071,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.008556,
+     "psnr_union_db": 22.8705,
+     "psnr_full_db": 30.2137,
+     "ssim_crop": 0.84775,
+     "ssim_full": 0.947522,
+     "pixels": {
+      "high_sil": 143789,
+      "lod_sil": 142304,
+      "intersection": 138303,
+      "union": 147790
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       312,
+       239,
+       1088,
+       644
+      ],
+      "lod_bbox_xyxy": [
+       312,
+       244,
+       1089,
+       638
+      ],
+      "bbox_max_abs_delta_px": 6,
+      "high_centroid": [
+       685.64,
+       455.82
+      ],
+      "lod_centroid": [
+       681.09,
+       451.8
+      ],
+      "centroid_delta_px": 6.075
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2407,
+      "mean_luma_lod": 0.2549,
+      "mean_luma_delta": 0.0143,
+      "mean_rgb_high_on_intersection": [
+       57.08,
+       60.32,
+       66.22
+      ],
+      "mean_rgb_lod_on_intersection": [
+       60.56,
+       64.04,
+       70.4
+      ],
+      "mean_rgb_delta": [
+       -3.47,
+       -3.72,
+       -4.18
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9411,
+      "psnr_db": 22.49,
+      "ssim": 0.8313
+     }
+    },
+    "side": {
+     "render": "out\\t72b\\renders\\T72B_VOX_500_side.png",
+     "iou_hard": 0.911351,
+     "iou_soft": 0.910157,
+     "iou_hard_holes_filled": 0.914283,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.002249,
+     "psnr_union_db": 22.2075,
+     "psnr_full_db": 28.3252,
+     "ssim_crop": 0.846873,
+     "ssim_full": 0.936363,
+     "pixels": {
+      "high_sil": 195670,
+      "lod_sil": 196543,
+      "intersection": 187011,
+      "union": 205202
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       265,
+       190,
+       1014,
+       672
+      ],
+      "lod_bbox_xyxy": [
+       262,
+       190,
+       1016,
+       664
+      ],
+      "bbox_max_abs_delta_px": 8,
+      "high_centroid": [
+       608.55,
+       500.16
+      ],
+      "lod_centroid": [
+       604.01,
+       490.26
+      ],
+      "centroid_delta_px": 10.889
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.223,
+      "mean_luma_lod": 0.2379,
+      "mean_luma_delta": 0.015,
+      "mean_rgb_high_on_intersection": [
+       52.26,
+       55.82,
+       62.34
+      ],
+      "mean_rgb_lod_on_intersection": [
+       55.79,
+       59.44,
+       66.14
+      ],
+      "mean_rgb_delta": [
+       -3.54,
+       -3.62,
+       -3.8
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9139,
+      "psnr_db": 22.03,
+      "ssim": 0.819
+     }
+    },
+    "rear": {
+     "render": "out\\t72b\\renders\\T72B_VOX_500_rear.png",
+     "iou_hard": 0.911642,
+     "iou_soft": 0.911224,
+     "iou_hard_holes_filled": 0.91475,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.0013,
+     "psnr_union_db": 21.4923,
+     "psnr_full_db": 30.0396,
+     "ssim_crop": 0.827781,
+     "ssim_full": 0.948094,
+     "pixels": {
+      "high_sil": 104500,
+      "lod_sil": 110663,
+      "intersection": 102609,
+      "union": 112554
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       202,
+       219,
+       1045,
+       544
+      ],
+      "lod_bbox_xyxy": [
+       200,
+       225,
+       1048,
+       542
+      ],
+      "bbox_max_abs_delta_px": 6,
+      "high_centroid": [
+       647.37,
+       410.76
+      ],
+      "lod_centroid": [
+       650.36,
+       410.82
+      ],
+      "centroid_delta_px": 2.985
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2271,
+      "mean_luma_lod": 0.2527,
+      "mean_luma_delta": 0.0256,
+      "mean_rgb_high_on_intersection": [
+       53.15,
+       56.98,
+       63.45
+      ],
+      "mean_rgb_lod_on_intersection": [
+       59.13,
+       63.29,
+       70.4
+      ],
+      "mean_rgb_delta": [
+       -5.98,
+       -6.31,
+       -6.95
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9165,
+      "psnr_db": 21.15,
+      "ssim": 0.8064
+     }
+    },
+    "barrel": {
+     "render": "out\\t72b\\renders\\T72B_VOX_500_barrel.png",
+     "iou_hard": 0.927314,
+     "iou_soft": 0.926775,
+     "iou_hard_holes_filled": 0.937639,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.008045,
+     "psnr_union_db": 21.5929,
+     "psnr_full_db": 28.9765,
+     "ssim_crop": 0.824067,
+     "ssim_full": 0.939512,
+     "pixels": {
+      "high_sil": 145765,
+      "lod_sil": 145616,
+      "intersection": 140196,
+      "union": 151185
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       212,
+       222,
+       1088,
+       578
+      ],
+      "lod_bbox_xyxy": [
+       209,
+       223,
+       1089,
+       571
+      ],
+      "bbox_max_abs_delta_px": 7,
+      "high_centroid": [
+       680.08,
+       443.02
+      ],
+      "lod_centroid": [
+       673.07,
+       438.87
+      ],
+      "centroid_delta_px": 8.143
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2241,
+      "mean_luma_lod": 0.2488,
+      "mean_luma_delta": 0.0247,
+      "mean_rgb_high_on_intersection": [
+       52.8,
+       56.0,
+       61.95
+      ],
+      "mean_rgb_lod_on_intersection": [
+       58.92,
+       62.42,
+       68.86
+      ],
+      "mean_rgb_delta": [
+       -6.13,
+       -6.42,
+       -6.9
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.932,
+      "psnr_db": 21.33,
+      "ssim": 0.8048
+     }
+    }
+   },
+   "mean": {
+    "iou_hard": 0.921529,
+    "iou_soft": 0.920875,
+    "iou_hard_holes_filled": 0.928686,
+    "psnr_union_db": 22.0408,
+    "ssim_crop": 0.836618,
+    "ssim_full": 0.942873,
+    "worst_view_iou": 0.911351,
+    "worst_view_ssim": 0.824067,
+    "project_alpha_iou": 0.9259,
+    "project_psnr_db": 21.75,
+    "project_ssim": 0.8154,
+    "n_views": 4
+   }
+  },
+  "COL_10000": {
+   "tris_shipped": 9935,
+   "path": "plain QEM collapse (unchanged)",
+   "views": {
+    "34front": {
+     "render": "out\\t72b\\renders\\T72B_10000_34front.png",
+     "iou_hard": 0.981511,
+     "iou_soft": 0.98115,
+     "iou_hard_holes_filled": 0.983937,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.005075,
+     "psnr_union_db": 28.7262,
+     "psnr_full_db": 35.3693,
+     "ssim_crop": 0.913911,
+     "ssim_full": 0.970459,
+     "pixels": {
+      "high_sil": 143789,
+      "lod_sil": 142143,
+      "intersection": 141632,
+      "union": 144300
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       312,
+       239,
+       1088,
+       644
+      ],
+      "lod_bbox_xyxy": [
+       312,
+       239,
+       1088,
+       644
+      ],
+      "bbox_max_abs_delta_px": 0,
+      "high_centroid": [
+       685.64,
+       455.82
+      ],
+      "lod_centroid": [
+       686.15,
+       456.95
+      ],
+      "centroid_delta_px": 1.237
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2407,
+      "mean_luma_lod": 0.2431,
+      "mean_luma_delta": 0.0025,
+      "mean_rgb_high_on_intersection": [
+       57.2,
+       60.44,
+       66.37
+      ],
+      "mean_rgb_lod_on_intersection": [
+       57.8,
+       61.1,
+       67.1
+      ],
+      "mean_rgb_delta": [
+       -0.6,
+       -0.66,
+       -0.73
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.983,
+      "psnr_db": 27.52,
+      "ssim": 0.9096
+     }
+    },
+    "side": {
+     "render": "out\\t72b\\renders\\T72B_10000_side.png",
+     "iou_hard": 0.968368,
+     "iou_soft": 0.968254,
+     "iou_hard_holes_filled": 0.969862,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.001835,
+     "psnr_union_db": 26.9631,
+     "psnr_full_db": 32.8734,
+     "ssim_crop": 0.907193,
+     "ssim_full": 0.963499,
+     "pixels": {
+      "high_sil": 195670,
+      "lod_sil": 190888,
+      "intersection": 190173,
+      "union": 196385
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       265,
+       190,
+       1014,
+       672
+      ],
+      "lod_bbox_xyxy": [
+       265,
+       191,
+       1014,
+       672
+      ],
+      "bbox_max_abs_delta_px": 1,
+      "high_centroid": [
+       608.55,
+       500.16
+      ],
+      "lod_centroid": [
+       605.63,
+       501.09
+      ],
+      "centroid_delta_px": 3.065
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.223,
+      "mean_luma_lod": 0.2268,
+      "mean_luma_delta": 0.0038,
+      "mean_rgb_high_on_intersection": [
+       52.16,
+       55.72,
+       62.27
+      ],
+      "mean_rgb_lod_on_intersection": [
+       53.29,
+       56.86,
+       63.4
+      ],
+      "mean_rgb_delta": [
+       -1.13,
+       -1.14,
+       -1.13
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9693,
+      "psnr_db": 26.39,
+      "ssim": 0.9015
+     }
+    },
+    "rear": {
+     "render": "out\\t72b\\renders\\T72B_10000_rear.png",
+     "iou_hard": 0.967871,
+     "iou_soft": 0.967324,
+     "iou_hard_holes_filled": 0.969458,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.00256,
+     "psnr_union_db": 26.9715,
+     "psnr_full_db": 34.9977,
+     "ssim_crop": 0.888258,
+     "ssim_full": 0.966544,
+     "pixels": {
+      "high_sil": 104500,
+      "lod_sil": 102091,
+      "intersection": 101609,
+      "union": 104982
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       202,
+       219,
+       1045,
+       544
+      ],
+      "lod_bbox_xyxy": [
+       202,
+       225,
+       1045,
+       543
+      ],
+      "bbox_max_abs_delta_px": 6,
+      "high_centroid": [
+       647.37,
+       410.76
+      ],
+      "lod_centroid": [
+       646.5,
+       411.02
+      ],
+      "centroid_delta_px": 0.906
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2271,
+      "mean_luma_lod": 0.2289,
+      "mean_luma_delta": 0.0018,
+      "mean_rgb_high_on_intersection": [
+       53.2,
+       57.02,
+       63.48
+      ],
+      "mean_rgb_lod_on_intersection": [
+       53.8,
+       57.53,
+       63.89
+      ],
+      "mean_rgb_delta": [
+       -0.6,
+       -0.51,
+       -0.41
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9676,
+      "psnr_db": 25.84,
+      "ssim": 0.8822
+     }
+    },
+    "barrel": {
+     "render": "out\\t72b\\renders\\T72B_10000_barrel.png",
+     "iou_hard": 0.980218,
+     "iou_soft": 0.980066,
+     "iou_hard_holes_filled": 0.983092,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.007916,
+     "psnr_union_db": 28.5049,
+     "psnr_full_db": 35.2334,
+     "ssim_crop": 0.906476,
+     "ssim_full": 0.968151,
+     "pixels": {
+      "high_sil": 145765,
+      "lod_sil": 143632,
+      "intersection": 143253,
+      "union": 146144
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       212,
+       222,
+       1088,
+       578
+      ],
+      "lod_bbox_xyxy": [
+       212,
+       223,
+       1088,
+       578
+      ],
+      "bbox_max_abs_delta_px": 1,
+      "high_centroid": [
+       680.08,
+       443.02
+      ],
+      "lod_centroid": [
+       681.66,
+       444.49
+      ],
+      "centroid_delta_px": 2.162
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2241,
+      "mean_luma_lod": 0.2268,
+      "mean_luma_delta": 0.0027,
+      "mean_rgb_high_on_intersection": [
+       52.97,
+       56.18,
+       62.16
+      ],
+      "mean_rgb_lod_on_intersection": [
+       53.65,
+       56.89,
+       62.92
+      ],
+      "mean_rgb_delta": [
+       -0.68,
+       -0.72,
+       -0.76
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.9816,
+      "psnr_db": 27.45,
+      "ssim": 0.9002
+     }
+    }
+   },
+   "mean": {
+    "iou_hard": 0.974492,
+    "iou_soft": 0.974198,
+    "iou_hard_holes_filled": 0.976587,
+    "psnr_union_db": 27.7914,
+    "ssim_crop": 0.90396,
+    "ssim_full": 0.967163,
+    "worst_view_iou": 0.967871,
+    "worst_view_ssim": 0.888258,
+    "project_alpha_iou": 0.9754,
+    "project_psnr_db": 26.8,
+    "project_ssim": 0.8984,
+    "n_views": 4
+   }
+  },
+  "COL_5000": {
+   "tris_shipped": 4937,
+   "path": "plain QEM collapse (unchanged)",
+   "views": {
+    "34front": {
+     "render": "out\\t72b\\renders\\T72B_COL_5000_34front.png",
+     "iou_hard": 0.824613,
+     "iou_soft": 0.823447,
+     "iou_hard_holes_filled": 0.859231,
+     "hole_fraction_high": 0.005203,
+     "hole_fraction_lod": 0.040071,
+     "psnr_union_db": 19.083,
+     "psnr_full_db": 26.8251,
+     "ssim_crop": 0.757426,
+     "ssim_full": 0.916755,
+     "pixels": {
+      "high_sil": 143789,
+      "lod_sil": 120258,
+      "intersection": 119333,
+      "union": 144714
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       312,
+       239,
+       1088,
+       644
+      ],
+      "lod_bbox_xyxy": [
+       313,
+       239,
+       1088,
+       624
+      ],
+      "bbox_max_abs_delta_px": 20,
+      "high_centroid": [
+       685.64,
+       455.82
+      ],
+      "lod_centroid": [
+       675.92,
+       444.98
+      ],
+      "centroid_delta_px": 14.559
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2407,
+      "mean_luma_lod": 0.2306,
+      "mean_luma_delta": -0.0101,
+      "mean_rgb_high_on_intersection": [
+       56.5,
+       59.67,
+       65.44
+      ],
+      "mean_rgb_lod_on_intersection": [
+       54.86,
+       57.95,
+       63.74
+      ],
+      "mean_rgb_delta": [
+       1.64,
+       1.72,
+       1.7
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.8403,
+      "psnr_db": 19.03,
+      "ssim": 0.7484
+     }
+    },
+    "side": {
+     "render": "out\\t72b\\renders\\T72B_COL_5000_side.png",
+     "iou_hard": 0.803089,
+     "iou_soft": 0.801779,
+     "iou_hard_holes_filled": 0.831704,
+     "hole_fraction_high": 0.001465,
+     "hole_fraction_lod": 0.033639,
+     "psnr_union_db": 19.351,
+     "psnr_full_db": 25.8335,
+     "ssim_crop": 0.753259,
+     "ssim_full": 0.899764,
+     "pixels": {
+      "high_sil": 195670,
+      "lod_sil": 158372,
+      "intersection": 157689,
+      "union": 196353
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       265,
+       190,
+       1014,
+       672
+      ],
+      "lod_bbox_xyxy": [
+       266,
+       191,
+       1014,
+       651
+      ],
+      "bbox_max_abs_delta_px": 21,
+      "high_centroid": [
+       608.55,
+       500.16
+      ],
+      "lod_centroid": [
+       604.19,
+       481.52
+      ],
+      "centroid_delta_px": 19.139
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.223,
+      "mean_luma_lod": 0.2182,
+      "mean_luma_delta": -0.0048,
+      "mean_rgb_high_on_intersection": [
+       51.79,
+       55.32,
+       61.79
+      ],
+      "mean_rgb_lod_on_intersection": [
+       51.37,
+       54.69,
+       60.95
+      ],
+      "mean_rgb_delta": [
+       0.42,
+       0.63,
+       0.84
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.8122,
+      "psnr_db": 19.39,
+      "ssim": 0.7339
+     }
+    },
+    "rear": {
+     "render": "out\\t72b\\renders\\T72B_COL_5000_rear.png",
+     "iou_hard": 0.879027,
+     "iou_soft": 0.878918,
+     "iou_hard_holes_filled": 0.886157,
+     "hole_fraction_high": 0.002568,
+     "hole_fraction_lod": 0.005903,
+     "psnr_union_db": 20.3425,
+     "psnr_full_db": 29.3113,
+     "ssim_crop": 0.784109,
+     "ssim_full": 0.935282,
+     "pixels": {
+      "high_sil": 104500,
+      "lod_sil": 93805,
+      "intersection": 92769,
+      "union": 105536
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       202,
+       219,
+       1045,
+       544
+      ],
+      "lod_bbox_xyxy": [
+       202,
+       225,
+       1045,
+       535
+      ],
+      "bbox_max_abs_delta_px": 9,
+      "high_centroid": [
+       647.37,
+       410.76
+      ],
+      "lod_centroid": [
+       658.17,
+       407.6
+      ],
+      "centroid_delta_px": 11.255
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2271,
+      "mean_luma_lod": 0.217,
+      "mean_luma_delta": -0.0101,
+      "mean_rgb_high_on_intersection": [
+       52.76,
+       56.55,
+       62.93
+      ],
+      "mean_rgb_lod_on_intersection": [
+       51.01,
+       54.54,
+       60.7
+      ],
+      "mean_rgb_delta": [
+       1.74,
+       2.01,
+       2.23
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.8826,
+      "psnr_db": 20.18,
+      "ssim": 0.77
+     }
+    },
+    "barrel": {
+     "render": "out\\t72b\\renders\\T72B_COL_5000_barrel.png",
+     "iou_hard": 0.819746,
+     "iou_soft": 0.818414,
+     "iou_hard_holes_filled": 0.843392,
+     "hole_fraction_high": 0.007023,
+     "hole_fraction_lod": 0.029915,
+     "psnr_union_db": 18.9767,
+     "psnr_full_db": 26.6739,
+     "ssim_crop": 0.743236,
+     "ssim_full": 0.912288,
+     "pixels": {
+      "high_sil": 145765,
+      "lod_sil": 120795,
+      "intersection": 120078,
+      "union": 146482
+     },
+     "framing": {
+      "high_bbox_xyxy": [
+       212,
+       222,
+       1088,
+       578
+      ],
+      "lod_bbox_xyxy": [
+       211,
+       223,
+       1087,
+       556
+      ],
+      "bbox_max_abs_delta_px": 22,
+      "high_centroid": [
+       680.08,
+       443.02
+      ],
+      "lod_centroid": [
+       668.27,
+       432.8
+      ],
+      "centroid_delta_px": 15.613
+     },
+     "lighting_check": {
+      "mean_luma_high": 0.2241,
+      "mean_luma_lod": 0.2164,
+      "mean_luma_delta": -0.0077,
+      "mean_rgb_high_on_intersection": [
+       51.93,
+       55.07,
+       60.9
+      ],
+      "mean_rgb_lod_on_intersection": [
+       51.25,
+       54.3,
+       60.1
+      ],
+      "mean_rgb_delta": [
+       0.68,
+       0.77,
+       0.81
+      ]
+     },
+     "project_definition": {
+      "alpha_iou": 0.8328,
+      "psnr_db": 18.94,
+      "ssim": 0.7334
+     }
+    }
+   },
+   "mean": {
+    "iou_hard": 0.831619,
+    "iou_soft": 0.830639,
+    "iou_hard_holes_filled": 0.855121,
+    "psnr_union_db": 19.4383,
+    "ssim_crop": 0.759508,
+    "ssim_full": 0.916022,
+    "worst_view_iou": 0.803089,
+    "worst_view_ssim": 0.743236,
+    "project_alpha_iou": 0.842,
+    "project_psnr_db": 19.39,
+    "project_ssim": 0.7464,
+    "n_views": 4
+   }
+  }
+ },
+ "self_check_high": {
+  "34front": {
+   "iou_hard": 1.0,
+   "iou_hard_holes_filled": 1.0,
+   "psnr_union_db": Infinity,
+   "ssim_crop": 1.0,
+   "project_definition_self": {
+    "alpha_iou": 1.0,
+    "ssim": 1.0
+   }
+  },
+  "side": {
+   "iou_hard": 1.0,
+   "iou_hard_holes_filled": 1.0,
+   "psnr_union_db": Infinity,
+   "ssim_crop": 1.0,
+   "project_definition_self": {
+    "alpha_iou": 1.0,
+    "ssim": 1.0
+   }
+  },
+  "rear": {
+   "iou_hard": 1.0,
+   "iou_hard_holes_filled": 1.0,
+   "psnr_union_db": Infinity,
+   "ssim_crop": 1.0,
+   "project_definition_self": {
+    "alpha_iou": 1.0,
+    "ssim": 1.0
+   }
+  },
+  "barrel": {
+   "iou_hard": 1.0,
+   "iou_hard_holes_filled": 1.0,
+   "psnr_union_db": Infinity,
+   "ssim_crop": 1.0,
+   "project_definition_self": {
+    "alpha_iou": 1.0,
+    "ssim": 1.0
+   }
+  }
+ }
+}

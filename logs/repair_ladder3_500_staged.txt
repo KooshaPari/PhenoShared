@@ -1,0 +1,54 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+09:01:11 | INFO: Data are loaded, start creating Blender stuff
+09:01:11 | INFO: Blender create Mesh node Model_material2_0
+09:01:17 | INFO: glTF import finished in 5.28s
+Warning: No mesh data to join
+[    5.6s] HIGH tris=1300098 verts=912139 diag=12.6043
+Info: Removed 259350 vertices
+[   29.2s] BASE welded=1300021 cleanup={'before': 451, 'after': 32, 'deleted_islands': 419, 'deleted_tris': 6315} -> 1293706 islands=32
+[   36.9s] BARREL tris=50956 islands={'before': 5, 'after': 4, 'deleted_islands': 1, 'deleted_tris': 57} | BODY tris=1242693
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\repair_ladder3_2026_11_24.py:271: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:46.766  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_34front.png'
+[dlod   45.74s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_34front.png (6.0s)
+00:52.406  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_side.png'
+[dlod   51.38s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_side.png (5.6s)
+00:57.672  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_rear.png'
+[dlod   56.64s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_rear.png (5.3s)
+01:03.141  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_barrel.png'
+[dlod   62.11s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_barrel.png (5.5s)
+[   62.1s] HIGH luma 0.2407 (lights frozen)
+[   62.2s] RIG CHECK new HIGH vs archived HIGH: iou=1.000000 psnr=99.0 dB luma 0.2407 vs 0.2407
+[   62.2s] VOXEL OVERRIDE: every rung at 0.040 (production was 0.12/0.14/0.16)
+[   62.2s] solidify per rung: {10000: 0.05, 5000: 0.05, 2000: 0.05, 1000: 0.05, 500: 0.05} (production was a flat 0.05)
+01:31.469  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_34front.png'
+Info: Removed 0 vertices
+[dlod   90.44s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_34front.png (4.8s)
+01:36.406  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_side.png'
+[dlod   95.38s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_side.png (4.9s)
+01:41.000  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_rear.png'
+[dlod   99.98s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_rear.png (4.6s)
+01:45.859  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_barrel.png'
+[dlod  104.84s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_barrel.png (4.9s)
+[dlod  104.87s] T72B_VOX_500: smart UV project -> 'UVMap'
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  107.49s] bake T72B_VOX_500 NORMAL: 2048x2048 cage=0.2521 ray=6.3022 1.8s island_fill=99.83%
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+09:02:59 | INFO: Starting glTF 2.0 export
+09:02:59 | INFO: Extracting primitive: T72B_VOX_500_mesh
+09:02:59 | INFO: Primitives created: 1
+09:02:59 | INFO: Finished glTF 2.0 export in 0.042139291763305664 s
+01:50.422  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_SHADED_34front.png'
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\lod_vox_500\\lod_500.fbx'
+export finished in 0.0239 sec.
+[dlod  109.39s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_SHADED_34front.png (1.3s)
+[  109.4s] vox_500 tris=918 barrel=75 plate_area=39.285 m2 bake_fill=0.9983 budget_ok=False
+KCODE_PROGRESS {"percent": 100, "message": "vox_500"}
+[  109.4s] wrote pipeline_repair3_2026_11_24.json
+REPAIR3_OK
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

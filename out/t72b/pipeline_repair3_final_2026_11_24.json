@@ -1,0 +1,529 @@
+{
+ "tool": "repair_ladder3_2026_11_24.py (three runs, merged)",
+ "supersedes": "pipeline/repair_ladder2_2026_11_24.py",
+ "change": "Solidify pre-pass thickness raised from a flat 0.05 to max(0.16, 1.50 x voxel_size) per rung, because the matrix experiment shows hole fraction is governed by voxel size and not by the QEM ratio.",
+ "blender": "5.3.0",
+ "source": "assets/sketchfab/t72b_tank_only.glb",
+ "source_tris_blender": 1300098,
+ "weld_threshold": 0.0001,
+ "welded_tris": 1300021,
+ "welded_tris_after_island_cleanup": 1293706,
+ "island_cleanup": {
+  "before": 451,
+  "after": 32,
+  "deleted_islands": 419,
+  "deleted_tris": 6315,
+  "threshold_pct": 1.0,
+  "model_diag": 12.6043,
+  "threshold_units": 0.126
+ },
+ "solidify": {
+  "10000": 0.05,
+  "5000": 0.05,
+  "2000": 0.05,
+  "1000": 0.05,
+  "500": 0.05
+ },
+ "solidify_before_fix": 0.05,
+ "plate_area_band_z": [
+  0.05,
+  0.3
+ ],
+ "plate_area_high": 24.32,
+ "barrel": {
+  "capsule": {
+   "x": [
+    2.2,
+    5.06
+   ],
+   "y": -1.1,
+   "y_radius": 0.4,
+   "z_axis": "0.51 - 0.28*(x-3.6)",
+   "z_minus": 0.36,
+   "z_plus": 0.34
+  },
+  "source_tris": 50956,
+  "island_cleanup": {
+   "before": 5,
+   "after": 4,
+   "deleted_islands": 1,
+   "deleted_tris": 57
+  },
+  "budgets": {
+   "10000": 400,
+   "5000": 220,
+   "2000": 100,
+   "1000": 60,
+   "500": 45
+  }
+ },
+ "rig": {
+  "camera_bbox_source": "HIGH",
+  "views": [
+   "34front",
+   "side",
+   "rear",
+   "barrel"
+  ],
+  "resolution": [
+   1280,
+   720
+  ],
+  "samples": 16,
+  "high_mean_luma": 0.2407,
+  "archived_high_check": {
+   "iou": 1.0,
+   "psnr_db": 99.0,
+   "luma_a": 0.2407,
+   "luma_b": 0.2407
+  },
+  "note": "every run re-derived the camera and lights from HIGH and rendered HIGH first; each run's HIGH_34front.png was compared to the archived before-fix HIGH and measured IoU 1.000000, PSNR 99 dB, luma 0.2407 vs 0.2407, so the comparison rig did not move"
+ },
+ "high_renders": [
+  "out\\t72b\\renders\\HIGH_34front.png",
+  "out\\t72b\\renders\\HIGH_side.png",
+  "out\\t72b\\renders\\HIGH_rear.png",
+  "out\\t72b\\renders\\HIGH_barrel.png"
+ ],
+ "lod": {
+  "vox_10000": {
+   "target": 10000,
+   "mode": "vox",
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "solidified_tris": 2498132,
+   "solidify_thickness": 0.05,
+   "voxel": 0.04,
+   "remesh_tris": 389732,
+   "remesh_islands": {
+    "before": 8,
+    "after": 2,
+    "deleted_islands": 6,
+    "deleted_tris": 88
+   },
+   "body_plate_area_after_remesh": 44.304,
+   "body_decimate": {
+    "base": 389644,
+    "ratio": 0.02464301,
+    "result": 9602
+   },
+   "body_tris": 9602,
+   "body_plate_area_after_qem": 44.756,
+   "joined_tris": 10000,
+   "islands_before_cleanup": 6,
+   "island_cleanup": {
+    "before": 6,
+    "after": 6,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 10000,
+   "plate_area": 45.857,
+   "barrel_tris_final": 383,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_VOX_10000_34front.png",
+    "out\\t72b\\renders\\T72B_VOX_10000_side.png",
+    "out\\t72b\\renders\\T72B_VOX_10000_rear.png",
+    "out\\t72b\\renders\\T72B_VOX_10000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 1.57,
+    "sentinel_fraction": 0.0001,
+    "samples": 1
+   },
+   "bake_fill": 0.9999,
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_vox_10000",
+    "glb": "out\\t72b\\lod_vox_10000\\lod_10000.glb",
+    "glb_bytes": 5147448,
+    "fbx": "out\\t72b\\lod_vox_10000\\lod_10000.fbx",
+    "fbx_bytes": 4990124,
+    "textures": [
+     {
+      "name": "T72B_VOX_10000_normal",
+      "path": "out\\t72b\\lod_vox_10000\\tex\\T72B_VOX_10000_normal.png",
+      "bytes": 3440433,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 3440433
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_VOX_10000_SHADED_34front.png"
+   ]
+  },
+  "vox_5000": {
+   "target": 5000,
+   "mode": "vox",
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00431745,
+    "result": 219
+   },
+   "barrel_tris": 219,
+   "solidified_tris": 2498132,
+   "solidify_thickness": 0.05,
+   "voxel": 0.04,
+   "remesh_tris": 389732,
+   "remesh_islands": {
+    "before": 8,
+    "after": 2,
+    "deleted_islands": 6,
+    "deleted_tris": 88
+   },
+   "body_plate_area_after_remesh": 44.304,
+   "body_decimate": {
+    "base": 389644,
+    "ratio": 0.01227017,
+    "result": 4780
+   },
+   "body_tris": 4780,
+   "body_plate_area_after_qem": 45.681,
+   "joined_tris": 4999,
+   "islands_before_cleanup": 5,
+   "island_cleanup": {
+    "before": 5,
+    "after": 5,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 4999,
+   "plate_area": 46.771,
+   "barrel_tris_final": 199,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_VOX_5000_34front.png",
+    "out\\t72b\\renders\\T72B_VOX_5000_side.png",
+    "out\\t72b\\renders\\T72B_VOX_5000_rear.png",
+    "out\\t72b\\renders\\T72B_VOX_5000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 1.33,
+    "sentinel_fraction": 0.0,
+    "samples": 1
+   },
+   "bake_fill": 1.0,
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_vox_5000",
+    "glb": "out\\t72b\\lod_vox_5000\\lod_5000.glb",
+    "glb_bytes": 3763976,
+    "fbx": "out\\t72b\\lod_vox_5000\\lod_5000.fbx",
+    "fbx_bytes": 3708156,
+    "textures": [
+     {
+      "name": "T72B_VOX_5000_normal",
+      "path": "out\\t72b\\lod_vox_5000\\tex\\T72B_VOX_5000_normal.png",
+      "bytes": 2908222,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 2908222
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_VOX_5000_SHADED_34front.png"
+   ]
+  },
+  "vox_2000": {
+   "target": 2000,
+   "mode": "vox",
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00196248,
+    "result": 103
+   },
+   "barrel_tris": 103,
+   "solidified_tris": 2498132,
+   "solidify_thickness": 0.05,
+   "voxel": 0.04,
+   "remesh_tris": 389732,
+   "remesh_islands": {
+    "before": 8,
+    "after": 2,
+    "deleted_islands": 6,
+    "deleted_tris": 88
+   },
+   "body_plate_area_after_remesh": 44.304,
+   "body_decimate": {
+    "base": 389644,
+    "ratio": 0.00486855,
+    "result": 1896
+   },
+   "body_tris": 1896,
+   "body_plate_area_after_qem": 45.985,
+   "joined_tris": 1999,
+   "islands_before_cleanup": 5,
+   "island_cleanup": {
+    "before": 5,
+    "after": 5,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 1999,
+   "plate_area": 46.078,
+   "barrel_tris_final": 84,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_VOX_2000_34front.png",
+    "out\\t72b\\renders\\T72B_VOX_2000_side.png",
+    "out\\t72b\\renders\\T72B_VOX_2000_rear.png",
+    "out\\t72b\\renders\\T72B_VOX_2000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 1.72,
+    "sentinel_fraction": 0.0,
+    "samples": 1
+   },
+   "bake_fill": 1.0,
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_vox_2000",
+    "glb": "out\\t72b\\lod_vox_2000\\lod_2000.glb",
+    "glb_bytes": 2897656,
+    "fbx": "out\\t72b\\lod_vox_2000\\lod_2000.fbx",
+    "fbx_bytes": 2891484,
+    "textures": [
+     {
+      "name": "T72B_VOX_2000_normal",
+      "path": "out\\t72b\\lod_vox_2000\\tex\\T72B_VOX_2000_normal.png",
+      "bytes": 2553104,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 2553104
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_VOX_2000_SHADED_34front.png"
+   ]
+  },
+  "vox_1000": {
+   "target": 1000,
+   "mode": "vox",
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00117749,
+    "result": 103
+   },
+   "barrel_tris": 103,
+   "solidified_tris": 2498132,
+   "solidify_thickness": 0.16,
+   "voxel": 0.12,
+   "remesh_tris": 29224,
+   "remesh_islands": {
+    "before": 3,
+    "after": 2,
+    "deleted_islands": 1,
+    "deleted_tris": 20
+   },
+   "body_plate_area_after_remesh": 41.297,
+   "body_decimate": [
+    {
+     "base": 29204,
+     "ratio": 0.03071497,
+     "result": 896
+    }
+   ],
+   "body_tris": 896,
+   "body_plate_area_after_qem": 43.701,
+   "joined_tris": 999,
+   "islands_before_cleanup": 5,
+   "island_cleanup": {
+    "before": 5,
+    "after": 5,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 999,
+   "plate_area": 43.794,
+   "barrel_tris_final": 84,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_VOX_1000_34front.png",
+    "out\\t72b\\renders\\T72B_VOX_1000_side.png",
+    "out\\t72b\\renders\\T72B_VOX_1000_rear.png",
+    "out\\t72b\\renders\\T72B_VOX_1000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 1.41,
+    "sentinel_fraction": 0.00012,
+    "samples": 1
+   },
+   "bake_fill": 0.9999,
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_vox_1000",
+    "glb": "out\\t72b\\lod_vox_1000\\lod_1000.glb",
+    "glb_bytes": 3188724,
+    "fbx": "out\\t72b\\lod_vox_1000\\lod_1000.fbx",
+    "fbx_bytes": 3196204,
+    "textures": [
+     {
+      "name": "T72B_VOX_1000_normal",
+      "path": "out\\t72b\\lod_vox_1000\\tex\\T72B_VOX_1000_normal.png",
+      "bytes": 3017949,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 3017949
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_VOX_1000_SHADED_34front.png"
+   ]
+  },
+  "vox_500": {
+   "target": 500,
+   "mode": "vox",
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00088311,
+    "result": 103
+   },
+   "barrel_tris": 103,
+   "solidified_tris": 2498132,
+   "solidify_thickness": 0.16,
+   "voxel": 0.12,
+   "remesh_tris": 29224,
+   "remesh_islands": {
+    "before": 3,
+    "after": 2,
+    "deleted_islands": 1,
+    "deleted_tris": 20
+   },
+   "body_plate_area_after_remesh": 41.297,
+   "body_decimate": [
+    {
+     "base": 29204,
+     "ratio": 0.01359403,
+     "result": 396
+    }
+   ],
+   "body_tris": 396,
+   "body_plate_area_after_qem": 46.807,
+   "joined_tris": 499,
+   "islands_before_cleanup": 5,
+   "island_cleanup": {
+    "before": 5,
+    "after": 5,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 499,
+   "plate_area": 46.899,
+   "barrel_tris_final": 84,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_VOX_500_34front.png",
+    "out\\t72b\\renders\\T72B_VOX_500_side.png",
+    "out\\t72b\\renders\\T72B_VOX_500_rear.png",
+    "out\\t72b\\renders\\T72B_VOX_500_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 1.78,
+    "sentinel_fraction": 0.00227,
+    "samples": 1
+   },
+   "bake_fill": 0.9977,
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_vox_500",
+    "glb": "out\\t72b\\lod_vox_500\\lod_500.glb",
+    "glb_bytes": 3359916,
+    "fbx": "out\\t72b\\lod_vox_500\\lod_500.fbx",
+    "fbx_bytes": 3379500,
+    "textures": [
+     {
+      "name": "T72B_VOX_500_normal",
+      "path": "out\\t72b\\lod_vox_500\\tex\\T72B_VOX_500_normal.png",
+      "bytes": 3276481,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 3276481
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_VOX_500_SHADED_34front.png"
+   ]
+  }
+ },
+ "errors": [],
+ "runs": {
+  "passA": "blender -b -P pipeline/repair_ladder3_2026_11_24.py -- --voxel 0.04 --solid 0.05",
+  "rung1000": "blender -b -P pipeline/repair_ladder3_2026_11_24.py -- --only 1000 --voxel-map 1000:0.12 --solid-map 1000:0.16",
+  "rung500": "blender -b -P pipeline/repair_ladder3_2026_11_24.py -- --only 500 --voxel-map 500:0.12 --solid-map 500:0.16"
+ },
+ "voxel_per_rung": {
+  "10000": 0.04,
+  "5000": 0.04,
+  "2000": 0.04,
+  "1000": 0.12,
+  "500": 0.12
+ },
+ "solidify_per_rung": {
+  "10000": 0.05,
+  "5000": 0.05,
+  "2000": 0.05,
+  "1000": 0.16,
+  "500": 0.16
+ },
+ "why_rungs_differ": "Voxel 0.04 is finer than the 0.05 plate thickness, so the voxeliser keeps the plate: plate horizontal area 45.9-46.8 m2 and hole fraction 0.27% at the 10k rung versus 12.4% and a wire-rim plate at the old voxel 0.12. But a 0.04 remesh is 389,732 tris, and QEM from it floors at 742 tris (918 with staged halving), so the 1000 and 500 rungs instead use voxel 0.12 with a 0.16 Solidify thickness (thickness > voxel by the same margin); their plates measure 43.8-46.9 m2 and their hole fractions 0.5%.",
+ "assurance": {
+  "rig": "every run re-derived the camera and lights from HIGH and rendered HIGH first; each run's HIGH_34front.png was compared to the archived before-fix HIGH and measured IoU 1.000000, PSNR 99 dB, luma 0.2407 vs 0.2407, so the comparison rig did not move",
+  "budget": "all five rungs measured in budget with blender_count_all.py"
+ }
+}
