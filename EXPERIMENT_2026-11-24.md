@@ -68,8 +68,9 @@ measures hole fraction 0.0052 on 34front, the value `metrics.json` records.
 
 ## 3. Result - hole fraction is a voxel-size effect, not a QEM effect
 
-Mean over the four matched views. `plateZ` is plate-area (m2) after the final join,
-`solid` the Solidify thickness before the remesh.
+Mean over the four matched views. `plate area` is the horizontal surface area
+(m2) in the z = 0.05-0.30 band after the final join, `solidify` the Solidify
+thickness applied before the remesh.
 
 | Cell | voxel | QEM ratio | solidify | tris | remesh tris | plate area m2 | hole fraction | plate-band hole | IoU | PSNR dB | SSIM |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -149,7 +150,7 @@ thickness exceeds the voxel. Nothing else changed.
 | FIX_SOLID_0.16 | 0.12 | 0.16 | 0.38 | 11,494 | 0.0021 | 0.0050 | 0.9254 | 22.66 | 0.8430 |
 
 `FIX_VOX_0.04` wins: at the same 10k budget it reaches IoU 0.9745 and 28.51 dB, which
-is the collapse 10k's IoU (0.9745) and better PSNR (27.79 dB), for 64 more triangles.
+is the collapse 10k's IoU (0.9745) and better PSNR (27.79 dB), for 63 more triangles.
 
 ## 4. What was changed, and why the rungs differ
 
@@ -239,8 +240,9 @@ level list and the output path). Table written by
 | COL_5000 (unchanged) | 4,937 | 0.0274 | 0.8316 | 19.44 | 0.7595 |
 
 HIGH's own hole fraction under the same definition is 0.0041. The voxel 10k and 5k
-rungs are now at or below it, and the two lofts that used to sit 8-10 dB under the
-collapse 10k now sit with it.
+rungs are now at or below it. The two rungs that used to sit 10.5 dB and 8.7 dB
+under the collapse 10k (VOX_10000 and VOX_5000) are now level with it on IoU and
+ahead of it on PSNR.
 
 Per-view hole fraction after the fix (34front / side / rear / barrel):
 VOX_10000 0.0024 / 0.0013 / 0.0030 / 0.0042; VOX_5000 0.0033 / 0.0013 / 0.0033 /
